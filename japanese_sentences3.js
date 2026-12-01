@@ -6,6 +6,7 @@
    írott alak (correctAnswer) a kandzsis alak. A felolvasás és a kitöltős mondat a furiganás alakból
    készül; a tests/sentences-n3.test.js ellenőrzi, hogy a három alak egyezik.
    Adagonként a szólista sorrendjében: 1. adag = 1–122. szó (V13.111), 2. adag = 123–252. szó (V13.112), 3. adag = 253–373. szó (V13.113), 4. adag = 374–492. szó (V13.114), 5. adag = 493–616. szó (V13.115), 6. adag = 617–743. szó (V13.116), 7. adag = 744–856. szó (V13.117), 8. adag = 857–974. szó (V13.118), 9. adag = 975–1084. szó (V13.119), 10. adag = 1085–1205. szó (V13.120), 11. adag = 1206–1373. szó (V13.121), 12. adag = 1374–1517. szó (V13.122), 13. adag = 1518–1632. szó (V13.123), 14. adag = 1633–1741. szó (V13.125), 15. adag = 1742–1844. szó (V13.126), 16. adag = 1845–1957. szó (V13.127), 17. adag = 1958–2066. szó (V13.128), 18. adag = 2067–2174. szó (V13.129), 19. adag = 2175–2276. szó (V13.130), 20. adag = 2277–2318. szó (V13.131).
+   Kész: a szólista mind a 2318 szavának van mondata (ebben vagy a régebbi mondatfájlokban).
 ══════════════════════════════════════════════════════ */
 const JAPANESE_SENTENCES_N3 = [
 

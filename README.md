@@ -167,7 +167,7 @@ A Kezdőlapon mindig egyetlen korall gomb mutatja a következő lépést: ha van
 
 | Mód | Tartalom |
 |---|---|
-| Japán | 4257 szó, kanával, romajival, kandzsi írásmóddal és témakörökkel; a Dekiru 1–2 teljes, 48 leckés szószedete; 5550 példamondat, a Dekiru 1–2. könyv minden szavához (a 2. könyvé szavanként egy, V13.94–V13.107); az N3 szavakhoz adagonként készül, V13.131 óta 1941 kész |
+| Japán | 4257 szó, kanával, romajival, kandzsi írásmóddal és témakörökkel; a Dekiru 1–2 teljes, 48 leckés szószedete; 5550 példamondat, a Dekiru 1–2. könyv és a JLPT N3 szólista minden szavához (a 2. könyvé és az N3 szavaké szavanként egy, V13.94–V13.107, illetve V13.111–V13.131) |
 | Kandzsi | 1715 kandzsi N5-től N1-ig, jelentéssel, olvasatokkal és vonássorrenddel |
 | Angol | 920 szó szintekkel és témakörökkel, 920 példamondat |
 | Úti terv | 15 napos szó- és 25 napos kandzsi-terv egy japán útra, napra bontva |

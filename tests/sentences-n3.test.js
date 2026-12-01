@@ -1,8 +1,8 @@
 // V13.111: a JLPT N3 szavak példamondatai (japanese_sentences3.js). Minden mondat egy N3 szóhoz tartozik,
 // és csak egy mondat van szavanként (a régi fájlokban még mondat nélküli szavakhoz). A kana felolvasás a
 // furiganás mondat olvasata, a kitöltős mondat a felolvasás a szó helyén ___BLANK___-kel, az írott alak
-// benne van a mondatban, és a mondatépítő 3–7 darabra tudja bontani. A szólista kész szakaszának
-// (DONE_UPTO) minden szavához van mondat.
+// benne van a mondatban, és a mondatépítő 3–7 darabra tudja bontani. V13.131 óta a szólista minden
+// szavához van mondat (DONE_UPTO = a teljes lista).
 import { expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -26,7 +26,7 @@ const RUBY = /<ruby>([^<]+)<rt>([^<]+)<\/rt><\/ruby>/g;
 const KANJI = /[一-龯㐀-䶿々]/;
 const FIELDS = ['baseWord', 'sentenceWithBlank', 'fullSentenceHTML', 'ttsSentence', 'correctAnswer', 'hungarian'];
 const bare = w => w.replace(/^[(（][^)）]*[)）]/, '').replace(/[()（）～〜]/g, '');
-const DONE_UPTO = 2318; // az N3 szólista első 2318 szava kész (1–20. adag)
+const DONE_UPTO = N3.length; // V13.131: az N3 szólista minden szava kész (1–20. adag)
 
 it('N3 példamondatok: adat', () => {
   expect(N3S.length).toBeGreaterThanOrEqual(1941); // 1–20. adag
