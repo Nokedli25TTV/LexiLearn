@@ -21,8 +21,9 @@ const KANJI = /[㐀-鿿々〆ヶ]/;
 const JAPANESE = /[぀-ヿ㐀-鿿]/;
 const EMOJI = /\p{Extended_Pictographic}/u;
 const FIELDS = ['pattern', 'name', 'text', 'ex', 'watch'];
-// Ugyanaz a forma, de az N3 a Dekiru leckéjétől eltérő jelentést tanít (ok a cél mellett; ok és eszköz a „függően” mellett)
-const SAME_FORM_OTHER_MEANING = ['ために', 'によって'];
+// Ugyanaz a forma, de az N3 a Dekiru leckéjétől eltérő jelentést tanít (ok a cél mellett; ok és eszköz a „függően”
+// mellett; cél a „pedig” mellett)
+const SAME_FORM_OTHER_MEANING = ['ために', 'によって', 'のに'];
 
 // A minta formái összevetéshez: olvasat helyett kana, szóköz, ～ és zárójel nélkül, a ／ mentén szétszedve
 const forms = pattern => pattern.replace(RUBY, '$2').split('／').map(s => s.replace(/[\s～()（）]/g, '')).filter(Boolean);

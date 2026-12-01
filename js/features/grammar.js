@@ -50,7 +50,7 @@ const kanaText = t => String(t).replace(RUBY, '$2');
 // a magyar szövegbe ágyazott japán szó sem törik ketté; a minta darabjai egyben maradnak, csak a ／,
 // a ・ és a szóköz után törhet (utánuk nulla szélességű szóköz)
 const huText = t => escHtml(t)
-  .replace(/(^|[\s(„])-(?=\p{L})/gu, '$1‑')
+  .replace(/(^|[\s(„぀-ヿ])-(?=\p{L})/gu, '$1‑') // a „な-melléknév” sem törik a kötőjelnél
   .replace(/[぀-ヿ㐀-鿿～]+/g, m => `<span class="gr-nb" lang="ja">${m}</span>`);
 const jaPattern = t => String(t).split(/([／・ ]+)/)
   .map(part => (/^[／・ ]+$/.test(part) ? `${escHtml(part)}​` : part ? `<span class="gr-nb">${rubyHtml(part)}</span>` : ''))
