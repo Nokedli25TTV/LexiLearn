@@ -1,4 +1,4 @@
-// LexiLearn – belépési pont (V13.138)
+// LexiLearn – belépési pont (V13.139)
 // 1) betölti az összes modult, 2) az inline eseménykezelőknek (onclick="…") és a
 // firebase-sync.js-nek a window-ra teszi a szükséges függvényeket, 3) elindítja az appot
 // ugyanabban a sorrendben, ahogy az egykori app.js tette.
@@ -18,6 +18,8 @@ import { replayStrokes } from './features/strokes.js';
 import { closeWordInfo, openWordInfo, wordInfoBack } from './features/word-info.js';
 import { closeGrammar, grammarGo, grammarStep, openGrammar, speakGrammar, toggleGrammarToc } from './features/grammar.js';
 import { grammarScreenBack, openGrammarScreen, setGrammarTab } from './features/grammar-screen.js';
+import { kanaSelectBack, openKanaSelect, practiceHardestKana, setKanaInput, setKanaOrder, setKanaSelTable, setKanaTable, speakKana, stepKanaCount, toggleKanaChar, toggleKanaDir, toggleKanaGroup, toggleKanaRow } from './kana/views.js';
+import { kanaDontKnow, kanaNewRound, kanaNext, kanaPick, kanaQuizDone, kanaRetryWrong, kanaSubmitTyped, quitKanaQuiz, startKanaRound } from './kana/quiz.js';
 import { openQuest } from './features/quests.js';
 import { practiceHardestWords } from './stats/insights.js';
 import { closeQuestLauncher, openQuestLauncher, qlAnyLesson, qlSetStatus, qlToggleLesson, startQuestPractice } from './features/quest-launcher.js';
@@ -157,6 +159,10 @@ Object.assign(window, {
   openGrammarScreen,
   grammarScreenBack,
   setGrammarTab,
+  // V13.139: Kana mód
+  kanaSelectBack, openKanaSelect, practiceHardestKana, setKanaInput, setKanaOrder, setKanaSelTable, setKanaTable, speakKana, stepKanaCount,
+  toggleKanaChar, toggleKanaDir, toggleKanaGroup, toggleKanaRow,
+  kanaDontKnow, kanaNewRound, kanaNext, kanaPick, kanaQuizDone, kanaRetryWrong, kanaSubmitTyped, quitKanaQuiz, startKanaRound,
   startNextRound,
   startPractice,
   sbGiveUp,
@@ -200,7 +206,7 @@ Object.assign(window, {
 /* ══════════════════════════════════════════════════════
    DEBUG ÉS BIZTONSÁGI ELLENŐRZÉS
 ══════════════════════════════════════════════════════ */
-console.log("[LexiLearn] V13.138 indítása...");
+console.log("[LexiLearn] V13.139 indítása...");
 initV6Features();
 initViewportFix(); // V13.20: iOS 26 standalone – a fix sávok ne csússzanak el a billentyűzet után
 initLibraryEvents();

@@ -16,6 +16,7 @@ import { goalLineHtml } from '../goal/view.js';
 import { weekHomeRowHtml } from '../stats/week.js';
 import { leechHomeRowHtml, lessonHardWords } from '../features/leeches.js';
 import { lessonTestHomeRowHtml } from '../practice/lesson-test.js';
+import { renderKanaHome } from '../kana/views.js';
 
 /* ── KEZDŐLAP ─────────────────────────────────────────── */
 // V13.65: melyik módban láttuk már a mai napot tanulás nélkül (a pötty kiemeléséhez)
@@ -23,6 +24,7 @@ const _studiedSeen = new Map();
 
 function renderHome() {
   if (!document.getElementById('screen-home')) return;
+  if (currentMode === 'kana') { renderKanaHome(); return; } // V13.139
   checkDailyReset();
 
   const today = todayKey();

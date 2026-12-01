@@ -857,13 +857,15 @@ rt {
 /* ── Képernyő-keret: fejléc + alsó navigáció csak a "böngésző" képernyőkön ── */
 body[data-screen="practice"] #app-header,
 body[data-screen="roundend"] #app-header,
+body[data-screen="kanaquiz"] #app-header,
 body[data-screen="practice"] .bottom-nav,
-body[data-screen="roundend"] .bottom-nav { display: none; }
+body[data-screen="roundend"] .bottom-nav,
+body[data-screen="kanaquiz"] .bottom-nav { display: none; }
 
-body:not([data-screen="practice"]):not([data-screen="roundend"]) {
+body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]) {
   padding-bottom: calc(var(--nav-floor) + 20px);
 }
-body:not([data-screen="practice"]):not([data-screen="roundend"]) .toast {
+body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]) .toast {
   bottom: calc(var(--nav-floor) + 12px);
 }
 /* A rejtett toast már nem lóghat be a navigáció fölé */
@@ -3414,3 +3416,187 @@ button.dq-item:focus-visible { outline: 3px solid var(--primary-h); outline-offs
 .gr-pattern rt, .gr-ja rt, .gr-toc-pattern rt { color: var(--text-2); font-weight: 700; }
 .gr-pattern rt { font-size: 0.42em; }
 .gr-toc-pattern:has(ruby) { line-height: 1.9; }
+
+/* ══════════════════════════════════════════════════════
+   V13.139: KANA MÓD
+   A fejléc ötödik módja. Kana módban (body.mode-kana) a Kezdőlap, a Gyakorlás és a Statisztika a saját
+   kana nézetét mutatja. A tábla cellái a meglévő felületeken ülnek: megtanult = a kijelölt sor halvány
+   zöldje zöld jellel, gyakorlás alatt = zöldes keret, legutóbb hibás = kis piros pötty; kijelölésnél a
+   cella teli zöld (a kijelölés színe), sötét felirattal. A kör a gyakorlás mintáját követi: nagy jel,
+   négy nagy gomb a hüvelykujj alatt, hibás válasz után a képernyő aljára rögzülő korall Tovább.
+══════════════════════════════════════════════════════ */
+.kana-view { display: none; }
+body.mode-kana .kana-view { display: block; }
+body.mode-kana #screen-home > .home,
+body.mode-kana #screen-dashboard > .lib,
+body.mode-kana #screen-dashboard > .scrim,
+body.mode-kana #screen-stats > .stats { display: none; }
+body.mode-kana[data-screen="dashboard"]:not([data-screen="practice"]):not([data-screen="roundend"]) { padding-bottom: calc(var(--nav-floor) + 20px); }
+.mode-kana-ico { margin-right: 4px; font-size: 13px; font-weight: 800; line-height: 1; }
+
+.kana-page { max-width: 640px; margin: 0 auto; padding: 24px 16px 8px; display: flex; flex-direction: column; gap: 16px; }
+.kana-head { display: flex; flex-direction: column; gap: 4px; }
+.kana-head .page-title { margin-bottom: 0; }
+.kana-sub { font-size: 15px; font-weight: 600; color: var(--text-2); }
+.kana-progress { padding-bottom: 12px; }
+.kana-progress .goal-head { margin-bottom: 2px; }
+.kana-progress-rows { margin-top: 0; }
+.kana-progress-rows .perf-row { padding: 8px 0; }
+.kana-cta { min-height: 68px; padding-top: 12px; padding-bottom: 12px; }
+.kana-progress-rows .perf-row:last-child { border-bottom: none; }
+.kana-note { margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--text-3); }
+.kana-tabs button { min-height: 42px; font-size: 15px; }
+
+/* A tábla */
+.kt-sec { display: flex; flex-direction: column; gap: 8px; }
+.kt-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; }
+.kt-sec .detail-title { margin: 0; }
+.kt-sec .detail-title span { font-weight: 700; color: var(--text-3); }
+.kt-grid { display: grid; grid-template-columns: 20px repeat(var(--cols), minmax(0, 1fr)); gap: 6px; align-items: center; }
+.kt-grid.is-select { grid-template-columns: 20px repeat(var(--cols), minmax(0, 1fr)) 44px; }
+.kt-colh { text-align: center; font-size: 11px; font-weight: 800; color: var(--text-3); }
+.kt-rowh { font-size: 11px; font-weight: 800; color: var(--text-3); text-align: right; white-space: nowrap; }
+.kt-cell {
+  position: relative; min-width: 0; min-height: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  padding: 6px 2px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text);
+  font-family: 'Nunito', sans-serif; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms var(--ease-out), background-color 0.18s, border-color 0.18s;
+}
+.kt-cell:active { transform: scale(0.95); }
+.kt-cell:focus-visible { outline: 3px solid var(--primary-h); outline-offset: 2px; }
+@media (hover: hover) { .kt-cell:hover { border-color: var(--text-3); } }
+.kt-kana { font-size: 22px; font-weight: 700; line-height: 1.2; }
+.kt-romaji { font-size: 11px; font-weight: 700; line-height: 1.2; color: var(--text-3); white-space: nowrap; }
+.kt-gap { min-height: 58px; }
+.kt-cell.lv-mastered { border-color: transparent; background: var(--primary-dim); }
+.kt-cell.lv-mastered .kt-kana { color: var(--primary-h); }
+.kt-cell.lv-learning { border-color: color-mix(in oklch, var(--primary-h) 65%, var(--border)); }
+.kt-cell.lv-bad::after, .kt-sw.lv-bad::after { content: ''; position: absolute; top: 6px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--error); }
+.kt-cell.is-on { border-color: transparent; background: var(--primary); color: var(--on-strong); }
+.kt-cell.is-on .kt-romaji { color: var(--on-strong); }
+.kt-rowbtn { position: relative; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border: none; background: none; color: var(--on-strong); cursor: pointer; }
+.kt-rowbtn::before { content: ''; position: absolute; inset: 8px; border-radius: 50%; border: 2px dashed var(--border); }
+.kt-rowbtn.is-some::before { border-style: solid; border-color: var(--primary-h); }
+.kt-rowbtn.is-all::before { border: none; background: var(--primary); }
+.kt-rowbtn svg { position: relative; }
+.kt-groupbtn {
+  min-height: 36px; padding: 0 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text-2);
+  font: 800 13px 'Nunito', sans-serif; cursor: pointer;
+}
+.kt-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0; padding: 0; list-style: none; font-size: 12px; font-weight: 700; color: var(--text-2); }
+.kt-legend li { display: flex; align-items: center; gap: 6px; }
+.kt-sw { position: relative; width: 16px; height: 16px; border-radius: 5px; border: 1px solid var(--border); background: var(--surface); }
+.kt-sw.lv-mastered { border-color: transparent; background: var(--primary-dim); }
+.kt-sw.lv-learning { border-color: var(--primary-h); }
+.kt-sw.lv-bad::after { top: 4px; right: 4px; width: 5px; height: 5px; }
+
+/* Gyakorlás fül: gyorsválasztó, kérdésfajták, válaszadás, sorrend, kérdésszám */
+.kana-setup { gap: 0; }
+.kana-setup .kana-head { margin-bottom: 18px; }
+.kana-setup .pf-section { padding: 18px 0; }
+.kq-matrix { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 6px; align-items: center; }
+.kq-colh { text-align: center; font-size: 13px; font-weight: 800; color: var(--text-2); }
+.kq-rowh { display: flex; flex-direction: column; font-size: 14px; font-weight: 800; line-height: 1.25; color: var(--text); }
+.kq-rowh small { font-size: 12px; font-weight: 600; color: var(--text-3); }
+.kq-cell {
+  min-height: 48px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+  color: var(--text-3); font: 800 13px 'Nunito', sans-serif; font-variant-numeric: tabular-nums; cursor: pointer;
+  transition: transform 140ms var(--ease-out), background-color 0.18s;
+}
+.kq-cell:active { transform: scale(0.96); }
+.kq-cell.is-all { border-color: transparent; background: var(--primary); color: var(--on-strong); }
+.kq-cell.is-some { border-color: transparent; background: var(--primary-dim); color: var(--primary-h); }
+.kana-sel-line { margin: 12px 0 0; font-size: 14px; font-weight: 600; color: var(--text-2); }
+.kana-sel-line b { font-weight: 800; color: var(--text); }
+.kana-pick-btn .lesson-hard-main { color: var(--text); }
+@media (hover: hover) { .kana-pick-btn:hover { border-color: var(--text-3); } }
+.kana-dir small { margin-left: 6px; font-size: 13px; font-weight: 700; color: var(--text-3); }
+.kana-seg-note { margin: 10px 0 0; }
+.kana-stepper { display: flex; align-items: center; gap: 14px; }
+.kana-step {
+  width: 48px; height: 48px; flex: none; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--text);
+  font: 900 22px 'Nunito', sans-serif; line-height: 1; cursor: pointer;
+}
+.kana-step:disabled { color: var(--text-3); cursor: default; }
+.kana-count { min-width: 104px; display: flex; flex-direction: column; align-items: center; }
+.kana-count b { font-size: 30px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.kana-count small { font-size: 12px; font-weight: 600; color: var(--text-3); }
+.kana-start, .kana-sel-done {
+  position: sticky; bottom: calc(var(--nav-floor) + 4px); z-index: 5; margin: 0 -16px; padding: 20px 16px 4px;
+  background: linear-gradient(to top, var(--bg) 62%, color-mix(in oklch, var(--bg) 0%, transparent));
+}
+.kana-start .cta-learn:disabled { cursor: not-allowed; background: var(--surface-2); color: var(--text-3); box-shadow: none; }
+.kana-sel-done .hw-practice { margin-top: 0; box-shadow: 0 10px 24px -14px oklch(0.1 0.01 165 / 0.6); }
+
+/* A kör */
+#screen-kana-quiz .kq-wrap {
+  max-width: 560px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column;
+  padding: calc(12px + var(--safe-t)) 16px calc(96px + var(--safe-b));
+}
+#screen-kana-quiz.is-end .kq-wrap { padding: 0; }
+#screen-kana-quiz.is-end .kq-top { display: none; }
+.kq-top { display: flex; align-items: center; gap: 12px; }
+.kq-track { flex: 1; }
+.kq-count { min-width: 56px; text-align: right; font-size: 13px; font-weight: 800; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.kq-body { flex: 1; display: flex; flex-direction: column; gap: 14px; margin-top: 18px; }
+#screen-kana-quiz.is-end .kq-body { margin-top: 0; }
+.kq-card { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 22px 16px 12px; border: 1px solid var(--border); border-radius: 24px; background: var(--surface); text-align: center; }
+.kq-kind { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
+.kq-prompt { font-size: 92px; font-weight: 600; line-height: 1.15; color: var(--text); }
+.kq-prompt.is-romaji { padding: 18px 0 10px; font-size: 56px; font-weight: 900; line-height: 1.1; letter-spacing: -0.01em; }
+.kq-streak { font-size: 13px; font-weight: 700; color: var(--text-3); }
+.kq-feedback { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 16px; font-weight: 700; color: var(--text); }
+.kq-ok { color: var(--success); font-weight: 800; }
+.kq-right b { font-weight: 900; }
+.kq-speak { width: 44px; height: 44px; flex: none; display: grid; place-items: center; padding: 0; border: none; border-radius: 50%; background: var(--surface-2); color: var(--text-2); cursor: pointer; }
+.kq-dunno {
+  align-self: flex-start; min-height: 40px; padding: 0 16px; border: 1px solid var(--border); border-radius: 999px; background: none;
+  color: var(--text-2); font: 800 14px 'Nunito', sans-serif; cursor: pointer;
+}
+.kq-dunno:disabled { color: var(--text-3); cursor: default; }
+.kq-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kq-opt {
+  min-width: 0; min-height: 92px; padding: 8px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); color: var(--text);
+  font: 900 28px 'Nunito', sans-serif; overflow-wrap: anywhere; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms var(--ease-out), background-color 0.18s, border-color 0.18s, color 0.18s;
+}
+.kq-opt.is-kana { font-size: 40px; font-weight: 600; }
+.kq-opt:active:not(:disabled) { transform: scale(0.97); }
+@media (hover: hover) { .kq-opt:hover:not(:disabled) { border-color: var(--primary-h); } }
+.kq-opt:disabled { cursor: default; }
+.kq-opt.is-correct { border-color: transparent; background: var(--success); color: var(--on-strong); }
+.kq-opt.is-wrong { border-color: transparent; background: var(--error); color: var(--on-strong); }
+.kq-opt.is-dim { color: var(--text-3); }
+.kq-type { display: flex; gap: 10px; }
+.kq-input {
+  flex: 1; min-width: 0; min-height: 58px; padding: 0 14px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface);
+  color: var(--text); font: 800 22px 'Nunito', sans-serif; text-align: center;
+}
+.kq-input:focus { outline: none; border-color: var(--primary-h); box-shadow: 0 0 0 3px var(--primary-dim); }
+.kq-input.is-correct { border-color: var(--success); color: var(--success); }
+.kq-input.is-wrong { border-color: var(--error); color: var(--error); }
+.kq-check { min-height: 58px; padding: 0 18px; border: none; border-radius: 16px; background: var(--text); color: var(--surface); font: 900 15px 'Nunito', sans-serif; cursor: pointer; }
+.kq-check:disabled { background: var(--surface-2); color: var(--text-3); cursor: default; }
+.kana-end .re-err-word [lang="ja"], .kana-end .re-err-word:lang(ja) { font-size: 22px; }
+
+/* Statisztika */
+.kana-viz .viz-title { margin-bottom: 12px; }
+.kd-block + .kd-block { margin-top: 18px; }
+.kd-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.kd-name { font-size: 15px; font-weight: 800; color: var(--text); }
+.kd-count { font-size: 13px; font-weight: 600; color: var(--text-2); }
+.kd-count b { font-weight: 800; color: var(--text); }
+.kd-bar .mat-seg:first-child { border-radius: 4px 0 0 4px; }
+.kd-bar .mat-seg:only-child { border-radius: 4px; }
+.mat-seg.kd-4, .mat-sw.kd-4 { background: var(--hm-4); }
+.mat-seg.kd-3, .mat-sw.kd-3 { background: var(--hm-3); }
+.mat-seg.kd-2, .mat-sw.kd-2 { background: var(--hm-2); }
+.mat-seg.kd-1, .mat-sw.kd-1 { background: var(--hm-1); }
+.mat-seg.kd-0, .mat-sw.kd-0 { background: var(--hm-0); }
+.kd-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0 12px; padding: 0; list-style: none; font-size: 12px; font-weight: 700; color: var(--text-2); }
+.kd-legend li { display: flex; align-items: center; gap: 6px; }
+.kd-legend b { color: var(--text); font-variant-numeric: tabular-nums; }
+.kana-viz .perf-row:last-child { border-bottom: none; }
+.kana-viz .re-err-list { margin-bottom: 4px; }
+.kana-viz .re-err-word { font-size: 22px; }
+.kana-viz .hw-practice { margin: 12px 0 10px; }

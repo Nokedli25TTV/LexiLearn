@@ -28,7 +28,7 @@
 <!-- IndexedDB könyvtár (localForage) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js"></script>
 
-<link rel="stylesheet" href="style.css?v=13.138">
+<link rel="stylesheet" href="style.css?v=13.139">
 </head>
 <body data-screen="home">
 
@@ -52,6 +52,10 @@
       <button class="mode-btn" id="mode-radicals" onclick="setMode('radicals')">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px; margin-bottom: 2px;" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="8" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/></svg> Radikál
       </button>
+      <!-- V13.139: Kana gyakorló (hiragana, katakana) -->
+      <button class="mode-btn" id="mode-kana" onclick="setMode('kana')">
+        <span class="mode-kana-ico" lang="ja" aria-hidden="true">あ</span> Kana
+      </button>
     </div>
 
     <!-- Fiók gomb: avatar + szinkron pötty, a Profil képernyőre visz -->
@@ -66,6 +70,8 @@
      V13: KEZDŐLAP (napi szokás: sorozat, napi cél, új szavak, mai ismétlés)
 ══════════════════════════════════════════════════════ -->
 <main id="screen-home" class="screen active">
+  <!-- V13.139: Kana módban ez látszik a szavas Kezdőlap helyett -->
+  <div class="kana-view" id="kana-home"></div>
   <div class="home">
     <section class="home-hello">
       <p class="home-greeting" id="home-greeting">Szia</p>
@@ -108,6 +114,7 @@
      GYAKORLÁS (SZÓTÁR) KÉPERNYŐ – szűrők, szólista, egyéni gyakorlás
 ══════════════════════════════════════════════════════ -->
 <div id="screen-dashboard" class="screen">
+  <div class="kana-view" id="kana-practice"></div>
   <div class="lib">
     <div class="lib-main" id="lib-main">
       <div class="lib-head">
@@ -284,6 +291,35 @@
   </div>
 </div>
 
+<!-- V13.139: kanák kiválasztása a táblából (a Gyakorlás alatt, Kana módban) -->
+<div id="screen-kana-select" class="screen">
+  <div class="stats jl-screen lt-screen ks-screen">
+    <header class="jl-screen-head">
+      <button class="goal-back" onclick="kanaSelectBack()" aria-label="Vissza: Gyakorlás">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        <span>Gyakorlás</span>
+      </button>
+      <h1 class="page-title">Kanák kiválasztása</h1>
+      <div class="goal-sub" id="ks-sub"></div>
+    </header>
+    <div class="lt-body" id="ks-body"></div>
+  </div>
+</div>
+
+<!-- V13.139: a kana kör (fejléc és alsó menü nélkül); a tartalmat a kana/quiz.js rajzolja -->
+<div id="screen-kana-quiz" class="screen">
+  <div class="kq-wrap">
+    <div class="kq-top">
+      <button type="button" class="gr-icon-btn kq-close" onclick="quitKanaQuiz()" aria-label="Kilépés a körből">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="gr-track kq-track"><div class="gr-fill" id="kq-fill"></div></div>
+      <span class="kq-count" id="kq-count" aria-live="polite"></span>
+    </div>
+    <div class="kq-body" id="kq-body"></div>
+  </div>
+</div>
+
 <!-- ══════════════════════════════════════════════════════
      V13.13: HETI ÖSSZEFOGLALÓ (a Statisztika alképernyője, hetenként lapozható)
 ══════════════════════════════════════════════════════ -->
@@ -304,6 +340,7 @@
      STATISZTIKA KÉPERNYŐ
 ══════════════════════════════════════════════════════ -->
 <div id="screen-stats" class="screen">
+  <div class="kana-view" id="kana-stats"></div>
   <div class="stats">
     <header class="stats-head">
       <h1 class="page-title">Statisztika</h1>
@@ -496,7 +533,7 @@
       </div>
     </section>
 
-    <section class="pf-section" aria-labelledby="pf-goal-title">
+    <section class="pf-section" aria-labelledby="pf-goal-title" data-word-setting>
       <h2 class="pf-title" id="pf-goal-title">Napi cél · <span id="pf-goal-mode">Angol</span></h2>
       <p class="pf-text">Ennyi új szó után mára lezárjuk a tanulást. A kis, rendszeres adag tartósabb, mint a hétvégi hajrá.</p>
       <div class="segmented" id="goal-segmented" role="radiogroup" aria-labelledby="pf-goal-title">
@@ -508,7 +545,7 @@
       </div>
     </section>
 
-    <section class="pf-section" aria-labelledby="pf-review-title">
+    <section class="pf-section" aria-labelledby="pf-review-title" data-word-setting>
       <h2 class="pf-title" id="pf-review-title">Ismétlés egy alkalommal · <span id="pf-review-mode">Angol</span></h2>
       <p class="pf-text">Ennyi kártyát veszünk egyszerre. Egy fáradtabb estén elég kevesebb is: ami esedékes marad, egy újabb alkalommal folytatható, vagy holnap jön.</p>
       <div class="segmented" id="review-segmented" role="radiogroup" aria-labelledby="pf-review-title">
@@ -520,7 +557,7 @@
     </section>
 
     <!-- V13.31: az ismétlés módja -->
-    <section class="pf-section" aria-labelledby="pf-rstyle-title">
+    <section class="pf-section" aria-labelledby="pf-rstyle-title" data-word-setting>
       <h2 class="pf-title" id="pf-rstyle-title">Ismétlés módja · <span id="pf-rstyle-mode">Angol</span></h2>
       <p class="pf-text" id="pf-rstyle-text"></p>
       <div class="segmented segmented-wrap" id="review-style-segmented" role="radiogroup" aria-labelledby="pf-rstyle-title">
@@ -689,23 +726,23 @@
 <div class="toast" id="toast"></div>
 
 <!-- Statikus szótár-adatok (klasszikus scriptek, kézzel szerkeszthetők) -->
-<script src="data.js?v=13.138"></script>
-<script src="japanese_words.js?v=13.138"></script>
-<script src="jlpt_n3_words.js?v=13.138"></script>
-<script src="dekiru.js?v=13.138"></script>
-<script src="dekiru2.js?v=13.138"></script>
-<script src="kanji_data.js?v=13.138"></script>
-<script src="radicals_data.js?v=13.138"></script>
-<script src="japanese_sentences.js?v=13.138"></script>
-<script src="japanese_sentences2.js?v=13.138"></script>
-<script src="japanese_sentences3.js?v=13.138"></script>
-<script src="english_sentences2.js?v=13.138"></script>
-<script src="word_notes.js?v=13.138"></script>
-<script src="grammar_notes.js?v=13.138"></script>
-<script src="grammar_n3.js?v=13.138"></script>
-<script src="kanji_notes.js?v=13.138"></script>
+<script src="data.js?v=13.139"></script>
+<script src="japanese_words.js?v=13.139"></script>
+<script src="jlpt_n3_words.js?v=13.139"></script>
+<script src="dekiru.js?v=13.139"></script>
+<script src="dekiru2.js?v=13.139"></script>
+<script src="kanji_data.js?v=13.139"></script>
+<script src="radicals_data.js?v=13.139"></script>
+<script src="japanese_sentences.js?v=13.139"></script>
+<script src="japanese_sentences2.js?v=13.139"></script>
+<script src="japanese_sentences3.js?v=13.139"></script>
+<script src="english_sentences2.js?v=13.139"></script>
+<script src="word_notes.js?v=13.139"></script>
+<script src="grammar_notes.js?v=13.139"></script>
+<script src="grammar_n3.js?v=13.139"></script>
+<script src="kanji_notes.js?v=13.139"></script>
 <!-- V13.3: a fenti adatokat eval nélkül gyűjti a window.LEXI_DATA-ba -->
-<script src="data-registry.js?v=13.138"></script>
+<script src="data-registry.js?v=13.139"></script>
 
 <!-- V13.3: ES modulok nem futnak file:// alól (duplakattintással megnyitott index.html) -->
 <script>
@@ -721,8 +758,8 @@
 
 <!-- V13.3: az alkalmazás ES modulokként (js/). A main.js a firebase-sync előtt fut,
      hogy az auth / szinkron események hallgatói már feliratkozva legyenek. -->
-<script type="module" src="js/main.js?v=13.138"></script>
-<script type="module" src="firebase-sync.js?v=13.138"></script>
+<script type="module" src="js/main.js?v=13.139"></script>
+<script type="module" src="firebase-sync.js?v=13.139"></script>
 
 </body>
 </html>

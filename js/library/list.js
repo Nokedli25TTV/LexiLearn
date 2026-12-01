@@ -11,6 +11,7 @@ import { PRACTICE_LEARNED_CORRECT, isLearnedWord } from '../goal/jlpt.js';
 import { UI_ICONS, _openMenu, renderFilterBar, renderFilterMenu } from './menus.js';
 import { showToast } from '../ui/toast.js';
 import { renderLessonTools } from '../practice/lesson-test.js';
+import { renderKanaPractice } from '../kana/views.js';
 
 /* ══════════════════════════════════════════════════════
    V13.1: GYAKORLÁS FÜL
@@ -21,6 +22,7 @@ import { renderLessonTools } from '../practice/lesson-test.js';
      asztalon ragadós oldalpanel. A típus / kérdésszám / sorrend módonként mentődik.
 ══════════════════════════════════════════════════════ */
 function renderDashboard() {
+  if (currentMode === 'kana') { renderKanaPractice(); return; } // V13.139: a kana kör beállításai
   renderFilterBar();
   applyFilters();
   renderPracticeDock();

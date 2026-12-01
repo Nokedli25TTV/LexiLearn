@@ -2,6 +2,7 @@
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
 import { HU_MONTHS, addDays, dateKey, fmtDay, fmtDayLong, fmtDuration, fmtNum, lastNDays, startOfWeek } from '../core/dates.js';
 import { appData, currentMode, MODE_LABELS, state, unitOf } from '../core/state.js';
+import { renderKanaStats } from '../kana/views.js';
 import { escHtml } from '../core/util.js';
 import { calcStreak } from '../features/streak.js';
 import { getDailyGoal } from '../habit/goal.js';
@@ -45,6 +46,7 @@ function setText(id, text) { const el = document.getElementById(id); if (el) el.
 
 /* ── Fő belépési pont ── */
 function renderStats() {
+  if (currentMode === 'kana') { renderKanaStats(); return; } // V13.139: a kana statisztika
   const idx = buildDailyIndex();
   const goal = getDailyGoal();
   setText('stats-scope', `${MODE_LABELS[currentMode]} mód`);

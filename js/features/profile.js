@@ -16,6 +16,8 @@ function renderProfile() {
     btn.classList.toggle('active', isActive);
     btn.setAttribute('aria-checked', isActive ? 'true' : 'false');
   });
+  // V13.139: a napi cél és az ismétlés beállításai a szavas módokhoz tartoznak, Kana módban rejtve
+  document.querySelectorAll('[data-word-setting]').forEach(sec => { sec.hidden = currentMode === 'kana'; });
   const modeLbl = document.getElementById('pf-goal-mode');
   if (modeLbl) modeLbl.textContent = MODE_LABELS[currentMode];
   renderReviewStyle();

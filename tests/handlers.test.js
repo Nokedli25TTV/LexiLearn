@@ -78,6 +78,15 @@ it('minden inline eseménykezelő létező window függvényt hív', async () =>
   api.showScreen('dashboard'); api.toggleDockSettings(true); snap(); api.toggleDockSettings(false);
   api.startPractice(); snap();
   expect(win.document.querySelector('#question-area .wr-tools')).not.toBeNull();
+
+  // V13.139: Kana mód (tábla, gyakorlás beállításai, válogatás, kör, eredmény, statisztika)
+  api.setMode('kana');
+  for (const screen of ['home', 'dashboard', 'kanasel', 'stats']) { api.showScreen(screen); snap(); }
+  api.showScreen('dashboard'); api.startKanaRound(); snap();
+  api.kanaDontKnow(); snap();
+  for (let i = 0; i < 40 && !win.document.getElementById('screen-kana-quiz').classList.contains('is-end'); i++) { api.kanaDontKnow(); api.kanaNext(); }
+  snap();
+  api.showScreen('stats'); snap();
   api.setMode('japanese');
 
   expect(seen.size).toBeGreaterThan(40);

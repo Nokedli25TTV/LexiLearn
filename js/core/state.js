@@ -23,7 +23,10 @@ let appData = {
   english: createEmptyState(),
   japanese: createEmptyState(),
   kanji: createEmptyState(),
-  radicals: createEmptyState()
+  radicals: createEmptyState(),
+  // V13.139: a Kana mód nem szavas mód (nincs a MODES-ban, nem mentődik és nem szinkronizál): a haladása a japán
+  // mód statisztikájában él (globalStats.kana), ez csak a mód közös állapota, hogy a módváltás egységes maradjon
+  kana: createEmptyState()
 };
 // V12: a firebase-sync.js (type=module) ezen keresztül éri el az adatokat
 window.appData = appData;
@@ -35,12 +38,12 @@ function diffOrder(d) {
   const map = {B1:1, B2:2, C1:3, C2:4, N5:1, N4:2, N3:3, N2:4, N1:5, '–':6}; // '–': JLPT-n kívüli radikál
   return map[d] ?? 0;
 }
-const MODE_LABELS = { english: 'Angol', japanese: 'Japán', kanji: 'Kandzsi', radicals: 'Radikálok' };
+const MODE_LABELS = { english: 'Angol', japanese: 'Japán', kanji: 'Kandzsi', radicals: 'Radikálok', kana: 'Kana' };
 
 // V13.23: az egy karakteres módok (kandzsi, radikál) közös megjelenése: nagy írásjegy, on/kun olvasat
 const isCharMode = (mode = currentMode) => mode === 'kanji' || mode === 'radicals';
 // Mértékegység a szövegekben: „12 kanji”, „12 radikál”, „12 szó”
-const unitOf = (mode = currentMode) => (mode === 'kanji' ? 'kanji' : mode === 'radicals' ? 'radikál' : 'szó');
+const unitOf = (mode = currentMode) => (mode === 'kanji' ? 'kanji' : mode === 'radicals' ? 'radikál' : mode === 'kana' ? 'kana' : 'szó');
 // V13.26: a „Új … tanulása” gomb többes száma módonként (alapból: szavak)
 const NEW_ITEMS = { kanji: 'kandzsik', radicals: 'radikálok' };
 

@@ -12,6 +12,7 @@ import { renderGoalScreen } from '../goal/view.js';
 import { renderWeekScreen } from '../stats/week.js';
 import { renderLessonsScreen } from '../practice/lesson-tests-screen.js';
 import { renderGrammarScreen } from '../features/grammar-screen.js';
+import { renderKanaSelect } from '../kana/views.js';
 
 /* ══════════════════════════════════════════════════════
    MÓD VÁLTÁSA ÉS ZÁSZLÓK CSERÉJE
@@ -22,6 +23,8 @@ function setMode(mode, isInit = false) {
   document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
   const activeBtn = document.getElementById('mode-' + mode);
   if (activeBtn) activeBtn.classList.add('active');
+  // V13.139: Kana módban a Kezdőlap, a Gyakorlás és a Statisztika a saját kana nézetét mutatja
+  document.body.classList.toggle('mode-kana', mode === 'kana');
 
   // V13.1: a szűrők állapota a state-ben él (a pillák és menük abból renderelnek);
   // itt csak a keresőmezőt és a nyitott menüket / dokkot igazítjuk az új módhoz
@@ -43,6 +46,8 @@ function setMode(mode, isInit = false) {
     if (active === 'week')    renderWeekScreen();
     if (active === 'lessons') renderLessonsScreen();
     if (active === 'grammar') renderGrammarScreen();
+    if (active === 'kanasel') renderKanaSelect();
+    if (active === 'kanaquiz') showScreen('dashboard'); // módváltáskor a kana kör véget ér
   }
 }
 
@@ -55,9 +60,11 @@ const SCREENS = {
   goal: 'screen-goal', // V13.6: a Statisztika alképernyője (a navigációban a Statisztika marad kiemelve)
   week: 'screen-week', // V13.13: heti összefoglaló, szintén a Statisztika alatt
   lessons: 'screen-lessons', // V13.124: Lecke-zárások, a Gyakorlás alatt
-  grammar: 'screen-grammar' // V13.134: Nyelvtan (N3 témakörök és a Dekiru leckéi), a Gyakorlás alatt
+  grammar: 'screen-grammar', // V13.134: Nyelvtan (N3 témakörök és a Dekiru leckéi), a Gyakorlás alatt
+  kanaquiz: 'screen-kana-quiz', // V13.139: a kana kör (fejléc és alsó menü nélkül)
+  kanasel: 'screen-kana-select' // V13.139: kanák kiválasztása a táblából, a Gyakorlás alatt
 };
-const NAV_PARENT = { goal: 'stats', week: 'stats', lessons: 'dashboard', grammar: 'dashboard' };
+const NAV_PARENT = { goal: 'stats', week: 'stats', lessons: 'dashboard', grammar: 'dashboard', kanasel: 'dashboard' };
 
 function showScreen(name) {
   const key = SCREENS[name] ? name : 'home';
@@ -89,6 +96,7 @@ function showScreen(name) {
   if (key === 'week') renderWeekScreen();
   if (key === 'lessons') renderLessonsScreen();
   if (key === 'grammar') renderGrammarScreen();
+  if (key === 'kanasel') renderKanaSelect();
 }
 
 export { SCREENS, setMode, showScreen };
