@@ -1,4 +1,4 @@
-// LexiLearn – belépési pont (V13.123)
+// LexiLearn – belépési pont (V13.124)
 // 1) betölti az összes modult, 2) az inline eseménykezelőknek (onclick="…") és a
 // firebase-sync.js-nek a window-ra teszi a szükséges függvényeket, 3) elindítja az appot
 // ugyanabban a sorrendben, ahogy az egykori app.js tette.
@@ -34,6 +34,7 @@ import { clearDiff, clearLessons, closeFilterMenu, closeLibraryOverlays, onTagSe
 import { deletePlaylist, expandPlaylist, savePlaylist } from './library/playlists.js';
 import { checkAnswer, checkHardcoreAnswer, checkSentenceAnswer, confirmQuit, finishSession, manualNextQuestion, revealHardcoreAnswer, setLearnedRating, speakQuestionWord, startNextRound, startPractice, toggleEye, toggleSentenceTranslation } from './practice/engine.js';
 import { startLessonTest } from './practice/lesson-test.js';
+import { lessonTestsBack, openLessonTests, practiceLessonMissing, startLessonTestFromScreen, toggleLessonTestListen } from './practice/lesson-tests-screen.js';
 import { sbGiveUp, sbPick, sbUnpick } from './practice/sentence-build.js';
 import { prevFlashcard3D, rateFlashcard3D, speakFlashcard3D } from './practice/flashcard.js';
 import './practice/tts.js';
@@ -146,6 +147,11 @@ Object.assign(window, {
   speakQuestionWord,
   startLearnSession,
   startLessonTest,
+  startLessonTestFromScreen,
+  lessonTestsBack,
+  openLessonTests,
+  practiceLessonMissing,
+  toggleLessonTestListen,
   speakGrammar,
   startNextRound,
   startPractice,
@@ -190,7 +196,7 @@ Object.assign(window, {
 /* ══════════════════════════════════════════════════════
    DEBUG ÉS BIZTONSÁGI ELLENŐRZÉS
 ══════════════════════════════════════════════════════ */
-console.log("[LexiLearn] V13.123 indítása...");
+console.log("[LexiLearn] V13.124 indítása...");
 initV6Features();
 initViewportFix(); // V13.20: iOS 26 standalone – a fix sávok ne csússzanak el a billentyűzet után
 initLibraryEvents();

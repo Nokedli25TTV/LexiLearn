@@ -66,6 +66,21 @@ function registerPracticeMastery(word, isCorrect) {
   showLearnedBadge();
 }
 
+// V13.124: egy pontozott válasz könyvelése. A kör számlálói és a napi napló mindig változnak; a szó tanulási
+// adatai (egymás utáni találatok, megtanulás, ismétlési beosztás) és a napi feladatok csak sima gyakorlásban.
+// A Lecke-zárás mérés, nem tanulás: közben egyetlen szó sem lesz megtanult, és a hibás sem kerül vissza holnapra.
+function recordAnswer(p, word, isCorrect) {
+  if (isCorrect) { p.roundCorrect++; p.sessionCorrect++; }
+  else { p.roundWrong++; p.sessionWrong++; if (!p.errorList.includes(word.id)) p.errorList.push(word.id); }
+  if (p.lessonTest) { logActivity({ correct: !!isCorrect }); return; }
+  if (isCorrect) { word.stats.streak++; word.stats.totalCorrect++; }
+  else { word.stats.streak = 0; word.stats.totalWrong++; }
+  word.stats.lastAttempt = Date.now();
+  registerPracticeMastery(word, isCorrect);
+  if (!isCorrect) practiceLapse(word); // V13.5: a hibás szó holnap visszajön ismétlésre
+  updateQuestProgress('wordAnswered', { word, isCorrect });
+}
+
 function showLearnedBadge() {
   const card = document.getElementById('q-card');
   if (!card || card.querySelector('.learned-badge')) return;
@@ -606,12 +621,7 @@ function finishWriting(word, result) {
     if (result === 'traced') p.roundCorrect++; // a kör végi sávban késznek számít
     logActivity();                             // csak az aktív időt növeli
   } else {
-    if (isCorrect) { word.stats.streak++; word.stats.totalCorrect++; p.roundCorrect++; p.sessionCorrect++; }
-    else { word.stats.streak = 0; word.stats.totalWrong++; p.roundWrong++; p.sessionWrong++; if (!p.errorList.includes(word.id)) p.errorList.push(word.id); }
-    word.stats.lastAttempt = Date.now();
-    registerPracticeMastery(word, isCorrect);
-    if (!isCorrect) practiceLapse(word);
-    updateQuestProgress('wordAnswered', { word, isCorrect });
+    recordAnswer(p, word, isCorrect);
   }
   if (result !== 'skipped') speakWord(word.en, false);
   const qCard = document.getElementById('q-card');
@@ -691,12 +701,7 @@ function checkSentenceAnswer(btn, chosen) {
     }
   }
 
-  if (isCorrect) { word.stats.streak++; word.stats.totalCorrect++; p.roundCorrect++; p.sessionCorrect++; }
-  else { word.stats.streak=0; word.stats.totalWrong++; p.roundWrong++; p.sessionWrong++; if(!p.errorList.includes(word.id)) p.errorList.push(word.id); }
-  word.stats.lastAttempt = Date.now();
-  registerPracticeMastery(word, isCorrect);
-  if (!isCorrect) practiceLapse(word); // V13.5: a hibás szó holnap visszajön ismétlésre
-  updateQuestProgress('wordAnswered', { word, isCorrect });
+  recordAnswer(p, word, isCorrect);
 
   setTimeout(() => {
     if (isEnHu && sObj.fullSentenceHTML) {
@@ -765,8 +770,6 @@ function checkHardcoreAnswer(wordId) {
     }
     inputEl.style.borderColor = 'var(--success)';
     inputEl.style.backgroundColor = 'var(--success-bg)';
-    
-    word.stats.streak++; word.stats.totalCorrect++; p.roundCorrect++; p.sessionCorrect++;
   } else {
     if (qCard) qCard.classList.add('shake');
     if (feedbackEl) {
@@ -776,16 +779,10 @@ function checkHardcoreAnswer(wordId) {
     inputEl.style.borderColor = 'var(--error)';
     inputEl.style.backgroundColor = 'var(--error-bg)';
     fillMissNote('miss-note', word); // V13.33: mire figyelj, tudnivalók
-
-    word.stats.streak=0; word.stats.totalWrong++; p.roundWrong++; p.sessionWrong++; 
-    if(!p.errorList.includes(word.id)) p.errorList.push(word.id);
   }
-  
+
   speakWord(word.en, false);
-  word.stats.lastAttempt = Date.now();
-  registerPracticeMastery(word, isCorrect);
-  if (!isCorrect) practiceLapse(word); // V13.5: a hibás szó holnap visszajön ismétlésre
-  updateQuestProgress('wordAnswered', { word, isCorrect });
+  recordAnswer(p, word, isCorrect);
 
   if (isCorrect) {
     // V9: Bevárjuk a hang végét
@@ -856,12 +853,7 @@ function checkAnswer(btn, chosen, correct) {
   }
 
   if (word) {
-    if (isCorrect) { word.stats.streak++; word.stats.totalCorrect++; p.roundCorrect++; p.sessionCorrect++; }
-    else { word.stats.streak=0; word.stats.totalWrong++; p.roundWrong++; p.sessionWrong++; if(!p.errorList.includes(word.id)) p.errorList.push(word.id); }
-    word.stats.lastAttempt = Date.now();
-    registerPracticeMastery(word, isCorrect);
-    if (!isCorrect) practiceLapse(word); // V13.5: a hibás szó holnap visszajön ismétlésre
-    updateQuestProgress('wordAnswered', { word, isCorrect });
+    recordAnswer(p, word, isCorrect);
     // V13: gyors ismétlésnél a hibás szó a sor végére kerül, amíg egyszer el nem találod
     if (!isCorrect && p.type === 'quickQuiz') p.roundWords.push(word.id);
   }

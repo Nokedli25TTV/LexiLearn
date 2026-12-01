@@ -1,14 +1,16 @@
-// LexiLearn – practice/lesson-test.js (V13.35)
-// Lecke-zárás japán módban: egy Dekiru-lecke elkezdett szavai egyszer, vegyes kérdésekkel
-// (jelentés, magyarból választva, gépelve, hallás után). A végén látszik, melyik szó nem ül még,
-// és milyen kérdésnél bukott el. Az első kör eredménye leckénként mentődik (globalStats.lessonTests,
-// a statisztikával együtt szinkronizál); 90%-tól a lecke lezárt.
+// LexiLearn – practice/lesson-test.js (V13.35, V13.124)
+// Lecke-zárás japán módban: egy Dekiru-lecke szavai egyszer, vegyes kérdésekkel (jelentés, magyarból
+// választva, gépelve, hallás után). A végén látszik, melyik szó nem ül még, és milyen kérdésnél bukott el.
+// Az első kör eredménye leckénként mentődik (globalStats.lessonTests, a statisztikával együtt szinkronizál);
+// 90%-tól a lecke lezárt.
+// V13.124: zárni csak olyan leckét lehet, aminek minden szava megtanult, és a zárás csak mér: a válaszok
+// nem változtatják a szavak tanulási adatait (ezt a gyakorlómotor recordAnswer-e intézi). A hallásos
+// kérdések kikapcsolhatók, és a mentett eredmény a próbálkozásokat és a legutóbb elrontott szavakat is tartja.
 import { fmtDay, todayKey } from '../core/dates.js';
 import { currentMode, state, unitOf } from '../core/state.js';
-import { saveStats } from '../core/storage.js';
+import { saveSettings, saveStats } from '../core/storage.js';
 import { escHtml, shuffle } from '../core/util.js';
-import { isStartedWord } from '../goal/jlpt.js';
-import { getCurrentLessonProgress } from '../habit/goal.js';
+import { isLearnedWord, isStartedWord } from '../goal/jlpt.js';
 import { wordLessons } from '../library/filters.js';
 import { closeLibraryOverlays } from '../library/menus.js';
 import { showScreen } from '../ui/screens.js';
@@ -18,6 +20,7 @@ import { grammarRowHtml } from '../features/grammar.js';
 import { grantRestore } from '../features/streak.js';
 
 const PASS_PCT = 90;
+const HISTORY_MAX = 12;
 
 // Kérdésfajták: a gyakorlómotor meglévő típusai, szavanként más iránnyal
 const KINDS = {
@@ -43,9 +46,23 @@ function kindFor(word, wanted) {
 const hasLessonTest = () => currentMode === 'japanese';
 const inLesson = lesson => w => wordLessons(w).includes(String(lesson));
 
-// A lecke elkezdett szavai (a még nem tanultakat nem kérdezzük)
+// A lecke összes szava (V13.124 előtt csak az elkezdettek)
 function lessonTestWords(lesson, words = state.words) {
-  return words.filter(inLesson(lesson)).filter(isStartedWord);
+  return words.filter(inLesson(lesson));
+}
+
+// Zárható-e a lecke: minden szava megtanult. A hiányzók elöl a tanulás alattiak, utánuk a még újak.
+function lessonReadiness(lesson, words = state.words) {
+  const all = lessonTestWords(lesson, words);
+  const missing = all.filter(w => !isLearnedWord(w));
+  missing.sort((a, b) => Number(isStartedWord(b)) - Number(isStartedWord(a)));
+  return { total: all.length, learned: all.length - missing.length, missing, ready: all.length > 0 && missing.length === 0 };
+}
+
+// A szótár Dekiru-leckéi növekvő sorrendben
+function lessonNumbers(words = state.words) {
+  return [...new Set(words.flatMap(w => wordLessons(w).map(Number)))]
+    .filter(n => Number.isInteger(n) && n >= 1).sort((a, b) => a - b);
 }
 
 function lessonTestResult(lesson) {
@@ -54,38 +71,55 @@ function lessonTestResult(lesson) {
 
 const isLessonClosed = lesson => (lessonTestResult(lesson)?.best || 0) >= PASS_PCT;
 
-// A Kezdőlapon felajánlott lecke: az aktuális előtti (aminek már minden szava elkezdve), vagy ha az
-// összes kész, az utolsó. Ha már le van zárva, nem jelenik meg (a Gyakorlás fülről bármikor újra).
+// Kezdőlap: a legelső zárható, még le nem zárt lecke (a Lecke-zárások képernyőn bármelyik)
 function suggestedLessonTest() {
   if (!hasLessonTest()) return null;
-  const p = getCurrentLessonProgress();
-  if (!p) return null;
-  let lesson = p.lesson;
-  if (!p.complete) {
-    const before = [...new Set(state.words.flatMap(w => wordLessons(w).map(Number)))]
-      .filter(n => Number.isFinite(n) && n >= 1 && n < p.lesson);
-    if (!before.length) return null;
-    lesson = Math.max(...before);
-  }
-  if (isLessonClosed(lesson) || lessonTestWords(lesson).length === 0) return null;
-  return lesson;
+  return lessonNumbers().find(n => !isLessonClosed(n) && lessonReadiness(n).ready) ?? null;
 }
 
-function resultLine(lesson, count) {
+// A hallásos kérdések a zárásban (alapból be; módonként a gyakorlás beállításai közt mentődik)
+const lessonTestListen = () => state.practiceOptions?.lessonTestListen !== false;
+function setLessonTestListen(on) {
+  state.practiceOptions = { ...(state.practiceOptions || {}), lessonTestListen: !!on };
+  saveSettings();
+}
+
+// A lecke zárási állapota egy sorban (a Gyakorlás fül és a Kezdőlap sora, a Lecke-zárások listája)
+function lessonStateLine(lesson) {
   const r = lessonTestResult(lesson);
+  const rd = lessonReadiness(lesson);
   const unit = unitOf();
-  if (!r) return `${count} ${unit} egyszer, vegyes kérdésekkel`;
-  if (r.best >= PASS_PCT) return `Lezárva · legjobb ${r.best}% · utoljára ${fmtDay(r.date)}`;
-  return `Legutóbb ${r.pct}%, ${fmtDay(r.date)} · ${PASS_PCT}% kell a záráshoz`;
+  if (r && r.best >= PASS_PCT) return `Lezárva · legjobb ${r.best}% · utoljára ${fmtDay(r.date)}`;
+  if (!rd.ready) return `${rd.learned} / ${rd.total} ${unit} megtanult · a záráshoz mind kell`;
+  if (r) return `Legutóbb ${r.pct}%, ${fmtDay(r.date)} · ${PASS_PCT}% kell a záráshoz`;
+  return `Zárható · ${rd.total} ${unit} egyszer, vegyes kérdésekkel`;
 }
 
 function testRowHtml(lesson) {
-  const n = lessonTestWords(lesson).length;
-  if (n === 0) return '';
+  if (lessonTestWords(lesson).length === 0) return '';
   return `
-    <button class="lesson-hard-btn lesson-test-btn${isLessonClosed(lesson) ? ' is-closed' : ''}" onclick="startLessonTest(${Number(lesson)})">
+    <button class="lesson-hard-btn lesson-test-btn${isLessonClosed(lesson) ? ' is-closed' : ''}" onclick="openLessonTests(${Number(lesson)})">
       <span class="lesson-hard-main">${lesson}. lecke zárása</span>
-      <span class="lesson-hard-sub">${escHtml(resultLine(lesson, n))}</span>
+      <span class="lesson-hard-sub">${escHtml(lessonStateLine(lesson))}</span>
+      ${CHEVRON}
+    </button>`;
+}
+
+// Összesítés a Lecke-zárások belépő sorához és a képernyő fejlécéhez
+function lessonTestSummary() {
+  const lessons = lessonNumbers();
+  const closed = lessons.filter(isLessonClosed).length;
+  const ready = lessons.filter(n => !isLessonClosed(n) && lessonReadiness(n).ready).length;
+  return { lessons: lessons.length, closed, ready };
+}
+
+function overviewRowHtml() {
+  const s = lessonTestSummary();
+  const sub = s.ready ? `${s.closed} lezárva · ${s.ready} zárható most` : `${s.closed} / ${s.lessons} lecke lezárva`;
+  return `
+    <button class="lesson-hard-btn lesson-test-btn" onclick="openLessonTests()">
+      <span class="lesson-hard-main">Lecke-zárások</span>
+      <span class="lesson-hard-sub">${escHtml(sub)}</span>
       ${CHEVRON}
     </button>`;
 }
@@ -96,31 +130,44 @@ function lessonTestHomeRowHtml() {
   return lesson ? testRowHtml(lesson) : '';
 }
 
-// Gyakorlás fül: ha pontosan egy lecke van kiválasztva a szűrőben, a lecke nyelvtana és a zárása
+// Gyakorlás fül: ha pontosan egy lecke van kiválasztva, a lecke nyelvtana és a zárása; különben a
+// Lecke-zárások belépője
 function renderLessonTools() {
   const slot = document.getElementById('lesson-tools-slot');
   if (!slot) return;
   const f = state.filters || {};
   const lessons = Array.isArray(f.lesson) ? f.lesson : [];
-  slot.innerHTML = hasLessonTest() && lessons.length === 1 ? (grammarRowHtml(lessons[0]) + testRowHtml(lessons[0])).trim() : '';
+  let html = '';
+  if (hasLessonTest()) html = lessons.length === 1 ? grammarRowHtml(lessons[0]) + testRowHtml(lessons[0]) : overviewRowHtml();
+  slot.innerHTML = html.trim();
   slot.hidden = !slot.innerHTML;
 }
 
-function startLessonTest(lesson) {
+function startLessonTest(lesson, opts = {}) {
+  const rd = lessonReadiness(lesson);
+  const unit = unitOf();
+  if (rd.total === 0) { showToast('Ebben a leckében nincs szó.'); return false; }
+  if (!rd.ready) {
+    showToast(`A zárás akkor indul, ha a lecke minden szava megtanult. Még ${rd.missing.length} ${unit} hiányzik.`);
+    return false;
+  }
+  const listen = opts.listen ?? lessonTestListen();
+  const rotation = listen ? ROTATION : ROTATION.filter(k => k !== 'listen');
   const words = shuffle(lessonTestWords(lesson));
-  if (words.length === 0) { showToast('Ebben a leckében még nincs elkezdett szó.'); return; }
-  const origin = document.body.dataset.screen === 'home' ? 'home' : 'dashboard';
-  const offset = Math.floor(Math.random() * ROTATION.length);
-  const mix = Object.fromEntries(words.map((w, i) => [w.id, kindFor(w, ROTATION[(offset + i) % ROTATION.length])]));
+  const screen = document.body.dataset.screen;
+  const origin = opts.origin || (screen === 'home' || screen === 'lessons' ? screen : 'dashboard');
+  const offset = Math.floor(Math.random() * rotation.length);
+  const mix = Object.fromEntries(words.map((w, i) => [w.id, kindFor(w, rotation[(offset + i) % rotation.length])]));
   closeLibraryOverlays();
   state.practice = {
-    type: 'classic', lessonTest: Number(lesson), mix, origin,
+    type: 'classic', lessonTest: Number(lesson), mix, origin, listen,
     roundNumber: 1, roundWords: words.map(w => w.id), currentIdx: 0, errorList: [], roundCorrect: 0, roundWrong: 0,
     roundStartTime: Date.now(), sessionStartTime: Date.now(), sessionCorrect: 0, sessionWrong: 0,
     currentSentenceObj: null, _combo: 0, flashcardHistory: []
   };
   showScreen('practice');
   showQuestion();
+  return true;
 }
 
 // A gyakorlómotor minden kérdés előtt hívja: a szóhoz sorsolt típus és irány
@@ -133,6 +180,23 @@ function applyLessonTestKind(p, word) {
 
 const lessonTestBadge = p => (p.roundNumber === 1 ? `${p.lessonTest}. lecke zárása` : `${p.roundNumber}. kör · hibásak`);
 
+// Az első kör eredményének mentése. A V13.124 előtti bejegyzésnek nincs előzménye: az egyetlen ismert
+// próbálkozás lesz az első eleme.
+function saveLessonTestResult(p, pct) {
+  const all = state.globalStats.lessonTests || (state.globalStats.lessonTests = {});
+  const key = String(p.lessonTest);
+  const prev = all[key];
+  const history = prev ? (prev.history || [{ date: prev.date, pct: prev.pct, total: prev.total }]) : [];
+  const entry = { date: todayKey(), pct, total: p.roundWords.length, listen: p.listen !== false };
+  all[key] = {
+    date: entry.date, pct, total: entry.total, best: Math.max(pct, prev?.best || 0),
+    attempts: (prev ? (prev.attempts || 1) : 0) + 1,
+    history: [...history, entry].slice(-HISTORY_MAX),
+    missed: p.errorList.map(id => ({ id, kind: p.mix[id] || null }))
+  };
+  return prev;
+}
+
 // A kör vége képernyő: az első kör eredménye mentődik, a hibás szavak mellett a kérdésfajta
 function finishLessonTestRound(p, pct) {
   const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
@@ -140,10 +204,8 @@ function finishLessonTestRound(p, pct) {
   const first = p.roundNumber === 1;
   let earned = 0; // V13.101: a lecke első lezárásáért egy konzisztencia-visszaállítás jár
   if (first && !p.resultSaved) {
-    const all = state.globalStats.lessonTests || (state.globalStats.lessonTests = {});
-    const prev = all[String(lesson)];
+    const prev = saveLessonTestResult(p, pct);
     if (pct >= PASS_PCT && !(prev && prev.best >= PASS_PCT)) earned = grantRestore();
-    all[String(lesson)] = { date: todayKey(), pct, total: p.roundWords.length, best: Math.max(pct, prev?.best || 0) };
     p.resultSaved = true;
     saveStats();
   }
@@ -154,7 +216,7 @@ function finishLessonTestRound(p, pct) {
       ? (p.errorList.length ? 'A lecke szavai ülnek. A lenti néhányat még érdemes átvenni.' : 'A lecke minden szava ül.')
         + (earned ? ` A lezárásért kaptál egy konzisztencia-visszaállítást (most ${earned} van).` : '')
       : pct >= 70 ? `Majdnem kész, a záráshoz ${PASS_PCT}% kell. A lenti szavakat érdemes még átvenni.`
-        : 'Ezt a leckét érdemes még gyakorolni, mielőtt továbblépsz.');
+        : 'Ezt a leckét érdemes még gyakorolni, mielőtt újra nekifutsz.');
   } else {
     setEl('re-title', p.errorList.length ? `${p.roundNumber}. kör vége` : 'A hibásak is mennek');
   }
@@ -176,4 +238,8 @@ function finishLessonTestRound(p, pct) {
   }
 }
 
-export { KINDS as LESSON_TEST_KINDS, PASS_PCT, applyLessonTestKind, finishLessonTestRound, isLessonClosed, lessonTestBadge, lessonTestHomeRowHtml, lessonTestResult, lessonTestWords, renderLessonTools, startLessonTest, suggestedLessonTest };
+export {
+  KINDS as LESSON_TEST_KINDS, PASS_PCT, applyLessonTestKind, finishLessonTestRound, isLessonClosed, lessonNumbers,
+  lessonReadiness, lessonStateLine, lessonTestBadge, lessonTestHomeRowHtml, lessonTestListen, lessonTestResult,
+  lessonTestSummary, lessonTestWords, renderLessonTools, setLessonTestListen, startLessonTest, suggestedLessonTest
+};

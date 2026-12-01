@@ -28,7 +28,7 @@
 <!-- IndexedDB könyvtár (localForage) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js"></script>
 
-<link rel="stylesheet" href="style.css?v=13.123">
+<link rel="stylesheet" href="style.css?v=13.124">
 </head>
 <body data-screen="home">
 
@@ -133,7 +133,7 @@
           <span id="sort-label">A → Z</span>
         </button>
       </div>
-      <!-- V13.35: ha egy lecke van kiválasztva: a lecke nyelvtana és a zárása -->
+      <!-- V13.35: ha egy lecke van kiválasztva: a lecke nyelvtana és a zárása; V13.124: különben a Lecke-zárások belépője -->
       <div class="lesson-tools-slot" id="lesson-tools-slot" hidden></div>
       <div class="list-toolbar list-toolbar-2">
         <div class="segmented segmented-sm" role="tablist" aria-label="Nézet">
@@ -248,6 +248,23 @@
       <div class="goal-sub" id="goal-sub"></div>
     </header>
     <div id="goal-body"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     V13.124: LECKE-ZÁRÁSOK (a Gyakorlás alképernyője: leckék listája, egy lecke zárása és statisztikája)
+══════════════════════════════════════════════════════ -->
+<div id="screen-lessons" class="screen">
+  <div class="stats jl-screen lt-screen">
+    <header class="jl-screen-head">
+      <button class="goal-back" id="lt-back" onclick="lessonTestsBack()" aria-label="Vissza: Gyakorlás">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        <span id="lt-back-label">Gyakorlás</span>
+      </button>
+      <h1 class="page-title" id="lt-title">Lecke-zárások</h1>
+      <div class="goal-sub" id="lt-sub"></div>
+    </header>
+    <div class="lt-body" id="lt-body"></div>
   </div>
 </div>
 
@@ -655,22 +672,22 @@
 <div class="toast" id="toast"></div>
 
 <!-- Statikus szótár-adatok (klasszikus scriptek, kézzel szerkeszthetők) -->
-<script src="data.js?v=13.123"></script>
-<script src="japanese_words.js?v=13.123"></script>
-<script src="jlpt_n3_words.js?v=13.123"></script>
-<script src="dekiru.js?v=13.123"></script>
-<script src="dekiru2.js?v=13.123"></script>
-<script src="kanji_data.js?v=13.123"></script>
-<script src="radicals_data.js?v=13.123"></script>
-<script src="japanese_sentences.js?v=13.123"></script>
-<script src="japanese_sentences2.js?v=13.123"></script>
-<script src="japanese_sentences3.js?v=13.123"></script>
-<script src="english_sentences2.js?v=13.123"></script>
-<script src="word_notes.js?v=13.123"></script>
-<script src="grammar_notes.js?v=13.123"></script>
-<script src="kanji_notes.js?v=13.123"></script>
+<script src="data.js?v=13.124"></script>
+<script src="japanese_words.js?v=13.124"></script>
+<script src="jlpt_n3_words.js?v=13.124"></script>
+<script src="dekiru.js?v=13.124"></script>
+<script src="dekiru2.js?v=13.124"></script>
+<script src="kanji_data.js?v=13.124"></script>
+<script src="radicals_data.js?v=13.124"></script>
+<script src="japanese_sentences.js?v=13.124"></script>
+<script src="japanese_sentences2.js?v=13.124"></script>
+<script src="japanese_sentences3.js?v=13.124"></script>
+<script src="english_sentences2.js?v=13.124"></script>
+<script src="word_notes.js?v=13.124"></script>
+<script src="grammar_notes.js?v=13.124"></script>
+<script src="kanji_notes.js?v=13.124"></script>
 <!-- V13.3: a fenti adatokat eval nélkül gyűjti a window.LEXI_DATA-ba -->
-<script src="data-registry.js?v=13.123"></script>
+<script src="data-registry.js?v=13.124"></script>
 
 <!-- V13.3: ES modulok nem futnak file:// alól (duplakattintással megnyitott index.html) -->
 <script>
@@ -686,8 +703,8 @@
 
 <!-- V13.3: az alkalmazás ES modulokként (js/). A main.js a firebase-sync előtt fut,
      hogy az auth / szinkron események hallgatói már feliratkozva legyenek. -->
-<script type="module" src="js/main.js?v=13.123"></script>
-<script type="module" src="firebase-sync.js?v=13.123"></script>
+<script type="module" src="js/main.js?v=13.124"></script>
+<script type="module" src="firebase-sync.js?v=13.124"></script>
 
 </body>
 </html>

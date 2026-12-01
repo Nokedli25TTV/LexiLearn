@@ -102,10 +102,11 @@ it('nyelvtan sor a Gyakorlás fülön, lapozó olvasó, tartalom, felolvasás, b
   api.openGrammar(99);
   expect(modal.classList.contains('open')).toBe(false);
 
-  // Több lecke kiválasztva: nincs sor
+  // Több lecke kiválasztva: nincs nyelvtan, csak a Lecke-zárások belépője (V13.124)
   api.setLessonFilter('4');
   api.toggleLesson('5');
-  expect(slot.hidden).toBe(true);
+  expect(slot.querySelector('.lesson-grammar-btn')).toBeNull();
+  expect(slot.textContent).toContain('Lecke-zárások');
 
   // Angol módban nincs nyelvtan
   api.setMode('english');

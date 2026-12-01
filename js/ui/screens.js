@@ -10,6 +10,7 @@ import { closeLibraryOverlays, resetTagQuery } from '../library/menus.js';
 import { renderStats } from '../stats/view.js';
 import { renderGoalScreen } from '../goal/view.js';
 import { renderWeekScreen } from '../stats/week.js';
+import { renderLessonsScreen } from '../practice/lesson-tests-screen.js';
 
 /* ══════════════════════════════════════════════════════
    MÓD VÁLTÁSA ÉS ZÁSZLÓK CSERÉJE
@@ -39,6 +40,7 @@ function setMode(mode, isInit = false) {
     if (active === 'profile') renderProfile();
     if (active === 'goal')    renderGoalScreen();
     if (active === 'week')    renderWeekScreen();
+    if (active === 'lessons') renderLessonsScreen();
   }
 }
 
@@ -49,9 +51,10 @@ const SCREENS = {
   home: 'screen-home', dashboard: 'screen-dashboard', practice: 'screen-practice',
   roundend: 'screen-round-end', stats: 'screen-stats', profile: 'screen-profile',
   goal: 'screen-goal', // V13.6: a Statisztika alképernyője (a navigációban a Statisztika marad kiemelve)
-  week: 'screen-week'  // V13.13: heti összefoglaló, szintén a Statisztika alatt
+  week: 'screen-week', // V13.13: heti összefoglaló, szintén a Statisztika alatt
+  lessons: 'screen-lessons' // V13.124: Lecke-zárások, a Gyakorlás alatt
 };
-const NAV_PARENT = { goal: 'stats', week: 'stats' };
+const NAV_PARENT = { goal: 'stats', week: 'stats', lessons: 'dashboard' };
 
 function showScreen(name) {
   const key = SCREENS[name] ? name : 'home';
@@ -81,6 +84,7 @@ function showScreen(name) {
   if (key === 'profile') renderProfile();
   if (key === 'goal') renderGoalScreen();
   if (key === 'week') renderWeekScreen();
+  if (key === 'lessons') renderLessonsScreen();
 }
 
 export { SCREENS, setMode, showScreen };
