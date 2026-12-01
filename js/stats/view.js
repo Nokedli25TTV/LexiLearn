@@ -10,7 +10,7 @@ import { RETENTION_TARGET, accuracyOf, activityLevel, buildDailyIndex, computeMa
 import { renderJlptCard } from '../goal/view.js';
 import { renderWeekLink } from './week.js';
 import { renderInsights } from './insights.js';
-import { PASS_PCT } from '../practice/lesson-test.js';
+import { PASS_PCT, lessonTestsEntryHtml } from '../practice/lesson-test.js';
 
 const HEAT_LEVEL_LABELS = ['Nem tanultál', 'Aktív nap', 'Napi penzum', 'Penzum + ismétlés', 'Intenzív nap'];
 
@@ -546,6 +546,9 @@ function learnedLine(h) {
 function renderDekiruLessonStats() {
   const container = document.getElementById('dekiru-lesson-list');
   if (!container) return;
+  // V13.132: a Lecke-zárások képernyő belépője a leckelista fölött
+  const entry = document.getElementById('dekiru-tests-slot');
+  if (entry) { entry.innerHTML = lessonTestsEntryHtml().trim(); entry.hidden = !entry.innerHTML; }
   const dekiruWords = appData.japanese.words.filter(w => w.source === 'dekiru' && w.lesson !== null && w.lesson !== undefined && w.lesson !== '');
   if (dekiruWords.length === 0) { container.innerHTML = vizEmpty('Még nincs Dekiru szó az adatbázisban.'); return; }
 

@@ -1088,6 +1088,8 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]) .toast {
 @media (hover: hover) { .lesson-test-btn:hover { border-color: var(--primary-h); } }
 .lesson-test-btn.is-closed .lesson-hard-main { color: var(--text); }
 .lesson-tools-slot .lesson-hard-btn:first-child { margin-top: 12px; }
+/* V13.132: a Lecke-zárások belépője a Statisztika Dekiru-fülén, a leckelista fölött */
+.dekiru-tests-slot .lesson-hard-btn { margin: 0 0 14px; }
 /* V13.35: a lecke nyelvtana – semleges sor, alatta a szerkezetek egy sorban, levágva */
 .lesson-grammar-btn .lesson-hard-main { color: var(--text); }
 .lesson-grammar-btn .lesson-hard-sub { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

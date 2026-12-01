@@ -130,15 +130,18 @@ function lessonTestHomeRowHtml() {
   return lesson ? testRowHtml(lesson) : '';
 }
 
-// Gyakorlás fül: ha pontosan egy lecke van kiválasztva, a lecke nyelvtana és a zárása; különben a
-// Lecke-zárások belépője
+// A Lecke-zárások belépője (Gyakorlás fül, Statisztika Dekiru-fül); japán módon kívül üres
+const lessonTestsEntryHtml = () => (hasLessonTest() ? overviewRowHtml() : '');
+
+// Gyakorlás fül: ha pontosan egy lecke van kiválasztva, a lecke nyelvtana és a zárása, alattuk mindig a
+// Lecke-zárások belépője (V13.132: a Kezdőlap leckekártyája egy leckére szűr, így máshogy nem látszott)
 function renderLessonTools() {
   const slot = document.getElementById('lesson-tools-slot');
   if (!slot) return;
   const f = state.filters || {};
   const lessons = Array.isArray(f.lesson) ? f.lesson : [];
   let html = '';
-  if (hasLessonTest()) html = lessons.length === 1 ? grammarRowHtml(lessons[0]) + testRowHtml(lessons[0]) : overviewRowHtml();
+  if (hasLessonTest()) html = (lessons.length === 1 ? grammarRowHtml(lessons[0]) + testRowHtml(lessons[0]) : '') + overviewRowHtml();
   slot.innerHTML = html.trim();
   slot.hidden = !slot.innerHTML;
 }
@@ -240,6 +243,6 @@ function finishLessonTestRound(p, pct) {
 
 export {
   KINDS as LESSON_TEST_KINDS, PASS_PCT, applyLessonTestKind, finishLessonTestRound, isLessonClosed, lessonNumbers,
-  lessonReadiness, lessonStateLine, lessonTestBadge, lessonTestHomeRowHtml, lessonTestListen, lessonTestResult,
+  lessonReadiness, lessonStateLine, lessonTestBadge, lessonTestHomeRowHtml, lessonTestsEntryHtml, lessonTestListen, lessonTestResult,
   lessonTestSummary, lessonTestWords, renderLessonTools, setLessonTestListen, startLessonTest, suggestedLessonTest
 };

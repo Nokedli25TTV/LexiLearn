@@ -198,6 +198,8 @@ it('Lecke-zárás: csak megtanult lecke, mérés tanítás nélkül, hallás kik
   const slot = doc.getElementById('lesson-tools-slot');
   expect(slot.hidden).toBe(false);
   expect(text(slot)).toContain('2. lecke zárása');
+  // V13.132: egy lecke kiválasztva is ott a Lecke-zárások belépője (nyelvtan, a lecke zárása, Lecke-zárások)
+  expect([...slot.querySelectorAll('button')].map(b => b.getAttribute('onclick')).slice(-2)).toEqual(['openLessonTests(2)', 'openLessonTests()']);
   if (pct < 90) expect(text(slot)).toContain(`Legutóbb ${pct}%`);
   api.setLessonFilter('3');
   expect(text(slot)).toContain(`${lesson3All.length - 1} / ${lesson3All.length} szó megtanult · a záráshoz mind kell`);
@@ -217,6 +219,10 @@ it('Lecke-zárás: csak megtanult lecke, mérés tanítás nélkül, hallás kik
   expect(text(slot)).toContain('Lezárva · legjobb 95%');
   api.renderDekiruLessonStats();
   expect(doc.getElementById('dekiru-lesson-list').textContent).toContain('lezárva 95%');
+  // V13.132: a Statisztika Dekiru-fülén is ott a belépő
+  const statsEntry = doc.querySelector('#dekiru-tests-slot .lesson-test-btn');
+  expect(text(statsEntry)).toContain('Lecke-zárások');
+  expect(statsEntry.getAttribute('onclick')).toBe('openLessonTests()');
 
   // Sima gyakorlás: a válasz továbbra is tanít (egymás utáni találat, összes helyes)
   const plain = lesson3All.find(w => w.id === learning.id);
