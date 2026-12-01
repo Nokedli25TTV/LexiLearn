@@ -17,7 +17,7 @@ it('Nyelvtan képernyő: N3 témakörök és Dekiru leckék, furiganás olvasó,
   const entry = slot.querySelector('.grammar-entry-btn');
   expect(entry).not.toBeNull();
   expect(entry.getAttribute('onclick')).toBe('openGrammarScreen()');
-  expect(entry.textContent.replace(/\s+/g, ' ')).toContain('Elolvasva · N3: 0 / 9 · Dekiru: 0 / 48');
+  expect(entry.textContent.replace(/\s+/g, ' ')).toContain('Elolvasva · N3: 0 / 12 · Dekiru: 0 / 48');
   expect(entry.nextElementSibling.textContent).toContain('Lecke-zárások');
 
   // A képernyő: alapból az N3 fül, a témakörök sorai a szerkezetek számával
@@ -26,9 +26,9 @@ it('Nyelvtan képernyő: N3 témakörök és Dekiru leckék, furiganás olvasó,
   expect(doc.querySelector('.bottom-nav [data-screen="dashboard"]').classList.contains('active')).toBe(true);
   const tabs = () => [...doc.querySelectorAll('#gs-tabs [role="tab"]')].map(b => [b.textContent, b.getAttribute('aria-selected')]);
   expect(tabs()).toEqual([['N3', 'true'], ['Dekiru', 'false']]);
-  expect(doc.getElementById('gs-sub').textContent.replace(/\s+/g, ' ')).toContain('0 / 9 témakör elolvasva');
+  expect(doc.getElementById('gs-sub').textContent.replace(/\s+/g, ' ')).toContain('0 / 12 témakör elolvasva');
   const rows = () => [...doc.querySelectorAll('#gs-body .gs-row')];
-  expect(rows()).toHaveLength(9);
+  expect(rows()).toHaveLength(12);
   expect(rows()[0].getAttribute('onclick')).toBe("openGrammar('n3-ido')");
   expect(rows()[0].querySelector('.lt-main b').textContent).toBe('Idő és alkalom');
   expect(rows()[0].textContent).toContain('10 szerkezet');
@@ -66,8 +66,8 @@ it('Nyelvtan képernyő: N3 témakörök és Dekiru leckék, furiganás olvasó,
   expect(rows()[0].classList.contains('is-read')).toBe(true);
   expect(rows()[0].textContent).toContain('Elolvasva');
   expect(rows()[1].classList.contains('is-read')).toBe(false);
-  expect(doc.getElementById('gs-sub').textContent.replace(/\s+/g, ' ')).toContain('1 / 9 témakör elolvasva');
-  expect(slot.querySelector('.grammar-entry-btn').textContent).toContain('Elolvasva · N3: 1 / 9 · Dekiru: 0 / 48');
+  expect(doc.getElementById('gs-sub').textContent.replace(/\s+/g, ' ')).toContain('1 / 12 témakör elolvasva');
+  expect(slot.querySelector('.grammar-entry-btn').textContent).toContain('Elolvasva · N3: 1 / 12 · Dekiru: 0 / 48');
 
   // A középső témakörnél előző és következő is van
   api.openGrammar('n3-valtozas');

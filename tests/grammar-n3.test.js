@@ -64,6 +64,13 @@ describe('N3 nyelvtan (grammar_n3.js)', () => {
     expect(bad.map(([k, t]) => `${k}: ${t}`)).toEqual([]);
   });
 
+  // V13.137: a kana közvetlenül után álló latin betű elírás (ながra, でie); a magyar toldalék kötőjellel kapcsolódik
+  it('nincs kana és latin betű egybeírva', () => {
+    const bad = points.flatMap(([k, p]) => [p.pattern, p.name, p.text, p.watch || '', ...p.ex.flat()].map(t => [k, t]))
+      .filter(([, t]) => /[぀-ヿ][A-Za-zÀ-ž]|[A-Za-zÀ-ž][぀-ヿ]/.test(t));
+    expect(bad.map(([k, t]) => `${k}: ${t}`)).toEqual([]);
+  });
+
   it('a magyar szövegben nincs kandzsi és furigana: a japán rész kanával áll', () => {
     const bad = points.filter(([, p]) => [p.name, p.text, p.watch || ''].some(t => KANJI.test(t) || /\[|\]/.test(t)));
     expect(bad.map(([k]) => k)).toEqual([]);
