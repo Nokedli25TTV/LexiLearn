@@ -3397,3 +3397,20 @@ button.dq-item:focus-visible { outline: 3px solid var(--primary-h); outline-offs
 .wi-reading { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: baseline; }
 .wi-reading + .wi-reading { margin-top: 8px; }
 .wi-reading-label { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
+
+/* ══════════════════════════════════════════════════════
+   V13.134: NYELVTAN (a Gyakorlás alképernyője) ÉS N3 FURIGANA
+   A belépő sor semleges, mint a lecke nyelvtana. A képernyőn egy teljes szélességű kétállású választó
+   (N3, Dekiru), alatta a Lecke-zárások listájának sorai: elolvasott egységnél a szám helyén zöld pipa.
+   Az N3 példák és minták furiganát kapnak; a ruby a másodlagos szövegszínnel, hogy ne versengjen a zölddel.
+══════════════════════════════════════════════════════ */
+.grammar-entry-btn .lesson-hard-main { color: var(--text); }
+@media (hover: hover) { .grammar-entry-btn:hover { border-color: var(--text-3); } }
+.gs-tabs button { min-height: 42px; font-size: 15px; }
+.gs-row { grid-template-columns: 28px minmax(0, 1fr) 16px; }
+.gs-row.is-read .lt-num { background: var(--primary-dim); color: var(--primary-h); }
+.gr-step.has-ruby .gr-pattern { line-height: 1.55; }
+.gr-step.has-ruby .gr-ja { line-height: 2.05; }
+.gr-pattern rt, .gr-ja rt, .gr-toc-pattern rt { color: var(--text-2); font-weight: 700; }
+.gr-pattern rt { font-size: 0.42em; }
+.gr-toc-pattern:has(ruby) { line-height: 1.9; }

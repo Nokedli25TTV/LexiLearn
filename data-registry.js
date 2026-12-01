@@ -19,6 +19,8 @@ window.LEXI_DATA = {
   wordNotes:        typeof WORD_NOTES !== 'undefined' ? WORD_NOTES : {},
   // V13.35: nyelvtan leckénként (grammar_notes.js)
   grammarNotes:     typeof GRAMMAR_NOTES !== 'undefined' ? GRAMMAR_NOTES : {},
+  // V13.134: N3 nyelvtan témakörönként (grammar_n3.js)
+  grammarN3:        typeof GRAMMAR_N3 !== 'undefined' ? GRAMMAR_N3 : [],
   // V13.66: a kandzsik kézzel írt jegyzetei (kanji_notes.js), kandzsi szerint
   kanjiNotes:       typeof KANJI_NOTES !== 'undefined' ? KANJI_NOTES : {},
   englishSentences: typeof english_sentences2 !== 'undefined' ? english_sentences2 : [],

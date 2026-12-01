@@ -16,7 +16,7 @@ import { closeLibraryOverlays } from '../library/menus.js';
 import { showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
 import { showQuestion } from './engine.js';
-import { grammarRowHtml } from '../features/grammar.js';
+import { grammarEntryHtml, grammarRowHtml } from '../features/grammar.js';
 import { grantRestore } from '../features/streak.js';
 
 const PASS_PCT = 90;
@@ -134,14 +134,14 @@ function lessonTestHomeRowHtml() {
 const lessonTestsEntryHtml = () => (hasLessonTest() ? overviewRowHtml() : '');
 
 // Gyakorlás fül: ha pontosan egy lecke van kiválasztva, a lecke nyelvtana és a zárása, alattuk mindig a
-// Lecke-zárások belépője (V13.132: a Kezdőlap leckekártyája egy leckére szűr, így máshogy nem látszott)
+// Nyelvtan (V13.134) és a Lecke-zárások belépője (V13.132: a Kezdőlap leckekártyája egy leckére szűr, így máshogy nem látszott)
 function renderLessonTools() {
   const slot = document.getElementById('lesson-tools-slot');
   if (!slot) return;
   const f = state.filters || {};
   const lessons = Array.isArray(f.lesson) ? f.lesson : [];
   let html = '';
-  if (hasLessonTest()) html = (lessons.length === 1 ? grammarRowHtml(lessons[0]) + testRowHtml(lessons[0]) : '') + overviewRowHtml();
+  if (hasLessonTest()) html = (lessons.length === 1 ? grammarRowHtml(lessons[0]) + testRowHtml(lessons[0]) : '') + grammarEntryHtml() + overviewRowHtml();
   slot.innerHTML = html.trim();
   slot.hidden = !slot.innerHTML;
 }
