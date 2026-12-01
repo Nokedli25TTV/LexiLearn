@@ -95,6 +95,9 @@ Az app a japán szavakat kana szerint azonosítja (`ja_<kana>`), ezért egy Deki
 - **Azonos Dekiru- és N3-szó** (nem homográf): a kártyán az N3 jelentése látszik, a leckéé nem. Ha a lecke egy
   jelentést hozzátesz (えらい: magas rangú, わかれる: elbúcsúzik), azt az N3 adatba kell felvenni (V13.109).
 - Ha a szónak példamondata van, a fordítását is a javított jelentéshez kell igazítani.
+- **Kandzsi** (V13.133, mind az 1715 átnézve): a jelentés betöltéskor mindig a `kanji_data.js`-ből jön, elég az adatot javítani.
+  Két kandzsinak nem lehet azonos jelentése, mert a magyarból választós kérdésnél mindkettő helyes válasz lenne
+  (a `tests/kanji.test.js` ellenőrzi); a közeli párokat a második jelentés különbözteti meg (夕 alkony / este, 晩 este / éjszaka).
 
 ## Felhő adat (Firestore)
 

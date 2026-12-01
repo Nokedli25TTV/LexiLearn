@@ -27,6 +27,13 @@ describe('kandzsi adatbázis (kanji_data.js)', () => {
     expect(dupes).toEqual([]);
   });
 
+  // V13.133: a magyarból választós kérdésnél két azonos jelentésű kandzsi két helyes választ adna
+  it('nincs két kandzsi azonos jelentéssel', () => {
+    const byMeaning = {};
+    KANJI.forEach(k => { (byMeaning[k.meaning] = byMeaning[k.meaning] || []).push(k.kanji); });
+    expect(Object.entries(byMeaning).filter(([, ks]) => ks.length > 1).map(([m, ks]) => `${m}: ${ks.join('')}`)).toEqual([]);
+  });
+
   it('minden bejegyzés teljes és tiszta formátumú', () => {
     const bad = KANJI.filter(k =>
       [...k.kanji].length !== 1 || !/[㐀-鿿]/.test(k.kanji) ||
