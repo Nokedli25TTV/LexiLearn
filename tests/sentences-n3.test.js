@@ -26,10 +26,10 @@ const RUBY = /<ruby>([^<]+)<rt>([^<]+)<\/rt><\/ruby>/g;
 const KANJI = /[一-龯㐀-䶿々]/;
 const FIELDS = ['baseWord', 'sentenceWithBlank', 'fullSentenceHTML', 'ttsSentence', 'correctAnswer', 'hungarian'];
 const bare = w => w.replace(/^[(（][^)）]*[)）]/, '').replace(/[()（）～〜]/g, '');
-const DONE_UPTO = 1957; // az N3 szólista első 1957 szava kész (1–16. adag)
+const DONE_UPTO = 2066; // az N3 szólista első 2066 szava kész (1–17. adag)
 
 it('N3 példamondatok: adat', () => {
-  expect(N3S.length).toBeGreaterThanOrEqual(1600); // 1–16. adag
+  expect(N3S.length).toBeGreaterThanOrEqual(1700); // 1–17. adag
   const bad = (name, test) => expect(N3S.filter(s => !test(s)).map(s => `${name}: ${s.baseWord}`)).toEqual([]);
   bad('mezők', s => Object.keys(s).every(k => FIELDS.includes(k)) && FIELDS.every(k => typeof s[k] === 'string' && s[k].trim()));
   bad('N3 szó', s => N3_KANA.has(s.baseWord));
