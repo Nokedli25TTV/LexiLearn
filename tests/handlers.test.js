@@ -79,6 +79,16 @@ it('minden inline eseménykezelő létező window függvényt hív', async () =>
   api.startPractice(); snap();
   expect(win.document.querySelector('#question-area .wr-tools')).not.toBeNull();
 
+  // V13.141: nyelvtan gyakorlás (a Nyelvtan panelje, az olvasó vége, a kör, a visszajelzés, az eredmény)
+  api.setMode('japanese');
+  api.openGrammarScreen(); snap();
+  api.openGrammar('n3-ido'); api.grammarGo(9); snap();
+  api.practiceGrammarUnit('n3-ido'); snap();
+  api.grammarQuizPick(0); snap();
+  for (let i = 0; i < 20 && !win.document.getElementById('screen-grammar-quiz').classList.contains('is-end'); i++) { if (!api.grammarQuizState().cur?.done) api.grammarQuizPick(0); api.grammarQuizNext(); }
+  snap();
+  api.quitGrammarQuiz();
+
   // V13.139: Kana mód (tábla, gyakorlás beállításai, válogatás, kör, eredmény, statisztika)
   api.setMode('kana');
   for (const screen of ['home', 'dashboard', 'kanasel', 'stats']) { api.showScreen(screen); snap(); }

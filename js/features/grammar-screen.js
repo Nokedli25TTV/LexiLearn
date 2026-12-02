@@ -10,6 +10,7 @@ import { escHtml } from '../core/util.js';
 import { renderLessonTools } from '../practice/lesson-test.js';
 import { showScreen } from '../ui/screens.js';
 import { grammarLessons, grammarN3Topics, grammarOf, grammarReadOn, grammarSummary, plainText } from './grammar.js';
+import { practicePanelHtml, unitPracticeLine } from './grammar-practice.js';
 
 const TABS = ['n3', 'dekiru'];
 const BOOKS = [
@@ -39,8 +40,9 @@ function rowHtml(key, num) {
   const read = grammarReadOn(key);
   const n = `${g.points.length} szerkezet`;
   const arg = typeof key === 'string' ? `'${key}'` : key;
+  const prac = unitPracticeLine(key); // V13.141: „3 / 7 begyakorolva”
   const sub = read
-    ? `<span>Elolvasva · ${escHtml(fmtDay(read))} · ${n}</span>`
+    ? `<span>Elolvasva · ${escHtml(fmtDay(read))} · ${prac || n}</span>`
     : `<span>${n} · <span lang="ja">${escHtml(g.points.map(p => plainText(p.pattern)).join('　'))}</span></span>`;
   return `
     <li><button class="lt-row gs-row${read ? ' is-read' : ''}" onclick="openGrammar(${arg})">
@@ -70,6 +72,7 @@ function renderGrammarScreen() {
     const keys = grammarN3Topics();
     setHtml('gs-sub', `<span><b>${s.n3.read}</b> / ${s.n3.units} témakör elolvasva</span><span>${s.n3.points} szerkezet</span>`);
     setHtml('gs-body', `
+      ${practicePanelHtml('n3')}
       <p class="lt-note">Az N3 szerkezetei, amelyek a Dekiru leckéiben nem szerepelnek, témakörönként. Ami a Dekiruban már megvolt, azt a Dekiru fülön találod.</p>
       <ul class="lt-list">${keys.map((k, i) => rowHtml(k, i + 1)).join('')}</ul>`);
     return;
@@ -77,13 +80,15 @@ function renderGrammarScreen() {
   const lessons = grammarLessons();
   const groups = BOOKS.map(b => ({ ...b, lessons: lessons.filter(b.has) })).filter(b => b.lessons.length);
   setHtml('gs-sub', `<span><b>${s.dekiru.read}</b> / ${s.dekiru.units} lecke elolvasva</span><span>${s.dekiru.points} szerkezet</span>`);
-  setHtml('gs-body', groups.map(g => `
+  setHtml('gs-body', practicePanelHtml('dekiru') + groups.map(g => `
     <h2 class="detail-title">${g.name}</h2>
     <ul class="lt-list">${g.lessons.map(n => rowHtml(n, n)).join('')}</ul>`).join(''));
 }
 
 // A Befejezés után a lista és a Gyakorlás fül belépő sora frissül
 if (typeof document !== 'undefined') {
+  // V13.141: a gyakorlás beállításainak váltása után is
+  document.addEventListener('lexi:grammar-practice', () => { if (document.body?.dataset.screen === 'grammar') renderGrammarScreen(); });
   document.addEventListener('lexi:grammar-read', () => {
     if (document.body?.dataset.screen === 'grammar') renderGrammarScreen();
     renderLessonTools();

@@ -1,0 +1,439 @@
+// LexiLearn – features/grammar-practice.js (V13.141)
+// Nyelvtan gyakorlás japán módban. A szerkezetek saját példamondataiból dolgozik (grammar-match.js keresi
+// meg bennük a mintát). Két kérdésfajta:
+//  - Jelentés: a mondatban kiemelt szerkezet mit jelent (négy magyar név közül);
+//  - Kiegészítés: a mondatban üres hely, alatta a magyar fordítás; melyik szerkezet illik a helyére.
+// Egy kör a Nyelvtan képernyőről indul (az elolvasott vagy az összes egységből, okos sorrendben, 10 kérdés),
+// vagy az olvasó utolsó lépéséről egy leckére / témakörre. A kör teljes képernyős (fejléc és menü nélkül),
+// a végén összesítés és a hibásak újra. Egy szerkezet 3 egymás utáni helyes válasz után begyakorolt.
+// A válaszok a japán mód napi naplójába kerülnek, és a nap tanult napnak számít (a felhasználó döntése);
+// a haladás a japán globalStats.grammarPractice-ben szinkronizál, a szavak adatait nem érinti.
+import { fmtDuration, todayKey } from '../core/dates.js';
+import { currentMode, state } from '../core/state.js';
+import { saveSettings, saveStats } from '../core/storage.js';
+import { escHtml } from '../core/util.js';
+import { logActivity } from '../habit/goal.js';
+import { speakWord } from '../practice/tts.js';
+import { showScreen } from '../ui/screens.js';
+import { showToast } from '../ui/toast.js';
+import { N3_PREFIX, closeGrammar, completeGrammarUnit, grammarLessons, grammarN3Topics, grammarOf, grammarReadOn, openGrammar, patternHtml } from './grammar.js';
+import { findPattern, patternForms, readingText, sentenceHtml } from './grammar-match.js';
+
+const MASTER_STREAK = 3;
+const ROUND_SIZE = 10;
+const HISTORY = 12;
+const ROUNDS_KEPT = 40;
+const AUTO_NEXT_MS = 1400;
+const TYPES = { meaning: 'Jelentés', fill: 'Kiegészítés', mixed: 'Vegyes' };
+const SPEAKER = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+const ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+
+const isN3 = key => typeof key === 'string' && key.startsWith(N3_PREFIX);
+const normKey = key => (isN3(key) ? key : Number(key));
+const pointId = (key, p) => `${key}|${p.pattern}`;
+const unitName = key => {
+  const g = grammarOf(key);
+  if (!g) return '';
+  return isN3(key) ? `N3 · ${g.title}` : `${key}. lecke · ${g.title}`;
+};
+const $ = id => document.getElementById(id);
+const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+
+/* ── Gyakorolható szerkezetek ────────────────────────────── */
+
+// Egységenként a szerkezetek, amelyeknek legalább egy példájában megvan a minta (gyorsítótárazva)
+const _cache = new Map();
+function practicable(key) {
+  key = normKey(key);
+  if (_cache.has(key)) return _cache.get(key);
+  const g = grammarOf(key);
+  const list = (g?.points || []).map((p, i) => {
+    const forms = patternForms(p.pattern);
+    const hits = (p.ex || []).map(([ja], exIdx) => ({ exIdx, hit: findPattern(ja, forms) })).filter(h => h.hit);
+    return { key, i, p, id: pointId(key, p), hits };
+  }).filter(x => x.hits.length);
+  _cache.set(key, list);
+  return list;
+}
+const collectionKeys = coll => (coll === 'n3' ? grammarN3Topics() : grammarLessons());
+const practicableCount = key => practicable(key).length;
+
+/* ── Haladás (japán globalStats.grammarPractice) ─────────── */
+
+function gpData() {
+  const gs = state.globalStats;
+  if (!gs.grammarPractice) gs.grammarPractice = { items: {}, rounds: [] };
+  return gs.grammarPractice;
+}
+const pointStats = id => (currentMode === 'japanese' && state.globalStats.grammarPractice?.items?.[id]) || null;
+function levelOf(id) {
+  const s = pointStats(id);
+  if (!s || !(s.c + s.w)) return 'new';
+  if (s.s >= MASTER_STREAK) return 'mastered';
+  if (s.s === 2) return 'good';
+  if (s.s === 1) return 'confirm';
+  return 'bad';
+}
+const masteredIn = key => practicable(key).filter(x => levelOf(x.id) === 'mastered').length;
+
+function recordGrammarAnswer(id, ok) {
+  const d = gpData();
+  const prev = d.items[id] || { s: 0, c: 0, w: 0, h: '' };
+  d.items[id] = {
+    s: ok ? (prev.s || 0) + 1 : 0, c: (prev.c || 0) + (ok ? 1 : 0), w: (prev.w || 0) + (ok ? 0 : 1),
+    t: todayKey(), h: `${prev.h || ''}${ok ? 1 : 0}`.slice(-HISTORY)
+  };
+  // a japán mód napi naplója (pontosság, fókuszált idő) és a konzisztencia
+  if (!state.globalStats.studyDays) state.globalStats.studyDays = {};
+  state.globalStats.studyDays[todayKey()] = true;
+  logActivity({ correct: ok }); // ez menti is a statisztikát
+  return { justMastered: ok && d.items[id].s === MASTER_STREAK };
+}
+
+/* ── Beállítások (japán practiceOptions.grammar) ─────────── */
+
+function gpOpts() {
+  const o = { type: 'mixed', scope: 'read', ...(state.practiceOptions?.grammar || {}) };
+  if (!TYPES[o.type]) o.type = 'mixed';
+  if (o.scope !== 'read' && o.scope !== 'all') o.scope = 'read';
+  return o;
+}
+function setGpOpts(patch) {
+  state.practiceOptions = { ...(state.practiceOptions || {}), grammar: { ...gpOpts(), ...patch } };
+  saveSettings();
+}
+
+/* ── A kérdések ──────────────────────────────────────────── */
+
+const DAY = 86400000;
+function needScore(id) {
+  const lvl = levelOf(id);
+  if (lvl === 'bad') return 5;
+  if (lvl === 'confirm') return 4;
+  if (lvl === 'new') return 3;
+  if (lvl === 'good') return 2;
+  const t = pointStats(id)?.t;
+  const days = t ? Math.max(0, (Date.now() - new Date(`${t}T12:00:00`).getTime()) / DAY) : 30;
+  return Math.min(1.8, 0.4 + days * 0.1);
+}
+function shuffle(a) {
+  const out = a.slice();
+  for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
+  return out;
+}
+
+// A kör egységei a Nyelvtan képernyő fülén: az elolvasottak vagy mind
+function scopeKeys(coll, scope) {
+  const keys = collectionKeys(coll);
+  return scope === 'read' ? keys.filter(k => grammarReadOn(k)) : keys;
+}
+
+// Rossz válaszok. Jelentésnél: más szerkezetek nevei (előbb ugyanabból az egységből, ott a legközelebbiek);
+// kiegészítésnél: más egységek mintái (a közeli rokonok, pl. から / からこそ, kimaradnak)
+function optionsFor(item, type) {
+  const coll = isN3(item.key) ? 'n3' : 'dekiru';
+  const all = collectionKeys(coll).flatMap(k => (grammarOf(k)?.points || []).map((p, i) => ({ key: k, i, p })));
+  const others = all.filter(x => !(x.key === item.key && x.i === item.i));
+  let picks;
+  if (type === 'meaning') {
+    const seen = new Set([item.p.name]);
+    const same = shuffle(others.filter(x => x.key === item.key));
+    const rest = shuffle(others.filter(x => x.key !== item.key));
+    picks = [...same, ...rest].filter(x => !seen.has(x.p.name) && seen.add(x.p.name)).slice(0, 3);
+  } else {
+    const blank = item.hit.text.replace(/\s+/g, '');
+    const myForms = patternForms(item.p.pattern);
+    const clash = x => {
+      const f = patternForms(x.p.pattern);
+      return f.some(a => blank.includes(a) || a.includes(blank) || myForms.some(b => a.includes(b) || b.includes(a)));
+    };
+    const seen = new Set([item.p.pattern]);
+    picks = shuffle(others.filter(x => x.key !== item.key)).filter(x => !seen.has(x.p.pattern) && !clash(x) && seen.add(x.p.pattern)).slice(0, 3);
+  }
+  const opts = [{ key: item.key, i: item.i, p: item.p, ok: true }, ...picks.map(x => ({ ...x, ok: false }))];
+  return shuffle(opts);
+}
+
+function buildRound(entries, typeSetting, count) {
+  return entries.slice(0, count).map(x => {
+    const h = x.hits[Math.floor(Math.random() * x.hits.length)];
+    const type = typeSetting === 'mixed' ? (Math.random() < 0.5 ? 'meaning' : 'fill') : typeSetting;
+    const item = { key: x.key, i: x.i, p: x.p, id: x.id, exIdx: h.exIdx, hit: h.hit, type };
+    item.options = optionsFor(item, type);
+    return item;
+  });
+}
+
+/* ── Indítás ─────────────────────────────────────────────── */
+
+let G = null;
+let _timer = null;
+
+function startGrammarPractice() {
+  if (currentMode !== 'japanese') return false;
+  const o = gpOpts();
+  const coll = state.practiceOptions?.grammarTab === 'dekiru' ? 'dekiru' : 'n3';
+  const entries = scopeKeys(coll, o.scope).flatMap(practicable);
+  if (!entries.length) { showToast(o.scope === 'read' ? 'Előbb olvass el legalább egy egységet, vagy válaszd a Mind lehetőséget.' : 'Nincs gyakorolható szerkezet.'); return false; }
+  const ordered = entries.map(x => ({ x, s: needScore(x.id) + Math.random() * 0.9 })).sort((a, b) => b.s - a.s).map(e => e.x);
+  return run(buildRound(ordered, o.type, ROUND_SIZE), { title: coll === 'n3' ? 'N3' : 'Dekiru', origin: 'grammar' });
+}
+
+// Egy lecke / témakör gyakorlása az olvasó végéről: elolvasottnak jelöli, és minden szerkezete egyszer
+function practiceGrammarUnit(key) {
+  key = normKey(key);
+  const entries = practicable(key);
+  if (!entries.length || currentMode !== 'japanese') return false;
+  const origin = document.body?.dataset.screen === 'grammar' ? 'grammar' : 'dashboard';
+  closeGrammar();
+  completeGrammarUnit(key);
+  return run(buildRound(shuffle(entries), gpOpts().type, entries.length), { title: unitName(key), origin, unit: key });
+}
+
+function run(items, meta) {
+  clearTimeout(_timer);
+  G = { items, idx: 0, answers: [], mastered: [], meta, saved: false, cur: null, startedAt: now() };
+  showScreen('grammarquiz');
+  $('screen-grammar-quiz')?.classList.remove('is-end');
+  renderQuestion();
+  return true;
+}
+
+/* ── Kérdés ──────────────────────────────────────────────── */
+
+function optionHtml(o, type, idx) {
+  const label = type === 'meaning'
+    ? `<span class="gq-opt-name">${escHtml(o.p.name)}</span>`
+    : `<span class="gq-opt-pattern" lang="ja">${patternHtml(o.p.pattern)}</span>`;
+  return `<button type="button" class="gq-opt${type === 'fill' ? ' is-ja' : ''}" data-i="${idx}" onclick="grammarQuizPick(${idx})">${label}</button>`;
+}
+
+function renderQuestion() {
+  const it = G.items[G.idx];
+  const n = G.items.length;
+  const fill = $('gq-fill');
+  if (fill) fill.style.transform = `scaleX(${G.idx / n})`;
+  const count = $('gq-count');
+  if (count) count.textContent = `${G.idx + 1} / ${n}`;
+  const [ja, hu] = it.p.ex[it.exIdx];
+  G.cur = { it, t0: now(), done: false };
+  $('gq-body').innerHTML = `
+    <div class="kq-card gq-card">
+      <p class="kq-kind">${escHtml(unitName(it.key))}</p>
+      <p class="gq-ask">${it.type === 'meaning' ? 'Mit jelent a kiemelt rész?' : 'Melyik szerkezet illik a helyére?'}</p>
+      <p class="gq-ja" id="gq-ja" lang="ja">${sentenceHtml(ja, it.hit, it.type === 'fill' ? 'blank' : 'mark')}</p>
+      <p class="gq-hu" id="gq-hu"${it.type === 'fill' ? '' : ' hidden'}>${escHtml(hu)}</p>
+      <div class="gq-feedback" id="gq-feedback" aria-live="polite"></div>
+    </div>
+    <div class="gq-options" role="group" aria-label="Lehetőségek">${it.options.map((o, i) => optionHtml(o, it.type, i)).join('')}</div>
+    <div class="next-bar" id="gq-next" hidden><button class="next-btn" onclick="grammarQuizNext()">Tovább ${ARROW}</button></div>`;
+}
+
+function grammarQuizPick(i) {
+  const c = G?.cur;
+  if (!c || c.done) return;
+  const it = c.it;
+  const o = it.options[Number(i)];
+  if (!o) return;
+  c.done = true;
+  const ok = !!o.ok;
+  const ms = now() - c.t0;
+  const res = recordGrammarAnswer(it.id, ok);
+  if (res.justMastered && !G.mastered.some(m => m.id === it.id)) G.mastered.push(it);
+  G.answers.push({ it, ok, ms, given: o });
+  document.querySelectorAll('#gq-body .gq-opt').forEach(b => {
+    const x = it.options[Number(b.dataset.i)];
+    b.disabled = true;
+    b.classList.add(x.ok ? 'is-correct' : x === o ? 'is-wrong' : 'is-dim');
+  });
+  // a mondat a helyes szerkezettel, a fordítás mindkét kérdésfajtánál látszik
+  const [ja] = it.p.ex[it.exIdx];
+  const jaEl = $('gq-ja');
+  if (jaEl) jaEl.innerHTML = sentenceHtml(ja, it.hit, 'reveal');
+  const huEl = $('gq-hu');
+  if (huEl) huEl.hidden = false;
+  const fb = $('gq-feedback');
+  if (fb) {
+    const what = `<span class="gq-fb-pattern" lang="ja">${patternHtml(it.p.pattern)}</span><span class="gq-fb-name">${escHtml(it.p.name)}</span>`;
+    fb.innerHTML = `
+      <div class="gq-fb-line">
+        <span class="${ok ? 'kq-ok' : 'gq-fb-wrong'}">${ok ? `Helyes${res.justMastered ? ' · begyakorolt' : ''}` : 'Helyesen:'}</span>
+        <button type="button" class="kq-speak" onclick="speakGrammarQuiz()" aria-label="A mondat felolvasása">${SPEAKER}</button>
+      </div>
+      <div class="gq-fb-what">${what}</div>
+      ${!ok && it.p.watch ? `<p class="gq-fb-watch">${escHtml(it.p.watch)}</p>` : ''}
+      ${!ok ? `<button type="button" class="gq-fb-open" onclick="openGrammarFromQuiz()">Megnézem a nyelvtanban</button>` : ''}`;
+  }
+  if (ok) {
+    _timer = setTimeout(grammarQuizNext, AUTO_NEXT_MS);
+  } else {
+    const next = $('gq-next');
+    if (next) { next.hidden = false; setTimeout(() => next.querySelector('button')?.focus({ preventScroll: true }), 30); }
+  }
+}
+
+function speakGrammarQuiz() {
+  const it = G?.cur?.it;
+  if (it) speakWord(readingText(it.p.ex[it.exIdx][0]).replace(/[→・]/g, '、'), false);
+}
+function openGrammarFromQuiz() {
+  const it = G?.cur?.it;
+  if (it) { clearTimeout(_timer); openGrammar(it.key, it.i); }
+}
+
+function grammarQuizNext() {
+  clearTimeout(_timer);
+  if (!G || !G.cur?.done) return;
+  G.idx++;
+  if (G.idx >= G.items.length) { finish(); return; }
+  renderQuestion();
+}
+
+/* ── Vége ────────────────────────────────────────────────── */
+
+const fmtSecs = ms => { const s = Math.round(ms / 1000); return s < 60 ? `${s} mp` : fmtDuration(s); };
+
+function saveRound() {
+  if (!G || G.saved || !G.answers.length) return;
+  G.saved = true;
+  const d = gpData();
+  const correct = G.answers.filter(a => a.ok).length;
+  d.rounds = [...(d.rounds || []), { date: todayKey(), total: G.answers.length, correct, ms: Math.round(G.answers.reduce((s, a) => s + a.ms, 0)), unit: G.meta.unit ?? null }].slice(-ROUNDS_KEPT);
+  saveStats();
+}
+
+function finish() {
+  saveRound();
+  const total = G.answers.length;
+  const correct = G.answers.filter(a => a.ok).length;
+  const wrong = total - correct;
+  const ms = G.answers.reduce((s, a) => s + a.ms, 0);
+  const p = total ? correct / total : 0;
+  const seen = new Set();
+  const misses = G.answers.filter(a => !a.ok && !seen.has(a.it.id) && seen.add(a.it.id)).map(a => a.it);
+  G.misses = misses;
+  const fill = $('gq-fill');
+  if (fill) fill.style.transform = 'scaleX(1)';
+  $('screen-grammar-quiz')?.classList.add('is-end');
+  const row = it => `
+    <li class="re-err gq-end-row"><span class="re-err-word"><span lang="ja">${patternHtml(it.p.pattern)}</span><span class="re-err-kind">${it.type === 'meaning' ? 'jelentés' : 'kiegészítés'}</span></span><span class="re-err-meaning">${escHtml(it.p.name)}</span></li>`;
+  const actions = wrong
+    ? `<button class="cta-learn cta-compact" onclick="grammarQuizRetry()"><span class="cta-main">Hibásak újra · ${misses.length} kérdés</span></button>
+       <button class="btn-quiet" onclick="grammarQuizAgain()">Új kör</button>
+       <button class="btn-quiet" onclick="grammarQuizDone()">Vissza</button>`
+    : `<button class="cta-learn cta-compact" onclick="grammarQuizAgain()"><span class="cta-main">Új kör</span></button>
+       <button class="btn-quiet" onclick="grammarQuizDone()">Vissza</button>`;
+  $('gq-body').innerHTML = `
+    <div class="round-end gq-end">
+      <header class="re-head">
+        <h1 class="re-title">${wrong ? 'Kör vége' : 'Hibátlan kör'}</h1>
+        <p class="re-subtitle">Nyelvtan · ${escHtml(G.meta.title)} · ${total} kérdés</p>
+      </header>
+      <section class="goal re-score${p === 1 ? ' is-done' : ''}" aria-label="Pontosság">
+        <div class="goal-head"><span class="goal-label">Pontosság</span><span class="goal-count"><strong>${Math.round(p * 100)}%</strong> helyes</span></div>
+        <div class="goal-bar" style="--p:${p}"><div class="goal-bar-fill"></div></div>
+      </section>
+      <dl class="kpi-strip re-kpis">
+        <div class="kpi"><dt class="kpi-label">Helyes</dt><dd class="kpi-value">${correct}</dd></div>
+        <div class="kpi"><dt class="kpi-label">Hibás</dt><dd class="kpi-value">${wrong}</dd></div>
+        <div class="kpi"><dt class="kpi-label">Idő</dt><dd class="kpi-value">${fmtSecs(ms)}</dd></div>
+      </dl>
+      ${G.mastered.length ? `
+      <section class="re-learned">
+        <h2 class="detail-title">Begyakorolt ebben a körben · ${G.mastered.length}</h2>
+        <ul class="re-err-list re-learned-list">${G.mastered.map(row).join('')}</ul>
+      </section>` : ''}
+      ${misses.length ? `
+      <section class="re-errors">
+        <h2 class="detail-title">Nem ült · ${misses.length}</h2>
+        <ul class="re-err-list">${misses.map(row).join('')}</ul>
+      </section>` : ''}
+      <div class="re-actions">${actions}</div>
+    </div>`;
+  G.cur = null;
+}
+
+function grammarQuizRetry() {
+  if (!G?.misses?.length) return;
+  const meta = { ...G.meta };
+  const items = shuffle(G.misses).map(it => {
+    const x = practicable(it.key).find(e => e.i === it.i);
+    return buildRound([x], it.type, 1)[0];
+  });
+  run(items, meta);
+}
+function grammarQuizAgain() {
+  const unit = G?.meta?.unit;
+  const origin = G?.meta?.origin;
+  if (unit !== undefined && unit !== null) {
+    run(buildRound(shuffle(practicable(unit)), gpOpts().type, practicableCount(unit)), { title: unitName(unit), origin, unit });
+  } else {
+    startGrammarPractice();
+  }
+}
+function grammarQuizDone() {
+  const origin = G?.meta?.origin || 'grammar';
+  G = null;
+  showScreen(origin);
+}
+function quitGrammarQuiz() {
+  clearTimeout(_timer);
+  if (G && !G.saved && G.answers.length && !$('screen-grammar-quiz')?.classList.contains('is-end')) saveRound();
+  grammarQuizDone();
+}
+
+/* ── A Nyelvtan képernyő gyakorló része ──────────────────── */
+
+function setGrammarPracticeType(t) { if (TYPES[t]) { setGpOpts({ type: t }); document.dispatchEvent(new CustomEvent('lexi:grammar-practice')); } }
+function setGrammarPracticeScope(s) { if (s === 'read' || s === 'all') { setGpOpts({ scope: s }); document.dispatchEvent(new CustomEvent('lexi:grammar-practice')); } }
+
+function practicePanelHtml(coll) {
+  const o = gpOpts();
+  const readKeys = scopeKeys(coll, 'read');
+  const keys = scopeKeys(coll, o.scope);
+  const total = keys.reduce((n, k) => n + practicableCount(k), 0);
+  const mastered = collectionKeys(coll).reduce((n, k) => n + masteredIn(k), 0);
+  const all = collectionKeys(coll).reduce((n, k) => n + practicableCount(k), 0);
+  const seg = (id, label, items, active, fn) => `<div class="segmented gp-seg" id="${id}" role="radiogroup" aria-label="${label}">${items.map(([k, name]) => `<button role="radio" class="${active === k ? 'active' : ''}" aria-checked="${active === k}" onclick="${fn}('${k}')">${name}</button>`).join('')}</div>`;
+  const n = Math.min(ROUND_SIZE, total);
+  return `
+    <section class="gp-panel" aria-labelledby="gp-title">
+      <div class="gp-head"><h2 class="pf-title" id="gp-title">Gyakorlás</h2><span class="gp-count"><b>${mastered}</b> / ${all} begyakorolva</span></div>
+      ${seg('gp-scope', 'Miből', [['read', `Elolvasott · ${readKeys.length}`], ['all', 'Mind']], o.scope, 'setGrammarPracticeScope')}
+      ${seg('gp-type', 'Kérdések', Object.entries(TYPES), o.type, 'setGrammarPracticeType')}
+      <p class="lt-note gp-note">${o.type === 'meaning' ? 'A mondatban kiemelt szerkezet: mit jelent?' : o.type === 'fill' ? 'A mondatban üres hely, alatta a fordítás: melyik szerkezet illik oda?' : 'Jelentés és kiegészítés vegyesen.'} A gyengébb és az új szerkezetek kerülnek előre; ${MASTER_STREAK} egymás utáni helyes válasz után begyakorolt.</p>
+      <button class="cta-learn cta-compact" onclick="startGrammarPractice()" ${total ? '' : 'disabled'}>
+        <span class="cta-main">${total ? `Kör indítása · ${n} kérdés` : 'Előbb olvass el egy egységet'}</span>
+      </button>
+    </section>`;
+}
+
+// A Nyelvtan lista sorának kiegészítése: „3 / 7 begyakorolva”
+function unitPracticeLine(key) {
+  const n = practicableCount(key);
+  if (!n) return '';
+  const m = masteredIn(key);
+  const started = practicable(key).some(x => pointStats(x.id));
+  return started ? `${m} / ${n} begyakorolva` : '';
+}
+
+const grammarQuizState = () => G;
+
+if (typeof document !== 'undefined') {
+  document.addEventListener('keydown', e => {
+    if (document.body?.dataset.screen !== 'grammarquiz' || !G || e.altKey || e.ctrlKey || e.metaKey) return;
+    // a nyitott nyelvtani olvasó (fölötte) a saját billentyűit maga kezeli, az Escape-et is
+    if (e.defaultPrevented || document.documentElement.classList.contains('gr-lock')) return;
+    if (e.key === 'Escape') { e.preventDefault(); quitGrammarQuiz(); return; }
+    const c = G.cur;
+    if (!c) return;
+    if (!c.done && /^[1-4]$/.test(e.key)) { e.preventDefault(); grammarQuizPick(Number(e.key) - 1); return; }
+    if (c.done && e.key === 'Enter') { e.preventDefault(); grammarQuizNext(); }
+  });
+}
+
+export {
+  grammarQuizAgain, grammarQuizDone, grammarQuizNext, grammarQuizPick, grammarQuizRetry, grammarQuizState, levelOf as grammarPointLevel,
+  openGrammarFromQuiz, practicable, practicableCount, practicePanelHtml, practiceGrammarUnit, quitGrammarQuiz, recordGrammarAnswer,
+  setGrammarPracticeScope, setGrammarPracticeType, speakGrammarQuiz, startGrammarPractice, unitPracticeLine
+};

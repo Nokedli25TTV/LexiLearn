@@ -858,14 +858,16 @@ rt {
 body[data-screen="practice"] #app-header,
 body[data-screen="roundend"] #app-header,
 body[data-screen="kanaquiz"] #app-header,
+body[data-screen="grammarquiz"] #app-header,
 body[data-screen="practice"] .bottom-nav,
 body[data-screen="roundend"] .bottom-nav,
-body[data-screen="kanaquiz"] .bottom-nav { display: none; }
+body[data-screen="kanaquiz"] .bottom-nav,
+body[data-screen="grammarquiz"] .bottom-nav { display: none; }
 
-body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]) {
+body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]):not([data-screen="grammarquiz"]) {
   padding-bottom: calc(var(--nav-floor) + 20px);
 }
-body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]) .toast {
+body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]):not([data-screen="grammarquiz"]) .toast {
   bottom: calc(var(--nav-floor) + 12px);
 }
 /* A rejtett toast már nem lóghat be a navigáció fölé */
@@ -3625,3 +3627,76 @@ body.mode-kana[data-screen="dashboard"]:not([data-screen="practice"]):not([data-
 .kana-viz .re-err-list { margin-bottom: 4px; }
 .kana-viz .re-err-word { font-size: 22px; }
 .kana-viz .hw-practice { margin: 12px 0 10px; }
+
+/* ══════════════════════════════════════════════════════
+   V13.141: NYELVTAN GYAKORLÁS
+   A kör kerete a kana köré (fejléc és menü nélkül, fent kilépés, csík, számláló). A kártyán a példamondat
+   furiganával: kiegészítésnél üres hely aláhúzással, jelentésnél a szerkezet a kijelölt sor halvány
+   zöldjén. A lehetőségek egymás alatt (hosszabb szövegek), a válasz után a mondat a helyes szerkezettel,
+   a fordítással és hibánál a buktatóval. A Nyelvtan képernyőn a gyakorlópanel a lista fölött ül.
+══════════════════════════════════════════════════════ */
+#screen-grammar-quiz .kq-wrap {
+  max-width: 600px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column;
+  padding: calc(12px + var(--safe-t)) 16px calc(96px + var(--safe-b));
+}
+#screen-grammar-quiz.is-end .kq-wrap { padding: 0; }
+#screen-grammar-quiz.is-end .kq-top { display: none; }
+#screen-grammar-quiz.is-end .kq-body { margin-top: 0; }
+.gq-card { align-items: stretch; gap: 8px; padding: 18px 18px 14px; text-align: left; }
+.gq-card .kq-kind { text-align: left; }
+.gq-ask { font-size: 15px; font-weight: 800; color: var(--text-2); }
+.gq-ja { margin-top: 4px; font-size: 22px; font-weight: 600; line-height: 2.15; color: var(--text); word-break: keep-all; overflow-wrap: anywhere; }
+.gq-ja rt { color: var(--text-2); font-weight: 700; }
+.gq-blank { display: inline-block; min-width: 4em; margin: 0 2px; border-bottom: 3px solid var(--primary-h); line-height: 1.1; vertical-align: baseline; }
+.gq-mark { padding: 2px 4px; border-radius: 6px; background: var(--primary-dim); color: var(--primary-h); font-weight: 800; }
+.gq-mark.is-reveal { color: var(--primary-h); }
+.gq-hu { font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--text-2); }
+.gq-hu[hidden] { display: none; }
+.gq-feedback { display: flex; flex-direction: column; gap: 6px; }
+.gq-feedback:empty { display: none; }
+.gq-fb-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; font-size: 16px; font-weight: 800; }
+.gq-fb-wrong { color: var(--text); }
+.gq-fb-what { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.gq-fb-pattern { font-size: 20px; font-weight: 800; line-height: 1.7; color: var(--text); }
+.gq-fb-pattern rt { color: var(--text-2); }
+.gq-fb-name { font-size: 14px; font-weight: 700; color: var(--text-2); }
+.gq-fb-watch { max-width: 60ch; font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--text-2); }
+.gq-fb-open {
+  align-self: flex-start; min-height: 40px; padding: 0 14px; border: 1px solid var(--border); border-radius: 999px; background: none;
+  color: var(--primary-h); font: 800 14px 'Nunito', sans-serif; cursor: pointer;
+}
+.gq-options { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.gq-opt {
+  min-width: 0; min-height: 58px; padding: 10px 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text);
+  font: 800 16px 'Nunito', sans-serif; line-height: 1.35; text-align: left; overflow-wrap: anywhere; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms var(--ease-out), background-color 0.18s, border-color 0.18s, color 0.18s;
+}
+.gq-opt.is-ja { font-size: 20px; line-height: 1.75; }
+.gq-opt rt { color: var(--text-3); font-weight: 700; }
+.gq-opt:active:not(:disabled) { transform: scale(0.98); }
+@media (hover: hover) { .gq-opt:hover:not(:disabled) { border-color: var(--primary-h); } }
+.gq-opt:disabled { cursor: default; }
+.gq-opt.is-correct { border-color: transparent; background: var(--success); color: var(--on-strong); }
+.gq-opt.is-wrong { border-color: transparent; background: var(--error); color: var(--on-strong); }
+.gq-opt.is-correct rt, .gq-opt.is-wrong rt { color: var(--on-strong); }
+.gq-opt.is-dim { color: var(--text-3); }
+.gq-end .re-err-word [lang="ja"] { font-size: 18px; }
+.gq-end-row { flex-direction: column; align-items: flex-start; gap: 2px; }
+.gq-end-row .re-err-meaning { text-align: left; }
+
+/* A Nyelvtan képernyő gyakorlópanelje */
+.gp-panel { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px 18px; border: 1px solid var(--border); border-radius: 22px; background: var(--surface); }
+.gp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.gp-head .pf-title { margin: 0; }
+.gp-count { font-size: 13px; font-weight: 600; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.gp-count b { font-weight: 800; color: var(--text); }
+.gp-seg { background: var(--surface-2); }
+.gp-seg button { min-height: 40px; font-size: 14px; }
+.gp-note { margin: 2px 0 4px; }
+.gp-panel .cta-learn:disabled { cursor: not-allowed; background: var(--surface-2); color: var(--text-3); box-shadow: none; }
+.gr-after { flex-direction: column; align-items: center; gap: 8px; }
+.gr-practice-btn {
+  min-height: 48px; padding: 0 20px; border: none; border-radius: 16px; background: var(--text); color: var(--surface);
+  font: 900 15px 'Nunito', sans-serif; cursor: pointer; transition: transform 140ms var(--ease-out);
+}
+.gr-practice-btn:active { transform: scale(0.98); }

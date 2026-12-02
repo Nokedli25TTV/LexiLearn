@@ -14,6 +14,7 @@ import { saveStats } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
 import { updateQuestProgress } from './quests.js';
 import { speakWord } from '../practice/tts.js';
+import { findPattern, patternForms } from './grammar-match.js';
 
 const CHEVRON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>';
 const BACK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>';
@@ -69,6 +70,24 @@ function markGrammarRead(key) {
   state.globalStats.grammarRead = { ...(state.globalStats.grammarRead || {}), [String(key)]: todayKey() };
   saveStats();
   if (typeof document !== 'undefined') document.dispatchEvent(new CustomEvent('lexi:grammar-read', { detail: { key } }));
+}
+
+// Egy egység befejezése: Dekiru-leckénél a napi feladat (a lecke nyelvtana), és elolvasottnak jelölés
+function completeGrammarUnit(key) {
+  key = normKey(key);
+  if (!isN3(key)) updateQuestProgress('grammarDone', { lesson: key });
+  markGrammarRead(key);
+}
+
+// V13.141: hány szerkezete gyakorolható (a minta megvan legalább egy példájában), egységenként tárolva
+const _practicable = new Map();
+function practicableInUnit(key) {
+  key = normKey(key);
+  if (!_practicable.has(key)) {
+    const g = grammarOf(key);
+    _practicable.set(key, (g?.points || []).filter(p => { const f = patternForms(p.pattern); return (p.ex || []).some(([ja]) => findPattern(ja, f)); }).length);
+  }
+  return _practicable.get(key);
 }
 
 // Összesítés a belépő sorhoz és a Nyelvtan képernyő fejlécéhez
@@ -214,12 +233,14 @@ function renderStep(dir = 0) {
   const nextBtn = document.getElementById('gr-next');
   if (nextBtn) nextBtn.textContent = last ? 'Befejezés' : 'Következő';
   // Az utolsó lépés alatt egy csendes továbblépés a következő egységre
+  // V13.141: és a lecke / témakör gyakorlása (a szerkezetek példamondataiból)
   const after = document.getElementById('gr-after');
   if (after) {
     const { next } = neighbours(_unit);
     const label = next === null ? '' : isN3(next) ? `${unitLabel(next)}: ${escHtml(grammarOf(next).title)}` : `${next}. lecke nyelvtana`;
-    after.innerHTML = last && next !== null
-      ? `<button type="button" class="gr-nav-btn gr-next-lesson" onclick="openGrammar(${keyArg(next)})">${label}${CHEVRON}</button>`
+    const n = practicableInUnit(_unit);
+    after.innerHTML = last
+      ? `${n ? `<button type="button" class="gr-practice-btn" onclick="practiceGrammarUnit(${keyArg(_unit)})">Gyakorold · ${n} kérdés</button>` : ''}${next !== null ? `<button type="button" class="gr-nav-btn gr-next-lesson" onclick="openGrammar(${keyArg(next)})">${label}${CHEVRON}</button>` : ''}`
       : '';
   }
   document.querySelectorAll('#gr-toc .gr-toc-item').forEach(b => {
@@ -272,9 +293,8 @@ function grammarStep(delta) {
   const target = _step + delta;
   if (target >= g.points.length) {
     const key = _unit;
-    if (!isN3(key)) updateQuestProgress('grammarDone', { lesson: key }); // a napi feladat: a lecke nyelvtana
     closeGrammar();
-    markGrammarRead(key);
+    completeGrammarUnit(key);
     return;
   }
   if (target < 0) return;
@@ -353,7 +373,7 @@ if (typeof document !== 'undefined') {
 }
 
 export {
-  N3_PREFIX, closeGrammar, grammarEntryHtml, grammarGo, grammarLessons, grammarN3Topics, grammarOf, grammarReadOn, grammarRowHtml,
-  grammarStep, grammarStepIndex, grammarSummary, hasGrammar, isGrammarOpen, openGrammar, openGrammarLesson, plainText, speakGrammar,
-  toggleGrammarToc
+  N3_PREFIX, closeGrammar, completeGrammarUnit, grammarEntryHtml, grammarGo, grammarLessons, grammarN3Topics, grammarOf, grammarReadOn, grammarRowHtml,
+  grammarStep, grammarStepIndex, grammarSummary, hasGrammar, isGrammarOpen, markGrammarRead, openGrammar, openGrammarLesson, jaPattern as patternHtml,
+  plainText, practicableInUnit, speakGrammar, toggleGrammarToc
 };

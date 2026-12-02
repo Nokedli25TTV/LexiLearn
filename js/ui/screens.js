@@ -48,6 +48,7 @@ function setMode(mode, isInit = false) {
     if (active === 'grammar') renderGrammarScreen();
     if (active === 'kanasel') renderKanaSelect();
     if (active === 'kanaquiz') showScreen('dashboard'); // módváltáskor a kana kör véget ér
+    if (active === 'grammarquiz') showScreen('dashboard');
   }
 }
 
@@ -62,7 +63,8 @@ const SCREENS = {
   lessons: 'screen-lessons', // V13.124: Lecke-zárások, a Gyakorlás alatt
   grammar: 'screen-grammar', // V13.134: Nyelvtan (N3 témakörök és a Dekiru leckéi), a Gyakorlás alatt
   kanaquiz: 'screen-kana-quiz', // V13.139: a kana kör (fejléc és alsó menü nélkül)
-  kanasel: 'screen-kana-select' // V13.139: kanák kiválasztása a táblából, a Gyakorlás alatt
+  kanasel: 'screen-kana-select', // V13.139: kanák kiválasztása a táblából, a Gyakorlás alatt
+  grammarquiz: 'screen-grammar-quiz' // V13.141: a nyelvtani gyakorlás köre (fejléc és alsó menü nélkül)
 };
 const NAV_PARENT = { goal: 'stats', week: 'stats', lessons: 'dashboard', grammar: 'dashboard', kanasel: 'dashboard' };
 
