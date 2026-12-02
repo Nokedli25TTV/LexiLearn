@@ -155,8 +155,15 @@ function writingHtml(word) {
       <div class="wr-meaning">${escHtml(word.hu)}</div>
       <div class="wr-readings">On: ${escHtml(word.onyomi || '–')} · Kun: ${escHtml(word.kunyomi || '–')}</div>
     </div>
+    ${writingPadHtml()}`;
+}
+
+// V13.140: maga a rajzfelület (négyzet, állapotsor, eszközök, Nem tudom), a kérdés nélkül; a Kana mód
+// írás-kérdése a saját kártyája alá teszi. revealClass: a Nem tudom gomb osztálya az adott képernyőn.
+function writingPadHtml({ label = 'Rajzfelület a kandzsihoz', revealClass = 'dont-know' } = {}) {
+  return `
     <div class="wr-stage">
-      <svg class="wr-svg" id="wr-svg" viewBox="0 0 109 109" role="img" aria-label="Rajzfelület a kandzsihoz">
+      <svg class="wr-svg" id="wr-svg" viewBox="0 0 109 109" role="img" aria-label="${escHtml(label)}">
         <g class="ks-guide" aria-hidden="true"><line x1="54.5" y1="4" x2="54.5" y2="105"/><line x1="4" y1="54.5" x2="105" y2="54.5"/></g>
         <g class="wr-outline" id="wr-outline" aria-hidden="true"${_outline ? '' : ' hidden'}></g>
         <g class="wr-done" id="wr-done" aria-hidden="true"></g>
@@ -170,7 +177,7 @@ function writingHtml(word) {
       <button class="wr-tool" id="wr-hint-btn" onclick="writingHint()">Segítség</button>
       <button class="wr-tool" id="wr-restart-btn" onclick="writingRestart()">Elölről</button>
     </div>
-    <button class="dont-know" id="wr-reveal-btn" onclick="writingReveal()">Nem tudom</button>`;
+    <button class="${escHtml(revealClass)}" id="wr-reveal-btn" onclick="writingReveal()">Nem tudom</button>`;
 }
 
 function setStatus(text, good = false) {
@@ -185,13 +192,14 @@ function progressText() {
 }
 
 // A kérdés kirajzolása után: vonásadat betöltése, a rajzolás bekötése. onDone(result) a kész kandzsinál fut.
-function initWriting(word, onDone) {
+// A rajzolandó jel a word.en (kandzsi, radikál, V13.140-től kana is); noun: a hiányzó adat üzenetéhez.
+function initWriting(word, onDone, { noun = 'kandzsihoz' } = {}) {
   W = { word, onDone, strokes: [], index: 0, misses: 0, missesHere: 0, hinted: false, revealed: false, traced: _outline, done: false, live: null };
   const state = W;
   return loadStrokes(word.en).then(raw => {
     if (W !== state || !el('wr-svg')) return; // közben továbbléptek
     if (!raw) {
-      setStatus('Ehhez a kandzsihoz most nem érhető el vonásadat.');
+      setStatus(`Ehhez a ${noun} most nem érhető el vonásadat.`);
       toolsDisabled(true);
       W.done = true;
       onDone('skipped');
@@ -341,4 +349,5 @@ const writingState = () => W;
 function resetWritingOutline() { _outline = false; }
 
 export { SAMPLES, TOL, initWriting, isWritingCorrect, judgeStroke, matchStroke, pathToPolyline, polyLength, prepareStroke, resample,
-  resetWritingOutline, submitStroke, writingHint, writingHtml, writingReveal, writingRestart, writingResult, writingState, writingToggleOutline };
+  resetWritingOutline, submitStroke, writingHint, writingHtml, writingPadHtml, writingReveal, writingRestart, writingResult, writingState,
+  writingToggleOutline };

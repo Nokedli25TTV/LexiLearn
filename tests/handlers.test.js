@@ -87,6 +87,11 @@ it('minden inline eseménykezelő létező window függvényt hív', async () =>
   for (let i = 0; i < 40 && !win.document.getElementById('screen-kana-quiz').classList.contains('is-end'); i++) { api.kanaDontKnow(); api.kanaNext(); }
   snap();
   api.showScreen('stats'); snap();
+  // V13.140: kana írás (a kana lapja, írás-kérdés a körben)
+  api.showScreen('home'); api.openKanaInfo('か'); snap(); api.closeKanaInfo();
+  api.showScreen('dashboard'); api.toggleKanaDir('write'); snap();
+  api.startKanaWriteRow('か'); snap();
+  api.quitKanaQuiz();
   api.setMode('japanese');
 
   expect(seen.size).toBeGreaterThan(40);

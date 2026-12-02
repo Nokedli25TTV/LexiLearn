@@ -3,12 +3,13 @@
 // szinkronizál, de a konzisztenciát, a napi naplót és a szavak adatait nem érinti (a felhasználó döntése).
 // A beállítások (kiválasztott kanák, kérdésfajták, válaszadás, sorrend, kérdésszám) a japán mód gyakorlási
 // beállításai közt (practiceOptions.kana), eszközönként mentődnek.
+// V13.140: harmadik kérdésfajta az írás (romaji → a jel megrajzolása vonásonként), csak az egyjegyű kanákra.
 // Egy kana 3 egymás utáni helyes válasz után megtanult (bármelyik kérdésfajtában); fokozatok: új,
 // gyakorolandó (az utolsó válasz rossz), megerősítendő (1), jól megy (2), megtanult (3+).
 import { todayKey } from '../core/dates.js';
 import { appData } from '../core/state.js';
 import { saveSettings, saveStats } from '../core/storage.js';
-import { KANA, kanaIn, kanaOf } from './data.js';
+import { KANA, isWritable, kanaIn, kanaOf } from './data.js';
 
 const MASTER_STREAK = 3;
 const HISTORY = 12;      // kanánként a legutóbbi válaszok (1 helyes, 0 rossz)
@@ -20,7 +21,7 @@ const LEVELS = [
   { key: 'bad', name: 'Gyakorolandó' },
   { key: 'new', name: 'Új' }
 ];
-const DIRS = { read: 'olvasás', rec: 'felismerés' };
+const DIRS = { read: 'olvasás', rec: 'felismerés', write: 'írás' };
 const DEFAULT_OPTS = { sel: null, dirs: ['read'], input: 'choice', order: 'smart', count: 20, table: 'h', selTable: 'h' };
 const COUNT_MIN = 5;
 const COUNT_MAX = 100;
@@ -128,9 +129,13 @@ function needScore(ch, now = Date.now()) {
   return Math.min(1.8, 0.4 + days * 0.1);
 }
 
-// Kérdések: minden kiválasztott kana minden bekapcsolt kérdésfajtával; a kért számig, ugyanaz a kana ne jöjjön kétszer egymás után
+// A lehetséges kérdések: minden kiválasztott kana minden bekapcsolt kérdésfajtával (írás csak az egyjegyűekre)
+const questionPool = (opts = kanaOpts()) =>
+  opts.sel.flatMap(ch => opts.dirs.filter(dir => dir !== 'write' || isWritable(ch)).map(dir => ({ ch, dir })));
+
+// Kérdések a lehetségesekből, a kért számig; ugyanaz a kana ne jöjjön kétszer egymás után
 function buildQuestions(opts = kanaOpts(), rnd = Math.random) {
-  const items = opts.sel.flatMap(ch => opts.dirs.map(dir => ({ ch, dir })));
+  const items = questionPool(opts);
   const count = Math.min(items.length, Math.max(1, opts.count || 20));
   let picked;
   if (opts.order === 'smart') {
@@ -168,5 +173,6 @@ function hardestKana(limit = 10) {
 
 export {
   COUNT_MAX, COUNT_MIN, DIRS, LEVELS, MASTER_STREAK, buildQuestions, groupState, hardestKana, isMastered, itemStats, kanaData,
-  kanaOpts, levelCounts, levelOf, needScore, recordKanaAnswer, saveKanaRound, selectedSet, setKanaOpts, setSelection, toggleChars
+  kanaOpts, levelCounts, levelOf, needScore, questionPool, recordKanaAnswer, saveKanaRound, selectedSet, setKanaOpts, setSelection,
+  shuffleWith, toggleChars
 };

@@ -3579,6 +3579,31 @@ body.mode-kana[data-screen="dashboard"]:not([data-screen="practice"]):not([data-
 .kq-check:disabled { background: var(--surface-2); color: var(--text-3); cursor: default; }
 .kana-end .re-err-word [lang="ja"], .kana-end .re-err-word:lang(ja) { font-size: 22px; }
 
+/* V13.140: írás-kérdés a körben. A kártya összébb húzódik (a romaji kisebb), hogy a rajzfelület
+   a hüvelykujj alá kerüljön és egy telefonképernyőn elférjen; a felület a kandzsi írásgyakorlásé.
+   A visszajelzés sora végig ugyanakkora (előbb a sorozat, aztán az eredmény), a felület nem mozdul. */
+.kq-card.is-write { padding: 14px 16px 10px; gap: 2px; }
+.kq-card.is-write .kq-prompt.is-romaji { padding: 2px 0 0; font-size: 44px; }
+.kq-card.is-write .kq-feedback { min-height: 44px; }
+.kq-pad { display: flex; flex-direction: column; align-items: center; }
+.kq-pad .wr-stage { width: min(100%, 320px, 42vh); }
+.kq-pad .wr-status { margin-top: 10px; text-align: center; }
+.kq-pad .wr-tools { margin-top: 8px; }
+.kq-pad .kq-dunno { align-self: center; margin-top: 12px; }
+.kq-pad .kq-dunno:disabled { opacity: 0.4; }
+
+/* V13.140: a kana lapja (a tábla egy jelére koppintva): a vonássorrend nagyban, kiejtés és állapot,
+   alul a sor írása. Összevont hangnál a két jel egymás mellett, a második kisebb dobozban. */
+.kinfo-strokes { display: flex; justify-content: center; align-items: flex-end; gap: 14px; margin-top: 18px; }
+.kinfo-strokes .ks-box { --ks-size: clamp(148px, 26vh, 188px); }
+.kinfo-strokes.is-pair .ks-box { --ks-size: clamp(120px, 20vh, 148px); }
+.kinfo-strokes.is-pair .ks + .ks .ks-box { --ks-size: clamp(84px, 14vh, 104px); }
+.kinfo-note { margin-top: 6px; font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--text-2); text-align: center; }
+.kinfo-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.kinfo-speak { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.kinfo-status { font-size: 13px; font-weight: 700; line-height: 1.4; color: var(--text-3); text-align: right; }
+.kinfo-write [lang="ja"] { font-weight: 700; letter-spacing: 0.04em; }
+
 /* Statisztika */
 .kana-viz .viz-title { margin-bottom: 12px; }
 .kd-block + .kd-block { margin-top: 18px; }

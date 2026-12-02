@@ -1,27 +1,31 @@
-// LexiLearn – kana/views.js (V13.139)
+// LexiLearn – kana/views.js (V13.139, V13.140)
 // A Kana mód képernyői. A mód a fejléc ötödik gombja; ilyenkor a Kezdőlap, a Gyakorlás és a Statisztika
 // a saját kana nézetét mutatja (body.mode-kana), a szavas tartalom rejtve marad.
 //  - Kezdőlap: a megtanult kanák sávja írásonként, a Gyakorlás gomb, alatta a kana-tábla (hiragana /
-//    katakana); a cella színe a kana állapota, koppintásra felolvassa.
-//  - Gyakorlás: mit gyakorolsz (írás × csoport gyorsválasztó, egyenként a táblából), kérdésfajták,
-//    válaszadás, sorrend, kérdésszám, Kör indítása.
+//    katakana); a cella színe a kana állapota. V13.140: koppintásra alulról a kana lapja nyílik: a vonássorrend
+//    megrajzolódik, a jel felolvasódik, és innen indul a jel sorának írása.
+//  - Gyakorlás: mit gyakorolsz (írás × csoport gyorsválasztó, egyenként a táblából), kérdésfajták (olvasás,
+//    felismerés, V13.140-től írás), válaszadás, sorrend, kérdésszám, Kör indítása.
 //  - Kanák kiválasztása (alképernyő): a tábla kijelölő változata, soronként és csoportonként is.
 //  - Statisztika: megtanultak, pontosság, állapot írásonként, kérdésfajtánként, a legtöbbet hibázott
 //    kanák és a legutóbbi körök.
 import { fmtDay, fmtDuration, fmtNum } from '../core/dates.js';
 import { currentMode } from '../core/state.js';
 import { escHtml } from '../core/util.js';
+import { mountStrokes, playStrokes, strokeFigureHtml, warmKanaStrokes } from '../features/strokes.js';
 import { speakWord } from '../practice/tts.js';
 import { showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
-import { GROUPS, KANA, SCRIPTS, kanaIn, kanaOf } from './data.js';
+import { GROUPS, KANA, SCRIPTS, isWritable, kanaIn, kanaOf, rowOf } from './data.js';
+import { startKanaWriteRow } from './quiz.js';
 import {
-  COUNT_MAX, COUNT_MIN, DIRS, LEVELS, MASTER_STREAK, groupState, hardestKana, kanaData, kanaOpts, levelCounts, levelOf,
-  selectedSet, setKanaOpts, setSelection, toggleChars
+  COUNT_MAX, COUNT_MIN, DIRS, LEVELS, MASTER_STREAK, groupState, hardestKana, itemStats, kanaData, kanaOpts, levelCounts, levelOf,
+  questionPool, selectedSet, setKanaOpts, setSelection, toggleChars
 } from './store.js';
 
 const CHEVRON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>';
 const CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+const SPEAKER = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
 const ARROW = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
 const LEVEL_NAME = Object.fromEntries(LEVELS.map(l => [l.key, l.name]));
 
@@ -44,7 +48,7 @@ function cellHtml(k, mode, sel) {
     return `<button type="button" class="kt-cell${on ? ' is-on' : ''}" aria-pressed="${on}" onclick="toggleKanaChar('${k.char}')"><span class="kt-kana" lang="ja">${k.char}</span><span class="kt-romaji">${escHtml(k.romaji)}</span></button>`;
   }
   const lvl = levelOf(k.char);
-  return `<button type="button" class="kt-cell ${levelClass[lvl]}" onclick="speakKana('${k.char}')" aria-label="${k.char}, ${escHtml(k.romaji)}, ${LEVEL_NAME[lvl].toLowerCase()}"><span class="kt-kana" lang="ja">${k.char}</span><span class="kt-romaji">${escHtml(k.romaji)}</span></button>`;
+  return `<button type="button" class="kt-cell ${levelClass[lvl]}" onclick="openKanaInfo('${k.char}')" aria-haspopup="dialog" aria-label="${k.char}, ${escHtml(k.romaji)}, ${LEVEL_NAME[lvl].toLowerCase()}"><span class="kt-kana" lang="ja">${k.char}</span><span class="kt-romaji">${escHtml(k.romaji)}</span></button>`;
 }
 
 function rowToggleHtml(chars, label, sel) {
@@ -98,7 +102,8 @@ function progressRowHtml(script) {
 function renderKanaHome() {
   const o = kanaOpts();
   const m = levelCounts().mastered;
-  const qCount = Math.min(o.count, o.sel.length * o.dirs.length);
+  const qCount = Math.min(o.count, questionPool(o).length);
+  warmKanaStrokes(); // az íráshoz és a vonássorrendhez: offline is meglegyen
   setHtml('kana-home', `
     <div class="kana-page">
       <header class="kana-head">
@@ -126,6 +131,7 @@ function renderKanaHome() {
         <li><i class="kt-sw lv-bad"></i>Legutóbb hibás</li>
         <li><i class="kt-sw"></i>Új</li>
       </ul>
+      <p class="kana-note">Egy jelre koppintva megnézheted a vonássorrendjét, és gyakorolhatod a sora írását.</p>
     </div>`);
 }
 
@@ -137,6 +143,84 @@ function setKanaTable(script) {
 
 function speakKana(ch) {
   if (kanaOf(ch)) speakWord(ch, false);
+}
+
+/* ── A kana lapja (V13.140): vonássorrend, kiejtés, a sor írása ── */
+
+let _infoReturn = null;
+const infoHost = () => document.getElementById('kana-info-modal');
+
+function kanaInfoHtml(k) {
+  const glyphs = [...k.char];
+  const st = itemStats(k.char);
+  const group = GROUPS.find(g => g.key === k.group);
+  const row = rowOf(k.char).filter(x => isWritable(x.char));
+  const status = st && (st.c + st.w)
+    ? `${LEVEL_NAME[levelOf(k.char)]} · ${st.c} helyes, ${st.w} hibás válasz`
+    : 'Még nem gyakoroltad';
+  return `
+    <div class="wi-head">
+      <div class="wi-title">
+        <div class="wi-word" id="kana-info-char" lang="ja">${k.char}</div>
+        <div class="wi-sub">${escHtml(k.romaji)} · ${SCRIPTS[k.script]} · ${escHtml(group.name)}</div>
+      </div>
+      <button type="button" class="inspector-close" onclick="closeKanaInfo()" aria-label="Bezárás">×</button>
+    </div>
+    <div class="kinfo-strokes${glyphs.length > 1 ? ' is-pair' : ''}">${glyphs.map(strokeFigureHtml).join('')}</div>
+    ${glyphs.length > 1 ? `<p class="kinfo-note">Két jelből áll: <span lang="ja">${glyphs[0]}</span> és egy kis <span lang="ja">${glyphs[1]}</span>, ami fele akkora, és a sor aljához igazodik.</p>` : ''}
+    <div class="kinfo-meta">
+      <button type="button" class="wr-tool kinfo-speak" onclick="speakKana('${k.char}')">${SPEAKER}<span>Kiejtés</span></button>
+      <span class="kinfo-status">${escHtml(status)}</span>
+    </div>
+    ${row.length ? `<button type="button" class="hw-practice kinfo-write" onclick="writeKanaRow('${k.char}')">Írás gyakorlása · <span lang="ja">${row.map(x => x.char).join(' ')}</span></button>` : ''}`;
+}
+
+function openKanaInfo(ch) {
+  const k = kanaOf(ch);
+  const host = infoHost();
+  if (!k || !host) return;
+  if (!host.classList.contains('open')) _infoReturn = document.activeElement;
+  setHtml('kana-info-body', kanaInfoHtml(k));
+  host.classList.add('open');
+  host.setAttribute('aria-hidden', 'false');
+  // a vonások sorban: összevont hangnál a kis jel az első után jön
+  host.querySelectorAll('#kana-info-body .ks').forEach((fig, i) => {
+    const delay = 160 + i * 1500;
+    fig.dataset.loadDelay = String(delay);
+    mountStrokes(fig);
+    playStrokes(fig, delay);
+  });
+  speakKana(ch);
+  setTimeout(() => host.querySelector('.inspector-close')?.focus({ preventScroll: true }), 30);
+}
+
+function closeKanaInfo() {
+  const host = infoHost();
+  if (!host || !host.classList.contains('open')) return;
+  host.classList.remove('open');
+  host.setAttribute('aria-hidden', 'true');
+  if (_infoReturn && document.contains(_infoReturn)) {
+    try { _infoReturn.focus({ preventScroll: true }); } catch (e) { /* régi böngésző */ }
+  }
+  _infoReturn = null;
+}
+const isKanaInfoOpen = () => !!infoHost()?.classList.contains('open');
+
+// A lapról: a jel sorának írása (a kör beállításaihoz nem nyúl)
+function writeKanaRow(ch) {
+  _infoReturn = null;
+  closeKanaInfo();
+  startKanaWriteRow(ch);
+}
+
+if (typeof document !== 'undefined') {
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && isKanaInfoOpen()) { e.preventDefault(); closeKanaInfo(); }
+  });
+  document.addEventListener('click', e => {
+    const host = infoHost();
+    if (host && e.target === host && isKanaInfoOpen()) closeKanaInfo(); // a sötétített háttérre koppintva
+  });
 }
 
 /* ── Gyakorlás fül ───────────────────────────────────────── */
@@ -161,11 +245,12 @@ function renderKanaPractice() {
   const o = kanaOpts();
   const sel = new Set(o.sel);
   const nh = o.sel.filter(ch => kanaOf(ch).script === 'h').length;
-  const available = o.sel.length * o.dirs.length;
+  const available = questionPool(o).length;
   const count = Math.min(o.count, available);
-  const dirToggle = (key, title, sub) => `
+  const yoonPicked = o.sel.filter(ch => !isWritable(ch)).length;
+  const dirToggle = (key, title, sub, ja = true) => `
     <button class="pf-toggle kana-dir" role="switch" aria-checked="${o.dirs.includes(key)}" onclick="toggleKanaDir('${key}')">
-      <span>${title} <small lang="ja">${sub}</small></span>
+      <span>${title} <small${ja ? ' lang="ja"' : ''}>${sub}</small></span>
       <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
     </button>`;
   setHtml('kana-practice', `
@@ -188,6 +273,8 @@ function renderKanaPractice() {
         <h2 class="pf-title" id="kp-dirs">Kérdések</h2>
         ${dirToggle('read', 'Olvasás', 'かな → romaji')}
         ${dirToggle('rec', 'Felismerés', 'romaji → かな')}
+        ${dirToggle('write', 'Írás', 'romaji → rajzolva', false)}
+        ${o.dirs.includes('write') ? `<p class="pf-text kana-seg-note">Ujjal rajzolod meg a jelet, vonásonként, a helyes sorrendben.${yoonPicked ? ' Az összevont hangok (きゃ, しゅ…) két jelből állnak, ezeket az írás kihagyja.' : ''}</p>` : ''}
       </section>
       <section class="pf-section" aria-labelledby="kp-input">
         <h2 class="pf-title" id="kp-input">Válaszadás</h2>
@@ -209,7 +296,7 @@ function renderKanaPractice() {
       </section>
       <div class="kana-start">
         <button class="cta-learn cta-compact" onclick="startKanaRound()" ${available ? '' : 'disabled'}>
-          <span class="cta-main">${available ? `Kör indítása · ${count} kérdés` : 'Válassz ki legalább egy kanát'}</span>
+          <span class="cta-main">${available ? `Kör indítása · ${count} kérdés` : o.sel.length ? 'Az összevont hangokat az írás kihagyja' : 'Válassz ki legalább egy kanát'}</span>
         </button>
       </div>
     </div>`);
@@ -233,7 +320,7 @@ function setKanaInput(v) { if (v === 'choice' || v === 'type') { setKanaOpts({ i
 function setKanaOrder(v) { if (v === 'smart' || v === 'random') { setKanaOpts({ order: v }); rerenderPractice(); } }
 function stepKanaCount(delta) {
   const o = kanaOpts();
-  const base = Math.min(o.count, Math.max(COUNT_MIN, o.sel.length * o.dirs.length));
+  const base = Math.min(o.count, Math.max(COUNT_MIN, questionPool(o).length));
   setKanaOpts({ count: Math.max(COUNT_MIN, Math.min(COUNT_MAX, Math.round((base + delta) / 5) * 5)) });
   rerenderPractice();
 }
@@ -311,7 +398,7 @@ function renderKanaStats() {
       </div>`);
     return;
   }
-  const accRows = [['h', 'read'], ['h', 'rec'], ['k', 'read'], ['k', 'rec']].map(([s, dir]) => {
+  const accRows = ['h', 'k'].flatMap(s => Object.keys(DIRS).map(dir => [s, dir])).map(([s, dir]) => {
     const t = totals[`${s}-${dir}`];
     if (!t || !(t.c + t.w)) return '';
     const n = t.c + t.w;
@@ -365,7 +452,7 @@ function practiceHardestKana() {
 }
 
 export {
-  kanaSelectBack, kanaTableHtml, openKanaSelect, practiceHardestKana, renderKanaHome, renderKanaPractice, renderKanaSelect,
-  renderKanaStats, setKanaInput, setKanaOrder, setKanaSelTable, setKanaTable, speakKana, stepKanaCount, toggleKanaChar, toggleKanaDir,
-  toggleKanaGroup, toggleKanaRow
+  closeKanaInfo, isKanaInfoOpen, kanaSelectBack, kanaTableHtml, openKanaInfo, openKanaSelect, practiceHardestKana, renderKanaHome,
+  renderKanaPractice, renderKanaSelect, renderKanaStats, setKanaInput, setKanaOrder, setKanaSelTable, setKanaTable, speakKana, stepKanaCount,
+  toggleKanaChar, toggleKanaDir, toggleKanaGroup, toggleKanaRow, writeKanaRow
 };

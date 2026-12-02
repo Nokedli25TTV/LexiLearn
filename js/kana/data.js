@@ -3,6 +3,7 @@
 // félzöngés 5, összevont hangok 36), a táblabeli helyükkel. A katakana a hiragana kódpontjából jön (+0x60).
 // Romaji: Hepburn a kijelzésben; gépelésnél a kunrei alakot is elfogadjuk (si, ti, tu, hu, zi, sya…).
 // Az azonos hangzásúak (じ/ぢ, ず/づ, お/を, じゃ/ぢゃ) nem lehetnek egymás rossz válaszai.
+// V13.140: írni az egyjegyű kanákat lehet (írásonként 71); az összevont hang két jel (き + ゃ), az írásnál kimarad.
 
 const COLS = ['a', 'i', 'u', 'e', 'o'];
 const YOON_COLS = ['ya', 'yu', 'yo'];
@@ -93,6 +94,9 @@ const KANA = build();
 const KANA_BY_CHAR = new Map(KANA.map(k => [k.char, k]));
 const kanaOf = ch => KANA_BY_CHAR.get(ch) || null;
 const kanaIn = (script, group) => KANA.filter(k => k.script === script && (!group || k.group === group));
+const isWritable = ch => { const k = kanaOf(ch); return !!k && k.group !== 'yoon'; };
+// A kana sora a táblában (ugyanaz az írás, csoport és sor), a tábla sorrendjében: か → か き く け こ
+const rowOf = ch => { const k = kanaOf(ch); return k ? KANA.filter(x => x.script === k.script && x.group === k.group && x.row === k.row) : []; };
 
 // Gépelt válasz: kisbetű, szóköz, kötőjel és aposztróf nélkül; a hosszú magánhangzó jele (ā) is egyszerűsödik
 const normRomaji = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[\s'’\-.]/g, '');
@@ -117,4 +121,4 @@ function distractorPool(k) {
   return out;
 }
 
-export { COLS, GROUPS, KANA, SCRIPTS, YOON_COLS, distractorPool, isAccepted, kanaIn, kanaOf, normRomaji, primary };
+export { COLS, GROUPS, KANA, SCRIPTS, YOON_COLS, distractorPool, isAccepted, isWritable, kanaIn, kanaOf, normRomaji, primary, rowOf };

@@ -2,21 +2,24 @@
 // V13.9: KANDZSI VONÁSSORREND a tanuló és az ismétlő kártya hátoldalán.
 // Adat: a KanjiVG útvonalai (© Ulrich Apel, CC BY-SA 3.0, https://kanjivg.tagaini.net), JLPT-szintenként
 // egy-egy JSON fájlban (kanjivg/n5.json … n1.json; előállítja: tools/build-kanjivg.mjs), V13.23-tól a
-// kandzsik között nem szereplő radikáloké a kanjivg/radicals.json-ban (tools/build-radicals.mjs).
+// kandzsik között nem szereplő radikáloké a kanjivg/radicals.json-ban (tools/build-radicals.mjs), V13.140-től
+// a kanáké (hiragana, katakana és a kis ゃゅょ) a kanjivg/kana.json-ban (tools/build-kana-strokes.mjs).
 // Egy szint fájlja akkor töltődik le, amikor az első ilyen kandzsi kártya megjelenik; a service worker
 // külön, verziófüggetlen gyorsítótárban tartja, így offline is megmarad.
 // Megfordításkor a vonások sorban megrajzolódnak a halvány teljes alak fölött, számozva; az épp
 // rajzolódó vonás zöld, utána tintaszínű lesz. prefers-reduced-motion alatt a kész, számozott ábra látszik.
 import { KANJI_DATA, RADICALS_DATA } from '../core/data.js';
 import { escHtml } from '../core/util.js';
+import { KANA } from '../kana/data.js';
 
-const LEVELS = ['n5', 'n4', 'n3', 'n2', 'n1', 'radicals'];
+const LEVELS = ['n5', 'n4', 'n3', 'n2', 'n1', 'radicals']; // a háttérben előtöltött kandzsi-fájlok (a kana.json nem)
 const FLIP_DELAY = 380; // a kártya fordulásának (520 ms) nagyjából a felénél kezd rajzolni
 const GAP = 80;         // szünet két vonás között (ms)
 const MAX_TOTAL = 5200; // a sok vonásos kandzsi se tartson sokáig: az egészet ebbe sűrítjük
 
 const levelOf = new Map(KANJI_DATA.map(k => [k.kanji, String(k.jlpt || 'N1').toLowerCase()]));
 RADICALS_DATA.forEach(r => { if (!levelOf.has(r.radical)) levelOf.set(r.radical, 'radicals'); });
+KANA.forEach(k => [...k.char].forEach(ch => { if (!levelOf.has(ch)) levelOf.set(ch, 'kana'); }));
 const files = new Map(); // szint → Promise<{ kandzsi: [[útvonal, x, y], …] } | null>
 let warmed = false;
 
@@ -44,6 +47,7 @@ function loadStrokes(kanji) {
 
 // Az első kandzsi kártya után a többi szint fájlját is letölti a háttérben (a service worker eltárolja),
 // így útközben, térerő nélkül is megvan minden vonássorrend. Adatforgalom-kímélő módban nem.
+// A kana nem indítja (a Kana mód a saját kis fájlját tölti elő: warmKanaStrokes).
 function warmStrokeCache() {
   if (warmed || typeof fetch !== 'function') return;
   warmed = true;
@@ -51,6 +55,14 @@ function warmStrokeCache() {
   const run = () => LEVELS.filter(l => !files.has(l)).forEach(l => fetch(`kanjivg/${l}.json`).catch(() => {}));
   if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 8000 });
   else setTimeout(run, 3000);
+}
+
+// V13.140: a Kana mód megnyitásakor a kanák vonásai (46 KB) előre letöltődnek, hogy az írás offline is menjen
+function warmKanaStrokes() {
+  if (typeof fetch !== 'function' || files.has('kana')) return;
+  const run = () => loadLevel('kana');
+  if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 4000 });
+  else setTimeout(run, 1500);
 }
 
 // A kártya hátoldalára kerülő ábra. Amíg az adat nem jön meg (vagy ha nincs), a kandzsi betűként látszik.
@@ -113,9 +125,10 @@ function mountStrokes(root) {
     ks.querySelector('.ks-count').textContent = `${strokes.length} vonás`;
     ks.querySelector('.ks-replay').hidden = false;
     ks.classList.add('is-ready');
-    if (ks.dataset.want) playStrokes(ks, 120); // a kártya már meg van fordítva: most indul
+    // a kártya már meg van fordítva: most indul (data-load-delay: a hívó saját késleltetése, pl. a kana-lap második jele)
+    if (ks.dataset.want) playStrokes(ks, Number(ks.dataset.loadDelay) || 120);
   });
-  warmStrokeCache();
+  if (levelOf.get(kanji) !== 'kana') warmStrokeCache();
 }
 
 // Kezdés a hátoldal megjelenésekor (delay: a fordulás ideje) vagy az Újrajátszás gombra
@@ -146,4 +159,4 @@ function replayStrokes(btn) {
   playStrokes(btn && btn.closest('.ks'), 0);
 }
 
-export { hasStrokeData, loadStrokes, mountStrokes, playStrokes, replayStrokes, stopStrokes, strokeFigureHtml, warmStrokeCache };
+export { hasStrokeData, loadStrokes, mountStrokes, playStrokes, replayStrokes, stopStrokes, strokeFigureHtml, warmKanaStrokes, warmStrokeCache };
