@@ -1597,6 +1597,33 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
 .review-controls.is-miss .review-miss { display: grid; gap: 4px; }
 .review-next-note { display: block; margin-top: 2px; font-size: 12px; font-weight: 700; }
 .learn-meaning.review-prompt { margin-top: 0; font-size: 28px; }
+/* V13.142: a japán szó romajija a szem gomb mögött (az előoldalon). Rejtve kis kör, felfedve pirula a romajival;
+   a sor magassága nem változik, így a szó nem ugrik. A gomb nem fordítja a kártyát (data-no-swipe). */
+.review-romaji {
+  position: relative;
+  margin-top: 12px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+.review-romaji::before { content: ''; position: absolute; inset: -2px; } /* 44px-es érintési felület */
+.review-romaji.is-on { padding: 0 16px 0 12px; background: var(--primary-dim); color: var(--primary-h); }
+.review-romaji-text { font-size: 19px; font-weight: 700; line-height: 1; }
+.review-romaji-text[hidden] { display: none; }
+.review-romaji:focus-visible { outline: 2px solid var(--primary-h); outline-offset: 2px; }
+@media (hover: hover) { .review-romaji:not(.is-on):hover { background: var(--border); color: var(--text); } }
+.learn-card.flipped .learn-front .review-romaji { visibility: hidden; } /* a hátoldal mögött ne legyen fókuszálható */
 /* Gépelésnél és választásnál alacsonyabb kártya: alatta a mező (és a billentyűzet) vagy a négy gomb is elfér */
 .review-stage.is-answering .learn-card { height: min(40vh, 330px); min-height: 230px; }
 .review-controls.is-answered .kana-preview { display: none; }

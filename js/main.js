@@ -1,4 +1,4 @@
-// LexiLearn – belépési pont (V13.141)
+// LexiLearn – belépési pont (V13.142)
 // 1) betölti az összes modult, 2) az inline eseménykezelőknek (onclick="…") és a
 // firebase-sync.js-nek a window-ra teszi a szükséges függvényeket, 3) elindítja az appot
 // ugyanabban a sorrendben, ahogy az egykori app.js tette.
@@ -28,7 +28,7 @@ import './features/streak.js';
 import './habit/goal.js';
 import { clearFilters, openCurrentLesson, openPoolSource, renderHome, restoreStreak } from './habit/home.js';
 import { learnSwipe, speakLearnWord, startLearnSession, startTodayReview } from './habit/learn.js';
-import { acceptReviewAnswer, flipReviewCard, pickReviewOption, rateReview, speakReviewWord, startReviewSession, submitReviewAnswer } from './habit/review.js';
+import { acceptReviewAnswer, flipReviewCard, pickReviewOption, rateReview, speakReviewWord, startReviewSession, submitReviewAnswer, toggleReviewRomaji } from './habit/review.js';
 import { RENAMED_WORDS, seedSrsAll } from './core/storage.js';
 import { setGoalDate, setPathGoalDate, setPathTarget, showGoalScreen } from './goal/view.js';
 import { setDirection, setPracticeOption, toggleDockSettings } from './library/dock.js';
@@ -182,6 +182,7 @@ Object.assign(window, {
   pickReviewOption,
   acceptReviewAnswer,
   speakReviewWord,
+  toggleReviewRomaji, // V13.142: a romaji csak a szem gombra látszik az ismétlő kártyán
   seedSrsAll,
   lexiRenamedWords: RENAMED_WORDS, // V13.18: a firebase-sync.js így a régi alakú felhőszót is párosítja
   showGoalScreen,
@@ -212,7 +213,7 @@ Object.assign(window, {
 /* ══════════════════════════════════════════════════════
    DEBUG ÉS BIZTONSÁGI ELLENŐRZÉS
 ══════════════════════════════════════════════════════ */
-console.log("[LexiLearn] V13.141 indítása...");
+console.log("[LexiLearn] V13.142 indítása...");
 initV6Features();
 initViewportFix(); // V13.20: iOS 26 standalone – a fix sávok ne csússzanak el a billentyűzet után
 initLibraryEvents();
