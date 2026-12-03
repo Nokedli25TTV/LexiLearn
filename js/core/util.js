@@ -32,4 +32,13 @@ function az(n) {
   return d === '1' || d[0] === '5' || (d[0] === '1' && (d.length === 4 || d.length === 7)) ? 'az' : 'a';
 }
 
-export { az, downloadText, escHtml, escRegex, japaneseBackLine, jsArg, shuffle };
+// V13.144: a válaszgomb osztálya és nyelve. A japán (kana, kandzsi) lehetőség lang="ja"-t kap (helyes betűkép,
+// nagyobb betű), az egyetlen írásjegyből álló még nagyobbat (kandzsi, radikál).
+const JA_TEXT = /[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]/;
+function optionAttrs(text) {
+  const s = String(text ?? '');
+  if (!JA_TEXT.test(s)) return 'class="opt-btn"';
+  return `class="opt-btn${[...s].length === 1 ? ' opt-char' : ''}" lang="ja"`;
+}
+
+export { az, downloadText, escHtml, escRegex, japaneseBackLine, jsArg, optionAttrs, shuffle };

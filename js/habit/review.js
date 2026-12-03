@@ -17,7 +17,7 @@ import { fillMissNote, infoButtonHtml, isWordInfoOpen } from '../features/word-i
 import { kanjiLinksHtml, wordWriting } from '../features/kanji-links.js';
 import { currentMode, isCharMode, NEW_ITEMS, state, unitOf } from '../core/state.js';
 import { saveStats, saveWords } from '../core/storage.js';
-import { escHtml, japaneseBackLine, shuffle } from '../core/util.js';
+import { escHtml, japaneseBackLine, optionAttrs, shuffle } from '../core/util.js';
 import { mountStrokes, playStrokes, stopStrokes, strokeFigureHtml } from '../features/strokes.js';
 import { AGAIN, HARD, GOOD, EASY } from '../srs/fsrs.js';
 import { MATURE_DAYS } from '../goal/jlpt.js';
@@ -128,7 +128,7 @@ function controlsHtml(style, rev, preview) {
       </form>`
     : `<div class="review-ask">
         <div class="options-grid review-options">
-          ${p.card.options.map((o, i) => `<button class="opt-btn" data-i="${i}" ${rev && currentMode === 'japanese' ? 'lang="ja"' : ''} onclick="pickReviewOption(${i})">${escHtml(o)}</button>`).join('')}
+          ${p.card.options.map((o, i) => `<button ${optionAttrs(o)} data-i="${i}" onclick="pickReviewOption(${i})">${escHtml(o)}</button>`).join('')}
         </div>
         <button type="button" class="dont-know" onclick="pickReviewOption(-1)">Nem tudom</button>
       </div>`;

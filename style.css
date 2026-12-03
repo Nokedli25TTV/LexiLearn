@@ -164,7 +164,10 @@ body, .app-header, .card, .modal, .q-card, .search-input, .sort-select, .btn, .m
 .kanji-display { font-size: 64px !important; margin-bottom: 0 !important; }
 
 .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-.opt-btn { padding: 15px 10px; border-radius: 13px; border: 2px solid var(--border); background: var(--bg); font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; color: var(--text); text-align: center; }
+.opt-btn { padding: 15px 10px; border-radius: 13px; border: 2px solid var(--border); background: var(--bg); font-family: 'Nunito', sans-serif; font-size: 17px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; cursor: pointer; color: var(--text); text-align: center; }
+/* V13.144: a japán lehetőség nagyobb (kana, kandzsi), az egy írásjegyből álló még nagyobb */
+.opt-btn[lang="ja"] { font-size: 21px; font-weight: 700; }
+.opt-btn.opt-char { font-size: 32px; font-weight: 500; line-height: 1.1; padding-top: 10px; padding-bottom: 10px; }
 .opt-btn.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); }
 .opt-btn.wrong { background: var(--error-bg); border-color: var(--error); color: var(--error); }
 .dont-know { color: var(--text-3); font-size: 13px; font-weight: 600; background: transparent; border: none; cursor: pointer; font-family: 'Nunito', sans-serif; padding: 8px 16px; border-radius: 8px; width: 100%; }
@@ -1639,15 +1642,11 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
 /* Válasz után a hátoldal kevesebb belső margóval: a felső sarokban a zászló és az „i” fér el */
 .review-stage.is-answering .learn-back { padding: 54px 18px 22px; }
 
-/* V13.143: választós ismétlés. A négy lehetőség 2×2-es rácsban, olvasható betűvel (magyarul 17px, japánul 21px);
+/* V13.143: választós ismétlés. A négy lehetőség 2×2-es rácsban, olvasható betűvel (magyarul 17px, japánul 21px, V13.144-től minden kvízben);
    a „Nem tudom” helyén már válasz előtt ott a hely az eredménynek (ítélet + értékelés), így válaszkor
    semmi nem ugrik, és a képernyőre a válasz utáni állapot is ráfér. */
 .options-grid.review-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.review-options .opt-btn {
-  min-height: 64px; padding: 8px 10px; border-radius: 16px;
-  font-size: 17px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere;
-}
-.review-options .opt-btn[lang="ja"] { font-size: 21px; font-weight: 700; }
+.review-options .opt-btn { min-height: 64px; padding: 8px 10px; border-radius: 16px; } /* a betűméret az .opt-btn-é (V13.144) */
 .review-controls.is-choice { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
 .review-controls.is-choice .review-ask { display: contents; }
 .review-controls.is-choice .review-options { grid-row: 1; grid-column: 1; }

@@ -4,7 +4,7 @@ import { JAPANESE_SENTENCES, english_sentences2 } from '../core/data.js';
 import { todayKey } from '../core/dates.js';
 import { currentMode, diffOrder, isCharMode, state, unitOf } from '../core/state.js';
 import { saveStats, saveWords } from '../core/storage.js';
-import { escHtml, escRegex, jsArg, shuffle } from '../core/util.js';
+import { escHtml, escRegex, jsArg, optionAttrs, shuffle } from '../core/util.js';
 import { checkDailyReset, renderDailyQuests, updateQuestProgress } from '../features/quests.js';
 import { getPracticeOptions, practiceTypesFor } from '../library/dock.js';
 import { statusFilter } from '../library/filters.js';
@@ -341,7 +341,7 @@ function showQuestion() {
       </div>
       
       <div class="options-grid" style="margin-top: 25px;">
-        ${options.map(opt => `<button class="opt-btn" onclick="checkSentenceAnswer(this, '${escHtml(opt)}')">${escHtml(opt)}</button>`).join('')}
+        ${options.map(opt => `<button ${optionAttrs(opt)} onclick="checkSentenceAnswer(this, '${escHtml(opt)}')">${escHtml(opt)}</button>`).join('')}
       </div>
       <button class="dont-know" onclick="checkSentenceAnswer(null, null)">Nem tudom</button>
     `;
@@ -362,7 +362,7 @@ function showQuestion() {
         </button>
       </div>
       <div class="options-grid">
-        ${options.map(opt => `<button class="opt-btn" onclick="checkAnswer(this,'${escHtml(opt)}','${escHtml(correctText)}')">${escHtml(opt)}</button>`).join('')}
+        ${options.map(opt => `<button ${optionAttrs(opt)} onclick="checkAnswer(this,'${escHtml(opt)}','${escHtml(correctText)}')">${escHtml(opt)}</button>`).join('')}
       </div>
       <button class="dont-know" onclick="checkAnswer(null,null,'${escHtml(correctText)}')">Nem tudom</button>
     `;
@@ -383,7 +383,7 @@ function showQuestion() {
         <div class="listen-word" id="listen-word" aria-live="polite"></div>
       </div>
       <div class="options-grid">
-        ${options.map(opt => `<button class="opt-btn" onclick="checkAnswer(this,'${escHtml(opt)}','${escHtml(word.hu)}')">${escHtml(opt)}</button>`).join('')}
+        ${options.map(opt => `<button ${optionAttrs(opt)} onclick="checkAnswer(this,'${escHtml(opt)}','${escHtml(word.hu)}')">${escHtml(opt)}</button>`).join('')}
       </div>
       <button class="dont-know" onclick="checkAnswer(null,null,'${escHtml(word.hu)}')">Nem tudom</button>
     `;

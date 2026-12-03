@@ -359,6 +359,9 @@ A heti pöttysor alatt, csak a kimaradt nap utáni napon (tegnap kimaradt, tegna
 ### Tanuló kártya (Signature Component)
 28px-es kártya, ami követi az ujjat: jobbra "Tudom", balra "Még nem" pecsét jelenik meg a húzás mértékével, küszöb felett kirepül. Elöl a szó, japánul a romaji a szem gomb mögött (V13.143, mint az ismétlő kártyán). Koppintásra megfordul (jelentés + példamondat; kandzsi módban fölötte a vonássorrend). A "Tudom" csak elkezdi a szót (Tanulás alatt, V13.27): megtanult akkor lesz, ha a gyakorlásban ötször egymás után eltalálod, és csak ezután kerül az ismétlésbe (V13.97; előtte két sikeres ismétlés is elég volt). A vége képernyő ezért "N új szó elkezdve", alatta egy csendes sor a szabályról.
 
+### Válaszgomb (kvíz, V13.144)
+A választós kérdések négy lehetősége mindenhol ugyanaz a gomb (Gyakorlás: klasszikus, gyors ismétlés, mondat-kiegészítés, hallás; Lecke-zárás; ismétlés): 2px-es keret, 13px lekerekítés (az ismétlésben 16px), legalább 52px magas (az ismétlésben 64px). Betű: magyarul / angolul 17px 800, japánul (kana, kandzsi) 21px 700 `lang="ja"`-val, egyetlen írásjegy (kandzsi, radikál) 32px 500. A nyelvet a lehetőség szövege dönti el (`optionAttrs`, `js/core/util.js`); a hosszú jelentés több sorba tördel. A korábbi 14px telefonon nehezen olvasható volt.
+
 ### 3D kártya (Gyakorlás, V13.34)
 A gyakorlás önértékelős kártyája: elöl a forrás, hátul a cél és a példamondat, sarokban a „MAGYAR” / „FORRÁS” jelölő, a hátoldalon az „i” gomb, elöl alul a „Koppints vagy húzd el” tipp.
 - **Főszöveg a hosszával:** három méret, nem folyékony skála (`fcMainSizeClass` az `engine.js`-ben): alap 42px (mobilon 32px), `is-long` 34 / 26px, `is-very-long` 28 / 22px. Latin írásnál 16 és 30 karakter fölött vált, kanánál 8 és 10 fölött (a kana szóhatár nélkül törne). Kandzsi módban a kandzsi oldal marad 64 / 50px. Több sornál kiegyensúlyozott tördelés (`text-wrap: balance`), szó közepén csak végső esetben tör.
