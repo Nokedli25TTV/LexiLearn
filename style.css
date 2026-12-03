@@ -1597,9 +1597,9 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
 .review-controls.is-miss .review-miss { display: grid; gap: 4px; }
 .review-next-note { display: block; margin-top: 2px; font-size: 12px; font-weight: 700; }
 .learn-meaning.review-prompt { margin-top: 0; font-size: 28px; }
-/* V13.142: a japán szó romajija a szem gomb mögött (az előoldalon). Rejtve kis kör, felfedve pirula a romajival;
+/* V13.142: a japán szó romajija a szem gomb mögött (az ismétlő és a tanuló kártya előoldalán). Rejtve kis kör, felfedve pirula a romajival;
    a sor magassága nem változik, így a szó nem ugrik. A gomb nem fordítja a kártyát (data-no-swipe). */
-.review-romaji {
+.romaji-peek {
   position: relative;
   margin-top: 12px;
   min-width: 40px;
@@ -1617,15 +1617,56 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
   cursor: pointer;
   transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
 }
-.review-romaji::before { content: ''; position: absolute; inset: -2px; } /* 44px-es érintési felület */
-.review-romaji.is-on { padding: 0 16px 0 12px; background: var(--primary-dim); color: var(--primary-h); }
-.review-romaji-text { font-size: 19px; font-weight: 700; line-height: 1; }
-.review-romaji-text[hidden] { display: none; }
-.review-romaji:focus-visible { outline: 2px solid var(--primary-h); outline-offset: 2px; }
-@media (hover: hover) { .review-romaji:not(.is-on):hover { background: var(--border); color: var(--text); } }
-.learn-card.flipped .learn-front .review-romaji { visibility: hidden; } /* a hátoldal mögött ne legyen fókuszálható */
+.romaji-peek::before { content: ''; position: absolute; inset: -2px; } /* 44px-es érintési felület */
+.romaji-peek.is-on { padding: 0 16px 0 12px; background: var(--primary-dim); color: var(--primary-h); }
+.romaji-peek-text { font-size: 19px; font-weight: 700; line-height: 1; }
+.romaji-peek-text[hidden] { display: none; }
+.romaji-peek:focus-visible { outline: 2px solid var(--primary-h); outline-offset: 2px; }
+@media (hover: hover) { .romaji-peek:not(.is-on):hover { background: var(--border); color: var(--text); } }
+.learn-card.flipped .learn-front .romaji-peek { visibility: hidden; } /* a hátoldal mögött ne legyen fókuszálható */
 /* Gépelésnél és választásnál alacsonyabb kártya: alatta a mező (és a billentyűzet) vagy a négy gomb is elfér */
 .review-stage.is-answering .learn-card { height: min(40vh, 330px); min-height: 230px; }
+
+/* V13.143: a tanuló és az ismétlő kártya egy képernyőre fér, görgetés nélkül. A gyakorló képernyő pontosan
+   a kijelző magassága; a kártya a szokásos magasságáról indul, és ha a gombok alatta nem férnének el,
+   annyival kisebb lesz (legfeljebb 220px-ig). A gombok és a „Még N kártya” sor sosem nyomódik össze. */
+#screen-practice.active:has(.learn-stage) { display: flex; flex-direction: column; height: 100vh; height: 100dvh; min-height: 0; }
+#screen-practice:has(.learn-stage) .practice-top { flex: none; }
+#screen-practice:has(.learn-stage) .question-area { flex: 1 1 auto; min-height: 0; padding: 14px 16px calc(14px + var(--safe-b)); }
+#screen-practice .learn-stage { flex: 0 1 auto; min-height: 0; gap: 14px; }
+#screen-practice .learn-stage > * { flex: none; }
+#screen-practice .learn-stage > .learn-card { flex: 0 1 auto; min-height: 220px; }
+/* Válasz után a hátoldal kevesebb belső margóval: a felső sarokban a zászló és az „i” fér el */
+.review-stage.is-answering .learn-back { padding: 54px 18px 22px; }
+
+/* V13.143: választós ismétlés. A négy lehetőség 2×2-es rácsban, olvasható betűvel (magyarul 17px, japánul 21px);
+   a „Nem tudom” helyén már válasz előtt ott a hely az eredménynek (ítélet + értékelés), így válaszkor
+   semmi nem ugrik, és a képernyőre a válasz utáni állapot is ráfér. */
+.options-grid.review-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.review-options .opt-btn {
+  min-height: 64px; padding: 8px 10px; border-radius: 16px;
+  font-size: 17px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere;
+}
+.review-options .opt-btn[lang="ja"] { font-size: 21px; font-weight: 700; }
+.review-controls.is-choice { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
+.review-controls.is-choice .review-ask { display: contents; }
+.review-controls.is-choice .review-options { grid-row: 1; grid-column: 1; }
+.review-controls.is-choice .dont-know,
+.review-controls.is-choice .review-after { grid-row: 2; grid-column: 1; }
+.review-controls.is-choice .dont-know { align-self: start; justify-self: center; margin-top: 0; }
+.review-controls.is-choice:not(.is-answered) .review-after { display: flex; flex-direction: column; gap: 10px; visibility: hidden; }
+.review-controls.is-choice .review-verdict { min-height: 20px; line-height: 20px; }
+.review-stage:has(.review-controls.is-miss) .learn-left { display: none; } /* a helyén a hiba magyarázata */
+/* Hibás választás után az ítélet csak felolvasva szól (a zöld kiemelés mutatja a helyeset), hogy a Tovább és
+   a magyarázat a lehetőségek elmozdulása nélkül elférjen */
+.review-controls.is-choice.is-miss .review-verdict {
+  position: absolute; width: 1px; height: 1px; min-height: 0; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+/* Telefonon a kártya fent kezdődik: ha válasz után a kártya alá több kerül, a fenti rész nem mozdul */
+@media (max-width: 680px) {
+  #screen-practice:has(.learn-stage) .question-area { justify-content: flex-start; }
+}
 .review-controls.is-answered .kana-preview { display: none; }
 
 .review-rate { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }

@@ -1,4 +1,4 @@
-// V13.142: az ismétlő kártyán a japán szó romajija nincs kiírva, hogy a kanát olvasd. A szem gombbal lehet
+// V13.142: az ismétlő kártyán (V13.143-tól a Tanulás kártyáján is) a japán szó romajija nincs kiírva, hogy a kanát olvasd. A szem gombbal lehet
 // megnézni (mint a Gyakorlásban): a gomb nem fordítja meg a kártyát, újra koppintva elrejti, és minden új
 // kártya rejtve indul. A hátoldalon (a válasz után) a romaji továbbra is ott van; a fordított kártya
 // előoldalán (magyar jelentés) nincs mit felfedni.
@@ -32,13 +32,13 @@ it('ismétlés: a romaji csak a szem gombra látszik, kártyánként újra rejtv
   expect(ja.practice.queue).toEqual([a.id, b.id, c.id, `r:${r.id}`]);
   const card = () => doc.getElementById('review-card');
   const front = () => card().querySelector('.learn-front');
-  const eye = () => front().querySelector('.review-romaji');
-  const romaji = () => eye().querySelector('.review-romaji-text');
+  const eye = () => front().querySelector('.romaji-peek');
+  const romaji = () => eye().querySelector('.romaji-peek-text');
 
   // Előoldal: a kana igen, a romaji nem látszik; a szem gomb kikapcsolva
   expect(front().querySelector('.learn-word').textContent).toBe(a.en);
   expect(front().querySelector('.learn-reading')).toBeNull();
-  expect(eye().getAttribute('onclick')).toBe('toggleReviewRomaji()'); // a jsdom az inline kezelőt nem futtatja
+  expect(eye().getAttribute('onclick')).toBe('toggleRomajiPeek(this)'); // a jsdom az inline kezelőt nem futtatja
   expect(eye().hasAttribute('data-no-swipe')).toBe(true);
   expect(eye().getAttribute('aria-pressed')).toBe('false');
   expect(eye().getAttribute('aria-label')).toBe('Romaji felfedése');
@@ -54,17 +54,17 @@ it('ismétlés: a romaji csak a szem gombra látszik, kártyánként újra rejtv
   expect(card().classList.contains('flipped')).toBe(false);
 
   // Felfedés, majd elrejtés; közben a kártya és az értékelés érintetlen
-  win.toggleReviewRomaji();
+  win.toggleRomajiPeek(eye());
   expect(romaji().hidden).toBe(false);
   expect(eye().getAttribute('aria-pressed')).toBe('true');
   expect(eye().getAttribute('aria-label')).toBe('Romaji elrejtése');
   expect(eye().classList.contains('is-on')).toBe(true);
   expect(card().classList.contains('flipped')).toBe(false);
   expect(doc.querySelector('.review-controls.is-revealed')).toBeNull();
-  win.toggleReviewRomaji();
+  win.toggleRomajiPeek(eye());
   expect(romaji().hidden).toBe(true);
   expect(eye().getAttribute('aria-pressed')).toBe('false');
-  win.toggleReviewRomaji();
+  win.toggleRomajiPeek(eye());
 
   // A hátoldalon a válasszal együtt a romaji is ott van; a kártyára koppintás fordít
   tap(card());
@@ -86,10 +86,11 @@ it('ismétlés: a romaji csak a szem gombra látszik, kártyánként újra rejtv
   await wait(300);
   expect(ja.practice.queue[0]).toBe(c.id);
   expect(ja.practice.card.style).toBe('type');
+  expect(doc.querySelector('.review-stage').classList.contains('is-type')).toBe(true);
   expect(romaji().hidden).toBe(true);
   const input = doc.getElementById('review-input');
   input.value = 'valami';
-  win.toggleReviewRomaji();
+  win.toggleRomajiPeek(eye());
   expect(romaji().hidden).toBe(false);
   expect(input.value).toBe('valami');
   expect(ja.practice.card.answer).toBeNull();
@@ -103,4 +104,37 @@ it('ismétlés: a romaji csak a szem gombra látszik, kártyánként újra rejtv
   expect(eye()).toBeNull();
   win.submitReviewAnswer(true);
   expect(card().querySelector('.learn-back .learn-reading').textContent).toContain(r.romaji);
+  await wait(10);
+
+  // V13.143: választós ismétlésnél a négy lehetőség rácsa és az eredmény helye (a stílus ehhez kötődik)
+  api.setReviewStyle('choice');
+  a.stats.srs.due = TODAY;
+  win.startReviewSession();
+  expect(ja.practice.card.style).toBe('choice');
+  expect(doc.querySelector('.review-stage').classList.contains('is-choice')).toBe(true);
+  expect(doc.getElementById('review-controls').classList.contains('is-choice')).toBe(true);
+  expect(doc.querySelectorAll('#review-controls .review-options .opt-btn')).toHaveLength(4);
+  expect(romaji().hidden).toBe(true);
+
+  // V13.143: a Tanulás kártyáján is a szem gomb mögött a romaji
+  api.showScreen('home');
+  ja.globalStats.dailyGoal = 500;
+  win.startLearnSession();
+  const lw = ja.words.find(w => w.id === ja.practice.queue[0]);
+  const lcard = doc.getElementById('learn-card');
+  const lfront = lcard.querySelector('.learn-front');
+  expect(lfront.querySelector('.learn-word').textContent).toBe(lw.en);
+  expect(lfront.querySelector('.learn-reading')).toBeNull();
+  const leye = lfront.querySelector('.romaji-peek');
+  expect(lw.romaji).toBeTruthy();
+  expect(leye.querySelector('.romaji-peek-text').textContent).toBe(lw.romaji);
+  expect(leye.querySelector('.romaji-peek-text').hidden).toBe(true);
+  tap(leye);
+  expect(lcard.classList.contains('flipped')).toBe(false);
+  win.toggleRomajiPeek(leye);
+  expect(leye.querySelector('.romaji-peek-text').hidden).toBe(false);
+  expect(lcard.classList.contains('flipped')).toBe(false);
+  tap(lcard);
+  expect(lcard.classList.contains('flipped')).toBe(true);
+  expect(lcard.querySelector('.learn-back .learn-back-src').textContent).toContain(lw.romaji);
 });

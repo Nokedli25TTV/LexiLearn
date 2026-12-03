@@ -19,6 +19,7 @@ import { getExampleSentence, showQuestion, updatePracticeTop } from '../practice
 import { speakWord } from '../practice/tts.js';
 import { launchConfetti } from '../ui/confetti.js';
 import { showScreen } from '../ui/screens.js';
+import { mountRomajiPeek, romajiPeekHtml } from '../ui/romaji-peek.js';
 import { attachSwipe, flyOut } from '../ui/swipe.js';
 import { showToast } from '../ui/toast.js';
 
@@ -127,7 +128,7 @@ function showLearnCard() {
           <div class="learn-face learn-front">
             <span class="learn-pill ${isAgain ? 'is-again' : ''}">${isAgain ? 'Újra' : (isKanji ? 'Új kanji' : 'Új szó')}</span>
             <div class="learn-word ${isKanji ? 'learn-word-kanji' : ''}">${escHtml(word.en)}</div>
-            ${frontReading ? `<div class="learn-reading">${escHtml(frontReading)}</div>` : ''}
+            ${frontReading ? romajiPeekHtml(frontReading) : ''}
             ${counterTagHtml(word)}
             <div class="learn-tap-hint">Koppints a jelentésért</div>
           </div>
@@ -168,6 +169,7 @@ function showLearnCard() {
 
   const card = document.getElementById('learn-card');
   if (strokes) mountStrokes(card);
+  mountRomajiPeek(card); // V13.143: a romaji itt is a szem gomb mögött
   attachSwipe(card, {
     onTap: flipLearnCard,
     onSwipe: dir => { learnSwipe(dir); return true; }

@@ -29,6 +29,7 @@ import { getExampleSentence, getSmartDistractors, updateKanaPreview, updatePract
 import { speakWord } from '../practice/tts.js';
 import { showScreen } from '../ui/screens.js';
 import { attachSwipe, flyOut } from '../ui/swipe.js';
+import { mountRomajiPeek, romajiPeekHtml } from '../ui/romaji-peek.js';
 import { showToast } from '../ui/toast.js';
 import { pulse } from '../ui/motion.js';
 
@@ -90,28 +91,6 @@ function currentCard() {
 function currentReviewWord() { return currentCard().word; }
 
 const speakIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
-const eyeIcon = '<svg class="eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
-
-// V13.142: a japán szó romajija nincs kiírva a kártyára, a szem gombbal lehet megnézni (mint a Gyakorlásban),
-// hogy a kanát olvasd, ne a romajit. Kártyánként újra rejtve indul; az ütemezést nem befolyásolja.
-function romajiPeekHtml(word) {
-  return `<button type="button" class="review-romaji" data-no-swipe onclick="toggleReviewRomaji()" aria-pressed="false" aria-label="Romaji felfedése" title="Romaji felfedése">
-              ${eyeIcon}<span class="review-romaji-text" lang="ja-Latn" hidden>${escHtml(word.romaji)}</span>
-            </button>`;
-}
-
-function toggleReviewRomaji() {
-  const btn = document.querySelector('#review-card .review-romaji');
-  if (!btn) return;
-  const on = btn.getAttribute('aria-pressed') !== 'true';
-  btn.setAttribute('aria-pressed', String(on));
-  btn.classList.toggle('is-on', on);
-  btn.querySelector('.review-romaji-text').hidden = !on;
-  const label = on ? 'Romaji elrejtése' : 'Romaji felfedése';
-  btn.setAttribute('aria-label', label);
-  btn.title = label;
-}
-
 function rateButtonsHtml(ratings, preview, extraClass = '') {
   return `<div class="review-rate${extraClass}" role="group" aria-label="Mennyire ment?">
     ${ratings.map(r => `
@@ -154,7 +133,7 @@ function controlsHtml(style, rev, preview) {
         <button type="button" class="dont-know" onclick="pickReviewOption(-1)">Nem tudom</button>
       </div>`;
   return `
-    <div class="review-controls is-answer" id="review-controls">
+    <div class="review-controls is-answer is-${style}" id="review-controls">
       ${ask}
       <div class="review-after">
         <p class="review-verdict" id="review-verdict" aria-live="polite"></p>
@@ -221,7 +200,7 @@ function showReviewCard() {
   const front = rev
     ? `${pills}<div class="learn-meaning review-prompt">${escHtml(word.hu)}</div>${counterTagHtml(word)}${hint ? `<div class="learn-tap-hint">${hint}</div>` : ''}`
     : `${pills}<div class="learn-word ${isKanji ? 'learn-word-kanji' : ''}">${escHtml(word.en)}</div>
-            ${frontReading ? romajiPeekHtml(word) : ''}
+            ${frontReading ? romajiPeekHtml(frontReading) : ''}
             ${counterTagHtml(word)}
             ${hint ? `<div class="learn-tap-hint">${hint}</div>` : ''}`;
   const back = rev
@@ -238,7 +217,7 @@ function showReviewCard() {
   const qArea = document.getElementById('question-area');
   if (!qArea) return;
   qArea.innerHTML = `
-    <div class="learn-stage review-stage${style === 'self' ? '' : ' is-answering'}">
+    <div class="learn-stage review-stage is-${style}${style === 'self' ? '' : ' is-answering'}">
       <div class="learn-card review-card" id="review-card" role="button" tabindex="0" aria-label="${rev ? `Kártya: ${escHtml(word.hu)}. Add meg ${LANG_LABEL[currentMode]}ul.` : `Kártya: ${escHtml(word.en)}. ${style === 'self' ? 'Koppints a jelentésért.' : 'Add meg a jelentését.'}`}">
         <div class="learn-card-inner">
           <div class="learn-face learn-front">
@@ -258,9 +237,7 @@ function showReviewCard() {
 
   const card = document.getElementById('review-card');
   if (!rev && strokes) mountStrokes(card);
-  // A szem gomb nem veszi el a fókuszt a beviteli mezőtől: gépelés közben a billentyűzet nyitva marad
-  const peek = card.querySelector('.review-romaji');
-  if (peek) peek.addEventListener('mousedown', e => e.preventDefault());
+  mountRomajiPeek(card); // V13.142: a romaji a szem gomb mögött
   attachSwipe(card, {
     onTap: flipReviewCard,
     // Értékelni csak a jelentés megnézése után lehet; előtte a húzás visszaugrik. Gépelésnél és választásnál
@@ -478,4 +455,4 @@ document.addEventListener('keydown', e => {
   }
 });
 
-export { acceptReviewAnswer, flipReviewCard, pickReviewOption, rateReview, resolveReview, seedReverseForMode, showReviewCard, showReviewComplete, speakReviewWord, startReviewSession, submitReviewAnswer, toggleReviewRomaji };
+export { acceptReviewAnswer, flipReviewCard, pickReviewOption, rateReview, resolveReview, seedReverseForMode, showReviewCard, showReviewComplete, speakReviewWord, startReviewSession, submitReviewAnswer };

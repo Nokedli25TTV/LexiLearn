@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://nokedli25ttv.github.io/LexiLearn/"><img alt="Élő verzió" src="https://img.shields.io/badge/%C3%89l%C5%91%20verzi%C3%B3-megnyit%C3%A1s-f57e4d?style=for-the-badge&labelColor=22110b"></a>
-  <img alt="Verzió 13.142" src="https://img.shields.io/badge/verzi%C3%B3-13.142-2d6a4f?style=for-the-badge&labelColor=171c1a">
+  <img alt="Verzió 13.143" src="https://img.shields.io/badge/verzi%C3%B3-13.143-2d6a4f?style=for-the-badge&labelColor=171c1a">
   <img alt="JLPT N5-től N3-ig" src="https://img.shields.io/badge/JLPT-N5%20%E2%86%92%20N3-e76f51?style=for-the-badge&labelColor=171c1a">
   <img alt="PWA, offline is" src="https://img.shields.io/badge/PWA-offline%20is-52b788?style=for-the-badge&logo=pwa&logoColor=white&labelColor=171c1a">
   <br>
@@ -80,6 +80,7 @@ A Kezdőlapon mindig egyetlen korall gomb mutatja a következő lépést: ha van
 ### Új szavak: húzható kártyák
 
 - Jobbra húzva „Tudom”, balra „Még nem”; a pecsét a húzás mértékével jelenik meg, küszöb felett a kártya kirepül.
+- Elöl a szó; japánul a romaji csak a szem gombra látszik (V13.143), hogy a kanát olvasd.
 - Koppintásra megfordul: jelentés, kandzsi írásmód, romaji és egy példamondat furiganával, magyar fordítással. Ha egy Dekiru-szó ugyanúgy hangzik, mint egy másik szó (いか: 以下 „kevesebb, mint” / 烏賊 „tintahal”), a lecke jelentése áll elöl, utána a másiké, és mindkét írásmód látszik.
 - **Kandzsi ↔ szó:** a japán szó hátoldalán a benne lévő kandzsik a jelentésükkel (名 név · 前 előtt), a kandzsi hátoldalán legfeljebb három szó, amelyben szerepel (a már megtanultak elöl). Az írásmód a szó saját adatából vagy a saját példamondataiból jön, csak ha egyértelmű.
 - A „Még nem” kártya a sor végére kerül, és addig visszajön, amíg egyszer nem megy.
@@ -93,7 +94,8 @@ A Kezdőlapon mindig egyetlen korall gomb mutatja a következő lépést: ha van
 
 - Négy gomb: **Újra, Nehéz, Jó, Könnyű**, mindegyik alatt a következő ismétlésig hátralévő idő („ma”, „3 n”, „2 hó”).
 - **Gépelős ismétlés** (alapból): be kell írni a jelentést, az app dönti el, tudtad-e. Megbocsátó: az ékezet, az írásjel, a névelő és egy kis elírás nem számít, több jelentésből egy is elég; japánul kana, kandzsi vagy romaji is jó. Helyes válasz után te jelzed, mennyire ment (Nehéz / Jó / Könnyű). A Profilban választós, önértékelős vagy vegyes is lehet.
-- **Romaji a szem mögött** (V13.142): japánul a kártya elején csak a szó látszik kanával, a romaji nem; a szó alatti kis szem gombra jelenik meg (újra koppintva eltűnik), mint a Gyakorlásban. Így a kanát olvasod, nem a romajit. Minden kártya rejtve indul, a gomb nem fordítja meg a kártyát, gépelés közben a billentyűzet nyitva marad; a válasz után a hátoldalon a romaji is ott van.
+- **Romaji a szem mögött** (V13.142, a Tanulás kártyáján V13.143-tól): japánul a kártya elején csak a szó látszik kanával, a romaji nem; a szó alatti kis szem gombra jelenik meg (újra koppintva eltűnik), mint a Gyakorlásban. Így a kanát olvasod, nem a romajit. Minden kártya rejtve indul, a gomb nem fordítja meg a kártyát, gépelés közben a billentyűzet nyitva marad; a válasz után a hátoldalon a romaji is ott van.
+- **Egy képernyőn** (V13.143): az ismétlés és a tanulás kártyája a gombokkal együtt görgetés nélkül ráfér a telefonra (a kártya annyival kisebb, amennyi hely kell a gomboknak). Választós ismétlésnél a négy lehetőség 2×2-es rácsban, nagyobb betűvel (magyarul 17px, japánul 21px); válasz után semmi nem ugrik el, az értékelés vagy a Tovább a már előre kihagyott helyen jelenik meg.
 - **Fordított irány:** a már stabil szavak magyar → japán (angol) kártyát is kapnak, saját ütemezéssel, naponta legfeljebb 5 újat; japánul romajival is gépelhető, élő kana-előnézettel.
 - **Megtartási arány:** a Statisztikában, hogy az esedékes szavak hány százalékát tudtad elsőre (friss és rögzült bontásban, a 90%-os célhoz mérve).
 - 90%-os célzott megtartás, napi felbontás; a „Rögzült” szó ismétlési köze legalább 21 nap.
