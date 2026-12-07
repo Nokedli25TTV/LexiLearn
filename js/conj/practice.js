@@ -201,7 +201,7 @@ function buildQuestions(opts = cjOpts(), count = ROUND_SIZE) {
 /* ── A Ragozás képernyő ──────────────────────────────────── */
 
 function openConjScreen() { showScreen('conj'); }
-function conjScreenBack() { showScreen('dashboard'); }
+function conjScreenBack() { showScreen('modules'); } // V13.155: a Modulok fülre
 
 function toggleConjGroup(key) {
   if (!GROUP_BY_KEY[key]) return;

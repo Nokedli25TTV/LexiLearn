@@ -34,11 +34,11 @@ function openLessonTests(lesson) {
 
 function lessonTestsBack() {
   if (_lesson !== null) { _lesson = null; renderLessonsScreen(); window.scrollTo(0, 0); return; }
-  showScreen('dashboard');
+  showScreen('modules'); // V13.155: a Modulok fülre
 }
 
 function renderLessonsScreen() {
-  const back = _lesson !== null ? 'Lecke-zárások' : 'Gyakorlás';
+  const back = _lesson !== null ? 'Lecke-zárások' : 'Modulok';
   setText('lt-back-label', back);
   const backBtn = document.getElementById('lt-back');
   if (backBtn) backBtn.setAttribute('aria-label', `Vissza: ${back}`);

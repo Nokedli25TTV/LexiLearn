@@ -1,7 +1,7 @@
-// LexiLearn – ui/module-card.js (V13.154)
-// A Gyakorlás fül moduljainak kártyája a NihonCore Modulok oldalának mintájára: balra a modul kandzsija színes
+// LexiLearn – ui/module-card.js (V13.154, V13.155)
+// A modulok kártyája a NihonCore Modulok oldalának mintájára: balra a modul kandzsija színes
 // csempén (zöld vagy korall; emoji nélkül), jobbra a kategória kis nagybetűkkel, a cím, két sorban a leírás és
-// alatta a haladás. A kártyák a Modulok szakaszban állnak (moduleListHtml).
+// alatta a haladás. V13.155: a kártyák a Modulok fülön állnak (features/modules-screen.js).
 import { escHtml } from '../core/util.js';
 
 // cls: a modul saját osztálya (a tesztek és a stílus ezzel keresik); tone: 'green' | 'coral'
@@ -16,14 +16,10 @@ function moduleCardHtml({ cls = '', onclick, icon, tone = 'green', phase, title,
     </button>`;
 }
 
-// A Modulok szakasz: cím és a kártyák (üres listánál semmi)
+// A kártyák rácsa (üres listánál semmi)
 function moduleListHtml(cards) {
   const body = cards.filter(Boolean).join('');
-  return body.trim() ? `
-    <section class="module-list" aria-labelledby="module-list-title">
-      <h2 class="module-list-title" id="module-list-title">Modulok</h2>
-      ${body}
-    </section>` : '';
+  return body.trim() ? `<div class="module-list">${body}</div>` : '';
 }
 
 export { moduleCardHtml, moduleListHtml };

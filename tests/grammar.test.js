@@ -224,11 +224,12 @@ it('lecke sor a Gyakorlás fülön, betöltés, lapok, gyors kérdés, tartalom,
   expect(await api.openGrammar(99)).toBe(false);
   expect(modal.classList.contains('open')).toBe(false);
 
-  // Több lecke kiválasztva: nincs lecke sor, csak a Lecke-zárások belépője (V13.124)
+  // Több lecke kiválasztva: nincs lecke sor (V13.124); a modulok (V13.155 óta) a Modulok fülön, így a hely üres
   api.setLessonFilter('4');
   api.toggleLesson('5');
   expect(slot.querySelector('.lesson-grammar-btn')).toBeNull();
-  expect(slot.textContent).toContain('Lecke-zárások');
+  expect(slot.hidden).toBe(true);
+  expect(slot.querySelector('.module-card')).toBeNull();
 
   // Angol módban nincs nyelvtan
   api.setMode('english');

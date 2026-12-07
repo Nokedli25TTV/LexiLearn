@@ -17,10 +17,10 @@ it('Dátum és idő: belépő sor, képernyő, választós, Építés és gépel
   const ja = win.appData.japanese;
   const today = api.todayKey();
   api.setMode('japanese');
-  api.showScreen('dashboard');
+  api.showScreen('modules');
 
-  // A belépő sor a Számlálók után
-  const entry = doc.querySelector('#lesson-tools-slot .datetime-entry-btn');
+  // A belépő kártya a Modulok fülön, a Számlálók után
+  const entry = doc.querySelector('#mod-body .datetime-entry-btn');
   expect(entry.getAttribute('onclick')).toBe('openDatetimeScreen()');
   expect(entry.previousElementSibling.classList.contains('counter-entry-btn')).toBe(true);
   expect(text(entry)).toContain('Dátum és idő');
@@ -30,7 +30,7 @@ it('Dátum és idő: belépő sor, képernyő, választós, Építés és gépel
   // A képernyő: tíz kategória, alapból négy bekapcsolva
   api.openDatetimeScreen();
   expect(doc.body.dataset.screen).toBe('datetime');
-  expect(doc.querySelector('.bottom-nav [data-screen="dashboard"]').classList.contains('active')).toBe(true);
+  expect(doc.querySelector('.bottom-nav [data-screen="modules"]').classList.contains('active')).toBe(true);
   expect(doc.querySelectorAll('#dt-body .dt-chip')).toHaveLength(10);
   const on = () => [...doc.querySelectorAll('#dt-body .dt-chip.is-on')].map(b => text(b.querySelector('b')));
   expect(on()).toEqual(['Hónapok', 'Napok', 'Hét napjai', 'Időpontok']);
@@ -198,12 +198,12 @@ it('Dátum és idő: belépő sor, képernyő, választós, Építés és gépel
   ja.globalStats.datetime.items.m5 = { s: 2, c: 2, w: 0 };
   expect(api.recordDatetimeAnswer('m5', true).justMastered).toBe(true);
   expect(api.datetimeLevel('m5')).toBe('mastered');
-  api.showScreen('dashboard');
-  expect(text(doc.querySelector('#lesson-tools-slot .datetime-entry-btn'))).toContain('1 kifejezés begyakorolva · 289 kifejezés');
+  api.showScreen('modules');
+  expect(text(doc.querySelector('#mod-body .datetime-entry-btn'))).toContain('1 kifejezés begyakorolva · 289 kifejezés');
 
   // Angol módban nincs belépő, a képernyő figyelmeztet
   api.setMode('english');
-  expect(doc.querySelector('#lesson-tools-slot .datetime-entry-btn')).toBeNull();
+  expect(doc.querySelector('#mod-body .datetime-entry-btn')).toBeNull();
   api.openDatetimeScreen();
   expect(text(doc.getElementById('dt-body'))).toContain('A dátum és idő gyakorló a japán módhoz tartozik.');
 });

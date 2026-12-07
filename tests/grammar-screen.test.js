@@ -1,4 +1,4 @@
-// V13.134: a Nyelvtan képernyő és az N3 témakörök az olvasóban. A Gyakorlás fülön japán módban mindig ott a
+// V13.134: a Nyelvtan képernyő és az N3 témakörök az olvasóban. A Modulok fülön (V13.155) japán módban mindig ott a
 // „Nyelvtan” sor; a képernyőn N3 / Leckék választó (V13.148), a sorok az olvasót nyitják. Az N3 témakör címe, címkéje,
 // furiganája, a témakörök közti lépés, és a Befejezés után az elolvasott jelölés (a japán statisztikában,
 // a képernyő és a belépő sor is frissül). A lecke Befejezése szintén elolvasottnak jelöl. V13.148: a Leckék
@@ -12,11 +12,12 @@ it('Nyelvtan képernyő: N3 témakörök és leckék, furiganás olvasó, elolva
   const doc = win.document;
   const today = api.todayKey();
   api.setMode('japanese');
-  api.showScreen('dashboard');
+  api.showScreen('modules');
 
-  // A belépő sor a Gyakorlás fülön (lecke kiválasztása nélkül is), a Lecke-zárások előtt
-  const slot = doc.getElementById('lesson-tools-slot');
-  const entry = slot.querySelector('.grammar-entry-btn');
+  // A belépő kártya a Modulok fülön (V13.155; előtte a Gyakorlás fülön), az első, a Lecke-zárások előtt
+  const modBody = doc.getElementById('mod-body');
+  const entry = modBody.querySelector('.grammar-entry-btn');
+  expect(entry.parentElement.firstElementChild).toBe(entry);
   expect(entry).not.toBeNull();
   expect(entry.getAttribute('onclick')).toBe('openGrammarScreen()');
   expect(entry.textContent.replace(/\s+/g, ' ')).toContain('Elolvasva · N3: 0 / 17 · Leckék: 0 / 57');
@@ -28,7 +29,7 @@ it('Nyelvtan képernyő: N3 témakörök és leckék, furiganás olvasó, elolva
   // A képernyő: alapból az N3 fül, a témakörök sorai a szerkezetek számával
   api.openGrammarScreen();
   expect(doc.body.dataset.screen).toBe('grammar');
-  expect(doc.querySelector('.bottom-nav [data-screen="dashboard"]').classList.contains('active')).toBe(true);
+  expect(doc.querySelector('.bottom-nav [data-screen="modules"]').classList.contains('active')).toBe(true);
   const tabs = () => [...doc.querySelectorAll('#gs-tabs [role="tab"]')].map(b => [b.textContent, b.getAttribute('aria-selected')]);
   expect(tabs()).toEqual([['N3', 'true'], ['Leckék', 'false']]);
   expect(doc.getElementById('gs-sub').textContent.replace(/\s+/g, ' ')).toContain('0 / 17 témakör elolvasva');
@@ -72,7 +73,8 @@ it('Nyelvtan képernyő: N3 témakörök és leckék, furiganás olvasó, elolva
   expect(rows()[0].textContent).toContain('Elolvasva');
   expect(rows()[1].classList.contains('is-read')).toBe(false);
   expect(doc.getElementById('gs-sub').textContent.replace(/\s+/g, ' ')).toContain('1 / 17 témakör elolvasva');
-  expect(slot.querySelector('.grammar-entry-btn').textContent).toContain('Elolvasva · N3: 1 / 17 · Leckék: 0 / 57');
+  api.renderModulesScreen(); // a Modulok fül a megnyitásakor rajzol újra
+  expect(modBody.querySelector('.grammar-entry-btn').textContent).toContain('Elolvasva · N3: 1 / 17 · Leckék: 0 / 57');
 
   // A középső témakörnél előző és következő is van
   api.openGrammar('n3-valtozas');
@@ -106,11 +108,12 @@ it('Nyelvtan képernyő: N3 témakörök és leckék, furiganás olvasó, elolva
   api.openGrammar('n3-nincs');
   expect(modal.classList.contains('open')).toBe(false);
 
-  // Angol módban nincs nyelvtan: a képernyő egy mondatot mutat, a Gyakorlás fülön nincs belépő
+  // Angol módban nincs nyelvtan: a képernyő egy mondatot mutat, a Modulok fülön nincs belépő
   api.setMode('english');
   expect(doc.getElementById('gs-tabs').hidden).toBe(true);
   expect(doc.getElementById('gs-body').textContent).toContain('a japán módhoz tartozik');
   api.grammarScreenBack();
-  expect(doc.body.dataset.screen).toBe('dashboard');
-  expect(slot.querySelector('.grammar-entry-btn')).toBeNull();
+  expect(doc.body.dataset.screen).toBe('modules');
+  expect(modBody.querySelector('.grammar-entry-btn')).toBeNull();
+  expect(modBody.textContent).toContain('A modulok a japán módhoz tartoznak.');
 });

@@ -30,7 +30,7 @@ const setHtml = (id, html) => { const el = document.getElementById(id); if (el) 
 const grammarTab = () => (TABS.includes(state.practiceOptions?.grammarTab) ? state.practiceOptions.grammarTab : 'n3');
 
 function openGrammarScreen() { showScreen('grammar'); }
-function grammarScreenBack() { showScreen('dashboard'); }
+function grammarScreenBack() { showScreen('modules'); } // V13.155: a Modulok fülre
 
 function setGrammarTab(tab) {
   if (!TABS.includes(tab)) return;

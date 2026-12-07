@@ -943,7 +943,7 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
   bottom: calc(var(--nav-gap) + var(--safe-b));
   z-index: 150;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr); /* V13.155: Modulok fül */
   height: var(--nav-h);
   padding: 6px;
   border-radius: 999px;
@@ -953,7 +953,7 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
   top: 6px;
   bottom: 6px;
   left: 6px;
-  width: calc((100% - 12px) / 4);
+  width: calc((100% - 12px) / 5);
   border-radius: 999px;
   background: var(--glass-lens);
   box-shadow: inset 0 1px 0 var(--glass-highlight), 0 1px 4px oklch(0.2 0.02 165 / 0.12);
@@ -990,7 +990,7 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
   .bottom-nav {
     left: 50%;
     right: auto;
-    width: 420px;
+    width: 500px;
     bottom: 18px;
     transform: translateX(-50%);
   }
@@ -1103,11 +1103,12 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
 @media (hover: hover) { .lesson-test-btn:hover { border-color: var(--primary-h); } }
 .lesson-test-btn.is-closed .lesson-hard-main { color: var(--text); }
 .lesson-tools-slot .lesson-hard-btn:first-child { margin-top: 12px; }
-/* V13.154: a Gyakorlás fül moduljai kártyákon, a NihonCore Modulok oldalának mintájára: balra a modul kandzsija
-   színes csempén (zöld vagy korall), jobbra a kategória kis nagybetűkkel, a cím, két sorban a leírás, alatta a
-   haladás a haladás zöldjével. Széles oszlopban két kártya egymás mellett. */
-.module-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; margin-top: 22px; }
-.module-list-title { grid-column: 1 / -1; margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
+/* V13.154: a modulok kártyái a NihonCore Modulok oldalának mintájára: balra a modul kandzsija színes csempén (zöld
+   vagy korall), jobbra a kategória kis nagybetűkkel, a cím, két sorban a leírás, alatta a haladás a haladás
+   zöldjével. V13.155 óta a Modulok fülön (#screen-modules); széles kijelzőn két kártya egymás mellett. */
+.module-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; margin-top: 16px; }
+.mod-intro { margin: 14px 0 0; }
+.modules-page { max-width: 760px; } /* széles kijelzőn két kártya egymás mellett */
 .module-card {
   width: 100%; display: grid; grid-template-columns: 52px minmax(0, 1fr); align-content: start; column-gap: 14px; row-gap: 2px;
   padding: 16px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface);

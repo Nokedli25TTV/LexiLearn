@@ -128,7 +128,7 @@ function buildQuestions(opts = cnOpts(), count = ROUND_SIZE) {
 /* ── A Számlálók képernyő ────────────────────────────────── */
 
 function openCounterScreen() { showScreen('counter'); }
-function counterScreenBack() { showScreen('dashboard'); }
+function counterScreenBack() { showScreen('modules'); } // V13.155: a Modulok fülre
 
 function toggleCounter(cid) {
   if (!COUNTER_IDS.includes(cid)) return;

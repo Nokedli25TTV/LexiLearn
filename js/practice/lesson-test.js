@@ -16,12 +16,9 @@ import { closeLibraryOverlays } from '../library/menus.js';
 import { showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
 import { showQuestion } from './engine.js';
-import { grammarEntryHtml, grammarRowHtml } from '../features/grammar.js';
-import { conjEntryHtml } from '../conj/practice.js';
-import { counterEntryHtml } from '../counter/practice.js';
-import { datetimeEntryHtml } from '../datetime/practice.js';
+import { grammarRowHtml } from '../features/grammar.js';
 import { grantRestore } from '../features/streak.js';
-import { moduleCardHtml, moduleListHtml } from '../ui/module-card.js';
+import { moduleCardHtml } from '../ui/module-card.js';
 
 const PASS_PCT = 90;
 const HISTORY_MAX = 12;
@@ -128,8 +125,9 @@ function overviewRowHtml() {
     </button>`;
 }
 
-// V13.154: a Gyakorlás fül Modulok szakaszában kártyaként (a Statisztikában sor marad)
+// V13.154: kártyaként a Modulok között (V13.155 óta a Modulok fülön; a Statisztikában sor marad)
 function lessonTestsCardHtml() {
+  if (!hasLessonTest()) return '';
   const s = lessonTestSummary();
   return moduleCardHtml({
     cls: 'lesson-tests-card', onclick: 'openLessonTests()', icon: '試', tone: 'coral', phase: 'Számonkérés', title: 'Lecke-zárások',
@@ -147,16 +145,17 @@ function lessonTestHomeRowHtml() {
 // A Lecke-zárások belépője (Gyakorlás fül, Statisztika Dekiru-fül); japán módon kívül üres
 const lessonTestsEntryHtml = () => (hasLessonTest() ? overviewRowHtml() : '');
 
-// Gyakorlás fül: ha pontosan egy lecke van kiválasztva, a lecke nyelvtana és a zárása, alattuk mindig a
-// Nyelvtan (V13.134) és a Lecke-zárások belépője (V13.132: a Kezdőlap leckekártyája egy leckére szűr, így máshogy nem látszott)
+// Gyakorlás fül: ha pontosan egy lecke van kiválasztva, a lecke nyelvtana és a zárása (V13.155 óta a Nyelvtan és a
+// Lecke-zárások belépője a többi modullal a Modulok fülön)
 function renderLessonTools() {
   const slot = document.getElementById('lesson-tools-slot');
   if (!slot) return;
   const f = state.filters || {};
   const lessons = Array.isArray(f.lesson) ? f.lesson : [];
   let html = '';
-  // V13.154: a modulok kártyákon, a Modulok szakaszban (a NihonCore mintájára); fölöttük a kiválasztott lecke sorai
-  if (hasLessonTest()) html = (lessons.length === 1 ? grammarRowHtml(lessons[0]) + testRowHtml(lessons[0]) : '') + moduleListHtml([grammarEntryHtml(), conjEntryHtml(), counterEntryHtml(), datetimeEntryHtml(), lessonTestsCardHtml()]);
+  // V13.155: a modulok (Nyelvtan, Ragozás, Számlálók, Dátum és idő, Lecke-zárások) a Modulok fülön; itt csak a
+  // kiválasztott lecke sorai maradnak (a szűrőhöz tartoznak)
+  if (hasLessonTest() && lessons.length === 1) html = grammarRowHtml(lessons[0]) + testRowHtml(lessons[0]);
   slot.innerHTML = html.trim();
   slot.hidden = !slot.innerHTML;
 }
@@ -258,6 +257,6 @@ function finishLessonTestRound(p, pct) {
 
 export {
   KINDS as LESSON_TEST_KINDS, PASS_PCT, applyLessonTestKind, finishLessonTestRound, isLessonClosed, lessonNumbers,
-  lessonReadiness, lessonStateLine, lessonTestBadge, lessonTestHomeRowHtml, lessonTestsEntryHtml, lessonTestListen, lessonTestResult,
+  lessonReadiness, lessonStateLine, lessonTestBadge, lessonTestHomeRowHtml, lessonTestsCardHtml, lessonTestsEntryHtml, lessonTestListen, lessonTestResult,
   lessonTestSummary, lessonTestWords, renderLessonTools, setLessonTestListen, startLessonTest, suggestedLessonTest
 };

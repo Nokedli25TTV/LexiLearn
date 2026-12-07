@@ -49,9 +49,10 @@ it('Lecke-zárás: csak megtanult lecke, mérés tanítás nélkül, hallás kik
   // Lecke-zárások: lista könyvenként, állapottal
   api.openLessonTests();
   expect(doc.body.dataset.screen).toBe('lessons');
-  expect(doc.querySelector('.bottom-nav [data-screen="dashboard"]').classList.contains('active')).toBe(true);
+  expect(doc.querySelector('.bottom-nav [data-screen="modules"]').classList.contains('active')).toBe(true);
   expect(doc.getElementById('lt-title').textContent).toBe('Lecke-zárások');
-  expect(doc.getElementById('lt-back-label').textContent).toBe('Gyakorlás');
+  expect(doc.getElementById('lt-back-label').textContent).toBe('Modulok'); // V13.155
+  expect(doc.getElementById('lt-back').getAttribute('aria-label')).toBe('Vissza: Modulok');
   expect([...doc.querySelectorAll('#lt-sub span')].map(text)).toEqual(['1 / 48 lezárva', '1 zárható most']);
   expect([...doc.querySelectorAll('#lt-body .detail-title')].map(text)).toEqual(['Dekiru 1', 'Dekiru 2']);
   const listRow = n => doc.querySelector(`.lt-row[onclick="openLessonTests(${n})"]`);
@@ -193,22 +194,24 @@ it('Lecke-zárás: csak megtanult lecke, mérés tanítás nélkül, hallás kik
   api.finishSession();
   expect(text(doc.getElementById('lt-body'))).toContain('Legutóbb minden szó ült.');
 
-  // Gyakorlás fül: egy lecke kiválasztva → a zárás sora, különben a Lecke-zárások belépője
+  // Gyakorlás fül: egy lecke kiválasztva → a lecke nyelvtana és a zárás sora; a modulok (V13.155 óta) a Modulok fülön
   api.setLessonFilter('2');
   const slot = doc.getElementById('lesson-tools-slot');
   expect(slot.hidden).toBe(false);
   expect(text(slot)).toContain('2. lecke zárása');
-  // V13.132: egy lecke kiválasztva is ott a Lecke-zárások belépője (a lecke nyelvtana, a lecke zárása, V13.134 óta
-  // a Nyelvtan belépője, Lecke-zárások)
-  expect([...slot.querySelectorAll('button')].map(b => b.getAttribute('onclick')).slice(-6)).toEqual(['openLessonTests(2)', 'openGrammarScreen()', 'openConjScreen()', 'openCounterScreen()', 'openDatetimeScreen()', 'openLessonTests()']); // V13.145: Ragozás, V13.152: Számlálók, V13.153: Dátum és idő
+  expect([...slot.querySelectorAll('button')].map(b => b.getAttribute('onclick')).at(-1)).toBe('openLessonTests(2)');
+  expect(slot.querySelector('.module-card')).toBeNull();
   if (pct < 90) expect(text(slot)).toContain(`Legutóbb ${pct}%`);
   api.setLessonFilter('3');
   expect(text(slot)).toContain(`${lesson3All.length - 1} / ${lesson3All.length} szó megtanult · a záráshoz mind kell`);
   api.setLessonFilter('all');
-  expect(slot.hidden).toBe(false);
-  expect(text(slot)).toContain('Lecke-zárások');
-  // V13.134: lecke nélkül a Nyelvtan és a Lecke-zárások belépője
-  expect([...slot.querySelectorAll('button')].map(b => b.getAttribute('onclick'))).toEqual(['openGrammarScreen()', 'openConjScreen()', 'openCounterScreen()', 'openDatetimeScreen()', 'openLessonTests()']);
+  expect(slot.hidden).toBe(true);
+  // Modulok fül: a Lecke-zárások kártyája az utolsó, a zárások állásával
+  api.showScreen('modules');
+  const modCards = [...doc.querySelectorAll('#mod-body .module-card')];
+  expect(modCards.map(b => b.getAttribute('onclick'))).toEqual(['openGrammarScreen()', 'openConjScreen()', 'openCounterScreen()', 'openDatetimeScreen()', 'openLessonTests()']);
+  // a 2. lecke első köre 90%-tól lezárta a leckét, alatta zárható maradt
+  expect(text(modCards.at(-1).querySelector('.module-meta'))).toBe(pct >= 90 ? '2 / 48 lecke lezárva' : '1 lezárva · 1 zárható most');
 
   // Lezárt lecke: a Kezdőlapról eltűnik, a menüben és a Statisztikában "lezárva"
   ja.globalStats.lessonTests['2'] = { date: '2026-09-29', pct: 95, total: lesson2.length, best: 95 };

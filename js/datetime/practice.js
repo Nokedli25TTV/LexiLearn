@@ -122,7 +122,7 @@ function buildQuestions(opts = dtOpts(), count = ROUND_SIZE) {
 /* ── A Dátum és idő képernyő ─────────────────────────────── */
 
 function openDatetimeScreen() { showScreen('datetime'); }
-function datetimeScreenBack() { showScreen('dashboard'); }
+function datetimeScreenBack() { showScreen('modules'); } // V13.155: a Modulok fülre
 
 function toggleDtCategory(cat) {
   if (!CAT_IDS.includes(cat)) return;
