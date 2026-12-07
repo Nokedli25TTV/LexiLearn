@@ -19,6 +19,7 @@ import { speakWord } from '../practice/tts.js';
 import { findPattern, patternForms } from './grammar-match.js';
 import { courseId, courseKey, courseKeys, courseLabel, courseMeta, loadCourseLesson, loadedCourseLesson, prefetchCourse } from './course.js';
 import { buildCourseLaps, courseQuickPick, lapBlocked, romajiOn, romajiToggleHtml, setCourseContext, stopDialogue } from './course-reader.js';
+import { runCourseRound, setCourseQuizResume } from './course-quiz.js';
 
 const CHEVRON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>';
 const BACK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>';
@@ -281,7 +282,7 @@ function renderStep(dir = 0) {
   if (after) {
     const { next } = neighbours(_unit);
     const label = next === null ? '' : isN3(next) ? `${unitLabel(next)}: ${escHtml(grammarOf(next).title)}` : `${unitLabel(next)}: ${escHtml(grammarOf(next).title)}`;
-    const n = practicableInUnit(_unit);
+    const n = isN3(_unit) ? practicableInUnit(_unit) : 0; // a leckénél az „Ellenőrizd magad” lapon
     after.innerHTML = last
       ? `${n ? `<button type="button" class="gr-practice-btn" onclick="practiceGrammarUnit(${keyArg(_unit)})">Gyakorold · ${n} kérdés</button>` : ''}${next !== null ? `<button type="button" class="gr-nav-btn gr-next-lesson" onclick="openGrammar(${keyArg(next)})">${label}${CHEVRON}</button>` : ''}`
       : '';
@@ -305,11 +306,13 @@ function savePos(key, step) {
 
 // A lecke lapjai a betöltés után; a lap: a kért szerkezet szabálya, különben ahol abbahagytad
 function showCourse(key, lesson, point) {
-  const built = buildCourseLaps(lesson);
+  const built = buildCourseLaps(lesson, { practice: practicableInUnit(key) });
   _laps = built.laps;
   _mains = built.mains;
   _state = 'ready';
-  if (point !== undefined && point !== null) {
+  if (point === 'rounds') {
+    _step = Math.max(0, _laps.findIndex(l => l.kind === 'rounds'));
+  } else if (point !== undefined && point !== null) {
     const at = _laps.findIndex(l => l.kind === 'rule' && l.point === Number(point));
     _step = Math.max(0, at);
   } else {
@@ -321,8 +324,9 @@ function showCourse(key, lesson, point) {
   renderStep(0);
 }
 
-// Megnyitás: N3-nál a step a szerkezet sorszáma; leckénél a szerkezeté (a szabály lapja), vagy ha nincs megadva,
-// a legutóbbi lap. A lecke betöltése aszinkron: a visszatérési érték egy Promise, ami a kirajzolás után teljesül.
+// Megnyitás: N3-nál a step a szerkezet sorszáma; leckénél a szerkezeté (a szabály lapja), 'rounds' az „Ellenőrizd
+// magad” lap (V13.149), vagy ha nincs megadva, a legutóbbi lap. A lecke betöltése aszinkron: a visszatérési érték
+// egy Promise, ami a kirajzolás után teljesül.
 function openGrammar(key, step) {
   key = normKey(key);
   const host = modal();
@@ -442,6 +446,18 @@ function speakGrammar(key, i, j) {
   if (ex) speakWord(kanaText(ex[0]).replace(/[→・]/g, '、').replace(/…/g, ''), false);
 }
 
+// V13.149: a lecke egy köre az „Ellenőrizd magad” lapról: az olvasó bezárul, a lecke elolvasott (mint a
+// szerkezetek gyakorlásánál); a kör végén a „Vissza a leckéhez” ugyanide hoz vissza
+function startCourseRound(key, kind) {
+  key = normKey(key);
+  const lesson = key !== null && !isN3(key) ? loadedCourseLesson(key) : null;
+  if (!lesson) return false;
+  const origin = document.body?.dataset.screen || 'grammar';
+  if (isGrammarOpen()) { closeGrammar(); completeGrammarUnit(key); }
+  return runCourseRound(lesson, kind, origin);
+}
+setCourseQuizResume(key => openGrammar(key, 'rounds'));
+
 const isGrammarOpen = () => !!modal()?.classList.contains('open');
 const openGrammarLesson = () => _unit;
 const grammarStepIndex = () => _step;
@@ -451,7 +467,8 @@ const cantAdvance = () => _state !== 'ready' || !_laps.length || _step >= _laps.
 
 if (typeof document !== 'undefined') {
   document.addEventListener('keydown', e => {
-    if (!isGrammarOpen()) return;
+    // a már kezelt billentyű (pl. a lecke körének Escape-je, ami épp ezt az olvasót nyitotta meg) nem zár be
+    if (!isGrammarOpen() || e.defaultPrevented) return;
     if (e.key === 'Escape') {
       e.preventDefault();
       if (_tocOpen) { toggleGrammarToc(false); document.getElementById('gr-toc-btn')?.focus({ preventScroll: true }); } else closeGrammar();
@@ -490,5 +507,5 @@ if (typeof document !== 'undefined') {
 export {
   N3_PREFIX, closeGrammar, completeGrammarUnit, grammarEntryHtml, grammarGo, grammarLessons, grammarN3Topics, grammarOf, grammarReadOn, grammarReaderState, grammarRowHtml,
   grammarStep, grammarStepIndex, grammarSummary, hasGrammar, isGrammarOpen, markGrammarRead, normKey as grammarKey, openGrammar, openGrammarLesson, jaPattern as patternHtml,
-  plainText, practicableInUnit, rubyHtml as grammarTextHtml, speakGrammar, toggleGrammarToc, unitLabel as grammarUnitLabel
+  plainText, practicableInUnit, rubyHtml as grammarTextHtml, speakGrammar, startCourseRound, toggleGrammarToc, unitLabel as grammarUnitLabel
 };

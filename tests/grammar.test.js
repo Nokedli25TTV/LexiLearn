@@ -2,8 +2,9 @@
 // és Tartalom, alul Vissza / Következő, az utolsó lapon Befejezés. Escape bezárja (nyitott Tartalomnál előbb azt).
 // V13.148: a leckék a NihonCore tananyaga. A lecke a megnyitáskor töltődik be (course/<id>.json), a lapjai:
 // áttekintés, párbeszéd (végig lejátszható, „Csak japánul”), megjegyzések, szerkezetenként szabály, példák és egy
-// gyors kérdés (válasz nélkül nem lehet továbblépni), kifejezések, szavak, kultúra, összefoglaló. A romaji egy
-// kapcsolóval jelenik meg; az olvasó a legutóbbi lapon folytatja. Angol módban nincs nyelvtan.
+// gyors kérdés (válasz nélkül nem lehet továbblépni), kifejezések, szavak, kultúra, összefoglaló és (V13.149)
+// Ellenőrizd magad. A romaji egy kapcsolóval jelenik meg; az olvasó a legutóbbi lapon folytatja. Angol módban
+// nincs nyelvtan.
 import { expect, it } from 'vitest';
 import { bootApp } from './harness/boot.js';
 import { courseReady } from './harness/course.js';
@@ -51,22 +52,23 @@ it('lecke sor a Gyakorlás fülön, betöltés, lapok, gyors kérdés, tartalom,
   expect(doc.documentElement.classList.contains('gr-lock')).toBe(true);
   expect(doc.getElementById('grammar-title').textContent).toBe('4. lecke · Vásárlás és idő');
   const st = api.grammarReaderState();
-  // 14 fő lap: áttekintés, párbeszéd, 8 szabály, kifejezések, szavak, kultúra, összefoglaló; összesen 31 lap
-  expect(st.mains).toBe(14);
-  expect(st.laps).toHaveLength(31);
-  expect(count()).toBe('1 / 14');
+  // 15 fő lap: áttekintés, párbeszéd, 8 szabály, kifejezések, szavak, kultúra, összefoglaló, Ellenőrizd magad;
+  // összesen 32 lap
+  expect(st.mains).toBe(15);
+  expect(st.laps).toHaveLength(32);
+  expect(count()).toBe('1 / 15');
   expect(kicker()).toBe('Áttekintés');
   expect(step().querySelector('.cr-title').textContent).toBe('Vásárlás és idő');
   expect(step().querySelector('.cr-badge').textContent).toBe('4');
   expect(step().querySelectorAll('.cr-cando li').length).toBeGreaterThan(0);
   expect(doc.getElementById('gr-prev').disabled).toBe(true);
-  expect(doc.getElementById('gr-fill').style.transform).toBe(`scaleX(${1 / 31})`);
-  expect(body.querySelector('.gr-track').getAttribute('aria-valuemax')).toBe('14');
+  expect(doc.getElementById('gr-fill').style.transform).toBe(`scaleX(${1 / 32})`);
+  expect(body.querySelector('.gr-track').getAttribute('aria-valuemax')).toBe('15');
   expect(doc.getElementById('gr-kicker-tool').innerHTML).toBe(''); // az áttekintésen nincs romaji
 
   // Párbeszéd: soronként felolvasás, romaji kapcsoló (alapból rejtve), csak japánul
   api.grammarStep(1);
-  expect(count()).toBe('2 / 14');
+  expect(count()).toBe('2 / 15');
   expect(kicker()).toBe('Párbeszéd');
   expect(step().querySelectorAll('.cr-lines .gr-ex')).toHaveLength(11);
   expect(step().querySelector('.cr-who').textContent).toBe('Eladó');
@@ -93,12 +95,12 @@ it('lecke sor a Gyakorlás fülön, betöltés, lapok, gyors kérdés, tartalom,
 
   // A megjegyzések lapja nem fő lap: a számláló marad
   api.grammarStep(1);
-  expect(count()).toBe('2 / 14');
+  expect(count()).toBe('2 / 15');
   expect(kicker()).toBe('Párbeszéd · megjegyzések');
 
   // Az első szerkezet: szabály (minta, táblázat), aztán a példák
   api.grammarStep(1);
-  expect(count()).toBe('3 / 14');
+  expect(count()).toBe('3 / 15');
   expect(kicker()).toBe('1. szerkezet · Szabály');
   expect(step().querySelector('.cr-point-no').textContent).toBe('1');
   expect(step().querySelector('.gr-pattern').textContent).toBe('～を ください');
@@ -144,7 +146,7 @@ it('lecke sor a Gyakorlás fülön, betöltés, lapok, gyors kérdés, tartalom,
   expect(toc.hidden).toBe(false);
   expect(doc.getElementById('gr-toc-btn').getAttribute('aria-expanded')).toBe('true');
   const items = [...toc.querySelectorAll('.gr-toc-item')];
-  expect(items).toHaveLength(14);
+  expect(items).toHaveLength(15);
   expect(items.map(b => b.querySelector('.gr-toc-pattern').textContent).slice(0, 3)).toEqual(['Áttekintés', 'Párbeszéd', '～を ください']);
   expect(items[3].classList.contains('is-current')).toBe(true); // a 2. szerkezet gyors kérdése a 2. szerkezethez tartozik
   expect(items[3].getAttribute('aria-current')).toBe('step');
@@ -152,18 +154,27 @@ it('lecke sor a Gyakorlás fülön, betöltés, lapok, gyors kérdés, tartalom,
   expect(nav).toEqual([['3. lecke', 'openGrammar(3)'], ['5. lecke', 'openGrammar(5)']]);
   api.grammarGo(Number(items[5].dataset.step));
   expect(toc.hidden).toBe(true);
-  expect(count()).toBe('6 / 14');
+  expect(count()).toBe('6 / 15');
   expect(kicker()).toBe('4. szerkezet · Szabály');
 
-  // Az összefoglaló az utolsó lap: Befejezés, gyakorlás és a következő lecke; a sorok a szabályra ugranak
+  // Az összefoglaló: a sorok a szabályra ugranak
   api.grammarGo(30);
-  expect(count()).toBe('14 / 14');
-  expect(next().textContent).toBe('Befejezés');
+  expect(count()).toBe('14 / 15');
   const glance = [...step().querySelectorAll('.cr-glance-row')];
   expect(glance).toHaveLength(8);
   expect(glance[0].getAttribute('onclick')).toBe('grammarGo(3)');
-  expect(body.querySelector('#gr-after .gr-practice-btn').getAttribute('onclick')).toBe('practiceGrammarUnit(4)');
-  expect(body.querySelector('#gr-after .gr-practice-btn').textContent).toMatch(/^Gyakorold · \d+ kérdés$/);
+
+  // V13.149: az utolsó lap az Ellenőrizd magad: a lecke három köre és a szerkezetek gyakorlása; Befejezés,
+  // alatta a következő lecke (a gyakorlás itt a lapon van, nem alatta)
+  api.grammarStep(1);
+  expect(count()).toBe('15 / 15');
+  expect(kicker()).toBe('Ellenőrzés');
+  expect(next().textContent).toBe('Befejezés');
+  const rounds = [...step().querySelectorAll('.cr-round')];
+  expect(rounds.map(b => b.querySelector('b').textContent)).toEqual(['Ellenőrző kör', 'Hallás utáni kör', 'Olvasás', 'Szerkezetek gyakorlása']);
+  expect(rounds.map(b => b.getAttribute('onclick'))).toEqual(["startCourseRound(4, 'check')", "startCourseRound(4, 'listen')", "startCourseRound(4, 'read')", 'practiceGrammarUnit(4)']);
+  expect(rounds[3].textContent).toMatch(/\d+ szerkezet a példamondatokban/);
+  expect(body.querySelector('#gr-after .gr-practice-btn')).toBeNull();
   expect(body.querySelector('.gr-next-lesson').textContent).toContain('5. lecke: ');
   key(win, 'ArrowRight');
   expect(modal.classList.contains('open')).toBe(true); // az utolsó lapon a nyíl nem zár be

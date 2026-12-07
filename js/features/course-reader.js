@@ -1,9 +1,10 @@
-// LexiLearn – features/course-reader.js (V13.148)
+// LexiLearn – features/course-reader.js (V13.148, körök: V13.149)
 // Egy lecke lapjai a nyelvtani olvasóban (grammar.js adja a keretet: fent csík és Tartalom, alul Vissza és
 // Következő). A NihonCore leckéjének menete: Áttekintés (cím, mire leszel képes, miről szól), Párbeszéd
 // (soronként és végig meghallgatható, „Csak japánul”), a párbeszéd megjegyzései, nyelvtani pontonként két lap
 // (a szabály: minta, magyarázat, táblák, „Jó tudni”; a példák: példamondatok, „Gyakori hiba”, „Figyelj”) és egy
 // gyors kérdés, végül Hasznos kifejezések, Szavak a leckéhez, Jó tudni Japánról és A lecke egy pillantásra.
+// V13.149: az utolsó lap az „Ellenőrizd magad”: a lecke körei (course-quiz.js) és a szerkezetek gyakorlása.
 // A gyors kérdésre válaszolni kell a továbblépéshez; a válasz a japán napi naplóba kerül. A romaji a
 // példák, a párbeszéd és a szavak alatt egy kapcsolóval jelenik meg (alapból rejtve, mint az ismétlésben).
 import { todayKey } from '../core/dates.js';
@@ -12,26 +13,14 @@ import { saveSettings } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
 import { logActivity } from '../habit/goal.js';
 import { setTtsOnEnd, speakWord } from '../practice/tts.js';
-import { courseLabel, courseMeta } from './course.js';
+import { courseKey, courseLabel, courseMeta } from './course.js';
+import { COURSE_ROUND_NAMES, readingOf, roundKinds, roundStat } from './course-quiz.js';
+import { hasJa, ja, plain, rich, say, shuffle } from './course-text.js';
 
 const SPEAKER = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
 const PLAY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L8.5 4.64A1 1 0 0 0 7 5.5z"/></svg>';
 const STOP = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>';
 const EYE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
-
-/* ── Szöveg ─────────────────────────────────────────────── */
-
-const RUBY = /([㐀-鿿々〆ヶ]+)\[([ぁ-ゖー]+)\]/g;
-const rubyOn = s => s.replace(RUBY, '<ruby>$1<rt>$2</rt></ruby>');
-// Sima szöveg (japán mondat, cím): escape, furigana; a hiány (＿) kiemelve
-const ja = s => rubyOn(escHtml(s)).replace(/＿+/g, '<span class="cr-gap" aria-label="hiány"></span>');
-// A magyarázó szöveg: csak a <b> és az <i> marad meg
-const rich = s => rubyOn(escHtml(s).replace(/&lt;(\/?)([bi])&gt;/g, '<$1$2>'));
-// Felolvasásra: a furigana kanája, szóközök és jelek nélkül
-const say = s => String(s).replace(RUBY, '$2').replace(/<[^>]+>/g, '').replace(/[\s　＿…]/g, '').replace(/[→・]/g, '、');
-const plain = s => String(s).replace(RUBY, '$1').replace(/<[^>]+>/g, '');
-const hasJa = s => /[぀-ヿ㐀-鿿]/.test(s);
-const shuffle = a => { const o = a.slice(); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };
 
 /* ── Beállítások: romaji, „csak japánul” (a japán gyakorlás beállításai közt, szinkronizál) ── */
 
@@ -222,9 +211,53 @@ function glanceHtml(lesson, laps) {
     </article>`;
 }
 
+const CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+const CHEVRON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>';
+const svg = d => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ROUND_ICON = {
+  check: svg('<path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>'),
+  listen: svg('<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/>'),
+  read: svg('<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>'),
+  practice: svg('<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>')
+};
+
+// V13.149: Ellenőrizd magad: a lecke körei (ellenőrző, hallás utáni, olvasás) az eddigi legjobb eredménnyel,
+// és a szerkezetek gyakorlása (a nyelvtan gyakorlás köre a lecke szerkezeteiből)
+function roundsHtml(lesson, practice) {
+  const key = courseKey(lesson.id);
+  const arg = typeof key === 'number' ? key : `'${key}'`;
+  const reading = readingOf(lesson);
+  const subs = {
+    check: lesson.ownOnly ? '10 kérdés a lecke anyagából' : '10 kérdés: szabályok és a példamondatok fordítása',
+    listen: '10 példamondat hallás után: mit jelent?',
+    read: reading ? `${reading.title ? `<span lang="ja">${ja(reading.title)}</span> · ` : ''}${reading.questions.length} kérdés a szövegről` : ''
+  };
+  const stateOf = kind => {
+    const st = roundStat(lesson.id, kind);
+    if (!st) return CHEVRON;
+    return `<span class="cr-round-state${st.passed ? ' is-done' : ''}">${st.passed ? CHECK : ''}${st.best}%</span>`;
+  };
+  const row = (onclick, icon, name, sub, end) => `
+    <li><button type="button" class="cr-round" onclick="${onclick}">
+      <span class="cr-round-icon">${icon}</span>
+      <span class="cr-round-text"><b>${name}</b><span>${sub}</span></span>
+      ${end}
+    </button></li>`;
+  return `
+    <article class="gr-step cr-lap cr-rounds has-ruby">
+      <h3 class="cr-h">Ellenőrizd magad</h3>
+      <p class="cr-scene">Minden kör más kérdéseket hoz; 60%-tól megvan. A válaszok a napi naplóba kerülnek.</p>
+      <ul class="cr-round-list">
+        ${roundKinds(lesson).map(k => row(`startCourseRound(${arg}, '${k}')`, ROUND_ICON[k], COURSE_ROUND_NAMES[k], subs[k], stateOf(k))).join('')}
+        ${practice ? row(`practiceGrammarUnit(${arg})`, ROUND_ICON.practice, 'Szerkezetek gyakorlása', `${practice} szerkezet a példamondatokban: jelentés és kiegészítés`, CHEVRON) : ''}
+      </ul>
+    </article>`;
+}
+
 // A lecke lapjai. Minden lap: { kind, main (a Tartalomban külön sor), no (a fő lap sorszáma), glyph, name, sub,
 // kicker, romaji (van-e rajta romaji), point?, quick?, html() }
-function buildCourseLaps(lesson) {
+// opts.practice: a lecke gyakorolható szerkezeteinek száma (a grammar.js számolja)
+function buildCourseLaps(lesson, opts = {}) {
   const laps = [];
   let no = 0;
   const add = (lap, main) => {
@@ -251,6 +284,7 @@ function buildCourseLaps(lesson) {
   if (lesson.words?.length) add({ kind: 'words', glyph: '語', name: 'Szavak a leckéhez', sub: `${lesson.words.reduce((n, g) => n + g.items.length, 0)} szó`, kicker: 'Szavak', romaji: true, html: () => wordsHtml(lesson) }, true);
   if (lesson.culture?.length) add({ kind: 'culture', glyph: '文', name: 'Jó tudni Japánról', sub: `${lesson.culture.length} tudnivaló`, kicker: 'Kultúra', html: () => cultureHtml(lesson) }, true);
   add({ kind: 'glance', glyph: '要', name: 'A lecke egy pillantásra', sub: 'összefoglaló', kicker: 'Összefoglaló', html: () => glanceHtml(lesson, laps) }, true);
+  add({ kind: 'rounds', glyph: '試', name: 'Ellenőrizd magad', sub: roundKinds(lesson).map(k => COURSE_ROUND_NAMES[k].toLowerCase()).join(', '), kicker: 'Ellenőrzés', html: () => roundsHtml(lesson, opts.practice || 0) }, true);
   return { laps, mains: no };
 }
 

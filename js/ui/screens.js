@@ -50,6 +50,7 @@ function setMode(mode, isInit = false) {
     if (active === 'kanasel') renderKanaSelect();
     if (active === 'kanaquiz') showScreen('dashboard'); // módváltáskor a kana kör véget ér
     if (active === 'grammarquiz') showScreen('dashboard');
+    if (active === 'coursequiz') showScreen('dashboard'); // V13.149
     if (active === 'conj') renderConjScreen();
     if (active === 'conjquiz') showScreen('dashboard');
   }
@@ -68,6 +69,7 @@ const SCREENS = {
   kanaquiz: 'screen-kana-quiz', // V13.139: a kana kör (fejléc és alsó menü nélkül)
   kanasel: 'screen-kana-select', // V13.139: kanák kiválasztása a táblából, a Gyakorlás alatt
   grammarquiz: 'screen-grammar-quiz', // V13.141: a nyelvtani gyakorlás köre (fejléc és alsó menü nélkül)
+  coursequiz: 'screen-course-quiz', // V13.149: a lecke körei (fejléc és alsó menü nélkül)
   conj: 'screen-conj', // V13.145: Ragozás (a Gyakorlás alatt)
   conjquiz: 'screen-conj-quiz' // V13.145: a ragozás köre (fejléc és alsó menü nélkül)
 };

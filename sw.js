@@ -8,7 +8,7 @@
      Tanulási adatok → SOHA nem kerülnek ide (IndexedDB kezeli)
 ══════════════════════════════════════════════════════ */
 
-const CACHE_NAME = 'lexilearn-v13-148';
+const CACHE_NAME = 'lexilearn-v13-149';
 // A vonássorrend-adat (1,7 MB) igény szerint töltődik le, és az app frissítései túlélik.
 // Ha a tools/build-kanjivg.mjs újragenerálja a fájlokat, ezt a nevet kell léptetni.
 const KANJIVG_CACHE = 'lexilearn-kanjivg-1';
@@ -35,6 +35,8 @@ const STATIC_ASSETS = [
   './js/features/grammar.js', // V13.35
   './js/features/course.js',
   './js/features/course-reader.js', // V13.148
+  './js/features/course-quiz.js', // V13.149
+  './js/features/course-text.js', // V13.149
   './js/features/bookmarks.js',
   './js/goal/jlpt.js',
   './js/goal/radical-path.js',
