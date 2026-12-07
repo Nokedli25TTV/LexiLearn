@@ -3,6 +3,7 @@
 // beállításaival. A más módba mutató feladat (japán módban „Gyakorolj 10 kandzsit”) ott is halad.
 import { expect, it } from 'vitest';
 import { bootApp } from './harness/boot.js';
+import { courseReady, finishReader } from './harness/course.js';
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
@@ -103,11 +104,12 @@ it('napi feladatok: generálás, kártya, indító lap, haladás', async () => {
   expect(done).toHaveLength(2);
   expect(done[0].tagName).toBe('DIV'); // a kész feladat nem indítható
 
-  // A lecke nyelvtana: a Befejezés teljesíti
-  ja.dailyQuests.list[0] = { id: 'q0', type: 'GrammarRead', target: 1, progress: 0, completed: false, label: 'Olvasd végig az 1. lecke nyelvtanát', params: { lesson: 1 } };
+  // A lecke (V13.148: a teljes lecke a lapozó olvasóban): a Befejezés teljesíti
+  ja.dailyQuests.list[0] = { id: 'q0', type: 'GrammarRead', target: 1, progress: 0, completed: false, label: 'Olvasd végig az 1. leckét', params: { lesson: 1 } };
   api.openQuest('q0');
   expect(api.isGrammarOpen()).toBe(true);
-  for (let i = 0; i < 20 && api.isGrammarOpen(); i++) api.grammarStep(1);
+  expect((await courseReady(api)).state).toBe('ready');
+  expect(finishReader(api)).toBe(true);
   expect(ja.dailyQuests.list[0].completed).toBe(true);
 
   // Esc bezárja az indító lapot

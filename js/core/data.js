@@ -14,7 +14,7 @@ const KANJI_FREQ = raw.kanjiFreq || {};           // V13.24: kandzsi → szöveg
 const KANJI_FREQ_TOTAL = raw.kanjiFreqTotal || 0;
 const english_sentences2 = raw.englishSentences || [];
 const WORD_NOTES = raw.wordNotes || {};         // V13.33: szómagyarázatok (kana → { pos, use, watch, rel })
-const GRAMMAR_NOTES = raw.grammarNotes || {};   // V13.35: nyelvtan leckénként (lecke → { title, points })
+const COURSE_INDEX = raw.courseIndex || [];     // V13.148: a leckék indexe ([{ id, no, book, title, lead, h, points }])
 const GRAMMAR_N3 = raw.grammarN3 || [];         // V13.134: N3 nyelvtan témakörönként ([{ id, title, points }])
 const KANJI_NOTES = raw.kanjiNotes || {};       // V13.66: kandzsi jegyzetek (kandzsi → { parts, mn, kun, on })
 const TRAVEL_PLAN = raw.travelPlan || null;
@@ -28,5 +28,5 @@ console.log(`[LexiLearn] ÖSSZES mondat betöltve: ${JAPANESE_SENTENCES.length} 
 
 export {
   SAMPLE_WORDS, JAPANESE_WORDS, KANJI_DATA, KANJI_FREQ, KANJI_FREQ_TOTAL, KANJI_RADICALS, RADICAL_LESSONS, RADICALS_DATA, english_sentences2, TRAVEL_PLAN, TRAVEL_PLAN_KANJI,
-  MY_CUSTOM_LISTS, DEKIRU_LESSONS, JAPANESE_SENTENCES, WORD_NOTES, GRAMMAR_NOTES, GRAMMAR_N3, KANJI_NOTES
+  MY_CUSTOM_LISTS, DEKIRU_LESSONS, JAPANESE_SENTENCES, WORD_NOTES, COURSE_INDEX, GRAMMAR_N3, KANJI_NOTES
 };

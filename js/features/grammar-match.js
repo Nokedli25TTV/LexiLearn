@@ -7,6 +7,7 @@
 // A keresés a szóközöket nem nézi, és a kandzsis alakon és a furigana kanáján is fut (恐[おそ]れ = おそれ).
 // V13.147: a több részes minta (～を ～ます, ～から ～まで) részei sorrendben, köztük szabad hellyel is
 // megtalálhatók („sorozat”); a találatnak ilyenkor több szakasza van, a jellemzők (nem ます / です) a kulcsok.
+// V13.148: a … is részhatár (～は…が): a sorozat elválasztója is ez, a mintában maradva üres részt adna.
 // Egy több részes minta általános végződése (ます) magában már nem találat: az a mondat mást emelne ki.
 // Tiszta modul (DOM nélkül), a tests/unit/grammar-match.test.js méri.
 
@@ -94,7 +95,7 @@ function patternForms(pattern) {
           o.split(/[\s～()]+/).filter(w => JA.test(w) && (w.length >= 3 || KANJI.test(w))).forEach(w => add(w, GENERIC.has(w) ? 0 : 500));
           continue;
         }
-        const parts = o.split('～').map(s => s.replace(/[\s()]+/g, '')).filter(s => JA.test(s));
+        const parts = o.split(/[～…]/).map(s => s.replace(/[\s()]+/g, '')).filter(s => JA.test(s));
         add(parts.join(''), 1000);
         if (parts.length > 1) {
           // a részek sorrendben, köztük szabad hellyel; egy egyjegyű partikula csak így számít
@@ -142,7 +143,7 @@ function compact(tokens, useReading) {
 // Egy sorozatrész lehetséges alakjai: az általános végződés ragozva, a többi a saját ragozott töveivel
 function partAlts(part) {
   if (GENERIC_ALT[part]) return GENERIC_ALT[part];
-  return [...new Set(variants(part).filter(v => v === part || keep(v)))].sort((a, b) => b.length - a.length);
+  return [...new Set(variants(part).filter(v => v && (v === part || keep(v))))].sort((a, b) => b.length - a.length);
 }
 
 // A sorozat részei sorrendben: az utolsó rész minden előfordulásától visszafelé a legközelebbi előző rész

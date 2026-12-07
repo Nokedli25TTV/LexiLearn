@@ -1,0 +1,1319 @@
+{
+  "id": "l37",
+  "no": 37,
+  "book": "Dekiru 2",
+  "title": "Baj történt",
+  "lead": "Elmondod, mit tettek veled vagy a holmiddal, bejelentést teszel a rendőrőrsön, sorrendben elmeséled, mi történt, tanácsot kérsz és adsz, és megköszönöd, ami másoknak köszönhető.",
+  "cando": [
+    "Elmondod, mi történt veled: megdicsértek, megloptak, megáztál.",
+    "Bejelentést teszel a rendőrőrsön, és válaszolsz a rendőr kérdéseire.",
+    "Tanácsot kérsz és adsz, ha baj történt.",
+    "Megnevezed, kinek vagy minek köszönhető a jó vég."
+  ],
+  "intro": [
+    "Az előző leckében a szenvedő alakkal dolgokról beszéltél: a templomot építették, a koncertet megrendezik. Most <b>emberről</b> lesz szó — arról, ami <i>veled</i> történik. A japán beszélő szívesen marad a saját nézőpontjánál: nem azt mondja, „anyám megszidott\", hanem azt, „megszidattam anyám által\". A szenvedő alak így a személyes elbeszélés eszköze.",
+    "Két dolog szokatlan a magyar fülnek. Az egyik: ha a <b>holmiddal vagy a testrészeddel</b> történik valami, akkor is te vagy az alany — „engem megloptak a pénztárcámat illetően\". A másik: a japán <b>tárgyatlan igéből</b> is képez szenvedő alakot, ha az esemény neked kellemetlen volt: „megesett rám az eső\", „rám sírt a baba\".",
+    "A lecke helyzete egy kisebb baj: eltűnik egy pénztárca. Megtanulod, hogyan teszel bejelentést a rendőrőrsön, hogyan mondod el sorrendben, mi történt, hogyan adsz tanácsot annak, aki bajban van — és hogyan mondod ki a végén, kinek <b>köszönhető</b>, hogy minden jól végződött."
+  ],
+  "dialogue": {
+    "title": "Eltűnt a pénztárcám",
+    "scene": "Anna a zsúfolt vonatról leszállva veszi észre, hogy nincs meg a pénztárcája. Jui elkíséri az állomás melletti rendőrőrsre; másnap jó hír érkezik.",
+    "lines": [
+      {
+        "who": "Anna",
+        "jp": "ユイさん、どうしよう。財布[さいふ]がないの。電車[でんしゃ]の中[なか]で盗[ぬす]まれたかもしれない。",
+        "romaji": "Yui-san, dō shiyō. Saifu ga nai no. Densha no naka de nusumareta kamo shirenai.",
+        "hu": "Jui, most mit csináljak? Nincs meg a pénztárcám. Lehet, hogy ellopták a vonaton."
+      },
+      {
+        "who": "Jui",
+        "jp": "えっ！落[お]ち着[つ]いて。まず、交番[こうばん]に行[い]くといいよ。一緒[いっしょ]に行[い]こう。",
+        "romaji": "E! Ochitsuite. Mazu, kōban ni iku to ii yo. Issho ni ikō.",
+        "hu": "Micsoda? Nyugi. Először is érdemes elmenni a rendőrőrsre. Elkísérlek."
+      },
+      {
+        "who": "Rendőr",
+        "jp": "はい、どうしましたか。",
+        "romaji": "Hai, dō shimashita ka.",
+        "hu": "Tessék, mi történt?"
+      },
+      {
+        "who": "Anna",
+        "jp": "財布[さいふ]をなくしてしまったんです。盗[ぬす]まれたのかもしれません。",
+        "romaji": "Saifu o nakushite shimatta n desu. Nusumareta no kamo shiremasen.",
+        "hu": "Elveszett a pénztárcám. Talán ellopták."
+      },
+      {
+        "who": "Rendőr",
+        "jp": "いつ、どこで気[き]がつきましたか。",
+        "romaji": "Itsu, doko de ki ga tsukimashita ka.",
+        "hu": "Mikor és hol vette észre?"
+      },
+      {
+        "who": "Anna",
+        "jp": "三十分[さんじゅっぷん]ぐらい前[まえ]に、京都駅[きょうとえき]で気[き]がつきました。電車[でんしゃ]がとても込[こ]んでいて、後[うし]ろの人[ひと]に押[お]されたんです。",
+        "romaji": "Sanjuppun gurai mae ni, Kyōto-eki de ki ga tsukimashita. Densha ga totemo konde ite, ushiro no hito ni osareta n desu.",
+        "hu": "Úgy fél órája, a kiotói állomáson. A vonat nagyon zsúfolt volt, és a mögöttem álló meglökött."
+      },
+      {
+        "who": "Rendőr",
+        "jp": "かばんのファスナーは閉[し]めてありましたか。",
+        "romaji": "Kaban no fasunā wa shimete arimashita ka.",
+        "hu": "A táska cipzárja be volt húzva?"
+      },
+      {
+        "who": "Anna",
+        "jp": "はい。でも、降[お]りるとき見[み]たら、開[あ]いていました。",
+        "romaji": "Hai. Demo, oriru toki mitara, aite imashita.",
+        "hu": "Igen. De amikor leszálláskor ránéztem, nyitva volt."
+      },
+      {
+        "who": "Rendőr",
+        "jp": "財布[さいふ]の色[いろ]や形[かたち]を教[おし]えてください。中[なか]に何[なに]が入[はい]っていましたか。",
+        "romaji": "Saifu no iro ya katachi o oshiete kudasai. Naka ni nani ga haitte imashita ka.",
+        "hu": "Milyen színű és formájú a pénztárca? Mi volt benne?"
+      },
+      {
+        "who": "Anna",
+        "jp": "赤[あか]くて小[ちい]さい財布[さいふ]です。現金[げんきん]が五千円[ごせんえん]ぐらいと、カードが入[はい]っていました。",
+        "romaji": "Akakute chiisai saifu desu. Genkin ga gosen'en gurai to, kādo ga haitte imashita.",
+        "hu": "Piros, kicsi pénztárca. Úgy ötezer jen készpénz és egy kártya volt benne."
+      },
+      {
+        "who": "Rendőr",
+        "jp": "では、この紙[かみ]に名前[なまえ]と連絡先[れんらくさき]を書[か]いてください。見[み]つかったら、連絡[れんらく]します。",
+        "romaji": "Dewa, kono kami ni namae to renrakusaki o kaite kudasai. Mitsukattara, renraku shimasu.",
+        "hu": "Akkor erre a lapra írja fel a nevét és az elérhetőségét. Ha megkerül, értesítjük."
+      },
+      {
+        "who": "Jui",
+        "jp": "アンナさん、交番[こうばん]から電話[でんわ]があったよ。財布[さいふ]が駅[えき]に届[とど]けられたそうだよ。",
+        "romaji": "Anna-san, kōban kara denwa ga atta yo. Saifu ga eki ni todokerareta sō da yo.",
+        "hu": "Anna, telefonáltak az őrsről. Azt mondják, leadták a pénztárcát az állomáson."
+      },
+      {
+        "who": "Anna",
+        "jp": "本当[ほんとう]？よかった！拾[ひろ]ってくれた人[ひと]のおかげだね。ユイさんも、一緒[いっしょ]に来[き]てくれて、ありがとう。",
+        "romaji": "Hontō? Yokatta! Hirotte kureta hito no okage da ne. Yui-san mo, issho ni kite kurete, arigatō.",
+        "hu": "Tényleg? De jó! Annak köszönhetem, aki megtalálta. Neked is köszönöm, hogy elkísértél."
+      }
+    ],
+    "notes": [
+      "A <b>盗[ぬす]まれたかもしれない</b> szenvedő alak + かもしれない: Anna nem tudja biztosan, ezért csak lehetőségként mondja.",
+      "A <b>行[い]くといいよ</b> szelíd tanács: „érdemes elmenni\". Erősebb volna a 行[い]ったほうがいいよ.",
+      "A bejelentés mondata: <b>なくしてしまったんです</b> — a てしまいました a sajnálatot, az んです a magyarázatot adja.",
+      "Az <b>押[お]されたんです</b> szenvedő alak: „meglöktek\". Aki lökött, に-t kap: 後[うし]ろの人[ひと]に.",
+      "A <b>閉[し]めてありましたか</b> a 21. lecke てあります alakja: „be volt-e húzva (szándékosan)?\". Anna válaszában az <b>開[あ]いていました</b> a puszta állapot.",
+      "A <b>届[とど]けられたそうだ</b> két mintát kapcsol össze: szenvedő alak („leadták\") + hallomás („azt mondják\").",
+      "A rendőr <b>どうしましたか</b>-t kérdez; barátok között ugyanez: どうしたの？"
+    ]
+  },
+  "points": [
+    {
+      "title": "Szenvedő mondat: ember az alany",
+      "sub": "megdicsértek, megszidtak",
+      "pattern": "A は B に + szenvedő ige",
+      "body": "Akit a cselekvés ér, az az alany; aki teszi, <b>に</b>-t kap. Japánul gyakran így mondják el, ami az emberrel történt, a saját szemszögéből.",
+      "more": [
+        "A cselekvő mondat tárgya — akit a cselekvés ér — lesz az alany (は / が); aki cselekszik, <b>に</b>-t kap. 先生[せんせい]が私[わたし]をほめました → 私[わたし]は先生[せんせい]<b>に</b>ほめられました.",
+        "A japán beszélő a <b>saját nézőpontjából</b> meséli el, ami vele történt: a 母[はは]にしかられました természetesebb, mint a 母[はは]が私[わたし]をしかりました. A 私[わたし]は rendszerint ki is marad.",
+        "Nem csak rossz dolgokra való: megdicsérnek, meghívnak, megkérnek, megválasztanak — ezek is szenvedő alakban állnak.",
+        "Ha valakitől szó, kérés, kérdés érkezik, a に helyén <b>から</b> is állhat: 先生[せんせい]から頼[たの]まれました."
+      ],
+      "tables": [
+        {
+          "caption": "Cselekvő mondatból szenvedő",
+          "head": [
+            "Cselekvő",
+            "Szenvedő (az én nézőpontom)"
+          ],
+          "rows": [
+            [
+              "せんせいが わたしを ほめました。",
+              "わたしは せんせい<b>に</b> ほめられました。"
+            ],
+            [
+              "ははが わたしを おこしました。",
+              "わたしは はは<b>に</b> おこされました。"
+            ],
+            [
+              "ともだちが わたしを さそいました。",
+              "わたしは ともだち<b>に</b> さそわれました。"
+            ]
+          ]
+        },
+        {
+          "caption": "Gyakori igék szenvedő alakban",
+          "head": [
+            "Ige",
+            "Szenvedő alak",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "ほめる",
+              "ほめられる",
+              "megdicsérik"
+            ],
+            [
+              "しかる",
+              "しかられる",
+              "megszidják"
+            ],
+            [
+              "よぶ",
+              "よばれる",
+              "hívják, meghívják"
+            ],
+            [
+              "たのむ",
+              "たのまれる",
+              "megkérik valamire"
+            ],
+            [
+              "きく",
+              "きかれる",
+              "megkérdezik tőle"
+            ],
+            [
+              "さそう",
+              "さそわれる",
+              "elhívják"
+            ],
+            [
+              "おこす",
+              "おこされる",
+              "felébresztik"
+            ],
+            [
+              "わらう",
+              "わらわれる",
+              "kinevetik"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "母[はは]にほめられました。",
+          "romaji": "Haha ni homeraremashita.",
+          "hu": "Megdicsért anyám."
+        },
+        {
+          "jp": "父[ちち]にしかられました。",
+          "romaji": "Chichi ni shikararemashita.",
+          "hu": "Megszidott apám."
+        },
+        {
+          "jp": "友[とも]だちにパーティーに招待[しょうたい]されました。",
+          "romaji": "Tomodachi ni pātī ni shōtai saremashita.",
+          "hu": "A barátom meghívott egy buliba."
+        },
+        {
+          "jp": "駅[えき]で知[し]らない人[ひと]に道[みち]を聞[き]かれました。",
+          "romaji": "Eki de shiranai hito ni michi o kikaremashita.",
+          "hu": "Az állomáson egy ismeretlen megkérdezte tőlem az utat."
+        },
+        {
+          "jp": "先生[せんせい]に仕事[しごと]を頼[たの]まれました。",
+          "romaji": "Sensei ni shigoto o tanomaremashita.",
+          "hu": "A tanár megkért egy munkára."
+        },
+        {
+          "jp": "毎朝[まいあさ]、母[はは]に六時[ろくじ]に起[お]こされます。",
+          "romaji": "Maiasa, haha ni rokuji ni okosaremasu.",
+          "hu": "Anyám minden reggel hatkor kelt."
+        },
+        {
+          "jp": "友[とも]だちに映画[えいが]に誘[さそ]われました。",
+          "romaji": "Tomodachi ni eiga ni sasowaremashita.",
+          "hu": "A barátom elhívott moziba."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "母[はは]がほめられました。",
+          "good": "母[はは]にほめられました。",
+          "why": "A cselekvő に-t kap. A 母[はは]がほめられました azt jelentené: anyámat dicsérték meg."
+        }
+      ]
+    },
+    {
+      "title": "Szenvedő mondat tárggyal",
+      "sub": "ellopták a…-mat",
+      "pattern": "A は B に C を + szenvedő ige",
+      "body": "Ha valakinek a holmijával vagy testrészével történik valami, akkor is <b>az ember</b> az alany, a dolog pedig megtartja az <b>を</b>-t. A mondat azt is kifejezi, hogy az illetőt kár érte.",
+      "more": [
+        "A magyar mondatban a holmi a tárgy: „ellopták <i>a pénztárcámat</i>\". A japánban az az <b>ember</b> az alany, akit a kár ért; a holmi megtartja az <b>を</b>-t. Szó szerint: „én megloptattam a pénztárcát\".",
+        "A 私[わたし]の財布[さいふ]が盗[ぬす]まれました nyelvtanilag lehetséges, de tárgyilagos jelentés, mintha nem is veled történt volna. Testrésznél kifejezetten természetellenes.",
+        "Így beszélsz a <b>testrészedről</b> (足[あし]を踏[ふ]まれる), a <b>holmidról</b> (かばんを開[あ]けられる), sőt a <b>hozzád tartozókról</b> is (子[こ]どもをほめられる — „megdicsérték a gyerekemet\").",
+        "A tettes に-t kap; ha ismeretlen, kimarad, vagy だれかに („valaki\") áll a helyén."
+      ],
+      "tables": [
+        {
+          "caption": "Mi történt a holmimmal?",
+          "head": [
+            "Ige",
+            "Szenvedő alak",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "ぬすむ",
+              "ぬすまれる",
+              "ellopják"
+            ],
+            [
+              "ふむ",
+              "ふまれる",
+              "rálépnek"
+            ],
+            [
+              "こわす",
+              "こわされる",
+              "elrontják, eltörik"
+            ],
+            [
+              "かむ",
+              "かまれる",
+              "megharapják"
+            ],
+            [
+              "おす",
+              "おされる",
+              "meglökik"
+            ],
+            [
+              "よごす",
+              "よごされる",
+              "bepiszkítják"
+            ],
+            [
+              "すてる",
+              "すてられる",
+              "kidobják"
+            ],
+            [
+              "みる",
+              "みられる",
+              "meglátják"
+            ],
+            [
+              "まちがえる",
+              "まちがえられる",
+              "összetévesztik, elrontják"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "電車[でんしゃ]の中[なか]で財布[さいふ]を盗[ぬす]まれました。",
+          "romaji": "Densha no naka de saifu o nusumaremashita.",
+          "hu": "A vonaton ellopták a pénztárcámat."
+        },
+        {
+          "jp": "弟[おとうと]にケーキを食[た]べられました。",
+          "romaji": "Otōto ni kēki o taberaremashita.",
+          "hu": "Az öcsém megette a tortámat."
+        },
+        {
+          "jp": "隣[となり]の人[ひと]に足[あし]を踏[ふ]まれました。",
+          "romaji": "Tonari no hito ni ashi o fumaremashita.",
+          "hu": "A mellettem álló rálépett a lábamra."
+        },
+        {
+          "jp": "犬[いぬ]に手[て]をかまれました。",
+          "romaji": "Inu ni te o kamaremashita.",
+          "hu": "Megharapta a kezemet egy kutya."
+        },
+        {
+          "jp": "弟[おとうと]にパソコンを壊[こわ]されました。",
+          "romaji": "Otōto ni pasokon o kowasaremashita.",
+          "hu": "Az öcsém elrontotta a gépemet."
+        },
+        {
+          "jp": "だれかに傘[かさ]を持[も]っていかれました。",
+          "romaji": "Dare ka ni kasa o motte ikaremashita.",
+          "hu": "Valaki elvitte az esernyőmet."
+        },
+        {
+          "jp": "母[はは]に日記[にっき]を読[よ]まれました。",
+          "romaji": "Haha ni nikki o yomaremashita.",
+          "hu": "Anyám elolvasta a naplómat."
+        },
+        {
+          "jp": "名前[なまえ]を間違[まちが]えられました。",
+          "romaji": "Namae o machigaeraremashita.",
+          "hu": "Rosszul mondták a nevemet."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "私[わたし]の足[あし]が踏[ふ]まれました。",
+          "good": "私[わたし]は足[あし]を踏[ふ]まれました。",
+          "why": "Akit a kár ért, az az alany; a testrész vagy a holmi を-t kap."
+        },
+        {
+          "bad": "どろぼうが財布[さいふ]を盗[ぬす]まれました。",
+          "good": "どろぼうに財布[さいふ]を盗[ぬす]まれました。",
+          "why": "A tettes に-t kap; が-val a tolvajt lopták volna meg."
+        }
+      ],
+      "tip": "Magyarul: „ellopták a pénztárcámat\". Japánul: „engem megloptak a pénztárcámat illetően\" (私[わたし]は財布[さいふ]を盗[ぬす]まれました)."
+    },
+    {
+      "title": "Kellemetlenség szenvedő alakkal",
+      "sub": "megáztam, rám tört",
+      "pattern": "A は B に + tárgyatlan ige szenvedő alakja",
+      "body": "Japánul tárgyatlan igéből is lehet szenvedő alakot képezni: azt fejezi ki, hogy ami történt, az neked kellemetlen volt.",
+      "more": [
+        "A magyarban tárgyatlan igéből — esik, sír, jön — nem lehet szenvedő alakot képezni. A japánban lehet, és a jelentése mindig ugyanaz: <b>megtörtént, és nekem ez rossz volt</b>.",
+        "Az esemény alanya に-t kap; a (ki nem mondott) alany te vagy, aki megszenvedte.",
+        "Rendszerint て-alakban áll, és utána jön a baj: ～れ<b>て</b>、寝[ね]られませんでした.",
+        "Ugyanaz az esemény kétféleképp: 雨[あめ]が降[ふ]りました — tény. 雨[あめ]に降[ふ]られました — megáztam, bosszant."
+      ],
+      "tables": [
+        {
+          "caption": "Tény és kellemetlenség",
+          "head": [
+            "Tény",
+            "Engem ért, és zavart"
+          ],
+          "rows": [
+            [
+              "あめ<b>が</b> ふりました。",
+              "あめ<b>に</b> ふられました。"
+            ],
+            [
+              "あかちゃん<b>が</b> なきました。",
+              "あかちゃん<b>に</b> なかれました。"
+            ],
+            [
+              "ともだち<b>が</b> きました。",
+              "ともだち<b>に</b> こられました。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "雨[あめ]に降[ふ]られました。",
+          "romaji": "Ame ni furaremashita.",
+          "hu": "Megáztam: rám esett az eső."
+        },
+        {
+          "jp": "夜中[よなか]に赤[あか]ちゃんに泣[な]かれて、寝[ね]られませんでした。",
+          "romaji": "Yonaka ni akachan ni nakarete, neraremasen deshita.",
+          "hu": "Éjjel sírt a baba, nem tudtam aludni."
+        },
+        {
+          "jp": "急[きゅう]に友[とも]だちに来[こ]られて、困[こま]りました。",
+          "romaji": "Kyū ni tomodachi ni korarete, komarimashita.",
+          "hu": "Váratlanul beállított a barátom, és bajban voltam."
+        },
+        {
+          "jp": "隣[となり]の人[ひと]に夜[よる]遅[おそ]くまで騒[さわ]がれて、勉強[べんきょう]できませんでした。",
+          "romaji": "Tonari no hito ni yoru osoku made sawagarete, benkyō dekimasen deshita.",
+          "hu": "A szomszéd késő estig zajongott, nem tudtam tanulni."
+        },
+        {
+          "jp": "帰[かえ]る途中[とちゅう]で雨[あめ]に降[ふ]られて、ぬれてしまいました。",
+          "romaji": "Kaeru tochū de ame ni furarete, nurete shimaimashita.",
+          "hu": "Hazafelé elkapott az eső, és bőrig áztam."
+        },
+        {
+          "jp": "前[まえ]の人[ひと]に立[た]たれて、映画[えいが]が見[み]えませんでした。",
+          "romaji": "Mae no hito ni tatarete, eiga ga miemasen deshita.",
+          "hu": "Az előttem ülő felállt, és nem láttam a filmet."
+        }
+      ],
+      "notes": [
+        "Csak akkor használd, ha tényleg kellemetlen volt. 友[とも]だちに来[こ]られました: „rám tört a barátom\". Ha örültél neki: 友[とも]だちが来[き]てくれました."
+      ],
+      "mistakes": [
+        {
+          "bad": "雨[あめ]を降[ふ]られました。",
+          "good": "雨[あめ]に降[ふ]られました。",
+          "why": "Az esemény alanya に-t kap."
+        }
+      ]
+    },
+    {
+      "title": "交番[こうばん]で",
+      "sub": "bejelentés a rendőrőrsön",
+      "pattern": "どうしましたか → ～てしまったんです / ～を～れたんです",
+      "body": "A bejelentés két mondattípusra épül. Ha te vesztettél el valamit: <b>～てしまったんです</b>. Ha valaki tett veled valamit: szenvedő alak + <b>んです</b>.",
+      "more": [
+        "A rendőr ezután sorra veszi a részleteket: mikor, hol, milyen a tárgy, mi volt benne. A leíráshoz elég néhány egyszerű jelző: szín, méret, anyag.",
+        "A végén űrlapot töltesz ki a neveddel és az elérhetőségeddel. Az utolsó mondat mindig ugyanaz: 見[み]つかったら、連絡[れんらく]します („ha megkerül, értesítjük\").",
+        "Ha nem tudod, ellopták-e vagy elvesztetted: ～かもしれません."
+      ],
+      "tables": [
+        {
+          "caption": "A rendőr kérdései",
+          "head": [
+            "Kérdés",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "どう しましたか。",
+              "Mi történt?"
+            ],
+            [
+              "いつ きが つきましたか。",
+              "Mikor vette észre?"
+            ],
+            [
+              "ばしょは どこですか。",
+              "Hol történt?"
+            ],
+            [
+              "どんな かばんですか。",
+              "Milyen a táska?"
+            ],
+            [
+              "なかに なにが はいって いましたか。",
+              "Mi volt benne?"
+            ],
+            [
+              "かぎは かけて ありましたか。",
+              "Be volt zárva?"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "財布[さいふ]を落[お]としてしまったんです。",
+          "romaji": "Saifu o otoshite shimatta n desu.",
+          "hu": "Elvesztettem a pénztárcámat."
+        },
+        {
+          "jp": "電車[でんしゃ]にかばんを忘[わす]れてしまったんです。",
+          "romaji": "Densha ni kaban o wasurete shimatta n desu.",
+          "hu": "A vonaton felejtettem a táskámat."
+        },
+        {
+          "jp": "自転車[じてんしゃ]を盗[ぬす]まれたんです。",
+          "romaji": "Jitensha o nusumareta n desu.",
+          "hu": "Ellopták a biciklimet."
+        },
+        {
+          "jp": "黒[くろ]いリュックで、中[なか]にパスポートが入[はい]っています。",
+          "romaji": "Kuroi ryukku de, naka ni pasupōto ga haitte imasu.",
+          "hu": "Fekete hátizsák, benne van az útlevelem."
+        },
+        {
+          "jp": "見[み]つかったら、連絡[れんらく]していただけますか。",
+          "romaji": "Mitsukattara, renraku shite itadakemasu ka.",
+          "hu": "Ha megkerül, értesítene?"
+        }
+      ],
+      "notes": [
+        "Hivatalos helyen — rendőrség, kórház, ügyfélszolgálat — a kérdés どうしましたか. A どうしたんですか személyesebb: meglepetést, aggodalmat fejez ki."
+      ],
+      "tip": "Három adat a legfontosabb: mit, mikor, hol."
+    },
+    {
+      "title": "まず・それから・さいごに",
+      "sub": "sorrendben elmesélve",
+      "pattern": "まず、… それから、… 最後[さいご]に、…",
+      "body": "Ha el kell mondanod, mi történt, ezek a szavak tagolják az eseményeket: <b>まず</b> (először), <b>それから</b> (aztán), <b>そのあと</b> (utána), <b>最後[さいご]に</b> (végül).",
+      "more": [
+        "Bejelentésnél, beszámolónál négy dolgot várnak tőled: <b>mikor, hol, mi történt, mi lett a vége</b>. A sorrendet kötőszavak tagolják.",
+        "A felfedezés pillanatát a ～たら fejezi ki (26. lecke): 戻[もど]っ<b>たら</b>、なかったんです — „amikor visszamentem, nem volt ott\".",
+        "Ha nem emlékszel pontosan: <b>たしか</b>～と思[おも]います („ha jól emlékszem\"). Az időpontot ごろ lazítja: 二時[にじ]ごろ."
+      ],
+      "tables": [
+        {
+          "caption": "A sorrend szavai",
+          "head": [
+            "Japánul",
+            "Magyarul"
+          ],
+          "rows": [
+            [
+              "まず / さいしょに",
+              "először"
+            ],
+            [
+              "つぎに",
+              "utána, másodszor"
+            ],
+            [
+              "それから",
+              "azután"
+            ],
+            [
+              "そのあとで",
+              "azt követően"
+            ],
+            [
+              "すると",
+              "erre (váratlan fordulat)"
+            ],
+            [
+              "さいごに",
+              "végül"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "まず、警察[けいさつ]に電話[でんわ]しました。",
+          "romaji": "Mazu, keisatsu ni denwa shimashita.",
+          "hu": "Először felhívtam a rendőrséget."
+        },
+        {
+          "jp": "それから、カードを止[と]めました。",
+          "romaji": "Sore kara, kādo o tomemashita.",
+          "hu": "Aztán letiltattam a kártyámat."
+        },
+        {
+          "jp": "最後[さいご]に、家族[かぞく]に連絡[れんらく]しました。",
+          "romaji": "Saigo ni, kazoku ni renraku shimashita.",
+          "hu": "Végül értesítettem a családomat."
+        },
+        {
+          "jp": "二時[にじ]ごろ自転車[じてんしゃ]を止[と]めました。四時[よじ]ごろ戻[もど]ったら、なかったんです。",
+          "romaji": "Niji goro jitensha o tomemashita. Yoji goro modottara, nakatta n desu.",
+          "hu": "Két óra körül állítottam le a biciklit. Amikor négy körül visszamentem, nem volt ott."
+        },
+        {
+          "jp": "たしか三時[さんじ]ごろだったと思[おも]います。",
+          "romaji": "Tashika sanji goro datta to omoimasu.",
+          "hu": "Ha jól emlékszem, három óra körül volt."
+        },
+        {
+          "jp": "そのあと、すぐ駅員[えきいん]に知[し]らせました。",
+          "romaji": "Sono ato, sugu ekiin ni shirasemashita.",
+          "hu": "Utána rögtön szóltam a vasutasnak."
+        }
+      ]
+    },
+    {
+      "title": "～おかげで",
+      "sub": "…-nak köszönhetően",
+      "pattern": "főnév + のおかげで · rövid alak + おかげで",
+      "body": "Jó eredmény okát nevezi meg, hálával. (A rossz eredmény okát a ～せいで fejezi ki, azt a 48. leckében tanulod.)",
+      "more": [
+        "A 24. leckében már találkoztál vele; itt a teljes kép. Kapcsolódása: főnév + <b>の</b>おかげで; ige た-alakja + おかげで; い-melléknév + おかげで; な-melléknév + <b>な</b>おかげで.",
+        "A mondat végén is állhat: ～のは、～<b>のおかげです</b> („az, hogy…, …-nak köszönhető\"). Így emeled ki, kit illet a hála.",
+        "Az おかげ mindig <b>jó eredményhez</b> és hálához tartozik. Ugyanazt az okot háromféle hangulattal mondhatod el."
+      ],
+      "tables": [
+        {
+          "caption": "Ok három hangulattal",
+          "head": [
+            "Szó",
+            "Hangulat",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～おかげで",
+              "jó eredmény, hála",
+              "くすりの <b>おかげで</b> なおりました。"
+            ],
+            [
+              "～せいで",
+              "rossz eredmény, hibáztatás",
+              "あめの <b>せいで</b> おくれました。"
+            ],
+            [
+              "～ために",
+              "semleges, tárgyilagos",
+              "じこの <b>ために</b> とまりました。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "先生[せんせい]のおかげで、試験[しけん]に合格[ごうかく]しました。",
+          "romaji": "Sensei no okage de, shiken ni gōkaku shimashita.",
+          "hu": "A tanárnak köszönhetően átmentem a vizsgán."
+        },
+        {
+          "jp": "友[とも]だちが手伝[てつだ]ってくれたおかげで、早[はや]く終[お]わりました。",
+          "romaji": "Tomodachi ga tetsudatte kureta okage de, hayaku owarimashita.",
+          "hu": "Hála a barátom segítségének, hamar végeztem."
+        },
+        {
+          "jp": "元気[げんき]になったのは、薬[くすり]のおかげです。",
+          "romaji": "Genki ni natta no wa, kusuri no okage desu.",
+          "hu": "A gyógyszernek köszönhető, hogy meggyógyultam."
+        },
+        {
+          "jp": "駅員[えきいん]さんのおかげで、忘[わす]れ物[もの]が見[み]つかりました。",
+          "romaji": "Ekiin-san no okage de, wasuremono ga mitsukarimashita.",
+          "hu": "A vasutasnak köszönhetően megkerült az ottfelejtett holmim."
+        },
+        {
+          "jp": "毎日[まいにち]練習[れんしゅう]したおかげで、上手[じょうず]になりました。",
+          "romaji": "Mainichi renshū shita okage de, jōzu ni narimashita.",
+          "hu": "A mindennapi gyakorlásnak köszönhetően ügyes lettem."
+        },
+        {
+          "jp": "家[いえ]が駅[えき]に近[ちか]いおかげで、通学[つうがく]が楽[らく]です。",
+          "romaji": "Ie ga eki ni chikai okage de, tsūgaku ga raku desu.",
+          "hu": "Mivel közel lakom az állomáshoz, könnyű iskolába járnom."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "先生[せんせい]おかげで、合格[ごうかく]しました。",
+          "good": "先生[せんせい]のおかげで、合格[ごうかく]しました。",
+          "why": "Főnév és おかげ közé の kell."
+        }
+      ]
+    },
+    {
+      "title": "～といいですよ・～たらどうですか",
+      "sub": "tanács annak, aki bajban van",
+      "pattern": "szótári alak + といいですよ · た-alak + らどうですか · た-alak + ほうがいいですよ",
+      "body": "Ha valaki bajban van, háromféle erősséggel adhatsz tanácsot: szelíd javaslattal, kérdéssel, vagy határozott ajánlással.",
+      "more": [
+        "A <b>～といいですよ</b> a legszelídebb: „jó, ha…\", „érdemes…\". A <b>～たらどうですか</b> kérdés formájú javaslat: „mi lenne, ha…?\". A <b>～たほうがいいですよ</b> (11. lecke) határozott: „jobb, ha…\".",
+        "Tanácsot így kérsz: <b>どうしたらいいですか</b> vagy どうすればいいですか („mit tegyek?\").",
+        "A ～といい a mondat végén ね-vel <b>reményt</b> fejez ki: 早[はや]く見[み]つかるといいですね („remélem, hamar megkerül\")."
+      ],
+      "tables": [
+        {
+          "caption": "A tanács három foka",
+          "head": [
+            "Erősség",
+            "Alak",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "szelíd",
+              "～と いいですよ",
+              "こうばんに いくと いいですよ。"
+            ],
+            [
+              "javaslat",
+              "～たら どうですか",
+              "こうばんに いったら どうですか。"
+            ],
+            [
+              "határozott",
+              "～たほうが いいですよ",
+              "こうばんに いったほうが いいですよ。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "交番[こうばん]に行[い]くといいですよ。",
+          "romaji": "Kōban ni iku to ii desu yo.",
+          "hu": "Érdemes elmenni a rendőrőrsre."
+        },
+        {
+          "jp": "カード会社[がいしゃ]に電話[でんわ]したらどうですか。",
+          "romaji": "Kādo-gaisha ni denwa shitara dō desu ka.",
+          "hu": "Mi lenne, ha felhívná a kártyatársaságot?"
+        },
+        {
+          "jp": "すぐカードを止[と]めたほうがいいですよ。",
+          "romaji": "Sugu kādo o tometa hō ga ii desu yo.",
+          "hu": "Jobb, ha azonnal letiltatja a kártyát."
+        },
+        {
+          "jp": "こんなとき、どうしたらいいかわかりません。",
+          "romaji": "Konna toki, dō shitara ii ka wakarimasen.",
+          "hu": "Nem tudom, ilyenkor mit kell tenni."
+        },
+        {
+          "jp": "パスポートをなくしたら、大使館[たいしかん]に連絡[れんらく]するといいですよ。",
+          "romaji": "Pasupōto o nakushitara, taishikan ni renraku suru to ii desu yo.",
+          "hu": "Ha elveszíti az útlevelét, érdemes értesíteni a nagykövetséget."
+        }
+      ],
+      "notes": [
+        "Barátok között: ～といいよ, ～たらどう？, ～たほうがいいよ."
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "どうしたんですか。",
+      "romaji": "Dō shita n desu ka.",
+      "hu": "Mi történt (önnel)?",
+      "note": "Meglepetést, együttérzést fejez ki; hivatalos helyen: どうしましたか."
+    },
+    {
+      "jp": "大丈夫[だいじょうぶ]ですか。",
+      "romaji": "Daijōbu desu ka.",
+      "hu": "Jól van?"
+    },
+    {
+      "jp": "大変[たいへん]でしたね。",
+      "romaji": "Taihen deshita ne.",
+      "hu": "Ez szörnyű lehetett!"
+    },
+    {
+      "jp": "落[お]ち着[つ]いてください。",
+      "romaji": "Ochitsuite kudasai.",
+      "hu": "Nyugodjon meg!"
+    },
+    {
+      "jp": "助[たす]けてください！",
+      "romaji": "Tasukete kudasai!",
+      "hu": "Segítség!"
+    },
+    {
+      "jp": "どろぼう！",
+      "romaji": "Dorobō!",
+      "hu": "Tolvaj!"
+    },
+    {
+      "jp": "警察[けいさつ]を呼[よ]んでください。",
+      "romaji": "Keisatsu o yonde kudasai.",
+      "hu": "Hívja a rendőrséget!"
+    },
+    {
+      "jp": "一番[いちばん]近[ちか]い交番[こうばん]はどこですか。",
+      "romaji": "Ichiban chikai kōban wa doko desu ka.",
+      "hu": "Hol a legközelebbi rendőrőrs?"
+    },
+    {
+      "jp": "パスポートをなくしました。",
+      "romaji": "Pasupōto o nakushimashita.",
+      "hu": "Elvesztettem az útlevelemet."
+    },
+    {
+      "jp": "早[はや]く見[み]つかるといいですね。",
+      "romaji": "Hayaku mitsukaru to ii desu ne.",
+      "hu": "Remélem, hamar megkerül.",
+      "note": "A ～といいですね reményt fejez ki."
+    }
+  ],
+  "words": [
+    {
+      "title": "Baj és bűn",
+      "items": [
+        {
+          "jp": "どろぼう",
+          "romaji": "dorobō",
+          "hu": "tolvaj"
+        },
+        {
+          "jp": "すり",
+          "romaji": "suri",
+          "hu": "zsebtolvaj"
+        },
+        {
+          "jp": "盗[ぬす]みます",
+          "romaji": "nusumimasu",
+          "hu": "ellop"
+        },
+        {
+          "jp": "落[お]とします",
+          "romaji": "otoshimasu",
+          "hu": "elejt, elveszít"
+        },
+        {
+          "jp": "なくします",
+          "romaji": "nakushimasu",
+          "hu": "elveszít"
+        },
+        {
+          "jp": "拾[ひろ]います",
+          "romaji": "hiroimasu",
+          "hu": "felvesz, megtalál"
+        },
+        {
+          "jp": "届[とど]けます",
+          "romaji": "todokemasu",
+          "hu": "lead, bejelent"
+        },
+        {
+          "jp": "忘[わす]れ物[もの]",
+          "romaji": "wasuremono",
+          "hu": "ottfelejtett holmi"
+        },
+        {
+          "jp": "落[お]とし物[もの]",
+          "romaji": "otoshimono",
+          "hu": "elveszett tárgy"
+        },
+        {
+          "jp": "被害[ひがい]",
+          "romaji": "higai",
+          "hu": "kár"
+        },
+        {
+          "jp": "犯人[はんにん]",
+          "romaji": "hannin",
+          "hu": "tettes"
+        }
+      ]
+    },
+    {
+      "title": "A rendőrségen",
+      "items": [
+        {
+          "jp": "警察[けいさつ]",
+          "romaji": "keisatsu",
+          "hu": "rendőrség"
+        },
+        {
+          "jp": "警察官[けいさつかん]",
+          "romaji": "keisatsukan",
+          "hu": "rendőr"
+        },
+        {
+          "jp": "交番[こうばん]",
+          "romaji": "kōban",
+          "hu": "kis utcai rendőrőrs"
+        },
+        {
+          "jp": "特徴[とくちょう]",
+          "romaji": "tokuchō",
+          "hu": "ismertetőjegy"
+        },
+        {
+          "jp": "現金[げんきん]",
+          "romaji": "genkin",
+          "hu": "készpénz"
+        },
+        {
+          "jp": "貴重品[きちょうひん]",
+          "romaji": "kichōhin",
+          "hu": "értéktárgy"
+        },
+        {
+          "jp": "身分証明書[みぶんしょうめいしょ]",
+          "romaji": "mibun shōmeisho",
+          "hu": "személyi igazolvány"
+        },
+        {
+          "jp": "鍵[かぎ]をかけます",
+          "romaji": "kagi o kakemasu",
+          "hu": "bezár (kulcsra)"
+        },
+        {
+          "jp": "気[き]がつきます",
+          "romaji": "ki ga tsukimasu",
+          "hu": "észrevesz"
+        }
+      ]
+    },
+    {
+      "title": "Ami az emberrel történhet",
+      "note": "Ezek az igék gyakran állnak szenvedő alakban.",
+      "items": [
+        {
+          "jp": "ほめます",
+          "romaji": "homemasu",
+          "hu": "megdicsér"
+        },
+        {
+          "jp": "しかります",
+          "romaji": "shikarimasu",
+          "hu": "megszid"
+        },
+        {
+          "jp": "押[お]します",
+          "romaji": "oshimasu",
+          "hu": "meglök; megnyom"
+        },
+        {
+          "jp": "踏[ふ]みます",
+          "romaji": "fumimasu",
+          "hu": "rálép"
+        },
+        {
+          "jp": "かみます",
+          "romaji": "kamimasu",
+          "hu": "megharap"
+        },
+        {
+          "jp": "壊[こわ]します",
+          "romaji": "kowashimasu",
+          "hu": "elront, eltör"
+        },
+        {
+          "jp": "汚[よご]します",
+          "romaji": "yogoshimasu",
+          "hu": "bepiszkít"
+        },
+        {
+          "jp": "騒[さわ]ぎます",
+          "romaji": "sawagimasu",
+          "hu": "zajong"
+        },
+        {
+          "jp": "誘[さそ]います",
+          "romaji": "sasoimasu",
+          "hu": "elhív"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "A kóban",
+      "text": "A japán városokban néhány utcánként áll egy <b>交番[こうばん]</b>: egy-két szobás rendőrőrs, ahol éjjel-nappal ügyelnek. A rendőr itt nem csak bűnügyekkel foglalkozik: <b>útbaigazítást ad</b> (az utcanév nélküli címek miatt erre nagy szükség van), átveszi a talált tárgyakat, járőrözik, ismeri a környék lakóit. A rendszert több ország átvette, és a „koban\" szó nemzetközivé vált."
+    },
+    {
+      "title": "Az elveszett tárgy megkerül",
+      "text": "Japánban az elveszett holmi meglepően gyakran <b>visszajut a gazdájához</b>: a megtalálók leadják a rendőrőrsön vagy az állomáson, még a készpénzt is. A törvény szerint a megtalálót <b>jutalom</b> illeti meg, és ha a tulajdonos három hónapig nem jelentkezik, a tárgy az övé lehet. Ha elveszítesz valamit, tehát érdemes bejelenteni: a vasúttársaságoknak külön talált tárgyak irodájuk van."
+    },
+    {
+      "title": "Kerékpár, regisztrálva",
+      "text": "Japánban minden biciklit <b>nyilvántartásba vesznek</b> a vásárláskor: a vázra számozott matrica kerül, a tulajdonos kártyát kap. Ha a biciklit ellopják, így azonosítható — és a rendőr az utcán is megállíthat, hogy ellenőrizze. A rossz helyen hagyott kerékpárt elszállítják, és csak díj ellenében adják vissza; az állomások környékén ezért mindenütt fizetős biciklitárolók vannak."
+    },
+    {
+      "title": "Jelek szavak nélkül",
+      "text": "A nyilvános helyek ma ismert <b>piktogramjai</b> — mosdó, vészkijárat, információ — nagyrészt Japánból terjedtek el: az 1964-es tokiói olimpiára dolgozták ki őket, hogy a külföldi vendégek nyelvtudás nélkül is eligazodjanak. Néhány jel sajátosan japán: a három gőzcsíkos <b>♨</b> a termálfürdőt, a <b>〒</b> a postát jelöli."
+    }
+  ],
+  "reading": {
+    "title": "ひどい一日[いちにち]",
+    "titleHu": "Egy pocsék nap",
+    "text": [
+      {
+        "jp": "きのうはひどい一日[いちにち]でした。",
+        "hu": "Tegnap pocsék napom volt."
+      },
+      {
+        "jp": "まず、朝[あさ]の電車[でんしゃ]で足[あし]を踏[ふ]まれました。",
+        "hu": "Először is a reggeli vonaton ráléptek a lábamra."
+      },
+      {
+        "jp": "それから、授業[じゅぎょう]に遅[おく]れて、先生[せんせい]に注意[ちゅうい]されました。",
+        "hu": "Aztán elkéstem az óráról, és a tanár rám szólt."
+      },
+      {
+        "jp": "帰[かえ]りに雨[あめ]に降[ふ]られて、服[ふく]がぬれてしまいました。",
+        "hu": "Hazafelé megáztam, csuromvizes lett a ruhám."
+      },
+      {
+        "jp": "さいごに、駅[えき]で財布[さいふ]がないことに気[き]がつきました。すりに盗[ぬす]まれたのかもしれません。",
+        "hu": "Végül az állomáson vettem észre, hogy nincs meg a pénztárcám. Lehet, hogy zsebtolvaj lopta el.",
+        "par": true
+      },
+      {
+        "jp": "交番[こうばん]へ行[い]くと、警察官[けいさつかん]に財布[さいふ]の色[いろ]や特徴[とくちょう]を聞[き]かれました。",
+        "hu": "Amikor bementem a rendőrőrsre, a rendőr megkérdezte a pénztárcám színét és ismertetőjegyeit."
+      },
+      {
+        "jp": "一時間後[いちじかんご]、交番[こうばん]から電話[でんわ]がありました。親切[しんせつ]な人[ひと]が拾[ひろ]って、届[とど]けてくれたそうです。",
+        "hu": "Egy óra múlva telefonáltak az őrsről. Egy kedves ember megtalálta, és leadta.",
+        "par": true
+      },
+      {
+        "jp": "その人[ひと]のおかげで、財布[さいふ]は無事[ぶじ]に戻[もど]りました。",
+        "hu": "Neki köszönhetően a pénztárcám épségben visszakerült."
+      }
+    ],
+    "words": [
+      {
+        "jp": "ひどい",
+        "hu": "szörnyű, pocsék"
+      },
+      {
+        "jp": "注意[ちゅうい]します",
+        "hu": "figyelmeztet, rászól"
+      },
+      {
+        "jp": "服[ふく]",
+        "hu": "ruha"
+      },
+      {
+        "jp": "ぬれます",
+        "hu": "vizes lesz"
+      },
+      {
+        "jp": "一時間後[いちじかんご]",
+        "hu": "egy óra múlva"
+      },
+      {
+        "jp": "無事[ぶじ]に",
+        "hu": "épségben"
+      },
+      {
+        "jp": "戻[もど]ります",
+        "hu": "visszakerül"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mi történt Annával a reggeli vonaton?",
+        "a": "Ráléptek a lábára",
+        "wrong": [
+          "Ellopták a táskáját",
+          "Elaludt, és továbbment",
+          "Rászólt egy utas"
+        ],
+        "why": "足[あし]を踏[ふ]まれました: szenvedő alak tárggyal — a kellemetlenség Annát érte."
+      },
+      {
+        "q": "Miért szólt rá a tanár?",
+        "a": "Mert elkésett az óráról",
+        "wrong": [
+          "Mert nem írt házit",
+          "Mert vizes ruhában jött",
+          "Mert telefonozott az órán"
+        ],
+        "why": "授業[じゅぎょう]に遅[おく]れて、先生[せんせい]に注意[ちゅうい]されました: a に jelöli, aki a cselekvést végezte."
+      },
+      {
+        "q": "Mit kérdezett a rendőr?",
+        "a": "A pénztárca színét és ismertetőjegyeit",
+        "wrong": [
+          "Anna lakcímét, telefonszámát és útlevelét",
+          "A tolvaj kinézetét",
+          "Hogy mennyi pénz volt benne"
+        ],
+        "why": "警察官[けいさつかん]に財布[さいふ]の色[いろ]や特徴[とくちょう]を聞[き]かれました."
+      },
+      {
+        "q": "Hogyan került elő a pénztárca?",
+        "a": "Egy kedves ember megtalálta, és leadta",
+        "wrong": [
+          "A rendőr elfogta a tolvajt",
+          "Anna a táskája alján találta meg",
+          "A kalauz találta meg a vonaton"
+        ],
+        "why": "親切[しんせつ]な人[ひと]が拾[ひろ]って、届[とど]けてくれたそうです。その人[ひと]のおかげで…: az おかげで a jó kimenetel okát adja meg."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Megszidott apám.\" Mi hiányzik?",
+      "jp": "父[ちち]＿しかられました。",
+      "a": "に",
+      "wrong": [
+        "を",
+        "が",
+        "で"
+      ],
+      "why": "Szenvedő mondatban a cselekvő に-t kap."
+    },
+    {
+      "point": 2,
+      "q": "„A vonaton ellopták a pénztárcámat.\" Mi hiányzik?",
+      "jp": "電車[でんしゃ]の中[なか]で財布[さいふ]＿盗[ぬす]まれました。",
+      "a": "を",
+      "wrong": [
+        "に",
+        "で",
+        "へ"
+      ],
+      "why": "Az alany én vagyok; a pénztárca megtartja az を-t."
+    },
+    {
+      "point": 2,
+      "q": "Melyik mondat jelenti: „Az öcsém megette a tortámat (és ez bosszant).\"",
+      "a": "弟[おとうと]にケーキを食[た]べられました。",
+      "wrong": [
+        "弟[おとうと]がケーキを食[た]べられました。",
+        "弟[おとうと]にケーキを食[た]べさせました。",
+        "弟[おとうと]にケーキを食[た]べてもらいました。"
+      ],
+      "why": "A kárt elszenvedő én vagyok az alany, az öcsém に-t kap."
+    },
+    {
+      "point": 3,
+      "q": "Mit jelent: 雨[あめ]に降[ふ]られました。",
+      "a": "Megáztam: rám esett az eső.",
+      "wrong": [
+        "Elállt az eső.",
+        "Úgy néz ki, esni fog.",
+        "Azt hallottam, esik."
+      ],
+      "why": "Tárgyatlan ige szenvedő alakja: kellemetlenség ért."
+    },
+    {
+      "point": 1,
+      "q": "„A barátom meghívott egy buliba.\" Mi hiányzik?",
+      "jp": "友[とも]だちにパーティーに＿。",
+      "a": "招待[しょうたい]されました",
+      "wrong": [
+        "招待[しょうたい]しました",
+        "招待[しょうたい]させました",
+        "招待[しょうたい]できました"
+      ],
+      "why": "する → されます: engem hívtak meg."
+    },
+    {
+      "point": 6,
+      "q": "„A tanárnak köszönhetően átmentem a vizsgán.\" Mi hiányzik?",
+      "jp": "先生[せんせい]＿おかげで、試験[しけん]に合格[ごうかく]しました。",
+      "a": "の",
+      "wrong": [
+        "な",
+        "に",
+        "が"
+      ],
+      "why": "Főnév + のおかげで."
+    },
+    {
+      "point": 6,
+      "q": "„Hála a barátom segítségének, hamar végeztem.\" Mi hiányzik?",
+      "jp": "友[とも]だちが手伝[てつだ]ってくれた＿、早[はや]く終[お]わりました。",
+      "a": "おかげで",
+      "wrong": [
+        "のに",
+        "かわりに",
+        "まま"
+      ],
+      "why": "Jó eredmény oka: ～おかげで."
+    },
+    {
+      "point": 5,
+      "q": "Melyik szó jelenti: „végül\"?",
+      "a": "最後[さいご]に",
+      "wrong": [
+        "まず",
+        "それから",
+        "最初[さいしょ]に"
+      ],
+      "why": "まず = először · それから = aztán · 最後[さいご]に = végül."
+    },
+    {
+      "point": 2,
+      "q": "„A mellettem álló rálépett a lábamra.\" Mi hiányzik?",
+      "jp": "隣[となり]の人[ひと]に足[あし]を＿。",
+      "a": "踏[ふ]まれました",
+      "wrong": [
+        "踏[ふ]みました",
+        "踏[ふ]めました",
+        "踏[ふ]ませました"
+      ],
+      "why": "踏[ふ]む → 踏[ふ]まれます: velem történt."
+    },
+    {
+      "point": 3,
+      "q": "Mit jelent: 急[きゅう]に友[とも]だちに来[こ]られて、困[こま]りました。",
+      "a": "Váratlanul beállított a barátom, és bajban voltam.",
+      "wrong": [
+        "A barátom nem tudott eljönni, és bajban voltam.",
+        "Elmentem a barátomhoz, mert bajban voltam.",
+        "A barátom segített, amikor bajban voltam."
+      ],
+      "why": "来[こ]られて: a jövetele nekem kellemetlen volt."
+    },
+    {
+      "point": 1,
+      "q": "Mi a ほめます szenvedő alakja?",
+      "a": "ほめられます",
+      "wrong": [
+        "ほまれます",
+        "ほめれます",
+        "ほめされます"
+      ],
+      "why": "2. csoport: る → られる."
+    },
+    {
+      "point": 2,
+      "q": "Mi a 踏[ふ]みます szenvedő alakja?",
+      "a": "踏[ふ]まれます",
+      "wrong": [
+        "踏[ふ]められます",
+        "踏[ふ]みられます",
+        "踏[ふ]めます"
+      ],
+      "why": "1. csoport: む → まれる."
+    },
+    {
+      "point": 1,
+      "q": "„Egy ismeretlen megkérdezte tőlem az utat.\" Mi hiányzik?",
+      "jp": "知[し]らない人[ひと]に道[みち]を＿。",
+      "a": "聞[き]かれました",
+      "wrong": [
+        "聞[き]きました",
+        "聞[き]こえました",
+        "聞[き]けました"
+      ],
+      "why": "Engem kérdeztek: 聞[き]く → 聞[き]かれる."
+    },
+    {
+      "point": 2,
+      "q": "Melyik mondat természetes: „Megharapta a kezemet egy kutya.\"",
+      "a": "犬[いぬ]に手[て]をかまれました。",
+      "wrong": [
+        "犬[いぬ]が手[て]をかまれました。",
+        "私[わたし]の手[て]が犬[いぬ]をかまれました。",
+        "犬[いぬ]を手[て]にかまれました。"
+      ],
+      "why": "A tettes に, a testrész を; az alany én vagyok."
+    },
+    {
+      "point": 3,
+      "q": "Mit fejez ki: 隣[となり]の人[ひと]に騒[さわ]がれました。",
+      "a": "Hogy a szomszéd zajongott, és ez engem zavart.",
+      "wrong": [
+        "Hogy én zajongtam a szomszédnál.",
+        "Hogy a szomszédot zavarta a zaj.",
+        "Hogy a szomszéddal együtt zajongtunk."
+      ],
+      "why": "Tárgyatlan ige szenvedő alakja: a kellemetlenség engem ért."
+    },
+    {
+      "point": 3,
+      "q": "Örültél, hogy eljött a barátod. Melyik mondat illik?",
+      "a": "友[とも]だちが来[き]てくれました。",
+      "wrong": [
+        "友[とも]だちに来[こ]られました。",
+        "友[とも]だちを来[こ]られました。",
+        "友[とも]だちに来[き]てあげました。"
+      ],
+      "why": "A szenvedő alak kellemetlenséget jelez; az örömöt a てくれます."
+    },
+    {
+      "point": 4,
+      "q": "Hogyan jelented be: „A vonaton felejtettem a táskámat.\"",
+      "a": "電車[でんしゃ]にかばんを忘[わす]れてしまったんです。",
+      "wrong": [
+        "電車[でんしゃ]にかばんを忘[わす]れておきました。",
+        "電車[でんしゃ]にかばんを忘[わす]れてあります。",
+        "電車[でんしゃ]にかばんを忘[わす]れてみました。"
+      ],
+      "why": "A baj bejelentése: てしまいました + んです."
+    },
+    {
+      "point": 7,
+      "q": "Mit jelent: 交番[こうばん]に行[い]くといいですよ。",
+      "a": "Érdemes elmenni a rendőrőrsre.",
+      "wrong": [
+        "El kell menned a rendőrőrsre.",
+        "Ha elmész a rendőrőrsre, baj lesz.",
+        "Nem szabad a rendőrőrsre menni."
+      ],
+      "why": "A ～といいですよ szelíd tanács."
+    },
+    {
+      "point": 4,
+      "q": "Ki kérdezi így: どうしましたか。",
+      "a": "Rendőr, orvos, ügyintéző — hivatalos helyen.",
+      "wrong": [
+        "Barát a barátjától.",
+        "Gyerek a szüleitől.",
+        "Senki: ez nem helyes mondat."
+      ],
+      "why": "Hivatalos helyen どうしましたか; barátok között どうしたの？"
+    },
+    {
+      "point": 4,
+      "q": "Mi a 交番[こうばん]?",
+      "a": "Kis utcai rendőrőrs, ahol útbaigazítást is adnak.",
+      "wrong": [
+        "Banki ügyfélszolgálat.",
+        "Vasúti jegypénztár.",
+        "Talált tárgyak boltja."
+      ],
+      "why": "A kóban a környék rendőrőrse: bejelentés, talált tárgy, útbaigazítás."
+    }
+  ]
+}

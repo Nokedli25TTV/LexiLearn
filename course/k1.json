@@ -1,0 +1,1131 @@
+{
+  "id": "k1",
+  "no": 49,
+  "book": "Kiegészítő",
+  "badge": "K1",
+  "kicker": "Kiegészítő · JLPT N5",
+  "label": "Kiegészítő lecke",
+  "title": "Kötőszavak",
+  "lead": "Mondatokat kapcsolsz össze: de, azonban, és, aztán, ezért, mégis, ráadásul, apropó. Megtanulod, melyik áll a mondat belsejében és melyik az elején, melyik illik beszédbe és melyik írásba.",
+  "cando": [
+    "Ellentétet fejezel ki kötetlen és hivatalos stílusban.",
+    "Sorba rendezed a mondataidat: és, aztán, ezért, ráadásul.",
+    "Megkülönbözteted a mondaton belüli és a mondat eleji kötőszót.",
+    "Témát váltasz, példát hozol, és lezársz egy beszélgetést."
+  ],
+  "intro": [
+    "Eddig főleg egy-egy mondatot tanultál jól megformálni. A folyamatos beszédhez azonban az is kell, hogy a mondatok <b>kapcsolódjanak</b> egymáshoz: az egyik ellentmond az előzőnek, a másik folytatja, a harmadik következik belőle. Ezt a kötőszavak jelzik.",
+    "A japánban kétféle kötőszó van. Az egyik a mondat <b>belsejében</b> áll, a tagmondat végén (～が, ～けど, ～から). A másik <b>új mondatot kezd</b>, és az előzőre utal vissza (でも, しかし, だから, それで). A kettő nem cserélhető fel — ez a leggyakoribb kezdő hiba.",
+    "A másik fontos különbség a stílus. A japánban a beszélt és az írott nyelv élesebben elválik, mint a magyarban: a でも és a だから beszédbe való, a しかし írásba. Ebben a leckében mindegyik kötőszóról megtudod, hová illik."
+  ],
+  "dialogue": {
+    "title": "Milyen volt a hétvége?",
+    "scene": "Ken és Anna hétfőn találkozik. A hétvégéjükről mesélnek egymásnak.",
+    "lines": [
+      {
+        "who": "Ken",
+        "jp": "週末[しゅうまつ]、何[なに]をした？",
+        "romaji": "Shūmatsu, nani o shita?",
+        "hu": "Mit csináltál a hétvégén?"
+      },
+      {
+        "who": "Anna",
+        "jp": "土曜日[どようび]は図書館[としょかん]へ行[い]ったよ。それから、友[とも]だちとカフェで勉強[べんきょう]した。",
+        "romaji": "Doyōbi wa toshokan e itta yo. Sore kara, tomodachi to kafe de benkyō shita.",
+        "hu": "Szombaton könyvtárban voltam. Aztán egy barátommal tanultunk egy kávézóban."
+      },
+      {
+        "who": "Ken",
+        "jp": "えらいね。日曜日[にちようび]は？",
+        "romaji": "Erai ne. Nichiyōbi wa?",
+        "hu": "Ügyes vagy. És vasárnap?"
+      },
+      {
+        "who": "Anna",
+        "jp": "山[やま]に登[のぼ]りたかったけど、雨[あめ]だった。だから、家[うち]で映画[えいが]を見[み]たよ。",
+        "romaji": "Yama ni noboritakatta kedo, ame datta. Dakara, uchi de eiga o mita yo.",
+        "hu": "Hegyet akartam mászni, de esett. Ezért otthon filmet néztem."
+      },
+      {
+        "who": "Ken",
+        "jp": "何[なん]の映画[えいが]？",
+        "romaji": "Nan no eiga?",
+        "hu": "Milyen filmet?"
+      },
+      {
+        "who": "Anna",
+        "jp": "日本[にほん]の古[ふる]い映画[えいが]。話[はなし]は難[むずか]しかった。でも、面白[おもしろ]かったよ。",
+        "romaji": "Nihon no furui eiga. Hanashi wa muzukashikatta. Demo, omoshirokatta yo.",
+        "hu": "Egy régi japán filmet. Nehéz volt a történet. De érdekes."
+      },
+      {
+        "who": "Ken",
+        "jp": "字幕[じまく]はあった？",
+        "romaji": "Jimaku wa atta?",
+        "hu": "Volt felirat?"
+      },
+      {
+        "who": "Anna",
+        "jp": "ううん、なかった。それで、同[おな]じところを何度[なんど]も見[み]たよ。それでも、わからないところがたくさんあった。",
+        "romaji": "Uun, nakatta. Sore de, onaji tokoro o nando mo mita yo. Sore demo, wakaranai tokoro ga takusan atta.",
+        "hu": "Nem volt. Ezért ugyanazt a részt többször megnéztem. Mégis sok mindent nem értettem."
+      },
+      {
+        "who": "Ken",
+        "jp": "すごいなあ。ぼくは英語[えいご]の映画[えいが]を見[み]るけど、いつも字幕[じまく]を読[よ]んでいるよ。",
+        "romaji": "Sugoi nā. Boku wa Eigo no eiga o miru kedo, itsumo jimaku o yonde iru yo.",
+        "hu": "Ez igen. Én nézek angol filmeket, de mindig a feliratot olvasom."
+      },
+      {
+        "who": "Anna",
+        "jp": "ところで、ケンさんは週末[しゅうまつ]どうだった？",
+        "romaji": "Tokoro de, Ken-san wa shūmatsu dō datta?",
+        "hu": "Apropó, neked milyen volt a hétvégéd?"
+      },
+      {
+        "who": "Ken",
+        "jp": "アルバイトだった。忙[いそが]しかったけど、楽[たの]しかったよ。それに、新[あたら]しい友[とも]だちもできた。",
+        "romaji": "Arubaito datta. Isogashikatta kedo, tanoshikatta yo. Sore ni, atarashii tomodachi mo dekita.",
+        "hu": "Dolgoztam. Sok volt a munka, de jó volt. Ráadásul új barátot is szereztem."
+      },
+      {
+        "who": "Anna",
+        "jp": "それはよかったね。じゃあ、今度[こんど]三人[さんにん]で映画[えいが]を見[み]に行[い]かない？",
+        "romaji": "Sore wa yokatta ne. Jā, kondo sannin de eiga o mi ni ikanai?",
+        "hu": "De jó! Akkor legközelebb menjünk el hárman moziba, jó?"
+      }
+    ],
+    "notes": [
+      "Mondaton belül: <b>登[のぼ]りたかったけど</b>, <b>見[み]るけど</b>, <b>忙[いそが]しかったけど</b> — a けど a tagmondat végén áll.",
+      "Mondat elején: <b>それから</b> (aztán), <b>だから</b> (ezért), <b>でも</b> (de), <b>それで</b> (ezért, így), <b>それでも</b> (mégis), <b>それに</b> (ráadásul).",
+      "A <b>ところで</b> témát vált: Anna a saját hétvégéjéről Kenére tér át.",
+      "A <b>じゃあ</b> lezár és továbblép: „akkor hát…\".",
+      "A だから után Anna döntése áll (家[うち]で映画[えいが]を見[み]た); a それで után az, ami a helyzetből adódott (何度[なんど]も見[み]た)."
+    ]
+  },
+  "points": [
+    {
+      "title": "～けど・～けれども",
+      "sub": "de, bár (mondaton belül)",
+      "pattern": "tagmondat + けど / けれども、…",
+      "body": "A mondat <i>belsejében</i> kapcsol össze két ellentétes részt, ahogy a már ismert が. A <b>けど</b> kötetlen, a <b>けれども</b> udvariasabb. Kérés előtt puhító bevezetés is: すみませんけど…",
+      "more": [
+        "A けど előtt rövid és udvarias alak is állhat. Főnév és な-melléknév után rövid alakban <b>だ</b> kell: 静[しず]か<b>だ</b>けど, 学生[がくせい]<b>だ</b>けど.",
+        "Három változat, növekvő udvariassággal: けど → けれど → けれども. Írásban és hivatalos beszédben a <b>が</b> a megszokott.",
+        "A けど nem mindig ellentét: gyakran csak <b>bevezet</b> — telefonban, kérés előtt: アンナですけど… („Anna vagyok, és…\").",
+        "A mondat végén abbahagyva szelídít: a folytatást a hallgatóra bízod."
+      ],
+      "tables": [
+        {
+          "caption": "Három „de\" a mondaton belül",
+          "head": [
+            "Alak",
+            "Stílus",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～が",
+              "udvarias, írott",
+              "たかいですが、かいます。"
+            ],
+            [
+              "～けれども",
+              "udvarias, beszélt",
+              "たかいですけれども、かいます。"
+            ],
+            [
+              "～けど",
+              "kötetlen",
+              "たかいけど、かう。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "高[たか]いけど、買[か]います。",
+          "romaji": "Takai kedo, kaimasu.",
+          "hu": "Drága, de megveszem."
+        },
+        {
+          "jp": "日本語[にほんご]は難[むずか]しいですけれども、面白[おもしろ]いです。",
+          "romaji": "Nihongo wa muzukashii desu keredomo, omoshiroi desu.",
+          "hu": "A japán nehéz, de érdekes."
+        },
+        {
+          "jp": "すみませんけど、今[いま]何時[なんじ]ですか。",
+          "romaji": "Sumimasen kedo, ima nanji desu ka.",
+          "hu": "Elnézést, hány óra van?"
+        },
+        {
+          "jp": "日曜日[にちようび]だけど、仕事[しごと]があります。",
+          "romaji": "Nichiyōbi da kedo, shigoto ga arimasu.",
+          "hu": "Vasárnap van, de dolgoznom kell."
+        },
+        {
+          "jp": "行[い]きたいけど、お金[かね]がない。",
+          "romaji": "Ikitai kedo, o-kane ga nai.",
+          "hu": "Mennék, de nincs pénzem."
+        },
+        {
+          "jp": "もしもし、アンナですけど、ケンさんはいますか。",
+          "romaji": "Moshi moshi, Anna desu kedo, Ken-san wa imasu ka.",
+          "hu": "Halló, Anna vagyok; Ken ott van?"
+        },
+        {
+          "jp": "この店[みせ]は静[しず]かだけど、ちょっと暗[くら]い。",
+          "romaji": "Kono mise wa shizuka da kedo, chotto kurai.",
+          "hu": "Ez a hely csendes, de kicsit sötét."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "この店[みせ]は静[しず]かけど、暗[くら]いです。",
+          "good": "この店[みせ]は静[しず]かだけど、暗[くら]いです。",
+          "why": "な-melléknév és főnév után rövid alakban だ kell a けど elé."
+        }
+      ]
+    },
+    {
+      "title": "でも",
+      "sub": "de (mondat elején)",
+      "pattern": "mondat。でも、mondat。",
+      "body": "Új mondatot kezd, és az előzőre utal vissza. Beszélt nyelvi, kötetlen.",
+      "more": [
+        "A でも mindig <b>új mondatot</b> kezd: előtte pont áll, utána többnyire vessző.",
+        "Mondaton belül nem használható: ott a けど vagy a が a helye.",
+        "Ne keverd a főnév utáni でも partikulával, amely mást jelent: お茶[ちゃ]でも 飲[の]みませんか („nem iszunk egy teát vagy valamit?\")."
+      ],
+      "examples": [
+        {
+          "jp": "行[い]きたいです。でも、時間[じかん]がありません。",
+          "romaji": "Ikitai desu. Demo, jikan ga arimasen.",
+          "hu": "Szeretnék menni. De nincs időm."
+        },
+        {
+          "jp": "昨日[きのう]は雨[あめ]でした。でも、出[で]かけました。",
+          "romaji": "Kinō wa ame deshita. Demo, dekakemashita.",
+          "hu": "Tegnap esett. Mégis elmentem itthonról."
+        },
+        {
+          "jp": "おいしいです。でも、ちょっと高[たか]いです。",
+          "romaji": "Oishii desu. Demo, chotto takai desu.",
+          "hu": "Finom. De egy kicsit drága."
+        },
+        {
+          "jp": "日本語[にほんご]は難[むずか]しい。でも、毎日[まいにち]勉強[べんきょう]している。",
+          "romaji": "Nihongo wa muzukashii. Demo, mainichi benkyō shite iru.",
+          "hu": "A japán nehéz. De mindennap tanulok."
+        },
+        {
+          "jp": "眠[ねむ]いです。でも、宿題[しゅくだい]があります。",
+          "romaji": "Nemui desu. Demo, shukudai ga arimasu.",
+          "hu": "Álmos vagyok. De van házi feladatom."
+        },
+        {
+          "jp": "安[やす]かったです。でも、すぐ壊[こわ]れました。",
+          "romaji": "Yasukatta desu. Demo, sugu kowaremashita.",
+          "hu": "Olcsó volt. De hamar elromlott."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "高[たか]いでも、買[か]います。",
+          "good": "高[たか]いけど、買[か]います。",
+          "why": "A でも csak mondat elején állhat. Mondaton belül: けど."
+        }
+      ]
+    },
+    {
+      "title": "しかし",
+      "sub": "azonban (írásban)",
+      "pattern": "mondat。しかし、mondat。",
+      "body": "Ugyanazt jelenti, mint a でも, de írott és hivatalos stílusú: újságban, előadásban, dolgozatban ezt használják.",
+      "more": [
+        "A しかし a でも írott megfelelője. Újságcikkben, esszében, előadásban, hivatalos levélben ezt találod.",
+        "Beszélgetésben merevnek hat — kivéve, ha szándékosan nyomatékos akarsz lenni.",
+        "A legtöbb kötőszónak megvan a beszélt és az írott párja."
+      ],
+      "tables": [
+        {
+          "caption": "Beszélt és írott párok",
+          "head": [
+            "Jelentés",
+            "Beszélt",
+            "Írott"
+          ],
+          "rows": [
+            [
+              "de (mondat elején)",
+              "でも",
+              "しかし"
+            ],
+            [
+              "de (mondaton belül)",
+              "～けど",
+              "～が"
+            ],
+            [
+              "ezért",
+              "だから",
+              "ですから · そのため"
+            ],
+            [
+              "és, továbbá",
+              "それに",
+              "また"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "薬[くすり]を飲[の]みました。しかし、まだ熱[ねつ]があります。",
+          "romaji": "Kusuri o nomimashita. Shikashi, mada netsu ga arimasu.",
+          "hu": "Bevettem a gyógyszert. Azonban még mindig lázas vagyok."
+        },
+        {
+          "jp": "試験[しけん]は難[むずか]しかったです。しかし、合格[ごうかく]しました。",
+          "romaji": "Shiken wa muzukashikatta desu. Shikashi, gōkaku shimashita.",
+          "hu": "A vizsga nehéz volt. Mégis átmentem."
+        },
+        {
+          "jp": "便利[べんり]です。しかし、値段[ねだん]が高[たか]いです。",
+          "romaji": "Benri desu. Shikashi, nedan ga takai desu.",
+          "hu": "Praktikus. Az ára azonban magas."
+        },
+        {
+          "jp": "日本[にほん]は小[ちい]さい国[くに]です。しかし、人口[じんこう]は多[おお]いです。",
+          "romaji": "Nihon wa chiisai kuni desu. Shikashi, jinkō wa ōi desu.",
+          "hu": "Japán kis ország. A népessége azonban nagy."
+        },
+        {
+          "jp": "天気[てんき]はよくなりました。しかし、風[かぜ]はまだ強[つよ]いです。",
+          "romaji": "Tenki wa yoku narimashita. Shikashi, kaze wa mada tsuyoi desu.",
+          "hu": "Az idő megjavult. A szél azonban még erős."
+        },
+        {
+          "jp": "何度[なんど]も電話[でんわ]しました。しかし、だれも出[で]ませんでした。",
+          "romaji": "Nando mo denwa shimashita. Shikashi, dare mo demasen deshita.",
+          "hu": "Többször telefonáltam. Azonban senki sem vette fel."
+        }
+      ]
+    },
+    {
+      "title": "そして・それから",
+      "sub": "és · aztán",
+      "pattern": "mondat。そして / それから、mondat。",
+      "body": "A <b>そして</b> hozzátesz valamit („és, továbbá\"). A <b>それから</b> időbeli sorrendet ad („aztán\"), vagy még egy tételt sorol.",
+      "more": [
+        "A <b>そして</b> hozzátesz: újabb tulajdonságot, újabb tényt — felsorolásban többnyire az utolsó elem előtt áll.",
+        "A <b>それから</b> időrendet ad („és utána\"). Rendeléskor, vásárláskor azt is jelenti: „és még…\".",
+        "Kérdésként: <b>それから？</b> — „és aztán?\" — így biztatod a másikat, hogy folytassa.",
+        "Mondaton belül ugyanezt a て-alak végzi el; a kötőszó két külön mondatot kapcsol."
+      ],
+      "examples": [
+        {
+          "jp": "この部屋[へや]は広[ひろ]いです。そして、明[あか]るいです。",
+          "romaji": "Kono heya wa hiroi desu. Soshite, akarui desu.",
+          "hu": "Ez a szoba tágas. És világos is."
+        },
+        {
+          "jp": "朝[あさ]ごはんを食[た]べました。それから、学校[がっこう]へ行[い]きました。",
+          "romaji": "Asagohan o tabemashita. Sore kara, gakkō e ikimashita.",
+          "hu": "Megreggeliztem. Aztán iskolába mentem."
+        },
+        {
+          "jp": "本[ほん]を買[か]いました。それから、ノートも買[か]いました。",
+          "romaji": "Hon o kaimashita. Sore kara, nōto mo kaimashita.",
+          "hu": "Vettem egy könyvet. Aztán még egy füzetet is."
+        },
+        {
+          "jp": "京都[きょうと]へ行[い]きました。そして、たくさん写真[しゃしん]を撮[と]りました。",
+          "romaji": "Kyōto e ikimashita. Soshite, takusan shashin o torimashita.",
+          "hu": "Kiotóba mentem. És sok fényképet készítettem."
+        },
+        {
+          "jp": "コーヒーをください。それから、ケーキもお願[ねが]いします。",
+          "romaji": "Kōhī o kudasai. Sore kara, kēki mo onegai shimasu.",
+          "hu": "Egy kávét kérek. És még egy süteményt is."
+        },
+        {
+          "jp": "「駅[えき]で友[とも]だちに会[あ]いました。」「それから？」",
+          "romaji": "\"Eki de tomodachi ni aimashita.\" \"Sore kara?\"",
+          "hu": "„Az állomáson találkoztam a barátommal.\" „És utána?\""
+        },
+        {
+          "jp": "手[て]を洗[あら]って、それから食[た]べましょう。",
+          "romaji": "Te o aratte, sore kara tabemashō.",
+          "hu": "Mossunk kezet, aztán együnk!"
+        }
+      ]
+    },
+    {
+      "title": "だから・それで",
+      "sub": "ezért",
+      "pattern": "ok。だから / それで、következmény。",
+      "body": "A <b>だから</b> határozott következtetés; udvarias alakja <b>ですから</b>. A <b>それで</b> semlegesebb: egyszerűen elmondja, mi lett a következmény.",
+      "more": [
+        "A <b>だから</b> a beszélő következtetése; utána állhat szándék, javaslat, kérés is.",
+        "A <b>それで</b> tényt közöl: mi lett a helyzetből. Kérés, felszólítás nem állhat utána.",
+        "Kérdésként: <b>それで？</b> — „és? mi lett?\".",
+        "Mondaton belül ugyanezt a ～から fejezi ki; a だから két külön mondatot kapcsol."
+      ],
+      "tables": [
+        {
+          "caption": "Három „ezért\"",
+          "head": [
+            "Alak",
+            "Mire való?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "だから",
+              "következtetés; utána javaslat, kérés is állhat",
+              "あめです。だから、うちに いましょう。"
+            ],
+            [
+              "それで",
+              "tény: mi lett belőle",
+              "あめでした。それで、しあいは ありませんでした。"
+            ],
+            [
+              "～から",
+              "mondaton belül",
+              "あめだから、うちに います。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "雨[あめ]が降[ふ]っています。だから、傘[かさ]を持[も]っていきます。",
+          "romaji": "Ame ga futte imasu. Dakara, kasa o motte ikimasu.",
+          "hu": "Esik az eső. Ezért viszek esernyőt."
+        },
+        {
+          "jp": "昨日[きのう]は寝[ね]ませんでした。それで、今日[きょう]はとても眠[ねむ]いです。",
+          "romaji": "Kinō wa nemasen deshita. Sore de, kyō wa totemo nemui desu.",
+          "hu": "Tegnap nem aludtam. Ezért ma nagyon álmos vagyok."
+        },
+        {
+          "jp": "明日[あした]は試験[しけん]です。ですから、今晩[こんばん]は勉強[べんきょう]します。",
+          "romaji": "Ashita wa shiken desu. Desukara, konban wa benkyō shimasu.",
+          "hu": "Holnap vizsga van. Ezért ma este tanulok."
+        },
+        {
+          "jp": "今日[きょう]は母[はは]の誕生日[たんじょうび]です。だから、早[はや]く帰[かえ]りましょう。",
+          "romaji": "Kyō wa haha no tanjōbi desu. Dakara, hayaku kaerimashō.",
+          "hu": "Ma van anyám születésnapja. Menjünk hát haza korán!"
+        },
+        {
+          "jp": "電車[でんしゃ]が止[と]まりました。それで、授業[じゅぎょう]に遅[おく]れました。",
+          "romaji": "Densha ga tomarimashita. Sore de, jugyō ni okuremashita.",
+          "hu": "Megállt a vonat. Ezért elkéstem az óráról."
+        },
+        {
+          "jp": "「財布[さいふ]を忘[わす]れました。」「それで、どうしましたか。」",
+          "romaji": "\"Saifu o wasuremashita.\" \"Sore de, dō shimashita ka.\"",
+          "hu": "„Otthon felejtettem a pénztárcámat.\" „És mit csinált?\""
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "寒[さむ]いです。それで、窓[まど]を閉[し]めてください。",
+          "good": "寒[さむ]いです。ですから、窓[まど]を閉[し]めてください。",
+          "why": "A それで után nem állhat kérés: az csak tényt közöl."
+        }
+      ]
+    },
+    {
+      "title": "それでも",
+      "sub": "mégis, ennek ellenére",
+      "pattern": "mondat。それでも、mondat。",
+      "body": "Erősebb, mint a でも: azt hangsúlyozza, hogy a körülmények ellenére is úgy van.",
+      "more": [
+        "A それでも a でも erősebb változata: „mindezek ellenére\". Az előző mondat olyan akadályt mond, amely miatt más eredményt várnánk.",
+        "Gyakran áll együtt a 何度[なんど]も („többször is\"), a たくさん vagy a 毎日[まいにち] szóval: sokat tettél érte — és mégsem."
+      ],
+      "examples": [
+        {
+          "jp": "何度[なんど]も説明[せつめい]しました。それでも、わかってくれません。",
+          "romaji": "Nando mo setsumei shimashita. Sore demo, wakatte kuremasen.",
+          "hu": "Sokszor elmagyaráztam. Mégsem érti meg."
+        },
+        {
+          "jp": "疲[つか]れています。それでも、走[はし]ります。",
+          "romaji": "Tsukarete imasu. Sore demo, hashirimasu.",
+          "hu": "Fáradt vagyok. Mégis futok."
+        },
+        {
+          "jp": "高[たか]いです。それでも、ほしいです。",
+          "romaji": "Takai desu. Sore demo, hoshii desu.",
+          "hu": "Drága. Mégis szeretném."
+        },
+        {
+          "jp": "雨[あめ]が強[つよ]くなりました。それでも、試合[しあい]は続[つづ]きました。",
+          "romaji": "Ame ga tsuyoku narimashita. Sore demo, shiai wa tsuzukimashita.",
+          "hu": "Az eső erősödött. A meccs mégis folytatódott."
+        },
+        {
+          "jp": "毎日[まいにち]練習[れんしゅう]しています。それでも、まだ下手[へた]です。",
+          "romaji": "Mainichi renshū shite imasu. Sore demo, mada heta desu.",
+          "hu": "Mindennap gyakorolok. Mégis ügyetlen vagyok még."
+        },
+        {
+          "jp": "値段[ねだん]は高[たか]いです。それでも、この店[みせ]はいつも人[ひと]が多[おお]いです。",
+          "romaji": "Nedan wa takai desu. Sore demo, kono mise wa itsumo hito ga ōi desu.",
+          "hu": "Magasak az árak. Mégis mindig sokan vannak ebben az üzletben."
+        }
+      ]
+    },
+    {
+      "title": "それに・ところで・たとえば・じゃあ",
+      "sub": "még öt hasznos kötőszó",
+      "pattern": "それに、… · ところで、… · たとえば、… · それとも、… · じゃあ、…",
+      "body": "A beszélgetés nemcsak ellentétből és következményből áll: hozzátoldasz valamit, példát hozol, választást kínálsz, témát váltasz, lezársz. Ezekre is megvan a maga kötőszava.",
+      "more": [
+        "<b>それに</b>: „ráadásul\" — ugyanabba az irányba visz tovább: jóhoz jót, rosszhoz rosszat tesz hozzá.",
+        "<b>ところで</b>: „apropó\" — egészen más témára térsz át.",
+        "<b>たとえば</b>: „például\" — az előző állításhoz hozol példát.",
+        "<b>それとも</b>: „vagy\" — két kérdés között áll, választást kínál.",
+        "<b>じゃあ</b> (udvariasan <b>では</b>): „akkor hát\" — levonod a tanulságot, vagy lezárod a beszélgetést: じゃあ、また."
+      ],
+      "tables": [
+        {
+          "caption": "Kötőszavak egy pillantásra",
+          "head": [
+            "Mire való?",
+            "Kötőszó"
+          ],
+          "rows": [
+            [
+              "hozzátesz",
+              "そして · それに"
+            ],
+            [
+              "sorrend",
+              "それから"
+            ],
+            [
+              "ellentét",
+              "でも · しかし · それでも"
+            ],
+            [
+              "következmény",
+              "だから · それで"
+            ],
+            [
+              "példa",
+              "たとえば"
+            ],
+            [
+              "választás",
+              "それとも"
+            ],
+            [
+              "témaváltás",
+              "ところで"
+            ],
+            [
+              "lezárás",
+              "じゃあ · では"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "この店[みせ]は安[やす]いです。それに、おいしいです。",
+          "romaji": "Kono mise wa yasui desu. Sore ni, oishii desu.",
+          "hu": "Ez a hely olcsó. Ráadásul finom is."
+        },
+        {
+          "jp": "ところで、今[いま]何時[なんじ]ですか。",
+          "romaji": "Tokoro de, ima nanji desu ka.",
+          "hu": "Apropó, hány óra van?"
+        },
+        {
+          "jp": "日本[にほん]の食[た]べ物[もの]が好[す]きです。たとえば、すしやてんぷらです。",
+          "romaji": "Nihon no tabemono ga suki desu. Tatoeba, sushi ya tenpura desu.",
+          "hu": "Szeretem a japán ételeket. Például a szusit és a tempurát."
+        },
+        {
+          "jp": "コーヒーがいいですか。それとも、紅茶[こうちゃ]がいいですか。",
+          "romaji": "Kōhī ga ii desu ka. Sore tomo, kōcha ga ii desu ka.",
+          "hu": "Kávét kér? Vagy inkább teát?"
+        },
+        {
+          "jp": "じゃあ、また明日[あした]。",
+          "romaji": "Jā, mata ashita.",
+          "hu": "Akkor holnap találkozunk!"
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "この店[みせ]は安[やす]いです。それに、まずいです。",
+          "good": "この店[みせ]は安[やす]いです。でも、まずいです。",
+          "why": "A それに ugyanolyan irányú állítást tesz hozzá. Ellentétnél でも kell."
+        }
+      ],
+      "tip": "Mielőtt kötőszót választasz, döntsd el: folytatod, ellentmondasz, vagy következtetsz?"
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "でも、大丈夫[だいじょうぶ]です。",
+      "romaji": "Demo, daijōbu desu.",
+      "hu": "De nem gond."
+    },
+    {
+      "jp": "ですから、心配[しんぱい]しないでください。",
+      "romaji": "Desukara, shinpai shinaide kudasai.",
+      "hu": "Ezért ne aggódjon!"
+    },
+    {
+      "jp": "それから？",
+      "romaji": "Sore kara?",
+      "hu": "És aztán?",
+      "note": "Így kéred a másikat, hogy folytassa."
+    },
+    {
+      "jp": "それで、どうなりましたか。",
+      "romaji": "Sore de, dō narimashita ka.",
+      "hu": "És mi lett belőle?"
+    },
+    {
+      "jp": "ところで、お元気[げんき]ですか。",
+      "romaji": "Tokoro de, o-genki desu ka.",
+      "hu": "Apropó, hogy van?"
+    },
+    {
+      "jp": "すみませんが、もう一度[いちど]お願[ねが]いします。",
+      "romaji": "Sumimasen ga, mō ichido onegai shimasu.",
+      "hu": "Elnézést, még egyszer kérem."
+    },
+    {
+      "jp": "じゃあ、そうしましょう。",
+      "romaji": "Jā, sō shimashō.",
+      "hu": "Akkor csináljuk így!"
+    },
+    {
+      "jp": "それに、時間[じかん]もありません。",
+      "romaji": "Sore ni, jikan mo arimasen.",
+      "hu": "Ráadásul idő sincs."
+    },
+    {
+      "jp": "たとえば、どんなものですか。",
+      "romaji": "Tatoeba, donna mono desu ka.",
+      "hu": "Például mi?"
+    },
+    {
+      "jp": "では、始[はじ]めましょう。",
+      "romaji": "Dewa, hajimemashō.",
+      "hu": "Nos, kezdjük!"
+    }
+  ],
+  "words": [
+    {
+      "title": "Kötőszavak a mondat elején",
+      "items": [
+        {
+          "jp": "でも",
+          "romaji": "demo",
+          "hu": "de"
+        },
+        {
+          "jp": "しかし",
+          "romaji": "shikashi",
+          "hu": "azonban (írott)"
+        },
+        {
+          "jp": "それでも",
+          "romaji": "sore demo",
+          "hu": "mégis"
+        },
+        {
+          "jp": "そして",
+          "romaji": "soshite",
+          "hu": "és"
+        },
+        {
+          "jp": "それから",
+          "romaji": "sore kara",
+          "hu": "aztán"
+        },
+        {
+          "jp": "それに",
+          "romaji": "sore ni",
+          "hu": "ráadásul"
+        },
+        {
+          "jp": "だから",
+          "romaji": "dakara",
+          "hu": "ezért"
+        },
+        {
+          "jp": "それで",
+          "romaji": "sore de",
+          "hu": "ezért, így"
+        },
+        {
+          "jp": "ところで",
+          "romaji": "tokoro de",
+          "hu": "apropó"
+        },
+        {
+          "jp": "たとえば",
+          "romaji": "tatoeba",
+          "hu": "például"
+        },
+        {
+          "jp": "それとも",
+          "romaji": "sore tomo",
+          "hu": "vagy (kérdésben)"
+        },
+        {
+          "jp": "じゃあ",
+          "romaji": "jā",
+          "hu": "akkor hát"
+        }
+      ]
+    },
+    {
+      "title": "A párbeszéd szavai",
+      "items": [
+        {
+          "jp": "週末[しゅうまつ]",
+          "romaji": "shūmatsu",
+          "hu": "hétvége"
+        },
+        {
+          "jp": "図書館[としょかん]",
+          "romaji": "toshokan",
+          "hu": "könyvtár"
+        },
+        {
+          "jp": "登[のぼ]ります",
+          "romaji": "noborimasu",
+          "hu": "megmászik, felmegy"
+        },
+        {
+          "jp": "字幕[じまく]",
+          "romaji": "jimaku",
+          "hu": "felirat (filmen)"
+        },
+        {
+          "jp": "同[おな]じ",
+          "romaji": "onaji",
+          "hu": "ugyanaz"
+        },
+        {
+          "jp": "何度[なんど]も",
+          "romaji": "nando mo",
+          "hu": "többször is"
+        },
+        {
+          "jp": "今度[こんど]",
+          "romaji": "kondo",
+          "hu": "legközelebb"
+        }
+      ]
+    },
+    {
+      "title": "Stílus és logika",
+      "items": [
+        {
+          "jp": "話[はな]し言葉[ことば]",
+          "romaji": "hanashikotoba",
+          "hu": "beszélt nyelv"
+        },
+        {
+          "jp": "書[か]き言葉[ことば]",
+          "romaji": "kakikotoba",
+          "hu": "írott nyelv"
+        },
+        {
+          "jp": "丁寧[ていねい]な",
+          "romaji": "teinei na",
+          "hu": "udvarias"
+        },
+        {
+          "jp": "文[ぶん]",
+          "romaji": "bun",
+          "hu": "mondat"
+        },
+        {
+          "jp": "理由[りゆう]",
+          "romaji": "riyū",
+          "hu": "ok"
+        },
+        {
+          "jp": "結果[けっか]",
+          "romaji": "kekka",
+          "hu": "eredmény, következmény"
+        },
+        {
+          "jp": "反対[はんたい]",
+          "romaji": "hantai",
+          "hu": "ellentét"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "A befejezetlen mondat",
+      "text": "A japán beszédben a ～けど és a ～が után a mondat gyakran abbamarad: ちょっと難[むずか]しいですけど… A folytatást — „ezért sajnos nem megy\", „mit tegyünk?\" — a hallgatónak kell kitalálnia. Ez nem pontatlanság, hanem udvariasság: a beszélő nem mondja ki a kellemetlen részt, a másik pedig megérti. Ha valaki így felel a kérésedre, az többnyire szelíd „nem\"."
+    },
+    {
+      "title": "Beszélt és írott nyelv",
+      "text": "A japánban a beszélt és az írott nyelv jobban különbözik, mint a magyarban. Más a mondatvég, és mások a kötőszavak is: barátok között でも és だから hangzik el, az újság しかし-t ír. Aki beszélgetés közben しかし-t mond, kicsit úgy hangzik, mintha felolvasna; aki dolgozatba でも-t ír, az túl lazának hat. Érdemes mindkét változatot megtanulni, és figyelni, melyik helyzetben vagy."
+    },
+    {
+      "title": "だから — óvatosan",
+      "text": "A mondat eleji だから beszélgetésben könnyen türelmetlennek hat: „hát mondom!\" — mintha a másik nem értené, amit már egyszer elmondtál. Udvarias helyzetben a <b>ですから</b> a jó választás; ha pedig csak elmeséled, mi történt, a semleges <b>それで</b> illik. Ugyanaz a logikai kapcsolat, három különböző hangulat."
+    }
+  ],
+  "reading": {
+    "title": "山[やま]に登[のぼ]りました",
+    "titleHu": "Hegyet másztunk",
+    "text": [
+      {
+        "jp": "土曜日[どようび]、ケンさんと山[やま]に登[のぼ]りました。",
+        "hu": "Szombaton Kennel hegyet másztunk."
+      },
+      {
+        "jp": "朝[あさ]は天気[てんき]がよかったです。だから、たくさんの人[ひと]がいました。",
+        "hu": "Reggel jó idő volt. Ezért sokan voltak."
+      },
+      {
+        "jp": "道[みち]は長[なが]かったけど、景色[けしき]がきれいで楽[たの]しかったです。",
+        "hu": "Hosszú volt az út, de szép volt a kilátás, élveztük."
+      },
+      {
+        "jp": "昼[ひる]ごろ、山[やま]の上[うえ]に着[つ]きました。そして、お弁当[べんとう]を食[た]べました。",
+        "hu": "Dél körül értünk fel a csúcsra. És megebédeltünk."
+      },
+      {
+        "jp": "しかし、午後[ごご]は急[きゅう]に雨[あめ]が降[ふ]りました。",
+        "hu": "Délután azonban hirtelen eleredt az eső.",
+        "par": true
+      },
+      {
+        "jp": "わたしはかさを持[も]っていませんでした。それで、服[ふく]がぬれてしまいました。",
+        "hu": "Nem volt nálam esernyő. Így elázott a ruhám."
+      },
+      {
+        "jp": "それに、帰[かえ]りのバスは一時間[いちじかん]来[き]ませんでした。",
+        "hu": "Ráadásul a visszafelé tartó busz egy óráig nem jött."
+      },
+      {
+        "jp": "とても疲[つか]れました。それでも、また行[い]きたいです。",
+        "hu": "Nagyon elfáradtam. Mégis szeretnék újra elmenni.",
+        "par": true
+      }
+    ],
+    "words": [
+      {
+        "jp": "山[やま]に登[のぼ]ります",
+        "hu": "hegyet mászik"
+      },
+      {
+        "jp": "昼[ひる]ごろ",
+        "hu": "dél körül"
+      },
+      {
+        "jp": "急[きゅう]に",
+        "hu": "hirtelen"
+      },
+      {
+        "jp": "降[ふ]ります",
+        "hu": "esik"
+      },
+      {
+        "jp": "服[ふく]がぬれます",
+        "hu": "elázik a ruhája"
+      },
+      {
+        "jp": "疲[つか]れます",
+        "hu": "elfárad"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Miért voltak sokan a hegyen?",
+        "a": "Mert reggel jó idő volt",
+        "wrong": [
+          "Mert ünnepnap volt",
+          "Mert ingyenes volt a busz",
+          "Mert versenyt rendeztek"
+        ],
+        "why": "天気[てんき]がよかったです。だから、たくさんの人[ひと]がいました: a だから a következményt vezeti be."
+      },
+      {
+        "q": "Milyen volt az út felfelé?",
+        "a": "Hosszú, de szép és élvezetes",
+        "wrong": [
+          "Rövid és unalmas",
+          "Hosszú, unalmas és nagyon fárasztó",
+          "Rövid, de veszélyes"
+        ],
+        "why": "道[みち]は長[なが]かったけど、景色[けしき]がきれいで楽[たの]しかったです: a けど = „de\"."
+      },
+      {
+        "q": "Miért ázott el Anna ruhája?",
+        "a": "Mert nem volt nála esernyő",
+        "wrong": [
+          "Mert beleesett a patakba",
+          "Mert Ken leöntötte teával",
+          "Mert elvesztette a kabátját"
+        ],
+        "why": "かさを持[も]っていませんでした。それで、服[ふく]がぬれてしまいました: a それで = „ezért, így\"."
+      },
+      {
+        "q": "Mit gondol Anna a kirándulásról?",
+        "a": "Elfáradt, mégis újra elmenne",
+        "wrong": [
+          "Elfáradt, ezért többet nem megy",
+          "Nem fáradt el, de unatkozott",
+          "Jó volt, de legközelebb busszal megy fel"
+        ],
+        "why": "とても疲[つか]れました。それでも、また行[い]きたいです: a それでも = „mégis, ennek ellenére\"."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Drága, de megveszem.\" Mi hiányzik?",
+      "jp": "高[たか]い＿、買[か]います。",
+      "a": "けど",
+      "wrong": [
+        "から",
+        "ので",
+        "だから"
+      ],
+      "why": "Mondaton belüli ellentét: けど."
+    },
+    {
+      "point": 3,
+      "q": "Melyik kötőszó illik írott, hivatalos szövegbe („azonban\")?",
+      "a": "しかし",
+      "wrong": [
+        "でも",
+        "けど",
+        "それから"
+      ],
+      "why": "A しかし írott, hivatalos; a でも és a けど beszélt nyelvi."
+    },
+    {
+      "point": 4,
+      "q": "„Megreggeliztem. Aztán iskolába mentem.\" Mi hiányzik?",
+      "jp": "朝[あさ]ごはんを食[た]べました。＿、学校[がっこう]へ行[い]きました。",
+      "a": "それから",
+      "wrong": [
+        "しかし",
+        "でも",
+        "それでも"
+      ],
+      "why": "Időbeli sorrend: それから."
+    },
+    {
+      "point": 5,
+      "q": "„Esik az eső. Ezért viszek esernyőt.\" Mi hiányzik?",
+      "jp": "雨[あめ]が降[ふ]っています。＿、傘[かさ]を持[も]っていきます。",
+      "a": "だから",
+      "wrong": [
+        "しかし",
+        "それでも",
+        "けれども"
+      ],
+      "why": "Következmény: だから."
+    },
+    {
+      "point": 6,
+      "q": "„Fáradt vagyok. Mégis futok.\" Mi hiányzik?",
+      "jp": "疲[つか]れています。＿、走[はし]ります。",
+      "a": "それでも",
+      "wrong": [
+        "だから",
+        "それで",
+        "そして"
+      ],
+      "why": "A körülmények ellenére: それでも."
+    },
+    {
+      "point": 3,
+      "q": "Mit jelent: 便利[べんり]です。しかし、値段[ねだん]が高[たか]いです。",
+      "a": "Praktikus. Az ára azonban magas.",
+      "wrong": [
+        "Praktikus, ezért drága.",
+        "Praktikus és olcsó.",
+        "Nem praktikus, de olcsó."
+      ],
+      "why": "しかし = azonban."
+    },
+    {
+      "point": 2,
+      "q": "Hol áll a でも?",
+      "a": "Új mondat elején, az előzőre visszautalva.",
+      "wrong": [
+        "A mondat végén.",
+        "Mindig az ige után.",
+        "Csak kérdésben."
+      ],
+      "why": "A でも mondatkezdő; mondaton belül けど vagy が áll."
+    },
+    {
+      "point": 4,
+      "q": "„Ez a szoba tágas. És világos is.\" Mi hiányzik?",
+      "jp": "この部屋[へや]は広[ひろ]いです。＿、明[あか]るいです。",
+      "a": "そして",
+      "wrong": [
+        "しかし",
+        "それでも",
+        "でも"
+      ],
+      "why": "Hozzátoldás: そして."
+    },
+    {
+      "point": 1,
+      "q": "Melyik a けど udvariasabb párja?",
+      "a": "けれども",
+      "wrong": [
+        "でも",
+        "だから",
+        "それから"
+      ],
+      "why": "けど → けれども: ugyanaz, udvariasabban."
+    },
+    {
+      "point": 5,
+      "q": "„Tegnap nem aludtam. Ezért ma nagyon álmos vagyok.\" Mi hiányzik?",
+      "jp": "昨日[きのう]は寝[ね]ませんでした。＿、今日[きょう]はとても眠[ねむ]いです。",
+      "a": "それで",
+      "wrong": [
+        "それでも",
+        "しかし",
+        "けど"
+      ],
+      "why": "Semleges következmény: それで."
+    },
+    {
+      "point": 1,
+      "q": "„Ez a hely csendes, de sötét.\" Mi hiányzik?",
+      "jp": "この店[みせ]は静[しず]か＿、暗[くら]いです。",
+      "a": "だけど",
+      "wrong": [
+        "けど",
+        "でも",
+        "しかし"
+      ],
+      "why": "な-melléknév után だ + けど; a でも és a しかし csak mondat elején állhat."
+    },
+    {
+      "point": 2,
+      "q": "Melyik mondat helyes?",
+      "a": "高[たか]いです。でも、買[か]います。",
+      "wrong": [
+        "高[たか]いでも、買[か]います。",
+        "高[たか]いしかし、買[か]います。",
+        "でも高[たか]い、買[か]います。"
+      ],
+      "why": "A でも új mondatot kezd."
+    },
+    {
+      "point": 7,
+      "q": "„Olcsó. Ráadásul finom is.\" Mi hiányzik?",
+      "jp": "安[やす]いです。＿、おいしいです。",
+      "a": "それに",
+      "wrong": [
+        "それで",
+        "それでも",
+        "ところで"
+      ],
+      "why": "それに: ugyanolyan irányú állítást tesz hozzá."
+    },
+    {
+      "point": 7,
+      "q": "Melyik kötőszó vált témát („apropó\")?",
+      "a": "ところで",
+      "wrong": [
+        "たとえば",
+        "それから",
+        "だから"
+      ],
+      "why": "ところで: más témára térsz át."
+    },
+    {
+      "point": 7,
+      "q": "„Kávét kér? Vagy inkább teát?\" Mi hiányzik?",
+      "jp": "コーヒーがいいですか。＿、紅茶[こうちゃ]がいいですか。",
+      "a": "それとも",
+      "wrong": [
+        "それでも",
+        "それに",
+        "それで"
+      ],
+      "why": "それとも: két kérdés között választást kínál."
+    },
+    {
+      "point": 5,
+      "q": "„Hideg van. Ezért csukja be az ablakot!\" Mi illik ide?",
+      "jp": "寒[さむ]いです。＿、窓[まど]を閉[し]めてください。",
+      "a": "ですから",
+      "wrong": [
+        "それで",
+        "それでも",
+        "それから"
+      ],
+      "why": "Kérés előtt だから / ですから áll; a それで után nem állhat kérés."
+    },
+    {
+      "point": 4,
+      "q": "Mit jelent beszélgetésben: それから？",
+      "a": "És aztán?",
+      "wrong": [
+        "Ezért?",
+        "Például?",
+        "De miért?"
+      ],
+      "why": "Így biztatod a másikat, hogy folytassa."
+    },
+    {
+      "point": 1,
+      "q": "Hivatalos levelet írsz: „Drága, de megveszem.\" Melyik illik?",
+      "a": "高[たか]いですが、買[か]います。",
+      "wrong": [
+        "高[たか]いけど、買[か]う。",
+        "高[たか]いでも、買[か]います。",
+        "高[たか]いから、買[か]います。"
+      ],
+      "why": "Írásban, udvarias stílusban a mondaton belüli „de\": ～が."
+    },
+    {
+      "point": 1,
+      "q": "Mit sejtet a befejezetlen mondat: ちょっと難[むずか]しいですけど…。",
+      "a": "Udvarias elutasítást vagy kételyt.",
+      "wrong": [
+        "Lelkes beleegyezést.",
+        "Dühös tiltakozást.",
+        "Kérdést az időpontról."
+      ],
+      "why": "A けど után elhallgatott rész többnyire a kellemetlen következmény."
+    },
+    {
+      "point": 7,
+      "q": "„Szeretem a japán ételeket. Például a szusit.\" Mi hiányzik?",
+      "jp": "日本[にほん]の食[た]べ物[もの]が好[す]きです。＿、すしです。",
+      "a": "たとえば",
+      "wrong": [
+        "ところで",
+        "それとも",
+        "それで"
+      ],
+      "why": "たとえば: példát hoz az előző állításhoz."
+    }
+  ]
+}

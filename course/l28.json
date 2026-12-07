@@ -1,0 +1,1193 @@
+{
+  "id": "l28",
+  "no": 28,
+  "book": "Dekiru 2",
+  "title": "Melyiket ajánlja?",
+  "lead": "Megismered a ば és a なら feltételes alakot, elmagyarázod, hogyan működik egy készülék, tanácsot adsz és kérsz, érveket sorolsz, megérted az eladók nagyon udvarias beszédét, és kifejezed, hogy valamiben egészen biztos vagy.",
+  "cando": [
+    "Összehasonlítasz dolgokat, és megindokolod, melyiket ajánlod.",
+    "Elmagyarázod, hogyan kell használni egy készüléket.",
+    "Megérted, amit az eladó udvarias stílusban mond, és udvariasan nemet mondasz egy vételre.",
+    "Kiválasztod a helyzethez illő feltételes alakot."
+  ],
+  "intro": [
+    "Az előző leckékben megismerted a たら feltételes alakot. Most két társát tanulod meg. A <b>～ば</b> általános feltételt mond ki: „ha megnyomod a gombot, kinyílik az ajtó\" — így magyarázod el, hogyan működik valami, és mi kell egy eredményhez. A <b>～なら</b> a másik szavára felel: „ha fényképezőgép kell, ezt a boltot ajánlom\" — így adsz tanácsot.",
+    "A helyzet egy vásárlás az elektronikai boltban. Itt találkozol a japán <b>bolti udvariassággal</b>: az eladó です helyett でございます-t, あります helyett ございます-t mond. Ezt neked nem kell használnod — de értened kell, mert Japánban minden üzletben, szállodában, pályaudvaron így szólnak hozzád.",
+    "Megtanulod azt is, hogyan sorolsz érveket (<b>～し、～し</b>), hogyan mondasz udvariasan nemet egy vételre, és hogyan fejezed ki választékosan, hogy valamiben egészen biztos vagy (<b>～にちがいありません</b>)."
+  ],
+  "dialogue": {
+    "title": "Rizsfőzőt keresek",
+    "scene": "Anna rizsfőzőt szeretne hazavinni. Előbb Kentől kér tanácsot, aztán az üzletben az eladóval beszél.",
+    "lines": [
+      {
+        "who": "Anna",
+        "jp": "日本[にほん]で炊飯器[すいはんき]を買[か]おうと思[おも]っているんだけど、どこで買[か]えばいい？",
+        "romaji": "Nihon de suihanki o kaō to omotte iru n da kedo, doko de kaeba ii?",
+        "hu": "Azt tervezem, hogy veszek itt egy rizsfőzőt. Hol érdemes megvenni?"
+      },
+      {
+        "who": "Ken",
+        "jp": "電気製品[でんきせいひん]なら、駅前[えきまえ]の大[おお]きい店[みせ]がいいよ。種類[しゅるい]も多[おお]いし、安[やす]いし、ポイントもつくし。",
+        "romaji": "Denki seihin nara, ekimae no ōkii mise ga ii yo. Shurui mo ōi shi, yasui shi, pointo mo tsuku shi.",
+        "hu": "Ha elektromos cikk kell, az állomás előtti nagy bolt a jó. Nagy a választék, olcsó is, és pontot is adnak."
+      },
+      {
+        "who": "Anna",
+        "jp": "ポイントって何[なに]？",
+        "romaji": "Pointo tte nani?",
+        "hu": "Mi az a „pont\"?"
+      },
+      {
+        "who": "Ken",
+        "jp": "買[か]った値段[ねだん]の一割[いちわり]がポイントになるんだ。次[つぎ]の買[か]い物[もの]に使[つか]えるよ。",
+        "romaji": "Katta nedan no ichiwari ga pointo ni naru n da. Tsugi no kaimono ni tsukaeru yo.",
+        "hu": "A vételár tíz százalékát pontként jóváírják. A következő vásárlásnál fel tudod használni."
+      },
+      {
+        "who": "Eladó",
+        "jp": "いらっしゃいませ。何[なに]をお探[さが]しですか。",
+        "romaji": "Irasshaimase. Nani o o-sagashi desu ka.",
+        "hu": "Üdvözlöm! Mit keres?"
+      },
+      {
+        "who": "Anna",
+        "jp": "炊飯器[すいはんき]を探[さが]しているんですが、ハンガリーでも使[つか]えますか。",
+        "romaji": "Suihanki o sagashite iru n desu ga, Hangarī demo tsukaemasu ka.",
+        "hu": "Rizsfőzőt keresek. Magyarországon is használható?"
+      },
+      {
+        "who": "Eladó",
+        "jp": "海外[かいがい]で使[つか]うなら、こちらの海外向[かいがいむ]けモデルがおすすめでございます。小[ちい]さいですし、軽[かる]いですし、使[つか]い方[かた]も簡単[かんたん]です。",
+        "romaji": "Kaigai de tsukau nara, kochira no kaigai-muke moderu ga osusume de gozaimasu. Chiisai desu shi, karui desu shi, tsukaikata mo kantan desu.",
+        "hu": "Ha külföldön használná, ezt a külföldre szánt modellt ajánlom. Kicsi is, könnyű is, és a kezelése is egyszerű."
+      },
+      {
+        "who": "Anna",
+        "jp": "どうやって使[つか]うんですか。",
+        "romaji": "Dō yatte tsukau n desu ka.",
+        "hu": "Hogyan kell használni?"
+      },
+      {
+        "who": "Eladó",
+        "jp": "米[こめ]と水[みず]を入[い]れて、このボタンを押[お]せば、四十分[よんじゅっぷん]でできあがります。",
+        "romaji": "Kome to mizu o irete, kono botan o oseba, yonjuppun de dekiagarimasu.",
+        "hu": "Beleteszi a rizst és a vizet, megnyomja ezt a gombot, és negyven perc alatt elkészül."
+      },
+      {
+        "who": "Anna",
+        "jp": "便利[べんり]ですね。おいくらですか。",
+        "romaji": "Benri desu ne. O-ikura desu ka.",
+        "hu": "De praktikus! Mennyibe kerül?"
+      },
+      {
+        "who": "Eladó",
+        "jp": "二万八千円[にまんはっせんえん]でございます。",
+        "romaji": "Niman hassen en de gozaimasu.",
+        "hu": "Huszonnyolcezer jen."
+      },
+      {
+        "who": "Anna",
+        "jp": "うーん、ちょっと高[たか]いですね。もう少[すこ]し安[やす]ければ買[か]うんですが…。ほかのも見[み]てみます。",
+        "romaji": "Ūn, chotto takai desu ne. Mō sukoshi yasukereba kau n desu ga… Hoka no mo mite mimasu.",
+        "hu": "Hm, egy kicsit drága. Ha valamivel olcsóbb lenne, megvenném… Megnézek másikat is."
+      },
+      {
+        "who": "Eladó",
+        "jp": "どうぞ、ごゆっくりご覧[らん]ください。",
+        "romaji": "Dōzo, go-yukkuri goran kudasai.",
+        "hu": "Parancsoljon, nézzen körül nyugodtan!"
+      }
+    ],
+    "notes": [
+      "A <b>どこで買[か]えばいい？</b> tanácsot kér a ば alakkal: „hol vegyem meg, hogy jó legyen?\". Udvariasan: どこで買[か]えばいいですか.",
+      "Ken a <b>なら</b>-val felkapja Anna témáját: 電気製品[でんきせいひん]なら… („ha elektromos cikkről van szó…\"). Az eladó ugyanígy: 海外[かいがい]で使[つか]うなら….",
+      "Három érv, három <b>し</b>: 種類[しゅるい]も多[おお]いし、安[やす]いし、ポイントもつくし. Az eladó udvarias alak után teszi: 小[ちい]さいですし….",
+      "Az eladó beszéde a bolti udvariasság: <b>お探[さが]しですか</b>, <b>でございます</b>, <b>ご覧[らん]ください</b>. Anna végig a szokásos です / ます alakot használja — vevőként ez így helyes.",
+      "A <b>押[お]せば、…できあがります</b> a készülék működését írja le: ha ezt megteszed, az következik.",
+      "Az <b>安[やす]ければ買[か]うんですが…</b> félbehagyott mondat: udvarias nem. Nem mondja ki, hogy „nem veszem meg\" — a が után a másik érti."
+    ]
+  },
+  "points": [
+    {
+      "title": "～ば",
+      "sub": "ha (általános feltétel)",
+      "pattern": "1. csoport: u → e + ば · 2. csoport: る → れば · い → ければ",
+      "body": "Általános érvényű feltétel: „ha ez teljesül, az következik\". Képzése: 行[い]く → 行[い]けば, 飲[の]む → 飲[の]めば, 食[た]べる → 食[た]べれば, する → すれば, 来[く]る → 来[く]れば. Melléknév: 安[やす]い → 安[やす]ければ, いい → <b>よければ</b>. Tagadás: ～なければ.",
+      "more": [
+        "A ば <b>általános feltételt</b> mond ki: ha A teljesül, B következik — ma is, holnap is, bárkinél. Ezért ezzel magyarázod el, hogyan működik egy gép, mi kell egy eredményhez, és ezzel szólnak a közmondások is.",
+        "A hangsúly a <b>feltételen</b> van: „mi kell ahhoz, hogy…?\". Innen a két leggyakoribb fordulat: <b>どうすればいいですか</b> („mit tegyek?\") és <b>～ばいいです</b> („elég, ha…\").",
+        "A ば után többnyire állítás áll: az, ami következik. Kérés, meghívás, felszólítás inkább たら után illik — kivéve, ha a feltétel állapot (あれば, よければ, できれば).",
+        "Múlt idejű folytatással megbánást fejez ki: <b>～ばよかった</b> — „bárcsak… volna\"."
+      ],
+      "tables": [
+        {
+          "caption": "A ば képzése",
+          "head": [
+            "Szófaj",
+            "Állító",
+            "Tagadó"
+          ],
+          "rows": [
+            [
+              "ige, 1. csoport",
+              "い<b>く</b> → い<b>けば</b>",
+              "いか<b>なければ</b>"
+            ],
+            [
+              "ige, 1. csoport",
+              "の<b>む</b> → の<b>めば</b>",
+              "のま<b>なければ</b>"
+            ],
+            [
+              "ige, 2. csoport",
+              "たべ<b>る</b> → たべ<b>れば</b>",
+              "たべ<b>なければ</b>"
+            ],
+            [
+              "rendhagyó",
+              "する → す<b>れば</b>",
+              "し<b>なければ</b>"
+            ],
+            [
+              "rendhagyó",
+              "くる → く<b>れば</b>",
+              "こ<b>なければ</b>"
+            ],
+            [
+              "い-melléknév",
+              "やす<b>い</b> → やす<b>ければ</b>",
+              "やすく<b>なければ</b>"
+            ],
+            [
+              "いい",
+              "<b>よければ</b>",
+              "よく<b>なければ</b>"
+            ],
+            [
+              "な-melléknév, főnév",
+              "ひま<b>なら</b>",
+              "ひまで<b>なければ</b>"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "このボタンを押[お]せば、ドアが開[あ]きます。",
+          "romaji": "Kono botan o oseba, doa ga akimasu.",
+          "hu": "Ha megnyomod ezt a gombot, kinyílik az ajtó."
+        },
+        {
+          "jp": "時間[じかん]があれば、行[い]きたいです。",
+          "romaji": "Jikan ga areba, ikitai desu.",
+          "hu": "Ha lesz időm, szeretnék elmenni."
+        },
+        {
+          "jp": "天気[てんき]がよければ、散歩[さんぽ]します。",
+          "romaji": "Tenki ga yokereba, sanpo shimasu.",
+          "hu": "Ha jó az idő, sétálok."
+        },
+        {
+          "jp": "毎日[まいにち]練習[れんしゅう]すれば、上手[じょうず]になります。",
+          "romaji": "Mainichi renshū sureba, jōzu ni narimasu.",
+          "hu": "Ha mindennap gyakorolsz, ügyes leszel."
+        },
+        {
+          "jp": "どうすれば、漢字[かんじ]が覚[おぼ]えられますか。",
+          "romaji": "Dō sureba, kanji ga oboeraremasu ka.",
+          "hu": "Mit kell tenni, hogy megjegyezzem a kanjikat?"
+        },
+        {
+          "jp": "急[いそ]がなければ、間[ま]に合[あ]いませんよ。",
+          "romaji": "Isoganakereba, ma ni aimasen yo.",
+          "hu": "Ha nem sietsz, nem érsz oda."
+        },
+        {
+          "jp": "わからなければ、店員[てんいん]に聞[き]けばいいですよ。",
+          "romaji": "Wakaranakereba, ten'in ni kikeba ii desu yo.",
+          "hu": "Ha nem érted, elég megkérdezni az eladót."
+        },
+        {
+          "jp": "できれば、窓側[まどがわ]の席[せき]をお願[ねが]いします。",
+          "romaji": "Dekireba, madogawa no seki o onegai shimasu.",
+          "hu": "Ha lehet, ablak melletti helyet kérnék."
+        },
+        {
+          "jp": "もっと早[はや]く来[く]ればよかった。",
+          "romaji": "Motto hayaku kureba yokatta.",
+          "hu": "Bárcsak korábban jöttem volna!"
+        }
+      ],
+      "notes": [
+        "A <b>できれば</b> („ha lehet\") és a <b>よければ</b> („ha megfelel\") önálló, udvarias fordulat.",
+        "A な-melléknév és a főnév ば-alakja a なら; választékos változata であれば."
+      ],
+      "mistakes": [
+        {
+          "bad": "天気[てんき]がいいければ、行[い]きます。",
+          "good": "天気[てんき]がよければ、行[い]きます。",
+          "why": "Az いい töve よ: よければ."
+        },
+        {
+          "bad": "ボタンを押[お]すば、開[あ]きます。",
+          "good": "ボタンを押[お]せば、開[あ]きます。",
+          "why": "Az 1. csoportban az utolsó szótag az e-sorba lép: す → せば."
+        },
+        {
+          "bad": "便利[べんり]ければ、買[か]います。",
+          "good": "便利[べんり]なら、買[か]います。",
+          "why": "A ければ az い-melléknévé; な-melléknév után なら áll."
+        }
+      ]
+    },
+    {
+      "title": "～なら",
+      "sub": "ha arról van szó",
+      "pattern": "főnév + なら · rövid alak + なら",
+      "body": "A másik szavára vagy helyzetére reagálsz: „ha már ez a helyzet, akkor…\". Tanácsnál, ajánlásnál gyakori. A なら utáni rész időben meg is előzheti a feltételt.",
+      "more": [
+        "A なら <b>felkapja</b>, amit a másik mondott, vagy amit a helyzetből látsz: „ha (ahogy mondod) így áll a dolog, akkor az én véleményem ez\". A főmondat ezért rendszerint tanács, ajánlás, vélemény, kérés.",
+        "Főnév és な-melléknév után közvetlenül áll; ige és い-melléknév rövid alakja után is, olykor の közbeiktatásával (行[い]くのなら).",
+        "Az idő sorrendje szabad: a főmondat cselekvése <b>meg is előzheti</b> a feltételét. 京都[きょうと]へ行[い]くなら、切符[きっぷ]を買[か]っておいてください — előbb jegyet veszel, aztán utazol. たら-val ez nem mondható.",
+        "Szembeállít is: コーヒーは飲[の]めませんが、紅茶[こうちゃ]なら飲[の]めます („a tea viszont megy\")."
+      ],
+      "tables": [
+        {
+          "caption": "たら és なら: mi történik előbb?",
+          "head": [
+            "Mondat",
+            "A sorrend"
+          ],
+          "rows": [
+            [
+              "きょうとへ いっ<b>たら</b>、おてらを みてください。",
+              "előbb odamész, ott nézed meg a templomot"
+            ],
+            [
+              "きょうとへ いく<b>なら</b>、きっぷを かっておいてください。",
+              "menni készülsz: még előtte vedd meg a jegyet"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "パソコンなら、この店[みせ]が安[やす]いですよ。",
+          "romaji": "Pasokon nara, kono mise ga yasui desu yo.",
+          "hu": "Ha számítógép kell, ez a bolt olcsó."
+        },
+        {
+          "jp": "京都[きょうと]へ行[い]くなら、秋[あき]がいいです。",
+          "romaji": "Kyōto e iku nara, aki ga ii desu.",
+          "hu": "Ha Kiotóba mész, az ősz a legjobb."
+        },
+        {
+          "jp": "嫌[いや]なら、やめてもいいですよ。",
+          "romaji": "Iya nara, yamete mo ii desu yo.",
+          "hu": "Ha nem tetszik, abbahagyhatod."
+        },
+        {
+          "jp": "日本[にほん]のお土産[みやげ]なら、お茶[ちゃ]がいいですよ。",
+          "romaji": "Nihon no o-miyage nara, o-cha ga ii desu yo.",
+          "hu": "Ha japán ajándék kell, a tea jó választás."
+        },
+        {
+          "jp": "車[くるま]で行[い]くなら、地図[ちず]を持[も]っていったほうがいいですよ。",
+          "romaji": "Kuruma de iku nara, chizu o motte itta hō ga ii desu yo.",
+          "hu": "Ha kocsival mész, jobb, ha viszel térképet."
+        },
+        {
+          "jp": "コーヒーは飲[の]めませんが、紅茶[こうちゃ]なら飲[の]めます。",
+          "romaji": "Kōhī wa nomemasen ga, kōcha nara nomemasu.",
+          "hu": "Kávét nem iszom, de teát igen."
+        },
+        {
+          "jp": "行[い]きたくないなら、行[い]かなくてもいいですよ。",
+          "romaji": "Ikitaku nai nara, ikanakute mo ii desu yo.",
+          "hu": "Ha nem akarsz menni, nem kell."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "春[はる]になるなら、桜[さくら]が咲[さ]きます。",
+          "good": "春[はる]になれば、桜[さくら]が咲[さ]きます。",
+          "why": "A なら valakinek a szavára, szándékára felel. Természetes következményhez ば kell."
+        }
+      ],
+      "tip": "たら: egy konkrét eset, a sorrend számít. ば: általános feltétel. なら: „ha már arról van szó\", tanács."
+    },
+    {
+      "title": "たら・ば・なら",
+      "sub": "melyik feltételes alakot válasszam?",
+      "pattern": "A たら B · A ば B · A なら B",
+      "body": "Mindhárom „ha\"-t jelent, de mást emel ki. A <b>たら</b> a sorrendet: előbb A, utána B. A <b>ば</b> a feltételt: mi kell ahhoz, hogy B bekövetkezzen. A <b>なら</b> a kiindulást: ha a helyzet az, amit mondasz, akkor a tanácsom B.",
+      "more": [
+        "Ha bizonytalan vagy, a <b>たら</b> szinte mindig jó: bármi állhat utána. A másik kettő szűkebb körben használható, de pontosabb.",
+        "Biztosan bekövetkező eseménynél („amikor három óra lesz\", „amikor megérkezem\") csak たら állhat.",
+        "Van egy negyedik feltételes alak is, a <b>～と</b>: az a magától, mindig bekövetkező következményt fejezi ki. A 31. leckében tanulod."
+      ],
+      "tables": [
+        {
+          "caption": "A három feltételes alak",
+          "head": [
+            "",
+            "Mit emel ki?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "たら",
+              "egy konkrét eset: előbb A, aztán B",
+              "えきに つい<b>たら</b>、でんわします。"
+            ],
+            [
+              "ば",
+              "általános feltétel: mi kell B-hez?",
+              "ボタンを おせ<b>ば</b>、ドアが あきます。"
+            ],
+            [
+              "なら",
+              "a másik szava, szándéka → tanács",
+              "カメラ<b>なら</b>、この みせが いいです。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "三時[さんじ]になったら、休[やす]みましょう。",
+          "romaji": "Sanji ni nattara, yasumimashō.",
+          "hu": "Háromkor tartsunk szünetet!"
+        },
+        {
+          "jp": "このつまみを右[みぎ]に回[まわ]せば、音[おと]が大[おお]きくなります。",
+          "romaji": "Kono tsumami o migi ni mawaseba, oto ga ōkiku narimasu.",
+          "hu": "Ha jobbra tekered ezt a gombot, hangosabb lesz."
+        },
+        {
+          "jp": "山[やま]に登[のぼ]るなら、いい靴[くつ]を買[か]ったほうがいいですよ。",
+          "romaji": "Yama ni noboru nara, ii kutsu o katta hō ga ii desu yo.",
+          "hu": "Ha hegyet mászol, érdemes jó cipőt venni."
+        },
+        {
+          "jp": "全員[ぜんいん]そろったら、始[はじ]めましょう。",
+          "romaji": "Zen'in sorottara, hajimemashō.",
+          "hu": "Ha mindenki itt lesz, kezdjük el!"
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "家[いえ]に帰[かえ]れば、電話[でんわ]してください。",
+          "good": "家[いえ]に帰[かえ]ったら、電話[でんわ]してください。",
+          "why": "Ha a feltétel egy cselekvés megtörténte, és kérés követi, たら kell."
+        }
+      ],
+      "tip": "Kérdezd meg magadtól: sorrend (たら), általános szabály (ば), vagy tanács a másik szavára (なら)?"
+    },
+    {
+      "title": "～でございます",
+      "sub": "nagyon udvarias です",
+      "pattern": "です → でございます · あります → ございます",
+      "body": "Az üzletek, szállodák, hivatalok alkalmazottai így beszélnek a vevőkkel. Elég megértened; vásárlóként nem neked kell használnod.",
+      "more": [
+        "A でございます a です még udvariasabb változata; az あります párja a ございます. A szolgáltató oldal használja: eladó, pincér, recepciós, kalauz, ügyintéző. A vevő a szokásos です / ます alakkal felel.",
+        "A bolti nyelvben más szavak is udvarias párjukra váltanak: いい → よろしい, どう → いかが, ここ / これ → こちら, ちょっと → 少々[しょうしょう].",
+        "Sok mindennapi fordulat ebből a nyelvből való: ありがとうございます, おはようございます, 申[もう]し訳[わけ]ございません."
+      ],
+      "tables": [
+        {
+          "caption": "Hétköznapi és bolti udvariasság",
+          "head": [
+            "Hétköznapi",
+            "Bolti"
+          ],
+          "rows": [
+            [
+              "です",
+              "でございます"
+            ],
+            [
+              "あります",
+              "ございます"
+            ],
+            [
+              "いいですか",
+              "よろしいですか"
+            ],
+            [
+              "どうですか",
+              "いかがですか"
+            ],
+            [
+              "わかりました",
+              "かしこまりました"
+            ],
+            [
+              "ちょっと まってください",
+              "しょうしょう おまちください"
+            ],
+            [
+              "すみません",
+              "もうしわけございません"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "こちらは新[あたら]しいモデルでございます。",
+          "romaji": "Kochira wa atarashii moderu de gozaimasu.",
+          "hu": "Ez itt az új modell."
+        },
+        {
+          "jp": "お手洗[てあら]いは二階[にかい]にございます。",
+          "romaji": "Otearai wa nikai ni gozaimasu.",
+          "hu": "A mosdó az emeleten található."
+        },
+        {
+          "jp": "申[もう]し訳[わけ]ございません。",
+          "romaji": "Mōshiwake gozaimasen.",
+          "hu": "Végtelenül sajnálom."
+        },
+        {
+          "jp": "かしこまりました。少々[しょうしょう]お待[ま]ちください。",
+          "romaji": "Kashikomarimashita. Shōshō o-machi kudasai.",
+          "hu": "Igenis, értettem. Egy pillanat türelmet kérek."
+        },
+        {
+          "jp": "こちらの色[いろ]はいかがですか。",
+          "romaji": "Kochira no iro wa ikaga desu ka.",
+          "hu": "Ez a szín megfelel?"
+        },
+        {
+          "jp": "営業時間[えいぎょうじかん]は十時[じゅうじ]から八時[はちじ]まででございます。",
+          "romaji": "Eigyō jikan wa jūji kara hachiji made de gozaimasu.",
+          "hu": "A nyitvatartás tíztől nyolcig tart."
+        },
+        {
+          "jp": "お待[ま]たせいたしました。",
+          "romaji": "O-matase itashimashita.",
+          "hu": "Elnézést a várakoztatásért."
+        }
+      ],
+      "notes": [
+        "A vonaton is ezt hallod: まもなく京都[きょうと]でございます („hamarosan Kiotóba érkezünk\")."
+      ]
+    },
+    {
+      "title": "～し、～し",
+      "sub": "ez is, az is (indokok)",
+      "pattern": "rövid alak + し、…",
+      "body": "Több okot vagy tulajdonságot sorolsz, és sugallod, hogy van még más is. Főnév és な-melléknév után <b>だし</b>.",
+      "more": [
+        "A し rövid alak után áll; udvarias beszédben です / ます után is. Főnév és な-melléknév után <b>だし</b>.",
+        "Több okot vagy tulajdonságot sorol, és azt sugallja: „és ez még nem minden\". A következtetés állhat a sor végén, de el is maradhat. A felsorolt dolgok mellett gyakran も áll a が / は helyén.",
+        "Egyetlen し is elég: 今日[きょう]は疲[つか]れたし… („fáradt is vagyok, meg minden…\"). Így finoman indokolsz, anélkül hogy minden okot kimondanál.",
+        "A から és a ので egyetlen, kimondott okot nevez meg; a し lazán, több okra utalva érvel."
+      ],
+      "examples": [
+        {
+          "jp": "このカメラは軽[かる]いし、安[やす]いし、とてもいいです。",
+          "romaji": "Kono kamera wa karui shi, yasui shi, totemo ii desu.",
+          "hu": "Ez a fényképező könnyű is, olcsó is, nagyon jó."
+        },
+        {
+          "jp": "雨[あめ]も降[ふ]っているし、今日[きょう]は出[で]かけません。",
+          "romaji": "Ame mo futte iru shi, kyō wa dekakemasen.",
+          "hu": "Esik is az eső, ma nem megyek sehová."
+        },
+        {
+          "jp": "駅[えき]から近[ちか]いし、静[しず]かだし、いい部屋[へや]ですね。",
+          "romaji": "Eki kara chikai shi, shizuka da shi, ii heya desu ne.",
+          "hu": "Közel van az állomáshoz, csendes is: jó szoba."
+        },
+        {
+          "jp": "今日[きょう]は疲[つか]れたし、早[はや]く帰[かえ]ります。",
+          "romaji": "Kyō wa tsukareta shi, hayaku kaerimasu.",
+          "hu": "Fáradt is vagyok, ma korán hazamegyek."
+        },
+        {
+          "jp": "あのレストランは味[あじ]もいいし、値段[ねだん]も安[やす]いし、よく行[い]きます。",
+          "romaji": "Ano resutoran wa aji mo ii shi, nedan mo yasui shi, yoku ikimasu.",
+          "hu": "Abban az étteremben az íz is jó, az ár is alacsony: gyakran járok oda."
+        },
+        {
+          "jp": "もう遅[おそ]いし、そろそろ帰[かえ]りませんか。",
+          "romaji": "Mō osoi shi, sorosoro kaerimasen ka.",
+          "hu": "Késő is van, lassan nem megyünk haza?"
+        },
+        {
+          "jp": "彼[かれ]は親切[しんせつ]だし、頭[あたま]もいいし、友[とも]だちが多[おお]いです。",
+          "romaji": "Kare wa shinsetsu da shi, atama mo ii shi, tomodachi ga ōi desu.",
+          "hu": "Kedves is, okos is: sok barátja van."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "静[しず]かし、駅[えき]から近[ちか]いし、いい部屋[へや]です。",
+          "good": "静[しず]かだし、駅[えき]から近[ちか]いし、いい部屋[へや]です。",
+          "why": "な-melléknév és főnév után だし áll."
+        }
+      ]
+    },
+    {
+      "title": "～にちがいありません",
+      "sub": "kétségtelenül",
+      "pattern": "rövid alak / főnév + にちがいありません",
+      "body": "Erős, következtetésen alapuló meggyőződés: „biztosan így van\". Írásban és választékos beszédben gyakori; rövid alakja にちがいない.",
+      "more": [
+        "A 違[ちが]い azt jelenti: „eltérés, tévedés\". A ～に違[ちが]いない szó szerint: „nincs benne tévedés\" — vagyis a beszélő a jelek alapján biztosra veszi.",
+        "Rövid alak után áll; főnév és な-melléknév után közvetlenül, だ nélkül. Gyakori kísérője a きっと.",
+        "Hangneme <b>választékos, írott</b>: újságcikkben, regényben, előadásban gyakori. Beszélgetésben inkább きっと～と思[おも]います vagy ～はずです hangzik el."
+      ],
+      "tables": [
+        {
+          "caption": "Három „biztosan\"",
+          "head": [
+            "Alak",
+            "Mire épül?",
+            "Hangnem"
+          ],
+          "rows": [
+            [
+              "～はずです",
+              "indokra: menetrend, ígéret, logika",
+              "semleges"
+            ],
+            [
+              "～にちがいありません",
+              "jelekből levont következtetésre",
+              "választékos, írott"
+            ],
+            [
+              "～にきまっています",
+              "a beszélő meggyőződésére",
+              "beszélt, érzelmes"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "あの人[ひと]は日本人[にほんじん]にちがいありません。",
+          "romaji": "Ano hito wa nihonjin ni chigai arimasen.",
+          "hu": "Az az ember kétségtelenül japán."
+        },
+        {
+          "jp": "彼[かれ]は道[みち]に迷[まよ]ったにちがいありません。",
+          "romaji": "Kare wa michi ni mayotta ni chigai arimasen.",
+          "hu": "Biztosan eltévedt."
+        },
+        {
+          "jp": "この店[みせ]は高[たか]いにちがいない。",
+          "romaji": "Kono mise wa takai ni chigai nai.",
+          "hu": "Ez a bolt biztosan drága."
+        },
+        {
+          "jp": "電気[でんき]がついていますから、だれかいるにちがいありません。",
+          "romaji": "Denki ga tsuite imasu kara, dare ka iru ni chigai arimasen.",
+          "hu": "Ég a villany, biztosan van bent valaki."
+        },
+        {
+          "jp": "こんなに並[なら]んでいるのだから、おいしいにちがいない。",
+          "romaji": "Konna ni narande iru no da kara, oishii ni chigai nai.",
+          "hu": "Ekkora a sor: biztosan finom."
+        },
+        {
+          "jp": "あの二人[ふたり]は兄弟[きょうだい]にちがいありません。",
+          "romaji": "Ano futari wa kyōdai ni chigai arimasen.",
+          "hu": "Az a kettő minden bizonnyal testvér."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "あの人[ひと]は日本人[にほんじん]だにちがいありません。",
+          "good": "あの人[ひと]は日本人[にほんじん]にちがいありません。",
+          "why": "Főnév és な-melléknév után közvetlenül áll, だ nélkül."
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "何[なに]をお探[さが]しですか。",
+      "romaji": "Nani o o-sagashi desu ka.",
+      "hu": "Mit keres?",
+      "note": "Az eladó kérdése."
+    },
+    {
+      "jp": "カメラを探[さが]しているんですが…。",
+      "romaji": "Kamera o sagashite iru n desu ga…",
+      "hu": "Fényképezőgépet keresek…"
+    },
+    {
+      "jp": "おすすめはどれですか。",
+      "romaji": "Osusume wa dore desu ka.",
+      "hu": "Melyiket ajánlja?"
+    },
+    {
+      "jp": "どう違[ちが]いますか。",
+      "romaji": "Dō chigaimasu ka.",
+      "hu": "Miben különböznek?"
+    },
+    {
+      "jp": "使[つか]い方[かた]を教[おし]えてください。",
+      "romaji": "Tsukaikata o oshiete kudasai.",
+      "hu": "Mutassa meg, hogyan kell használni!"
+    },
+    {
+      "jp": "保証[ほしょう]はありますか。",
+      "romaji": "Hoshō wa arimasu ka.",
+      "hu": "Van rá garancia?"
+    },
+    {
+      "jp": "もう少[すこ]し安[やす]いのはありますか。",
+      "romaji": "Mō sukoshi yasui no wa arimasu ka.",
+      "hu": "Van valamivel olcsóbb?"
+    },
+    {
+      "jp": "ちょっと考[かんが]えます。",
+      "romaji": "Chotto kangaemasu.",
+      "hu": "Még gondolkodom rajta.",
+      "note": "Udvarias módja annak, hogy most nem veszed meg."
+    },
+    {
+      "jp": "これにします。",
+      "romaji": "Kore ni shimasu.",
+      "hu": "Ezt kérem."
+    },
+    {
+      "jp": "免税[めんぜい]でお願[ねが]いします。",
+      "romaji": "Menzei de onegai shimasu.",
+      "hu": "Adómentesen kérem.",
+      "note": "Turistaként, útlevéllel."
+    }
+  ],
+  "words": [
+    {
+      "title": "Az elektronikai boltban",
+      "items": [
+        {
+          "jp": "電気製品[でんきせいひん]",
+          "romaji": "denki seihin",
+          "hu": "elektromos cikk"
+        },
+        {
+          "jp": "店員[てんいん]",
+          "romaji": "ten'in",
+          "hu": "eladó"
+        },
+        {
+          "jp": "種類[しゅるい]",
+          "romaji": "shurui",
+          "hu": "fajta, választék"
+        },
+        {
+          "jp": "値段[ねだん]",
+          "romaji": "nedan",
+          "hu": "ár"
+        },
+        {
+          "jp": "割引[わりびき]",
+          "romaji": "waribiki",
+          "hu": "kedvezmény"
+        },
+        {
+          "jp": "保証[ほしょう]",
+          "romaji": "hoshō",
+          "hu": "garancia"
+        },
+        {
+          "jp": "免税[めんぜい]",
+          "romaji": "menzei",
+          "hu": "adómentes"
+        },
+        {
+          "jp": "新製品[しんせいひん]",
+          "romaji": "shinseihin",
+          "hu": "új termék"
+        },
+        {
+          "jp": "おすすめ",
+          "romaji": "osusume",
+          "hu": "ajánlat, ajánlott"
+        }
+      ]
+    },
+    {
+      "title": "Készülékek",
+      "items": [
+        {
+          "jp": "炊飯器[すいはんき]",
+          "romaji": "suihanki",
+          "hu": "rizsfőző"
+        },
+        {
+          "jp": "冷蔵庫[れいぞうこ]",
+          "romaji": "reizōko",
+          "hu": "hűtőszekrény"
+        },
+        {
+          "jp": "洗濯機[せんたくき]",
+          "romaji": "sentakuki",
+          "hu": "mosógép"
+        },
+        {
+          "jp": "掃除機[そうじき]",
+          "romaji": "sōjiki",
+          "hu": "porszívó"
+        },
+        {
+          "jp": "電子[でんし]レンジ",
+          "romaji": "denshi renji",
+          "hu": "mikrohullámú sütő"
+        },
+        {
+          "jp": "ドライヤー",
+          "romaji": "doraiyā",
+          "hu": "hajszárító"
+        },
+        {
+          "jp": "充電器[じゅうでんき]",
+          "romaji": "jūdenki",
+          "hu": "töltő"
+        },
+        {
+          "jp": "イヤホン",
+          "romaji": "iyahon",
+          "hu": "fülhallgató"
+        },
+        {
+          "jp": "電子辞書[でんしじしょ]",
+          "romaji": "denshi jisho",
+          "hu": "elektronikus szótár"
+        }
+      ]
+    },
+    {
+      "title": "A kezelés szavai",
+      "items": [
+        {
+          "jp": "ボタンを押[お]します",
+          "romaji": "botan o oshimasu",
+          "hu": "megnyomja a gombot"
+        },
+        {
+          "jp": "スイッチを入[い]れます",
+          "romaji": "suitchi o iremasu",
+          "hu": "bekapcsol"
+        },
+        {
+          "jp": "電源[でんげん]を切[き]ります",
+          "romaji": "dengen o kirimasu",
+          "hu": "kikapcsol"
+        },
+        {
+          "jp": "回[まわ]します",
+          "romaji": "mawashimasu",
+          "hu": "elforgat, teker"
+        },
+        {
+          "jp": "選[えら]びます",
+          "romaji": "erabimasu",
+          "hu": "kiválaszt"
+        },
+        {
+          "jp": "つなぎます",
+          "romaji": "tsunagimasu",
+          "hu": "összekapcsol, csatlakoztat"
+        },
+        {
+          "jp": "画面[がめん]",
+          "romaji": "gamen",
+          "hu": "képernyő"
+        },
+        {
+          "jp": "電池[でんち]",
+          "romaji": "denchi",
+          "hu": "elem"
+        },
+        {
+          "jp": "コンセント",
+          "romaji": "konsento",
+          "hu": "konnektor"
+        },
+        {
+          "jp": "故障[こしょう]",
+          "romaji": "koshō",
+          "hu": "meghibásodás"
+        },
+        {
+          "jp": "修理[しゅうり]",
+          "romaji": "shūri",
+          "hu": "javítás"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "A bolti nyelv",
+      "text": "A japán üzletekben az eladók külön udvarias nyelvet használnak: です helyett <b>でございます</b>, あります helyett <b>ございます</b>, わかりました helyett <b>かしこまりました</b>. A vevőnek ezt nem kell viszonoznia: elég a szokásos です / ます. A belépőt hangos いらっしゃいませ fogadja — erre sem kell felelni. A kiszolgálás gondos és türelmes; az eladó akkor is megköszöni, hogy benéztél, ha semmit sem vettél."
+    },
+    {
+      "title": "Pontok és adómentesség",
+      "text": "A nagy elektronikai áruházak <b>pontkártyát</b> adnak: a vételár egy részét — sokszor a tizedét — pontként jóváírják, és a következő vásárlásnál beszámítják. Külföldi turistaként egy bizonyos összeg fölött <b>adómentesen</b> vásárolhatsz, ha bemutatod az útleveledet. Alkudni Japánban általában nem szokás; az elektronikai boltok kivételek, ott egy udvarias kérdés — „nem lehetne valamivel olcsóbban?\" — belefér."
+    },
+    {
+      "title": "Száz volt",
+      "text": "Japánban a hálózati feszültség <b>100 volt</b>, a dugó két lapos érintkezős. Az ott vett hajszárító, rizsfőző, vízforraló Európában átalakító nélkül nem működik — vagy tönkremegy. A telefon- és laptoptöltők többsége viszont bármilyen feszültséget elvisel. Ha készüléket vennél, kérdezz rá: 海外[かいがい]でも使[つか]えますか. A turistáknak szánt modell neve 海外向[かいがいむ]け."
+    },
+    {
+      "title": "Akihabara",
+      "text": "Tokió híres negyede, <b>Akihabara</b> a háború után rádióalkatrészek piacaként indult, később „az elektronika városa\" lett. Ma legalább annyian keresik fel az anime, a manga és a videójátékok miatt: figurák, képregények, játéktermek, tematikus kávézók sorakoznak a régi alkatrészboltok mellett. A két világ jól megfér egymás mellett."
+    }
+  ],
+  "reading": {
+    "title": "新[あたら]しいパソコン",
+    "titleHu": "Az új számítógép",
+    "text": [
+      {
+        "jp": "パソコンが古[ふる]くなったので、新[あたら]しいのを買[か]うことにしました。",
+        "hu": "Elöregedett a gépem, ezért úgy döntöttem, újat veszek."
+      },
+      {
+        "jp": "電気屋[でんきや]の店員[てんいん]に聞[き]きました。「軽[かる]いパソコンはありますか。」",
+        "hu": "Megkérdeztem az elektronikai bolt eladóját: „Van könnyű gépük?\""
+      },
+      {
+        "jp": "「軽[かる]いのなら、こちらがおすすめでございます。」",
+        "hu": "„Ha könnyűt keres, ezt ajánlom.\""
+      },
+      {
+        "jp": "そのパソコンは軽[かる]いし、画面[がめん]もきれいだし、とてもいいと思[おも]いました。",
+        "hu": "Az a gép könnyű is, a kijelzője is szép: nagyon jónak találtam."
+      },
+      {
+        "jp": "でも、値段[ねだん]は十五万円[じゅうごまんえん]でした。",
+        "hu": "De az ára százötvenezer jen volt.",
+        "par": true
+      },
+      {
+        "jp": "「もう少[すこ]し安[やす]ければ、買[か]えるんですが…。」",
+        "hu": "„Ha egy kicsit olcsóbb volna, meg tudnám venni…\""
+      },
+      {
+        "jp": "「来週[らいしゅう]になれば、セールが始[はじ]まります。二割[にわり]安[やす]くなりますよ。」",
+        "hu": "„Jövő héten kezdődik az akció. Húsz százalékkal olcsóbb lesz.\""
+      },
+      {
+        "jp": "来週[らいしゅう]なら買[か]えます。人気[にんき]があるにちがいありませんから、朝[あさ]早[はや]く行[い]くつもりです。",
+        "hu": "Jövő héten meg tudom venni. Biztosan népszerű, ezért reggel korán megyek.",
+        "par": true
+      }
+    ],
+    "words": [
+      {
+        "jp": "パソコン",
+        "hu": "számítógép"
+      },
+      {
+        "jp": "電気屋[でんきや]",
+        "hu": "elektronikai bolt"
+      },
+      {
+        "jp": "軽[かる]い",
+        "hu": "könnyű"
+      },
+      {
+        "jp": "おすすめ",
+        "hu": "ajánlat"
+      },
+      {
+        "jp": "画面[がめん]",
+        "hu": "kijelző"
+      },
+      {
+        "jp": "値段[ねだん]",
+        "hu": "ár"
+      },
+      {
+        "jp": "セール",
+        "hu": "akció"
+      },
+      {
+        "jp": "二割[にわり]",
+        "hu": "húsz százalék"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Miért vesz Anna új gépet?",
+        "a": "Mert a régi elöregedett",
+        "wrong": [
+          "Mert a régit ellopták",
+          "Mert ajándékba szánja",
+          "Mert éppen akció van"
+        ],
+        "why": "パソコンが古[ふる]くなったので、新[あたら]しいのを買[か]うことにしました."
+      },
+      {
+        "q": "Milyen gépet keres Anna?",
+        "a": "Könnyűt",
+        "wrong": [
+          "Nagy kijelzőset",
+          "A legolcsóbbat",
+          "Használtat"
+        ],
+        "why": "「軽[かる]いパソコンはありますか」 — az eladó is erre felel: 軽[かる]いのなら („ha könnyűről van szó\")."
+      },
+      {
+        "q": "Miért nem vette meg aznap a gépet?",
+        "a": "Mert drága volt",
+        "wrong": [
+          "Mert nehéz volt",
+          "Mert nem volt raktáron",
+          "Mert nem tetszett a kijelzője"
+        ],
+        "why": "もう少[すこ]し安[やす]ければ、買[か]えるんですが: a ～ば feltétel — „ha olcsóbb volna, meg tudnám venni\"."
+      },
+      {
+        "q": "Mi lesz jövő héten?",
+        "a": "Akció kezdődik, a gép olcsóbb lesz",
+        "wrong": [
+          "Új típus érkezik, a régit már nem árulják",
+          "A bolt egy hétre bezár",
+          "A gép ára tovább emelkedik"
+        ],
+        "why": "来週[らいしゅう]になれば、セールが始[はじ]まります。二割[にわり]安[やす]くなりますよ."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "Mi a 行[い]きます ば-alakja?",
+      "a": "行[い]けば",
+      "wrong": [
+        "行[い]かば",
+        "行[い]きば",
+        "行[い]くば"
+      ],
+      "why": "1. csoport: く → けば."
+    },
+    {
+      "point": 1,
+      "q": "Mi az いい ば-alakja?",
+      "a": "よければ",
+      "wrong": [
+        "いければ",
+        "いいば",
+        "よくば"
+      ],
+      "why": "Az いい rendhagyó: よければ."
+    },
+    {
+      "point": 1,
+      "q": "„Ha megnyomod ezt a gombot, kinyílik az ajtó.\" Mi hiányzik?",
+      "jp": "このボタンを＿、ドアが開[あ]きます。",
+      "a": "押[お]せば",
+      "wrong": [
+        "押[お]しば",
+        "押[お]さば",
+        "押[お]すば"
+      ],
+      "why": "押[お]す → 押[お]せば."
+    },
+    {
+      "point": 2,
+      "q": "„Ha számítógép kell, ez a bolt olcsó.\" Mi hiányzik?",
+      "jp": "パソコン＿、この店[みせ]が安[やす]いですよ。",
+      "a": "なら",
+      "wrong": [
+        "ば",
+        "たら",
+        "し"
+      ],
+      "why": "Főnév + なら: „ha arról van szó\"."
+    },
+    {
+      "point": 2,
+      "q": "„Ha Kiotóba mész, az ősz a legjobb.\" Mi hiányzik?",
+      "jp": "京都[きょうと]へ行[い]く＿、秋[あき]がいいです。",
+      "a": "なら",
+      "wrong": [
+        "ば",
+        "たら",
+        "さ"
+      ],
+      "why": "Tanács a másik tervére: szótári alak + なら."
+    },
+    {
+      "point": 4,
+      "q": "Mit jelent: お手洗[てあら]いは二階[にかい]にございます。",
+      "a": "A mosdó az emeleten található.",
+      "wrong": [
+        "A mosdó az emeleten nem működik.",
+        "Az emeleten nincs mosdó.",
+        "Merre van a mosdó?"
+      ],
+      "why": "ございます = あります, nagyon udvariasan."
+    },
+    {
+      "point": 4,
+      "q": "Ki mondja leginkább: こちらは新[あたら]しいモデルでございます。",
+      "a": "Eladó a vásárlónak.",
+      "wrong": [
+        "Barát a barátnak.",
+        "Vásárló az eladónak.",
+        "Gyerek a szülőnek."
+      ],
+      "why": "A でございます a kiszolgálók nagyon udvarias stílusa."
+    },
+    {
+      "point": 5,
+      "q": "„Ez a fényképező könnyű is, olcsó is.\" Mi hiányzik?",
+      "jp": "このカメラは軽[かる]い＿、安[やす]いし、とてもいいです。",
+      "a": "し",
+      "wrong": [
+        "て",
+        "で",
+        "と"
+      ],
+      "why": "Indokok sorolása: rövid alak + し."
+    },
+    {
+      "point": 6,
+      "q": "„Az az ember kétségtelenül japán.\" Mi hiányzik?",
+      "jp": "あの人[ひと]は日本人[にほんじん]＿。",
+      "a": "にちがいありません",
+      "wrong": [
+        "かもしれません",
+        "かどうかです",
+        "らしくないです"
+      ],
+      "why": "Erős meggyőződés: にちがいありません."
+    },
+    {
+      "point": 5,
+      "q": "„…csendes is: jó szoba.\" Mi hiányzik?",
+      "jp": "駅[えき]から近[ちか]いし、静[しず]か＿し、いい部屋[へや]ですね。",
+      "a": "だ",
+      "wrong": [
+        "な",
+        "の",
+        "で"
+      ],
+      "why": "な-melléknév után: だし."
+    },
+    {
+      "point": 1,
+      "q": "Mi a 飲[の]みます ば-alakja?",
+      "a": "飲[の]めば",
+      "wrong": [
+        "飲[の]まば",
+        "飲[の]みば",
+        "飲[の]むば"
+      ],
+      "why": "1. csoport: む → めば."
+    },
+    {
+      "point": 1,
+      "q": "Mi a 来[き]ます ば-alakja?",
+      "a": "くれば",
+      "wrong": [
+        "こば",
+        "きれば",
+        "こられば"
+      ],
+      "why": "Rendhagyó: くる → くれば."
+    },
+    {
+      "point": 1,
+      "q": "Hogy mondod: „ha nem olcsó\"?",
+      "a": "安[やす]くなければ",
+      "wrong": [
+        "安[やす]いなければ",
+        "安[やす]くないば",
+        "安[やす]ければない"
+      ],
+      "why": "A tagadó alak ない-ja ければ-ra vált: 安[やす]くない → 安[やす]くなければ."
+    },
+    {
+      "point": 1,
+      "q": "„Ha nem sietsz, nem érsz oda.\" Mi hiányzik?",
+      "jp": "＿、間[ま]に合[あ]いませんよ。",
+      "a": "急[いそ]がなければ",
+      "wrong": [
+        "急[いそ]げば",
+        "急[いそ]がないば",
+        "急[いそ]ぐなければ"
+      ],
+      "why": "Tagadó ば: 急[いそ]がない → 急[いそ]がなければ."
+    },
+    {
+      "point": 2,
+      "q": "Melyik mondatban történik a főmondat cselekvése előbb, mint a feltételé?",
+      "a": "車[くるま]で行[い]くなら、地図[ちず]を買[か]っておいてください。",
+      "wrong": [
+        "駅[えき]に着[つ]いたら、電話[でんわ]してください。",
+        "春[はる]になれば、花[はな]が咲[さ]きます。",
+        "家[いえ]に帰[かえ]ったら、手[て]を洗[あら]います。"
+      ],
+      "why": "A なら után álló cselekvés megelőzheti a feltételt: előbb térkép, aztán indulás."
+    },
+    {
+      "point": 2,
+      "q": "„Kávét nem iszom, de teát igen.\" Mi hiányzik?",
+      "jp": "コーヒーは飲[の]めませんが、紅茶[こうちゃ]＿飲[の]めます。",
+      "a": "なら",
+      "wrong": [
+        "ば",
+        "たら",
+        "と"
+      ],
+      "why": "A なら szembeállít: „a tea viszont megy\"."
+    },
+    {
+      "point": 4,
+      "q": "Mit mond az eladó a わかりました helyett?",
+      "a": "かしこまりました。",
+      "wrong": [
+        "いらっしゃいませ。",
+        "ございます。",
+        "いかがですか。"
+      ],
+      "why": "A かしこまりました a „megértettem\" bolti, nagyon udvarias alakja."
+    },
+    {
+      "point": 5,
+      "q": "„Fáradt is vagyok, ma korán hazamegyek.\" Mi hiányzik?",
+      "jp": "今日[きょう]は疲[つか]れた＿、早[はや]く帰[かえ]ります。",
+      "a": "し",
+      "wrong": [
+        "だし",
+        "なし",
+        "ば"
+      ],
+      "why": "Ige rövid alakja után közvetlenül し áll."
+    },
+    {
+      "point": 1,
+      "q": "Mit jelent: もう少[すこ]し安[やす]ければ買[か]うんですが…。",
+      "a": "Ha valamivel olcsóbb lenne, megvenném… (most nem veszem meg).",
+      "wrong": [
+        "Olcsó, úgyhogy megveszem.",
+        "Kérem, adja olcsóbban!",
+        "Megvettem, mert olcsó volt."
+      ],
+      "why": "A félbehagyott ～んですが… udvarias nem."
+    },
+    {
+      "point": 6,
+      "q": "Melyik kifejezés illik egy újságcikkbe: „minden bizonnyal\"?",
+      "a": "～にちがいない",
+      "wrong": [
+        "～に決[き]まってるよ",
+        "～かな",
+        "～の？"
+      ],
+      "why": "A にちがいない választékos, írott hangú; a többi beszélt nyelvi."
+    }
+  ]
+}

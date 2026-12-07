@@ -1,13 +1,15 @@
-// LexiLearn – features/grammar.js (V13.35, lapozó olvasó: V13.62, N3 témakörök: V13.134)
-// Nyelvtan japán módban. Két gyűjtemény egy olvasóban: a Dekiru leckéi (grammar_notes.js, GRAMMAR_NOTES,
-// kulcs: a lecke száma) és az N3 témakörei (grammar_n3.js, GRAMMAR_N3, kulcs: 'n3-' + a témakör azonosítója).
-// A Gyakorlás fülön, ha egy Dekiru-lecke van kiválasztva, egy sor nyitja a lecke nyelvtanát; a Nyelvtan
-// képernyő (grammar-screen.js) mindkét gyűjteményt listázza. Az olvasó teljes képernyős, lépésenként
-// lapozható: fent töltődő csík a lépésszámmal és a Tartalom gomb (a szerkezetek listája, ugrás, előző /
-// következő egység), középen egy szerkezet (minta, név, magyarázat, példák felolvasással, buktató), alul
-// Vissza és Következő a hüvelykujj alatt. Az N3 példák furiganát kapnak (漢字[かんじ] → <ruby>).
+// LexiLearn – features/grammar.js (V13.35, lapozó olvasó: V13.62, N3 témakörök: V13.134, leckék: V13.148)
+// Nyelvtan japán módban. Két gyűjtemény egy olvasóban: az N3 témakörei (grammar_n3.js, GRAMMAR_N3, kulcs:
+// 'n3-' + a témakör azonosítója) és a leckék (V13.148: a NihonCore tananyaga, course.js; kulcs: a Dekiru
+// leckéinél a szám, az előkészítő és a kiegészítő leckéknél 'l0', 'k1' … 'k8').
+// A Gyakorlás fülön, ha egy Dekiru-lecke van kiválasztva, egy sor nyitja a leckét; a Nyelvtan képernyő
+// (grammar-screen.js) mindkét gyűjteményt listázza. Az olvasó teljes képernyős, lapokra bontott: fent töltődő
+// csík a lapszámmal és a Tartalom gomb (a lapok listája, ugrás, előző / következő egység), középen egy lap,
+// alul Vissza és Következő a hüvelykujj alatt. Az N3-nál egy lap egy szerkezet (minta, név, magyarázat,
+// példák felolvasással, buktató); a leckénél a lapokat a course-reader.js adja (áttekintés, párbeszéd,
+// szabály, példák, gyors kérdés …), a lecke a megnyitáskor töltődik be, és a legutóbbi lapján folytatódik.
 // V13.134: a Befejezés elolvasottnak jelöli az egységet (japán globalStats.grammarRead: kulcs → nap).
-import { GRAMMAR_N3, GRAMMAR_NOTES } from '../core/data.js';
+import { GRAMMAR_N3 } from '../core/data.js';
 import { todayKey } from '../core/dates.js';
 import { currentMode, state } from '../core/state.js';
 import { saveStats } from '../core/storage.js';
@@ -15,6 +17,8 @@ import { escHtml } from '../core/util.js';
 import { updateQuestProgress } from './quests.js';
 import { speakWord } from '../practice/tts.js';
 import { findPattern, patternForms } from './grammar-match.js';
+import { courseId, courseKey, courseKeys, courseLabel, courseMeta, loadCourseLesson, loadedCourseLesson, prefetchCourse } from './course.js';
+import { buildCourseLaps, courseQuickPick, lapBlocked, romajiOn, romajiToggleHtml, setCourseContext, stopDialogue } from './course-reader.js';
 
 const CHEVRON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>';
 const BACK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>';
@@ -22,24 +26,24 @@ const CLOSE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" strok
 const LIST = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>';
 const SPEAKER = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
 
-/* ── Egységek: Dekiru-lecke (szám) vagy N3 témakör ('n3-…') ── */
+/* ── Egységek: lecke (szám vagy 'l0', 'k1') vagy N3 témakör ('n3-…') ── */
 
 const N3_PREFIX = 'n3-';
 const isN3 = key => typeof key === 'string' && key.startsWith(N3_PREFIX);
-const normKey = key => (isN3(key) ? key : Number(key));
+const normKey = key => (isN3(key) ? key : courseKey(key));
 const n3Index = key => GRAMMAR_N3.findIndex(t => N3_PREFIX + t.id === key);
 const grammarOf = key => {
   if (isN3(key)) return GRAMMAR_N3[n3Index(key)] || null;
-  return GRAMMAR_NOTES[Number(key)] || null;
+  return courseMeta(key);
 };
 const hasGrammar = key => currentMode === 'japanese' && !!grammarOf(normKey(key))?.points?.length;
-const grammarLessons = () => Object.keys(GRAMMAR_NOTES).map(Number).filter(n => grammarOf(n).points?.length).sort((a, b) => a - b);
+// A leckék a könyv sorrendjében: előkészítő, Dekiru 1–48, kiegészítők
+const grammarLessons = () => courseKeys();
 const grammarN3Topics = () => GRAMMAR_N3.filter(t => t.points?.length).map(t => N3_PREFIX + t.id);
-const bookOf = lesson => (Number(lesson) >= 25 ? 2 : 1);
-// Az onclick-be írt argumentum: a lecke száma, a témakör idézőjelben (az azonosító csak betű és kötőjel)
-const keyArg = key => (isN3(key) ? `'${key}'` : Number(key));
-// Rövid név a navigációhoz és a listához: „4. lecke”, „2. témakör”
-const unitLabel = key => (isN3(key) ? `${n3Index(key) + 1}. témakör` : `${Number(key)}. lecke`);
+// Az onclick-be írt argumentum: a lecke száma, a többi idézőjelben (az azonosító csak betű, szám és kötőjel)
+const keyArg = key => (typeof key === 'number' ? key : `'${key}'`);
+// Rövid név a navigációhoz és a listához: „4. lecke”, „2. kiegészítő lecke”, „2. témakör”
+const unitLabel = key => (isN3(key) ? `${n3Index(key) + 1}. témakör` : courseLabel(key));
 
 // Furigana: 漢字[かんじ] → <ruby>; a listában csak a kandzsi, a felolvasásban csak a kana marad
 const RUBY = /([㐀-鿿々〆ヶ]+)\[([ぁ-ゖー]+)\]/g;
@@ -79,18 +83,20 @@ function completeGrammarUnit(key) {
   markGrammarRead(key);
 }
 
-// V13.141: hány szerkezete gyakorolható (a minta megvan legalább egy példájában), egységenként tárolva
+
+// V13.141: hány szerkezete gyakorolható (a minta megvan legalább egy példájában), egységenként tárolva.
+// Az előkészítő lecke (az írásról és a kiejtésről) nem gyakorolható így.
 const _practicable = new Map();
 function practicableInUnit(key) {
   key = normKey(key);
   if (!_practicable.has(key)) {
     const g = grammarOf(key);
-    _practicable.set(key, (g?.points || []).filter(p => { const f = patternForms(p.pattern); return (p.ex || []).some(([ja]) => findPattern(ja, f)); }).length);
+    _practicable.set(key, g?.own ? 0 : (g?.points || []).filter(p => { const f = patternForms(p.pattern); return (p.ex || []).some(([ja]) => findPattern(ja, f)); }).length);
   }
   return _practicable.get(key);
 }
 
-// Összesítés a belépő sorhoz és a Nyelvtan képernyő fejlécéhez
+// Összesítés a belépő sorhoz és a Nyelvtan képernyő fejlécéhez (dekiru: a leckék gyűjteménye)
 function grammarSummary() {
   const n3 = grammarN3Topics();
   const dekiru = grammarLessons();
@@ -102,14 +108,15 @@ function grammarSummary() {
   };
 }
 
-// Gyakorlás fül: a lecke nyelvtana (a Lecke-zárás sora fölött)
+// Gyakorlás fül: a kiválasztott Dekiru-lecke anyaga (a Lecke-zárás sora fölött)
 function grammarRowHtml(lesson) {
-  if (!hasGrammar(lesson)) return '';
-  const g = grammarOf(lesson);
+  const key = normKey(lesson);
+  if (key === null || !hasGrammar(key)) return '';
+  const g = grammarOf(key);
   return `
-    <button class="lesson-hard-btn lesson-grammar-btn" onclick="openGrammar(${Number(lesson)})">
-      <span class="lesson-hard-main">${Number(lesson)}. lecke nyelvtana</span>
-      <span class="lesson-hard-sub">${g.points.length} szerkezet · <span lang="ja">${escHtml(g.points.map(p => p.pattern).join('　'))}</span></span>
+    <button class="lesson-hard-btn lesson-grammar-btn" onclick="openGrammar(${keyArg(key)})">
+      <span class="lesson-hard-main">${escHtml(unitLabel(key))}: ${escHtml(g.title)}</span>
+      <span class="lesson-hard-sub">Nyelvtan és párbeszéd · ${g.points.length} szerkezet</span>
       ${CHEVRON}
     </button>`;
 }
@@ -119,7 +126,7 @@ function grammarEntryHtml() {
   if (currentMode !== 'japanese') return '';
   const s = grammarSummary();
   const part = (name, x) => `${name}: ${x.read} / ${x.units}`;
-  const sub = `Elolvasva · ${s.n3.units ? `${part('N3', s.n3)} · ` : ''}${part('Dekiru', s.dekiru)}`;
+  const sub = `Elolvasva · ${s.n3.units ? `${part('N3', s.n3)} · ` : ''}${part('Leckék', s.dekiru)}`;
   return `
     <button class="lesson-hard-btn grammar-entry-btn" onclick="openGrammarScreen()">
       <span class="lesson-hard-main">Nyelvtan</span>
@@ -132,7 +139,11 @@ function grammarEntryHtml() {
 
 let _returnFocus = null;
 let _unit = null;
-let _step = 0;
+let _step = 0;     // a lap sorszáma (az N3-nál a szerkezeté)
+let _laps = [];    // [{ kind, main, no, glyph, name, sub, kicker?, romaji?, point?, html() }]
+let _mains = 0;    // a fő lapok száma (a számlálóhoz: „3 / 12”)
+let _state = 'ready'; // 'loading' | 'error' | 'ready' (a lecke betöltése)
+let _openToken = 0;
 let _tocOpen = false;
 const modal = () => document.getElementById('grammar-modal');
 const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -154,6 +165,14 @@ function stepHtml(key, i) {
     </article>`;
 }
 
+// Az N3 témakör lapjai: szerkezetenként egy
+function n3Laps(key) {
+  return grammarOf(key).points.map((p, i) => ({
+    kind: 'point', main: true, no: i + 1, point: i, glyph: String(i + 1),
+    name: `<span lang="ja">${jaPattern(p.pattern)}</span>`, sub: huText(p.name), html: () => stepHtml(key, i)
+  }));
+}
+
 function neighbours(key) {
   const all = isN3(key) ? grammarN3Topics() : grammarLessons();
   const i = all.indexOf(key);
@@ -161,16 +180,16 @@ function neighbours(key) {
 }
 
 function tocHtml(key) {
-  const g = grammarOf(key);
   const { prev, next } = neighbours(key);
+  const jaGlyph = g => /[぀-ヿ㐀-鿿]/.test(g);
   return `
     <div class="gr-toc" id="gr-toc" role="dialog" aria-label="Tartalom" hidden>
       <div class="gr-toc-list">
-        ${g.points.map((p, n) => `
+        ${_laps.map((l, n) => (!l.main ? '' : `
           <button type="button" class="gr-toc-item" data-step="${n}" onclick="grammarGo(${n})">
-            <span class="gr-toc-num">${n + 1}</span>
-            <span class="gr-toc-text"><span class="gr-toc-pattern" lang="ja">${jaPattern(p.pattern)}</span><span class="gr-toc-name">${huText(p.name)}</span></span>
-          </button>`).join('')}
+            <span class="gr-toc-num"${jaGlyph(l.glyph) ? ' lang="ja"' : ''}>${escHtml(l.glyph)}</span>
+            <span class="gr-toc-text"><span class="gr-toc-pattern">${l.name}</span>${l.sub ? `<span class="gr-toc-name">${l.sub}</span>` : ''}</span>
+          </button>`)).join('')}
       </div>
       <nav class="gr-nav" aria-label="${isN3(key) ? 'Témakörök' : 'Leckék'}">
         ${prev !== null ? `<button type="button" class="gr-nav-btn" onclick="openGrammar(${keyArg(prev)})">${BACK}${unitLabel(prev)}</button>` : '<span></span>'}
@@ -181,26 +200,24 @@ function tocHtml(key) {
 
 function readerHtml(key) {
   const g = grammarOf(key);
-  const n = g.points.length;
-  const title = isN3(key) ? g.title : `${key}. lecke · ${g.title}`; // N3-nál a „N3 · 2. témakör” a címkében áll
-  const kicker = isN3(key) ? `Nyelvtan · N3 · ${unitLabel(key)}` : `Nyelvtan · Dekiru ${bookOf(key)}. könyv`;
+  const title = isN3(key) ? g.title : `${unitLabel(key)} · ${g.title}`; // N3-nál a „N3 · 2. témakör” a címkében áll
   return `
     <header class="gr-top">
       <button type="button" class="gr-icon-btn gr-close" onclick="closeGrammar()" aria-label="Bezárás">${CLOSE}</button>
       <div class="gr-progress">
-        <div class="gr-track" role="progressbar" aria-label="Haladás a ${isN3(key) ? 'témakörben' : 'lecke nyelvtanában'}" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="1">
+        <div class="gr-track" role="progressbar" aria-label="Haladás a ${isN3(key) ? 'témakörben' : 'leckében'}" aria-valuemin="1" aria-valuemax="${Math.max(1, _mains)}" aria-valuenow="1">
           <div class="gr-fill" id="gr-fill"></div>
         </div>
         <div class="gr-caption">
           <h2 class="gr-title" id="grammar-title">${escHtml(title)}</h2>
-          <span class="gr-count" id="gr-count" aria-live="polite">1 / ${n}</span>
+          <span class="gr-count" id="gr-count" aria-live="polite">${_mains ? `1 / ${_mains}` : ''}</span>
         </div>
       </div>
-      <button type="button" class="gr-toc-btn" id="gr-toc-btn" onclick="toggleGrammarToc()" aria-expanded="false" aria-controls="gr-toc">${LIST}<span>Tartalom</span></button>
+      <button type="button" class="gr-toc-btn" id="gr-toc-btn" onclick="toggleGrammarToc()" aria-expanded="false" aria-controls="gr-toc"${_laps.length ? '' : ' disabled'}>${LIST}<span>Tartalom</span></button>
     </header>
     ${tocHtml(key)}
     <div class="gr-stage" id="gr-stage">
-      <div class="gr-kicker">${escHtml(kicker)}</div>
+      <div class="gr-kicker-row"><div class="gr-kicker" id="gr-kicker">${isN3(key) ? escHtml(`Nyelvtan · N3 · ${unitLabel(key)}`) : ''}</div><span id="gr-kicker-tool"></span></div>
       <div class="gr-slot" id="gr-slot"></div>
       <div class="gr-after" id="gr-after"></div>
     </div>
@@ -210,72 +227,165 @@ function readerHtml(key) {
     </footer>`;
 }
 
-// Egy lépés kirajzolása: a csík, a számláló, a tartalom és a gombok (dir: honnan jöttünk, az áttűnés irányához)
+// A betöltés alatt és hiba esetén a lap helyén egy üzenet, a lapozás tiltva
+function statusHtml(key) {
+  if (_state === 'loading') return '<article class="gr-step cr-status" aria-busy="true"><p class="cr-status-text">A lecke betöltése…</p></article>';
+  return `
+    <article class="gr-step cr-status">
+      <p class="cr-status-text">A lecke most nem töltődött be. Nézd meg, van-e internet, és próbáld újra.</p>
+      <button type="button" class="gr-practice-btn" onclick="openGrammar(${keyArg(key)})">Újra</button>
+    </article>`;
+}
+
+// Egy lap kirajzolása: a csík, a számláló, a tartalom és a gombok (dir: honnan jöttünk, az áttűnés irányához)
 function renderStep(dir = 0) {
   const g = grammarOf(_unit);
   if (!g) return;
-  const n = g.points.length;
-  const last = _step === n - 1;
   const slot = document.getElementById('gr-slot');
+  const prev = document.getElementById('gr-prev');
+  const nextBtn = document.getElementById('gr-next');
+  if (_state !== 'ready') {
+    if (slot) slot.innerHTML = statusHtml(_unit);
+    if (prev) prev.disabled = true;
+    if (nextBtn) nextBtn.disabled = true;
+    return;
+  }
+  const lap = _laps[_step];
+  const last = _step === _laps.length - 1;
   if (slot) {
-    slot.innerHTML = stepHtml(_unit, _step);
+    slot.innerHTML = lap.html();
     const step = slot.firstElementChild;
     if (dir && step && !reduceMotion()) step.classList.add(dir > 0 ? 'enter-next' : 'enter-prev');
   }
   const fill = document.getElementById('gr-fill');
-  if (fill) fill.style.transform = `scaleX(${(_step + 1) / n})`;
+  if (fill) fill.style.transform = `scaleX(${(_step + 1) / _laps.length})`;
   const track = fill && fill.parentElement;
-  if (track) track.setAttribute('aria-valuenow', String(_step + 1));
+  if (track) track.setAttribute('aria-valuenow', String(lap.no));
   const count = document.getElementById('gr-count');
-  if (count) count.textContent = `${_step + 1} / ${n}`;
-  const prev = document.getElementById('gr-prev');
+  if (count) count.textContent = `${lap.no} / ${_mains}`;
   if (prev) prev.disabled = _step === 0;
-  const nextBtn = document.getElementById('gr-next');
-  if (nextBtn) nextBtn.textContent = last ? 'Befejezés' : 'Következő';
-  // Az utolsó lépés alatt egy csendes továbblépés a következő egységre
+  if (nextBtn) {
+    nextBtn.textContent = last ? 'Befejezés' : 'Következő';
+    nextBtn.disabled = lapBlocked(lap);
+  }
+  if (!isN3(_unit)) {
+    const kicker = document.getElementById('gr-kicker');
+    if (kicker) kicker.textContent = lap.kicker || '';
+    const tool = document.getElementById('gr-kicker-tool');
+    if (tool) tool.innerHTML = lap.romaji ? romajiToggleHtml() : '';
+    savePos(_unit, _step);
+  }
+  // Az utolsó lap alatt egy csendes továbblépés a következő egységre
   // V13.141: és a lecke / témakör gyakorlása (a szerkezetek példamondataiból)
   const after = document.getElementById('gr-after');
   if (after) {
     const { next } = neighbours(_unit);
-    const label = next === null ? '' : isN3(next) ? `${unitLabel(next)}: ${escHtml(grammarOf(next).title)}` : `${next}. lecke nyelvtana`;
+    const label = next === null ? '' : isN3(next) ? `${unitLabel(next)}: ${escHtml(grammarOf(next).title)}` : `${unitLabel(next)}: ${escHtml(grammarOf(next).title)}`;
     const n = practicableInUnit(_unit);
     after.innerHTML = last
       ? `${n ? `<button type="button" class="gr-practice-btn" onclick="practiceGrammarUnit(${keyArg(_unit)})">Gyakorold · ${n} kérdés</button>` : ''}${next !== null ? `<button type="button" class="gr-nav-btn gr-next-lesson" onclick="openGrammar(${keyArg(next)})">${label}${CHEVRON}</button>` : ''}`
       : '';
   }
   document.querySelectorAll('#gr-toc .gr-toc-item').forEach(b => {
-    const on = Number(b.dataset.step) === _step;
+    const on = _laps[Number(b.dataset.step)]?.no === lap.no;
     b.classList.toggle('is-current', on);
     if (on) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
   });
   const stage = document.getElementById('gr-stage');
-  if (stage) stage.scrollTop = 0;
+  if (stage && dir) stage.scrollTop = 0;
 }
 
-function openGrammar(key, step = 0) {
+/* ── Hol tartottál: leckénként az utolsó lap (eszközön marad) ── */
+
+const POS_KEY = 'lexi_course_pos_v1';
+function readPos() { try { return JSON.parse(localStorage.getItem(POS_KEY) || '{}') || {}; } catch (e) { return {}; } }
+function savePos(key, step) {
+  try { localStorage.setItem(POS_KEY, JSON.stringify({ ...readPos(), [courseId(key)]: step })); } catch (e) { /* privát mód */ }
+}
+
+// A lecke lapjai a betöltés után; a lap: a kért szerkezet szabálya, különben ahol abbahagytad
+function showCourse(key, lesson, point) {
+  const built = buildCourseLaps(lesson);
+  _laps = built.laps;
+  _mains = built.mains;
+  _state = 'ready';
+  if (point !== undefined && point !== null) {
+    const at = _laps.findIndex(l => l.kind === 'rule' && l.point === Number(point));
+    _step = Math.max(0, at);
+  } else {
+    const saved = Number(readPos()[courseId(key)]) || 0;
+    _step = saved > 0 && saved < _laps.length - 1 ? saved : 0;
+  }
+  setCourseContext({ lesson, laps: _laps, current: () => _laps[_step], rerender: () => { if (_unit === key) renderStep(0); } });
+  document.getElementById('grammar-body').innerHTML = readerHtml(key);
+  renderStep(0);
+}
+
+// Megnyitás: N3-nál a step a szerkezet sorszáma; leckénél a szerkezeté (a szabály lapja), vagy ha nincs megadva,
+// a legutóbbi lap. A lecke betöltése aszinkron: a visszatérési érték egy Promise, ami a kirajzolás után teljesül.
+function openGrammar(key, step) {
   key = normKey(key);
   const host = modal();
   const body = document.getElementById('grammar-body');
-  if (!host || !body || !hasGrammar(key)) return;
+  if (!host || !body || key === null || !hasGrammar(key)) return Promise.resolve(false);
   const wasOpen = host.classList.contains('open');
   if (!wasOpen) _returnFocus = document.activeElement;
+  stopDialogue();
   _unit = key;
-  _step = Math.max(0, Math.min(Number(step) || 0, grammarOf(key).points.length - 1));
   _tocOpen = false;
-  body.innerHTML = readerHtml(key);
-  renderStep(0);
+  host.classList.remove('toc-open');
+  host.classList.toggle('show-romaji', romajiOn());
+  const token = ++_openToken;
+  let done;
+  if (isN3(key)) {
+    _laps = n3Laps(key);
+    _mains = _laps.length;
+    _state = 'ready';
+    _step = Math.max(0, Math.min(Number(step) || 0, _laps.length - 1));
+    setCourseContext(null);
+    body.innerHTML = readerHtml(key);
+    renderStep(0);
+    done = Promise.resolve(true);
+  } else {
+    const lesson = loadedCourseLesson(key);
+    if (lesson) {
+      showCourse(key, lesson, step);
+      done = Promise.resolve(true);
+    } else {
+      _laps = [];
+      _mains = 0;
+      _state = 'loading';
+      setCourseContext(null);
+      body.innerHTML = readerHtml(key);
+      renderStep(0);
+      done = loadCourseLesson(key).then(l => {
+        if (token !== _openToken || !isGrammarOpen()) return false;
+        showCourse(key, l, step);
+        return true;
+      }, () => {
+        if (token !== _openToken || !isGrammarOpen()) return false;
+        _state = 'error';
+        renderStep(0);
+        return false;
+      });
+    }
+    prefetchCourse();
+  }
   if (!wasOpen) {
     host.classList.add('open');
     host.setAttribute('aria-hidden', 'false');
     document.documentElement.classList.add('gr-lock');
   }
   setTimeout(() => (wasOpen ? document.getElementById('gr-next') : host.querySelector('.gr-close'))?.focus({ preventScroll: true }), 30);
+  return done;
 }
 
 function closeGrammar() {
   const host = modal();
   if (!host || !host.classList.contains('open')) return;
-  host.classList.remove('open');
+  stopDialogue();
+  _openToken++;
+  host.classList.remove('open', 'toc-open');
   host.setAttribute('aria-hidden', 'true');
   document.documentElement.classList.remove('gr-lock');
   _unit = null;
@@ -286,30 +396,32 @@ function closeGrammar() {
   _returnFocus = null;
 }
 
-// Lapozás: az utolsó lépés után a Befejezés elolvasottnak jelöli az egységet és bezárja az olvasót
+// Lapozás: az utolsó lap után a Befejezés elolvasottnak jelöli az egységet és bezárja az olvasót;
+// a megválaszolatlan gyors kérdésről nem lehet továbblépni
 function grammarStep(delta) {
-  const g = grammarOf(_unit);
-  if (!g || !isGrammarOpen()) return;
+  if (!isGrammarOpen() || _state !== 'ready' || !_laps.length) return;
+  if (delta > 0 && lapBlocked(_laps[_step])) return;
   const target = _step + delta;
-  if (target >= g.points.length) {
+  if (target >= _laps.length) {
     const key = _unit;
     closeGrammar();
     completeGrammarUnit(key);
     return;
   }
   if (target < 0) return;
+  stopDialogue();
   _step = target;
   renderStep(delta);
 }
 
 function grammarGo(i) {
-  const g = grammarOf(_unit);
-  if (!g) return;
-  const target = Math.max(0, Math.min(Number(i) || 0, g.points.length - 1));
+  if (_state !== 'ready' || !_laps.length) return;
+  const target = Math.max(0, Math.min(Number(i) || 0, _laps.length - 1));
   const dir = Math.sign(target - _step);
+  stopDialogue();
   _step = target;
   toggleGrammarToc(false);
-  renderStep(dir);
+  renderStep(dir || 1);
   document.getElementById('gr-next')?.focus({ preventScroll: true });
 }
 
@@ -324,7 +436,7 @@ function toggleGrammarToc(force) {
   if (_tocOpen) toc.querySelector('.gr-toc-item.is-current')?.focus({ preventScroll: true });
 }
 
-// A példák felolvasása: a furigana olvasata (a nyíl a ragozási példákban szünet)
+// Az N3 példák felolvasása: a furigana olvasata (a nyíl a ragozási példákban szünet)
 function speakGrammar(key, i, j) {
   const ex = grammarOf(normKey(key))?.points?.[i]?.ex?.[j];
   if (ex) speakWord(kanaText(ex[0]).replace(/[→・]/g, '、').replace(/…/g, ''), false);
@@ -333,8 +445,9 @@ function speakGrammar(key, i, j) {
 const isGrammarOpen = () => !!modal()?.classList.contains('open');
 const openGrammarLesson = () => _unit;
 const grammarStepIndex = () => _step;
-// Húzás és nyílbillentyű az utolsó lépésen nem zár be: arra a Befejezés gomb való
-const atLastStep = () => { const g = grammarOf(_unit); return !g || _step >= g.points.length - 1; };
+const grammarReaderState = () => ({ unit: _unit, step: _step, laps: _laps, mains: _mains, state: _state });
+// Húzás és nyílbillentyű az utolsó lapon nem zár be (arra a Befejezés gomb való), a gyors kérdésről nem lép tovább
+const cantAdvance = () => _state !== 'ready' || !_laps.length || _step >= _laps.length - 1 || lapBlocked(_laps[_step]);
 
 if (typeof document !== 'undefined') {
   document.addEventListener('keydown', e => {
@@ -347,18 +460,20 @@ if (typeof document !== 'undefined') {
     if (_tocOpen || e.altKey || e.ctrlKey || e.metaKey) return;
     const tag = (e.target && e.target.tagName) || '';
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-    if (e.key === 'ArrowRight' && !atLastStep()) { e.preventDefault(); grammarStep(1); }
+    if (e.key === 'ArrowRight' && !cantAdvance()) { e.preventDefault(); grammarStep(1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); grammarStep(-1); }
+    // A gyors kérdés: 1–4 a lehetőségek
+    if (/^[1-4]$/.test(e.key) && _laps[_step]?.kind === 'quick' && lapBlocked(_laps[_step])) { e.preventDefault(); courseQuickPick(Number(e.key) - 1); }
   });
   // A nyitott Tartalom a mellé koppintásra bezárul
   document.addEventListener('click', e => {
     if (!_tocOpen || !isGrammarOpen() || !e.target.closest) return;
     if (!e.target.closest('#gr-toc, #gr-toc-btn')) toggleGrammarToc(false);
   });
-  // Vízszintes húzás a tartalmon: balra a következő, jobbra az előző lépés
+  // Vízszintes húzás a tartalmon: balra a következő, jobbra az előző lap (a széles táblázat görgetése nem lapoz)
   let _touch = null;
   document.addEventListener('touchstart', e => {
-    if (!isGrammarOpen() || _tocOpen || !e.target.closest || !e.target.closest('#gr-stage')) { _touch = null; return; }
+    if (!isGrammarOpen() || _tocOpen || !e.target.closest || !e.target.closest('#gr-stage') || e.target.closest('.cr-table-wrap')) { _touch = null; return; }
     const t = e.touches[0];
     _touch = { x: t.clientX, y: t.clientY };
   }, { passive: true });
@@ -368,12 +483,12 @@ if (typeof document !== 'undefined') {
     const dx = t.clientX - _touch.x;
     const dy = t.clientY - _touch.y;
     _touch = null;
-    if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.6 && !(dx < 0 && atLastStep())) grammarStep(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.6 && !(dx < 0 && cantAdvance())) grammarStep(dx < 0 ? 1 : -1);
   }, { passive: true });
 }
 
 export {
-  N3_PREFIX, closeGrammar, completeGrammarUnit, grammarEntryHtml, grammarGo, grammarLessons, grammarN3Topics, grammarOf, grammarReadOn, grammarRowHtml,
-  grammarStep, grammarStepIndex, grammarSummary, hasGrammar, isGrammarOpen, markGrammarRead, openGrammar, openGrammarLesson, jaPattern as patternHtml,
-  plainText, practicableInUnit, speakGrammar, toggleGrammarToc
+  N3_PREFIX, closeGrammar, completeGrammarUnit, grammarEntryHtml, grammarGo, grammarLessons, grammarN3Topics, grammarOf, grammarReadOn, grammarReaderState, grammarRowHtml,
+  grammarStep, grammarStepIndex, grammarSummary, hasGrammar, isGrammarOpen, markGrammarRead, normKey as grammarKey, openGrammar, openGrammarLesson, jaPattern as patternHtml,
+  plainText, practicableInUnit, rubyHtml as grammarTextHtml, speakGrammar, toggleGrammarToc, unitLabel as grammarUnitLabel
 };

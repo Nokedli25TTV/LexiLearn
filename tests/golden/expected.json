@@ -683,10 +683,10 @@
     {
       "type": "GrammarRead",
       "target": 1,
-      "label": "Olvasd végig az 1. lecke nyelvtanát"
+      "label": "Olvasd végig az 1. leckét"
     }
   ],
-  "questsHtml": "2789:ebc19435",
+  "questsHtml": "2769:867546c9",
   "practice": {
     "roundWords": [
       "ja_ハンガリー",
@@ -934,7 +934,7 @@
         "selectedIds"
       ]
     },
-    "statsHash": "9520:6420202e"
+    "statsHash": "9510:c6141142"
   },
   "__errors": []
 }

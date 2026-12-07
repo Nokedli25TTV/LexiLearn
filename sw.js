@@ -8,10 +8,13 @@
      Tanulási adatok → SOHA nem kerülnek ide (IndexedDB kezeli)
 ══════════════════════════════════════════════════════ */
 
-const CACHE_NAME = 'lexilearn-v13-147';
+const CACHE_NAME = 'lexilearn-v13-148';
 // A vonássorrend-adat (1,7 MB) igény szerint töltődik le, és az app frissítései túlélik.
 // Ha a tools/build-kanjivg.mjs újragenerálja a fájlokat, ezt a nevet kell léptetni.
 const KANJIVG_CACHE = 'lexilearn-kanjivg-1';
+// V13.148: a leckék (course/<id>.json?v=<kivonat>) saját cache-ben, verziófüggetlenül: egy lecke csak akkor
+// töltődik le újra, ha a tartalma változott (más a kivonat az URL-ben); a régi változatot ilyenkor eldobja
+const COURSE_CACHE = 'lexilearn-course-1';
 
 const STATIC_ASSETS = [
   './index.html',
@@ -30,6 +33,8 @@ const STATIC_ASSETS = [
   './js/core/counters.js', // V13.32
   './js/features/word-info.js', // V13.33
   './js/features/grammar.js', // V13.35
+  './js/features/course.js',
+  './js/features/course-reader.js', // V13.148
   './js/features/bookmarks.js',
   './js/goal/jlpt.js',
   './js/goal/radical-path.js',
@@ -98,7 +103,7 @@ const STATIC_ASSETS = [
   './japanese_sentences3.js', // V13.111
   './english_sentences2.js',
   './word_notes.js', // V13.33
-  './grammar_notes.js', // V13.35
+  './course_index.js', // V13.148
   './grammar_n3.js', // V13.134
   './kanji_notes.js', // V13.66
   './data-registry.js',
@@ -138,7 +143,7 @@ self.addEventListener('activate', event => {
   console.log('[SW] Aktiválás – régi cache verziók törlése...');
   event.waitUntil(
     caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE_NAME && k !== KANJIVG_CACHE).map(k => {
+      Promise.all(keys.filter(k => k !== CACHE_NAME && k !== KANJIVG_CACHE && k !== COURSE_CACHE).map(k => {
         console.log('[SW] Régi cache törölve:', k);
         return caches.delete(k);
       }))
@@ -178,6 +183,24 @@ self.addEventListener('fetch', event => {
         if (cached) return cached;
         const networkRes = await fetch(event.request);
         if (networkRes && networkRes.ok) await cache.put(event.request, networkRes.clone());
+        return networkRes;
+      })
+    );
+    return;
+  }
+
+  /* V13.148: leckék: cache-first a pontos URL-re (a kivonattal); új változatnál a régi kimegy */
+  if (url.origin === self.location.origin && url.pathname.includes('/course/')) {
+    event.respondWith(
+      caches.open(COURSE_CACHE).then(async cache => {
+        const cached = await cache.match(event.request);
+        if (cached) return cached;
+        const networkRes = await fetch(event.request);
+        if (networkRes && networkRes.ok) {
+          await cache.put(event.request, networkRes.clone());
+          const old = (await cache.keys()).filter(r => { const u = new URL(r.url); return u.pathname === url.pathname && u.search !== url.search; });
+          await Promise.all(old.map(r => cache.delete(r)));
+        }
         return networkRes;
       })
     );

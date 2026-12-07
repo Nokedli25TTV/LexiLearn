@@ -11,9 +11,9 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ctx = { window: {} };
 vm.createContext(ctx);
-for (const f of ['grammar_notes.js', 'grammar_n3.js']) vm.runInContext(readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
+for (const f of ['course_index.js', 'grammar_n3.js']) vm.runInContext(readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
 const N3 = vm.runInContext('GRAMMAR_N3', ctx);
-const DEKIRU = vm.runInContext('GRAMMAR_NOTES', ctx);
+const DEKIRU = vm.runInContext('COURSE_INDEX', ctx).filter(l => !l.own); // V13.148: a leckék (az előkészítő nélkül)
 const points = N3.flatMap(t => (t.points || []).map((p, i) => [`${t.id}/${i + 1}`, p]));
 
 const RUBY = /([㐀-鿿々〆ヶ]+)\[([^\]]*)\]/g;
@@ -24,6 +24,9 @@ const FIELDS = ['pattern', 'name', 'text', 'ex', 'watch'];
 // Ugyanaz a forma, de az N3 a Dekiru leckéjétől eltérő jelentést tanít (ok a cél mellett; ok és eszköz a „függően”
 // mellett; cél a „pedig” mellett)
 const SAME_FORM_OTHER_MEANING = ['ために', 'によって', 'のに'];
+// V13.148: a leckék (a NihonCore tananyaga) néhány N3 szerkezetet is tanítanak (a kiegészítő leckék és pár
+// Dekiru-lecke bővebb változata); ezek mindkét helyen maradnak, az N3 témakör a saját összefüggésében mutatja
+const ALSO_IN_LESSONS = ['ばあいは', 'って', 'とか', 'というのは', 'それでも'];
 
 // A minta formái összevetéshez: olvasat helyett kana, szóköz, ～ és zárójel nélkül, a ／ mentén szétszedve
 const forms = pattern => pattern.replace(RUBY, '$2').split('／').map(s => s.replace(/[\s～()（）]/g, '')).filter(Boolean);
@@ -76,13 +79,13 @@ describe('N3 nyelvtan (grammar_n3.js)', () => {
     expect(bad.map(([k]) => k)).toEqual([]);
   });
 
-  it('egy szerkezet sem szerepel kétszer, és nem ismétli a Dekiru leckéinek mintáit', () => {
+  it('egy szerkezet sem szerepel kétszer, és nem ismétli a leckék mintáit', () => {
     const n3Forms = points.flatMap(([k, p]) => forms(p.pattern).map(f => [k, f]));
     const seen = new Map();
     const dupes = n3Forms.filter(([k, f]) => (seen.has(f) && seen.get(f) !== k) || (seen.set(f, k), false));
     expect(dupes).toEqual([]);
-    const dekiru = new Set(Object.values(DEKIRU).flatMap(g => g.points.flatMap(p => forms(p.pattern))));
-    const overlap = n3Forms.filter(([, f]) => dekiru.has(f) && !SAME_FORM_OTHER_MEANING.includes(f));
+    const dekiru = new Set(DEKIRU.flatMap(g => g.points.flatMap(p => forms(p.pattern))));
+    const overlap = n3Forms.filter(([, f]) => dekiru.has(f) && !SAME_FORM_OTHER_MEANING.includes(f) && !ALSO_IN_LESSONS.includes(f));
     expect(overlap).toEqual([]);
   });
 });

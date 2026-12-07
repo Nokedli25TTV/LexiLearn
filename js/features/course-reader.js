@@ -1,0 +1,369 @@
+// LexiLearn – features/course-reader.js (V13.148)
+// Egy lecke lapjai a nyelvtani olvasóban (grammar.js adja a keretet: fent csík és Tartalom, alul Vissza és
+// Következő). A NihonCore leckéjének menete: Áttekintés (cím, mire leszel képes, miről szól), Párbeszéd
+// (soronként és végig meghallgatható, „Csak japánul”), a párbeszéd megjegyzései, nyelvtani pontonként két lap
+// (a szabály: minta, magyarázat, táblák, „Jó tudni”; a példák: példamondatok, „Gyakori hiba”, „Figyelj”) és egy
+// gyors kérdés, végül Hasznos kifejezések, Szavak a leckéhez, Jó tudni Japánról és A lecke egy pillantásra.
+// A gyors kérdésre válaszolni kell a továbblépéshez; a válasz a japán napi naplóba kerül. A romaji a
+// példák, a párbeszéd és a szavak alatt egy kapcsolóval jelenik meg (alapból rejtve, mint az ismétlésben).
+import { todayKey } from '../core/dates.js';
+import { state } from '../core/state.js';
+import { saveSettings } from '../core/storage.js';
+import { escHtml } from '../core/util.js';
+import { logActivity } from '../habit/goal.js';
+import { setTtsOnEnd, speakWord } from '../practice/tts.js';
+import { courseLabel, courseMeta } from './course.js';
+
+const SPEAKER = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+const PLAY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L8.5 4.64A1 1 0 0 0 7 5.5z"/></svg>';
+const STOP = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>';
+const EYE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+
+/* ── Szöveg ─────────────────────────────────────────────── */
+
+const RUBY = /([㐀-鿿々〆ヶ]+)\[([ぁ-ゖー]+)\]/g;
+const rubyOn = s => s.replace(RUBY, '<ruby>$1<rt>$2</rt></ruby>');
+// Sima szöveg (japán mondat, cím): escape, furigana; a hiány (＿) kiemelve
+const ja = s => rubyOn(escHtml(s)).replace(/＿+/g, '<span class="cr-gap" aria-label="hiány"></span>');
+// A magyarázó szöveg: csak a <b> és az <i> marad meg
+const rich = s => rubyOn(escHtml(s).replace(/&lt;(\/?)([bi])&gt;/g, '<$1$2>'));
+// Felolvasásra: a furigana kanája, szóközök és jelek nélkül
+const say = s => String(s).replace(RUBY, '$2').replace(/<[^>]+>/g, '').replace(/[\s　＿…]/g, '').replace(/[→・]/g, '、');
+const plain = s => String(s).replace(RUBY, '$1').replace(/<[^>]+>/g, '');
+const hasJa = s => /[぀-ヿ㐀-鿿]/.test(s);
+const shuffle = a => { const o = a.slice(); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };
+
+/* ── Beállítások: romaji, „csak japánul” (a japán gyakorlás beállításai közt, szinkronizál) ── */
+
+const romajiOn = () => !!state.practiceOptions?.courseRomaji;
+const dialogueJpOnly = () => !!state.practiceOptions?.courseDlgJp;
+function setOpt(patch) {
+  state.practiceOptions = { ...(state.practiceOptions || {}), ...patch };
+  saveSettings();
+}
+
+/* ── Gyors kérdés ───────────────────────────────────────── */
+
+// A pont kérdése: a lecke saját kérdései közül egy, amelyik a ponthoz tartozik; ha nincs ilyen, a pont egyik
+// példamondatából (mit jelent?), a rossz válaszok előbb ugyanannak a pontnak, aztán a lecke többi példájából
+function quickFor(lesson, pi, allExamples) {
+  const own = lesson.quiz.filter(q => q.point === pi + 1);
+  if (own.length) return own[Math.floor(Math.random() * own.length)];
+  if (lesson.ownOnly) return null;
+  for (const ex of shuffle(lesson.points[pi].examples)) {
+    const pool = [...shuffle(lesson.points[pi].examples.filter(e => e !== ex)), ...shuffle(allExamples.filter(x => x.pi !== pi).map(x => x.ex))];
+    const wrong = [];
+    pool.forEach(e => { if (wrong.length < 3 && e.hu !== ex.hu && !wrong.includes(e.hu)) wrong.push(e.hu); });
+    if (wrong.length === 3) return { q: 'Mit jelent ez a mondat?', jp: ex.jp, a: ex.hu, wrong, why: `Így olvasod: ${ex.romaji}` };
+  }
+  return null;
+}
+
+/* ── A lapok ────────────────────────────────────────────── */
+
+const romajiLine = r => (r ? `<span class="cr-romaji">${escHtml(r)}</span>` : '');
+const sayBtn = (ref, text) => `<button type="button" class="gr-speak" onclick="courseSay('${ref}')" aria-label="Felolvasás: ${escHtml(plain(text))}">${SPEAKER}</button>`;
+const exRow = (ref, e, extra = '') => `
+  <li class="gr-ex">
+    ${sayBtn(ref, e.jp)}
+    <span class="gr-ex-text">${extra}<span class="gr-ja" lang="ja">${ja(e.jp)}</span>${romajiLine(e.romaji)}<span class="gr-hu">${escHtml(e.hu)}</span>${e.note ? `<span class="cr-note">${rich(e.note)}</span>` : ''}</span>
+  </li>`;
+const tableHtml = t => `
+  <figure class="cr-table">
+    ${t.caption ? `<figcaption class="cr-table-cap">${rich(t.caption)}</figcaption>` : ''}
+    <div class="cr-table-wrap" tabindex="0"><table>
+      ${t.head ? `<thead><tr>${t.head.map(h => `<th scope="col">${rich(h)}</th>`).join('')}</tr></thead>` : ''}
+      <tbody>${t.rows.map(r => `<tr>${r.map((c, k) => (k === 0 ? `<th scope="row">${rich(c)}</th>` : `<td>${rich(c)}</td>`)).join('')}</tr>`).join('')}</tbody>
+    </table></div>
+  </figure>`;
+const pointHead = (p, i) => `
+  <div class="cr-point-head">
+    <span class="cr-point-no">${i + 1}</span>
+    <div class="cr-point-titles"><h3 class="gr-pattern" lang="ja">${ja(p.title)}</h3><p class="gr-name">${ja(p.sub)}</p></div>
+  </div>
+  <p class="cr-formula">${ja(p.pattern)}</p>`;
+
+function overviewHtml(lesson) {
+  const meta = courseMeta(lesson.id);
+  const eyebrow = meta.kicker || `${lesson.book} · ${courseLabel(lesson.id)}`;
+  return `
+    <article class="gr-step cr-lap cr-overview">
+      <p class="cr-eyebrow"><span class="cr-badge" lang="ja">${escHtml(String(meta.badge || lesson.no))}</span>${escHtml(eyebrow)}</p>
+      <h3 class="cr-title">${escHtml(lesson.title)}</h3>
+      <p class="cr-lead">${escHtml(lesson.lead)}</p>
+      ${lesson.cando?.length ? `<section class="cr-sec"><h4 class="wi-label">A lecke végére</h4><ul class="cr-list cr-cando">${lesson.cando.map(c => `<li>${escHtml(c)}</li>`).join('')}</ul></section>` : ''}
+      ${lesson.intro?.length ? `<section class="cr-sec"><h4 class="wi-label">Miről szól ez a lecke?</h4>${lesson.intro.map(t => `<p class="cr-body">${rich(t)}</p>`).join('')}</section>` : ''}
+    </article>`;
+}
+
+function dialogueHtml(lesson) {
+  const d = lesson.dialogue;
+  const jpOnly = dialogueJpOnly();
+  return `
+    <article class="gr-step cr-lap cr-dialogue${jpOnly ? ' is-jp-only' : ''}" id="cr-dialogue">
+      <h3 class="cr-h">${escHtml(d.title || 'Párbeszéd')}</h3>
+      ${d.scene ? `<p class="cr-scene">${rich(d.scene)}</p>` : ''}
+      <div class="cr-tools">
+        <button type="button" class="cr-pill cr-dlg-play" id="cr-dlg-play" onclick="courseDialoguePlay()" aria-pressed="false">${PLAY}<span>Lejátszás végig</span></button>
+        <button type="button" class="cr-pill cr-dlg-jp" onclick="courseDialogueJp()" aria-pressed="${jpOnly}"><span class="cr-dot" aria-hidden="true"></span>Csak japánul</button>
+      </div>
+      <p class="cr-hint" id="cr-dlg-hint">${jpOnly ? 'Koppints egy sorra, ha kell a fordítás.' : ''}</p>
+      <ul class="gr-examples cr-lines">${d.lines.map((l, i) => exRow(`d.${i}`, l, `<span class="cr-who">${escHtml(l.who)}</span>`).replace('<span class="gr-ex-text">', `<span class="gr-ex-text" onclick="courseLinePeek(${i})">`)).join('')}</ul>
+    </article>`;
+}
+
+function dialogueNotesHtml(lesson) {
+  return `
+    <article class="gr-step cr-lap">
+      <h3 class="cr-h">A párbeszédből</h3>
+      <p class="cr-scene">Amit érdemes megjegyezni.</p>
+      <ul class="cr-list cr-notes-list">${lesson.dialogue.notes.map(n => `<li>${rich(n)}</li>`).join('')}</ul>
+    </article>`;
+}
+
+function ruleHtml(p, i) {
+  return `
+    <article class="gr-step cr-lap cr-rule has-ruby">
+      ${pointHead(p, i)}
+      <p class="gr-text cr-body">${rich(p.body)}</p>
+      ${(p.more || []).map(m => `<p class="cr-body">${rich(m)}</p>`).join('')}
+      ${(p.tables || []).map(tableHtml).join('')}
+      ${p.notes?.length ? `<section class="wi-sec cr-good"><h4 class="wi-label">Jó tudni</h4><ul class="cr-list">${p.notes.map(n => `<li>${rich(n)}</li>`).join('')}</ul></section>` : ''}
+    </article>`;
+}
+
+function examplesHtml(p, i) {
+  return `
+    <article class="gr-step cr-lap cr-examples has-ruby">
+      ${pointHead(p, i)}
+      <section class="gr-sec"><h4 class="wi-label">Példák</h4><ul class="gr-examples">${p.examples.map((e, j) => exRow(`e.${i}.${j}`, e)).join('')}</ul></section>
+      ${p.mistakes?.length ? `
+      <section class="gr-sec cr-mistakes"><h4 class="wi-label">Gyakori hiba</h4>
+        ${p.mistakes.map(m => `
+          <div class="cr-mistake">
+            <p class="cr-mis is-bad" lang="ja"><span class="cr-mis-mark" aria-label="Hibás">✕</span><span>${ja(m.bad)}</span></p>
+            <p class="cr-mis is-good" lang="ja"><span class="cr-mis-mark" aria-label="Helyes">✓</span><span>${ja(m.good)}</span></p>
+            <p class="cr-mis-why">${rich(m.why)}</p>
+          </div>`).join('')}
+      </section>` : ''}
+      ${p.tip ? `<section class="wi-sec is-watch"><h4 class="wi-label">Figyelj</h4><p class="wi-text">${rich(p.tip)}</p></section>` : ''}
+    </article>`;
+}
+
+function quickHtml(lap, lesson) {
+  const { q, options, pick } = lap.quick;
+  const answered = pick !== null;
+  const right = options.indexOf(q.a);
+  const cls = i => (!answered ? '' : i === right ? ' is-correct' : i === pick ? ' is-wrong' : ' is-dim');
+  const ok = answered && pick === right;
+  return `
+    <article class="gr-step cr-lap cr-quick has-ruby">
+      <p class="cr-quick-of"><span lang="ja">${ja(lesson.points[lap.point].title)}</span></p>
+      <p class="cr-quick-ask">${rich(q.q)}</p>
+      ${q.jp ? `<p class="cr-quick-ja" lang="ja">${ja(q.jp)}</p>` : ''}
+      <div class="gq-options cr-quick-opts" role="group" aria-label="Lehetőségek">
+        ${options.map((o, i) => `<button type="button" class="gq-opt${hasJa(o) ? ' is-ja' : ''}${cls(i)}"${hasJa(o) ? ' lang="ja"' : ''} data-i="${i}" onclick="courseQuickPick(${i})"${answered ? ' disabled' : ''}>${ja(o)}</button>`).join('')}
+      </div>
+      ${answered ? `
+      <div class="cr-quick-fb ${ok ? 'is-ok' : 'is-miss'}" aria-live="polite">
+        <p class="cr-quick-fb-title">${ok ? 'Így van' : pick === -1 ? 'Ez a helyes válasz' : 'Nézzük meg együtt'}</p>
+        <p class="cr-quick-why">${rich(q.why)}</p>
+      </div>` : '<button type="button" class="dont-know cr-dont-know" onclick="courseQuickPick(-1)">Nem tudom</button>'}
+    </article>`;
+}
+
+function phrasesHtml(lesson) {
+  return `
+    <article class="gr-step cr-lap has-ruby">
+      <h3 class="cr-h">Hasznos kifejezések</h3>
+      <p class="cr-scene">Kész fordulatok: ezeket egyben érdemes megtanulni, ahogy vannak.</p>
+      <ul class="gr-examples">${lesson.phrases.map((e, i) => exRow(`p.${i}`, e)).join('')}</ul>
+    </article>`;
+}
+
+function wordsHtml(lesson) {
+  return `
+    <article class="gr-step cr-lap cr-words has-ruby">
+      <h3 class="cr-h">Szavak a leckéhez</h3>
+      <p class="cr-scene">Koppints egy szóra, és meghallgatod.</p>
+      ${lesson.words.map((g, gi) => `
+        <section class="gr-sec">
+          <h4 class="wi-label">${ja(g.title)}</h4>
+          ${g.note ? `<p class="cr-note">${rich(g.note)}</p>` : ''}
+          <div class="cr-word-grid">
+            ${g.items.map((w, wi) => `
+              <button type="button" class="cr-word" onclick="courseSay('w.${gi}.${wi}')">
+                <span class="cr-word-ja" lang="ja">${ja(w.jp)}</span>${romajiLine(w.romaji)}<span class="cr-word-hu">${escHtml(w.hu)}</span>
+              </button>`).join('')}
+          </div>
+        </section>`).join('')}
+    </article>`;
+}
+
+function cultureHtml(lesson) {
+  return `
+    <article class="gr-step cr-lap">
+      <h3 class="cr-h">Jó tudni Japánról</h3>
+      ${lesson.culture.map(c => `<section class="gr-sec"><h4 class="cr-h4">${ja(c.title)}</h4><p class="cr-body">${rich(c.text)}</p></section>`).join('')}
+    </article>`;
+}
+
+function glanceHtml(lesson, laps) {
+  const lapOf = i => laps.findIndex(l => l.kind === 'rule' && l.point === i);
+  return `
+    <article class="gr-step cr-lap has-ruby">
+      <h3 class="cr-h">A lecke egy pillantásra</h3>
+      <ul class="cr-glance">
+        ${lesson.points.map((p, i) => `
+          <li><button type="button" class="cr-glance-row" onclick="grammarGo(${lapOf(i)})">
+            <span class="cr-glance-pattern" lang="ja">${ja(p.pattern)}</span><span class="cr-glance-sub">${ja(p.sub)}</span>
+          </button></li>`).join('')}
+      </ul>
+    </article>`;
+}
+
+// A lecke lapjai. Minden lap: { kind, main (a Tartalomban külön sor), no (a fő lap sorszáma), glyph, name, sub,
+// kicker, romaji (van-e rajta romaji), point?, quick?, html() }
+function buildCourseLaps(lesson) {
+  const laps = [];
+  let no = 0;
+  const add = (lap, main) => {
+    if (main) no++;
+    laps.push({ main, no, ...lap });
+  };
+  add({ kind: 'overview', glyph: '概', name: 'Áttekintés', sub: 'miről szól a lecke', kicker: 'Áttekintés', html: () => overviewHtml(lesson) }, true);
+  if (lesson.dialogue?.lines?.length) {
+    add({ kind: 'dialogue', glyph: '話', name: 'Párbeszéd', sub: escHtml(lesson.dialogue.title || ''), kicker: 'Párbeszéd', romaji: true, html: () => dialogueHtml(lesson) }, true);
+    if (lesson.dialogue.notes?.length) add({ kind: 'dialogue-notes', kicker: 'Párbeszéd · megjegyzések', html: () => dialogueNotesHtml(lesson) }, false);
+  }
+  const allExamples = lesson.points.flatMap((p, pi) => p.examples.map(ex => ({ ex, pi })));
+  lesson.points.forEach((p, i) => {
+    add({ kind: 'rule', point: i, glyph: String(i + 1), name: `<span lang="ja">${ja(p.title)}</span>`, sub: ja(p.sub), kicker: `${i + 1}. szerkezet · Szabály`, html: () => ruleHtml(p, i) }, true);
+    add({ kind: 'examples', point: i, kicker: `${i + 1}. szerkezet · Példák`, romaji: true, html: () => examplesHtml(p, i) }, false);
+    const q = quickFor(lesson, i, allExamples);
+    if (q) {
+      const lap = { kind: 'quick', point: i, kicker: 'Gyors kérdés', quick: { q, options: shuffle([q.a, ...q.wrong]), pick: null } };
+      lap.html = () => quickHtml(lap, lesson);
+      add(lap, false);
+    }
+  });
+  if (lesson.phrases?.length) add({ kind: 'phrases', glyph: '句', name: 'Hasznos kifejezések', sub: `${lesson.phrases.length} fordulat`, kicker: 'Kifejezések', romaji: true, html: () => phrasesHtml(lesson) }, true);
+  if (lesson.words?.length) add({ kind: 'words', glyph: '語', name: 'Szavak a leckéhez', sub: `${lesson.words.reduce((n, g) => n + g.items.length, 0)} szó`, kicker: 'Szavak', romaji: true, html: () => wordsHtml(lesson) }, true);
+  if (lesson.culture?.length) add({ kind: 'culture', glyph: '文', name: 'Jó tudni Japánról', sub: `${lesson.culture.length} tudnivaló`, kicker: 'Kultúra', html: () => cultureHtml(lesson) }, true);
+  add({ kind: 'glance', glyph: '要', name: 'A lecke egy pillantásra', sub: 'összefoglaló', kicker: 'Összefoglaló', html: () => glanceHtml(lesson, laps) }, true);
+  return { laps, mains: no };
+}
+
+/* ── A futó olvasó állapota (grammar.js állítja be) ──────── */
+
+let _ctx = null; // { lesson, laps, current: () => lap, rerender: () => void }
+function setCourseContext(ctx) { stopDialogue(); _ctx = ctx; }
+
+// A lap a gyors kérdés miatt nem léphető tovább
+const lapBlocked = lap => !!(lap && lap.kind === 'quick' && lap.quick.pick === null);
+
+function courseQuickPick(i) {
+  const lap = _ctx?.current();
+  if (!lap || lap.kind !== 'quick' || lap.quick.pick !== null) return;
+  i = Number(i);
+  if (i !== -1 && !lap.quick.options[i]) return;
+  lap.quick.pick = i;
+  const ok = i === lap.quick.options.indexOf(lap.quick.q.a);
+  if (!state.globalStats.studyDays) state.globalStats.studyDays = {};
+  state.globalStats.studyDays[todayKey()] = true;
+  logActivity({ correct: ok }); // a japán napi napló (ez menti a statisztikát is)
+  _ctx.rerender();
+  setTimeout(() => document.getElementById('gr-next')?.focus({ preventScroll: true }), 30);
+}
+
+// Felolvasás: 'd.3' párbeszéd, 'e.1.2' példa, 'p.0' kifejezés, 'w.0.4' szó
+function courseText(ref) {
+  const l = _ctx?.lesson;
+  if (!l) return '';
+  const [k, a, b] = String(ref).split('.');
+  const x = k === 'd' ? l.dialogue?.lines?.[a] : k === 'e' ? l.points?.[a]?.examples?.[b] : k === 'p' ? l.phrases?.[a] : k === 'w' ? l.words?.[a]?.items?.[b] : null;
+  return x ? say(x.say || x.jp) : '';
+}
+function courseSay(ref) {
+  stopDialogue();
+  const t = courseText(ref);
+  if (t) speakWord(t, false);
+}
+
+/* ── Párbeszéd: végig lejátszás, csak japánul ───────────── */
+
+const _dlg = { token: 0, playing: false, timer: 0 };
+function dlgUi(on) {
+  const btn = document.getElementById('cr-dlg-play');
+  if (btn) {
+    btn.setAttribute('aria-pressed', String(on));
+    btn.innerHTML = `${on ? STOP : PLAY}<span>${on ? 'Leállítás' : 'Lejátszás végig'}</span>`;
+  }
+  if (!on) document.querySelectorAll('#cr-dialogue .gr-ex.is-current').forEach(li => li.classList.remove('is-current'));
+}
+function stopDialogue() {
+  const was = _dlg.playing;
+  _dlg.token++;
+  _dlg.playing = false;
+  clearTimeout(_dlg.timer);
+  if (was) { setTtsOnEnd(null); dlgUi(false); }
+}
+function courseDialoguePlay() {
+  const lines = _ctx?.lesson?.dialogue?.lines || [];
+  if (_dlg.playing) { stopDialogue(); speakWord('', false); return; }
+  if (!lines.length) return;
+  const my = ++_dlg.token;
+  _dlg.playing = true;
+  dlgUi(true);
+  const step = k => {
+    if (my !== _dlg.token) return;
+    const items = [...document.querySelectorAll('#cr-dialogue .gr-ex')];
+    items.forEach(li => li.classList.remove('is-current'));
+    if (k >= lines.length || !items[k]) { stopDialogue(); return; }
+    items[k].classList.add('is-current');
+    items[k].scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+    let moved = false;
+    const next = wait => {
+      if (moved || my !== _dlg.token) return;
+      moved = true;
+      clearTimeout(_dlg.timer);
+      _dlg.timer = setTimeout(() => step(k + 1), wait);
+    };
+    const text = say(lines[k].jp);
+    _dlg.timer = setTimeout(() => next(0), 2600 + text.length * 320); // ha a hang vége nem jelez
+    setTtsOnEnd(() => next(450));
+    speakWord(text, false);
+  };
+  step(0);
+}
+function courseDialogueJp() {
+  const on = !dialogueJpOnly();
+  setOpt({ courseDlgJp: on });
+  const sec = document.getElementById('cr-dialogue');
+  if (!sec) return;
+  sec.classList.toggle('is-jp-only', on);
+  sec.querySelectorAll('.is-peek').forEach(li => li.classList.remove('is-peek'));
+  sec.querySelector('.cr-dlg-jp')?.setAttribute('aria-pressed', String(on));
+  const hint = document.getElementById('cr-dlg-hint');
+  if (hint) hint.textContent = on ? 'Koppints egy sorra, ha kell a fordítás.' : '';
+}
+function courseLinePeek(i) {
+  const sec = document.getElementById('cr-dialogue');
+  if (!sec?.classList.contains('is-jp-only')) return;
+  sec.querySelectorAll('.gr-ex')[Number(i)]?.classList.toggle('is-peek');
+}
+
+/* ── Romaji kapcsoló ────────────────────────────────────── */
+
+const romajiToggleHtml = () => `<button type="button" class="cr-romaji-btn" onclick="toggleCourseRomaji()" aria-pressed="${romajiOn()}">${EYE}<span>Romaji</span></button>`;
+function toggleCourseRomaji() {
+  const on = !romajiOn();
+  setOpt({ courseRomaji: on });
+  document.getElementById('grammar-modal')?.classList.toggle('show-romaji', on);
+  document.querySelectorAll('.cr-romaji-btn').forEach(b => b.setAttribute('aria-pressed', String(on)));
+}
+
+export {
+  buildCourseLaps, courseDialogueJp, courseDialoguePlay, courseLinePeek, courseQuickPick, courseSay, courseText, lapBlocked, romajiOn, romajiToggleHtml,
+  setCourseContext, stopDialogue, toggleCourseRomaji
+};

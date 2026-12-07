@@ -1,0 +1,1028 @@
+{
+  "id": "l16",
+  "no": 16,
+  "book": "Dekiru 1",
+  "title": "Hobbi és tapasztalat",
+  "lead": "Elmondod, mi a hobbid, mit próbáltál már ki és mihez értesz, jelentkezel egy részmunkára, és megérted az üzletekben hallható tiszteleti kéréseket.",
+  "cando": [
+    "Beszélsz a hobbidról és arról, mihez értesz.",
+    "Elmondod, mit csináltál már életedben, és mit még soha.",
+    "Telefonon időpontot kérsz, és helytállsz egy rövid állásinterjún.",
+    "Megérted, amit a vendégnek, vásárlónak, jelentkezőnek mondanak."
+  ],
+  "intro": [
+    "Ennek a leckének egyetlen kulcsszava van: <b>こと</b>. Önmagában annyit jelent: „dolog, tény\". A nyelvtanban azonban ennél sokkal több: az igéből <b>főnevet</b> csinál. A 読[よ]む „olvas\", a 読[よ]むこと „az olvasás\". Ez azért fontos, mert a japánban a です, a が, a は előtt csak főnév állhat; ha igét akarsz oda tenni, előbb こと-val be kell csomagolnod.",
+    "Három szerkezet épül erre. A <b>～ことです</b> megnevezi a hobbidat vagy az álmodat. A <b>～ことができます</b> azt mondja, mire vagy képes, vagy mit lehet valahol megtenni. A <b>～たことがあります</b> pedig az élettapasztalat: „csináltam már ilyet\". A három szerkezet abban különbözik, milyen alakban áll az ige a こと előtt.",
+    "A lecke helyzete az álláskeresés: telefonhívás a hirdetésre, jelentkezési lap, rövid interjú. Itt találkozol először komolyabban a <b>tiszteleti nyelvvel</b>: az お～ください kéréssel, amelyet vendégnek és ügyfélnek mondanak."
+  ],
+  "dialogue": {
+    "title": "Állásinterjú a könyvesboltban",
+    "scene": "Anna részmunkát keres. Egy könyvesbolt hirdetésére jelentkezik; először telefonál, másnap bemegy az üzletvezetőhöz.",
+    "lines": [
+      {
+        "who": "Üzletvezető",
+        "jp": "はい、みどり書店[しょてん]でございます。",
+        "romaji": "Hai, Midori shoten de gozaimasu.",
+        "hu": "Halló, Midori könyvesbolt."
+      },
+      {
+        "who": "Anna",
+        "jp": "もしもし、アンナと申[もう]します。アルバイトの広告[こうこく]を見[み]てお電話[でんわ]したんですが…。",
+        "romaji": "Moshimoshi, Anna to mōshimasu. Arubaito no kōkoku o mite o-denwa shita n desu ga…",
+        "hu": "Halló, Annának hívnak. A részmunka-hirdetés miatt telefonálok…"
+      },
+      {
+        "who": "Üzletvezető",
+        "jp": "ありがとうございます。あしたの四時[よじ]に面接[めんせつ]に来[く]ることができますか。",
+        "romaji": "Arigatō gozaimasu. Ashita no yoji ni mensetsu ni kuru koto ga dekimasu ka.",
+        "hu": "Köszönjük. El tudna jönni holnap négykor egy beszélgetésre?"
+      },
+      {
+        "who": "Anna",
+        "jp": "はい、大丈夫[だいじょうぶ]です。よろしくお願[ねが]いします。",
+        "romaji": "Hai, daijōbu desu. Yoroshiku onegai shimasu.",
+        "hu": "Igen, megfelel. Köszönöm, számítok rá."
+      },
+      {
+        "who": "Anna",
+        "jp": "失礼[しつれい]します。",
+        "romaji": "Shitsurei shimasu.",
+        "hu": "Elnézést, bejöhetek?"
+      },
+      {
+        "who": "Üzletvezető",
+        "jp": "アンナさんですね。どうぞ、お座[すわ]りください。",
+        "romaji": "Anna-san desu ne. Dōzo, o-suwari kudasai.",
+        "hu": "Ön Anna, ugye? Tessék, foglaljon helyet."
+      },
+      {
+        "who": "Üzletvezető",
+        "jp": "英語[えいご]を話[はな]すことができますか。",
+        "romaji": "Eigo o hanasu koto ga dekimasu ka.",
+        "hu": "Tud angolul beszélni?"
+      },
+      {
+        "who": "Anna",
+        "jp": "はい、できます。ドイツ語[ご]も少[すこ]しできます。",
+        "romaji": "Hai, dekimasu. Doitsugo mo sukoshi dekimasu.",
+        "hu": "Igen, tudok. Németül is egy kicsit."
+      },
+      {
+        "who": "Üzletvezető",
+        "jp": "本屋[ほんや]で働[はたら]いたことがありますか。",
+        "romaji": "Hon-ya de hataraita koto ga arimasu ka.",
+        "hu": "Dolgozott már könyvesboltban?"
+      },
+      {
+        "who": "Anna",
+        "jp": "本屋[ほんや]で働[はたら]いたことはありませんが、図書館[としょかん]で働[はたら]いたことはあります。",
+        "romaji": "Hon-ya de hataraita koto wa arimasen ga, toshokan de hataraita koto wa arimasu.",
+        "hu": "Könyvesboltban még nem dolgoztam, de könyvtárban már igen."
+      },
+      {
+        "who": "Üzletvezető",
+        "jp": "そうですか。趣味[しゅみ]は何[なん]ですか。",
+        "romaji": "Sō desu ka. Shumi wa nan desu ka.",
+        "hu": "Értem. Mi a hobbija?"
+      },
+      {
+        "who": "Anna",
+        "jp": "本[ほん]を読[よ]むことです。本[ほん]が大好[だいす]きですから、ここで働[はたら]いてみたいと思[おも]いました。",
+        "romaji": "Hon o yomu koto desu. Hon ga daisuki desu kara, koko de hataraite mitai to omoimashita.",
+        "hu": "Az olvasás. Imádom a könyveket, ezért gondoltam, hogy szívesen kipróbálnám, milyen itt dolgozni."
+      }
+    ],
+    "notes": [
+      "Telefonban a cég a saját nevét <b>でございます</b>-szal mondja; a hívó a ～と申[もう]します formával mutatkozik be. Mindkettő a です szerény-tiszteletteljes változata.",
+      "Az <b>お電話[でんわ]したんですが…</b> félbehagyott mondat: jelzi, hogy most jön a kérés, de a folytatást a másikra bízza.",
+      "A szobába lépve Anna azt mondja: <b>失礼[しつれい]します</b>, és <b>megvárja</b>, hogy hellyel kínálják (お座[すわ]りください). Japán interjún állva maradni, amíg nem szólnak, alapvető illem.",
+      "Anna válaszában <b>は … は</b> áll: 本屋[ほんや]で働[はたら]いたこと<b>は</b>ありませんが、図書館[としょかん]で働[はたら]いたこと<b>は</b>あります. A szembeállítás miatt a が helyére は kerül: „ott nem, itt viszont igen\".",
+      "A <b>働[はたら]いてみたいと思[おも]いました</b> három korábbi szerkezet együtt: ～てみる (kipróbál) + ～たい (szeretne) + と思[おも]う (gondol)."
+    ]
+  },
+  "points": [
+    {
+      "title": "～ことです",
+      "sub": "igéből főnév",
+      "pattern": "szótári alak + こと",
+      "body": "A <b>こと</b> főnévvé teszi az igét, a hozzá tartozó tárggyal együtt: 写真[しゃしん]を撮[と]ること = „a fényképezés\". Így mondod meg, mi a hobbid vagy az álmod.",
+      "more": [
+        "A <b>こと</b> elé az ige <b>szótári alakja</b> kerül, a hozzá tartozó tárggyal, hellyel, határozóval együtt. Az egész kifejezés ezután főnévként viselkedik: állhat です előtt, és kaphat が, は, を partikulát.",
+        "Miért kell? Mert a です elé nem tehetsz igét: a „しゅみは 読[よ]みます\" hibás. Főnevet kell oda tenned: しゅみは<b>読書[どくしょ]</b>です, vagy igéből készült főnevet: しゅみは本[ほん]を<b>読[よ]むこと</b>です.",
+        "Az igét a <b>の</b> is főnevesíti (泳[およ]ぐのが好[す]きです), de a mondat <b>végén</b>, a です előtt csak a こと állhat. Erről a 23. leckében lesz szó."
+      ],
+      "tables": [
+        {
+          "caption": "Igéből főnév",
+          "head": [
+            "Ige",
+            "Főnévként",
+            "Magyarul"
+          ],
+          "rows": [
+            [
+              "よむ",
+              "ほんを よむ<b>こと</b>",
+              "könyvet olvasni, az olvasás"
+            ],
+            [
+              "とる",
+              "しゃしんを とる<b>こと</b>",
+              "fényképezni, a fényképezés"
+            ],
+            [
+              "つくる",
+              "りょうりを つくる<b>こと</b>",
+              "főzni, a főzés"
+            ],
+            [
+              "はたらく",
+              "にほんで はたらく<b>こと</b>",
+              "Japánban dolgozni"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "趣味[しゅみ]は写真[しゃしん]を撮[と]ることです。",
+          "romaji": "Shumi wa shashin o toru koto desu.",
+          "hu": "A hobbim a fényképezés."
+        },
+        {
+          "jp": "私[わたし]の夢[ゆめ]は日本[にほん]で働[はたら]くことです。",
+          "romaji": "Watashi no yume wa Nihon de hataraku koto desu.",
+          "hu": "Az az álmom, hogy Japánban dolgozzak."
+        },
+        {
+          "jp": "好[す]きなことは料理[りょうり]を作[つく]ることです。",
+          "romaji": "Suki na koto wa ryōri o tsukuru koto desu.",
+          "hu": "Amit szeretek csinálni, az a főzés."
+        },
+        {
+          "jp": "趣味[しゅみ]は本[ほん]を読[よ]むことです。",
+          "romaji": "Shumi wa hon o yomu koto desu.",
+          "hu": "A hobbim az olvasás."
+        },
+        {
+          "jp": "大切[たいせつ]なことは毎日[まいにち]練習[れんしゅう]することです。",
+          "romaji": "Taisetsu na koto wa mainichi renshū suru koto desu.",
+          "hu": "A fontos az, hogy minden nap gyakorolj."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "趣味[しゅみ]は写真[しゃしん]を撮[と]ります。",
+          "good": "趣味[しゅみ]は写真[しゃしん]を撮[と]ることです。",
+          "why": "A „hobbim = …\" mondat végén főnévnek kell állnia: az igét こと főnevesíti."
+        },
+        {
+          "bad": "趣味[しゅみ]は写真[しゃしん]を撮[と]ったことです。",
+          "good": "趣味[しゅみ]は写真[しゃしん]を撮[と]ることです。",
+          "why": "A hobbi megnevezésekor szótári alak áll a こと előtt."
+        }
+      ]
+    },
+    {
+      "title": "～たことがあります",
+      "sub": "volt már rá példa",
+      "pattern": "た-alak + ことがあります",
+      "body": "Élettapasztalatot fejez ki: „csináltam már ilyet\". Tagadva: ～たことがありません, „még soha\". Nem használod arra, ami tegnap vagy a múlt héten történt: az sima múlt idő.",
+      "more": [
+        "A szerkezet szó szerint: „van olyan (tény), hogy megtettem\". A こと előtt <b>た-alak</b> áll, a végén az あります jelen idejű: a tapasztalat <b>most megvan</b> benned.",
+        "Olyasmire használod, ami <b>az életedben valaha</b> megtörtént, és említésre méltó. Nem használod közeli, konkrét időpontú eseményre: きのうすしを食[た]べました (tegnap szusit ettem) — itt nincs helye a ことがあります-nak.",
+        "A tagadás: <b>～たことがありません</b> (még soha). Nyomatékkal: <b>一度[いちど]も</b>～たことがありません (egyetlenegyszer sem). A hányszor kérdésre: 一度[いちど] (egyszer), 二回[にかい] (kétszer), 何度[なんど]も (sokszor)."
+      ],
+      "tables": [
+        {
+          "caption": "Tapasztalat vagy egyszerű múlt?",
+          "head": [
+            "",
+            "Mit jelent?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～た ことが あります",
+              "életemben volt már ilyen",
+              "にほんへ いった ことが あります。"
+            ],
+            [
+              "～ました",
+              "egy adott alkalommal megtörtént",
+              "きょねん にほんへ いきました。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "日本[にほん]へ行[い]ったことがあります。",
+          "romaji": "Nihon e itta koto ga arimasu.",
+          "hu": "Voltam már Japánban."
+        },
+        {
+          "jp": "すしを食[た]べたことがありますか。",
+          "romaji": "Sushi o tabeta koto ga arimasu ka.",
+          "hu": "Ettél már szusit?"
+        },
+        {
+          "jp": "一度[いちど]も馬[うま]に乗[の]ったことがありません。",
+          "romaji": "Ichido mo uma ni notta koto ga arimasen.",
+          "hu": "Még soha nem ültem lovon."
+        },
+        {
+          "jp": "日本[にほん]の映画[えいが]を見[み]たことがありますか。",
+          "romaji": "Nihon no eiga o mita koto ga arimasu ka.",
+          "hu": "Láttál már japán filmet?"
+        },
+        {
+          "jp": "はい、何度[なんど]もあります。",
+          "romaji": "Hai, nando mo arimasu.",
+          "hu": "Igen, sokszor."
+        },
+        {
+          "jp": "富士山[ふじさん]に登[のぼ]ったことがありません。",
+          "romaji": "Fujisan ni nobotta koto ga arimasen.",
+          "hu": "Még nem másztam meg a Fudzsit."
+        }
+      ],
+      "notes": [
+        "Szembeállításkor a が helyére は lép: 本屋[ほんや]で働[はたら]いたこと<b>は</b>ありませんが… („könyvesboltban éppen nem, de…\").",
+        "A válasz rövid alakja: はい、あります / いいえ、ありません."
+      ],
+      "mistakes": [
+        {
+          "bad": "日本[にほん]へ行[い]くことがあります。",
+          "good": "日本[にほん]へ行[い]ったことがあります。",
+          "why": "A tapasztalathoz た-alak kell. A szótári alak + ことがあります mást jelent: „előfordul, hogy megyek\"."
+        },
+        {
+          "bad": "きのうすしを食[た]べたことがあります。",
+          "good": "きのうすしを食[た]べました。",
+          "why": "Konkrét, közeli időpontra a sima múlt idő való."
+        }
+      ]
+    },
+    {
+      "title": "～ことができます",
+      "sub": "tudok, lehet",
+      "pattern": "szótári alak + ことができます · főnév + ができます",
+      "body": "A <b>できます</b> képességet vagy lehetőséget jelent. Ige esetén こと kell elé; főnévvel (nyelv, sport, hangszer, vezetés) közvetlenül が-val áll.",
+      "more": [
+        "A <b>できます</b> két dolgot jelenthet. <b>Képesség:</b> én meg tudom csinálni (泳[およ]ぐことができます = tudok úszni). <b>Lehetőség:</b> a körülmények megengedik (ここで泳[およ]ぐことができます = itt lehet úszni).",
+        "Ige elé こと kell: <b>szótári alak + ことができます</b>. Főnévvel közvetlenül, が-val áll: 日本語[にほんご]<b>が</b>できます, 運転[うんてん]<b>が</b>できます. A する-igéknél a こと elmaradhat: 運転[うんてん](すること)ができます.",
+        "A できます II. csoportú ige: できません, できました, できない, できた."
+      ],
+      "tables": [
+        {
+          "caption": "A できます két szerkezete",
+          "head": [
+            "Előtte",
+            "Minta",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "főnév",
+              "főnév + <b>が</b> できます",
+              "えいご<b>が</b> できます。"
+            ],
+            [
+              "ige",
+              "szótári alak + <b>ことが</b> できます",
+              "えいごを はなす<b>ことが</b> できます。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "漢字[かんじ]を読[よ]むことができます。",
+          "romaji": "Kanji o yomu koto ga dekimasu.",
+          "hu": "Tudok kanjit olvasni."
+        },
+        {
+          "jp": "ここでインターネットを使[つか]うことができます。",
+          "romaji": "Koko de intānetto o tsukau koto ga dekimasu.",
+          "hu": "Itt lehet internetet használni."
+        },
+        {
+          "jp": "私[わたし]は車[くるま]の運転[うんてん]ができます。",
+          "romaji": "Watashi wa kuruma no unten ga dekimasu.",
+          "hu": "Tudok autót vezetni."
+        },
+        {
+          "jp": "ピアノを弾[ひ]くことができません。",
+          "romaji": "Piano o hiku koto ga dekimasen.",
+          "hu": "Nem tudok zongorázni."
+        },
+        {
+          "jp": "英語[えいご]を話[はな]すことができますか。",
+          "romaji": "Eigo o hanasu koto ga dekimasu ka.",
+          "hu": "Tudsz angolul beszélni?"
+        },
+        {
+          "jp": "この図書館[としょかん]では十冊[じゅっさつ]借[か]りることができます。",
+          "romaji": "Kono toshokan de wa jussatsu kariru koto ga dekimasu.",
+          "hu": "Ebben a könyvtárban tíz könyvet lehet kölcsönözni."
+        }
+      ],
+      "notes": [
+        "A képességnek van rövidebb, egyszavas alakja is (ható alak: 話[はな]せます, 食[た]べられます); ezt a 27. leckében tanulod. A ことができます hivatalosabb, írásban gyakoribb.",
+        "Mértéket határozószó ad: 少[すこ]しできます, あまりできません, ぜんぜんできません."
+      ],
+      "mistakes": [
+        {
+          "bad": "漢字[かんじ]を読[よ]むができます。",
+          "good": "漢字[かんじ]を読[よ]むことができます。",
+          "why": "Az ige és a が közé こと kell."
+        },
+        {
+          "bad": "英語[えいご]をできます。",
+          "good": "英語[えいご]ができます。",
+          "why": "A できます mellett az, amit tudsz, が-t kap."
+        }
+      ]
+    },
+    {
+      "title": "A は B ですが、C は D です",
+      "sub": "szembeállítás",
+      "pattern": "A は ～が、C は ～",
+      "body": "A mondatvégi <b>が</b> itt „de\". A két szembeállított dolog egyaránt <b>は</b>-t kap, akkor is, ha amúgy を vagy が járna neki.",
+      "more": [
+        "Ezt a mintát a 7. leckében már megismerted. Itt azért tér vissza, mert a ことがあります és a ことができます mellett különösen gyakori: ha két tapasztalatot vagy két képességet állítasz szembe, a <b>が helyére は</b> lép mindkét oldalon.",
+        "A tagmondat végi が („de\") előtt udvarias alak áll; a két は jelzi, hogy <i>ez</i> igen, <i>az</i> viszont nem."
+      ],
+      "tables": [
+        {
+          "caption": "A が は-ra vált",
+          "head": [
+            "Sima mondat",
+            "Szembeállítva"
+          ],
+          "rows": [
+            [
+              "えいご<b>が</b> できます。",
+              "えいご<b>は</b> できますが、フランスご<b>は</b> できません。"
+            ],
+            [
+              "いった こと<b>が</b> あります。",
+              "きょうとへ いった こと<b>は</b> ありますが、ならへ いった こと<b>は</b> ありません。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "兄[あに]は背[せ]が高[たか]いですが、弟[おとうと]は低[ひく]いです。",
+          "romaji": "Ani wa se ga takai desu ga, otōto wa hikui desu.",
+          "hu": "A bátyám magas, az öcsém viszont alacsony."
+        },
+        {
+          "jp": "平日[へいじつ]は忙[いそが]しいですが、週末[しゅうまつ]は暇[ひま]です。",
+          "romaji": "Heijitsu wa isogashii desu ga, shūmatsu wa hima desu.",
+          "hu": "Hétköznap sok dolgom van, de hétvégén ráérek."
+        },
+        {
+          "jp": "肉[にく]は食[た]べますが、魚[さかな]は食[た]べません。",
+          "romaji": "Niku wa tabemasu ga, sakana wa tabemasen.",
+          "hu": "Húst eszem, de halat nem."
+        },
+        {
+          "jp": "英語[えいご]はできますが、フランス語[ご]はできません。",
+          "romaji": "Eigo wa dekimasu ga, Furansugo wa dekimasen.",
+          "hu": "Angolul tudok, de franciául nem."
+        },
+        {
+          "jp": "すしは食[た]べたことがありますが、納豆[なっとう]は食[た]べたことがありません。",
+          "romaji": "Sushi wa tabeta koto ga arimasu ga, nattō wa tabeta koto ga arimasen.",
+          "hu": "Szusit ettem már, de nattót még nem."
+        }
+      ]
+    },
+    {
+      "title": "お～ください",
+      "sub": "tiszteleti kérés",
+      "pattern": "お + ます-tő + ください",
+      "body": "A ～てください udvariasabb változata, amit vendégnek, vásárlónak, ügyfélnek mondanak: a ます-alakból elhagyod a ます-t, elé <b>お</b>, mögé <b>ください</b> kerül. Boltban, szállodában, állomáson fogod hallani; elég megértened.",
+      "more": [
+        "Az <b>お + ます-tő + ください</b> a ～てください <b>tiszteleti</b> változata. Ugyanazt kéri, de a megszólítottat a beszélő fölé emeli. Üzletben, szállodában, pályaudvaron, hivatalban hallod; feliratokon is ez áll.",
+        "Képzése: a ～ます alakból leveszed a ます-t, elé お, mögé ください kerül: 待[ま]ち<b>ます</b> → <b>お</b>待[ま]ち<b>ください</b>.",
+        "A する-igéknél és a kínai eredetű főneveknél az お helyett <b>ご</b> áll, és a します elmarad: ご連絡[れんらく]ください (kérem, értesítsen), ご注意[ちゅうい]ください (kérem, vigyázzon)."
+      ],
+      "tables": [
+        {
+          "caption": "A tiszteleti kérés képzése",
+          "head": [
+            "～ます",
+            "～てください",
+            "お～ください"
+          ],
+          "rows": [
+            [
+              "まちます",
+              "まってください",
+              "<b>お</b>まち<b>ください</b>"
+            ],
+            [
+              "すわります",
+              "すわってください",
+              "<b>お</b>すわり<b>ください</b>"
+            ],
+            [
+              "はいります",
+              "はいってください",
+              "<b>お</b>はいり<b>ください</b>"
+            ],
+            [
+              "かきます",
+              "かいてください",
+              "<b>お</b>かき<b>ください</b>"
+            ],
+            [
+              "つかいます",
+              "つかってください",
+              "<b>お</b>つかい<b>ください</b>"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "少々[しょうしょう]お待[ま]ちください。",
+          "romaji": "Shōshō omachi kudasai.",
+          "hu": "Kérem, várjon egy kicsit."
+        },
+        {
+          "jp": "こちらにお名前[なまえ]をお書[か]きください。",
+          "romaji": "Kochira ni onamae o okaki kudasai.",
+          "hu": "Kérem, ide írja a nevét."
+        },
+        {
+          "jp": "どうぞお入[はい]りください。",
+          "romaji": "Dōzo ohairi kudasai.",
+          "hu": "Kérem, fáradjon be."
+        },
+        {
+          "jp": "どうぞ、お座[すわ]りください。",
+          "romaji": "Dōzo, o-suwari kudasai.",
+          "hu": "Tessék, foglaljon helyet."
+        },
+        {
+          "jp": "こちらでお待[ま]ちください。",
+          "romaji": "Kochira de o-machi kudasai.",
+          "hu": "Kérem, itt várjon."
+        }
+      ],
+      "notes": [
+        "Néhány igének nincs ilyen alakja, mert külön tiszteleti igéje van: 来[き]てください helyett お越[こ]しください vagy いらっしゃってください; 見[み]てください helyett ご覧[らん]ください. Ezeket a 38. leckében tanulod.",
+        "Ezt az alakot elsősorban <b>megérteni</b> kell. Te magad akkor használd, ha vendéget, ügyfelet, idős embert szólítasz meg."
+      ],
+      "mistakes": [
+        {
+          "bad": "お待[ま]ってください。",
+          "good": "お待[ま]ちください。",
+          "why": "Az お után a ます-tő áll, nem a て-alak."
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "アンナと申[もう]します。",
+      "romaji": "Anna to mōshimasu.",
+      "hu": "Annának hívnak.",
+      "note": "Hivatalos, szerény bemutatkozás: interjún, telefonban."
+    },
+    {
+      "jp": "少々[しょうしょう]お待[ま]ちくださいませ。",
+      "romaji": "Shōshō o-machi kudasaimase.",
+      "hu": "Egy pillanat türelmét kérem.",
+      "note": "A ませ még tiszteletteljesebbé teszi a kérést; telefonban, pultnál hallod."
+    },
+    {
+      "jp": "こちらへどうぞ。",
+      "romaji": "Kochira e dōzo.",
+      "hu": "Erre tessék."
+    },
+    {
+      "jp": "お待[ま]ちしています。",
+      "romaji": "O-machi shite imasu.",
+      "hu": "Várom önt."
+    },
+    {
+      "jp": "よろしくお願[ねが]いします。",
+      "romaji": "Yoroshiku onegai shimasu.",
+      "hu": "Köszönöm, számítok önre.",
+      "note": "Megbeszélés, megállapodás végén: „kérem, legyen jóindulattal\"."
+    },
+    {
+      "jp": "はじめてです。",
+      "romaji": "Hajimete desu.",
+      "hu": "Most csinálom először."
+    },
+    {
+      "jp": "まだ一度[いちど]もありません。",
+      "romaji": "Mada ichido mo arimasen.",
+      "hu": "Még egyszer sem."
+    },
+    {
+      "jp": "がんばりますので、よろしくお願[ねが]いします。",
+      "romaji": "Ganbarimasu node, yoroshiku onegai shimasu.",
+      "hu": "Mindent megteszek, kérem, fogadjanak jó szívvel."
+    }
+  ],
+  "words": [
+    {
+      "title": "Munka, jelentkezés",
+      "items": [
+        {
+          "jp": "アルバイト",
+          "romaji": "arubaito",
+          "hu": "részmunka, diákmunka"
+        },
+        {
+          "jp": "仕事[しごと]",
+          "romaji": "shigoto",
+          "hu": "munka"
+        },
+        {
+          "jp": "広告[こうこく]",
+          "romaji": "kōkoku",
+          "hu": "hirdetés"
+        },
+        {
+          "jp": "面接[めんせつ]",
+          "romaji": "mensetsu",
+          "hu": "interjú"
+        },
+        {
+          "jp": "経験[けいけん]",
+          "romaji": "keiken",
+          "hu": "tapasztalat"
+        },
+        {
+          "jp": "時給[じきゅう]",
+          "romaji": "jikyū",
+          "hu": "órabér"
+        },
+        {
+          "jp": "店員[てんいん]",
+          "romaji": "ten-in",
+          "hu": "eladó"
+        },
+        {
+          "jp": "お客[きゃく]さん",
+          "romaji": "o-kyaku-san",
+          "hu": "vendég, vevő"
+        },
+        {
+          "jp": "働[はたら]きます",
+          "romaji": "hatarakimasu",
+          "hu": "dolgozik"
+        }
+      ]
+    },
+    {
+      "title": "A jelentkezési lap rovatai",
+      "items": [
+        {
+          "jp": "名前[なまえ]",
+          "romaji": "namae",
+          "hu": "név"
+        },
+        {
+          "jp": "生年月日[せいねんがっぴ]",
+          "romaji": "seinengappi",
+          "hu": "születési dátum"
+        },
+        {
+          "jp": "住所[じゅうしょ]",
+          "romaji": "jūsho",
+          "hu": "lakcím"
+        },
+        {
+          "jp": "電話番号[でんわばんごう]",
+          "romaji": "denwa bangō",
+          "hu": "telefonszám"
+        },
+        {
+          "jp": "男[おとこ]",
+          "romaji": "otoko",
+          "hu": "férfi"
+        },
+        {
+          "jp": "女[おんな]",
+          "romaji": "onna",
+          "hu": "nő"
+        },
+        {
+          "jp": "趣味[しゅみ]",
+          "romaji": "shumi",
+          "hu": "hobbi"
+        },
+        {
+          "jp": "理由[りゆう]",
+          "romaji": "riyū",
+          "hu": "ok, indok"
+        }
+      ]
+    },
+    {
+      "title": "Amit tudhatsz",
+      "items": [
+        {
+          "jp": "運転[うんてん]",
+          "romaji": "unten",
+          "hu": "vezetés"
+        },
+        {
+          "jp": "泳[およ]ぎます",
+          "romaji": "oyogimasu",
+          "hu": "úszik"
+        },
+        {
+          "jp": "弾[ひ]きます",
+          "romaji": "hikimasu",
+          "hu": "játszik (húros, billentyűs hangszeren)"
+        },
+        {
+          "jp": "歌[うた]います",
+          "romaji": "utaimasu",
+          "hu": "énekel"
+        },
+        {
+          "jp": "使[つか]います",
+          "romaji": "tsukaimasu",
+          "hu": "használ"
+        },
+        {
+          "jp": "説明[せつめい]します",
+          "romaji": "setsumei shimasu",
+          "hu": "elmagyaráz"
+        },
+        {
+          "jp": "運[はこ]びます",
+          "romaji": "hakobimasu",
+          "hu": "cipel, szállít"
+        },
+        {
+          "jp": "早起[はやお]きします",
+          "romaji": "hayaoki shimasu",
+          "hu": "korán kel"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Diákmunka: az アルバイト",
+      "text": "A japán egyetemisták nagy többsége dolgozik tanulás mellett: kisboltban, étteremben, magántanárként. A szó a német <i>Arbeit</i>-ból ered, röviden <b>バイト</b>. A legtöbben nem a megélhetésért, hanem a saját kiadásaikra keresnek: utazásra, ruhára, szórakozásra. A hirdetésekben az órabér (<b>時給[じきゅう]</b>) szerepel, és az, hogy hetente hányszor, mely napokon kell menni."
+    },
+    {
+      "title": "Az interjú illemtana",
+      "text": "Japánban a részmunkához is tartozik rövid elbeszélgetés (<b>面接[めんせつ]</b>). Az ajtón kopogsz, belépve azt mondod: 失礼[しつれい]します, és <b>állva maradsz</b>, amíg hellyel nem kínálnak. Pontosan érkezni annyit jelent: öt-tíz perccel korábban. A végén felállsz, megköszönöd (ありがとうございました), meghajolsz, és az ajtóból még egyszer: 失礼[しつれい]します."
+    },
+    {
+      "title": "A vevő király",
+      "text": "A japán üzletekben a vevőt <b>お客様[きゃくさま]</b>-nak hívják, és az eladó különleges, tiszteletteljes nyelven beszél hozzá: いらっしゃいませ, 少々[しょうしょう]お待[ま]ちください, かしこまりました, 申[もう]し訳[わけ]ありません. Ezeket az új alkalmazottak betanulják, mint egy szerepet. Vevőként nem kell így válaszolnod: a sima です / ます tökéletesen megfelel."
+    }
+  ],
+  "reading": {
+    "title": "アルバイトの自己紹介[じこしょうかい]",
+    "titleHu": "Bemutatkozás diákmunkához",
+    "text": [
+      {
+        "jp": "わたしはアンナです。ハンガリーの留学生[りゅうがくせい]です。",
+        "hu": "Anna vagyok. Magyar cserediák."
+      },
+      {
+        "jp": "趣味[しゅみ]は本[ほん]を読[よ]むことと、写真[しゃしん]をとることです。",
+        "hu": "A hobbim az olvasás és a fényképezés."
+      },
+      {
+        "jp": "日本[にほん]の小説[しょうせつ]を読[よ]んだことがありますが、漢字[かんじ]が多[おお]くて大変[たいへん]でした。",
+        "hu": "Olvastam már japán regényt, de sok volt benne a kanji, nehéz volt."
+      },
+      {
+        "jp": "ひらがなとカタカナは全部[ぜんぶ]読[よ]むことができます。",
+        "hu": "A hiraganát és a katakanát mind el tudom olvasni."
+      },
+      {
+        "jp": "英語[えいご]は話[はな]すことができますが、中国語[ちゅうごくご]はできません。",
+        "hu": "Angolul tudok beszélni, de kínaiul nem."
+      },
+      {
+        "jp": "アルバイトはまだしたことがありません。",
+        "hu": "Diákmunkát még nem végeztem.",
+        "par": true
+      },
+      {
+        "jp": "平日[へいじつ]は授業[じゅぎょう]がありますが、週末[しゅうまつ]は時間[じかん]があります。",
+        "hu": "Hétköznap tanításom van, de hétvégén ráérek."
+      },
+      {
+        "jp": "本[ほん]が好[す]きなので、本屋[ほんや]で働[はたら]きたいです。どうぞよろしくお願[ねが]いします。",
+        "hu": "Szeretem a könyveket, ezért könyvesboltban szeretnék dolgozni. Kérem, fogadják jó szívvel a jelentkezésemet."
+      }
+    ],
+    "words": [
+      {
+        "jp": "自己紹介[じこしょうかい]",
+        "hu": "bemutatkozás"
+      },
+      {
+        "jp": "小説[しょうせつ]",
+        "hu": "regény"
+      },
+      {
+        "jp": "大変[たいへん]",
+        "hu": "nehéz, megerőltető"
+      },
+      {
+        "jp": "全部[ぜんぶ]",
+        "hu": "mind"
+      },
+      {
+        "jp": "アルバイト",
+        "hu": "diákmunka"
+      },
+      {
+        "jp": "平日[へいじつ]",
+        "hu": "hétköznap"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mi Anna hobbija?",
+        "a": "Az olvasás és a fényképezés",
+        "wrong": [
+          "Az olvasás és a főzés",
+          "A fényképezés és az utazás",
+          "A nyelvtanulás és a zene"
+        ],
+        "why": "本[ほん]を読[よ]むことと、写真[しゃしん]をとることです: az ige + こと főnévvé teszi a cselekvést."
+      },
+      {
+        "q": "Miért volt nehéz a japán regény?",
+        "a": "Mert sok volt benne a kanji",
+        "wrong": [
+          "Mert nagyon hosszú volt",
+          "Mert unalmas volt",
+          "Mert nem volt hozzá szótára"
+        ],
+        "why": "漢字[かんじ]が多[おお]くて大変[たいへん]でした: a ～くて itt okot is kifejez."
+      },
+      {
+        "q": "Melyik nyelven nem tud Anna?",
+        "a": "Kínaiul",
+        "wrong": [
+          "Angolul",
+          "Japánul",
+          "Magyarul"
+        ],
+        "why": "英語[えいご]は話[はな]すことができますが、中国語[ちゅうごくご]はできません: a は a két nyelvet állítja szembe."
+      },
+      {
+        "q": "Mikor ér rá Anna dolgozni?",
+        "a": "Hétvégén",
+        "wrong": [
+          "Hétköznap délelőtt",
+          "Minden este",
+          "Csak a szünetben"
+        ],
+        "why": "平日[へいじつ]は授業[じゅぎょう]がありますが、週末[しゅうまつ]は時間[じかん]があります."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„A hobbim a fényképezés.\" Mi hiányzik?",
+      "jp": "趣味[しゅみ]は写真[しゃしん]を＿ことです。",
+      "a": "撮[と]る",
+      "wrong": [
+        "撮[と]って",
+        "撮[と]ります",
+        "撮[と]り"
+      ],
+      "why": "A こと előtt szótári alak áll."
+    },
+    {
+      "point": 2,
+      "q": "„Voltam már Japánban.\" Mi hiányzik?",
+      "jp": "日本[にほん]へ＿ことがあります。",
+      "a": "行[い]った",
+      "wrong": [
+        "行[い]って",
+        "行[い]きます",
+        "行[い]き"
+      ],
+      "why": "Tapasztalat: た-alak + ことがあります."
+    },
+    {
+      "point": 3,
+      "q": "„Tudok kanjit olvasni.\" Mi hiányzik?",
+      "jp": "漢字[かんじ]を読[よ]む＿ができます。",
+      "a": "こと",
+      "wrong": [
+        "もの",
+        "ところ",
+        "つもり"
+      ],
+      "why": "Ige + こと + ができます."
+    },
+    {
+      "point": 3,
+      "q": "„Tudok autót vezetni.\" Mi hiányzik?",
+      "jp": "私[わたし]は車[くるま]の運転[うんてん]＿できます。",
+      "a": "が",
+      "wrong": [
+        "に",
+        "で",
+        "へ"
+      ],
+      "why": "Főnév + ができます."
+    },
+    {
+      "point": 4,
+      "q": "„Húst eszem, de halat nem.\" Mi hiányzik?",
+      "jp": "肉[にく]は食[た]べます＿、魚[さかな]は食[た]べません。",
+      "a": "が",
+      "wrong": [
+        "か",
+        "も",
+        "と"
+      ],
+      "why": "A mondatvégi が itt „de\"."
+    },
+    {
+      "point": 5,
+      "q": "„Kérem, várjon egy kicsit.\" (tiszteleti) Mi hiányzik?",
+      "jp": "少々[しょうしょう]＿ください。",
+      "a": "お待[ま]ち",
+      "wrong": [
+        "お待[ま]って",
+        "待[ま]ち",
+        "お待[ま]つ"
+      ],
+      "why": "お + ます-tő + ください: 待[ま]ちます → お待[ま]ちください."
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent: すしを食[た]べたことがありますか。",
+      "a": "Ettél már szusit?",
+      "wrong": [
+        "Szeretnél szusit enni?",
+        "Szoktál szusit enni?",
+        "Tegnap szusit ettél?"
+      ],
+      "why": "～たことがあります = volt már rá példa az életedben."
+    },
+    {
+      "point": 2,
+      "q": "Melyik mondat jelenti: „Még soha nem ültem lovon.\"",
+      "a": "馬[うま]に乗[の]ったことがありません。",
+      "wrong": [
+        "馬[うま]に乗[の]ることができません。",
+        "馬[うま]に乗[の]りませんでした。",
+        "馬[うま]に乗[の]らないことです。"
+      ],
+      "why": "A tapasztalat hiánya: た-alak + ことがありません."
+    },
+    {
+      "point": 3,
+      "q": "„Itt lehet internetet használni.\" Mi hiányzik?",
+      "jp": "ここでインターネットを＿ことができます。",
+      "a": "使[つか]う",
+      "wrong": [
+        "使[つか]って",
+        "使[つか]った",
+        "使[つか]います"
+      ],
+      "why": "A ことができます előtt szótári alak áll."
+    },
+    {
+      "point": 5,
+      "q": "Hol hallod leginkább: どうぞお入[はい]りください。",
+      "a": "Udvarias helyzetben: vendégnek, ügyfélnek mondják.",
+      "wrong": [
+        "Barátok között, lazán.",
+        "Gyereknek szóló utasításként.",
+        "Csak írásban, tiltó táblán."
+      ],
+      "why": "Az お～ください tiszteleti kérés."
+    },
+    {
+      "point": 1,
+      "q": "Melyik mondat helyes? „A hobbim a főzés.\"",
+      "a": "趣味[しゅみ]は料理[りょうり]を作[つく]ることです。",
+      "wrong": [
+        "趣味[しゅみ]は料理[りょうり]を作[つく]ります。",
+        "趣味[しゅみ]は料理[りょうり]を作[つく]るです。",
+        "趣味[しゅみ]は料理[りょうり]を作[つく]ってことです。"
+      ],
+      "why": "A です elé főnév kell: az igét a こと főnevesíti, szótári alakban."
+    },
+    {
+      "point": 2,
+      "q": "Milyen alakban áll az ige a ～ことがあります (tapasztalat) előtt?",
+      "a": "た-alakban",
+      "wrong": [
+        "szótári alakban",
+        "て-alakban",
+        "ます-alakban"
+      ],
+      "why": "A tapasztalat: た-alak + ことがあります."
+    },
+    {
+      "point": 2,
+      "q": "Melyik mondat HIBÁS?",
+      "a": "きのう映画[えいが]を見[み]たことがあります。",
+      "wrong": [
+        "日本[にほん]の映画[えいが]を見[み]たことがあります。",
+        "きのう映画[えいが]を見[み]ました。",
+        "一度[いちど]も見[み]たことがありません。"
+      ],
+      "why": "Konkrét, közeli időpontra a sima múlt idő való, nem a tapasztalat szerkezete."
+    },
+    {
+      "point": 3,
+      "q": "„Tudok angolul.\" Melyik partikula hiányzik?",
+      "jp": "英語[えいご]＿できます。",
+      "a": "が",
+      "wrong": [
+        "を",
+        "に",
+        "で"
+      ],
+      "why": "A できます mellett az, amit tudsz, が-t kap."
+    },
+    {
+      "point": 3,
+      "q": "Mit jelent: ここで写真[しゃしん]を撮[と]ることができます。",
+      "a": "Itt lehet fényképezni.",
+      "wrong": [
+        "Itt fényképeztem már.",
+        "Itt szeretnék fényképezni.",
+        "Itt kell fényképezni."
+      ],
+      "why": "A ことができます lehetőséget is kifejez: a körülmények megengedik."
+    },
+    {
+      "point": 4,
+      "q": "„Angolul tudok, de franciául nem.\" Mi hiányzik?",
+      "jp": "英語[えいご]＿できますが、フランス語[ご]＿できません。",
+      "a": "は … は",
+      "wrong": [
+        "が … が",
+        "を … を",
+        "に … に"
+      ],
+      "why": "Szembeállításkor a が helyére mindkét oldalon は lép."
+    },
+    {
+      "point": 5,
+      "q": "Mi a 待[ま]ってください tiszteleti változata?",
+      "a": "お待[ま]ちください",
+      "wrong": [
+        "お待[ま]ってください",
+        "ご待[ま]ちください",
+        "お待[ま]つください"
+      ],
+      "why": "お + ます-tő + ください."
+    },
+    {
+      "point": 5,
+      "q": "Állásinterjún belépsz a szobába. Mit teszel?",
+      "a": "Azt mondod: 失礼[しつれい]します, és megvárod, amíg hellyel kínálnak.",
+      "wrong": [
+        "Rögtön leülsz, és azt mondod: いただきます。",
+        "Azt mondod: ただいま, és leülsz.",
+        "Kezet nyújtasz, és azt mondod: もしもし。"
+      ],
+      "why": "Belépéskor 失礼[しつれい]します; leülni csak az お座[すわ]りください után illik."
+    },
+    {
+      "q": "Hivatalos telefonhívásban hogyan mutatkozol be?",
+      "a": "アンナと申[もう]します。",
+      "wrong": [
+        "アンナさんです。",
+        "アンナだよ。",
+        "アンナでございますか。"
+      ],
+      "why": "A ～と申[もう]します a szerény, hivatalos bemutatkozás."
+    },
+    {
+      "q": "Honnan ered az アルバイト szó?",
+      "a": "a német Arbeit szóból",
+      "wrong": [
+        "az angol „all right\"-ból",
+        "a portugál nyelvből",
+        "régi japán szó"
+      ],
+      "why": "A részmunkát jelentő アルバイト német eredetű; röviden バイト."
+    }
+  ]
+}

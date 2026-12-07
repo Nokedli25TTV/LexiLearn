@@ -1,0 +1,1160 @@
+{
+  "id": "l10",
+  "no": 10,
+  "book": "Dekiru 1",
+  "title": "Melyik a jobb?",
+  "lead": "Összehasonlítasz és választasz, megkérsz valakit valamire, megkérdezed, hogyan működik egy gép, és elmondod, mi után mit csinálsz.",
+  "cando": [
+    "Összehasonlítasz két dolgot, és megmondod, melyik a legjobb.",
+    "Választasz az étlapról, és megmondod, mit kérsz.",
+    "Udvariasan megkérsz valakit valamire, és megérted az utasításokat.",
+    "Megkérdezed, hogyan kell használni egy gépet vagy szolgáltatást."
+  ],
+  "intro": [
+    "A japánban <b>nincs középfok és felsőfok</b>: a melléknév alakja ugyanaz marad, akár „gyors\", akár „gyorsabb\", akár „a leggyorsabb\". A hasonlítást a mondat többi része fejezi ki: a <b>より</b> („-nál, -nél\"), a <b>のほうが</b> („inkább ez\") és az <b>いちばん</b> („első számú\").",
+    "A lecke másik fele az előző leckében megtanult <b>て-alak</b> első három használata. A <b>～てください</b> kér vagy utasít, a <b>～てから</b> sorrendet állít fel, a <b>～てみます</b> pedig azt mondja: megpróbálom, hogy lássam, milyen. Ha a て-alak képzése még bizonytalan, lapozz vissza a 9. lecke táblázataihoz.",
+    "Mindezt olyan helyzetekben gyakorlod, amelyekbe Japánban az első napon belefutsz: menza, jegyautomata, könyvtári beiratkozás."
+  ],
+  "dialogue": {
+    "title": "A menzán",
+    "scene": "Anna először ebédel a diákmenzán. Kennel együtt nézik a kínálatot, de a jegyautomatával nem boldogul.",
+    "lines": [
+      {
+        "who": "Anna",
+        "jp": "いいにおいですね。学食[がくしょく]ははじめてです。",
+        "romaji": "Ii nioi desu ne. Gakushoku wa hajimete desu.",
+        "hu": "De jó illat van! Most vagyok először a menzán."
+      },
+      {
+        "who": "Ken",
+        "jp": "レストランより安[やす]くて、おいしいですよ。何[なに]にしますか。",
+        "romaji": "Resutoran yori yasukute, oishii desu yo. Nani ni shimasu ka.",
+        "hu": "Olcsóbb, mint egy étterem, és finom. Mit választasz?"
+      },
+      {
+        "who": "Anna",
+        "jp": "うどんとカレーとどちらがおいしいですか。",
+        "romaji": "Udon to karē to dochira ga oishii desu ka.",
+        "hu": "Az udon vagy a curry a finomabb?"
+      },
+      {
+        "who": "Ken",
+        "jp": "カレーのほうがおいしいです。ここのメニューの中[なか]でカレーがいちばん人気[にんき]です。",
+        "romaji": "Karē no hō ga oishii desu. Koko no menyū no naka de karē ga ichiban ninki desu.",
+        "hu": "A curry finomabb. Az itteni ételek közül a curry a legnépszerűbb."
+      },
+      {
+        "who": "Anna",
+        "jp": "じゃあ、カレーにします。食[た]べてみます。",
+        "romaji": "Jā, karē ni shimasu. Tabete mimasu.",
+        "hu": "Akkor a curryt választom. Megkóstolom."
+      },
+      {
+        "who": "Anna",
+        "jp": "あれ？この機械[きかい]はどうやって使[つか]いますか。",
+        "romaji": "Are? Kono kikai wa dō yatte tsukaimasu ka.",
+        "hu": "Hogyan? Ezt a gépet hogy kell használni?"
+      },
+      {
+        "who": "Ken",
+        "jp": "まず、ここにお金[かね]を入[い]れてください。",
+        "romaji": "Mazu, koko ni o-kane o irete kudasai.",
+        "hu": "Először ide dobd be a pénzt."
+      },
+      {
+        "who": "Ken",
+        "jp": "お金[かね]を入[い]れてから、カレーのボタンを押[お]してください。",
+        "romaji": "O-kane o irete kara, karē no botan o oshite kudasai.",
+        "hu": "Miután bedobtad a pénzt, nyomd meg a curry gombját."
+      },
+      {
+        "who": "Anna",
+        "jp": "はい。あ、食券[しょっけん]が出[で]ました。",
+        "romaji": "Hai. A, shokken ga demashita.",
+        "hu": "Jó. Ó, kijött az ételjegy!"
+      },
+      {
+        "who": "Ken",
+        "jp": "最後[さいご]に、おつりを取[と]ってくださいね。",
+        "romaji": "Saigo ni, o-tsuri o totte kudasai ne.",
+        "hu": "Végül ne felejtsd el kivenni a visszajárót."
+      },
+      {
+        "who": "Anna",
+        "jp": "わかりました。ありがとうございます。",
+        "romaji": "Wakarimashita. Arigatō gozaimasu.",
+        "hu": "Értem. Köszönöm szépen."
+      }
+    ],
+    "notes": [
+      "A <b>何[なに]にしますか</b> („mit választasz?\") és a <b>カレーにします</b> („a curryt választom\") a rendelés két kulcsmondata. A ～にします döntést jelent, nem azt, hogy „curryvé teszem\".",
+      "A <b>レストランより安[やす]くて</b> mondatban a のほうが rész elmaradt, mert a téma (a menza) már ismert: „(a menza) olcsóbb, mint az étterem\".",
+      "Az utasítás három sorrendszava: <b>まず</b> (először), <b>それから</b> (aztán), <b>最後[さいご]に</b> (végül). Ezekkel bármilyen folyamatot el tudsz magyarázni.",
+      "A <b>出[で]ました</b> („kijött\") tárgyatlan ige: a jegy magától jön ki. A gombot viszont te nyomod meg: 押[お]します.",
+      "A kérés végi <b>ね</b> puhít: a ～てくださいね barátságos figyelmeztetés, nem parancs."
+    ]
+  },
+  "points": [
+    {
+      "title": "A より B のほうが",
+      "sub": "B …-bb, mint A",
+      "pattern": "A より B のほうが + melléknév",
+      "body": "A japánban nincs középfok: a melléknév alakja nem változik. A <b>より</b> jelöli, amihez hasonlítasz („-nál, -nél\"), a <b>のほうが</b> pedig azt, ami „inkább\" olyan. A より-s rész el is maradhat.",
+      "more": [
+        "A mondat két oszlopra épül. A <b>より</b> előtt az áll, <b>amihez</b> hasonlítasz (a magyar „-nál, -nél\"). A <b>のほうが</b> előtt az, amelyik <b>inkább</b> olyan. A melléknév maga nem változik: 速[はや]い egyszerre „gyors\" és „gyorsabb\".",
+        "A két rész sorrendje szabad: バスより電車[でんしゃ]のほうが速[はや]いです és 電車[でんしゃ]のほうがバスより速[はや]いです ugyanazt jelenti.",
+        "Ha a „nyertes\" a mondat témája, a のほうが elmarad, és は áll: 電車[でんしゃ]<b>は</b>バスより速[はや]いです (a vonat gyorsabb a busznál)."
+      ],
+      "tables": [
+        {
+          "caption": "A hasonlítás három formája",
+          "head": [
+            "Minta",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "A より B のほうが …",
+              "バスより でんしゃのほうが はやいです。"
+            ],
+            [
+              "B のほうが A より …",
+              "でんしゃのほうが バスより はやいです。"
+            ],
+            [
+              "B は A より …",
+              "でんしゃは バスより はやいです。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "バスより電車[でんしゃ]のほうが速[はや]いです。",
+          "romaji": "Basu yori densha no hō ga hayai desu.",
+          "hu": "A vonat gyorsabb, mint a busz."
+        },
+        {
+          "jp": "犬[いぬ]より猫[ねこ]のほうが好[す]きです。",
+          "romaji": "Inu yori neko no hō ga suki desu.",
+          "hu": "A macskát jobban szeretem, mint a kutyát."
+        },
+        {
+          "jp": "今日[きょう]はきのうより寒[さむ]いです。",
+          "romaji": "Kyō wa kinō yori samui desu.",
+          "hu": "Ma hidegebb van, mint tegnap."
+        },
+        {
+          "jp": "東京[とうきょう]は大阪[おおさか]より大[おお]きいです。",
+          "romaji": "Tōkyō wa Ōsaka yori ōkii desu.",
+          "hu": "Tokió nagyobb, mint Oszaka."
+        },
+        {
+          "jp": "肉[にく]より魚[さかな]のほうが体[からだ]にいいです。",
+          "romaji": "Niku yori sakana no hō ga karada ni ii desu.",
+          "hu": "A hal egészségesebb, mint a hús."
+        }
+      ],
+      "notes": [
+        "A ほう szó jelentése „irány, oldal\": B のほうが = „a B oldala (inkább)\".",
+        "A különbség mértékét határozószó adja meg: <b>ずっと</b> (sokkal), <b>少[すこ]し</b> (kicsit): バスよりずっと速[はや]いです.",
+        "A 好[す]き, 上手[じょうず] és a többi が-t kérő szó itt is működik: 犬[いぬ]より猫[ねこ]のほうが好[す]きです."
+      ],
+      "mistakes": [
+        {
+          "bad": "電車[でんしゃ]のほうがバスより速[はや]いよりです。",
+          "good": "電車[でんしゃ]のほうがバスより速[はや]いです。",
+          "why": "A より a hasonlítás alapja után áll, nem a melléknév után."
+        }
+      ]
+    },
+    {
+      "title": "A と B と どちらが",
+      "sub": "melyik …-bb?",
+      "pattern": "A と B と どちらが + melléknév ですか",
+      "body": "Két dolog közül a <b>どちら</b> (melyik) kérdez, akár tárgyról, akár emberről, akár helyről van szó. A válasz: <b>～のほうが</b>… Ha mindegy: <b>どちらも</b> (mindkettő).",
+      "more": [
+        "A <b>どちら</b> („melyik a kettő közül?\") mindenre jó: tárgyra, emberre, helyre, időpontra. Két dolog közül soha nem どれ-t vagy だれ-t használunk. Lazább, beszélt alakja a <b>どっち</b>.",
+        "A két lehetőséget <b>と</b> köti össze, és a második után is állhat と: A と B <b>と</b>、どちらが… A válasz: <b>～のほうが</b>…",
+        "Három lehetséges válasz van: az egyik (B のほうが…), mindkettő egyformán (<b>どちらも</b> + állítás), vagy egyik sem (<b>どちらも</b> + tagadás)."
+      ],
+      "tables": [
+        {
+          "caption": "Válaszok a どちら kérdésre",
+          "head": [
+            "Válasz",
+            "Japánul"
+          ],
+          "rows": [
+            [
+              "az egyik",
+              "こうちゃ<b>のほうが</b> すきです。"
+            ],
+            [
+              "mindkettő",
+              "<b>どちらも</b> すきです。"
+            ],
+            [
+              "egyik sem",
+              "<b>どちらも</b> すきじゃありません。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "コーヒーと紅茶[こうちゃ]とどちらが好[す]きですか。",
+          "romaji": "Kōhī to kōcha to dochira ga suki desu ka.",
+          "hu": "A kávét vagy a teát szereted jobban?"
+        },
+        {
+          "jp": "紅茶[こうちゃ]のほうが好[す]きです。",
+          "romaji": "Kōcha no hō ga suki desu.",
+          "hu": "A teát szeretem jobban."
+        },
+        {
+          "jp": "どちらも好[す]きです。",
+          "romaji": "Dochira mo suki desu.",
+          "hu": "Mindkettőt szeretem."
+        },
+        {
+          "jp": "土曜日[どようび]と日曜日[にちようび]とどちらが暇[ひま]ですか。",
+          "romaji": "Doyōbi to nichiyōbi to dochira ga hima desu ka.",
+          "hu": "Szombaton vagy vasárnap érsz rá inkább?"
+        },
+        {
+          "jp": "どちらも好[す]きじゃありません。",
+          "romaji": "Dochira mo suki ja arimasen.",
+          "hu": "Egyiket sem szeretem."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "コーヒーと紅茶[こうちゃ]とどれが好[す]きですか。",
+          "good": "コーヒーと紅茶[こうちゃ]とどちらが好[す]きですか。",
+          "why": "Két dolog közül どちら kérdez; a どれ három vagy több közül választ."
+        }
+      ]
+    },
+    {
+      "title": "～がいちばん",
+      "sub": "a leg…-bb",
+      "pattern": "(～の中[なか]で) A がいちばん + melléknév",
+      "body": "Három vagy több közül az <b>いちばん</b> fejezi ki a felsőfokot. A csoportot a <b>～の中[なか]で</b> adja meg; a kérdőszó dologra <b>何[なに]</b>, helyre <b>どこ</b>, emberre <b>だれ</b>, időre <b>いつ</b>.",
+      "more": [
+        "Az <b>いちばん</b> szó szerint „első számú\": a melléknév elé téve felsőfokot ad. A melléknév itt sem változik.",
+        "A csoportot, amelyből választasz, a <b>で</b> jelöli: クラス<b>で</b> (az osztályban), 日本[にほん]<b>で</b> (Japánban), スポーツ<b>の中[なか]で</b> (a sportok közül). Ha felsorolod a tagokat, と köti össze őket: A と B と C <b>の中[なか]で</b>…",
+        "A kérdőszó attól függ, mi a csoport: dolgoknál <b>何[なに]</b> (vagy felsorolt dolgoknál <b>どれ</b>), embereknél <b>だれ</b>, helyeknél <b>どこ</b>, időpontoknál <b>いつ</b>."
+      ],
+      "tables": [
+        {
+          "caption": "Kérdőszó a felsőfokhoz",
+          "head": [
+            "Csoport",
+            "Kérdőszó",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "dolgok (fajta)",
+              "なに",
+              "くだもので <b>なに</b>が いちばん すきですか。"
+            ],
+            [
+              "felsorolt dolgok",
+              "どれ",
+              "この みっつで <b>どれ</b>が いちばん やすいですか。"
+            ],
+            [
+              "emberek",
+              "だれ",
+              "クラスで <b>だれ</b>が いちばん はやいですか。"
+            ],
+            [
+              "helyek",
+              "どこ",
+              "にほんで <b>どこ</b>が いちばん きれいですか。"
+            ],
+            [
+              "időpontok",
+              "いつ",
+              "いちねんで <b>いつ</b>が いちばん さむいですか。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "スポーツの中[なか]で何[なに]がいちばん好[す]きですか。",
+          "romaji": "Supōtsu no naka de nani ga ichiban suki desu ka.",
+          "hu": "A sportok közül melyiket szereted a legjobban?"
+        },
+        {
+          "jp": "サッカーがいちばん好[す]きです。",
+          "romaji": "Sakkā ga ichiban suki desu.",
+          "hu": "A focit szeretem a legjobban."
+        },
+        {
+          "jp": "クラスでリーさんがいちばん背[せ]が高[たか]いです。",
+          "romaji": "Kurasu de Rī-san ga ichiban se ga takai desu.",
+          "hu": "Az osztályban Lí a legmagasabb."
+        },
+        {
+          "jp": "日本[にほん]でどこがいちばんきれいですか。",
+          "romaji": "Nihon de doko ga ichiban kirei desu ka.",
+          "hu": "Japánban melyik hely a legszebb?"
+        },
+        {
+          "jp": "一年[いちねん]でいつがいちばん寒[さむ]いですか。",
+          "romaji": "Ichinen de itsu ga ichiban samui desu ka.",
+          "hu": "Az évben mikor van a leghidegebb?"
+        }
+      ],
+      "notes": [
+        "A három fokozat egymás mellett: 速[はや]いです (gyors) · ～より速[はや]いです (gyorsabb) · いちばん速[はや]いです (a leggyorsabb)."
+      ],
+      "mistakes": [
+        {
+          "bad": "スポーツの中[なか]でどちらがいちばん好[す]きですか。",
+          "good": "スポーツの中[なか]で何[なに]がいちばん好[す]きですか。",
+          "why": "A どちら csak két dolog közül választ; három vagy több közül 何[なに] vagy どれ kell."
+        }
+      ]
+    },
+    {
+      "title": "～にします",
+      "sub": "választás, döntés",
+      "pattern": "főnév + に します",
+      "body": "Ha több lehetőség közül <b>választasz</b>, a kiválasztott dolog után <b>に します</b> áll: コーヒーにします (a kávét választom). Étteremben, boltban, programegyeztetéskor ez a döntés bejelentése.",
+      "more": [
+        "A rákérdezés: <b>何[なに]にしますか</b> (mit választasz?), <b>どれにしますか</b> (melyiket?), <b>いつにしますか</b> (mikorra tegyük?). A válaszban a kérdőszó helyére a választásod kerül.",
+        "Ez nem ugyanaz, mint a ～をください: az kérés („adjon\"), ez döntés („emellett döntök\"). Rendeléskor mindkettő elhangozhat egymás után."
+      ],
+      "tables": [
+        {
+          "caption": "Kérdés és döntés",
+          "head": [
+            "Kérdés",
+            "Válasz"
+          ],
+          "rows": [
+            [
+              "なに<b>に しますか</b>。",
+              "うどん<b>に します</b>。"
+            ],
+            [
+              "どれ<b>に しますか</b>。",
+              "これ<b>に します</b>。"
+            ],
+            [
+              "いつ<b>に しますか</b>。",
+              "どようび<b>に します</b>。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "わたしはうどんにします。",
+          "romaji": "Watashi wa udon ni shimasu.",
+          "hu": "Én az udont választom."
+        },
+        {
+          "jp": "飲[の]み物[もの]は何[なに]にしますか。",
+          "romaji": "Nomimono wa nani ni shimasu ka.",
+          "hu": "Innivalónak mit kérsz?"
+        },
+        {
+          "jp": "パーティーは土曜日[どようび]にしましょう。",
+          "romaji": "Pātī wa doyōbi ni shimashō.",
+          "hu": "A bulit tegyük szombatra!"
+        }
+      ],
+      "tip": "A にします után nem áll を: コーヒーにします, nem „コーヒーをにします\"."
+    },
+    {
+      "title": "～てください",
+      "sub": "kérés",
+      "pattern": "ige て-alak + ください",
+      "body": "A て-alak és a <b>ください</b> együtt udvarias kérés vagy utasítás: „kérem, …\". Még udvariasabb a <b>～てくださいませんか</b>.",
+      "more": [
+        "A <b>～てください</b> két dolgot jelenthet a helyzettől függően. Ha a kérés a <b>te</b> érdekedben áll, akkor kérés („kérem, segítsen\"). Ha a <b>másik</b> érdekében, akkor kínálás vagy utasítás („tessék, üljön le\", „írja ide a nevét\").",
+        "Barátok között a ください elmarad: ちょっと待[ま]って (várj egy kicsit). Udvariasabb, ha kérdésbe csomagolod: ～てくださいませんか (megtenné, hogy…?).",
+        "Feljebbvalót nem illik ～てください alakkal utasítani; tanárnak, főnöknek a kérdő forma való."
+      ],
+      "tables": [
+        {
+          "caption": "A kérés fokozatai",
+          "head": [
+            "Alak",
+            "Kinek?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～て",
+              "barátnak, családnak",
+              "ちょっと まって。"
+            ],
+            [
+              "～てください",
+              "általános udvarias",
+              "ちょっと まってください。"
+            ],
+            [
+              "～てくださいませんか",
+              "idegennek, feljebbvalónak",
+              "ちょっと まってくださいませんか。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "ここに名前[なまえ]を書[か]いてください。",
+          "romaji": "Koko ni namae o kaite kudasai.",
+          "hu": "Kérem, írja ide a nevét."
+        },
+        {
+          "jp": "ちょっと待[ま]ってください。",
+          "romaji": "Chotto matte kudasai.",
+          "hu": "Egy pillanat türelmet kérek."
+        },
+        {
+          "jp": "もう一度[いちど]言[い]ってください。",
+          "romaji": "Mō ichido itte kudasai.",
+          "hu": "Kérem, mondja még egyszer."
+        },
+        {
+          "jp": "どうぞ、座[すわ]ってください。",
+          "romaji": "Dōzo, suwatte kudasai.",
+          "hu": "Tessék, foglaljon helyet."
+        },
+        {
+          "jp": "すみませんが、写真[しゃしん]を撮[と]ってくださいませんか。",
+          "romaji": "Sumimasen ga, shashin o totte kudasaimasen ka.",
+          "hu": "Elnézést, lefényképezne minket?"
+        }
+      ],
+      "notes": [
+        "A 4. leckében tanult ～をください tárgyat kér („adjon egy…\"); a ～てください cselekvést („tegye meg…\"). Az első főnév, a második ige て-alakja után áll."
+      ],
+      "mistakes": [
+        {
+          "bad": "書[か]きますください。",
+          "good": "書[か]いてください。",
+          "why": "A ください elé az ige て-alakja kell."
+        }
+      ]
+    },
+    {
+      "title": "～てから",
+      "sub": "miután…",
+      "pattern": "ige て-alak + から、…",
+      "body": "A <b>てから</b> a sorrendet hangsúlyozza: az első cselekvés befejezése után jön a második.",
+      "more": [
+        "A <b>～てから</b> azt hangsúlyozza, hogy a második cselekvés <b>csak az első után</b> történik. A sima て-alak csak felsorol („és\"), a てから sorrendet szab („miután\").",
+        "Az idő itt is a mondat végén dől el: a てから rész mindig ugyanaz, akár múltról, akár jövőről beszélsz.",
+        "Időtartammal együtt azt fejezi ki, mióta tart valami: 日本[にほん]へ来[き]てから三年[さんねん]になります (három éve vagyok Japánban)."
+      ],
+      "examples": [
+        {
+          "jp": "手[て]を洗[あら]ってから、食[た]べます。",
+          "romaji": "Te o aratte kara, tabemasu.",
+          "hu": "Miután kezet mostam, eszem."
+        },
+        {
+          "jp": "宿題[しゅくだい]をしてから、遊[あそ]びます。",
+          "romaji": "Shukudai o shite kara, asobimasu.",
+          "hu": "Miután megcsináltam a leckét, játszom."
+        },
+        {
+          "jp": "日本[にほん]へ来[き]てから、三年[さんねん]になります。",
+          "romaji": "Nihon e kite kara, sannen ni narimasu.",
+          "hu": "Három éve, hogy Japánba jöttem."
+        },
+        {
+          "jp": "お金[かね]を入[い]れてから、ボタンを押[お]します。",
+          "romaji": "O-kane o irete kara, botan o oshimasu.",
+          "hu": "Miután bedobtad a pénzt, megnyomod a gombot."
+        },
+        {
+          "jp": "うちへ帰[かえ]ってから、電話[でんわ]します。",
+          "romaji": "Uchi e kaette kara, denwa shimasu.",
+          "hu": "Miután hazaértem, telefonálok."
+        }
+      ],
+      "notes": [
+        "Háromféle から van eddig: főnév után „-tól\" (九時[くじ]から), mondat után „mert\" (雨[あめ]ですから), て-alak után „miután\" (食[た]べてから)."
+      ],
+      "mistakes": [
+        {
+          "bad": "手[て]を洗[あら]いますから、食[た]べます。",
+          "good": "手[て]を洗[あら]ってから、食[た]べます。",
+          "why": "A ～ますから azt jelentené: „mert kezet mosok\". A „miután\" a て-alak + から."
+        }
+      ],
+      "tip": "Ne keverd: 九時[くじ]<b>から</b> (kilenctől) főnév után áll, a て<b>から</b> ige て-alakja után."
+    },
+    {
+      "title": "～てみます",
+      "sub": "kipróbálom",
+      "pattern": "ige て-alak + みます",
+      "body": "A <b>てみます</b> azt jelenti: megteszem, hogy lássam, milyen. Kóstolásra, kipróbálásra, felpróbálásra.",
+      "more": [
+        "A <b>みます</b> itt segédige, és elveszíti a „néz\" jelentését: azt fejezi ki, hogy a cselekvést <b>próbaképp</b> teszed meg, hogy megtudd, milyen. Ezért hiraganával írjuk.",
+        "A みます ugyanúgy ragozódik, mint a 見[み]ます: ～てみました (kipróbáltam), ～てみたいです (szeretném kipróbálni), ～てみてください (próbálja ki), ～てみませんか (nem próbálnánk ki?)."
+      ],
+      "tables": [
+        {
+          "caption": "A てみます alakjai",
+          "head": [
+            "Alak",
+            "Jelentés",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～てみます",
+              "kipróbálom",
+              "たべてみます"
+            ],
+            [
+              "～てみました",
+              "kipróbáltam",
+              "たべてみました"
+            ],
+            [
+              "～てみたいです",
+              "szeretném kipróbálni",
+              "たべてみたいです"
+            ],
+            [
+              "～てみてください",
+              "próbálja ki",
+              "たべてみてください"
+            ],
+            [
+              "～てみませんか",
+              "nem próbálnánk ki?",
+              "たべてみませんか"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "この料理[りょうり]を食[た]べてみます。",
+          "romaji": "Kono ryōri o tabete mimasu.",
+          "hu": "Megkóstolom ezt az ételt."
+        },
+        {
+          "jp": "使[つか]ってみてください。",
+          "romaji": "Tsukatte mite kudasai.",
+          "hu": "Próbálja ki!"
+        },
+        {
+          "jp": "一度[いちど]行[い]ってみたいです。",
+          "romaji": "Ichido itte mitai desu.",
+          "hu": "Egyszer szeretnék elmenni oda, megnézni, milyen."
+        },
+        {
+          "jp": "この靴[くつ]をはいてみます。",
+          "romaji": "Kono kutsu o haite mimasu.",
+          "hu": "Felpróbálom ezt a cipőt."
+        },
+        {
+          "jp": "後[うし]ろの人[ひと]に聞[き]いてみませんか。",
+          "romaji": "Ushiro no hito ni kiite mimasen ka.",
+          "hu": "Nem kérdeznénk meg a mögöttünk állót?"
+        }
+      ],
+      "notes": [
+        "Ne keverd a „megpróbál megtenni valami nehezet\" jelentéssel: a てみます kipróbálást jelent, nem erőfeszítést."
+      ]
+    },
+    {
+      "title": "どうやって・まず・それから",
+      "sub": "hogyan? — lépésről lépésre",
+      "pattern": "どうやって ～ますか · まず… それから… 最後[さいご]に…",
+      "body": "A <b>どうやって</b> a módra kérdez: „hogyan, milyen módon?\". A válasz többnyire lépések sora, amelyeket három szó rendez sorba: <b>まず</b> (először), <b>それから</b> (aztán), <b>最後[さいご]に</b> (végül).",
+      "more": [
+        "A lépéseket ～てください alakban mondod, ha valakit utasítasz, és ～ます alakban, ha csak leírod a folyamatot. Két lépés között a ～てから is összekapcsolhat: お金[かね]を入[い]れてから、ボタンを押[お]します.",
+        "A どうやって útvonalra is kérdez: 駅[えき]までどうやって行[い]きますか (hogyan jutok el az állomásra?)."
+      ],
+      "examples": [
+        {
+          "jp": "この機械[きかい]はどうやって使[つか]いますか。",
+          "romaji": "Kono kikai wa dō yatte tsukaimasu ka.",
+          "hu": "Hogyan kell használni ezt a gépet?"
+        },
+        {
+          "jp": "まず、ここにお金[かね]を入[い]れます。",
+          "romaji": "Mazu, koko ni o-kane o iremasu.",
+          "hu": "Először ide bedobod a pénzt."
+        },
+        {
+          "jp": "それから、ボタンを押[お]します。",
+          "romaji": "Sorekara, botan o oshimasu.",
+          "hu": "Aztán megnyomod a gombot."
+        },
+        {
+          "jp": "最後[さいご]に、切符[きっぷ]を取[と]ります。",
+          "romaji": "Saigo ni, kippu o torimasu.",
+          "hu": "Végül kiveszed a jegyet."
+        }
+      ],
+      "notes": [
+        "A sorrendszavak a mondat <b>elején</b> állnak, utánuk vessző.",
+        "Az „először\" másik szava a <b>最初[さいしょ]に</b>; a まず hétköznapibb."
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "何[なに]にしますか。",
+      "romaji": "Nani ni shimasu ka.",
+      "hu": "Mit választasz? Mit kérsz?"
+    },
+    {
+      "jp": "これにします。",
+      "romaji": "Kore ni shimasu.",
+      "hu": "Ezt választom."
+    },
+    {
+      "jp": "どうやって使[つか]いますか。",
+      "romaji": "Dō yatte tsukaimasu ka.",
+      "hu": "Hogyan kell használni?"
+    },
+    {
+      "jp": "ちょっと教[おし]えてください。",
+      "romaji": "Chotto oshiete kudasai.",
+      "hu": "Megmutatnád? Elmondanád?",
+      "note": "Az 教[おし]えます „tanít\", de „megmond, megmutat\" értelemben is használják."
+    },
+    {
+      "jp": "もう一度[いちど]お願[ねが]いします。",
+      "romaji": "Mō ichido onegai shimasu.",
+      "hu": "Még egyszer, legyen szíves."
+    },
+    {
+      "jp": "ゆっくり話[はな]してください。",
+      "romaji": "Yukkuri hanashite kudasai.",
+      "hu": "Kérem, beszéljen lassan."
+    },
+    {
+      "jp": "この本[ほん]を借[か]りたいんですが…。",
+      "romaji": "Kono hon o karitai n desu ga…",
+      "hu": "Ezt a könyvet szeretném kikölcsönözni…"
+    },
+    {
+      "jp": "学生証[がくせいしょう]でいいですか。",
+      "romaji": "Gakuseishō de ii desu ka.",
+      "hu": "A diákigazolvány megfelel?",
+      "note": "A ～で いいですか = „…-val/-vel jó lesz?\"."
+    },
+    {
+      "jp": "さあ、わかりません。",
+      "romaji": "Sā, wakarimasen.",
+      "hu": "Hát, nem tudom.",
+      "note": "A さあ tétovázást jelez: „nos, hm\"."
+    }
+  ],
+  "words": [
+    {
+      "title": "A menzán",
+      "items": [
+        {
+          "jp": "学食[がくしょく]",
+          "romaji": "gakushoku",
+          "hu": "diákmenza"
+        },
+        {
+          "jp": "メニュー",
+          "romaji": "menyū",
+          "hu": "étlap, kínálat"
+        },
+        {
+          "jp": "食券[しょっけん]",
+          "romaji": "shokken",
+          "hu": "ételjegy"
+        },
+        {
+          "jp": "うどん",
+          "romaji": "udon",
+          "hu": "vastag búzatészta-leves"
+        },
+        {
+          "jp": "ラーメン",
+          "romaji": "rāmen",
+          "hu": "rámen"
+        },
+        {
+          "jp": "カレー",
+          "romaji": "karē",
+          "hu": "curry rizzsel"
+        },
+        {
+          "jp": "おにぎり",
+          "romaji": "onigiri",
+          "hu": "rizsgombóc"
+        },
+        {
+          "jp": "みそ汁[しる]",
+          "romaji": "misoshiru",
+          "hu": "miszoleves"
+        },
+        {
+          "jp": "量[りょう]",
+          "romaji": "ryō",
+          "hu": "mennyiség, adag"
+        },
+        {
+          "jp": "人気[にんき]",
+          "romaji": "ninki",
+          "hu": "népszerűség"
+        }
+      ]
+    },
+    {
+      "title": "Gépek, gombok",
+      "items": [
+        {
+          "jp": "機械[きかい]",
+          "romaji": "kikai",
+          "hu": "gép"
+        },
+        {
+          "jp": "ボタン",
+          "romaji": "botan",
+          "hu": "gomb"
+        },
+        {
+          "jp": "お金[かね]",
+          "romaji": "o-kane",
+          "hu": "pénz"
+        },
+        {
+          "jp": "おつり",
+          "romaji": "o-tsuri",
+          "hu": "visszajáró"
+        },
+        {
+          "jp": "入[い]れます",
+          "romaji": "iremasu",
+          "hu": "betesz, bedob"
+        },
+        {
+          "jp": "押[お]します",
+          "romaji": "oshimasu",
+          "hu": "megnyom"
+        },
+        {
+          "jp": "取[と]ります",
+          "romaji": "torimasu",
+          "hu": "kivesz, elvesz"
+        },
+        {
+          "jp": "使[つか]います",
+          "romaji": "tsukaimasu",
+          "hu": "használ"
+        },
+        {
+          "jp": "出[で]ます",
+          "romaji": "demasu",
+          "hu": "kijön"
+        }
+      ]
+    },
+    {
+      "title": "Könyvtár, ügyintézés",
+      "items": [
+        {
+          "jp": "借[か]ります",
+          "romaji": "karimasu",
+          "hu": "kölcsönvesz"
+        },
+        {
+          "jp": "返[かえ]します",
+          "romaji": "kaeshimasu",
+          "hu": "visszaad"
+        },
+        {
+          "jp": "カード",
+          "romaji": "kādo",
+          "hu": "kártya"
+        },
+        {
+          "jp": "学生証[がくせいしょう]",
+          "romaji": "gakuseishō",
+          "hu": "diákigazolvány"
+        },
+        {
+          "jp": "受付[うけつけ]",
+          "romaji": "uketsuke",
+          "hu": "pult, recepció"
+        },
+        {
+          "jp": "紙[かみ]",
+          "romaji": "kami",
+          "hu": "papír, űrlap"
+        },
+        {
+          "jp": "待[ま]ちます",
+          "romaji": "machimasu",
+          "hu": "vár"
+        },
+        {
+          "jp": "教[おし]えます",
+          "romaji": "oshiemasu",
+          "hu": "tanít, megmond"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Előbb a jegy, aztán az étel",
+      "text": "A japán menzákon, rámenezőkben és sok olcsó étteremben nem a pultnál fizetsz. A bejáratnál <b>jegyautomata</b> áll: bedobod a pénzt, megnyomod a kiválasztott étel gombját, és a gép kiad egy <b>食券[しょっけん]</b>-t. Ezt adod át a pultnál, és már hozzák is az ételt. A gombokon gyakran csak japán felirat van, ezért érdemes megjegyezni néhány étel nevét, vagy a kirakatban álló, viaszból készült ételmásolatok alapján választani."
+    },
+    {
+      "title": "Automata minden sarkon",
+      "text": "Japánban több millió árusító automata működik. Hideg és <b>meleg</b> italt szinte bárhol vehetsz, de van automata jégkrémre, levesre, újságra, esernyőre, elemre, sőt meleg ételre is. Az automaták éjjel is világítanak az utcán, és ritkán rongálják meg őket. A meleg italok gombját piros, a hidegekét kék sáv jelzi."
+    },
+    {
+      "title": "A menza klasszikusai",
+      "text": "Néhány étel, amellyel minden diák találkozik: a <b>カレーライス</b> sűrű curryszósz rizzsel; a <b>かつ丼[どん]</b> rántott sertésszelet tojással rizsen; az <b>おでん</b> szójaszószos lében főtt zöldségek és halpogácsák, főleg télen. Szinte mindenhez jár <b>みそ汁[しる]</b>, az erjesztett szójababból készült leves. A nyugati ételek neve katakanával íródik: スパゲッティ, ピザ, サラダ."
+    }
+  ],
+  "reading": {
+    "title": "二[ふた]つの食堂[しょくどう]",
+    "titleHu": "Két étkezde",
+    "text": [
+      {
+        "jp": "大学[だいがく]の近[ちか]くに食堂[しょくどう]が二[ふた]つあります。「さくら」と「ふじ」です。",
+        "hu": "Az egyetem közelében két étkezde van: a Szakura és a Fudzsi."
+      },
+      {
+        "jp": "「さくら」は「ふじ」より安[やす]いです。でも、「ふじ」のほうがおいしいです。",
+        "hu": "A Szakura olcsóbb, mint a Fudzsi. De a Fudzsi finomabb."
+      },
+      {
+        "jp": "「ふじ」のメニューの中[なか]で、カレーがいちばん人気[にんき]があります。",
+        "hu": "A Fudzsi étlapján a curry a legnépszerűbb."
+      },
+      {
+        "jp": "わたしは今日[きょう]、ケンさんと「ふじ」へ行[い]きました。",
+        "hu": "Ma Kennel a Fudzsiba mentem.",
+        "par": true
+      },
+      {
+        "jp": "この店[みせ]では、まず入口[いりぐち]で食券[しょっけん]を買[か]ってから、席[せき]にすわります。",
+        "hu": "Ebben az étkezdében először a bejáratnál ételjegyet veszel, és csak utána ülsz le."
+      },
+      {
+        "jp": "ケンさんはカレーにしました。わたしはラーメンを食[た]べてみました。",
+        "hu": "Ken a curryt választotta. Én megkóstoltam a rament."
+      },
+      {
+        "jp": "ラーメンはカレーより高[たか]かったですが、とてもおいしかったです。",
+        "hu": "A ramen drágább volt a currynél, de nagyon finom volt."
+      },
+      {
+        "jp": "みなさんも「ふじ」へ行[い]ってみてください。",
+        "hu": "Menjetek el ti is a Fudzsiba, próbáljátok ki!"
+      }
+    ],
+    "words": [
+      {
+        "jp": "食堂[しょくどう]",
+        "hu": "étkezde, menza"
+      },
+      {
+        "jp": "人気[にんき]があります",
+        "hu": "népszerű"
+      },
+      {
+        "jp": "入口[いりぐち]",
+        "hu": "bejárat"
+      },
+      {
+        "jp": "食券[しょっけん]",
+        "hu": "ételjegy"
+      },
+      {
+        "jp": "席[せき]にすわります",
+        "hu": "leül a helyére"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Melyik étkezde az olcsóbb?",
+        "a": "A Szakura",
+        "wrong": [
+          "A Fudzsi",
+          "Egyformán olcsók",
+          "A szöveg nem mondja meg"
+        ],
+        "why": "「さくら」は「ふじ」より安[やす]いです: a より előtt az áll, amihez hasonlítunk."
+      },
+      {
+        "q": "Mi a legnépszerűbb étel a Fudzsiban?",
+        "a": "A curry",
+        "wrong": [
+          "A ramen",
+          "Az udon",
+          "A sütemény"
+        ],
+        "why": "カレーがいちばん人気[にんき]があります: az いちばん a „leg-\"."
+      },
+      {
+        "q": "Mit kell először csinálni a Fudzsiban?",
+        "a": "Ételjegyet venni a bejáratnál",
+        "wrong": [
+          "Leülni egy szabad helyre, és várni",
+          "Rendelni a pincértől",
+          "Sorba állni a pultnál"
+        ],
+        "why": "まず入口[いりぐち]で食券[しょっけん]を買[か]ってから、席[せき]にすわります: a ～てから azt mondja meg, mi történik előbb."
+      },
+      {
+        "q": "Mit evett Anna, és milyen volt?",
+        "a": "Rament: drágább volt, de finom",
+        "wrong": [
+          "Curryt: olcsó volt és finom",
+          "Rament: olcsó volt, de nem ízlett",
+          "Curryt: drága volt, de finom"
+        ],
+        "why": "わたしはラーメンを食[た]べてみました。ラーメンはカレーより高[たか]かったですが、とてもおいしかったです."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„A vonat gyorsabb, mint a busz.\" Mi hiányzik?",
+      "jp": "バス＿電車[でんしゃ]のほうが速[はや]いです。",
+      "a": "より",
+      "wrong": [
+        "から",
+        "まで",
+        "と"
+      ],
+      "why": "Amihez hasonlítasz, az より-t kap."
+    },
+    {
+      "point": 2,
+      "q": "„A kávét vagy a teát szereted jobban?\" Mi hiányzik?",
+      "jp": "コーヒーと紅茶[こうちゃ]と＿が好[す]きですか。",
+      "a": "どちら",
+      "wrong": [
+        "どれ",
+        "なに",
+        "どんな"
+      ],
+      "why": "Két dolog közül どちら kérdez."
+    },
+    {
+      "point": 3,
+      "q": "„A focit szeretem a legjobban.\" Mi hiányzik?",
+      "jp": "サッカーが＿好[す]きです。",
+      "a": "いちばん",
+      "wrong": [
+        "より",
+        "のほうが",
+        "どちら"
+      ],
+      "why": "Felsőfok: いちばん."
+    },
+    {
+      "point": 5,
+      "q": "„Kérem, írja ide a nevét.\" Mi hiányzik?",
+      "jp": "ここに名前[なまえ]を＿ください。",
+      "a": "書[か]いて",
+      "wrong": [
+        "書[か]きて",
+        "書[か]きます",
+        "書[か]く"
+      ],
+      "why": "Kérés: て-alak + ください; 書[か]きます → 書[か]いて."
+    },
+    {
+      "point": 6,
+      "q": "„Miután kezet mostam, eszem.\" Mi hiányzik?",
+      "jp": "手[て]を洗[あら]って＿、食[た]べます。",
+      "a": "から",
+      "wrong": [
+        "より",
+        "まで",
+        "みて"
+      ],
+      "why": "て-alak + から = miután."
+    },
+    {
+      "point": 7,
+      "q": "Mit jelent: 使[つか]ってみてください。",
+      "a": "Próbálja ki!",
+      "wrong": [
+        "Ne használja!",
+        "Használni szeretném.",
+        "Használtam már."
+      ],
+      "why": "てみます = megteszem, hogy lássam, milyen."
+    },
+    {
+      "point": 2,
+      "q": "Hogyan mondod: „Mindkettőt szeretem.\"",
+      "a": "どちらも好[す]きです。",
+      "wrong": [
+        "どちらが好[す]きです。",
+        "どちらか好[す]きです。",
+        "いちばん好[す]きです。"
+      ],
+      "why": "どちらも = mindkettő."
+    },
+    {
+      "point": 1,
+      "q": "Melyik mondat jelenti: „Ma hidegebb van, mint tegnap.\"",
+      "a": "今日[きょう]はきのうより寒[さむ]いです。",
+      "wrong": [
+        "きのうは今日[きょう]より寒[さむ]いです。",
+        "今日[きょう]はきのうと寒[さむ]いです。",
+        "今日[きょう]はきのうがいちばん寒[さむ]いです。"
+      ],
+      "why": "Ami után より áll, ahhoz hasonlítasz: ma hidegebb, mint tegnap."
+    },
+    {
+      "point": 5,
+      "q": "Mi a 待[ま]ちます て-alakja?",
+      "a": "待[ま]って",
+      "wrong": [
+        "待[ま]ちて",
+        "待[ま]いて",
+        "待[ま]んで"
+      ],
+      "why": "い・ち・り → って."
+    },
+    {
+      "point": 3,
+      "q": "„A sportok közül melyiket szereted a legjobban?\" Mi hiányzik?",
+      "jp": "スポーツの＿で何[なに]がいちばん好[す]きですか。",
+      "a": "中[なか]",
+      "wrong": [
+        "上[うえ]",
+        "前[まえ]",
+        "下[した]"
+      ],
+      "why": "A csoportot a ～の中[なか]で adja meg."
+    },
+    {
+      "point": 1,
+      "q": "„Tokió nagyobb, mint Oszaka.\" Melyik a helyes?",
+      "a": "東京[とうきょう]は大阪[おおさか]より大[おお]きいです。",
+      "wrong": [
+        "東京[とうきょう]より大阪[おおさか]は大[おお]きいです。",
+        "東京[とうきょう]は大阪[おおさか]のほうが大[おお]きいです。",
+        "東京[とうきょう]は大阪[おおさか]より大[おお]きいよりです。"
+      ],
+      "why": "A より a hasonlítás alapja (Oszaka) után áll."
+    },
+    {
+      "point": 2,
+      "q": "Két dolog közül választatsz. Melyik kérdőszó kell?",
+      "a": "どちら",
+      "wrong": [
+        "どれ",
+        "なに",
+        "だれ"
+      ],
+      "why": "Két dolog közül mindig どちら kérdez, akár tárgy, akár ember."
+    },
+    {
+      "point": 2,
+      "q": "Azt kérdezik: コーヒーと紅茶[こうちゃ]とどちらが好[す]きですか。 Egyiket sem szereted. Mit felelsz?",
+      "a": "どちらも好[す]きじゃありません。",
+      "wrong": [
+        "どちらも好[す]きです。",
+        "どちらが好[す]きじゃありません。",
+        "どれも好[す]きです。"
+      ],
+      "why": "A どちらも + tagadás = „egyik sem\"."
+    },
+    {
+      "point": 3,
+      "q": "„Japánban melyik hely a legszebb?\" Melyik kérdőszó hiányzik?",
+      "jp": "日本[にほん]で＿がいちばんきれいですか。",
+      "a": "どこ",
+      "wrong": [
+        "どちら",
+        "だれ",
+        "いつ"
+      ],
+      "why": "Helyek közül a どこ választ."
+    },
+    {
+      "point": 4,
+      "q": "A pincér megkérdezi: 何[なに]にしますか。 Mit felelsz?",
+      "a": "うどんにします。",
+      "wrong": [
+        "うどんをします。",
+        "うどんがします。",
+        "うどんでします。"
+      ],
+      "why": "A választott dolog után に します áll."
+    },
+    {
+      "point": 6,
+      "q": "Mi a különbség? 食[た]べて、行[い]きます ↔ 食[た]べてから、行[い]きます",
+      "a": "a második azt hangsúlyozza, hogy csak evés UTÁN megyek",
+      "wrong": [
+        "a második azt jelenti: „mert eszem\"",
+        "nincs különbség",
+        "az első múlt, a második jelen idő"
+      ],
+      "why": "A てから sorrendet szab: „miután\"."
+    },
+    {
+      "point": 7,
+      "q": "Mit jelent: この料理[りょうり]を食[た]べてみたいです。",
+      "a": "Szeretném megkóstolni ezt az ételt.",
+      "wrong": [
+        "Megpróbálom megenni ezt az ételt, pedig nehéz.",
+        "Megnéztem ezt az ételt.",
+        "Meg kell ennem ezt az ételt."
+      ],
+      "why": "A ～てみます kipróbálást jelent; a みたい a vágyat fejezi ki."
+    },
+    {
+      "point": 5,
+      "q": "Egy idegent kérsz meg, hogy fényképezzen le. Melyik a legudvariasabb?",
+      "a": "写真[しゃしん]を撮[と]ってくださいませんか。",
+      "wrong": [
+        "写真[しゃしん]を撮[と]って。",
+        "写真[しゃしん]を撮[と]ります。",
+        "写真[しゃしん]を撮[と]りましょう。"
+      ],
+      "why": "A ～てくださいませんか a kérés legudvariasabb formája itt."
+    },
+    {
+      "q": "Mit kell először tenned egy japán menzán vagy rámenezőben?",
+      "a": "ételjegyet venni az automatából",
+      "wrong": [
+        "leülni, és várni a pincért",
+        "a pultnál fizetni evés után",
+        "tálcát kérni a konyhától"
+      ],
+      "why": "A 食券[しょっけん]-t az automatából veszed, és azt adod át a pultnál."
+    },
+    {
+      "point": 8,
+      "q": "Melyik a helyes sorrend egy folyamat elmondásakor?",
+      "a": "まず → それから → 最後[さいご]に",
+      "wrong": [
+        "それから → まず → 最後[さいご]に",
+        "最後[さいご]に → まず → それから",
+        "まず → 最後[さいご]に → それから"
+      ],
+      "why": "まず = először, それから = aztán, 最後[さいご]に = végül."
+    }
+  ]
+}

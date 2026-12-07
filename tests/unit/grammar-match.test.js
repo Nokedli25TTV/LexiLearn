@@ -13,8 +13,8 @@ import { findPattern, patternForms, readingText, sentenceHtml } from '../../js/f
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const ctx = { window: {} };
 vm.createContext(ctx);
-for (const f of ['grammar_notes.js', 'grammar_n3.js']) vm.runInContext(readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
-const DEKIRU = vm.runInContext('GRAMMAR_NOTES', ctx);
+for (const f of ['course_index.js', 'grammar_n3.js']) vm.runInContext(readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
+const DEKIRU = vm.runInContext('COURSE_INDEX', ctx).filter(l => !l.own); // V13.148: a leckék (az előkészítő nélkül)
 const N3 = vm.runInContext('GRAMMAR_N3', ctx);
 const practicable = p => { const f = patternForms(p.pattern); return p.ex.some(([ja]) => findPattern(ja, f)); };
 
@@ -22,7 +22,7 @@ describe('nyelvtani gyakorlás: a minta a példamondatban', () => {
   it('az N3 minden szerkezete gyakorolható, összesen legalább 330', () => {
     const n3Missing = N3.flatMap(t => t.points.filter(p => !practicable(p)).map(p => `${t.id}: ${p.pattern}`));
     expect(n3Missing).toEqual([]);
-    const dekiru = Object.values(DEKIRU).flatMap(g => g.points);
+    const dekiru = DEKIRU.flatMap(g => g.points);
     const total = N3.reduce((n, t) => n + t.points.length, 0) + dekiru.filter(practicable).length;
     expect(total).toBeGreaterThanOrEqual(330);
   });

@@ -1,0 +1,1262 @@
+{
+  "id": "l33",
+  "no": 33,
+  "book": "Dekiru 2",
+  "title": "A konyhában",
+  "lead": "Elmondod, milyennek látszik valami, hasonlítasz, megmondod, mennyire, leírod, milyen ízt, illatot, hangot érzel, és megismered a japán asztali illemet.",
+  "cando": [
+    "Elmondod a benyomásodat valamiről a kinézete alapján.",
+    "Leírod egy étel ízét, illatát, állagát.",
+    "Beszélsz az étkezési szokásokról és az illemről.",
+    "Hasonlattal írsz le egy ismeretlen ételt vagy tárgyat."
+  ],
+  "intro": [
+    "Egy ismeretlen étel előtt ülsz: még nem kóstoltad meg, csak látod, és érzed az illatát. Japánul pontosan ezt a helyzetet fejezi ki a <b>～そうです</b>: „finomnak látszik\", „csípősnek tűnik\". Nem tény, hanem benyomás — ezért kóstolás után már nem mondhatod.",
+    "Ha pedig valamit nem tudsz megnevezni, hasonlítasz: „olyan, mint a sajt\". Erre két szó szolgál: a beszélt nyelvi <b>みたい</b> és a választékosabb <b>よう</b>. A mértéket a <b>くらい</b> adja meg: „annyira tele vagyok, hogy mozdulni sem bírok\".",
+    "Az ízt, illatot, hangot a japán nem „érzi\", hanem az „történik\": <b>においがします</b>, <b>味[あじ]がします</b>, <b>音[おと]がします</b>. A lecke végén az asztali illemről is tudsz majd beszélni: mi illik, mi nem, és mit tegyél, ha valamit nem tudsz megenni."
+  ],
+  "dialogue": {
+    "title": "Szukijaki-vacsora",
+    "scene": "Jui édesanyja szukijakit főz: vékonyra szelt marhahús, zöldség és tofu édes szójaszószos lében, az asztal közepén. Anna most eszik ilyet először.",
+    "lines": [
+      {
+        "who": "Anna",
+        "jp": "わあ、いいにおいがしますね。",
+        "romaji": "Wā, ii nioi ga shimasu ne.",
+        "hu": "Hű, de jó illat van!"
+      },
+      {
+        "who": "Anya",
+        "jp": "今晩[こんばん]はすき焼[や]きですよ。もうすぐできますから、座[すわ]ってください。",
+        "romaji": "Konban wa sukiyaki desu yo. Mō sugu dekimasu kara, suwatte kudasai.",
+        "hu": "Ma este szukijaki lesz. Mindjárt kész, üljön le!"
+      },
+      {
+        "who": "Anna",
+        "jp": "おいしそう！お鍋[なべ]の中[なか]の白[しろ]いものは何[なん]ですか。チーズみたいですね。",
+        "romaji": "Oishisō! O-nabe no naka no shiroi mono wa nan desu ka. Chīzu mitai desu ne.",
+        "hu": "De jól néz ki! Mi az a fehér a lábasban? Olyan, mint a sajt."
+      },
+      {
+        "who": "Jui",
+        "jp": "豆腐[とうふ]だよ。チーズみたいに見[み]えるけど、大豆[だいず]から作[つく]るの。",
+        "romaji": "Tōfu da yo. Chīzu mitai ni mieru kedo, daizu kara tsukuru no.",
+        "hu": "Tofu. Sajtnak látszik, de szójababból készül."
+      },
+      {
+        "who": "Anya",
+        "jp": "肉[にく]は生卵[なまたまご]につけて食[た]べるんですよ。",
+        "romaji": "Niku wa namatamago ni tsukete taberu n desu yo.",
+        "hu": "A húst nyers tojásba mártva esszük."
+      },
+      {
+        "who": "Anna",
+        "jp": "えっ、生[なま]の卵[たまご]ですか。ちょっと変[へん]な味[あじ]がしそう…。",
+        "romaji": "E, nama no tamago desu ka. Chotto hen na aji ga shisō…",
+        "hu": "Nyers tojásba? Biztos furcsa íze van…"
+      },
+      {
+        "who": "Jui",
+        "jp": "そう見[み]える？食[た]べてみて。甘[あま]くて、おいしいよ。",
+        "romaji": "Sō mieru? Tabete mite. Amakute, oishii yo.",
+        "hu": "Annak látszik? Kóstold meg! Édes és finom."
+      },
+      {
+        "who": "Anna",
+        "jp": "…おいしい！肉[にく]が口[くち]の中[なか]でとけるみたいです。",
+        "romaji": "…Oishii! Niku ga kuchi no naka de tokeru mitai desu.",
+        "hu": "…Finom! A hús mintha elolvadna a számban."
+      },
+      {
+        "who": "Anya",
+        "jp": "よかった。ご飯[はん]のお茶[ちゃ]わんは、手[て]に持[も]って食[た]べてくださいね。",
+        "romaji": "Yokatta. Gohan no o-chawan wa, te ni motte tabete kudasai ne.",
+        "hu": "Örülök. A rizses csészét vegye kézbe evés közben!"
+      },
+      {
+        "who": "Anna",
+        "jp": "あ、手[て]に持[も]つんですか。ハンガリーでは、お皿[さら]を持[も]つのは行儀[ぎょうぎ]が悪[わる]いんです。",
+        "romaji": "A, te ni motsu n desu ka. Hangarī de wa, o-sara o motsu no wa gyōgi ga warui n desu.",
+        "hu": "Ja, kézbe kell venni? Magyarországon illetlenség felemelni a tányért."
+      },
+      {
+        "who": "Jui",
+        "jp": "日本[にほん]では反対[はんたい]。でも、大[おお]きいお皿[さら]は持[も]たなくてもいいよ。",
+        "romaji": "Nihon de wa hantai. Demo, ōkii o-sara wa motanakute mo ii yo.",
+        "hu": "Japánban fordítva van. De a nagy tányért nem kell felemelni."
+      },
+      {
+        "who": "Anna",
+        "jp": "おなかがいっぱいで、動[うご]けないぐらいです。ごちそうさまでした。",
+        "romaji": "Onaka ga ippai de, ugokenai gurai desu. Gochisōsama deshita.",
+        "hu": "Annyira tele vagyok, hogy mozdulni sem bírok. Köszönöm a vacsorát!"
+      },
+      {
+        "who": "Anya",
+        "jp": "全部[ぜんぶ]きれいに食[た]べてくれて、うれしいです。",
+        "romaji": "Zenbu kirei ni tabete kurete, ureshii desu.",
+        "hu": "Örülök, hogy mindent megevett."
+      }
+    ],
+    "notes": [
+      "Az <b>いいにおいがします</b> az illat érzékelése: szó szerint „jó illat történik\".",
+      "Az <b>おいしそう</b> látszat: Anna még nem kóstolta meg. A <b>変[へん]な味[あじ]がしそう</b> ige + そう: „biztos furcsa íze lehet\".",
+      "A <b>チーズみたい</b> hasonlítás; a みたい a főnév után közvetlenül áll. Ige előtt <b>みたいに</b>: チーズみたいに見[み]える.",
+      "A <b>そう見[み]える？</b> annyit tesz: „annak látszik?\" — Jui a látszatot kérdőjelezi meg.",
+      "A <b>動[うご]けないぐらい</b> mértéket fejez ki: „annyira, hogy mozdulni sem tudok\".",
+      "A <b>きれいに食[た]べる</b> azt jelenti: mindent megeszik. A háziasszony ennek örül a legjobban."
+    ]
+  },
+  "points": [
+    {
+      "title": "～そうです (látszat)",
+      "sub": "…-nak látszik",
+      "pattern": "い → そうです · な-melléknév + そうです",
+      "body": "Ránézésre alkotott benyomás. Az い-melléknév végéről lemarad az い: おいしい → おいし<b>そう</b>. Rendhagyó: いい → <b>よさそう</b>, ない → <b>なさそう</b>.",
+      "more": [
+        "A そうです itt azt fejezi ki, amit <b>ránézésre</b> gondolsz: még nem próbáltad ki, nem kóstoltad meg, nem ellenőrizted. Az い-melléknév végéről lemarad az い; a な-melléknév töve után közvetlenül áll.",
+        "Két rendhagyó alak: いい → <b>よさそう</b>, ない → <b>なさそう</b>. A tagadás ebből épül: おいしくない → おいしく<b>なさそう</b>; 元気[げんき]じゃない → 元気[げんき]じゃ<b>なさそう</b>.",
+        "Amit a szemed <b>biztosan lát</b>, arra nem mondod: a szín, a forma, a szépség tény, nem benyomás. „Pirosnak látszik\", „szépnek látszik\" helyett egyszerűen 赤[あか]いです, きれいです.",
+        "Emberre is mondható: 忙[いそが]しそうです („elfoglaltnak látszik\"), 元気[げんき]そうです („jól néz ki\"). Más érzéseiről így illik beszélni, mert azokat csak sejtheted."
+      ],
+      "tables": [
+        {
+          "caption": "A látszat そう képzése",
+          "head": [
+            "Melléknév",
+            "～そう",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "おいし<b>い</b>",
+              "おいし<b>そう</b>",
+              "finomnak látszik"
+            ],
+            [
+              "たか<b>い</b>",
+              "たか<b>そう</b>",
+              "drágának látszik"
+            ],
+            [
+              "げんき",
+              "げんき<b>そう</b>",
+              "egészségesnek látszik"
+            ],
+            [
+              "いい",
+              "<b>よさそう</b>",
+              "jónak látszik"
+            ],
+            [
+              "ない",
+              "<b>なさそう</b>",
+              "úgy néz ki, nincs"
+            ],
+            [
+              "おいしくない",
+              "おいしく<b>なさそう</b>",
+              "nem látszik finomnak"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "このケーキはおいしそうです。",
+          "romaji": "Kono kēki wa oishisō desu.",
+          "hu": "Ez a torta finomnak látszik."
+        },
+        {
+          "jp": "元気[げんき]そうですね。",
+          "romaji": "Genkisō desu ne.",
+          "hu": "Jól nézel ki!"
+        },
+        {
+          "jp": "この映画[えいが]は面白[おもしろ]くなさそうです。",
+          "romaji": "Kono eiga wa omoshirokunasasō desu.",
+          "hu": "Ez a film nem tűnik érdekesnek."
+        },
+        {
+          "jp": "このカレーは辛[から]そうですね。",
+          "romaji": "Kono karē wa karasō desu ne.",
+          "hu": "Ez a curry csípősnek látszik."
+        },
+        {
+          "jp": "そのかばんは重[おも]そうですね。持[も]ちましょうか。",
+          "romaji": "Sono kaban wa omosō desu ne. Mochimashō ka.",
+          "hu": "Az a táska nehéznek látszik. Vigyem?"
+        },
+        {
+          "jp": "時間[じかん]がなさそうですから、タクシーで行[い]きましょう。",
+          "romaji": "Jikan ga nasasō desu kara, takushī de ikimashō.",
+          "hu": "Úgy néz ki, nincs időnk: menjünk taxival!"
+        },
+        {
+          "jp": "このホテルはよさそうですね。",
+          "romaji": "Kono hoteru wa yosasō desu ne.",
+          "hu": "Ez a szálloda jónak tűnik."
+        }
+      ],
+      "notes": [
+        "A かわいい そう-alakja nem azt jelenti, „aranyosnak látszik\": a <b>かわいそう</b> önálló szó, jelentése „szegény, szánalomra méltó\".",
+        "Kóstolás után már nem そう: おいしそうです (ránézésre) → おいしいです (megkóstoltam)."
+      ],
+      "mistakes": [
+        {
+          "bad": "このホテルはいいそうです。",
+          "good": "このホテルはよさそうです。",
+          "why": "Az いい látszat-alakja よさそう. (Az いいそうです azt jelentené: „azt mondják, jó\".)"
+        },
+        {
+          "bad": "この花[はな]はきれいそうです。",
+          "good": "この花[はな]はきれいです。",
+          "why": "Amit a szemed biztosan lát, az tény, nem benyomás."
+        }
+      ]
+    },
+    {
+      "title": "ige + そうです",
+      "sub": "mindjárt…, úgy néz ki",
+      "pattern": "ige ます-tő + そうです",
+      "body": "Igével azt jelenti: a jelek szerint mindjárt megtörténik. A ます-alakból a ます marad le.",
+      "more": [
+        "Igével a そうです a ます-tőhöz járul: 降[ふ]ります → 降[ふ]り<b>そう</b>. Két árnyalata van: <b>mindjárt megtörténik</b> (a jelek már látszanak), vagy <b>várhatóan így lesz</b> (a helyzetből erre következtetsz).",
+        "Gyakori kísérője a 今[いま]にも („bármelyik pillanatban\") és a もうすぐ.",
+        "Tagadása: <b>～そうにありません</b> / ～そうもありません („nem úgy néz ki, hogy…\").",
+        "A <b>～そうになりました</b> azt jelenti: „kis híján…\", „majdnem…\" — megtörténhetett volna, de nem történt meg."
+      ],
+      "tables": [
+        {
+          "caption": "Ige + そう",
+          "head": [
+            "ます-alak",
+            "～そうです",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "ふります",
+              "ふり<b>そうです</b>",
+              "mindjárt esni fog"
+            ],
+            [
+              "おちます",
+              "おち<b>そうです</b>",
+              "mindjárt leesik"
+            ],
+            [
+              "おわります",
+              "おわり<b>そうです</b>",
+              "úgy néz ki, befejeződik"
+            ],
+            [
+              "できます",
+              "でき<b>そうです</b>",
+              "úgy néz ki, menni fog"
+            ],
+            [
+              "ふります (tagadva)",
+              "ふり<b>そうにありません</b>",
+              "nem úgy néz ki, hogy esne"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "今[いま]にも雨[あめ]が降[ふ]りそうです。",
+          "romaji": "Ima ni mo ame ga furisō desu.",
+          "hu": "Bármelyik pillanatban eleredhet az eső."
+        },
+        {
+          "jp": "荷物[にもつ]が落[お]ちそうです。",
+          "romaji": "Nimotsu ga ochisō desu.",
+          "hu": "Mindjárt leesik a csomag."
+        },
+        {
+          "jp": "ボタンが取[と]れそうです。",
+          "romaji": "Botan ga toresō desu.",
+          "hu": "Mindjárt leszakad a gomb."
+        },
+        {
+          "jp": "今日[きょう]は早[はや]く帰[かえ]れそうです。",
+          "romaji": "Kyō wa hayaku kaeresō desu.",
+          "hu": "Úgy néz ki, ma korán haza tudok menni."
+        },
+        {
+          "jp": "雨[あめ]はやみそうにありません。",
+          "romaji": "Ame wa yamisō ni arimasen.",
+          "hu": "Nem úgy néz ki, hogy eláll az eső."
+        },
+        {
+          "jp": "うれしくて、泣[な]きそうになりました。",
+          "romaji": "Ureshikute, nakisō ni narimashita.",
+          "hu": "Örömömben majdnem elsírtam magam."
+        },
+        {
+          "jp": "この仕事[しごと]は今日中[きょうじゅう]に終[お]わりそうです。",
+          "romaji": "Kono shigoto wa kyōjū ni owarisō desu.",
+          "hu": "Úgy néz ki, ez a munka még ma elkészül."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "空[そら]が暗[くら]いですね。雨[あめ]が降[ふ]るそうです。",
+          "good": "空[そら]が暗[くら]いですね。雨[あめ]が降[ふ]りそうです。",
+          "why": "A szótári alak + そうです hallomás („azt mondják, esni fog\"). Amit a jelekből látsz: ます-tő + そう."
+        }
+      ]
+    },
+    {
+      "title": "～そうな・～そうに",
+      "sub": "jelzőként, határozóként",
+      "pattern": "～そうな + főnév · ～そうに + ige",
+      "body": "A そう な-melléknévként viselkedik: főnév előtt <b>そうな</b>, ige előtt <b>そうに</b>.",
+      "more": [
+        "A そう-alak な-melléknévként viselkedik. A mondat végén <b>そうです</b>, főnév előtt <b>そうな</b>, ige előtt <b>そうに</b> áll.",
+        "A そうに azt írja le, <b>ahogyan</b> valaki valamit csinál — a kívülről látható benyomást: うれしそうに笑[わら]います („láthatóan boldogan nevet\").",
+        "Összekapcsolva: ～そう<b>で</b>、… („…-nak látszik, és…\"); ellentétben: ～そう<b>だ</b>けど、…."
+      ],
+      "tables": [
+        {
+          "caption": "A そう három alakja",
+          "head": [
+            "Hol áll?",
+            "Alak",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "a mondat végén",
+              "～そうです",
+              "この ケーキは おいし<b>そうです</b>。"
+            ],
+            [
+              "főnév előtt",
+              "～そうな",
+              "おいし<b>そうな</b> ケーキですね。"
+            ],
+            [
+              "ige előtt",
+              "～そうに",
+              "おいし<b>そうに</b> たべています。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "おいしそうなりんごですね。",
+          "romaji": "Oishisō na ringo desu ne.",
+          "hu": "De guszta alma!"
+        },
+        {
+          "jp": "子[こ]どもたちは楽[たの]しそうに遊[あそ]んでいます。",
+          "romaji": "Kodomotachi wa tanoshisō ni asonde imasu.",
+          "hu": "A gyerekek láthatóan élvezik a játékot."
+        },
+        {
+          "jp": "高[たか]そうな時計[とけい]をしていますね。",
+          "romaji": "Takasō na tokei o shite imasu ne.",
+          "hu": "Drágának látszó órád van."
+        },
+        {
+          "jp": "彼女[かのじょ]はうれしそうに笑[わら]いました。",
+          "romaji": "Kanojo wa ureshisō ni waraimashita.",
+          "hu": "Láthatóan boldogan nevetett."
+        },
+        {
+          "jp": "難[むずか]しそうな本[ほん]を読[よ]んでいますね。",
+          "romaji": "Muzukashisō na hon o yonde imasu ne.",
+          "hu": "Nehéznek látszó könyvet olvasol."
+        },
+        {
+          "jp": "犬[いぬ]が寂[さび]しそうな目[め]で見[み]ています。",
+          "romaji": "Inu ga sabishisō na me de mite imasu.",
+          "hu": "A kutya szomorú szemekkel néz."
+        },
+        {
+          "jp": "おいしそうだけど、ちょっと高[たか]そうですね。",
+          "romaji": "Oishisō da kedo, chotto takasō desu ne.",
+          "hu": "Finomnak látszik, de kicsit drágának is."
+        }
+      ]
+    },
+    {
+      "title": "～みたいな・～のような",
+      "sub": "olyan, mint…",
+      "pattern": "főnév + みたいな / のような + főnév · みたいに / のように + ige, melléknév",
+      "body": "Hasonlítás. A <b>みたい</b> beszélt nyelvi, a <b>よう</b> választékosabb; a よう előtt főnév után の áll, a みたい előtt semmi.",
+      "more": [
+        "A みたい és a よう két dolgot tud. A 31. leckében <b>következtetést</b> fejeztek ki („úgy tűnik\"). Itt <b>hasonlítanak</b>: „olyan, mint…\". A helyzet dönti el, melyikről van szó.",
+        "A よう előtt a főnév <b>の</b>-t kap (夢[ゆめ]のよう); a みたい előtt <b>semmit</b> (夢[ゆめ]みたい). A みたい beszélt nyelvi; írásban, választékos beszédben a よう illik.",
+        "Mindkettő な-melléknévként ragozódik: ～みたいです / ～のようです (a mondat végén), ～みたいな / ～のような (főnév előtt), ～みたいに / ～のように (ige, melléknév előtt).",
+        "A ～のような példát is adhat: 寿司[すし]や天[てん]ぷら<b>のような</b>料理[りょうり] = „olyan ételek, mint a szusi vagy a tempura\"."
+      ],
+      "tables": [
+        {
+          "caption": "みたい és よう",
+          "head": [
+            "",
+            "みたい (beszélt)",
+            "よう (választékos)"
+          ],
+          "rows": [
+            [
+              "a mondat végén",
+              "ゆめ<b>みたいです</b>",
+              "ゆめ<b>のようです</b>"
+            ],
+            [
+              "főnév előtt",
+              "ゆめ<b>みたいな</b> はなし",
+              "ゆめ<b>のような</b> はなし"
+            ],
+            [
+              "ige, melléknév előtt",
+              "なつ<b>みたいに</b> あつい",
+              "なつ<b>のように</b> あつい"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "夢[ゆめ]みたいな話[はなし]です。",
+          "romaji": "Yume mitai na hanashi desu.",
+          "hu": "Álomszerű történet."
+        },
+        {
+          "jp": "母[はは]のような人[ひと]になりたいです。",
+          "romaji": "Haha no yō na hito ni naritai desu.",
+          "hu": "Olyan ember szeretnék lenni, mint anyám."
+        },
+        {
+          "jp": "今日[きょう]は夏[なつ]みたいに暑[あつ]いです。",
+          "romaji": "Kyō wa natsu mitai ni atsui desu.",
+          "hu": "Ma olyan meleg van, mint nyáron."
+        },
+        {
+          "jp": "あの雲[くも]は魚[さかな]みたいですね。",
+          "romaji": "Ano kumo wa sakana mitai desu ne.",
+          "hu": "Az a felhő olyan, mint egy hal."
+        },
+        {
+          "jp": "先生[せんせい]のように上手[じょうず]に話[はな]したいです。",
+          "romaji": "Sensei no yō ni jōzu ni hanashitai desu.",
+          "hu": "Olyan jól szeretnék beszélni, mint a tanárom."
+        },
+        {
+          "jp": "寿司[すし]や天[てん]ぷらのような日本料理[にほんりょうり]が好[す]きです。",
+          "romaji": "Sushi ya tenpura no yō na Nihon ryōri ga suki desu.",
+          "hu": "Az olyan japán ételeket szeretem, mint a szusi vagy a tempura."
+        },
+        {
+          "jp": "子[こ]どもみたいなことを言[い]わないでください。",
+          "romaji": "Kodomo mitai na koto o iwanaide kudasai.",
+          "hu": "Ne beszélj úgy, mint egy gyerek!"
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "夢[ゆめ]のみたいな話[はなし]です。",
+          "good": "夢[ゆめ]みたいな話[はなし]です。",
+          "why": "A みたい előtt nincs の."
+        },
+        {
+          "bad": "母[はは]ような人[ひと]になりたいです。",
+          "good": "母[はは]のような人[ひと]になりたいです。",
+          "why": "A よう előtt a főnév の-t kap."
+        }
+      ]
+    },
+    {
+      "title": "～くらい・～ぐらい",
+      "sub": "körülbelül · annyira, hogy",
+      "pattern": "mennyiség + ぐらい · rövid alak + くらい",
+      "body": "Számmal hozzávetőleges mennyiséget ad. Mondat után mértéket fejez ki: „annyira…, hogy\". A くらい és a ぐらい felcserélhető.",
+      "more": [
+        "A くらい (vagy ぐらい — a kettő felcserélhető) három dologra jó. <b>Hozzávetőleges mennyiség</b>: 十分[じゅっぷん]ぐらい. <b>Mérték</b>: mondat után áll, és azt mondja meg, mennyire — „annyira, hogy…\". <b>Mérce</b>: これくらい, それぐらい („körülbelül ennyi\").",
+        "A mérték くらい-ja előtt rövid alak áll, gyakran ない-alak vagy たい-alak: 立[た]てない<b>ぐらい</b>疲[つか]れました; 泣[な]きたい<b>くらい</b>痛[いた]かったです. A magyarban: „annyira…, hogy…\", „majd…\".",
+        "Rákérdezni: <b>どのくらい</b> („mennyi, mennyi ideig, mekkora?\")."
+      ],
+      "tables": [
+        {
+          "caption": "A くらい három használata",
+          "head": [
+            "Mire való?",
+            "Példa",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "mennyiség",
+              "じゅっぷん<b>ぐらい</b> かかります",
+              "kb. tíz percig tart"
+            ],
+            [
+              "mérték",
+              "たてない<b>ぐらい</b> つかれました",
+              "annyira elfáradtam, hogy fel sem bírtam állni"
+            ],
+            [
+              "mérce",
+              "これ<b>くらい</b>の はこ",
+              "körülbelül ekkora doboz"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "駅[えき]まで十分[じゅっぷん]ぐらいかかります。",
+          "romaji": "Eki made juppun gurai kakarimasu.",
+          "hu": "Az állomásig körülbelül tíz perc."
+        },
+        {
+          "jp": "泣[な]きたいくらい痛[いた]かったです。",
+          "romaji": "Nakitai kurai itakatta desu.",
+          "hu": "Annyira fájt, hogy sírni tudtam volna."
+        },
+        {
+          "jp": "これくらいの大[おお]きさの箱[はこ]がほしいです。",
+          "romaji": "Kore kurai no ōkisa no hako ga hoshii desu.",
+          "hu": "Körülbelül ekkora dobozt szeretnék."
+        },
+        {
+          "jp": "立[た]てないぐらい疲[つか]れました。",
+          "romaji": "Tatenai gurai tsukaremashita.",
+          "hu": "Annyira elfáradtam, hogy fel sem bírtam állni."
+        },
+        {
+          "jp": "寝[ね]られないぐらい暑[あつ]いです。",
+          "romaji": "Nerarenai gurai atsui desu.",
+          "hu": "Olyan meleg van, hogy aludni sem lehet."
+        },
+        {
+          "jp": "涙[なみだ]が出[で]るくらい笑[わら]いました。",
+          "romaji": "Namida ga deru kurai waraimashita.",
+          "hu": "Úgy nevettem, hogy a könnyem is kicsordult."
+        },
+        {
+          "jp": "ここから空港[くうこう]まで、どのくらいかかりますか。",
+          "romaji": "Koko kara kūkō made, dono kurai kakarimasu ka.",
+          "hu": "Innen mennyi idő a repülőtér?"
+        }
+      ],
+      "notes": [
+        "Időpontnál a ごろ a szabatos (三時[さんじ]ごろ — három óra körül), időtartamnál és mennyiségnél a ぐらい (三時間[さんじかん]ぐらい — körülbelül három óra hosszat)."
+      ]
+    },
+    {
+      "title": "～がします",
+      "sub": "íz, illat, hang",
+      "pattern": "味[あじ] / におい / 音[おと] / 声[こえ] + がします",
+      "body": "Amit az érzékszerveid maguktól észlelnek: íze van, szaga van, hang hallatszik. Az észlelt dolog <b>が</b>-t kap.",
+      "more": [
+        "A します itt nem „csinál\": azt fejezi ki, hogy egy érzet <b>magától jelentkezik</b>. Csak néhány főnévvel áll: におい (szag), 香[かお]り (kellemes illat), 味[あじ] (íz), 音[おと] (hang, zaj), 声[こえ] (élőlény hangja).",
+        "Hogy milyen az érzet, azt a főnév előtti jelző mondja meg: <b>いい</b>においがします, <b>変[へん]な</b>音[おと]がします, <b>カレーの</b>においがします.",
+        "Ugyanígy állnak a testi érzetek és megérzések: 寒気[さむけ]がします (ráz a hideg), 吐[は]き気[け]がします (hányingerem van), めまいがします (szédülök), <b>気[き]がします</b> („úgy érzem, hogy…\").",
+        "Rákérdezni: どんな味[あじ]がしますか („milyen íze van?\"), 何[なん]のにおいですか („minek a szaga ez?\")."
+      ],
+      "tables": [
+        {
+          "caption": "Mi „történik\"?",
+          "head": [
+            "Főnév",
+            "～がします",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "におい",
+              "においが します",
+              "szaga van, érzem a szagát"
+            ],
+            [
+              "かおり",
+              "かおりが します",
+              "illata van"
+            ],
+            [
+              "あじ",
+              "あじが します",
+              "íze van"
+            ],
+            [
+              "おと",
+              "おとが します",
+              "hang hallatszik"
+            ],
+            [
+              "こえ",
+              "こえが します",
+              "(valakinek a) hangja hallatszik"
+            ],
+            [
+              "き",
+              "きが します",
+              "úgy érzem, hogy…"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "いいにおいがします。",
+          "romaji": "Ii nioi ga shimasu.",
+          "hu": "Jó illat van."
+        },
+        {
+          "jp": "変[へん]な音[おと]がします。",
+          "romaji": "Hen na oto ga shimasu.",
+          "hu": "Furcsa hangot hallok."
+        },
+        {
+          "jp": "このスープは魚[さかな]の味[あじ]がします。",
+          "romaji": "Kono sūpu wa sakana no aji ga shimasu.",
+          "hu": "Ennek a levesnek halíze van."
+        },
+        {
+          "jp": "台所[だいどころ]からカレーのにおいがします。",
+          "romaji": "Daidokoro kara karē no nioi ga shimasu.",
+          "hu": "A konyhából curryillat jön."
+        },
+        {
+          "jp": "外[そと]で子[こ]どもの声[こえ]がします。",
+          "romaji": "Soto de kodomo no koe ga shimasu.",
+          "hu": "Kintről gyerekhangok hallatszanak."
+        },
+        {
+          "jp": "花[はな]のいい香[かお]りがします。",
+          "romaji": "Hana no ii kaori ga shimasu.",
+          "hu": "Finom virágillat van."
+        },
+        {
+          "jp": "このお茶[ちゃ]はどんな味[あじ]がしますか。",
+          "romaji": "Kono o-cha wa donna aji ga shimasu ka.",
+          "hu": "Milyen íze van ennek a teának?"
+        },
+        {
+          "jp": "どこかで会[あ]ったような気[き]がします。",
+          "romaji": "Doko ka de atta yō na ki ga shimasu.",
+          "hu": "Olyan érzésem van, mintha már találkoztunk volna."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "いいにおいをします。",
+          "good": "いいにおいがします。",
+          "why": "Az érzet magától jelentkezik: が-t kap, nem を-t."
+        },
+        {
+          "bad": "変[へん]な音[おと]があります。",
+          "good": "変[へん]な音[おと]がします。",
+          "why": "Hangra, ízre, szagra します áll, nem あります."
+        }
+      ]
+    },
+    {
+      "title": "～のがマナーです",
+      "sub": "így illik — hogyan beszélj az illemről?",
+      "pattern": "szótári alak + のがマナーです · ～のは失礼[しつれい]です",
+      "body": "Az illemszabályt a japán a の-val főnevesített igével mondja ki: „…-ni: az az illem\". A tilalom ugyanígy épül: „…-ni: az udvariatlanság\".",
+      "more": [
+        "Ami illik: <b>～のがマナーです</b>, ～のが普通[ふつう]です („az a szokás\"). Ami nem: <b>～のは失礼[しつれい]です</b> („udvariatlanság\"), ～のは行儀[ぎょうぎ]が悪[わる]いです („illetlenség\").",
+        "Tanácsként: ～たほうがいいです, ～ないほうがいいです. Ami megengedett: ～てもいいんです. Így magyarázod el a saját országod szokásait is: ハンガリーでは、～のが普通[ふつう]です.",
+        "Ha kérdezni szeretnél: ～てもいいですか, vagy általában: どうすればいいですか („mit kell tennem?\")."
+      ],
+      "examples": [
+        {
+          "jp": "お茶[ちゃ]わんは手[て]に持[も]って食[た]べるのがマナーです。",
+          "romaji": "O-chawan wa te ni motte taberu no ga manā desu.",
+          "hu": "Az az illem, hogy a rizses csészét kézbe véve eszünk."
+        },
+        {
+          "jp": "料理[りょうり]を残[のこ]すのは失礼[しつれい]です。",
+          "romaji": "Ryōri o nokosu no wa shitsurei desu.",
+          "hu": "Udvariatlanság ételt hagyni."
+        },
+        {
+          "jp": "食事中[しょくじちゅう]に電話[でんわ]をするのは、行儀[ぎょうぎ]が悪[わる]いです。",
+          "romaji": "Shokujichū ni denwa o suru no wa, gyōgi ga warui desu.",
+          "hu": "Illetlenség evés közben telefonálni."
+        },
+        {
+          "jp": "食[た]べられないものは、先[さき]に言[い]っておいたほうがいいですよ。",
+          "romaji": "Taberarenai mono wa, saki ni itte oita hō ga ii desu yo.",
+          "hu": "Amit nem tudsz megenni, azt jobb előre megmondani."
+        },
+        {
+          "jp": "日本[にほん]では、そばは音[おと]を立[た]てて食[た]べてもいいんです。",
+          "romaji": "Nihon de wa, soba wa oto o tatete tabete mo ii n desu.",
+          "hu": "Japánban a hajdinatésztát szabad szürcsölve enni."
+        }
+      ],
+      "notes": [
+        "A <b>行儀[ぎょうぎ]</b> a viselkedés, a jó modor; a <b>マナー</b> az illemszabály; a <b>失礼[しつれい]</b> az udvariatlanság."
+      ],
+      "tip": "Ha bizonytalan vagy, figyeld a többieket — vagy kérdezz: どうすればいいですか。"
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "いいにおいですね。",
+      "romaji": "Ii nioi desu ne.",
+      "hu": "De jó illat van!"
+    },
+    {
+      "jp": "これは何[なに]が入[はい]っていますか。",
+      "romaji": "Kore wa nani ga haitte imasu ka.",
+      "hu": "Mi van ebben?"
+    },
+    {
+      "jp": "どんな味[あじ]ですか。",
+      "romaji": "Donna aji desu ka.",
+      "hu": "Milyen íze van?"
+    },
+    {
+      "jp": "辛[から]いものは苦手[にがて]なんです。",
+      "romaji": "Karai mono wa nigate na n desu.",
+      "hu": "A csípőset nem nagyon bírom."
+    },
+    {
+      "jp": "食[た]べられないものはありますか。",
+      "romaji": "Taberarenai mono wa arimasu ka.",
+      "hu": "Van, amit nem eszik?",
+      "note": "A vendéglátó kérdezi előre."
+    },
+    {
+      "jp": "味[あじ]はどうですか。",
+      "romaji": "Aji wa dō desu ka.",
+      "hu": "Milyen az íze? Ízlik?"
+    },
+    {
+      "jp": "ちょうどいいです。",
+      "romaji": "Chōdo ii desu.",
+      "hu": "Éppen jó."
+    },
+    {
+      "jp": "おかわりはいかがですか。",
+      "romaji": "Okawari wa ikaga desu ka.",
+      "hu": "Kér még egy adagot?"
+    },
+    {
+      "jp": "お会計[かいけい]をお願[ねが]いします。",
+      "romaji": "O-kaikei o onegai shimasu.",
+      "hu": "Fizetni szeretnék."
+    },
+    {
+      "jp": "別々[べつべつ]にお願[ねが]いします。",
+      "romaji": "Betsubetsu ni onegai shimasu.",
+      "hu": "Külön fizetünk."
+    }
+  ],
+  "words": [
+    {
+      "title": "Ízek",
+      "items": [
+        {
+          "jp": "甘[あま]い",
+          "romaji": "amai",
+          "hu": "édes"
+        },
+        {
+          "jp": "辛[から]い",
+          "romaji": "karai",
+          "hu": "csípős"
+        },
+        {
+          "jp": "しょっぱい",
+          "romaji": "shoppai",
+          "hu": "sós"
+        },
+        {
+          "jp": "すっぱい",
+          "romaji": "suppai",
+          "hu": "savanyú"
+        },
+        {
+          "jp": "苦[にが]い",
+          "romaji": "nigai",
+          "hu": "keserű"
+        },
+        {
+          "jp": "味[あじ]が濃[こ]い",
+          "romaji": "aji ga koi",
+          "hu": "erős ízű"
+        },
+        {
+          "jp": "味[あじ]が薄[うす]い",
+          "romaji": "aji ga usui",
+          "hu": "gyenge ízű, íztelen"
+        },
+        {
+          "jp": "脂[あぶら]っこい",
+          "romaji": "aburakkoi",
+          "hu": "zsíros"
+        }
+      ]
+    },
+    {
+      "title": "Állag és hőfok",
+      "items": [
+        {
+          "jp": "熱[あつ]い",
+          "romaji": "atsui",
+          "hu": "forró"
+        },
+        {
+          "jp": "冷[つめ]たい",
+          "romaji": "tsumetai",
+          "hu": "hideg (étel, tárgy)"
+        },
+        {
+          "jp": "ぬるい",
+          "romaji": "nurui",
+          "hu": "langyos"
+        },
+        {
+          "jp": "硬[かた]い",
+          "romaji": "katai",
+          "hu": "kemény"
+        },
+        {
+          "jp": "柔[やわ]らかい",
+          "romaji": "yawarakai",
+          "hu": "puha"
+        },
+        {
+          "jp": "新鮮[しんせん]な",
+          "romaji": "shinsen na",
+          "hu": "friss"
+        },
+        {
+          "jp": "生[なま]",
+          "romaji": "nama",
+          "hu": "nyers"
+        },
+        {
+          "jp": "臭[くさ]い",
+          "romaji": "kusai",
+          "hu": "büdös"
+        }
+      ]
+    },
+    {
+      "title": "Az asztalon",
+      "items": [
+        {
+          "jp": "お茶[ちゃ]わん",
+          "romaji": "o-chawan",
+          "hu": "rizses csésze"
+        },
+        {
+          "jp": "お椀[わん]",
+          "romaji": "o-wan",
+          "hu": "leveses csésze"
+        },
+        {
+          "jp": "お皿[さら]",
+          "romaji": "o-sara",
+          "hu": "tányér"
+        },
+        {
+          "jp": "お箸[はし]",
+          "romaji": "o-hashi",
+          "hu": "evőpálcika"
+        },
+        {
+          "jp": "鍋[なべ]",
+          "romaji": "nabe",
+          "hu": "lábas; asztalnál főzött egytálétel"
+        },
+        {
+          "jp": "醤油[しょうゆ]",
+          "romaji": "shōyu",
+          "hu": "szójaszósz"
+        },
+        {
+          "jp": "味噌汁[みそしる]",
+          "romaji": "misoshiru",
+          "hu": "miszoleves"
+        },
+        {
+          "jp": "豆腐[とうふ]",
+          "romaji": "tōfu",
+          "hu": "tofu"
+        },
+        {
+          "jp": "食[た]べ放題[ほうだい]",
+          "romaji": "tabehōdai",
+          "hu": "korlátlan fogyasztás"
+        },
+        {
+          "jp": "おかわり",
+          "romaji": "okawari",
+          "hu": "repeta"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "A csészét kézbe kell venni",
+      "text": "Japánban a rizses és a leveses <b>csészét kézbe veszik</b>, és a szájhoz közel emelve esznek belőle: aki az asztalon hagyja, és fölé hajol, az illetlenül eszik. A nagy, lapos tányér viszont az asztalon marad. A levest a csészéből isszák, kanál nélkül; a betétet pálcikával eszik ki belőle. Koreában éppen fordítva illik: ott a csésze az asztalon marad — a szomszédos országok szokásai sem egyformák."
+    },
+    {
+      "title": "Mindent megenni",
+      "text": "A vendég azzal fejezi ki a háláját, hogy <b>mindent megeszik</b>: a tányéron hagyott étel azt sugallja, hogy nem ízlett. Ha valamit nem ehetsz meg, a legjobb <b>előre megmondani</b>; ha már eléd tették, kérj elnézést. Az étel ízét a vendég nem bírálja, és nem sózza meg az asztalnál: azzal a szakácsot bántaná meg."
+    },
+    {
+      "title": "Fizetés borravaló nélkül",
+      "text": "A japán éttermek többségében a számlát az asztalra teszik, és távozáskor a <b>pénztárnál</b> fizetsz. <b>Borravalót nem adnak</b>: a jó kiszolgálás az árban benne van, a pincér a visszajárót utánad is viszi. Társaságban gyakran egyenlően osztják el a számlát — ennek neve 割[わ]り勘[かん]."
+    },
+    {
+      "title": "A szusi útja",
+      "text": "A szusi őse nem étel volt, hanem <b>tartósítási eljárás</b>: a halat erjedő rizs közé tették. A ma ismert, kézzel formázott falat a 19. században született Edóban, a mai Tokióban, utcai gyorsételként. Hagyományosan kézzel eszik, de pálcikával is szabad. A futószalagos szusiétterem a 20. század második felében terjedt el — és vele a szusi az egész világon."
+    }
+  ],
+  "reading": {
+    "title": "すき焼[や]きの夜[よる]",
+    "titleHu": "Szukijaki-est",
+    "text": [
+      {
+        "jp": "きのう、ユイさんの家[いえ]で晩[ばん]ごはんをごちそうになりました。",
+        "hu": "Tegnap Juiéknál vacsoráztam."
+      },
+      {
+        "jp": "台所[だいどころ]から、いいにおいがしました。",
+        "hu": "A konyhából jó illat áradt."
+      },
+      {
+        "jp": "テーブルの上[うえ]には、おいしそうな料理[りょうり]がたくさん並[なら]んでいました。",
+        "hu": "Az asztalon sok ínycsiklandó étel sorakozott."
+      },
+      {
+        "jp": "お母[かあ]さんは三十分[さんじゅっぷん]ぐらいで全部[ぜんぶ]作[つく]りました。プロのような人[ひと]です。",
+        "hu": "Az anyukája körülbelül fél óra alatt elkészítette mindet. Olyan, mint egy profi."
+      },
+      {
+        "jp": "鍋[なべ]の中[なか]の肉[にく]は柔[やわ]らかそうでした。",
+        "hu": "A lábosban a hús puhának látszott.",
+        "par": true
+      },
+      {
+        "jp": "豆腐[とうふ]は箸[はし]から落[お]ちそうで、食[た]べるのが難[むずか]しかったです。",
+        "hu": "A tofu majdnem leesett a pálcikáról, nehéz volt megenni."
+      },
+      {
+        "jp": "日本[にほん]では、お茶[ちゃ]わんを手[て]に持[も]って食[た]べるのがマナーです。",
+        "hu": "Japánban az az illem, hogy a rizsestálkát kézbe véve eszünk."
+      },
+      {
+        "jp": "ユイさんの弟[おとうと]さんは、うれしそうにごはんを三杯[さんばい]食[た]べました。",
+        "hu": "Jui öccse boldogan megevett három tál rizst.",
+        "par": true
+      }
+    ],
+    "words": [
+      {
+        "jp": "ごちそうになります",
+        "hu": "megvendégelik"
+      },
+      {
+        "jp": "におい",
+        "hu": "illat, szag"
+      },
+      {
+        "jp": "プロ",
+        "hu": "profi"
+      },
+      {
+        "jp": "落[お]ちます",
+        "hu": "leesik"
+      },
+      {
+        "jp": "マナー",
+        "hu": "illem"
+      },
+      {
+        "jp": "三杯[さんばい]",
+        "hu": "három tál"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mit vett észre Anna először?",
+        "a": "Jó illat jött a konyhából",
+        "wrong": [
+          "Zene szólt a nappaliból",
+          "Hideg volt a házban",
+          "Odaégett a vacsora"
+        ],
+        "why": "台所[だいどころ]から、いいにおいがしました: a ～がします érzékelést fejez ki (illat, hang, íz)."
+      },
+      {
+        "q": "Mennyi idő alatt készült el a vacsora?",
+        "a": "Körülbelül fél óra alatt",
+        "wrong": [
+          "Több mint három óra alatt",
+          "Tíz perc alatt",
+          "Egy egész délután"
+        ],
+        "why": "三十分[さんじゅっぷん]ぐらいで全部[ぜんぶ]作[つく]りました: a ぐらい = „körülbelül\"."
+      },
+      {
+        "q": "Miért volt nehéz megenni a tofut?",
+        "a": "Mert majdnem leesett a pálcikáról",
+        "wrong": [
+          "Mert túl forró volt",
+          "Mert túl kemény volt",
+          "Mert Annának nem ízlett a szójaszósz"
+        ],
+        "why": "箸[はし]から落[お]ちそうで: ige + そうです = „mindjárt megtörténik, úgy néz ki\"."
+      },
+      {
+        "q": "Mi az illem Japánban a szöveg szerint?",
+        "a": "A rizsestálkát kézbe véve enni",
+        "wrong": [
+          "A tálkát az asztalon hagyni",
+          "Csendben, beszéd nélkül enni",
+          "A rizst a végére hagyni"
+        ],
+        "why": "お茶[ちゃ]わんを手[て]に持[も]って食[た]べるのがマナーです."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Ez a torta finomnak látszik.\" Mi hiányzik?",
+      "jp": "このケーキは＿です。",
+      "a": "おいしそう",
+      "wrong": [
+        "おいしいそう",
+        "おいしくそう",
+        "おいしさそう"
+      ],
+      "why": "Látszat: az い lemarad, おいしそう. (Az おいしいそうです azt jelenti: azt hallottam, finom.)"
+    },
+    {
+      "point": 1,
+      "q": "Mi az いい „…-nak látszik\" alakja?",
+      "a": "よさそう",
+      "wrong": [
+        "いそう",
+        "いいそう",
+        "よそう"
+      ],
+      "why": "Az いい rendhagyó: よさそう."
+    },
+    {
+      "point": 2,
+      "q": "„Mindjárt leesik a csomag.\" Mi hiányzik?",
+      "jp": "荷物[にもつ]が＿そうです。",
+      "a": "落[お]ち",
+      "wrong": [
+        "落[お]ちる",
+        "落[お]ちて",
+        "落[お]ちた"
+      ],
+      "why": "Ige ます-tő + そうです: 落[お]ちます → 落[お]ち."
+    },
+    {
+      "point": 3,
+      "q": "„A gyerekek láthatóan élvezik a játékot.\" Mi hiányzik?",
+      "jp": "子[こ]どもたちは楽[たの]し＿遊[あそ]んでいます。",
+      "a": "そうに",
+      "wrong": [
+        "そうな",
+        "そうで",
+        "そうだ"
+      ],
+      "why": "Ige előtt: そうに."
+    },
+    {
+      "point": 4,
+      "q": "„Olyan ember szeretnék lenni, mint anyám.\" Mi hiányzik?",
+      "jp": "母[はは]＿人[ひと]になりたいです。",
+      "a": "のような",
+      "wrong": [
+        "みたい",
+        "ような",
+        "そうな"
+      ],
+      "why": "Főnév + のような + főnév."
+    },
+    {
+      "point": 4,
+      "q": "„Ma olyan meleg van, mint nyáron.\" Mi hiányzik?",
+      "jp": "今日[きょう]は夏[なつ]＿暑[あつ]いです。",
+      "a": "みたいに",
+      "wrong": [
+        "みたいな",
+        "そうに",
+        "ぐらいな"
+      ],
+      "why": "Melléknév előtt: みたいに."
+    },
+    {
+      "point": 6,
+      "q": "„Jó illat van.\" Mi hiányzik?",
+      "jp": "いいにおい＿します。",
+      "a": "が",
+      "wrong": [
+        "を",
+        "に",
+        "で"
+      ],
+      "why": "Érzékelés: ～がします."
+    },
+    {
+      "point": 6,
+      "q": "Mit jelent: 変[へん]な音[おと]がします。",
+      "a": "Furcsa hangot hallok.",
+      "wrong": [
+        "Furcsa hangot adok ki.",
+        "Furcsa a zene.",
+        "Nem hallok semmit."
+      ],
+      "why": "音[おと]がします: hang hallatszik."
+    },
+    {
+      "point": 5,
+      "q": "„Annyira fájt, hogy sírni tudtam volna.\" Mi hiányzik?",
+      "jp": "泣[な]きたい＿痛[いた]かったです。",
+      "a": "くらい",
+      "wrong": [
+        "そう",
+        "みたい",
+        "ばかり"
+      ],
+      "why": "Mérték: rövid alak + くらい."
+    },
+    {
+      "point": 1,
+      "q": "Mit jelent: この映画[えいが]は面白[おもしろ]くなさそうです。",
+      "a": "Ez a film nem tűnik érdekesnek.",
+      "wrong": [
+        "Azt hallottam, ez a film nem érdekes.",
+        "Ez a film biztosan érdekes.",
+        "Ez a film érdekesnek tűnik."
+      ],
+      "why": "～くない → ～くなさそう: nem látszik olyannak."
+    },
+    {
+      "point": 1,
+      "q": "Mi a ない „úgy néz ki, nincs\" alakja?",
+      "a": "なさそう",
+      "wrong": [
+        "ないそう",
+        "なそう",
+        "なくそう"
+      ],
+      "why": "Rendhagyó: ない → なさそう, いい → よさそう."
+    },
+    {
+      "point": 1,
+      "q": "Megkóstoltad az ételt, és finom. Mit mondasz?",
+      "a": "おいしいです。",
+      "wrong": [
+        "おいしそうです。",
+        "おいしいそうです。",
+        "おいしいようです。"
+      ],
+      "why": "A そう csak a látszatra való; ha megkóstoltad, tényt közölsz."
+    },
+    {
+      "point": 1,
+      "q": "Mit jelent: かわいそうです。",
+      "a": "Szegény, sajnálom.",
+      "wrong": [
+        "Aranyosnak látszik.",
+        "Azt mondják, aranyos.",
+        "Nem aranyos."
+      ],
+      "why": "A かわいそう önálló szó: „szánalomra méltó\"."
+    },
+    {
+      "point": 2,
+      "q": "„Nem úgy néz ki, hogy eláll az eső.\" Mi hiányzik?",
+      "jp": "雨[あめ]はやみ＿。",
+      "a": "そうにありません",
+      "wrong": [
+        "ないそうです",
+        "ようにありません",
+        "らしくありません"
+      ],
+      "why": "Az ige + そう tagadása: ～そうにありません."
+    },
+    {
+      "point": 2,
+      "q": "„Örömömben majdnem elsírtam magam.\" Mi hiányzik?",
+      "jp": "うれしくて、泣[な]き＿なりました。",
+      "a": "そうに",
+      "wrong": [
+        "そうな",
+        "そうで",
+        "ように"
+      ],
+      "why": "～そうになりました: „kis híján…\"."
+    },
+    {
+      "point": 4,
+      "q": "Melyik mondat helyes?",
+      "a": "夢[ゆめ]みたいな話[はなし]ですね。",
+      "wrong": [
+        "夢[ゆめ]のみたいな話[はなし]ですね。",
+        "夢[ゆめ]ような話[はなし]ですね。",
+        "夢[ゆめ]みたいの話[はなし]ですね。"
+      ],
+      "why": "A みたい előtt nincs の; főnév előtt みたいな."
+    },
+    {
+      "point": 5,
+      "q": "„Annyira elfáradtam, hogy fel sem bírtam állni.\" Mi hiányzik?",
+      "jp": "立[た]てない＿疲[つか]れました。",
+      "a": "ぐらい",
+      "wrong": [
+        "ごろ",
+        "だけ",
+        "しか"
+      ],
+      "why": "Mérték: rövid alak + ぐらい — „annyira, hogy…\"."
+    },
+    {
+      "point": 6,
+      "q": "„A konyhából curryillat jön.\" Mi hiányzik?",
+      "jp": "台所[だいどころ]からカレーのにおい＿。",
+      "a": "がします",
+      "wrong": [
+        "をします",
+        "があります",
+        "になります"
+      ],
+      "why": "Szag, íz, hang: ～がします."
+    },
+    {
+      "point": 6,
+      "q": "Mit jelent: どこかで会[あ]ったような気[き]がします。",
+      "a": "Olyan érzésem van, mintha már találkoztunk volna.",
+      "wrong": [
+        "Biztosan találkoztunk már valahol.",
+        "Soha nem találkoztunk.",
+        "Szeretnék találkozni önnel valahol."
+      ],
+      "why": "A 気[き]がします megérzést fejez ki: „úgy érzem\"."
+    },
+    {
+      "point": 7,
+      "q": "Japánban melyik edényt illik kézbe venni evés közben?",
+      "a": "A rizses és a leveses csészét.",
+      "wrong": [
+        "A nagy, lapos tányért.",
+        "Egyiket sem.",
+        "Csak a teáscsészét."
+      ],
+      "why": "A csészét a szájhoz emelve esznek; a nagy tányér az asztalon marad."
+    }
+  ]
+}

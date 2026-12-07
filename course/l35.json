@@ -1,0 +1,1206 @@
+{
+  "id": "l35",
+  "no": 35,
+  "book": "Dekiru 2",
+  "title": "Hogyan kell?",
+  "lead": "Megnevezed, hogyan kell valamit csinálni, kifejezed, hogy valami vagy valaki más helyett áll, leírod a változatlanul hagyott állapotot, összeveted az előnyöket a hátrányokkal, és japánul használod a számítógépet.",
+  "cando": [
+    "Megkérdezed, hogyan kell használni, elkészíteni, kitölteni valamit.",
+    "Japán nyelvű számítógépet használsz, és japánul gépelsz.",
+    "Elmondod, mit használsz valami helyett, és ki kit helyettesít.",
+    "Összeveted valaminek az előnyeit és a hátrányait."
+  ],
+  "intro": [
+    "A lecke első szava apró, de mindenütt ott van: a <b>～方[かた]</b>. Az igéből főnevet csinál — „a mód, ahogyan\" —, és ezzel kérdezel rá bármire, amit nem tudsz: 使[つか]い方[かた] (hogyan kell használni), 読[よ]み方[かた] (hogyan kell olvasni), 行[い]き方[かた] (hogyan lehet odajutni).",
+    "A második téma a <b>helyettesítés</b>: papírszótár helyett internetes szótár, levél helyett e-mail, a beteg kolléga helyett te. Erre három rokon kifejezés szolgál — ～の代[か]わりに, ige + 代[か]わりに, ～に代[か]わって —, amelyek hangnemben és jelentésben térnek el.",
+    "A harmadik a <b>～まま</b>: egy állapot úgy marad, ahogy van — égve hagyott villany, cipőben belépni, nyersen megenni. A lecke helyzete a számítógép és az internet a tanulásban: megtanulsz japánul gépelni, és összevetni az előnyöket a hátrányokkal."
+  ],
+  "dialogue": {
+    "title": "A könyvtár gépénél",
+    "scene": "Anna Jui egyetemének könyvtárában szeretné kinyomtatni a jelentkezési lapját. Előbb a könyvtáros segít neki, aztán Jui.",
+    "lines": [
+      {
+        "who": "Anna",
+        "jp": "すみません、このパソコンの使[つか]い方[かた]を教[おし]えていただけませんか。",
+        "romaji": "Sumimasen, kono pasokon no tsukaikata o oshiete itadakemasen ka.",
+        "hu": "Elnézést, megmutatná, hogyan kell használni ezt a gépet?"
+      },
+      {
+        "who": "Könyvtáros",
+        "jp": "はい。まず、電源[でんげん]を入[い]れて、ここに学生番号[がくせいばんごう]を入力[にゅうりょく]します。",
+        "romaji": "Hai. Mazu, dengen o irete, koko ni gakusei bangō o nyūryoku shimasu.",
+        "hu": "Hogyne. Először bekapcsolja, és ide beírja a diákazonosítót."
+      },
+      {
+        "who": "Anna",
+        "jp": "私[わたし]は学生[がくせい]じゃないんですが…。",
+        "romaji": "Watashi wa gakusei ja nai n desu ga…",
+        "hu": "Én nem vagyok itteni diák…"
+      },
+      {
+        "who": "Könyvtáros",
+        "jp": "では、学生番号[がくせいばんごう]の代[か]わりに、この番号[ばんごう]を使[つか]ってください。",
+        "romaji": "Dewa, gakusei bangō no kawari ni, kono bangō o tsukatte kudasai.",
+        "hu": "Akkor a diákazonosító helyett ezt a számot használja."
+      },
+      {
+        "who": "Anna",
+        "jp": "ありがとうございます。あの、印刷[いんさつ]のし方[かた]がわからないんですが…。",
+        "romaji": "Arigatō gozaimasu. Ano, insatsu no shikata ga wakaranai n desu ga…",
+        "hu": "Köszönöm. És nem tudom, hogyan kell nyomtatni…"
+      },
+      {
+        "who": "Könyvtáros",
+        "jp": "このボタンを押[お]すと、二階[にかい]のプリンターから出[で]てきます。ログインしたまま、席[せき]を離[はな]れないでくださいね。",
+        "romaji": "Kono botan o osu to, nikai no purintā kara dete kimasu. Roguin shita mama, seki o hanarenaide kudasai ne.",
+        "hu": "Ha megnyomja ezt a gombot, az emeleti nyomtatóból jön ki. Bejelentkezve ne hagyja ott a gépet!"
+      },
+      {
+        "who": "Jui",
+        "jp": "アンナさん、日本語[にほんご]の入力[にゅうりょく]は大丈夫[だいじょうぶ]？",
+        "romaji": "Anna-san, Nihongo no nyūryoku wa daijōbu?",
+        "hu": "Anna, megy a japán gépelés?"
+      },
+      {
+        "who": "Anna",
+        "jp": "小[ちい]さい「っ」の打[う]ち方[かた]がわからないの。",
+        "romaji": "Chiisai \"tsu\" no uchikata ga wakaranai no.",
+        "hu": "Nem tudom, hogyan kell beütni a kis „cu\"-t."
+      },
+      {
+        "who": "Jui",
+        "jp": "次[つぎ]の文字[もじ]を二回[にかい]打[う]つの。簡単[かんたん]でしょう？",
+        "romaji": "Tsugi no moji o nikai utsu no. Kantan deshō?",
+        "hu": "A következő betűt kétszer ütöd le. Egyszerű, ugye?"
+      },
+      {
+        "who": "Anna",
+        "jp": "本当[ほんとう]だ。それから、読[よ]めない漢字[かんじ]が多[おお]くて…。",
+        "romaji": "Hontō da. Sore kara, yomenai kanji ga ōkute…",
+        "hu": "Tényleg. Meg aztán sok a kanji, amit nem tudok elolvasni…"
+      },
+      {
+        "who": "Jui",
+        "jp": "じゃあ、紙[かみ]の辞書[じしょ]の代[か]わりに、このサイトを使[つか]ってみて。漢字[かんじ]に読[よ]み方[かた]をつけてくれるよ。",
+        "romaji": "Jā, kami no jisho no kawari ni, kono saito o tsukatte mite. Kanji ni yomikata o tsukete kureru yo.",
+        "hu": "Akkor a papírszótár helyett próbáld ki ezt az oldalt. Odaírja a kanjik fölé az olvasatot."
+      },
+      {
+        "who": "Anna",
+        "jp": "便利[べんり]だね！でも、辞書[じしょ]を引[ひ]かないままだと、漢字[かんじ]が覚[おぼ]えられないかも。",
+        "romaji": "Benri da ne! Demo, jisho o hikanai mama da to, kanji ga oboerarenai kamo.",
+        "hu": "De praktikus! Csak ha soha nem szótárazom, lehet, hogy nem jegyzem meg a kanjikat."
+      },
+      {
+        "who": "Jui",
+        "jp": "そうだね。便利[べんり]なのは長所[ちょうしょ]だけど、自分[じぶん]で書[か]かないと忘[わす]れてしまうのが短所[たんしょ]だね。",
+        "romaji": "Sō da ne. Benri na no wa chōsho da kedo, jibun de kakanai to wasurete shimau no ga tansho da ne.",
+        "hu": "Igaz. Az előnye, hogy kényelmes; a hátránya, hogy ha nem írod le magad, elfelejted."
+      }
+    ],
+    "notes": [
+      "Négy ～方[かた] egy beszélgetésben: <b>使[つか]い方[かた]</b> (a használat módja), <b>印刷[いんさつ]のし方[かた]</b> (a nyomtatás módja), <b>打[う]ち方[かた]</b> (a beütés módja), <b>読[よ]み方[かた]</b> (olvasat).",
+      "A <b>～の代[か]わりに</b> kétszer is egyszerű helyettesítés: a diákazonosító helyett egy másik szám, a papírszótár helyett egy weboldal.",
+      "A <b>ログインしたまま</b>: „bejelentkezve hagyva\" — a た-alak + まま azt jelzi, hogy az állapot fennmarad, pedig nem kellene.",
+      "A <b>引[ひ]かないままだと</b> ない-alak + まま: „ha úgy marad, hogy nem szótárazom\". A 辞書[じしょ]を引[ひ]く a szótárhasználat állandó kifejezése.",
+      "Az utolsó mondat mintát ad az összevetéshez: ～のは<b>長所[ちょうしょ]</b>だけど、～のが<b>短所[たんしょ]</b>だ."
+    ]
+  },
+  "points": [
+    {
+      "title": "～かた",
+      "sub": "a mód, ahogyan",
+      "pattern": "ige ます-tő + 方[かた]",
+      "body": "A ます-tőhöz járuló <b>方[かた]</b> főnevet képez: „a csinálás módja\". Mivel főnév lett belőle, az eredeti tárgy を helyett <b>の</b>-t kap.",
+      "more": [
+        "A 方[かた] a ます-tőhöz járul: 読[よ]みます → 読[よ]み方[かた]. A する-igéknél: 予約[よやく]します → 予約[よやく]<b>のし方[かた]</b>.",
+        "Az ige eredeti partikulái megváltoznak, mert a 方[かた] főnév. A tárgy を-ja és az alany が-ja <b>の</b>-ra vált; a többi partikula megmarad, és の járul hozzá: 駅[えき]<b>への</b>行[い]き方[かた], 先生[せんせい]<b>との</b>話[はな]し方[かた].",
+        "Nemcsak kézzelfogható műveletre jó: 考[かんが]え方[かた] (gondolkodásmód), 言[い]い方[かた] (szóhasználat, ahogy valamit mondasz), 生[い]き方[かた] (életmód), やり方[かた] (a módszer)."
+      ],
+      "tables": [
+        {
+          "caption": "Igéből „mód\"",
+          "head": [
+            "Ige",
+            "～方",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "つかいます",
+              "つかい<b>かた</b>",
+              "a használat módja"
+            ],
+            [
+              "つくります",
+              "つくり<b>かた</b>",
+              "az elkészítés módja"
+            ],
+            [
+              "よみます",
+              "よみ<b>かた</b>",
+              "olvasat"
+            ],
+            [
+              "かきます",
+              "かき<b>かた</b>",
+              "írásmód"
+            ],
+            [
+              "いきます",
+              "いき<b>かた</b>",
+              "odajutás módja"
+            ],
+            [
+              "よやくします",
+              "よやくの し<b>かた</b>",
+              "a foglalás módja"
+            ],
+            [
+              "かんがえます",
+              "かんがえ<b>かた</b>",
+              "gondolkodásmód"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "この漢字[かんじ]の読[よ]み方[かた]を教[おし]えてください。",
+          "romaji": "Kono kanji no yomikata o oshiete kudasai.",
+          "hu": "Mondja meg, kérem, hogyan kell olvasni ezt a kanjit."
+        },
+        {
+          "jp": "切符[きっぷ]の買[か]い方[かた]がわかりません。",
+          "romaji": "Kippu no kaikata ga wakarimasen.",
+          "hu": "Nem tudom, hogyan kell jegyet venni."
+        },
+        {
+          "jp": "パソコンの使[つか]い方[かた]を習[なら]いました。",
+          "romaji": "Pasokon no tsukaikata o naraimashita.",
+          "hu": "Megtanultam használni a számítógépet."
+        },
+        {
+          "jp": "駅[えき]への行[い]き方[かた]を教[おし]えてください。",
+          "romaji": "Eki e no ikikata o oshiete kudasai.",
+          "hu": "Kérem, mondja meg, hogyan jutok el az állomásra!"
+        },
+        {
+          "jp": "この料理[りょうり]の作[つく]り方[かた]を知[し]っていますか。",
+          "romaji": "Kono ryōri no tsukurikata o shitte imasu ka.",
+          "hu": "Tudja, hogyan készül ez az étel?"
+        },
+        {
+          "jp": "予約[よやく]のし方[かた]がよくわかりません。",
+          "romaji": "Yoyaku no shikata ga yoku wakarimasen.",
+          "hu": "Nem igazán tudom, hogyan kell foglalni."
+        },
+        {
+          "jp": "その言[い]い方[かた]は失礼[しつれい]ですよ。",
+          "romaji": "Sono iikata wa shitsurei desu yo.",
+          "hu": "Így mondani udvariatlan."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "漢字[かんじ]を読[よ]み方[かた]",
+          "good": "漢字[かんじ]の読[よ]み方[かた]",
+          "why": "A 方[かた] főnév: a tárgy を helyett の-t kap."
+        },
+        {
+          "bad": "使[つか]う方[かた]",
+          "good": "使[つか]い方[かた]",
+          "why": "A 方[かた] a ます-tőhöz járul, nem a szótári alakhoz."
+        }
+      ]
+    },
+    {
+      "title": "～のかわりに",
+      "sub": "helyett (főnév)",
+      "pattern": "főnév + のかわりに",
+      "body": "Egy dolog vagy ember egy másik helyére lép.",
+      "more": [
+        "A 代[か]わり főnév: „helyettesítő, pótlék\". A <b>～の代[か]わりに</b> azt jelenti: a megszokott dolog vagy ember helyére egy másik lép.",
+        "Önállóan is áll: 私[わたし]が<b>代[か]わりに</b>行[い]きます („majd én megyek helyette\"). Főnév előtt: <b>代[か]わりの</b>人[ひと] („helyettes\").",
+        "Kéréshez is jó: ～の代[か]わりに…てくれませんか („megtenné helyette?\")."
+      ],
+      "examples": [
+        {
+          "jp": "砂糖[さとう]のかわりに、はちみつを使[つか]います。",
+          "romaji": "Satō no kawari ni, hachimitsu o tsukaimasu.",
+          "hu": "Cukor helyett mézet használok."
+        },
+        {
+          "jp": "父[ちち]のかわりに、私[わたし]が行[い]きます。",
+          "romaji": "Chichi no kawari ni, watashi ga ikimasu.",
+          "hu": "Apám helyett én megyek."
+        },
+        {
+          "jp": "今日[きょう]はごはんのかわりにパンを食[た]べました。",
+          "romaji": "Kyō wa gohan no kawari ni pan o tabemashita.",
+          "hu": "Ma rizs helyett kenyeret ettem."
+        },
+        {
+          "jp": "現金[げんきん]の代[か]わりに、カードで払[はら]いました。",
+          "romaji": "Genkin no kawari ni, kādo de haraimashita.",
+          "hu": "Készpénz helyett kártyával fizettem."
+        },
+        {
+          "jp": "今日[きょう]は行[い]けないので、弟[おとうと]が代[か]わりに行[い]きます。",
+          "romaji": "Kyō wa ikenai node, otōto ga kawari ni ikimasu.",
+          "hu": "Ma nem tudok menni, úgyhogy az öcsém megy helyettem."
+        },
+        {
+          "jp": "すみません、私[わたし]の代[か]わりに電話[でんわ]に出[で]てくれませんか。",
+          "romaji": "Sumimasen, watashi no kawari ni denwa ni dete kuremasen ka.",
+          "hu": "Elnézést, felvennéd helyettem a telefont?"
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "砂糖[さとう]代[か]わりに、はちみつを使[つか]います。",
+          "good": "砂糖[さとう]の代[か]わりに、はちみつを使[つか]います。",
+          "why": "Főnév és 代[か]わりに közé の kell."
+        }
+      ]
+    },
+    {
+      "title": "ige + かわりに",
+      "sub": "ahelyett, hogy · cserébe",
+      "pattern": "szótári alak + かわりに",
+      "body": "Igével két jelentése van: „ahelyett, hogy megtenném\", illetve „cserébe azért, hogy…\" (viszonzás).",
+      "more": [
+        "Igével a 代[か]わりに két dolgot jelenthet. <b>Ahelyett, hogy…</b>: az első cselekvés elmarad, a második történik meg helyette.",
+        "<b>Cserébe, viszonzásul</b>: az első megtörténik, és a második ellensúlyozza — szívességért szívesség.",
+        "Melléknévvel <b>előnyt és hátrányt</b> mér össze: ～代[か]わりに… („…, viszont…\"). Így mondod el, hogy valaminek két oldala van."
+      ],
+      "tables": [
+        {
+          "caption": "A 代わりに három jelentése",
+          "head": [
+            "Jelentés",
+            "Példa",
+            "Magyarul"
+          ],
+          "rows": [
+            [
+              "ahelyett, hogy",
+              "でんわする <b>かわりに</b>、メールを おくります。",
+              "Telefonálás helyett e-mailt küldök."
+            ],
+            [
+              "cserébe",
+              "おしえてもらう <b>かわりに</b>、えいごを おしえます。",
+              "Cserébe én angolra tanítom."
+            ],
+            [
+              "viszont",
+              "せまい <b>かわりに</b>、やすいです。",
+              "Kicsi, viszont olcsó."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "電話[でんわ]するかわりに、メールを送[おく]りました。",
+          "romaji": "Denwa suru kawari ni, mēru o okurimashita.",
+          "hu": "Telefonálás helyett e-mailt küldtem."
+        },
+        {
+          "jp": "映画[えいが]を見[み]に行[い]くかわりに、家[うち]でビデオを見[み]ました。",
+          "romaji": "Eiga o mi ni iku kawari ni, uchi de bideo o mimashita.",
+          "hu": "Ahelyett, hogy moziba mentem volna, otthon néztem filmet."
+        },
+        {
+          "jp": "日本語[にほんご]を教[おし]えてもらうかわりに、英語[えいご]を教[おし]えます。",
+          "romaji": "Nihongo o oshiete morau kawari ni, eigo o oshiemasu.",
+          "hu": "Cserébe azért, hogy japánra tanít, én angolra tanítom."
+        },
+        {
+          "jp": "外食[がいしょく]する代[か]わりに、家[いえ]で作[つく]ることにしました。",
+          "romaji": "Gaishoku suru kawari ni, ie de tsukuru koto ni shimashita.",
+          "hu": "Úgy döntöttem, étterem helyett otthon főzök."
+        },
+        {
+          "jp": "この部屋[へや]は狭[せま]い代[か]わりに、家賃[やちん]が安[やす]いです。",
+          "romaji": "Kono heya wa semai kawari ni, yachin ga yasui desu.",
+          "hu": "Ez a szoba kicsi, cserébe olcsó a bérleti díja."
+        },
+        {
+          "jp": "手伝[てつだ]ってもらった代[か]わりに、昼[ひる]ご飯[はん]をごちそうしました。",
+          "romaji": "Tetsudatte moratta kawari ni, hirugohan o gochisō shimashita.",
+          "hu": "Segített, cserébe meghívtam ebédre."
+        }
+      ]
+    },
+    {
+      "title": "～にかわって",
+      "sub": "valaki helyett, képviseletében",
+      "pattern": "személy + にかわって",
+      "body": "Választékosabb kifejezés: valaki más nevében, az ő feladatát átvéve teszel valamit.",
+      "more": [
+        "A に代[か]わって <b>választékosabb</b>, és többet mond a puszta helyettesítésnél: valaki <b>átveszi a másik szerepét</b>, a nevében jár el. Hivatalos helyzetben, beszédben, bejelentésben gyakori.",
+        "Dolgokra is mondható, ha az új <b>felváltja</b> a régit: egy korszak eszköze helyébe egy másik lép.",
+        "A の代[か]わりに mindennapi, alkalmi csere; a に代[か]わって szerepcsere vagy korszakváltás."
+      ],
+      "tables": [
+        {
+          "caption": "Két „helyett\"",
+          "head": [
+            "",
+            "Hangnem",
+            "Mire való?"
+          ],
+          "rows": [
+            [
+              "～の かわりに",
+              "hétköznapi",
+              "alkalmi helyettesítés: tárgy, ember"
+            ],
+            [
+              "～に かわって",
+              "választékos",
+              "szerep átvétele; a régit felváltja az új"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "社長[しゃちょう]にかわって、私[わたし]がごあいさつします。",
+          "romaji": "Shachō ni kawatte, watashi ga goaisatsu shimasu.",
+          "hu": "Az igazgató helyett én mondok köszöntőt."
+        },
+        {
+          "jp": "母[はは]にかわって、姉[あね]が料理[りょうり]を作[つく]りました。",
+          "romaji": "Haha ni kawatte, ane ga ryōri o tsukurimashita.",
+          "hu": "Anyám helyett a nővérem főzött."
+        },
+        {
+          "jp": "先生[せんせい]にかわって、田中[たなか]さんが説明[せつめい]しました。",
+          "romaji": "Sensei ni kawatte, Tanaka-san ga setsumei shimashita.",
+          "hu": "A tanár helyett Tanaka magyarázta el."
+        },
+        {
+          "jp": "病気[びょうき]の部長[ぶちょう]に代[か]わって、私[わたし]が出張[しゅっちょう]することになりました。",
+          "romaji": "Byōki no buchō ni kawatte, watashi ga shutchō suru koto ni narimashita.",
+          "hu": "Úgy alakult, hogy a beteg osztályvezető helyett én megyek kiküldetésre."
+        },
+        {
+          "jp": "手紙[てがみ]に代[か]わって、メールが一般的[いっぱんてき]になりました。",
+          "romaji": "Tegami ni kawatte, mēru ga ippanteki ni narimashita.",
+          "hu": "A levél helyébe az e-mail lépett."
+        },
+        {
+          "jp": "紙[かみ]の地図[ちず]に代[か]わって、スマホの地図[ちず]を使[つか]う人[ひと]が増[ふ]えています。",
+          "romaji": "Kami no chizu ni kawatte, sumaho no chizu o tsukau hito ga fuete imasu.",
+          "hu": "A papírtérkép helyett egyre többen a telefonos térképet használják."
+        }
+      ]
+    },
+    {
+      "title": "～まま",
+      "sub": "úgy, ahogy van",
+      "pattern": "た-alak + まま · ない-alak + まま · főnév + のまま",
+      "body": "Egy állapot változatlanul megmarad, miközben valami más történik. Gyakran azt sugallja, hogy ez nem helyénvaló.",
+      "more": [
+        "A まま főnév: „az az állapot, ahogy van\". Azt fejezi ki, hogy egy állapot <b>nem változik meg</b>, miközben más történik — gyakran azzal a felhanggal, hogy meg kellett volna változnia.",
+        "Előtte: ige <b>た-alakja</b> (megtette, és úgy hagyta) vagy <b>ない-alakja</b> (nem tette meg, és úgy maradt); い-melléknév; な-melléknév + <b>な</b>; főnév + <b>の</b>; この / その / あの.",
+        "A mondat végén: <b>～ままです</b> („úgy van azóta is\"). A <b>そのまま</b> önálló szó: „úgy, ahogy van\".",
+        "A ～ながら két <b>cselekvést</b> kapcsol össze; a ～まま egy <b>állapotot</b> és egy cselekvést."
+      ],
+      "tables": [
+        {
+          "caption": "Mi áll a まま előtt?",
+          "head": [
+            "Szófaj",
+            "Példa",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "ige (た)",
+              "くつを はい<b>た</b> まま",
+              "cipőben (felhúzva hagyva)"
+            ],
+            [
+              "ige (ない)",
+              "しら<b>ない</b> まま",
+              "anélkül, hogy tudná"
+            ],
+            [
+              "い-melléknév",
+              "つめたい まま",
+              "hidegen"
+            ],
+            [
+              "な-melléknév",
+              "きれい<b>な</b> まま",
+              "tisztán, szépen megmaradva"
+            ],
+            [
+              "főnév",
+              "むかし<b>の</b> まま",
+              "ugyanúgy, mint régen"
+            ],
+            [
+              "mutatószó",
+              "その まま",
+              "úgy, ahogy van"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "電気[でんき]をつけたまま、寝[ね]てしまいました。",
+          "romaji": "Denki o tsuketa mama, nete shimaimashita.",
+          "hu": "Égve hagyott villannyal aludtam el."
+        },
+        {
+          "jp": "靴[くつ]をはいたまま、部屋[へや]に入[はい]らないでください。",
+          "romaji": "Kutsu o haita mama, heya ni hairanaide kudasai.",
+          "hu": "Kérem, ne lépjen be cipőben a szobába."
+        },
+        {
+          "jp": "窓[まど]を開[あ]けたまま、出[で]かけました。",
+          "romaji": "Mado o aketa mama, dekakemashita.",
+          "hu": "Nyitva hagyott ablakkal mentem el."
+        },
+        {
+          "jp": "この野菜[やさい]は生[なま]のまま食[た]べられます。",
+          "romaji": "Kono yasai wa nama no mama taberaremasu.",
+          "hu": "Ez a zöldség nyersen is ehető."
+        },
+        {
+          "jp": "立[た]ったまま食[た]べないでください。",
+          "romaji": "Tatta mama tabenaide kudasai.",
+          "hu": "Ne egyél állva!"
+        },
+        {
+          "jp": "宿題[しゅくだい]をしないまま、学校[がっこう]へ行[い]ってしまいました。",
+          "romaji": "Shukudai o shinai mama, gakkō e itte shimaimashita.",
+          "hu": "Úgy mentem iskolába, hogy nem írtam meg a házit."
+        },
+        {
+          "jp": "この町[まち]は昔[むかし]のままです。",
+          "romaji": "Kono machi wa mukashi no mama desu.",
+          "hu": "Ez a város ugyanolyan, mint régen."
+        },
+        {
+          "jp": "このお茶[ちゃ]は冷[つめ]たいまま飲[の]んでください。",
+          "romaji": "Kono o-cha wa tsumetai mama nonde kudasai.",
+          "hu": "Ezt a teát hidegen igya!"
+        },
+        {
+          "jp": "テレビがついたままですよ。",
+          "romaji": "Terebi ga tsuita mama desu yo.",
+          "hu": "Bekapcsolva maradt a tévé!"
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "電気[でんき]をつけるまま、寝[ね]てしまいました。",
+          "good": "電気[でんき]をつけたまま、寝[ね]てしまいました。",
+          "why": "A まま előtt た-alak áll: a cselekvés megtörtént, az eredménye maradt fenn."
+        },
+        {
+          "bad": "生[なま]まま食[た]べます。",
+          "good": "生[なま]のまま食[た]べます。",
+          "why": "Főnév után の kell a まま elé."
+        }
+      ]
+    },
+    {
+      "title": "長所[ちょうしょ]と短所[たんしょ]",
+      "sub": "előnyök és hátrányok: hogyan vess össze?",
+      "pattern": "A の長所[ちょうしょ]は～ところです。反対[はんたい]に、短所[たんしょ]は～ところです。",
+      "body": "Ha valamiről véleményt mondasz, a japán fogalmazás megszokott váza: előbb a jó oldala, aztán a rossz, végül a saját következtetésed. Az „oldal\", „pont\" szava a <b>ところ</b>.",
+      "more": [
+        "A <b>ところ</b> itt nem hely, hanem tulajdonság: 速[はや]い<b>ところ</b> = „az, hogy gyors\". Emberre is mondható: 優[やさ]しいところが好[す]きです („azt szeretem benne, hogy kedves\").",
+        "A két oldalt kötőszó állítja szembe: <b>反対[はんたい]に</b> („ezzel szemben\"), <b>一方[いっぽう]</b> („másfelől\"), しかし („azonban\").",
+        "A lezárás: ～を考[かんが]えて使[つか]うことが大切[たいせつ]だと思[おも]います („fontos, hogy … figyelembevételével használjuk\").",
+        "Felsoroláshoz jó a <b>～をはじめ</b>: 漢字[かんじ]をはじめ、文法[ぶんぽう]や会話[かいわ]など („a kanjitól kezdve a nyelvtanon át a társalgásig\")."
+      ],
+      "examples": [
+        {
+          "jp": "メールの長所[ちょうしょ]は速[はや]いところです。",
+          "romaji": "Mēru no chōsho wa hayai tokoro desu.",
+          "hu": "Az e-mail előnye, hogy gyors."
+        },
+        {
+          "jp": "反対[はんたい]に、短所[たんしょ]は相手[あいて]の顔[かお]が見[み]えないところです。",
+          "romaji": "Hantai ni, tansho wa aite no kao ga mienai tokoro desu.",
+          "hu": "Ezzel szemben a hátránya, hogy nem látod a másik arcát."
+        },
+        {
+          "jp": "インターネットは便利[べんり]です。一方[いっぽう]、間違[まちが]った情報[じょうほう]も多[おお]いです。",
+          "romaji": "Intānetto wa benri desu. Ippō, machigatta jōhō mo ōi desu.",
+          "hu": "Az internet praktikus. Másfelől sok rajta a téves információ."
+        },
+        {
+          "jp": "長所[ちょうしょ]と短所[たんしょ]を考[かんが]えて使[つか]うことが大切[たいせつ]です。",
+          "romaji": "Chōsho to tansho o kangaete tsukau koto ga taisetsu desu.",
+          "hu": "Fontos, hogy az előnyöket és a hátrányokat mérlegelve használjuk."
+        },
+        {
+          "jp": "私[わたし]の短所[たんしょ]は、朝[あさ]起[お]きられないところです。",
+          "romaji": "Watashi no tansho wa, asa okirarenai tokoro desu.",
+          "hu": "Az a gyengém, hogy reggel nem tudok felkelni."
+        }
+      ],
+      "notes": [
+        "Állásinterjún, felvételin szinte mindig megkérdezik: あなたの長所[ちょうしょ]と短所[たんしょ]は何[なん]ですか."
+      ],
+      "tip": "Fogalmazásnál: előny → 反対[はんたい]に → hátrány → a saját véleményed."
+    },
+    {
+      "title": "日本語[にほんご]を入力[にゅうりょく]します",
+      "sub": "japán gépelés",
+      "pattern": "latin betűk → kana → 変換[へんかん] → kanji",
+      "body": "Japánul a legtöbben latin betűkkel gépelnek: a gép a leütött szótagokat azonnal kanává alakítja, a szóköz pedig felajánlja a kanjis alakokat. Néhány jelnél tudni kell, mit kell leütni.",
+      "more": [
+        "A menete: beírod a szót kanával → <b>szóköz</b>: a gép átalakítja (変換[へんかん]) → ha nem a jó kanjit adta, újabb szóköz: lista jelenik meg → <b>Enter</b>: rögzíted.",
+        "Az azonos hangzású szavak miatt a gép gyakran rossz kanjit ajánl: mindig nézd meg, mit választott. Ez a japán gépelés leggyakoribb hibaforrása."
+      ],
+      "tables": [
+        {
+          "caption": "Mit kell leütni?",
+          "head": [
+            "Amit írni akarsz",
+            "Amit leütsz",
+            "Megjegyzés"
+          ],
+          "rows": [
+            [
+              "がっこう",
+              "gakkou",
+              "kis っ: a következő mássalhangzó kétszer"
+            ],
+            [
+              "ほん",
+              "honn",
+              "a szó végi ん: nn"
+            ],
+            [
+              "きょう",
+              "kyou",
+              "összetett hang: ky + ou"
+            ],
+            [
+              "を",
+              "wo",
+              "a tárgy partikulája"
+            ],
+            [
+              "つづく",
+              "tuduku",
+              "づ = du"
+            ],
+            [
+              "コーヒー",
+              "ko-hi-",
+              "hosszú hang: kötőjel"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "パスワードを入力[にゅうりょく]してください。",
+          "romaji": "Pasuwādo o nyūryoku shite kudasai.",
+          "hu": "Kérem, írja be a jelszót."
+        },
+        {
+          "jp": "スペースキーを押[お]すと、漢字[かんじ]に変[か]わります。",
+          "romaji": "Supēsu kī o osu to, kanji ni kawarimasu.",
+          "hu": "Ha megnyomod a szóközt, kanjira vált."
+        },
+        {
+          "jp": "正[ただ]しい漢字[かんじ]を選[えら]んで、エンターキーを押[お]します。",
+          "romaji": "Tadashii kanji o erande, entā kī o oshimasu.",
+          "hu": "Kiválasztod a helyes kanjit, és megnyomod az Entert."
+        },
+        {
+          "jp": "ファイルを保存[ほぞん]するのを忘[わす]れないでください。",
+          "romaji": "Fairu o hozon suru no o wasurenaide kudasai.",
+          "hu": "Ne felejtse el elmenteni a fájlt!"
+        },
+        {
+          "jp": "この書類[しょるい]をメールに添付[てんぷ]して送[おく]ります。",
+          "romaji": "Kono shorui o mēru ni tenpu shite okurimasu.",
+          "hu": "Ezt az iratot e-mailhez csatolva küldöm el."
+        }
+      ],
+      "notes": [
+        "Telefonon más a módszer: a kana-sorok első jelei vannak a gombokon, a többit az ujj elhúzásával éred el."
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "使[つか]い方[かた]がわからないんですが…。",
+      "romaji": "Tsukaikata ga wakaranai n desu ga…",
+      "hu": "Nem tudom, hogyan kell használni…"
+    },
+    {
+      "jp": "ここに何[なに]を入力[にゅうりょく]すればいいですか。",
+      "romaji": "Koko ni nani o nyūryoku sureba ii desu ka.",
+      "hu": "Ide mit kell beírni?"
+    },
+    {
+      "jp": "印刷[いんさつ]したいんですが…。",
+      "romaji": "Insatsu shitai n desu ga…",
+      "hu": "Nyomtatni szeretnék…"
+    },
+    {
+      "jp": "画面[がめん]が動[うご]かなくなりました。",
+      "romaji": "Gamen ga ugokanaku narimashita.",
+      "hu": "Lefagyott a képernyő."
+    },
+    {
+      "jp": "パスワードを忘[わす]れてしまいました。",
+      "romaji": "Pasuwādo o wasurete shimaimashita.",
+      "hu": "Elfelejtettem a jelszavamat."
+    },
+    {
+      "jp": "ワイファイは使[つか]えますか。",
+      "romaji": "Waifai wa tsukaemasu ka.",
+      "hu": "Van wifi?"
+    },
+    {
+      "jp": "ここで充電[じゅうでん]してもいいですか。",
+      "romaji": "Koko de jūden shite mo ii desu ka.",
+      "hu": "Tölthetem itt a telefonomat?"
+    },
+    {
+      "jp": "ちょっと貸[か]して。",
+      "romaji": "Chotto kashite.",
+      "hu": "Add csak ide egy pillanatra!",
+      "note": "Barátok között, ha meg akarsz mutatni valamit a másik gépén."
+    },
+    {
+      "jp": "おすすめのサイトを教[おし]えてください。",
+      "romaji": "Osusume no saito o oshiete kudasai.",
+      "hu": "Ajánljon egy jó weboldalt!"
+    },
+    {
+      "jp": "見[み]てみるといいですよ。",
+      "romaji": "Mite miru to ii desu yo.",
+      "hu": "Érdemes megnézni.",
+      "note": "A ～といいですよ szelíd tanács."
+    }
+  ],
+  "words": [
+    {
+      "title": "A számítógépnél",
+      "items": [
+        {
+          "jp": "電源[でんげん]",
+          "romaji": "dengen",
+          "hu": "tápkapcsoló, áram"
+        },
+        {
+          "jp": "画面[がめん]",
+          "romaji": "gamen",
+          "hu": "képernyő"
+        },
+        {
+          "jp": "入力[にゅうりょく]します",
+          "romaji": "nyūryoku shimasu",
+          "hu": "beír, begépel"
+        },
+        {
+          "jp": "変換[へんかん]します",
+          "romaji": "henkan shimasu",
+          "hu": "átalakít (kanjira)"
+        },
+        {
+          "jp": "保存[ほぞん]します",
+          "romaji": "hozon shimasu",
+          "hu": "elment"
+        },
+        {
+          "jp": "印刷[いんさつ]します",
+          "romaji": "insatsu shimasu",
+          "hu": "nyomtat"
+        },
+        {
+          "jp": "添付[てんぷ]します",
+          "romaji": "tenpu shimasu",
+          "hu": "csatol"
+        },
+        {
+          "jp": "検索[けんさく]します",
+          "romaji": "kensaku shimasu",
+          "hu": "keres (az interneten)"
+        },
+        {
+          "jp": "登録[とうろく]します",
+          "romaji": "tōroku shimasu",
+          "hu": "regisztrál"
+        },
+        {
+          "jp": "打[う]ちます",
+          "romaji": "uchimasu",
+          "hu": "leüt (billentyűt), gépel"
+        },
+        {
+          "jp": "文字[もじ]",
+          "romaji": "moji",
+          "hu": "betű, írásjegy"
+        }
+      ]
+    },
+    {
+      "title": "A tanulás szavai",
+      "items": [
+        {
+          "jp": "辞書[じしょ]を引[ひ]きます",
+          "romaji": "jisho o hikimasu",
+          "hu": "szótáraz"
+        },
+        {
+          "jp": "単語[たんご]",
+          "romaji": "tango",
+          "hu": "szó"
+        },
+        {
+          "jp": "文法[ぶんぽう]",
+          "romaji": "bunpō",
+          "hu": "nyelvtan"
+        },
+        {
+          "jp": "発音[はつおん]",
+          "romaji": "hatsuon",
+          "hu": "kiejtés"
+        },
+        {
+          "jp": "会話[かいわ]",
+          "romaji": "kaiwa",
+          "hu": "beszélgetés, társalgás"
+        },
+        {
+          "jp": "復習[ふくしゅう]",
+          "romaji": "fukushū",
+          "hu": "ismétlés"
+        },
+        {
+          "jp": "予習[よしゅう]",
+          "romaji": "yoshū",
+          "hu": "előre készülés"
+        },
+        {
+          "jp": "暗記[あんき]",
+          "romaji": "anki",
+          "hu": "bemagolás"
+        }
+      ]
+    },
+    {
+      "title": "Összevetés",
+      "items": [
+        {
+          "jp": "長所[ちょうしょ]",
+          "romaji": "chōsho",
+          "hu": "előny, erősség"
+        },
+        {
+          "jp": "短所[たんしょ]",
+          "romaji": "tansho",
+          "hu": "hátrány, gyengeség"
+        },
+        {
+          "jp": "利点[りてん]",
+          "romaji": "riten",
+          "hu": "előny, haszon"
+        },
+        {
+          "jp": "欠点[けってん]",
+          "romaji": "ketten",
+          "hu": "hiba, hiányosság"
+        },
+        {
+          "jp": "反対[はんたい]に",
+          "romaji": "hantai ni",
+          "hu": "ezzel szemben"
+        },
+        {
+          "jp": "一方[いっぽう]",
+          "romaji": "ippō",
+          "hu": "másfelől"
+        },
+        {
+          "jp": "実際[じっさい]に",
+          "romaji": "jissai ni",
+          "hu": "a valóságban, ténylegesen"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Hány kanji kell?",
+      "text": "A hivatalos, mindennapi használatra szánt lista valamivel több mint <b>kétezer</b> írásjegyet tartalmaz; ebből ezernél többet az általános iskola hat éve alatt tanulnak meg a gyerekek. A jó hír: a jegyek gyakorisága nagyon egyenetlen. A leggyakoribb néhány száz kanji már a szövegek nagy részét lefedi — az első ötszáz megtanulása ezért sokkal többet ér, mint a következő ötszázé."
+    },
+    {
+      "title": "Hogyan gépelnek a japánok?",
+      "text": "A számítógépen a legtöbben <b>latin betűkkel</b> írják be a szót; a gép kanává alakítja, a szóköz lenyomására pedig felajánlja a kanjis alakokat, amelyek közül választani kell. Telefonon a tizenkét gombos kana-billentyűzet és az ujj elhúzása az elterjedt. Mellékhatás: sokan több kanjit ismernek fel, mint amennyit kézzel le tudnak írni."
+    },
+    {
+      "title": "Furigana",
+      "text": "A kanji fölé (függőleges írásnál mellé) írt apró kana a <b>furigana</b>: megmutatja az olvasatot. Gyerekkönyvekben, ifjúsági képregényekben minden kanji megkapja; felnőtteknek szóló szövegben csak a ritka szavak és a nevek. Böngészőben futó eszközök bármely oldalra ráteszik — tanulónak ez hatalmas segítség, ha nem áll meg ennél. Ebben az alkalmazásban is furigana segít minden kanjinál."
+    },
+    {
+      "title": "Az internet mint nyelvtanár",
+      "text": "Az internetes tanulás előnye, hogy olcsó, és akkor tanulsz, amikor akarsz; a hátránya, hogy senki sem felel vissza, és nem minden megbízható, amit találsz. Hasznos fogás: ha bizonytalan vagy egy kifejezésben, írd be idézőjelben egy keresőbe — ha sok japán oldalon szerepel, valószínűleg természetes. De a beszédet csak beszélgetve lehet megtanulni."
+    }
+  ],
+  "reading": {
+    "title": "辞書[じしょ]とスマホ",
+    "titleHu": "Szótár és okostelefon",
+    "text": [
+      {
+        "jp": "わたしはまだ紙[かみ]の辞書[じしょ]の引[ひ]き方[かた]がよくわかりません。",
+        "hu": "Még nem igazán tudom, hogyan kell használni a papírszótárt."
+      },
+      {
+        "jp": "それで、辞書[じしょ]のかわりにスマホのアプリを使[つか]っています。",
+        "hu": "Ezért szótár helyett telefonos alkalmazást használok."
+      },
+      {
+        "jp": "アプリは漢字[かんじ]の読[よ]み方[かた]がすぐわかるので、便利[べんり]です。",
+        "hu": "Az alkalmazásban rögtön látszik a kanji olvasata, ezért kényelmes."
+      },
+      {
+        "jp": "でも、短所[たんしょ]もあります。調[しら]べた言葉[ことば]をすぐ忘[わす]れてしまうのです。",
+        "hu": "De hátránya is van: a kikeresett szót hamar elfelejtem."
+      },
+      {
+        "jp": "先生[せんせい]は「調[しら]べるかわりに、まず意味[いみ]を考[かんが]えてみてください」と言[い]いました。",
+        "hu": "A tanárnő azt mondta: „Kikeresés helyett először próbálja kitalálni a jelentését.\""
+      },
+      {
+        "jp": "きのうは電気[でんき]をつけたまま、机[つくえ]で寝[ね]てしまいました。スマホも手[て]に持[も]ったままでした。",
+        "hu": "Tegnap égve hagyott lámpa mellett az asztalnál aludtam el. A telefon is a kezemben maradt.",
+        "par": true
+      },
+      {
+        "jp": "今日[きょう]は病気[びょうき]の森[もり]先生[せんせい]にかわって、山田[やまだ]先生[せんせい]が教[おし]えました。",
+        "hu": "Ma a beteg Mori tanárnő helyett Jamada tanár úr tanított.",
+        "par": true
+      },
+      {
+        "jp": "山田[やまだ]先生[せんせい]はノートの書[か]き方[かた]を教[おし]えてくれました。",
+        "hu": "Jamada tanár úr megmutatta, hogyan érdemes jegyzetelni."
+      }
+    ],
+    "words": [
+      {
+        "jp": "辞書[じしょ]を引[ひ]きます",
+        "hu": "szótárban keres"
+      },
+      {
+        "jp": "スマホ",
+        "hu": "okostelefon"
+      },
+      {
+        "jp": "アプリ",
+        "hu": "alkalmazás"
+      },
+      {
+        "jp": "調[しら]べます",
+        "hu": "utánanéz"
+      },
+      {
+        "jp": "言葉[ことば]",
+        "hu": "szó"
+      },
+      {
+        "jp": "意味[いみ]",
+        "hu": "jelentés"
+      },
+      {
+        "jp": "病気[びょうき]",
+        "hu": "betegség"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Miért használ Anna alkalmazást szótár helyett?",
+        "a": "Mert nem tudja jól használni a papírszótárt",
+        "wrong": [
+          "Mert elvesztette a papírszótárát",
+          "Mert a tanárnő ezt kérte tőle",
+          "Mert a szótár túl nehéz a táskájában"
+        ],
+        "why": "辞書[じしょ]の引[ひ]き方[かた]がよくわかりません: az igető + 方[かた] = „a módja, ahogyan\"."
+      },
+      {
+        "q": "Mi az alkalmazás hátránya?",
+        "a": "A kikeresett szót hamar elfelejti",
+        "wrong": [
+          "Nem mutatja a kanji olvasatát",
+          "Lassan működik",
+          "Sokba kerül"
+        ],
+        "why": "短所[たんしょ]もあります。調[しら]べた言葉[ことば]をすぐ忘[わす]れてしまうのです."
+      },
+      {
+        "q": "Mit tanácsolt a tanárnő?",
+        "a": "Először próbálja kitalálni a jelentést",
+        "wrong": [
+          "Mindig papírszótárt használjon",
+          "Írja le legalább tízszer az új szót a füzetébe",
+          "Ne használja órán a telefont"
+        ],
+        "why": "調[しら]べるかわりに、まず意味[いみ]を考[かんが]えてみてください: ige + かわりに = „ahelyett, hogy\"."
+      },
+      {
+        "q": "Ki tanított ma, és miért?",
+        "a": "Jamada tanár úr, mert Mori tanárnő beteg",
+        "wrong": [
+          "Mori tanárnő, mert Jamada tanár úr beteg",
+          "Jamada tanár úr, mert Mori tanárnő elutazott",
+          "Egy diák, mert mindkét tanár hiányzott"
+        ],
+        "why": "病気[びょうき]の森[もり]先生[せんせい]にかわって、山田[やまだ]先生[せんせい]が教[おし]えました: a ～にかわって = valaki helyett, az ő szerepében."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Mondja meg, hogyan kell olvasni ezt a kanjit.\" Mi hiányzik?",
+      "jp": "この漢字[かんじ]の＿方[かた]を教[おし]えてください。",
+      "a": "読[よ]み",
+      "wrong": [
+        "読[よ]む",
+        "読[よ]んで",
+        "読[よ]め"
+      ],
+      "why": "ます-tő + 方[かた]: 読[よ]みます → 読[よ]み方[かた]."
+    },
+    {
+      "point": 1,
+      "q": "„Nem tudom, hogyan kell jegyet venni.\" Mi hiányzik?",
+      "jp": "切符[きっぷ]＿買[か]い方[かた]がわかりません。",
+      "a": "の",
+      "wrong": [
+        "を",
+        "に",
+        "で"
+      ],
+      "why": "A 買[か]い方[かた] főnév, ezért a tárgy の-t kap."
+    },
+    {
+      "point": 2,
+      "q": "„Cukor helyett mézet használok.\" Mi hiányzik?",
+      "jp": "砂糖[さとう]＿、はちみつを使[つか]います。",
+      "a": "のかわりに",
+      "wrong": [
+        "のままに",
+        "について",
+        "によると"
+      ],
+      "why": "Főnév + のかわりに = helyett."
+    },
+    {
+      "point": 3,
+      "q": "„Telefonálás helyett e-mailt küldtem.\" Mi hiányzik?",
+      "jp": "電話[でんわ]する＿、メールを送[おく]りました。",
+      "a": "かわりに",
+      "wrong": [
+        "のかわりに",
+        "まま",
+        "ために"
+      ],
+      "why": "Ige szótári alakja után közvetlenül: かわりに."
+    },
+    {
+      "point": 4,
+      "q": "„Az igazgató helyett én mondok köszöntőt.\" Mi hiányzik?",
+      "jp": "社長[しゃちょう]＿、私[わたし]がごあいさつします。",
+      "a": "にかわって",
+      "wrong": [
+        "について",
+        "によって",
+        "にくらべて"
+      ],
+      "why": "Valaki képviseletében: ～にかわって."
+    },
+    {
+      "point": 5,
+      "q": "„Égve hagyott villannyal aludtam el.\" Mi hiányzik?",
+      "jp": "電気[でんき]を＿まま、寝[ね]てしまいました。",
+      "a": "つけた",
+      "wrong": [
+        "つける",
+        "つけて",
+        "つけ"
+      ],
+      "why": "A まま előtt た-alak áll."
+    },
+    {
+      "point": 5,
+      "q": "„Ez a zöldség nyersen is ehető.\" Mi hiányzik?",
+      "jp": "この野菜[やさい]は生[なま]＿まま食[た]べられます。",
+      "a": "の",
+      "wrong": [
+        "な",
+        "だ",
+        "に"
+      ],
+      "why": "Főnév után: のまま."
+    },
+    {
+      "point": 5,
+      "q": "Mit jelent: 窓[まど]を開[あ]けたまま、出[で]かけました。",
+      "a": "Nyitva hagyott ablakkal mentem el.",
+      "wrong": [
+        "Kinyitottam az ablakot, miután hazajöttem.",
+        "Becsuktam az ablakot, és elmentem.",
+        "Elmenés előtt ki kell nyitni az ablakot."
+      ],
+      "why": "～たまま: az állapot változatlan maradt."
+    },
+    {
+      "point": 3,
+      "q": "Mit jelent: 日本語[にほんご]を教[おし]えてもらうかわりに、英語[えいご]を教[おし]えます。",
+      "a": "Cserébe azért, hogy japánra tanít, én angolra tanítom.",
+      "wrong": [
+        "Japán helyett angolt tanulok.",
+        "Japánul és angolul is tanítok.",
+        "Sem japánul, sem angolul nem tanítok."
+      ],
+      "why": "Ige + かわりに itt viszonzást jelent."
+    },
+    {
+      "point": 1,
+      "q": "„Megtanultam használni a számítógépet.\" Mi hiányzik?",
+      "jp": "パソコンの＿を習[なら]いました。",
+      "a": "使[つか]い方[かた]",
+      "wrong": [
+        "使[つか]う方[かた]",
+        "使[つか]って方[かた]",
+        "使[つか]いまま"
+      ],
+      "why": "ます-tő + 方[かた]."
+    },
+    {
+      "point": 1,
+      "q": "„Kérem, mondja meg, hogyan jutok el az állomásra!\" Mi hiányzik?",
+      "jp": "駅[えき]＿行[い]き方[かた]を教[おし]えてください。",
+      "a": "への",
+      "wrong": [
+        "を",
+        "にの",
+        "へ"
+      ],
+      "why": "A へ megmarad, és の járul hozzá: 駅[えき]への行[い]き方[かた]."
+    },
+    {
+      "point": 1,
+      "q": "Hogy mondod: „a foglalás módja\"?",
+      "a": "予約[よやく]のし方[かた]",
+      "wrong": [
+        "予約[よやく]する方[かた]",
+        "予約[よやく]をし方[かた]",
+        "予約[よやく]し方[かた]の"
+      ],
+      "why": "する-igéknél: főnév + のし方[かた]."
+    },
+    {
+      "point": 1,
+      "q": "Mit jelent: その言[い]い方[かた]は失礼[しつれい]ですよ。",
+      "a": "Így mondani udvariatlan.",
+      "wrong": [
+        "Az az ember udvariatlan.",
+        "Udvariatlanság megszólalni.",
+        "Kérem, mondja meg a nevét!"
+      ],
+      "why": "A 言[い]い方[かた]: „ahogyan valamit mondasz\"."
+    },
+    {
+      "point": 2,
+      "q": "„Készpénz helyett kártyával fizettem.\" Mi hiányzik?",
+      "jp": "現金[げんきん]＿、カードで払[はら]いました。",
+      "a": "の代[か]わりに",
+      "wrong": [
+        "代[か]わりに",
+        "に代[か]わりに",
+        "を代[か]わって"
+      ],
+      "why": "Főnév után: の代[か]わりに."
+    },
+    {
+      "point": 3,
+      "q": "Mit jelent: この部屋[へや]は狭[せま]い代[か]わりに、家賃[やちん]が安[やす]いです。",
+      "a": "Ez a szoba kicsi, cserébe olcsó a bérleti díja.",
+      "wrong": [
+        "Ez a szoba kicsi, ezért drága.",
+        "Kicsi szoba helyett olcsót bérelek.",
+        "A szoba nem kicsi, de olcsó."
+      ],
+      "why": "Melléknév + 代[か]わりに: a hátrányt egy előny ellensúlyozza."
+    },
+    {
+      "point": 4,
+      "q": "Melyik kifejezés a hivatalosabb, ha valaki átveszi a másik szerepét?",
+      "a": "～に代[か]わって",
+      "wrong": [
+        "～の代[か]わりに",
+        "～のまま",
+        "～について"
+      ],
+      "why": "A に代[か]わって választékos: szerepátvétel, képviselet."
+    },
+    {
+      "point": 5,
+      "q": "„Ne egyél állva!\" Mi hiányzik?",
+      "jp": "＿まま食[た]べないでください。",
+      "a": "立[た]った",
+      "wrong": [
+        "立[た]つ",
+        "立[た]って",
+        "立[た]ち"
+      ],
+      "why": "A まま előtt た-alak áll."
+    },
+    {
+      "point": 5,
+      "q": "Mit jelent: 宿題[しゅくだい]をしないまま、学校[がっこう]へ行[い]ってしまいました。",
+      "a": "Úgy mentem iskolába, hogy nem írtam meg a házit.",
+      "wrong": [
+        "Megírtam a házit, és iskolába mentem.",
+        "Az iskolában írtam meg a házit.",
+        "Nem mentem iskolába, mert nem volt kész a házi."
+      ],
+      "why": "ない-alak + まま: „anélkül, hogy…\"."
+    },
+    {
+      "point": 7,
+      "q": "Japán gépelésnél hogyan írod be a kis っ jelet a がっこう szóban?",
+      "a": "A következő mássalhangzót kétszer ütöd le.",
+      "wrong": [
+        "Szóközt ütsz a が után.",
+        "Nagybetűvel írod a k-t.",
+        "Kötőjelet ütsz a が után."
+      ],
+      "why": "A kis っ: a következő mássalhangzó megkettőzve."
+    },
+    {
+      "point": 6,
+      "q": "„Az e-mail előnye, hogy gyors.\" Mi hiányzik?",
+      "jp": "メールの＿は速[はや]いところです。",
+      "a": "長所[ちょうしょ]",
+      "wrong": [
+        "短所[たんしょ]",
+        "欠点[けってん]",
+        "反対[はんたい]"
+      ],
+      "why": "長所[ちょうしょ] = előny, erősség; 短所[たんしょ] = hátrány."
+    }
+  ]
+}

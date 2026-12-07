@@ -1,0 +1,1147 @@
+{
+  "id": "l34",
+  "no": 34,
+  "book": "Dekiru 2",
+  "title": "Mit hallottál?",
+  "lead": "Továbbadod, amit másoktól hallottál vagy olvastál, megnevezed a forrást, közvetett információból következtetsz, mentőt hívsz, és beteget látogatsz.",
+  "cando": [
+    "Mentőt hívsz, és elmondod, mi történt.",
+    "Továbbadod, amit hallottál vagy olvastál, és megnevezed, kitől tudod.",
+    "Megkülönbözteted, amit hallottál, amit látsz, és amire csak következtetsz.",
+    "Meglátogatsz egy beteget, és érdeklődsz a hogyléte felől."
+  ],
+  "intro": [
+    "Japánul nem mindegy, <b>honnan tudod</b>, amit mondasz. A saját tapasztalatodat kijelented; amit mástól hallottál, azt megjelölöd. Ez nem bizonytalankodás, hanem pontosság: a hallgató így tudja, mennyire bízhat az értesülésben, és ki felel érte.",
+    "A lecke négy eszközt ad ehhez. A <b>～そうです</b> pontosan továbbadja, amit hallottál vagy olvastál. A <b>～によると</b> megnevezi a forrást. A <b>～らしいです</b> azt jelzi, hogy a hallottakból következtetsz, de nem vállalsz érte felelősséget. A <b>～と言[い]っていました</b> pedig egy konkrét ember szavait idézi.",
+    "A legnagyobb csapda: az előző leckében a そうです <b>látszatot</b> jelentett (おいしそうです), most <b>hallomást</b> (おいしいそうです). Egyetlen い a különbség. A lecke helyzete egy baleset: megtanulsz mentőt hívni, a tüneteket megnevezni, és beteget látogatni."
+  ],
+  "dialogue": {
+    "title": "Baleset a folyóparton",
+    "scene": "Ken elesett a biciklivel a Kamo folyó partján. Anna mentőt hív; másnap Juival meglátogatják a kórházban.",
+    "lines": [
+      {
+        "who": "Kezelő",
+        "jp": "はい、一一九番[ひゃくじゅうきゅうばん]です。火事[かじ]ですか、救急[きゅうきゅう]ですか。",
+        "romaji": "Hai, hyaku-jūkyū-ban desu. Kaji desu ka, kyūkyū desu ka.",
+        "hu": "Tessék, 119. Tűz van, vagy mentőt kér?"
+      },
+      {
+        "who": "Anna",
+        "jp": "救急[きゅうきゅう]です。友[とも]だちが自転車[じてんしゃ]で転[ころ]んで、足[あし]をけがしました。",
+        "romaji": "Kyūkyū desu. Tomodachi ga jitensha de koronde, ashi o kega shimashita.",
+        "hu": "Mentőt kérek. A barátom elesett a biciklivel, és megsérült a lába."
+      },
+      {
+        "who": "Kezelő",
+        "jp": "場所[ばしょ]はどこですか。",
+        "romaji": "Basho wa doko desu ka.",
+        "hu": "Hol vannak?"
+      },
+      {
+        "who": "Anna",
+        "jp": "鴨川[かもがわ]の近[ちか]くの公園[こうえん]です。三条大橋[さんじょうおおはし]のそばです。",
+        "romaji": "Kamogawa no chikaku no kōen desu. Sanjō Ōhashi no soba desu.",
+        "hu": "A Kamo folyó melletti parkban, a Szandzsó hídnál."
+      },
+      {
+        "who": "Kezelő",
+        "jp": "けがをした人[ひと]の様子[ようす]を教[おし]えてください。",
+        "romaji": "Kega o shita hito no yōsu o oshiete kudasai.",
+        "hu": "Mondja el, milyen állapotban van a sérült!"
+      },
+      {
+        "who": "Anna",
+        "jp": "二十歳[はたち]の男性[だんせい]です。足[あし]がとても痛[いた]くて、立[た]てないそうです。",
+        "romaji": "Hatachi no dansei desu. Ashi ga totemo itakute, tatenai sō desu.",
+        "hu": "Húszéves férfi. Azt mondja, nagyon fáj a lába, és nem tud felállni."
+      },
+      {
+        "who": "Kezelő",
+        "jp": "わかりました。すぐ行[い]きます。お名前[なまえ]と電話番号[でんわばんごう]をお願[ねが]いします。",
+        "romaji": "Wakarimashita. Sugu ikimasu. O-namae to denwa bangō o onegai shimasu.",
+        "hu": "Értettem. Azonnal indulunk. Kérem a nevét és a telefonszámát."
+      },
+      {
+        "who": "Jui",
+        "jp": "ケンさん、具合[ぐあい]はどう？思[おも]ったより元気[げんき]そうでよかった。",
+        "romaji": "Ken-san, guai wa dō? Omotta yori genki sō de yokatta.",
+        "hu": "Ken, hogy vagy? De jó, hogy jobban nézel ki, mint gondoltam!"
+      },
+      {
+        "who": "Ken",
+        "jp": "ありがとう。医者[いしゃ]によると、骨[ほね]は折[お]れていないそうだよ。",
+        "romaji": "Arigatō. Isha ni yoru to, hone wa orete inai sō da yo.",
+        "hu": "Köszi. Az orvos szerint nem tört el a csontom."
+      },
+      {
+        "who": "Anna",
+        "jp": "よかった！いつ退院[たいいん]できるの？",
+        "romaji": "Yokatta! Itsu taiin dekiru no?",
+        "hu": "De jó! Mikor engednek ki?"
+      },
+      {
+        "who": "Ken",
+        "jp": "あさってには退院[たいいん]できるらしい。でも、医者[いしゃ]は二週間[にしゅうかん]ぐらい走[はし]ってはいけないと言[い]っていた。",
+        "romaji": "Asatte ni wa taiin dekiru rashii. Demo, isha wa nishūkan gurai hashitte wa ikenai to itte ita.",
+        "hu": "Úgy tűnik, holnapután kimehetek. De az orvos azt mondta, két hétig nem futhatok."
+      },
+      {
+        "who": "Jui",
+        "jp": "看護師[かんごし]さんの話[はなし]では、この病院[びょういん]のご飯[はん]はおいしいらしいよ。",
+        "romaji": "Kangoshi-san no hanashi de wa, kono byōin no gohan wa oishii rashii yo.",
+        "hu": "A nővér szerint állítólag finom itt a koszt."
+      },
+      {
+        "who": "Ken",
+        "jp": "いや、それが…。見[み]て、この昼[ひる]ご飯[はん]。おいしそうに見[み]えるけど、味[あじ]が薄[うす]いんだ。",
+        "romaji": "Iya, sore ga… Mite, kono hirugohan. Oishisō ni mieru kedo, aji ga usui n da.",
+        "hu": "Hát, ami azt illeti… Nézd ezt az ebédet. Finomnak látszik, de íztelen."
+      },
+      {
+        "who": "Anna",
+        "jp": "じゃあ、今度[こんど]おいしいものを持[も]ってくるね。お大事[だいじ]に。",
+        "romaji": "Jā, kondo oishii mono o motte kuru ne. O-daiji ni.",
+        "hu": "Akkor legközelebb hozok valami finomat. Jobbulást!"
+      }
+    ],
+    "notes": [
+      "A mentőhívás rendje kötött: mi történt, hol, kivel, ki telefonál. A kezelő első kérdése mindig: <b>火事[かじ]ですか、救急[きゅうきゅう]ですか</b>.",
+      "Anna <b>立[た]てないそうです</b>-t mond: Ken szavait adja tovább („azt mondja, nem tud felállni\") — ő maga nem érezheti.",
+      "A kórházban négyféle értesülés hangzik el: <b>元気[げんき]そう</b> (látszat), <b>折[お]れていないそうだ</b> (pontos továbbadás), <b>退院[たいいん]できるらしい</b> (következtetés a hallottakból), <b>…と言[い]っていた</b> (az orvos szavai).",
+      "A forrást kétféleképp nevezik meg: <b>医者[いしゃ]によると</b> és <b>看護師[かんごし]さんの話[はなし]では</b>.",
+      "A <b>それが…</b> finom ellentmondás: „hát, ami azt illeti, nem egészen\".",
+      "Az <b>お大事[だいじ]に</b> a betegnek szóló búcsú: „vigyázzon magára, jobbulást\"."
+    ]
+  },
+  "points": [
+    {
+      "title": "～そうです (hallomás)",
+      "sub": "azt hallottam, hogy…",
+      "pattern": "rövid alak + そうです · főnév / な-melléknév + だそうです",
+      "body": "Másoktól szerzett értesülést adsz tovább változtatás nélkül. A そうです előtt <b>teljes rövid alak</b> áll, ez különbözteti meg a látszatot jelentő そうです-től.",
+      "more": [
+        "A hallomás そうです-je előtt <b>teljes rövid alakú mondat</b> áll, bármilyen időben, állítva vagy tagadva: 降[ふ]るそうです, 降[ふ]ったそうです, 降[ふ]らないそうです. Főnév és な-melléknév után <b>だ</b> kell: 元気[げんき]だそうです.",
+        "Maga a そうです <b>nem ragozható</b>: nincs múlt ideje, nincs tagadó és kérdő alakja. Az időt és a tagadást az előtte álló mondat hordozza.",
+        "Tárgyilagos: azt jelzi, hogy az értesülés nem tőled származik, de pontosan adod tovább. Hírekben, hivatalos tájékoztatásban is ezt használják.",
+        "Barátok között rövidebb formái vannak: ～そうだ, ～んだって, vagy egyszerűen <b>～って</b>."
+      ],
+      "tables": [
+        {
+          "caption": "Mi áll a hallomás そうです előtt?",
+          "head": [
+            "Szófaj",
+            "Jelen",
+            "Múlt",
+            "Tagadó"
+          ],
+          "rows": [
+            [
+              "ige",
+              "ふる そうです",
+              "ふった そうです",
+              "ふらない そうです"
+            ],
+            [
+              "い-melléknév",
+              "たかい そうです",
+              "たかかった そうです",
+              "たかくない そうです"
+            ],
+            [
+              "な-melléknév",
+              "ひま<b>だ</b> そうです",
+              "ひまだった そうです",
+              "ひまじゃない そうです"
+            ],
+            [
+              "főnév",
+              "あめ<b>だ</b> そうです",
+              "あめだった そうです",
+              "あめじゃない そうです"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "あしたは雪[ゆき]が降[ふ]るそうです。",
+          "romaji": "Ashita wa yuki ga furu sō desu.",
+          "hu": "Azt hallottam, holnap havazni fog."
+        },
+        {
+          "jp": "田中[たなか]さんは来月[らいげつ]結婚[けっこん]するそうです。",
+          "romaji": "Tanaka-san wa raigetsu kekkon suru sō desu.",
+          "hu": "Úgy hallom, Tanaka jövő hónapban megházasodik."
+        },
+        {
+          "jp": "あの店[みせ]のラーメンはおいしいそうです。",
+          "romaji": "Ano mise no rāmen wa oishii sō desu.",
+          "hu": "Állítólag annak az étteremnek finom a rámenje."
+        },
+        {
+          "jp": "来週[らいしゅう]、テストがあるそうです。",
+          "romaji": "Raishū, tesuto ga aru sō desu.",
+          "hu": "Azt hallottam, jövő héten teszt lesz."
+        },
+        {
+          "jp": "昨日[きのう]の試合[しあい]は日本[にほん]が勝[か]ったそうです。",
+          "romaji": "Kinō no shiai wa Nihon ga katta sō desu.",
+          "hu": "Úgy hallom, a tegnapi meccset Japán nyerte."
+        },
+        {
+          "jp": "山田[やまだ]さんは来[こ]ないそうです。",
+          "romaji": "Yamada-san wa konai sō desu.",
+          "hu": "Azt hallottam, Jamada nem jön."
+        },
+        {
+          "jp": "あの映画[えいが]はあまり面白[おもしろ]くないそうです。",
+          "romaji": "Ano eiga wa amari omoshiroku nai sō desu.",
+          "hu": "Azt mondják, az a film nem túl érdekes."
+        },
+        {
+          "jp": "あしたは雨[あめ]だって。",
+          "romaji": "Ashita wa ame da tte.",
+          "hu": "Azt mondják, holnap esik. (baráti)"
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "雨[あめ]が降[ふ]るそうでした。",
+          "good": "雨[あめ]が降[ふ]ったそうです。",
+          "why": "A そうです nem ragozható; a múlt idő az előtte álló igében jelenik meg."
+        },
+        {
+          "bad": "田中[たなか]さんは学生[がくせい]そうです。",
+          "good": "田中[たなか]さんは学生[がくせい]だそうです。",
+          "why": "Főnév és な-melléknév után だ kell a そうです elé."
+        }
+      ]
+    },
+    {
+      "title": "Hallomás vagy látszat?",
+      "sub": "a két そうです",
+      "pattern": "難[むずか]しい + そうです ↔ 難[むずか]し + そうです",
+      "body": "Egyetlen い a különbség. <b>Teljes rövid alak</b> + そうです: hallottam. <b>Csonkított alak</b> (い nélkül, ます-tő) + そうです: annak látszik.",
+      "more": [
+        "A kulcs: a <b>hallomás</b> előtt ép, befejezett mondat áll (szótári alak, い-vel végződő melléknév, だ). A <b>látszat</b> előtt csonka tő (ます-tő, い nélküli melléknév).",
+        "A különbség a fülnek is hallható: おいし<b>い</b>そうです — おいしそうです. Ha bizonytalan vagy, tedd fel a kérdést: valakitől hallottam, vagy a saját szememmel látom?",
+        "Főnévnek nincs látszat-alakja: „esőnek látszik\" = 雨[あめ]<b>のようです</b> vagy 雨[あめ]<b>みたいです</b>."
+      ],
+      "tables": [
+        {
+          "caption": "A két そうです",
+          "head": [
+            "",
+            "Hallomás (azt mondják)",
+            "Látszat (úgy néz ki)"
+          ],
+          "rows": [
+            [
+              "ige",
+              "ふ<b>る</b> そうです",
+              "ふ<b>り</b> そうです"
+            ],
+            [
+              "い-melléknév",
+              "おいし<b>い</b> そうです",
+              "おいし そうです"
+            ],
+            [
+              "な-melléknév",
+              "げんき<b>だ</b> そうです",
+              "げんき そうです"
+            ],
+            [
+              "いい",
+              "い<b>い</b> そうです",
+              "<b>よさ</b> そうです"
+            ],
+            [
+              "főnév",
+              "あめ<b>だ</b> そうです",
+              "— (あめの ようです)"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "この本[ほん]は難[むずか]しいそうです。",
+          "romaji": "Kono hon wa muzukashii sō desu.",
+          "hu": "Azt mondják, ez a könyv nehéz."
+        },
+        {
+          "jp": "この本[ほん]は難[むずか]しそうです。",
+          "romaji": "Kono hon wa muzukashisō desu.",
+          "hu": "Ez a könyv nehéznek látszik."
+        },
+        {
+          "jp": "彼[かれ]は元気[げんき]だそうです。",
+          "romaji": "Kare wa genki da sō desu.",
+          "hu": "Úgy hallom, jól van."
+        },
+        {
+          "jp": "雨[あめ]が降[ふ]るそうです。",
+          "romaji": "Ame ga furu sō desu.",
+          "hu": "Azt mondják, esni fog."
+        },
+        {
+          "jp": "雨[あめ]が降[ふ]りそうです。",
+          "romaji": "Ame ga furisō desu.",
+          "hu": "Úgy néz ki, esni fog."
+        },
+        {
+          "jp": "田中[たなか]さんは忙[いそが]しいそうです。",
+          "romaji": "Tanaka-san wa isogashii sō desu.",
+          "hu": "Úgy hallom, Tanakának sok a dolga."
+        },
+        {
+          "jp": "田中[たなか]さんは忙[いそが]しそうです。",
+          "romaji": "Tanaka-san wa isogashisō desu.",
+          "hu": "Tanaka elfoglaltnak látszik."
+        }
+      ]
+    },
+    {
+      "title": "～によると",
+      "sub": "… szerint",
+      "pattern": "forrás + によると、… そうです",
+      "body": "Megnevezi az értesülés forrását. Rendszerint a hallomást jelentő そうです vagy a らしいです zárja a mondatot.",
+      "more": [
+        "A によると megnevezi, <b>honnan</b> származik az értesülés. Főnév után áll: 天気予報[てんきよほう]によると, 新聞[しんぶん]によると, 先生[せんせい]によると. Választékosabb változata: ～によれば.",
+        "Ember után természetesebb a <b>～の話[はなし]では</b> („az ő elmondása szerint\"), vagy a <b>～から聞[き]いたんですが</b> („tőle hallottam, hogy…\").",
+        "A forrás megnevezése után a mondat végén is jelezni kell, hogy nem a saját állításod: そうです, らしいです vagy ということです zárja."
+      ],
+      "examples": [
+        {
+          "jp": "天気[てんき]予報[よほう]によると、あしたは晴[は]れるそうです。",
+          "romaji": "Tenki yohō ni yoru to, ashita wa hareru sō desu.",
+          "hu": "Az időjárás-jelentés szerint holnap napos idő lesz."
+        },
+        {
+          "jp": "ニュースによると、大[おお]きい事故[じこ]があったそうです。",
+          "romaji": "Nyūsu ni yoru to, ōkii jiko ga atta sō desu.",
+          "hu": "A hírek szerint nagy baleset történt."
+        },
+        {
+          "jp": "友[とも]だちの話[はなし]によると、その店[みせ]はもう閉[し]まったそうです。",
+          "romaji": "Tomodachi no hanashi ni yoru to, sono mise wa mō shimatta sō desu.",
+          "hu": "A barátom szerint az a bolt már bezárt."
+        },
+        {
+          "jp": "新聞[しんぶん]によると、来月[らいげつ]から電車[でんしゃ]の料金[りょうきん]が上[あ]がるそうです。",
+          "romaji": "Shinbun ni yoru to, raigetsu kara densha no ryōkin ga agaru sō desu.",
+          "hu": "Az újság szerint jövő hónaptól drágul a vonatjegy."
+        },
+        {
+          "jp": "医者[いしゃ]の話[はなし]では、一週間[いっしゅうかん]で治[なお]るそうです。",
+          "romaji": "Isha no hanashi de wa, isshūkan de naoru sō desu.",
+          "hu": "Az orvos szerint egy hét alatt meggyógyul."
+        },
+        {
+          "jp": "田中[たなか]さんから聞[き]いたんですが、あの店[みせ]は来月[らいげつ]閉[し]まるそうですよ。",
+          "romaji": "Tanaka-san kara kiita n desu ga, ano mise wa raigetsu shimaru sō desu yo.",
+          "hu": "Tanakától hallottam, hogy az a bolt jövő hónapban bezár."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "天気予報[てんきよほう]によると、あしたは晴[は]れます。",
+          "good": "天気予報[てんきよほう]によると、あしたは晴[は]れるそうです。",
+          "why": "Ha megnevezted a forrást, a mondat végén is hallomás-alak kell."
+        }
+      ]
+    },
+    {
+      "title": "～らしいです",
+      "sub": "úgy tudni, állítólag",
+      "pattern": "rövid alak + らしいです · főnév / な-melléknév + らしいです",
+      "body": "Hallott vagy olvasott információ alapján következtetsz, de nem vállalsz érte felelősséget. Főnév és な-melléknév után közvetlenül áll.",
+      "more": [
+        "A らしい rövid alak után áll; főnév és な-melléknév után <b>közvetlenül</b>, だ nélkül: 学生[がくせい]らしいです, 静[しず]からしいです.",
+        "Azt jelzi: hallottál, olvastál valamit, és <b>abból következtetsz</b> — de magad nem jártál utána, és nem vállalsz érte felelősséget. Pletykához, szóbeszédhez is ez illik („úgy hírlik\").",
+        "A そうです tárgyilagosan továbbad; a らしいです távolságot tart. Ha a forrás megbízható és meg tudod nevezni, そうです; ha csak úgy „hallani\", らしいです.",
+        "A 26. leckében a főnév + らしい mást jelentett („hozzá illő, igazi\"). A 学生[がくせい]らしい így kétértelmű: „úgy tudni, diák\" vagy „diákhoz illő\" — a helyzet dönti el."
+      ],
+      "tables": [
+        {
+          "caption": "Honnan tudod? — négy mondatvég",
+          "head": [
+            "Alak",
+            "Mire épül?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～そうです (hallomás)",
+              "hallottam, pontosan továbbadom",
+              "あめが ふる そうです。"
+            ],
+            [
+              "～らしいです",
+              "hallottakból következtetek",
+              "あめが ふる らしいです。"
+            ],
+            [
+              "～ようです",
+              "a saját megfigyelésemből következtetek",
+              "あめが ふっている ようです。"
+            ],
+            [
+              "～そうです (látszat)",
+              "ránézésre így látom",
+              "あめが ふり そうです。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "田中[たなか]さんは会社[かいしゃ]をやめるらしいです。",
+          "romaji": "Tanaka-san wa kaisha o yameru rashii desu.",
+          "hu": "Úgy tudni, Tanaka felmond."
+        },
+        {
+          "jp": "この辺[へん]は夜[よる]、危[あぶ]ないらしいです。",
+          "romaji": "Kono hen wa yoru, abunai rashii desu.",
+          "hu": "Állítólag ez a környék éjszaka veszélyes."
+        },
+        {
+          "jp": "あの二人[ふたり]は兄弟[きょうだい]らしいです。",
+          "romaji": "Ano futari wa kyōdai rashii desu.",
+          "hu": "Úgy tűnik, ők ketten testvérek."
+        },
+        {
+          "jp": "来年[らいねん]、駅前[えきまえ]に新[あたら]しいデパートができるらしいです。",
+          "romaji": "Rainen, ekimae ni atarashii depāto ga dekiru rashii desu.",
+          "hu": "Úgy hírlik, jövőre új áruház nyílik az állomásnál."
+        },
+        {
+          "jp": "あの二人[ふたり]は別[わか]れたらしいよ。",
+          "romaji": "Ano futari wa wakareta rashii yo.",
+          "hu": "Állítólag ők ketten szakítottak."
+        },
+        {
+          "jp": "試験[しけん]は思[おも]ったより簡単[かんたん]らしいです。",
+          "romaji": "Shiken wa omotta yori kantan rashii desu.",
+          "hu": "Úgy tudni, a vizsga könnyebb, mint gondoltuk."
+        },
+        {
+          "jp": "山田[やまだ]さんは昨日[きのう]来[こ]なかったらしいです。",
+          "romaji": "Yamada-san wa kinō konakatta rashii desu.",
+          "hu": "Úgy tudni, Jamada tegnap nem jött el."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "この辺[へん]は静[しず]かだらしいです。",
+          "good": "この辺[へん]は静[しず]からしいです。",
+          "why": "な-melléknév és főnév után közvetlenül áll, だ nélkül."
+        }
+      ],
+      "tip": "そうです: pontosan továbbadom, amit hallottam. らしいです: abból következtetek. ようです: a saját megfigyelésemből következtetek."
+    },
+    {
+      "title": "～といっていました",
+      "sub": "azt mondta, hogy…",
+      "pattern": "rövid alak + と言[い]っていました",
+      "body": "Ha tudod, ki mondta, a legegyszerűbb így továbbadni. A <b>ていました</b> azt jelzi: tőle magától hallottad.",
+      "more": [
+        "Ha tudod, <b>ki</b> mondta, és neked mondta, ez a legegyszerűbb: megnevezed az embert, és a と előtt rövid alakban elmondod, amit mondott. Főnév és な-melléknév után だ kell.",
+        "A <b>と言[い]いました</b> magát az eseményt meséli el („akkor azt mondta\"). A <b>と言[い]っていました</b> üzenetet ad át: „ezt mondta nekem, és most elmondom neked\".",
+        "Üzenetet így bízol valakire: <b>～と伝[つた]えてください</b> („mondja meg neki, hogy…\"). Kérést, utasítást a 29. leckében tanult ように vezet be.",
+        "Barátok között: ～って言[い]ってた."
+      ],
+      "examples": [
+        {
+          "jp": "医者[いしゃ]は大丈夫[だいじょうぶ]だと言[い]っていました。",
+          "romaji": "Isha wa daijōbu da to itte imashita.",
+          "hu": "Az orvos azt mondta, nincs baj."
+        },
+        {
+          "jp": "母[はは]は少[すこ]し遅[おく]れると言[い]っていました。",
+          "romaji": "Haha wa sukoshi okureru to itte imashita.",
+          "hu": "Anyám azt mondta, kicsit késik."
+        },
+        {
+          "jp": "先生[せんせい]は何[なん]と言[い]っていましたか。",
+          "romaji": "Sensei wa nan to itte imashita ka.",
+          "hu": "Mit mondott a tanár?"
+        },
+        {
+          "jp": "田中[たなか]さんは、あした来[こ]られないと言[い]っていました。",
+          "romaji": "Tanaka-san wa, ashita korarenai to itte imashita.",
+          "hu": "Tanaka azt mondta, holnap nem tud jönni."
+        },
+        {
+          "jp": "先生[せんせい]がよろしくと言[い]っていました。",
+          "romaji": "Sensei ga yoroshiku to itte imashita.",
+          "hu": "A tanár úr üdvözletét küldi."
+        },
+        {
+          "jp": "山田[やまだ]さんに、少[すこ]し遅[おく]れると伝[つた]えてください。",
+          "romaji": "Yamada-san ni, sukoshi okureru to tsutaete kudasai.",
+          "hu": "Kérem, mondja meg Jamadának, hogy kicsit kések."
+        },
+        {
+          "jp": "ケンさん、もう痛[いた]くないって言[い]ってたよ。",
+          "romaji": "Ken-san, mō itaku nai tte itte ta yo.",
+          "hu": "Ken azt mondta, már nem fáj neki."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "医者[いしゃ]は大丈夫[だいじょうぶ]と言[い]っていました。",
+          "good": "医者[いしゃ]は大丈夫[だいじょうぶ]だと言[い]っていました。",
+          "why": "な-melléknév és főnév után だ kell a と elé."
+        }
+      ]
+    },
+    {
+      "title": "救急車[きゅうきゅうしゃ]を呼[よ]びます",
+      "sub": "mentőt hívok: mit kérdeznek, mit felelj?",
+      "pattern": "火事[かじ]ですか、救急[きゅうきゅう]ですか → 救急[きゅうきゅう]です",
+      "body": "A 119-es hívás mindig ugyanúgy zajlik. A kezelő rövid kérdéseket tesz fel; neked röviden, egyszerű mondatokkal kell felelned. Nem kell udvariaskodni — a pontosság számít.",
+      "more": [
+        "A kérdések sorrendje: <b>mi a baj</b> (tűz vagy mentő) → <b>mi történt</b> → <b>hol</b> → <b>kiről van szó</b> (kor, nem, állapot) → <b>ki telefonál</b> (név, telefonszám).",
+        "Amit a sérült mond el magáról, azt そうです-szel adod tovább: 胸[むね]が痛[いた]いそうです („azt mondja, fáj a mellkasa\"). Amit magad látsz, azt kijelented: 血[ち]が出[で]ています.",
+        "A helyet ismertetőjelekkel add meg: állomás, híd, bolt neve — ～の前[まえ]です, ～のそばです."
+      ],
+      "tables": [
+        {
+          "caption": "A mentőhívás kérdései",
+          "head": [
+            "A kezelő kérdezi",
+            "Mit felelj?"
+          ],
+          "rows": [
+            [
+              "かじですか、きゅうきゅうですか。",
+              "きゅうきゅうです。"
+            ],
+            [
+              "どう しましたか。",
+              "ともだちが たおれました。"
+            ],
+            [
+              "ばしょは どこですか。",
+              "えきの まえです。"
+            ],
+            [
+              "なんさいですか。",
+              "はたちぐらいの だんせいです。"
+            ],
+            [
+              "おなまえと でんわばんごうは？",
+              "(a neved és a számod)"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "救急車[きゅうきゅうしゃ]をお願[ねが]いします。",
+          "romaji": "Kyūkyūsha o onegai shimasu.",
+          "hu": "Mentőt kérek."
+        },
+        {
+          "jp": "友[とも]だちが急[きゅう]に倒[たお]れました。",
+          "romaji": "Tomodachi ga kyū ni taoremashita.",
+          "hu": "A barátom hirtelen összeesett."
+        },
+        {
+          "jp": "意識[いしき]がありません。",
+          "romaji": "Ishiki ga arimasen.",
+          "hu": "Eszméletlen."
+        },
+        {
+          "jp": "頭[あたま]から血[ち]が出[で]ています。",
+          "romaji": "Atama kara chi ga dete imasu.",
+          "hu": "Vérzik a feje."
+        },
+        {
+          "jp": "場所[ばしょ]は駅前[えきまえ]のコンビニの前[まえ]です。",
+          "romaji": "Basho wa ekimae no konbini no mae desu.",
+          "hu": "Az állomás előtti kisbolt előtt vagyunk."
+        },
+        {
+          "jp": "胸[むね]が痛[いた]いそうです。",
+          "romaji": "Mune ga itai sō desu.",
+          "hu": "Azt mondja, fáj a mellkasa."
+        }
+      ],
+      "notes": [
+        "A rendőrség száma 110 (百十番[ひゃくとおばん]); a mentőé és a tűzoltóké 119."
+      ],
+      "tip": "Három dolgot mondj el azonnal: mi történt, hol vagytok, milyen állapotban van a sérült."
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "どうしましたか。",
+      "romaji": "Dō shimashita ka.",
+      "hu": "Mi történt? Mi a panasza?"
+    },
+    {
+      "jp": "具合[ぐあい]はどうですか。",
+      "romaji": "Guai wa dō desu ka.",
+      "hu": "Hogy érzi magát?"
+    },
+    {
+      "jp": "気分[きぶん]が悪[わる]いです。",
+      "romaji": "Kibun ga warui desu.",
+      "hu": "Rosszul vagyok."
+    },
+    {
+      "jp": "熱[ねつ]があります。",
+      "romaji": "Netsu ga arimasu.",
+      "hu": "Lázas vagyok."
+    },
+    {
+      "jp": "病院[びょういん]へ行[い]ったほうがいいですよ。",
+      "romaji": "Byōin e itta hō ga ii desu yo.",
+      "hu": "Jobb lenne orvoshoz menni."
+    },
+    {
+      "jp": "無理[むり]をしないでください。",
+      "romaji": "Muri o shinaide kudasai.",
+      "hu": "Ne erőltesse meg magát!"
+    },
+    {
+      "jp": "お大事[だいじ]に。",
+      "romaji": "O-daiji ni.",
+      "hu": "Jobbulást!"
+    },
+    {
+      "jp": "早[はや]くよくなってください。",
+      "romaji": "Hayaku yoku natte kudasai.",
+      "hu": "Gyógyuljon meg mielőbb!"
+    },
+    {
+      "jp": "思[おも]ったより元気[げんき]そうですね。",
+      "romaji": "Omotta yori genki sō desu ne.",
+      "hu": "Jobban néz ki, mint gondoltam."
+    },
+    {
+      "jp": "保険証[ほけんしょう]を持[も]っていますか。",
+      "romaji": "Hokenshō o motte imasu ka.",
+      "hu": "Van önnél biztosítási kártya?"
+    }
+  ],
+  "words": [
+    {
+      "title": "Sérülés és tünetek",
+      "items": [
+        {
+          "jp": "けが",
+          "romaji": "kega",
+          "hu": "sérülés"
+        },
+        {
+          "jp": "転[ころ]びます",
+          "romaji": "korobimasu",
+          "hu": "elesik"
+        },
+        {
+          "jp": "骨折[こっせつ]",
+          "romaji": "kossetsu",
+          "hu": "csonttörés"
+        },
+        {
+          "jp": "血[ち]",
+          "romaji": "chi",
+          "hu": "vér"
+        },
+        {
+          "jp": "はれます",
+          "romaji": "haremasu",
+          "hu": "megdagad"
+        },
+        {
+          "jp": "熱[ねつ]",
+          "romaji": "netsu",
+          "hu": "láz"
+        },
+        {
+          "jp": "咳[せき]",
+          "romaji": "seki",
+          "hu": "köhögés"
+        },
+        {
+          "jp": "めまい",
+          "romaji": "memai",
+          "hu": "szédülés"
+        },
+        {
+          "jp": "吐[は]き気[け]",
+          "romaji": "hakike",
+          "hu": "hányinger"
+        },
+        {
+          "jp": "寒気[さむけ]",
+          "romaji": "samuke",
+          "hu": "hidegrázás"
+        },
+        {
+          "jp": "下痢[げり]",
+          "romaji": "geri",
+          "hu": "hasmenés"
+        },
+        {
+          "jp": "アレルギー",
+          "romaji": "arerugī",
+          "hu": "allergia"
+        }
+      ]
+    },
+    {
+      "title": "A kórházban",
+      "items": [
+        {
+          "jp": "救急車[きゅうきゅうしゃ]",
+          "romaji": "kyūkyūsha",
+          "hu": "mentőautó"
+        },
+        {
+          "jp": "消防署[しょうぼうしょ]",
+          "romaji": "shōbōsho",
+          "hu": "tűzoltóság"
+        },
+        {
+          "jp": "入院[にゅういん]します",
+          "romaji": "nyūin shimasu",
+          "hu": "kórházba kerül"
+        },
+        {
+          "jp": "退院[たいいん]します",
+          "romaji": "taiin shimasu",
+          "hu": "kijön a kórházból"
+        },
+        {
+          "jp": "検査[けんさ]",
+          "romaji": "kensa",
+          "hu": "vizsgálat"
+        },
+        {
+          "jp": "手術[しゅじゅつ]",
+          "romaji": "shujutsu",
+          "hu": "műtét"
+        },
+        {
+          "jp": "注射[ちゅうしゃ]",
+          "romaji": "chūsha",
+          "hu": "injekció"
+        },
+        {
+          "jp": "看護師[かんごし]",
+          "romaji": "kangoshi",
+          "hu": "ápoló"
+        },
+        {
+          "jp": "お見舞[みま]い",
+          "romaji": "o-mimai",
+          "hu": "beteglátogatás"
+        },
+        {
+          "jp": "保険証[ほけんしょう]",
+          "romaji": "hokenshō",
+          "hu": "biztosítási kártya"
+        }
+      ]
+    },
+    {
+      "title": "Honnan tudod?",
+      "items": [
+        {
+          "jp": "天気予報[てんきよほう]",
+          "romaji": "tenki yohō",
+          "hu": "időjárás-jelentés"
+        },
+        {
+          "jp": "ニュース",
+          "romaji": "nyūsu",
+          "hu": "hírek"
+        },
+        {
+          "jp": "新聞[しんぶん]",
+          "romaji": "shinbun",
+          "hu": "újság"
+        },
+        {
+          "jp": "うわさ",
+          "romaji": "uwasa",
+          "hu": "pletyka, szóbeszéd"
+        },
+        {
+          "jp": "専門家[せんもんか]",
+          "romaji": "senmonka",
+          "hu": "szakértő"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "119 és 110",
+      "text": "Japánban a <b>mentőt és a tűzoltókat a 119-es</b>, a <b>rendőrséget a 110-es</b> számon lehet hívni. A 119 kezelője ezért azzal kezdi: tűz van, vagy mentő kell? A mentő hívása és a szállítás ingyenes. A legnehezebb a hely megadása, hiszen az utcáknak többnyire nincs nevük: mondj közeli állomást, hidat, boltot, feltűnő épületet. A nagyvárosokban a kezelők gyakran angolul is tudnak."
+    },
+    {
+      "title": "Beteglátogatás",
+      "text": "A beteglátogatás neve <b>お見舞[みま]い</b>. A látogató gyümölcsöt, édességet, olvasnivalót visz — <b>cserepes virágot soha</b>, mert az „gyökeret ver\", ahogy a beteg sem szeretne az ágyban; a négyes szám is kerülendő. A látogatás rövid, hogy ne fárassza a beteget, és a búcsú mindig ugyanaz: お大事[だいじ]に. A felgyógyult beteg kis ajándékkal köszöni meg a törődést."
+    },
+    {
+      "title": "Maszk és megfázás",
+      "text": "Aki Japánban náthás, <b>maszkot</b> vesz fel — nem magát védi, hanem a többieket. A megfázást komolyan veszik: sokan apró panasszal is orvoshoz mennek, és az orvosok gyakran <b>infúziót</b> ajánlanak, mert úgy tartják, gyorsítja a gyógyulást. A lakásokban többnyire nincs központi fűtés: télen szobánként fűtenek, és sok családban a takaróval borított, alulról fűtött asztal, a <b>こたつ</b> körül gyűlnek össze."
+    },
+    {
+      "title": "Milyen a vércsoportod?",
+      "text": "A japán egészségügyi adatlapokon mindig szerepel a <b>vércsoport</b> — de a kérdés hétköznapi beszélgetésben is gyakori. Japánban elterjedt hiedelem, hogy a vércsoport összefügg a jellemmel: az A-sok gondosak, a 0-sok nagyvonalúak, a B-sek öntörvényűek. Tudományos alapja nincs; a horoszkóphoz hasonló társalgási téma."
+    }
+  ],
+  "reading": {
+    "title": "台風[たいふう]のニュース",
+    "titleHu": "Hírek a tájfunról",
+    "text": [
+      {
+        "jp": "天気予報[てんきよほう]によると、あしたの夜[よる]、大[おお]きい台風[たいふう]が来[く]るそうです。",
+        "hu": "Az időjárás-jelentés szerint holnap este nagy tájfun érkezik."
+      },
+      {
+        "jp": "電車[でんしゃ]は午後[ごご]から止[と]まるらしいです。",
+        "hu": "Állítólag a vonatok délutántól nem járnak."
+      },
+      {
+        "jp": "大学[だいがく]のホームページによると、あしたの授業[じゅぎょう]は休[やす]みだそうです。",
+        "hu": "Az egyetem honlapja szerint a holnapi órák elmaradnak."
+      },
+      {
+        "jp": "ケンさんは「水[みず]と食[た]べ物[もの]を買[か]っておいたほうがいいよ」と言[い]っていました。",
+        "hu": "Ken azt mondta: „Jobb, ha előre veszel vizet és ennivalót.\"",
+        "par": true
+      },
+      {
+        "jp": "それで、スーパーへ行[い]きましたが、パンはもうありませんでした。",
+        "hu": "Ezért elmentem a boltba, de kenyér már nem volt."
+      },
+      {
+        "jp": "みんな同[おな]じことを考[かんが]えているようです。",
+        "hu": "Úgy látszik, mindenki ugyanarra gondol."
+      },
+      {
+        "jp": "外[そと]を見[み]ると、空[そら]が暗[くら]くて、今[いま]にも雨[あめ]が降[ふ]りそうです。",
+        "hu": "Kinézve sötét az ég, bármelyik pillanatban eleredhet az eső.",
+        "par": true
+      },
+      {
+        "jp": "寮[りょう]の人[ひと]の話[はなし]では、去年[きょねん]の台風[たいふう]のときは電気[でんき]が一日[いちにち]止[と]まったそうです。",
+        "hu": "A kollégisták szerint a tavalyi tájfunkor egy napig nem volt áram."
+      }
+    ],
+    "words": [
+      {
+        "jp": "台風[たいふう]",
+        "hu": "tájfun"
+      },
+      {
+        "jp": "止[と]まります",
+        "hu": "leáll"
+      },
+      {
+        "jp": "ホームページ",
+        "hu": "honlap"
+      },
+      {
+        "jp": "考[かんが]えます",
+        "hu": "gondol"
+      },
+      {
+        "jp": "空[そら]",
+        "hu": "ég"
+      },
+      {
+        "jp": "暗[くら]い",
+        "hu": "sötét"
+      },
+      {
+        "jp": "今[いま]にも",
+        "hu": "bármelyik pillanatban"
+      },
+      {
+        "jp": "降[ふ]ります",
+        "hu": "esik"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mikor érkezik a tájfun?",
+        "a": "Holnap este",
+        "wrong": [
+          "Ma este",
+          "Holnap reggel",
+          "Jövő héten"
+        ],
+        "why": "あしたの夜[よる]、大[おお]きい台風[たいふう]が来[く]るそうです: a rövid alak + そうです hallott hírt ad tovább."
+      },
+      {
+        "q": "Mi lesz a holnapi órákkal?",
+        "a": "Elmaradnak",
+        "wrong": [
+          "Délután tartják meg őket",
+          "Csak az első marad el",
+          "Még senki sem tudja"
+        ],
+        "why": "あしたの授業[じゅぎょう]は休[やす]みだそうです: főnév után だ + そうです áll."
+      },
+      {
+        "q": "Mit tanácsolt Ken?",
+        "a": "Hogy vegyen előre vizet és ennivalót",
+        "wrong": [
+          "Hogy menjen haza a családjához vidékre",
+          "Hogy ne menjen ki az utcára",
+          "Hogy töltse fel a telefonját"
+        ],
+        "why": "「水[みず]と食[た]べ物[もの]を買[か]っておいたほうがいいよ」と言[い]っていました: a ～と言[い]っていました más szavait idézi."
+      },
+      {
+        "q": "Mi történt a tavalyi tájfun idején?",
+        "a": "Egy napig nem volt áram",
+        "wrong": [
+          "Egy hétig nem jártak a vonatok",
+          "Elfogyott a víz a boltokban",
+          "Bezárt a kollégium"
+        ],
+        "why": "電気[でんき]が一日[いちにち]止[と]まったそうです."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Azt hallottam, holnap havazni fog.\" Mi hiányzik?",
+      "jp": "あしたは雪[ゆき]が＿そうです。",
+      "a": "降[ふ]る",
+      "wrong": [
+        "降[ふ]り",
+        "降[ふ]って",
+        "降[ふ]ろう"
+      ],
+      "why": "Hallomás: teljes rövid alak + そうです. (降[ふ]りそうです = úgy néz ki, mindjárt esik.)"
+    },
+    {
+      "point": 1,
+      "q": "„Úgy hallom, jól van.\" Mi hiányzik?",
+      "jp": "彼[かれ]は元気[げんき]＿そうです。",
+      "a": "だ",
+      "wrong": [
+        "な",
+        "の",
+        "に"
+      ],
+      "why": "な-melléknév + だそうです."
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent: この本[ほん]は難[むずか]しいそうです。",
+      "a": "Azt mondják, ez a könyv nehéz.",
+      "wrong": [
+        "Ez a könyv nehéznek látszik.",
+        "Ez a könyv biztosan nehéz.",
+        "Ez a könyv nem nehéz."
+      ],
+      "why": "Teljes alak (難[むずか]しい) + そうです: hallomás."
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent: この本[ほん]は難[むずか]しそうです。",
+      "a": "Ez a könyv nehéznek látszik.",
+      "wrong": [
+        "Azt mondják, ez a könyv nehéz.",
+        "Ez a könyv nehéz volt.",
+        "Ez a könyv túl nehéz."
+      ],
+      "why": "い nélküli alak (難[むずか]し) + そうです: látszat."
+    },
+    {
+      "point": 3,
+      "q": "„Az időjárás-jelentés szerint holnap napos idő lesz.\" Mi hiányzik?",
+      "jp": "天気[てんき]予報[よほう]＿、あしたは晴[は]れるそうです。",
+      "a": "によると",
+      "wrong": [
+        "によって",
+        "について",
+        "にくらべて"
+      ],
+      "why": "A forrás: ～によると."
+    },
+    {
+      "point": 4,
+      "q": "„Úgy tudni, Tanaka felmond.\" Mi hiányzik?",
+      "jp": "田中[たなか]さんは会社[かいしゃ]をやめる＿です。",
+      "a": "らしい",
+      "wrong": [
+        "みたいな",
+        "そうな",
+        "ような"
+      ],
+      "why": "Közvetett információból következtetés: らしいです."
+    },
+    {
+      "point": 4,
+      "q": "Melyik mondat helyes: „Úgy tűnik, ők ketten testvérek.\"",
+      "a": "あの二人[ふたり]は兄弟[きょうだい]らしいです。",
+      "wrong": [
+        "あの二人[ふたり]は兄弟[きょうだい]だらしいです。",
+        "あの二人[ふたり]は兄弟[きょうだい]ならしいです。",
+        "あの二人[ふたり]は兄弟[きょうだい]のらしいです。"
+      ],
+      "why": "Főnév után közvetlenül áll a らしいです."
+    },
+    {
+      "point": 5,
+      "q": "„Anyám azt mondta, kicsit késik.\" Mi hiányzik?",
+      "jp": "母[はは]は少[すこ]し遅[おく]れる＿言[い]っていました。",
+      "a": "と",
+      "wrong": [
+        "を",
+        "に",
+        "が"
+      ],
+      "why": "Az idéző と."
+    },
+    {
+      "point": 1,
+      "q": "Melyik mondatban adod tovább pontosan, amit hallottál?",
+      "a": "田中[たなか]さんは結婚[けっこん]するそうです。",
+      "wrong": [
+        "田中[たなか]さんは結婚[けっこん]しそうです。",
+        "田中[たなか]さんは結婚[けっこん]するでしょう。",
+        "田中[たなか]さんは結婚[けっこん]するかもしれません。"
+      ],
+      "why": "Rövid alak + そうです: hallomás. A többi a saját feltevésed."
+    },
+    {
+      "point": 3,
+      "q": "„A hírek szerint nagy baleset történt.\" Mi hiányzik?",
+      "jp": "ニュースによると、大[おお]きい事故[じこ]が＿そうです。",
+      "a": "あった",
+      "wrong": [
+        "あり",
+        "あって",
+        "ある"
+      ],
+      "why": "Múlt idejű hallomás: あった + そうです."
+    },
+    {
+      "point": 1,
+      "q": "„Azt hallottam, Jamada nem jön.\" Mi hiányzik?",
+      "jp": "山田[やまだ]さんは＿そうです。",
+      "a": "来[こ]ない",
+      "wrong": [
+        "来[こ]なさ",
+        "来[こ]なく",
+        "来[き]"
+      ],
+      "why": "Hallomás: teljes rövid alak + そうです. A 来[こ]なさそうです látszat volna: „úgy néz ki, nem jön\"."
+    },
+    {
+      "point": 1,
+      "q": "Melyik mondat helyes: „Azt mondják, tegnap esett.\"",
+      "a": "昨日[きのう]は雨[あめ]が降[ふ]ったそうです。",
+      "wrong": [
+        "昨日[きのう]は雨[あめ]が降[ふ]るそうでした。",
+        "昨日[きのう]は雨[あめ]が降[ふ]りそうでした。",
+        "昨日[きのう]は雨[あめ]が降[ふ]ったそうでした。"
+      ],
+      "why": "A hallomás そうです-je nem ragozható; a múlt idő előtte áll."
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent: 雨[あめ]が降[ふ]りそうです。",
+      "a": "Úgy néz ki, esni fog.",
+      "wrong": [
+        "Azt mondják, esni fog.",
+        "Esett az eső.",
+        "Nem fog esni."
+      ],
+      "why": "ます-tő + そうです: látszat."
+    },
+    {
+      "point": 3,
+      "q": "„Az orvos szerint egy hét alatt meggyógyul.\" Mi hiányzik?",
+      "jp": "医者[いしゃ]の話[はなし]＿、一週間[いっしゅうかん]で治[なお]るそうです。",
+      "a": "では",
+      "wrong": [
+        "には",
+        "でも",
+        "とは"
+      ],
+      "why": "～の話[はなし]では: „az ő elmondása szerint\"."
+    },
+    {
+      "point": 4,
+      "q": "Melyik mondatvég épül a saját megfigyelésedre?",
+      "a": "～ようです",
+      "wrong": [
+        "～そうです (teljes mondat után)",
+        "～らしいです",
+        "～と言[い]っていました"
+      ],
+      "why": "A ようです: amit magad látsz, hallasz, abból következtetsz."
+    },
+    {
+      "point": 4,
+      "q": "„Úgy tudni, ez a környék csendes.\" Mi hiányzik?",
+      "jp": "この辺[へん]は静[しず]か＿です。",
+      "a": "らしい",
+      "wrong": [
+        "だらしい",
+        "ならしい",
+        "のらしい"
+      ],
+      "why": "な-melléknév után a らしい közvetlenül áll."
+    },
+    {
+      "point": 5,
+      "q": "Mit jelent: 先生[せんせい]がよろしくと言[い]っていました。",
+      "a": "A tanár úr üdvözletét küldi.",
+      "wrong": [
+        "A tanár úr azt mondta, minden rendben.",
+        "A tanár úr azt kérte, üdvözöljem.",
+        "A tanár úr köszönt nekem."
+      ],
+      "why": "よろしくと言[い]っていました: üdvözlet átadása."
+    },
+    {
+      "point": 6,
+      "q": "Mit kérdez először a 119 kezelője?",
+      "a": "火事[かじ]ですか、救急[きゅうきゅう]ですか。",
+      "wrong": [
+        "お名前[なまえ]は？",
+        "どこが痛[いた]いですか。",
+        "保険証[ほけんしょう]はありますか。"
+      ],
+      "why": "A 119 a tűzoltók és a mentők közös száma: előbb azt kell tisztázni, melyik kell."
+    },
+    {
+      "q": "Mit mondasz a betegnek búcsúzáskor?",
+      "a": "お大事[だいじ]に。",
+      "wrong": [
+        "お疲[つか]れさま。",
+        "おめでとう。",
+        "いってらっしゃい。"
+      ],
+      "why": "お大事[だいじ]に: „vigyázzon magára, jobbulást\"."
+    },
+    {
+      "point": 1,
+      "q": "Barátok között hogy hangzik: あしたは雨[あめ]だそうです。",
+      "a": "あしたは雨[あめ]だって。",
+      "wrong": [
+        "あしたは雨[あめ]かな。",
+        "あしたは雨[あめ]なの？",
+        "あしたは雨[あめ]だろう。"
+      ],
+      "why": "A hallomás baráti alakja: ～って."
+    }
+  ]
+}

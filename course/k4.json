@@ -1,0 +1,1223 @@
+{
+  "id": "k4",
+  "no": 52,
+  "book": "Kiegészítő",
+  "badge": "K4",
+  "kicker": "Kiegészítő · JLPT N5",
+  "label": "Kiegészítő lecke",
+  "title": "Hogyan? Milyen jól? Milyen gyakran?",
+  "lead": "Megmondod, mit hagysz el vagy mit teszel helyette, rákérdezel a módra, elmondod, mi megy jól és mi nem, pontosan megadod, milyen gyakran teszel valamit, és javaslatot teszel.",
+  "cando": [
+    "Megkérdezed, hogyan kell valamit csinálni — és nem kevered össze a „miért\"-tel.",
+    "Elmondod, miben vagy ügyes és miben nem, szerényen.",
+    "Megmondod, milyen gyakran csinálsz valamit: szóval és számmal is.",
+    "Javaslatot teszel, és megérted a szelíd elutasítást."
+  ],
+  "intro": [
+    "Ez a lecke öt apró, de mindennap használt eszközt gyűjt össze. Közös bennük, hogy a cselekvés <b>körülményeiről</b> szólnak: hogyan, milyen jól, milyen gyakran — és mi nélkül.",
+    "A <b>～ないで</b> megmondja, mi marad el. A <b>どうやって</b> a módra kérdez. A <b>～のが上手[じょうず]です</b> az ügyességről szól — itt megtanulod azt is, hogy a の hogyan tesz főnévvé egy igét. A gyakoriság szavai (いつも, たいてい, たまに) és a számos kifejezés (週[しゅう]に二回[にかい]) pontosabbá teszik, amit a szokásaidról mondasz.",
+    "Végül a <b>～はどうですか</b>: a japán javaslat és kínálás alapformája. Vele együtt megtanulod a rá adott szelíd elutasítást is — a japán „nem\" ritkán hangzik el nyíltan."
+  ],
+  "dialogue": {
+    "title": "Főzzünk együtt!",
+    "scene": "Ken és Anna az evésről beszélget. Kiderül, hogy Ken alig főz — Anna felajánlja, hogy megtanítja egy magyar ételre.",
+    "lines": [
+      {
+        "who": "Ken",
+        "jp": "アンナさん、料理[りょうり]はよくするの？",
+        "romaji": "Anna-san, ryōri wa yoku suru no?",
+        "hu": "Anna, te gyakran főzöl?"
+      },
+      {
+        "who": "Anna",
+        "jp": "うん、たいてい自分[じぶん]で作[つく]るよ。でも、たまに外[そと]で食[た]べる。",
+        "romaji": "Un, taitei jibun de tsukuru yo. Demo, tama ni soto de taberu.",
+        "hu": "Igen, többnyire magamnak főzök. De néha-néha étteremben eszem."
+      },
+      {
+        "who": "Ken",
+        "jp": "すごいね。ぼくは料理[りょうり]が下手[へた]で、いつもコンビニの弁当[べんとう]だよ。",
+        "romaji": "Sugoi ne. Boku wa ryōri ga heta de, itsumo konbini no bentō da yo.",
+        "hu": "Ez igen. Én nem tudok főzni: mindig a kisboltból veszek dobozos ebédet."
+      },
+      {
+        "who": "Anna",
+        "jp": "体[からだ]によくないよ。今度[こんど]いっしょに作[つく]るのはどう？",
+        "romaji": "Karada ni yoku nai yo. Kondo issho ni tsukuru no wa dō?",
+        "hu": "Az nem tesz jót. Mit szólnál, ha legközelebb együtt főznénk?"
+      },
+      {
+        "who": "Ken",
+        "jp": "いいね。何[なに]を作[つく]る？",
+        "romaji": "Ii ne. Nani o tsukuru?",
+        "hu": "Jó ötlet. Mit főzünk?"
+      },
+      {
+        "who": "Anna",
+        "jp": "グヤーシュはどう？ハンガリーのスープ。",
+        "romaji": "Guyāshu wa dō? Hangarī no sūpu.",
+        "hu": "Mit szólnál a gulyáshoz? Magyar leves."
+      },
+      {
+        "who": "Ken",
+        "jp": "食[た]べてみたい！どうやって作[つく]るの？",
+        "romaji": "Tabete mitai! Dō yatte tsukuru no?",
+        "hu": "Megkóstolnám! Hogyan készül?"
+      },
+      {
+        "who": "Anna",
+        "jp": "肉[にく]と野菜[やさい]を切[き]って、パプリカを入[い]れて煮[に]るの。難[むずか]しくないよ。",
+        "romaji": "Niku to yasai o kitte, papurika o irete niru no. Muzukashiku nai yo.",
+        "hu": "Felvágod a húst és a zöldséget, beleteszed a paprikát, és megfőzöd. Nem nehéz."
+      },
+      {
+        "who": "Ken",
+        "jp": "でも、ぼくは野菜[やさい]を切[き]るのが下手[へた]なんだ。",
+        "romaji": "Demo, boku wa yasai o kiru no ga heta na n da.",
+        "hu": "Csak hát én ügyetlenül vágom a zöldséget."
+      },
+      {
+        "who": "Anna",
+        "jp": "大丈夫[だいじょうぶ]。急[いそ]がないで、ゆっくり切[き]ってね。",
+        "romaji": "Daijōbu. Isoganaide, yukkuri kitte ne.",
+        "hu": "Nem baj. Ne siess, vágd szép lassan!"
+      },
+      {
+        "who": "Ken",
+        "jp": "アンナさんは教[おし]えるのが上手[じょうず]だね。",
+        "romaji": "Anna-san wa oshieru no ga jōzu da ne.",
+        "hu": "Te jól tudsz tanítani."
+      },
+      {
+        "who": "Anna",
+        "jp": "いいえ、まだまだ。じゃあ、土曜日[どようび]はどう？",
+        "romaji": "Iie, mada mada. Jā, doyōbi wa dō?",
+        "hu": "Ugyan, dehogy. Akkor szombat jó?"
+      },
+      {
+        "who": "Ken",
+        "jp": "土曜日[どようび]はちょっと…。アルバイトがあるんだ。日曜日[にちようび]は？",
+        "romaji": "Doyōbi wa chotto… Arubaito ga aru n da. Nichiyōbi wa?",
+        "hu": "A szombat nem igazán… Dolgozom. És a vasárnap?"
+      },
+      {
+        "who": "Anna",
+        "jp": "いいよ。朝[あさ]ごはんを食[た]べないで来[き]てね。たくさん作[つく]るから。",
+        "romaji": "Ii yo. Asagohan o tabenaide kite ne. Takusan tsukuru kara.",
+        "hu": "Jó. Reggeli nélkül gyere! Sokat főzünk."
+      }
+    ],
+    "notes": [
+      "A gyakoriság szavai: <b>よく</b> (gyakran), <b>たいてい</b> (többnyire), <b>たまに</b> (néha-néha), <b>いつも</b> (mindig).",
+      "Javaslat: <b>いっしょに作[つく]るのはどう？</b> · <b>グヤーシュはどう？</b> · <b>土曜日[どようび]はどう？</b> — a ～はどうですか baráti alakja.",
+      "A の főnévvé teszi az igét: <b>切[き]るのが下手[へた]</b>, <b>教[おし]えるのが上手[じょうず]</b>, <b>作[つく]るのはどう</b>.",
+      "A ～ないで kétféleképp: <b>急[いそ]がないで</b> kérés („ne siess\"), <b>食[た]べないで来[き]て</b> „anélkül, hogy ennél\".",
+      "Anna a dicséretre szerényen felel: <b>いいえ、まだまだ</b>. Ken az elutasítást nem mondja ki: <b>土曜日[どようび]はちょっと…</b>"
+    ]
+  },
+  "points": [
+    {
+      "title": "～ないで",
+      "sub": "anélkül, hogy · nem …, hanem",
+      "pattern": "ない-alak + で、…",
+      "body": "Két jelentése van: valamit úgy teszel, hogy egy másik cselekvés elmarad („anélkül\"), vagy az egyik helyett a másikat teszed („nem ezt, hanem azt\").",
+      "more": [
+        "A ～ないで három dolgot tud. <b>Anélkül</b>: a főcselekvés úgy történik, hogy valami elmarad. <b>Helyette</b>: nem ezt teszed, hanem azt. És ください-jal <b>kérés</b>: ～ないでください („ne tegye\").",
+        "Ne keverd a <b>～なくて</b> alakkal. A なくて <b>okot</b> ad meg, gyakran érzés előtt: „mivel nem…\". A ないで a <b>módot</b>: „anélkül\".",
+        "Írott, választékos párja a ～ずに (44. lecke)."
+      ],
+      "tables": [
+        {
+          "caption": "ないで és なくて",
+          "head": [
+            "Alak",
+            "Mit fejez ki?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～ないで",
+              "mód: anélkül / helyette",
+              "たべないで でかけました。"
+            ],
+            [
+              "～なくて",
+              "ok: mivel nem…",
+              "たべなくて、おなかが すきました。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "朝[あさ]ごはんを食[た]べないで、出[で]かけました。",
+          "romaji": "Asagohan o tabenaide, dekakemashita.",
+          "hu": "Reggeli nélkül mentem el."
+        },
+        {
+          "jp": "傘[かさ]を持[も]たないで、出[で]かけました。",
+          "romaji": "Kasa o motanaide, dekakemashita.",
+          "hu": "Esernyő nélkül indultam el."
+        },
+        {
+          "jp": "バスに乗[の]らないで、歩[ある]いて行[い]きます。",
+          "romaji": "Basu ni noranaide, aruite ikimasu.",
+          "hu": "Nem busszal megyek, hanem gyalog."
+        },
+        {
+          "jp": "砂糖[さとう]を入[い]れないで、コーヒーを飲[の]みます。",
+          "romaji": "Satō o irenaide, kōhī o nomimasu.",
+          "hu": "Cukor nélkül iszom a kávét."
+        },
+        {
+          "jp": "昨日[きのう]は寝[ね]ないで、勉強[べんきょう]しました。",
+          "romaji": "Kinō wa nenaide, benkyō shimashita.",
+          "hu": "Tegnap alvás helyett tanultam."
+        },
+        {
+          "jp": "辞書[じしょ]を見[み]ないで、答[こた]えてください。",
+          "romaji": "Jisho o minaide, kotaete kudasai.",
+          "hu": "Szótár nélkül válaszoljon!"
+        },
+        {
+          "jp": "今日[きょう]は出[で]かけないで、家[うち]にいます。",
+          "romaji": "Kyō wa dekakenaide, uchi ni imasu.",
+          "hu": "Ma nem megyek el: itthon maradok."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "友[とも]だちが来[こ]ないで、残念[ざんねん]です。",
+          "good": "友[とも]だちが来[こ]なくて、残念[ざんねん]です。",
+          "why": "Ok és érzés előtt なくて áll; a ないで módot fejez ki."
+        }
+      ]
+    },
+    {
+      "title": "どうやって",
+      "sub": "hogyan, milyen módon",
+      "pattern": "どうやって + ige か",
+      "body": "A módra, az eljárásra kérdez. Ne keverd a <b>どうして</b> kérdőszóval, amely az okot kérdezi („miért\").",
+      "more": [
+        "A どうやって a <b>módra, az eljárásra</b> kérdez. A válasz lehet eszköz (バスで), lépések sora (乗[の]って、降[お]りて…) vagy egy módszer.",
+        "A „hogyan\" főnévvel is kifejezhető: ます-tő + <b>方[かた]</b> — 使[つか]い方[かた] (a használat módja), 行[い]き方[かた] (az odajutás módja), 読[よ]み方[かた] (az olvasat).",
+        "A <b>どうして</b> egészen mást kérdez: az okot."
+      ],
+      "examples": [
+        {
+          "jp": "駅[えき]までどうやって行[い]きますか。",
+          "romaji": "Eki made dō yatte ikimasu ka.",
+          "hu": "Hogyan jutok el az állomásra?"
+        },
+        {
+          "jp": "この料理[りょうり]はどうやって作[つく]りますか。",
+          "romaji": "Kono ryōri wa dō yatte tsukurimasu ka.",
+          "hu": "Hogyan készül ez az étel?"
+        },
+        {
+          "jp": "どうやって日本語[にほんご]を勉強[べんきょう]しましたか。",
+          "romaji": "Dō yatte nihongo o benkyō shimashita ka.",
+          "hu": "Hogyan tanultál japánul?"
+        },
+        {
+          "jp": "この漢字[かんじ]はどうやって読[よ]みますか。",
+          "romaji": "Kono kanji wa dō yatte yomimasu ka.",
+          "hu": "Hogyan kell olvasni ezt a kanjit?"
+        },
+        {
+          "jp": "切符[きっぷ]はどうやって買[か]いますか。",
+          "romaji": "Kippu wa dō yatte kaimasu ka.",
+          "hu": "Hogyan lehet jegyet venni?"
+        },
+        {
+          "jp": "「どうやって来[き]ましたか。」「自転車[じてんしゃ]で来[き]ました。」",
+          "romaji": "\"Dō yatte kimashita ka.\" \"Jitensha de kimashita.\"",
+          "hu": "„Hogyan jött?\" „Biciklivel.\""
+        },
+        {
+          "jp": "この機械[きかい]の使[つか]い方[かた]を教[おし]えてください。",
+          "romaji": "Kono kikai no tsukaikata o oshiete kudasai.",
+          "hu": "Mutassa meg, hogyan kell használni ezt a gépet!"
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "「どうして来[き]ましたか。」「バスで来[き]ました。」",
+          "good": "「どうやって来[き]ましたか。」「バスで来[き]ました。」",
+          "why": "A どうして az okot kérdezi („miért jött?\"). A módra どうやって kérdez."
+        }
+      ]
+    },
+    {
+      "title": "どう・どんな・どうやって・どうして",
+      "sub": "négy hasonló kérdőszó",
+      "pattern": "どう + ですか · どんな + főnév · どうやって + ige · どうして + mondat",
+      "body": "Négy kérdőszó kezdődik どう-val, és könnyű összekeverni őket. Mindegyik másra kérdez.",
+      "more": [
+        "<b>どう</b>: állapotra, véleményre — „milyen? hogy?\"",
+        "<b>どんな</b> + főnév: fajtára, tulajdonságra — „milyen…?\"",
+        "<b>どうやって</b>: módra, eljárásra — „hogyan?\"",
+        "<b>どうして</b>: okra — „miért?\" Hivatalosabb párja a なぜ, kötetlenebb a なんで."
+      ],
+      "tables": [
+        {
+          "caption": "Négy kérdőszó",
+          "head": [
+            "Kérdőszó",
+            "Mire kérdez?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "どう",
+              "állapot, vélemény",
+              "この ほんは どうですか。"
+            ],
+            [
+              "どんな",
+              "fajta, tulajdonság",
+              "どんな ほんですか。"
+            ],
+            [
+              "どうやって",
+              "mód, eljárás",
+              "どうやって つくりますか。"
+            ],
+            [
+              "どうして",
+              "ok",
+              "どうして いきませんか。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "新[あたら]しい仕事[しごと]はどうですか。",
+          "romaji": "Atarashii shigoto wa dō desu ka.",
+          "hu": "Milyen az új munkája?"
+        },
+        {
+          "jp": "どんな音楽[おんがく]が好[す]きですか。",
+          "romaji": "Donna ongaku ga suki desu ka.",
+          "hu": "Milyen zenét szeret?"
+        },
+        {
+          "jp": "どうやって予約[よやく]しますか。",
+          "romaji": "Dō yatte yoyaku shimasu ka.",
+          "hu": "Hogyan lehet foglalni?"
+        },
+        {
+          "jp": "どうして昨日[きのう]来[き]ませんでしたか。",
+          "romaji": "Dōshite kinō kimasen deshita ka.",
+          "hu": "Miért nem jött el tegnap?"
+        },
+        {
+          "jp": "なんで笑[わら]ってるの？",
+          "romaji": "Nande waratteru no?",
+          "hu": "Min nevetsz?"
+        }
+      ],
+      "tip": "どうやって: lépésekkel felelsz. どうして: ～から-val."
+    },
+    {
+      "title": "～のがじょうずです・～のがへたです",
+      "sub": "jól megy · rosszul megy",
+      "pattern": "szótári alak + のが + 上手[じょうず] / 下手[へた] です",
+      "body": "A の főnévvé teszi az igét, így állhat a 上手[じょうず] (ügyes) és a 下手[へた] (ügyetlen) mellett, ahogy a 好[す]き mellett is.",
+      "more": [
+        "Főnév közvetlenül áll a が előtt: 料理[りょうり]が上手[じょうず]です. Ige elé の kell: 料理[りょうり]を作[つく]る<b>の</b>が上手[じょうず]です.",
+        "Négy szó, két pár. A <b>上手[じょうず]</b> és a <b>下手[へた]</b> kívülről ítél: ügyes, ügyetlen. A <b>得意[とくい]</b> és a <b>苦手[にがて]</b> belülről: megy nekem, nem megy nekem.",
+        "Magadról a 上手[じょうず] helyett a 得意[とくい] illik. A 苦手[にがて] azt is jelentheti: nem szeretem (辛[から]い物[もの]が苦手[にがて]です)."
+      ],
+      "tables": [
+        {
+          "caption": "Ügyesség — négy szó",
+          "head": [
+            "Szó",
+            "Jelentés",
+            "Kire mondod?"
+          ],
+          "rows": [
+            [
+              "上手[じょうず]",
+              "ügyes",
+              "másra (dicséret)"
+            ],
+            [
+              "下手[へた]",
+              "ügyetlen",
+              "magadra; másra bántó"
+            ],
+            [
+              "得意[とくい]",
+              "megy, erősség",
+              "magadra is"
+            ],
+            [
+              "苦手[にがて]",
+              "nem megy; nem szereti",
+              "magadra is"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "姉[あね]は料理[りょうり]を作[つく]るのが上手[じょうず]です。",
+          "romaji": "Ane wa ryōri o tsukuru no ga jōzu desu.",
+          "hu": "A nővérem ügyesen főz."
+        },
+        {
+          "jp": "私[わたし]は歌[うた]を歌[うた]うのが下手[へた]です。",
+          "romaji": "Watashi wa uta o utau no ga heta desu.",
+          "hu": "Rosszul énekelek."
+        },
+        {
+          "jp": "弟[おとうと]は絵[え]をかくのが上手[じょうず]です。",
+          "romaji": "Otōto wa e o kaku no ga jōzu desu.",
+          "hu": "Az öcsém jól rajzol."
+        },
+        {
+          "jp": "私[わたし]は泳[およ]ぐのが得意[とくい]です。",
+          "romaji": "Watashi wa oyogu no ga tokui desu.",
+          "hu": "Az úszás az erősségem."
+        },
+        {
+          "jp": "人[ひと]の前[まえ]で話[はな]すのが苦手[にがて]です。",
+          "romaji": "Hito no mae de hanasu no ga nigate desu.",
+          "hu": "Nem megy a mások előtti beszéd."
+        },
+        {
+          "jp": "ケンさんは写真[しゃしん]を撮[と]るのが上手[じょうず]ですね。",
+          "romaji": "Ken-san wa shashin o toru no ga jōzu desu ne.",
+          "hu": "Ken, te jól fényképezel!"
+        },
+        {
+          "jp": "母[はは]は料理[りょうり]が上手[じょうず]です。",
+          "romaji": "Haha wa ryōri ga jōzu desu.",
+          "hu": "Anyám jól főz."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "私[わたし]は歌[うた]うが下手[へた]です。",
+          "good": "私[わたし]は歌[うた]うのが下手[へた]です。",
+          "why": "Ige és が közé の kell: az teszi főnévvé az igét."
+        },
+        {
+          "bad": "私[わたし]は英語[えいご]が上手[じょうず]です。",
+          "good": "私[わたし]は英語[えいご]が得意[とくい]です。",
+          "why": "Magadról a 上手[じょうず] dicsekvés; a 得意[とくい] illik."
+        }
+      ],
+      "tip": "Magadról a 上手[じょうず] dicsekvésnek hat. Ha megdicsérnek, a szokásos válasz: いいえ、まだまだです."
+    },
+    {
+      "title": "～のが好[す]きです・～のは楽[たの]しいです",
+      "sub": "az ige főnévként",
+      "pattern": "szótári alak + のが + 好[す]き / 速[はや]い… · szótári alak + のは + 楽[たの]しい / 難[むずか]しい…",
+      "body": "A の a szótári alakú igét főnévvé teszi: „az, hogy…\", „…-ni\". Így az ige ugyanoda állhat, ahová egy főnév — nemcsak a 上手[じょうず] és a 下手[へた] mellé.",
+      "more": [
+        "<b>～のが</b> + 好[す]き / 嫌[きら]い / 速[はや]い / 遅[おそ]い: egy készségről, kedvtelésről mondasz valamit.",
+        "<b>～のは</b> + 楽[たの]しい / 難[むずか]しい / 大変[たいへん]: magát a cselekvést minősíted.",
+        "A の előtt mindig szótári (rövid) alak áll, soha nem ます-alak."
+      ],
+      "examples": [
+        {
+          "jp": "本[ほん]を読[よ]むのが好[す]きです。",
+          "romaji": "Hon o yomu no ga suki desu.",
+          "hu": "Szeretek olvasni."
+        },
+        {
+          "jp": "朝[あさ]早[はや]く起[お]きるのが嫌[きら]いです。",
+          "romaji": "Asa hayaku okiru no ga kirai desu.",
+          "hu": "Utálok korán kelni."
+        },
+        {
+          "jp": "妹[いもうと]は食[た]べるのが遅[おそ]いです。",
+          "romaji": "Imōto wa taberu no ga osoi desu.",
+          "hu": "A húgom lassan eszik."
+        },
+        {
+          "jp": "友[とも]だちと話[はな]すのは楽[たの]しいです。",
+          "romaji": "Tomodachi to hanasu no wa tanoshii desu.",
+          "hu": "Jó a barátokkal beszélgetni."
+        },
+        {
+          "jp": "漢字[かんじ]を覚[おぼ]えるのは大変[たいへん]です。",
+          "romaji": "Kanji o oboeru no wa taihen desu.",
+          "hu": "Kanjit tanulni fáradságos."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "本[ほん]を読[よ]みますのが好[す]きです。",
+          "good": "本[ほん]を読[よ]むのが好[す]きです。",
+          "why": "A の előtt szótári alak áll, nem ます-alak."
+        }
+      ]
+    },
+    {
+      "title": "いつも・たいてい・たまに",
+      "sub": "milyen gyakran",
+      "pattern": "いつも > たいてい > よく > ときどき > たまに > あまり > ぜんぜん",
+      "body": "A gyakoriság teljes skálája. Az <b>いつも</b> (mindig), a <b>たいてい</b> (többnyire) és a <b>たまに</b> (néha-néha) állító igével áll; az あまり és a ぜんぜん tagadóval.",
+      "more": [
+        "A gyakoriság szava többnyire az ige előtt vagy a téma után áll.",
+        "Négy szó <b>tagadó igét</b> kíván: あまり (nem nagyon), めったに (ritkán), ほとんど (alig), ぜんぜん (egyáltalán nem).",
+        "A たまに és a ときどき különbsége: a ときどき „néha, időnként\"; a たまに ennél ritkább: „nagy ritkán, néha-néha\"."
+      ],
+      "tables": [
+        {
+          "caption": "A gyakoriság skálája",
+          "head": [
+            "Szó",
+            "Jelentés",
+            "Az ige"
+          ],
+          "rows": [
+            [
+              "いつも",
+              "mindig",
+              "állító"
+            ],
+            [
+              "たいてい",
+              "többnyire",
+              "állító"
+            ],
+            [
+              "よく",
+              "gyakran",
+              "állító"
+            ],
+            [
+              "ときどき",
+              "néha",
+              "állító"
+            ],
+            [
+              "たまに",
+              "néha-néha",
+              "állító"
+            ],
+            [
+              "あまり",
+              "nem nagyon",
+              "tagadó"
+            ],
+            [
+              "めったに",
+              "ritkán",
+              "tagadó"
+            ],
+            [
+              "ぜんぜん",
+              "egyáltalán nem",
+              "tagadó"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "朝[あさ]はいつもコーヒーを飲[の]みます。",
+          "romaji": "Asa wa itsumo kōhī o nomimasu.",
+          "hu": "Reggel mindig kávét iszom."
+        },
+        {
+          "jp": "週末[しゅうまつ]はたいてい家[うち]にいます。",
+          "romaji": "Shūmatsu wa taitei uchi ni imasu.",
+          "hu": "Hétvégén többnyire otthon vagyok."
+        },
+        {
+          "jp": "たまに映画[えいが]を見[み]に行[い]きます。",
+          "romaji": "Tama ni eiga o mi ni ikimasu.",
+          "hu": "Néha-néha elmegyek moziba."
+        },
+        {
+          "jp": "よく図書館[としょかん]で勉強[べんきょう]します。",
+          "romaji": "Yoku toshokan de benkyō shimasu.",
+          "hu": "Gyakran tanulok a könyvtárban."
+        },
+        {
+          "jp": "肉[にく]はあまり食[た]べません。",
+          "romaji": "Niku wa amari tabemasen.",
+          "hu": "Húst nem nagyon eszem."
+        },
+        {
+          "jp": "お酒[さけ]はぜんぜん飲[の]みません。",
+          "romaji": "O-sake wa zenzen nomimasen.",
+          "hu": "Alkoholt egyáltalán nem iszom."
+        },
+        {
+          "jp": "映画館[えいがかん]へはめったに行[い]きません。",
+          "romaji": "Eigakan e wa metta ni ikimasen.",
+          "hu": "Moziba ritkán járok."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "魚[さかな]はあまり食[た]べます。",
+          "good": "魚[さかな]はあまり食[た]べません。",
+          "why": "Az あまり mellett tagadó ige áll."
+        }
+      ]
+    },
+    {
+      "title": "週[しゅう]に二回[にかい]",
+      "sub": "gyakoriság számokkal",
+      "pattern": "időszak + に + szám + 回[かい]",
+      "body": "A gyakoriságot számmal is megadhatod: előbb az időszak, aztán に, aztán az, hogy hányszor.",
+      "more": [
+        "Az időszak: 一日[いちにち] (egy nap), 週[しゅう] vagy 一週間[いっしゅうかん] (hét), 月[つき] vagy 一[いっ]か月[げつ] (hónap), 年[ねん] vagy 一年[いちねん] (év).",
+        "A szám után <b>回[かい]</b> („-szor\") vagy <b>度[ど]</b> áll: 一回[いっかい], 二回[にかい], 三回[さんかい]; 一度[いちど], 二度[にど].",
+        "Rákérdezni: 何回[なんかい]ぐらい („körülbelül hányszor\")."
+      ],
+      "tables": [
+        {
+          "caption": "Hányszor?",
+          "head": [
+            "Magyarul",
+            "Japánul"
+          ],
+          "rows": [
+            [
+              "naponta háromszor",
+              "一日[いちにち]に 三回[さんかい]"
+            ],
+            [
+              "hetente kétszer",
+              "週[しゅう]に 二回[にかい]"
+            ],
+            [
+              "havonta egyszer",
+              "月[つき]に 一回[いっかい]"
+            ],
+            [
+              "évente egyszer",
+              "年[ねん]に 一度[いちど]"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "週[しゅう]に二回[にかい]、ジムへ行[い]きます。",
+          "romaji": "Shū ni nikai, jimu e ikimasu.",
+          "hu": "Hetente kétszer járok edzőterembe."
+        },
+        {
+          "jp": "一日[いちにち]に三回[さんかい]、歯[は]を磨[みが]きます。",
+          "romaji": "Ichinichi ni sankai, ha o migakimasu.",
+          "hu": "Naponta háromszor mosok fogat."
+        },
+        {
+          "jp": "月[つき]に一回[いっかい]、髪[かみ]を切[き]ります。",
+          "romaji": "Tsuki ni ikkai, kami o kirimasu.",
+          "hu": "Havonta egyszer vágatok hajat."
+        },
+        {
+          "jp": "年[ねん]に一度[いちど]、国[くに]へ帰[かえ]ります。",
+          "romaji": "Nen ni ichido, kuni e kaerimasu.",
+          "hu": "Évente egyszer megyek haza."
+        },
+        {
+          "jp": "「一週間[いっしゅうかん]に何回[なんかい]ぐらい料理[りょうり]しますか。」「五回[ごかい]ぐらいです。」",
+          "romaji": "\"Isshūkan ni nankai gurai ryōri shimasu ka.\" \"Gokai gurai desu.\"",
+          "hu": "„Hetente hányszor főz?\" „Úgy ötször.\""
+        }
+      ]
+    },
+    {
+      "title": "～はどうですか",
+      "sub": "mit szólnál hozzá? · milyen?",
+      "pattern": "főnév + はどうですか",
+      "body": "Javaslatot teszel vagy véleményt kérsz. Baráti alakja <b>～はどう？</b>, még udvariasabb az <b>～はいかがですか</b>.",
+      "more": [
+        "Négy helyzetben használod. <b>Kínálás</b>: コーヒーはどうですか. <b>Javaslat</b>: 土曜日[どようび]はどうですか. <b>Véleménykérés</b>: 日本[にほん]の生活[せいかつ]はどうですか. <b>Múltról</b>: どうでしたか („milyen volt?\").",
+        "Cselekvést is javasolhatsz: ige szótári alakja + <b>のはどうですか</b>.",
+        "Három udvariassági fok: ～はどう？ (baráti) — ～はどうですか (udvarias) — ～はいかがですか (nagyon udvarias: boltban, vendégnek).",
+        "A válasz: いいですね (igen) vagy ～はちょっと… (szelíd nem)."
+      ],
+      "examples": [
+        {
+          "jp": "コーヒーはどうですか。",
+          "romaji": "Kōhī wa dō desu ka.",
+          "hu": "Kér egy kávét?"
+        },
+        {
+          "jp": "来週[らいしゅう]の土曜日[どようび]はどうですか。",
+          "romaji": "Raishū no doyōbi wa dō desu ka.",
+          "hu": "A jövő szombat megfelel?"
+        },
+        {
+          "jp": "日本[にほん]の生活[せいかつ]はどうですか。",
+          "romaji": "Nihon no seikatsu wa dō desu ka.",
+          "hu": "Milyen az élet Japánban?"
+        },
+        {
+          "jp": "旅行[りょこう]はどうでしたか。",
+          "romaji": "Ryokō wa dō deshita ka.",
+          "hu": "Milyen volt az utazás?"
+        },
+        {
+          "jp": "お茶[ちゃ]はいかがですか。",
+          "romaji": "O-cha wa ikaga desu ka.",
+          "hu": "Parancsol egy teát?"
+        },
+        {
+          "jp": "映画[えいが]を見[み]るのはどう？",
+          "romaji": "Eiga o miru no wa dō?",
+          "hu": "Mit szólnál egy filmhez?"
+        },
+        {
+          "jp": "「日曜日[にちようび]はどうですか。」「日曜日[にちようび]はちょっと…。」",
+          "romaji": "\"Nichiyōbi wa dō desu ka.\" \"Nichiyōbi wa chotto…\"",
+          "hu": "„A vasárnap megfelel?\" „A vasárnap sajnos nem igazán…\""
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "行[い]き方[かた]を教[おし]えてください。",
+      "romaji": "Ikikata o oshiete kudasai.",
+      "hu": "Mondja meg, kérem, hogyan jutok oda!"
+    },
+    {
+      "jp": "どうしましょうか。",
+      "romaji": "Dō shimashō ka.",
+      "hu": "Mit tegyünk?"
+    },
+    {
+      "jp": "お上手[じょうず]ですね。",
+      "romaji": "O-jōzu desu ne.",
+      "hu": "Milyen ügyes!"
+    },
+    {
+      "jp": "いいえ、まだまだです。",
+      "romaji": "Iie, mada mada desu.",
+      "hu": "Ó, még messze nem.",
+      "note": "A szokásos szerény válasz a dicséretre."
+    },
+    {
+      "jp": "それはちょっと…。",
+      "romaji": "Sore wa chotto…",
+      "hu": "Hát, az sajnos nem igazán…",
+      "note": "Szelíd elutasítás."
+    },
+    {
+      "jp": "いかがですか。",
+      "romaji": "Ikaga desu ka.",
+      "hu": "Hogy tetszik? Parancsol?"
+    },
+    {
+      "jp": "どうでしたか。",
+      "romaji": "Dō deshita ka.",
+      "hu": "Milyen volt?"
+    },
+    {
+      "jp": "何回[なんかい]ぐらいですか。",
+      "romaji": "Nankai gurai desu ka.",
+      "hu": "Körülbelül hányszor?"
+    },
+    {
+      "jp": "ゆっくりでいいですよ。",
+      "romaji": "Yukkuri de ii desu yo.",
+      "hu": "Nyugodtan, nem kell sietni."
+    },
+    {
+      "jp": "無理[むり]をしないでください。",
+      "romaji": "Muri o shinaide kudasai.",
+      "hu": "Ne erőltesse meg magát!"
+    }
+  ],
+  "words": [
+    {
+      "title": "Milyen gyakran?",
+      "items": [
+        {
+          "jp": "いつも",
+          "romaji": "itsumo",
+          "hu": "mindig"
+        },
+        {
+          "jp": "たいてい",
+          "romaji": "taitei",
+          "hu": "többnyire"
+        },
+        {
+          "jp": "よく",
+          "romaji": "yoku",
+          "hu": "gyakran"
+        },
+        {
+          "jp": "ときどき",
+          "romaji": "tokidoki",
+          "hu": "néha"
+        },
+        {
+          "jp": "たまに",
+          "romaji": "tama ni",
+          "hu": "néha-néha"
+        },
+        {
+          "jp": "あまり",
+          "romaji": "amari",
+          "hu": "nem nagyon (tagadással)"
+        },
+        {
+          "jp": "めったに",
+          "romaji": "metta ni",
+          "hu": "ritkán (tagadással)"
+        },
+        {
+          "jp": "ぜんぜん",
+          "romaji": "zenzen",
+          "hu": "egyáltalán nem (tagadással)"
+        },
+        {
+          "jp": "回[かい]",
+          "romaji": "kai",
+          "hu": "-szor, alkalom"
+        }
+      ]
+    },
+    {
+      "title": "Milyen jól?",
+      "items": [
+        {
+          "jp": "上手[じょうず]な",
+          "romaji": "jōzu na",
+          "hu": "ügyes (másról)"
+        },
+        {
+          "jp": "下手[へた]な",
+          "romaji": "heta na",
+          "hu": "ügyetlen"
+        },
+        {
+          "jp": "得意[とくい]な",
+          "romaji": "tokui na",
+          "hu": "erőssége (magadról is)"
+        },
+        {
+          "jp": "苦手[にがて]な",
+          "romaji": "nigate na",
+          "hu": "gyengéje; nem megy, nem szereti"
+        },
+        {
+          "jp": "速[はや]い",
+          "romaji": "hayai",
+          "hu": "gyors"
+        },
+        {
+          "jp": "遅[おそ]い",
+          "romaji": "osoi",
+          "hu": "lassú"
+        },
+        {
+          "jp": "使[つか]い方[かた]",
+          "romaji": "tsukaikata",
+          "hu": "a használat módja"
+        }
+      ]
+    },
+    {
+      "title": "A konyhában",
+      "items": [
+        {
+          "jp": "料理[りょうり]します",
+          "romaji": "ryōri shimasu",
+          "hu": "főz"
+        },
+        {
+          "jp": "切[き]ります",
+          "romaji": "kirimasu",
+          "hu": "vág"
+        },
+        {
+          "jp": "入[い]れます",
+          "romaji": "iremasu",
+          "hu": "beletesz"
+        },
+        {
+          "jp": "煮[に]ます",
+          "romaji": "nimasu",
+          "hu": "főz (lében)"
+        },
+        {
+          "jp": "野菜[やさい]",
+          "romaji": "yasai",
+          "hu": "zöldség"
+        },
+        {
+          "jp": "肉[にく]",
+          "romaji": "niku",
+          "hu": "hús"
+        },
+        {
+          "jp": "弁当[べんとう]",
+          "romaji": "bentō",
+          "hu": "dobozos ebéd"
+        },
+        {
+          "jp": "自分[じぶん]で",
+          "romaji": "jibun de",
+          "hu": "saját maga, egyedül"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "A dicséret és a válasz",
+      "text": "A japánok szívesen és könnyen dicsérnek: aki egyetlen mondatot kimond japánul, már hallja is: 日本語[にほんご]がお上手[じょうず]ですね. Ez udvariasság és biztatás, nem vizsgaeredmény. A válasz is szokás szerint megy: nem „köszönöm\", hanem szerény tiltakozás — いいえ、まだまだです. Magadról pedig soha nem mondod, hogy 上手[じょうず]: az dicsekvés. Ha valami tényleg jól megy, a 得意[とくい] szó illik."
+    },
+    {
+      "title": "A ki nem mondott „nem\"",
+      "text": "Ha egy javaslatra azt feleli valaki: 土曜日[どようび]はちょっと… — és elhallgat —, az elutasítás. A ちょっと („egy kicsit\") után a „nem jó\" marad ki; a japán fül kiegészíti. A nyílt いいえ, a „nem érek rá\" ridegnek hatna. Ilyenkor nem illik rákérdezni, miért nem: inkább másik időpontot ajánlasz, ahogy Anna teszi."
+    },
+    {
+      "title": "A sarki kisbolt",
+      "text": "A コンビニ a japán mindennapok része: éjjel-nappal nyitva tart, és minden sarkon van egy. Friss rizsgombócot, szendvicset, meleg ételt, dobozos ebédet (弁当[べんとう]) is árul — a bentót kérésre meg is melegítik. Sok egyedül élő fiatal és irodai dolgozó innen eszik. Az otthon készített bentó viszont a gondoskodás jele: a szülő a gyereknek, sokan maguknak csomagolnak reggel."
+    }
+  ],
+  "reading": {
+    "title": "ケンさんの料理[りょうり]",
+    "titleHu": "Ken és a főzés",
+    "text": [
+      {
+        "jp": "ケンさんは料理[りょうり]を作[つく]るのが上手[じょうず]です。",
+        "hu": "Ken jól főz."
+      },
+      {
+        "jp": "週[しゅう]に三回[さんかい]、自分[じぶん]で晩[ばん]ごはんを作[つく]ります。",
+        "hu": "Hetente háromszor maga készíti a vacsoráját."
+      },
+      {
+        "jp": "たいてい本[ほん]を見[み]ないで作[つく]ります。",
+        "hu": "Többnyire szakácskönyv nélkül főz."
+      },
+      {
+        "jp": "わたしは料理[りょうり]が下手[へた]ですが、食[た]べるのは大好[だいす]きです。",
+        "hu": "Én ügyetlenül főzök, de enni nagyon szeretek."
+      },
+      {
+        "jp": "きのう、ケンさんに「カレーはどうやって作[つく]りますか」と聞[き]きました。",
+        "hu": "Tegnap megkérdeztem Kent: „Hogyan kell curryt készíteni?\"",
+        "par": true
+      },
+      {
+        "jp": "「まず野菜[やさい]と肉[にく]を切[き]って、鍋[なべ]に入[い]れます。それから三十分[さんじゅっぷん]煮[に]ます。」",
+        "hu": "„Először felvágod a zöldséget és a húst, és a lábosba teszed. Aztán fél óráig főzöd.\""
+      },
+      {
+        "jp": "「土曜日[どようび]にいっしょに作[つく]るのはどうですか。」「いいですね。」",
+        "hu": "„Mit szólnál, ha szombaton együtt főznénk?\" „Jó ötlet.\""
+      },
+      {
+        "jp": "友[とも]だちと料理[りょうり]するのは楽[たの]しいです。たまに失敗[しっぱい]しますが、いつもおいしく食[た]べます。",
+        "hu": "Barátokkal főzni jó. Néha nem sikerül, de mindig jóízűen megesszük.",
+        "par": true
+      }
+    ],
+    "words": [
+      {
+        "jp": "自分[じぶん]で",
+        "hu": "maga, egyedül"
+      },
+      {
+        "jp": "切[き]ります",
+        "hu": "vág"
+      },
+      {
+        "jp": "鍋[なべ]",
+        "hu": "lábos"
+      },
+      {
+        "jp": "煮[に]ます",
+        "hu": "főz (lében)"
+      },
+      {
+        "jp": "失敗[しっぱい]します",
+        "hu": "nem sikerül, elront"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Milyen gyakran főz Ken vacsorát?",
+        "a": "Hetente háromszor",
+        "wrong": [
+          "Minden nap",
+          "Hetente egyszer",
+          "Csak szombaton"
+        ],
+        "why": "週[しゅう]に三回[さんかい]: egy hétre három alkalom."
+      },
+      {
+        "q": "Hogyan főz Ken többnyire?",
+        "a": "Szakácskönyv nélkül",
+        "wrong": [
+          "Mindig recept szerint",
+          "Anna segítségével",
+          "Videót nézve közben"
+        ],
+        "why": "たいてい本[ほん]を見[み]ないで作[つく]ります: a ～ないで = „anélkül, hogy\"."
+      },
+      {
+        "q": "Mit kérdezett Anna Kentől?",
+        "a": "Hogyan kell curryt készíteni",
+        "wrong": [
+          "Miért szeret főzni",
+          "Milyen gyakran főz magának vacsorát",
+          "Mit főz szombaton"
+        ],
+        "why": "カレーはどうやって作[つく]りますか: a どうやって a módra kérdez („hogyan, milyen lépésekben\")."
+      },
+      {
+        "q": "Mit javasolt Ken?",
+        "a": "Hogy főzzenek együtt szombaton",
+        "wrong": [
+          "Hogy Anna vegyen szakácskönyvet",
+          "Hogy menjenek étterembe",
+          "Hogy Anna tanuljon meg egyedül főzni"
+        ],
+        "why": "いっしょに作[つく]るのはどうですか: a ～のはどうですか javaslat („mit szólnál, ha…\")."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Reggeli nélkül mentem el.\" Mi hiányzik?",
+      "jp": "朝[あさ]ごはんを＿、出[で]かけました。",
+      "a": "食[た]べないで",
+      "wrong": [
+        "食[た]べなくて",
+        "食[た]べないと",
+        "食[た]べなければ"
+      ],
+      "why": "Anélkül, hogy: ない-alak + で."
+    },
+    {
+      "point": 2,
+      "q": "„Hogyan jutok el az állomásra?\" Mi hiányzik?",
+      "jp": "駅[えき]まで＿行[い]きますか。",
+      "a": "どうやって",
+      "wrong": [
+        "どうして",
+        "どんな",
+        "どのくらい"
+      ],
+      "why": "A módra kérdez: どうやって."
+    },
+    {
+      "point": 3,
+      "q": "Mit kérdez a どうして?",
+      "a": "Az okot: miért?",
+      "wrong": [
+        "A módot: hogyan?",
+        "A helyet: hol?",
+        "Az időt: mikor?"
+      ],
+      "why": "どうして = miért · どうやって = hogyan."
+    },
+    {
+      "point": 4,
+      "q": "„A nővérem ügyesen főz.\" Mi hiányzik?",
+      "jp": "姉[あね]は料理[りょうり]を作[つく]る＿が上手[じょうず]です。",
+      "a": "の",
+      "wrong": [
+        "を",
+        "に",
+        "と"
+      ],
+      "why": "A の főnevesíti az igét a が上手[じょうず]です előtt."
+    },
+    {
+      "point": 4,
+      "q": "„Rosszul énekelek.\" Mi hiányzik?",
+      "jp": "私[わたし]は歌[うた]を歌[うた]うのが＿です。",
+      "a": "下手[へた]",
+      "wrong": [
+        "上手[じょうず]",
+        "好[す]き",
+        "便利[べんり]"
+      ],
+      "why": "下手[へた] = ügyetlen, rosszul megy."
+    },
+    {
+      "point": 6,
+      "q": "„Hétvégén többnyire otthon vagyok.\" Mi hiányzik?",
+      "jp": "週末[しゅうまつ]は＿家[うち]にいます。",
+      "a": "たいてい",
+      "wrong": [
+        "ぜんぜん",
+        "あまり",
+        "たまに"
+      ],
+      "why": "たいてい = többnyire."
+    },
+    {
+      "point": 6,
+      "q": "Melyik jelenti: „néha-néha, ritkán\"?",
+      "a": "たまに",
+      "wrong": [
+        "いつも",
+        "たいてい",
+        "よく"
+      ],
+      "why": "たまに: ritkábban, mint a ときどき."
+    },
+    {
+      "point": 8,
+      "q": "„A jövő szombat megfelel?\" Mi hiányzik?",
+      "jp": "来週[らいしゅう]の土曜日[どようび]は＿。",
+      "a": "どうですか",
+      "wrong": [
+        "どうしてですか",
+        "どうやってですか",
+        "どこですか"
+      ],
+      "why": "Javaslat: ～はどうですか."
+    },
+    {
+      "point": 1,
+      "q": "Mit jelent: バスに乗[の]らないで、歩[ある]いて行[い]きます。",
+      "a": "Nem busszal megyek, hanem gyalog.",
+      "wrong": [
+        "Busszal megyek, mert nem szeretek gyalogolni.",
+        "Sem busszal, sem gyalog nem megyek.",
+        "Busszal megyek, aztán gyalog."
+      ],
+      "why": "～ないで: az egyik helyett a másikat teszem."
+    },
+    {
+      "point": 6,
+      "q": "Melyik szó mellett áll mindig tagadó ige?",
+      "a": "ぜんぜん",
+      "wrong": [
+        "いつも",
+        "たいてい",
+        "よく"
+      ],
+      "why": "ぜんぜん + tagadás = egyáltalán nem."
+    },
+    {
+      "point": 1,
+      "q": "„Cukor nélkül iszom a kávét.\" Mi hiányzik?",
+      "jp": "砂糖[さとう]を＿、コーヒーを飲[の]みます。",
+      "a": "入[い]れないで",
+      "wrong": [
+        "入[い]れなくて",
+        "入[い]れないと",
+        "入[い]れなくても"
+      ],
+      "why": "Mód („anélkül\"): ～ないで."
+    },
+    {
+      "point": 1,
+      "q": "„Sajnálom, hogy a barátom nem jött el.\" Melyik helyes?",
+      "a": "友[とも]だちが来[こ]なくて、残念[ざんねん]です。",
+      "wrong": [
+        "友[とも]だちが来[こ]ないで、残念[ざんねん]です。",
+        "友[とも]だちが来[こ]ないと、残念[ざんねん]です。",
+        "友[とも]だちが来[こ]ないのが、残念[ざんねん]します。"
+      ],
+      "why": "Ok és érzés előtt なくて áll."
+    },
+    {
+      "point": 3,
+      "q": "Mire kérdez a どんな?",
+      "a": "Fajtára, tulajdonságra (főnév előtt).",
+      "wrong": [
+        "Okra.",
+        "Módra, eljárásra.",
+        "Időpontra."
+      ],
+      "why": "どんな + főnév: „milyen…?\""
+    },
+    {
+      "point": 5,
+      "q": "„Szeretek olvasni.\" Mi hiányzik?",
+      "jp": "本[ほん]を読[よ]む＿好[す]きです。",
+      "a": "のが",
+      "wrong": [
+        "が",
+        "のを",
+        "ことに"
+      ],
+      "why": "Az igét a の teszi főnévvé; utána が."
+    },
+    {
+      "point": 7,
+      "q": "„Hetente kétszer járok edzőterembe.\" Mi hiányzik?",
+      "jp": "週[しゅう]＿二回[にかい]、ジムへ行[い]きます。",
+      "a": "に",
+      "wrong": [
+        "で",
+        "を",
+        "は"
+      ],
+      "why": "Időszak + に + szám + 回[かい]."
+    },
+    {
+      "point": 4,
+      "q": "Magadról mondod, hogy jól úszol. Melyik illik?",
+      "a": "泳[およ]ぐのが得意[とくい]です。",
+      "wrong": [
+        "泳[およ]ぐのが上手[じょうず]です。",
+        "泳[およ]ぐのが下手[へた]です。",
+        "泳[およ]ぐのが苦手[にがて]です。"
+      ],
+      "why": "Magadról a 上手[じょうず] dicsekvés; a 得意[とくい] illik."
+    },
+    {
+      "point": 6,
+      "q": "Mit jelent: 映画館[えいがかん]へはめったに行[い]きません。",
+      "a": "Moziba ritkán járok.",
+      "wrong": [
+        "Moziba soha nem járok.",
+        "Moziba gyakran járok.",
+        "Moziba mindig járok."
+      ],
+      "why": "めったに + tagadás: ritkán."
+    },
+    {
+      "point": 8,
+      "q": "Vendégnek kínálsz teát, nagyon udvariasan. Mit mondasz?",
+      "a": "お茶[ちゃ]はいかがですか。",
+      "wrong": [
+        "お茶[ちゃ]はどう？",
+        "お茶[ちゃ]はどうやって？",
+        "お茶[ちゃ]はどうして？"
+      ],
+      "why": "A legudvariasabb kínálás: ～はいかがですか."
+    },
+    {
+      "point": 8,
+      "q": "Mit jelent a válasz: 日曜日[にちようび]はちょっと…。",
+      "a": "A vasárnap nem jó nekem.",
+      "wrong": [
+        "A vasárnap egy kicsit jó.",
+        "Vasárnap ráérek egy kicsit.",
+        "Vasárnap csak rövid ideig tart."
+      ],
+      "why": "A ちょっと… szelíd, ki nem mondott elutasítás."
+    },
+    {
+      "point": 6,
+      "q": "Melyik sorrend halad a leggyakoribbtól a legritkábbig?",
+      "a": "いつも → よく → ときどき → たまに",
+      "wrong": [
+        "たまに → ときどき → よく → いつも",
+        "よく → いつも → たまに → ときどき",
+        "いつも → たまに → よく → ときどき"
+      ],
+      "why": "mindig → gyakran → néha → néha-néha."
+    }
+  ]
+}

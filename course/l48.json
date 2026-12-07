@@ -1,0 +1,1281 @@
+{
+  "id": "l48",
+  "no": 48,
+  "book": "Dekiru 2",
+  "title": "Köszönet és búcsú",
+  "lead": "Megnevezed, mi indított el egy változást és mi okozott bajt, kifejezed, hogy „minél inkább, annál inkább\", megmondod, milyen szerepben teszel valamit — és megtanulsz búcsúbeszédet mondani meg köszönőlevelet írni.",
+  "cando": [
+    "Emlékezetes búcsúbeszédet mondasz: honnan indultál, mi változtatott meg, kinek köszönöd.",
+    "Köszönőlevelet írsz a japán levél szabályai szerint.",
+    "Megkülönbözteted a jó és a rossz következmény okát: おかげで, せいで.",
+    "Visszatekintesz arra, mi minden változott, és megfogalmazod a terveidet."
+  ],
+  "intro": [
+    "Ez a Dekiru-leckék közül az utolsó, és a búcsúról szól. A japán búcsú nem a saját érzések kiöntése: aki elmegy, az <b>megköszöni</b>, amit kapott, és elmondja, mit tanult belőle. Ehhez négy nyelvtani eszköz kell.",
+    "A <b>～をきっかけに</b> megnevezi a fordulópontot, amely elindított valamit. A <b>～せいで</b> a rossz következmény okát adja meg — párja a jó következményé, a ～おかげで. A <b>～ば～ほど</b> az arányos változás: „minél…, annál…\". A <b>～として</b> azt mondja meg, milyen minőségben, szerepben történik valami.",
+    "A lecke második fele két műfajt tanít: a <b>búcsúbeszédet</b> és a <b>köszönőlevelet</b>. Mindkettőnek kötött váza és állandó fordulatai vannak — ha ezeket tudod, a saját történetedet már csak bele kell illesztened."
+  ],
+  "dialogue": {
+    "title": "Az utolsó nap",
+    "scene": "Anna három hete véget ért. A nyelviskolában kis búcsúestet tartanak; Jui és Ken is eljött.",
+    "lines": [
+      {
+        "who": "Tanárnő",
+        "jp": "では、アンナさん、一言[ひとこと]お願[ねが]いします。",
+        "romaji": "Dewa, Anna-san, hitokoto onegai shimasu.",
+        "hu": "Nos, Anna, kérem, mondjon néhány szót!"
+      },
+      {
+        "who": "Anna",
+        "jp": "はい。皆[みな]さん、三週間[さんしゅうかん]、本当[ほんとう]にお世話[せわ]になりました。",
+        "romaji": "Hai. Minasan, sanshūkan, hontō ni o-sewa ni narimashita.",
+        "hu": "Igen. Köszönöm mindannyiuknak ezt a három hetet."
+      },
+      {
+        "who": "Anna",
+        "jp": "日本[にほん]に来[く]る前[まえ]は、自分[じぶん]の日本語[にほんご]が通[つう]じるかどうか、とても不安[ふあん]でした。",
+        "romaji": "Nihon ni kuru mae wa, jibun no Nihongo ga tsūjiru ka dō ka, totemo fuan deshita.",
+        "hu": "Mielőtt Japánba jöttem, nagyon féltem, megértik-e majd a japánomat."
+      },
+      {
+        "who": "Anna",
+        "jp": "でも、友[とも]だちの家[いえ]に招待[しょうたい]されたのをきっかけに、間違[まちが]いを気[き]にせずに話[はな]せるようになりました。",
+        "romaji": "Demo, tomodachi no ie ni shōtai sareta no o kikkake ni, machigai o ki ni sezu ni hanaseru yō ni narimashita.",
+        "hu": "De amikor meghívtak egy barátom otthonába, az fordulópont lett: azóta nem a hibáimra figyelek, hanem beszélek."
+      },
+      {
+        "who": "Anna",
+        "jp": "日本語[にほんご]は話[はな]せば話[はな]すほど楽[たの]しくなります。それがわかったのは、皆[みな]さんのおかげです。",
+        "romaji": "Nihongo wa hanaseba hanasu hodo tanoshiku narimasu. Sore ga wakatta no wa, minasan no okage desu.",
+        "hu": "A japán annál élvezetesebb, minél többet beszéli az ember. Hogy ezt megértettem, azt önöknek köszönhetem."
+      },
+      {
+        "who": "Anna",
+        "jp": "私[わたし]の質問[しつもん]のせいで、授業[じゅぎょう]が遅[おく]れたこともあったと思[おも]います。すみませんでした。",
+        "romaji": "Watashi no shitsumon no sei de, jugyō ga okureta koto mo atta to omoimasu. Sumimasen deshita.",
+        "hu": "A sok kérdésem miatt biztosan az óra is csúszott néha. Elnézést érte!"
+      },
+      {
+        "who": "Tanárnő",
+        "jp": "いいえ、アンナさんの質問[しつもん]のおかげで、クラスがにぎやかになりましたよ。",
+        "romaji": "Iie, Anna-san no shitsumon no okage de, kurasu ga nigiyaka ni narimashita yo.",
+        "hu": "Ugyan! Éppen a kérdéseinek köszönhetjük, hogy élénk volt az óra."
+      },
+      {
+        "who": "Anna",
+        "jp": "これからも、日本[にほん]とハンガリーをつなぐ人[ひと]として頑張[がんば]りたいです。本当[ほんとう]にありがとうございました。",
+        "romaji": "Kore kara mo, Nihon to Hangarī o tsunagu hito to shite ganbaritai desu. Hontō ni arigatō gozaimashita.",
+        "hu": "Ezután is azon leszek, hogy összekössem Japánt és Magyarországot. Nagyon szépen köszönök mindent!"
+      },
+      {
+        "who": "Jui",
+        "jp": "アンナさん、寂[さび]しくなるね。ハンガリーに帰[かえ]っても、連絡[れんらく]してね。",
+        "romaji": "Anna-san, sabishiku naru ne. Hangarī ni kaette mo, renraku shite ne.",
+        "hu": "Anna, hiányozni fogsz. Otthonról is jelentkezz!"
+      },
+      {
+        "who": "Anna",
+        "jp": "もちろん。手紙[てがみ]も書[か]くね。ジュイさんも、ぜひハンガリーに遊[あそ]びに来[き]て。",
+        "romaji": "Mochiron. Tegami mo kaku ne. Jui-san mo, zehi Hangarī ni asobi ni kite.",
+        "hu": "Hát persze. Levelet is írok. Te pedig feltétlenül gyere el Magyarországra!"
+      },
+      {
+        "who": "Ken",
+        "jp": "ぼくも行[い]きたいなあ。アンナさん、体[からだ]に気[き]をつけて。",
+        "romaji": "Boku mo ikitai nā. Anna-san, karada ni ki o tsukete.",
+        "hu": "Én is mennék! Anna, vigyázz magadra!"
+      },
+      {
+        "who": "Anna",
+        "jp": "ありがとう。二人[ふたり]は私[わたし]にとって、日本[にほん]の家族[かぞく]みたいな人[ひと]だよ。また会[あ]おうね。",
+        "romaji": "Arigatō. Futari wa watashi ni totte, Nihon no kazoku mitai na hito da yo. Mata aō ne.",
+        "hu": "Köszönöm. Ti ketten nekem olyanok vagytok, mint a japán családom. Találkozzunk még!"
+      },
+      {
+        "who": "Jui",
+        "jp": "うん、また会[あ]おう。元気[げんき]でね。",
+        "romaji": "Un, mata aō. Genki de ne.",
+        "hu": "Igen, találkozzunk! Minden jót!"
+      }
+    ],
+    "notes": [
+      "Anna beszéde a búcsúbeszéd vázát követi: köszönet → milyen voltam az elején (不安[ふあん]でした) → a fordulópont (～をきっかけに) → mit tanultam (～ば～ほど) → kinek köszönöm (～おかげです) → jövő (～として).",
+      "Ugyanaz a dolog — Anna sok kérdése — kétféle megvilágításban: Anna szerényen <b>せいで</b>-t mond (miatta csúszott az óra), a tanár <b>おかげで</b>-re javítja (neki köszönhetően volt élénk).",
+      "A <b>招待[しょうたい]されたのをきっかけに</b>: ige + の + をきっかけに — az esemény főnevesítve.",
+      "A <b>気[き]にせずに</b> a 気[き]にしないで választékos alakja (44. lecke) — beszédben illik.",
+      "A barátoktól a búcsú egyszerű: <b>元気[げんき]でね</b>, <b>また会[あ]おう</b>. A さようなら itt túl végleges volna."
+    ]
+  },
+  "points": [
+    {
+      "title": "～をきっかけに",
+      "sub": "… hatására, … óta",
+      "pattern": "főnév + をきっかけに",
+      "body": "Megnevezi azt az eseményt, amely elindított egy változást vagy egy új tevékenységet.",
+      "more": [
+        "Képzése: főnév + をきっかけに; igével: <b>た-alak + の</b> (vagy こと) + をきっかけに.",
+        "A きっかけ <b>egyetlen esemény</b>: fordulópont, amely elindított egy változást vagy egy új szokást. A tartós okot más fejezi ki (～おかげで, ～ので).",
+        "Változatai: ～をきっかけに<b>して</b> (ugyanaz); ～<b>が</b>きっかけ<b>で</b> (az esemény az alany: „…volt az indíték, és…\").",
+        "A きっかけ önálló főnév is. Ismerkedéskor az egyik leggyakoribb kérdés: ～きっかけは何[なん]ですか."
+      ],
+      "examples": [
+        {
+          "jp": "旅行[りょこう]をきっかけに、日本語[にほんご]の勉強[べんきょう]を始[はじ]めました。",
+          "romaji": "Ryokō o kikkake ni, nihongo no benkyō o hajimemashita.",
+          "hu": "Egy utazás hatására kezdtem japánul tanulni."
+        },
+        {
+          "jp": "病気[びょうき]をきっかけに、たばこをやめました。",
+          "romaji": "Byōki o kikkake ni, tabako o yamemashita.",
+          "hu": "A betegségem hatására leszoktam a dohányzásról."
+        },
+        {
+          "jp": "アニメを見[み]たことをきっかけに、日本[にほん]の文化[ぶんか]が好[す]きになりました。",
+          "romaji": "Anime o mita koto o kikkake ni, Nihon no bunka ga suki ni narimashita.",
+          "hu": "Egy anime hatására szerettem meg a japán kultúrát."
+        },
+        {
+          "jp": "日本[にほん]に興味[きょうみ]を持[も]ったきっかけは何[なん]ですか。",
+          "romaji": "Nihon ni kyōmi o motta kikkake wa nan desu ka.",
+          "hu": "Mi keltette fel az érdeklődését Japán iránt?"
+        },
+        {
+          "jp": "引[ひ]っ越[こ]しをきっかけに、自転車[じてんしゃ]で通[かよ]うようになりました。",
+          "romaji": "Hikkoshi o kikkake ni, jitensha de kayou yō ni narimashita.",
+          "hu": "A költözés óta biciklivel járok."
+        },
+        {
+          "jp": "子[こ]どもが生[う]まれたのをきっかけに、料理[りょうり]を習[なら]い始[はじ]めました。",
+          "romaji": "Kodomo ga umareta no o kikkake ni, ryōri o naraihajimemashita.",
+          "hu": "A gyerekem születése indított arra, hogy megtanuljak főzni."
+        },
+        {
+          "jp": "一冊[いっさつ]の本[ほん]がきっかけで、歴史[れきし]が好[す]きになりました。",
+          "romaji": "Issatsu no hon ga kikkake de, rekishi ga suki ni narimashita.",
+          "hu": "Egyetlen könyv miatt szerettem meg a történelmet."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "毎日[まいにち]練習[れんしゅう]したのをきっかけに、上手[じょうず]になりました。",
+          "good": "毎日[まいにち]練習[れんしゅう]したおかげで、上手[じょうず]になりました。",
+          "why": "A きっかけ egyetlen fordulópont, nem tartós ok."
+        }
+      ]
+    },
+    {
+      "title": "～せいで",
+      "sub": "miatt (rossz eredmény)",
+      "pattern": "főnév + のせいで · rövid alak + せいで",
+      "body": "Rossz eredmény okát nevezi meg, hibáztató éllel. Párja a jó eredmény okát jelölő ～おかげで.",
+      "more": [
+        "Képzése: főnév + <b>の</b>せいで; ige és い-melléknév rövid alakja + せいで; な-melléknév + <b>な</b>せいで.",
+        "A せい főnév: „hiba, vétek\". Ebből: <b>私[わたし]のせいです</b> („az én hibám\"), <b>～のせいにします</b> („másra fogja\").",
+        "A <b>～せいか</b> bizonytalan okot jelöl: „talán amiatt, hogy…\". Itt nincs hibáztatás, csak találgatás.",
+        "Mondat elején: そのせいで („emiatt\")."
+      ],
+      "tables": [
+        {
+          "caption": "Négyféle „miatt\"",
+          "head": [
+            "Alak",
+            "Mit fejez ki?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～おかげで",
+              "jó eredmény, hála",
+              "せんせいの おかげで、ごうかくしました。"
+            ],
+            [
+              "～せいで",
+              "rossz eredmény, hibáztatás",
+              "あめの せいで、ちゅうしに なりました。"
+            ],
+            [
+              "～ために",
+              "semleges, tárgyilagos (írott)",
+              "じこの ために、でんしゃが おくれました。"
+            ],
+            [
+              "～ので",
+              "semleges, hétköznapi",
+              "あめが ふったので、いきませんでした。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "雨[あめ]のせいで、試合[しあい]が中止[ちゅうし]になりました。",
+          "romaji": "Ame no sei de, shiai ga chūshi ni narimashita.",
+          "hu": "Az eső miatt elmaradt a meccs."
+        },
+        {
+          "jp": "寝坊[ねぼう]したせいで、電車[でんしゃ]に乗[の]り遅[おく]れました。",
+          "romaji": "Nebō shita sei de, densha ni noriokuremashita.",
+          "hu": "Mivel elaludtam, lekéstem a vonatot."
+        },
+        {
+          "jp": "私[わたし]のせいで、みんなに迷惑[めいわく]をかけました。",
+          "romaji": "Watashi no sei de, minna ni meiwaku o kakemashita.",
+          "hu": "Miattam került mindenki kellemetlen helyzetbe."
+        },
+        {
+          "jp": "台風[たいふう]のせいで、飛行機[ひこうき]が飛[と]びませんでした。",
+          "romaji": "Taifū no sei de, hikōki ga tobimasen deshita.",
+          "hu": "A tájfun miatt nem szállt fel a gép."
+        },
+        {
+          "jp": "人[ひと]のせいにしないでください。",
+          "romaji": "Hito no sei ni shinaide kudasai.",
+          "hu": "Ne fogja másra!"
+        },
+        {
+          "jp": "疲[つか]れているせいか、頭[あたま]が痛[いた]いです。",
+          "romaji": "Tsukarete iru sei ka, atama ga itai desu.",
+          "hu": "Talán a fáradtság miatt fáj a fejem."
+        },
+        {
+          "jp": "すみません、私[わたし]のせいです。",
+          "romaji": "Sumimasen, watashi no sei desu.",
+          "hu": "Elnézést, az én hibám."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "友[とも]だちのせいで、いい仕事[しごと]が見[み]つかりました。",
+          "good": "友[とも]だちのおかげで、いい仕事[しごと]が見[み]つかりました。",
+          "why": "Jó eredményre おかげで való; a せいで hibáztat."
+        }
+      ],
+      "tip": "おかげで: jó eredmény, hála. せいで: rossz eredmény, hibáztatás. ために: semleges, tárgyilagos."
+    },
+    {
+      "title": "～ば～ほど",
+      "sub": "minél…, annál…",
+      "pattern": "ば-alak + ugyanaz a szó szótári alakban + ほど",
+      "body": "Ugyanaz a szó kétszer szerepel: előbb ば-alakban, aztán szótári alakban, majd <b>ほど</b>. い-melléknévvel: 早[はや]ければ早[はや]いほど.",
+      "more": [
+        "Minden szófajjal képezhető; a minta mindig ugyanaz: feltételes alak + ugyanaz a szó + ほど.",
+        "A mondat második fele változást vagy fokozatot mond: ～なります, ～いいです, ～わかりません.",
+        "Az első fele el is maradhat: 早[はや]いほどいいです · 読[よ]むほど面白[おもしろ]くなります."
+      ],
+      "tables": [
+        {
+          "caption": "A ～ば～ほど képzése",
+          "head": [
+            "Szófaj",
+            "Minta",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "ige",
+              "ば-alak + szótári alak + ほど",
+              "よめば よむほど"
+            ],
+            [
+              "する-ige",
+              "すれば するほど",
+              "れんしゅうすれば するほど"
+            ],
+            [
+              "い-melléknév",
+              "～ければ ～いほど",
+              "やすければ やすいほど"
+            ],
+            [
+              "な-melléknév",
+              "～なら ～なほど",
+              "しずかなら しずかなほど"
+            ],
+            [
+              "főnév",
+              "～であれば あるほど",
+              "いい みせで あれば あるほど"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "日本語[にほんご]は勉強[べんきょう]すればするほど、面白[おもしろ]くなります。",
+          "romaji": "Nihongo wa benkyō sureba suru hodo, omoshiroku narimasu.",
+          "hu": "Minél többet tanulja az ember a japánt, annál érdekesebb."
+        },
+        {
+          "jp": "早[はや]ければ早[はや]いほどいいです。",
+          "romaji": "Hayakereba hayai hodo ii desu.",
+          "hu": "Minél hamarabb, annál jobb."
+        },
+        {
+          "jp": "考[かんが]えれば考[かんが]えるほど、わからなくなります。",
+          "romaji": "Kangaereba kangaeru hodo, wakaranaku narimasu.",
+          "hu": "Minél többet gondolkodom rajta, annál kevésbé értem."
+        },
+        {
+          "jp": "この町[まち]は、歩[ある]けば歩[ある]くほど新[あたら]しい発見[はっけん]があります。",
+          "romaji": "Kono machi wa, arukeba aruku hodo atarashii hakken ga arimasu.",
+          "hu": "Ebben a városban minél többet sétálsz, annál több újat fedezel fel."
+        },
+        {
+          "jp": "荷物[にもつ]は軽[かる]ければ軽[かる]いほど楽[らく]です。",
+          "romaji": "Nimotsu wa karukereba karui hodo raku desu.",
+          "hu": "Minél könnyebb a csomag, annál kényelmesebb."
+        },
+        {
+          "jp": "部屋[へや]は静[しず]かなら静[しず]かなほど、よく眠[ねむ]れます。",
+          "romaji": "Heya wa shizuka nara shizuka na hodo, yoku nemuremasu.",
+          "hu": "Minél csendesebb a szoba, annál jobban lehet aludni."
+        },
+        {
+          "jp": "練習[れんしゅう]すればするほど、上手[じょうず]になります。",
+          "romaji": "Renshū sureba suru hodo, jōzu ni narimasu.",
+          "hu": "Minél többet gyakorolsz, annál jobban megy."
+        },
+        {
+          "jp": "年[とし]を取[と]るほど、時間[じかん]が早[はや]く過[す]ぎます。",
+          "romaji": "Toshi o toru hodo, jikan ga hayaku sugimasu.",
+          "hu": "Minél idősebb az ember, annál gyorsabban telik az idő."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "安[やす]いければ安[やす]いほどいいです。",
+          "good": "安[やす]ければ安[やす]いほどいいです。",
+          "why": "Az い-melléknév feltételes alakja: い → ければ."
+        }
+      ]
+    },
+    {
+      "title": "～として",
+      "sub": "-ként",
+      "pattern": "főnév + として",
+      "body": "Azt adja meg, milyen szerepben, minőségben történik valami.",
+      "more": [
+        "Háromféle dolgot jelöl. <b>Szerepet</b>: 留学生[りゅうがくせい]として (cserediákként). <b>Rendeltetést</b>: お土産[みやげ]として (ajándéknak). <b>Viszonyítási alapot</b>: ～として<b>は</b> („…-hoz képest\", „…-nak\").",
+        "Főnév előtt: ～として<b>の</b> + főnév: 社会人[しゃかいじん]としての責任[せきにん].",
+        "Ne keverd a ～のように hasonlattal. A として valódi minőség: az vagy. A のように csak hasonlóság: olyan, mintha az volnál."
+      ],
+      "tables": [
+        {
+          "caption": "として vagy のように?",
+          "head": [
+            "Mondat",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "りゅうがくせい<b>として</b> きました。",
+              "cserediák vagyok, abban a minőségben jöttem"
+            ],
+            [
+              "りゅうがくせい<b>のように</b> みえます。",
+              "úgy néz ki, mint egy cserediák (de nem az)"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "留学生[りゅうがくせい]として日本[にほん]へ来[き]ました。",
+          "romaji": "Ryūgakusei to shite Nihon e kimashita.",
+          "hu": "Cserediákként jöttem Japánba."
+        },
+        {
+          "jp": "友[とも]だちとして、アドバイスします。",
+          "romaji": "Tomodachi to shite, adobaisu shimasu.",
+          "hu": "Barátként adok tanácsot."
+        },
+        {
+          "jp": "京都[きょうと]は古[ふる]い町[まち]として有名[ゆうめい]です。",
+          "romaji": "Kyōto wa furui machi to shite yūmei desu.",
+          "hu": "Kiotó régi városként híres."
+        },
+        {
+          "jp": "趣味[しゅみ]として絵[え]をかいています。",
+          "romaji": "Shumi to shite e o kaite imasu.",
+          "hu": "Hobbiból festek."
+        },
+        {
+          "jp": "初心者[しょしんしゃ]としては、とても上手[じょうず]です。",
+          "romaji": "Shoshinsha to shite wa, totemo jōzu desu.",
+          "hu": "Kezdőhöz képest nagyon ügyes."
+        },
+        {
+          "jp": "社会人[しゃかいじん]としての責任[せきにん]を感[かん]じています。",
+          "romaji": "Shakaijin to shite no sekinin o kanjite imasu.",
+          "hu": "Érzem a dolgozó felnőtt felelősségét."
+        },
+        {
+          "jp": "お土産[みやげ]として、ハンガリーのお菓子[かし]を持[も]って行[い]きます。",
+          "romaji": "O-miyage to shite, Hangarī no o-kashi o motte ikimasu.",
+          "hu": "Ajándékba magyar édességet viszek."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "マリアさんは日本人[にほんじん]として日本語[にほんご]を話[はな]します。",
+          "good": "マリアさんは日本人[にほんじん]のように日本語[にほんご]を話[はな]します。",
+          "why": "Maria nem japán, csak úgy beszél: hasonlat — のように."
+        }
+      ]
+    },
+    {
+      "title": "Köszönet és búcsú",
+      "sub": "a legfontosabb fordulatok",
+      "pattern": "お世話[せわ]になりました · ～てくださって、ありがとうございました",
+      "body": "Búcsúzáskor a japán nem a saját érzéseiről beszél, hanem megköszöni a másik törődését. Az <b>お世話[せわ]になりました</b> szó szerint: „a gondoskodásában részesültem\".",
+      "more": [
+        "Az お世話[せわ]に… három időben három helyzet. Érkezéskor előre köszönöd meg; közben folyamatos; búcsúzáskor visszatekintő.",
+        "A búcsú jókívánságai: お元気[げんき]で („jó egészséget\") · お体[からだ]に気[き]をつけて („vigyázzon magára\") · またお会[あ]いしましょう („találkozzunk újra\").",
+        "A さようなら hosszú vagy végleges elválást sejtet; barátok között a hétköznapi búcsú じゃ、また vagy またね.",
+        "A すみません köszönet is lehet, ha a másik sokat fáradt érted — de a búcsú szava az ありがとうございました."
+      ],
+      "tables": [
+        {
+          "caption": "お世話[せわ]に… három időben",
+          "head": [
+            "Alak",
+            "Mikor?",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "おせわに なります。",
+              "érkezéskor",
+              "Előre is köszönöm a gondoskodást."
+            ],
+            [
+              "おせわに なって います。",
+              "közben; üzleti levél elején",
+              "Köszönöm a folyamatos támogatást."
+            ],
+            [
+              "おせわに なりました。",
+              "búcsúzáskor",
+              "Köszönök mindent."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "いろいろお世話[せわ]になりました。",
+          "romaji": "Iroiro osewa ni narimashita.",
+          "hu": "Köszönök mindent, amit értem tettek."
+        },
+        {
+          "jp": "親切[しんせつ]に教[おし]えてくださって、ありがとうございました。",
+          "romaji": "Shinsetsu ni oshiete kudasatte, arigatō gozaimashita.",
+          "hu": "Köszönöm, hogy olyan kedvesen tanított."
+        },
+        {
+          "jp": "どうぞお元気[げんき]で。また会[あ]いましょう。",
+          "romaji": "Dōzo ogenki de. Mata aimashō.",
+          "hu": "Minden jót! Találkozzunk újra."
+        },
+        {
+          "jp": "今日[きょう]からお世話[せわ]になります。",
+          "romaji": "Kyō kara o-sewa ni narimasu.",
+          "hu": "Mától az önök gondjaira bízom magam."
+        },
+        {
+          "jp": "わざわざ来[き]てくださって、すみません。",
+          "romaji": "Wazawaza kite kudasatte, sumimasen.",
+          "hu": "Köszönöm, hogy külön eljött — elnézést a fáradságért."
+        },
+        {
+          "jp": "ご恩[おん]は忘[わす]れません。",
+          "romaji": "Go-on wa wasuremasen.",
+          "hu": "Nem felejtem el, amit értem tett."
+        },
+        {
+          "jp": "皆[みな]さんのことは一生[いっしょう]忘[わす]れません。",
+          "romaji": "Minasan no koto wa isshō wasuremasen.",
+          "hu": "Egész életemben emlékezni fogok önökre."
+        }
+      ]
+    },
+    {
+      "title": "別[わか]れのスピーチ",
+      "sub": "a búcsúbeszéd váza",
+      "pattern": "～ころは… · ～をきっかけに… · ～おかげで… · これからも…",
+      "body": "A jó búcsúbeszéd rövid, és egyetlen történetet mesél el: milyen voltál, amikor megérkeztél, mi változtatott meg, és kinek köszönöd. Öt lépésből áll.",
+      "more": [
+        "<b>Köszönet</b> az elején: お世話[せわ]になりました. <b>A kezdet</b>: milyen voltál, mitől féltél (～ころは…). <b>A fordulópont</b>: egy konkrét pillanat (～をきっかけに). <b>A változás</b>: mit tudsz ma, amit akkor nem (～おかげで、～ようになりました). <b>A zárás</b>: jövő és jókívánság.",
+        "Egy konkrét emlék többet ér tíz általános mondatnál: egy mondat, amelyet valaki mondott neked; egy hiba, amelyen ma már nevetsz.",
+        "A szerénység itt is illik: a nehézségekért magadat okolod (～せいで), az eredményért a többieknek mondasz köszönetet (～おかげで)."
+      ],
+      "tables": [
+        {
+          "caption": "A búcsúbeszéd öt lépése",
+          "head": [
+            "Lépés",
+            "Mit mondasz?",
+            "Fordulat"
+          ],
+          "rows": [
+            [
+              "あいさつ",
+              "köszönés, köszönet",
+              "おせわに なりました。"
+            ],
+            [
+              "昔[むかし]の 自分[じぶん]",
+              "milyen voltál az elején",
+              "～ころは、…"
+            ],
+            [
+              "きっかけ",
+              "mi változtatott meg",
+              "～を きっかけに、…"
+            ],
+            [
+              "変化[へんか]",
+              "mit tanultál",
+              "～おかげで、～ように なりました。"
+            ],
+            [
+              "お礼[れい]",
+              "köszönet, jókívánság",
+              "ありがとう ございました。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "皆[みな]さん、一年間[いちねんかん]、本当[ほんとう]にお世話[せわ]になりました。",
+          "romaji": "Minasan, ichinenkan, hontō ni o-sewa ni narimashita.",
+          "hu": "Köszönöm mindannyiuknak ezt az egy évet."
+        },
+        {
+          "jp": "ここで働[はたら]き始[はじ]めたころは、レジの使[つか]い方[かた]もわからず、失敗[しっぱい]ばかりしていました。",
+          "romaji": "Koko de hatarakihajimeta koro wa, reji no tsukaikata mo wakarazu, shippai bakari shite imashita.",
+          "hu": "Amikor itt kezdtem, még a pénztárgépet sem tudtam kezelni, és folyton hibáztam."
+        },
+        {
+          "jp": "ある日[ひ]、お客[きゃく]さんに「いつもありがとう」と言[い]われたのをきっかけに、仕事[しごと]が楽[たの]しくなりました。",
+          "romaji": "Aru hi, okyaku-san ni \"itsumo arigatō\" to iwareta no o kikkake ni, shigoto ga tanoshiku narimashita.",
+          "hu": "Egy nap egy vevő azt mondta: „Mindig köszönöm.\" Attól fogva örömmel dolgoztam."
+        },
+        {
+          "jp": "店長[てんちょう]が何度[なんど]も教[おし]えてくださったおかげで、今[いま]では一人[ひとり]で店[みせ]を開[あ]けられるようになりました。",
+          "romaji": "Tenchō ga nando mo oshiete kudasatta okage de, ima de wa hitori de mise o akerareru yō ni narimashita.",
+          "hu": "Az üzletvezető türelmének köszönhetően ma már egyedül is ki tudom nyitni a boltot."
+        },
+        {
+          "jp": "この店[みせ]で学[まな]んだことを、これからも大切[たいせつ]にしていきたいと思[おも]います。",
+          "romaji": "Kono mise de mananda koto o, kore kara mo taisetsu ni shite ikitai to omoimasu.",
+          "hu": "Amit itt tanultam, azt ezután is meg szeretném őrizni."
+        },
+        {
+          "jp": "皆[みな]さん、どうぞお体[からだ]に気[き]をつけてください。本当[ほんとう]にありがとうございました。",
+          "romaji": "Minasan, dōzo o-karada ni ki o tsukete kudasai. Hontō ni arigatō gozaimashita.",
+          "hu": "Kérem, vigyázzanak magukra! Nagyon szépen köszönök mindent."
+        }
+      ],
+      "notes": [
+        "A hat példamondat egymás után egy teljes rövid búcsúbeszéd."
+      ],
+      "tip": "Egy történet, egy köszönet — ennyi elég."
+    },
+    {
+      "title": "手紙[てがみ]の書[か]き方[かた]",
+      "sub": "a köszönőlevél felépítése",
+      "pattern": "拝啓[はいけい] → évszak → hogylét → mondanivaló → jókívánság → 敬具[けいぐ]",
+      "body": "A japán köszönőlevél rendje kötött, és éppen ettől könnyű megírni: a keret adott, csak a közepébe kell beleírnod a saját mondanivalódat.",
+      "more": [
+        "A levél a <b>拝啓[はいけい]</b> szóval kezdődik, utána egy mondat az évszakról és a címzett hogylétéről. A végén a <b>敬具[けいぐ]</b> áll, alatta a dátum, a te neved, legvégül a címzett neve ～様[さま] utótaggal.",
+        "A levél nyelve udvariasabb a beszédnél: いらっしゃいますか, なさってください, ～ております (38–39. lecke).",
+        "A zárás mindig a címzett egészségére vonatkozó jókívánság."
+      ],
+      "tables": [
+        {
+          "caption": "Levélkeretek",
+          "head": [
+            "Milyen levél?",
+            "Kezdet",
+            "Zárás"
+          ],
+          "rows": [
+            [
+              "udvarias levél",
+              "拝啓[はいけい]",
+              "敬具[けいぐ]"
+            ],
+            [
+              "rövid, sietős levél",
+              "前略[ぜんりゃく]",
+              "草々[そうそう]"
+            ],
+            [
+              "válaszlevél",
+              "拝復[はいふく]",
+              "敬具[けいぐ]"
+            ]
+          ]
+        },
+        {
+          "caption": "Évszak-köszöntések",
+          "head": [
+            "Évszak",
+            "Mondat"
+          ],
+          "rows": [
+            [
+              "tavasz",
+              "桜[さくら]の 季節[きせつ]に なりました。"
+            ],
+            [
+              "nyár",
+              "暑[あつ]い 日[ひ]が 続[つづ]いて います。"
+            ],
+            [
+              "ősz",
+              "秋[あき]も 深[ふか]く なりました。"
+            ],
+            [
+              "tél",
+              "寒[さむ]い 日[ひ]が 続[つづ]いて います。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "拝啓[はいけい]　秋[あき]も深[ふか]くなりましたが、皆様[みなさま]お元気[げんき]でいらっしゃいますか。",
+          "romaji": "Haikei. Aki mo fukaku narimashita ga, minasama o-genki de irasshaimasu ka.",
+          "hu": "Tisztelt Család! Mélyül az ősz; remélem, mindannyian jól vannak."
+        },
+        {
+          "jp": "ハンガリーに帰[かえ]って、もう一[いっ]か月[げつ]になります。",
+          "romaji": "Hangarī ni kaette, mō ikkagetsu ni narimasu.",
+          "hu": "Már egy hónapja, hogy hazatértem Magyarországra."
+        },
+        {
+          "jp": "日本[にほん]では大変[たいへん]お世話[せわ]になり、ありがとうございました。",
+          "romaji": "Nihon de wa taihen o-sewa ni nari, arigatō gozaimashita.",
+          "hu": "Hálásan köszönöm mindazt, amit Japánban értem tettek."
+        },
+        {
+          "jp": "皆様[みなさま]と食[た]べた晩[ばん]ごはんを、今[いま]もよく思[おも]い出[だ]します。",
+          "romaji": "Minasama to tabeta bangohan o, ima mo yoku omoidashimasu.",
+          "hu": "Ma is sokszor eszembe jut a közös vacsora."
+        },
+        {
+          "jp": "寒[さむ]くなりますので、どうぞお体[からだ]を大切[たいせつ]になさってください。",
+          "romaji": "Samuku narimasu node, dōzo o-karada o taisetsu ni nasatte kudasai.",
+          "hu": "Hidegre fordul az idő: kérem, vigyázzanak az egészségükre!"
+        },
+        {
+          "jp": "またお会[あ]いできる日[ひ]を楽[たの]しみにしております。　敬具[けいぐ]",
+          "romaji": "Mata o-ai dekiru hi o tanoshimi ni shite orimasu. Keigu.",
+          "hu": "Örömmel várom a napot, amikor újra találkozhatunk. Tisztelettel:"
+        }
+      ],
+      "notes": [
+        "A hat mondat egymás után egy teljes rövid köszönőlevél; alá a dátum, a neved, majd a címzett kerül."
+      ],
+      "mistakes": [
+        {
+          "bad": "拝啓[はいけい] … 草々[そうそう]",
+          "good": "拝啓[はいけい] … 敬具[けいぐ]",
+          "why": "A kezdő és a záró formula párban jár: 拝啓[はいけい]–敬具[けいぐ], 前略[ぜんりゃく]–草々[そうそう]."
+        }
+      ],
+      "tip": "A keret adott — a közepébe egyetlen saját emléket írj."
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "長[なが]い間[あいだ]、お世話[せわ]になりました。",
+      "romaji": "Nagai aida, o-sewa ni narimashita.",
+      "hu": "Köszönöm a hosszú ideig tartó gondoskodást."
+    },
+    {
+      "jp": "皆[みな]さんのおかげです。",
+      "romaji": "Minasan no okage desu.",
+      "hu": "Mindezt önöknek köszönhetem."
+    },
+    {
+      "jp": "ご迷惑[めいわく]をおかけしました。",
+      "romaji": "Go-meiwaku o o-kake shimashita.",
+      "hu": "Elnézést a sok kellemetlenségért."
+    },
+    {
+      "jp": "寂[さび]しくなります。",
+      "romaji": "Sabishiku narimasu.",
+      "hu": "Hiányozni fog."
+    },
+    {
+      "jp": "また遊[あそ]びに来[き]てください。",
+      "romaji": "Mata asobi ni kite kudasai.",
+      "hu": "Jöjjön el máskor is!"
+    },
+    {
+      "jp": "連絡[れんらく]してくださいね。",
+      "romaji": "Renraku shite kudasai ne.",
+      "hu": "Jelentkezzen majd!"
+    },
+    {
+      "jp": "お元気[げんき]で。",
+      "romaji": "O-genki de.",
+      "hu": "Jó egészséget, minden jót!"
+    },
+    {
+      "jp": "気[き]をつけて帰[かえ]ってください。",
+      "romaji": "Ki o tsukete kaette kudasai.",
+      "hu": "Vigyázzon magára hazafelé!"
+    },
+    {
+      "jp": "いつまでも忘[わす]れません。",
+      "romaji": "Itsu made mo wasuremasen.",
+      "hu": "Soha nem felejtem el."
+    },
+    {
+      "jp": "では、また。",
+      "romaji": "Dewa, mata.",
+      "hu": "Akkor a viszontlátásra!"
+    }
+  ],
+  "words": [
+    {
+      "title": "Búcsú és köszönet",
+      "items": [
+        {
+          "jp": "お別[わか]れ",
+          "romaji": "o-wakare",
+          "hu": "búcsú"
+        },
+        {
+          "jp": "送別会[そうべつかい]",
+          "romaji": "sōbetsukai",
+          "hu": "búcsúest"
+        },
+        {
+          "jp": "見送[みおく]ります",
+          "romaji": "miokurimasu",
+          "hu": "kikísér"
+        },
+        {
+          "jp": "帰国[きこく]します",
+          "romaji": "kikoku shimasu",
+          "hu": "hazatér a hazájába"
+        },
+        {
+          "jp": "思[おも]い出[で]",
+          "romaji": "omoide",
+          "hu": "emlék"
+        },
+        {
+          "jp": "懐[なつ]かしい",
+          "romaji": "natsukashii",
+          "hu": "kedves emlékű, nosztalgikus"
+        },
+        {
+          "jp": "寂[さび]しい",
+          "romaji": "sabishii",
+          "hu": "szomorú, magányos"
+        },
+        {
+          "jp": "お礼[れい]",
+          "romaji": "o-rei",
+          "hu": "köszönet"
+        },
+        {
+          "jp": "一生[いっしょう]",
+          "romaji": "isshō",
+          "hu": "egy életen át"
+        },
+        {
+          "jp": "再会[さいかい]",
+          "romaji": "saikai",
+          "hu": "viszontlátás"
+        }
+      ]
+    },
+    {
+      "title": "A levél szavai",
+      "items": [
+        {
+          "jp": "手紙[てがみ]",
+          "romaji": "tegami",
+          "hu": "levél"
+        },
+        {
+          "jp": "拝啓[はいけい]",
+          "romaji": "haikei",
+          "hu": "levélkezdő formula (udvarias levél)"
+        },
+        {
+          "jp": "敬具[けいぐ]",
+          "romaji": "keigu",
+          "hu": "levélzáró formula (udvarias levél)"
+        },
+        {
+          "jp": "前略[ぜんりゃく]",
+          "romaji": "zenryaku",
+          "hu": "rövid levél kezdete: „a bevezetőt mellőzve\""
+        },
+        {
+          "jp": "草々[そうそう]",
+          "romaji": "sōsō",
+          "hu": "rövid levél zárása"
+        },
+        {
+          "jp": "季節[きせつ]",
+          "romaji": "kisetsu",
+          "hu": "évszak"
+        },
+        {
+          "jp": "梅雨[つゆ]",
+          "romaji": "tsuyu",
+          "hu": "esős évszak"
+        },
+        {
+          "jp": "皆様[みなさま]",
+          "romaji": "minasama",
+          "hu": "mindannyian (tiszteletteljes)"
+        },
+        {
+          "jp": "返事[へんじ]",
+          "romaji": "henji",
+          "hu": "válasz"
+        },
+        {
+          "jp": "封筒[ふうとう]",
+          "romaji": "fūtō",
+          "hu": "boríték"
+        }
+      ]
+    },
+    {
+      "title": "Változás és jövő",
+      "items": [
+        {
+          "jp": "きっかけ",
+          "romaji": "kikkake",
+          "hu": "indíték, fordulópont"
+        },
+        {
+          "jp": "変化[へんか]",
+          "romaji": "henka",
+          "hu": "változás"
+        },
+        {
+          "jp": "成長[せいちょう]します",
+          "romaji": "seichō shimasu",
+          "hu": "fejlődik, felnő"
+        },
+        {
+          "jp": "不安[ふあん]な",
+          "romaji": "fuan na",
+          "hu": "szorongó, bizonytalan"
+        },
+        {
+          "jp": "挑戦[ちょうせん]します",
+          "romaji": "chōsen shimasu",
+          "hu": "nekivág, kihívást vállal"
+        },
+        {
+          "jp": "社会人[しゃかいじん]",
+          "romaji": "shakaijin",
+          "hu": "dolgozó felnőtt"
+        },
+        {
+          "jp": "将来[しょうらい]",
+          "romaji": "shōrai",
+          "hu": "jövő"
+        },
+        {
+          "jp": "夢[ゆめ]",
+          "romaji": "yume",
+          "hu": "álom"
+        },
+        {
+          "jp": "広[ひろ]げます",
+          "romaji": "hirogemasu",
+          "hu": "kiszélesít"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "A japán levél",
+      "text": "A japán levélnek kötött rendje van. Az udvarias levél a <b>拝啓[はいけい]</b> szóval kezdődik, és a <b>敬具[けいぐ]</b> szóval zárul — ez a kettő összetartozik, mint nálunk a megszólítás és az „üdvözlettel\". Közte: évszak-köszöntés, érdeklődés a címzett hogyléte felől, a mondanivaló, végül jókívánság. A dátum, az aláírás és a címzett neve a levél <b>végére</b> kerül. Sietős, rövid levélnél a bevezető elmarad: ilyenkor 前略[ぜんりゃく] a kezdet és 草々[そうそう] a zárás. A kézzel írt köszönőlevelet ma is nagyra becsülik."
+    },
+    {
+      "title": "Az évszak a levélben",
+      "text": "A japán levél az évszakkal kezd: tavasszal a cseresznyevirággal, júniusban az esős évszakkal (梅雨[つゆ]), nyáron a hőséggel, ősszel a színes lombbal, télen a hideggel. Ezeknek hagyományos, hónapról hónapra változó fordulatai vannak. A nyári hőség idején külön üdvözlőlapot is szokás küldeni, újévre pedig mindenki 年賀状[ねんがじょう]-t ír. Az évszak megemlítése nem üres formaság: azt jelzi, hogy a levélíró a címzettre gondol, arra, milyen idő járhat nála."
+    },
+    {
+      "title": "すみません — köszönetként",
+      "text": "A すみません nemcsak bocsánatkérés. Ha valaki a kedvedért fáradt — messziről eljött, sokat segített, drága ajándékot hozott —, a japán gyakran nem ありがとう-t mond, hanem すみません-t: „elnézést, hogy ennyi gondot okoztam\". Főleg idősebbnek, rangban feljebb állónak, vagy ha a szívességet még nem tudod viszonozni. A tiszta hála szava azért az ありがとう marad — búcsúzáskor ez illik."
+    },
+    {
+      "title": "A búcsúest",
+      "text": "Ha valaki elmegy — munkahelyről, iskolából, az országból —, búcsúestet (送別会[そうべつかい]) rendeznek neki. Az elköszönő rövid beszédet mond, a többiek pedig gyakran egy közös lapot adnak át, amelyre mindenki írt néhány sort (寄[よ]せ書[が]き). Az állomásra, a repülőtérre kikísérik, és addig integetnek, amíg látni lehet. A búcsú szava barátok között nem a さようなら, hanem a „majd találkozunk\": また会[あ]いましょう."
+    }
+  ],
+  "reading": {
+    "title": "お別[わか]れのスピーチ",
+    "titleHu": "Búcsúbeszéd",
+    "text": [
+      {
+        "jp": "みなさん、一年間[いちねんかん]、本当[ほんとう]にありがとうございました。",
+        "hu": "Kedves mindenki, nagyon köszönöm ezt az egy évet!"
+      },
+      {
+        "jp": "わたしは一冊[いっさつ]の漫画[まんが]をきっかけに、日本語[にほんご]の勉強[べんきょう]を始[はじ]めました。",
+        "hu": "Egyetlen manga hatására kezdtem japánul tanulni."
+      },
+      {
+        "jp": "日本[にほん]に来[き]たころは、言葉[ことば]がわからないせいで、よく失敗[しっぱい]しました。",
+        "hu": "Amikor Japánba jöttem, a nyelvtudásom hiánya miatt sokszor hibáztam."
+      },
+      {
+        "jp": "でも、日本語[にほんご]は勉強[べんきょう]すれば勉強[べんきょう]するほど、おもしろくなりました。",
+        "hu": "De a japán minél többet tanultam, annál érdekesebb lett."
+      },
+      {
+        "jp": "留学生[りゅうがくせい]として、たくさんの人[ひと]に出会[であ]うことができました。",
+        "hu": "Cserediákként rengeteg emberrel ismerkedhettem meg.",
+        "par": true
+      },
+      {
+        "jp": "来月[らいげつ]、ハンガリーに帰国[きこく]します。帰[かえ]ったら、通訳[つうやく]として働[はたら]くつもりです。",
+        "hu": "Jövő hónapban hazatérek Magyarországra. Otthon tolmácsként szeretnék dolgozni."
+      },
+      {
+        "jp": "みなさんと別[わか]れるのは寂[さび]しいですが、この一年[いちねん]の思[おも]い出[で]は一生[いっしょう]忘[わす]れません。",
+        "hu": "Szomorú elválni, de ennek az évnek az emlékét egy életre megőrzöm.",
+        "par": true
+      },
+      {
+        "jp": "ハンガリーにいらっしゃるときは、ぜひ連絡[れんらく]してください。",
+        "hu": "Ha Magyarországon járnak, feltétlenül jelentkezzenek!"
+      }
+    ],
+    "words": [
+      {
+        "jp": "一年間[いちねんかん]",
+        "hu": "egy éven át"
+      },
+      {
+        "jp": "漫画[まんが]",
+        "hu": "manga"
+      },
+      {
+        "jp": "失敗[しっぱい]します",
+        "hu": "hibázik"
+      },
+      {
+        "jp": "出会[であ]います",
+        "hu": "megismerkedik"
+      },
+      {
+        "jp": "帰国[きこく]します",
+        "hu": "hazatér"
+      },
+      {
+        "jp": "別[わか]れます",
+        "hu": "elválik"
+      },
+      {
+        "jp": "寂[さび]しい",
+        "hu": "szomorú, magányos"
+      },
+      {
+        "jp": "思[おも]い出[で]",
+        "hu": "emlék"
+      },
+      {
+        "jp": "一生[いっしょう]",
+        "hu": "egy életen át"
+      },
+      {
+        "jp": "連絡[れんらく]します",
+        "hu": "jelentkezik"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Minek a hatására kezdett Anna japánul tanulni?",
+        "a": "Egy manga hatására",
+        "wrong": [
+          "Egy japán film hatására",
+          "Egy barátja tanácsára",
+          "A tanára biztatására"
+        ],
+        "why": "一冊[いっさつ]の漫画[まんが]をきっかけに: a ～をきっかけに = „…-nak a hatására, …-ból kiindulva\"."
+      },
+      {
+        "q": "Miért hibázott sokat eleinte?",
+        "a": "Mert nem értette a nyelvet",
+        "wrong": [
+          "Mert nem figyelt oda",
+          "Mert mindenki siettette",
+          "Mert nem mert kérdezni"
+        ],
+        "why": "言葉[ことば]がわからないせいで: a ～せいで a rossz kimenetel okát adja meg."
+      },
+      {
+        "q": "Mit mond Anna a japántanulásról?",
+        "a": "Minél többet tanulta, annál érdekesebb lett",
+        "wrong": [
+          "Minél többet tanulta, annál nehezebb lett",
+          "Eleinte érdekes volt, később unalmas",
+          "Mindvégig egyformán nehéz volt"
+        ],
+        "why": "勉強[べんきょう]すれば勉強[べんきょう]するほど、おもしろくなりました: a ～ば～ほど = „minél…, annál…\"."
+      },
+      {
+        "q": "Mit tervez Anna otthon?",
+        "a": "Tolmácsként fog dolgozni",
+        "wrong": [
+          "Japántanár lesz",
+          "Tovább tanul az egyetemen",
+          "Mangákat fog fordítani"
+        ],
+        "why": "通訳[つうやく]として働[はたら]くつもりです: a ～として = „…-ként, … minőségben\"."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Egy utazás hatására kezdtem japánul tanulni.\" Mi hiányzik?",
+      "jp": "旅行[りょこう]＿、日本語[にほんご]の勉強[べんきょう]を始[はじ]めました。",
+      "a": "をきっかけに",
+      "wrong": [
+        "のせいで",
+        "として",
+        "について"
+      ],
+      "why": "Ami elindította: ～をきっかけに."
+    },
+    {
+      "point": 2,
+      "q": "„Az eső miatt elmaradt a meccs.\" Mi hiányzik?",
+      "jp": "雨[あめ]＿、試合[しあい]が中止[ちゅうし]になりました。",
+      "a": "のせいで",
+      "wrong": [
+        "のおかげで",
+        "をきっかけに",
+        "として"
+      ],
+      "why": "Rossz eredmény oka: ～のせいで."
+    },
+    {
+      "point": 2,
+      "q": "Melyik mondat fejez ki hálát?",
+      "a": "先生[せんせい]のおかげで合格[ごうかく]しました。",
+      "wrong": [
+        "先生[せんせい]のせいで合格[ごうかく]しました。",
+        "先生[せんせい]として合格[ごうかく]しました。",
+        "先生[せんせい]をきっかけに合格[ごうかく]しました。"
+      ],
+      "why": "おかげで: jó eredmény, köszönet."
+    },
+    {
+      "point": 3,
+      "q": "„Minél hamarabb, annál jobb.\" Mi hiányzik?",
+      "jp": "早[はや]ければ＿ほどいいです。",
+      "a": "早[はや]い",
+      "wrong": [
+        "早[はや]く",
+        "早[はや]ければ",
+        "早[はや]さ"
+      ],
+      "why": "ば-alak + szótári alak + ほど."
+    },
+    {
+      "point": 3,
+      "q": "„Minél többet tanulja az ember, annál érdekesebb.\" Mi hiányzik?",
+      "jp": "勉強[べんきょう]＿するほど、面白[おもしろ]くなります。",
+      "a": "すれば",
+      "wrong": [
+        "したら",
+        "すると",
+        "しても"
+      ],
+      "why": "A する ば-alakja: すれば."
+    },
+    {
+      "point": 4,
+      "q": "„Cserediákként jöttem Japánba.\" Mi hiányzik?",
+      "jp": "留学生[りゅうがくせい]＿日本[にほん]へ来[き]ました。",
+      "a": "として",
+      "wrong": [
+        "にとって",
+        "について",
+        "のせいで"
+      ],
+      "why": "Szerep, minőség: ～として."
+    },
+    {
+      "point": 3,
+      "q": "Mit jelent: 考[かんが]えれば考[かんが]えるほど、わからなくなります。",
+      "a": "Minél többet gondolkodom rajta, annál kevésbé értem.",
+      "wrong": [
+        "Ha gondolkodom rajta, megértem.",
+        "Nem gondolkodom rajta, mert nem értem.",
+        "Akárhogy gondolkodom, értem."
+      ],
+      "why": "～ば～ほど: minél…, annál…."
+    },
+    {
+      "point": 5,
+      "q": "Mit jelent: いろいろお世話[せわ]になりました。",
+      "a": "Köszönök mindent, amit értem tettek.",
+      "wrong": [
+        "Sok mindenben segítettem.",
+        "Elnézést a sok gondért, amit okoztak.",
+        "Sok dolgom volt."
+      ],
+      "why": "お世話[せわ]になりました: a másik törődését köszönöd meg."
+    },
+    {
+      "point": 2,
+      "q": "„Mivel elaludtam, lekéstem a vonatot.\" Mi hiányzik?",
+      "jp": "寝坊[ねぼう]した＿、電車[でんしゃ]に乗[の]り遅[おく]れました。",
+      "a": "せいで",
+      "wrong": [
+        "おかげで",
+        "として",
+        "ほど"
+      ],
+      "why": "Rossz eredmény oka ige után: ～せいで."
+    },
+    {
+      "point": 5,
+      "q": "„Köszönöm, hogy olyan kedvesen tanított.\" Mi hiányzik?",
+      "jp": "親切[しんせつ]に教[おし]えて＿、ありがとうございました。",
+      "a": "くださって",
+      "wrong": [
+        "あげて",
+        "さしあげて",
+        "おいて"
+      ],
+      "why": "Amit a tisztelt személy értem tett: ～てくださって."
+    },
+    {
+      "point": 1,
+      "q": "„A gyerekem születése indított arra, hogy megtanuljak főzni.\" Mi hiányzik?",
+      "jp": "子[こ]どもが生[う]まれた＿をきっかけに、料理[りょうり]を習[なら]い始[はじ]めました。",
+      "a": "の",
+      "wrong": [
+        "と",
+        "に",
+        "で"
+      ],
+      "why": "Ige た-alakja + の + をきっかけに."
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent: 人[ひと]のせいにしないでください。",
+      "a": "Ne fogja másra!",
+      "wrong": [
+        "Ne csinálja mások helyett!",
+        "Ne legyen tekintettel másokra!",
+        "Ne mások kedvéért tegye!"
+      ],
+      "why": "～のせいにする: másra hárítja a hibát."
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent: 疲[つか]れているせいか、頭[あたま]が痛[いた]いです。",
+      "a": "Talán a fáradtság miatt fáj a fejem.",
+      "wrong": [
+        "Mivel fáj a fejem, fáradt vagyok.",
+        "Biztosan a fáradtságtól fáj a fejem.",
+        "Bár fáradt vagyok, nem fáj a fejem."
+      ],
+      "why": "～せいか: bizonytalan ok — „talán amiatt\"."
+    },
+    {
+      "point": 3,
+      "q": "„Minél csendesebb a szoba, annál jobban lehet aludni.\" Mi hiányzik?",
+      "jp": "部屋[へや]は静[しず]か＿静[しず]かなほど、よく眠[ねむ]れます。",
+      "a": "なら",
+      "wrong": [
+        "ければ",
+        "れば",
+        "だと"
+      ],
+      "why": "な-melléknév: ～なら～なほど."
+    },
+    {
+      "point": 3,
+      "q": "„Minél könnyebb a csomag, annál kényelmesebb.\" Mi hiányzik?",
+      "jp": "荷物[にもつ]は＿軽[かる]いほど楽[らく]です。",
+      "a": "軽[かる]ければ",
+      "wrong": [
+        "軽[かる]いければ",
+        "軽[かる]なら",
+        "軽[かる]くば"
+      ],
+      "why": "い-melléknév: い → ければ."
+    },
+    {
+      "point": 4,
+      "q": "Mit jelent: 初心者[しょしんしゃ]としては、とても上手[じょうず]です。",
+      "a": "Kezdőhöz képest nagyon ügyes.",
+      "wrong": [
+        "Kezdőként nagyon ügyetlen.",
+        "Olyan ügyes, mint egy kezdő.",
+        "A kezdők nagyon ügyesek."
+      ],
+      "why": "～としては: viszonyítási alap."
+    },
+    {
+      "point": 4,
+      "q": "Egy külföldi úgy beszél japánul, mint egy japán. Melyik helyes?",
+      "a": "日本人[にほんじん]のように話[はな]します。",
+      "wrong": [
+        "日本人[にほんじん]として話[はな]します。",
+        "日本人[にほんじん]にとって話[はな]します。",
+        "日本人[にほんじん]によって話[はな]します。"
+      ],
+      "why": "Hasonlat: のように. A として valódi minőséget jelöl."
+    },
+    {
+      "point": 5,
+      "q": "Mikor mondod: お世話[せわ]になります。",
+      "a": "Érkezéskor, előre megköszönve a gondoskodást.",
+      "wrong": [
+        "Búcsúzáskor, visszatekintve.",
+        "Bocsánatkéréskor.",
+        "Ajándék átadásakor."
+      ],
+      "why": "Búcsúzáskor a múlt idő kell: お世話[せわ]になりました."
+    },
+    {
+      "point": 7,
+      "q": "Melyik pár tartozik össze egy udvarias levélben?",
+      "a": "拝啓[はいけい] … 敬具[けいぐ]",
+      "wrong": [
+        "拝啓[はいけい] … 草々[そうそう]",
+        "前略[ぜんりゃく] … 敬具[けいぐ]",
+        "敬具[けいぐ] … 拝啓[はいけい]"
+      ],
+      "why": "A 拝啓[はいけい] nyit, a 敬具[けいぐ] zár."
+    },
+    {
+      "point": 1,
+      "q": "A búcsúbeszédben mivel nevezed meg a fordulópontot?",
+      "a": "～をきっかけに",
+      "wrong": [
+        "～のせいで",
+        "～として",
+        "～ば～ほど"
+      ],
+      "why": "きっかけ: az az esemény, amely elindította a változást."
+    }
+  ]
+}

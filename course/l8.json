@@ -1,0 +1,1222 @@
+{
+  "id": "l8",
+  "no": 8,
+  "book": "Dekiru 1",
+  "title": "Milyen?",
+  "lead": "Leírod, milyen egy hely vagy az idő, elmondod, mit szeretnél csinálni, útbaigazítást kérsz, és segítséget ajánlasz.",
+  "cando": [
+    "Egyszerű szavakkal leírsz helyeket, és megmondod, milyen az idő.",
+    "Helyesen használod és tagadod a kétféle melléknevet.",
+    "Megmondod, mit szeretnél csinálni, és udvariasan segítséget kérsz.",
+    "Felajánlod a segítségedet, és megérted az útbaigazítást."
+  ],
+  "intro": [
+    "A japánban <b>kétféle melléknév</b> van, és a kettő egészen másképp viselkedik. Az <b>い-melléknév</b> (高[たか]い, おいしい) önmagában is ragozható, szinte úgy, mint egy ige: saját tagadó és múlt alakja van. A <b>な-melléknév</b> (静[しず]か, 有名[ゆうめい]) valójában főnévszerű szó: a です-re támaszkodik, és úgy tagadod, mint a főnevet.",
+    "Mindkét fajta kétféle helyen állhat a mondatban. <b>Jelzőként</b> a főnév előtt: „magas hegy\". <b>Állítmányként</b> a mondat végén: „a hegy magas\". A な-melléknév a nevét onnan kapta, hogy jelzőként な-val kapcsolódik a főnévhez — állítmányként viszont a な eltűnik.",
+    "A lecke második fele a vágyról és a segítségkérésről szól. A <b>～たいです</b> („szeretnék…\") a saját kívánságodat fejezi ki, a <b>～たいんですが…</b> pedig a japán segítségkérés leggyakoribb formája: nem kérsz, csak elmondod, mit szeretnél, és a másik megérti a többit."
+  ],
+  "dialogue": {
+    "title": "Hétvégi terv és egy eltévedt turista",
+    "scene": "Szató asszony kirándulást javasol Annának. A hétvégén aztán Anna Kiotóban egy járókelőtől kér útbaigazítást.",
+    "lines": [
+      {
+        "who": "Szató",
+        "jp": "週末[しゅうまつ]、京都[きょうと]へもみじを見[み]に行[い]きませんか。",
+        "romaji": "Shūmatsu, Kyōto e momiji o mi ni ikimasen ka.",
+        "hu": "Nem mennénk el a hétvégén Kiotóba megnézni az őszi juharokat?"
+      },
+      {
+        "who": "Anna",
+        "jp": "京都[きょうと]ですか。どんなところですか。",
+        "romaji": "Kyōto desu ka. Donna tokoro desu ka.",
+        "hu": "Kiotóba? Milyen hely az?"
+      },
+      {
+        "who": "Szató",
+        "jp": "古[ふる]い町[まち]です。お寺[てら]が多[おお]いです。とてもきれいなところですよ。",
+        "romaji": "Furui machi desu. O-tera ga ōi desu. Totemo kirei na tokoro desu yo.",
+        "hu": "Régi város. Sok a templom. Nagyon szép hely."
+      },
+      {
+        "who": "Anna",
+        "jp": "いいですね。行[い]きたいです。週末[しゅうまつ]の天気[てんき]はどうですか。",
+        "romaji": "Ii desu ne. Ikitai desu. Shūmatsu no tenki wa dō desu ka.",
+        "hu": "De jó! Szeretnék menni. Milyen idő lesz a hétvégén?"
+      },
+      {
+        "who": "Szató",
+        "jp": "晴[は]れですよ。あまり寒[さむ]くないです。",
+        "romaji": "Hare desu yo. Amari samuku nai desu.",
+        "hu": "Derült. Nem lesz nagyon hideg."
+      },
+      {
+        "who": "Anna",
+        "jp": "そうですか。楽[たの]しみです。",
+        "romaji": "Sō desu ka. Tanoshimi desu.",
+        "hu": "Értem. Már alig várom."
+      },
+      {
+        "who": "Anna",
+        "jp": "あのう、すみません。清水寺[きよみずでら]へ行[い]きたいんですが…。",
+        "romaji": "Anō, sumimasen. Kiyomizu-dera e ikitai n desu ga…",
+        "hu": "Öö, elnézést! A Kijomizu-templomhoz szeretnék eljutni…"
+      },
+      {
+        "who": "Járókelő",
+        "jp": "清水寺[きよみずでら]ですか。ここから少[すこ]し遠[とお]いですよ。バスで行[い]きますか。",
+        "romaji": "Kiyomizu-dera desu ka. Koko kara sukoshi tōi desu yo. Basu de ikimasu ka.",
+        "hu": "A Kijomizu-templomhoz? Innen kicsit messze van. Busszal megy?"
+      },
+      {
+        "who": "Anna",
+        "jp": "はい。バス停[てい]はどこですか。",
+        "romaji": "Hai. Basutei wa doko desu ka.",
+        "hu": "Igen. Hol van a buszmegálló?"
+      },
+      {
+        "who": "Járókelő",
+        "jp": "あの白[しろ]い建物[たてもの]の前[まえ]です。いっしょに行[い]きましょうか。",
+        "romaji": "Ano shiroi tatemono no mae desu. Issho ni ikimashō ka.",
+        "hu": "Az előtt a fehér épület előtt. Elkísérjem?"
+      },
+      {
+        "who": "Anna",
+        "jp": "ありがとうございます。親切[しんせつ]ですね。",
+        "romaji": "Arigatō gozaimasu. Shinsetsu desu ne.",
+        "hu": "Köszönöm szépen. Milyen kedves!"
+      }
+    ],
+    "notes": [
+      "A <b>どんなところですか</b> („milyen hely?\") kérdésre a válasz jelzős szerkezet: 古[ふる]い町[まち], きれい<b>な</b>ところ. Az い-melléknév közvetlenül, a な-melléknév な-val áll a főnév előtt.",
+      "Az <b>お寺[てら]が多[おお]いです</b> szó szerint: „a templom sok\". A 多[おお]い (sok) és a 少[すく]ない (kevés) állítmányként használatos; jelzőként más szerkezet kell (たくさんの…).",
+      "A <b>楽[たの]しみです</b> („örömmel várom\") az a mondat, amellyel egy közelgő programra reagálsz. Külön ige nem kell hozzá.",
+      "Anna nem azt mondja, „kérem, mondja meg, merre van\": csak annyit, hogy <b>行[い]きたいんですが…</b>, és elhallgat. A befejezetlen mondat a kérés.",
+      "Az <b>いっしょに行[い]きましょうか</b> felajánlás („elkísérjem?\"). A か nélküli ましょう javaslat volna („menjünk együtt!\")."
+    ]
+  },
+  "points": [
+    {
+      "title": "い és な",
+      "sub": "a két melléknév-fajta",
+      "pattern": "い-melléknév + főnév · な-melléknév + な + főnév",
+      "body": "Az <b>い-melléknevek</b> い-re végződnek, és közvetlenül a főnév elé állnak: 高[たか]い 山[やま]. A <b>な-melléknevek</b> és a főnév közé <b>な</b> kerül: 静[しず]かな 町[まち]. Néhány な-melléknév is い-re végződik, ezeket külön meg kell jegyezni: きれい (szép, tiszta), 有名 (ゆうめい, híres), きらい.",
+      "more": [
+        "Honnan tudod, melyik fajta? Az <b>い-melléknév</b> szótári alakja mindig い-re végződik, és ez az い a szó ragozható része. A <b>な-melléknév</b> bármire végződhet; a legtöbbje kínai eredetű, kanjival írt szó.",
+        "A csapda: néhány な-melléknév <b>véletlenül</b> い-re végződik. A leggyakoribbak: <b>きれい</b> (szép), <b>有名[ゆうめい]</b> (híres), <b>きらい</b> (nem szeretett). Ezek い-je nem rag, hanem a szó része, ezért nem változik.",
+        "Jelzőként az い-melléknév <b>közvetlenül</b> a főnév elé áll, a な-melléknév és a főnév közé <b>な</b> kerül. Állítmányként mindkettő a です elé kerül, és a な ilyenkor <b>eltűnik</b>."
+      ],
+      "tables": [
+        {
+          "caption": "A két melléknévfajta",
+          "head": [
+            "",
+            "い-melléknév",
+            "な-melléknév"
+          ],
+          "rows": [
+            [
+              "szótári alak",
+              "たか<b>い</b>",
+              "しずか"
+            ],
+            [
+              "jelzőként",
+              "たかい やま",
+              "しずか<b>な</b> まち"
+            ],
+            [
+              "állítmányként",
+              "やまは たかいです",
+              "まちは しずかです"
+            ],
+            [
+              "tagadva",
+              "たか<b>くないです</b>",
+              "しずか<b>じゃありません</b>"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "高[たか]い山[やま]です。",
+          "romaji": "Takai yama desu.",
+          "hu": "Magas hegy."
+        },
+        {
+          "jp": "静[しず]かな町[まち]です。",
+          "romaji": "Shizuka na machi desu.",
+          "hu": "Csendes város."
+        },
+        {
+          "jp": "きれいな花[はな]ですね。",
+          "romaji": "Kirei na hana desu ne.",
+          "hu": "Szép virág, ugye?"
+        },
+        {
+          "jp": "この山[やま]は高[たか]いです。",
+          "romaji": "Kono yama wa takai desu.",
+          "hu": "Ez a hegy magas."
+        },
+        {
+          "jp": "この町[まち]は静[しず]かです。",
+          "romaji": "Kono machi wa shizuka desu.",
+          "hu": "Ez a város csendes."
+        },
+        {
+          "jp": "京都[きょうと]は有名[ゆうめい]な町[まち]です。",
+          "romaji": "Kyōto wa yūmei na machi desu.",
+          "hu": "Kiotó híres város."
+        }
+      ],
+      "notes": [
+        "Az い-melléknév <b>és</b> a főnév közé soha nem kerül の vagy な: 高[たか]い山[やま], nem „高[たか]いの山[やま]\".",
+        "A 大[おお]きい és a 小[ちい]さい jelzőként な-val is állhat: 大[おお]きな木[き], 小[ちい]さな花[はな]. Ez a két szó kivétel, a jelentés ugyanaz."
+      ],
+      "mistakes": [
+        {
+          "bad": "きれい花[はな]です。",
+          "good": "きれいな花[はな]です。",
+          "why": "A きれい な-melléknév, hiába い-re végződik: a főnév elé な kell."
+        },
+        {
+          "bad": "この町[まち]は静[しず]かなです。",
+          "good": "この町[まち]は静[しず]かです。",
+          "why": "Állítmányként a な eltűnik: a な csak főnév előtt áll."
+        },
+        {
+          "bad": "高[たか]いな山[やま]",
+          "good": "高[たか]い山[やま]",
+          "why": "Az い-melléknév közvetlenül kapcsolódik a főnévhez."
+        }
+      ]
+    },
+    {
+      "title": "どんな・どう",
+      "sub": "milyen?",
+      "pattern": "どんな + főnév ですか · ～は どうですか",
+      "body": "A <b>どんな</b> főnév előtt kérdez („milyen város?\"), a <b>どう</b> állítmányként („milyen, hogy tetszik?\"). Állítmányként a melléknév a です elé kerül; a な-melléknév ilyenkor な nélkül.",
+      "more": [
+        "A két kérdőszó a melléknév két helyét követi. A <b>どんな</b> + főnév jelzőre kérdez, és jelzős szerkezettel felelsz rá: どんな町[まち]ですか → にぎやかな町[まち]です. A <b>どう</b> állítmányra kérdez, és a válaszban a melléknév a mondat végére kerül: 町[まち]はどうですか → にぎやかです.",
+        "A どうですか véleményt és benyomást is kér („hogy tetszik? milyen volt?\"), és kínálásra is jó: コーヒーはどうですか (egy kávét?). Udvariasabb párja az いかがですか."
+      ],
+      "tables": [
+        {
+          "caption": "Két kérdés, két válasz",
+          "head": [
+            "Kérdés",
+            "Válasz"
+          ],
+          "rows": [
+            [
+              "<b>どんな</b> まちですか。",
+              "ふるい まちです。"
+            ],
+            [
+              "<b>どんな</b> ひとですか。",
+              "しんせつな ひとです。"
+            ],
+            [
+              "まちは <b>どう</b>ですか。",
+              "ふるいです。"
+            ],
+            [
+              "にほんごは <b>どう</b>ですか。",
+              "むずかしいですが、おもしろいです。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "ブダペストはどんな町[まち]ですか。",
+          "romaji": "Budapesuto wa donna machi desu ka.",
+          "hu": "Milyen város Budapest?"
+        },
+        {
+          "jp": "にぎやかな町[まち]です。",
+          "romaji": "Nigiyaka na machi desu.",
+          "hu": "Nyüzsgő város."
+        },
+        {
+          "jp": "日本語[にほんご]はどうですか。",
+          "romaji": "Nihongo wa dō desu ka.",
+          "hu": "Milyen a japán nyelv?"
+        },
+        {
+          "jp": "おもしろいです。",
+          "romaji": "Omoshiroi desu.",
+          "hu": "Érdekes."
+        },
+        {
+          "jp": "田中[たなか]さんはどんな人[ひと]ですか。",
+          "romaji": "Tanaka-san wa donna hito desu ka.",
+          "hu": "Milyen ember Tanaka?"
+        },
+        {
+          "jp": "親切[しんせつ]な人[ひと]です。",
+          "romaji": "Shinsetsu na hito desu.",
+          "hu": "Kedves ember."
+        }
+      ],
+      "notes": [
+        "Két tulajdonságot egyelőre a <b>そして</b> köt össze két mondatban: 古[ふる]い町[まち]です。そして、きれいです。 Az egy mondatba fűzést (～くて, ～で) a 9. leckében tanulod."
+      ]
+    },
+    {
+      "title": "～くないです・～じゃありません",
+      "sub": "tagadás",
+      "pattern": "い → くないです · な-melléknév + じゃありません",
+      "body": "Az い-melléknév tagadásakor a végső い helyére <b>くない</b> kerül: 高[たか]い → 高[たか]くないです. A な-melléknév úgy tagad, mint a főnév: 静[しず]かじゃありません. Az いい (jó) rendhagyó: <b>よくないです</b>.",
+      "more": [
+        "Az <b>い-melléknév</b> tagadásakor a szó végi い leesik, és a helyére <b>くない</b> kerül. Az így kapott szó (たかくない) maga is い-melléknévként viselkedik, a です csak udvariassá teszi.",
+        "Van egy hivatalosabb változat is: <b>～くありません</b> (高[たか]くありません). A jelentése ugyanaz, mint a ～くないです alaké.",
+        "A <b>な-melléknév</b> pontosan úgy tagad, mint a főnév: <b>じゃありません</b> (beszédben) vagy <b>ではありません</b> (hivatalosan). Lazább változata: じゃないです.",
+        "Az <b>いい</b> (jó) az egyetlen rendhagyó い-melléknév: minden ragozott alakját a régi <b>よい</b> formából képezzük. Ezért a tagadása <b>よくないです</b>, nem „いくないです\"."
+      ],
+      "tables": [
+        {
+          "caption": "Jelen idő: állító és tagadó",
+          "head": [
+            "",
+            "Állító",
+            "Tagadó",
+            "Hivatalosabb tagadó"
+          ],
+          "rows": [
+            [
+              "い-mn.",
+              "たかいです",
+              "たか<b>くない</b>です",
+              "たか<b>くありません</b>"
+            ],
+            [
+              "いい",
+              "いいです",
+              "<b>よくない</b>です",
+              "<b>よくありません</b>"
+            ],
+            [
+              "な-mn.",
+              "しずかです",
+              "しずか<b>じゃありません</b>",
+              "しずか<b>ではありません</b>"
+            ],
+            [
+              "főnév",
+              "あめです",
+              "あめ<b>じゃありません</b>",
+              "あめ<b>ではありません</b>"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "この本[ほん]は高[たか]くないです。",
+          "romaji": "Kono hon wa takakunai desu.",
+          "hu": "Ez a könyv nem drága."
+        },
+        {
+          "jp": "この町[まち]は静[しず]かじゃありません。",
+          "romaji": "Kono machi wa shizuka ja arimasen.",
+          "hu": "Ez a város nem csendes."
+        },
+        {
+          "jp": "今日[きょう]は天気[てんき]がよくないです。",
+          "romaji": "Kyō wa tenki ga yokunai desu.",
+          "hu": "Ma nem jó az idő."
+        },
+        {
+          "jp": "このレストランはおいしくないです。",
+          "romaji": "Kono resutoran wa oishiku nai desu.",
+          "hu": "Ez az étterem nem jó (nem finom)."
+        },
+        {
+          "jp": "この町[まち]は有名[ゆうめい]じゃありません。",
+          "romaji": "Kono machi wa yūmei ja arimasen.",
+          "hu": "Ez a város nem híres."
+        }
+      ],
+      "notes": [
+        "A 高[たか]い két dolgot jelent: „magas\" és „drága\". A szövegkörnyezet dönt: 山[やま] mellett magas, かばん mellett drága.",
+        "A 暑[あつ]い (meleg idő), a 熱[あつ]い (forró tárgy) és a 厚[あつ]い (vastag) ugyanúgy hangzik; a kanji mutatja a különbséget."
+      ],
+      "mistakes": [
+        {
+          "bad": "高[たか]いじゃありません",
+          "good": "高[たか]くないです",
+          "why": "Az い-melléknevet nem a です tagadásával, hanem a saját くない alakjával tagadod."
+        },
+        {
+          "bad": "いくないです",
+          "good": "よくないです",
+          "why": "Az いい ragozott alakjai a よい tőből erednek."
+        },
+        {
+          "bad": "きれくないです",
+          "good": "きれいじゃありません",
+          "why": "A きれい な-melléknév: az い nem rag, nem esik le."
+        }
+      ],
+      "tip": "A 高[たか]い két dolgot jelent: „magas\" és „drága\". A szövegkörnyezet dönt."
+    },
+    {
+      "title": "とても・少し・あまり・ぜんぜん",
+      "sub": "mennyire",
+      "pattern": "とても / 少[すこ]し + állítás · あまり / ぜんぜん + tagadás",
+      "body": "A fokozó szó a melléknév elé kerül. Itt is igaz: az <b>あまり</b> és a <b>ぜんぜん</b> tagadó alakkal jár.",
+      "more": [
+        "A fokozó szavak ugyanazt a két csoportot alkotják, mint a gyakoriság szavai a 7. leckében. <b>とても, 少[すこ]し, ちょっと</b> → állító alak. <b>あまり, ぜんぜん</b> → tagadó alak.",
+        "A <b>ちょっと</b> a 少[すこ]し hétköznapibb párja, és puhításra is szolgál: ちょっと高[たか]いですね („hát, ez egy kicsit drága\") valójában azt jelenti: túl drága."
+      ],
+      "tables": [
+        {
+          "caption": "Mennyire?",
+          "head": [
+            "Szó",
+            "Jelentés",
+            "A melléknév alakja"
+          ],
+          "rows": [
+            [
+              "とても",
+              "nagyon",
+              "állító: とても さむいです"
+            ],
+            [
+              "すこし / ちょっと",
+              "egy kicsit",
+              "állító: すこし さむいです"
+            ],
+            [
+              "あまり",
+              "nem nagyon",
+              "<b>tagadó</b>: あまり さむくないです"
+            ],
+            [
+              "ぜんぜん",
+              "egyáltalán nem",
+              "<b>tagadó</b>: ぜんぜん さむくないです"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "今日[きょう]はとても暑[あつ]いです。",
+          "romaji": "Kyō wa totemo atsui desu.",
+          "hu": "Ma nagyon meleg van."
+        },
+        {
+          "jp": "少[すこ]し寒[さむ]いです。",
+          "romaji": "Sukoshi samui desu.",
+          "hu": "Kicsit hideg van."
+        },
+        {
+          "jp": "あまり遠[とお]くないです。",
+          "romaji": "Amari tōkunai desu.",
+          "hu": "Nincs nagyon messze."
+        },
+        {
+          "jp": "この店[みせ]はちょっと高[たか]いですね。",
+          "romaji": "Kono mise wa chotto takai desu ne.",
+          "hu": "Ez a bolt egy kicsit drága, nem?"
+        },
+        {
+          "jp": "この本[ほん]はぜんぜんおもしろくないです。",
+          "romaji": "Kono hon wa zenzen omoshiroku nai desu.",
+          "hu": "Ez a könyv egyáltalán nem érdekes."
+        }
+      ],
+      "notes": [
+        "Két tulajdonságot a <b>それに</b> („ráadásul\") is összeköthet, ha mindkettő ugyanabba az irányba mutat: 静[しず]かです。それに、あまり高[たか]くないです。"
+      ],
+      "mistakes": [
+        {
+          "bad": "あまり遠[とお]いです。",
+          "good": "あまり遠[とお]くないです。",
+          "why": "Az あまり tagadó alakot kér."
+        }
+      ]
+    },
+    {
+      "title": "～たいです",
+      "sub": "szeretnék…",
+      "pattern": "ige ます nélkül + たいです",
+      "body": "A saját vágyadat az ige <b>ます nélküli alakja + たい</b> fejezi ki: 行[い]きます → 行[い]きたいです. A たい úgy viselkedik, mint egy い-melléknév, tehát a tagadása <b>たくないです</b>. Más ember vágyára így nem használjuk.",
+      "more": [
+        "Képzése: az ige <b>ます-töve + たい</b>. 行[い]き<b>ます</b> → 行[い]き<b>たい</b>, 食[た]べ<b>ます</b> → 食[た]べ<b>たい</b>, し<b>ます</b> → し<b>たい</b>.",
+        "A たい alak <b>い-melléknévként</b> ragozódik tovább: tagadása ～たくないです (vagy ～たくありません).",
+        "Tárgyas igénél a tárgy <b>が</b>-t és <b>を</b>-t is kaphat: 水[みず]<b>が</b>飲[の]みたいです és 水[みず]<b>を</b>飲[の]みたいです egyaránt helyes. A が a vágy tárgyát emeli ki.",
+        "A ～たい a <b>saját</b> vágyadat fejezi ki; kérdésben a megszólítottét. Harmadik személy kívánságát így nem mondhatod: mások fejébe nem látsz bele."
+      ],
+      "tables": [
+        {
+          "caption": "A たい-alak",
+          "head": [
+            "～ます",
+            "～たいです",
+            "～たくないです"
+          ],
+          "rows": [
+            [
+              "いきます",
+              "いき<b>たい</b>です",
+              "いき<b>たくない</b>です"
+            ],
+            [
+              "たべます",
+              "たべたいです",
+              "たべたくないです"
+            ],
+            [
+              "みます",
+              "みたいです",
+              "みたくないです"
+            ],
+            [
+              "します",
+              "したいです",
+              "したくないです"
+            ],
+            [
+              "きます",
+              "きたいです",
+              "きたくないです"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "日本[にほん]へ行[い]きたいです。",
+          "romaji": "Nihon e ikitai desu.",
+          "hu": "Japánba szeretnék menni."
+        },
+        {
+          "jp": "水[みず]が飲[の]みたいです。",
+          "romaji": "Mizu ga nomitai desu.",
+          "hu": "Vizet szeretnék inni."
+        },
+        {
+          "jp": "今日[きょう]は何[なに]も食[た]べたくないです。",
+          "romaji": "Kyō wa nani mo tabetakunai desu.",
+          "hu": "Ma semmit sem szeretnék enni."
+        },
+        {
+          "jp": "何[なに]が食[た]べたいですか。",
+          "romaji": "Nani ga tabetai desu ka.",
+          "hu": "Mit szeretnél enni?"
+        },
+        {
+          "jp": "新[あたら]しいかばんが買[か]いたいです。",
+          "romaji": "Atarashii kaban ga kaitai desu.",
+          "hu": "Új táskát szeretnék venni."
+        }
+      ],
+      "notes": [
+        "Felettesnek, tanárnak, vendégnek <b>ne</b> tedd fel a ～たいですか kérdést: túl közvetlen, mintha a vágyait firtatnád. Kínálj inkább: コーヒーはいかがですか.",
+        "A magyar „szeretnék egy kávét\" japánul ige nélkül nem megy: コーヒーが飲[の]みたいです (szeretnék kávét <i>inni</i>). Tárgyat kívánni a ほしい szóval lehet, azt a 14. leckében tanulod."
+      ],
+      "mistakes": [
+        {
+          "bad": "行[い]きますたいです",
+          "good": "行[い]きたいです",
+          "why": "A たい a ます <b>helyére</b> lép, a ます-tőhöz."
+        },
+        {
+          "bad": "行[い]きたいじゃありません",
+          "good": "行[い]きたくないです",
+          "why": "A たい い-melléknévként ragozódik: tagadása たくない."
+        }
+      ]
+    },
+    {
+      "title": "～たいんですが・～ましょうか",
+      "sub": "kérés felvezetése, felajánlás",
+      "pattern": "～たいんですが… · ～ましょうか",
+      "body": "A <b>～たいんですが</b> udvarias felvezetés: elmondod, mit szeretnél, és a másiktól segítséget vársz. A <b>～ましょうか</b> a párja: felajánlod, hogy megteszel valamit („…-jak?\").",
+      "more": [
+        "A <b>～たいんですが…</b> három részből áll: a vágy (～たい), a magyarázó <b>んです</b> („arról van szó, hogy…\"), és a mondatot nyitva hagyó <b>が</b>. Az együttes jelentés: „az a helyzet, hogy szeretnék…, de…\" — és a másik befejezi helyetted, vagyis segít.",
+        "Ezt a szerkezetet használod, ha <b>útbaigazítást, tanácsot vagy engedélyt</b> kérsz. Udvariasabb, mint egy egyenes kérdés, mert a döntést a másikra hagyja.",
+        "A <b>～ましょうか</b> a ～ましょう kérdő változata: nem közös cselekvést javasol, hanem <b>felajánlja</b>, hogy te megteszel valamit a másik helyett. A válasz: ええ、お願[ねが]いします (igen, megkérlek) vagy いいえ、大丈夫[だいじょうぶ]です (nem, köszönöm, megoldom)."
+      ],
+      "tables": [
+        {
+          "caption": "ましょう és ましょうか",
+          "head": [
+            "Alak",
+            "Mit jelent?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～ましょう",
+              "csináljuk együtt!",
+              "いきましょう。 — Menjünk!"
+            ],
+            [
+              "～ましょうか",
+              "megcsináljam (neked)?",
+              "てつだいましょうか。 — Segítsek?"
+            ],
+            [
+              "～ましょうか",
+              "csináljuk? (puhább javaslat)",
+              "やすみましょうか。 — Pihenjünk?"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "駅[えき]へ行[い]きたいんですが…",
+          "romaji": "Eki e ikitai n desu ga…",
+          "hu": "Az állomásra szeretnék menni… (merre van?)"
+        },
+        {
+          "jp": "窓[まど]を開[あ]けましょうか。",
+          "romaji": "Mado o akemashō ka.",
+          "hu": "Kinyissam az ablakot?"
+        },
+        {
+          "jp": "手伝[てつだ]いましょうか。",
+          "romaji": "Tetsudaimashō ka.",
+          "hu": "Segítsek?"
+        },
+        {
+          "jp": "切符[きっぷ]を買[か]いたいんですが…。",
+          "romaji": "Kippu o kaitai n desu ga…",
+          "hu": "Jegyet szeretnék venni… (hol lehet?)"
+        },
+        {
+          "jp": "ええ、お願[ねが]いします。",
+          "romaji": "Ee, onegai shimasu.",
+          "hu": "Igen, megkérem rá."
+        },
+        {
+          "jp": "いいえ、大丈夫[だいじょうぶ]です。",
+          "romaji": "Iie, daijōbu desu.",
+          "hu": "Nem, köszönöm, megoldom."
+        }
+      ],
+      "notes": [
+        "Idegent megszólítani az <b>あのう、すみません</b> a legtermészetesebb: az あのう jelzi, hogy mondani készülsz valamit.",
+        "Az útbaigazítás igéi: <b>乗[の]ります</b> (felszáll: バス<b>に</b>乗[の]ります), <b>降[お]ります</b> (leszáll: バス<b>を</b>降[お]ります), <b>乗[の]り換[か]えます</b> (átszáll)."
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "どうですか。",
+      "romaji": "Dō desu ka.",
+      "hu": "Milyen? Mit szólsz hozzá?"
+    },
+    {
+      "jp": "楽[たの]しみです。",
+      "romaji": "Tanoshimi desu.",
+      "hu": "Már alig várom."
+    },
+    {
+      "jp": "のどがかわきましたから、何[なに]か飲[の]みたいです。",
+      "romaji": "Nodo ga kawakimashita kara, nanika nomitai desu.",
+      "hu": "Megszomjaztam, szeretnék inni valamit."
+    },
+    {
+      "jp": "ちょっと休[やす]みませんか。",
+      "romaji": "Chotto yasumimasen ka.",
+      "hu": "Nem pihennénk egy kicsit?"
+    },
+    {
+      "jp": "どうしたんですか。",
+      "romaji": "Dō shita n desu ka.",
+      "hu": "Mi történt? Mi a baj?",
+      "note": "Így szólítod meg, aki láthatóan bajban van vagy eltévedt."
+    },
+    {
+      "jp": "ああ、よかった。",
+      "romaji": "Ā, yokatta.",
+      "hu": "Jaj, de jó! (megkönnyebbülés)"
+    },
+    {
+      "jp": "日本語[にほんご]でいいですよ。",
+      "romaji": "Nihongo de ii desu yo.",
+      "hu": "Japánul is jó.",
+      "note": "A ～で いいです = „…-val/-vel is megfelel\"."
+    },
+    {
+      "jp": "わかりました。",
+      "romaji": "Wakarimashita.",
+      "hu": "Értem. Rendben.",
+      "note": "Útbaigazítás, utasítás tudomásulvétele; múlt időben áll."
+    },
+    {
+      "jp": "親切[しんせつ]ですね。",
+      "romaji": "Shinsetsu desu ne.",
+      "hu": "Milyen kedves!"
+    }
+  ],
+  "words": [
+    {
+      "title": "い-melléknevek",
+      "items": [
+        {
+          "jp": "大[おお]きい",
+          "romaji": "ōkii",
+          "hu": "nagy"
+        },
+        {
+          "jp": "小[ちい]さい",
+          "romaji": "chiisai",
+          "hu": "kicsi"
+        },
+        {
+          "jp": "新[あたら]しい",
+          "romaji": "atarashii",
+          "hu": "új"
+        },
+        {
+          "jp": "古[ふる]い",
+          "romaji": "furui",
+          "hu": "régi"
+        },
+        {
+          "jp": "高[たか]い",
+          "romaji": "takai",
+          "hu": "magas; drága"
+        },
+        {
+          "jp": "安[やす]い",
+          "romaji": "yasui",
+          "hu": "olcsó"
+        },
+        {
+          "jp": "近[ちか]い",
+          "romaji": "chikai",
+          "hu": "közeli"
+        },
+        {
+          "jp": "遠[とお]い",
+          "romaji": "tōi",
+          "hu": "távoli"
+        },
+        {
+          "jp": "おいしい",
+          "romaji": "oishii",
+          "hu": "finom"
+        },
+        {
+          "jp": "おもしろい",
+          "romaji": "omoshiroi",
+          "hu": "érdekes, szórakoztató"
+        },
+        {
+          "jp": "難[むずか]しい",
+          "romaji": "muzukashii",
+          "hu": "nehéz"
+        },
+        {
+          "jp": "楽[たの]しい",
+          "romaji": "tanoshii",
+          "hu": "élvezetes"
+        },
+        {
+          "jp": "忙[いそが]しい",
+          "romaji": "isogashii",
+          "hu": "elfoglalt"
+        },
+        {
+          "jp": "いい",
+          "romaji": "ii",
+          "hu": "jó"
+        }
+      ]
+    },
+    {
+      "title": "な-melléknevek",
+      "note": "A きれい, a 有名[ゆうめい] és a きらい い-re végződik, mégis な-melléknév.",
+      "items": [
+        {
+          "jp": "きれい",
+          "romaji": "kirei",
+          "hu": "szép; tiszta"
+        },
+        {
+          "jp": "静[しず]か",
+          "romaji": "shizuka",
+          "hu": "csendes"
+        },
+        {
+          "jp": "にぎやか",
+          "romaji": "nigiyaka",
+          "hu": "nyüzsgő, élénk"
+        },
+        {
+          "jp": "有名[ゆうめい]",
+          "romaji": "yūmei",
+          "hu": "híres"
+        },
+        {
+          "jp": "親切[しんせつ]",
+          "romaji": "shinsetsu",
+          "hu": "kedves, segítőkész"
+        },
+        {
+          "jp": "元気[げんき]",
+          "romaji": "genki",
+          "hu": "egészséges, életerős"
+        },
+        {
+          "jp": "便利[べんり]",
+          "romaji": "benri",
+          "hu": "praktikus, kényelmes"
+        },
+        {
+          "jp": "暇[ひま]",
+          "romaji": "hima",
+          "hu": "ráérős"
+        },
+        {
+          "jp": "簡単[かんたん]",
+          "romaji": "kantan",
+          "hu": "egyszerű, könnyű"
+        }
+      ]
+    },
+    {
+      "title": "Időjárás",
+      "items": [
+        {
+          "jp": "天気[てんき]",
+          "romaji": "tenki",
+          "hu": "idő, időjárás"
+        },
+        {
+          "jp": "晴[は]れ",
+          "romaji": "hare",
+          "hu": "derült idő"
+        },
+        {
+          "jp": "くもり",
+          "romaji": "kumori",
+          "hu": "borult idő"
+        },
+        {
+          "jp": "雨[あめ]",
+          "romaji": "ame",
+          "hu": "eső"
+        },
+        {
+          "jp": "雪[ゆき]",
+          "romaji": "yuki",
+          "hu": "hó"
+        },
+        {
+          "jp": "暑[あつ]い",
+          "romaji": "atsui",
+          "hu": "meleg, forró (idő)"
+        },
+        {
+          "jp": "寒[さむ]い",
+          "romaji": "samui",
+          "hu": "hideg (idő)"
+        },
+        {
+          "jp": "暖[あたた]かい",
+          "romaji": "atatakai",
+          "hu": "kellemesen meleg"
+        },
+        {
+          "jp": "涼[すず]しい",
+          "romaji": "suzushii",
+          "hu": "kellemesen hűvös"
+        }
+      ]
+    },
+    {
+      "title": "A városban",
+      "items": [
+        {
+          "jp": "お寺[てら]",
+          "romaji": "o-tera",
+          "hu": "buddhista templom"
+        },
+        {
+          "jp": "神社[じんじゃ]",
+          "romaji": "jinja",
+          "hu": "sintó szentély"
+        },
+        {
+          "jp": "建物[たてもの]",
+          "romaji": "tatemono",
+          "hu": "épület"
+        },
+        {
+          "jp": "お城[しろ]",
+          "romaji": "o-shiro",
+          "hu": "vár"
+        },
+        {
+          "jp": "景色[けしき]",
+          "romaji": "keshiki",
+          "hu": "táj, kilátás"
+        },
+        {
+          "jp": "バス停[てい]",
+          "romaji": "basutei",
+          "hu": "buszmegálló"
+        },
+        {
+          "jp": "切符[きっぷ]",
+          "romaji": "kippu",
+          "hu": "jegy"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Templom vagy szentély?",
+      "text": "Japánban két vallás él egymás mellett, és a szent helyeik neve is más. A <b>神社[じんじゃ]</b> a sintó szentély: a bejáratát vörös vagy fa kapu, a <b>鳥居[とりい]</b> jelzi. Az <b>お寺[てら]</b> a buddhista templom: tömjénfüst, harang, Buddha-szobor. A legtöbb japán mindkettőbe jár: újévkor a szentélybe, a halottak emlékére a templomba. Kiotóban több mint ezer templom és több száz szentély áll."
+    },
+    {
+      "title": "Vadászat a vörös levelekre",
+      "text": "Ősszel a japánok felkerekednek, hogy megnézzék a színes lombot: ez a <b>もみじ狩[が]り</b>, szó szerint „juharlevél-vadászat\". A japán juhar mélyvörösre színeződik, ezért az őszi táj sokkal pirosabb, mint nálunk. A tévé és az újságok naponta jelentik, hol tart éppen a színesedés. Tavaszi párja a cseresznyevirág-nézés, a <b>花見[はなみ]</b>."
+    },
+    {
+      "title": "Az időjárás mint köszönés",
+      "text": "Japánban az időjárás említése szinte a köszönés része. Ismerősök találkozásakor gyakran ez az első mondat: <b>いい天気[てんき]ですね</b> (szép időnk van), <b>暑[あつ]いですね</b> (meleg van, ugye?). Nem kell rá hosszan felelni: elég egy そうですね. A levelek is hagyományosan az évszakra utaló mondattal kezdődnek."
+    }
+  ],
+  "reading": {
+    "title": "わたしの町[まち]、ブダペスト",
+    "titleHu": "A városom, Budapest",
+    "text": [
+      {
+        "jp": "ブダペストはハンガリーの大[おお]きい町[まち]です。",
+        "hu": "Budapest Magyarország nagy városa."
+      },
+      {
+        "jp": "古[ふる]い建物[たてもの]が多[おお]いです。とてもきれいな町[まち]です。",
+        "hu": "Sok a régi épület. Nagyon szép város."
+      },
+      {
+        "jp": "町[まち]にドナウ川[がわ]があります。川[かわ]の景色[けしき]は有名[ゆうめい]です。",
+        "hu": "A városban ott a Duna. A folyó látképe híres."
+      },
+      {
+        "jp": "夏[なつ]は暑[あつ]いですが、冬[ふゆ]はとても寒[さむ]いです。",
+        "hu": "Nyáron meleg van, de télen nagyon hideg."
+      },
+      {
+        "jp": "食[た]べ物[もの]はおいしいです。そして、あまり高[たか]くないです。",
+        "hu": "Az ételek finomak. És nem túl drágák."
+      },
+      {
+        "jp": "地下鉄[ちかてつ]やバスがあります。便利[べんり]ですが、静[しず]かな町[まち]じゃありません。",
+        "hu": "Van metró, busz és más is. Kényelmes, de nem csendes város."
+      },
+      {
+        "jp": "わたしは来年[らいねん]、ユイさんとブダペストへ行[い]きたいです。",
+        "hu": "Jövőre Juival szeretnék Budapestre menni.",
+        "par": true
+      },
+      {
+        "jp": "温泉[おんせん]に入[はい]りたいです。それから、ケーキも食[た]べたいです。",
+        "hu": "Szeretnék termálfürdőbe menni. Aztán süteményt is szeretnék enni."
+      }
+    ],
+    "words": [
+      {
+        "jp": "ドナウ川[がわ]",
+        "hu": "a Duna"
+      },
+      {
+        "jp": "夏[なつ]",
+        "hu": "nyár"
+      },
+      {
+        "jp": "冬[ふゆ]",
+        "hu": "tél"
+      },
+      {
+        "jp": "食[た]べ物[もの]",
+        "hu": "étel"
+      },
+      {
+        "jp": "入[はい]ります",
+        "hu": "bemegy; (fürdőbe) megy"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Milyen város Budapest a szöveg szerint?",
+        "a": "Nagy és nagyon szép",
+        "wrong": [
+          "Kicsi és csendes",
+          "Új és drága",
+          "Nagy, de nem híres"
+        ],
+        "why": "大[おお]きい町[まち]です … とてもきれいな町[まち]です."
+      },
+      {
+        "q": "Milyen Budapesten a tél?",
+        "a": "Nagyon hideg",
+        "wrong": [
+          "Meleg",
+          "Kicsit hűvös",
+          "Nem túl hideg"
+        ],
+        "why": "冬[ふゆ]はとても寒[さむ]いです. A meleg (暑[あつ]い) a nyárra vonatkozik."
+      },
+      {
+        "q": "Mit ír Anna az ételekről?",
+        "a": "Finomak, és nem túl drágák",
+        "wrong": [
+          "Finomak, de nagyon drágák",
+          "Olcsók, de nem finomak",
+          "Nem túl finomak"
+        ],
+        "why": "おいしいです。そして、あまり高[たか]くないです: az あまり + tagadás = „nem túl\"."
+      },
+      {
+        "q": "Mit szeretne Anna Budapesten csinálni?",
+        "a": "Fürdőbe menni és süteményt enni",
+        "wrong": [
+          "Régi épületeket nézni és metrózni",
+          "A Dunán hajózni és halat enni",
+          "Csendes helyen pihenni"
+        ],
+        "why": "温泉[おんせん]に入[はい]りたいです。それから、ケーキも食[た]べたいです: a ～たいです a vágyat fejezi ki."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Csendes város.\" Mi hiányzik?",
+      "jp": "静[しず]か＿町[まち]です。",
+      "a": "な",
+      "wrong": [
+        "い",
+        "の",
+        "に"
+      ],
+      "why": "な-melléknév és főnév közé な kerül."
+    },
+    {
+      "point": 3,
+      "q": "Mi a 高い tagadása?",
+      "a": "高[たか]くないです",
+      "wrong": [
+        "高[たか]いじゃありません",
+        "高[たか]じゃないです",
+        "高[たか]いくないです"
+      ],
+      "why": "Az い helyére くない kerül."
+    },
+    {
+      "point": 5,
+      "q": "„Japánba szeretnék menni.\" Mi hiányzik?",
+      "jp": "日本[にほん]へ＿です。",
+      "a": "行[い]きたい",
+      "wrong": [
+        "行[い]きますたい",
+        "行[い]くたい",
+        "行[い]きましょう"
+      ],
+      "why": "ます nélküli alak + たい: 行[い]き + たい."
+    },
+    {
+      "point": 4,
+      "q": "Melyik mondat helyes?",
+      "a": "あまり遠[とお]くないです。",
+      "wrong": [
+        "あまり遠[とお]いです。",
+        "ぜんぜん遠[とお]いです。",
+        "あまり遠[とお]いくないです。"
+      ],
+      "why": "Az あまり tagadó alakkal jár."
+    },
+    {
+      "point": 6,
+      "q": "Mit jelent: 窓[まど]を開[あ]けましょうか。",
+      "a": "Kinyissam az ablakot?",
+      "wrong": [
+        "Nyisd ki az ablakot!",
+        "Kinyitottam az ablakot.",
+        "Ki akarom nyitni az ablakot."
+      ],
+      "why": "A ～ましょうか felajánlás: „megtegyem?\""
+    },
+    {
+      "point": 1,
+      "q": "„Magas hegy.\" Mi hiányzik? (い-melléknév)",
+      "jp": "高[たか]＿山[やま]です。",
+      "a": "い",
+      "wrong": [
+        "な",
+        "の",
+        "く"
+      ],
+      "why": "Az い-melléknév közvetlenül a főnév elé áll, な nélkül."
+    },
+    {
+      "point": 3,
+      "q": "Mi a 静[しず]かです tagadása?",
+      "a": "静[しず]かじゃありません",
+      "wrong": [
+        "静[しず]かくないです",
+        "静[しず]くないです",
+        "静[しず]かいじゃありません"
+      ],
+      "why": "A な-melléknév úgy tagad, mint a főnév."
+    },
+    {
+      "point": 3,
+      "q": "„Ma nem jó az idő.\" Melyik a helyes?",
+      "a": "今日[きょう]は天気[てんき]がよくないです。",
+      "wrong": [
+        "今日[きょう]は天気[てんき]がいくないです。",
+        "今日[きょう]は天気[てんき]がいいじゃありません。",
+        "今日[きょう]は天気[てんき]がよいくないです。"
+      ],
+      "why": "Az いい rendhagyó: a tagadása よくないです."
+    },
+    {
+      "point": 2,
+      "q": "„Milyen város Budapest?\" Mi hiányzik?",
+      "jp": "ブダペストは＿町[まち]ですか。",
+      "a": "どんな",
+      "wrong": [
+        "どう",
+        "だれ",
+        "どうして"
+      ],
+      "why": "Főnév előtt どんな; állítmányként どう."
+    },
+    {
+      "point": 5,
+      "q": "„Ma semmit sem szeretnék enni.\" Mi hiányzik?",
+      "jp": "今日[きょう]は何[なに]も＿です。",
+      "a": "食[た]べたくない",
+      "wrong": [
+        "食[た]べたい",
+        "食[た]べたいじゃない",
+        "食[た]べません"
+      ],
+      "why": "A たい úgy tagad, mint az い-melléknév: たくない."
+    },
+    {
+      "point": 1,
+      "q": "Melyik szó な-melléknév, pedig い-re végződik?",
+      "a": "きれい",
+      "wrong": [
+        "おいしい",
+        "高[たか]い",
+        "新[あたら]しい"
+      ],
+      "why": "A きれい い-je a szó része, nem rag: a főnév elé な kell (きれいな花[はな])."
+    },
+    {
+      "point": 1,
+      "q": "Melyik helyes?",
+      "a": "この町[まち]は静[しず]かです。",
+      "wrong": [
+        "この町[まち]は静[しず]かなです。",
+        "この町[まち]は静[しず]かいです。",
+        "この町[まち]は静[しず]かのです。"
+      ],
+      "why": "Állítmányként a な-melléknév な nélkül áll a です előtt."
+    },
+    {
+      "point": 3,
+      "q": "Mi az いいです tagadása?",
+      "a": "よくないです",
+      "wrong": [
+        "いくないです",
+        "いいじゃありません",
+        "いいくないです"
+      ],
+      "why": "Az いい ragozott alakjai a よい tőből erednek."
+    },
+    {
+      "point": 3,
+      "q": "Mi a きれいです tagadása?",
+      "a": "きれいじゃありません",
+      "wrong": [
+        "きれくないです",
+        "きれいくないです",
+        "きれいないです"
+      ],
+      "why": "A きれい な-melléknév: úgy tagadod, mint a főnevet."
+    },
+    {
+      "point": 2,
+      "q": "„Milyen ember Tanaka?\" Melyik szó hiányzik?",
+      "jp": "田中[たなか]さんは＿人[ひと]ですか。",
+      "a": "どんな",
+      "wrong": [
+        "どう",
+        "どこ",
+        "どれ"
+      ],
+      "why": "Főnév előtt どんな áll; a どう állítmányra kérdez."
+    },
+    {
+      "point": 5,
+      "q": "„Mit szeretnél enni?\" Melyik a helyes?",
+      "a": "何[なに]が食[た]べたいですか。",
+      "wrong": [
+        "何[なに]が食[た]べますたいですか。",
+        "何[なに]を食[た]べるたいですか。",
+        "何[なに]に食[た]べたいですか。"
+      ],
+      "why": "A たい a ます-tőhöz járul: 食[た]べ + たい."
+    },
+    {
+      "point": 6,
+      "q": "Eltévedtél, és a múzeumot keresed. Melyik a legtermészetesebb megszólítás?",
+      "a": "あのう、すみません。美術館[びじゅつかん]へ行[い]きたいんですが…。",
+      "wrong": [
+        "美術館[びじゅつかん]へ行[い]きましょう。",
+        "美術館[びじゅつかん]が好[す]きですか。",
+        "美術館[びじゅつかん]へ行[い]きませんか。"
+      ],
+      "why": "A ～たいんですが… a segítségkérés udvarias, befejezetlen formája."
+    },
+    {
+      "point": 6,
+      "q": "Valaki nehéz táskát cipel. Fel akarod ajánlani a segítségedet. Mit mondasz?",
+      "a": "持[も]ちましょうか。",
+      "wrong": [
+        "持[も]ちましょう。",
+        "持[も]ちたいです。",
+        "持[も]ちませんか。"
+      ],
+      "why": "A ～ましょうか felajánlás: „vigyem?\"."
+    },
+    {
+      "point": 4,
+      "q": "Mit jelent: この店[みせ]はあまり高[たか]くないです。",
+      "a": "Ez a bolt nem nagyon drága.",
+      "wrong": [
+        "Ez a bolt nagyon drága.",
+        "Ez a bolt egyáltalán nem drága.",
+        "Ez a bolt kicsit drága."
+      ],
+      "why": "Az あまり + tagadás = „nem nagyon\"."
+    },
+    {
+      "q": "Mi jelzi a sintó szentély bejáratát?",
+      "a": "a 鳥居[とりい] kapu",
+      "wrong": [
+        "egy Buddha-szobor",
+        "egy harangtorony",
+        "egy vörös lámpás"
+      ],
+      "why": "A 神社[じんじゃ] bejáratánál 鳥居[とりい] áll; a buddhista templom az お寺[てら]."
+    }
+  ]
+}

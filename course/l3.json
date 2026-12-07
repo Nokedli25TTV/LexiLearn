@@ -1,0 +1,1243 @@
+{
+  "id": "l3",
+  "no": 3,
+  "book": "Dekiru 1",
+  "title": "Mi hol van?",
+  "lead": "Elmondod, mi van a városodban és a szobádban, ki van otthon, és bemutatod a családodat.",
+  "cando": [
+    "Megmondod, mi hol található, és rá is kérdezel.",
+    "Különbséget teszel élő és élettelen között (います / あります).",
+    "Megmondod, hogy valami nincs, senki sincs, semmi sincs.",
+    "Bemutatod a családodat, és megszámolod az embereket."
+  ],
+  "intro": [
+    "Eddig csak azt tudtad megmondani, hogy valami <i>micsoda</i> (～です). Most megtanulod, hogy valami <b>van valahol</b>. A japán erre két igét használ, és a választás nem a mérettől vagy a fontosságtól függ, hanem attól, hogy a dolog <b>él-e és magától mozog-e</b>: emberre és állatra <b>います</b>, minden másra <b>あります</b>.",
+    "Ezzel együtt két új partikula érkezik. A <b>に</b> megmondja, <b>hol</b> van valami; a <b>が</b> megjelöli, <b>mi</b> az, ami ott van. A が az alany jele: ezzel vezetsz be új szereplőt a beszélgetésbe, míg a は arról szól, amit már mindketten ismertek. A kettő különbsége az egész japán nyelvtan egyik legfontosabb kérdése, és ebben a leckében találkozol vele először."
+  ],
+  "dialogue": {
+    "title": "Séta a környéken",
+    "scene": "Anna és a fogadócsalád lánya, Jui elindulnak, hogy körülnézzenek a környéken.",
+    "lines": [
+      {
+        "who": "Jui",
+        "jp": "いって きます。",
+        "romaji": "Itte kimasu.",
+        "hu": "Elmentem! (és visszajövök)"
+      },
+      {
+        "who": "Szató",
+        "jp": "いって らっしゃい。",
+        "romaji": "Itte rasshai.",
+        "hu": "Menj csak, és gyere vissza épségben!"
+      },
+      {
+        "who": "Anna",
+        "jp": "ユイさん、この ちかくに コンビニが ありますか。",
+        "romaji": "Yui-san, kono chikaku ni konbini ga arimasu ka.",
+        "hu": "Jui, van itt a közelben kisbolt?"
+      },
+      {
+        "who": "Jui",
+        "jp": "はい、あります。えきの まえに ありますよ。",
+        "romaji": "Hai, arimasu. Eki no mae ni arimasu yo.",
+        "hu": "Igen, van. Az állomás előtt."
+      },
+      {
+        "who": "Anna",
+        "jp": "ぎんこうも ありますか。",
+        "romaji": "Ginkō mo arimasu ka.",
+        "hu": "Bank is van?"
+      },
+      {
+        "who": "Jui",
+        "jp": "ぎんこうは コンビニの となりに あります。",
+        "romaji": "Ginkō wa konbini no tonari ni arimasu.",
+        "hu": "A bank a kisbolt mellett van."
+      },
+      {
+        "who": "Anna",
+        "jp": "あ、あそこに ねこが いますね。",
+        "romaji": "A, asoko ni neko ga imasu ne.",
+        "hu": "Ó, ott egy macska!"
+      },
+      {
+        "who": "Jui",
+        "jp": "ええ。いつも あの みせの まえに います。",
+        "romaji": "Ee. Itsumo ano mise no mae ni imasu.",
+        "hu": "Igen. Mindig az előtt a bolt előtt van."
+      },
+      {
+        "who": "Anna",
+        "jp": "ユイさんは きょうだいが いますか。",
+        "romaji": "Yui-san wa kyōdai ga imasu ka.",
+        "hu": "Van testvéred, Jui?"
+      },
+      {
+        "who": "Jui",
+        "jp": "はい、あにが ひとり います。いま とうきょうに います。",
+        "romaji": "Hai, ani ga hitori imasu. Ima Tōkyō ni imasu.",
+        "hu": "Igen, van egy bátyám. Most Tokióban van."
+      },
+      {
+        "who": "Anna",
+        "jp": "そうですか。わたしは きょうだいが いません。",
+        "romaji": "Sō desu ka. Watashi wa kyōdai ga imasen.",
+        "hu": "Értem. Nekem nincs testvérem."
+      }
+    ],
+    "notes": [
+      "Az <b>いって きます</b> és az <b>いって らっしゃい</b> elválaszthatatlan pár: az első az induló mondata („megyek és jövök\"), a második az otthon maradóé. Minden reggel elhangzik.",
+      "Anna először azt kérdezi, コンビニ<b>が</b> ありますか: a kisbolt új szereplő, ezért が. A bankról Jui már úgy beszél, ぎんこう<b>は</b>: az előbb szóba került, most már az a téma, hogy <i>hol</i> van.",
+      "A ぎんこう<b>も</b> ありますか mondatban a も a が helyére lépett („bank <i>is</i> van?\").",
+      "A <b>きょうだいが います</b> szó szerint „testvér van\": a japán így mondja azt, hogy valakinek van testvére. A „nekem van\" nem külön ige, hanem a létezés igéje.",
+      "Az <b>ええ</b> a はい lazább, beszélgetős párja. A mondatvégi <b>よ</b> új információt ad át, a <b>ね</b> egyetértést vár."
+    ]
+  },
+  "points": [
+    {
+      "title": "あります・います",
+      "sub": "„van\"",
+      "pattern": "hely に + valami が あります / います",
+      "body": "A létezést két ige fejezi ki. <b>あります</b>: tárgyak, növények, épületek, vagyis ami nem mozog magától. <b>います</b>: emberek és állatok. A helyet a <b>に</b> jelöli, azt pedig, ami ott van, a <b>が</b>.",
+      "more": [
+        "A választás elve: <b>ami él és magától mozog</b>, az います; <b>minden más</b> あります. A növény él, de nem mozog, ezért あります. A busz mozog, de nem él, ezért szintén あります.",
+        "Az ige <b>nem változik</b> sem szám, sem személy szerint: egy diák és száz diák mellett ugyanúgy います áll.",
+        "Ugyanezzel a két igével fejezed ki azt is, hogy valakinek <b>van valamije</b>: じかんが あります (van időm), きょうだいが います (van testvérem). A „nekem\" rész a は-val áll elöl: わたしは くるまが あります."
+      ],
+      "tables": [
+        {
+          "caption": "Melyik ige?",
+          "head": [
+            "",
+            "います",
+            "あります"
+          ],
+          "rows": [
+            [
+              "mire?",
+              "ember, állat",
+              "tárgy, növény, épület, esemény"
+            ],
+            [
+              "példa",
+              "せんせい, いぬ, さかな",
+              "ほん, き, バス, じかん"
+            ],
+            [
+              "kérdés",
+              "<b>だれ</b>が いますか · <b>なに</b>が いますか",
+              "<b>なに</b>が ありますか"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "へやに つくえが あります。",
+          "romaji": "Heya ni tsukue ga arimasu.",
+          "hu": "A szobában van egy asztal."
+        },
+        {
+          "jp": "こうえんに いぬが います。",
+          "romaji": "Kōen ni inu ga imasu.",
+          "hu": "A parkban van egy kutya."
+        },
+        {
+          "jp": "きょうしつに がくせいが います。",
+          "romaji": "Kyōshitsu ni gakusei ga imasu.",
+          "hu": "A tanteremben diákok vannak."
+        },
+        {
+          "jp": "にわに きが あります。",
+          "romaji": "Niwa ni ki ga arimasu.",
+          "hu": "A kertben van egy fa."
+        },
+        {
+          "jp": "わたしは くるまが あります。",
+          "romaji": "Watashi wa kuruma ga arimasu.",
+          "hu": "Van autóm."
+        }
+      ],
+      "notes": [
+        "Állatra a kérdőszó <b>なに</b> (mi?), nem だれ: こうえんに なにが いますか。 → いぬが います。",
+        "A helyet jelölő に a magyar -ban/-ben, -on/-en ragnak felel meg, de csak a <b>létezés helyére</b>. A cselekvés helyét más partikula jelöli (で), azt a 6. leckében tanulod."
+      ],
+      "mistakes": [
+        {
+          "bad": "こうえんに いぬが あります。",
+          "good": "こうえんに いぬが います。",
+          "why": "A kutya él és mozog: います."
+        },
+        {
+          "bad": "へやに はなが います。",
+          "good": "へやに はなが あります。",
+          "why": "A növény él, de nem mozog magától: あります."
+        }
+      ],
+      "tip": "Nem a méret vagy a fontosság dönt: a hal és a bogár is います, a fa és a busz あります."
+    },
+    {
+      "title": "～は ～に あります",
+      "sub": "„X ott van\"",
+      "pattern": "valami は + hely に あります / います",
+      "body": "Ha már ismert dologról mondod meg, hol van, az kerül előre は-val. A tartalom ugyanaz, a hangsúly más: az előző minta azt mondja meg, <i>mi</i> van ott; ez azt, <i>hol</i> van a dolog.",
+      "more": [
+        "A két mondatfajta két különböző kérdésre felel. <b>へやに なにが ありますか</b> (mi van a szobában?) → へやに つくえ<b>が</b> あります. Itt az asztal az új információ, ezért が. <b>つくえは どこに ありますか</b> (hol van az asztal?) → つくえ<b>は</b> へやに あります. Itt az asztalt már ismerjük, a hely az új.",
+        "A válaszban az igét a です is helyettesítheti: ぎんこうは どこですか。 → えきの まえです. Ez rövidebb és a beszédben nagyon gyakori."
+      ],
+      "tables": [
+        {
+          "caption": "Két kérdés, két szórend",
+          "head": [
+            "Mit kérdezel?",
+            "Minta",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "mi van ott?",
+              "hely に + dolog が",
+              "えきの まえに ぎんこうが あります。"
+            ],
+            [
+              "hol van a dolog?",
+              "dolog は + hely に",
+              "ぎんこうは えきの まえに あります。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "ぎんこうは えきの まえに あります。",
+          "romaji": "Ginkō wa eki no mae ni arimasu.",
+          "hu": "A bank az állomás előtt van."
+        },
+        {
+          "jp": "ねこは いすの したに います。",
+          "romaji": "Neko wa isu no shita ni imasu.",
+          "hu": "A macska a szék alatt van."
+        },
+        {
+          "jp": "ははは うちに います。",
+          "romaji": "Haha wa uchi ni imasu.",
+          "hu": "Anyám otthon van."
+        },
+        {
+          "jp": "たなかさんは どこに いますか。",
+          "romaji": "Tanaka-san wa doko ni imasu ka.",
+          "hu": "Hol van Tanaka?"
+        },
+        {
+          "jp": "としょかんに います。",
+          "romaji": "Toshokan ni imasu.",
+          "hu": "A könyvtárban van."
+        }
+      ],
+      "notes": [
+        "<b>Kérdőszó után soha nem áll は</b>: だれ<b>が</b> いますか, なに<b>が</b> ありますか. A kérdőszó mindig ismeretlenre kérdez, a は pedig ismert témát jelöl: a kettő nem fér össze.",
+        "A válaszban ugyanaz a partikula marad, ami a kérdésben volt: だれ<b>が</b> いますか → たなかさん<b>が</b> います."
+      ],
+      "mistakes": [
+        {
+          "bad": "へやに だれは いますか。",
+          "good": "へやに だれが いますか。",
+          "why": "Kérdőszó után が áll, は nem."
+        }
+      ]
+    },
+    {
+      "title": "うえ・した・まえ…",
+      "sub": "helyviszonyok",
+      "pattern": "főnév の うえ / した / まえ / うしろ / なか / となり に",
+      "body": "A helyet jelölő szavak japánul főnevek: a viszonyítási pont után <b>の</b>-val kapcsolódnak, és utánuk jön a に. うえ = fölött, rajta · した = alatt · まえ = előtt · うしろ = mögött · なか = benne · となり = mellett.",
+      "more": [
+        "A magyar névutó (<i>alatt, fölött, mellett</i>) japánul <b>főnév</b>: a うえ annyi, mint „a teteje\", a なか „a belseje\". Ezért kell elé a の: つくえ<b>の</b> うえ = az asztal teteje, és utána a hely に-je: つくえの うえ<b>に</b>.",
+        "A sorrend tehát mindig: <b>viszonyítási pont + の + helyzet + に</b>. A magyarhoz képest csak a の a többlet.",
+        "Három szó is „mellett\"-et jelent, de nem ugyanazt: a <b>となり</b> a közvetlen szomszéd (ugyanolyan fajta dolgok között: két épület, két ember); a <b>よこ</b> az oldala mellett; a <b>そば</b> a közelében, nem feltétlenül érintkezve."
+      ],
+      "tables": [
+        {
+          "caption": "Helyviszonyok",
+          "head": [
+            "Japánul",
+            "Magyarul",
+            "Japánul",
+            "Magyarul"
+          ],
+          "rows": [
+            [
+              "うえ",
+              "fölött, rajta",
+              "みぎ",
+              "jobbra"
+            ],
+            [
+              "した",
+              "alatt",
+              "ひだり",
+              "balra"
+            ],
+            [
+              "まえ",
+              "előtt",
+              "あいだ",
+              "között"
+            ],
+            [
+              "うしろ",
+              "mögött",
+              "となり",
+              "szomszédjában"
+            ],
+            [
+              "なか",
+              "benne",
+              "よこ",
+              "az oldalánál"
+            ],
+            [
+              "そと",
+              "kívül",
+              "そば",
+              "a közelében"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "つくえの うえに ほんが あります。",
+          "romaji": "Tsukue no ue ni hon ga arimasu.",
+          "hu": "Az asztalon van egy könyv."
+        },
+        {
+          "jp": "かばんの なかに さいふが あります。",
+          "romaji": "Kaban no naka ni saifu ga arimasu.",
+          "hu": "A táskában van a pénztárca."
+        },
+        {
+          "jp": "がっこうの となりに こうえんが あります。",
+          "romaji": "Gakkō no tonari ni kōen ga arimasu.",
+          "hu": "Az iskola mellett park van."
+        },
+        {
+          "jp": "ぎんこうは ほんやと スーパーの あいだに あります。",
+          "romaji": "Ginkō wa hon-ya to sūpā no aida ni arimasu.",
+          "hu": "A bank a könyvesbolt és a szupermarket között van."
+        },
+        {
+          "jp": "えきの みぎに こうばんが あります。",
+          "romaji": "Eki no migi ni kōban ga arimasu.",
+          "hu": "Az állomástól jobbra rendőrőrs van."
+        },
+        {
+          "jp": "いぬは いえの そとに います。",
+          "romaji": "Inu wa ie no soto ni imasu.",
+          "hu": "A kutya a házon kívül van."
+        }
+      ],
+      "notes": [
+        "Az <b>あいだ</b> két viszonyítási pontot kér, と-val összekötve: A と B の あいだ.",
+        "A うえ egyszerre jelenti azt, hogy „rajta\" és hogy „fölötte\": a japán nem tesz különbséget."
+      ],
+      "mistakes": [
+        {
+          "bad": "つくえ うえに ほんが あります。",
+          "good": "つくえの うえに ほんが あります。",
+          "why": "A うえ főnév: a viszonyítási ponthoz の köti."
+        }
+      ]
+    },
+    {
+      "title": "ありません・いません",
+      "sub": "„nincs\" · senki, semmi",
+      "pattern": "～が ありません / いません · だれも / なにも + tagadás",
+      "body": "A tagadás <b>ありません</b>, illetve <b>いません</b>. A „senki, semmi, sehol\" úgy épül, hogy a kérdőszó után <b>も</b> áll, és az ige tagadó: <b>だれも いません</b>. Állító mondatban か kerül a kérdőszó után: <b>だれか います</b> (van valaki).",
+      "more": [
+        "Tagadó mondatban a が helyén gyakran <b>は</b> áll: へやに テレビ<b>は</b> ありません. A は ilyenkor kiemel: „tévé (az) nincs\" — más talán van.",
+        "A kérdőszóból két új szó képezhető. <b>か</b>-val határozatlan lesz: なにか (valami), だれか (valaki), どこか (valahol). <b>も</b>-val és tagadó igével teljes tagadás: なにも (semmi), だれも (senki), どこにも (sehol).",
+        "A なにか, だれか után a が rendszerint elmarad: はこの なかに なにか あります."
+      ],
+      "tables": [
+        {
+          "caption": "Valami, valaki — semmi, senki",
+          "head": [
+            "Kérdőszó",
+            "+ か (állító)",
+            "+ も (tagadó)"
+          ],
+          "rows": [
+            [
+              "なに (mi?)",
+              "なにか — valami",
+              "なにも …ません — semmi"
+            ],
+            [
+              "だれ (ki?)",
+              "だれか — valaki",
+              "だれも …ません — senki"
+            ],
+            [
+              "どこ (hol?)",
+              "どこか — valahol",
+              "どこにも …ません — sehol"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "この まちに えいがかんが ありません。",
+          "romaji": "Kono machi ni eigakan ga arimasen.",
+          "hu": "Ebben a városban nincs mozi."
+        },
+        {
+          "jp": "へやに だれも いません。",
+          "romaji": "Heya ni dare mo imasen.",
+          "hu": "Senki sincs a szobában."
+        },
+        {
+          "jp": "はこの なかに なにか あります。",
+          "romaji": "Hako no naka ni nanika arimasu.",
+          "hu": "Van valami a dobozban."
+        },
+        {
+          "jp": "れいぞうこに なにか ありますか。",
+          "romaji": "Reizōko ni nanika arimasu ka.",
+          "hu": "Van valami a hűtőben?"
+        },
+        {
+          "jp": "いいえ、なにも ありません。",
+          "romaji": "Iie, nanimo arimasen.",
+          "hu": "Nem, semmi sincs."
+        },
+        {
+          "jp": "へやに テレビは ありません。",
+          "romaji": "Heya ni terebi wa arimasen.",
+          "hu": "A szobában tévé nincs."
+        }
+      ],
+      "notes": [
+        "A なにか ありますか eldöntendő kérdés („van-e valami?\"): はい-jal vagy いいえ-vel felelsz rá. A なにが ありますか kiegészítendő („mi van?\"): arra megnevezed a dolgot."
+      ],
+      "mistakes": [
+        {
+          "bad": "へやに だれも います。",
+          "good": "へやに だれも いません。",
+          "why": "A だれも (senki) mellett az ige mindig tagadó."
+        }
+      ]
+    },
+    {
+      "title": "と・や",
+      "sub": "felsorolás",
+      "pattern": "A と B · A や B",
+      "body": "A <b>と</b> lezárt felsorolás: pontosan ezek. A <b>や</b> nyitott: „például ezek, és még más is\".",
+      "more": [
+        "A <b>と</b> mindent felsorol, ami ott van: ほんと ペン = egy könyv és egy toll, és semmi más. A <b>や</b> csak példákat mond; a végére gyakran odakerül a <b>など</b> (és így tovább): ほんや ペンなど.",
+        "Mindkettő csak <b>főneveket</b> köt össze. Két mondatot a <b>そして</b> (és, azután) kapcsol egymáshoz."
+      ],
+      "examples": [
+        {
+          "jp": "つくえの うえに ほんと ペンが あります。",
+          "romaji": "Tsukue no ue ni hon to pen ga arimasu.",
+          "hu": "Az asztalon egy könyv és egy toll van."
+        },
+        {
+          "jp": "まちに ぎんこうや スーパーが あります。",
+          "romaji": "Machi ni ginkō ya sūpā ga arimasu.",
+          "hu": "A városban van bank, szupermarket meg egyebek."
+        },
+        {
+          "jp": "かばんの なかに ほんや ノートなどが あります。",
+          "romaji": "Kaban no naka ni hon ya nōto nado ga arimasu.",
+          "hu": "A táskában könyv, füzet és hasonlók vannak."
+        },
+        {
+          "jp": "いぬが います。そして、ねこも います。",
+          "romaji": "Inu ga imasu. Soshite, neko mo imasu.",
+          "hu": "Van egy kutya. És macska is van."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "いぬが いますと ねこが います。",
+          "good": "いぬが います。そして、ねこが います。",
+          "why": "A と csak főnevek között áll; mondatokat a そして köt össze."
+        }
+      ]
+    },
+    {
+      "title": "かぞく・～にん",
+      "sub": "család: hányan vagytok?",
+      "pattern": "かぞくは ～にん です · ～が ～にん います",
+      "body": "Az embereket a <b>～にん</b> számlálóval számoljuk; az első kettő rendhagyó: <b>ひとり</b> (egy fő), <b>ふたり</b> (két fő). A saját családtagjaidra más szó jár, mint a máséira: はは / おかあさん (az anyám / az ön édesanyja), ちち / おとうさん.",
+      "more": [
+        "Az emberek számlálója a <b>にん</b>, de az első kettő külön szó: <b>ひとり</b>, <b>ふたり</b>. A négy főt <b>よにん</b>-nak mondjuk (nem „よんにん\").",
+        "A szám közvetlenül az ige elé kerül, <b>partikula nélkül</b>: あにが ひとり います. Ez minden számlálószóra igaz, a következő leckében is így lesz.",
+        "A családtagokra két szósor van. A <b>szerény</b> sorral a saját családodról beszélsz másoknak (ちち, はは). A <b>tisztelő</b> sorral a másik ember családjáról beszélsz (おとうさん, おかあさん) — és a saját szüleidet, idősebb testvéreidet is így <i>szólítod meg</i> otthon."
+      ],
+      "tables": [
+        {
+          "caption": "Emberek számlálása",
+          "head": [
+            "",
+            "Olvasat",
+            "",
+            "Olvasat"
+          ],
+          "rows": [
+            [
+              "1",
+              "<b>ひとり</b>",
+              "6",
+              "ろくにん"
+            ],
+            [
+              "2",
+              "<b>ふたり</b>",
+              "7",
+              "しちにん / ななにん"
+            ],
+            [
+              "3",
+              "さんにん",
+              "8",
+              "はちにん"
+            ],
+            [
+              "4",
+              "<b>よにん</b>",
+              "9",
+              "きゅうにん"
+            ],
+            [
+              "5",
+              "ごにん",
+              "10",
+              "じゅうにん"
+            ],
+            [
+              "?",
+              "なんにん",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "caption": "Családtagok",
+          "head": [
+            "Magyarul",
+            "A saját családom",
+            "Más családja"
+          ],
+          "rows": [
+            [
+              "apa",
+              "ちち",
+              "おとうさん"
+            ],
+            [
+              "anya",
+              "はは",
+              "おかあさん"
+            ],
+            [
+              "báty",
+              "あに",
+              "おにいさん"
+            ],
+            [
+              "nővér",
+              "あね",
+              "おねえさん"
+            ],
+            [
+              "öcs",
+              "おとうと",
+              "おとうとさん"
+            ],
+            [
+              "húg",
+              "いもうと",
+              "いもうとさん"
+            ],
+            [
+              "nagyapa",
+              "そふ",
+              "おじいさん"
+            ],
+            [
+              "nagymama",
+              "そぼ",
+              "おばあさん"
+            ],
+            [
+              "család",
+              "かぞく",
+              "ごかぞく"
+            ],
+            [
+              "szülők",
+              "りょうしん",
+              "ごりょうしん"
+            ],
+            [
+              "testvérek",
+              "きょうだい",
+              "ごきょうだい"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "かぞくは よにんです。",
+          "romaji": "Kazoku wa yonin desu.",
+          "hu": "Négyen vagyunk a családban."
+        },
+        {
+          "jp": "あにが ひとり います。",
+          "romaji": "Ani ga hitori imasu.",
+          "hu": "Egy bátyám van."
+        },
+        {
+          "jp": "いもうとが ふたり います。",
+          "romaji": "Imōto ga futari imasu.",
+          "hu": "Két húgom van."
+        },
+        {
+          "jp": "ごかぞくは なんにんですか。",
+          "romaji": "Go-kazoku wa nannin desu ka.",
+          "hu": "Hányan vannak a családjában?"
+        },
+        {
+          "jp": "ちちと ははと あねが います。",
+          "romaji": "Chichi to haha to ane ga imasu.",
+          "hu": "Apám, anyám és a nővérem van."
+        }
+      ],
+      "notes": [
+        "A japán külön szót használ az idősebb és a fiatalabb testvérre: nincs általános „fivér\" vagy „nővér\", mindig tudni kell, ki az idősebb.",
+        "A <b>ご</b> ugyanolyan tiszteleti előtag, mint az お: ごかぞく = az ön családja.",
+        "A <b>きょうだいが いますか</b> kérdésre a létszámmal is felelhetsz: はい、ふたり います."
+      ],
+      "mistakes": [
+        {
+          "bad": "わたしの おかあさんは きょうしです。",
+          "good": "ははは きょうしです。",
+          "why": "A saját családodról másnak a szerény alakkal beszélsz: はは, nem おかあさん."
+        },
+        {
+          "bad": "あにが ひとりを います。",
+          "good": "あにが ひとり います。",
+          "why": "A számláló partikula nélkül áll az ige előtt."
+        }
+      ]
+    },
+    {
+      "title": "～ね・～よ",
+      "sub": "a mondat végi árnyalat",
+      "pattern": "mondat + ね · mondat + よ",
+      "body": "A japán mondat legvégére apró szócskák kerülhetnek, amelyek nem a tartalmat, hanem a <b>hangulatot</b> jelzik. A <b>ね</b> egyetértést vár vagy megerősítést kér: „ugye?\", „milyen …!\". A <b>よ</b> olyat közöl, amit a másik még nem tud: „tudod\", „hidd el\".",
+      "more": [
+        "A ね-vel azt jelzed, hogy <b>ugyanazt látjátok</b>: いい てんきですね (szép idő van, ugye?). A válasz rá: そうですね. Ellenőrzésre is jó: たなかさんですね (ön Tanaka, igaz?).",
+        "A よ-val <b>új információt</b> adsz át: あそこに コンビニが ありますよ (ott van egy kisbolt, ha nem tudnád). A harmadik ilyen szócskát már ismered: a <b>か</b> kérdést jelez."
+      ],
+      "tables": [
+        {
+          "caption": "Mondatvégi szócskák",
+          "head": [
+            "",
+            "Mit jelez?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "か",
+              "kérdés",
+              "コンビニが ありますか。"
+            ],
+            [
+              "ね",
+              "egyetértést vár, megerősít",
+              "ねこが いますね。"
+            ],
+            [
+              "よ",
+              "új információ, nyomaték",
+              "えきの まえに ありますよ。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "いい てんきですね。",
+          "romaji": "Ii tenki desu ne.",
+          "hu": "Szép idő van, ugye?"
+        },
+        {
+          "jp": "あそこに こうばんが ありますよ。",
+          "romaji": "Asoko ni kōban ga arimasu yo.",
+          "hu": "Ott van egy rendőrőrs, tudja."
+        },
+        {
+          "jp": "この いぬは かわいいですね。",
+          "romaji": "Kono inu wa kawaii desu ne.",
+          "hu": "De aranyos ez a kutya!"
+        }
+      ],
+      "tip": "A よ-t felettesnek, tanárnak óvatosan mondd: könnyen kioktatónak hat. A ね mindig biztonságos."
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "いって きます。",
+      "romaji": "Itte kimasu.",
+      "hu": "Elmentem! (és visszajövök)",
+      "note": "Aki elindul otthonról, ezt mondja."
+    },
+    {
+      "jp": "いって らっしゃい。",
+      "romaji": "Itte rasshai.",
+      "hu": "Menj csak, és gyere vissza épségben!",
+      "note": "Az otthon maradó válasza."
+    },
+    {
+      "jp": "いただきます。",
+      "romaji": "Itadakimasu.",
+      "hu": "Köszönettel elfogadom. (evés előtt)",
+      "note": "Te mondod, mielőtt enni kezdesz. Másnak jó étvágyat nem ezzel kívánsz."
+    },
+    {
+      "jp": "ごちそうさまでした。",
+      "romaji": "Gochisōsama deshita.",
+      "hu": "Köszönöm az ételt. (evés után)"
+    },
+    {
+      "jp": "おなかが すきました。",
+      "romaji": "Onaka ga sukimashita.",
+      "hu": "Megéheztem."
+    },
+    {
+      "jp": "のどが かわきました。",
+      "romaji": "Nodo ga kawakimashita.",
+      "hu": "Megszomjaztam."
+    },
+    {
+      "jp": "そうですね。",
+      "romaji": "Sō desu ne.",
+      "hu": "Így van, egyetértek.",
+      "note": "Ne keverd a そうですか-val: a ね egyetértés, a か tudomásulvétel."
+    },
+    {
+      "jp": "あれ？",
+      "romaji": "Are?",
+      "hu": "Hogyan? Mi a csuda?",
+      "note": "Rövid, felfelé ívelő hang: amikor valami nem úgy van, ahogy vártad."
+    },
+    {
+      "jp": "へえ。",
+      "romaji": "Hee.",
+      "hu": "Nahát!",
+      "note": "Csodálkozás, érdeklődő meglepődés."
+    }
+  ],
+  "words": [
+    {
+      "title": "A városban",
+      "items": [
+        {
+          "jp": "まち",
+          "romaji": "machi",
+          "hu": "város"
+        },
+        {
+          "jp": "えき",
+          "romaji": "eki",
+          "hu": "állomás"
+        },
+        {
+          "jp": "ぎんこう",
+          "romaji": "ginkō",
+          "hu": "bank"
+        },
+        {
+          "jp": "ゆうびんきょく",
+          "romaji": "yūbinkyoku",
+          "hu": "posta"
+        },
+        {
+          "jp": "コンビニ",
+          "romaji": "konbini",
+          "hu": "éjjel-nappali kisbolt"
+        },
+        {
+          "jp": "スーパー",
+          "romaji": "sūpā",
+          "hu": "szupermarket"
+        },
+        {
+          "jp": "びょういん",
+          "romaji": "byōin",
+          "hu": "kórház, rendelő"
+        },
+        {
+          "jp": "がっこう",
+          "romaji": "gakkō",
+          "hu": "iskola"
+        },
+        {
+          "jp": "としょかん",
+          "romaji": "toshokan",
+          "hu": "könyvtár"
+        },
+        {
+          "jp": "こうえん",
+          "romaji": "kōen",
+          "hu": "park"
+        },
+        {
+          "jp": "ほんや",
+          "romaji": "hon-ya",
+          "hu": "könyvesbolt"
+        },
+        {
+          "jp": "みせ",
+          "romaji": "mise",
+          "hu": "bolt"
+        },
+        {
+          "jp": "こうばん",
+          "romaji": "kōban",
+          "hu": "körzeti rendőrőrs"
+        },
+        {
+          "jp": "じんじゃ",
+          "romaji": "jinja",
+          "hu": "sintó szentély"
+        }
+      ]
+    },
+    {
+      "title": "Otthon",
+      "items": [
+        {
+          "jp": "テーブル",
+          "romaji": "tēburu",
+          "hu": "asztal"
+        },
+        {
+          "jp": "れいぞうこ",
+          "romaji": "reizōko",
+          "hu": "hűtőszekrény"
+        },
+        {
+          "jp": "テレビ",
+          "romaji": "terebi",
+          "hu": "tévé"
+        },
+        {
+          "jp": "ベッド",
+          "romaji": "beddo",
+          "hu": "ágy"
+        },
+        {
+          "jp": "たな",
+          "romaji": "tana",
+          "hu": "polc"
+        },
+        {
+          "jp": "はこ",
+          "romaji": "hako",
+          "hu": "doboz"
+        },
+        {
+          "jp": "さいふ",
+          "romaji": "saifu",
+          "hu": "pénztárca"
+        },
+        {
+          "jp": "しゃしん",
+          "romaji": "shashin",
+          "hu": "fénykép"
+        }
+      ]
+    },
+    {
+      "title": "Élőlények",
+      "note": "Emberre és állatra います, növényre あります.",
+      "items": [
+        {
+          "jp": "ひと",
+          "romaji": "hito",
+          "hu": "ember"
+        },
+        {
+          "jp": "こども",
+          "romaji": "kodomo",
+          "hu": "gyerek"
+        },
+        {
+          "jp": "いぬ",
+          "romaji": "inu",
+          "hu": "kutya"
+        },
+        {
+          "jp": "ねこ",
+          "romaji": "neko",
+          "hu": "macska"
+        },
+        {
+          "jp": "とり",
+          "romaji": "tori",
+          "hu": "madár"
+        },
+        {
+          "jp": "さかな",
+          "romaji": "sakana",
+          "hu": "hal"
+        },
+        {
+          "jp": "き",
+          "romaji": "ki",
+          "hu": "fa"
+        },
+        {
+          "jp": "はな",
+          "romaji": "hana",
+          "hu": "virág"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Két szó minden étkezés körül",
+      "text": "Evés előtt mindenki azt mondja: <b>いただきます</b>. Ez nem jókívánság a többieknek, hanem a saját köszöneted: annak, aki főzött, és mindannak, amiből az étel készült. Ezért akkor is elhangzik, ha egyedül eszel. Az étkezés végén a párja jön: <b>ごちそうさまでした</b>. Étteremből kifelé menet a személyzetnek is ezt mondod."
+    },
+    {
+      "title": "A sarki rendőrőrs",
+      "text": "A japán városokban szinte minden állomás és nagyobb kereszteződés mellett áll egy <b>こうばん</b>: egy-két rendőrrel működő, apró körzeti őrs. Ide nemcsak baj esetén mennek az emberek: itt lehet útbaigazítást kérni, és ide viszik a talált tárgyakat is. Ha eltévedsz, a こうばん a legjobb hely, ahol megkérdezheted az utat."
+    },
+    {
+      "title": "Ki mindenki せんせい?",
+      "text": "A <b>せんせい</b> nem csak a tanárnak jár. Így szólítják az orvost, az ügyvédet, az írót, a harcművészet vagy a teaszertartás mesterét is: mindenkit, akitől tanulni lehet, vagy aki a tudásával szolgál. A saját foglalkozásodról beszélve viszont a semleges <b>きょうし</b> (oktató), <b>いしゃ</b> (orvos) szót használod."
+    }
+  ],
+  "reading": {
+    "title": "さとうさんの うちと まち",
+    "titleHu": "Szatóék háza és a város",
+    "text": [
+      {
+        "jp": "さとうさんの かぞくは よにんです。",
+        "hu": "Szatóék négyen vannak."
+      },
+      {
+        "jp": "おとうさんと おかあさんと ユイさんと おとうとさんが います。",
+        "hu": "Ott van az apa, az anya, Jui és az öccse."
+      },
+      {
+        "jp": "うちに いぬも います。ねこは いません。",
+        "hu": "A házban kutya is van. Macska nincs."
+      },
+      {
+        "jp": "うちの ちかくに こうえんが あります。",
+        "hu": "A ház közelében van egy park.",
+        "par": true
+      },
+      {
+        "jp": "こうえんに きや はなが あります。こどもも います。",
+        "hu": "A parkban fák, virágok és egyebek vannak. Gyerekek is vannak."
+      },
+      {
+        "jp": "えきの まえに コンビニと ほんやが あります。",
+        "hu": "Az állomás előtt van egy kisbolt és egy könyvesbolt."
+      },
+      {
+        "jp": "ゆうびんきょくは ぎんこうの となりに あります。",
+        "hu": "A posta a bank mellett van."
+      },
+      {
+        "jp": "この まちに としょかんは ありません。",
+        "hu": "Ebben a városban nincs könyvtár."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Hányan vannak Szatóék?",
+        "a": "Négyen",
+        "wrong": [
+          "Hárman",
+          "Öten",
+          "Ketten"
+        ],
+        "why": "かぞくは よにんです: よにん = négy fő (apa, anya, Jui és az öccse)."
+      },
+      {
+        "q": "Milyen állat van a házban?",
+        "a": "Csak kutya",
+        "wrong": [
+          "Csak macska",
+          "Kutya és macska",
+          "Kutya és madár"
+        ],
+        "why": "いぬも います。ねこは いません — kutya van, macska nincs."
+      },
+      {
+        "q": "Mi van az állomás előtt?",
+        "a": "Kisbolt és könyvesbolt",
+        "wrong": [
+          "Posta és bank",
+          "Park és könyvtár",
+          "Kisbolt és postahivatal"
+        ],
+        "why": "えきの まえに コンビニと ほんやが あります."
+      },
+      {
+        "q": "Hol van a posta?",
+        "a": "A bank mellett",
+        "wrong": [
+          "Az állomás előtt",
+          "A park közelében",
+          "A könyvesbolt mögött"
+        ],
+        "why": "ゆうびんきょくは ぎんこうの となりに あります: となり = közvetlenül mellette."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„A parkban van egy kutya.\" Mi hiányzik?",
+      "jp": "こうえんに いぬが ＿。",
+      "a": "います",
+      "wrong": [
+        "あります",
+        "です",
+        "ありません"
+      ],
+      "why": "Élőlényre います jár."
+    },
+    {
+      "point": 3,
+      "q": "„Az asztalon van egy könyv.\" Mi hiányzik?",
+      "jp": "つくえの ＿に ほんが あります。",
+      "a": "うえ",
+      "wrong": [
+        "した",
+        "まえ",
+        "なか"
+      ],
+      "why": "うえ = fölött, rajta."
+    },
+    {
+      "point": 4,
+      "q": "„Senki sincs a szobában.\" Melyik partikula hiányzik?",
+      "jp": "へやに だれ＿ いません。",
+      "a": "も",
+      "wrong": [
+        "か",
+        "が",
+        "は"
+      ],
+      "why": "Kérdőszó + も + tagadó ige = „senki, semmi\"."
+    },
+    {
+      "point": 2,
+      "q": "Melyik mondat helyes? (A bank épület.)",
+      "a": "ぎんこうは えきの まえに あります。",
+      "wrong": [
+        "ぎんこうは えきの まえに います。",
+        "ぎんこうは えきの まえを あります。",
+        "ぎんこうを えきの まえに あります。"
+      ],
+      "why": "Épületre あります jár, a helyet pedig に jelöli."
+    },
+    {
+      "point": 6,
+      "q": "„Két húgom van.\" Mi hiányzik?",
+      "jp": "いもうとが ＿ います。",
+      "a": "ふたり",
+      "wrong": [
+        "ににん",
+        "ふたつ",
+        "にさい"
+      ],
+      "why": "Két főre a rendhagyó ふたり alak jár."
+    },
+    {
+      "point": 1,
+      "q": "„A szobában van egy asztal.\" Mi hiányzik?",
+      "jp": "へやに つくえが ＿。",
+      "a": "あります",
+      "wrong": [
+        "います",
+        "です",
+        "いません"
+      ],
+      "why": "Tárgyra あります jár."
+    },
+    {
+      "point": 2,
+      "q": "„A macska a szék alatt van.\" Melyik partikula hiányzik?",
+      "jp": "ねこは いすの した＿ います。",
+      "a": "に",
+      "wrong": [
+        "で",
+        "を",
+        "が"
+      ],
+      "why": "A létezés helyét a に jelöli."
+    },
+    {
+      "point": 5,
+      "q": "Melyik felsorolás jelenti: „bank, szupermarket meg egyebek\"?",
+      "a": "ぎんこうや スーパー",
+      "wrong": [
+        "ぎんこうと スーパー",
+        "ぎんこうも スーパー",
+        "ぎんこうの スーパー"
+      ],
+      "why": "A や nyitott felsorolás: „például ezek\"."
+    },
+    {
+      "point": 4,
+      "q": "„Van valaki a szobában.\" Melyik partikula hiányzik?",
+      "jp": "へやに だれ＿ います。",
+      "a": "か",
+      "wrong": [
+        "も",
+        "を",
+        "の"
+      ],
+      "why": "Kérdőszó + か = „valaki, valami\"; も-val és tagadással „senki\"."
+    },
+    {
+      "point": 6,
+      "q": "Mit jelent: かぞくは よにんです。",
+      "a": "Négyen vagyunk a családban.",
+      "wrong": [
+        "Négy családom van.",
+        "A családom négyéves.",
+        "A negyedik gyerek vagyok."
+      ],
+      "why": "A ～にん embereket számol: よにん = négy fő."
+    },
+    {
+      "point": 1,
+      "q": "„A kertben van egy fa.\" Melyik ige kell?",
+      "jp": "にわに きが ＿。",
+      "a": "あります",
+      "wrong": [
+        "います",
+        "です",
+        "いません"
+      ],
+      "why": "A növény él, de nem mozog magától: あります."
+    },
+    {
+      "point": 1,
+      "q": "„Ki van a szobában?\" Melyik partikula hiányzik?",
+      "jp": "へやに だれ＿ いますか。",
+      "a": "が",
+      "wrong": [
+        "は",
+        "の",
+        "を"
+      ],
+      "why": "Kérdőszó után が áll, は soha."
+    },
+    {
+      "point": 2,
+      "q": "Melyik mondat felel arra: „Hol van a bank?\"",
+      "a": "ぎんこうは えきの となりに あります。",
+      "wrong": [
+        "えきの となりに ぎんこうが います。",
+        "ぎんこうが えきの となりです あります。",
+        "ぎんこうは えきの となりを あります。"
+      ],
+      "why": "Az ismert dolog は-val áll elöl, a hely に-vel utána; a bank épület, ezért あります."
+    },
+    {
+      "point": 6,
+      "q": "Hogy mondod: „négy fő\"?",
+      "a": "よにん",
+      "wrong": [
+        "よんにん",
+        "しにん",
+        "よっつにん"
+      ],
+      "why": "A négy fő rendhagyó: よにん."
+    },
+    {
+      "point": 6,
+      "q": "Egy ismerősödnek mesélsz az édesanyádról. Melyik szót használod?",
+      "a": "はは",
+      "wrong": [
+        "おかあさん",
+        "ごかぞく",
+        "おばあさん"
+      ],
+      "why": "A saját családodról másnak a szerény alakkal beszélsz."
+    },
+    {
+      "q": "Mit mondasz, mielőtt enni kezdesz?",
+      "a": "いただきます。",
+      "wrong": [
+        "ごちそうさまでした。",
+        "いって きます。",
+        "おなかが すきました。"
+      ],
+      "why": "Az いただきます az evés előtti köszönet; a ごちそうさまでした az evés utáni."
+    },
+    {
+      "point": 4,
+      "q": "„Van valami a dobozban?\" Melyik szó hiányzik?",
+      "jp": "はこの なかに ＿ ありますか。",
+      "a": "なにか",
+      "wrong": [
+        "なにも",
+        "だれか",
+        "どこか"
+      ],
+      "why": "A なにか = „valami\"; a なにも tagadó igét kér."
+    },
+    {
+      "q": "A barátod elindul otthonról, és azt mondja: いって きます。 Mit felelsz?",
+      "a": "いって らっしゃい。",
+      "wrong": [
+        "おかえりなさい。",
+        "ただいま。",
+        "おじゃまします。"
+      ],
+      "why": "Az いって らっしゃい az otthon maradó válasza az indulónak."
+    },
+    {
+      "point": 7,
+      "q": "Melyik szócska vár egyetértést a mondat végén?",
+      "a": "ね",
+      "wrong": [
+        "よ",
+        "か",
+        "も"
+      ],
+      "why": "A ね azt jelzi: „ugye te is így látod?\"."
+    },
+    {
+      "point": 3,
+      "q": "„A bank a könyvesbolt és a szupermarket között van.\" Melyik szó hiányzik?",
+      "jp": "ぎんこうは ほんやと スーパーの ＿に あります。",
+      "a": "あいだ",
+      "wrong": [
+        "となり",
+        "なか",
+        "うえ"
+      ],
+      "why": "Az あいだ = „között\": két viszonyítási pontot kér, と-val összekötve."
+    }
+  ]
+}

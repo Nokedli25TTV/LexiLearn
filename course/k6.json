@@ -1,0 +1,1150 @@
+{
+  "id": "k6",
+  "no": 54,
+  "book": "Kiegészítő",
+  "badge": "K6",
+  "kicker": "Kiegészítő · JLPT N4",
+  "label": "Kiegészítő lecke",
+  "title": "Kívánság és tanács",
+  "lead": "Elmondod, mit szeretnél, hogy más megtegyen, tanácsot adsz és kérsz, kifejezed a megkönnyebbülésedet és a megbánásodat, reményt fogalmazol meg, és beszélsz a rögzített terveidről.",
+  "cando": [
+    "Megmondod, mit szeretnél, hogy más megtegyen — tapintatosan.",
+    "Tanácsot adsz, és megkérdezed, mit tegyél.",
+    "Kifejezed, hogy örülsz valaminek, ami megtörtént — vagy bánod, ami nem.",
+    "Megkülönbözteted a szándékot, a rögzített tervet és a reményt."
+  ],
+  "intro": [
+    "Ez a lecke arról szól, hogyan beszélsz arról, ami <b>még nem történt meg</b> — vagy másképp történhetett volna. Kívánság, tanács, remény, terv, megbánás: mind egy-egy rövid szerkezet, és mind a mindennapi beszélgetések része.",
+    "A <b>～てほしい</b> a ～たい párja: a ～たい azt mondja el, mit szeretnél <b>te megtenni</b>; a ～てほしい azt, mit szeretnél, hogy <b>más tegyen meg</b>. A <b>～たらどうですか</b> szelíd tanács, a <b>～たらいいですか</b> pedig tanácskérés.",
+    "A <b>～てよかった</b> a megkönnyebbülés mondata, ellentéte a megbánó <b>～ばよかった</b>. A <b>～といいですね</b> jókívánság. A <b>予定[よてい]</b> a naptárba írt terv — itt megtanulod azt is, miben más, mint a つもり."
+  ],
+  "dialogue": {
+    "title": "Jui látogatóba készül",
+    "scene": "Videóhívás. Juinak nagy híre van: jövő nyáron Magyarországra utazik.",
+    "lines": [
+      {
+        "who": "Jui",
+        "jp": "アンナさん、ニュースがあるの。来年[らいねん]の夏[なつ]、ハンガリーへ行[い]く予定[よてい]なの。",
+        "romaji": "Anna-san, nyūsu ga aru no. Rainen no natsu, Hangarī e iku yotei na no.",
+        "hu": "Anna, hírem van. Jövő nyáron Magyarországra megyek — már megvan a terv."
+      },
+      {
+        "who": "Anna",
+        "jp": "本当[ほんとう]？うれしい！ぜひ家[うち]に泊[と]まって。",
+        "romaji": "Hontō? Ureshii! Zehi uchi ni tomatte.",
+        "hu": "Tényleg? De örülök! Feltétlenül nálunk aludj!"
+      },
+      {
+        "who": "Jui",
+        "jp": "いいの？ありがとう。何[なに]を持[も]って行[い]ったらいい？",
+        "romaji": "Ii no? Arigatō. Nani o motte ittara ii?",
+        "hu": "Szabad? Köszönöm. Mit vigyek magammal?"
+      },
+      {
+        "who": "Anna",
+        "jp": "夏[なつ]は暑[あつ]いから、帽子[ぼうし]を持[も]って来[き]たらどう？それから、歩[ある]きやすい靴[くつ]も。",
+        "romaji": "Natsu wa atsui kara, bōshi o motte kitara dō? Sore kara, arukiyasui kutsu mo.",
+        "hu": "Nyáron meleg van: mi lenne, ha hoznál kalapot? Meg kényelmes cipőt."
+      },
+      {
+        "who": "Jui",
+        "jp": "わかった。ハンガリー語[ご]も少[すこ]し勉強[べんきょう]したほうがいいかな。",
+        "romaji": "Wakatta. Hangarī-go mo sukoshi benkyō shita hō ga ii ka na.",
+        "hu": "Rendben. Vajon magyarul is jó lenne tanulnom egy kicsit?"
+      },
+      {
+        "who": "Anna",
+        "jp": "「こんにちは」と「ありがとう」だけ覚[おぼ]えたらどう？きっとみんな喜[よろこ]ぶよ。",
+        "romaji": "\"Konnichiwa\" to \"arigatō\" dake oboetara dō? Kitto minna yorokobu yo.",
+        "hu": "Tanuld meg csak azt, hogy „jó napot\" és „köszönöm\"! Biztosan mindenki örülni fog."
+      },
+      {
+        "who": "Jui",
+        "jp": "そうする。アンナさんに町[まち]を案内[あんない]してほしいな。",
+        "romaji": "Sō suru. Anna-san ni machi o annai shite hoshii na.",
+        "hu": "Úgy lesz. Szeretném, ha te vezetnél körbe a városban."
+      },
+      {
+        "who": "Anna",
+        "jp": "もちろん。バラトン湖[こ]にも連[つ]れて行[い]きたい。ケンさんにも来[き]てほしいけど…。",
+        "romaji": "Mochiron. Baraton-ko ni mo tsurete ikitai. Ken-san ni mo kite hoshii kedo…",
+        "hu": "Hát persze. A Balatonhoz is el szeretnélek vinni. Jó lenne, ha Ken is jönne…"
+      },
+      {
+        "who": "Jui",
+        "jp": "ケンさんは仕事[しごと]が忙[いそが]しそう。でも、聞[き]いてみる。",
+        "romaji": "Ken-san wa shigoto ga isogashisō. Demo, kiite miru.",
+        "hu": "Kennek sok a munkája, úgy látom. De megkérdezem."
+      },
+      {
+        "who": "Anna",
+        "jp": "お願[ねが]い。三人[さんにん]で会[あ]えるといいね。日本[にほん]で二人[ふたり]に会[あ]えて、本当[ほんとう]によかった。",
+        "romaji": "Onegai. Sannin de aeru to ii ne. Nihon de futari ni aete, hontō ni yokatta.",
+        "hu": "Légyszi! Jó lenne hármasban találkozni. Olyan jó, hogy Japánban megismertelek benneteket!"
+      },
+      {
+        "who": "Jui",
+        "jp": "私[わたし]も。アンナさんと友[とも]だちになれてよかった。",
+        "romaji": "Watashi mo. Anna-san to tomodachi ni narete yokatta.",
+        "hu": "Én is így érzem. De jó, hogy barátok lettünk!"
+      },
+      {
+        "who": "Anna",
+        "jp": "じゃあ、日[ひ]にちが決[き]まったら、教[おし]えてね。",
+        "romaji": "Jā, hinichi ga kimattara, oshiete ne.",
+        "hu": "Akkor szólj, ha megvan a dátum!"
+      },
+      {
+        "who": "Jui",
+        "jp": "うん。飛行機[ひこうき]は七月[しちがつ]十日[とおか]に着[つ]く予定[よてい]。",
+        "romaji": "Un. Hikōki wa shichigatsu tōka ni tsuku yotei.",
+        "hu": "Jó. A gép a tervek szerint július tizedikén érkezik."
+      }
+    ],
+    "notes": [
+      "Rögzített terv: <b>行[い]く予定[よてい]</b>, <b>着[つ]く予定[よてい]</b> — a jegy megvan, a dátum szerepel a naptárban.",
+      "Tanácskérés és tanács: <b>何[なに]を持[も]って行[い]ったらいい？</b> → <b>持[も]って来[き]たらどう？</b> · <b>覚[おぼ]えたらどう？</b>",
+      "Amit mástól szeretnél: <b>案内[あんない]してほしい</b>, <b>来[き]てほしい</b>. Amit magad szeretnél megtenni: <b>連[つ]れて行[い]きたい</b>.",
+      "Öröm a megtörtént dolog fölött: <b>会[あ]えて…よかった</b>, <b>友[とも]だちになれてよかった</b>.",
+      "Remény: <b>会[あ]えるといいね</b> — „jó lenne, ha találkozhatnánk\".",
+      "A <b>ぜひ</b> a meghívást nyomatékosítja; a <b>きっと</b> Anna meggyőződését: biztosan örülni fognak."
+    ]
+  },
+  "points": [
+    {
+      "title": "～てほしいです",
+      "sub": "szeretném, ha megtennéd",
+      "pattern": "személy に + ige て-alak + ほしいです · ～ないでほしいです",
+      "body": "A ～たい a saját cselekvésedre vonatkozik; a <b>～てほしい</b> arra, amit <i>mástól</i> szeretnél. Akitől szeretnéd, <b>に</b>-t kap. Tagadva: ～ないでほしい.",
+      "more": [
+        "Akitől a cselekvést várod, <b>に</b>-t kap. Ha nem személy, hanem dolog vagy esemény az, aminek a bekövetkeztét kívánod, <b>が</b> áll: 春[はる]<b>が</b>来[き]てほしい.",
+        "Kétféle tagadás: <b>～ないでほしい</b> („kérlek, ne tedd\") és <b>～てほしくない</b> („nem szeretném, ha megtennéd\") — az utóbbi erősebb, elutasítóbb.",
+        "Egyenesen kimondva követelésnek hathat. Szelídítve: ～てほしい<b>んですが</b>… Tanárnak, főnöknek pedig: ～て<b>いただきたいんですが</b>."
+      ],
+      "tables": [
+        {
+          "caption": "～たい és ～てほしい",
+          "head": [
+            "Alak",
+            "Ki cselekszik?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～たいです",
+              "én",
+              "わたしは いきたいです。"
+            ],
+            [
+              "～てほしいです",
+              "a másik",
+              "ともだちに いって ほしいです。"
+            ],
+            [
+              "～ていただきたいです",
+              "a másik (tisztelettel)",
+              "せんせいに みて いただきたいです。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "母[はは]に早[はや]く元気[げんき]になってほしいです。",
+          "romaji": "Haha ni hayaku genki ni natte hoshii desu.",
+          "hu": "Szeretném, ha anyám hamar meggyógyulna."
+        },
+        {
+          "jp": "もう少[すこ]し静[しず]かにしてほしいです。",
+          "romaji": "Mō sukoshi shizuka ni shite hoshii desu.",
+          "hu": "Szeretném, ha egy kicsit csendesebben lennél."
+        },
+        {
+          "jp": "ここでたばこを吸[す]わないでほしいです。",
+          "romaji": "Koko de tabako o suwanaide hoshii desu.",
+          "hu": "Szeretném, ha itt nem dohányoznál."
+        },
+        {
+          "jp": "子[こ]どもには自由[じゆう]に生[い]きてほしいです。",
+          "romaji": "Kodomo ni wa jiyū ni ikite hoshii desu.",
+          "hu": "Azt szeretném, hogy a gyerekem szabadon éljen."
+        },
+        {
+          "jp": "早[はや]く春[はる]が来[き]てほしいです。",
+          "romaji": "Hayaku haru ga kite hoshii desu.",
+          "hu": "Bárcsak jönne már a tavasz!"
+        },
+        {
+          "jp": "この書類[しょるい]を見[み]ていただきたいんですが。",
+          "romaji": "Kono shorui o mite itadakitai n desu ga.",
+          "hu": "Szeretném megkérni, hogy nézze meg ezt az iratot."
+        },
+        {
+          "jp": "そんなことを言[い]ってほしくないです。",
+          "romaji": "Sonna koto o itte hoshiku nai desu.",
+          "hu": "Nem szeretném, ha ilyet mondanál."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "私[わたし]は友[とも]だちが来[き]たいです。",
+          "good": "私[わたし]は友[とも]だちに来[き]てほしいです。",
+          "why": "A ～たい a saját cselekvésedre való. Amit mástól szeretnél: ～てほしい."
+        }
+      ]
+    },
+    {
+      "title": "～たらどうですか",
+      "sub": "mi lenne, ha…?",
+      "pattern": "た-alak + らどうですか",
+      "body": "Szelíd tanács, javaslat. Baráti alakja: ～たらどう？ A ～たほうがいいです-nél kevésbé határozott.",
+      "more": [
+        "A たら feltételes alak: szó szerint „ha megtennéd, milyen lenne?\". Ezért szelídebb, mint a ～たほうがいい: a döntést a másikra hagyja.",
+        "Három fokozat: ～たら？ (baráti) — ～たらどうですか (udvarias) — ～たらどうでしょうか / ～たらいかがですか (nagyon udvarias).",
+        "Éles hangon mondva türelmetlenség is lehet: „hát miért nem…?!\""
+      ],
+      "tables": [
+        {
+          "caption": "A tanács fokozatai",
+          "head": [
+            "Alak",
+            "Mennyire határozott?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～たらどうですか",
+              "szelíd javaslat",
+              "やすんだら どうですか。"
+            ],
+            [
+              "～といいですよ",
+              "ajánlás",
+              "やすむと いいですよ。"
+            ],
+            [
+              "～たほうがいいです",
+              "határozott tanács",
+              "やすんだ ほうが いいです。"
+            ],
+            [
+              "～べきです",
+              "erős vélemény: így helyes",
+              "やすむべきです。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "少[すこ]し休[やす]んだらどうですか。",
+          "romaji": "Sukoshi yasundara dō desu ka.",
+          "hu": "Mi lenne, ha pihennél egy kicsit?"
+        },
+        {
+          "jp": "先生[せんせい]に聞[き]いてみたらどうですか。",
+          "romaji": "Sensei ni kiite mitara dō desu ka.",
+          "hu": "Miért nem kérdezed meg a tanárt?"
+        },
+        {
+          "jp": "薬[くすり]を飲[の]んだらどう？",
+          "romaji": "Kusuri o nondara dō?",
+          "hu": "És ha bevennél egy gyógyszert?"
+        },
+        {
+          "jp": "医者[いしゃ]に相談[そうだん]したらどうですか。",
+          "romaji": "Isha ni sōdan shitara dō desu ka.",
+          "hu": "Mi lenne, ha orvoshoz fordulna?"
+        },
+        {
+          "jp": "もう一度[いちど]調[しら]べたらどうでしょうか。",
+          "romaji": "Mō ichido shirabetara dō deshō ka.",
+          "hu": "Nem kellene esetleg még egyszer utánanézni?"
+        },
+        {
+          "jp": "窓[まど]を開[あ]けたら？",
+          "romaji": "Mado o aketara?",
+          "hu": "És ha kinyitnád az ablakot?"
+        }
+      ]
+    },
+    {
+      "title": "～たらいいですか",
+      "sub": "mit tegyek?",
+      "pattern": "kérdőszó + た-alak + らいいですか",
+      "body": "Tanácsot, útmutatást kérsz: „hogyan volna jó?\". Mindig kérdőszóval áll.",
+      "more": [
+        "Bármelyik kérdőszóval állhat: どう, 何[なに]を, どこで, だれに, いつ.",
+        "Ugyanezt jelenti a ～ばいいですか: どうすればいいですか.",
+        "A válasz: ～たらいいですよ vagy ～といいですよ.",
+        "Mondatba ágyazva: どうしたらいい<b>か</b>、わかりません („nem tudom, mit tegyek\")."
+      ],
+      "examples": [
+        {
+          "jp": "どこで切符[きっぷ]を買[か]ったらいいですか。",
+          "romaji": "Doko de kippu o kattara ii desu ka.",
+          "hu": "Hol vegyek jegyet?"
+        },
+        {
+          "jp": "だれに聞[き]いたらいいですか。",
+          "romaji": "Dare ni kiitara ii desu ka.",
+          "hu": "Kitől kérdezzem meg?"
+        },
+        {
+          "jp": "どうしたらいいですか。",
+          "romaji": "Dō shitara ii desu ka.",
+          "hu": "Mit tegyek?"
+        },
+        {
+          "jp": "何[なに]を着[き]て行[い]ったらいいですか。",
+          "romaji": "Nani o kite ittara ii desu ka.",
+          "hu": "Mit vegyek fel?"
+        },
+        {
+          "jp": "いつ連絡[れんらく]したらいいですか。",
+          "romaji": "Itsu renraku shitara ii desu ka.",
+          "hu": "Mikor jelentkezzem?"
+        },
+        {
+          "jp": "「駅[えき]までどう行[い]ったらいいですか。」「この道[みち]をまっすぐ行[い]ったらいいですよ。」",
+          "romaji": "\"Eki made dō ittara ii desu ka.\" \"Kono michi o massugu ittara ii desu yo.\"",
+          "hu": "„Hogyan jutok el az állomásra?\" „Menjen egyenesen ezen az úton.\""
+        },
+        {
+          "jp": "どうしたらいいか、わかりません。",
+          "romaji": "Dō shitara ii ka, wakarimasen.",
+          "hu": "Nem tudom, mit tegyek."
+        }
+      ]
+    },
+    {
+      "title": "～てよかったです",
+      "sub": "de jó, hogy…",
+      "pattern": "ige て-alak + よかったです · ～なくてよかったです",
+      "body": "Megkönnyebbülés, öröm amiatt, ami megtörtént (vagy nem történt meg).",
+      "more": [
+        "A て-alak az okot adja: „megtörtént — és ez jó\". Tagadva: ～<b>なくて</b>よかった. Főnévvel, な-melléknévvel: ～<b>で</b>よかった.",
+        "Az ellentéte a <b>～ばよかった</b>: „bárcsak megtettem volna\" — megbánás. Tagadva: ～なければよかった („bárcsak ne tettem volna\").",
+        "A másiknak mondva együttérző öröm: よかったですね."
+      ],
+      "tables": [
+        {
+          "caption": "Öröm és megbánás",
+          "head": [
+            "Alak",
+            "Mi történt?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～てよかった",
+              "megtettem — örülök",
+              "かさを もって きて よかった。"
+            ],
+            [
+              "～なくてよかった",
+              "nem történt meg — örülök",
+              "あめが ふらなくて よかった。"
+            ],
+            [
+              "～ばよかった",
+              "nem tettem meg — bánom",
+              "かさを もって くれば よかった。"
+            ],
+            [
+              "～なければよかった",
+              "megtettem — bánom",
+              "いわなければ よかった。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "間[ま]に合[あ]ってよかったです。",
+          "romaji": "Ma ni atte yokatta desu.",
+          "hu": "De jó, hogy odaértem!"
+        },
+        {
+          "jp": "日本[にほん]に来[き]てよかったです。",
+          "romaji": "Nihon ni kite yokatta desu.",
+          "hu": "Örülök, hogy eljöttem Japánba."
+        },
+        {
+          "jp": "雨[あめ]が降[ふ]らなくてよかったですね。",
+          "romaji": "Ame ga furanakute yokatta desu ne.",
+          "hu": "De jó, hogy nem esett!"
+        },
+        {
+          "jp": "無事[ぶじ]でよかったです。",
+          "romaji": "Buji de yokatta desu.",
+          "hu": "De jó, hogy nincs semmi baja!"
+        },
+        {
+          "jp": "傘[かさ]を持[も]ってきてよかった。",
+          "romaji": "Kasa o motte kite yokatta.",
+          "hu": "De jó, hogy hoztam esernyőt!"
+        },
+        {
+          "jp": "もっと早[はや]く起[お]きればよかった。",
+          "romaji": "Motto hayaku okireba yokatta.",
+          "hu": "Bárcsak korábban keltem volna!"
+        },
+        {
+          "jp": "あんなことを言[い]わなければよかったです。",
+          "romaji": "Anna koto o iwanakereba yokatta desu.",
+          "hu": "Bárcsak ne mondtam volna olyat!"
+        }
+      ]
+    },
+    {
+      "title": "～といいですね",
+      "sub": "remélem, hogy…",
+      "pattern": "rövid alak + といいですね · ～といいんですが",
+      "body": "A と feltételes alak és az いい együtt: „jó lenne, ha…\". A másiknak mondva jókívánság („remélem, sikerül\"); a saját ügyedről, んですが-val zárva aggódó remény.",
+      "more": [
+        "A másiknak: ～といいです<b>ね</b>. Magadról: ～といい<b>んですが</b> vagy ～といい<b>なあ</b>.",
+        "A と helyén たら és ば is állhat: 晴[は]れたらいいですね · 晴[は]れればいいですね.",
+        "Ne keverd a tanácsadó ～といいです<b>よ</b> alakkal (37. lecke): az よ-val áll, és azt jelenti: „érdemes…\"."
+      ],
+      "examples": [
+        {
+          "jp": "明日[あした]、晴[は]れるといいですね。",
+          "romaji": "Ashita, hareru to ii desu ne.",
+          "hu": "Remélem, holnap szép idő lesz."
+        },
+        {
+          "jp": "早[はや]く元気[げんき]になるといいですね。",
+          "romaji": "Hayaku genki ni naru to ii desu ne.",
+          "hu": "Remélem, hamar meggyógyul."
+        },
+        {
+          "jp": "試験[しけん]に合格[ごうかく]するといいんですが。",
+          "romaji": "Shiken ni gōkaku suru to ii n desu ga.",
+          "hu": "Bárcsak sikerülne a vizsga…"
+        },
+        {
+          "jp": "また会[あ]えるといいなあ。",
+          "romaji": "Mata aeru to ii nā.",
+          "hu": "Bárcsak újra találkoznánk!"
+        },
+        {
+          "jp": "間[ま]に合[あ]うといいんですが。",
+          "romaji": "Ma ni au to ii n desu ga.",
+          "hu": "Remélem, odaérek…"
+        }
+      ],
+      "tip": "ね: a másiknak kívánod. んですが: magadért aggódsz."
+    },
+    {
+      "title": "～よていです",
+      "sub": "a terv szerint",
+      "pattern": "szótári alak + 予定[よてい]です · főnév の + 予定[よてい]です",
+      "body": "Rögzített, másokkal is egyeztetett terv vagy menetrend. A つもりです a saját szándékod; a <b>予定[よてい]</b> a naptárban is szerepel.",
+      "more": [
+        "A <b>予定[よてい]</b> kívülről is látható terv: időpontja van, mások is tudnak róla. A <b>つもり</b> csak a fejedben él.",
+        "Kérdésként a szabad időre is rákérdez: 予定[よてい]がありますか („van programja?\").",
+        "A <b>～ことにしました</b> a saját döntésed; a <b>～ことになりました</b> azt jelenti: így alakult, mások döntöttek (32. lecke)."
+      ],
+      "tables": [
+        {
+          "caption": "Négyféle terv",
+          "head": [
+            "Alak",
+            "Mit fejez ki?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～つもりです",
+              "a saját szándékom",
+              "いく つもりです。"
+            ],
+            [
+              "～よていです",
+              "rögzített, egyeztetett terv",
+              "いく よていです。"
+            ],
+            [
+              "～ことにしました",
+              "eldöntöttem",
+              "いく ことに しました。"
+            ],
+            [
+              "～ことになりました",
+              "így alakult, úgy döntöttek",
+              "いく ことに なりました。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "来月[らいげつ]日本[にほん]へ行[い]く予定[よてい]です。",
+          "romaji": "Raigetsu Nihon e iku yotei desu.",
+          "hu": "A terv szerint jövő hónapban Japánba megyek."
+        },
+        {
+          "jp": "会議[かいぎ]は三時[さんじ]からの予定[よてい]です。",
+          "romaji": "Kaigi wa sanji kara no yotei desu.",
+          "hu": "A megbeszélés a tervek szerint háromkor kezdődik."
+        },
+        {
+          "jp": "明日[あした]は何[なに]をする予定[よてい]ですか。",
+          "romaji": "Ashita wa nani o suru yotei desu ka.",
+          "hu": "Mi a programod holnapra?"
+        },
+        {
+          "jp": "週末[しゅうまつ]は何[なに]か予定[よてい]がありますか。",
+          "romaji": "Shūmatsu wa nanika yotei ga arimasu ka.",
+          "hu": "Van valami programja hétvégére?"
+        },
+        {
+          "jp": "飛行機[ひこうき]は十時[じゅうじ]に着[つ]く予定[よてい]です。",
+          "romaji": "Hikōki wa jūji ni tsuku yotei desu.",
+          "hu": "A gép a menetrend szerint tízkor érkezik."
+        },
+        {
+          "jp": "来年[らいねん]、留学[りゅうがく]するつもりです。",
+          "romaji": "Rainen, ryūgaku suru tsumori desu.",
+          "hu": "Jövőre külföldön szándékozom tanulni."
+        },
+        {
+          "jp": "来月[らいげつ]から大阪[おおさか]で働[はたら]くことになりました。",
+          "romaji": "Raigetsu kara Ōsaka de hataraku koto ni narimashita.",
+          "hu": "Úgy alakult, hogy jövő hónaptól Oszakában dolgozom."
+        }
+      ]
+    },
+    {
+      "title": "ぜひ・きっと",
+      "sub": "feltétlenül · biztosan",
+      "pattern": "ぜひ + kérés / vágy · きっと + feltevés",
+      "body": "A <b>ぜひ</b> a kérést és a vágyat nyomatékosítja („nagyon szeretném\", „okvetlenül\"). A <b>きっと</b> a beszélő erős meggyőződését fejezi ki („egész biztosan\").",
+      "more": [
+        "A <b>ぜひ</b> csak <b>állító</b> kérés, meghívás vagy vágy mellett áll (～てください, ～たいです). Tagadó kérésben nem használható — ott a 絶対[ぜったい]に való.",
+        "Meghívásra önálló válasz is: ぜひ！ („nagyon szívesen!\").",
+        "A <b>きっと</b> a beszélő erős feltevése; gyakran ～でしょう vagy ～と思[おも]います zárja. A <b>必[かなら]ず</b> ennél több: tény, szabály, ígéret — kivétel nélkül."
+      ],
+      "tables": [
+        {
+          "caption": "Négy nyomatékos szó",
+          "head": [
+            "Szó",
+            "Mire való?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "ぜひ",
+              "kérés, vágy nyomatéka",
+              "ぜひ きて ください。"
+            ],
+            [
+              "きっと",
+              "erős feltevés",
+              "きっと くるでしょう。"
+            ],
+            [
+              "必[かなら]ず",
+              "kivétel nélkül; ígéret",
+              "必[かなら]ず いきます。"
+            ],
+            [
+              "絶対[ぜったい]に",
+              "mindenképp; semmiképp",
+              "絶対[ぜったい]に わすれないで ください。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "ぜひ遊[あそ]びに来[き]てください。",
+          "romaji": "Zehi asobi ni kite kudasai.",
+          "hu": "Feltétlenül gyere el hozzánk!"
+        },
+        {
+          "jp": "ぜひ食[た]べてみたいです。",
+          "romaji": "Zehi tabete mitai desu.",
+          "hu": "Nagyon szeretném megkóstolni."
+        },
+        {
+          "jp": "きっと大丈夫[だいじょうぶ]ですよ。",
+          "romaji": "Kitto daijōbu desu yo.",
+          "hu": "Biztosan minden rendben lesz."
+        },
+        {
+          "jp": "「今度[こんど]、いっしょに食事[しょくじ]でもどうですか。」「ぜひ！」",
+          "romaji": "\"Kondo, issho ni shokuji demo dō desu ka.\" \"Zehi!\"",
+          "hu": "„Legközelebb együnk együtt valamit?\" „Nagyon szívesen!\""
+        },
+        {
+          "jp": "きっと合格[ごうかく]すると思[おも]います。",
+          "romaji": "Kitto gōkaku suru to omoimasu.",
+          "hu": "Biztos vagyok benne, hogy átmész."
+        },
+        {
+          "jp": "必[かなら]ず連絡[れんらく]します。",
+          "romaji": "Kanarazu renraku shimasu.",
+          "hu": "Feltétlenül jelentkezem."
+        },
+        {
+          "jp": "絶対[ぜったい]に忘[わす]れないでください。",
+          "romaji": "Zettai ni wasurenaide kudasai.",
+          "hu": "Semmiképp ne felejtse el!"
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "ぜひ遅[おく]れないでください。",
+          "good": "絶対[ぜったい]に遅[おく]れないでください。",
+          "why": "A ぜひ csak állító kérés vagy vágy mellett áll."
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "お願[ねが]いがあるんですが。",
+      "romaji": "Onegai ga aru n desu ga.",
+      "hu": "Volna egy kérésem."
+    },
+    {
+      "jp": "どうしたらいいでしょうか。",
+      "romaji": "Dō shitara ii deshō ka.",
+      "hu": "Mit tanácsol, mit tegyek?"
+    },
+    {
+      "jp": "それはいい考[かんが]えですね。",
+      "romaji": "Sore wa ii kangae desu ne.",
+      "hu": "Ez jó ötlet!"
+    },
+    {
+      "jp": "そうしてみます。",
+      "romaji": "Sō shite mimasu.",
+      "hu": "Megpróbálom így."
+    },
+    {
+      "jp": "ぜひお願[ねが]いします。",
+      "romaji": "Zehi onegai shimasu.",
+      "hu": "Nagyon szívesen, kérem!"
+    },
+    {
+      "jp": "よかったですね。",
+      "romaji": "Yokatta desu ne.",
+      "hu": "De jó önnek!"
+    },
+    {
+      "jp": "楽[たの]しみにしています。",
+      "romaji": "Tanoshimi ni shite imasu.",
+      "hu": "Már nagyon várom."
+    },
+    {
+      "jp": "その日[ひ]は予定[よてい]があります。",
+      "romaji": "Sono hi wa yotei ga arimasu.",
+      "hu": "Aznap programom van."
+    },
+    {
+      "jp": "来[き]てよかった。",
+      "romaji": "Kite yokatta.",
+      "hu": "De jó, hogy eljöttem!"
+    },
+    {
+      "jp": "うまくいくといいですね。",
+      "romaji": "Umaku iku to ii desu ne.",
+      "hu": "Remélem, jól sikerül."
+    }
+  ],
+  "words": [
+    {
+      "title": "Kívánság és tanács",
+      "items": [
+        {
+          "jp": "願[ねが]い",
+          "romaji": "negai",
+          "hu": "kívánság, kérés"
+        },
+        {
+          "jp": "アドバイス",
+          "romaji": "adobaisu",
+          "hu": "tanács"
+        },
+        {
+          "jp": "相談[そうだん]します",
+          "romaji": "sōdan shimasu",
+          "hu": "megbeszél, tanácsot kér"
+        },
+        {
+          "jp": "提案[ていあん]します",
+          "romaji": "teian shimasu",
+          "hu": "javasol"
+        },
+        {
+          "jp": "考[かんが]え",
+          "romaji": "kangae",
+          "hu": "gondolat, ötlet"
+        },
+        {
+          "jp": "迷[まよ]います",
+          "romaji": "mayoimasu",
+          "hu": "tétovázik; eltéved"
+        },
+        {
+          "jp": "賛成[さんせい]します",
+          "romaji": "sansei shimasu",
+          "hu": "egyetért"
+        },
+        {
+          "jp": "後悔[こうかい]します",
+          "romaji": "kōkai shimasu",
+          "hu": "megbán"
+        }
+      ]
+    },
+    {
+      "title": "Terv és bizonyosság",
+      "items": [
+        {
+          "jp": "予定[よてい]",
+          "romaji": "yotei",
+          "hu": "rögzített terv, program"
+        },
+        {
+          "jp": "つもり",
+          "romaji": "tsumori",
+          "hu": "szándék"
+        },
+        {
+          "jp": "計画[けいかく]",
+          "romaji": "keikaku",
+          "hu": "kidolgozott terv"
+        },
+        {
+          "jp": "ぜひ",
+          "romaji": "zehi",
+          "hu": "feltétlenül (kérés, vágy)"
+        },
+        {
+          "jp": "きっと",
+          "romaji": "kitto",
+          "hu": "biztosan (feltevés)"
+        },
+        {
+          "jp": "必[かなら]ず",
+          "romaji": "kanarazu",
+          "hu": "feltétlenül, minden esetben"
+        },
+        {
+          "jp": "絶対[ぜったい]に",
+          "romaji": "zettai ni",
+          "hu": "mindenképp; semmiképp"
+        },
+        {
+          "jp": "たぶん",
+          "romaji": "tabun",
+          "hu": "valószínűleg"
+        }
+      ]
+    },
+    {
+      "title": "Látogatás, utazás",
+      "items": [
+        {
+          "jp": "泊[と]まります",
+          "romaji": "tomarimasu",
+          "hu": "megszáll"
+        },
+        {
+          "jp": "案内[あんない]します",
+          "romaji": "annai shimasu",
+          "hu": "körbevezet"
+        },
+        {
+          "jp": "連[つ]れて行[い]きます",
+          "romaji": "tsurete ikimasu",
+          "hu": "elvisz (valakit)"
+        },
+        {
+          "jp": "帽子[ぼうし]",
+          "romaji": "bōshi",
+          "hu": "kalap, sapka"
+        },
+        {
+          "jp": "湖[みずうみ]",
+          "romaji": "mizuumi",
+          "hu": "tó"
+        },
+        {
+          "jp": "日[ひ]にち",
+          "romaji": "hinichi",
+          "hu": "dátum, nap"
+        },
+        {
+          "jp": "無事[ぶじ]な",
+          "romaji": "buji na",
+          "hu": "ép, sértetlen"
+        },
+        {
+          "jp": "喜[よろこ]びます",
+          "romaji": "yorokobimasu",
+          "hu": "örül"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Tanács — óvatosan",
+      "text": "Tanácsot adni Japánban kényes dolog: aki tanácsol, az a másik fölé helyezi magát. Barátnak, fiatalabbnak a ～たらどう？ természetes. Idősebbnek, felettesnek viszont nem mondod meg, mit tegyen — inkább kérdezel, vagy a saját tapasztalatodat meséled el: „én ilyenkor ezt szoktam…\". A ～たほうがいいです határozott; a ～たらどうですか már szelídebb; a legóvatosabb a ～たらどうでしょうか."
+    },
+    {
+      "title": "A meghívás, amely nem meghívás",
+      "text": "A 今度[こんど]ぜひ遊[あそ]びに来[き]てください („legközelebb feltétlenül jöjjön el hozzánk\") gyakran csak udvarias fordulat, nem valódi meghívás — ahogy nálunk a „majd összefutunk\". A valódi meghívásnak dátuma van: „szombaton ráér?\". Ha csak a fordulat hangzik el, a válasz: ぜひ! — és ennyiben marad. Aki másnap beállít, zavarba hozza a házigazdát."
+    },
+    {
+      "title": "Kívánságok papírcsíkon",
+      "text": "Július hetedike a <b>七夕[たなばた]</b>, a csillagok ünnepe. Ilyenkor az emberek színes papírcsíkokra írják a kívánságaikat, és bambuszágra kötik őket: iskolákban, állomásokon, bevásárlóutcákon mindenütt ott lengenek. A kívánság a ～ますように fordulattal zárul: 家族[かぞく]が元気[げんき]でいられますように („bárcsak egészséges maradna a családom\"). A szentélyek fatábláira is ugyanígy írnak."
+    }
+  ],
+  "reading": {
+    "title": "ユイさんへの手紙[てがみ]",
+    "titleHu": "Levél Juinak",
+    "text": [
+      {
+        "jp": "ユイさん、お元気[げんき]ですか。",
+        "hu": "Kedves Jui, hogy vagy?"
+      },
+      {
+        "jp": "八月[はちがつ]にハンガリーへ来[く]る予定[よてい]だと聞[き]いて、とてもうれしいです。",
+        "hu": "Nagyon örülök, hogy augusztusra tervezed a magyarországi utat."
+      },
+      {
+        "jp": "ぜひ、うちに泊[と]まってほしいです。",
+        "hu": "Mindenképp szeretném, ha nálunk laknál."
+      },
+      {
+        "jp": "八月[はちがつ]は暑[あつ]いので、帽子[ぼうし]を持[も]ってきたらどうですか。",
+        "hu": "Augusztusban meleg van, mi lenne, ha hoznál kalapot?",
+        "par": true
+      },
+      {
+        "jp": "「おみやげは何[なに]を持[も]っていったらいいですか」と書[か]いてありましたが、何[なに]もいりませんよ。",
+        "hu": "Azt írtad: „Milyen ajándékot vigyek?\" — de nem kell semmi."
+      },
+      {
+        "jp": "両親[りょうしん]は、ユイさんに会[あ]うのを楽[たの]しみにしています。",
+        "hu": "A szüleim alig várják, hogy találkozzanak veled."
+      },
+      {
+        "jp": "去年[きょねん]、日本[にほん]でユイさんに会[あ]えて本当[ほんとう]によかったです。",
+        "hu": "Nagyon örülök, hogy tavaly Japánban megismerhettelek.",
+        "par": true
+      },
+      {
+        "jp": "いっしょにバラトンへ行[い]く予定[よてい]です。天気[てんき]がいいといいですね。",
+        "hu": "Úgy tervezem, együtt megyünk a Balatonra. Remélem, jó idő lesz."
+      }
+    ],
+    "words": [
+      {
+        "jp": "予定[よてい]",
+        "hu": "terv, program"
+      },
+      {
+        "jp": "泊[と]まります",
+        "hu": "megszáll"
+      },
+      {
+        "jp": "帽子[ぼうし]",
+        "hu": "kalap"
+      },
+      {
+        "jp": "おみやげ",
+        "hu": "ajándék (útról)"
+      },
+      {
+        "jp": "いります",
+        "hu": "kell, szükséges"
+      },
+      {
+        "jp": "バラトン",
+        "hu": "a Balaton"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mikor jön Jui Magyarországra?",
+        "a": "Augusztusban",
+        "wrong": [
+          "Júliusban",
+          "Jövő tavasszal",
+          "Karácsonykor"
+        ],
+        "why": "八月[はちがつ]にハンガリーへ来[く]る予定[よてい]だ: a ～予定[よてい]です rögzített tervet jelöl."
+      },
+      {
+        "q": "Mit szeretne Anna?",
+        "a": "Hogy Jui náluk lakjon",
+        "wrong": [
+          "Hogy Jui szállodában lakjon",
+          "Hogy Jui hozzon ajándékot",
+          "Hogy Jui egyedül menjen a Balatonra"
+        ],
+        "why": "うちに泊[と]まってほしいです: a ～てほしい = azt szeretném, hogy (más) megtegye."
+      },
+      {
+        "q": "Mit tanácsol Anna Juinak?",
+        "a": "Hogy hozzon kalapot",
+        "wrong": [
+          "Hogy hozzon meleg kabátot",
+          "Hogy tanuljon meg magyarul",
+          "Hogy hozzon sok ajándékot"
+        ],
+        "why": "帽子[ぼうし]を持[も]ってきたらどうですか: a ～たらどうですか szelíd tanács („mi lenne, ha…\")."
+      },
+      {
+        "q": "Mit terveznek együtt?",
+        "a": "Elmennek a Balatonra",
+        "wrong": [
+          "Japánba utaznak",
+          "Meglátogatják Jui szüleit",
+          "Egész nyáron tanulnak"
+        ],
+        "why": "いっしょにバラトンへ行[い]く予定[よてい]です。天気[てんき]がいいといいですね: a ～といいですね reményt fejez ki."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Szeretném, ha anyám hamar meggyógyulna.\" Mi hiányzik?",
+      "jp": "母[はは]に早[はや]く元気[げんき]になって＿です。",
+      "a": "ほしい",
+      "wrong": [
+        "たい",
+        "あげたい",
+        "みたい"
+      ],
+      "why": "Mástól szeretném: て-alak + ほしい."
+    },
+    {
+      "point": 1,
+      "q": "Kinek a cselekvéséről szól a ～てほしい?",
+      "a": "Másnak a cselekvéséről: szeretném, ha ő megtenné.",
+      "wrong": [
+        "A saját cselekvésemről.",
+        "Arról, amit kénytelen vagyok megtenni.",
+        "Arról, amit tilos megtenni."
+      ],
+      "why": "～たい: én szeretném megtenni. ～てほしい: szeretném, ha más megtenné."
+    },
+    {
+      "point": 1,
+      "q": "„Szeretném, ha itt nem dohányoznál.\" Mi hiányzik?",
+      "jp": "ここでたばこを＿ほしいです。",
+      "a": "吸[す]わないで",
+      "wrong": [
+        "吸[す]って",
+        "吸[す]わなくて",
+        "吸[す]わない"
+      ],
+      "why": "Tagadva: ～ないでほしい."
+    },
+    {
+      "point": 2,
+      "q": "„Mi lenne, ha pihennél egy kicsit?\" Mi hiányzik?",
+      "jp": "少[すこ]し＿どうですか。",
+      "a": "休[やす]んだら",
+      "wrong": [
+        "休[やす]んで",
+        "休[やす]むと",
+        "休[やす]んだり"
+      ],
+      "why": "Tanács: た-alak + らどうですか."
+    },
+    {
+      "point": 3,
+      "q": "„Hol vegyek jegyet?\" Mi hiányzik?",
+      "jp": "どこで切符[きっぷ]を買[か]ったら＿。",
+      "a": "いいですか",
+      "wrong": [
+        "どうですか",
+        "ほしいですか",
+        "よかったですか"
+      ],
+      "why": "Tanácskérés: kérdőszó + たらいいですか."
+    },
+    {
+      "point": 3,
+      "q": "Mit jelent: どうしたらいいですか。",
+      "a": "Mit tegyek?",
+      "wrong": [
+        "Mi történt?",
+        "Hogy vagy?",
+        "Mit csináltál?"
+      ],
+      "why": "どうしたらいいですか: útmutatást kérsz."
+    },
+    {
+      "point": 4,
+      "q": "„De jó, hogy odaértem!\" Mi hiányzik?",
+      "jp": "間[ま]に合[あ]って＿です。",
+      "a": "よかった",
+      "wrong": [
+        "ほしい",
+        "ばかり",
+        "ください"
+      ],
+      "why": "Megkönnyebbülés: て-alak + よかったです."
+    },
+    {
+      "point": 6,
+      "q": "„A terv szerint jövő hónapban Japánba megyek.\" Mi hiányzik?",
+      "jp": "来月[らいげつ]日本[にほん]へ行[い]く＿です。",
+      "a": "予定[よてい]",
+      "wrong": [
+        "ばかり",
+        "まま",
+        "ほしい"
+      ],
+      "why": "Rögzített terv: szótári alak + 予定[よてい]です."
+    },
+    {
+      "point": 7,
+      "q": "„Feltétlenül gyere el hozzánk!\" Mi hiányzik?",
+      "jp": "＿遊[あそ]びに来[き]てください。",
+      "a": "ぜひ",
+      "wrong": [
+        "やっと",
+        "さっき",
+        "たいてい"
+      ],
+      "why": "A kérést a ぜひ nyomatékosítja."
+    },
+    {
+      "point": 7,
+      "q": "Mit jelent: きっと大丈夫[だいじょうぶ]ですよ。",
+      "a": "Biztosan minden rendben lesz.",
+      "wrong": [
+        "Talán rendben lesz.",
+        "Sajnos nincs rendben.",
+        "Végre rendben van."
+      ],
+      "why": "きっと = egész biztosan."
+    },
+    {
+      "point": 1,
+      "q": "„Szeretném, ha a barátom eljönne.\" Melyik helyes?",
+      "a": "友[とも]だちに来[き]てほしいです。",
+      "wrong": [
+        "友[とも]だちが来[き]たいです。",
+        "友[とも]だちに来[き]たいです。",
+        "友[とも]だちを来[き]てほしいです。"
+      ],
+      "why": "Akitől a cselekvést várod: に + ～てほしい."
+    },
+    {
+      "point": 1,
+      "q": "„Bárcsak jönne már a tavasz!\" Mi hiányzik?",
+      "jp": "早[はや]く春[はる]＿来[き]てほしいです。",
+      "a": "が",
+      "wrong": [
+        "に",
+        "を",
+        "で"
+      ],
+      "why": "Ha nem személytől, hanem eseménytől várod: が."
+    },
+    {
+      "point": 1,
+      "q": "Mit jelent: そんなことを言[い]ってほしくないです。",
+      "a": "Nem szeretném, ha ilyet mondanál.",
+      "wrong": [
+        "Nem akarok ilyet mondani.",
+        "Szeretném, ha ezt mondanád.",
+        "Ilyet nem szabad mondani."
+      ],
+      "why": "～てほしくない: nem szeretném, ha megtennéd."
+    },
+    {
+      "point": 2,
+      "q": "Melyik a legszelídebb tanács?",
+      "a": "休[やす]んだらどうですか。",
+      "wrong": [
+        "休[やす]んだほうがいいです。",
+        "休[やす]むべきです。",
+        "休[やす]みなさい。"
+      ],
+      "why": "A ～たらどうですか a döntést a másikra hagyja."
+    },
+    {
+      "point": 4,
+      "q": "„Bárcsak korábban keltem volna!\" Mi hiányzik?",
+      "jp": "もっと早[はや]く＿よかった。",
+      "a": "起[お]きれば",
+      "wrong": [
+        "起[お]きて",
+        "起[お]きなくて",
+        "起[お]きるのが"
+      ],
+      "why": "～ばよかった: megbánás — nem tettem meg."
+    },
+    {
+      "point": 4,
+      "q": "Mit jelent: 傘[かさ]を持[も]ってきてよかった。",
+      "a": "De jó, hogy hoztam esernyőt!",
+      "wrong": [
+        "Bárcsak hoztam volna esernyőt!",
+        "Jó lenne esernyőt hozni.",
+        "Hozzak esernyőt?"
+      ],
+      "why": "～てよかった: megtettem, és örülök neki."
+    },
+    {
+      "point": 5,
+      "q": "„Remélem, holnap szép idő lesz.\" Mi hiányzik?",
+      "jp": "明日[あした]、晴[は]れる＿。",
+      "a": "といいですね",
+      "wrong": [
+        "といいですよ",
+        "てよかったです",
+        "たらどうですか"
+      ],
+      "why": "～といいですね: jókívánság, remény."
+    },
+    {
+      "point": 6,
+      "q": "Melyik fejez ki másokkal egyeztetett, rögzített tervet?",
+      "a": "行[い]く予定[よてい]です。",
+      "wrong": [
+        "行[い]くつもりです。",
+        "行[い]きたいです。",
+        "行[い]くでしょう。"
+      ],
+      "why": "A 予定[よてい] naptárba írt terv; a つもり csak szándék."
+    },
+    {
+      "point": 7,
+      "q": "Melyik mondat hibás?",
+      "a": "ぜひ来[こ]ないでください。",
+      "wrong": [
+        "ぜひ来[き]てください。",
+        "ぜひ行[い]きたいです。",
+        "絶対[ぜったい]に来[こ]ないでください。"
+      ],
+      "why": "A ぜひ tagadó kérésben nem használható."
+    },
+    {
+      "point": 6,
+      "q": "Mit jelent: 来月[らいげつ]から大阪[おおさか]で働[はたら]くことになりました。",
+      "a": "Úgy alakult, hogy jövő hónaptól Oszakában dolgozom.",
+      "wrong": [
+        "Elhatároztam, hogy jövő hónaptól Oszakában dolgozom.",
+        "Szeretnék jövő hónaptól Oszakában dolgozni.",
+        "Talán jövő hónaptól Oszakában dolgozom."
+      ],
+      "why": "～ことになりました: így alakult — nem (csak) a te döntésed."
+    }
+  ]
+}

@@ -1,0 +1,1136 @@
+{
+  "id": "l30",
+  "no": 30,
+  "book": "Dekiru 2",
+  "title": "Közös munka",
+  "lead": "Kifejezed, hogy valami nem úgy alakult, ahogy várni lehetett, megmondod, mi nem kötelező és mi fér bele, elmondod, mi mitől függ, felkérsz valakit egy feladatra, és tapintatosan véleményt mondasz más munkájáról.",
+  "cando": [
+    "Felkérsz valakit egy feladatra, és válaszolsz egy felkérésre.",
+    "Határidőt és feltételeket egyeztetsz.",
+    "Tapintatosan véleményt mondasz más munkájáról, és javítást javasolsz.",
+    "Írsz a saját kultúrádról, és elmondod, mi mitől függ."
+  ],
+  "intro": [
+    "Ebben a leckében másokkal dolgozol együtt: felkérnek egy feladatra, határidőt egyeztettek, átnézitek egymás munkáját. Az első nyelvi eszköz a <b>～のに</b>: „pedig\", „mégis\". Nem semleges „de\": mindig benne van a beszélő érzése — meglepetés, bosszúság, sajnálkozás —, hogy a dolog nem úgy alakult, ahogy várni lehetett.",
+    "A második téma az <b>engedékenység</b>: mi nem kötelező, mi fér bele. A ～なくてもいいです és a ～てもいいです tapintatos párja a <b>～なくてもかまいません</b> és a <b>～てもかまいません</b>: „részemről nem gond\". Határidőről, feltételekről egyezkedve ezek a kulcsmondatok.",
+    "Végül a <b>～によって</b>: „-tól függően\", „-nként\". Ezzel mondod el, hogy valami országonként, emberenként, vidékenként más — vagyis ezzel tudsz árnyaltan írni a saját kultúrádról. A lecke végén két beszélgetési mintát is kapsz: hogyan fogadj el egy felkérést, és hogyan mondj véleményt más munkájáról."
+  ],
+  "dialogue": {
+    "title": "Plakát az egyetemi fesztiválra",
+    "scene": "Ken az egyetemi fesztiválra készül, ahol a világ konyháit mutatják be. Megkéri Annát, hogy készítsen plakátot a magyar ételekről; néhány nap múlva együtt nézik át.",
+    "lines": [
+      {
+        "who": "Ken",
+        "jp": "アンナさん、ちょっとお願[ねが]いがあるんだけど…。来週[らいしゅう]の大学祭[だいがくさい]で、世界[せかい]の料理[りょうり]を紹介[しょうかい]するんだ。",
+        "romaji": "Anna-san, chotto onegai ga aru n da kedo… Raishū no daigakusai de, sekai no ryōri o shōkai suru n da.",
+        "hu": "Anna, lenne egy kérésem… A jövő heti egyetemi fesztiválon a világ konyháit mutatjuk be."
+      },
+      {
+        "who": "Ken",
+        "jp": "ハンガリー料理[りょうり]のポスターを作[つく]ってもらえない？",
+        "romaji": "Hangarī ryōri no posutā o tsukutte moraenai?",
+        "hu": "Csinálnál egy plakátot a magyar konyháról?"
+      },
+      {
+        "who": "Anna",
+        "jp": "えっ、ポスター？私[わたし]には、ちょっと…。絵[え]が下手[へた]だし。",
+        "romaji": "E, posutā? Watashi ni wa, chotto… E ga heta da shi.",
+        "hu": "Plakátot? Hát, az nekem egy kicsit… Rajzolni sem tudok."
+      },
+      {
+        "who": "Ken",
+        "jp": "アンナさんなら大丈夫[だいじょうぶ]だよ。絵[え]はかかなくてもかまわないよ。写真[しゃしん]でもいいし。",
+        "romaji": "Anna-san nara daijōbu da yo. E wa kakanakute mo kamawanai yo. Shashin demo ii shi.",
+        "hu": "Neked menni fog. Rajzolni nem muszáj: a fénykép is jó."
+      },
+      {
+        "who": "Anna",
+        "jp": "そう？じゃあ、やってみる。でも、日本語[にほんご]をチェックしてもらえたら、安心[あんしん]なんだけど…。",
+        "romaji": "Sō? Jā, yatte miru. Demo, Nihongo o chekku shite moraetara, anshin na n da kedo…",
+        "hu": "Tényleg? Akkor megpróbálom. De megnyugtatna, ha valaki átnézné a japán szöveget…"
+      },
+      {
+        "who": "Ken",
+        "jp": "もちろん。締[し]め切[き]りは金曜日[きんようび]なんだけど、大丈夫[だいじょうぶ]？",
+        "romaji": "Mochiron. Shimekiri wa kin'yōbi na n da kedo, daijōbu?",
+        "hu": "Persze. A határidő péntek. Belefér?"
+      },
+      {
+        "who": "Anna",
+        "jp": "金曜日[きんようび]はちょっと…。木曜日[もくようび]までテストの勉強[べんきょう]があるの。",
+        "romaji": "Kin'yōbi wa chotto… Mokuyōbi made tesuto no benkyō ga aru no.",
+        "hu": "A péntek egy kicsit… Csütörtökig a tesztre tanulok."
+      },
+      {
+        "who": "Ken",
+        "jp": "じゃあ、金曜日[きんようび]じゃなくてもかまわないよ。日曜日[にちようび]までなら、間[ま]に合[あ]うから。",
+        "romaji": "Jā, kin'yōbi ja nakute mo kamawanai yo. Nichiyōbi made nara, ma ni au kara.",
+        "hu": "Akkor nem kell péntekre. Ha vasárnapig megvan, még belefér."
+      },
+      {
+        "who": "Anna",
+        "jp": "できたよ。ハンガリーの料理[りょうり]は地方[ちほう]によって違[ちが]うから、三[みっ]つ選[えら]んだの。",
+        "romaji": "Dekita yo. Hangarī no ryōri wa chihō ni yotte chigau kara, mittsu eranda no.",
+        "hu": "Kész! A magyar konyha vidékenként más, ezért hármat választottam."
+      },
+      {
+        "who": "Ken",
+        "jp": "もうできたの？日曜日[にちようび]でもよかったのに。ありがとう！",
+        "romaji": "Mō dekita no? Nichiyōbi demo yokatta noni. Arigatō!",
+        "hu": "Már kész? Pedig ráért volna vasárnapig. Köszi!"
+      },
+      {
+        "who": "Anna",
+        "jp": "変[へん]なところがあったら、教[おし]えてね。",
+        "romaji": "Hen na tokoro ga attara, oshiete ne.",
+        "hu": "Ha valahol furcsa, szólj!"
+      },
+      {
+        "who": "Ken",
+        "jp": "一[ひと]つだけ。「辛[から]いのに、おいしい」より「辛[から]くて、おいしい」のほうが自然[しぜん]だと思[おも]う。",
+        "romaji": "Hitotsu dake. \"Karai noni, oishii\" yori \"karakute, oishii\" no hō ga shizen da to omou.",
+        "hu": "Csak egy dolog. A „csípős, mégis finom\" helyett természetesebb a „csípős és finom\"."
+      },
+      {
+        "who": "Anna",
+        "jp": "なるほど。ここは「のに」を使[つか]わなくてもいいんだね。",
+        "romaji": "Naruhodo. Koko wa \"noni\" o tsukawanakute mo ii n da ne.",
+        "hu": "Ja, értem. Ide akkor nem kell a „noni\"."
+      }
+    ],
+    "notes": [
+      "A felkérés a ～てもらえない？ alakkal hangzik el — ez a ～てもらえませんか baráti változata. Előtte Ken bevezeti: <b>お願[ねが]いがあるんだけど…</b>.",
+      "Anna először szabadkozik: <b>私[わたし]には、ちょっと…</b>. Ken biztatja (<b>アンナさんなら大丈夫[だいじょうぶ]</b>), és könnyít: <b>かかなくてもかまわない</b>.",
+      "Anna a feltételét kívánságként mondja: <b>チェックしてもらえたら、安心[あんしん]なんだけど…</b> — „megnyugtatna, ha…\".",
+      "A <b>金曜日[きんようび]はちょっと…</b> udvarias nem; Ken azonnal enged: <b>金曜日[きんようび]じゃなくてもかまわない</b>.",
+      "A <b>日曜日[にちようび]でもよかったのに</b> itt nem szemrehányás, hanem hálás meglepetés: „pedig ráért volna\".",
+      "Ken javítása a のに lényegére tanít: a „csípős, <i>mégis</i> finom\" azt sugallná, hogy a csípős ételtől nem várnánk, hogy finom legyen."
+    ]
+  },
+  "points": [
+    {
+      "title": "～のに",
+      "sub": "pedig, mégis",
+      "pattern": "rövid alak + のに · főnév / な-melléknév + なのに",
+      "body": "Azt fejezi ki, hogy az eredmény más lett, mint amit vártál: meglepetés, csalódás, bosszúság van benne. Ezért utána nem állhat kérés, javaslat vagy szándék.",
+      "more": [
+        "A のに rövid alak után áll. Főnév és な-melléknév után <b>なのに</b> lesz belőle: 日曜日[にちようび]なのに, 便利[べんり]なのに.",
+        "Az első fele mindig <b>tény</b>, a második az, ami ehhez képest váratlan. A beszélő érzése adja a jelentését: csodálkozás, bosszúság, szemrehányás, sajnálkozás — vagy bocsánatkérés (お忙[いそが]しいのに、すみません).",
+        "A <b>～ても</b> („akkor is, ha…\") feltételezés; a <b>～のに</b> megtörtént dolog. 薬[くすり]を飲[の]んでも…: „akkor sem, ha beveszem\". 薬[くすり]を飲[の]んだのに…: „bevettem, mégsem\".",
+        "A mondat végén sajnálkozást fejez ki: <b>～ばよかったのに</b> („bárcsak… volna\"), <b>～でもよかったのに</b> („ráért volna…\")."
+      ],
+      "tables": [
+        {
+          "caption": "Mi áll a のに előtt?",
+          "head": [
+            "Szófaj",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "ige",
+              "べんきょうした<b>のに</b>"
+            ],
+            [
+              "い-melléknév",
+              "たかい<b>のに</b>"
+            ],
+            [
+              "な-melléknév",
+              "べんり<b>なのに</b>"
+            ],
+            [
+              "főnév",
+              "にちようび<b>なのに</b>"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "薬[くすり]を飲[の]んだのに、熱[ねつ]が下[さ]がりません。",
+          "romaji": "Kusuri o nonda noni, netsu ga sagarimasen.",
+          "hu": "Bevettem a gyógyszert, mégsem megy le a lázam."
+        },
+        {
+          "jp": "約束[やくそく]したのに、彼[かれ]は来[き]ませんでした。",
+          "romaji": "Yakusoku shita noni, kare wa kimasen deshita.",
+          "hu": "Megígérte, mégsem jött el."
+        },
+        {
+          "jp": "日曜日[にちようび]なのに、働[はたら]かなければなりません。",
+          "romaji": "Nichiyōbi na noni, hatarakanakereba narimasen.",
+          "hu": "Vasárnap van, mégis dolgoznom kell."
+        },
+        {
+          "jp": "駅[えき]から近[ちか]いのに、この店[みせ]はいつも空[す]いています。",
+          "romaji": "Eki kara chikai noni, kono mise wa itsumo suite imasu.",
+          "hu": "Közel van az állomáshoz, mégis mindig üres ez a bolt."
+        },
+        {
+          "jp": "一生懸命[いっしょうけんめい]練習[れんしゅう]したのに、負[ま]けてしまいました。",
+          "romaji": "Isshōkenmei renshū shita noni, makete shimaimashita.",
+          "hu": "Keményen edzettünk, mégis kikaptunk."
+        },
+        {
+          "jp": "お忙[いそが]しいのに、来[き]てくださってありがとうございます。",
+          "romaji": "O-isogashii noni, kite kudasatte arigatō gozaimasu.",
+          "hu": "Köszönöm, hogy eljött, pedig sok a dolga."
+        },
+        {
+          "jp": "言[い]ってくれればよかったのに。",
+          "romaji": "Itte kurereba yokatta noni.",
+          "hu": "Bárcsak szóltál volna!"
+        },
+        {
+          "jp": "あしたでもよかったのに。",
+          "romaji": "Ashita demo yokatta noni.",
+          "hu": "Ráért volna holnap is."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "日曜日[にちようび]だのに、働[はたら]きます。",
+          "good": "日曜日[にちようび]なのに、働[はたら]きます。",
+          "why": "A だ a のに előtt な-ra vált."
+        },
+        {
+          "bad": "雨[あめ]が降[ふ]っているのに、傘[かさ]を持[も]っていってください。",
+          "good": "雨[あめ]が降[ふ]っているので、傘[かさ]を持[も]っていってください。",
+          "why": "A のに után nem állhat kérés; itt ok áll, nem ellentét: ので."
+        }
+      ],
+      "tip": "A が és a けれど semleges „de\". A のに érzelmet hordoz: nem így kellett volna lennie."
+    },
+    {
+      "title": "～なくてもかまいません",
+      "sub": "nem baj, ha nem…",
+      "pattern": "ない-alak: ない → なくてもかまいません",
+      "body": "A ～なくてもいいです udvariasabb, tapintatosabb párja: „részemről rendben van, ha nem teszed meg\".",
+      "more": [
+        "A かまいません szó szerint: „nem bánom, nem zavar\". A ～なくてもいいです azt közli, hogy valami nem kötelező; a <b>～なくてもかまいません</b> azt is hozzáteszi: részemről rendben van. Barátok között: かまわない.",
+        "Képzése: a ない-alak ない-ja なくて-ra vált, utána も. Főnév és な-melléknév: <b>～じゃなくても</b>. い-melléknév: ～くなくても.",
+        "Javaslatként puhítva: <b>～なくてもいいんじゃないですか</b> („szerintem nem kell\")."
+      ],
+      "tables": [
+        {
+          "caption": "Kell — nem kell",
+          "head": [
+            "",
+            "Alak",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "kötelező",
+              "かかなければ なりません",
+              "meg kell írni"
+            ],
+            [
+              "nem kötelező",
+              "かかなくても いいです",
+              "nem kell megírni"
+            ],
+            [
+              "nem gond",
+              "かかなくても かまいません",
+              "nem baj, ha nem írja meg"
+            ],
+            [
+              "főnévvel",
+              "きょうじゃなくても かまいません",
+              "nem baj, ha nem ma"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "名前[なまえ]は書[か]かなくてもかまいません。",
+          "romaji": "Namae wa kakanakute mo kamaimasen.",
+          "hu": "Nem baj, ha nem írja oda a nevét."
+        },
+        {
+          "jp": "全部[ぜんぶ]覚[おぼ]えなくてもかまいません。",
+          "romaji": "Zenbu oboenakute mo kamaimasen.",
+          "hu": "Nem kell mindet megjegyezni."
+        },
+        {
+          "jp": "無理[むり]に来[こ]なくてもかまいませんよ。",
+          "romaji": "Muri ni konakute mo kamaimasen yo.",
+          "hu": "Nem kell mindenáron eljönnie."
+        },
+        {
+          "jp": "返事[へんじ]は今日[きょう]じゃなくてもかまいません。",
+          "romaji": "Henji wa kyō ja nakute mo kamaimasen.",
+          "hu": "Nem baj, ha nem ma válaszol."
+        },
+        {
+          "jp": "時間[じかん]がありますから、急[いそ]がなくてもいいですよ。",
+          "romaji": "Jikan ga arimasu kara, isoganakute mo ii desu yo.",
+          "hu": "Van időnk, nem kell sietni."
+        },
+        {
+          "jp": "上手[じょうず]じゃなくてもかまいません。",
+          "romaji": "Jōzu ja nakute mo kamaimasen.",
+          "hu": "Nem baj, ha nem megy jól."
+        },
+        {
+          "jp": "この漢字[かんじ]は覚[おぼ]えなくてもいいんじゃないですか。",
+          "romaji": "Kono kanji wa oboenakute mo ii n ja nai desu ka.",
+          "hu": "Szerintem ezt a kanjit nem kell megtanulni."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "名前[なまえ]は書[か]かないてもかまいません。",
+          "good": "名前[なまえ]は書[か]かなくてもかまいません。",
+          "why": "A ない て-alakja なくて: 書[か]かなくても."
+        }
+      ]
+    },
+    {
+      "title": "～てもかまいません",
+      "sub": "nem baj, ha…",
+      "pattern": "ige て-alak + もかまいません",
+      "body": "Az engedély udvarias formája; a ～てもいいです párja. Kérdésként tapintatos engedélykérés.",
+      "more": [
+        "Az engedélynek három hangneme van: ～てもいい？ (barátnak), ～てもいいですか (udvariasan), <b>～てもかまいませんか</b> (tapintatosan: „nem zavarja, ha…?\").",
+        "Ige mellett て-alak + も; い-melléknévnél ～くても; főnévnél és な-melléknévnél <b>～でも</b>: 鉛筆[えんぴつ]でもかまいません („ceruza is jó\").",
+        "Két lehetőséget ajánlva: A でも B でもかまいません („akár A, akár B\")."
+      ],
+      "tables": [
+        {
+          "caption": "Engedélykérés három hangnemben",
+          "head": [
+            "Kinek?",
+            "Mondat"
+          ],
+          "rows": [
+            [
+              "barátnak",
+              "すわっても いい？"
+            ],
+            [
+              "udvariasan",
+              "すわっても いいですか。"
+            ],
+            [
+              "tapintatosan",
+              "すわっても かまいませんか。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "ここに座[すわ]ってもかまいませんか。",
+          "romaji": "Koko ni suwatte mo kamaimasen ka.",
+          "hu": "Nem baj, ha ideülök?"
+        },
+        {
+          "jp": "鉛筆[えんぴつ]で書[か]いてもかまいません。",
+          "romaji": "Enpitsu de kaite mo kamaimasen.",
+          "hu": "Ceruzával is írhatja."
+        },
+        {
+          "jp": "少[すこ]し遅[おく]れてもかまいません。",
+          "romaji": "Sukoshi okurete mo kamaimasen.",
+          "hu": "Nem baj, ha kicsit késik."
+        },
+        {
+          "jp": "辞書[じしょ]を使[つか]ってもかまいません。",
+          "romaji": "Jisho o tsukatte mo kamaimasen.",
+          "hu": "Szótárt is használhat."
+        },
+        {
+          "jp": "少[すこ]し高[たか]くてもかまいません。",
+          "romaji": "Sukoshi takakute mo kamaimasen.",
+          "hu": "Nem baj, ha kicsit drága."
+        },
+        {
+          "jp": "日本語[にほんご]でも英語[えいご]でもかまいません。",
+          "romaji": "Nihongo demo Eigo demo kamaimasen.",
+          "hu": "Lehet japánul is, angolul is."
+        },
+        {
+          "jp": "写真[しゃしん]を撮[と]ってもかまいませんか。",
+          "romaji": "Shashin o totte mo kamaimasen ka.",
+          "hu": "Nem baj, ha fényképezek?"
+        }
+      ],
+      "notes": [
+        "Ha a válasz nem: すみません、それはちょっと… — a nyílt „nem szabad\" (だめです) csak szabályoknál hangzik el."
+      ]
+    },
+    {
+      "title": "～によって (különbség)",
+      "sub": "…-tól függően, …-nként",
+      "pattern": "főnév + によって + 違[ちが]います / 変[か]わります",
+      "body": "Azt mondja meg, mi szerint tér el valami: országonként, emberenként, naponta más.",
+      "more": [
+        "A によって azt nevezi meg, <b>mi szerint</b> tér el valami. Utána a különbséget kifejező szavak állnak: 違[ちが]います, 変[か]わります, いろいろです, さまざまです.",
+        "A <b>～によっては</b> egy esetet emel ki a sok közül: „van olyan…, aki / ahol…\". Rendszerint ～もいます / ～もあります zárja.",
+        "Ne keverd: <b>について</b> = „-ról\" (téma); <b>によって</b> = „-tól függően\"."
+      ],
+      "examples": [
+        {
+          "jp": "国[くに]によって習慣[しゅうかん]が違[ちが]います。",
+          "romaji": "Kuni ni yotte shūkan ga chigaimasu.",
+          "hu": "Országonként mások a szokások."
+        },
+        {
+          "jp": "人[ひと]によって考[かんが]え方[かた]が違[ちが]います。",
+          "romaji": "Hito ni yotte kangaekata ga chigaimasu.",
+          "hu": "Emberenként más a gondolkodásmód."
+        },
+        {
+          "jp": "日[ひ]によって値段[ねだん]が変[か]わります。",
+          "romaji": "Hi ni yotte nedan ga kawarimasu.",
+          "hu": "Naptól függően változik az ár."
+        },
+        {
+          "jp": "店[みせ]によって値段[ねだん]が違[ちが]います。",
+          "romaji": "Mise ni yotte nedan ga chigaimasu.",
+          "hu": "Boltonként más az ár."
+        },
+        {
+          "jp": "季節[きせつ]によって、景色[けしき]が変[か]わります。",
+          "romaji": "Kisetsu ni yotte, keshiki ga kawarimasu.",
+          "hu": "Évszakonként változik a táj."
+        },
+        {
+          "jp": "人[ひと]によっては、朝[あさ]ごはんを食[た]べない人[ひと]もいます。",
+          "romaji": "Hito ni yotte wa, asagohan o tabenai hito mo imasu.",
+          "hu": "Van, aki nem reggelizik."
+        },
+        {
+          "jp": "方言[ほうげん]は地方[ちほう]によっていろいろです。",
+          "romaji": "Hōgen wa chihō ni yotte iroiro desu.",
+          "hu": "A nyelvjárások vidékenként különböznek."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "国[くに]について習慣[しゅうかん]が違[ちが]います。",
+          "good": "国[くに]によって習慣[しゅうかん]が違[ちが]います。",
+          "why": "について = „-ról\"; a különbség alapját によって jelöli."
+        }
+      ]
+    },
+    {
+      "title": "～によって (eszköz, ok)",
+      "sub": "révén, által, miatt",
+      "pattern": "főnév + によって",
+      "body": "Ugyanez a szerkezet eszközt vagy okot is jelöl, főleg írott, tárgyilagos stílusban: „valami révén\", „valami következtében\".",
+      "more": [
+        "Ugyanez a szerkezet <b>eszközt</b> („valami révén, útján\") és <b>okot</b> („valami következtében\") is jelöl. Hangneme tárgyilagos, írott: hírekben, tanulmányban, hivatalos szövegben gyakori. Beszédben többnyire a で áll a helyén.",
+        "Később, a szenvedő mondatoknál egy negyedik szerepével is találkozol: a cselekvőt jelöli („…által\"; 36. lecke)."
+      ],
+      "tables": [
+        {
+          "caption": "A によって három jelentése",
+          "head": [
+            "Jelentés",
+            "Példa",
+            "Magyarul"
+          ],
+          "rows": [
+            [
+              "különbség",
+              "くに<b>によって</b> ちがいます",
+              "országonként más"
+            ],
+            [
+              "eszköz",
+              "はなしあい<b>によって</b> きめます",
+              "megbeszélés útján dönt"
+            ],
+            [
+              "ok",
+              "たいふう<b>によって</b> とまりました",
+              "a tájfun miatt állt le"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "インターネットによって世界[せかい]が近[ちか]くなりました。",
+          "romaji": "Intānetto ni yotte sekai ga chikaku narimashita.",
+          "hu": "Az internet révén közelebb került a világ."
+        },
+        {
+          "jp": "話[はな]し合[あ]いによって決[き]めましょう。",
+          "romaji": "Hanashiai ni yotte kimemashō.",
+          "hu": "Döntsük el megbeszélés útján."
+        },
+        {
+          "jp": "台風[たいふう]によって電車[でんしゃ]が止[と]まりました。",
+          "romaji": "Taifū ni yotte densha ga tomarimashita.",
+          "hu": "A tájfun miatt leállt a vonat."
+        },
+        {
+          "jp": "練習[れんしゅう]によって、だれでも上手[じょうず]になります。",
+          "romaji": "Renshū ni yotte, dare demo jōzu ni narimasu.",
+          "hu": "Gyakorlással bárki ügyes lesz."
+        },
+        {
+          "jp": "事故[じこ]によって道[みち]が込[こ]んでいます。",
+          "romaji": "Jiko ni yotte michi ga konde imasu.",
+          "hu": "Baleset miatt torlódik a forgalom."
+        }
+      ]
+    },
+    {
+      "title": "～てもらえませんか",
+      "sub": "felkérés egy feladatra — és a válasz",
+      "pattern": "～てもらえませんか → 私[わたし]には、ちょっと… → ～さんなら大丈夫[だいじょうぶ]ですよ",
+      "body": "Ha valakit egy feladatra kérsz fel, a japán beszélgetésnek megszokott menete van: kérés, szabadkozás, biztatás, elfogadás. A szabadkozás itt nem elutasítás, hanem szerénység.",
+      "more": [
+        "A <b>felkérés</b>: ～てもらえませんか, barátnak ～てもらえない？ Előtte bevezetés: お願[ねが]いがあるんですが….",
+        "A <b>szabadkozás</b>: 私[わたし]には、ちょっと… („ez nekem egy kicsit…\"). A felkérő <b>biztat</b>: ～さんなら大丈夫[だいじょうぶ]ですよ („önnek menni fog\"), és könnyít a feltételeken.",
+        "Az <b>elfogadás</b>: じゃあ、やってみます / がんばります. Ha feltételed van, kívánságként mondod: ～てもらえたら、安心[あんしん]なんですが… („megnyugtatna, ha…\").",
+        "A <b>határidő</b>: 締[し]め切[き]りは～なんですが、大丈夫[だいじょうぶ]ですか → ～はちょっと… → では、～じゃなくてもかまいません."
+      ],
+      "examples": [
+        {
+          "jp": "スピーチをしてもらえませんか。",
+          "romaji": "Supīchi o shite moraemasen ka.",
+          "hu": "Tartana egy beszédet?"
+        },
+        {
+          "jp": "私[わたし]には、ちょっと難[むずか]しいと思[おも]いますが…。",
+          "romaji": "Watashi ni wa, chotto muzukashii to omoimasu ga…",
+          "hu": "Azt hiszem, ez nekem egy kicsit nehéz…"
+        },
+        {
+          "jp": "山田[やまだ]さんなら大丈夫[だいじょうぶ]ですよ。",
+          "romaji": "Yamada-san nara daijōbu desu yo.",
+          "hu": "Önnek menni fog, Jamada."
+        },
+        {
+          "jp": "じゃあ、やってみます。",
+          "romaji": "Jā, yatte mimasu.",
+          "hu": "Akkor megpróbálom."
+        },
+        {
+          "jp": "手伝[てつだ]ってもらえたら、安心[あんしん]なんですが…。",
+          "romaji": "Tetsudatte moraetara, anshin na n desu ga…",
+          "hu": "Megnyugtatna, ha segítene valaki…"
+        }
+      ],
+      "notes": [
+        "Ha tényleg nem tudod vállalni, okot is mondasz, és bocsánatot kérsz: 今月[こんげつ]は試験[しけん]があって…。すみません."
+      ],
+      "tip": "A szabadkozás után jön a biztatás — és csak utána az igen."
+    },
+    {
+      "title": "～のほうが自然[しぜん]だと思[おも]います",
+      "sub": "hogyan mondj véleményt más munkájáról?",
+      "pattern": "一[ひと]つだけ… · ～のほうがいいと思[おも]います · なるほど。でも…",
+      "body": "Ha más munkájáról mondasz véleményt, előbb megköszönöd, aztán egy-egy pontot emelsz ki — és azt is véleményként, nem ítéletként.",
+      "more": [
+        "A <b>kritika</b> kicsinek mutatja magát: 一[ひと]つだけ気[き]になりました („csak egy dolog tűnt fel\"). A <b>javítás</b> összehasonlít: ～のほうが自然[しぜん]だと思[おも]います („így természetesebb volna\").",
+        "A <b>javaslat</b> feltételes vagy kérdő formájú: ～たほうが、おもしろいと思[おも]います; ～なくてもいいんじゃないですか.",
+        "Ha <b>nem értesz egyet</b>, előbb elismered a másik szempontját — なるほど („értem\") —, és csak utána mondod a magadét: でも、やはり～と思[おも]います."
+      ],
+      "examples": [
+        {
+          "jp": "一[ひと]つだけ気[き]になりました。",
+          "romaji": "Hitotsu dake ki ni narimashita.",
+          "hu": "Csak egy dolog tűnt fel."
+        },
+        {
+          "jp": "意味[いみ]はわかりますが、こちらのほうが自然[しぜん]だと思[おも]います。",
+          "romaji": "Imi wa wakarimasu ga, kochira no hō ga shizen da to omoimasu.",
+          "hu": "Érthető, de szerintem így természetesebb."
+        },
+        {
+          "jp": "写真[しゃしん]があったほうが、おもしろいと思[おも]います。",
+          "romaji": "Shashin ga atta hō ga, omoshiroi to omoimasu.",
+          "hu": "Szerintem érdekesebb volna fényképpel."
+        },
+        {
+          "jp": "なるほど。でも、やはり説明[せつめい]も必要[ひつよう]だと思[おも]います。",
+          "romaji": "Naruhodo. Demo, yahari setsumei mo hitsuyō da to omoimasu.",
+          "hu": "Értem. De szerintem azért magyarázat is kell."
+        },
+        {
+          "jp": "変[へん]なところがあったら、教[おし]えてください。",
+          "romaji": "Hen na tokoro ga attara, oshiete kudasai.",
+          "hu": "Ha valahol furcsa, szóljon!"
+        }
+      ],
+      "notes": [
+        "A <b>気[き]になります</b> annyit tesz: „feltűnik, szöget üt a fejembe\" — sokkal szelídebb, mint azt mondani, hogy valami hibás."
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "突然[とつぜん]すみません。",
+      "romaji": "Totsuzen sumimasen.",
+      "hu": "Elnézést, hogy így váratlanul megszólítom."
+    },
+    {
+      "jp": "お願[ねが]いしたいことがあるんですが…。",
+      "romaji": "Onegai shitai koto ga aru n desu ga…",
+      "hu": "Lenne egy kérésem…"
+    },
+    {
+      "jp": "私[わたし]には、ちょっと…。",
+      "romaji": "Watashi ni wa, chotto…",
+      "hu": "Ez nekem egy kicsit…",
+      "note": "Szabadkozás: szerényen jelzed, hogy a feladat nehéznek tűnik."
+    },
+    {
+      "jp": "締[し]め切[き]りはいつですか。",
+      "romaji": "Shimekiri wa itsu desu ka.",
+      "hu": "Mikor van a határidő?"
+    },
+    {
+      "jp": "いつでも連絡[れんらく]してください。",
+      "romaji": "Itsu demo renraku shite kudasai.",
+      "hu": "Bármikor keressen nyugodtan!"
+    },
+    {
+      "jp": "お忙[いそが]しいのに、すみません。",
+      "romaji": "O-isogashii noni, sumimasen.",
+      "hu": "Elnézést, hogy zavarom, amikor ennyi a dolga."
+    },
+    {
+      "jp": "なるほど。",
+      "romaji": "Naruhodo.",
+      "hu": "Ja, értem!"
+    },
+    {
+      "jp": "いえいえ。",
+      "romaji": "Ie ie.",
+      "hu": "Ugyan, szóra sem érdemes."
+    },
+    {
+      "jp": "今日[きょう]はハンガリーの料理[りょうり]について紹介[しょうかい]します。",
+      "romaji": "Kyō wa Hangarī no ryōri ni tsuite shōkai shimasu.",
+      "hu": "Ma a magyar konyhát mutatom be."
+    },
+    {
+      "jp": "よろしくお願[ねが]いします。",
+      "romaji": "Yoroshiku onegai shimasu.",
+      "hu": "Előre is köszönöm.",
+      "note": "Közös munka elején mindkét fél mondja."
+    }
+  ],
+  "words": [
+    {
+      "title": "Közös munka",
+      "items": [
+        {
+          "jp": "記事[きじ]",
+          "romaji": "kiji",
+          "hu": "cikk"
+        },
+        {
+          "jp": "原稿[げんこう]",
+          "romaji": "genkō",
+          "hu": "kézirat"
+        },
+        {
+          "jp": "締[し]め切[き]り",
+          "romaji": "shimekiri",
+          "hu": "határidő"
+        },
+        {
+          "jp": "説明[せつめい]",
+          "romaji": "setsumei",
+          "hu": "magyarázat"
+        },
+        {
+          "jp": "感想[かんそう]",
+          "romaji": "kansō",
+          "hu": "benyomás, személyes vélemény"
+        },
+        {
+          "jp": "意見[いけん]",
+          "romaji": "iken",
+          "hu": "vélemény"
+        },
+        {
+          "jp": "チェックします",
+          "romaji": "chekku shimasu",
+          "hu": "átnéz, ellenőriz"
+        },
+        {
+          "jp": "直[なお]します",
+          "romaji": "naoshimasu",
+          "hu": "kijavít"
+        },
+        {
+          "jp": "連絡[れんらく]します",
+          "romaji": "renraku shimasu",
+          "hu": "értesít, jelentkezik"
+        },
+        {
+          "jp": "安心[あんしん]します",
+          "romaji": "anshin shimasu",
+          "hu": "megnyugszik"
+        }
+      ]
+    },
+    {
+      "title": "A kultúráról",
+      "items": [
+        {
+          "jp": "文化[ぶんか]",
+          "romaji": "bunka",
+          "hu": "kultúra"
+        },
+        {
+          "jp": "習慣[しゅうかん]",
+          "romaji": "shūkan",
+          "hu": "szokás"
+        },
+        {
+          "jp": "伝統的[でんとうてき]な",
+          "romaji": "dentōteki na",
+          "hu": "hagyományos"
+        },
+        {
+          "jp": "行事[ぎょうじ]",
+          "romaji": "gyōji",
+          "hu": "ünnep, rendezvény"
+        },
+        {
+          "jp": "民族衣装[みんぞくいしょう]",
+          "romaji": "minzoku ishō",
+          "hu": "népviselet"
+        },
+        {
+          "jp": "地方[ちほう]",
+          "romaji": "chihō",
+          "hu": "vidék, régió"
+        },
+        {
+          "jp": "特徴[とくちょう]",
+          "romaji": "tokuchō",
+          "hu": "jellegzetesség"
+        },
+        {
+          "jp": "現在[げんざい]",
+          "romaji": "genzai",
+          "hu": "jelenleg"
+        },
+        {
+          "jp": "昔[むかし]",
+          "romaji": "mukashi",
+          "hu": "régen"
+        }
+      ]
+    },
+    {
+      "title": "Az írás kötőszavai",
+      "items": [
+        {
+          "jp": "たとえば",
+          "romaji": "tatoeba",
+          "hu": "például"
+        },
+        {
+          "jp": "その中[なか]でも",
+          "romaji": "sono naka demo",
+          "hu": "azok közül is"
+        },
+        {
+          "jp": "だんだん",
+          "romaji": "dandan",
+          "hu": "fokozatosan"
+        },
+        {
+          "jp": "ほとんど",
+          "romaji": "hotondo",
+          "hu": "szinte teljesen"
+        },
+        {
+          "jp": "やはり",
+          "romaji": "yahari",
+          "hu": "mégis; ahogy várható"
+        },
+        {
+          "jp": "できれば",
+          "romaji": "dekireba",
+          "hu": "ha lehet"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Szabadkozni illik",
+      "text": "Ha egy japánt megdicsérnek vagy felkérnek valamire, először többnyire <b>szabadkozik</b>: „nekem ez nem megy\", „még messze nem tudok jól\". Ez nem hamis szerénység, hanem udvariasság: aki rögtön igent mond, az magabiztosabbnak mutatja magát, mint illik. A felkérő biztat, a felkért másodszorra elfogadja — és onnantól mindent megtesz, hogy jól sikerüljön."
+    },
+    {
+      "title": "Nyers tojás a rizsen",
+      "text": "A japán reggeli egyik kedvence a forró rizsre ütött <b>nyers tojás</b>, szójaszósszal; a vékonyra szelt, főtt marhahúst is nyers tojásba mártják. Ez azért lehetséges, mert a boltban árult tojást nyers fogyasztásra szánják, és szigorúan ellenőrzik. A külföldi először meghökken — a japán vendég pedig azon, hogy másutt ezt nem merik megenni. Szokások dolgában minden „attól függ\": 国[くに]によって違[ちが]います."
+    },
+    {
+      "title": "Az orrfújás",
+      "text": "Japánban illetlenség mások előtt hangosan <b>orrot fújni</b>, különösen étkezés közben. Aki náthás, inkább szipog, vagy félrevonul; cserébe maszkot visel, hogy ne fertőzzön. A magyar szemnek a szipogás a zavaró, a japánnak a zsebkendő — jó példa arra, hogy az udvariasság kultúránként mást jelent."
+    },
+    {
+      "title": "A vacsora a főétkezés",
+      "text": "A japán családban a nap legfontosabb étkezése a <b>vacsora</b>: rizs, leves és több kisebb fogás, minden este frissen főzve. A hideg vacsora — szendvics, felvágott — egy japánnak hiányérzetet kelt. A hagyományos terítés elve: egy leves, három fogás, mellé rizs."
+    }
+  ],
+  "reading": {
+    "title": "大学祭[だいがくさい]のポスター",
+    "titleHu": "Plakát az egyetemi fesztiválra",
+    "text": [
+      {
+        "jp": "来月[らいげつ]の大学祭[だいがくさい]で、わたしたちのクラスはハンガリー料理[りょうり]の店[みせ]を出[だ]します。",
+        "hu": "A jövő havi egyetemi fesztiválon az osztályunk magyar ételeket árul."
+      },
+      {
+        "jp": "わたしはポスターを作[つく]りました。三時間[さんじかん]かかったのに、あまり上手[じょうず]にできませんでした。",
+        "hu": "Én készítettem a plakátot. Három órámba telt, mégsem sikerült valami jól."
+      },
+      {
+        "jp": "ケンさんに見[み]せて、「日本語[にほんご]を直[なお]してもらえませんか」と頼[たの]みました。",
+        "hu": "Megmutattam Kennek, és megkértem: „Kijavítanád a japánomat?\"",
+        "par": true
+      },
+      {
+        "jp": "ケンさんは「『食[た]べれます』より『食[た]べられます』のほうが自然[しぜん]だと思[おも]うよ」と言[い]いました。",
+        "hu": "Ken azt mondta: „Szerintem a »taberaremasu« természetesebb, mint a »taberemasu«.\""
+      },
+      {
+        "jp": "好[す]きな色[いろ]は人[ひと]によって違[ちが]いますから、色[いろ]は変[か]えなくてもかまいません。",
+        "hu": "Hogy ki milyen színt szeret, az emberenként más, úgyhogy a színeken nem kell változtatni."
+      },
+      {
+        "jp": "「字[じ]をもう少[すこ]し大[おお]きくしてもかまいませんか。」「うん、そのほうがいいね。」",
+        "hu": "„Nem baj, ha a betűket kicsit nagyobbra veszem?\" „Sőt, úgy jobb lesz.\""
+      },
+      {
+        "jp": "ケンさんのアドバイスによって、ポスターはずっとよくなりました。",
+        "hu": "Ken tanácsainak köszönhetően a plakát sokkal jobb lett.",
+        "par": true
+      }
+    ],
+    "words": [
+      {
+        "jp": "大学祭[だいがくさい]",
+        "hu": "egyetemi fesztivál"
+      },
+      {
+        "jp": "ポスター",
+        "hu": "plakát"
+      },
+      {
+        "jp": "店[みせ]を出[だ]します",
+        "hu": "standot állít"
+      },
+      {
+        "jp": "直[なお]します",
+        "hu": "kijavít"
+      },
+      {
+        "jp": "頼[たの]みます",
+        "hu": "megkér"
+      },
+      {
+        "jp": "自然[しぜん]",
+        "hu": "természetes"
+      },
+      {
+        "jp": "違[ちが]います",
+        "hu": "különbözik"
+      },
+      {
+        "jp": "変[か]えます",
+        "hu": "megváltoztat"
+      },
+      {
+        "jp": "字[じ]",
+        "hu": "betű, írásjegy"
+      },
+      {
+        "jp": "ずっと",
+        "hu": "sokkal"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mit árul az osztály a fesztiválon?",
+        "a": "Magyar ételeket",
+        "wrong": [
+          "Japán ételeket",
+          "Plakátokat",
+          "Használt könyveket"
+        ],
+        "why": "ハンガリー料理[りょうり]の店[みせ]を出[だ]します."
+      },
+      {
+        "q": "Mi volt a baj a plakáttal?",
+        "a": "Sokáig készült, mégsem lett jó",
+        "wrong": [
+          "Túl hamar elkészült",
+          "Elveszett a fesztivál előtt",
+          "Túl nagyra sikerült"
+        ],
+        "why": "三時間[さんじかん]かかったのに、あまり上手[じょうず]にできませんでした: a のに csalódott „mégis, pedig\"."
+      },
+      {
+        "q": "Mit kért Anna Kentől?",
+        "a": "Hogy javítsa ki a japánját",
+        "wrong": [
+          "Hogy rajzolja újra a plakátot",
+          "Hogy válasszon más színeket",
+          "Hogy fordítsa le magyarra"
+        ],
+        "why": "日本語[にほんご]を直[なお]してもらえませんか: a ～てもらえませんか udvarias kérés."
+      },
+      {
+        "q": "Min nem kell változtatni?",
+        "a": "A színeken",
+        "wrong": [
+          "A betűk méretén",
+          "A japán szövegen",
+          "A plakát méretén"
+        ],
+        "why": "色[いろ]は変[か]えなくてもかまいません: a ～なくてもかまいません = nem baj, ha nem. A betűket viszont nagyobbra veszik."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Bevettem a gyógyszert, mégsem megy le a lázam.\" Mi hiányzik?",
+      "jp": "薬[くすり]を飲[の]んだ＿、熱[ねつ]が下[さ]がりません。",
+      "a": "のに",
+      "wrong": [
+        "ので",
+        "から",
+        "なら"
+      ],
+      "why": "A várttal ellentétes eredmény: のに."
+    },
+    {
+      "point": 1,
+      "q": "„Vasárnap van, mégis dolgoznom kell.\" Mi hiányzik?",
+      "jp": "日曜日[にちようび]＿のに、働[はたら]かなければなりません。",
+      "a": "な",
+      "wrong": [
+        "だ",
+        "の",
+        "で"
+      ],
+      "why": "Főnév után: なのに."
+    },
+    {
+      "point": 1,
+      "q": "Mit jelent: 約束[やくそく]したのに、彼[かれ]は来[き]ませんでした。",
+      "a": "Megígérte, mégsem jött el.",
+      "wrong": [
+        "Megígérte, ezért eljött.",
+        "Ha megígéri, eljön.",
+        "Nem ígérte meg, ezért nem jött el."
+      ],
+      "why": "A のに csalódást fejez ki: pedig megígérte."
+    },
+    {
+      "point": 2,
+      "q": "„Nem baj, ha nem írja oda a nevét.\" Mi hiányzik?",
+      "jp": "名前[なまえ]は書[か]か＿かまいません。",
+      "a": "なくても",
+      "wrong": [
+        "なければ",
+        "なくては",
+        "ないと"
+      ],
+      "why": "Nem kötelező: ～なくてもかまいません."
+    },
+    {
+      "point": 3,
+      "q": "„Nem baj, ha ideülök?\" Mi hiányzik?",
+      "jp": "ここに＿かまいませんか。",
+      "a": "座[すわ]っても",
+      "wrong": [
+        "座[すわ]っては",
+        "座[すわ]ると",
+        "座[すわ]れば"
+      ],
+      "why": "Engedély: て-alak + もかまいません."
+    },
+    {
+      "point": 4,
+      "q": "„Országonként mások a szokások.\" Mi hiányzik?",
+      "jp": "国[くに]＿習慣[しゅうかん]が違[ちが]います。",
+      "a": "によって",
+      "wrong": [
+        "について",
+        "にとって",
+        "として"
+      ],
+      "why": "Mi szerint különbözik: ～によって."
+    },
+    {
+      "point": 4,
+      "q": "Mit jelent: 日[ひ]によって値段[ねだん]が変[か]わります。",
+      "a": "Naptól függően változik az ár.",
+      "wrong": [
+        "Minden nap ugyanannyi az ár.",
+        "Ma megváltozott az ár.",
+        "Az árról naponta beszélünk."
+      ],
+      "why": "～によって変[か]わります: aszerint változik."
+    },
+    {
+      "point": 5,
+      "q": "„Az internet révén közelebb került a világ.\" Mi hiányzik?",
+      "jp": "インターネット＿世界[せかい]が近[ちか]くなりました。",
+      "a": "によって",
+      "wrong": [
+        "について",
+        "のに",
+        "までに"
+      ],
+      "why": "Eszköz, ok: ～によって."
+    },
+    {
+      "point": 1,
+      "q": "Melyik mondat helyes? (A のに után nem állhat kérés, javaslat vagy szándék.)",
+      "a": "勉強[べんきょう]したのに、試験[しけん]に落[お]ちました。",
+      "wrong": [
+        "寒[さむ]いのに、窓[まど]を閉[し]めてください。",
+        "暇[ひま]なのに、遊[あそ]びに行[い]きましょう。",
+        "雨[あめ]なのに、傘[かさ]を持[も]っていくつもりです。"
+      ],
+      "why": "A のに tényt állít szembe egy váratlan ténnyel."
+    },
+    {
+      "point": 3,
+      "q": "„Nem baj, ha kicsit késik.\" Mi hiányzik?",
+      "jp": "少[すこ]し遅[おく]れても＿。",
+      "a": "かまいません",
+      "wrong": [
+        "いけません",
+        "なりません",
+        "ちがいません"
+      ],
+      "why": "～てもかまいません: megengedett."
+    },
+    {
+      "point": 1,
+      "q": "Melyik mondat helyes?",
+      "a": "日曜日[にちようび]なのに、学校[がっこう]へ行[い]きます。",
+      "wrong": [
+        "日曜日[にちようび]だのに、学校[がっこう]へ行[い]きます。",
+        "日曜日[にちようび]のに、学校[がっこう]へ行[い]きます。",
+        "日曜日[にちようび]でのに、学校[がっこう]へ行[い]きます。"
+      ],
+      "why": "Főnév után なのに áll."
+    },
+    {
+      "point": 1,
+      "q": "Mit jelent: 言[い]ってくれればよかったのに。",
+      "a": "Bárcsak szóltál volna!",
+      "wrong": [
+        "Jó, hogy szóltál.",
+        "Kérlek, szólj majd!",
+        "Nem kellett volna szólnod."
+      ],
+      "why": "A ～ばよかったのに sajnálkozás: nem történt meg, pedig jó lett volna."
+    },
+    {
+      "point": 1,
+      "q": "Melyik mondat fejez ki megtörtént tényt és csalódást?",
+      "a": "薬[くすり]を飲[の]んだのに、治[なお]りません。",
+      "wrong": [
+        "薬[くすり]を飲[の]んでも、治[なお]りません。",
+        "薬[くすり]を飲[の]めば、治[なお]ります。",
+        "薬[くすり]を飲[の]んだら、治[なお]ります。"
+      ],
+      "why": "A のに előtt tény áll: bevettem — mégsem gyógyultam meg."
+    },
+    {
+      "point": 2,
+      "q": "„Nem baj, ha nem ma válaszol.\" Mi hiányzik?",
+      "jp": "返事[へんじ]は今日[きょう]＿かまいません。",
+      "a": "じゃなくても",
+      "wrong": [
+        "なくても",
+        "じゃないても",
+        "くなくても"
+      ],
+      "why": "Főnév után: じゃなくても."
+    },
+    {
+      "point": 2,
+      "q": "„Nem kell megírni.\" Melyik mondat jelenti ezt?",
+      "a": "書[か]かなくてもいいです。",
+      "wrong": [
+        "書[か]いてはいけません。",
+        "書[か]かなければなりません。",
+        "書[か]いてもいいです。"
+      ],
+      "why": "～なくてもいいです: nem kötelező."
+    },
+    {
+      "point": 3,
+      "q": "„Lehet japánul is, angolul is.\" Mi hiányzik?",
+      "jp": "日本語[にほんご]でも英語[えいご]でも＿。",
+      "a": "かまいません",
+      "wrong": [
+        "かまいます",
+        "なりません",
+        "いけません"
+      ],
+      "why": "A かまいません („nem gond\") mindig tagadó alakban áll."
+    },
+    {
+      "point": 4,
+      "q": "„Van, aki nem reggelizik.\" Mi hiányzik?",
+      "jp": "人[ひと]＿、朝[あさ]ごはんを食[た]べない人[ひと]もいます。",
+      "a": "によっては",
+      "wrong": [
+        "については",
+        "にとっては",
+        "によると"
+      ],
+      "why": "A によっては egy esetet emel ki a sok közül: „van, aki…\"."
+    },
+    {
+      "point": 6,
+      "q": "Felkérnek valamire, és azt feleled: 私[わたし]には、ちょっと…。 Mit fejezel ki?",
+      "a": "Szabadkozol: a feladat nehéznek tűnik.",
+      "wrong": [
+        "Kérsz belőle egy keveset.",
+        "Azt kéred, várjanak egy kicsit.",
+        "Azt mondod, neked is van egy kevés."
+      ],
+      "why": "Félbehagyott mondat: szerény szabadkozás."
+    },
+    {
+      "point": 6,
+      "q": "Hogyan biztatod azt, aki szabadkozik?",
+      "a": "山田[やまだ]さんなら大丈夫[だいじょうぶ]ですよ。",
+      "wrong": [
+        "しかたがないですね。",
+        "それは困[こま]りましたね。",
+        "無理[むり]に決[き]まっています。"
+      ],
+      "why": "～さんなら大丈夫[だいじょうぶ]: „önnek menni fog\"."
+    },
+    {
+      "point": 1,
+      "q": "Miért furcsa ez a mondat: 辛[から]いのに、おいしいです。",
+      "a": "Mert a のに azt sugallja: a csípős ételtől nem várnánk, hogy finom.",
+      "wrong": [
+        "Mert a のに után nem állhat melléknév.",
+        "Mert い-melléknév nem állhat a のに előtt.",
+        "Mert a mondatból hiányzik az ige."
+      ],
+      "why": "A のに váratlan ellentétet fejez ki; semleges összekapcsolásra て-alak való."
+    }
+  ]
+}

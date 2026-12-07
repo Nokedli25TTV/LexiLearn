@@ -1,0 +1,1118 @@
+{
+  "id": "l19",
+  "no": 19,
+  "book": "Dekiru 1",
+  "title": "Úton",
+  "lead": "Megmondod, mit kell megtenned és mit nem, elmondod, hogyan és merre mész, eligazodsz a tömegközlekedésben, és kifejezed, hogy valamiből csak ennyi van.",
+  "cando": [
+    "Megmondod, mit kell megtenned, és mit nem kötelező.",
+    "Útbaigazítást adsz és kérsz: merre, min át, hol kell leszállni.",
+    "Elmagyarázod a jegyek és a közlekedés szabályait.",
+    "Kifejezed, hogy valamiből csak kevés van, és ajánlasz egy nevezetességet."
+  ],
+  "intro": [
+    "A lecke gerince a <b>kötelesség</b>: ～なければなりません („kell\") és a párja, a ～なくてもいいです („nem kell\"). A „kell\" japánul hosszú és furcsán épül fel: szó szerint azt mondja, „ha nem teszem meg, az nem megy\". Kettős tagadás, amelyből állítás lesz. Ha a szerkezetet egyszer megérted, a hossza már nem zavar.",
+    "A másik téma a <b>mozgás</b>: hogyan mész (～ていきます), és min haladsz át. Itt a <b>を</b> partikula új arcát ismered meg: nemcsak tárgyat jelöl, hanem azt a <b>helyet is, amelyen áthaladsz</b> (橋[はし]を渡[わた]ります) vagy <b>amelyet elhagysz</b> (電車[でんしゃ]を降[お]ります). A lecke végén összefoglaló táblázatot találsz a hely partikuláiról.",
+    "Végül két apró, de fontos szó: <b>だけ</b> és <b>しか</b>. Mindkettő „csak\", de a しか azt is elárulja, hogy keveselled."
+  ],
+  "dialogue": {
+    "title": "Megérkezés Budapestre",
+    "scene": "Jui megérkezett Magyarországra. Anna a pályaudvaron várja, és együtt indulnak a városba.",
+    "lines": [
+      {
+        "who": "Anna",
+        "jp": "ユイさん、ようこそハンガリーへ。",
+        "romaji": "Yui-san, yōkoso Hangarī e.",
+        "hu": "Jui, Isten hozott Magyarországon!"
+      },
+      {
+        "who": "Jui",
+        "jp": "遅[おく]れて本当[ほんとう]にすみませんでした。",
+        "romaji": "Okurete hontō ni sumimasen deshita.",
+        "hu": "Igazán sajnálom, hogy késtem."
+      },
+      {
+        "who": "Anna",
+        "jp": "大丈夫[だいじょうぶ]です。いつもは歩[ある]いていきますが、今日[きょう]は荷物[にもつ]がありますから、地下鉄[ちかてつ]に乗[の]っていきましょう。",
+        "romaji": "Daijōbu desu. Itsumo wa aruite ikimasu ga, kyō wa nimotsu ga arimasu kara, chikatetsu ni notte ikimashō.",
+        "hu": "Semmi baj. Máskor gyalog megyek, de ma csomag is van, úgyhogy menjünk metróval."
+      },
+      {
+        "who": "Jui",
+        "jp": "この切符[きっぷ]は地下鉄[ちかてつ]しか乗[の]ることができませんか。",
+        "romaji": "Kono kippu wa chikatetsu shika noru koto ga dekimasen ka.",
+        "hu": "Ezzel a jeggyel csak metróra lehet felszállni?"
+      },
+      {
+        "who": "Anna",
+        "jp": "いいえ、バスにも乗[の]ることができますよ。でも、乗[の]るまえに、この機械[きかい]に入[い]れなければなりません。",
+        "romaji": "Iie, basu ni mo noru koto ga dekimasu yo. Demo, noru mae ni, kono kikai ni irenakereba narimasen.",
+        "hu": "Nem, buszra is jó. De felszállás előtt be kell dugni ebbe a gépbe."
+      },
+      {
+        "who": "Jui",
+        "jp": "あそこにいる人[ひと]たちは？",
+        "romaji": "Asoko ni iru hitotachi wa?",
+        "hu": "És azok az emberek ott?"
+      },
+      {
+        "who": "Anna",
+        "jp": "切符[きっぷ]を見[み]る人[ひと]です。あの人[ひと]たちに切符[きっぷ]を見[み]せなければなりません。",
+        "romaji": "Kippu o miru hito desu. Ano hitotachi ni kippu o misenakereba narimasen.",
+        "hu": "Ők az ellenőrök. Nekik meg kell mutatni a jegyet."
+      },
+      {
+        "who": "Jui",
+        "jp": "へえ、日本[にほん]と違[ちが]いますね。切符[きっぷ]を買[か]わなくてもいい人[ひと]もいますか。",
+        "romaji": "Hee, Nihon to chigaimasu ne. Kippu o kawanakute mo ii hito mo imasu ka.",
+        "hu": "Nahát, ez más, mint Japánban. Van, akinek nem kell jegyet vennie?"
+      },
+      {
+        "who": "Anna",
+        "jp": "ええ、小[ちい]さい子[こ]どもは買[か]わなくてもいいです。",
+        "romaji": "Ee, chiisai kodomo wa kawanakute mo ii desu.",
+        "hu": "Igen, a kisgyerekeknek nem kell."
+      },
+      {
+        "who": "Jui",
+        "jp": "どこで降[お]りますか。",
+        "romaji": "Doko de orimasu ka.",
+        "hu": "Hol szállunk le?"
+      },
+      {
+        "who": "Anna",
+        "jp": "三[みっ]つ目[め]の駅[えき]で地下鉄[ちかてつ]を降[お]りて、橋[はし]を渡[わた]ります。そこから五分[ごふん]だけです。",
+        "romaji": "Mittsume no eki de chikatetsu o orite, hashi o watarimasu. Soko kara gofun dake desu.",
+        "hu": "A harmadik megállónál leszállunk a metróról, és átmegyünk a hídon. Onnan már csak öt perc."
+      }
+    ],
+    "notes": [
+      "Anna azt mondja: いつも<b>は</b>歩[ある]いていきますが、今日[きょう]<b>は</b>… A két は szembeállít: máskor így, ma viszont úgy.",
+      "A <b>地下鉄[ちかてつ]しか乗[の]ることができませんか</b> mondatban a しか tagadó igét kér: „a metrón kívül semmire nem lehet?\". A válaszban a に megmarad a も előtt: バス<b>にも</b>.",
+      "A <b>三[みっ]つ目[め]</b> („harmadik\") a ～目[め] képzővel készül: bármely számlálós szám után sorszámnevet ad (二[ふた]つ目[め]の角[かど] = a második sarok).",
+      "A jármű, amelyre felszállsz, <b>に</b>-t kap (地下鉄[ちかてつ]<b>に</b>乗[の]ります); amelyről leszállsz, <b>を</b>-t (地下鉄[ちかてつ]<b>を</b>降[お]ります).",
+      "Az utolsó mondatban a <b>だけ</b> jó hír: „már csak öt perc\". Ugyanez しか-val panasz volna."
+    ]
+  },
+  "points": [
+    {
+      "title": "～なければなりません",
+      "sub": "kell",
+      "pattern": "ない-alak: ない → なければなりません",
+      "body": "Kötelességet fejez ki. A ない-alak végéről elhagyod a い-t, és jön a <b>ければなりません</b>: 行[い]かない → 行[い]かなければなりません. Szó szerint: „ha nem megyek, az nem lesz jó\".",
+      "more": [
+        "A szerkezet két részből áll: <b>～なければ</b> („ha nem …\") + <b>なりません</b> („nem megy, nem lehet\"). Együtt: „ha nem teszem meg, az nem megy\" = <b>meg kell tennem</b>.",
+        "Képzése: vedd a ない-alakot, és a végi <b>い</b> helyére tedd: <b>ければなりません</b>. 行[い]かな<b>い</b> → 行[い]かな<b>ければなりません</b>.",
+        "A kötelesség lehet szabály, törvény, körülmény vagy saját belátás. Beszédben rövidebb változatai élnek: <b>～なきゃ</b>, <b>～なくちゃ</b> (行[い]かなきゃ = mennem kell)."
+      ],
+      "tables": [
+        {
+          "caption": "A „kell\" képzése",
+          "head": [
+            "Szótári alak",
+            "ない-alak",
+            "～なければなりません"
+          ],
+          "rows": [
+            [
+              "いく",
+              "いかな<b>い</b>",
+              "いかな<b>ければなりません</b>"
+            ],
+            [
+              "のむ",
+              "のまない",
+              "のまなければなりません"
+            ],
+            [
+              "みせる",
+              "みせない",
+              "みせなければなりません"
+            ],
+            [
+              "する",
+              "しない",
+              "しなければなりません"
+            ],
+            [
+              "くる",
+              "こない",
+              "こなければなりません"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "毎日[まいにち]薬[くすり]を飲[の]まなければなりません。",
+          "romaji": "Mainichi kusuri o nomanakereba narimasen.",
+          "hu": "Minden nap be kell vennem a gyógyszert."
+        },
+        {
+          "jp": "あした早[はや]く起[お]きなければなりません。",
+          "romaji": "Ashita hayaku okinakereba narimasen.",
+          "hu": "Holnap korán kell kelnem."
+        },
+        {
+          "jp": "七時[しちじ]までに駅[えき]へ行[い]かなければなりません。",
+          "romaji": "Shichiji made ni eki e ikanakereba narimasen.",
+          "hu": "Hét óráig az állomásra kell érnem."
+        },
+        {
+          "jp": "切符[きっぷ]を見[み]せなければなりません。",
+          "romaji": "Kippu o misenakereba narimasen.",
+          "hu": "Meg kell mutatni a jegyet."
+        },
+        {
+          "jp": "宿題[しゅくだい]をしなければなりません。",
+          "romaji": "Shukudai o shinakereba narimasen.",
+          "hu": "Meg kell csinálnom a házi feladatot."
+        }
+      ],
+      "notes": [
+        "A kérdésre (～なければなりませんか) az igenlő válasz: はい、～てください vagy はい、～なければなりません; a tagadó: いいえ、～なくてもいいです.",
+        "A magyar „ezt feltétlenül meg kell nézned!\" típusú lelkes ajánlás <b>nem</b> ez a szerkezet: az ぜひ見[み]てください."
+      ],
+      "mistakes": [
+        {
+          "bad": "行[い]きなければなりません。",
+          "good": "行[い]かなければなりません。",
+          "why": "A szerkezet a ない-alakból indul (行[い]かない), nem a ます-tőből."
+        },
+        {
+          "bad": "行[い]かないければなりません。",
+          "good": "行[い]かなければなりません。",
+          "why": "A ない végi い-je leesik, és a helyére kerül a ければ."
+        }
+      ]
+    },
+    {
+      "title": "～なくてもいいです",
+      "sub": "nem kell",
+      "pattern": "ない-alak: ない → なくてもいいです",
+      "body": "A „kell\" ellentéte: nem kötelező. Szintén a ない-alakból indul: 来[こ]ない → 来[こ]なくてもいいです.",
+      "more": [
+        "A <b>～なくてもいいです</b> szó szerint: „ha nem teszem meg, az is jó\". Azt jelenti: <b>nem kötelező</b>, megteheted, de nem muszáj.",
+        "Képzése: a ない-alak végi <b>い</b> helyére <b>くてもいいです</b> kerül. Ez ugyanaz a ～てもいい szerkezet, mint az engedélynél, csak tagadó igével.",
+        "A négy alapszerkezet rendszert alkot: engedély és kötelesség, mindkettő állítva és tagadva."
+      ],
+      "tables": [
+        {
+          "caption": "Szabad, tilos, kell, nem kell",
+          "head": [
+            "Jelentés",
+            "Szerkezet",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "szabad",
+              "て-alak + もいいです",
+              "いっ<b>てもいいです</b>"
+            ],
+            [
+              "tilos",
+              "て-alak + はいけません",
+              "いっ<b>てはいけません</b>"
+            ],
+            [
+              "kell",
+              "ない → なければなりません",
+              "いか<b>なければなりません</b>"
+            ],
+            [
+              "nem kell",
+              "ない → なくてもいいです",
+              "いか<b>なくてもいいです</b>"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "あしたは来[こ]なくてもいいです。",
+          "romaji": "Ashita wa konakute mo ii desu.",
+          "hu": "Holnap nem kell jönnöd."
+        },
+        {
+          "jp": "急[いそ]がなくてもいいですよ。",
+          "romaji": "Isoganakute mo ii desu yo.",
+          "hu": "Nem kell sietned."
+        },
+        {
+          "jp": "全部[ぜんぶ]食[た]べなくてもいいです。",
+          "romaji": "Zenbu tabenakute mo ii desu.",
+          "hu": "Nem kell mindet megenned."
+        },
+        {
+          "jp": "子[こ]どもは切符[きっぷ]を買[か]わなくてもいいです。",
+          "romaji": "Kodomo wa kippu o kawanakute mo ii desu.",
+          "hu": "A gyerekeknek nem kell jegyet venniük."
+        },
+        {
+          "jp": "土曜日[どようび]は学校[がっこう]へ行[い]かなくてもいいです。",
+          "romaji": "Doyōbi wa gakkō e ikanakute mo ii desu.",
+          "hu": "Szombaton nem kell iskolába menni."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "行[い]かないてもいいです。",
+          "good": "行[い]かなくてもいいです。",
+          "why": "A ない végi い-je くて-re vált: なくてもいい."
+        }
+      ],
+      "tip": "Ne keverd: ～てはいけません = tilos · ～なくてもいいです = nem kötelező."
+    },
+    {
+      "title": "～ていきます",
+      "sub": "hogyan megyek",
+      "pattern": "ige て-alak + いきます",
+      "body": "A て-alak megmondja, <i>hogyan</i> vagy <i>mivel</i> együtt mész: gyalog, valamit víve, valakit kísérve.",
+      "more": [
+        "A て-alak itt azt mondja meg, <b>milyen módon</b> történik a mozgás: mit csinálsz közben, vagy mit viszel magaddal. Magyarul gyakran határozói igenév: „gyalogolva megy\", „sietve megy\".",
+        "Három gyakori fajtája: <b>hogyan</b> (歩[ある]いていきます, 走[はし]っていきます, 乗[の]っていきます) · <b>mit viszel</b> (持[も]っていきます = visz, 持[も]ってきます = hoz) · <b>kit viszel</b> (連[つ]れていきます = elvisz valakit, 連[つ]れてきます = elhoz valakit).",
+        "Ugyanígy működik a <b>きます</b> és a <b>かえります</b> is: 歩[ある]いてきました (gyalog jöttem), 走[はし]ってかえります (futva megyek haza)."
+      ],
+      "tables": [
+        {
+          "caption": "Visz és hoz",
+          "head": [
+            "",
+            "oda (いきます)",
+            "ide (きます)"
+          ],
+          "rows": [
+            [
+              "tárgyat",
+              "もって いきます — visz",
+              "もって きます — hoz"
+            ],
+            [
+              "embert, állatot",
+              "つれて いきます — elvisz",
+              "つれて きます — elhoz"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "駅[えき]まで歩[ある]いていきます。",
+          "romaji": "Eki made aruite ikimasu.",
+          "hu": "Az állomásig gyalog megyek."
+        },
+        {
+          "jp": "傘[かさ]を持[も]っていきます。",
+          "romaji": "Kasa o motte ikimasu.",
+          "hu": "Viszek esernyőt."
+        },
+        {
+          "jp": "友[とも]だちを連[つ]れていきます。",
+          "romaji": "Tomodachi o tsurete ikimasu.",
+          "hu": "Elviszem a barátomat is."
+        },
+        {
+          "jp": "地下鉄[ちかてつ]に乗[の]っていきましょう。",
+          "romaji": "Chikatetsu ni notte ikimashō.",
+          "hu": "Menjünk metróval!"
+        },
+        {
+          "jp": "パーティーにケーキを持[も]ってきてください。",
+          "romaji": "Pātī ni kēki o motte kite kudasai.",
+          "hu": "Hozz tortát a bulira!"
+        }
+      ],
+      "notes": [
+        "A japánban nincs külön „visz\" és „hoz\" ige: a 持[も]つ (tart, fog) + いく / くる adja a kettőt.",
+        "A ～ていきます / ～てきます időbeli jelentéseit (fokozatos változás) a 24. leckében tanulod."
+      ]
+    },
+    {
+      "title": "～を (útvonal)",
+      "sub": "min át, miről le",
+      "pattern": "hely + を + mozgást jelentő ige",
+      "body": "Mozgást jelentő igéknél a <b>を</b> azt a helyet jelöli, amelyen áthaladsz (道[みち]を行[い]く, 橋[はし]を渡[わた]る, 角[かど]を曲[ま]がる), vagy amelyet elhagysz (電車[でんしゃ]を降[お]りる).",
+      "more": [
+        "A <b>を</b>-nak a tárgy jelölésén kívül két „helyes\" szerepe van mozgásigék mellett. <b>(1) Az áthaladás helye:</b> az a tér, amelyen végigmész vagy keresztülmész (公園[こうえん]を散歩[さんぽ]します, 橋[はし]を渡[わた]ります, 道[みち]を歩[ある]きます). <b>(2) Az elhagyott hely:</b> ahonnan kilépsz, leszállsz (電車[でんしゃ]を降[お]ります, うちを出[で]ます, 大学[だいがく]を卒業[そつぎょう]します).",
+        "Az irányt a mozdulaton belül <b>に</b> jelöli: 角[かど]<b>を</b>右[みぎ]<b>に</b>曲[ま]がります (a saroknál jobbra fordulok).",
+        "Itt az ideje összefoglalni a hely négy partikuláját."
+      ],
+      "tables": [
+        {
+          "caption": "A hely partikulái",
+          "head": [
+            "Partikula",
+            "Mit jelöl?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "へ / に",
+              "irány, célpont",
+              "えき<b>へ</b> いきます"
+            ],
+            [
+              "に",
+              "a létezés helye",
+              "えき<b>に</b> います"
+            ],
+            [
+              "に",
+              "ahová felszállsz, belépsz",
+              "でんしゃ<b>に</b> のります"
+            ],
+            [
+              "で",
+              "a cselekvés helye",
+              "えき<b>で</b> まちます"
+            ],
+            [
+              "を",
+              "az áthaladás helye",
+              "はし<b>を</b> わたります"
+            ],
+            [
+              "を",
+              "az elhagyott hely",
+              "でんしゃ<b>を</b> おります"
+            ],
+            [
+              "から",
+              "kiindulópont",
+              "えき<b>から</b> あるきます"
+            ],
+            [
+              "まで",
+              "végpont",
+              "えき<b>まで</b> あるきます"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "次[つぎ]の駅[えき]で電車[でんしゃ]を降[お]ります。",
+          "romaji": "Tsugi no eki de densha o orimasu.",
+          "hu": "A következő állomáson leszállok a vonatról."
+        },
+        {
+          "jp": "この道[みち]をまっすぐ行[い]ってください。",
+          "romaji": "Kono michi o massugu itte kudasai.",
+          "hu": "Menjen egyenesen ezen az úton."
+        },
+        {
+          "jp": "二[ふた]つ目[め]の角[かど]を右[みぎ]に曲[ま]がります。",
+          "romaji": "Futatsume no kado o migi ni magarimasu.",
+          "hu": "A második saroknál jobbra fordulok."
+        },
+        {
+          "jp": "橋[はし]を渡[わた]ります。",
+          "romaji": "Hashi o watarimasu.",
+          "hu": "Átmegyek a hídon."
+        },
+        {
+          "jp": "毎朝[まいあさ]公園[こうえん]を散歩[さんぽ]します。",
+          "romaji": "Maiasa kōen o sanpo shimasu.",
+          "hu": "Minden reggel sétálok a parkban."
+        },
+        {
+          "jp": "八時[はちじ]にうちを出[で]ます。",
+          "romaji": "Hachiji ni uchi o demasu.",
+          "hu": "Nyolckor indulok el otthonról."
+        }
+      ],
+      "notes": [
+        "A 公園[こうえん]<b>で</b>散歩[さんぽ]します is helyes: az a parkot mint helyszínt adja meg; a 公園[こうえん]<b>を</b> azt hangsúlyozza, hogy végigjárod.",
+        "A 降[お]ります mellett a megálló, ahol leszállsz, <b>で</b>-t kap: 次[つぎ]の駅[えき]<b>で</b>電車[でんしゃ]<b>を</b>降[お]ります."
+      ],
+      "mistakes": [
+        {
+          "bad": "電車[でんしゃ]を乗[の]ります。",
+          "good": "電車[でんしゃ]に乗[の]ります。",
+          "why": "Felszálláskor a jármű に-t kap; を csak leszálláskor (降[お]ります)."
+        },
+        {
+          "bad": "橋[はし]に渡[わた]ります。",
+          "good": "橋[はし]を渡[わた]ります。",
+          "why": "Az áthaladás helyét を jelöli."
+        }
+      ]
+    },
+    {
+      "title": "～だけ・～しか",
+      "sub": "csak",
+      "pattern": "だけ + állítás · しか + tagadás",
+      "body": "Mindkettő „csak\", de a <b>しか</b> mindig tagadó igével áll, és azt is kifejezi, hogy keveselled. A <b>だけ</b> semleges.",
+      "more": [
+        "A <b>だけ</b> semleges korlátozás: megmondja, hol a határ. Állító és tagadó igével is állhat, és a が, を partikula mellett vagy helyett is megjelenhet (水[みず]<b>だけ</b>飲[の]みます).",
+        "A <b>しか</b> mindig <b>tagadó igével</b> áll, és a jelentés mégis állító: „semmi más, csak ez\". Érzelmi töltése van: keveselled, sajnálod. A が és az を helyére lép; a に, で, から megmarad előtte (日本[にほん]<b>でしか</b>買[か]えません).",
+        "A kettő nem cserélhető fel szabadon: りんご<b>だけ</b>あります = csak alma van (tény). りんご<b>しか</b>ありません = nincs más, csak alma (és ez kevés). りんご<b>だけ</b>ありません = épp csak alma nincs."
+      ],
+      "tables": [
+        {
+          "caption": "だけ vagy しか?",
+          "head": [
+            "",
+            "だけ",
+            "しか"
+          ],
+          "rows": [
+            [
+              "az ige",
+              "állító vagy tagadó",
+              "<b>mindig tagadó</b>"
+            ],
+            [
+              "hangulat",
+              "semleges",
+              "keveslő, sajnálkozó"
+            ],
+            [
+              "が, を mellett",
+              "állhat mellette",
+              "kiszorítja"
+            ],
+            [
+              "példa",
+              "ごふん<b>だけ</b> まちます。",
+              "ごふん<b>しか</b> まちません。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "千円[せんえん]だけあります。",
+          "romaji": "Sen-en dake arimasu.",
+          "hu": "Csak ezer jenem van."
+        },
+        {
+          "jp": "千円[せんえん]しかありません。",
+          "romaji": "Sen-en shika arimasen.",
+          "hu": "Mindössze ezer jenem van."
+        },
+        {
+          "jp": "日曜日[にちようび]しか休[やす]みません。",
+          "romaji": "Nichiyōbi shika yasumimasen.",
+          "hu": "Csak vasárnap pihenek."
+        },
+        {
+          "jp": "そこから五分[ごふん]だけです。",
+          "romaji": "Soko kara gofun dake desu.",
+          "hu": "Onnan már csak öt perc."
+        },
+        {
+          "jp": "日本語[にほんご]は少[すこ]ししかわかりません。",
+          "romaji": "Nihongo wa sukoshi shika wakarimasen.",
+          "hu": "Japánul csak egy kicsit értek."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "千円[せんえん]しかあります。",
+          "good": "千円[せんえん]しかありません。",
+          "why": "A しか mellett az ige mindig tagadó."
+        },
+        {
+          "bad": "千円[せんえん]をしかありません。",
+          "good": "千円[せんえん]しかありません。",
+          "why": "A しか kiszorítja a を és a が partikulát."
+        }
+      ]
+    },
+    {
+      "title": "～は (kiemelés)",
+      "sub": "ami azt illeti",
+      "pattern": "を / が → は · に / で + は",
+      "body": "A <b>は</b> szembeállít és kiemel, főleg tagadásban: „ezt éppen nem (mást talán igen)\". Az を és a が helyére lép; a に, で mögé odaáll.",
+      "more": [
+        "A <b>は</b> nemcsak témát jelöl: <b>kiemel és szembeállít</b>. Azt mondja: „ami <i>ezt</i> illeti… (másra ez nem biztos, hogy igaz)\". Tagadó mondatban ez a leggyakoribb szerepe.",
+        "A は a <b>が</b> és az <b>を</b> helyére lép: お酒[さけ]<b>を</b>飲[の]みません → お酒[さけ]<b>は</b>飲[の]みません. A többi partikula (に, で, と, から, へ) megmarad, és a は mögéjük áll: 土曜日[どようび]<b>には</b>, ここ<b>では</b>, 田中[たなか]さん<b>とは</b>.",
+        "Kérdésben témát vált: 切符[きっぷ]<b>は</b>どこで買[か]いますか („és a jegyet — azt hol veszem?\")."
+      ],
+      "tables": [
+        {
+          "caption": "A は és a többi partikula",
+          "head": [
+            "Eredeti",
+            "Kiemelve"
+          ],
+          "rows": [
+            [
+              "が",
+              "<b>は</b>"
+            ],
+            [
+              "を",
+              "<b>は</b>"
+            ],
+            [
+              "に",
+              "に<b>は</b>"
+            ],
+            [
+              "で",
+              "で<b>は</b>"
+            ],
+            [
+              "と",
+              "と<b>は</b>"
+            ],
+            [
+              "から",
+              "から<b>は</b>"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "お酒[さけ]は飲[の]みません。",
+          "romaji": "Osake wa nomimasen.",
+          "hu": "Alkoholt nem iszom."
+        },
+        {
+          "jp": "土曜日[どようび]には行[い]きません。",
+          "romaji": "Doyōbi ni wa ikimasen.",
+          "hu": "Szombaton éppen nem megyek."
+        },
+        {
+          "jp": "ここでは写真[しゃしん]を撮[と]らないでください。",
+          "romaji": "Koko de wa shashin o toranaide kudasai.",
+          "hu": "Itt kérem, ne fényképezzen."
+        },
+        {
+          "jp": "切符[きっぷ]はどこで買[か]いますか。",
+          "romaji": "Kippu wa doko de kaimasu ka.",
+          "hu": "A jegyet hol lehet megvenni?"
+        },
+        {
+          "jp": "いつもは歩[ある]いていきますが、今日[きょう]はバスで行[い]きます。",
+          "romaji": "Itsumo wa aruite ikimasu ga, kyō wa basu de ikimasu.",
+          "hu": "Máskor gyalog megyek, de ma busszal."
+        }
+      ],
+      "notes": [
+        "Ugyanez történik a も-val: が, を helyett も; a többi partikula után にも, でも, とも."
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "ようこそ。",
+      "romaji": "Yōkoso.",
+      "hu": "Isten hozott!"
+    },
+    {
+      "jp": "今[いま]、駅[えき]に着[つ]きました。",
+      "romaji": "Ima, eki ni tsukimashita.",
+      "hu": "Most értem az állomásra."
+    },
+    {
+      "jp": "電車[でんしゃ]が遅[おく]れています。",
+      "romaji": "Densha ga okurete imasu.",
+      "hu": "Késik a vonat."
+    },
+    {
+      "jp": "駅[えき]で待[ま]っています。",
+      "romaji": "Eki de matte imasu.",
+      "hu": "Az állomáson várlak."
+    },
+    {
+      "jp": "どこで乗[の]り換[か]えますか。",
+      "romaji": "Doko de norikaemasu ka.",
+      "hu": "Hol kell átszállni?"
+    },
+    {
+      "jp": "この電車[でんしゃ]は京都[きょうと]へ行[い]きますか。",
+      "romaji": "Kono densha wa Kyōto e ikimasu ka.",
+      "hu": "Ez a vonat megy Kiotóba?"
+    },
+    {
+      "jp": "まっすぐ行[い]ってください。",
+      "romaji": "Massugu itte kudasai.",
+      "hu": "Menjen egyenesen."
+    },
+    {
+      "jp": "ぜひ行[い]ってみてください。",
+      "romaji": "Zehi itte mite kudasai.",
+      "hu": "Feltétlenül menj el, nézd meg!",
+      "note": "A ぜひ + ～てください ajánlás és invitálás: „mindenképp\"."
+    },
+    {
+      "jp": "気[き]をつけてください。",
+      "romaji": "Ki o tsukete kudasai.",
+      "hu": "Kérem, vigyázzon!"
+    }
+  ],
+  "words": [
+    {
+      "title": "Az állomáson",
+      "items": [
+        {
+          "jp": "切符[きっぷ]",
+          "romaji": "kippu",
+          "hu": "jegy"
+        },
+        {
+          "jp": "改札[かいさつ]",
+          "romaji": "kaisatsu",
+          "hu": "jegykapu"
+        },
+        {
+          "jp": "ホーム",
+          "romaji": "hōmu",
+          "hu": "peron"
+        },
+        {
+          "jp": "定期券[ていきけん]",
+          "romaji": "teikiken",
+          "hu": "bérlet"
+        },
+        {
+          "jp": "回数券[かいすうけん]",
+          "romaji": "kaisūken",
+          "hu": "gyűjtőjegy"
+        },
+        {
+          "jp": "駅弁[えきべん]",
+          "romaji": "ekiben",
+          "hu": "állomási ebéddoboz"
+        },
+        {
+          "jp": "乗[の]ります",
+          "romaji": "norimasu",
+          "hu": "felszáll"
+        },
+        {
+          "jp": "降[お]ります",
+          "romaji": "orimasu",
+          "hu": "leszáll"
+        },
+        {
+          "jp": "乗[の]り換[か]えます",
+          "romaji": "norikaemasu",
+          "hu": "átszáll"
+        },
+        {
+          "jp": "着[つ]きます",
+          "romaji": "tsukimasu",
+          "hu": "megérkezik"
+        }
+      ]
+    },
+    {
+      "title": "Útbaigazítás",
+      "items": [
+        {
+          "jp": "道[みち]",
+          "romaji": "michi",
+          "hu": "út"
+        },
+        {
+          "jp": "角[かど]",
+          "romaji": "kado",
+          "hu": "sarok"
+        },
+        {
+          "jp": "橋[はし]",
+          "romaji": "hashi",
+          "hu": "híd"
+        },
+        {
+          "jp": "信号[しんごう]",
+          "romaji": "shingō",
+          "hu": "jelzőlámpa"
+        },
+        {
+          "jp": "交差点[こうさてん]",
+          "romaji": "kōsaten",
+          "hu": "kereszteződés"
+        },
+        {
+          "jp": "まっすぐ",
+          "romaji": "massugu",
+          "hu": "egyenesen"
+        },
+        {
+          "jp": "右[みぎ]",
+          "romaji": "migi",
+          "hu": "jobb"
+        },
+        {
+          "jp": "左[ひだり]",
+          "romaji": "hidari",
+          "hu": "bal"
+        },
+        {
+          "jp": "曲[ま]がります",
+          "romaji": "magarimasu",
+          "hu": "befordul"
+        },
+        {
+          "jp": "渡[わた]ります",
+          "romaji": "watarimasu",
+          "hu": "átkel"
+        },
+        {
+          "jp": "通[とお]ります",
+          "romaji": "tōrimasu",
+          "hu": "áthalad"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "A jegy végig nálad marad",
+      "text": "A japán vasúton és metrón a jegyet az automata <b>kapu</b> (<b>改札[かいさつ]</b>) ellenőrzi: belépéskor bedugod, a gép visszaadja, és <b>kilépéskor újra be kell dugnod</b>. A viteldíj a megtett távolságtól függ; ha kevesebbet fizettél, a kijáratnál a „díjkiegyenlítő\" automatánál pótolhatod. Ellenőr ritkán jár: a kapu nem enged ki jegy nélkül."
+    },
+    {
+      "title": "Egy kártya, sok vonal",
+      "text": "A japán városi közlekedést több társaság üzemelteti, ezért a jegyrendszer bonyolult: más jegy kell a metróra, más a vasútra, más a buszra. Ezt oldják fel a feltölthető kártyák (például a <b>Suica</b> és a <b>PASMO</b>): a kapunál csak odaérinted, és a díj lejön róla. Ugyanezzel a kártyával fizethetsz a kisboltban és az italautomatánál is."
+    },
+    {
+      "title": "Ebéd a vonaton",
+      "text": "A hosszabb vonatút elmaradhatatlan része az <b>駅弁[えきべん]</b>, az állomáson árult ebéddoboz. Minden vidéknek megvan a maga híres doboza a helyi különlegességekkel, és sokan kifejezetten ezért utaznak. A helyi vonatokon viszont nem illik enni: az csak a távolsági járatokon és a sinkanszenen szokás."
+    }
+  ],
+  "reading": {
+    "title": "ブダペストに着[つ]きました",
+    "titleHu": "Megérkeztünk Budapestre",
+    "text": [
+      {
+        "jp": "きのう、ブダペストに着[つ]きました。",
+        "hu": "Tegnap megérkeztünk Budapestre."
+      },
+      {
+        "jp": "空港[くうこう]から町[まち]までバスで行[い]きました。四十分[よんじゅっぷん]しかかかりませんでした。",
+        "hu": "A reptérről busszal mentünk a városba. Csak negyven percig tartott."
+      },
+      {
+        "jp": "地下鉄[ちかてつ]に乗[の]るまえに、切符[きっぷ]を買[か]わなければなりません。",
+        "hu": "Mielőtt metróra szállsz, jegyet kell venni.",
+        "par": true
+      },
+      {
+        "jp": "でも、アンナさんは学生[がくせい]の定期券[ていきけん]があるので、買[か]わなくてもいいです。",
+        "hu": "De Annának diákbérlete van, ezért neki nem kell vennie."
+      },
+      {
+        "jp": "わたしは一日券[いちにちけん]を一枚[いちまい]だけ買[か]いました。",
+        "hu": "Én csak egy napijegyet vettem."
+      },
+      {
+        "jp": "駅[えき]を出[で]て、ドナウ川[がわ]の橋[はし]を渡[わた]りました。",
+        "hu": "Kijöttünk az állomásról, és átkeltünk a Duna hídján.",
+        "par": true
+      },
+      {
+        "jp": "それから、川[かわ]のそばの道[みち]を歩[ある]いていきました。",
+        "hu": "Aztán a folyó menti úton sétáltunk tovább."
+      },
+      {
+        "jp": "あしたは早[はや]く起[お]きなければなりません。朝[あさ]七時[しちじ]の電車[でんしゃ]でエゲルへ行[い]きますから。",
+        "hu": "Holnap korán kell kelnem. Mert a reggel hétórás vonattal Egerbe megyünk."
+      }
+    ],
+    "words": [
+      {
+        "jp": "空港[くうこう]",
+        "hu": "repülőtér"
+      },
+      {
+        "jp": "定期券[ていきけん]",
+        "hu": "bérlet"
+      },
+      {
+        "jp": "一日券[いちにちけん]",
+        "hu": "napijegy"
+      },
+      {
+        "jp": "橋[はし]を渡[わた]ります",
+        "hu": "átmegy a hídon"
+      },
+      {
+        "jp": "そば",
+        "hu": "mellett, közelében"
+      },
+      {
+        "jp": "エゲル",
+        "hu": "Eger"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mennyi ideig tartott az út a reptérről a városba?",
+        "a": "Csak negyven percig",
+        "wrong": [
+          "Több mint egy óráig",
+          "Csak tíz percig",
+          "Négy óráig"
+        ],
+        "why": "四十分[よんじゅっぷん]しかかかりませんでした: a しか + tagadás = „csak\" (kevesebb, mint várnánk)."
+      },
+      {
+        "q": "Miért nem kell Annának jegyet vennie?",
+        "a": "Mert diákbérlete van",
+        "wrong": [
+          "Mert Jui vett neki",
+          "Mert a metró ingyenes",
+          "Mert gyalog mennek"
+        ],
+        "why": "定期券[ていきけん]があるので、買[か]わなくてもいいです: a ～なくてもいい = nem szükséges."
+      },
+      {
+        "q": "Mit vett Jui?",
+        "a": "Egyetlen napijegyet",
+        "wrong": [
+          "Két vonaljegyet",
+          "Egy havi diákbérletet",
+          "Semmit"
+        ],
+        "why": "一日券[いちにちけん]を一枚[いちまい]だけ買[か]いました: a だけ = „csak\"."
+      },
+      {
+        "q": "Miért kell holnap korán kelni?",
+        "a": "Mert a hétórás vonattal Egerbe mennek",
+        "wrong": [
+          "Mert reggel hétre ki kell menni a reptérre",
+          "Mert reggel jegyet kell venni",
+          "Mert a hídon akarnak sétálni"
+        ],
+        "why": "早[はや]く起[お]きなければなりません。朝[あさ]七時[しちじ]の電車[でんしゃ]でエゲルへ行[い]きますから: a から adja meg az okot."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Holnap korán kell kelnem.\" Mi hiányzik?",
+      "jp": "あした早[はや]く＿なりません。",
+      "a": "起[お]きなければ",
+      "wrong": [
+        "起[お]きれば",
+        "起[お]きなくて",
+        "起[お]きないで"
+      ],
+      "why": "ない-alak: 起[お]きない → 起[お]きなければなりません."
+    },
+    {
+      "point": 1,
+      "q": "Hogyan mondod: „Be kell vennem (meg kell innom).\"",
+      "a": "飲[の]まなければなりません。",
+      "wrong": [
+        "飲[の]みなければなりません。",
+        "飲[の]まなくてもいいです。",
+        "飲[の]んではいけません。"
+      ],
+      "why": "飲[の]まない → 飲[の]まなければなりません."
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent: 急[いそ]がなくてもいいですよ。",
+      "a": "Nem kell sietned.",
+      "wrong": [
+        "Nem szabad sietned.",
+        "Sietned kell.",
+        "Siethetsz."
+      ],
+      "why": "～なくてもいいです = nem kötelező."
+    },
+    {
+      "point": 3,
+      "q": "„Az állomásig gyalog megyek.\" Mi hiányzik?",
+      "jp": "駅[えき]まで＿いきます。",
+      "a": "歩[ある]いて",
+      "wrong": [
+        "歩[ある]きて",
+        "歩[ある]いた",
+        "歩[ある]く"
+      ],
+      "why": "Hogyan megyek: て-alak + いきます; き → いて."
+    },
+    {
+      "point": 4,
+      "q": "„Leszállok a vonatról.\" Mi hiányzik?",
+      "jp": "電車[でんしゃ]＿降[お]ります。",
+      "a": "を",
+      "wrong": [
+        "に",
+        "で",
+        "へ"
+      ],
+      "why": "Amit elhagysz, を-t kap: 電車[でんしゃ]を降[お]ります."
+    },
+    {
+      "point": 4,
+      "q": "„A saroknál jobbra fordulok.\" Mi hiányzik?",
+      "jp": "角[かど]を右[みぎ]＿曲[ま]がります。",
+      "a": "に",
+      "wrong": [
+        "を",
+        "で",
+        "が"
+      ],
+      "why": "A sarok (amin áthaladsz) を, az irány に."
+    },
+    {
+      "point": 5,
+      "q": "„Mindössze ezer jenem van.\" Mi hiányzik?",
+      "jp": "千円[せんえん]＿ありません。",
+      "a": "しか",
+      "wrong": [
+        "だけ",
+        "まで",
+        "より"
+      ],
+      "why": "Tagadó igével a しか jelenti: „csak ennyi\"."
+    },
+    {
+      "point": 5,
+      "q": "„Csak ezer jenem van.\" Mi hiányzik?",
+      "jp": "千円[せんえん]だけ＿。",
+      "a": "あります",
+      "wrong": [
+        "ありません",
+        "いません",
+        "います"
+      ],
+      "why": "A だけ állító igével áll."
+    },
+    {
+      "point": 6,
+      "q": "Mit jelent: お酒[さけ]は飲[の]みません。",
+      "a": "Alkoholt nem iszom (mást talán igen).",
+      "wrong": [
+        "Csak alkoholt iszom.",
+        "Nem szabad alkoholt inni.",
+        "Alkoholt is iszom."
+      ],
+      "why": "A は tagadásban szembeállít: éppen ezt nem."
+    },
+    {
+      "point": 3,
+      "q": "„Viszek esernyőt.\" Mi hiányzik?",
+      "jp": "傘[かさ]を＿いきます。",
+      "a": "持[も]って",
+      "wrong": [
+        "持[も]ちて",
+        "持[も]て",
+        "持[も]んで"
+      ],
+      "why": "持[も]ちます → 持[も]って; て-alak + いきます."
+    },
+    {
+      "point": 1,
+      "q": "Mi a 見[み]せます „kell\" alakja?",
+      "a": "見[み]せなければなりません",
+      "wrong": [
+        "見[み]せるなければなりません",
+        "見[み]せなくてもいいです",
+        "見[み]せてはいけません"
+      ],
+      "why": "ない-alak (見[み]せない) → い helyett ければなりません."
+    },
+    {
+      "point": 2,
+      "q": "Azt kérdezik: あしたも来[こ]なければなりませんか。 Nem kell jönni. Mit felelsz?",
+      "a": "いいえ、来[こ]なくてもいいです。",
+      "wrong": [
+        "いいえ、来[き]てはいけません。",
+        "いいえ、来[こ]なければなりません。",
+        "はい、来[こ]なくてもいいです。"
+      ],
+      "why": "A „nem kell\" a ～なくてもいいです; a ～てはいけません tiltás volna."
+    },
+    {
+      "point": 2,
+      "q": "Mi a különbség? 行[い]ってはいけません ↔ 行[い]かなくてもいいです",
+      "a": "az első: tilos menni; a második: nem kötelező menni",
+      "wrong": [
+        "az első: nem kell menni; a második: tilos menni",
+        "mindkettő tiltás",
+        "mindkettő engedély"
+      ],
+      "why": "A てはいけません tilalom, a なくてもいい felmentés a kötelesség alól."
+    },
+    {
+      "point": 3,
+      "q": "Hogy mondod: „hoz\" (tárgyat ide)?",
+      "a": "持[も]ってきます",
+      "wrong": [
+        "持[も]っていきます",
+        "連[つ]れてきます",
+        "持[も]ちにきます"
+      ],
+      "why": "持[も]つ + くる = hoz; 持[も]つ + いく = visz."
+    },
+    {
+      "point": 4,
+      "q": "„Felszállok a vonatra.\" Melyik partikula hiányzik?",
+      "jp": "電車[でんしゃ]＿乗[の]ります。",
+      "a": "に",
+      "wrong": [
+        "を",
+        "で",
+        "が"
+      ],
+      "why": "Felszálláskor a jármű に-t kap."
+    },
+    {
+      "point": 4,
+      "q": "„Minden reggel sétálok a parkban (végigjárom).\" Melyik partikula?",
+      "jp": "毎朝[まいあさ]公園[こうえん]＿散歩[さんぽ]します。",
+      "a": "を",
+      "wrong": [
+        "へ",
+        "が",
+        "と"
+      ],
+      "why": "Az áthaladás helyét を jelöli."
+    },
+    {
+      "point": 5,
+      "q": "Melyik mondat fejezi ki, hogy kevesellem a pénzt?",
+      "a": "千円[せんえん]しかありません。",
+      "wrong": [
+        "千円[せんえん]だけあります。",
+        "千円[せんえん]もあります。",
+        "千円[せんえん]はあります。"
+      ],
+      "why": "A しか + tagadás keveslő „csak\"."
+    },
+    {
+      "point": 6,
+      "q": "„Szombaton éppen nem megyek.\" Mi hiányzik?",
+      "jp": "土曜日[どようび]＿行[い]きません。",
+      "a": "には",
+      "wrong": [
+        "はに",
+        "をは",
+        "がは"
+      ],
+      "why": "A に megmarad, a は mögé áll: には."
+    },
+    {
+      "q": "Mit jelent: ぜひ行[い]ってみてください。",
+      "a": "Feltétlenül menj el, nézd meg!",
+      "wrong": [
+        "Kötelező elmenned.",
+        "Nem kell elmenned.",
+        "Tilos odamenni."
+      ],
+      "why": "A ぜひ + ～てください lelkes ajánlás, nem kötelesség."
+    },
+    {
+      "q": "Mit csinálsz a jeggyel egy japán metróállomáson?",
+      "a": "belépéskor és kilépéskor is bedugod a kapuba",
+      "wrong": [
+        "csak belépéskor mutatod fel",
+        "az ellenőrnek adod oda a kocsiban",
+        "a peronon eldobod"
+      ],
+      "why": "A 改札[かいさつ] kilépéskor is kéri a jegyet: a díj a távolságtól függ."
+    }
+  ]
+}

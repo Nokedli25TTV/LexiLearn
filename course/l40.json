@@ -1,0 +1,1273 @@
+{
+  "id": "l40",
+  "no": 40,
+  "book": "Dekiru 2",
+  "title": "Interjú",
+  "lead": "Kifejezed, hogy „bármi, bármikor, akárhogyan\", megmondod, hogy egy cselekvés elkezdődik, folytatódik vagy véget ér, leírod, milyennek látszik valaki, interjút készítesz, és hivatalos köszönő e-mailt írsz.",
+  "cando": [
+    "Megtervezel és előkészítesz egy interjút.",
+    "Interjút vezetsz: kérdezel, rákérdezel, összefoglalsz, lezársz.",
+    "Elmondod, mi kezdődött el, mi tart még, és mi fejeződött be.",
+    "Hivatalos köszönő e-mailt írsz."
+  ],
+  "intro": [
+    "Ez a lecke egy <b>interjú</b> köré épül: valakitől, akit alig ismersz, és aki rangban feletted áll, kérdezned kell. Itt minden együtt van, amit az előző két leckében tanultál — tiszteleti és szerény alakok —, kiegészítve azokkal a fordulatokkal, amelyek egy beszélgetést irányítanak: rátérni a tárgyra, rákérdezni, témát váltani, lezárni.",
+    "Három nyelvtani eszköz teszi árnyaltabbá a mondataidat. A <b>kérdőszó + ても</b> azt mondja: „akár…, akkor is\" (いつ行[い]っても — akármikor megyek). A <b>kérdőszó + でも</b> azt: „bármi megfelel\" (何[なん]でも — bármi).",
+    "A harmadik az <b>összetett igék</b> csoportja: a ます-tőhöz kapcsolt második ige megmondja, a cselekvés melyik szakaszáról van szó — elkezdődik (～始[はじ]めます), hirtelen kitör (～出[だ]します), folytatódik (～続[つづ]けます), befejeződik (～終[お]わります). A magyarban ezt igekötők és segédigék végzik."
+  ],
+  "dialogue": {
+    "title": "Interjú a turistainformációban",
+    "scene": "Anna cikket ír az otthoni japánklub lapjába Kiotóról. A turistainformációs iroda munkatársát, Jamada asszonyt kérdezi.",
+    "lines": [
+      {
+        "who": "Anna",
+        "jp": "初[はじ]めまして。ハンガリーから参[まい]りましたアンナと申[もう]します。本日[ほんじつ]はお忙[いそが]しいところ、ありがとうございます。",
+        "romaji": "Hajimemashite. Hangarī kara mairimashita Anna to mōshimasu. Honjitsu wa o-isogashii tokoro, arigatō gozaimasu.",
+        "hu": "Örvendek. Anna vagyok, Magyarországról jöttem. Köszönöm, hogy ma időt szakított rám."
+      },
+      {
+        "who": "Jamada",
+        "jp": "観光案内所[かんこうあんないじょ]の山田[やまだ]です。遠慮[えんりょ]しないで、聞[き]いてくださいね。",
+        "romaji": "Kankō annaijo no Yamada desu. Enryo shinaide, kiite kudasai ne.",
+        "hu": "Jamada vagyok a turistainformációból. Kérdezzen bátran!"
+      },
+      {
+        "who": "Anna",
+        "jp": "今日[きょう]は「京都[きょうと]と外国人観光客[がいこくじんかんこうきゃく]」について伺[うかが]いたいと思[おも]います。では、さっそくですが、最初[さいしょ]の質問[しつもん]です。観光客[かんこうきゃく]は増[ふ]えていますか。",
+        "romaji": "Kyō wa \"Kyōto to gaikokujin kankōkyaku\" ni tsuite ukagaitai to omoimasu. Dewa, sassoku desu ga, saisho no shitsumon desu. Kankōkyaku wa fuete imasu ka.",
+        "hu": "Ma arról szeretném kérdezni: Kiotó és a külföldi turisták. Rögtön az első kérdés: több lett a turista?"
+      },
+      {
+        "who": "Jamada",
+        "jp": "ええ。この十年[じゅうねん]、ずっと増[ふ]え続[つづ]けています。これからも増[ふ]えそうですね。",
+        "romaji": "Ē. Kono jūnen, zutto fuetsuzukete imasu. Kore kara mo fuesō desu ne.",
+        "hu": "Igen. Az elmúlt tíz évben folyamatosan nőtt a számuk. És úgy néz ki, ezután is nőni fog."
+      },
+      {
+        "who": "Anna",
+        "jp": "どんな質問[しつもん]が多[おお]いですか。",
+        "romaji": "Donna shitsumon ga ōi desu ka.",
+        "hu": "Mit kérdeznek a leggyakrabban?"
+      },
+      {
+        "who": "Jamada",
+        "jp": "道[みち]やバスの乗[の]り方[かた]ですね。有名[ゆうめい]なお寺[てら]は、いつ行[い]っても込[こ]んでいますから、静[しず]かな場所[ばしょ]を聞[き]かれることも多[おお]いです。",
+        "romaji": "Michi ya basu no norikata desu ne. Yūmei na o-tera wa, itsu itte mo konde imasu kara, shizuka na basho o kikareru koto mo ōi desu.",
+        "hu": "Az utat, meg hogy hogyan kell buszra szállni. A híres templomok akármikor megy az ember, zsúfoltak, ezért gyakran csendes helyeket is kérdeznek."
+      },
+      {
+        "who": "Anna",
+        "jp": "なるほど。困[こま]ることはありますか。",
+        "romaji": "Naruhodo. Komaru koto wa arimasu ka.",
+        "hu": "Értem. Van, ami gondot okoz?"
+      },
+      {
+        "who": "Jamada",
+        "jp": "そうですね…。説明[せつめい]を聞[き]き終[お]わる前[まえ]に歩[ある]き出[だ]す方[かた]がいて、困[こま]ることがあります。",
+        "romaji": "Sō desu ne… Setsumei o kikiowaru mae ni arukidasu kata ga ite, komaru koto ga arimasu.",
+        "hu": "Hát… előfordul, hogy valaki elindul, mielőtt végighallgatná a magyarázatot. Az gond."
+      },
+      {
+        "who": "Anna",
+        "jp": "話[はなし]は変[か]わりますが、山田[やまだ]さんはいつからこのお仕事[しごと]をなさっているんですか。",
+        "romaji": "Hanashi wa kawarimasu ga, Yamada-san wa itsu kara kono o-shigoto o nasatte iru n desu ka.",
+        "hu": "Témát váltva: mióta végzi ezt a munkát?"
+      },
+      {
+        "who": "Jamada",
+        "jp": "大学[だいがく]を出[で]てすぐ働[はたら]き始[はじ]めましたから、もう十五年[じゅうごねん]になります。どんなに忙[いそが]しくても、この仕事[しごと]が好[す]きです。",
+        "romaji": "Daigaku o dete sugu hatarakihajimemashita kara, mō jūgonen ni narimasu. Donna ni isogashikute mo, kono shigoto ga suki desu.",
+        "hu": "Az egyetem után rögtön dolgozni kezdtem, úgyhogy már tizenöt éve. Akármilyen sok a munka, szeretem."
+      },
+      {
+        "who": "Anna",
+        "jp": "楽[たの]しそうにお話[はな]しになりますね。では、最後[さいご]の質問[しつもん]です。外国人[がいこくじん]に一番[いちばん]伝[つた]えたいことは何[なん]ですか。",
+        "romaji": "Tanoshisō ni o-hanashi ni narimasu ne. Dewa, saigo no shitsumon desu. Gaikokujin ni ichiban tsutaetai koto wa nan desu ka.",
+        "hu": "Látszik, hogy örömmel beszél róla. Akkor az utolsó kérdés: mit üzenne leginkább a külföldieknek?"
+      },
+      {
+        "who": "Jamada",
+        "jp": "京都[きょうと]は、どこを歩[ある]いても歴史[れきし]があります。急[いそ]がないで、ゆっくり歩[ある]いてみてください。",
+        "romaji": "Kyōto wa, doko o aruite mo rekishi ga arimasu. Isoganaide, yukkuri aruite mite kudasai.",
+        "hu": "Kiotóban bárhol jár az ember, ott a történelem. Ne siessenek: sétáljanak lassan!"
+      },
+      {
+        "who": "Anna",
+        "jp": "つまり、有名[ゆうめい]な場所[ばしょ]だけでなく、町[まち]の中[なか]も見[み]てほしいということですね。",
+        "romaji": "Tsumari, yūmei na basho dake de naku, machi no naka mo mite hoshii to iu koto desu ne.",
+        "hu": "Vagyis azt szeretné, ha nemcsak a híres helyeket, hanem magát a várost is megnéznék, ugye?"
+      },
+      {
+        "who": "Jamada",
+        "jp": "そういうことです。",
+        "romaji": "Sō iu koto desu.",
+        "hu": "Pontosan."
+      },
+      {
+        "who": "Anna",
+        "jp": "質問[しつもん]は以上[いじょう]です。貴重[きちょう]なお話[はなし]をありがとうございました。とても参考[さんこう]になりました。",
+        "romaji": "Shitsumon wa ijō desu. Kichō na o-hanashi o arigatō gozaimashita. Totemo sankō ni narimashita.",
+        "hu": "Ennyi kérdésem volt. Köszönöm az értékes beszélgetést. Nagyon tanulságos volt."
+      }
+    ],
+    "notes": [
+      "Az interjú nyitánya három elem: bemutatkozás szerény igékkel, köszönet az időért (<b>お忙[いそが]しいところ</b>), és a téma megjelölése (<b>～について伺[うかが]いたいと思[おも]います</b>).",
+      "A <b>さっそくですが</b> annyit tesz: „rögtön a tárgyra térve\". A <b>話[はなし]は変[か]わりますが</b> témát vált.",
+      "Három „akár…\": <b>いつ行[い]っても</b> (akármikor megy), <b>どんなに忙[いそが]しくても</b> (akármilyen elfoglalt), <b>どこを歩[ある]いても</b> (bárhol jár).",
+      "Négy összetett ige: <b>増[ふ]え続[つづ]けています</b> (folyamatosan nő), <b>聞[き]き終[お]わる</b> (végighallgat), <b>歩[ある]き出[だ]す</b> (elindul), <b>働[はたら]き始[はじ]めました</b> (dolgozni kezdett).",
+      "Az <b>増[ふ]えそうです</b> előrejelzés a jelek alapján; a <b>楽[たの]しそうに</b> látszat: Anna azt mondja, amit Jamada asszonyon lát.",
+      "A <b>つまり、～ということですね</b> a jó kérdező fogása: a saját szavaival összefoglalja, amit hallott. A válasz: そういうことです.",
+      "A zárás: <b>質問[しつもん]は以上[いじょう]です</b>, köszönet, és a szokásos <b>参考[さんこう]になりました</b>."
+    ]
+  },
+  "points": [
+    {
+      "title": "kérdőszó + ～ても",
+      "sub": "akár…, bármennyire",
+      "pattern": "いくら / 何[なに]を / いつ / だれが + ige て-alak + も",
+      "body": "Kérdőszóval a ～ても azt jelenti: az eredmény minden esetben ugyanaz. Az <b>いくら</b> és a どんなに: „akármennyire\".",
+      "more": [
+        "A 32. leckében a ～ても azt jelentette: „akkor is, ha…\". Kérdőszóval kiterjed minden esetre: bármit, bárkit, bármikor, bárhová — az eredmény <b>mindig ugyanaz</b>.",
+        "Az <b>いくら</b> és a <b>どんなに</b> a fokra vonatkozik: „akármennyire\", „akármilyen\". A többi kérdőszó a szokásos partikulájával áll: 何[なに]を, だれが, だれに, どこへ, いつ, どう.",
+        "Melléknévvel és főnévvel is működik: どんなに高[たか]<b>くても</b>, どんなに便利[べんり]<b>でも</b>, だれ<b>でも</b>."
+      ],
+      "tables": [
+        {
+          "caption": "Kérdőszó + ても",
+          "head": [
+            "Kérdőszó",
+            "Példa",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "いくら / どんなに",
+              "いくら たべても、ふとりません。",
+              "Akármennyit eszem, nem hízom."
+            ],
+            [
+              "なにを",
+              "なにを きいても、こたえません。",
+              "Bármit kérdezek, nem felel."
+            ],
+            [
+              "だれに",
+              "だれに きいても、わかりません。",
+              "Akárkit kérdezek, nem tudja."
+            ],
+            [
+              "どこへ",
+              "どこへ いっても、こんでいます。",
+              "Bárhová megyek, tömeg van."
+            ],
+            [
+              "いつ",
+              "いつ でんわしても、るすです。",
+              "Akármikor hívom, nincs otthon."
+            ],
+            [
+              "どう",
+              "どう かんがえても、おかしいです。",
+              "Akárhogy nézem, furcsa."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "いくら待[ま]っても、バスが来[き]ません。",
+          "romaji": "Ikura matte mo, basu ga kimasen.",
+          "hu": "Akármeddig várok, nem jön a busz."
+        },
+        {
+          "jp": "何[なに]を食[た]べても、おいしいです。",
+          "romaji": "Nani o tabete mo, oishii desu.",
+          "hu": "Bármit eszem, finom."
+        },
+        {
+          "jp": "いつ行[い]っても、あの店[みせ]は込[こ]んでいます。",
+          "romaji": "Itsu itte mo, ano mise wa konde imasu.",
+          "hu": "Akármikor megyek, az a bolt tele van."
+        },
+        {
+          "jp": "どんなに忙[いそが]しくても、朝[あさ]ごはんは食[た]べます。",
+          "romaji": "Donna ni isogashikute mo, asagohan wa tabemasu.",
+          "hu": "Akármilyen elfoglalt vagyok, reggelizem."
+        },
+        {
+          "jp": "だれに聞[き]いても、わかりませんでした。",
+          "romaji": "Dare ni kiite mo, wakarimasen deshita.",
+          "hu": "Akárkit kérdeztem, senki sem tudta."
+        },
+        {
+          "jp": "どこへ行[い]っても、人[ひと]が多[おお]いです。",
+          "romaji": "Doko e itte mo, hito ga ōi desu.",
+          "hu": "Bárhová megyek, sok az ember."
+        },
+        {
+          "jp": "いくら安[やす]くても、必要[ひつよう]じゃないものは買[か]いません。",
+          "romaji": "Ikura yasukute mo, hitsuyō ja nai mono wa kaimasen.",
+          "hu": "Akármilyen olcsó, amire nincs szükségem, azt nem veszem meg."
+        },
+        {
+          "jp": "どう考[かんが]えても、わかりません。",
+          "romaji": "Dō kangaete mo, wakarimasen.",
+          "hu": "Akárhogy gondolkodom, nem értem."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "どんなに高[たか]いでも、買[か]います。",
+          "good": "どんなに高[たか]くても、買[か]います。",
+          "why": "Az い-melléknév て-alakja ～くて: 高[たか]くても."
+        }
+      ]
+    },
+    {
+      "title": "kérdőszó + でも",
+      "sub": "bármi, bárki, bármikor",
+      "pattern": "何[なん]でも · だれでも · いつでも · どこでも",
+      "body": "A kérdőszóhoz tapadó <b>でも</b> teljes körű megengedést jelent: „akármelyik megfelel\".",
+      "more": [
+        "A kérdőszóhoz tapadó でも azt jelenti: <b>bármelyik megfelel</b>. 何[なん]でも (bármi), だれでも (bárki), いつでも (bármikor), どこでも (bárhol), どちらでも (bármelyik a kettő közül), いくらでも (akármennyi).",
+        "Ha partikula is kell, az a でも <b>elé</b> kerül: だれ<b>に</b>でも, どこ<b>へ</b>でも, だれ<b>と</b>でも.",
+        "Ne keverd a kérdőszó + も + tagadás szerkezettel, amely az ellenkezőjét jelenti: „semmi, senki, sehol\"."
+      ],
+      "tables": [
+        {
+          "caption": "Bármi — semmi",
+          "head": [
+            "Kérdőszó + でも (bármi)",
+            "Kérdőszó + も + tagadás (semmi)"
+          ],
+          "rows": [
+            [
+              "なんでも たべます。 — Bármit megeszem.",
+              "なにも たべません。 — Semmit sem eszem."
+            ],
+            [
+              "だれでも できます。 — Bárki meg tudja csinálni.",
+              "だれも できません。 — Senki sem tudja megcsinálni."
+            ],
+            [
+              "どこでも ねられます。 — Bárhol el tudok aludni.",
+              "どこへも いきません。 — Sehová sem megyek."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "何[なん]でも聞[き]いてください。",
+          "romaji": "Nan demo kiite kudasai.",
+          "hu": "Bármit kérdezhet."
+        },
+        {
+          "jp": "いつでも来[き]てください。",
+          "romaji": "Itsu demo kite kudasai.",
+          "hu": "Jöjjön bármikor."
+        },
+        {
+          "jp": "これはだれでもできます。",
+          "romaji": "Kore wa dare demo dekimasu.",
+          "hu": "Ezt bárki meg tudja csinálni."
+        },
+        {
+          "jp": "どこでも寝[ね]られます。",
+          "romaji": "Doko demo neraremasu.",
+          "hu": "Bárhol el tudok aludni."
+        },
+        {
+          "jp": "どちらでもいいです。",
+          "romaji": "Dochira demo ii desu.",
+          "hu": "Bármelyik megfelel."
+        },
+        {
+          "jp": "わからないことは、だれにでも聞[き]いてください。",
+          "romaji": "Wakaranai koto wa, dare ni demo kiite kudasai.",
+          "hu": "Amit nem ért, kérdezze meg bárkitől."
+        },
+        {
+          "jp": "好[す]きなものをいくらでも食[た]べてください。",
+          "romaji": "Suki na mono o ikura demo tabete kudasai.",
+          "hu": "Egyen bármennyit abból, amit szeret."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "何[なに]も食[た]べます。",
+          "good": "何[なん]でも食[た]べます。",
+          "why": "Állító mondatban „bármit\": 何[なん]でも. A 何[なに]も tagadással áll: „semmit\"."
+        }
+      ]
+    },
+    {
+      "title": "～はじめます・～おわります",
+      "sub": "elkezd · befejez",
+      "pattern": "ige ます-tő + 始[はじ]めます / 終[お]わります",
+      "body": "Összetett igék: a ます-tőhöz kapcsolódó második ige megmondja, a cselekvés melyik szakaszáról van szó.",
+      "more": [
+        "Az összetett igében az első ige ます-töve a <b>cselekvést</b> adja, a második azt, hogy annak <b>melyik szakaszáról</b> van szó. A ragozást a második ige viseli.",
+        "A <b>～始[はじ]めます</b> semleges kezdet; tárgyatlan ige után is ezt használjuk (降[ふ]り始[はじ]めます). A <b>～終[お]わります</b> olyan cselekvést zár le, amelynek van vége: könyv, étel, levél, feladat.",
+        "Gyakran kapcsolódik időhöz: 食[た]べ終[お]わったら… („ha befejezte az evést\"), 習[なら]い始[はじ]めて三年[さんねん]… („három éve kezdtem tanulni\")."
+      ],
+      "tables": [
+        {
+          "caption": "A cselekvés négy szakasza",
+          "head": [
+            "Összetett ige",
+            "Mit fejez ki?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～はじめます",
+              "elkezdődik",
+              "たべ<b>はじめます</b> — enni kezd"
+            ],
+            [
+              "～だします",
+              "hirtelen elkezdődik",
+              "なき<b>だします</b> — sírva fakad"
+            ],
+            [
+              "～つづけます",
+              "folytatódik",
+              "たべ<b>つづけます</b> — tovább eszik"
+            ],
+            [
+              "～おわります",
+              "befejeződik",
+              "たべ<b>おわります</b> — befejezi az evést"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "先月[せんげつ]からピアノを習[なら]い始[はじ]めました。",
+          "romaji": "Sengetsu kara piano o naraihajimemashita.",
+          "hu": "Múlt hónapban kezdtem zongorázni tanulni."
+        },
+        {
+          "jp": "桜[さくら]が咲[さ]き始[はじ]めました。",
+          "romaji": "Sakura ga sakihajimemashita.",
+          "hu": "Nyílni kezdett a cseresznyevirág."
+        },
+        {
+          "jp": "この本[ほん]はもう読[よ]み終[お]わりました。",
+          "romaji": "Kono hon wa mō yomiowarimashita.",
+          "hu": "Ezt a könyvet már kiolvastam."
+        },
+        {
+          "jp": "食[た]べ終[お]わったら、お皿[さら]を洗[あら]ってください。",
+          "romaji": "Tabeowattara, o-sara o aratte kudasai.",
+          "hu": "Ha befejezte az evést, mosogasson el!"
+        },
+        {
+          "jp": "日本語[にほんご]を勉強[べんきょう]し始[はじ]めて、三年[さんねん]になります。",
+          "romaji": "Nihongo o benkyō shihajimete, sannen ni narimasu.",
+          "hu": "Három éve kezdtem japánul tanulni."
+        },
+        {
+          "jp": "レポートを書[か]き終[お]わりました。",
+          "romaji": "Repōto o kakiowarimashita.",
+          "hu": "Megírtam a beszámolót."
+        },
+        {
+          "jp": "雪[ゆき]が降[ふ]り始[はじ]めました。",
+          "romaji": "Yuki ga furihajimemashita.",
+          "hu": "Elkezdett havazni."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "雨[あめ]が降[ふ]り始[はじ]まりました。",
+          "good": "雨[あめ]が降[ふ]り始[はじ]めました。",
+          "why": "Összetett igében mindig 始[はじ]める áll, tárgyatlan ige után is."
+        },
+        {
+          "bad": "本[ほん]を読[よ]む終[お]わりました。",
+          "good": "本[ほん]を読[よ]み終[お]わりました。",
+          "why": "A második ige a ます-tőhöz kapcsolódik."
+        }
+      ]
+    },
+    {
+      "title": "～だします",
+      "sub": "hirtelen elkezd",
+      "pattern": "ige ます-tő + 出[だ]します",
+      "body": "Váratlan, hirtelen kezdet: valami „kitör\". A 始[はじ]めます semleges, a 出[だ]します meglepetést hordoz.",
+      "more": [
+        "A 出[だ]す („kiad, kivesz\") a ます-tő után azt jelenti: a cselekvés <b>hirtelen, váratlanul</b> tör ki. Jellemző igéi: 泣[な]く, 笑[わら]う, 走[はし]る, 降[ふ]る, 怒[おこ]る, 動[うご]く, 歌[うた]う.",
+        "Akaratlagos, tervezett kezdetre nem való: kérésben, szándékban ～始[はじ]めます áll. Gyakori kísérője a 急[きゅう]に („hirtelen\").",
+        "Néhány összetételben a 出[だ]す megtartja az eredeti „ki\" jelentését: 取[と]り出[だ]す (kivesz), 飛[と]び出[だ]す (kiugrik), 思[おも]い出[だ]す (eszébe jut)."
+      ],
+      "examples": [
+        {
+          "jp": "赤[あか]ちゃんが急[きゅう]に泣[な]き出[だ]しました。",
+          "romaji": "Akachan ga kyū ni nakidashimashita.",
+          "hu": "A baba hirtelen sírni kezdett."
+        },
+        {
+          "jp": "雨[あめ]が降[ふ]り出[だ]しました。",
+          "romaji": "Ame ga furidashimashita.",
+          "hu": "Hirtelen eleredt az eső."
+        },
+        {
+          "jp": "みんなが笑[わら]い出[だ]しました。",
+          "romaji": "Minna ga waraidashimashita.",
+          "hu": "Mindenki nevetésben tört ki."
+        },
+        {
+          "jp": "電車[でんしゃ]が急[きゅう]に動[うご]き出[だ]しました。",
+          "romaji": "Densha ga kyū ni ugokidashimashita.",
+          "hu": "A vonat hirtelen elindult."
+        },
+        {
+          "jp": "子[こ]どもが道[みち]に飛[と]び出[だ]しました。",
+          "romaji": "Kodomo ga michi ni tobidashimashita.",
+          "hu": "A gyerek kiugrott az útra."
+        },
+        {
+          "jp": "話[はな]し出[だ]すと止[と]まらない人[ひと]がいます。",
+          "romaji": "Hanashidasu to tomaranai hito ga imasu.",
+          "hu": "Van, aki ha egyszer beszélni kezd, abba sem hagyja."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "来月[らいげつ]からピアノを習[なら]い出[だ]したいです。",
+          "good": "来月[らいげつ]からピアノを習[なら]い始[はじ]めたいです。",
+          "why": "A ～出[だ]す váratlan kezdet; tervezett, szándékos kezdethez ～始[はじ]める való."
+        }
+      ]
+    },
+    {
+      "title": "～つづけます",
+      "sub": "tovább csinál",
+      "pattern": "ige ます-tő + 続[つづ]けます",
+      "body": "A cselekvés megszakítás nélkül folytatódik.",
+      "more": [
+        "A ～続[つづ]けます azt fejezi ki, hogy a cselekvés <b>megszakítás nélkül</b> tart. Időtartammal (三時間[さんじかん]), a ずっと szóval, és ～ています alakban gyakori („mostanáig is\").",
+        "Egyetlen kivétel: az esőre és a hóra a tárgyatlan <b>降[ふ]り続[つづ]きます</b> áll.",
+        "Elhatározásként: ～続[つづ]けたいです, ～続[つづ]けようと思[おも]います („folytatni szeretném\")."
+      ],
+      "examples": [
+        {
+          "jp": "三時間[さんじかん]も歩[ある]き続[つづ]けました。",
+          "romaji": "Sanjikan mo arukitsuzukemashita.",
+          "hu": "Három órán át gyalogoltam megállás nélkül."
+        },
+        {
+          "jp": "これからも日本語[にほんご]を勉強[べんきょう]し続[つづ]けたいです。",
+          "romaji": "Kore kara mo nihongo o benkyō shitsuzuketai desu.",
+          "hu": "Ezután is szeretném folytatni a japántanulást."
+        },
+        {
+          "jp": "彼[かれ]は十年間[じゅうねんかん]、同[おな]じ会社[かいしゃ]で働[はたら]き続[つづ]けています。",
+          "romaji": "Kare wa jūnenkan, onaji kaisha de hatarakitsuzukete imasu.",
+          "hu": "Tíz éve ugyanannál a cégnél dolgozik."
+        },
+        {
+          "jp": "世界[せかい]の人口[じんこう]は増[ふ]え続[つづ]けています。",
+          "romaji": "Sekai no jinkō wa fuetsuzukete imasu.",
+          "hu": "A világ népessége folyamatosan nő."
+        },
+        {
+          "jp": "雨[あめ]が三日間[みっかかん]降[ふ]り続[つづ]いています。",
+          "romaji": "Ame ga mikkakan furitsuzuite imasu.",
+          "hu": "Három napja esik megállás nélkül."
+        },
+        {
+          "jp": "あきらめないで、最後[さいご]まで走[はし]り続[つづ]けました。",
+          "romaji": "Akiramenaide, saigo made hashiritsuzukemashita.",
+          "hu": "Nem adtam fel: végigfutottam."
+        }
+      ]
+    },
+    {
+      "title": "～そうです (emberekről)",
+      "sub": "boldognak, fáradtnak látszik",
+      "pattern": "érzést jelentő melléknév + そうです",
+      "body": "Más ember érzéseiről nem állíthatsz közvetlenül (うれしいです csak magadról mondható). Ezért amit rajta látsz, そうです-szel mondod: うれしそう, 悲[かな]しそう, 眠[ねむ]そう, 忙[いそが]しそう.",
+      "more": [
+        "Japánul más ember érzéseit, vágyait <b>nem jelentheted ki</b> tényként: nem láthatsz bele. Az うれしいです, 悲[かな]しいです, 痛[いた]いです csak a beszélőről mondható (kérdésben a hallgatóról).",
+        "Másról ezért azt mondod, <b>aminek látszik</b>: うれしそうです. Vagy azt, amit ő mondott: うれしいと言[い]っています.",
+        "Ige előtt ～そうに: 楽[たの]しそうに話[はな]します („láthatóan örömmel beszél\").",
+        "Igével a そうです a jelekből következtet a <b>jövőre</b>: 増[ふ]えそうです („várhatóan nőni fog\"), 間[ま]に合[あ]いそうです („úgy néz ki, odaérünk\"). Interjúban, előrejelzésben gyakori."
+      ],
+      "examples": [
+        {
+          "jp": "田中[たなか]さんはうれしそうです。",
+          "romaji": "Tanaka-san wa ureshisō desu.",
+          "hu": "Tanaka boldognak látszik."
+        },
+        {
+          "jp": "眠[ねむ]そうですね。大丈夫[だいじょうぶ]ですか。",
+          "romaji": "Nemusō desu ne. Daijōbu desu ka.",
+          "hu": "Álmosnak látszol. Jól vagy?"
+        },
+        {
+          "jp": "彼女[かのじょ]は悲[かな]しそうな顔[かお]をしていました。",
+          "romaji": "Kanojo wa kanashisō na kao o shite imashita.",
+          "hu": "Szomorú arcot vágott."
+        },
+        {
+          "jp": "山田[やまだ]さんは最近[さいきん]忙[いそが]しそうですね。",
+          "romaji": "Yamada-san wa saikin isogashisō desu ne.",
+          "hu": "Jamada mostanában elfoglaltnak látszik."
+        },
+        {
+          "jp": "子[こ]どもたちは楽[たの]しそうに歌[うた]っています。",
+          "romaji": "Kodomo-tachi wa tanoshisō ni utatte imasu.",
+          "hu": "A gyerekek láthatóan jókedvűen énekelnek."
+        },
+        {
+          "jp": "観光客[かんこうきゃく]はこれからも増[ふ]えそうです。",
+          "romaji": "Kankōkyaku wa kore kara mo fuesō desu.",
+          "hu": "A turisták száma várhatóan tovább nő."
+        },
+        {
+          "jp": "この仕事[しごと]は時間[じかん]がかかりそうです。",
+          "romaji": "Kono shigoto wa jikan ga kakarisō desu.",
+          "hu": "Ez a munka előreláthatólag sokáig tart."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "妹[いもうと]は悲[かな]しいです。",
+          "good": "妹[いもうと]は悲[かな]しそうです。",
+          "why": "Más érzéseit nem jelentheted ki: csak azt mondhatod, aminek látszik."
+        }
+      ]
+    },
+    {
+      "title": "インタビュー",
+      "sub": "hogyan vezess interjút?",
+      "pattern": "bemutatkozás → cél → kérdések → zárás",
+      "body": "Az interjú irányított beszélgetés: te vezeted, de a másik beszél. Minden lépésének megvan a kész mondata.",
+      "more": [
+        "A <b>felkészülés</b> a fele munka: írd le a kérdéseidet, és haladj a tényektől a vélemények felé — így a másiknak könnyebb válaszolnia. A nehezebb szavakat előre jegyezd fel.",
+        "A beszélgetés közben három fogás segít. <b>Rákérdezés</b>: たとえば、どういうことでしょうか („például mire gondol?\"). <b>Visszaigazolás</b>: なるほど. <b>Összefoglalás</b>: つまり、～ということですね.",
+        "A témát jelzett fordulattal váltod: 話[はなし]は変[か]わりますが… („témát váltva…\"), 話[はなし]は戻[もど]りますが… („visszatérve…\")."
+      ],
+      "tables": [
+        {
+          "caption": "Az interjú menete",
+          "head": [
+            "Lépés",
+            "Mondat"
+          ],
+          "rows": [
+            [
+              "nyitás",
+              "ほんじつは おいそがしい ところ、ありがとうございます。"
+            ],
+            [
+              "cél",
+              "きょうは ～に ついて うかがいたいと おもいます。"
+            ],
+            [
+              "első kérdés",
+              "では、さっそくですが、さいしょの しつもんです。"
+            ],
+            [
+              "következő",
+              "つぎの しつもんですが…"
+            ],
+            [
+              "rákérdezés",
+              "たとえば、どういう ことでしょうか。"
+            ],
+            [
+              "utolsó",
+              "さいごに もう ひとつ うかがいます。"
+            ],
+            [
+              "zárás",
+              "しつもんは いじょうです。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "本日[ほんじつ]はお忙[いそが]しいところ、ありがとうございます。",
+          "romaji": "Honjitsu wa o-isogashii tokoro, arigatō gozaimasu.",
+          "hu": "Köszönöm, hogy ma időt szakított rám."
+        },
+        {
+          "jp": "今日[きょう]は日本[にほん]の学校[がっこう]について伺[うかが]いたいと思[おも]います。",
+          "romaji": "Kyō wa Nihon no gakkō ni tsuite ukagaitai to omoimasu.",
+          "hu": "Ma a japán iskolákról szeretném kérdezni."
+        },
+        {
+          "jp": "たとえば、どういうことでしょうか。",
+          "romaji": "Tatoeba, dō iu koto deshō ka.",
+          "hu": "Például mire gondol?"
+        },
+        {
+          "jp": "話[はなし]は変[か]わりますが、お休[やす]みの日[ひ]は何[なに]をなさいますか。",
+          "romaji": "Hanashi wa kawarimasu ga, o-yasumi no hi wa nani o nasaimasu ka.",
+          "hu": "Témát váltva: mit csinál a szabadnapjain?"
+        },
+        {
+          "jp": "質問[しつもん]は以上[いじょう]です。",
+          "romaji": "Shitsumon wa ijō desu.",
+          "hu": "Ennyi kérdésem volt."
+        },
+        {
+          "jp": "とても参考[さんこう]になりました。",
+          "romaji": "Totemo sankō ni narimashita.",
+          "hu": "Nagyon tanulságos volt."
+        }
+      ],
+      "tip": "Egy jó interjúban a kérdező keveset beszél — és sokat bólogat."
+    },
+    {
+      "title": "お礼[れい]のメール",
+      "sub": "hivatalos köszönő e-mail",
+      "pattern": "～様[さま] → 先日[せんじつ]は～ていただき… → eredmény → jókívánság → aláírás",
+      "body": "Interjú, látogatás, szívesség után egy-két napon belül köszönő e-mailt írsz. A 24. leckében baráti levelet írtál; ez a hivatalos változat, szerény és tiszteleti alakokkal.",
+      "more": [
+        "A váza: megszólítás (～様[さま]) → köszönet, megnevezve, mit köszönsz (先日[せんじつ]は～ていただき、ありがとうございました) → mi lett belőle (cikk, előadás, beszámoló) → újabb köszönet → jókívánság → aláírás az iskolád vagy céged nevével.",
+        "Az e-mail tárgya is udvarias és pontos: a köszönet szava, zárójelben a neved."
+      ],
+      "tables": [
+        {
+          "caption": "A köszönet fokozatai",
+          "head": [
+            "Kinek?",
+            "Mondat"
+          ],
+          "rows": [
+            [
+              "barátnak",
+              "～てくれて、ありがとう。"
+            ],
+            [
+              "ismerősnek",
+              "～てくださって、ありがとうございました。"
+            ],
+            [
+              "hivatalosan",
+              "～ていただき、ありがとうございました。"
+            ],
+            [
+              "nagyon hivatalosan",
+              "～ていただき、かんしゃして おります。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "先日[せんじつ]はお忙[いそが]しいところ、インタビューに答[こた]えていただき、ありがとうございました。",
+          "romaji": "Senjitsu wa o-isogashii tokoro, intabyū ni kotaete itadaki, arigatō gozaimashita.",
+          "hu": "Köszönöm, hogy a minap elfoglaltsága ellenére válaszolt a kérdéseimre."
+        },
+        {
+          "jp": "インタビューの内容[ないよう]をまとめて、学校[がっこう]の新聞[しんぶん]に書[か]きました。",
+          "romaji": "Intabyū no naiyō o matomete, gakkō no shinbun ni kakimashita.",
+          "hu": "Az interjút összefoglaltam, és megírtam az iskolaújságba."
+        },
+        {
+          "jp": "友[とも]だちも「京都[きょうと]に行[い]ってみたい」と言[い]っていました。",
+          "romaji": "Tomodachi mo \"Kyōto ni itte mitai\" to itte imashita.",
+          "hu": "A barátaim is azt mondták: „szeretnénk eljutni Kiotóba\"."
+        },
+        {
+          "jp": "山田[やまだ]さんのお話[はなし]は、大変[たいへん]参考[さんこう]になりました。",
+          "romaji": "Yamada-san no o-hanashi wa, taihen sankō ni narimashita.",
+          "hu": "Nagyon sokat tanultam abból, amit elmondott."
+        },
+        {
+          "jp": "お忙[いそが]しいと思[おも]いますが、お体[からだ]に気[き]をつけてお過[す]ごしください。",
+          "romaji": "O-isogashii to omoimasu ga, o-karada ni ki o tsukete o-sugoshi kudasai.",
+          "hu": "Bizonyára sok a dolga, de kérem, vigyázzon az egészségére."
+        }
+      ],
+      "notes": [
+        "Az öt példamondat egymás után olvasva egy teljes köszönő e-mail törzse.",
+        "Hivatalos e-mailbe nem kerül hangulatjel és felkiáltójel."
+      ],
+      "tip": "Ne csak megköszönd: írd meg azt is, mire használtad, amit kaptál."
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "ちょっと伺[うかが]ってもよろしいですか。",
+      "romaji": "Chotto ukagatte mo yoroshii desu ka.",
+      "hu": "Megkérdezhetek valamit?"
+    },
+    {
+      "jp": "もう少[すこ]し詳[くわ]しく教[おし]えていただけますか。",
+      "romaji": "Mō sukoshi kuwashiku oshiete itadakemasu ka.",
+      "hu": "Elmondaná egy kicsit részletesebben?"
+    },
+    {
+      "jp": "メモを取[と]ってもいいですか。",
+      "romaji": "Memo o totte mo ii desu ka.",
+      "hu": "Jegyzetelhetek?"
+    },
+    {
+      "jp": "録音[ろくおん]してもよろしいですか。",
+      "romaji": "Rokuon shite mo yoroshii desu ka.",
+      "hu": "Felvehetem a beszélgetést?"
+    },
+    {
+      "jp": "なるほど、よくわかりました。",
+      "romaji": "Naruhodo, yoku wakarimashita.",
+      "hu": "Értem, világos."
+    },
+    {
+      "jp": "それは知[し]りませんでした。",
+      "romaji": "Sore wa shirimasen deshita.",
+      "hu": "Ezt nem tudtam."
+    },
+    {
+      "jp": "話[はなし]は戻[もど]りますが…。",
+      "romaji": "Hanashi wa modorimasu ga…",
+      "hu": "Visszatérve az előbbire…"
+    },
+    {
+      "jp": "お時間[じかん]をいただき、ありがとうございました。",
+      "romaji": "O-jikan o itadaki, arigatō gozaimashita.",
+      "hu": "Köszönöm, hogy időt szánt rám."
+    },
+    {
+      "jp": "大変[たいへん]お世話[せわ]になりました。",
+      "romaji": "Taihen o-sewa ni narimashita.",
+      "hu": "Nagyon köszönök mindent."
+    },
+    {
+      "jp": "今後[こんご]ともよろしくお願[ねが]いいたします。",
+      "romaji": "Kongo tomo yoroshiku onegai itashimasu.",
+      "hu": "A jövőben is számítok a jóindulatára."
+    }
+  ],
+  "words": [
+    {
+      "title": "Interjú",
+      "items": [
+        {
+          "jp": "質問[しつもん]",
+          "romaji": "shitsumon",
+          "hu": "kérdés"
+        },
+        {
+          "jp": "答[こた]え",
+          "romaji": "kotae",
+          "hu": "válasz"
+        },
+        {
+          "jp": "目的[もくてき]",
+          "romaji": "mokuteki",
+          "hu": "cél"
+        },
+        {
+          "jp": "内容[ないよう]",
+          "romaji": "naiyō",
+          "hu": "tartalom"
+        },
+        {
+          "jp": "参考[さんこう]",
+          "romaji": "sankō",
+          "hu": "támpont, tanulság"
+        },
+        {
+          "jp": "貴重[きちょう]な",
+          "romaji": "kichō na",
+          "hu": "értékes"
+        },
+        {
+          "jp": "以上[いじょう]",
+          "romaji": "ijō",
+          "hu": "ennyi; több mint"
+        },
+        {
+          "jp": "本日[ほんじつ]",
+          "romaji": "honjitsu",
+          "hu": "a mai nap (hivatalos)"
+        },
+        {
+          "jp": "先日[せんじつ]",
+          "romaji": "senjitsu",
+          "hu": "a minap"
+        },
+        {
+          "jp": "まとめます",
+          "romaji": "matomemasu",
+          "hu": "összefoglal"
+        },
+        {
+          "jp": "録音[ろくおん]します",
+          "romaji": "rokuon shimasu",
+          "hu": "hangfelvételt készít"
+        }
+      ]
+    },
+    {
+      "title": "Munka",
+      "items": [
+        {
+          "jp": "就職[しゅうしょく]",
+          "romaji": "shūshoku",
+          "hu": "elhelyezkedés"
+        },
+        {
+          "jp": "会社員[かいしゃいん]",
+          "romaji": "kaishain",
+          "hu": "céges alkalmazott"
+        },
+        {
+          "jp": "能力[のうりょく]",
+          "romaji": "nōryoku",
+          "hu": "képesség"
+        },
+        {
+          "jp": "面接[めんせつ]",
+          "romaji": "mensetsu",
+          "hu": "állásinterjú"
+        },
+        {
+          "jp": "履歴書[りれきしょ]",
+          "romaji": "rirekisho",
+          "hu": "önéletrajz"
+        },
+        {
+          "jp": "採用[さいよう]",
+          "romaji": "saiyō",
+          "hu": "felvétel (munkára)"
+        },
+        {
+          "jp": "残業[ざんぎょう]",
+          "romaji": "zangyō",
+          "hu": "túlóra"
+        },
+        {
+          "jp": "休暇[きゅうか]",
+          "romaji": "kyūka",
+          "hu": "szabadság"
+        },
+        {
+          "jp": "今後[こんご]",
+          "romaji": "kongo",
+          "hu": "a jövőben, ezután"
+        }
+      ]
+    },
+    {
+      "title": "Érzések, amelyeket másokon látsz",
+      "note": "Másról szólva ～そうです alakban használd.",
+      "items": [
+        {
+          "jp": "うれしい",
+          "romaji": "ureshii",
+          "hu": "örül"
+        },
+        {
+          "jp": "悲[かな]しい",
+          "romaji": "kanashii",
+          "hu": "szomorú"
+        },
+        {
+          "jp": "寂[さび]しい",
+          "romaji": "sabishii",
+          "hu": "magányos"
+        },
+        {
+          "jp": "眠[ねむ]い",
+          "romaji": "nemui",
+          "hu": "álmos"
+        },
+        {
+          "jp": "恥[は]ずかしい",
+          "romaji": "hazukashii",
+          "hu": "szégyelli magát"
+        },
+        {
+          "jp": "怖[こわ]い",
+          "romaji": "kowai",
+          "hu": "fél; félelmetes"
+        },
+        {
+          "jp": "心配[しんぱい]な",
+          "romaji": "shinpai na",
+          "hu": "aggódik"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "A hallgató is beszél",
+      "text": "A japán hallgató nem ül némán: folyamatosan jelzi, hogy figyel. Ezek az apró közbeszólások — <b>はい</b>, <b>ええ</b>, <b>そうですか</b>, <b>なるほど</b>, <b>へえ</b> — nem egyetértést jelentenek, csak azt: „hallom, folytassa\". Ha elmaradnak, a beszélő elbizonytalanodik, telefonban meg is kérdezi, vonalban vagy-e még. Félbeszakítani viszont nem illik: a japán mondat lényege, az ige, a végén jön — aki közbevág, az épp a legfontosabbról marad le."
+    },
+    {
+      "title": "Álláskeresés japán módra",
+      "text": "A japán egyetemisták már a harmadik évben nekilátnak az <b>álláskeresésnek</b>: tájékoztatókra járnak, jelentkezési lapokat töltenek ki, egyforma sötét kosztümben és öltönyben interjúznak, és felkeresik a cégnél dolgozó volt iskolatársaikat. A sikeres jelölt jóval a diploma előtt <b>ígérvényt</b> kap, és a végzés utáni áprilisban, az évfolyamtársaival egyszerre lép munkába. A rendszer biztonságot ad — de aki kimarad belőle, annak nehéz."
+    },
+    {
+      "title": "Szabadság és túlóra",
+      "text": "A japán munkavállalóknak is jár fizetett szabadság, de sokan nem veszik ki mind: nem akarják a kollégáikra hagyni a munkát. Az első évben különösen nehéz szabadnapot kérni. A legtöbben ezért akkor utaznak, amikor <b>mindenki egyszerre</b> pihen: újévkor, az április végi–május eleji ünnepek hetében és augusztus közepén. Ilyenkor zsúfoltak a vonatok, és drágák a szállások."
+    },
+    {
+      "title": "Kétszer megköszönni",
+      "text": "Japánban a köszönet nem ér véget a búcsúval. Ha valaki segített, <b>másnap üzenetben</b> is megköszönöd, és amikor legközelebb találkoztok, azzal kezded: 先日[せんじつ]はありがとうございました („köszönöm a múltkorit\"). Ez nem túlzás, hanem a kapcsolat ápolása: jelzi, hogy nem felejtetted el a szívességet."
+    }
+  ],
+  "reading": {
+    "title": "山田[やまだ]さんへのインタビュー",
+    "titleHu": "Interjú Jamada úrral",
+    "text": [
+      {
+        "jp": "先週[せんしゅう]、観光案内所[かんこうあんないじょ]で働[はたら]いている山田[やまだ]さんにインタビューしました。",
+        "hu": "Múlt héten interjút készítettem Jamada úrral, aki a turistainformációban dolgozik."
+      },
+      {
+        "jp": "山田[やまだ]さんは二十年前[にじゅうねんまえ]にこの仕事[しごと]を始[はじ]めて、今[いま]も働[はたら]きつづけています。",
+        "hu": "Jamada úr húsz éve kezdte ezt a munkát, és azóta is folyamatosan dolgozik."
+      },
+      {
+        "jp": "英語[えいご]は三十歳[さんじゅっさい]のときに習[なら]いはじめたそうです。",
+        "hu": "Angolul harmincévesen kezdett tanulni."
+      },
+      {
+        "jp": "「何歳[なんさい]になっても、新[あたら]しいことは勉強[べんきょう]できますよ」とおっしゃいました。",
+        "hu": "Azt mondta: „Akárhány éves az ember, tanulhat új dolgokat.\""
+      },
+      {
+        "jp": "案内所[あんないじょ]には、いつでも、だれでも質問[しつもん]に来[く]ることができます。",
+        "hu": "Az irodába bármikor, bárki bejöhet kérdezni.",
+        "par": true
+      },
+      {
+        "jp": "インタビューの途中[とちゅう]で急[きゅう]に雨[あめ]が降[ふ]りだしました。",
+        "hu": "Az interjú közben hirtelen eleredt az eső."
+      },
+      {
+        "jp": "山田[やまだ]さんは、困[こま]っていそうな観光客[かんこうきゃく]を見[み]て、すぐかさを貸[か]しました。観光客[かんこうきゃく]はとてもうれしそうでした。",
+        "hu": "Jamada úr meglátott egy bajban lévőnek látszó turistát, és rögtön kölcsönadott neki egy esernyőt. A turista nagyon boldognak látszott."
+      },
+      {
+        "jp": "記事[きじ]を書[か]きおわったら、山田[やまだ]さんにお礼[れい]のメールを送[おく]るつもりです。",
+        "hu": "Ha megírtam a cikket, köszönő e-mailt küldök Jamada úrnak.",
+        "par": true
+      }
+    ],
+    "words": [
+      {
+        "jp": "インタビュー",
+        "hu": "interjú"
+      },
+      {
+        "jp": "観光案内所[かんこうあんないじょ]",
+        "hu": "turistainformáció"
+      },
+      {
+        "jp": "仕事[しごと]",
+        "hu": "munka"
+      },
+      {
+        "jp": "習[なら]います",
+        "hu": "tanul (valakitől)"
+      },
+      {
+        "jp": "途中[とちゅう]で",
+        "hu": "közben"
+      },
+      {
+        "jp": "急[きゅう]に",
+        "hu": "hirtelen"
+      },
+      {
+        "jp": "観光客[かんこうきゃく]",
+        "hu": "turista"
+      },
+      {
+        "jp": "貸[か]します",
+        "hu": "kölcsönad"
+      },
+      {
+        "jp": "記事[きじ]",
+        "hu": "cikk"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mióta dolgozik Jamada úr a turistainformációban?",
+        "a": "Húsz éve",
+        "wrong": [
+          "Harminc éve",
+          "Tavaly óta",
+          "Két éve"
+        ],
+        "why": "二十年前[にじゅうねんまえ]にこの仕事[しごと]を始[はじ]めて、今[いま]も働[はたら]きつづけています: a ～つづけます = folyamatosan csinálja."
+      },
+      {
+        "q": "Mikor kezdett Jamada úr angolul tanulni?",
+        "a": "Harmincévesen",
+        "wrong": [
+          "Húszévesen",
+          "Gyerekkorában",
+          "Az egyetemen"
+        ],
+        "why": "三十歳[さんじゅっさい]のときに習[なら]いはじめたそうです: a ～はじめます = elkezd valamit."
+      },
+      {
+        "q": "Mit tett Jamada úr, amikor eleredt az eső?",
+        "a": "Esernyőt adott kölcsön egy turistának",
+        "wrong": [
+          "Becsukta az irodát",
+          "Félbehagyta az interjút, és hazament",
+          "Taxit hívott Annának"
+        ],
+        "why": "困[こま]っていそうな観光客[かんこうきゃく]を見[み]て、すぐかさを貸[か]しました: a ～そうな mások állapotáról szóló benyomás."
+      },
+      {
+        "q": "Mit tervez Anna, ha megírta a cikket?",
+        "a": "Köszönő e-mailt küld",
+        "wrong": [
+          "Újabb interjút készít",
+          "Visszaviszi az esernyőt",
+          "Lefordítja a cikket angolra"
+        ],
+        "why": "書[か]きおわったら、…お礼[れい]のメールを送[おく]るつもりです: a ～おわります = befejez valamit."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Akármeddig várok, nem jön a busz.\" Mi hiányzik?",
+      "jp": "＿待[ま]っても、バスが来[き]ません。",
+      "a": "いくら",
+      "wrong": [
+        "いくつ",
+        "どれ",
+        "なんでも"
+      ],
+      "why": "いくら～ても = akármennyire is."
+    },
+    {
+      "point": 1,
+      "q": "„Bármit eszem, finom.\" Mi hiányzik?",
+      "jp": "何[なに]を＿、おいしいです。",
+      "a": "食[た]べても",
+      "wrong": [
+        "食[た]べたら",
+        "食[た]べれば",
+        "食[た]べると"
+      ],
+      "why": "Kérdőszó + て-alak + も."
+    },
+    {
+      "point": 2,
+      "q": "„Jöjjön bármikor.\" Mi hiányzik?",
+      "jp": "＿来[き]てください。",
+      "a": "いつでも",
+      "wrong": [
+        "いつも",
+        "いつか",
+        "いつまで"
+      ],
+      "why": "いつでも = bármikor. (いつも = mindig.)"
+    },
+    {
+      "point": 2,
+      "q": "„Ezt bárki meg tudja csinálni.\" Mi hiányzik?",
+      "jp": "これは＿できます。",
+      "a": "だれでも",
+      "wrong": [
+        "だれか",
+        "だれも",
+        "だれが"
+      ],
+      "why": "だれでも = bárki."
+    },
+    {
+      "point": 3,
+      "q": "„Múlt hónapban kezdtem zongorázni tanulni.\" Mi hiányzik?",
+      "jp": "先月[せんげつ]からピアノを習[なら]い＿。",
+      "a": "始[はじ]めました",
+      "wrong": [
+        "終[お]わりました",
+        "続[つづ]けました",
+        "すぎました"
+      ],
+      "why": "Elkezd: ます-tő + 始[はじ]めます."
+    },
+    {
+      "point": 4,
+      "q": "„A baba hirtelen sírni kezdett.\" Mi hiányzik?",
+      "jp": "赤[あか]ちゃんが急[きゅう]に泣[な]き＿。",
+      "a": "出[だ]しました",
+      "wrong": [
+        "終[お]わりました",
+        "続[つづ]けました",
+        "やすいです"
+      ],
+      "why": "Hirtelen kezdet: ます-tő + 出[だ]します."
+    },
+    {
+      "point": 3,
+      "q": "„Ezt a könyvet már kiolvastam.\" Mi hiányzik?",
+      "jp": "この本[ほん]はもう＿終[お]わりました。",
+      "a": "読[よ]み",
+      "wrong": [
+        "読[よ]んで",
+        "読[よ]む",
+        "読[よ]んだ"
+      ],
+      "why": "ます-tő + 終[お]わります."
+    },
+    {
+      "point": 5,
+      "q": "„Három órán át gyalogoltam megállás nélkül.\" Mi hiányzik?",
+      "jp": "三時間[さんじかん]も歩[ある]き＿。",
+      "a": "続[つづ]けました",
+      "wrong": [
+        "始[はじ]めました",
+        "出[だ]しました",
+        "終[お]わりました"
+      ],
+      "why": "Folytat: ます-tő + 続[つづ]けます."
+    },
+    {
+      "point": 6,
+      "q": "Hogyan mondod: „Tanaka boldognak látszik.\"",
+      "a": "田中[たなか]さんはうれしそうです。",
+      "wrong": [
+        "田中[たなか]さんはうれしいそうです。",
+        "田中[たなか]さんはうれしがりです。",
+        "田中[たなか]さんはうれしくそうです。"
+      ],
+      "why": "Látszat: az い lemarad, うれしそうです. (Az うれしいそうです hallomás.)"
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent: 何[なん]でも聞[き]いてください。",
+      "a": "Bármit kérdezhet.",
+      "wrong": [
+        "Mit kérdezett?",
+        "Ne kérdezzen semmit.",
+        "Kérdezzen valamit."
+      ],
+      "why": "何[なん]でも = bármit."
+    },
+    {
+      "point": 1,
+      "q": "„Akárkit kérdeztem, senki sem tudta.\" Mi hiányzik?",
+      "jp": "＿聞[き]いても、わかりませんでした。",
+      "a": "だれに",
+      "wrong": [
+        "だれも",
+        "だれでも",
+        "だれか"
+      ],
+      "why": "Kérdőszó + partikula + ても: だれに聞[き]いても."
+    },
+    {
+      "point": 1,
+      "q": "Mit jelent: どこへ行[い]っても、人[ひと]が多[おお]いです。",
+      "a": "Bárhová megyek, sok az ember.",
+      "wrong": [
+        "Sehová sem megyek, mert sok az ember.",
+        "Hová menjek, ahol sok az ember?",
+        "Valahová elmentem, és sok volt az ember."
+      ],
+      "why": "Kérdőszó + ても: „bárhová…, akkor is\"."
+    },
+    {
+      "point": 2,
+      "q": "Melyik mondat jelenti: „Semmit sem eszem.\"",
+      "a": "何[なに]も食[た]べません。",
+      "wrong": [
+        "何[なん]でも食[た]べます。",
+        "何[なに]か食[た]べます。",
+        "何[なに]を食[た]べますか。"
+      ],
+      "why": "Kérdőszó + も + tagadás: „semmi\"."
+    },
+    {
+      "point": 3,
+      "q": "Melyik mondat helyes?",
+      "a": "雨[あめ]が降[ふ]り始[はじ]めました。",
+      "wrong": [
+        "雨[あめ]が降[ふ]り始[はじ]まりました。",
+        "雨[あめ]が降[ふ]る始[はじ]めました。",
+        "雨[あめ]が降[ふ]って始[はじ]めました。"
+      ],
+      "why": "ます-tő + 始[はじ]める — tárgyatlan ige után is."
+    },
+    {
+      "point": 3,
+      "q": "„Megírtam a beszámolót.\" Mi hiányzik?",
+      "jp": "レポートを書[か]き＿。",
+      "a": "終[お]わりました",
+      "wrong": [
+        "出[だ]しました",
+        "続[つづ]けました",
+        "始[はじ]めました"
+      ],
+      "why": "A befejezést a ～終[お]わります fejezi ki."
+    },
+    {
+      "point": 4,
+      "q": "Melyik összetett ige fejez ki hirtelen, váratlan kezdetet?",
+      "a": "～出[だ]します",
+      "wrong": [
+        "～始[はじ]めます",
+        "～続[つづ]けます",
+        "～終[お]わります"
+      ],
+      "why": "泣[な]き出[だ]す, 笑[わら]い出[だ]す: váratlanul kitör."
+    },
+    {
+      "point": 5,
+      "q": "Mit jelent: 世界[せかい]の人口[じんこう]は増[ふ]え続[つづ]けています。",
+      "a": "A világ népessége folyamatosan nő.",
+      "wrong": [
+        "A világ népessége nőni kezdett.",
+        "A világ népessége már nem nő.",
+        "A világ népessége hirtelen megnőtt."
+      ],
+      "why": "～続[つづ]けています: megszakítás nélkül tart, most is."
+    },
+    {
+      "point": 7,
+      "q": "Interjú közben témát váltasz. Mit mondasz?",
+      "a": "話[はなし]は変[か]わりますが…。",
+      "wrong": [
+        "質問[しつもん]は以上[いじょう]です。",
+        "さっそくですが…。",
+        "話[はなし]は戻[もど]りますが…。"
+      ],
+      "why": "話[はなし]は変[か]わりますが: „témát váltva\"."
+    },
+    {
+      "point": 7,
+      "q": "Hogyan zárod le az interjút?",
+      "a": "質問[しつもん]は以上[いじょう]です。ありがとうございました。",
+      "wrong": [
+        "では、最初[さいしょ]の質問[しつもん]です。",
+        "たとえば、どういうことでしょうか。",
+        "今日[きょう]は～について伺[うかが]いたいと思[おも]います。"
+      ],
+      "why": "以上[いじょう]です: „ennyi volt\"."
+    },
+    {
+      "point": 8,
+      "q": "Melyik a leghivatalosabb köszönet?",
+      "a": "～ていただき、感謝[かんしゃ]しております。",
+      "wrong": [
+        "～てくれて、ありがとう。",
+        "～てくれて、助[たす]かったよ。",
+        "～てもらって、うれしい。"
+      ],
+      "why": "A szerény ていただき és a 感謝[かんしゃ]しております a legformálisabb."
+    }
+  ]
+}

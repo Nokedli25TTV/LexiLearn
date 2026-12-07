@@ -1,0 +1,1172 @@
+{
+  "id": "l9",
+  "no": 9,
+  "book": "Dekiru 1",
+  "title": "Milyen volt?",
+  "lead": "Elmeséled, mi történt és milyen volt: múlt idő a főneveknél és a mellékneveknél, és megjelenik a て-alak, amellyel cselekvéseket és tulajdonságokat fűzöl össze.",
+  "cando": [
+    "Elmeséled, mit csináltál a hétvégén vagy a szünetben.",
+    "Megmondod, milyen volt valami, és milyen nem volt.",
+    "Több cselekvést és több tulajdonságot egy mondatba fűzöl.",
+    "Rövid személyes levelet vagy képeslapot írsz, és feladsz egy csomagot a postán."
+  ],
+  "intro": [
+    "Ez a lecke két nagy lépés. Az első a <b>múlt idő</b> ott, ahol eddig nem tudtad kifejezni: a „volt\" (でした) és a melléknevek múltja. Itt válik igazán fontossá a két melléknévfajta különbsége: az い-melléknév <b>maga ragozódik</b> (高[たか]い → 高[たか]かった), a な-melléknév és a főnév helyett a <b>です</b> ragozódik (でした).",
+    "A második lépés a <b>て-alak</b>, a japán nyelvtan egyik legfontosabb építőköve. Önmagában annyit tesz: „és\" — összeköt két cselekvést vagy két tulajdonságot. De a következő leckékben erre az alakra épül a kérés (～てください), a folyamatos jelen (～ています), az engedély, a tiltás és még sok minden. Érdemes most megtanulni a képzését, mert utána mindig szükséged lesz rá.",
+    "A て-alak képzése az I. csoport igéinél <b>hangváltozással</b> jár (書[か]きます → 書[か]いて, 読[よ]みます → 読[よ]んで). Ez elsőre soknak tűnik, de mindössze öt minta van, és egyetlen kivétel."
+  ],
+  "dialogue": {
+    "title": "Hétfő reggel",
+    "scene": "Ken megkérdezi Annát, hogy telt a hétvégéje. Anna Kiotóban volt a fogadócsaládjával.",
+    "lines": [
+      {
+        "who": "Ken",
+        "jp": "アンナさん、週末[しゅうまつ]はどうでしたか。",
+        "romaji": "Anna-san, shūmatsu wa dō deshita ka.",
+        "hu": "Anna, milyen volt a hétvégéd?"
+      },
+      {
+        "who": "Anna",
+        "jp": "とても楽[たの]しかったです。京都[きょうと]へ行[い]って、お寺[てら]を見[み]ました。",
+        "romaji": "Totemo tanoshikatta desu. Kyōto e itte, o-tera o mimashita.",
+        "hu": "Nagyon jó volt. Elmentem Kiotóba, és templomokat néztem."
+      },
+      {
+        "who": "Ken",
+        "jp": "いいですね。天気[てんき]はどうでしたか。",
+        "romaji": "Ii desu ne. Tenki wa dō deshita ka.",
+        "hu": "De jó! Milyen volt az idő?"
+      },
+      {
+        "who": "Anna",
+        "jp": "土曜日[どようび]は晴[は]れでしたが、日曜日[にちようび]は雨[あめ]でした。",
+        "romaji": "Doyōbi wa hare deshita ga, nichiyōbi wa ame deshita.",
+        "hu": "Szombaton derült volt, de vasárnap esett."
+      },
+      {
+        "who": "Ken",
+        "jp": "人[ひと]は多[おお]かったですか。",
+        "romaji": "Hito wa ōkatta desu ka.",
+        "hu": "Sokan voltak?"
+      },
+      {
+        "who": "Anna",
+        "jp": "いいえ、あまり多[おお]くなかったです。静[しず]かで、きれいでした。",
+        "romaji": "Iie, amari ōku nakatta desu. Shizuka de, kirei deshita.",
+        "hu": "Nem, nem voltak nagyon sokan. Csendes volt és szép."
+      },
+      {
+        "who": "Ken",
+        "jp": "それはよかったですね。",
+        "romaji": "Sore wa yokatta desu ne.",
+        "hu": "Ennek örülök."
+      },
+      {
+        "who": "Anna",
+        "jp": "ケンさんは何[なに]をしましたか。",
+        "romaji": "Ken-san wa nani o shimashita ka.",
+        "hu": "És te mit csináltál?"
+      },
+      {
+        "who": "Ken",
+        "jp": "部屋[へや]の掃除[そうじ]をして、それから友[とも]だちに会[あ]って、映画[えいが]を見[み]ました。",
+        "romaji": "Heya no sōji o shite, sorekara tomodachi ni atte, eiga o mimashita.",
+        "hu": "Kitakarítottam a szobámat, aztán találkoztam a barátommal, és megnéztünk egy filmet."
+      },
+      {
+        "who": "Anna",
+        "jp": "映画[えいが]はおもしろかったですか。",
+        "romaji": "Eiga wa omoshirokatta desu ka.",
+        "hu": "Jó volt a film?"
+      },
+      {
+        "who": "Ken",
+        "jp": "いいえ、長[なが]くて、あまりおもしろくなかったです。",
+        "romaji": "Iie, nagakute, amari omoshiroku nakatta desu.",
+        "hu": "Nem, hosszú volt, és nem volt valami érdekes."
+      }
+    ],
+    "notes": [
+      "A <b>どうでしたか</b> („milyen volt?\") a múlt idejű párja a どうですか kérdésnek: így kérdezel rá bármilyen élményre.",
+      "Anna egy mondatba fűzi a két eseményt: 京都[きょうと]へ行[い]<b>って</b>、お寺[てら]を見[み]ました. A múlt idő csak a <b>mondat végén</b> jelenik meg; a て-alaknak nincs ideje.",
+      "A <b>静[しず]かで、きれいでした</b> két な-melléknevet köt össze で-vel; a <b>長[なが]くて</b> い-melléknevet köt くて-vel. Ugyanaz a szerep, más alak.",
+      "A <b>それはよかったですね</b> („ennek örülök\", szó szerint: „az jó volt\") a jó hírre adott szokásos válasz.",
+      "A 部屋[へや]の掃除[そうじ]をして mondatrészben a する-ige て-alakja <b>して</b>; a 会[あ]って az 会[あ]います て-alakja."
+    ]
+  },
+  "points": [
+    {
+      "title": "～でした",
+      "sub": "volt (főnév)",
+      "pattern": "A は B でした · B じゃありませんでした",
+      "body": "A です múlt ideje <b>でした</b>, tagadva <b>じゃありませんでした</b>. Főnév és な-melléknév után ugyanígy.",
+      "more": [
+        "A です négy alakja ugyanúgy épül fel, mint a ～ます négy alakja az 5. leckében: állító és tagadó, jelen és múlt.",
+        "A tagadó múlt hosszú, de logikus: a jelen tagadó alak (じゃありません) + <b>でした</b>. Hivatalos változata: ではありませんでした."
+      ],
+      "tables": [
+        {
+          "caption": "A です négy alakja (főnév és な-melléknév után)",
+          "head": [
+            "",
+            "Állító",
+            "Tagadó"
+          ],
+          "rows": [
+            [
+              "jelen",
+              "あめ<b>です</b>",
+              "あめ<b>じゃありません</b>"
+            ],
+            [
+              "múlt",
+              "あめ<b>でした</b>",
+              "あめ<b>じゃありませんでした</b>"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "きのうは雨[あめ]でした。",
+          "romaji": "Kinō wa ame deshita.",
+          "hu": "Tegnap esős idő volt."
+        },
+        {
+          "jp": "先週[せんしゅう]は休[やす]みじゃありませんでした。",
+          "romaji": "Senshū wa yasumi ja arimasen deshita.",
+          "hu": "Múlt héten nem volt szünet."
+        },
+        {
+          "jp": "旅行[りょこう]はどうでしたか。",
+          "romaji": "Ryokō wa dō deshita ka.",
+          "hu": "Milyen volt az utazás?"
+        },
+        {
+          "jp": "きのうは日曜日[にちようび]でした。",
+          "romaji": "Kinō wa nichiyōbi deshita.",
+          "hu": "Tegnap vasárnap volt."
+        },
+        {
+          "jp": "試験[しけん]はどうでしたか。",
+          "romaji": "Shiken wa dō deshita ka.",
+          "hu": "Milyen volt a vizsga?"
+        }
+      ],
+      "notes": [
+        "A lazább じゃなかったです alakot is hallani fogod: ugyanazt jelenti, mint a じゃありませんでした."
+      ]
+    },
+    {
+      "title": "～かったです",
+      "sub": "い-melléknév múlt ideje",
+      "pattern": "い → かったです · い → くなかったです",
+      "body": "Az い-melléknév maga ragozódik: a végső い helyére <b>かった</b> kerül, a です változatlan marad. Tagadó múlt: <b>くなかったです</b>. Az いい múltja <b>よかったです</b>.",
+      "more": [
+        "Az い-melléknév <b>maga hordozza az időt</b>: a szó végi い helyére <b>かった</b> kerül. A です utána csak az udvariasságot jelzi, és <b>mindig jelen időben marad</b>.",
+        "A tagadó múlt a tagadó jelenből készül: 高[たか]くな<b>い</b> → 高[たか]くな<b>かった</b>. Hivatalos párja: 高[たか]くありませんでした.",
+        "Az <b>いい</b> múltja a よい tőből: <b>よかった</b>, tagadva <b>よくなかった</b>. A よかった önállóan felkiáltás is: „de jó!\", „hála az égnek!\"."
+      ],
+      "tables": [
+        {
+          "caption": "Az い-melléknév négy alakja",
+          "head": [
+            "",
+            "Állító",
+            "Tagadó"
+          ],
+          "rows": [
+            [
+              "jelen",
+              "たか<b>い</b>です",
+              "たか<b>くない</b>です"
+            ],
+            [
+              "múlt",
+              "たか<b>かった</b>です",
+              "たか<b>くなかった</b>です"
+            ]
+          ]
+        },
+        {
+          "caption": "いい — a rendhagyó",
+          "head": [
+            "",
+            "Állító",
+            "Tagadó"
+          ],
+          "rows": [
+            [
+              "jelen",
+              "いいです",
+              "<b>よくない</b>です"
+            ],
+            [
+              "múlt",
+              "<b>よかった</b>です",
+              "<b>よくなかった</b>です"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "映画[えいが]はおもしろかったです。",
+          "romaji": "Eiga wa omoshirokatta desu.",
+          "hu": "A film érdekes volt."
+        },
+        {
+          "jp": "テストは難[むずか]しくなかったです。",
+          "romaji": "Tesuto wa muzukashikunakatta desu.",
+          "hu": "A teszt nem volt nehéz."
+        },
+        {
+          "jp": "天気[てんき]がよかったです。",
+          "romaji": "Tenki ga yokatta desu.",
+          "hu": "Jó idő volt."
+        },
+        {
+          "jp": "きのうは寒[さむ]かったです。",
+          "romaji": "Kinō wa samukatta desu.",
+          "hu": "Tegnap hideg volt."
+        },
+        {
+          "jp": "料理[りょうり]はあまりおいしくなかったです。",
+          "romaji": "Ryōri wa amari oishiku nakatta desu.",
+          "hu": "Az étel nem volt valami finom."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "楽[たの]しいでした。",
+          "good": "楽[たの]しかったです。",
+          "why": "Az い-melléknévnél a múltat a melléknév fejezi ki; a です nem ragozódik."
+        },
+        {
+          "bad": "いかったです。",
+          "good": "よかったです。",
+          "why": "Az いい minden ragozott alakja a よい tőből ered."
+        }
+      ],
+      "tip": "Az い-melléknévnél az időt a melléknév hordozza, nem a です: 高[たか]かったです ✓ · 高[たか]いでした ✗."
+    },
+    {
+      "title": "～でした (な)",
+      "sub": "な-melléknév múlt ideje",
+      "pattern": "な-melléknév + でした · じゃありませんでした",
+      "body": "A な-melléknév úgy viselkedik, mint a főnév: múltja <b>でした</b>, tagadva <b>じゃありませんでした</b>.",
+      "more": [
+        "A な-melléknév pontosan úgy viselkedik, mint a főnév: nem ő ragozódik, hanem a mögötte álló です.",
+        "Az い-re végződő な-melléknevek (きれい, 有名[ゆうめい], きらい) itt buknak le a legkönnyebben: ezek múltja is <b>でした</b>."
+      ],
+      "tables": [
+        {
+          "caption": "Múlt idő: a három szófaj egymás mellett",
+          "head": [
+            "",
+            "Állító múlt",
+            "Tagadó múlt"
+          ],
+          "rows": [
+            [
+              "い-mn.",
+              "たか<b>かったです</b>",
+              "たか<b>くなかったです</b>"
+            ],
+            [
+              "な-mn.",
+              "しずか<b>でした</b>",
+              "しずか<b>じゃありませんでした</b>"
+            ],
+            [
+              "főnév",
+              "あめ<b>でした</b>",
+              "あめ<b>じゃありませんでした</b>"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "町[まち]は静[しず]かでした。",
+          "romaji": "Machi wa shizuka deshita.",
+          "hu": "A város csendes volt."
+        },
+        {
+          "jp": "ホテルはきれいじゃありませんでした。",
+          "romaji": "Hoteru wa kirei ja arimasen deshita.",
+          "hu": "A szálloda nem volt tiszta."
+        },
+        {
+          "jp": "パーティーはにぎやかでした。",
+          "romaji": "Pātī wa nigiyaka deshita.",
+          "hu": "A buli hangulatos, nyüzsgő volt."
+        },
+        {
+          "jp": "先生[せんせい]はとても親切[しんせつ]でした。",
+          "romaji": "Sensei wa totemo shinsetsu deshita.",
+          "hu": "A tanár nagyon kedves volt."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "きれかったです。",
+          "good": "きれいでした。",
+          "why": "A きれい な-melléknév: múltja でした, az い nem esik le."
+        },
+        {
+          "bad": "静[しず]かかったです。",
+          "good": "静[しず]かでした。",
+          "why": "かった csak い-melléknévhez járul."
+        }
+      ]
+    },
+    {
+      "title": "て-alak",
+      "sub": "hogyan képezzük",
+      "pattern": "食[た]べます → 食[た]べて · 書[か]きます → 書[か]いて · します → して",
+      "body": "A <b>て-alak</b> az ige „kapcsoló\" alakja: önmagában nincs ideje, nincs udvarias vagy közvetlen változata, csak összeköt. A képzése a <b>II.</b> és a <b>III. csoport</b> igéinél egyszerű: a ます helyére て kerül (食[た]べます → 食[た]べて, します → して, 来[き]ます → 来[き]て).",
+      "more": [
+        "Az <b>I. csoport</b> igéinél a ます előtti szótag dönti el, mi lesz a végződés. Öt minta van: <b>い・ち・り → って</b> · <b>み・び・に → んで</b> · <b>き → いて</b> · <b>ぎ → いで</b> · <b>し → して</b>.",
+        "Egyetlen kivétel van: az <b>行[い]きます</b>. A き-re végződő igék いて-t kapnának, de ez az ige <b>行[い]って</b> lesz.",
+        "A legtöbb tanuló dalra vagy ritmusra jegyzi meg a sort: „い・ち・り — って; み・び・に — んで; き — いて; ぎ — いで; し — して\". Néhány nap gyakorlás után a helyes alak magától jön."
+      ],
+      "tables": [
+        {
+          "caption": "A て-alak képzése — I. csoport",
+          "head": [
+            "A ます előtt",
+            "Végződés",
+            "～ます",
+            "て-alak"
+          ],
+          "rows": [
+            [
+              "い",
+              "<b>って</b>",
+              "かいます",
+              "か<b>って</b>"
+            ],
+            [
+              "ち",
+              "<b>って</b>",
+              "まちます",
+              "ま<b>って</b>"
+            ],
+            [
+              "り",
+              "<b>って</b>",
+              "かえります",
+              "かえ<b>って</b>"
+            ],
+            [
+              "み",
+              "<b>んで</b>",
+              "よみます",
+              "よ<b>んで</b>"
+            ],
+            [
+              "び",
+              "<b>んで</b>",
+              "あそびます",
+              "あそ<b>んで</b>"
+            ],
+            [
+              "に",
+              "<b>んで</b>",
+              "しにます",
+              "し<b>んで</b>"
+            ],
+            [
+              "き",
+              "<b>いて</b>",
+              "かきます",
+              "か<b>いて</b>"
+            ],
+            [
+              "ぎ",
+              "<b>いで</b>",
+              "およぎます",
+              "およ<b>いで</b>"
+            ],
+            [
+              "し",
+              "<b>して</b>",
+              "はなします",
+              "はな<b>して</b>"
+            ],
+            [
+              "kivétel",
+              "",
+              "いきます",
+              "<b>いって</b>"
+            ]
+          ]
+        },
+        {
+          "caption": "A て-alak képzése — II. és III. csoport",
+          "head": [
+            "Csoport",
+            "～ます",
+            "て-alak"
+          ],
+          "rows": [
+            [
+              "II.",
+              "たべます",
+              "たべ<b>て</b>"
+            ],
+            [
+              "II.",
+              "みます",
+              "み<b>て</b>"
+            ],
+            [
+              "II.",
+              "おきます",
+              "おき<b>て</b>"
+            ],
+            [
+              "III.",
+              "します",
+              "<b>して</b>"
+            ],
+            [
+              "III.",
+              "きます",
+              "<b>きて</b>"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "朝[あさ]起[お]きて、顔[かお]を洗[あら]います。",
+          "romaji": "Asa okite, kao o araimasu.",
+          "hu": "Reggel felkelek, és megmosom az arcom."
+        },
+        {
+          "jp": "本[ほん]を読[よ]んで、寝[ね]ました。",
+          "romaji": "Hon o yonde, nemashita.",
+          "hu": "Olvastam, aztán lefeküdtem."
+        },
+        {
+          "jp": "友[とも]だちに会[あ]って、映画[えいが]を見[み]ました。",
+          "romaji": "Tomodachi ni atte, eiga o mimashita.",
+          "hu": "Találkoztam a barátommal, és megnéztünk egy filmet."
+        },
+        {
+          "jp": "海[うみ]で泳[およ]いで、昼[ひる]ごはんを食[た]べました。",
+          "romaji": "Umi de oyoide, hirugohan o tabemashita.",
+          "hu": "Úsztam a tengerben, aztán megebédeltem."
+        },
+        {
+          "jp": "友[とも]だちと話[はな]して、うちへ帰[かえ]りました。",
+          "romaji": "Tomodachi to hanashite, uchi e kaerimashita.",
+          "hu": "Beszélgettem a barátommal, aztán hazamentem."
+        }
+      ],
+      "notes": [
+        "A II. csoportú, i hangra végződő tövű igék (みます, おきます, います, かります) て-alakja egyszerű て — ne alkalmazd rájuk az I. csoport szabályait: おきます → おき<b>て</b>, nem „おいて\".",
+        "A 帰[かえ]ります I. csoportú, ezért 帰[かえ]<b>って</b>; a 着[き]ます (felvesz) II. csoportú, ezért 着[き]<b>て</b> — pedig mindkettő „る\" végű a szótárban."
+      ],
+      "mistakes": [
+        {
+          "bad": "行[い]いて",
+          "good": "行[い]って",
+          "why": "Az 行[い]きます az egyetlen kivétel: 行[い]って."
+        },
+        {
+          "bad": "読[よ]みて",
+          "good": "読[よ]んで",
+          "why": "A み, び, に végű tő んで-t kap."
+        },
+        {
+          "bad": "書[か]きて",
+          "good": "書[か]いて",
+          "why": "A き végű tő いて-t kap."
+        }
+      ]
+    },
+    {
+      "title": "～て、～",
+      "sub": "cselekvések egymás után",
+      "pattern": "ige て-alak、+ következő cselekvés",
+      "body": "Több cselekvést egymás után a て-alak fűz össze. Az idő és az udvariasság csak a mondat végén, az utolsó igén látszik.",
+      "more": [
+        "A て-alakkal összefűzött cselekvések <b>időrendben</b> követik egymást, és ugyanaz az alanyuk. Akárhány cselekvést egymás után fűzhetsz, de kettő-három után érdemes új mondatot kezdeni.",
+        "Mivel a て-alaknak nincs ideje, az egész mondat idejét az <b>utolsó ige</b> adja meg. Ugyanaz a kezdet lehet múlt, jelen vagy jövő: 起[お]きて、食[た]べました / 食[た]べます.",
+        "A て-alak <b>okot</b> is kifejezhet, ha az első esemény a másodiknak az előzménye: 風邪[かぜ]をひいて、学校[がっこう]を休[やす]みました (megfáztam, ezért nem mentem iskolába)."
+      ],
+      "examples": [
+        {
+          "jp": "駅[えき]へ行[い]って、切符[きっぷ]を買[か]いました。",
+          "romaji": "Eki e itte, kippu o kaimashita.",
+          "hu": "Elmentem az állomásra, és jegyet vettem."
+        },
+        {
+          "jp": "うちへ帰[かえ]って、晩[ばん]ごはんを食[た]べます。",
+          "romaji": "Uchi e kaette, bangohan o tabemasu.",
+          "hu": "Hazamegyek, és megvacsorázom."
+        },
+        {
+          "jp": "宿題[しゅくだい]をして、テレビを見[み]ました。",
+          "romaji": "Shukudai o shite, terebi o mimashita.",
+          "hu": "Megcsináltam a leckét, aztán tévét néztem."
+        },
+        {
+          "jp": "朝[あさ]起[お]きて、シャワーを浴[あ]びて、学校[がっこう]へ行[い]きます。",
+          "romaji": "Asa okite, shawā o abite, gakkō e ikimasu.",
+          "hu": "Reggel felkelek, lezuhanyozom, és iskolába megyek."
+        },
+        {
+          "jp": "風邪[かぜ]をひいて、学校[がっこう]を休[やす]みました。",
+          "romaji": "Kaze o hiite, gakkō o yasumimashita.",
+          "hu": "Megfáztam, ezért nem mentem iskolába."
+        }
+      ],
+      "notes": [
+        "A 6. leckében tanult そして és それから két <b>mondatot</b> köt össze; a て-alak egy <b>mondaton belül</b> köt. A kettő kombinálható: …をして、それから…"
+      ],
+      "mistakes": [
+        {
+          "bad": "駅[えき]へ行[い]きまして、切符[きっぷ]を買[か]いました。",
+          "good": "駅[えき]へ行[い]って、切符[きっぷ]を買[か]いました。",
+          "why": "A mondat közepén a sima て-alak áll; az udvariasságot az utolsó ige hordozza."
+        }
+      ]
+    },
+    {
+      "title": "～くて・～で",
+      "sub": "tulajdonságok összekötése",
+      "pattern": "い → くて · な-melléknév / főnév + で",
+      "body": "Két tulajdonságot is a て-alak köt össze: az い-melléknév végén <b>くて</b>, a な-melléknév és a főnév után <b>で</b> áll. Az いい itt is rendhagyó: <b>よくて</b>.",
+      "more": [
+        "A melléknevek kapcsoló alakja ugyanazt teszi, mint az igék て-alakja: „és\". Az <b>い-melléknév</b> végi い helyére <b>くて</b> kerül; a <b>な-melléknév</b> és a <b>főnév</b> után <b>で</b> áll.",
+        "Ezzel az alakkal csak <b>egy irányba mutató</b> tulajdonságokat köthetsz össze (jó és jó, vagy rossz és rossz). Ellentétes tulajdonságokhoz a が kell: 安[やす]いです<b>が</b>、おいしくないです.",
+        "A くて / で itt is jelenthet <b>okot</b>: 人[ひと]が多[おお]くて、大変[たいへん]でした (sokan voltak, ezért fárasztó volt)."
+      ],
+      "tables": [
+        {
+          "caption": "A kapcsoló alak",
+          "head": [
+            "",
+            "Alapalak",
+            "Kapcsoló alak"
+          ],
+          "rows": [
+            [
+              "い-mn.",
+              "やす<b>い</b>",
+              "やす<b>くて</b>"
+            ],
+            [
+              "いい",
+              "いい",
+              "<b>よくて</b>"
+            ],
+            [
+              "な-mn.",
+              "しずか",
+              "しずか<b>で</b>"
+            ],
+            [
+              "főnév",
+              "がくせい",
+              "がくせい<b>で</b>"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "この部屋[へや]は広[ひろ]くて、明[あか]るいです。",
+          "romaji": "Kono heya wa hirokute, akarui desu.",
+          "hu": "Ez a szoba tágas és világos."
+        },
+        {
+          "jp": "町[まち]は静[しず]かで、きれいです。",
+          "romaji": "Machi wa shizuka de, kirei desu.",
+          "hu": "A város csendes és szép."
+        },
+        {
+          "jp": "このレストランは安[やす]くて、おいしいです。",
+          "romaji": "Kono resutoran wa yasukute, oishii desu.",
+          "hu": "Ez az étterem olcsó és finom."
+        },
+        {
+          "jp": "兄[あに]は大学生[だいがくせい]で、二十歳[はたち]です。",
+          "romaji": "Ani wa daigakusei de, hatachi desu.",
+          "hu": "A bátyám egyetemista, és húszéves."
+        },
+        {
+          "jp": "人[ひと]が多[おお]くて、大変[たいへん]でした。",
+          "romaji": "Hito ga ōkute, taihen deshita.",
+          "hu": "Sokan voltak, fárasztó volt."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "安[やす]いで、おいしいです。",
+          "good": "安[やす]くて、おいしいです。",
+          "why": "Az い-melléknév kapcsoló alakja くて; a で な-melléknévhez és főnévhez jár."
+        },
+        {
+          "bad": "静[しず]かくて、きれいです。",
+          "good": "静[しず]かで、きれいです。",
+          "why": "A な-melléknév kapcsoló alakja で."
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "お元気[げんき]ですか。",
+      "romaji": "O-genki desu ka.",
+      "hu": "Hogy van? Jól van?",
+      "note": "Levél elején vagy régen látott ismerősnek. A válasz: はい、元気[げんき]です."
+    },
+    {
+      "jp": "お久[ひさ]しぶりです。",
+      "romaji": "O-hisashiburi desu.",
+      "hu": "Rég nem láttuk egymást!"
+    },
+    {
+      "jp": "それはよかったですね。",
+      "romaji": "Sore wa yokatta desu ne.",
+      "hu": "Ennek örülök."
+    },
+    {
+      "jp": "それは大変[たいへん]でしたね。",
+      "romaji": "Sore wa taihen deshita ne.",
+      "hu": "Az nehéz lehetett.",
+      "note": "Együttérzés, ha valaki kellemetlen élményről mesél."
+    },
+    {
+      "jp": "お体[からだ]に気[き]をつけてください。",
+      "romaji": "O-karada ni ki o tsukete kudasai.",
+      "hu": "Vigyázzon magára!",
+      "note": "Levél végén, búcsúzáskor: „ügyeljen az egészségére\"."
+    },
+    {
+      "jp": "また手紙[てがみ]を書[か]きます。",
+      "romaji": "Mata tegami o kakimasu.",
+      "hu": "Majd írok megint."
+    },
+    {
+      "jp": "これ、ハンガリーまでお願[ねが]いします。",
+      "romaji": "Kore, Hangarī made onegai shimasu.",
+      "hu": "Ezt Magyarországra kérem.",
+      "note": "Így adsz fel levelet, csomagot a postán."
+    },
+    {
+      "jp": "航空便[こうくうびん]でお願[ねが]いします。",
+      "romaji": "Kōkūbin de onegai shimasu.",
+      "hu": "Légipostával kérem."
+    },
+    {
+      "jp": "全部[ぜんぶ]でいくらですか。",
+      "romaji": "Zenbu de ikura desu ka.",
+      "hu": "Mennyi lesz összesen?"
+    }
+  ],
+  "words": [
+    {
+      "title": "A postán",
+      "items": [
+        {
+          "jp": "手紙[てがみ]",
+          "romaji": "tegami",
+          "hu": "levél"
+        },
+        {
+          "jp": "はがき",
+          "romaji": "hagaki",
+          "hu": "képeslap, levelezőlap"
+        },
+        {
+          "jp": "切手[きって]",
+          "romaji": "kitte",
+          "hu": "bélyeg"
+        },
+        {
+          "jp": "小包[こづつみ]",
+          "romaji": "kozutsumi",
+          "hu": "csomag"
+        },
+        {
+          "jp": "航空便[こうくうびん]",
+          "romaji": "kōkūbin",
+          "hu": "légiposta"
+        },
+        {
+          "jp": "船便[ふなびん]",
+          "romaji": "funabin",
+          "hu": "hajóposta"
+        },
+        {
+          "jp": "住所[じゅうしょ]",
+          "romaji": "jūsho",
+          "hu": "lakcím"
+        },
+        {
+          "jp": "料金[りょうきん]",
+          "romaji": "ryōkin",
+          "hu": "díj"
+        },
+        {
+          "jp": "出[だ]します",
+          "romaji": "dashimasu",
+          "hu": "felad, kiad"
+        },
+        {
+          "jp": "送[おく]ります",
+          "romaji": "okurimasu",
+          "hu": "küld"
+        }
+      ]
+    },
+    {
+      "title": "Hétvége, szünidő",
+      "items": [
+        {
+          "jp": "買[か]い物[もの]",
+          "romaji": "kaimono",
+          "hu": "bevásárlás"
+        },
+        {
+          "jp": "掃除[そうじ]",
+          "romaji": "sōji",
+          "hu": "takarítás"
+        },
+        {
+          "jp": "洗濯[せんたく]",
+          "romaji": "sentaku",
+          "hu": "mosás"
+        },
+        {
+          "jp": "散歩[さんぽ]",
+          "romaji": "sanpo",
+          "hu": "séta"
+        },
+        {
+          "jp": "遊[あそ]びます",
+          "romaji": "asobimasu",
+          "hu": "játszik, szórakozik"
+        },
+        {
+          "jp": "泳[およ]ぎます",
+          "romaji": "oyogimasu",
+          "hu": "úszik"
+        },
+        {
+          "jp": "登[のぼ]ります",
+          "romaji": "noborimasu",
+          "hu": "felmászik"
+        },
+        {
+          "jp": "出[で]かけます",
+          "romaji": "dekakemasu",
+          "hu": "elmegy otthonról"
+        }
+      ]
+    },
+    {
+      "title": "Milyen volt?",
+      "items": [
+        {
+          "jp": "楽[たの]しい",
+          "romaji": "tanoshii",
+          "hu": "élvezetes"
+        },
+        {
+          "jp": "つまらない",
+          "romaji": "tsumaranai",
+          "hu": "unalmas"
+        },
+        {
+          "jp": "長[なが]い",
+          "romaji": "nagai",
+          "hu": "hosszú"
+        },
+        {
+          "jp": "短[みじか]い",
+          "romaji": "mijikai",
+          "hu": "rövid"
+        },
+        {
+          "jp": "多[おお]い",
+          "romaji": "ōi",
+          "hu": "sok"
+        },
+        {
+          "jp": "少[すく]ない",
+          "romaji": "sukunai",
+          "hu": "kevés"
+        },
+        {
+          "jp": "広[ひろ]い",
+          "romaji": "hiroi",
+          "hu": "tágas"
+        },
+        {
+          "jp": "狭[せま]い",
+          "romaji": "semai",
+          "hu": "szűk"
+        },
+        {
+          "jp": "明[あか]るい",
+          "romaji": "akarui",
+          "hu": "világos"
+        },
+        {
+          "jp": "大変[たいへん]",
+          "romaji": "taihen",
+          "hu": "nehéz, megterhelő (な-mn.)"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Ugyanaz a sorrend, mint a magyarban",
+      "text": "A japán és a magyar három dologban is ugyanúgy gondolkodik, és mindkettő különbözik ebben a legtöbb európai nyelvtől. A <b>névben</b> elöl áll a családnév. A <b>dátum</b> a nagytól halad a kicsi felé: év, hónap, nap. A <b>cím</b> is: előbb a megye és a város, aztán a kerület, végül a házszám. A borítékra a címzett neve után nem さん, hanem a tiszteletteljesebb <b>様[さま]</b> kerül; tanár nevéhez <b>先生[せんせい]</b>."
+    },
+    {
+      "title": "A posta több, mint posta",
+      "text": "A japán postahivatalban (<b>郵便局[ゆうびんきょく]</b>) nemcsak levelet és csomagot lehet feladni. Itt fizetik be a számlákat, itt utalnak pénzt, és a postának saját bankja meg biztosítója is van. A jele a piros 〒, ezt látod a postaládákon és az irányítószámok előtt is. Külföldre háromféleképpen küldhetsz csomagot: légipostával (gyors, drága), hajópostával (olcsó, de hónapokig tart), vagy a kettő közötti, takarékos légi szállítással."
+    },
+    {
+      "title": "A levél az évszakkal kezdődik",
+      "text": "A hagyományos japán levél nem a mondanivalóval indul. Előbb az évszakra vagy az időjárásra utaló mondat áll, aztán az érdeklődés a címzett egészsége felől (<b>お元気[げんき]ですか</b>), és csak ezután jön a lényeg. A levelet jókívánság zárja, például <b>お体[からだ]に気[き]をつけてください</b>. Baráti képeslapon ez mind rövidebb, de az egészségre vonatkozó kérdés szinte mindig megmarad."
+    }
+  ],
+  "reading": {
+    "title": "京都[きょうと]の一日[いちにち]",
+    "titleHu": "Egy nap Kiotóban",
+    "text": [
+      {
+        "jp": "先週[せんしゅう]の週末[しゅうまつ]、ユイさんと京都[きょうと]へ行[い]きました。",
+        "hu": "Múlt hétvégén Juival Kiotóba mentem."
+      },
+      {
+        "jp": "朝[あさ]早[はや]く起[お]きて、新幹線[しんかんせん]に乗[の]りました。",
+        "hu": "Reggel korán keltem, és felszálltam a sinkanszenre."
+      },
+      {
+        "jp": "京都[きょうと]は人[ひと]が多[おお]くて、にぎやかでした。",
+        "hu": "Kiotóban sok volt az ember, nyüzsgő volt."
+      },
+      {
+        "jp": "お寺[てら]は静[しず]かで、とてもきれいでした。",
+        "hu": "A templom csendes volt és nagyon szép."
+      },
+      {
+        "jp": "昼[ひる]ごはんはうどんを食[た]べました。安[やす]くて、おいしかったです。",
+        "hu": "Ebédre udont ettünk. Olcsó volt és finom.",
+        "par": true
+      },
+      {
+        "jp": "午後[ごご]は店[みせ]でおみやげを買[か]って、お茶[ちゃ]を飲[の]みました。",
+        "hu": "Délután egy boltban ajándékot vettünk, és teáztunk."
+      },
+      {
+        "jp": "天気[てんき]はあまりよくなかったですが、寒[さむ]くなかったです。",
+        "hu": "Az idő nem volt túl jó, de nem volt hideg."
+      },
+      {
+        "jp": "一日[いちにち]たくさん歩[ある]いて、疲[つか]れました。でも、とても楽[たの]しかったです。",
+        "hu": "Egész nap sokat gyalogoltunk, elfáradtam. De nagyon jó volt."
+      }
+    ],
+    "words": [
+      {
+        "jp": "早[はや]く",
+        "hu": "korán"
+      },
+      {
+        "jp": "乗[の]ります",
+        "hu": "felszáll"
+      },
+      {
+        "jp": "おみやげ",
+        "hu": "ajándék (útról)"
+      },
+      {
+        "jp": "歩[ある]きます",
+        "hu": "gyalogol"
+      },
+      {
+        "jp": "疲[つか]れます",
+        "hu": "elfárad"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Milyen volt Kiotó?",
+        "a": "Sok volt az ember, nyüzsgő volt",
+        "wrong": [
+          "Csendes volt, alig járt arra valaki",
+          "Hideg volt és esett",
+          "Kicsi volt és unalmas"
+        ],
+        "why": "人[ひと]が多[おお]くて、にぎやかでした. A csendes (静[しず]か) a templomra vonatkozik."
+      },
+      {
+        "q": "Milyen volt az ebéd?",
+        "a": "Olcsó és finom",
+        "wrong": [
+          "Drága, de finom",
+          "Olcsó, de nem finom",
+          "Drága, és nem is finom"
+        ],
+        "why": "安[やす]くて、おいしかったです: a ～くて két tulajdonságot köt össze."
+      },
+      {
+        "q": "Mit csináltak délután?",
+        "a": "Ajándékot vettek, és teáztak",
+        "wrong": [
+          "Templomot néztek, és ebédeltek",
+          "Felszálltak a sinkanszenre",
+          "Udont ettek egy boltban"
+        ],
+        "why": "おみやげを買[か]って、お茶[ちゃ]を飲[の]みました: a て-alak sorba fűzi a cselekvéseket."
+      },
+      {
+        "q": "Milyen volt az idő?",
+        "a": "Nem túl jó, de nem volt hideg",
+        "wrong": [
+          "Nagyon szép és meleg",
+          "Rossz volt: esett, és nagyon hideg volt",
+          "Jó, de hideg"
+        ],
+        "why": "あまりよくなかったですが、寒[さむ]くなかったです: mindkét melléknév tagadó múlt időben áll."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 2,
+      "q": "„A film érdekes volt.\" Mi hiányzik?",
+      "jp": "映画[えいが]は＿。",
+      "a": "おもしろかったです",
+      "wrong": [
+        "おもしろいでした",
+        "おもしろくてです",
+        "おもしろいかったです"
+      ],
+      "why": "い-melléknév múltja: い → かった."
+    },
+    {
+      "point": 3,
+      "q": "„A város csendes volt.\" Mi hiányzik?",
+      "jp": "町[まち]は静[しず]か＿。",
+      "a": "でした",
+      "wrong": [
+        "かったです",
+        "くてです",
+        "いでした"
+      ],
+      "why": "A な-melléknév múltja でした, mint a főnévé."
+    },
+    {
+      "point": 2,
+      "q": "Mi az いいです múlt ideje?",
+      "a": "よかったです",
+      "wrong": [
+        "いかったです",
+        "いいでした",
+        "よいでした"
+      ],
+      "why": "Az いい rendhagyó: よかった."
+    },
+    {
+      "point": 4,
+      "q": "Mi a 書[か]きます て-alakja?",
+      "a": "書[か]いて",
+      "wrong": [
+        "書[か]きて",
+        "書[か]って",
+        "書[か]んで"
+      ],
+      "why": "き → いて."
+    },
+    {
+      "point": 4,
+      "q": "Mi a 読[よ]みます て-alakja?",
+      "a": "読[よ]んで",
+      "wrong": [
+        "読[よ]みて",
+        "読[よ]って",
+        "読[よ]いて"
+      ],
+      "why": "み・び・に → んで."
+    },
+    {
+      "point": 4,
+      "q": "Mi a 行[い]きます て-alakja?",
+      "a": "行[い]って",
+      "wrong": [
+        "行[い]いて",
+        "行[い]きて",
+        "行[い]んで"
+      ],
+      "why": "A 行[い]きます rendhagyó: 行[い]って (nem 行[い]いて)."
+    },
+    {
+      "point": 6,
+      "q": "„Ez a szoba tágas és világos.\" Mi hiányzik?",
+      "jp": "この部屋[へや]は広[ひろ]＿、明[あか]るいです。",
+      "a": "くて",
+      "wrong": [
+        "で",
+        "いて",
+        "と"
+      ],
+      "why": "い-melléknév összekötve: い → くて."
+    },
+    {
+      "point": 5,
+      "q": "„Hazamegyek, és megvacsorázom.\" Mi hiányzik?",
+      "jp": "うちへ＿、晩[ばん]ごはんを食[た]べます。",
+      "a": "帰[かえ]って",
+      "wrong": [
+        "帰[かえ]りて",
+        "帰[かえ]ります",
+        "帰[かえ]んで"
+      ],
+      "why": "り → って; a て-alak köti össze a cselekvéseket."
+    },
+    {
+      "point": 2,
+      "q": "Melyik mondat jelenti: „A teszt nem volt nehéz.\"",
+      "a": "テストは難[むずか]しくなかったです。",
+      "wrong": [
+        "テストは難[むずか]しいじゃありませんでした。",
+        "テストは難[むずか]しくないでした。",
+        "テストは難[むずか]しかったくないです。"
+      ],
+      "why": "い-melléknév tagadó múltja: くなかったです."
+    },
+    {
+      "point": 1,
+      "q": "Mit jelent: 旅行[りょこう]はどうでしたか。",
+      "a": "Milyen volt az utazás?",
+      "wrong": [
+        "Hová utaztál?",
+        "Mikor volt az utazás?",
+        "Milyen az utazás?"
+      ],
+      "why": "どうでしたか = milyen volt?"
+    },
+    {
+      "point": 2,
+      "q": "Melyik a helyes múlt idő?",
+      "a": "楽[たの]しかったです。",
+      "wrong": [
+        "楽[たの]しいでした。",
+        "楽[たの]しでした。",
+        "楽[たの]しいかったです。"
+      ],
+      "why": "Az い-melléknév maga ragozódik: い → かった; a です jelen időben marad."
+    },
+    {
+      "point": 3,
+      "q": "Mi a きれいです múlt ideje?",
+      "a": "きれいでした",
+      "wrong": [
+        "きれかったです",
+        "きれいかったです",
+        "きれくでした"
+      ],
+      "why": "A きれい な-melléknév: a です ragozódik."
+    },
+    {
+      "point": 4,
+      "q": "Mi a 話[はな]します て-alakja?",
+      "a": "話[はな]して",
+      "wrong": [
+        "話[はな]って",
+        "話[はな]いて",
+        "話[はな]しって"
+      ],
+      "why": "A し végű tő して-t kap: a ます helyére egyszerűen て kerül."
+    },
+    {
+      "point": 4,
+      "q": "Mi az 泳[およ]ぎます て-alakja?",
+      "a": "泳[およ]いで",
+      "wrong": [
+        "泳[およ]いて",
+        "泳[およ]んで",
+        "泳[およ]って"
+      ],
+      "why": "A ぎ végű tő いで-t kap: a て is zöngés lesz."
+    },
+    {
+      "point": 4,
+      "q": "Mi az 遊[あそ]びます て-alakja?",
+      "a": "遊[あそ]んで",
+      "wrong": [
+        "遊[あそ]びて",
+        "遊[あそ]って",
+        "遊[あそ]いて"
+      ],
+      "why": "A み, び, に végű tő んで-t kap."
+    },
+    {
+      "point": 4,
+      "q": "Mi az 起[お]きます (II. csoport) て-alakja?",
+      "a": "起[お]きて",
+      "wrong": [
+        "起[お]いて",
+        "起[お]って",
+        "起[お]んで"
+      ],
+      "why": "II. csoportú ige: a ます helyére egyszerűen て kerül."
+    },
+    {
+      "point": 6,
+      "q": "„A város csendes és szép.\" Melyik a helyes?",
+      "a": "町[まち]は静[しず]かで、きれいです。",
+      "wrong": [
+        "町[まち]は静[しず]かくて、きれいです。",
+        "町[まち]は静[しず]かと、きれいです。",
+        "町[まち]は静[しず]かて、きれいです。"
+      ],
+      "why": "A な-melléknév kapcsoló alakja で."
+    },
+    {
+      "point": 5,
+      "q": "Mikor történt? 朝[あさ]起[お]きて、パンを食[た]べました。",
+      "a": "a múltban: a mondat idejét az utolsó ige adja meg",
+      "wrong": [
+        "a jelenben: a て-alak jelen idejű",
+        "nem lehet tudni",
+        "a jövőben"
+      ],
+      "why": "A て-alaknak nincs ideje; a 食[た]べました múlt idő az egész mondatra érvényes."
+    },
+    {
+      "point": 2,
+      "q": "A barátod elmeséli, hogy remek hétvégéje volt. Mit felelsz?",
+      "a": "それはよかったですね。",
+      "wrong": [
+        "それは大変[たいへん]でしたね。",
+        "お元気[げんき]ですか。",
+        "いただきます。"
+      ],
+      "why": "A jó hírre: それはよかったですね; a kellemetlenre: それは大変[たいへん]でしたね."
+    },
+    {
+      "q": "Mi kerül a borítékon a címzett neve után?",
+      "a": "様[さま]",
+      "wrong": [
+        "さん",
+        "くん",
+        "ちゃん"
+      ],
+      "why": "Írásban, címzésben a tiszteletteljesebb 様[さま] áll; tanárnál 先生[せんせい]."
+    }
+  ]
+}

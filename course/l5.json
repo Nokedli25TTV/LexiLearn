@@ -1,0 +1,1317 @@
+{
+  "id": "l5",
+  "no": 5,
+  "book": "Dekiru 1",
+  "title": "Hová, mikor, mivel?",
+  "lead": "Megjelennek az igék: elmondod, hová mész, mikor, mivel és kivel, jelenben és múltban, dátummal és időtartammal.",
+  "cando": [
+    "Elmondod a napirendedet: mikor hová mész, és mikor mész haza.",
+    "Megmondod, mivel és kivel jársz iskolába, és mennyi ideig tart az út.",
+    "Dátumot mondasz, és tudod, mikor kell az időpont után に.",
+    "Bemutatsz valakit, és udvariasan megszólítod a tanárt."
+  ],
+  "intro": [
+    "Eddig a mondataid végén です állt, vagy a létezés két igéje. Most megérkeznek a <b>valódi igék</b>. Az első három a mozgás igéje: <b>行[い]きます</b> (megy), <b>来[き]ます</b> (jön) és <b>帰[かえ]ります</b> (hazamegy). Rajtuk tanulod meg azt a négy végződést, amellyel minden japán ige udvarias alakban állít és tagad, jelenben és múltban.",
+    "Az ige köré partikulák sorakoznak, és mindegyik egy kérdésre felel: <b>へ / に</b> (hová?), <b>から</b> (honnan?), <b>まで</b> (meddig?), <b>で</b> (mivel?), <b>と</b> (kivel?), <b>に</b> (mikor?). A sorrendjük szabad, mert a partikula megmondja a szó szerepét; az egyetlen kötött hely az igéé: a mondat vége.",
+    "A lecke második fele az idő: a dátum (hónap és nap), az időpont és az időtartam különbsége, és az, hogy „hetente kétszer\". A dátumoknál és az időtartamoknál sok a rendhagyó olvasat; ezeket táblázatokban találod, nem kell egyszerre megjegyezned mindet."
+  ],
+  "dialogue": {
+    "title": "Reggel az iskola előtt",
+    "scene": "Anna japán nyelviskolába jár. Reggel a kapuban találkozik egy osztálytársával, Kennel.",
+    "lines": [
+      {
+        "who": "Ken",
+        "jp": "アンナさん、おはようございます。",
+        "romaji": "Anna-san, ohayō gozaimasu.",
+        "hu": "Jó reggelt, Anna!"
+      },
+      {
+        "who": "Anna",
+        "jp": "おはようございます。ケンさんは毎日[まいにち]何[なに]で学校[がっこう]へ来[き]ますか。",
+        "romaji": "Ohayō gozaimasu. Ken-san wa mainichi nani de gakkō e kimasu ka.",
+        "hu": "Jó reggelt! Ken, te mivel jössz iskolába minden nap?"
+      },
+      {
+        "who": "Ken",
+        "jp": "電車[でんしゃ]で来[き]ます。アンナさんは？",
+        "romaji": "Densha de kimasu. Anna-san wa?",
+        "hu": "Vonattal jövök. És te?"
+      },
+      {
+        "who": "Anna",
+        "jp": "わたしは自転車[じてんしゃ]で来[き]ます。うちから学校[がっこう]まで二十分[にじゅっぷん]ぐらいです。",
+        "romaji": "Watashi wa jitensha de kimasu. Uchi kara gakkō made nijuppun gurai desu.",
+        "hu": "Én biciklivel jövök. Otthonról az iskoláig körülbelül húsz perc."
+      },
+      {
+        "who": "Ken",
+        "jp": "近[ちか]いですね。きのうはどこかへ行[い]きましたか。",
+        "romaji": "Chikai desu ne. Kinō wa dokoka e ikimashita ka.",
+        "hu": "Közel laksz! Tegnap voltál valahol?"
+      },
+      {
+        "who": "Anna",
+        "jp": "はい、友[とも]だちと図書館[としょかん]へ行[い]きました。ケンさんは？",
+        "romaji": "Hai, tomodachi to toshokan e ikimashita. Ken-san wa?",
+        "hu": "Igen, a barátommal könyvtárba mentem. És te?"
+      },
+      {
+        "who": "Ken",
+        "jp": "わたしはどこへも行[い]きませんでした。",
+        "romaji": "Watashi wa doko e mo ikimasen deshita.",
+        "hu": "Én sehová sem mentem."
+      },
+      {
+        "who": "Anna",
+        "jp": "授業[じゅぎょう]は何時[なんじ]からですか。",
+        "romaji": "Jugyō wa nanji kara desu ka.",
+        "hu": "Hánykor kezdődik az óra?"
+      },
+      {
+        "who": "Ken",
+        "jp": "九時[くじ]からです。あ、先生[せんせい]が来[き]ましたよ。",
+        "romaji": "Kuji kara desu. A, sensei ga kimashita yo.",
+        "hu": "Kilenckor. Ó, megjött a tanár!"
+      },
+      {
+        "who": "Anna",
+        "jp": "あのう、先生[せんせい]、今日[きょう]は宿題[しゅくだい]がありますか。",
+        "romaji": "Anō, sensei, kyō wa shukudai ga arimasu ka.",
+        "hu": "Öö, tanár úr, ma van házi feladat?"
+      },
+      {
+        "who": "Tanár",
+        "jp": "はい、あります。がんばってください。",
+        "romaji": "Hai, arimasu. Ganbatte kudasai.",
+        "hu": "Igen, van. Hajrá, csak ügyesen!"
+      }
+    ],
+    "notes": [
+      "A <b>～さんは？</b> a legrövidebb visszakérdezés: „és te?\". A mondat többi részét nem kell megismételned, a hanglejtés emelkedik.",
+      "Ken az iskolánál áll, ezért azt kérdezik tőle, mivel <b>来[き]ます</b> (jön) — nem azt, hogy mivel megy. A beszélő helye dönti el, melyik ige kell.",
+      "A <b>どこかへ</b> „valahová\", a <b>どこへも</b> + tagadás „sehová\". Ugyanaz a か / も páros, amit a 3. leckében a なにか / なにも alakban láttál; a へ partikula a kettő közé kerül.",
+      "Az <b>あのう</b> a megszólítás előtti tétova hang: ezzel jelzed, hogy kérdezni vagy kérni szeretnél valamit, és nem akarsz ajtóstul rontani a házba.",
+      "A <b>先生[せんせい]が来[き]ました</b> múlt idő, mégis azt jelenti: „megjött\", vagyis már itt van. A japán múlt idő a befejezett cselekvést is jelöli."
+    ]
+  },
+  "points": [
+    {
+      "title": "～ます",
+      "sub": "az udvarias igealak négy formája",
+      "pattern": "～ます · ～ません · ～ました · ～ませんでした",
+      "body": "Az ige a mondat végén áll, és a végződése mutatja az időt, valamint azt, hogy állítasz vagy tagadsz. A japán jelen idő a jövőt és a szokást is kifejezi: <b>行[い]きます</b> = megyek, menni fogok, járni szoktam.",
+      "more": [
+        "A négy alak csak a <b>végződésben</b> különbözik; az ige eleje (itt: 行[い]き) nem változik. Ha egy igének ismered a ～ます alakját, a másik hármat gépiesen képezheted.",
+        "A japánnak <b>nincs külön jövő ideje</b>. A ～ます egyszerre jelenti azt, hogy „megyek\" (szokás), és azt, hogy „menni fogok\" (jövő). Hogy melyikről van szó, azt az időhatározó dönti el: 毎日[まいにち] (minden nap) vagy 明日[あした] (holnap).",
+        "Az ige itt sem változik személy és szám szerint: わたしは行[い]きます, 友[とも]だちは行[い]きます, わたしたちは行[い]きます."
+      ],
+      "tables": [
+        {
+          "caption": "Az udvarias igealak négy formája",
+          "head": [
+            "",
+            "Állító",
+            "Tagadó"
+          ],
+          "rows": [
+            [
+              "jelen és jövő",
+              "いき<b>ます</b>",
+              "いき<b>ません</b>"
+            ],
+            [
+              "múlt",
+              "いき<b>ました</b>",
+              "いき<b>ませんでした</b>"
+            ]
+          ]
+        },
+        {
+          "caption": "A három mozgásige",
+          "head": [
+            "Jelentés",
+            "～ます",
+            "～ません",
+            "～ました",
+            "～ませんでした"
+          ],
+          "rows": [
+            [
+              "megy",
+              "いきます",
+              "いきません",
+              "いきました",
+              "いきませんでした"
+            ],
+            [
+              "jön",
+              "きます",
+              "きません",
+              "きました",
+              "きませんでした"
+            ],
+            [
+              "hazamegy",
+              "かえります",
+              "かえりません",
+              "かえりました",
+              "かえりませんでした"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "毎日[まいにち]学校[がっこう]へ行[い]きます。",
+          "romaji": "Mainichi gakkō e ikimasu.",
+          "hu": "Minden nap iskolába megyek."
+        },
+        {
+          "jp": "きのう図書館[としょかん]へ行[い]きました。",
+          "romaji": "Kinō toshokan e ikimashita.",
+          "hu": "Tegnap könyvtárba mentem."
+        },
+        {
+          "jp": "日曜日[にちようび]は学校[がっこう]へ行[い]きません。",
+          "romaji": "Nichiyōbi wa gakkō e ikimasen.",
+          "hu": "Vasárnap nem megyek iskolába."
+        },
+        {
+          "jp": "先週[せんしゅう]はどこへも行[い]きませんでした。",
+          "romaji": "Senshū wa doko e mo ikimasen deshita.",
+          "hu": "Múlt héten sehová sem mentem."
+        },
+        {
+          "jp": "明日[あした]大阪[おおさか]へ行[い]きます。",
+          "romaji": "Ashita Ōsaka e ikimasu.",
+          "hu": "Holnap Oszakába megyek."
+        }
+      ],
+      "notes": [
+        "A múlt idejű tagadás két részből áll: a jelen tagadó alak (～ません) + <b>でした</b>.",
+        "A kérdés itt is か-val készül: 行[い]きますか (mész?), 行[い]きましたか (elmentél?)."
+      ],
+      "mistakes": [
+        {
+          "bad": "きのう図書館[としょかん]へ行[い]きますでした。",
+          "good": "きのう図書館[としょかん]へ行[い]きました。",
+          "why": "A múlt idő az ige végződésében van: ます → ました. A でした csak a tagadó alakhoz járul."
+        },
+        {
+          "bad": "きのう学校[がっこう]へ行[い]きません。",
+          "good": "きのう学校[がっこう]へ行[い]きませんでした。",
+          "why": "Múlt időre a tagadásnak is múlt alakja kell."
+        }
+      ]
+    },
+    {
+      "title": "～へ・～に 行きます",
+      "sub": "hová",
+      "pattern": "hely へ / に + 行[い]きます · 来[き]ます · 帰[かえ]ります",
+      "body": "A mozgás célját a <b>へ</b> (kiejtve: <i>e</i>) vagy a <b>に</b> jelöli. A három alapige: 行[い]きます (megy), 来[き]ます (jön), 帰[かえ]ります (hazamegy). A kiindulópontot a <b>から</b> jelöli.",
+      "more": [
+        "A <b>へ</b> az irányt jelöli („felé\"), a <b>に</b> a célpontot („oda\"). A három mozgásige mellett a kettő <b>felcserélhető</b>: 学校[がっこう]へ行[い]きます és 学校[がっこう]に行[い]きます ugyanazt jelenti.",
+        "A <b>行[い]きます</b> és a <b>来[き]ます</b> között a beszélő helye dönt. Ha a cél az a hely, <b>ahol te vagy</b> (vagy ahová tartozol), akkor 来[き]ます; minden más esetben 行[い]きます.",
+        "A <b>帰[かえ]ります</b> nem egyszerűen „visszamegy\": oda térsz vissza, ahová tartozol — haza, a szülővárosodba, a hazádba. Ezért mellette szinte mindig うち (otthon) vagy 国[くに] (haza) áll."
+      ],
+      "tables": [
+        {
+          "caption": "A mozgás partikulái",
+          "head": [
+            "Partikula",
+            "Kérdés",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "へ / に",
+              "hová?",
+              "がっこう<b>へ</b> いきます"
+            ],
+            [
+              "から",
+              "honnan?",
+              "うち<b>から</b> きました"
+            ],
+            [
+              "まで",
+              "meddig?",
+              "えき<b>まで</b> いきます"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "来週[らいしゅう]日本[にほん]へ行[い]きます。",
+          "romaji": "Raishū Nihon e ikimasu.",
+          "hu": "Jövő héten Japánba megyek."
+        },
+        {
+          "jp": "七時[しちじ]にうちへ帰[かえ]ります。",
+          "romaji": "Shichiji ni uchi e kaerimasu.",
+          "hu": "Hétkor megyek haza."
+        },
+        {
+          "jp": "友[とも]だちはペーチから来[き]ました。",
+          "romaji": "Tomodachi wa Pēchi kara kimashita.",
+          "hu": "A barátom Pécsről jött."
+        },
+        {
+          "jp": "どこへ行[い]きますか。",
+          "romaji": "Doko e ikimasu ka.",
+          "hu": "Hová mész?"
+        },
+        {
+          "jp": "日曜日[にちようび]はどこへも行[い]きません。",
+          "romaji": "Nichiyōbi wa doko e mo ikimasen.",
+          "hu": "Vasárnap sehová sem megyek."
+        },
+        {
+          "jp": "夏休[なつやす]みに国[くに]へ帰[かえ]ります。",
+          "romaji": "Natsuyasumi ni kuni e kaerimasu.",
+          "hu": "A nyári szünetben hazautazom a hazámba."
+        }
+      ],
+      "notes": [
+        "A へ partikula írásban a „he\" jele, de <b>„e\"</b>-nek ejtjük, ahogy a は partikula „wa\".",
+        "A magyar „voltál már …?\" kérdést a japán gyakran a „mentél\" igével fejezi ki: バラトンへ行[い]きましたか (voltál a Balatonon?)."
+      ],
+      "mistakes": [
+        {
+          "bad": "七時[しちじ]にうちへ行[い]きます。",
+          "good": "七時[しちじ]にうちへ帰[かえ]ります。",
+          "why": "A saját otthonodba nem „mész\", hanem „hazatérsz\": 帰[かえ]ります."
+        }
+      ]
+    },
+    {
+      "title": "～で 行きます",
+      "sub": "mivel",
+      "pattern": "jármű で + 行[い]きます",
+      "body": "Az eszközt, így a közlekedési eszközt is a <b>で</b> jelöli. Kivétel a gyaloglás: <b>歩[ある]いて</b>, で nélkül.",
+      "more": [
+        "A <b>で</b> itt az <b>eszközt</b> jelöli: azt, aminek a segítségével a cselekvés történik. A közlekedési eszköz is eszköz, ezért kap で-t.",
+        "A rákérdezés: <b>何[なに]で</b> (mivel?). Ugyanezt jelenti a <b>どうやって</b> (hogyan, milyen módon?) is, amelyre eszközzel és útvonallal is felelhetsz.",
+        "A gyaloglás nem eszköz, hanem mód: az <b>歩[ある]いて</b> egy ige alakja („gyalogolva\"), ezért で nélkül áll."
+      ],
+      "examples": [
+        {
+          "jp": "バスで学校[がっこう]へ行[い]きます。",
+          "romaji": "Basu de gakkō e ikimasu.",
+          "hu": "Busszal megyek iskolába."
+        },
+        {
+          "jp": "電車[でんしゃ]で来[き]ました。",
+          "romaji": "Densha de kimashita.",
+          "hu": "Vonattal jöttem."
+        },
+        {
+          "jp": "歩[ある]いて帰[かえ]ります。",
+          "romaji": "Aruite kaerimasu.",
+          "hu": "Gyalog megyek haza."
+        },
+        {
+          "jp": "毎日[まいにち]何[なに]で学校[がっこう]へ来[き]ますか。",
+          "romaji": "Mainichi nani de gakkō e kimasu ka.",
+          "hu": "Mivel jössz iskolába minden nap?"
+        },
+        {
+          "jp": "自転車[じてんしゃ]で駅[えき]まで行[い]きます。",
+          "romaji": "Jitensha de eki made ikimasu.",
+          "hu": "Biciklivel megyek az állomásig."
+        }
+      ],
+      "notes": [
+        "Több eszközt と-val sorolhatsz fel: バスと地下鉄[ちかてつ]で来[き]ます (busszal és metróval jövök).",
+        "A 何[なに]で beszédben gyakran なんで-nek hangzik, de az „miért?\"-et is jelenthet; a なにで egyértelmű."
+      ],
+      "mistakes": [
+        {
+          "bad": "バスに学校[がっこう]へ行[い]きます。",
+          "good": "バスで学校[がっこう]へ行[い]きます。",
+          "why": "A jármű eszköz: で. A に a célt jelölné."
+        },
+        {
+          "bad": "歩[ある]いてで帰[かえ]ります。",
+          "good": "歩[ある]いて帰[かえ]ります。",
+          "why": "Az 歩[ある]いて után nincs partikula."
+        }
+      ]
+    },
+    {
+      "title": "～と",
+      "sub": "kivel",
+      "pattern": "személy と (いっしょに) + ige",
+      "body": "A <b>と</b> itt társat jelöl: „valakivel\". Az <b>いっしょに</b> (együtt) nyomatékosít. Egyedül: <b>一人[ひとり]で</b>.",
+      "more": [
+        "A magyar <i>-val, -vel</i> rag japánul kétfelé válik. Ha <b>eszközről</b> van szó, で (バスで = busszal); ha <b>társról</b>, と (友[とも]だちと = a barátommal). A magyar anyanyelvűek ezt keverik a leggyakrabban.",
+        "A létszámot kifejező szavak viszont <b>で</b>-t kapnak: 一人[ひとり]で (egyedül), 二人[ふたり]で (ketten), みんなで (mindannyian együtt). Ezek nem társat neveznek meg, hanem azt, hányan vagytok."
+      ],
+      "tables": [
+        {
+          "caption": "で vagy と?",
+          "head": [
+            "",
+            "Partikula",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "eszköz, jármű",
+              "で",
+              "でんしゃ<b>で</b> いきます"
+            ],
+            [
+              "társ",
+              "と",
+              "ともだち<b>と</b> いきます"
+            ],
+            [
+              "létszám",
+              "で",
+              "ひとり<b>で</b> · ふたり<b>で</b> · みんな<b>で</b>"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "友[とも]だちと映画館[えいがかん]へ行[い]きます。",
+          "romaji": "Tomodachi to eigakan e ikimasu.",
+          "hu": "A barátommal moziba megyek."
+        },
+        {
+          "jp": "母[はは]といっしょに来[き]ました。",
+          "romaji": "Haha to issho ni kimashita.",
+          "hu": "Anyámmal együtt jöttem."
+        },
+        {
+          "jp": "一人[ひとり]で行[い]きました。",
+          "romaji": "Hitori de ikimashita.",
+          "hu": "Egyedül mentem."
+        },
+        {
+          "jp": "だれと行[い]きましたか。",
+          "romaji": "Dare to ikimashita ka.",
+          "hu": "Kivel mentél?"
+        },
+        {
+          "jp": "みんなで京都[きょうと]へ行[い]きます。",
+          "romaji": "Minna de Kyōto e ikimasu.",
+          "hu": "Mindannyian együtt megyünk Kiotóba."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "友[とも]だちで行[い]きます。",
+          "good": "友[とも]だちと行[い]きます。",
+          "why": "A társ と-t kap; a で eszközt jelentene."
+        }
+      ]
+    },
+    {
+      "title": "～に",
+      "sub": "mikor",
+      "pattern": "időpont に + ige",
+      "body": "A számmal kifejezhető időpont (óra, dátum, a hét napja) után <b>に</b> áll. A „viszonylagos\" időszavak után nem: 今日[きょう] (ma), 明日[あした] (holnap), 来週[らいしゅう] (jövő héten), 毎日[まいにち] (minden nap).",
+      "more": [
+        "A szabály: <b>ami számmal megadható pont az időben</b>, az に-t kap (óra, perc, dátum, évszám). Ami a <b>mostani pillanathoz viszonyít</b> (ma, tegnap, jövő héten, minden nap), az nem.",
+        "A hét napjai után a に elmaradhat: 土曜日[どようび]に és 土曜日[どようび] egyaránt helyes. A kérdőszó, az <b>いつ</b> (mikor?) után soha nincs に.",
+        "Az időhatározó rendszerint a mondat <b>elején</b> áll, a téma után: わたしは明日[あした]東京[とうきょう]へ行[い]きます."
+      ],
+      "tables": [
+        {
+          "caption": "Kell に vagy nem kell?",
+          "head": [
+            "",
+            "Időszó",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "kell",
+              "óra, perc",
+              "はちじ<b>に</b> いきます"
+            ],
+            [
+              "kell",
+              "dátum, évszám",
+              "しがつ みっか<b>に</b> きます"
+            ],
+            [
+              "lehet",
+              "a hét napja",
+              "どようび(<b>に</b>) いきます"
+            ],
+            [
+              "nem kell",
+              "ma, tegnap, holnap, most",
+              "あした いきます"
+            ],
+            [
+              "nem kell",
+              "ez a / múlt / jövő hét, hónap, év",
+              "らいしゅう いきます"
+            ],
+            [
+              "nem kell",
+              "minden nap, minden héten",
+              "まいにち いきます"
+            ]
+          ]
+        },
+        {
+          "caption": "Viszonylagos időszavak",
+          "head": [
+            "",
+            "Múlt",
+            "Most",
+            "Jövő"
+          ],
+          "rows": [
+            [
+              "nap",
+              "きのう",
+              "きょう",
+              "あした"
+            ],
+            [
+              "hét",
+              "せんしゅう",
+              "こんしゅう",
+              "らいしゅう"
+            ],
+            [
+              "hónap",
+              "せんげつ",
+              "こんげつ",
+              "らいげつ"
+            ],
+            [
+              "év",
+              "きょねん",
+              "ことし",
+              "らいねん"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "八時[はちじ]に学校[がっこう]へ行[い]きます。",
+          "romaji": "Hachiji ni gakkō e ikimasu.",
+          "hu": "Nyolckor megyek iskolába."
+        },
+        {
+          "jp": "土曜日[どようび]に友[とも]だちが来[き]ます。",
+          "romaji": "Doyōbi ni tomodachi ga kimasu.",
+          "hu": "Szombaton jön a barátom."
+        },
+        {
+          "jp": "明日[あした]東京[とうきょう]へ行[い]きます。",
+          "romaji": "Ashita Tōkyō e ikimasu.",
+          "hu": "Holnap Tokióba megyek."
+        },
+        {
+          "jp": "いつ日本[にほん]へ行[い]きますか。",
+          "romaji": "Itsu Nihon e ikimasu ka.",
+          "hu": "Mikor mész Japánba?"
+        },
+        {
+          "jp": "来月[らいげつ]行[い]きます。",
+          "romaji": "Raigetsu ikimasu.",
+          "hu": "Jövő hónapban megyek."
+        }
+      ],
+      "notes": [
+        "A „minden\" a 毎[まい] előtaggal készül: 毎日[まいにち] (minden nap), 毎週[まいしゅう] (minden héten), 毎朝[まいあさ] (minden reggel), 毎晩[まいばん] (minden este).",
+        "A は-val kiemelt időszó kontrasztot jelez: 日曜日[にちようび]<b>は</b>行[い]きません („vasárnap viszont nem megyek\")."
+      ],
+      "mistakes": [
+        {
+          "bad": "明日[あした]に東京[とうきょう]へ行[い]きます。",
+          "good": "明日[あした]東京[とうきょう]へ行[い]きます。",
+          "why": "A „holnap\" a mához viszonyít: utána nincs に."
+        },
+        {
+          "bad": "いつに行[い]きますか。",
+          "good": "いつ行[い]きますか。",
+          "why": "Az いつ után soha nem áll に."
+        }
+      ],
+      "tip": "明日[あした] に 行[い]きます ✗ — a „holnap\", „ma\", „jövő héten\" után nincs に."
+    },
+    {
+      "title": "～月～日",
+      "sub": "dátum",
+      "pattern": "szám + 月[がつ] · szám + 日[にち]",
+      "body": "A hónap a szám + <b>月</b> (がつ), a nap a szám + <b>日</b> (にち). Az 1–10. és a 20. nap olvasata rendhagyó: ついたち, ふつか, みっか, よっか, いつか, むいか, なのか, ようか, ここのか, とおか, はつか. A hónapoknál a 4 (しがつ), a 7 (しちがつ) és a 9 (くがつ) tér el.",
+      "more": [
+        "A dátum sorrendje a nagytól a kicsi felé halad, akárcsak a magyarban: <b>év, hónap, nap</b>. A hónapoknak nincs külön nevük: egyszerűen megszámozzák őket („egyes hónap\", „kettes hónap\").",
+        "A napoknál az 1–10. és a 20. nap a régi japán számnevekből ered, ezért egészen más, mint a szám + にち. A 14. és a 24. nap a négyest よっか-nak mondja; a 19. és a 29. a kilencest く-nak."
+      ],
+      "tables": [
+        {
+          "caption": "A hónap napjai",
+          "head": [
+            "",
+            "Olvasat",
+            "",
+            "Olvasat"
+          ],
+          "rows": [
+            [
+              "1.",
+              "<b>ついたち</b>",
+              "8.",
+              "<b>ようか</b>"
+            ],
+            [
+              "2.",
+              "<b>ふつか</b>",
+              "9.",
+              "<b>ここのか</b>"
+            ],
+            [
+              "3.",
+              "<b>みっか</b>",
+              "10.",
+              "<b>とおか</b>"
+            ],
+            [
+              "4.",
+              "<b>よっか</b>",
+              "11.",
+              "じゅういちにち"
+            ],
+            [
+              "5.",
+              "<b>いつか</b>",
+              "14.",
+              "<b>じゅうよっか</b>"
+            ],
+            [
+              "6.",
+              "<b>むいか</b>",
+              "20.",
+              "<b>はつか</b>"
+            ],
+            [
+              "7.",
+              "<b>なのか</b>",
+              "24.",
+              "<b>にじゅうよっか</b>"
+            ]
+          ]
+        },
+        {
+          "caption": "Hónapok",
+          "head": [
+            "",
+            "Olvasat",
+            "",
+            "Olvasat"
+          ],
+          "rows": [
+            [
+              "1",
+              "いちがつ",
+              "7",
+              "<b>しちがつ</b>"
+            ],
+            [
+              "2",
+              "にがつ",
+              "8",
+              "はちがつ"
+            ],
+            [
+              "3",
+              "さんがつ",
+              "9",
+              "<b>くがつ</b>"
+            ],
+            [
+              "4",
+              "<b>しがつ</b>",
+              "10",
+              "じゅうがつ"
+            ],
+            [
+              "5",
+              "ごがつ",
+              "11",
+              "じゅういちがつ"
+            ],
+            [
+              "6",
+              "ろくがつ",
+              "12",
+              "じゅうにがつ"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "誕生日[たんじょうび]は四月[しがつ]三日[みっか]です。",
+          "romaji": "Tanjōbi wa shigatsu mikka desu.",
+          "hu": "A születésnapom április harmadika."
+        },
+        {
+          "jp": "九月[くがつ]一日[ついたち]に学校[がっこう]が始[はじ]まります。",
+          "romaji": "Kugatsu tsuitachi ni gakkō ga hajimarimasu.",
+          "hu": "Szeptember elsején kezdődik az iskola."
+        },
+        {
+          "jp": "今日[きょう]は何月[なんがつ]何日[なんにち]ですか。",
+          "romaji": "Kyō wa nangatsu nannichi desu ka.",
+          "hu": "Hányadika van ma?"
+        },
+        {
+          "jp": "誕生日[たんじょうび]はいつですか。",
+          "romaji": "Tanjōbi wa itsu desu ka.",
+          "hu": "Mikor van a születésnapod?"
+        },
+        {
+          "jp": "十月[じゅうがつ]二十日[はつか]に日本[にほん]へ行[い]きます。",
+          "romaji": "Jūgatsu hatsuka ni Nihon e ikimasu.",
+          "hu": "Október huszadikán megyek Japánba."
+        }
+      ],
+      "notes": [
+        "A 4., 7. és 9. hónap olvasata: <b>しがつ, しちがつ, くがつ</b> — nem „よんがつ\", „なながつ\", „きゅうがつ\".",
+        "Az 一日[ついたち] dátumként ついたち, de időtartamként („egy nap\") いちにち."
+      ],
+      "mistakes": [
+        {
+          "bad": "四月[よんがつ]",
+          "good": "四月[しがつ]",
+          "why": "Az április しがつ; a 4-nek itt a し olvasata kell."
+        }
+      ]
+    },
+    {
+      "title": "～時間・～回",
+      "sub": "mennyi ideig, hányszor",
+      "pattern": "szám + 時間[じかん] · időszak に + szám + 回[かい]",
+      "body": "Az időtartam <b>～時間</b> (じかん, óra hosszat) vagy <b>～分</b> (perc). A gyakoriság: az időszak után に, aztán a szám + <b>回</b> (かい): „hetente kétszer\".",
+      "more": [
+        "Az <b>időpont</b> és az <b>időtartam</b> két külön dolog, és a japán szó is más rá. 一時[いちじ] = egy óra (időpont), 一時間[いちじかん] = egy órán át (tartam). A különbséget a <b>間[かん]</b> (köz, tartam) adja.",
+        "Az időtartam után <b>nincs partikula</b>: 二時間[にじかん]勉強[べんきょう]します. A „körülbelül\" a <b>くらい / ぐらい</b>, amely a mennyiség után áll; a rákérdezés: <b>どのくらい</b> (mennyi ideig?).",
+        "A gyakoriság szerkezete: <b>időszak + に + szám + 回[かい]</b>. Szó szerint: „egy hétben kétszer\". Az időszak lehet 一日[いちにち] (naponta), 週[しゅう] (hetente), 月[つき] (havonta), 年[ねん] (évente)."
+      ],
+      "tables": [
+        {
+          "caption": "Időpont és időtartam",
+          "head": [
+            "",
+            "Időpont (mikor?)",
+            "Időtartam (mennyi ideig?)"
+          ],
+          "rows": [
+            [
+              "óra",
+              "いちじ — egy órakor",
+              "いちじかん — egy órán át"
+            ],
+            [
+              "fél",
+              "いちじはん — fél kettőkor",
+              "いちじかんはん — másfél órán át"
+            ],
+            [
+              "perc",
+              "くじ ごふん — 9:05-kor",
+              "ごふん(かん) — öt percig"
+            ],
+            [
+              "nap",
+              "ふつか — másodikán",
+              "ふつか(かん) — két napig"
+            ],
+            [
+              "hét",
+              "—",
+              "いっしゅうかん — egy hétig"
+            ],
+            [
+              "hónap",
+              "いちがつ — januárban",
+              "いっかげつ — egy hónapig"
+            ],
+            [
+              "év",
+              "—",
+              "いちねん — egy évig"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "うちから学校[がっこう]まで一時間[いちじかん]かかります。",
+          "romaji": "Uchi kara gakkō made ichijikan kakarimasu.",
+          "hu": "Otthonról az iskoláig egy óra az út."
+        },
+        {
+          "jp": "週[しゅう]に二回[にかい]図書館[としょかん]へ行[い]きます。",
+          "romaji": "Shū ni nikai toshokan e ikimasu.",
+          "hu": "Hetente kétszer megyek könyvtárba."
+        },
+        {
+          "jp": "一日[いちにち]に三回[さんかい]食[た]べます。",
+          "romaji": "Ichinichi ni sankai tabemasu.",
+          "hu": "Naponta háromszor eszem."
+        },
+        {
+          "jp": "うちから駅[えき]までどのくらいかかりますか。",
+          "romaji": "Uchi kara eki made dono kurai kakarimasu ka.",
+          "hu": "Mennyi idő az út otthonról az állomásig?"
+        },
+        {
+          "jp": "歩[ある]いて十分[じゅっぷん]ぐらいです。",
+          "romaji": "Aruite juppun gurai desu.",
+          "hu": "Gyalog körülbelül tíz perc."
+        },
+        {
+          "jp": "年[ねん]に一回[いっかい]国[くに]へ帰[かえ]ります。",
+          "romaji": "Nen ni ikkai kuni e kaerimasu.",
+          "hu": "Évente egyszer utazom haza."
+        }
+      ],
+      "notes": [
+        "Néhány időtartam olvasata rendhagyó: 四時間[よじかん], 九時間[くじかん], 一週間[いっしゅうかん], 一[いっ]か月[げつ], 六[ろっ]か月[げつ], 四年[よねん].",
+        "A <b>かかります</b> azt jelenti: „(ennyi időbe vagy pénzbe) kerül\".",
+        "A 回[かい] néhány szám után megváltoztatja az előtte álló számot: 一回[いっかい], 六回[ろっかい], 八回[はっかい], 十回[じゅっかい]."
+      ],
+      "mistakes": [
+        {
+          "bad": "二時[にじ]勉強[べんきょう]しました。",
+          "good": "二時間[にじかん]勉強[べんきょう]しました。",
+          "why": "A 二時[にじ] időpont („kettőkor\"); a „két órán át\" 二時間[にじかん]."
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "はじめまして。アンナと申[もう]します。",
+      "romaji": "Hajimemashite. Anna to mōshimasu.",
+      "hu": "Örvendek. Annának hívnak.",
+      "note": "A ～と申[もう]します a ～です szerényebb, udvariasabb párja: felnőttnek, tanárnak, hivatalos helyen így mutatkozol be."
+    },
+    {
+      "jp": "こちらはケンさんです。",
+      "romaji": "Kochira wa Ken-san desu.",
+      "hu": "Ő itt Ken.",
+      "note": "Így mutatsz be valakit egy harmadik embernek."
+    },
+    {
+      "jp": "ブダペストに住[す]んでいます。",
+      "romaji": "Budapesuto ni sunde imasu.",
+      "hu": "Budapesten lakom.",
+      "note": "A ～ています alakot a 12. leckében tanulod; ezt a mondatot most egyben jegyezd meg."
+    },
+    {
+      "jp": "がんばってください。",
+      "romaji": "Ganbatte kudasai.",
+      "hu": "Hajrá, csak ügyesen!",
+      "note": "Biztatás vizsga, verseny, nehéz feladat előtt. A válasz: がんばります (igyekezni fogok)."
+    },
+    {
+      "jp": "本当[ほんとう]ですか。",
+      "romaji": "Hontō desu ka.",
+      "hu": "Tényleg?"
+    },
+    {
+      "jp": "いいですか。",
+      "romaji": "Ii desu ka.",
+      "hu": "Rendben? Mehet?",
+      "note": "Így kérdez vissza a tanár, hogy mindenki értette-e."
+    },
+    {
+      "jp": "どのくらいかかりますか。",
+      "romaji": "Dono kurai kakarimasu ka.",
+      "hu": "Mennyi ideig tart?"
+    },
+    {
+      "jp": "速[はや]いですね。",
+      "romaji": "Hayai desu ne.",
+      "hu": "De gyors!"
+    },
+    {
+      "jp": "では、また来週[らいしゅう]。",
+      "romaji": "Dewa, mata raishū.",
+      "hu": "Akkor a jövő héten találkozunk!"
+    }
+  ],
+  "words": [
+    {
+      "title": "Közlekedés",
+      "items": [
+        {
+          "jp": "電車[でんしゃ]",
+          "romaji": "densha",
+          "hu": "vonat, villamos"
+        },
+        {
+          "jp": "地下鉄[ちかてつ]",
+          "romaji": "chikatetsu",
+          "hu": "metró"
+        },
+        {
+          "jp": "バス",
+          "romaji": "basu",
+          "hu": "busz"
+        },
+        {
+          "jp": "自転車[じてんしゃ]",
+          "romaji": "jitensha",
+          "hu": "kerékpár"
+        },
+        {
+          "jp": "車[くるま]",
+          "romaji": "kuruma",
+          "hu": "autó"
+        },
+        {
+          "jp": "タクシー",
+          "romaji": "takushī",
+          "hu": "taxi"
+        },
+        {
+          "jp": "飛行機[ひこうき]",
+          "romaji": "hikōki",
+          "hu": "repülőgép"
+        },
+        {
+          "jp": "新幹線[しんかんせん]",
+          "romaji": "shinkansen",
+          "hu": "szuperexpressz"
+        },
+        {
+          "jp": "駅[えき]",
+          "romaji": "eki",
+          "hu": "állomás"
+        }
+      ]
+    },
+    {
+      "title": "Az iskolában",
+      "items": [
+        {
+          "jp": "授業[じゅぎょう]",
+          "romaji": "jugyō",
+          "hu": "tanóra"
+        },
+        {
+          "jp": "宿題[しゅくだい]",
+          "romaji": "shukudai",
+          "hu": "házi feladat"
+        },
+        {
+          "jp": "テスト",
+          "romaji": "tesuto",
+          "hu": "dolgozat"
+        },
+        {
+          "jp": "質問[しつもん]",
+          "romaji": "shitsumon",
+          "hu": "kérdés"
+        },
+        {
+          "jp": "教科書[きょうかしょ]",
+          "romaji": "kyōkasho",
+          "hu": "tankönyv"
+        },
+        {
+          "jp": "教室[きょうしつ]",
+          "romaji": "kyōshitsu",
+          "hu": "tanterem"
+        },
+        {
+          "jp": "クラスメイト",
+          "romaji": "kurasumeito",
+          "hu": "osztálytárs"
+        },
+        {
+          "jp": "留学生[りゅうがくせい]",
+          "romaji": "ryūgakusei",
+          "hu": "külföldi diák"
+        }
+      ]
+    },
+    {
+      "title": "Mikor?",
+      "items": [
+        {
+          "jp": "朝[あさ]",
+          "romaji": "asa",
+          "hu": "reggel"
+        },
+        {
+          "jp": "昼[ひる]",
+          "romaji": "hiru",
+          "hu": "délben, nappal"
+        },
+        {
+          "jp": "夜[よる]",
+          "romaji": "yoru",
+          "hu": "este, éjjel"
+        },
+        {
+          "jp": "週末[しゅうまつ]",
+          "romaji": "shūmatsu",
+          "hu": "hétvége"
+        },
+        {
+          "jp": "夏休[なつやす]み",
+          "romaji": "natsuyasumi",
+          "hu": "nyári szünet"
+        },
+        {
+          "jp": "冬休[ふゆやす]み",
+          "romaji": "fuyuyasumi",
+          "hu": "téli szünet"
+        },
+        {
+          "jp": "誕生日[たんじょうび]",
+          "romaji": "tanjōbi",
+          "hu": "születésnap"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "A tanév áprilisban kezdődik",
+      "text": "Japánban az iskolaév és a munkahelyi év is <b>áprilisban</b> indul, éppen akkor, amikor a cseresznyefák virágoznak. Az évnyitó ezért a rózsaszín virágok képével forrt össze: az új kezdet jelképe. A tanév három szakaszból áll, a nyári szünet rövidebb, mint nálunk (nagyjából július végétől augusztus végéig), és a tanév márciusban ér véget."
+    },
+    {
+      "title": "Nem minden vonat áll meg mindenhol",
+      "text": "A japán vasúton ugyanazon a vágányon többféle vonat jár. A <b>普通[ふつう]</b> minden állomáson megáll; a <b>急行[きゅうこう]</b> (gyors) és a <b>特急[とっきゅう]</b> (expressz) sok megállót kihagy. Ha rossz vonatra szállsz, egyszerűen átrobog azon az állomáson, ahol le akartál szállni. Felszállás előtt mindig nézd meg a vonat típusát a kijelzőn."
+    },
+    {
+      "title": "Melyik kijáratnál?",
+      "text": "A nagyobb állomásoknak több kijáratuk van, és ezeket égtájak szerint nevezik el: <b>北口[きたぐち]</b> (északi), <b>南口[みなみぐち]</b> (déli), <b>東口[ひがしぐち]</b> (keleti), <b>西口[にしぐち]</b> (nyugati kijárat). Ha valakivel az állomásnál találkozol, mindig a kijáratot is beszéljétek meg, különben ugyanannál az állomásnál várhattok egymásra fél órát, két különböző helyen."
+    }
+  ],
+  "reading": {
+    "title": "アンナさんの学校[がっこう]",
+    "titleHu": "Anna iskolába jár",
+    "text": [
+      {
+        "jp": "アンナさんは毎日[まいにち]七時[しちじ]に学校[がっこう]へ行[い]きます。",
+        "hu": "Anna minden nap hétkor megy iskolába."
+      },
+      {
+        "jp": "うちから学校[がっこう]まで自転車[じてんしゃ]で二十分[にじゅっぷん]です。",
+        "hu": "Otthonról az iskoláig biciklivel húsz perc."
+      },
+      {
+        "jp": "雨[あめ]の日[ひ]はバスで行[い]きます。",
+        "hu": "Esős napon busszal megy."
+      },
+      {
+        "jp": "授業[じゅぎょう]は八時半[はちじはん]から三時[さんじ]までです。",
+        "hu": "A tanítás fél kilenctől háromig tart."
+      },
+      {
+        "jp": "四時[よじ]にケンさんといっしょにうちへ帰[かえ]ります。",
+        "hu": "Négykor Kennel együtt megy haza."
+      },
+      {
+        "jp": "先週[せんしゅう]の土曜日[どようび]は学校[がっこう]へ行[い]きませんでした。",
+        "hu": "Múlt szombaton nem ment iskolába.",
+        "par": true
+      },
+      {
+        "jp": "ユイさんと電車[でんしゃ]で東京[とうきょう]へ行[い]きました。一時間[いちじかん]かかりました。",
+        "hu": "Juival vonattal Tokióba ment. Egy óráig tartott az út."
+      },
+      {
+        "jp": "アンナさんは一[いっ]か月[げつ]に二回[にかい]東京[とうきょう]へ行[い]きます。",
+        "hu": "Anna havonta kétszer megy Tokióba."
+      }
+    ],
+    "words": [
+      {
+        "jp": "雨[あめ]の日[ひ]",
+        "hu": "esős nap"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mivel megy Anna iskolába, ha esik az eső?",
+        "a": "Busszal",
+        "wrong": [
+          "Biciklivel",
+          "Vonattal",
+          "Gyalog"
+        ],
+        "why": "雨[あめ]の日[ひ]はバスで行[い]きます. Biciklivel (自転車[じてんしゃ]で) a többi napon megy."
+      },
+      {
+        "q": "Meddig tart a tanítás?",
+        "a": "Három óráig",
+        "wrong": [
+          "Négy óráig",
+          "Fél kilencig",
+          "Hét óráig"
+        ],
+        "why": "授業[じゅぎょう]は八時半[はちじはん]から三時[さんじ]までです: a まで a végpontot jelöli. Négykor már hazamegy."
+      },
+      {
+        "q": "Kivel ment Anna Tokióba?",
+        "a": "Juival",
+        "wrong": [
+          "Kennel",
+          "A tanárával",
+          "Egyedül"
+        ],
+        "why": "ユイさんと電車[でんしゃ]で東京[とうきょう]へ行[い]きました: a と jelöli, kivel. Kennel hazafelé megy együtt."
+      },
+      {
+        "q": "Milyen gyakran megy Anna Tokióba?",
+        "a": "Havonta kétszer",
+        "wrong": [
+          "Hetente kétszer",
+          "Havonta egyszer",
+          "Minden szombaton"
+        ],
+        "why": "一[いっ]か月[げつ]に二回[にかい]: egy hónapra két alkalom."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Tegnap könyvtárba mentem.\" Mi hiányzik?",
+      "jp": "きのう図書館[としょかん]へ＿。",
+      "a": "行[い]きました",
+      "wrong": [
+        "行[い]きます",
+        "行[い]きません",
+        "行[い]きませんでした"
+      ],
+      "why": "Múlt idő, állítás: ～ました."
+    },
+    {
+      "point": 3,
+      "q": "„Busszal megyek.\" Melyik partikula hiányzik?",
+      "jp": "バス＿行[い]きます。",
+      "a": "で",
+      "wrong": [
+        "に",
+        "へ",
+        "と"
+      ],
+      "why": "Az eszközt a で jelöli."
+    },
+    {
+      "point": 5,
+      "q": "Melyik időszó után NEM áll に?",
+      "a": "明日[あした]",
+      "wrong": [
+        "八時[はちじ]",
+        "土曜日[どようび]",
+        "四月[しがつ]三日[みっか]"
+      ],
+      "why": "A viszonylagos időszavak (ma, holnap, jövő héten) után nincs に."
+    },
+    {
+      "point": 4,
+      "q": "„A barátommal megyek.\" Melyik partikula hiányzik?",
+      "jp": "友[とも]だち＿行[い]きます。",
+      "a": "と",
+      "wrong": [
+        "で",
+        "を",
+        "が"
+      ],
+      "why": "A társat a と jelöli."
+    },
+    {
+      "point": 6,
+      "q": "Hogyan olvasod: 四月三日",
+      "a": "しがつ みっか",
+      "wrong": [
+        "よんがつ さんにち",
+        "しがつ さんにち",
+        "よんがつ みっか"
+      ],
+      "why": "Április: しがつ; harmadika: みっか. Mindkettő rendhagyó."
+    },
+    {
+      "point": 1,
+      "q": "„Vasárnap nem megyek iskolába.\" Mi hiányzik?",
+      "jp": "日曜日[にちようび]は学校[がっこう]へ＿。",
+      "a": "行[い]きません",
+      "wrong": [
+        "行[い]きます",
+        "行[い]きました",
+        "行[い]きませんでした"
+      ],
+      "why": "Jelen vagy jövő idő, tagadás: ～ません."
+    },
+    {
+      "point": 2,
+      "q": "„A barátom Pécsről jött.\" Melyik partikula hiányzik?",
+      "jp": "友[とも]だちはペーチ＿来[き]ました。",
+      "a": "から",
+      "wrong": [
+        "まで",
+        "へ",
+        "を"
+      ],
+      "why": "A kiindulópontot a から jelöli."
+    },
+    {
+      "point": 5,
+      "q": "„Nyolckor megyek iskolába.\" Melyik partikula hiányzik?",
+      "jp": "八時[はちじ]＿学校[がっこう]へ行[い]きます。",
+      "a": "に",
+      "wrong": [
+        "で",
+        "を",
+        "と"
+      ],
+      "why": "Számmal kifejezett időpont után に áll."
+    },
+    {
+      "point": 3,
+      "q": "Hogyan mondod: „Gyalog megyek haza.\"",
+      "a": "歩[ある]いて帰[かえ]ります。",
+      "wrong": [
+        "歩[ある]いてで帰[かえ]ります。",
+        "バスで帰[かえ]ります。",
+        "歩[ある]いて来[き]ました。"
+      ],
+      "why": "A gyaloglás 歩[ある]いて, で nélkül; hazamenni: 帰[かえ]ります."
+    },
+    {
+      "point": 7,
+      "q": "„Hetente kétszer megyek könyvtárba.\" Mi hiányzik?",
+      "jp": "週[しゅう]に＿図書館[としょかん]へ行[い]きます。",
+      "a": "二回[にかい]",
+      "wrong": [
+        "二時間[にじかん]",
+        "二日[ふつか]",
+        "二人[ふたり]"
+      ],
+      "why": "A gyakoriság: időszak に + szám + 回[かい]."
+    },
+    {
+      "point": 1,
+      "q": "Melyik a „megy\" ige múlt idejű tagadó alakja?",
+      "a": "行[い]きませんでした",
+      "wrong": [
+        "行[い]きませんです",
+        "行[い]きましたません",
+        "行[い]きないでした"
+      ],
+      "why": "A jelen tagadó alakhoz (～ません) でした járul."
+    },
+    {
+      "point": 2,
+      "q": "A japán iskolában állsz. Megkérdezed az osztálytársadat, mivel jár ide. Melyik ige kell?",
+      "a": "来[き]ます",
+      "wrong": [
+        "行[い]きます",
+        "帰[かえ]ります",
+        "います"
+      ],
+      "why": "A cél az a hely, ahol te vagy: ide „jönni\" kell."
+    },
+    {
+      "point": 2,
+      "q": "„Hétkor megyek haza.\" Melyik a helyes?",
+      "a": "七時[しちじ]にうちへ帰[かえ]ります。",
+      "wrong": [
+        "七時[しちじ]にうちへ行[い]きます。",
+        "七時[しちじ]うちで帰[かえ]ります。",
+        "七時[しちじ]にうちを帰[かえ]ります。"
+      ],
+      "why": "A saját otthonodba „hazatérsz\": 帰[かえ]ります; a cél へ-t kap."
+    },
+    {
+      "point": 4,
+      "q": "„Egyedül mentem.\" Melyik partikula hiányzik?",
+      "jp": "一人[ひとり]＿行[い]きました。",
+      "a": "で",
+      "wrong": [
+        "と",
+        "に",
+        "を"
+      ],
+      "why": "A létszámot kifejező szavak で-t kapnak: 一人[ひとり]で, 二人[ふたり]で, みんなで."
+    },
+    {
+      "point": 5,
+      "q": "Melyik mondatban van hiba?",
+      "a": "いつに行[い]きますか。",
+      "wrong": [
+        "いつ行[い]きますか。",
+        "八時[はちじ]に行[い]きます。",
+        "来週[らいしゅう]行[い]きます。"
+      ],
+      "why": "Az いつ után soha nincs に."
+    },
+    {
+      "point": 6,
+      "q": "Hogy olvasod: 二十日 (a hónap 20. napja)?",
+      "a": "はつか",
+      "wrong": [
+        "にじゅうにち",
+        "ふつか",
+        "にじゅっか"
+      ],
+      "why": "A huszadika rendhagyó: はつか."
+    },
+    {
+      "point": 7,
+      "q": "Mi a különbség? 三時[さんじ] és 三時間[さんじかん]",
+      "a": "az első időpont (háromkor), a második időtartam (három órán át)",
+      "wrong": [
+        "az első időtartam, a második időpont",
+        "ugyanazt jelentik",
+        "az első délelőtt, a második délután"
+      ],
+      "why": "A 間[かん] teszi időtartammá: 三時間[さんじかん] = három órán át."
+    },
+    {
+      "point": 2,
+      "q": "„Sehová sem mentem.\" Mi hiányzik?",
+      "jp": "＿行[い]きませんでした。",
+      "a": "どこへも",
+      "wrong": [
+        "どこかへ",
+        "どこへ",
+        "どこでも"
+      ],
+      "why": "A どこへも + tagadás = „sehová\"; a どこかへ „valahová\"."
+    },
+    {
+      "q": "Felnőttnek, hivatalos helyen mutatkozol be. Melyik az udvariasabb?",
+      "a": "アンナと申[もう]します。",
+      "wrong": [
+        "アンナさんです。",
+        "アンナが来[き]ます。",
+        "アンナといいですか。"
+      ],
+      "why": "A ～と申[もう]します a ～です szerény, udvarias párja."
+    },
+    {
+      "q": "Mikor kezdődik a tanév Japánban?",
+      "a": "áprilisban",
+      "wrong": [
+        "szeptemberben",
+        "januárban",
+        "júliusban"
+      ],
+      "why": "Az iskolaév áprilisban indul, a cseresznyevirágzás idején."
+    }
+  ]
+}

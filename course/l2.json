@@ -1,0 +1,1060 @@
+{
+  "id": "l2",
+  "no": 2,
+  "book": "Dekiru 1",
+  "title": "Ez, az, amaz",
+  "lead": "Rámutatsz dolgokra és helyekre, megkérdezed, mi micsoda, hol van és kié, és megtanulsz udvariasan tagadni.",
+  "cando": [
+    "Megnevezed, ami előtted van, és megkérdezed, mi az.",
+    "Megkérdezed, hol van valami, és kié.",
+    "Körbevezetsz valakit a lakásban, és megérted, ha téged vezetnek körbe.",
+    "Udvariasan tagadsz, és tudod, mit mondj vendégségben."
+  ],
+  "intro": [
+    "A magyarban két távolság van: <i>ez</i> és <i>az</i>. A japánban <b>három</b>: ami <b>nálam</b> van (こ), ami <b>nálad</b> van (そ), és ami <b>mindkettőnktől távol</b> van (あ). A negyedik tag a kérdés (ど). Ebből a négy kezdőhangból épül fel az egész mutató rendszer: ha egyszer megérted, minden sora ugyanúgy működik.",
+    "A lecke másik fele a tagadás. Az előző leckében csak állítani tudtál (～です); most megtanulod az ellenkezőjét is (～じゃ ありません), és ezzel már teljes, udvarias választ tudsz adni egy eldöntendő kérdésre."
+  ],
+  "dialogue": {
+    "title": "A fogadócsaládnál",
+    "scene": "Anna megérkezik a fogadócsaládjához. Szató asszony az ajtóban várja, és körbevezeti a házban.",
+    "lines": [
+      {
+        "who": "Szató",
+        "jp": "アンナさん、どうぞ あがって ください。",
+        "romaji": "Anna-san, dōzo agatte kudasai.",
+        "hu": "Anna, fáradj be!"
+      },
+      {
+        "who": "Anna",
+        "jp": "おじゃまします。",
+        "romaji": "Ojama shimasu.",
+        "hu": "Elnézést a zavarásért. (belépéskor)"
+      },
+      {
+        "who": "Szató",
+        "jp": "これは アンナさんの スリッパです。どうぞ。",
+        "romaji": "Kore wa Anna-san no surippa desu. Dōzo.",
+        "hu": "Ez a te papucsod. Tessék."
+      },
+      {
+        "who": "Anna",
+        "jp": "ありがとう ございます。",
+        "romaji": "Arigatō gozaimasu.",
+        "hu": "Köszönöm szépen."
+      },
+      {
+        "who": "Szató",
+        "jp": "ここは リビングです。そこは だいどころです。",
+        "romaji": "Koko wa ribingu desu. Soko wa daidokoro desu.",
+        "hu": "Ez itt a nappali. Az ott a konyha."
+      },
+      {
+        "who": "Anna",
+        "jp": "すみません、トイレは どこですか。",
+        "romaji": "Sumimasen, toire wa doko desu ka.",
+        "hu": "Elnézést, hol van a vécé?"
+      },
+      {
+        "who": "Szató",
+        "jp": "あそこです。アンナさんの へやは にかいです。",
+        "romaji": "Asoko desu. Anna-san no heya wa nikai desu.",
+        "hu": "Amott. A te szobád az emeleten van."
+      },
+      {
+        "who": "Anna",
+        "jp": "わあ、たたみの へやですね。あれは なんですか。",
+        "romaji": "Wā, tatami no heya desu ne. Are wa nan desu ka.",
+        "hu": "Jé, tatamis szoba! Az ott micsoda?"
+      },
+      {
+        "who": "Szató",
+        "jp": "あれは おしいれです。",
+        "romaji": "Are wa oshiire desu.",
+        "hu": "Az a beépített szekrény."
+      },
+      {
+        "who": "Anna",
+        "jp": "この かばんは だれのですか。",
+        "romaji": "Kono kaban wa dare no desu ka.",
+        "hu": "Ez a táska kié?"
+      },
+      {
+        "who": "Szató",
+        "jp": "それは わたしのじゃ ありません。むすめのです。",
+        "romaji": "Sore wa watashi no ja arimasen. Musume no desu.",
+        "hu": "Az nem az enyém. A lányomé."
+      }
+    ],
+    "notes": [
+      "A <b>どうぞ あがって ください</b> szó szerint „tessék fellépni\": a japán lakás padlója magasabban van, mint az előtér, ahol a cipőt leveszed. Ezért a vendéget nem „beljebb\", hanem „feljebb\" invitálják.",
+      "Az <b>おじゃまします</b> („zavarni fogok\") a belépő vendég mondata; távozáskor ugyanez múlt időben hangzik el: <b>おじゃましました</b>.",
+      "Figyeld meg a nézőpontváltást: Anna azt kérdezi, <b>この</b> かばん (ami nála van), Szató asszony pedig úgy felel, <b>それ</b> (ami a másiknál van). Ugyanarról a táskáról beszélnek.",
+      "A <b>にかい</b> a japán számolás szerinti „második szint\": az, amit magyarul első emeletnek hívunk. A földszint az いっかい.",
+      "A mondat végi <b>ね</b> egyetértést vár: „…, ugye?\", „milyen …!\". A <b>わあ</b> a meglepett öröm hangja."
+    ]
+  },
+  "points": [
+    {
+      "title": "これ・それ・あれ",
+      "sub": "ez, az, amaz",
+      "pattern": "これ / それ / あれ は ～です",
+      "body": "A japán három távolságot különböztet meg. <b>これ</b>: ami nálam van. <b>それ</b>: ami nálad van. <b>あれ</b>: ami mindkettőnktől távol van. Ezek önállóan állnak, főnév nélkül. A hozzájuk tartozó kérdőszó: <b>どれ</b> (melyik?).",
+      "more": [
+        "A három szó közül az dönt, <b>kihez van közelebb</b> a dolog. <b>これ</b>: nálam, a beszélőnél. <b>それ</b>: nálad, akihez beszélek. <b>あれ</b>: egyikünknél sincs, mindkettőnktől távol.",
+        "Ha a két beszélgető egymás mellett áll, és együtt néznek valamit, a felosztás távolság szerinti: これ a közeli, それ a kicsit távolabbi, あれ a messzi.",
+        "A kérdő tag a <b>どれ</b> (melyik?): három vagy több dolog közül választasz vele. Önállóan állnak, főnév nélkül: úgy viselkednek, mint egy főnév."
+      ],
+      "tables": [
+        {
+          "caption": "A こ・そ・あ・ど rendszer",
+          "head": [
+            "",
+            "こ (nálam)",
+            "そ (nálad)",
+            "あ (távol)",
+            "ど (kérdés)"
+          ],
+          "rows": [
+            [
+              "dolog",
+              "これ",
+              "それ",
+              "あれ",
+              "どれ"
+            ],
+            [
+              "+ főnév",
+              "この",
+              "その",
+              "あの",
+              "どの"
+            ],
+            [
+              "hely",
+              "ここ",
+              "そこ",
+              "あそこ",
+              "どこ"
+            ],
+            [
+              "irány, udvarias",
+              "こちら",
+              "そちら",
+              "あちら",
+              "どちら"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "これは ほんです。",
+          "romaji": "Kore wa hon desu.",
+          "hu": "Ez könyv."
+        },
+        {
+          "jp": "それは なんですか。",
+          "romaji": "Sore wa nan desu ka.",
+          "hu": "Az (ott nálad) micsoda?"
+        },
+        {
+          "jp": "あれは がっこうです。",
+          "romaji": "Are wa gakkō desu.",
+          "hu": "Az ott iskola."
+        },
+        {
+          "jp": "たなかさんの かさは どれですか。",
+          "romaji": "Tanaka-san no kasa wa dore desu ka.",
+          "hu": "Melyik Tanaka esernyője?"
+        },
+        {
+          "jp": "それは わたしの とけいです。",
+          "romaji": "Sore wa watashi no tokei desu.",
+          "hu": "Az az én órám."
+        }
+      ],
+      "notes": [
+        "A válaszban <b>megfordul a nézőpont</b>. Ha azt kérdezed, それは なんですか (az mi nálad?), a másik így felel: これは …です (ez nálam egy …).",
+        "A これ, それ, あれ tárgyakra való. Emberre rámutatva udvariatlan; emberre a この ひと vagy az udvarias こちら használatos."
+      ],
+      "mistakes": [
+        {
+          "bad": "A: それは なんですか。 B: それは じしょです。",
+          "good": "A: それは なんですか。 B: これは じしょです。",
+          "why": "Ami a kérdezőnek „az nálad\", az a válaszolónak „ez nálam\"."
+        }
+      ]
+    },
+    {
+      "title": "この・その・あの",
+      "sub": "ez a …, az a …",
+      "pattern": "この / その / あの + főnév",
+      "body": "Ha a főnevet is kimondod, a <b>この・その・あの</b> alakot használod, és utána rögtön a főnév jön. Önállóan nem állhatnak. Kérdőszó: <b>どの</b> (melyik …?).",
+      "more": [
+        "A <b>この, その, あの</b> önállóan nem állhat meg: mindig <b>főnév</b> jön utána. A これ maga a dolog („ez\"), a この csak jelző („ez a …\").",
+        "A kérdő tag a <b>どの</b> + főnév: どの かばんですか (melyik táska?)."
+      ],
+      "tables": [
+        {
+          "caption": "これ vagy この?",
+          "head": [
+            "Önállóan",
+            "Főnévvel"
+          ],
+          "rows": [
+            [
+              "これは ほんです。",
+              "この ほんは わたしのです。"
+            ],
+            [
+              "それは かさです。",
+              "その かさは だれのですか。"
+            ],
+            [
+              "あれは がっこうです。",
+              "あの がっこうは こうこうです。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "この かばんは わたしのです。",
+          "romaji": "Kono kaban wa watashi no desu.",
+          "hu": "Ez a táska az enyém."
+        },
+        {
+          "jp": "その ほんは にほんごの ほんです。",
+          "romaji": "Sono hon wa nihongo no hon desu.",
+          "hu": "Az a könyv japánkönyv."
+        },
+        {
+          "jp": "あの ひとは だれですか。",
+          "romaji": "Ano hito wa dare desu ka.",
+          "hu": "Ki az az ember ott?"
+        },
+        {
+          "jp": "どの かばんですか。",
+          "romaji": "Dono kaban desu ka.",
+          "hu": "Melyik táska?"
+        }
+      ],
+      "notes": [
+        "Az <b>あの ひと</b> („az az ember\") a japán „ő\": külön személyes névmást ritkán használnak. Udvariasabban: <b>あの かた</b>."
+      ],
+      "mistakes": [
+        {
+          "bad": "このは わたしの ほんです。",
+          "good": "これは わたしの ほんです。",
+          "why": "A この után kötelező a főnév. Ha nincs főnév, a これ kell."
+        },
+        {
+          "bad": "これ ほんは わたしのです。",
+          "good": "この ほんは わたしのです。",
+          "why": "Főnév előtt a この áll, nem a これ."
+        }
+      ],
+      "tip": "これ = „ez\" önállóan · この = „ez a …\" főnév előtt. A kettő felcserélése a leggyakoribb kezdő hiba."
+    },
+    {
+      "title": "ここ・そこ・あそこ",
+      "sub": "itt, ott, amott",
+      "pattern": "ここ / そこ / あそこ は ～です",
+      "body": "Ugyanez a hármas helyekre: <b>ここ</b> (itt, nálam), <b>そこ</b> (ott, nálad), <b>あそこ</b> (amott). Kérdőszó: <b>どこ</b> (hol?). A „hol van X?\" legegyszerűbben: X は どこですか。",
+      "more": [
+        "A <b>ここ, そこ, あそこ</b> ugyanazt a hármas felosztást követi, csak nem tárgyra, hanem <b>helyre</b> mutat. Ha egy tárgyat nevezel meg, これ kell; ha azt a helyet, ahol állsz, akkor ここ.",
+        "Kétféle mondatot építhetsz vele. Bemutatod a helyet: <b>ここは だいどころです</b> (ez itt a konyha). Vagy megmondod, hol van valami: <b>トイレは あそこです</b> (a vécé amott van).",
+        "Az udvarias sor a <b>こちら, そちら, あちら, どちら</b>: eredetileg irányt jelent (erre, arra, merre), de helyre és emberre is ezt használják, ha tisztelettel beszélnek."
+      ],
+      "examples": [
+        {
+          "jp": "ここは だいどころです。",
+          "romaji": "Koko wa daidokoro desu.",
+          "hu": "Ez itt a konyha."
+        },
+        {
+          "jp": "トイレは どこですか。",
+          "romaji": "Toire wa doko desu ka.",
+          "hu": "Hol van a mosdó?"
+        },
+        {
+          "jp": "あそこです。",
+          "romaji": "Asoko desu.",
+          "hu": "Ott van."
+        },
+        {
+          "jp": "ここは どこですか。",
+          "romaji": "Koko wa doko desu ka.",
+          "hu": "Hol vagyunk?"
+        },
+        {
+          "jp": "うけつけは こちらです。",
+          "romaji": "Uketsuke wa kochira desu.",
+          "hu": "A recepció erre van."
+        },
+        {
+          "jp": "おくには どちらですか。",
+          "romaji": "O-kuni wa dochira desu ka.",
+          "hu": "Melyik országból való?"
+        }
+      ],
+      "notes": [
+        "A harmadik tag <b>あそこ</b>, nem „あこ\": ez az egyetlen szabálytalan alak a rendszerben."
+      ],
+      "mistakes": [
+        {
+          "bad": "これは きょうしつです。",
+          "good": "ここは きょうしつです。",
+          "why": "A tanterem hely, nem tárgy: a helyet a ここ nevezi meg."
+        }
+      ]
+    },
+    {
+      "title": "～かい",
+      "sub": "emeletek",
+      "pattern": "szám + かい (がい)",
+      "body": "Az épület szintjeit a <b>かい</b> számlálja. A japán nem földszintet és emeleteket mond, hanem <b>szinteket</b>: ahol belépsz az utcáról, az az első szint (<b>いっかい</b>). Amit magyarul első emeletnek hívunk, az japánul már <b>にかい</b>.",
+      "more": [
+        "Néhány szám a かい előtt megváltozik: 1 いっかい, 6 ろっかい, 8 はっかい, 10 じゅっかい. A hármas után a かい zöngés lesz: <b>さんがい</b>, és a kérdés is így hangzik: <b>なんがい</b>."
+      ],
+      "tables": [
+        {
+          "caption": "Szintek",
+          "head": [
+            "",
+            "Olvasat",
+            "",
+            "Olvasat"
+          ],
+          "rows": [
+            [
+              "1.",
+              "<b>いっかい</b>",
+              "6.",
+              "<b>ろっかい</b>"
+            ],
+            [
+              "2.",
+              "にかい",
+              "7.",
+              "ななかい"
+            ],
+            [
+              "3.",
+              "<b>さんがい</b>",
+              "8.",
+              "<b>はっかい</b>"
+            ],
+            [
+              "4.",
+              "よんかい",
+              "9.",
+              "きゅうかい"
+            ],
+            [
+              "5.",
+              "ごかい",
+              "10.",
+              "<b>じゅっかい</b>"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "わたしの へやは にかいです。",
+          "romaji": "Watashi no heya wa nikai desu.",
+          "hu": "A szobám az első emeleten van."
+        },
+        {
+          "jp": "うけつけは いっかいです。",
+          "romaji": "Uketsuke wa ikkai desu.",
+          "hu": "A recepció a földszinten van."
+        },
+        {
+          "jp": "きょうしつは なんがいですか。",
+          "romaji": "Kyōshitsu wa nangai desu ka.",
+          "hu": "Hányadik szinten van a tanterem?"
+        }
+      ],
+      "tip": "Liftben, áruházban mindig eggyel nagyobb számot keress, mint amit magyarul mondanál: a „harmadik emelet\" a よんかい."
+    },
+    {
+      "title": "だれの",
+      "sub": "kié?",
+      "pattern": "だれの ～ですか · ～の です",
+      "body": "A <b>だれ</b> (ki?) és a の együtt: <b>だれの</b> = kié. A válaszban a főnevet el is hagyhatod: <b>わたしのです</b> = „az enyém\".",
+      "more": [
+        "A kérdőszó itt is oda kerül, ahová a válasz: <b>だれ</b>の かさ → <b>はは</b>の かさ. A birtokos + の a birtok <b>elé</b> áll.",
+        "Ha a birtok már szóba került, a の után <b>elhagyhatod</b>: わたしの かさです helyett elég annyi, hogy わたしのです (az enyém).",
+        "A だれ udvarias párja a <b>どなた</b>: idegenre, idősebbre így kérdezel rá."
+      ],
+      "tables": [
+        {
+          "caption": "Kérdőszók eddig",
+          "head": [
+            "Kérdőszó",
+            "Jelentés",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "なん",
+              "mi?",
+              "これは なんですか。"
+            ],
+            [
+              "どれ",
+              "melyik? (önállóan)",
+              "かさは どれですか。"
+            ],
+            [
+              "どの + főnév",
+              "melyik …?",
+              "どの かさですか。"
+            ],
+            [
+              "どこ",
+              "hol?",
+              "トイレは どこですか。"
+            ],
+            [
+              "だれ",
+              "ki?",
+              "あの ひとは だれですか。"
+            ],
+            [
+              "だれの",
+              "kié?",
+              "だれの かさですか。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "これは だれの かさですか。",
+          "romaji": "Kore wa dare no kasa desu ka.",
+          "hu": "Kié ez az esernyő?"
+        },
+        {
+          "jp": "ははのです。",
+          "romaji": "Haha no desu.",
+          "hu": "Az anyámé."
+        },
+        {
+          "jp": "それは せんせいの くるまです。",
+          "romaji": "Sore wa sensei no kuruma desu.",
+          "hu": "Az a tanár autója."
+        },
+        {
+          "jp": "あの かたは どなたですか。",
+          "romaji": "Ano kata wa donata desu ka.",
+          "hu": "Ki az az úr (hölgy)?"
+        },
+        {
+          "jp": "この じしょは わたしのです。",
+          "romaji": "Kono jisho wa watashi no desu.",
+          "hu": "Ez a szótár az enyém."
+        }
+      ],
+      "notes": [
+        "A saját családtagjaidról másnak beszélve a szerény alakot használod: はは (az anyám), ちち (az apám). A családi szavak két soráról a 3. leckében lesz szó."
+      ]
+    },
+    {
+      "title": "～じゃありません",
+      "sub": "tagadás",
+      "pattern": "A は B じゃありません",
+      "body": "A です tagadása <b>じゃありません</b>; írásban és hivatalosabb helyzetben <b>ではありません</b>. A mondat többi része nem változik.",
+      "more": [
+        "A tagadáshoz a です helyére <b>じゃ ありません</b> kerül. A じゃ a <b>では</b> összevont, beszélt alakja: a ～では ありません ugyanazt jelenti, csak hivatalosabb, írásban gyakoribb.",
+        "Egy eldöntendő kérdésre a teljes, udvarias tagadó válasz három lépés: いいえ → mi nem az → mi az. これは えんぴつですか。 → いいえ、えんぴつじゃ ありません。ペンです。"
+      ],
+      "tables": [
+        {
+          "caption": "Állítás és tagadás",
+          "head": [
+            "",
+            "Állító",
+            "Tagadó"
+          ],
+          "rows": [
+            [
+              "beszédben",
+              "がくせいです",
+              "がくせい<b>じゃ ありません</b>"
+            ],
+            [
+              "hivatalosan",
+              "がくせいです",
+              "がくせい<b>では ありません</b>"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "これは わたしの かばんじゃありません。",
+          "romaji": "Kore wa watashi no kaban ja arimasen.",
+          "hu": "Ez nem az én táskám."
+        },
+        {
+          "jp": "いいえ、がくせいじゃありません。",
+          "romaji": "Iie, gakusei ja arimasen.",
+          "hu": "Nem, nem vagyok diák."
+        },
+        {
+          "jp": "ここは きょうしつではありません。",
+          "romaji": "Koko wa kyōshitsu dewa arimasen.",
+          "hu": "Ez itt nem tanterem."
+        },
+        {
+          "jp": "いいえ、えんぴつじゃ ありません。ペンです。",
+          "romaji": "Iie, enpitsu ja arimasen. Pen desu.",
+          "hu": "Nem, nem ceruza. Toll."
+        }
+      ],
+      "notes": [
+        "A では-ban álló は partikula, ezért itt is „wa\"-nak hangzik: „dewa arimasen\".",
+        "A じゃ önmagában nem tagad: mindig az ありません követi."
+      ],
+      "mistakes": [
+        {
+          "bad": "これは ほんです ありません。",
+          "good": "これは ほんじゃ ありません。",
+          "why": "A tagadó alak a です <b>helyére</b> lép, nem mellé."
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "どうぞ あがって ください。",
+      "romaji": "Dōzo agatte kudasai.",
+      "hu": "Fáradjon be! (lakásba)",
+      "note": "Szó szerint: „tessék fellépni\". Üzletbe, irodába hívva: どうぞ おはいり ください."
+    },
+    {
+      "jp": "おじゃまします。",
+      "romaji": "Ojama shimasu.",
+      "hu": "Elnézést a zavarásért. (belépéskor)"
+    },
+    {
+      "jp": "おじゃましました。",
+      "romaji": "Ojama shimashita.",
+      "hu": "Elnézést, hogy zavartam. (távozáskor)"
+    },
+    {
+      "jp": "どうぞ。",
+      "romaji": "Dōzo.",
+      "hu": "Tessék.",
+      "note": "Kínáláskor, átadáskor, előreengedéskor: mindenre jó."
+    },
+    {
+      "jp": "おのみものは いかがですか。",
+      "romaji": "O-nomimono wa ikaga desu ka.",
+      "hu": "Iszik valamit?",
+      "note": "Az いかがですか a „hogy tetszik? kér?\" udvarias kérdése."
+    },
+    {
+      "jp": "コーヒーを おねがいします。",
+      "romaji": "Kōhī o onegai shimasu.",
+      "hu": "Kávét kérek."
+    },
+    {
+      "jp": "そろそろ しつれいします。",
+      "romaji": "Sorosoro shitsurei shimasu.",
+      "hu": "Lassan indulnom kell.",
+      "note": "Így jelzed vendégségben, hogy mennél. A しつれいします önmagában is búcsú: „engedelmével\"."
+    },
+    {
+      "jp": "また きて ください。",
+      "romaji": "Mata kite kudasai.",
+      "hu": "Jöjjön el máskor is!"
+    },
+    {
+      "jp": "ただいま。",
+      "romaji": "Tadaima.",
+      "hu": "Megjöttem!",
+      "note": "Aki hazaér, ezt mondja; a válasz: おかえりなさい."
+    },
+    {
+      "jp": "おかえりなさい。",
+      "romaji": "Okaerinasai.",
+      "hu": "Isten hozott itthon!"
+    }
+  ],
+  "words": [
+    {
+      "title": "A ház helyiségei",
+      "items": [
+        {
+          "jp": "うち",
+          "romaji": "uchi",
+          "hu": "otthon, ház"
+        },
+        {
+          "jp": "へや",
+          "romaji": "heya",
+          "hu": "szoba"
+        },
+        {
+          "jp": "げんかん",
+          "romaji": "genkan",
+          "hu": "előtér"
+        },
+        {
+          "jp": "リビング",
+          "romaji": "ribingu",
+          "hu": "nappali"
+        },
+        {
+          "jp": "だいどころ",
+          "romaji": "daidokoro",
+          "hu": "konyha"
+        },
+        {
+          "jp": "しんしつ",
+          "romaji": "shinshitsu",
+          "hu": "hálószoba"
+        },
+        {
+          "jp": "トイレ",
+          "romaji": "toire",
+          "hu": "vécé"
+        },
+        {
+          "jp": "おふろ",
+          "romaji": "o-furo",
+          "hu": "fürdő"
+        },
+        {
+          "jp": "にわ",
+          "romaji": "niwa",
+          "hu": "kert"
+        }
+      ]
+    },
+    {
+      "title": "Tárgyak körülötted",
+      "items": [
+        {
+          "jp": "ほん",
+          "romaji": "hon",
+          "hu": "könyv"
+        },
+        {
+          "jp": "ノート",
+          "romaji": "nōto",
+          "hu": "füzet"
+        },
+        {
+          "jp": "えんぴつ",
+          "romaji": "enpitsu",
+          "hu": "ceruza"
+        },
+        {
+          "jp": "じしょ",
+          "romaji": "jisho",
+          "hu": "szótár"
+        },
+        {
+          "jp": "かばん",
+          "romaji": "kaban",
+          "hu": "táska"
+        },
+        {
+          "jp": "かさ",
+          "romaji": "kasa",
+          "hu": "esernyő"
+        },
+        {
+          "jp": "かぎ",
+          "romaji": "kagi",
+          "hu": "kulcs"
+        },
+        {
+          "jp": "とけい",
+          "romaji": "tokei",
+          "hu": "óra"
+        },
+        {
+          "jp": "つくえ",
+          "romaji": "tsukue",
+          "hu": "íróasztal"
+        },
+        {
+          "jp": "いす",
+          "romaji": "isu",
+          "hu": "szék"
+        },
+        {
+          "jp": "まど",
+          "romaji": "mado",
+          "hu": "ablak"
+        },
+        {
+          "jp": "けいたい",
+          "romaji": "keitai",
+          "hu": "mobiltelefon"
+        }
+      ]
+    },
+    {
+      "title": "A japán otthon tárgyai",
+      "items": [
+        {
+          "jp": "たたみ",
+          "romaji": "tatami",
+          "hu": "gyékénypadló"
+        },
+        {
+          "jp": "ふとん",
+          "romaji": "futon",
+          "hu": "földre terített ágynemű"
+        },
+        {
+          "jp": "おしいれ",
+          "romaji": "oshiire",
+          "hu": "beépített szekrény"
+        },
+        {
+          "jp": "スリッパ",
+          "romaji": "surippa",
+          "hu": "papucs"
+        },
+        {
+          "jp": "こたつ",
+          "romaji": "kotatsu",
+          "hu": "fűtött, takarós asztal"
+        },
+        {
+          "jp": "ざぶとん",
+          "romaji": "zabuton",
+          "hu": "ülőpárna"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Cipő le, papucs fel, papucs le",
+      "text": "A japán lakásba belépve először az előtérbe (<b>げんかん</b>) jutsz. Itt leveszed a cipődet, és orrával az ajtó felé fordítva leteszed. A lakás padlója egy lépcsőfoknyival magasabban van: ide már papucsban lépsz fel. A gyékénypadlós (<b>たたみ</b>) szobába viszont a papucs sem jöhet be, oda zokniban vagy mezítláb lépsz. A vécében külön papucs vár: azt ne felejtsd a lábadon, amikor kijössz."
+    },
+    {
+      "title": "Ahol nappal nincs ágy",
+      "text": "A hagyományos szobában nincs ágy. Este a beépített szekrényből (<b>おしいれ</b>) előveszik és a tatamira terítik a <b>ふとん</b>-t, reggel pedig összehajtva visszateszik. Így ugyanaz a szoba nappal nappali, éjjel hálószoba. A mai lakásokban gyakran van egy tatamis és több nyugati stílusú, ágyas szoba is."
+    },
+    {
+      "title": "Zöld tea, fekete tea, árpatea",
+      "text": "Ha vendégségben teával kínálnak, az <b>おちゃ</b> zöld teát jelent. A nálunk megszokott fekete tea neve <b>こうちゃ</b> („vörös tea\"). Nyáron gyakran <b>むぎちゃ</b>-t kapsz: ez pirított árpából készült, hidegen, jégkockával ivott ital, koffein nélkül."
+    }
+  ],
+  "reading": {
+    "title": "わたしの へや",
+    "titleHu": "A szobám",
+    "text": [
+      {
+        "jp": "ここは さとうさんの うちです。",
+        "hu": "Ez itt Szatóék háza."
+      },
+      {
+        "jp": "わたしの へやは にかいです。",
+        "hu": "Az én szobám a második szinten (az emeleten) van."
+      },
+      {
+        "jp": "これは わたしの つくえです。",
+        "hu": "Ez az én asztalom."
+      },
+      {
+        "jp": "この ほんは にほんごの じしょです。",
+        "hu": "Ez a könyv japán szótár."
+      },
+      {
+        "jp": "その かばんは わたしの かばんじゃありません。ユイさんの かばんです。",
+        "hu": "Az a táska nem az enyém. Jui táskája."
+      },
+      {
+        "jp": "あの とけいは さとうさんの とけいです。",
+        "hu": "Az az óra ott Szató úré."
+      },
+      {
+        "jp": "トイレは いっかいです。おふろも いっかいです。",
+        "hu": "A vécé az első szinten (a földszinten) van. A fürdő is ott van.",
+        "par": true
+      },
+      {
+        "jp": "あそこは にわです。",
+        "hu": "Ott távolabb a kert van."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Hol van Anna szobája?",
+        "a": "A második szinten",
+        "wrong": [
+          "Az első szinten",
+          "A harmadik szinten",
+          "A kert mellett"
+        ],
+        "why": "わたしの へやは にかいです — にかい a második szint, vagyis magyarul az első emelet."
+      },
+      {
+        "q": "Kié a táska?",
+        "a": "Juié",
+        "wrong": [
+          "Annáé",
+          "Szató úré",
+          "Kené"
+        ],
+        "why": "わたしの かばんじゃありません。ユイさんの かばんです — nem Annáé, hanem Juié."
+      },
+      {
+        "q": "Mi az a könyv, amelyről Anna ír?",
+        "a": "Japán szótár",
+        "wrong": [
+          "Angol szótár",
+          "Japán füzet",
+          "Jui könyve"
+        ],
+        "why": "この ほんは にほんごの じしょです: にほんごの じしょ = japán szótár."
+      },
+      {
+        "q": "Mi van az első szinten?",
+        "a": "A vécé és a fürdő",
+        "wrong": [
+          "Anna szobája és a vécé",
+          "A kert és a konyha",
+          "Csak a fürdő"
+        ],
+        "why": "トイレは いっかいです。おふろも いっかいです — a も jelzi, hogy a fürdő is ott van."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "A tárgy a beszélgetőtársad kezében van. Melyik szóval mutatsz rá?",
+      "a": "それ",
+      "wrong": [
+        "これ",
+        "あれ",
+        "どれ"
+      ],
+      "why": "A それ arra vonatkozik, ami a hallgatóhoz van közel."
+    },
+    {
+      "point": 2,
+      "q": "„Ez a táska az enyém.\" Mi hiányzik?",
+      "jp": "＿ かばんは わたしのです。",
+      "a": "この",
+      "wrong": [
+        "これ",
+        "ここ",
+        "どの"
+      ],
+      "why": "Főnév előtt この áll; a これ csak önállóan."
+    },
+    {
+      "point": 3,
+      "q": "„Hol van a mosdó?\" Mi hiányzik?",
+      "jp": "トイレは ＿ ですか。",
+      "a": "どこ",
+      "wrong": [
+        "だれ",
+        "なん",
+        "どれ"
+      ],
+      "why": "Helyre a どこ kérdez."
+    },
+    {
+      "point": 5,
+      "q": "Mit jelent: これは だれの かさですか。",
+      "a": "Kié ez az esernyő?",
+      "wrong": [
+        "Ki ez?",
+        "Hol van az esernyő?",
+        "Ez esernyő?"
+      ],
+      "why": "だれの = „kié\", utána a birtok: かさ (esernyő)."
+    },
+    {
+      "point": 6,
+      "q": "Melyik mondat jelenti: „Ez nem könyv.\"",
+      "a": "これは ほんじゃありません。",
+      "wrong": [
+        "これは ほんですか。",
+        "これも ほんです。",
+        "これは ほんのです。"
+      ],
+      "why": "A です tagadása じゃありません."
+    },
+    {
+      "point": 1,
+      "q": "Egy épület mindkettőtöktől távol áll. Hogyan kérdezed meg, mi az?",
+      "a": "あれは なんですか。",
+      "wrong": [
+        "これは なんですか。",
+        "それは なんですか。",
+        "あの なんですか。"
+      ],
+      "why": "Ami mindkét beszélőtől távol van: あれ."
+    },
+    {
+      "point": 5,
+      "q": "„Az anyámé.\" Melyik partikula hiányzik?",
+      "jp": "はは＿です。",
+      "a": "の",
+      "wrong": [
+        "は",
+        "も",
+        "が"
+      ],
+      "why": "A birtokos の után a főnév elhagyható: ははのです."
+    },
+    {
+      "point": 2,
+      "q": "Melyik mondat helyes?",
+      "a": "その ほんは わたしのです。",
+      "wrong": [
+        "それ ほんは わたしのです。",
+        "そこ ほんは わたしのです。",
+        "その は わたしのです。"
+      ],
+      "why": "Főnév előtt その áll; a それ csak önállóan."
+    },
+    {
+      "point": 5,
+      "q": "„Ki az az ember ott?\" Mi hiányzik?",
+      "jp": "あの ひとは ＿ですか。",
+      "a": "だれ",
+      "wrong": [
+        "どこ",
+        "なん",
+        "どれ"
+      ],
+      "why": "Személyre a だれ kérdez."
+    },
+    {
+      "point": 6,
+      "q": "Mit jelent: ここは きょうしつではありません。",
+      "a": "Ez itt nem tanterem.",
+      "wrong": [
+        "Ez itt a tanterem.",
+        "Hol van a tanterem?",
+        "Ez az én tantermem."
+      ],
+      "why": "A ではありません a です tagadása (írott, hivatalosabb alak)."
+    },
+    {
+      "point": 1,
+      "q": "A barátod kezében van egy könyv. Rákérdezel: „Az mi?\"",
+      "a": "それは なんですか。",
+      "wrong": [
+        "これは なんですか。",
+        "あれは なんですか。",
+        "どれは なんですか。"
+      ],
+      "why": "Ami a másiknál van, arra a それ mutat."
+    },
+    {
+      "point": 1,
+      "q": "Azt kérdezik tőled: それは なんですか。 A kezedben szótár van. Hogy felelsz?",
+      "a": "これは じしょです。",
+      "wrong": [
+        "それは じしょです。",
+        "あれは じしょです。",
+        "ここは じしょです。"
+      ],
+      "why": "A válaszban megfordul a nézőpont: ami neki それ, az neked これ."
+    },
+    {
+      "point": 2,
+      "q": "Melyik mondatban jó a mutatószó?",
+      "a": "この ほんは わたしのです。",
+      "wrong": [
+        "これ ほんは わたしのです。",
+        "このは わたしの ほんです。",
+        "ここ ほんは わたしのです。"
+      ],
+      "why": "Főnév előtt この áll; a これ önállóan használatos."
+    },
+    {
+      "point": 3,
+      "q": "„Ez itt a konyha.\" Melyik szó hiányzik?",
+      "jp": "＿は だいどころです。",
+      "a": "ここ",
+      "wrong": [
+        "これ",
+        "この",
+        "どこ"
+      ],
+      "why": "A konyha hely: a helyre a ここ mutat."
+    },
+    {
+      "point": 4,
+      "q": "Hogy mondod: „a földszinten\"?",
+      "a": "いっかい",
+      "wrong": [
+        "にかい",
+        "ぜろかい",
+        "さんがい"
+      ],
+      "why": "A japán szinteket számol: az utcaszint az első szint."
+    },
+    {
+      "q": "Mit mondasz, amikor vendégként belépsz valaki lakásába?",
+      "a": "おじゃまします。",
+      "wrong": [
+        "ただいま。",
+        "おかえりなさい。",
+        "はじめまして。"
+      ],
+      "why": "Az おじゃまします a belépő vendég mondata; a ただいま-t az mondja, aki hazaér."
+    },
+    {
+      "point": 6,
+      "q": "Mi a ～じゃ ありません hivatalosabb párja?",
+      "a": "～では ありません",
+      "wrong": [
+        "～です ありません",
+        "～も ありません",
+        "～の ありません"
+      ],
+      "why": "A じゃ a では összevont, beszélt alakja."
+    },
+    {
+      "point": 5,
+      "q": "Valaki megkérdezi: これは だれの かさですか。 Az esernyő a tiéd. Mi a legrövidebb helyes válasz?",
+      "a": "わたしのです。",
+      "wrong": [
+        "わたしです。",
+        "わたしの です かさ。",
+        "これは わたしです。"
+      ],
+      "why": "A birtokot a の után elhagyhatod: わたしのです = az enyém."
+    },
+    {
+      "point": 4,
+      "q": "Melyik a „hányadik szinten?\" kérdés?",
+      "a": "なんがい",
+      "wrong": [
+        "いくつかい",
+        "なにかい",
+        "どこかい"
+      ],
+      "why": "A kérdésben a かい zöngés: なんがい, akárcsak a さんがい-ban."
+    },
+    {
+      "q": "Hol veszed le a cipődet egy japán lakásban?",
+      "a": "a げんかん-ban",
+      "wrong": [
+        "a たたみ-n",
+        "az おしいれ-ben",
+        "a リビング-ben"
+      ],
+      "why": "A げんかん az előtér: innen lépsz fel a lakásba, már cipő nélkül."
+    }
+  ]
+}

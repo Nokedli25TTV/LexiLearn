@@ -1,0 +1,1240 @@
+{
+  "id": "k8",
+  "no": 56,
+  "book": "Kiegészítő",
+  "badge": "K8",
+  "kicker": "Kiegészítő · JLPT N4",
+  "label": "Kiegészítő lecke",
+  "title": "Ha úgy adódik",
+  "lead": "Megmondod, mire van szükség és mi a teendő egy adott esetben, felsorolsz és választást kínálsz, megadod, mire jó valami, kifejezed, hogy ennyi is elég, és továbbadod, amit mások mondanak.",
+  "cando": [
+    "Megmondod, mire van szükség, és mi a teendő egy adott esetben.",
+    "Elmondod, mire való vagy mire jó valami.",
+    "Felsorolsz és választást kínálsz — beszédben és írásban másképp.",
+    "Továbbadod, amit hallottál, és jelzed, honnan tudod."
+  ],
+  "intro": [
+    "Ez a lecke a <b>gyakorlati tájékoztatás</b> nyelvét tanítja: azt a tárgyilagos, pontos stílust, amellyel szabályzatok, használati utasítások, útikönyvek és hivatalos értesítések szólnak — és amellyel te is elmondod, mi kell egy utazáshoz, vagy mit tegyen a másik, ha baj van.",
+    "A <b>必要[ひつよう]</b> a szükségességet, a <b>場合[ばあい]</b> a lehetséges esetet nevezi meg. A <b>など</b> és a <b>または</b> a felsorolás és a választás írott eszközei. A <b>～のに</b> itt célt jelöl („…-hoz, …-ra\"), a <b>～だけで</b> pedig azt, hogy ennyi is elég.",
+    "A lecke végén a <b>hallomás</b> formái állnak. A japán beszélő mindig jelöli, ha valamit nem maga tapasztalt, hanem hallott vagy olvasott — hat forma közül választhatsz aszerint, honnan származik az értesülés."
+  ],
+  "dialogue": {
+    "title": "Mire lesz szükség?",
+    "scene": "Jui a magyarországi útjára készül, és videón kérdezgeti Annát a tudnivalókról.",
+    "lines": [
+      {
+        "who": "Jui",
+        "jp": "ハンガリーへ行[い]くのに、ビザは必要[ひつよう]？",
+        "romaji": "Hangarī e iku no ni, biza wa hitsuyō?",
+        "hu": "Kell vízum ahhoz, hogy Magyarországra menjek?"
+      },
+      {
+        "who": "Anna",
+        "jp": "短[みじか]い旅行[りょこう]の場合[ばあい]は必要[ひつよう]ないと聞[き]いたよ。でも、出発[しゅっぱつ]の前[まえ]に確認[かくにん]してね。",
+        "romaji": "Mijikai ryokō no baai wa hitsuyō nai to kiita yo. Demo, shuppatsu no mae ni kakunin shite ne.",
+        "hu": "Úgy hallottam, rövid utazás esetén nem kell. De indulás előtt nézz utána!"
+      },
+      {
+        "who": "Jui",
+        "jp": "わかった。空港[くうこう]から町[まち]まで、どのくらいかかるの？",
+        "romaji": "Wakatta. Kūkō kara machi made, dono kurai kakaru no?",
+        "hu": "Rendben. A repülőtérről mennyi idő beérni a városba?"
+      },
+      {
+        "who": "Anna",
+        "jp": "バスで行[い]くのに四十分[よんじゅっぷん]ぐらいかかる。荷物[にもつ]が多[おお]い場合[ばあい]は、タクシーのほうが楽[らく]だよ。",
+        "romaji": "Basu de iku no ni yonjuppun gurai kakaru. Nimotsu ga ōi baai wa, takushī no hō ga raku da yo.",
+        "hu": "Busszal úgy negyven perc. Ha sok a csomagod, taxival kényelmesebb."
+      },
+      {
+        "who": "Jui",
+        "jp": "お金[かね]は？カードが使[つか]える？",
+        "romaji": "O-kane wa? Kādo ga tsukaeru?",
+        "hu": "És a pénz? Lehet kártyával fizetni?"
+      },
+      {
+        "who": "Anna",
+        "jp": "カードまたは現金[げんきん]。でも、市場[いちば]などでは現金[げんきん]が必要[ひつよう]な場合[ばあい]もあるよ。",
+        "romaji": "Kādo mata wa genkin. Demo, ichiba nado de wa genkin ga hitsuyō na baai mo aru yo.",
+        "hu": "Kártyával vagy készpénzzel. De a piacon és hasonló helyeken előfordul, hogy készpénz kell."
+      },
+      {
+        "who": "Jui",
+        "jp": "ハンガリー語[ご]は発音[はつおん]が難[むずか]しいと言[い]われているよね。",
+        "romaji": "Hangarī-go wa hatsuon ga muzukashii to iwarete iru yo ne.",
+        "hu": "Azt mondják, a magyar kiejtés nehéz, ugye?"
+      },
+      {
+        "who": "Anna",
+        "jp": "確[たし]かに、日本人[にほんじん]には言[い]いづらい音[おと]があるかも。でも、笑顔[えがお]で言[い]うだけで、みんな喜[よろこ]ぶよ。",
+        "romaji": "Tashika ni, Nihonjin ni wa iizurai oto ga aru kamo. Demo, egao de iu dake de, minna yorokobu yo.",
+        "hu": "Tény, hogy van egy-két hang, amit japánnak nehéz kiejteni. De elég mosolyogva kimondani, és mindenki örül."
+      },
+      {
+        "who": "Jui",
+        "jp": "夏[なつ]は暑[あつ]いと聞[き]いたけど、私[わたし]は暑[あつ]がりだから、ちょっと心配[しんぱい]。",
+        "romaji": "Natsu wa atsui to kiita kedo, watashi wa atsugari da kara, chotto shinpai.",
+        "hu": "Azt hallottam, nyáron meleg van. Én rosszul bírom a hőséget, egy kicsit aggódom."
+      },
+      {
+        "who": "Anna",
+        "jp": "帽子[ぼうし]や水[みず]などを持[も]って歩[ある]けば、大丈夫[だいじょうぶ]。困[こま]った場合[ばあい]は、すぐ連絡[れんらく]して。",
+        "romaji": "Bōshi ya mizu nado o motte arukeba, daijōbu. Komatta baai wa, sugu renraku shite.",
+        "hu": "Ha van nálad kalap, víz meg ilyesmi, nem lesz baj. Ha gond adódna, azonnal szólj!"
+      },
+      {
+        "who": "Jui",
+        "jp": "ありがとう。準備[じゅんび]する必要[ひつよう]があるものを、メモしておくね。",
+        "romaji": "Arigatō. Junbi suru hitsuyō ga aru mono o, memo shite oku ne.",
+        "hu": "Köszönöm. Felírom, mit kell előkészítenem."
+      },
+      {
+        "who": "Anna",
+        "jp": "うん。わからないことがあったら、いつでも聞[き]いて。",
+        "romaji": "Un. Wakaranai koto ga attara, itsu demo kiite.",
+        "hu": "Jó. Ha bármi nem világos, kérdezz bátran!"
+      }
+    ],
+    "notes": [
+      "A cél のに-je: <b>行[い]くのに…必要[ひつよう]？</b> · <b>行[い]くのに四十分[よんじゅっぷん]かかる</b> — „ahhoz, hogy…\".",
+      "Lehetséges esetek: <b>短[みじか]い旅行[りょこう]の場合[ばあい]は</b>, <b>荷物[にもつ]が多[おお]い場合[ばあい]は</b>, <b>困[こま]った場合[ばあい]は</b>, <b>必要[ひつよう]な場合[ばあい]もある</b>.",
+      "Választás és felsorolás: <b>カードまたは現金[げんきん]</b> · <b>市場[いちば]など</b> · <b>帽子[ぼうし]や水[みず]など</b>.",
+      "Hallomás: <b>必要[ひつよう]ないと聞[き]いた</b> (Anna hallotta valakitől) ↔ <b>難[むずか]しいと言[い]われている</b> (általános vélekedés).",
+      "A <b>言[い]いづらい</b> „nehéz kimondani\"; az <b>暑[あつ]がり</b> „melegre érzékeny ember\"; a <b>言[い]うだけで</b> „pusztán azzal, hogy kimondod\".",
+      "Anna nem állítja biztosan a vízumszabályt: a <b>と聞[き]いた</b> és a <b>確認[かくにん]してね</b> jelzi, hogy utána kell nézni."
+    ]
+  },
+  "points": [
+    {
+      "title": "～がひつようです",
+      "sub": "szükség van rá",
+      "pattern": "főnév + が必要[ひつよう]です · szótári alak + 必要[ひつよう]があります",
+      "body": "A <b>必要[ひつよう]</b> な-melléknév: „szükséges\". Igével: ～する必要[ひつよう]があります („szükséges megtenni\"), tagadva ～必要[ひつよう]はありません („nem szükséges\").",
+      "more": [
+        "A 必要[ひつよう] な-melléknév, ezért ami szükséges, <b>が</b>-t kap, és főnév előtt な áll: 必要[ひつよう]<b>な</b>もの.",
+        "Amihez kell, az <b>に</b>-t kap: 旅行[りょこう]<b>に</b>必要[ひつよう]です.",
+        "Igével: ～する必要[ひつよう]<b>が</b>あります („szükséges megtenni\"); tagadva ～必要[ひつよう]<b>は</b>ありません („nem szükséges\") — ez ugyanaz, mint a ～なくてもいいです, csak tárgyilagosabb.",
+        "A hétköznapi „kell\" ige az いります: お金[かね]がいります."
+      ],
+      "examples": [
+        {
+          "jp": "旅行[りょこう]にはパスポートが必要[ひつよう]です。",
+          "romaji": "Ryokō ni wa pasupōto ga hitsuyō desu.",
+          "hu": "Az utazáshoz útlevél kell."
+        },
+        {
+          "jp": "もっと練習[れんしゅう]する必要[ひつよう]があります。",
+          "romaji": "Motto renshū suru hitsuyō ga arimasu.",
+          "hu": "Többet kell gyakorolni."
+        },
+        {
+          "jp": "急[いそ]ぐ必要[ひつよう]はありません。",
+          "romaji": "Isogu hitsuyō wa arimasen.",
+          "hu": "Nem szükséges sietni."
+        },
+        {
+          "jp": "旅行[りょこう]に必要[ひつよう]なものを買[か]いに行[い]きます。",
+          "romaji": "Ryokō ni hitsuyō na mono o kai ni ikimasu.",
+          "hu": "Megyek megvenni, ami az utazáshoz kell."
+        },
+        {
+          "jp": "予約[よやく]する必要[ひつよう]がありますか。",
+          "romaji": "Yoyaku suru hitsuyō ga arimasu ka.",
+          "hu": "Szükséges foglalni?"
+        },
+        {
+          "jp": "心配[しんぱい]する必要[ひつよう]はありませんよ。",
+          "romaji": "Shinpai suru hitsuyō wa arimasen yo.",
+          "hu": "Nincs miért aggódni."
+        },
+        {
+          "jp": "日本[にほん]で働[はたら]くには、ビザがいります。",
+          "romaji": "Nihon de hataraku ni wa, biza ga irimasu.",
+          "hu": "Ahhoz, hogy Japánban dolgozz, vízum kell."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "この旅行[りょこう]にはパスポートを必要[ひつよう]です。",
+          "good": "この旅行[りょこう]にはパスポートが必要[ひつよう]です。",
+          "why": "A 必要[ひつよう] melléknév: ami szükséges, が-t kap, nem を-t."
+        }
+      ]
+    },
+    {
+      "title": "～ばあいは",
+      "sub": "abban az esetben, ha…",
+      "pattern": "főnév の / rövid alak + 場合[ばあい]は",
+      "body": "Egy lehetséges helyzetet nevez meg, és azt, mi a teendő benne. Szabályzatokban, tájékoztatókban gyakori.",
+      "more": [
+        "A 場合[ばあい] előtt állhat: főnév + の; ige rövid alakja (szótári, た- vagy ない-alak); い-melléknév; な-melléknév + な.",
+        "A <b>た-alak</b> + 場合[ばあい] azt jelenti: „ha már megtörtént\" (道[みち]に迷[まよ]った場合[ばあい]).",
+        "A <b>とき</b> időpontot nevez meg („amikor\"); a <b>場合[ばあい]</b> feltételezett helyzetet („ha netán\"). Biztosan bekövetkező vagy múltbeli dologra とき való.",
+        "Állandó fordulatok: その場合[ばあい]は („abban az esetben\") · 場合[ばあい]によって („esettől függően\")."
+      ],
+      "tables": [
+        {
+          "caption": "Mi áll a 場合[ばあい] előtt?",
+          "head": [
+            "Szófaj",
+            "Alak",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "főnév",
+              "～の",
+              "あめ<b>の</b> 場合[ばあい]は"
+            ],
+            [
+              "ige",
+              "rövid alak",
+              "おくれる 場合[ばあい]は"
+            ],
+            [
+              "ige (megtörtént)",
+              "た-alak",
+              "まよった 場合[ばあい]は"
+            ],
+            [
+              "い-melléknév",
+              "szótári alak",
+              "たかい 場合[ばあい]は"
+            ],
+            [
+              "な-melléknév",
+              "～な",
+              "ひつよう<b>な</b> 場合[ばあい]は"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "雨[あめ]の場合[ばあい]は、中止[ちゅうし]します。",
+          "romaji": "Ame no baai wa, chūshi shimasu.",
+          "hu": "Eső esetén elmarad."
+        },
+        {
+          "jp": "遅[おく]れる場合[ばあい]は、連絡[れんらく]してください。",
+          "romaji": "Okureru baai wa, renraku shite kudasai.",
+          "hu": "Ha késne, kérem, szóljon."
+        },
+        {
+          "jp": "火事[かじ]の場合[ばあい]は、エレベーターを使[つか]わないでください。",
+          "romaji": "Kaji no baai wa, erebētā o tsukawanaide kudasai.",
+          "hu": "Tűz esetén ne használja a liftet."
+        },
+        {
+          "jp": "道[みち]に迷[まよ]った場合[ばあい]は、交番[こうばん]で聞[き]いてください。",
+          "romaji": "Michi ni mayotta baai wa, kōban de kiite kudasai.",
+          "hu": "Ha eltévedne, kérdezzen a rendőrőrsön!"
+        },
+        {
+          "jp": "都合[つごう]が悪[わる]い場合[ばあい]は、早[はや]めに知[し]らせてください。",
+          "romaji": "Tsugō ga warui baai wa, hayame ni shirasete kudasai.",
+          "hu": "Ha nem alkalmas, kérem, időben jelezze!"
+        },
+        {
+          "jp": "その場合[ばあい]は、どうすればいいですか。",
+          "romaji": "Sono baai wa, dō sureba ii desu ka.",
+          "hu": "Abban az esetben mit tegyek?"
+        },
+        {
+          "jp": "場合[ばあい]によって、値段[ねだん]が違[ちが]います。",
+          "romaji": "Baai ni yotte, nedan ga chigaimasu.",
+          "hu": "Esettől függően más az ár."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "子[こ]どもの場合[ばあい]、よく川[かわ]で遊[あそ]びました。",
+          "good": "子[こ]どものとき、よく川[かわ]で遊[あそ]びました。",
+          "why": "Múltbeli időre とき való; a 場合[ばあい] feltételezett helyzet."
+        }
+      ]
+    },
+    {
+      "title": "～など・～または",
+      "sub": "és hasonlók · vagy",
+      "pattern": "A や B など · A または B",
+      "body": "A <b>など</b> lezárja a felsorolást: „meg ilyesmi, többek között\". A <b>または</b> írott stílusú „vagy\": űrlapokon, utasításokban áll.",
+      "more": [
+        "A <b>など</b> állhat や-val felsorolt elemek után (A や B など) és egyetlen szó után is: ilyenkor szerényebbé, kevésbé határozottá teszi: お茶[ちゃ]などいかがですか.",
+        "Beszédben a など helyén <b>とか</b> áll: A とか B とか.",
+        "A „vagy\" négyféle: főnevek között beszédben <b>か</b>; írásban <b>または</b>; két kérdés között <b>それとも</b>; hivatalos szövegben あるいは."
+      ],
+      "tables": [
+        {
+          "caption": "A „vagy\" változatai",
+          "head": [
+            "Szó",
+            "Hol használod?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "か",
+              "főnevek között, beszédben",
+              "コーヒーか こうちゃ"
+            ],
+            [
+              "または",
+              "írásban, utasításban",
+              "でんわ または メール"
+            ],
+            [
+              "それとも",
+              "két kérdés között",
+              "いきますか。それとも、かえりますか。"
+            ],
+            [
+              "とか",
+              "„meg ilyesmi\" (felsorolás, beszélt)",
+              "そうじとか せんたくとか"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "机[つくえ]の上[うえ]に本[ほん]やノートなどがあります。",
+          "romaji": "Tsukue no ue ni hon ya nōto nado ga arimasu.",
+          "hu": "Az asztalon könyvek, füzetek és hasonlók vannak."
+        },
+        {
+          "jp": "休[やす]みの日[ひ]は映画[えいが]や音楽[おんがく]などを楽[たの]しみます。",
+          "romaji": "Yasumi no hi wa eiga ya ongaku nado o tanoshimimasu.",
+          "hu": "Szabadnapon filmet nézek, zenét hallgatok, ilyesmi."
+        },
+        {
+          "jp": "黒[くろ]または青[あお]のペンで書[か]いてください。",
+          "romaji": "Kuro mata wa ao no pen de kaite kudasai.",
+          "hu": "Fekete vagy kék tollal írjon."
+        },
+        {
+          "jp": "コーヒーか紅茶[こうちゃ]を飲[の]みます。",
+          "romaji": "Kōhī ka kōcha o nomimasu.",
+          "hu": "Kávét vagy teát iszom."
+        },
+        {
+          "jp": "休[やす]みの日[ひ]は掃除[そうじ]とか洗濯[せんたく]とかをします。",
+          "romaji": "Yasumi no hi wa sōji toka sentaku toka o shimasu.",
+          "hu": "Szabadnapon takarítok, mosok, ilyesmi."
+        },
+        {
+          "jp": "電話[でんわ]またはメールでご連絡[れんらく]ください。",
+          "romaji": "Denwa mata wa mēru de go-renraku kudasai.",
+          "hu": "Telefonon vagy e-mailben jelentkezzen!"
+        },
+        {
+          "jp": "お茶[ちゃ]などいかがですか。",
+          "romaji": "O-cha nado ikaga desu ka.",
+          "hu": "Egy teát vagy valamit?"
+        }
+      ]
+    },
+    {
+      "title": "～のに (cél)",
+      "sub": "valamire, valamihez",
+      "pattern": "szótári alak + のに + 使[つか]います / 便利[べんり]です / かかります",
+      "body": "Itt a のに nem „pedig\", hanem célt jelöl: mire használod, mire jó, mennyi kell hozzá. Csak néhány állítmánnyal áll: 使[つか]う, 便利[べんり], 必要[ひつよう], かかる.",
+      "more": [
+        "A cél のに-je után csak néhány fajta állítmány állhat: <b>使[つか]います</b>, <b>便利[べんり]です</b>, <b>必要[ひつよう]です</b>, <b>いいです</b>, <b>役[やく]に立[た]ちます</b>, <b>かかります</b> (idő, pénz).",
+        "Főnévvel ugyanez egyszerűbb: főnév + <b>に</b> — 旅行[りょこう]に便利[べんり]です.",
+        "Általános célra — amiért teszel valamit — a <b>～ために</b> való.",
+        "Ne keverd az ellentétes のに-vel („pedig\"), amely bármilyen mondat után állhat, és csalódást fejez ki."
+      ],
+      "tables": [
+        {
+          "caption": "のに, ために és a másik のに",
+          "head": [
+            "Alak",
+            "Jelentés",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～のに + つかう / べんり / かかる",
+              "mire való, mi kell hozzá",
+              "きるのに つかいます。"
+            ],
+            [
+              "～ために",
+              "cél: azért, hogy…",
+              "あうために いきます。"
+            ],
+            [
+              "～のに、…",
+              "pedig, mégis (csalódás)",
+              "のんだのに、なおりません。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "このはさみは紙[かみ]を切[き]るのに使[つか]います。",
+          "romaji": "Kono hasami wa kami o kiru noni tsukaimasu.",
+          "hu": "Ezt az ollót papírvágásra használom."
+        },
+        {
+          "jp": "駅[えき]へ行[い]くのに二十分[にじゅっぷん]かかります。",
+          "romaji": "Eki e iku noni nijuppun kakarimasu.",
+          "hu": "Húsz percbe telik eljutni az állomásra."
+        },
+        {
+          "jp": "このアプリは漢字[かんじ]を覚[おぼ]えるのに便利[べんり]です。",
+          "romaji": "Kono apuri wa kanji o oboeru noni benri desu.",
+          "hu": "Ez az alkalmazás hasznos a kanjik megjegyzéséhez."
+        },
+        {
+          "jp": "このかばんは旅行[りょこう]に便利[べんり]です。",
+          "romaji": "Kono kaban wa ryokō ni benri desu.",
+          "hu": "Ez a táska praktikus utazáshoz."
+        },
+        {
+          "jp": "家[いえ]を建[た]てるのに、一年[いちねん]かかりました。",
+          "romaji": "Ie o tateru no ni, ichinen kakarimashita.",
+          "hu": "Egy évbe telt felépíteni a házat."
+        },
+        {
+          "jp": "この辞書[じしょ]は漢字[かんじ]を調[しら]べるのにいいです。",
+          "romaji": "Kono jisho wa kanji o shiraberu no ni ii desu.",
+          "hu": "Ez a szótár jó a kanjik kikeresésére."
+        },
+        {
+          "jp": "薬[くすり]を飲[の]んだのに、まだ熱[ねつ]があります。",
+          "romaji": "Kusuri o nonda noni, mada netsu ga arimasu.",
+          "hu": "Bevettem a gyógyszert, mégis lázas vagyok."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "友[とも]だちに会[あ]うのに、東京[とうきょう]へ行[い]きます。",
+          "good": "友[とも]だちに会[あ]うために、東京[とうきょう]へ行[い]きます。",
+          "why": "Általános célra ために való; a のに csak a 使[つか]う / 便利[べんり] / 必要[ひつよう] / かかる típusú állítmányok mellett jelöl célt."
+        }
+      ]
+    },
+    {
+      "title": "～だけで",
+      "sub": "pusztán azzal, hogy…",
+      "pattern": "szótári alak + だけで",
+      "body": "Azt fejezi ki, hogy már ennyi is elég az eredményhez.",
+      "more": [
+        "Ige szótári alakja vagy főnév + だけで: „pusztán ennyivel\".",
+        "A <b>～だけでいいです</b> azt jelenti: ennyi elég, többet nem kell.",
+        "A <b>～だけでは</b> után tagadás áll: „csak ennyivel nem…\".",
+        "Ne keverd a ～だけでなく alakkal (24. lecke), amely épp az ellenkezőjét mondja: „nemcsak…, hanem…\"."
+      ],
+      "examples": [
+        {
+          "jp": "見[み]るだけで楽[たの]しいです。",
+          "romaji": "Miru dake de tanoshii desu.",
+          "hu": "Már nézni is öröm."
+        },
+        {
+          "jp": "名前[なまえ]を書[か]くだけでいいです。",
+          "romaji": "Namae o kaku dake de ii desu.",
+          "hu": "Elég csak a nevet odaírni."
+        },
+        {
+          "jp": "少[すこ]し練習[れんしゅう]するだけで上手[じょうず]になります。",
+          "romaji": "Sukoshi renshū suru dake de jōzu ni narimasu.",
+          "hu": "Egy kis gyakorlással is ügyesebb leszel."
+        },
+        {
+          "jp": "水[みず]だけで三日[みっか]過[す]ごしました。",
+          "romaji": "Mizu dake de mikka sugoshimashita.",
+          "hu": "Csak vízen éltem három napig."
+        },
+        {
+          "jp": "考[かんが]えるだけで嫌[いや]になります。",
+          "romaji": "Kangaeru dake de iya ni narimasu.",
+          "hu": "Már a gondolatától is elmegy a kedvem."
+        },
+        {
+          "jp": "ボタンを押[お]すだけで、ごはんが炊[た]けます。",
+          "romaji": "Botan o osu dake de, gohan ga takemasu.",
+          "hu": "Csak megnyomod a gombot, és megfő a rizs."
+        },
+        {
+          "jp": "読[よ]むだけでは覚[おぼ]えられません。",
+          "romaji": "Yomu dake de wa oboeraremasen.",
+          "hu": "Csak olvasással nem lehet megjegyezni."
+        }
+      ]
+    },
+    {
+      "title": "～づらいです・～がりです",
+      "sub": "nehéz megtenni · hajlamos rá",
+      "pattern": "ige ます-tő + づらい · érzést jelentő melléknév töve + がり",
+      "body": "A <b>～づらい</b> a ～にくい rokona: testi vagy lelki okból nehéz megtenni. A <b>～がり</b> főnevet képez: olyan ember, aki hajlamos az adott érzésre (寒[さむ]がり = fázós).",
+      "more": [
+        "Három végződés a ます-tő után: <b>～やすい</b> (könnyű megtenni), <b>～にくい</b> (nehéz — a dolog tulajdonsága miatt), <b>～づらい</b> (nehéz — a beszélőnek, testi vagy lelki okból).",
+        "A づらい gyakran kényes helyzetekben áll: 言[い]いづらい (nehéz kimondani), 頼[たの]みづらい (kínos megkérni), 聞[き]きづらい (nehéz megkérdezni).",
+        "A <b>～がり</b> a ～がる igéből (45. lecke) képzett főnév: aki hajlamos az adott érzésre. A ～屋[や] utótaggal még „emberibb\": 恥[は]ずかしがり屋[や]."
+      ],
+      "tables": [
+        {
+          "caption": "Könnyű, nehéz, kínos",
+          "head": [
+            "Végződés",
+            "Jelentés",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～やすい",
+              "könnyű megtenni",
+              "かきやすい ペン"
+            ],
+            [
+              "～にくい",
+              "nehéz (a dolog ilyen)",
+              "のみにくい くすり"
+            ],
+            [
+              "～づらい",
+              "nehéz (nekem: fáj, kínos)",
+              "いいづらい こと"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "この靴[くつ]は歩[ある]きづらいです。",
+          "romaji": "Kono kutsu wa arukizurai desu.",
+          "hu": "Ebben a cipőben nehéz járni."
+        },
+        {
+          "jp": "妹[いもうと]は寒[さむ]がりです。",
+          "romaji": "Imōto wa samugari desu.",
+          "hu": "A húgom fázós."
+        },
+        {
+          "jp": "弟[おとうと]は恥[は]ずかしがりです。",
+          "romaji": "Otōto wa hazukashigari desu.",
+          "hu": "Az öcsém szégyenlős."
+        },
+        {
+          "jp": "言[い]いづらいことですが、お金[かね]を貸[か]してくれませんか。",
+          "romaji": "Iizurai koto desu ga, o-kane o kashite kuremasen ka.",
+          "hu": "Nehéz kimondanom, de kölcsönadnál pénzt?"
+        },
+        {
+          "jp": "この薬[くすり]は飲[の]みにくいです。",
+          "romaji": "Kono kusuri wa nominikui desu.",
+          "hu": "Ezt a gyógyszert nehéz lenyelni."
+        },
+        {
+          "jp": "このペンは書[か]きやすいです。",
+          "romaji": "Kono pen wa kakiyasui desu.",
+          "hu": "Ezzel a tollal könnyű írni."
+        },
+        {
+          "jp": "私[わたし]は暑[あつ]がりなので、夏[なつ]が苦手[にがて]です。",
+          "romaji": "Watashi wa atsugari na node, natsu ga nigate desu.",
+          "hu": "Rosszul bírom a meleget, ezért nem szeretem a nyarat."
+        }
+      ]
+    },
+    {
+      "title": "～といわれています・～とききました",
+      "sub": "azt mondják · azt hallottam",
+      "pattern": "rövid alak + と言[い]われています / と聞[き]きました",
+      "body": "A <b>と言[い]われています</b> általános vélekedést ad vissza („úgy tartják\"). A <b>と聞[き]きました</b> azt, amit te magad hallottál valakitől.",
+      "more": [
+        "A と előtt rövid alak áll; főnév és な-melléknév után <b>だ</b> kell: 安全[あんぜん]<b>だ</b>と聞[き]きました.",
+        "A <b>と言[い]われています</b> szenvedő alak: „azt mondják (az emberek)\". Közismert vélekedésre, hírnévre, hagyományra való.",
+        "A <b>と聞[き]きました</b> személyes: te hallottad, egy bizonyos alkalommal. A forrást から jelöli: 友[とも]だち<b>から</b>聞[き]きました."
+      ],
+      "examples": [
+        {
+          "jp": "日本語[にほんご]は難[むずか]しいと言[い]われています。",
+          "romaji": "Nihongo wa muzukashii to iwarete imasu.",
+          "hu": "Azt mondják, a japán nehéz nyelv."
+        },
+        {
+          "jp": "この寺[てら]は日本[にほん]でいちばん古[ふる]いと言[い]われています。",
+          "romaji": "Kono tera wa Nihon de ichiban furui to iwarete imasu.",
+          "hu": "Úgy tartják, ez a legrégibb templom Japánban."
+        },
+        {
+          "jp": "田中[たなか]さんは来月[らいげつ]引[ひ]っ越[こ]すと聞[き]きました。",
+          "romaji": "Tanaka-san wa raigetsu hikkosu to kikimashita.",
+          "hu": "Azt hallottam, Tanaka jövő hónapban elköltözik."
+        },
+        {
+          "jp": "緑茶[りょくちゃ]は体[からだ]にいいと言[い]われています。",
+          "romaji": "Ryokucha wa karada ni ii to iwarete imasu.",
+          "hu": "Úgy tartják, a zöld tea egészséges."
+        },
+        {
+          "jp": "この町[まち]は安全[あんぜん]だと聞[き]きました。",
+          "romaji": "Kono machi wa anzen da to kikimashita.",
+          "hu": "Azt hallottam, ez a város biztonságos."
+        },
+        {
+          "jp": "友[とも]だちから、あの店[みせ]はおいしいと聞[き]きました。",
+          "romaji": "Tomodachi kara, ano mise wa oishii to kikimashita.",
+          "hu": "Egy barátomtól hallottam, hogy az a hely finom."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "この川[かわ]は危険[きけん]と言[い]われています。",
+          "good": "この川[かわ]は危険[きけん]だと言[い]われています。",
+          "why": "な-melléknév és főnév után だ kell a と elé."
+        }
+      ]
+    },
+    {
+      "title": "聞[き]いた話[はなし]を伝[つた]える",
+      "sub": "a hallomás hat változata",
+      "pattern": "～そうです · ～ということです · ～と言[い]っていました · ～と聞[き]きました · ～と言[い]われています · ～って",
+      "body": "Amit nem magad tapasztaltál, hanem mástól hallottál vagy olvastál, azt japánul mindig jelölni kell. Hat forma áll rendelkezésre; a forrás és a stílus dönti el, melyik illik.",
+      "more": [
+        "A forrást a <b>～によると</b> nevezi meg, leggyakrabban a ～そうです előtt: ニュースによると、…そうです.",
+        "A ～そうです és a ～らしいです (34. lecke) közeli rokonok: a そうです pontosan továbbadja, amit hallottál; a らしい azt jelzi, hogy a hír közvetett, bizonytalanabb."
+      ],
+      "tables": [
+        {
+          "caption": "A hallomás formái",
+          "head": [
+            "Alak",
+            "Mikor?",
+            "Stílus"
+          ],
+          "rows": [
+            [
+              "～そうです",
+              "hallottam, olvastam",
+              "általános"
+            ],
+            [
+              "～ということです",
+              "hivatalos közlés továbbadása",
+              "hivatalos"
+            ],
+            [
+              "～と言[い]っていました",
+              "egy bizonyos ember mondta",
+              "általános"
+            ],
+            [
+              "～と聞[き]きました",
+              "én hallottam valakitől",
+              "általános"
+            ],
+            [
+              "～と言[い]われています",
+              "általános vélekedés",
+              "írott, tárgyilagos"
+            ],
+            [
+              "～って",
+              "azt mondta; azt mondják",
+              "baráti"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "ニュースによると、台風[たいふう]が来[く]るそうです。",
+          "romaji": "Nyūsu ni yoru to, taifū ga kuru sō desu.",
+          "hu": "A hírek szerint tájfun közeledik."
+        },
+        {
+          "jp": "会議[かいぎ]は中止[ちゅうし]だということです。",
+          "romaji": "Kaigi wa chūshi da to iu koto desu.",
+          "hu": "Azt közölték, hogy az értekezlet elmarad."
+        },
+        {
+          "jp": "ジュイさんは来年[らいねん]ハンガリーへ行[い]くと言[い]っていました。",
+          "romaji": "Jui-san wa rainen Hangarī e iku to itte imashita.",
+          "hu": "Jui azt mondta, jövőre Magyarországra megy."
+        },
+        {
+          "jp": "富士山[ふじさん]は日本[にほん]で一番[いちばん]美[うつく]しい山[やま]だと言[い]われています。",
+          "romaji": "Fujisan wa Nihon de ichiban utsukushii yama da to iwarete imasu.",
+          "hu": "Úgy tartják, a Fudzsi Japán legszebb hegye."
+        },
+        {
+          "jp": "明日[あした]は休[やす]みだって。",
+          "romaji": "Ashita wa yasumi da tte.",
+          "hu": "Azt mondják, holnap szünet lesz."
+        }
+      ],
+      "tip": "Ha nem a saját szemeddel láttad, jelöld: a japán fül elvárja."
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "何[なに]か必要[ひつよう]なものはありますか。",
+      "romaji": "Nanika hitsuyō na mono wa arimasu ka.",
+      "hu": "Szüksége van valamire?"
+    },
+    {
+      "jp": "その必要[ひつよう]はありません。",
+      "romaji": "Sono hitsuyō wa arimasen.",
+      "hu": "Erre nincs szükség."
+    },
+    {
+      "jp": "場合[ばあい]によります。",
+      "romaji": "Baai ni yorimasu.",
+      "hu": "Attól függ."
+    },
+    {
+      "jp": "どのくらいかかりますか。",
+      "romaji": "Dono kurai kakarimasu ka.",
+      "hu": "Mennyi időbe telik? Mennyibe kerül?"
+    },
+    {
+      "jp": "それだけでいいです。",
+      "romaji": "Sore dake de ii desu.",
+      "hu": "Ennyi elég."
+    },
+    {
+      "jp": "ちょっと言[い]いづらいんですが…。",
+      "romaji": "Chotto iizurai n desu ga…",
+      "hu": "Nehéz kimondanom, de…"
+    },
+    {
+      "jp": "そう聞[き]きました。",
+      "romaji": "Sō kikimashita.",
+      "hu": "Így hallottam."
+    },
+    {
+      "jp": "念[ねん]のために、確認[かくにん]します。",
+      "romaji": "Nen no tame ni, kakunin shimasu.",
+      "hu": "A biztonság kedvéért ellenőrzöm."
+    },
+    {
+      "jp": "万一[まんいち]の場合[ばあい]は、ここに電話[でんわ]してください。",
+      "romaji": "Man'ichi no baai wa, koko ni denwa shite kudasai.",
+      "hu": "Ha netán baj történne, ezt a számot hívja!"
+    },
+    {
+      "jp": "いつでも聞[き]いてください。",
+      "romaji": "Itsu demo kiite kudasai.",
+      "hu": "Kérdezzen bármikor!"
+    }
+  ],
+  "words": [
+    {
+      "title": "Szükség és eset",
+      "items": [
+        {
+          "jp": "必要[ひつよう]な",
+          "romaji": "hitsuyō na",
+          "hu": "szükséges"
+        },
+        {
+          "jp": "場合[ばあい]",
+          "romaji": "baai",
+          "hu": "eset"
+        },
+        {
+          "jp": "万一[まんいち]",
+          "romaji": "man'ichi",
+          "hu": "ha netán, a legrosszabb esetben"
+        },
+        {
+          "jp": "確認[かくにん]します",
+          "romaji": "kakunin shimasu",
+          "hu": "ellenőriz, utánanéz"
+        },
+        {
+          "jp": "準備[じゅんび]します",
+          "romaji": "junbi shimasu",
+          "hu": "előkészül"
+        },
+        {
+          "jp": "都合[つごう]",
+          "romaji": "tsugō",
+          "hu": "alkalom, körülmény"
+        },
+        {
+          "jp": "連絡[れんらく]します",
+          "romaji": "renraku shimasu",
+          "hu": "értesít, jelentkezik"
+        },
+        {
+          "jp": "中止[ちゅうし]",
+          "romaji": "chūshi",
+          "hu": "elmaradás, lemondás"
+        }
+      ]
+    },
+    {
+      "title": "Utazási ügyek",
+      "items": [
+        {
+          "jp": "パスポート",
+          "romaji": "pasupōto",
+          "hu": "útlevél"
+        },
+        {
+          "jp": "ビザ",
+          "romaji": "biza",
+          "hu": "vízum"
+        },
+        {
+          "jp": "大使館[たいしかん]",
+          "romaji": "taishikan",
+          "hu": "nagykövetség"
+        },
+        {
+          "jp": "空港[くうこう]",
+          "romaji": "kūkō",
+          "hu": "repülőtér"
+        },
+        {
+          "jp": "現金[げんきん]",
+          "romaji": "genkin",
+          "hu": "készpénz"
+        },
+        {
+          "jp": "荷物[にもつ]",
+          "romaji": "nimotsu",
+          "hu": "csomag"
+        },
+        {
+          "jp": "出発[しゅっぱつ]",
+          "romaji": "shuppatsu",
+          "hu": "indulás"
+        },
+        {
+          "jp": "保険[ほけん]",
+          "romaji": "hoken",
+          "hu": "biztosítás"
+        }
+      ]
+    },
+    {
+      "title": "Felsorolás, választás, hallomás",
+      "items": [
+        {
+          "jp": "など",
+          "romaji": "nado",
+          "hu": "és hasonlók"
+        },
+        {
+          "jp": "とか",
+          "romaji": "toka",
+          "hu": "meg ilyesmi (beszélt)"
+        },
+        {
+          "jp": "または",
+          "romaji": "mata wa",
+          "hu": "vagy (írott)"
+        },
+        {
+          "jp": "～によると",
+          "romaji": "… ni yoru to",
+          "hu": "… szerint (forrás)"
+        },
+        {
+          "jp": "うわさ",
+          "romaji": "uwasa",
+          "hu": "szóbeszéd, pletyka"
+        },
+        {
+          "jp": "発音[はつおん]",
+          "romaji": "hatsuon",
+          "hu": "kiejtés"
+        },
+        {
+          "jp": "笑顔[えがお]",
+          "romaji": "egao",
+          "hu": "mosolygó arc"
+        },
+        {
+          "jp": "暑[あつ]がり",
+          "romaji": "atsugari",
+          "hu": "melegre érzékeny ember"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "A táblák nyelve",
+      "text": "A japán pályaudvarokon, szállodákban, hivatalokban a tájékoztató táblák ugyanarra a mintára épülnek: ～の場合[ばあい]は、～てください. Tűz esetén, földrengés esetén, késés esetén — mindenre van előírt teendő, és ki is írják. Az űrlapokon a または választást jelöl, a など nyitva hagyja a felsorolást. Ha ezt a néhány szót ismered, a hivatalos szövegek váza egyszerre olvashatóvá válik."
+    },
+    {
+      "title": "Földrengés esetén",
+      "text": "Japánban a földrengés a mindennapok része, ezért mindenki tudja, mi a teendő: asztal alá bújni, a liftet nem használni, a rengés után a kijelölt gyülekezőhelyre menni. Az iskolákban és a munkahelyeken rendszeresen gyakorolják; szeptember elseje a katasztrófavédelem napja. A lakásokban sokan tartanak vésztáskát vízzel, élelemmel, zseblámpával — hiszen a 万一[まんいち]の場合[ばあい] bármikor bekövetkezhet."
+    },
+    {
+      "title": "Amit csak hallottál",
+      "text": "Magyarul nyugodtan kijelentjük: „ez a legrégibb templom az országban\". Japánul az ilyen mondat végére szinte mindig odakerül: ～と言[い]われています — „úgy tartják\". Ez nem bizonytalanság, hanem pontosság és szerénység: a beszélő nem állít sajátjaként olyat, amit csak hallott. Az idegenvezetők, a híradó, a tankönyvek mind így fogalmaznak. Aki elhagyja, az japán fülnek túl magabiztosnak hat."
+    }
+  ],
+  "reading": {
+    "title": "海外旅行[かいがいりょこう]の準備[じゅんび]",
+    "titleHu": "Készülődés külföldi útra",
+    "text": [
+      {
+        "jp": "外国[がいこく]へ行[い]くのに、パスポートが必要[ひつよう]です。",
+        "hu": "Külföldi utazáshoz útlevél kell."
+      },
+      {
+        "jp": "国[くに]によっては、ビザも必要[ひつよう]な場合[ばあい]があります。",
+        "hu": "Országtól függően vízum is kellhet."
+      },
+      {
+        "jp": "ビザが必要[ひつよう]な場合[ばあい]は、大使館[たいしかん]または旅行会社[りょこうがいしゃ]に聞[き]いてください。",
+        "hu": "Ha vízum kell, érdeklődjön a nagykövetségen vagy az utazási irodánál."
+      },
+      {
+        "jp": "荷物[にもつ]には、薬[くすり]や地図[ちず]などを入[い]れておくといいでしょう。",
+        "hu": "A csomagba érdemes gyógyszert, térképet és hasonlókat tenni.",
+        "par": true
+      },
+      {
+        "jp": "今[いま]はスマホだけで切符[きっぷ]を買[か]ったり、ホテルを予約[よやく]したりできます。",
+        "hu": "Ma már pusztán a telefonnal lehet jegyet venni vagy szállást foglalni."
+      },
+      {
+        "jp": "でも、小[ちい]さい店[みせ]ではカードが使[つか]いづらいので、現金[げんきん]も少[すこ]し持[も]っていったほうがいいです。",
+        "hu": "De kis boltokban nehézkes a kártyahasználat, ezért jobb egy kevés készpénzt is vinni."
+      },
+      {
+        "jp": "飛行機[ひこうき]が中止[ちゅうし]になった場合[ばあい]は、すぐ航空会社[こうくうがいしゃ]に連絡[れんらく]してください。",
+        "hu": "Ha törlik a járatot, azonnal lépjen kapcsolatba a légitársasággal.",
+        "par": true
+      },
+      {
+        "jp": "旅行[りょこう]は準備[じゅんび]がいちばん大切[たいせつ]だと言[い]われています。",
+        "hu": "Úgy mondják, az utazásban az előkészület a legfontosabb."
+      }
+    ],
+    "words": [
+      {
+        "jp": "海外旅行[かいがいりょこう]",
+        "hu": "külföldi utazás"
+      },
+      {
+        "jp": "パスポート",
+        "hu": "útlevél"
+      },
+      {
+        "jp": "ビザ",
+        "hu": "vízum"
+      },
+      {
+        "jp": "大使館[たいしかん]",
+        "hu": "nagykövetség"
+      },
+      {
+        "jp": "旅行会社[りょこうがいしゃ]",
+        "hu": "utazási iroda"
+      },
+      {
+        "jp": "荷物[にもつ]",
+        "hu": "csomag"
+      },
+      {
+        "jp": "スマホ",
+        "hu": "okostelefon"
+      },
+      {
+        "jp": "カード",
+        "hu": "bankkártya"
+      },
+      {
+        "jp": "現金[げんきん]",
+        "hu": "készpénz"
+      },
+      {
+        "jp": "航空会社[こうくうがいしゃ]",
+        "hu": "légitársaság"
+      },
+      {
+        "jp": "大切[たいせつ]",
+        "hu": "fontos"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mi kell mindig a külföldi utazáshoz?",
+        "a": "Útlevél",
+        "wrong": [
+          "Vízum",
+          "Készpénz",
+          "Térkép"
+        ],
+        "why": "外国[がいこく]へ行[い]くのに、パスポートが必要[ひつよう]です: a ～のに itt célt jelöl („ahhoz, hogy\"). Vízum csak némely országba kell."
+      },
+      {
+        "q": "Hol lehet a vízumról érdeklődni?",
+        "a": "A nagykövetségen vagy az utazási irodánál",
+        "wrong": [
+          "A repülőtéren vagy a szálloda recepciójánál",
+          "Csak a légitársaságnál",
+          "A rendőrségen vagy a postán"
+        ],
+        "why": "大使館[たいしかん]または旅行会社[りょこうがいしゃ]に聞[き]いてください: a または = „vagy\" (hivatalosabb stílusban)."
+      },
+      {
+        "q": "Miért jó készpénzt is vinni?",
+        "a": "Mert kis boltokban nehézkes kártyával fizetni",
+        "wrong": [
+          "Mert a telefon bármikor elromolhat",
+          "Mert a szállodák csak készpénzt fogadnak el",
+          "Mert kártyával minden drágább"
+        ],
+        "why": "カードが使[つか]いづらいので: a ～づらい = „nehézkes, kényelmetlen megtenni\"."
+      },
+      {
+        "q": "Mi a teendő, ha törlik a járatot?",
+        "a": "Azonnal szólni kell a légitársaságnak",
+        "wrong": [
+          "Haza kell menni, és várni kell",
+          "Új jegyet kell venni a telefonnal",
+          "El kell menni a nagykövetségre"
+        ],
+        "why": "中止[ちゅうし]になった場合[ばあい]は、すぐ航空会社[こうくうがいしゃ]に連絡[れんらく]してください: a ～場合[ばあい]は = „abban az esetben, ha\"."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Az utazáshoz útlevél kell.\" Mi hiányzik?",
+      "jp": "旅行[りょこう]にはパスポートが＿です。",
+      "a": "必要[ひつよう]",
+      "wrong": [
+        "場合[ばあい]",
+        "予定[よてい]",
+        "上手[じょうず]"
+      ],
+      "why": "～が必要[ひつよう]です = szükség van rá."
+    },
+    {
+      "point": 1,
+      "q": "„Nem szükséges sietni.\" Mi hiányzik?",
+      "jp": "急[いそ]ぐ必要[ひつよう]＿ありません。",
+      "a": "は",
+      "wrong": [
+        "を",
+        "に",
+        "で"
+      ],
+      "why": "Tagadva: ～必要[ひつよう]はありません."
+    },
+    {
+      "point": 2,
+      "q": "„Ha késne, kérem, szóljon.\" Mi hiányzik?",
+      "jp": "遅[おく]れる＿、連絡[れんらく]してください。",
+      "a": "場合[ばあい]は",
+      "wrong": [
+        "だけで",
+        "のに",
+        "などは"
+      ],
+      "why": "Abban az esetben: ～場合[ばあい]は."
+    },
+    {
+      "point": 2,
+      "q": "„Eső esetén elmarad.\" Mi hiányzik?",
+      "jp": "雨[あめ]＿場合[ばあい]は、中止[ちゅうし]します。",
+      "a": "の",
+      "wrong": [
+        "な",
+        "だ",
+        "に"
+      ],
+      "why": "Főnév után: の場合[ばあい]は."
+    },
+    {
+      "point": 3,
+      "q": "„Fekete vagy kék tollal írjon.\" Mi hiányzik?",
+      "jp": "黒[くろ]＿青[あお]のペンで書[か]いてください。",
+      "a": "または",
+      "wrong": [
+        "など",
+        "だけで",
+        "しかし"
+      ],
+      "why": "Írott stílusú „vagy\": または."
+    },
+    {
+      "point": 4,
+      "q": "„Húsz percbe telik eljutni az állomásra.\" Mi hiányzik?",
+      "jp": "駅[えき]へ行[い]く＿二十分[にじゅっぷん]かかります。",
+      "a": "のに",
+      "wrong": [
+        "ので",
+        "など",
+        "ばかり"
+      ],
+      "why": "Cél a かかります előtt: szótári alak + のに."
+    },
+    {
+      "point": 5,
+      "q": "Mit jelent: 名前[なまえ]を書[か]くだけでいいです。",
+      "a": "Elég csak a nevet odaírni.",
+      "wrong": [
+        "A nevet nem kell odaírni.",
+        "Csak a nevet nem szabad odaírni.",
+        "A nevet is oda kell írni, meg mást is."
+      ],
+      "why": "～だけでいいです: ennyi elég."
+    },
+    {
+      "point": 6,
+      "q": "„Ebben a cipőben nehéz járni.\" Mi hiányzik?",
+      "jp": "この靴[くつ]は歩[ある]き＿です。",
+      "a": "づらい",
+      "wrong": [
+        "やすい",
+        "がり",
+        "すぎ"
+      ],
+      "why": "Nehéz megtenni: ます-tő + づらい."
+    },
+    {
+      "point": 6,
+      "q": "Mit jelent: 妹[いもうと]は寒[さむ]がりです。",
+      "a": "A húgom fázós.",
+      "wrong": [
+        "A húgom most fázik.",
+        "A húgom szereti a hideget.",
+        "A húgom megfázott."
+      ],
+      "why": "～がり: az a fajta ember, aki hajlamos rá."
+    },
+    {
+      "point": 7,
+      "q": "„Azt mondják, a japán nehéz nyelv.\" Mi hiányzik?",
+      "jp": "日本語[にほんご]は難[むずか]しいと＿。",
+      "a": "言[い]われています",
+      "wrong": [
+        "言[い]わせています",
+        "聞[き]かれています",
+        "言[い]いたがっています"
+      ],
+      "why": "Általános vélekedés: ～と言[い]われています."
+    },
+    {
+      "point": 1,
+      "q": "„Útlevél kell.\" Melyik helyes?",
+      "a": "パスポートが必要[ひつよう]です。",
+      "wrong": [
+        "パスポートを必要[ひつよう]です。",
+        "パスポートに必要[ひつよう]です。",
+        "パスポートが必要[ひつよう]します。"
+      ],
+      "why": "A 必要[ひつよう] melléknév: ami szükséges, が-t kap."
+    },
+    {
+      "point": 1,
+      "q": "„Megyek megvenni, ami az utazáshoz kell.\" Mi hiányzik?",
+      "jp": "旅行[りょこう]に必要[ひつよう]＿ものを買[か]いに行[い]きます。",
+      "a": "な",
+      "wrong": [
+        "の",
+        "に",
+        "だ"
+      ],
+      "why": "な-melléknév főnév előtt: 必要[ひつよう]な."
+    },
+    {
+      "point": 2,
+      "q": "„Ha eltévedne, kérdezzen a rendőrőrsön!\" Mi hiányzik?",
+      "jp": "道[みち]に＿場合[ばあい]は、交番[こうばん]で聞[き]いてください。",
+      "a": "迷[まよ]った",
+      "wrong": [
+        "迷[まよ]って",
+        "迷[まよ]いの",
+        "迷[まよ]うの"
+      ],
+      "why": "Ige rövid alakja + 場合[ばあい]; a た-alak: „ha megtörtént\"."
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent: 場合[ばあい]によります。",
+      "a": "Attól függ.",
+      "wrong": [
+        "Abban az esetben.",
+        "Minden esetben.",
+        "Semmi esetre sem."
+      ],
+      "why": "～によります: „…-tól függ\"."
+    },
+    {
+      "point": 3,
+      "q": "Barátnak mondod: „takarítok, mosok, ilyesmi\". Mi hiányzik (kétszer ugyanaz)?",
+      "jp": "掃除[そうじ]＿洗濯[せんたく]＿をします。",
+      "a": "とか",
+      "wrong": [
+        "または",
+        "それとも",
+        "だけで"
+      ],
+      "why": "Beszélt felsorolás: A とか B とか."
+    },
+    {
+      "point": 4,
+      "q": "Melyik mondatban jelöl a のに célt?",
+      "a": "この辞書[じしょ]は漢字[かんじ]を調[しら]べるのにいいです。",
+      "wrong": [
+        "薬[くすり]を飲[の]んだのに、まだ熱[ねつ]があります。",
+        "勉強[べんきょう]したのに、できませんでした。",
+        "約束[やくそく]したのに、来[き]ませんでした。"
+      ],
+      "why": "Cél: のに + いい / 便利[べんり] / 使[つか]う. A másik három „pedig\"."
+    },
+    {
+      "point": 5,
+      "q": "„Csak olvasással nem lehet megjegyezni.\" Mi hiányzik?",
+      "jp": "読[よ]む＿覚[おぼ]えられません。",
+      "a": "だけでは",
+      "wrong": [
+        "だけで",
+        "のに",
+        "などは"
+      ],
+      "why": "～だけでは + tagadás: csak ennyivel nem…"
+    },
+    {
+      "point": 6,
+      "q": "Melyik jelenti: „ezzel a tollal könnyű írni\"?",
+      "a": "このペンは書[か]きやすいです。",
+      "wrong": [
+        "このペンは書[か]きにくいです。",
+        "このペンは書[か]きづらいです。",
+        "このペンは書[か]きたがりです。"
+      ],
+      "why": "～やすい: könnyű megtenni."
+    },
+    {
+      "point": 7,
+      "q": "„Azt hallottam, ez a város biztonságos.\" Melyik helyes?",
+      "a": "この町[まち]は安全[あんぜん]だと聞[き]きました。",
+      "wrong": [
+        "この町[まち]は安全[あんぜん]と聞[き]きました。",
+        "この町[まち]は安全[あんぜん]なと聞[き]きました。",
+        "この町[まち]は安全[あんぜん]のと聞[き]きました。"
+      ],
+      "why": "な-melléknév után だ kell a と elé."
+    },
+    {
+      "point": 8,
+      "q": "Mit jelöl a ～によると?",
+      "a": "A hír forrását: „… szerint\".",
+      "wrong": [
+        "Az okot: „… miatt\".",
+        "A célt: „… érdekében\".",
+        "Az eszközt: „… segítségével\"."
+      ],
+      "why": "Forrás + によると、…そうです."
+    }
+  ]
+}

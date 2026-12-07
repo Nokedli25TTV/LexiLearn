@@ -1,0 +1,1194 @@
+{
+  "id": "k7",
+  "no": 55,
+  "book": "Kiegészítő",
+  "badge": "K7",
+  "kicker": "Kiegészítő · JLPT N4",
+  "label": "Kiegészítő lecke",
+  "title": "Biztos? Kizárt?",
+  "lead": "Kifejezed, hogy valami lehetetlen, minek látszik valaki, mit vettél észre, árnyaltan fogalmazol a „nem nagyon\" és a „sehogy sem\" szavakkal, és megtanulod az elismerés, a meglepetés és a beigazolódás szavait.",
+  "cando": [
+    "Kifejezed, hogy valamit kizártnak tartasz — vagy éppen elvárhatónak.",
+    "Elmondod, minek látszik valaki vagy valami, és mi az igazság.",
+    "Használod a „ki\" szóval (figyelem, kedv) alkotott leggyakoribb kifejezéseket.",
+    "Árnyaltan tagadsz, elismersz, meglepődsz: なかなか, そんなに, さすが, まさか, やっぱり."
+  ],
+  "intro": [
+    "Ez a lecke a <b>beszélő ítéletéről</b> szól: mennyire biztos valamiben, minek lát valamit, mit vett észre. Ezek nem új igeidők vagy alakok, hanem apró szavak és fordulatok — de ezektől lesz a mondatod árnyalt, és ezekből érti meg a másik, hogyan viszonyulsz ahhoz, amit mondasz.",
+    "A <b>～はずがありません</b> a 25. leckében tanult はずです ellenpárja: „kizárt\". A <b>～に見[み]えます</b> a látszatról szól, a <b>気[き]がつきます</b> az észrevételről — ez utóbbi mellé a 気[き] szó öt további gyakori kifejezését is megkapod.",
+    "A lecke második fele hat határozószóval foglalkozik. A <b>なかなか</b> és a <b>そんなに</b> a tagadást árnyalja. A <b>さすが</b> elismer, a <b>まさか</b> hitetlenkedik, a <b>やっぱり</b> megállapítja: úgy lett, ahogy sejtetted."
+  ],
+  "dialogue": {
+    "title": "A fénykép",
+    "scene": "Ken megmutatja Juinak a fényképet, amelyet Anna küldött Magyarországról.",
+    "lines": [
+      {
+        "who": "Ken",
+        "jp": "見[み]て、アンナさんから写真[しゃしん]が届[とど]いたよ。",
+        "romaji": "Mite, Anna-san kara shashin ga todoita yo.",
+        "hu": "Nézd, fényképet küldött Anna!"
+      },
+      {
+        "who": "Jui",
+        "jp": "わあ、きれいな町[まち]。あれ、隣[となり]の人[ひと]はお姉[ねえ]さんかな。",
+        "romaji": "Wā, kirei na machi. Are, tonari no hito wa onēsan ka na.",
+        "hu": "De szép város! Hát az ott mellette — a nővére lehet?"
+      },
+      {
+        "who": "Ken",
+        "jp": "「母[はは]です」と書[か]いてあるよ。お姉[ねえ]さんのはずがないよ。",
+        "romaji": "\"Haha desu\" to kaite aru yo. Onēsan no hazu ga nai yo.",
+        "hu": "Az van ráírva: „az édesanyám\". Kizárt, hogy a nővére legyen."
+      },
+      {
+        "who": "Jui",
+        "jp": "えっ、お母[かあ]さん？若[わか]く見[み]えるなあ。",
+        "romaji": "E, okāsan? Wakaku mieru nā.",
+        "hu": "Mi, az anyukája? De fiatalnak látszik!"
+      },
+      {
+        "who": "Ken",
+        "jp": "そうだね。あ、後[うし]ろにいる犬[いぬ]に気[き]がついた？",
+        "romaji": "Sō da ne. A, ushiro ni iru inu ni ki ga tsuita?",
+        "hu": "Igen. Észrevetted a kutyát a háttérben?"
+      },
+      {
+        "who": "Jui",
+        "jp": "本当[ほんとう]だ。全然[ぜんぜん]気[き]がつかなかった。大[おお]きいね。",
+        "romaji": "Hontō da. Zenzen ki ga tsukanakatta. Ōkii ne.",
+        "hu": "Tényleg! Egyáltalán nem vettem észre. De nagy!"
+      },
+      {
+        "who": "Ken",
+        "jp": "怖[こわ]そうに見[み]えるけど、そんなに怖[こわ]くないって書[か]いてあるよ。",
+        "romaji": "Kowasō ni mieru kedo, sonna ni kowaku nai tte kaite aru yo.",
+        "hu": "Félelmetesnek látszik, de Anna azt írja, nem olyan veszélyes."
+      },
+      {
+        "who": "Jui",
+        "jp": "ところで、返事[へんじ]は書[か]いた？",
+        "romaji": "Tokoro de, henji wa kaita?",
+        "hu": "Apropó, válaszoltál már neki?"
+      },
+      {
+        "who": "Ken",
+        "jp": "それが、なかなか書[か]けなくて…。ハンガリー語[ご]で一言[ひとこと]書[か]きたいんだけど。",
+        "romaji": "Sore ga, nakanaka kakenakute… Hangarī-go de hitokoto kakitai n da kedo.",
+        "hu": "Hát, sehogy sem megy… Szeretnék egy szót magyarul is írni."
+      },
+      {
+        "who": "Jui",
+        "jp": "まさか。ケンさんがハンガリー語[ご]を書[か]けるはずがないでしょう。",
+        "romaji": "Masaka. Ken-san ga Hangarī-go o kakeru hazu ga nai deshō.",
+        "hu": "Na ne! Kizárt, hogy te magyarul tudj írni."
+      },
+      {
+        "who": "Ken",
+        "jp": "ひどいなあ。「クスヌム」だけは覚[おぼ]えたよ。「ありがとう」という意味[いみ]。",
+        "romaji": "Hidoi nā. \"Kusunumu\" dake wa oboeta yo. \"Arigatō\" to iu imi.",
+        "hu": "De gonosz vagy! A „köszönöm\"-öt megtanultam."
+      },
+      {
+        "who": "Jui",
+        "jp": "さすがケンさん。じゃあ、それを書[か]いたらどう？",
+        "romaji": "Sasuga Ken-san. Jā, sore o kaitara dō?",
+        "hu": "Ez igen, Ken! Akkor mi lenne, ha azt írnád?"
+      },
+      {
+        "who": "Ken",
+        "jp": "うーん、さすがに一言[ひとこと]だけでは短[みじか]いかな。やっぱり日本語[にほんご]でも書[か]くよ。",
+        "romaji": "Ūn, sasuga ni hitokoto dake de wa mijikai ka na. Yappari Nihongo demo kaku yo.",
+        "hu": "Hm, egyetlen szó azért mégiscsak kevés. Inkább japánul is írok hozzá."
+      }
+    ],
+    "notes": [
+      "„Kizárt\": <b>お姉[ねえ]さんのはずがない</b> (főnév + の + はず), <b>書[か]けるはずがない</b> (ige + はず).",
+      "Látszat: <b>若[わか]く見[み]える</b> (い-melléknév → く), <b>怖[こわ]そうに見[み]える</b> (～そう + に).",
+      "Észrevétel: <b>犬[いぬ]に気[き]がついた？</b> — amit észreveszel, に-t kap.",
+      "Árnyalt tagadás: <b>そんなに怖[こわ]くない</b> (nem olyan…), <b>なかなか書[か]けなくて</b> (sehogy sem megy).",
+      "A <b>さすが</b> elismerés („ez igen!\"); a <b>さすがに</b> egészen más: „azért ez már tényleg…\".",
+      "A <b>まさか</b> hitetlenkedés; a <b>やっぱり</b> itt azt jelenti: „mégiscsak\" — Ken meggondolta magát."
+    ]
+  },
+  "points": [
+    {
+      "title": "～はずがありません",
+      "sub": "kizárt, hogy…",
+      "pattern": "rövid alak + はずがありません",
+      "body": "A ～はずです („elvileg úgy kell lennie\") erős tagadása: a beszélő szerint ez lehetetlen.",
+      "more": [
+        "A はず előtt ugyanaz áll, mint állító alakban: ige és い-melléknév rövid alakja; な-melléknév + <b>な</b>; főnév + <b>の</b>.",
+        "Kötetlenül: はずがない, még lazábban はずない. Hihetetlen hírre adott válasz: <b>そんなはずはありません</b> („az nem lehet\").",
+        "A はず családja négy tagból áll — a tagadás helye dönti el a jelentést."
+      ],
+      "tables": [
+        {
+          "caption": "A はず családja",
+          "head": [
+            "Alak",
+            "Jelentés",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～はずです",
+              "elvileg így van",
+              "もう ついた はずです。"
+            ],
+            [
+              "～ないはずです",
+              "elvileg nem",
+              "きょうは こない はずです。"
+            ],
+            [
+              "～はずがありません",
+              "kizárt",
+              "しらない はずが ありません。"
+            ],
+            [
+              "～はずでした",
+              "úgy volt, hogy… (de nem lett)",
+              "じゅうじに つく はずでした。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "彼[かれ]がそんなことを言[い]うはずがありません。",
+          "romaji": "Kare ga sonna koto o iu hazu ga arimasen.",
+          "hu": "Kizárt, hogy ő ilyet mondjon."
+        },
+        {
+          "jp": "こんなに安[やす]いはずがありません。",
+          "romaji": "Konna ni yasui hazu ga arimasen.",
+          "hu": "Lehetetlen, hogy ilyen olcsó legyen."
+        },
+        {
+          "jp": "田中[たなか]さんが知[し]らないはずがない。",
+          "romaji": "Tanaka-san ga shiranai hazu ga nai.",
+          "hu": "Kizárt, hogy Tanaka ne tudná."
+        },
+        {
+          "jp": "そんなはずはありません。",
+          "romaji": "Sonna hazu wa arimasen.",
+          "hu": "Az nem lehet!"
+        },
+        {
+          "jp": "鍵[かぎ]はかけたはずです。",
+          "romaji": "Kagi wa kaketa hazu desu.",
+          "hu": "A kulcsot elvileg ráfordítottam."
+        },
+        {
+          "jp": "電車[でんしゃ]は十時[じゅうじ]に着[つ]くはずでしたが、遅[おく]れました。",
+          "romaji": "Densha wa jūji ni tsuku hazu deshita ga, okuremashita.",
+          "hu": "A vonatnak tízkor kellett volna megérkeznie, de késett."
+        },
+        {
+          "jp": "まじめな山田[やまだ]さんが遅刻[ちこく]するはずがありません。",
+          "romaji": "Majime na Yamada-san ga chikoku suru hazu ga arimasen.",
+          "hu": "Kizárt, hogy a lelkiismeretes Jamada elkéssen."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "あの人[ひと]が学生[がくせい]はずがありません。",
+          "good": "あの人[ひと]が学生[がくせい]のはずがありません。",
+          "why": "Főnév és はず közé の kell."
+        }
+      ]
+    },
+    {
+      "title": "～にみえます",
+      "sub": "…-nak látszik",
+      "pattern": "főnév / な-melléknév + に見[み]えます · い → く見[み]えます",
+      "body": "A külső alapján alkotott benyomás: valaki vagy valami minek néz ki. Az い-melléknév く-ra végződik előtte.",
+      "more": [
+        "A に見[み]えます a <b>szemmel látható benyomásról</b> szól — amely nem feltétlenül igaz. Gyakran követi: …が、実[じつ]は… („de valójában\").",
+        "Igével: ～<b>ように</b>見[み]えます (疲[つか]れているように見[み]えます). A ～そう alakkal: ～そう<b>に</b>見[み]えます (おいしそうに見[み]えます).",
+        "Ne keverd a puszta 見[み]えます igével (31. lecke), amely azt jelenti: „látható, idelátszik\" (山[やま]が見[み]えます)."
+      ],
+      "tables": [
+        {
+          "caption": "Mi áll a 見[み]えます előtt?",
+          "head": [
+            "Szófaj",
+            "Alak",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "főnév",
+              "～に",
+              "がくせい<b>に</b> みえます。"
+            ],
+            [
+              "な-melléknév",
+              "～に",
+              "げんき<b>に</b> みえます。"
+            ],
+            [
+              "い-melléknév",
+              "い → く",
+              "わか<b>く</b> みえます。"
+            ],
+            [
+              "ige",
+              "～ように",
+              "つかれて いる<b>ように</b> みえます。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "あの人[ひと]は学生[がくせい]に見[み]えます。",
+          "romaji": "Ano hito wa gakusei ni miemasu.",
+          "hu": "Az az ember diáknak látszik."
+        },
+        {
+          "jp": "この服[ふく]を着[き]ると、若[わか]く見[み]えます。",
+          "romaji": "Kono fuku o kiru to, wakaku miemasu.",
+          "hu": "Ebben a ruhában fiatalabbnak látszol."
+        },
+        {
+          "jp": "元気[げんき]に見[み]えますが、実[じつ]は病気[びょうき]です。",
+          "romaji": "Genki ni miemasu ga, jitsu wa byōki desu.",
+          "hu": "Egészségesnek látszik, de valójában beteg."
+        },
+        {
+          "jp": "山田[やまだ]さんは三十歳[さんじゅっさい]ぐらいに見[み]えます。",
+          "romaji": "Yamada-san wa sanjussai gurai ni miemasu.",
+          "hu": "Jamada úgy harmincévesnek néz ki."
+        },
+        {
+          "jp": "この料理[りょうり]はおいしそうに見[み]えます。",
+          "romaji": "Kono ryōri wa oishisō ni miemasu.",
+          "hu": "Ez az étel finomnak néz ki."
+        },
+        {
+          "jp": "今日[きょう]は疲[つか]れているように見[み]えますね。",
+          "romaji": "Kyō wa tsukarete iru yō ni miemasu ne.",
+          "hu": "Ma fáradtnak látszik."
+        },
+        {
+          "jp": "この部屋[へや]は広[ひろ]く見[み]えます。",
+          "romaji": "Kono heya wa hiroku miemasu.",
+          "hu": "Ez a szoba tágasnak hat."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "お母[かあ]さんは若[わか]いに見[み]えます。",
+          "good": "お母[かあ]さんは若[わか]く見[み]えます。",
+          "why": "い-melléknév után nem に áll: az い く-ra vált."
+        }
+      ]
+    },
+    {
+      "title": "～にきがつきます",
+      "sub": "észrevesz",
+      "pattern": "főnév + に気[き]がつきます · mondat + ことに気[き]がつきます",
+      "body": "Amit észreveszel, <b>に</b>-t kap. Ha egy egész tény az, こと főnevesíti.",
+      "more": [
+        "Rövidebb, egybeolvadt alakja: <b>気[き]づきます</b> — ugyanazt jelenti.",
+        "Ha egész tényt veszel észre, こと (vagy の) főnevesíti: ～ことに気[き]がつきました.",
+        "Másik jelentése: „magához tér, észbe kap\": 気[き]がついたら、もう夜[よる]でした.",
+        "Emberről mondva dicséret: よく気[き]がつく人[ひと] — figyelmes, mindenre odafigyelő ember."
+      ],
+      "examples": [
+        {
+          "jp": "間違[まちが]いに気[き]がつきました。",
+          "romaji": "Machigai ni ki ga tsukimashita.",
+          "hu": "Észrevettem a hibát."
+        },
+        {
+          "jp": "財布[さいふ]がないことに気[き]がつきました。",
+          "romaji": "Saifu ga nai koto ni ki ga tsukimashita.",
+          "hu": "Észrevettem, hogy nincs meg a pénztárcám."
+        },
+        {
+          "jp": "だれも私[わたし]に気[き]がつきませんでした。",
+          "romaji": "Dare mo watashi ni ki ga tsukimasen deshita.",
+          "hu": "Senki sem vett észre engem."
+        },
+        {
+          "jp": "忘[わす]れ物[もの]に気[き]づいて、家[うち]に戻[もど]りました。",
+          "romaji": "Wasuremono ni kizuite, uchi ni modorimashita.",
+          "hu": "Észrevettem, hogy otthon felejtettem valamit, és visszamentem."
+        },
+        {
+          "jp": "気[き]がついたら、もう夜[よる]でした。",
+          "romaji": "Ki ga tsuitara, mō yoru deshita.",
+          "hu": "Mire észbe kaptam, már este volt."
+        },
+        {
+          "jp": "山田[やまだ]さんはよく気[き]がつく人[ひと]です。",
+          "romaji": "Yamada-san wa yoku ki ga tsuku hito desu.",
+          "hu": "Jamada figyelmes ember."
+        }
+      ]
+    },
+    {
+      "title": "気[き]がつく・気[き]がする・気[き]になる",
+      "sub": "a 気[き] szó hat arca",
+      "pattern": "気[き]がつく · 気[き]がする · 気[き]になる · 気[き]にする · 気[き]をつける · 気[き]に入[い]る",
+      "body": "A 気[き] („lélek, figyelem, kedv\") a japán egyik leggyakoribb szava: tucatnyi állandó kifejezés épül rá. Hatot érdemes most megjegyezni — a partikula és az ige dönti el, melyikről van szó.",
+      "more": [
+        "A 気[き]に<b>なる</b> magától történik: valami nem hagy nyugodni. A 気[き]に<b>する</b> a te tetted: rágódsz rajta.",
+        "A 気[き]が<b>する</b> bizonytalan megérzés: „az az érzésem, hogy…\" — rövid alakú mondat után áll."
+      ],
+      "tables": [
+        {
+          "caption": "Hat kifejezés a 気[き] szóval",
+          "head": [
+            "Kifejezés",
+            "Jelentés",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "気[き]がつく",
+              "észrevesz",
+              "まちがいに 気[き]が つきました。"
+            ],
+            [
+              "気[き]がする",
+              "úgy érzi, az a benyomása",
+              "だれか いる 気[き]が します。"
+            ],
+            [
+              "気[き]になる",
+              "foglalkoztatja, nem hagyja nyugodni",
+              "しけんの けっかが 気[き]に なります。"
+            ],
+            [
+              "気[き]にする",
+              "bánkódik, aggódik miatta",
+              "しっぱいを 気[き]に しないで ください。"
+            ],
+            [
+              "気[き]をつける",
+              "vigyáz, ügyel rá",
+              "くるまに 気[き]を つけて ください。"
+            ],
+            [
+              "気[き]に入[い]る",
+              "megtetszik",
+              "この へやが 気[き]に 入[い]りました。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "だれかに見[み]られている気[き]がします。",
+          "romaji": "Dareka ni mirarete iru ki ga shimasu.",
+          "hu": "Úgy érzem, valaki néz."
+        },
+        {
+          "jp": "試験[しけん]の結果[けっか]が気[き]になって、眠[ねむ]れません。",
+          "romaji": "Shiken no kekka ga ki ni natte, nemuremasen.",
+          "hu": "Nem hagy nyugodni a vizsga eredménye, nem tudok aludni."
+        },
+        {
+          "jp": "小[ちい]さい失敗[しっぱい]は気[き]にしないでください。",
+          "romaji": "Chiisai shippai wa ki ni shinaide kudasai.",
+          "hu": "Az apró hibák miatt ne bánkódjon!"
+        },
+        {
+          "jp": "風邪[かぜ]をひかないように、気[き]をつけてください。",
+          "romaji": "Kaze o hikanai yō ni, ki o tsukete kudasai.",
+          "hu": "Vigyázzon, nehogy megfázzon!"
+        },
+        {
+          "jp": "この店[みせ]が気[き]に入[い]りました。",
+          "romaji": "Kono mise ga ki ni irimashita.",
+          "hu": "Megtetszett ez a hely."
+        }
+      ],
+      "tip": "気[き]になる: magától foglalkoztat. 気[き]にする: te rágódsz rajta."
+    },
+    {
+      "title": "なかなか～ません",
+      "sub": "sehogy sem, csak nem akar",
+      "pattern": "なかなか + tagadó ige",
+      "body": "A várakozásod ellenére valami nem történik meg, vagy nehezen megy. Állító mondatban a なかなか mást jelent: „meglehetősen\" (なかなかおいしい).",
+      "more": [
+        "Tagadó igével: vársz valamire, igyekszel, és mégsem megy. Gyakran áll ható alakkal (覚[おぼ]えられません, 眠[ねむ]れません, 会[あ]えません) vagy várakozást kifejező igével (来[き]ません, 終[お]わりません).",
+        "Állító mondatban egészen mást jelent: <b>„meglehetősen, a vártnál jobban\"</b>. Ebben van egy kis felülről jövő értékelés, ezért tanárnak, főnöknek nem mondod: なかなか上手[じょうず]ですね."
+      ],
+      "tables": [
+        {
+          "caption": "A なかなか két arca",
+          "head": [
+            "Mondat",
+            "Jelentés",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "tagadó",
+              "sehogy sem, csak nem akar",
+              "バスが なかなか きません。"
+            ],
+            [
+              "állító",
+              "meglehetősen, egész…",
+              "なかなか おいしいです。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "バスがなかなか来[き]ません。",
+          "romaji": "Basu ga nakanaka kimasen.",
+          "hu": "Csak nem akar jönni a busz."
+        },
+        {
+          "jp": "漢字[かんじ]がなかなか覚[おぼ]えられません。",
+          "romaji": "Kanji ga nakanaka oboeraremasen.",
+          "hu": "Sehogy sem tudom megjegyezni a kanjikat."
+        },
+        {
+          "jp": "仕事[しごと]がなかなか終[お]わりません。",
+          "romaji": "Shigoto ga nakanaka owarimasen.",
+          "hu": "Sehogy sem akar véget érni a munka."
+        },
+        {
+          "jp": "この店[みせ]のラーメンはなかなかおいしいです。",
+          "romaji": "Kono mise no rāmen wa nakanaka oishii desu.",
+          "hu": "Ennek a helynek a rámenje egész finom."
+        },
+        {
+          "jp": "夜[よる]、なかなか眠[ねむ]れません。",
+          "romaji": "Yoru, nakanaka nemuremasen.",
+          "hu": "Este sehogy sem tudok elaludni."
+        },
+        {
+          "jp": "忙[いそが]しくて、友[とも]だちになかなか会[あ]えません。",
+          "romaji": "Isogashikute, tomodachi ni nakanaka aemasen.",
+          "hu": "Annyi a dolgom, hogy alig tudok találkozni a barátaimmal."
+        },
+        {
+          "jp": "なかなか難[むずか]しい問題[もんだい]ですね。",
+          "romaji": "Nakanaka muzukashii mondai desu ne.",
+          "hu": "Ez elég nehéz kérdés."
+        }
+      ]
+    },
+    {
+      "title": "そんなに～ません",
+      "sub": "nem annyira",
+      "pattern": "そんなに + tagadás",
+      "body": "Tompított tagadás: kevésbé, mint gondolnád. Kérésben: „ne annyira\".",
+      "more": [
+        "A そんなに arra felel, amit a másik gondol vagy mondott: „nem annyira, mint hiszed\". Az <b>あまり</b> semleges „nem nagyon\".",
+        "Írottabb, udvariasabb párja a <b>それほど</b>; a <b>たいして</b> azt jelenti: „nem különösebben\".",
+        "Kérdésben meglepetés: そんなに高[たか]いんですか („ennyire drága?\")."
+      ],
+      "tables": [
+        {
+          "caption": "Tompított tagadás",
+          "head": [
+            "Szó",
+            "Árnyalat",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "あまり",
+              "nem nagyon (semleges)",
+              "あまり たかく ないです。"
+            ],
+            [
+              "そんなに",
+              "nem annyira, mint gondolod",
+              "そんなに たかく ないです。"
+            ],
+            [
+              "それほど",
+              "nem olyan nagyon (udvarias, írott)",
+              "それほど たかく ありません。"
+            ],
+            [
+              "たいして",
+              "nem különösebben",
+              "たいして たかく ないです。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "そんなに高[たか]くないです。",
+          "romaji": "Sonna ni takakunai desu.",
+          "hu": "Nem olyan drága."
+        },
+        {
+          "jp": "そんなに心配[しんぱい]しないでください。",
+          "romaji": "Sonna ni shinpai shinaide kudasai.",
+          "hu": "Ne aggódj annyira!"
+        },
+        {
+          "jp": "今日[きょう]はそんなに寒[さむ]くありません。",
+          "romaji": "Kyō wa sonna ni samuku arimasen.",
+          "hu": "Ma nincs olyan hideg."
+        },
+        {
+          "jp": "「日本語[にほんご]は難[むずか]しいでしょう。」「いいえ、そんなに難[むずか]しくないですよ。」",
+          "romaji": "\"Nihongo wa muzukashii deshō.\" \"Iie, sonna ni muzukashiku nai desu yo.\"",
+          "hu": "„A japán nehéz, ugye?\" „Nem, nem olyan nehéz.\""
+        },
+        {
+          "jp": "そんなに急[いそ]がなくてもいいですよ。",
+          "romaji": "Sonna ni isoganakute mo ii desu yo.",
+          "hu": "Nem kell annyira sietni."
+        },
+        {
+          "jp": "え、そんなに高[たか]いんですか。",
+          "romaji": "E, sonna ni takai n desu ka.",
+          "hu": "Mi, ennyire drága?"
+        },
+        {
+          "jp": "駅[えき]はそれほど遠[とお]くありません。",
+          "romaji": "Eki wa sore hodo tōku arimasen.",
+          "hu": "Az állomás nincs olyan messze."
+        }
+      ]
+    },
+    {
+      "title": "さすが",
+      "sub": "ez igen! · hiába, tényleg",
+      "pattern": "さすが + főnév ですね · さすがに + mondat",
+      "body": "Elismerés: valaki megfelel annak, amit a híre vagy a helyzete alapján várni lehet. A <b>さすがに</b> pedig azt jelenti: „ez azért már tényleg\".",
+      "more": [
+        "A <b>さすが</b> elismerés: valaki megfelel a hírének. Állhat főnév előtt (さすが先生[せんせい]), egyedül (さすがですね), vagy は-val nyomatékosítva (さすがは先生[せんせい]だ).",
+        "A <b>さすがに</b> nem dicséret: „azért ez már tényleg\", „még így is\" — amikor valami eléri a határt.",
+        "A <b>さすがの</b>～も: „még a … is\" — valaki, akitől nem várnád, mégis kudarcot vall vagy megtorpan."
+      ],
+      "examples": [
+        {
+          "jp": "さすが先生[せんせい]ですね。",
+          "romaji": "Sasuga sensei desu ne.",
+          "hu": "Ez igen, látszik, hogy tanár!"
+        },
+        {
+          "jp": "さすがプロですね。上手[じょうず]です。",
+          "romaji": "Sasuga puro desu ne. Jōzu desu.",
+          "hu": "Látszik, hogy profi: nagyon ügyes."
+        },
+        {
+          "jp": "さすがに今日[きょう]は疲[つか]れました。",
+          "romaji": "Sasuga ni kyō wa tsukaremashita.",
+          "hu": "Ma azért tényleg elfáradtam."
+        },
+        {
+          "jp": "さすがですね。",
+          "romaji": "Sasuga desu ne.",
+          "hu": "Hát ez igen!"
+        },
+        {
+          "jp": "さすがに三日[みっか]も寝[ね]ていないと、頭[あたま]が働[はたら]きません。",
+          "romaji": "Sasuga ni mikka mo nete inai to, atama ga hatarakimasen.",
+          "hu": "Három nap alvás nélkül azért már tényleg nem fog az agyam."
+        },
+        {
+          "jp": "さすがの先生[せんせい]も、この問題[もんだい]はわかりませんでした。",
+          "romaji": "Sasuga no sensei mo, kono mondai wa wakarimasen deshita.",
+          "hu": "Ezt a feladatot még a tanár sem tudta megoldani."
+        }
+      ]
+    },
+    {
+      "title": "まさか・やっぱり",
+      "sub": "meglepetés és beigazolódás",
+      "pattern": "まさか + ～とは思[おも]いませんでした · やっぱり + mondat",
+      "body": "Két szó, amely a várakozásodhoz méri a valóságot. A <b>まさか</b> azt jelzi: ezt álmodban sem gondoltad volna. A <b>やっぱり</b> (írásban やはり) azt: úgy lett, ahogy sejtetted.",
+      "more": [
+        "A まさか önállóan felkiáltás: „csak nem?!\", „az nem lehet!\". Mondatban többnyire tagadással vagy kétellyel áll: まさか～ないでしょう · まさか～とは思[おも]いませんでした.",
+        "A やっぱり három dolgot jelenthet: „ahogy gondoltam\", „mégiscsak\" (meggondoltad magad), „hiába, csak az a legjobb\".",
+        "A さすが elismerés; a やっぱり puszta megállapítás."
+      ],
+      "examples": [
+        {
+          "jp": "まさか！",
+          "romaji": "Masaka!",
+          "hu": "Az lehetetlen!"
+        },
+        {
+          "jp": "まさか雪[ゆき]が降[ふ]るとは思[おも]いませんでした。",
+          "romaji": "Masaka yuki ga furu to wa omoimasen deshita.",
+          "hu": "Álmomban sem gondoltam volna, hogy havazni fog."
+        },
+        {
+          "jp": "まさか忘[わす]れていないでしょうね。",
+          "romaji": "Masaka wasurete inai deshō ne.",
+          "hu": "Csak nem felejtette el?"
+        },
+        {
+          "jp": "やっぱり雨[あめ]が降[ふ]ってきました。",
+          "romaji": "Yappari ame ga futte kimashita.",
+          "hu": "Ahogy gondoltam, eleredt az eső."
+        },
+        {
+          "jp": "やっぱり行[い]きません。",
+          "romaji": "Yappari ikimasen.",
+          "hu": "Mégsem megyek."
+        },
+        {
+          "jp": "やっぱり家[うち]が一番[いちばん]です。",
+          "romaji": "Yappari uchi ga ichiban desu.",
+          "hu": "Hiába, mégiscsak otthon a legjobb."
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "信[しん]じられません。",
+      "romaji": "Shinjiraremasen.",
+      "hu": "Hihetetlen!"
+    },
+    {
+      "jp": "うそでしょう？",
+      "romaji": "Uso deshō?",
+      "hu": "Ez most komoly?",
+      "note": "Szó szerint: „hazugság, ugye?\" — baráti hitetlenkedés."
+    },
+    {
+      "jp": "お若[わか]く見[み]えますね。",
+      "romaji": "O-wakaku miemasu ne.",
+      "hu": "Milyen fiatalnak látszik!"
+    },
+    {
+      "jp": "すみません、気[き]がつきませんでした。",
+      "romaji": "Sumimasen, ki ga tsukimasen deshita.",
+      "hu": "Elnézést, nem vettem észre."
+    },
+    {
+      "jp": "気[き]にしないでください。",
+      "romaji": "Ki ni shinaide kudasai.",
+      "hu": "Ne törődjön vele!"
+    },
+    {
+      "jp": "そんなに心配[しんぱい]しなくてもいいですよ。",
+      "romaji": "Sonna ni shinpai shinakute mo ii desu yo.",
+      "hu": "Nem kell ennyire aggódni."
+    },
+    {
+      "jp": "なかなかいいですね。",
+      "romaji": "Nakanaka ii desu ne.",
+      "hu": "Egész jó!"
+    },
+    {
+      "jp": "さすがです。",
+      "romaji": "Sasuga desu.",
+      "hu": "Le a kalappal!"
+    },
+    {
+      "jp": "やっぱりそうですか。",
+      "romaji": "Yappari sō desu ka.",
+      "hu": "Szóval mégis így van?"
+    },
+    {
+      "jp": "お気[き]をつけて。",
+      "romaji": "O-ki o tsukete.",
+      "hu": "Vigyázzon magára!"
+    }
+  ],
+  "words": [
+    {
+      "title": "Bizonyosság és meglepetés",
+      "items": [
+        {
+          "jp": "はず",
+          "romaji": "hazu",
+          "hu": "elvárás: elvileg így kell lennie"
+        },
+        {
+          "jp": "まさか",
+          "romaji": "masaka",
+          "hu": "csak nem?! az nem lehet"
+        },
+        {
+          "jp": "やっぱり",
+          "romaji": "yappari",
+          "hu": "ahogy gondoltam; mégiscsak"
+        },
+        {
+          "jp": "さすが",
+          "romaji": "sasuga",
+          "hu": "ez igen! (elismerés)"
+        },
+        {
+          "jp": "実[じつ]は",
+          "romaji": "jitsu wa",
+          "hu": "valójában"
+        },
+        {
+          "jp": "確[たし]か",
+          "romaji": "tashika",
+          "hu": "ha jól emlékszem"
+        },
+        {
+          "jp": "信[しん]じます",
+          "romaji": "shinjimasu",
+          "hu": "hisz"
+        },
+        {
+          "jp": "うそ",
+          "romaji": "uso",
+          "hu": "hazugság; „na ne!\""
+        }
+      ]
+    },
+    {
+      "title": "Látszat és észrevétel",
+      "items": [
+        {
+          "jp": "見[み]えます",
+          "romaji": "miemasu",
+          "hu": "látszik"
+        },
+        {
+          "jp": "気[き]がつきます",
+          "romaji": "ki ga tsukimasu",
+          "hu": "észrevesz"
+        },
+        {
+          "jp": "気[き]がします",
+          "romaji": "ki ga shimasu",
+          "hu": "úgy érzi"
+        },
+        {
+          "jp": "気[き]になります",
+          "romaji": "ki ni narimasu",
+          "hu": "foglalkoztatja"
+        },
+        {
+          "jp": "気[き]にします",
+          "romaji": "ki ni shimasu",
+          "hu": "bánkódik, aggódik miatta"
+        },
+        {
+          "jp": "気[き]に入[い]ります",
+          "romaji": "ki ni irimasu",
+          "hu": "megtetszik"
+        },
+        {
+          "jp": "様子[ようす]",
+          "romaji": "yōsu",
+          "hu": "állapot, látszat"
+        },
+        {
+          "jp": "見[み]た目[め]",
+          "romaji": "mitame",
+          "hu": "külső, megjelenés"
+        }
+      ]
+    },
+    {
+      "title": "A fokozat szavai",
+      "items": [
+        {
+          "jp": "なかなか",
+          "romaji": "nakanaka",
+          "hu": "tagadva: sehogy sem; állítva: meglehetősen"
+        },
+        {
+          "jp": "そんなに",
+          "romaji": "sonna ni",
+          "hu": "annyira; tagadva: nem annyira"
+        },
+        {
+          "jp": "それほど",
+          "romaji": "sore hodo",
+          "hu": "tagadva: nem olyan nagyon"
+        },
+        {
+          "jp": "たいして",
+          "romaji": "taishite",
+          "hu": "tagadva: nem különösebben"
+        },
+        {
+          "jp": "かなり",
+          "romaji": "kanari",
+          "hu": "meglehetősen, elég"
+        },
+        {
+          "jp": "ずいぶん",
+          "romaji": "zuibun",
+          "hu": "igencsak"
+        },
+        {
+          "jp": "全然[ぜんぜん]",
+          "romaji": "zenzen",
+          "hu": "tagadva: egyáltalán nem"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Kor és külső",
+      "text": "Japánban az életkort nem illik egyenesen megkérdezni, főleg nőktől nem. Bóknak számít viszont, ha valakit fiatalabbnak látsz a koránál: お若[わか]く見[み]えますね. Ha tippelned kell, mondj kevesebbet, mint amit gondolsz. A kor egyébként fontos adat: ettől függ, ki kinek hogyan beszél — ezért az évfolyam, a belépés éve, az állatövi jegy kerülő úton mégis kiderül."
+    },
+    {
+      "title": "A さすが ereje",
+      "text": "A さすが a japán dicséret egyik legkedveltebb szava. Nemcsak azt mondja: „ügyes vagy\" — azt mondja: „pontosan olyan jó vagy, amilyennek a híred alapján vártunk\". Ezért felfelé is biztonságos: főnöknek, tanárnak, idősebb kollégának nyugodtan mondhatod: さすがですね. A társalgási tanácsadók a hallgató öt „varázsszava\" között elsőként említik: さすが, 知[し]らなかった, すごい, センスがいい, そうなんですか."
+    },
+    {
+      "title": "A 気[き] világa",
+      "text": "A 気[き] lefordíthatatlan szó: egyszerre kedv, figyelem, hangulat, lelkierő. Több tucat kifejezés épül rá, és ezek sokat elárulnak arról, mit tart fontosnak a japán gondolkodás. A figyelmes ember 気[き]がきく („működik a 気[き]-je\"): észreveszi, mire van szüksége a másiknak, mielőtt az szólna. Aki tekintettel van másokra, az 気[き]を使[つか]う. A társaság hangulatára ráérezni pedig annyi, mint 空気[くうき]を読[よ]む: „olvasni a levegőt\"."
+    }
+  ],
+  "reading": {
+    "title": "古[ふる]い写真[しゃしん]",
+    "titleHu": "A régi fénykép",
+    "text": [
+      {
+        "jp": "きのう、ケンさんの部屋[へや]で古[ふる]い写真[しゃしん]を見[み]つけました。",
+        "hu": "Tegnap Ken szobájában találtam egy régi fényképet."
+      },
+      {
+        "jp": "写真[しゃしん]の男[おとこ]の子[こ]は、十歳[じゅっさい]ぐらいに見[み]えました。",
+        "hu": "A képen a fiú olyan tízévesnek látszott."
+      },
+      {
+        "jp": "「これはケンさんですか。」「いいえ、ぼくのはずがありません。三十年[さんじゅうねん]も前[まえ]の写真[しゃしん]ですよ。」",
+        "hu": "„Ez te vagy, Ken?\" „Nem, az kizárt. Ez a kép harmincéves.\"",
+        "par": true
+      },
+      {
+        "jp": "よく見[み]ると、後[うし]ろに古[ふる]い車[くるま]があることに気[き]がつきました。",
+        "hu": "Jobban megnézve észrevettem, hogy a háttérben egy régi autó áll."
+      },
+      {
+        "jp": "「まさか、ケンさんのお父[とう]さんですか。」「ええ、やっぱりわかりますか。」",
+        "hu": "„Csak nem az apukád?\" „De igen. Mégiscsak látszik, ugye?\""
+      },
+      {
+        "jp": "二人[ふたり]は顔[かお]がとても似[に]ています。さすが親子[おやこ]です。",
+        "hu": "Nagyon hasonlít az arcuk. Hiába, apa és fia.",
+        "par": true
+      },
+      {
+        "jp": "ケンさんは「父[ちち]は今[いま]も若[わか]く見[み]えるけど、そんなに若[わか]くないよ」と笑[わら]いました。",
+        "hu": "Ken nevetett: „Apám most is fiatalnak látszik, pedig nem olyan fiatal.\""
+      },
+      {
+        "jp": "その写真[しゃしん]の場所[ばしょ]がどこか気[き]になりましたが、ケンさんもなかなか思[おも]い出[だ]せませんでした。",
+        "hu": "Érdekelt, hol készült a kép, de Kennek sem akart eszébe jutni."
+      }
+    ],
+    "words": [
+      {
+        "jp": "見[み]つけます",
+        "hu": "talál"
+      },
+      {
+        "jp": "男[おとこ]の子[こ]",
+        "hu": "fiú"
+      },
+      {
+        "jp": "ぼく",
+        "hu": "én (férfi, közvetlen)"
+      },
+      {
+        "jp": "顔[かお]",
+        "hu": "arc"
+      },
+      {
+        "jp": "似[に]ています",
+        "hu": "hasonlít"
+      },
+      {
+        "jp": "親子[おやこ]",
+        "hu": "szülő és gyermeke"
+      },
+      {
+        "jp": "若[わか]い",
+        "hu": "fiatal"
+      },
+      {
+        "jp": "思[おも]い出[だ]します",
+        "hu": "eszébe jut"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Hány évesnek látszott a fiú a képen?",
+        "a": "Körülbelül tízévesnek",
+        "wrong": [
+          "Körülbelül harmincévesnek",
+          "Körülbelül húszévesnek",
+          "Körülbelül ötévesnek"
+        ],
+        "why": "十歳[じゅっさい]ぐらいに見[み]えました: a ～に見[み]えます = „valamilyennek látszik\"."
+      },
+      {
+        "q": "Miért nem lehet Ken a képen?",
+        "a": "Mert a kép harmincéves",
+        "wrong": [
+          "Mert Ken nem szeret fényképezkedni",
+          "Mert Kennek sosem volt autója",
+          "Mert a képen egy lány van"
+        ],
+        "why": "ぼくのはずがありません。三十年[さんじゅうねん]も前[まえ]の写真[しゃしん]ですよ: a ～はずがありません = „az kizárt\"."
+      },
+      {
+        "q": "Ki van valójában a képen?",
+        "a": "Ken apja",
+        "wrong": [
+          "Ken bátyja",
+          "Ken nagyapja",
+          "Egy ismeretlen fiú"
+        ],
+        "why": "「まさか、ケンさんのお父[とう]さんですか。」「ええ…」: a まさか a hitetlenkedő „csak nem\"."
+      },
+      {
+        "q": "Mi nem derült ki?",
+        "a": "Hogy hol készült a kép",
+        "wrong": [
+          "Hogy ki van a képen",
+          "Hogy mi áll a háttérben",
+          "Hogy milyen régi a kép"
+        ],
+        "why": "場所[ばしょ]がどこか気[き]になりましたが、…なかなか思[おも]い出[だ]せませんでした: a なかなか + tagadás = „csak nem akar sikerülni\"."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Kizárt, hogy ő ilyet mondjon.\" Mi hiányzik?",
+      "jp": "彼[かれ]がそんなことを言[い]う＿。",
+      "a": "はずがありません",
+      "wrong": [
+        "はずです",
+        "かもしれません",
+        "ことがあります"
+      ],
+      "why": "Lehetetlennek tartom: ～はずがありません."
+    },
+    {
+      "point": 1,
+      "q": "Mi a ～はずです ellentéte („kizárt\")?",
+      "a": "はずがありません",
+      "wrong": [
+        "はずでした",
+        "はずですか",
+        "はずになります"
+      ],
+      "why": "はずです: elvileg úgy van. はずがありません: kizárt."
+    },
+    {
+      "point": 2,
+      "q": "„Az az ember diáknak látszik.\" Mi hiányzik?",
+      "jp": "あの人[ひと]は学生[がくせい]＿見[み]えます。",
+      "a": "に",
+      "wrong": [
+        "を",
+        "が",
+        "で"
+      ],
+      "why": "Főnév + に見[み]えます."
+    },
+    {
+      "point": 2,
+      "q": "„Ebben a ruhában fiatalabbnak látszol.\" Mi hiányzik?",
+      "jp": "この服[ふく]を着[き]ると、＿見[み]えます。",
+      "a": "若[わか]く",
+      "wrong": [
+        "若[わか]い",
+        "若[わか]いに",
+        "若[わか]に"
+      ],
+      "why": "い-melléknév: い → く + 見[み]えます."
+    },
+    {
+      "point": 3,
+      "q": "„Észrevettem a hibát.\" Mi hiányzik?",
+      "jp": "間違[まちが]い＿気[き]がつきました。",
+      "a": "に",
+      "wrong": [
+        "を",
+        "で",
+        "へ"
+      ],
+      "why": "Amit észreveszel: ～に気[き]がつきます."
+    },
+    {
+      "point": 5,
+      "q": "„Csak nem akar jönni a busz.\" Mi hiányzik?",
+      "jp": "バスが＿来[き]ません。",
+      "a": "なかなか",
+      "wrong": [
+        "さすが",
+        "やっと",
+        "ぜひ"
+      ],
+      "why": "なかなか + tagadás: sehogy sem."
+    },
+    {
+      "point": 6,
+      "q": "Mit jelent: そんなに高[たか]くないです。",
+      "a": "Nem olyan drága.",
+      "wrong": [
+        "Nagyon drága.",
+        "Ingyen van.",
+        "Túl drága."
+      ],
+      "why": "そんなに + tagadás = nem annyira."
+    },
+    {
+      "point": 7,
+      "q": "Mit fejez ki: さすが先生[せんせい]ですね。",
+      "a": "Elismerést: megfelel annak, amit tőle várni lehet.",
+      "wrong": [
+        "Csalódást: többet vártál tőle.",
+        "Kételyt: nem hiszed, hogy tanár.",
+        "Kérdést: tanár-e."
+      ],
+      "why": "A さすが dicséret."
+    },
+    {
+      "point": 5,
+      "q": "„Sehogy sem tudom megjegyezni a kanjikat.\" Mi hiányzik?",
+      "jp": "漢字[かんじ]がなかなか＿。",
+      "a": "覚[おぼ]えられません",
+      "wrong": [
+        "覚[おぼ]えられます",
+        "覚[おぼ]えます",
+        "覚[おぼ]えました"
+      ],
+      "why": "Ebben a jelentésben a なかなか tagadó igével áll."
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent: 元気[げんき]に見[み]えますが、実[じつ]は病気[びょうき]です。",
+      "a": "Egészségesnek látszik, de valójában beteg.",
+      "wrong": [
+        "Beteg volt, de már egészséges.",
+        "Egészségesnek látszik, és az is.",
+        "Betegnek látszik, de egészséges."
+      ],
+      "why": "～に見[み]えます: annak látszik; 実[じつ]は: valójában."
+    },
+    {
+      "point": 1,
+      "q": "„A kulcsot elvileg ráfordítottam.\" Mi hiányzik?",
+      "jp": "鍵[かぎ]はかけた＿。",
+      "a": "はずです",
+      "wrong": [
+        "はずがありません",
+        "ように見[み]えます",
+        "気[き]がつきます"
+      ],
+      "why": "～はずです: elvileg így van."
+    },
+    {
+      "point": 1,
+      "q": "Mit jelent: 電車[でんしゃ]は十時[じゅうじ]に着[つ]くはずでした。",
+      "a": "A vonatnak tízkor kellett volna megérkeznie (de nem úgy lett).",
+      "wrong": [
+        "A vonat biztosan tízkor érkezik.",
+        "Kizárt, hogy a vonat tízkor érkezzen.",
+        "A vonat pontosan tízkor megérkezett."
+      ],
+      "why": "～はずでした: úgy volt, hogy… — de másképp alakult."
+    },
+    {
+      "point": 2,
+      "q": "„Fiatalnak látszik.\" Melyik helyes?",
+      "a": "若[わか]く見[み]えます。",
+      "wrong": [
+        "若[わか]いに見[み]えます。",
+        "若[わか]いと見[み]えます。",
+        "若[わか]くに見[み]えます。"
+      ],
+      "why": "い-melléknév: い → く + 見[み]えます."
+    },
+    {
+      "point": 2,
+      "q": "„Ma fáradtnak látszik.\" Mi hiányzik?",
+      "jp": "今日[きょう]は疲[つか]れている＿見[み]えますね。",
+      "a": "ように",
+      "wrong": [
+        "そうに",
+        "のに",
+        "はずに"
+      ],
+      "why": "Ige után: ～ように見[み]えます."
+    },
+    {
+      "point": 4,
+      "q": "Mit jelent: 試験[しけん]の結果[けっか]が気[き]になります。",
+      "a": "Foglalkoztat a vizsga eredménye.",
+      "wrong": [
+        "Észrevettem a vizsga eredményét.",
+        "Tetszik a vizsga eredménye.",
+        "Vigyázok a vizsga eredményére."
+      ],
+      "why": "気[き]になる: nem hagy nyugodni."
+    },
+    {
+      "point": 4,
+      "q": "„Megtetszett ez a hely.\" Mi hiányzik?",
+      "jp": "この店[みせ]が気[き]に＿。",
+      "a": "入[い]りました",
+      "wrong": [
+        "なりました",
+        "しました",
+        "つきました"
+      ],
+      "why": "気[き]に入[い]る: megtetszik."
+    },
+    {
+      "point": 5,
+      "q": "Mit jelent: この店[みせ]のラーメンはなかなかおいしいです。",
+      "a": "Ennek a helynek a rámenje egész finom.",
+      "wrong": [
+        "Ennek a helynek a rámenje sehogy sem finom.",
+        "Ennek a helynek a rámenje nem annyira finom.",
+        "Ennek a helynek a rámenje egyáltalán nem finom."
+      ],
+      "why": "Állító mondatban a なかなか: „meglehetősen\"."
+    },
+    {
+      "point": 8,
+      "q": "Mit jelent: やっぱり行[い]きません。",
+      "a": "Mégsem megyek.",
+      "wrong": [
+        "Biztosan nem megyek.",
+        "Kizárt, hogy menjek.",
+        "Sehogy sem tudok menni."
+      ],
+      "why": "やっぱり itt: meggondoltam magam."
+    },
+    {
+      "point": 8,
+      "q": "Mit fejez ki: まさか！",
+      "a": "Hitetlenkedést: „az nem lehet!\"",
+      "wrong": [
+        "Elismerést: „ez igen!\"",
+        "Megkönnyebbülést: „de jó!\"",
+        "Beletörődést: „mindegy.\""
+      ],
+      "why": "まさか: ezt álmodban sem gondoltad volna."
+    },
+    {
+      "point": 7,
+      "q": "Mit jelent: さすがの先生[せんせい]も、わかりませんでした。",
+      "a": "Még a tanár sem tudta.",
+      "wrong": [
+        "A tanár persze tudta.",
+        "Csak a tanár tudta.",
+        "A tanár biztosan tudni fogja."
+      ],
+      "why": "さすがの～も: „még a … is\" — akitől nem várnád."
+    }
+  ]
+}

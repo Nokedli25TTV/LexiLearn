@@ -1,0 +1,1285 @@
+{
+  "id": "l23",
+  "no": 23,
+  "book": "Dekiru 1",
+  "title": "Udvarias kérések",
+  "lead": "Tisztelettel beszélsz arról, amit érted tettek, udvariasan kérsz szívességet, kínálsz és elfogadsz ételt, megmondod, miből készül valami, és megtanulod, hogyan lesz főnév az igéből a の segítségével.",
+  "cando": [
+    "Megköszönöd a tanárodnak vagy egy idősebb embernek, amit érted tett.",
+    "Udvariasan megkérsz valakit egy szívességre.",
+    "Étellel kínálsz, repetát kérsz, és udvariasan elhárítod, ha már nem kérsz többet.",
+    "Elmondod, mit szeretsz csinálni, és miből készül egy étel."
+  ],
+  "intro": [
+    "Az előző leckében megtanultad, hogyan fejezi ki a japán a szívességet: てあげます, てくれます, てもらいます. Ezek barátok, családtagok, egyenrangúak között jók. Ha azonban tanárról, főnökről, idős emberről, vendégről van szó, mindhárom ige <b>tiszteleti párjára</b> vált — ugyanúgy, ahogy a 18. leckében az あげます → さしあげます, a くれます → くださいます, a もらいます → いただきます.",
+    "Erre épül az <b>udvarias kérés</b> is. A japán nem azt kérdezi: „megtenné?\", hanem azt: „megkaphatnám öntől azt a szívességet, hogy…?\" — ～ていただけませんか. Minél közvetettebb a kérés, annál udvariasabb; a legfinomabb forma be sem fejezi a mondatot.",
+    "A lecke helyzete egy közös ebéd. Megtanulod, hogyan kínálnak japánul, hogyan fogadod el és hogyan hárítod el udvariasan a repetát, hogyan mondod meg, miből készül egy étel, és — a の segítségével — hogyan beszélsz arról, mit szeretsz <i>csinálni</i>."
+  ],
+  "dialogue": {
+    "title": "Ebéd a nagymamánál",
+    "scene": "Anna nagymamája a Balatonnál lakik, és a kertben ebéddel várja a lányokat. (A nagymama szavait Anna fordítja; itt japánul olvasod.)",
+    "lines": [
+      {
+        "who": "Nagymama",
+        "jp": "さあ、どうぞ。遠慮[えんりょ]しないで、たくさん食[た]べてくださいね。",
+        "romaji": "Sā, dōzo. Enryo shinaide, takusan tabete kudasai ne.",
+        "hu": "Tessék csak! Ne szerénykedj, egyél sokat."
+      },
+      {
+        "who": "Jui",
+        "jp": "いただきます。この冷[つめ]たいスープ、おいしいですね。何[なに]で作[つく]るんですか。",
+        "romaji": "Itadakimasu. Kono tsumetai sūpu, oishii desu ne. Nani de tsukuru n desu ka.",
+        "hu": "Köszönöm, jó étvágyat! Ez a hideg leves nagyon finom. Miből készül?"
+      },
+      {
+        "who": "Anna",
+        "jp": "サワーチェリーで作[つく]ります。「メッジレヴェシュ」といいます。",
+        "romaji": "Sawā cherī de tsukurimasu. \"Mejjireveshu\" to iimasu.",
+        "hu": "Meggyből készül. Meggylevesnek hívják."
+      },
+      {
+        "who": "Jui",
+        "jp": "外[そと]で食[た]べるのは気持[きも]ちがいいですね。",
+        "romaji": "Soto de taberu no wa kimochi ga ii desu ne.",
+        "hu": "De jó a szabadban enni!"
+      },
+      {
+        "who": "Nagymama",
+        "jp": "スープをもう一杯[いっぱい]いかがですか。まだたくさんありますよ。",
+        "romaji": "Sūpu o mō ippai ikaga desu ka. Mada takusan arimasu yo.",
+        "hu": "Kérsz még egy tányér levest? Még bőven van."
+      },
+      {
+        "who": "Jui",
+        "jp": "ありがとうございます。じゃあ、もう少[すこ]しだけいただきます。",
+        "romaji": "Arigatō gozaimasu. Jā, mō sukoshi dake itadakimasu.",
+        "hu": "Köszönöm. Akkor még egy keveset kérek."
+      },
+      {
+        "who": "Nagymama",
+        "jp": "パンももっとどうぞ。",
+        "romaji": "Pan mo motto dōzo.",
+        "hu": "Vegyél még kenyeret is!"
+      },
+      {
+        "who": "Jui",
+        "jp": "いえ、もうおなかがいっぱいです。もう何[なに]も入[はい]りません。",
+        "romaji": "Ie, mō onaka ga ippai desu. Mō nani mo hairimasen.",
+        "hu": "Nem, köszönöm, már tele vagyok. Egy falat sem fér belém."
+      },
+      {
+        "who": "Anna",
+        "jp": "デザートのケーキもありますが…。",
+        "romaji": "Dezāto no kēki mo arimasu ga…",
+        "hu": "Pedig süti is van desszertnek…"
+      },
+      {
+        "who": "Jui",
+        "jp": "えっ、ケーキ？甘[あま]いものは別腹[べつばら]です！",
+        "romaji": "E, kēki? Amai mono wa betsubara desu!",
+        "hu": "Süti? Az édességnek külön gyomrom van!"
+      },
+      {
+        "who": "Jui",
+        "jp": "あの、このスープの作[つく]り方[かた]を教[おし]えていただけませんか。",
+        "romaji": "Ano, kono sūpu no tsukurikata o oshiete itadakemasen ka.",
+        "hu": "Ö… megtanítaná, hogyan készül ez a leves?"
+      },
+      {
+        "who": "Nagymama",
+        "jp": "もちろん。あとでレシピを書[か]いてあげますね。",
+        "romaji": "Mochiron. Ato de reshipi o kaite agemasu ne.",
+        "hu": "Hát persze. Később leírom neked a receptet."
+      },
+      {
+        "who": "Jui",
+        "jp": "おばあさんがレシピを書[か]いてくださいました。日本[にほん]で作[つく]ってみます。",
+        "romaji": "Obāsan ga reshipi o kaite kudasaimashita. Nihon de tsukutte mimasu.",
+        "hu": "A nagymamád leírta nekem a receptet. Japánban kipróbálom."
+      }
+    ],
+    "notes": [
+      "Az <b>遠慮[えんりょ]しないで</b> („ne fogd vissza magad\") a vendéglátó állandó fordulata. A japán vendég illemből szabadkozik; ezzel biztatják.",
+      "A <b>何[なに]で作[つく]るんですか</b> で-je az alapanyagra kérdez. Itt なにで a kiejtés: a なんで „miért\"-et is jelenthetne.",
+      "Egyetlen beszélgetésben négyféle もう / まだ: <b>もう一杯[いっぱい]</b> (még egy tányérral), <b>まだ</b>たくさんあります (még bőven van), <b>もう</b>おなかがいっぱい (már tele vagyok), <b>もう</b>何[なに]も入[はい]りません (már semmi sem fér belém).",
+      "Az <b>いっぱい</b> kétszer szerepel, két jelentésben: 一杯[いっぱい] = egy tányérnyi; おなかがいっぱい = tele a hasam.",
+      "A nagymama <b>書[か]いてあげます</b>-t mond: idősebb a fiatalabbnak megteheti. Jui viszont tisztelettel beszél róla: <b>書[か]いてくださいました</b>.",
+      "A <b>別腹[べつばら]</b> szó szerint „külön gyomor\": tréfás kifogás arra, hogy desszert akkor is belefér, ha már jóllaktál."
+    ]
+  },
+  "points": [
+    {
+      "title": "～てくださいます・～ていただきます",
+      "sub": "megteszi nekem (tisztelettel)",
+      "pattern": "A が ～てくださいます · A に ～ていただきます",
+      "body": "A てくれます és a てもらいます tiszteleti párjai: akkor használod, ha tanár, főnök vagy idősebb ember tett érted valamit. A partikulák nem változnak.",
+      "more": [
+        "A 18. leckében megismerted a くださいます és az いただきます igét tárgyak átadásánál. Itt cselekvésre kerülnek: ugyanaz történik, mint a てくれます és a てもらいます esetében, csak a segítő <b>rangban feletted áll</b>, vagy kívül esik a saját körödön (tanár, főnök, idős ember, vendég, ügyfél).",
+        "A partikulák nem változnak: a てくださいます mellett a segítő az alany (が / は), a ていただきます mellett te vagy az alany, a segítő に-t kap.",
+        "Köszönetben: <b>～てくださって、ありがとうございます</b> vagy <b>～ていただいて、ありがとうございます</b>. A kettő közül az いただいて a szerényebb: nem azt mondja, „ön megtette\", hanem azt, „én megkaptam\".",
+        "A くださいます rendhagyó: ます-alakja くださ<b>い</b>ます (nem „くださります\"). Ugyanebből az igéből való a ～てください kérés."
+      ],
+      "tables": [
+        {
+          "caption": "A szívesség igéi két szinten",
+          "head": [
+            "",
+            "Hétköznapi",
+            "Tiszteleti"
+          ],
+          "rows": [
+            [
+              "én teszem másnak",
+              "～てあげます",
+              "～てさしあげます"
+            ],
+            [
+              "más teszi nekem",
+              "～てくれます",
+              "～てくださいます"
+            ],
+            [
+              "én kapom mástól",
+              "～てもらいます",
+              "～ていただきます"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "先生[せんせい]が作文[さくぶん]を直[なお]してくださいました。",
+          "romaji": "Sensei ga sakubun o naoshite kudasaimashita.",
+          "hu": "A tanár kijavította a fogalmazásomat."
+        },
+        {
+          "jp": "先生[せんせい]に日本語[にほんご]を教[おし]えていただきました。",
+          "romaji": "Sensei ni nihongo o oshiete itadakimashita.",
+          "hu": "A tanár úr tanított japánra."
+        },
+        {
+          "jp": "部長[ぶちょう]が駅[えき]まで送[おく]ってくださいました。",
+          "romaji": "Buchō ga eki made okutte kudasaimashita.",
+          "hu": "Az osztályvezető kivitt az állomásra."
+        },
+        {
+          "jp": "先生[せんせい]が本[ほん]を貸[か]してくださいました。",
+          "romaji": "Sensei ga hon o kashite kudasaimashita.",
+          "hu": "A tanár úr kölcsönadott nekem egy könyvet."
+        },
+        {
+          "jp": "説明[せつめい]してくださって、ありがとうございます。",
+          "romaji": "Setsumei shite kudasatte, arigatō gozaimasu.",
+          "hu": "Köszönöm, hogy elmagyarázta."
+        },
+        {
+          "jp": "山田[やまだ]さんのお母[かあ]さんに料理[りょうり]を教[おし]えていただきました。",
+          "romaji": "Yamada-san no okāsan ni ryōri o oshiete itadakimashita.",
+          "hu": "Jamada édesanyja megtanított főzni."
+        },
+        {
+          "jp": "今日[きょう]は来[き]ていただいて、ありがとうございます。",
+          "romaji": "Kyō wa kite itadaite, arigatō gozaimasu.",
+          "hu": "Köszönöm, hogy ma eljött."
+        }
+      ],
+      "notes": [
+        "A saját családodról kifelé beszélve nem használsz tiszteleti alakot: 母[はは]が作[つく]ってくれました (nem くださいました).",
+        "Segédigeként mindkettőt többnyire kanával írják, kanji nélkül."
+      ],
+      "mistakes": [
+        {
+          "bad": "先生[せんせい]に教[おし]えてくださいました。",
+          "good": "先生[せんせい]が教[おし]えてくださいました。",
+          "why": "A てくださいます mellett a segítő az alany: が. A に a ていただきます mellé való."
+        },
+        {
+          "bad": "先生[せんせい]が教[おし]えていただきました。",
+          "good": "先生[せんせい]に教[おし]えていただきました。",
+          "why": "A ていただきます alanya te vagy; a tanár に-t kap."
+        }
+      ]
+    },
+    {
+      "title": "～てさしあげます",
+      "sub": "megteszem (tisztelettel)",
+      "pattern": "A に + ige て-alak + さしあげます",
+      "body": "A てあげます tiszteleti párja. Másnak mesélve használható; annak, akinek segítesz, közvetlenül nem mondjuk, mert kérkedésnek hat.",
+      "more": [
+        "Ez a てあげます tiszteleti párja: te (vagy valaki a körödből) teszel szívességet egy rangban feletted állónak. Nyelvtanilag egyszerű, a <b>használata kényes</b>.",
+        "Japán füllel a szívesség hangoztatása fölényt sugall: aki azt mondja valakinek, 持[も]ってさしあげます, az mintegy közli vele, hogy rászorul. Ezért <b>szemtől szemben szinte soha</b> nem mondják. Helyette felajánlás áll: 持[も]ちましょうか, még szerényebben お持[も]ちしましょうか (39. lecke).",
+        "Akkor természetes, ha <b>harmadik embernek mesélsz</b> arról, mit tettél egy tiszteletet érdemlő emberért, vagy ha a vendéglátásról beszélsz általában."
+      ],
+      "examples": [
+        {
+          "jp": "お客[きゃく]さんに町[まち]を案内[あんない]してさしあげました。",
+          "romaji": "Okyaku-san ni machi o annai shite sashiagemashita.",
+          "hu": "Körbevezettem a vendéget a városban."
+        },
+        {
+          "jp": "先生[せんせい]の荷物[にもつ]を持[も]ってさしあげました。",
+          "romaji": "Sensei no nimotsu o motte sashiagemashita.",
+          "hu": "Vittem a tanár úr csomagját."
+        },
+        {
+          "jp": "お年寄[としよ]りに席[せき]を譲[ゆず]ってさしあげます。",
+          "romaji": "Otoshiyori ni seki o yuzutte sashiagemasu.",
+          "hu": "Átadom a helyem az időseknek."
+        },
+        {
+          "jp": "観光客[かんこうきゃく]に駅[えき]までの道[みち]を教[おし]えてさしあげました。",
+          "romaji": "Kankōkyaku ni eki made no michi o oshiete sashiagemashita.",
+          "hu": "Megmutattam a turistának az állomáshoz vezető utat."
+        },
+        {
+          "jp": "お客[きゃく]さんにお茶[ちゃ]を入[い]れてさしあげてください。",
+          "romaji": "O-kyaku-san ni o-cha o irete sashiagete kudasai.",
+          "hu": "Kérem, készítsen teát a vendégnek."
+        }
+      ],
+      "notes": [
+        "A három tiszteleti alak közül ezt fogod a legritkábban használni; felismerned viszont kell."
+      ],
+      "mistakes": [
+        {
+          "bad": "先生[せんせい]、かばんを持[も]ってさしあげます。",
+          "good": "先生[せんせい]、かばんをお持[も]ちしましょうか。",
+          "why": "Szemtől szemben a てさしあげます kérkedésnek hat; a szerény felajánlás a helyes."
+        }
+      ]
+    },
+    {
+      "title": "～てくれませんか・～ていただけませんか",
+      "sub": "megtenné…?",
+      "pattern": "ige て-alak + くれませんか / いただけませんか",
+      "body": "A kérés annál udvariasabb, minél közvetettebb. Barátnak: <b>～てくれませんか</b>. Tanárnak, idegennek: <b>～ていただけませんか</b>. A legóvatosabb a befejezetlen <b>～ていただきたいんですが…</b>",
+      "more": [
+        "A japán kérés annál udvariasabb, minél <b>közvetettebb</b>. A lépcsők: utasításszerű ～てください → kérdés ～てくれますか → tagadó kérdés ～てくれませんか → a „kapni\" ige ható alakja tagadó kérdésben: ～ていただけませんか.",
+        "A tagadó kérdés (～ませんか) azért udvariasabb, mert könnyebb rá nemet mondani: „nem tenné meg…?\".",
+        "A legfinomabb forma be sem fejezi a kérést: <b>～ていただきたいんですが…</b> („szeretném megkérni, hogy…\"). A mondat a が-nál elhalkul, és a másikra bízza a választ.",
+        "A kérést rendszerint <b>bevezeted</b>: すみませんが…, ちょっとお願[ねが]いがあるんですが…. Így a másik fel tud készülni rá, hogy kérni fogsz valamit."
+      ],
+      "tables": [
+        {
+          "caption": "A kérés lépcsői",
+          "head": [
+            "Kinek?",
+            "Alak",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "barátnak, családnak",
+              "～てくれる？",
+              "てつだってくれる？"
+            ],
+            [
+              "ismerősnek, kollégának",
+              "～てくれませんか",
+              "てつだってくれませんか。"
+            ],
+            [
+              "ismeretlennek, eladónak",
+              "～てもらえませんか",
+              "てつだってもらえませんか。"
+            ],
+            [
+              "tanárnak, főnöknek",
+              "～ていただけませんか",
+              "てつだっていただけませんか。"
+            ],
+            [
+              "nagyon óvatosan",
+              "～ていただきたいんですが…",
+              "てつだっていただきたいんですが…"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "ちょっと手伝[てつだ]ってくれませんか。",
+          "romaji": "Chotto tetsudatte kuremasen ka.",
+          "hu": "Segítenél egy kicsit?"
+        },
+        {
+          "jp": "駅[えき]へ行[い]く道[みち]を教[おし]えていただけませんか。",
+          "romaji": "Eki e iku michi o oshiete itadakemasen ka.",
+          "hu": "Megmondaná, merre van az állomás?"
+        },
+        {
+          "jp": "この書類[しょるい]を見[み]ていただきたいんですが。",
+          "romaji": "Kono shorui o mite itadakitai n desu ga.",
+          "hu": "Szeretném megkérni, hogy nézze át ezt az iratot."
+        },
+        {
+          "jp": "すみませんが、もう少[すこ]しゆっくり話[はな]していただけませんか。",
+          "romaji": "Sumimasen ga, mō sukoshi yukkuri hanashite itadakemasen ka.",
+          "hu": "Elnézést, beszélne egy kicsit lassabban?"
+        },
+        {
+          "jp": "塩[しお]を取[と]ってくれませんか。",
+          "romaji": "Shio o totte kuremasen ka.",
+          "hu": "Ideadnád a sót?"
+        },
+        {
+          "jp": "窓[まど]を閉[し]めてもらえませんか。",
+          "romaji": "Mado o shimete moraemasen ka.",
+          "hu": "Becsukná az ablakot?"
+        },
+        {
+          "jp": "この漢字[かんじ]の読[よ]み方[かた]を教[おし]えていただきたいんですが…。",
+          "romaji": "Kono kanji no yomikata o oshiete itadakitai n desu ga…",
+          "hu": "Szeretném megkérdezni, hogyan kell olvasni ezt a kanjit…"
+        }
+      ],
+      "notes": [
+        "Igen: いいですよ / はい、わかりました. Elhárításnál nem hangzik el kerek „nem\": すみません、ちょっと… („elnézést, most nem igazán…\").",
+        "Az いただ<b>け</b>ませんか ható alak: „megkaphatnám-e\". Egyetlen betű a különbség, de az いただきませんか nem kérés."
+      ],
+      "mistakes": [
+        {
+          "bad": "教[おし]えていただきませんか。",
+          "good": "教[おし]えていただけませんか。",
+          "why": "Kéréshez az いただきます ható alakja kell: いただけます."
+        },
+        {
+          "bad": "先生[せんせい]、教[おし]えてくれませんか。",
+          "good": "先生[せんせい]、教[おし]えていただけませんか。",
+          "why": "Tanárnak a くれませんか túl közvetlen."
+        }
+      ]
+    },
+    {
+      "title": "～の",
+      "sub": "igéből főnév",
+      "pattern": "szótári alak + の + が / は / を",
+      "body": "A <b>の</b> is főnévvé teszi az igét, mint a こと: „az, hogy…\". Leggyakrabban a 好[す]き, 上手[じょうず], 大変[たいへん], 忘[わす]れる előtt hallod.",
+      "more": [
+        "A の a rövid (egyszerű) alakú ige után áll, és az egész tagmondatot főnévvé teszi. Utána ugyanazok a partikulák jönnek, mint bármely főnév után: の<b>が</b>好[す]きです, の<b>は</b>大変[たいへん]です, の<b>を</b>忘[わす]れました.",
+        "<b>のが</b>: képesség és érzés — 好[す]き, 嫌[きら]い, 上手[じょうず], 下手[へた], 速[はや]い, 遅[おそ]い. <b>のは</b>: értékelés — 楽[たの]しい, 難[むずか]しい, 大変[たいへん], 危[あぶ]ない. <b>のを</b>: 忘[わす]れます, 見[み]ます, 聞[き]きます, 手伝[てつだ]います.",
+        "の vagy こと? Sok helyen mindkettő jó: 読[よ]むのが好[す]きです = 読[よ]むことが好[す]きです. <b>Csak こと</b> áll a です előtt és a rögzült szerkezetekben (ことができます, ことがあります, ことにします). <b>Csak の</b> áll, ha a saját szemeddel látod vagy a saját füleddel hallod, ami történik."
+      ],
+      "tables": [
+        {
+          "caption": "の vagy こと?",
+          "head": [
+            "Mi következik utána?",
+            "Melyik?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "すき, じょうず, たいへん",
+              "の (こと is jó)",
+              "およぐ<b>の</b>が すきです。"
+            ],
+            [
+              "です",
+              "csak こと",
+              "しゅみは およぐ<b>こと</b>です。"
+            ],
+            [
+              "できます, あります",
+              "csak こと",
+              "およぐ<b>こと</b>が できます。"
+            ],
+            [
+              "みます, ききます",
+              "csak の",
+              "およいでいる<b>の</b>を みました。"
+            ],
+            [
+              "わすれます",
+              "の",
+              "かう<b>の</b>を わすれました。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "料理[りょうり]を作[つく]るのが好[す]きです。",
+          "romaji": "Ryōri o tsukuru no ga suki desu.",
+          "hu": "Szeretek főzni."
+        },
+        {
+          "jp": "朝[あさ]早[はや]く起[お]きるのは大変[たいへん]です。",
+          "romaji": "Asa hayaku okiru no wa taihen desu.",
+          "hu": "Korán kelni nehéz."
+        },
+        {
+          "jp": "宿題[しゅくだい]を持[も]ってくるのを忘[わす]れました。",
+          "romaji": "Shukudai o motte kuru no o wasuremashita.",
+          "hu": "Elfelejtettem elhozni a leckét."
+        },
+        {
+          "jp": "外[そと]で食[た]べるのが大好[だいす]きです。",
+          "romaji": "Soto de taberu no ga daisuki desu.",
+          "hu": "Nagyon szeretek a szabadban enni."
+        },
+        {
+          "jp": "一人[ひとり]で旅行[りょこう]するのは楽[たの]しいです。",
+          "romaji": "Hitori de ryokō suru no wa tanoshii desu.",
+          "hu": "Jó egyedül utazni."
+        },
+        {
+          "jp": "電話[でんわ]をするのを忘[わす]れました。",
+          "romaji": "Denwa o suru no o wasuremashita.",
+          "hu": "Elfelejtettem telefonálni."
+        },
+        {
+          "jp": "子[こ]どもたちが歌[うた]っているのを聞[き]きました。",
+          "romaji": "Kodomo-tachi ga utatte iru no o kikimashita.",
+          "hu": "Hallottam, ahogy a gyerekek énekelnek."
+        },
+        {
+          "jp": "山田[やまだ]さんは走[はし]るのが速[はや]いです。",
+          "romaji": "Yamada-san wa hashiru no ga hayai desu.",
+          "hu": "Jamada gyorsan fut."
+        }
+      ],
+      "notes": [
+        "A 13. leckében a の főnevet helyettesített (赤[あか]いの = a piros). Ugyanaz a の: ott egy tárgy, itt egy cselekvés helyén áll.",
+        "Múlt és tagadó rövid alak után is állhat: 行[い]かなかったのは残念[ざんねん]です („kár, hogy nem mentem el\")."
+      ],
+      "mistakes": [
+        {
+          "bad": "料理[りょうり]を作[つく]りますのが好[す]きです。",
+          "good": "料理[りょうり]を作[つく]るのが好[す]きです。",
+          "why": "A の előtt rövid alak áll, nem ます-alak."
+        },
+        {
+          "bad": "料理[りょうり]を作[つく]るが好[す]きです。",
+          "good": "料理[りょうり]を作[つく]るのが好[す]きです。",
+          "why": "Ige után nem állhat közvetlenül が: előbb főnévvé kell tenni の-val."
+        },
+        {
+          "bad": "趣味[しゅみ]は本[ほん]を読[よ]むのです。",
+          "good": "趣味[しゅみ]は本[ほん]を読[よ]むことです。",
+          "why": "A です előtt こと áll."
+        }
+      ],
+      "tip": "A です előtt こと áll, nem の: 趣味[しゅみ]は本[ほん]を読[よ]むことです."
+    },
+    {
+      "title": "まだ～ます・もう～ません",
+      "sub": "még mindig · már nem",
+      "pattern": "まだ + állítás · もう + tagadás",
+      "body": "A 14. leckében a もう „már\", a まだ „még nem\" volt. Itt a tükörképük: <b>まだ</b> + állítás = még mindig tart; <b>もう</b> + tagadás = már nem, többé nem.",
+      "more": [
+        "A もう azt jelzi, hogy valami <b>megváltozott</b> ahhoz képest, ami volt; a まだ azt, hogy <b>nem változott</b>. Mindkettő állhat állítással és tagadással, így négy kombináció van.",
+        "A párok egymás ellentétei: もう食[た]べました ↔ まだ食[た]べていません (14. lecke); まだあります ↔ もうありません (ez a lecke).",
+        "A まだ folyamatos alakkal azt jelenti: „még mindig\" (まだ寝[ね]ています). A もう + tagadás elhatározás is lehet: もう行[い]きません = „többé nem megyek\"."
+      ],
+      "tables": [
+        {
+          "caption": "もう és まだ: négy mondat",
+          "head": [
+            "",
+            "Állítás",
+            "Tagadás"
+          ],
+          "rows": [
+            [
+              "もう",
+              "もう たべました — már ettem",
+              "もう ありません — már nincs"
+            ],
+            [
+              "まだ",
+              "まだ あります — még van",
+              "まだ たべていません — még nem ettem"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "まだ雨[あめ]が降[ふ]っています。",
+          "romaji": "Mada ame ga futte imasu.",
+          "hu": "Még mindig esik az eső."
+        },
+        {
+          "jp": "まだ時間[じかん]があります。",
+          "romaji": "Mada jikan ga arimasu.",
+          "hu": "Még van idő."
+        },
+        {
+          "jp": "もう時間[じかん]がありません。",
+          "romaji": "Mō jikan ga arimasen.",
+          "hu": "Már nincs idő."
+        },
+        {
+          "jp": "もうお酒[さけ]は飲[の]みません。",
+          "romaji": "Mō osake wa nomimasen.",
+          "hu": "Többé nem iszom alkoholt."
+        },
+        {
+          "jp": "スープはまだたくさんあります。",
+          "romaji": "Sūpu wa mada takusan arimasu.",
+          "hu": "Levesből még sok van."
+        },
+        {
+          "jp": "もうスープがありません。",
+          "romaji": "Mō sūpu ga arimasen.",
+          "hu": "Már nincs leves."
+        },
+        {
+          "jp": "弟[おとうと]はまだ寝[ね]ています。",
+          "romaji": "Otōto wa mada nete imasu.",
+          "hu": "Az öcsém még mindig alszik."
+        },
+        {
+          "jp": "父[ちち]はもうたばこを吸[す]いません。",
+          "romaji": "Chichi wa mō tabako o suimasen.",
+          "hu": "Apám már nem dohányzik."
+        }
+      ],
+      "notes": [
+        "Önálló válaszként: まだです („még nem\"), もうけっこうです („köszönöm, már elég\").",
+        "A <b>まだまだです</b> dicséretre adott szerény válasz: „még messze nem megy jól\"."
+      ],
+      "mistakes": [
+        {
+          "bad": "まだ時間[じかん]がありません。",
+          "good": "もう時間[じかん]がありません。",
+          "why": "„Már nincs idő\": elfogyott, tehát változás történt — ezt a もう jelzi."
+        }
+      ]
+    },
+    {
+      "title": "もう + mennyiség",
+      "sub": "még egy",
+      "pattern": "もう + 一[ひと]つ / 一杯[いっぱい] / 一度[いちど] / 少[すこ]し",
+      "body": "Mennyiség előtt a もう nem „már\", hanem <b>„még\"</b>: a meglévőhöz hozzátesz. もう一杯[いっぱい] = még egy pohárral, もう一度[いちど] = még egyszer, もう少[すこ]し = még egy kicsit.",
+      "more": [
+        "Magyar anyanyelvűnek ez csapda: a „még\" szót ösztönösen まだ-nak fordítanánk, pedig itt <b>csak もう</b> jó. A まだ azt jelenti, hogy valami változatlanul tart (még mindig); a もう + mennyiség azt, hogy ráadást kérsz vagy adsz.",
+        "Kínáláskor: もう一杯[いっぱい]<b>いかがですか</b> („parancsol még eggyel?\"). Az いかがですか a どうですか udvarias párja: vendégnek, vevőnek így ajánlasz valamit.",
+        "Az <b>いっぱい</b> két külön szó. Számlálóként 一杯[いっぱい] = egy pohárnyi, csészényi, tányérnyi. Határozóként いっぱい = tele, rengeteg: おなかがいっぱいです."
+      ],
+      "tables": [
+        {
+          "caption": "もう + mennyiség",
+          "head": [
+            "Japánul",
+            "Magyarul"
+          ],
+          "rows": [
+            [
+              "もう ひとつ",
+              "még egyet"
+            ],
+            [
+              "もう いっぱい",
+              "még egy pohárral, tányérral"
+            ],
+            [
+              "もう いちど",
+              "még egyszer"
+            ],
+            [
+              "もう ひとり",
+              "még egy ember"
+            ],
+            [
+              "もう いちまい",
+              "még egy lapot"
+            ],
+            [
+              "もう すこし",
+              "még egy kicsit"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "コーヒーをもう一杯[いっぱい]いかがですか。",
+          "romaji": "Kōhī o mō ippai ikaga desu ka.",
+          "hu": "Parancsol még egy csésze kávét?"
+        },
+        {
+          "jp": "もう一度[いちど]説明[せつめい]してください。",
+          "romaji": "Mō ichido setsumei shite kudasai.",
+          "hu": "Kérem, magyarázza el még egyszer."
+        },
+        {
+          "jp": "もう少[すこ]し待[ま]ってください。",
+          "romaji": "Mō sukoshi matte kudasai.",
+          "hu": "Kérem, várjon még egy kicsit."
+        },
+        {
+          "jp": "ケーキをもう一[ひと]つください。",
+          "romaji": "Kēki o mō hitotsu kudasai.",
+          "hu": "Kérek még egy süteményt."
+        },
+        {
+          "jp": "おなかがいっぱいですから、デザートはけっこうです。",
+          "romaji": "Onaka ga ippai desu kara, dezāto wa kekkō desu.",
+          "hu": "Tele vagyok, úgyhogy desszertet nem kérek."
+        }
+      ],
+      "notes": [
+        "A sorrend számít: <b>もう一度[いちど]</b> = még egyszer; <b>一度[いちど]も</b> + tagadás = egyszer sem."
+      ],
+      "mistakes": [
+        {
+          "bad": "まだ一杯[いっぱい]ください。",
+          "good": "もう一杯[いっぱい]ください。",
+          "why": "Ráadást a もう kér; a まだ „még mindig\"-et jelent."
+        }
+      ],
+      "tip": "Kínálásra igen: いただきます. Nem: もうけっこうです."
+    },
+    {
+      "title": "～でつくります・～からつくります",
+      "sub": "miből készül",
+      "pattern": "anyag + で / から + つくります",
+      "body": "A <b>で</b> akkor áll, ha az anyag a kész tárgyon is felismerhető (fa, papír). A <b>から</b> akkor, ha az alapanyag átalakul, és már nem látszik (rizsből szaké, szőlőből bor).",
+      "more": [
+        "A で itt az <b>eszköz</b> で-je (6. lecke: はしで食[た]べます): amivel, amiből dolgozol. Ételnél a hozzávalót, tárgynál az anyagot jelöli.",
+        "A から a kiindulópont: az alapanyag <b>átalakul</b>, a kész termékben már nem ismerhető fel. A bor szőlőből, a tofu szójababból, a papír fából készül.",
+        "Rákérdezni: <b>何[なに]で</b>作[つく]りますか („miből készül?\"). A kész ételről pedig: 何[なに]が入[はい]っていますか („mi van benne?\")."
+      ],
+      "tables": [
+        {
+          "caption": "で vagy から?",
+          "head": [
+            "Az anyag…",
+            "Partikula",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "látszik a kész tárgyon",
+              "で",
+              "きで つくえを つくります。"
+            ],
+            [
+              "hozzávaló az ételben",
+              "で",
+              "たまごで オムレツを つくります。"
+            ],
+            [
+              "átalakul, nem látszik",
+              "から",
+              "ぶどうから ワインを つくります。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "このいすは木[き]で作[つく]ります。",
+          "romaji": "Kono isu wa ki de tsukurimasu.",
+          "hu": "Ez a szék fából készül."
+        },
+        {
+          "jp": "日本[にほん]のお酒[さけ]は米[こめ]から作[つく]ります。",
+          "romaji": "Nihon no osake wa kome kara tsukurimasu.",
+          "hu": "A japán szaké rizsből készül."
+        },
+        {
+          "jp": "紙[かみ]で鶴[つる]を作[つく]りました。",
+          "romaji": "Kami de tsuru o tsukurimashita.",
+          "hu": "Papírból darut hajtogattam."
+        },
+        {
+          "jp": "ワインはぶどうから作[つく]ります。",
+          "romaji": "Wain wa budō kara tsukurimasu.",
+          "hu": "A bor szőlőből készül."
+        },
+        {
+          "jp": "このスープは魚[さかな]で作[つく]ります。",
+          "romaji": "Kono sūpu wa sakana de tsukurimasu.",
+          "hu": "Ez a leves halból készül."
+        },
+        {
+          "jp": "豆腐[とうふ]は大豆[だいず]から作[つく]ります。",
+          "romaji": "Tōfu wa daizu kara tsukurimasu.",
+          "hu": "A tofu szójababból készül."
+        },
+        {
+          "jp": "このスープには何[なに]が入[はい]っていますか。",
+          "romaji": "Kono sūpu ni wa nani ga haitte imasu ka.",
+          "hu": "Mi van ebben a levesben?"
+        }
+      ],
+      "notes": [
+        "A határ nem éles: ételeknél a beszélt nyelv gyakran で-t mond ott is, ahol a szabály から-t kívánna. Ha bizonytalan vagy, a で ritkán hat hibásnak.",
+        "Később szenvedő alakban is hallod majd: ～から作[つく]られます („…-ból készül\"; 36. lecke)."
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "どうぞ遠慮[えんりょ]しないでください。",
+      "romaji": "Dōzo enryo shinaide kudasai.",
+      "hu": "Ne szerénykedjen, vegyen bátran!"
+    },
+    {
+      "jp": "いただきます。",
+      "romaji": "Itadakimasu.",
+      "hu": "Jó étvágyat! (evés előtt)",
+      "note": "Szó szerint: „alázattal elfogadom\". Mindenki a saját ételére mondja."
+    },
+    {
+      "jp": "ごちそうさまでした。",
+      "romaji": "Gochisōsama deshita.",
+      "hu": "Köszönöm az ételt. (evés után)"
+    },
+    {
+      "jp": "お口[くち]に合[あ]いますか。",
+      "romaji": "O-kuchi ni aimasu ka.",
+      "hu": "Ízlik?",
+      "note": "A háziak kérdezik; szó szerint: „illik a szájához?\""
+    },
+    {
+      "jp": "とてもおいしかったです。",
+      "romaji": "Totemo oishikatta desu.",
+      "hu": "Nagyon finom volt."
+    },
+    {
+      "jp": "もう一杯[いっぱい]いかがですか。",
+      "romaji": "Mō ippai ikaga desu ka.",
+      "hu": "Parancsol még eggyel?"
+    },
+    {
+      "jp": "もうけっこうです。",
+      "romaji": "Mō kekkō desu.",
+      "hu": "Köszönöm, már nem kérek."
+    },
+    {
+      "jp": "おなかがいっぱいです。",
+      "romaji": "Onaka ga ippai desu.",
+      "hu": "Tele vagyok."
+    },
+    {
+      "jp": "お願[ねが]いがあるんですが…。",
+      "romaji": "Onegai ga aru n desu ga…",
+      "hu": "Lenne egy kérésem…",
+      "note": "A kérés bevezetése; utána jön, mit szeretnél."
+    },
+    {
+      "jp": "作[つく]り方[かた]を教[おし]えていただけませんか。",
+      "romaji": "Tsukurikata o oshiete itadakemasen ka.",
+      "hu": "Megtanítaná, hogyan készül?"
+    }
+  ],
+  "words": [
+    {
+      "title": "Az asztalnál",
+      "items": [
+        {
+          "jp": "スープ",
+          "romaji": "sūpu",
+          "hu": "leves"
+        },
+        {
+          "jp": "デザート",
+          "romaji": "dezāto",
+          "hu": "desszert"
+        },
+        {
+          "jp": "味[あじ]",
+          "romaji": "aji",
+          "hu": "íz"
+        },
+        {
+          "jp": "塩[しお]",
+          "romaji": "shio",
+          "hu": "só"
+        },
+        {
+          "jp": "こしょう",
+          "romaji": "koshō",
+          "hu": "bors"
+        },
+        {
+          "jp": "砂糖[さとう]",
+          "romaji": "satō",
+          "hu": "cukor"
+        },
+        {
+          "jp": "油[あぶら]",
+          "romaji": "abura",
+          "hu": "olaj"
+        },
+        {
+          "jp": "玉[たま]ねぎ",
+          "romaji": "tamanegi",
+          "hu": "hagyma"
+        },
+        {
+          "jp": "材料[ざいりょう]",
+          "romaji": "zairyō",
+          "hu": "hozzávalók"
+        },
+        {
+          "jp": "作[つく]り方[かた]",
+          "romaji": "tsukurikata",
+          "hu": "az elkészítés módja"
+        }
+      ]
+    },
+    {
+      "title": "A recept igéi",
+      "items": [
+        {
+          "jp": "切[き]ります",
+          "romaji": "kirimasu",
+          "hu": "vág"
+        },
+        {
+          "jp": "入[い]れます",
+          "romaji": "iremasu",
+          "hu": "beletesz"
+        },
+        {
+          "jp": "混[ま]ぜます",
+          "romaji": "mazemasu",
+          "hu": "kever"
+        },
+        {
+          "jp": "炒[いた]めます",
+          "romaji": "itamemasu",
+          "hu": "pirít, dinsztel"
+        },
+        {
+          "jp": "煮[に]ます",
+          "romaji": "nimasu",
+          "hu": "főz (lében)"
+        },
+        {
+          "jp": "焼[や]きます",
+          "romaji": "yakimasu",
+          "hu": "süt"
+        },
+        {
+          "jp": "火[ひ]をつけます",
+          "romaji": "hi o tsukemasu",
+          "hu": "meggyújtja a tüzet"
+        },
+        {
+          "jp": "火[ひ]を止[と]めます",
+          "romaji": "hi o tomemasu",
+          "hu": "elzárja a tüzet"
+        },
+        {
+          "jp": "冷[ひ]やします",
+          "romaji": "hiyashimasu",
+          "hu": "lehűt"
+        }
+      ]
+    },
+    {
+      "title": "A recept lépései",
+      "note": "Egy recept ugyanúgy halad, mint a 21. lecke bemutatója.",
+      "items": [
+        {
+          "jp": "まず",
+          "romaji": "mazu",
+          "hu": "először"
+        },
+        {
+          "jp": "次[つぎ]に",
+          "romaji": "tsugi ni",
+          "hu": "utána"
+        },
+        {
+          "jp": "それから",
+          "romaji": "sore kara",
+          "hu": "azután"
+        },
+        {
+          "jp": "最後[さいご]に",
+          "romaji": "saigo ni",
+          "hu": "végül"
+        },
+        {
+          "jp": "できあがり",
+          "romaji": "dekiagari",
+          "hu": "kész!"
+        },
+        {
+          "jp": "少々[しょうしょう]",
+          "romaji": "shōshō",
+          "hu": "csipetnyi, kevés"
+        },
+        {
+          "jp": "大[おお]さじ",
+          "romaji": "ōsaji",
+          "hu": "evőkanál (mérték)"
+        },
+        {
+          "jp": "小[こ]さじ",
+          "romaji": "kosaji",
+          "hu": "teáskanál (mérték)"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Kínálás és szabadkozás",
+      "text": "A japán vendég elsőre gyakran elhárítja a kínálást: ez az <b>遠慮[えんりょ]</b>, a tapintatos visszafogottság. A házigazda ezért újra kínál, és a második-harmadik biztatásra már illik elfogadni. Ha tényleg nem kérsz többet, a もうけっこうです és az おなかがいっぱいです a jó válasz. A házigazda közben szerénykedik: 何[なに]もありませんが… („nincs itt semmi különös, de…\") — akkor is, ha roskadozik az asztal."
+    },
+    {
+      "title": "Pálcika-illem",
+      "text": "Két dolgot soha ne tegyél. Ne szúrd a pálcikát <b>függőlegesen a rizsbe</b>, és ne adj át ételt <b>pálcikáról pálcikára</b>: mindkettő temetési szertartásra emlékeztet. Illetlen a pálcikával mutogatni, az ételbe beleszúrni, a tálak fölött tétován körözni vele. A rizses és a leveses tálkát viszont kézbe kell venni, a levest a tálkából isszák, a tésztát pedig szabad — sőt szokás — szürcsölni."
+    },
+    {
+      "title": "Belül és kívül",
+      "text": "A tiszteleti nyelv kulcsa nem csak a rang, hanem az is, ki tartozik <b>hozzád</b> (内[うち]) és ki <b>kívülálló</b> (外[そと]). A saját családodról, a saját cégedről kifelé beszélve nem használsz tiszteleti alakot — még a főnöködről sem, ha ügyféllel beszélsz. Ezért mondod egy idegennek: 母[はは]が作[つく]ってくれました, és nem くださいました."
+    },
+    {
+      "title": "Külön gyomor a desszertnek",
+      "text": "A <b>別腹[べつばら]</b> („külön gyomor\") a japánok kedvelt tréfás szava: a főétel után is marad hely az édességnek. Éttermek, cukrászdák reklámjaiban is gyakran látni. Ha jóllaktál, de a süteményt mégis elfogadnád, ezzel a szóval mindenkit megnevettetsz."
+    }
+  ],
+  "reading": {
+    "title": "おばあさんの家[いえ]で",
+    "titleHu": "A nagymamánál",
+    "text": [
+      {
+        "jp": "日曜日[にちようび]、アンナさんのおばあさんの家[いえ]で昼[ひる]ごはんをいただきました。",
+        "hu": "Vasárnap Anna nagymamájánál ebédeltünk."
+      },
+      {
+        "jp": "おばあさんはグヤーシュというスープを作[つく]ってくださいました。",
+        "hu": "A nagymama gulyáslevest főzött nekünk."
+      },
+      {
+        "jp": "このスープは牛肉[ぎゅうにく]と野菜[やさい]で作[つく]ります。",
+        "hu": "Ez a leves marhahúsból és zöldségből készül."
+      },
+      {
+        "jp": "とてもおいしくて、わたしはもう一杯[いっぱい]いただきました。",
+        "hu": "Nagyon finom volt, kértem még egy tányérral."
+      },
+      {
+        "jp": "料理[りょうり]を作[つく]るのは大変[たいへん]ですが、おばあさんは料理[りょうり]をするのが好[す]きです。",
+        "hu": "Főzni fárasztó, de a nagymama szeret főzni.",
+        "par": true
+      },
+      {
+        "jp": "「作[つく]り方[かた]を教[おし]えていただけませんか。」おばあさんは紙[かみ]に書[か]いてくださいました。",
+        "hu": "„Megtanítaná, hogyan kell elkészíteni?\" A nagymama leírta nekem egy papírra."
+      },
+      {
+        "jp": "ワインはぶどうから作[つく]ります。わたしはまだ十七歳[じゅうななさい]ですから、飲[の]みませんでした。",
+        "hu": "A bor szőlőből készül. Én még csak tizenhét éves vagyok, ezért nem ittam.",
+        "par": true
+      },
+      {
+        "jp": "おなかがいっぱいです。もう何[なに]も入[はい]りません。",
+        "hu": "Tele vagyok. Már semmi sem fér belém."
+      }
+    ],
+    "words": [
+      {
+        "jp": "グヤーシュ",
+        "hu": "gulyás"
+      },
+      {
+        "jp": "牛肉[ぎゅうにく]",
+        "hu": "marhahús"
+      },
+      {
+        "jp": "もう一杯[いっぱい]",
+        "hu": "még egy tányérral, pohárral"
+      },
+      {
+        "jp": "作[つく]り方[かた]",
+        "hu": "az elkészítés módja"
+      },
+      {
+        "jp": "ワイン",
+        "hu": "bor"
+      },
+      {
+        "jp": "ぶどう",
+        "hu": "szőlő"
+      },
+      {
+        "jp": "おなかがいっぱい",
+        "hu": "jóllakott"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mit főzött a nagymama?",
+        "a": "Gulyáslevest",
+        "wrong": [
+          "Halászlét",
+          "Zöldséglevest hús nélkül",
+          "Szőlőlevest"
+        ],
+        "why": "グヤーシュというスープを作[つく]ってくださいました: a ～てくださいます a ～てくれます tiszteleti párja."
+      },
+      {
+        "q": "Miből készül ez a leves?",
+        "a": "Marhahúsból és zöldségből",
+        "wrong": [
+          "Csirkéből és tésztából",
+          "Halból és paprikából",
+          "Szőlőből és zöldségből"
+        ],
+        "why": "牛肉[ぎゅうにく]と野菜[やさい]で作[つく]ります: a で azt az alapanyagot jelöli, amely a kész ételben is felismerhető."
+      },
+      {
+        "q": "Mit kért Jui a nagymamától?",
+        "a": "Hogy tanítsa meg az elkészítését",
+        "wrong": [
+          "Hogy főzzön még egy adagot",
+          "Hogy töltsön neki egy kis bort",
+          "Hogy írjon neki levelet"
+        ],
+        "why": "作[つく]り方[かた]を教[おし]えていただけませんか: a ～ていただけませんか nagyon udvarias kérés."
+      },
+      {
+        "q": "Miért nem ivott Jui bort?",
+        "a": "Mert még csak tizenhét éves",
+        "wrong": [
+          "Mert nem szereti a szőlőt",
+          "Mert már tele volt",
+          "Mert a nagymama nem kínálta"
+        ],
+        "why": "まだ十七歳[じゅうななさい]ですから、飲[の]みませんでした: a まだ = „még (csak)\"."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„A tanár kijavította a fogalmazásomat.\" (tisztelettel) Mi hiányzik?",
+      "jp": "先生[せんせい]が作文[さくぶん]を直[なお]して＿。",
+      "a": "くださいました",
+      "wrong": [
+        "いただきました",
+        "さしあげました",
+        "あげました"
+      ],
+      "why": "A tanár az alany (が), nekem tette: てくださいました."
+    },
+    {
+      "point": 1,
+      "q": "„A tanár úr tanított japánra.\" Mi hiányzik?",
+      "jp": "先生[せんせい]＿日本語[にほんご]を教[おし]えていただきました。",
+      "a": "に",
+      "wrong": [
+        "が",
+        "を",
+        "で"
+      ],
+      "why": "A ていただきます mellett a segítő に-t kap."
+    },
+    {
+      "point": 3,
+      "q": "Melyik a legudvariasabb kérés?",
+      "a": "教[おし]えていただけませんか。",
+      "wrong": [
+        "教[おし]えてください。",
+        "教[おし]えてくれませんか。",
+        "教[おし]えて。"
+      ],
+      "why": "Minél közvetettebb, annál udvariasabb: ～ていただけませんか."
+    },
+    {
+      "point": 4,
+      "q": "„Szeretek főzni.\" Mi hiányzik?",
+      "jp": "料理[りょうり]を作[つく]る＿が好[す]きです。",
+      "a": "の",
+      "wrong": [
+        "を",
+        "に",
+        "と"
+      ],
+      "why": "A の főnévvé teszi az igét: 作[つく]るのが好[す]き."
+    },
+    {
+      "point": 4,
+      "q": "„Elfelejtettem elhozni a leckét.\" Mi hiányzik?",
+      "jp": "宿題[しゅくだい]を持[も]ってくるの＿忘[わす]れました。",
+      "a": "を",
+      "wrong": [
+        "が",
+        "に",
+        "で"
+      ],
+      "why": "A の-val főnevesített rész a 忘[わす]れました tárgya: を."
+    },
+    {
+      "point": 5,
+      "q": "„Még van idő.\" Mi hiányzik?",
+      "jp": "＿時間[じかん]があります。",
+      "a": "まだ",
+      "wrong": [
+        "もう",
+        "しか",
+        "だけ"
+      ],
+      "why": "まだ + állítás = még (mindig)."
+    },
+    {
+      "point": 5,
+      "q": "Mit jelent: もう時間[じかん]がありません。",
+      "a": "Már nincs idő.",
+      "wrong": [
+        "Még van idő.",
+        "Még nincs itt az ideje.",
+        "Már van időm."
+      ],
+      "why": "もう + tagadás = már nem."
+    },
+    {
+      "point": 7,
+      "q": "„Ez a szék fából készül.\" Mi hiányzik?",
+      "jp": "このいすは木[き]＿作[つく]ります。",
+      "a": "で",
+      "wrong": [
+        "に",
+        "を",
+        "が"
+      ],
+      "why": "A felismerhető anyag で-t kap."
+    },
+    {
+      "point": 7,
+      "q": "„A japán szaké rizsből készül.\" Mi hiányzik?",
+      "jp": "日本[にほん]のお酒[さけ]は米[こめ]＿作[つく]ります。",
+      "a": "から",
+      "wrong": [
+        "まで",
+        "より",
+        "へ"
+      ],
+      "why": "Az átalakuló alapanyag から-t kap."
+    },
+    {
+      "point": 3,
+      "q": "Mit jelent: ちょっと手伝[てつだ]ってくれませんか。",
+      "a": "Segítenél egy kicsit?",
+      "wrong": [
+        "Segítsek egy kicsit?",
+        "Miért nem segítettél?",
+        "Köszi, hogy segítettél."
+      ],
+      "why": "～てくれませんか: kérés, hogy tegyen meg nekem valamit."
+    },
+    {
+      "point": 1,
+      "q": "„A tanár úr megnézte a fogalmazásomat.\" Te vagy az alany. Mi hiányzik?",
+      "jp": "私[わたし]は先生[せんせい]に作文[さくぶん]を見[み]て＿。",
+      "a": "いただきました",
+      "wrong": [
+        "くださいました",
+        "さしあげました",
+        "くれました"
+      ],
+      "why": "Ha te vagy az alany, és a tanár に-t kap, az ige ていただきます."
+    },
+    {
+      "point": 2,
+      "q": "Miért kényes szemtől szemben a てさしあげます?",
+      "a": "Mert a szívesség hangoztatása fölényesnek hat.",
+      "wrong": [
+        "Mert csak írásban használható.",
+        "Mert csak családtagnak mondható.",
+        "Mert nincs múlt ideje."
+      ],
+      "why": "Aki kimondja, hogy szívességet tesz, az a másikat rászorulónak mutatja. Helyette: 持[も]ちましょうか."
+    },
+    {
+      "point": 3,
+      "q": "„Beszélne egy kicsit lassabban?\" (a tanárodnak) Mi hiányzik?",
+      "jp": "もう少[すこ]しゆっくり話[はな]して＿。",
+      "a": "いただけませんか",
+      "wrong": [
+        "いただきませんか",
+        "あげませんか",
+        "おきませんか"
+      ],
+      "why": "Udvarias kérés: て-alak + いただけませんか (ható alak, tagadó kérdés)."
+    },
+    {
+      "point": 4,
+      "q": "Melyik mondat helyes: „A hobbim az úszás.\"",
+      "a": "趣味[しゅみ]は泳[およ]ぐことです。",
+      "wrong": [
+        "趣味[しゅみ]は泳[およ]ぐのです。",
+        "趣味[しゅみ]は泳[およ]ぎますことです。",
+        "趣味[しゅみ]は泳[およ]ぐです。"
+      ],
+      "why": "A です előtt こと áll, és előtte rövid alak."
+    },
+    {
+      "point": 6,
+      "q": "„Parancsol még egy csésze kávét?\" Mi hiányzik?",
+      "jp": "コーヒーを＿一杯[いっぱい]いかがですか。",
+      "a": "もう",
+      "wrong": [
+        "まだ",
+        "もっと",
+        "よく"
+      ],
+      "why": "Mennyiség előtt a もう jelenti azt: „még egy\"."
+    },
+    {
+      "point": 6,
+      "q": "Mit jelent: おなかがいっぱいです。",
+      "a": "Tele vagyok.",
+      "wrong": [
+        "Éhes vagyok.",
+        "Kérek még egy tányérral.",
+        "Fáj a hasam."
+      ],
+      "why": "Az いっぱい határozóként „tele\"-t jelent."
+    },
+    {
+      "point": 7,
+      "q": "Mit jelent: 何[なに]で作[つく]るんですか。",
+      "a": "Miből készül?",
+      "wrong": [
+        "Miért készíted?",
+        "Ki készíti?",
+        "Mikor készül el?"
+      ],
+      "why": "A で az alapanyagot jelöli; なにで = „miből, mivel\"."
+    },
+    {
+      "point": 5,
+      "q": "„Az öcsém még mindig alszik.\" Mi hiányzik?",
+      "jp": "弟[おとうと]は＿寝[ね]ています。",
+      "a": "まだ",
+      "wrong": [
+        "もう",
+        "また",
+        "よく"
+      ],
+      "why": "A まだ + állítás: az állapot nem változott, még tart."
+    },
+    {
+      "q": "Hogyan hárítod el udvariasan a repetát?",
+      "a": "もうけっこうです。",
+      "wrong": [
+        "まだけっこうです。",
+        "もういかがですか。",
+        "まだいただきます。"
+      ],
+      "why": "もうけっこうです = „köszönöm, már elég\"."
+    },
+    {
+      "point": 1,
+      "q": "Egy idegennek mesélsz az édesanyádról. Melyik mondat a helyes?",
+      "a": "母[はは]が作[つく]ってくれました。",
+      "wrong": [
+        "母[はは]が作[つく]ってくださいました。",
+        "お母[かあ]さんが作[つく]ってくださいました。",
+        "母[はは]に作[つく]ってさしあげました。"
+      ],
+      "why": "A saját családodról kifelé beszélve nem használsz tiszteleti alakot."
+    }
+  ]
+}

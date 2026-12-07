@@ -1,0 +1,1265 @@
+{
+  "id": "l36",
+  "no": 36,
+  "book": "Dekiru 2",
+  "title": "Rendezvény",
+  "lead": "Megtanulod a szenvedő alakot, és azt, hogyan beszélsz vele eseményekről, épületekről, alkotásokról; megadsz egy hozzávetőleges időszakot, laza javaslatot teszel, rendezvényt hirdetsz meg, és levezetsz egy programot.",
+  "cando": [
+    "Elkészíted egy rendezvény ismertetőjét.",
+    "Műsorvezetőként megnyitsz, levezetsz és lezársz egy programot.",
+    "Bemutatsz egy épületet vagy nevezetességet: mikor épült, ki tervezte.",
+    "Megértesz egy időjárás-jelentést vagy ismertetőt, amely szenvedő alakot használ."
+  ],
+  "intro": [
+    "Ebben a leckében a japán ige egyik legfontosabb alakját tanulod meg: a <b>szenvedő alakot</b>. A magyarban ritka („megépíttetett\"), a japánban mindennapos. Akkor használják, amikor nem az a fontos, <b>ki</b> csinálja, hanem az, <b>mi történik</b>: a templomot 1200-ban építették, a koncertet jövő héten rendezik, ezt a könyvet világszerte olvassák.",
+    "Magyarul ilyenkor általános alanyt mondunk („építették\", „rendezik\"). Japánul a dolog lesz az alany, és az ige szenvedő alakba kerül: 建[た]てられました, 行[おこな]われます. Ismertetők, hírek, útikönyvek, előadások nyelve ez — ezért a lecke helyzete is egy rendezvény és egy előadás.",
+    "Mellette két kisebb eszközt tanulsz: a <b>～から～にかけて</b> hozzávetőleges sávot ad meg időben vagy térben (az időjárás-jelentés kedvence), a <b>～でも</b> pedig laza javaslatot tesz: „igyunk egy teát vagy valamit\"."
+  ],
+  "dialogue": {
+    "title": "Magyar est az egyetemen",
+    "scene": "Jui egyetemén magyar estet rendeznek. Jui a műsorvezető, Anna a budapesti Országházról tart rövid előadást.",
+    "lines": [
+      {
+        "who": "Jui",
+        "jp": "みなさん、今日[きょう]はお忙[いそが]しいところ、来[き]ていただいてありがとうございます。",
+        "romaji": "Mina-san, kyō wa o-isogashii tokoro, kite itadaite arigatō gozaimasu.",
+        "hu": "Köszönöm mindenkinek, hogy a sok dolga mellett eljött."
+      },
+      {
+        "who": "Jui",
+        "jp": "これから「ハンガリーの夕[ゆう]べ」を始[はじ]めたいと思[おも]います。司会[しかい]のユイです。",
+        "romaji": "Kore kara \"Hangarī no yūbe\" o hajimetai to omoimasu. Shikai no Yui desu.",
+        "hu": "Ezennel megnyitom a magyar estet. Jui vagyok, a mai műsorvezető."
+      },
+      {
+        "who": "Jui",
+        "jp": "まず、アンナさんがブダペストについて発表[はっぴょう]します。そのあと、お茶[ちゃ]でも飲[の]みながら、自由[じゆう]に話[はな]しましょう。",
+        "romaji": "Mazu, Anna-san ga Budapesuto ni tsuite happyō shimasu. Sono ato, o-cha demo nominagara, jiyū ni hanashimashō.",
+        "hu": "Először Anna beszél Budapestről. Utána egy tea mellett kötetlenül beszélgetünk."
+      },
+      {
+        "who": "Anna",
+        "jp": "今日[きょう]はブダペストの国会議事堂[こっかいぎじどう]についてご紹介[しょうかい]します。この写真[しゃしん]を見[み]てください。",
+        "romaji": "Kyō wa Budapesuto no Kokkai Gijidō ni tsuite go-shōkai shimasu. Kono shashin o mite kudasai.",
+        "hu": "Ma a budapesti Országházat mutatom be. Nézzék meg ezt a fényképet!"
+      },
+      {
+        "who": "Anna",
+        "jp": "この建物[たてもの]は十九世紀[じゅうきゅうせいき]の終[お]わりから二十世紀[にじっせいき]のはじめにかけて建[た]てられました。",
+        "romaji": "Kono tatemono wa jūkyū-seiki no owari kara nijisseiki no hajime ni kakete tateraremashita.",
+        "hu": "Ez az épület a 19. század végétől a 20. század elejéig épült."
+      },
+      {
+        "who": "Anna",
+        "jp": "シュタインドル・イムレという建築家[けんちくか]によって設計[せっけい]されました。",
+        "romaji": "Shutaindoru Imure to iu kenchikuka ni yotte sekkei saremashita.",
+        "hu": "Egy Steindl Imre nevű építész tervezte."
+      },
+      {
+        "who": "Anna",
+        "jp": "一九八七年[せんきゅうひゃくはちじゅうしちねん]に、ドナウ川[がわ]の岸[きし]といっしょに世界遺産[せかいいさん]に登録[とうろく]されました。",
+        "romaji": "Sen kyūhyaku hachijū shichi-nen ni, Donau-gawa no kishi to issho ni sekai isan ni tōroku saremashita.",
+        "hu": "1987-ben a Duna-parttal együtt felvették a világörökség listájára."
+      },
+      {
+        "who": "Anna",
+        "jp": "夜[よる]はライトアップされて、とてもきれいです。ぜひ見[み]に来[き]てください。",
+        "romaji": "Yoru wa raitoappu sarete, totemo kirei desu. Zehi mi ni kite kudasai.",
+        "hu": "Éjszaka kivilágítják, és nagyon szép. Jöjjenek el megnézni!"
+      },
+      {
+        "who": "Jui",
+        "jp": "アンナさん、ありがとうございました。ご質問[しつもん]がありましたら、どうぞ。",
+        "romaji": "Anna-san, arigatō gozaimashita. Go-shitsumon ga arimashitara, dōzo.",
+        "hu": "Köszönjük, Anna. Ha van kérdésük, tessék!"
+      },
+      {
+        "who": "Ken",
+        "jp": "中[なか]は見学[けんがく]できますか。",
+        "romaji": "Naka wa kengaku dekimasu ka.",
+        "hu": "Belülről is meg lehet nézni?"
+      },
+      {
+        "who": "Anna",
+        "jp": "はい。毎日[まいにち]見学[けんがく]ツアーが行[おこな]われています。日本語[にほんご]の案内[あんない]もありますよ。",
+        "romaji": "Hai. Mainichi kengaku tsuā ga okonawarete imasu. Nihongo no annai mo arimasu yo.",
+        "hu": "Igen. Mindennap tartanak vezetett látogatást. Japán nyelvű tájékoztató is van."
+      },
+      {
+        "who": "Jui",
+        "jp": "ほかにご質問[しつもん]はありませんか。では、これで発表[はっぴょう]を終[お]わります。",
+        "romaji": "Hoka ni go-shitsumon wa arimasen ka. Dewa, kore de happyō o owarimasu.",
+        "hu": "Van még kérdés? Akkor ezzel az előadást lezárom."
+      },
+      {
+        "who": "Jui",
+        "jp": "お菓子[かし]も用意[ようい]してありますので、どうぞごゆっくり。",
+        "romaji": "O-kashi mo yōi shite arimasu node, dōzo go-yukkuri.",
+        "hu": "Süteménnyel is készültünk: érezzék jól magukat!"
+      }
+    ],
+    "notes": [
+      "A műsorvezető nyitómondata: <b>お忙[いそが]しいところ、来[き]ていただいて…</b> — „elfoglaltságuk ellenére megtiszteltek\". A ところ itt helyzetet jelent.",
+      "A <b>始[はじ]めたいと思[おも]います</b> szerény bejelentés: nem „megkezdem\", hanem „szeretném megkezdeni\".",
+      "Öt szenvedő alak: <b>建[た]てられました</b> (építették), <b>設計[せっけい]されました</b> (tervezték), <b>登録[とうろく]されました</b> (felvették), <b>ライトアップされて</b> (kivilágítják), <b>行[おこな]われています</b> (tartják). Egyiknél sem fontos, ki teszi.",
+      "A tervezőt <b>によって</b> jelöli: alkotás létrehozójánál ez áll.",
+      "Az <b>お茶[ちゃ]でも</b> laza javaslat: „egy tea vagy valami mellett\".",
+      "A <b>～から～にかけて</b> azért jó ide, mert az építkezés évtizedekig tartott: nincs éles kezdő- és végpont."
+    ]
+  },
+  "points": [
+    {
+      "title": "A szenvedő alak képzése",
+      "sub": "～れます・～られます",
+      "pattern": "1. csoport: u-hang → a-hang + れます · 2. csoport: る → られます",
+      "body": "Az 1. csoportnál ugyanaz a tő, mint a ない-alakban: 書[か]く → 書[か]<b>か</b>れます, 読[よ]む → 読[よ]<b>ま</b>れます, 言[い]う → 言[い]<b>わ</b>れます. A 2. csoportnál る → られます (ez megegyezik a ható alakkal). Rendhagyó: します → されます, 来[き]ます → 来[こ]られます.",
+      "more": [
+        "Az <b>1. csoportban</b> a szótári alak utolsó szótagja az a-sorba lép, és れる járul hozzá: ugyanaz a tő, mint a ない-alakban. く → かれる, む → まれる, す → される. Az う-ra végződő igéknél わ lesz: 買[か]う → 買[か]<b>わ</b>れる.",
+        "A <b>2. csoportban</b> a る helyére られる kerül. Ez ugyanaz, mint a ható alak: 食[た]べられます jelentheti azt is, „meg tudja enni\", azt is, „megeszik\". A mondat többi része dönti el.",
+        "Rendhagyók: する → <b>される</b>, 来[く]る → <b>来[こ]られる</b>.",
+        "A kapott ige 2. csoportú, és úgy is ragozódik: 書[か]かれる, 書[か]かれます, 書[か]かれない, 書[か]かれた, 書[か]かれて."
+      ],
+      "tables": [
+        {
+          "caption": "A szenvedő alak képzése",
+          "head": [
+            "Csoport",
+            "Szótári alak",
+            "Szenvedő alak"
+          ],
+          "rows": [
+            [
+              "1.",
+              "か<b>く</b>",
+              "か<b>かれる</b>"
+            ],
+            [
+              "1.",
+              "よ<b>む</b>",
+              "よ<b>まれる</b>"
+            ],
+            [
+              "1.",
+              "はな<b>す</b>",
+              "はな<b>される</b>"
+            ],
+            [
+              "1.",
+              "つく<b>る</b>",
+              "つく<b>られる</b>"
+            ],
+            [
+              "1.",
+              "よ<b>ぶ</b>",
+              "よ<b>ばれる</b>"
+            ],
+            [
+              "1.",
+              "か<b>う</b>",
+              "か<b>われる</b>"
+            ],
+            [
+              "1.",
+              "ま<b>つ</b>",
+              "ま<b>たれる</b>"
+            ],
+            [
+              "2.",
+              "たべ<b>る</b>",
+              "たべ<b>られる</b>"
+            ],
+            [
+              "2.",
+              "み<b>る</b>",
+              "み<b>られる</b>"
+            ],
+            [
+              "rendhagyó",
+              "する",
+              "<b>される</b>"
+            ],
+            [
+              "rendhagyó",
+              "くる",
+              "<b>こられる</b>"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "この本[ほん]は世界中[せかいじゅう]で読[よ]まれています。",
+          "romaji": "Kono hon wa sekaijū de yomarete imasu.",
+          "hu": "Ezt a könyvet világszerte olvassák."
+        },
+        {
+          "jp": "日本[にほん]では米[こめ]がたくさん食[た]べられています。",
+          "romaji": "Nihon de wa kome ga takusan taberarete imasu.",
+          "hu": "Japánban sok rizst esznek."
+        },
+        {
+          "jp": "この歌[うた]は若[わか]い人[ひと]によく歌[うた]われています。",
+          "romaji": "Kono uta wa wakai hito ni yoku utawarete imasu.",
+          "hu": "Ezt a dalt a fiatalok gyakran éneklik."
+        },
+        {
+          "jp": "英語[えいご]は世界中[せかいじゅう]で話[はな]されています。",
+          "romaji": "Eigo wa sekaijū de hanasarete imasu.",
+          "hu": "Angolul az egész világon beszélnek."
+        },
+        {
+          "jp": "この言葉[ことば]は今[いま]はあまり使[つか]われていません。",
+          "romaji": "Kono kotoba wa ima wa amari tsukawarete imasen.",
+          "hu": "Ezt a szót ma már nem nagyon használják."
+        },
+        {
+          "jp": "入口[いりぐち]に「禁煙[きんえん]」と書[か]かれています。",
+          "romaji": "Iriguchi ni \"kin'en\" to kakarete imasu.",
+          "hu": "A bejáratnál ki van írva: „Tilos a dohányzás\"."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "この本[ほん]はよく読[よ]められています。",
+          "good": "この本[ほん]はよく読[よ]まれています。",
+          "why": "Az 1. csoportban a-sor + れる: 読[よ]む → 読[よ]まれる. A られる a 2. csoport képzője."
+        },
+        {
+          "bad": "この店[みせ]でよく買[か]あれています。",
+          "good": "この店[みせ]でよく買[か]われています。",
+          "why": "Az う végű igéknél わ lesz: 買[か]う → 買[か]われる."
+        }
+      ]
+    },
+    {
+      "title": "Szenvedő mondat: dolog az alany",
+      "sub": "megrendezik, megépítették",
+      "pattern": "A は / が + szenvedő ige",
+      "body": "Ha az esemény vagy a tárgy a fontos, nem az, aki csinálja, az lesz az alany. Hírekben, ismertetőkben, leírásokban gyakori. Magyarul többnyire általános alanyú mondattal adjuk vissza.",
+      "more": [
+        "A cselekvő mondat <b>tárgya</b> lesz a szenvedő mondat <b>alanya</b>: を helyett は vagy が áll. Aki csinálja, az többnyire ki sem derül — ismeretlen, magától értetődő, vagy nem érdekes.",
+        "Jellemző témák: <b>események</b> (行[おこな]われます, 開[ひら]かれます), <b>épületek</b> (建[た]てられました), <b>termékek</b> (作[つく]られています, 売[う]られています), <b>nyelv</b> (話[はな]されています), <b>felfedezések</b> (発見[はっけん]されました).",
+        "A közvélekedést is szenvedő alak fejezi ki: <b>～と言[い]われています</b> („azt mondják, hogy…\"), <b>～と呼[よ]ばれています</b> („úgy hívják\"), ～と考[かんが]えられています („úgy tartják\").",
+        "Magyarra általános alannyal fordítjuk: „építették\", „tartják\", „beszélik\"."
+      ],
+      "tables": [
+        {
+          "caption": "Cselekvő mondatból szenvedő",
+          "head": [
+            "Cselekvő",
+            "Szenvedő"
+          ],
+          "rows": [
+            [
+              "おてら<b>を</b> たてました。",
+              "おてら<b>が</b> たてられました。"
+            ],
+            [
+              "かいぎ<b>を</b> おこないます。",
+              "かいぎ<b>が</b> おこなわれます。"
+            ],
+            [
+              "この ほん<b>を</b> よんでいます。",
+              "この ほん<b>は</b> よまれています。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "会議[かいぎ]は三時[さんじ]から行[おこな]われます。",
+          "romaji": "Kaigi wa sanji kara okonawaremasu.",
+          "hu": "A megbeszélést háromtól tartják."
+        },
+        {
+          "jp": "コンサートは来月[らいげつ]開[ひら]かれます。",
+          "romaji": "Konsāto wa raigetsu hirakaremasu.",
+          "hu": "A koncertet jövő hónapban rendezik."
+        },
+        {
+          "jp": "この寺[てら]は五百年前[ごひゃくねんまえ]に建[た]てられました。",
+          "romaji": "Kono tera wa gohyakunen mae ni tateraremashita.",
+          "hu": "Ezt a templomot ötszáz éve építették."
+        },
+        {
+          "jp": "この雑誌[ざっし]は毎月[まいつき]十五日[じゅうごにち]に発売[はつばい]されます。",
+          "romaji": "Kono zasshi wa maitsuki jūgonichi ni hatsubai saremasu.",
+          "hu": "Ez a folyóirat minden hónap tizenötödikén jelenik meg."
+        },
+        {
+          "jp": "オリンピックは四年[よねん]に一度[いちど]開[ひら]かれます。",
+          "romaji": "Orinpikku wa yonen ni ichido hirakaremasu.",
+          "hu": "Az olimpiát négyévente rendezik meg."
+        },
+        {
+          "jp": "日本[にほん]の車[くるま]は世界中[せかいじゅう]に輸出[ゆしゅつ]されています。",
+          "romaji": "Nihon no kuruma wa sekaijū ni yushutsu sarete imasu.",
+          "hu": "A japán autókat az egész világra exportálják."
+        },
+        {
+          "jp": "東京[とうきょう]は昔[むかし]「江戸[えど]」と呼[よ]ばれていました。",
+          "romaji": "Tōkyō wa mukashi \"Edo\" to yobarete imashita.",
+          "hu": "Tokiót régen Edónak hívták."
+        },
+        {
+          "jp": "富士山[ふじさん]は日本[にほん]のシンボルだと言[い]われています。",
+          "romaji": "Fujisan wa Nihon no shinboru da to iwarete imasu.",
+          "hu": "A Fudzsit Japán jelképének tartják."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "この寺[てら]を五百年前[ごひゃくねんまえ]に建[た]てられました。",
+          "good": "この寺[てら]は五百年前[ごひゃくねんまえ]に建[た]てられました。",
+          "why": "Szenvedő mondatban a dolog az alany: は vagy が, nem を."
+        }
+      ]
+    },
+    {
+      "title": "～によって (alkotó)",
+      "sub": "ki készítette",
+      "pattern": "A は B によって + szenvedő ige",
+      "body": "Műalkotás, épület, találmány létrehozóját szenvedő mondatban a <b>によって</b> jelöli (nem a sima に).",
+      "more": [
+        "A szenvedő mondatban a cselekvőt rendszerint <b>に</b> jelöli (ezt a következő leckében gyakorlod). Van azonban egy igecsoport, amelynél に helyett <b>によって</b> áll: az <b>alkotás igéi</b> — 作[つく]る, 書[か]く, 建[た]てる, 設計[せっけい]する, 発明[はつめい]する, 発見[はっけん]する.",
+        "Ezeknél a に félreérthető volna (azt is jelenthetné, „valakinek a számára\"), ezért a létrehozót a によって emeli ki.",
+        "Hivatalos, írott szövegben a によって más igéknél is megjelenik a cselekvő jelölésére."
+      ],
+      "examples": [
+        {
+          "jp": "この絵[え]はピカソによってかかれました。",
+          "romaji": "Kono e wa Pikaso ni yotte kakaremashita.",
+          "hu": "Ezt a képet Picasso festette."
+        },
+        {
+          "jp": "この建物[たてもの]は有名[ゆうめい]な建築家[けんちくか]によって設計[せっけい]されました。",
+          "romaji": "Kono tatemono wa yūmei na kenchikuka ni yotte sekkei saremashita.",
+          "hu": "Ezt az épületet egy híres építész tervezte."
+        },
+        {
+          "jp": "電話[でんわ]はベルによって発明[はつめい]されました。",
+          "romaji": "Denwa wa Beru ni yotte hatsumei saremashita.",
+          "hu": "A telefont Bell találta fel."
+        },
+        {
+          "jp": "「源氏物語[げんじものがたり]」は紫式部[むらさきしきぶ]によって書[か]かれました。",
+          "romaji": "\"Genji Monogatari\" wa Murasaki Shikibu ni yotte kakaremashita.",
+          "hu": "A Gendzsi regényét Muraszaki Sikibu írta."
+        },
+        {
+          "jp": "アメリカ大陸[たいりく]はコロンブスによって発見[はっけん]されました。",
+          "romaji": "Amerika tairiku wa Koronbusu ni yotte hakken saremashita.",
+          "hu": "Amerikát Kolumbusz fedezte fel."
+        },
+        {
+          "jp": "この曲[きょく]はバルトークによって作[つく]られました。",
+          "romaji": "Kono kyoku wa Barutōku ni yotte tsukuraremashita.",
+          "hu": "Ezt a darabot Bartók szerezte."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "この絵[え]はピカソにかかれました。",
+          "good": "この絵[え]はピカソによってかかれました。",
+          "why": "Alkotás létrehozóját によって jelöli."
+        }
+      ]
+    },
+    {
+      "title": "～から～にかけて",
+      "sub": "…-tól nagyjából …-ig",
+      "pattern": "A から B にかけて",
+      "body": "Időben vagy térben összefüggő sávot jelöl, pontos határok nélkül. A から～まで pontos kezdő- és végpontot ad.",
+      "more": [
+        "A <b>から～まで</b> pontos határokat ad: mettől meddig. A <b>から～にかけて</b> elmosódó sávot: „nagyjából ettől addig\", és azt sugallja, hogy a jelenség a <b>teljes sávban</b> tart vagy előfordul.",
+        "Időre és térre egyaránt jó. Tipikus terepe az időjárás, az évszakok, a történelmi korszakok, a földrajzi területek.",
+        "Főnév előtt: ～から～<b>にかけての</b> + főnév.",
+        "Pontos kezdetű és végű, szándékos cselekvésre (munkaidő, nyitvatartás) nem való: arra まで kell."
+      ],
+      "tables": [
+        {
+          "caption": "まで és にかけて",
+          "head": [
+            "",
+            "Mit jelent?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "から～まで",
+              "pontos határok",
+              "くじから ごじ<b>まで</b> はたらきます。"
+            ],
+            [
+              "から～にかけて",
+              "hozzávetőleges, összefüggő sáv",
+              "ろくがつから しちがつ<b>にかけて</b> あめが おおいです。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "六月[ろくがつ]から七月[しちがつ]にかけて、雨[あめ]が多[おお]いです。",
+          "romaji": "Rokugatsu kara shichigatsu ni kakete, ame ga ōi desu.",
+          "hu": "Júniustól júliusig sok az eső."
+        },
+        {
+          "jp": "東京[とうきょう]から横浜[よこはま]にかけて、道[みち]が込[こ]んでいます。",
+          "romaji": "Tōkyō kara Yokohama ni kakete, michi ga konde imasu.",
+          "hu": "Tokiótól Jokohamáig zsúfolt az út."
+        },
+        {
+          "jp": "夜[よる]から朝[あさ]にかけて、雪[ゆき]が降[ふ]りました。",
+          "romaji": "Yoru kara asa ni kakete, yuki ga furimashita.",
+          "hu": "Éjszakától reggelig havazott."
+        },
+        {
+          "jp": "今夜[こんや]から明日[あした]にかけて、強[つよ]い風[かぜ]が吹[ふ]くでしょう。",
+          "romaji": "Kon'ya kara ashita ni kakete, tsuyoi kaze ga fuku deshō.",
+          "hu": "Ma estétől holnapig várhatóan erős szél fúj."
+        },
+        {
+          "jp": "大阪[おおさか]から京都[きょうと]にかけて、雨[あめ]が降[ふ]っています。",
+          "romaji": "Ōsaka kara Kyōto ni kakete, ame ga futte imasu.",
+          "hu": "Oszakától Kiotóig esik az eső."
+        },
+        {
+          "jp": "十一月[じゅういちがつ]から十二月[じゅうにがつ]にかけて、紅葉[こうよう]がきれいです。",
+          "romaji": "Jūichigatsu kara jūnigatsu ni kakete, kōyō ga kirei desu.",
+          "hu": "Novembertől decemberig szép az őszi lombszíneződés."
+        },
+        {
+          "jp": "夏[なつ]から秋[あき]にかけての台風[たいふう]に気[き]をつけてください。",
+          "romaji": "Natsu kara aki ni kakete no taifū ni ki o tsukete kudasai.",
+          "hu": "Vigyázzon a nyártól őszig tartó tájfunokra!"
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "九時[くじ]から五時[ごじ]にかけて働[はたら]きます。",
+          "good": "九時[くじ]から五時[ごじ]まで働[はたら]きます。",
+          "why": "Pontos kezdő- és végpontnál まで kell."
+        }
+      ]
+    },
+    {
+      "title": "～でも",
+      "sub": "például… · még … is",
+      "pattern": "főnév + でも",
+      "body": "Javaslatban laza példát ad („teát vagy valamit\"). Állításban szélső esetet emel ki: „még ő is\".",
+      "more": [
+        "A javaslat でも-je <b>puhít</b>: nem azt mondja, „igyunk teát\", hanem „igyunk egy teát vagy valamit\". A választást a másikra hagyja, ezért udvariasabb.",
+        "A を és a が helyére lép (お茶[ちゃ]を → お茶[ちゃ]でも); a többi partikula után áll: 公園[こうえん]<b>にでも</b>行[い]きましょう.",
+        "A でも négyféle lehet; ne keverd őket. Mondat elején: „de\". Főnév után állításban: „még … is\". Kérdőszó után: „bármi\". Javaslatban: „vagy valami\"."
+      ],
+      "tables": [
+        {
+          "caption": "A négy でも",
+          "head": [
+            "Hol áll?",
+            "Jelentés",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "mondat elején",
+              "de",
+              "<b>でも</b>、たかいです。"
+            ],
+            [
+              "főnév után, javaslatban",
+              "vagy valami",
+              "おちゃ<b>でも</b> のみませんか。"
+            ],
+            [
+              "főnév után, állításban",
+              "még … is",
+              "こども<b>でも</b> わかります。"
+            ],
+            [
+              "kérdőszó után",
+              "bármi, bármikor",
+              "なん<b>でも</b> たべます。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "お茶[ちゃ]でも飲[の]みませんか。",
+          "romaji": "Ocha demo nomimasen ka.",
+          "hu": "Nem iszunk egy teát vagy valamit?"
+        },
+        {
+          "jp": "映画[えいが]でも見[み]に行[い]きましょうか。",
+          "romaji": "Eiga demo mi ni ikimashō ka.",
+          "hu": "Menjünk el például moziba?"
+        },
+        {
+          "jp": "この問題[もんだい]は子[こ]どもでもわかります。",
+          "romaji": "Kono mondai wa kodomo demo wakarimasu.",
+          "hu": "Ezt a feladatot még egy gyerek is érti."
+        },
+        {
+          "jp": "コーヒーでもいかがですか。",
+          "romaji": "Kōhī demo ikaga desu ka.",
+          "hu": "Parancsol egy kávét vagy valamit?"
+        },
+        {
+          "jp": "日曜日[にちようび]にでも会[あ]いませんか。",
+          "romaji": "Nichiyōbi ni demo aimasen ka.",
+          "hu": "Nem találkozunk mondjuk vasárnap?"
+        },
+        {
+          "jp": "公園[こうえん]にでも行[い]きましょうか。",
+          "romaji": "Kōen ni demo ikimashō ka.",
+          "hu": "Menjünk el például a parkba?"
+        },
+        {
+          "jp": "何[なん]でも食[た]べられます。",
+          "romaji": "Nan demo taberaremasu.",
+          "hu": "Bármit megeszem."
+        }
+      ]
+    },
+    {
+      "title": "お知[し]らせ",
+      "sub": "rendezvény meghirdetése",
+      "pattern": "日時[にちじ] · 場所[ばしょ] · 内容[ないよう] · 参加費[さんかひ] · 連絡先[れんらくさき]",
+      "body": "A japán hirdetmény, plakát, meghívó mindig ugyanazokra a kérdésekre felel, ugyanabban a rendben: mikor, hol, mi lesz, mennyibe kerül, kit lehet keresni.",
+      "more": [
+        "A szöveg rövid mondatokból és címszavakból áll. A nyitómondat: <b>～を行[おこな]います</b> („megtartjuk a…\"). A záró: <b>ぜひ来[き]てください</b> („jöjjenek el mindenképp\").",
+        "A vendéget tisztelettel szólítja meg: 来[く]る人[ひと] helyett <b>来[く]る方[かた]</b>, 連絡[れんらく]してください helyett <b>ご連絡[れんらく]ください</b>.",
+        "Hasznos kiegészítés: ha a helyszínt nehéz megtalálni, megadod, hol és mikor várjátok a vendégeket."
+      ],
+      "tables": [
+        {
+          "caption": "A hirdetmény rovatai",
+          "head": [
+            "Rovat",
+            "Jelentés",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "日時[にちじ]",
+              "időpont",
+              "11月[がつ]30日[にち] 18:00～"
+            ],
+            [
+              "場所[ばしょ]",
+              "helyszín",
+              "大学[だいがく]の食堂[しょくどう]"
+            ],
+            [
+              "内容[ないよう]",
+              "program",
+              "発表[はっぴょう]とフリートーク"
+            ],
+            [
+              "参加費[さんかひ]",
+              "részvételi díj",
+              "無料[むりょう]"
+            ],
+            [
+              "持[も]ち物[もの]",
+              "mit hozz magaddal",
+              "飲[の]み物[もの]"
+            ],
+            [
+              "定員[ていいん]",
+              "létszám",
+              "30人[にん]"
+            ],
+            [
+              "連絡先[れんらくさき]",
+              "elérhetőség",
+              "メールアドレス"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "十一月三十日[じゅういちがつさんじゅうにち]に「ハンガリーの夕[ゆう]べ」を行[おこな]います。",
+          "romaji": "Jūichigatsu sanjūnichi ni \"Hangarī no yūbe\" o okonaimasu.",
+          "hu": "November 30-án magyar estet tartunk."
+        },
+        {
+          "jp": "場所[ばしょ]は大学[だいがく]の食堂[しょくどう]です。",
+          "romaji": "Basho wa daigaku no shokudō desu.",
+          "hu": "A helyszín az egyetem menzája."
+        },
+        {
+          "jp": "参加費[さんかひ]は無料[むりょう]です。",
+          "romaji": "Sankahi wa muryō desu.",
+          "hu": "A részvétel ingyenes."
+        },
+        {
+          "jp": "参加[さんか]したい方[かた]は、金曜日[きんようび]までにご連絡[れんらく]ください。",
+          "romaji": "Sanka shitai kata wa, kin'yōbi made ni go-renraku kudasai.",
+          "hu": "Aki részt szeretne venni, péntekig jelentkezzen!"
+        },
+        {
+          "jp": "場所[ばしょ]がわからない方[かた]は、駅[えき]の改札[かいさつ]でお待[ま]ちください。",
+          "romaji": "Basho ga wakaranai kata wa, eki no kaisatsu de o-machi kudasai.",
+          "hu": "Aki nem ismeri a helyszínt, az állomás kapujánál várjon!"
+        }
+      ],
+      "notes": [
+        "A 方[かた] (ember) nem azonos a 35. lecke ～方[かた] („mód\") szavával, de az írásjegyük ugyanaz."
+      ]
+    },
+    {
+      "title": "司会[しかい]のことば",
+      "sub": "hogyan vezess le egy programot?",
+      "pattern": "megnyitás → program → felkonferálás → kérdések → zárás",
+      "body": "A műsorvezető mondatai készen kaphatók: megnyitja az eseményt, ismerteti a programot, felkéri az előadót, kérdéseket kér, továbblép, és lezár.",
+      "more": [
+        "A hangnem nagyon udvarias, de a mondatok rövidek. A szándékot szerényen jelenti be: ～たいと思[おも]います („szeretném…\").",
+        "A közönség kérdéseit és véleményét tiszteleti előtag jelöli: <b>ご</b>質問[しつもん], <b>ご</b>意見[いけん].",
+        "Ha kifutsz az időből: お話[はなし]の途中[とちゅう]ですが、時間[じかん]になりました („elnézést, hogy közbeszólok, de lejárt az idő\")."
+      ],
+      "tables": [
+        {
+          "caption": "A műsorvezető mondatai",
+          "head": [
+            "Lépés",
+            "Mondat"
+          ],
+          "rows": [
+            [
+              "megnyitás",
+              "ただいまから、～を はじめます。"
+            ],
+            [
+              "bemutatkozás",
+              "しかいの ～です。よろしく おねがいします。"
+            ],
+            [
+              "program",
+              "まず、きょうの よていを せつめいします。"
+            ],
+            [
+              "felkonferálás",
+              "さいしょの はっぴょうは ～さんです。"
+            ],
+            [
+              "kérdések",
+              "ごしつもんが ありましたら、どうぞ。"
+            ],
+            [
+              "továbblépés",
+              "それでは、つぎに うつります。"
+            ],
+            [
+              "zárás",
+              "これで ～を おわります。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "ただ今[いま]から、発表会[はっぴょうかい]を始[はじ]めます。",
+          "romaji": "Tadaima kara, happyōkai o hajimemasu.",
+          "hu": "Ezennel megkezdjük az előadássorozatot."
+        },
+        {
+          "jp": "まず、今日[きょう]の予定[よてい]を簡単[かんたん]に説明[せつめい]します。",
+          "romaji": "Mazu, kyō no yotei o kantan ni setsumei shimasu.",
+          "hu": "Először röviden ismertetem a mai programot."
+        },
+        {
+          "jp": "最初[さいしょ]の発表[はっぴょう]は田中[たなか]さんです。よろしくお願[ねが]いします。",
+          "romaji": "Saisho no happyō wa Tanaka-san desu. Yoroshiku onegai shimasu.",
+          "hu": "Az első előadó Tanaka. Tessék!"
+        },
+        {
+          "jp": "ご質問[しつもん]やご意見[いけん]がありましたら、どうぞ。",
+          "romaji": "Go-shitsumon ya go-iken ga arimashitara, dōzo.",
+          "hu": "Ha kérdésük vagy észrevételük van, tessék!"
+        },
+        {
+          "jp": "それでは、次[つぎ]の発表[はっぴょう]に移[うつ]ります。",
+          "romaji": "Sore dewa, tsugi no happyō ni utsurimasu.",
+          "hu": "Akkor áttérünk a következő előadásra."
+        },
+        {
+          "jp": "これで発表会[はっぴょうかい]を終[お]わります。ありがとうございました。",
+          "romaji": "Kore de happyōkai o owarimasu. Arigatō gozaimashita.",
+          "hu": "Ezzel az előadássorozatot lezárom. Köszönöm!"
+        }
+      ],
+      "tip": "Előadóként így kezdj: 今日[きょう]は～についてご紹介[しょうかい]します。"
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "お忙[いそが]しいところ、ありがとうございます。",
+      "romaji": "O-isogashii tokoro, arigatō gozaimasu.",
+      "hu": "Köszönöm, hogy elfoglaltsága ellenére időt szakított ránk."
+    },
+    {
+      "jp": "それでは、始[はじ]めましょう。",
+      "romaji": "Sore dewa, hajimemashō.",
+      "hu": "Akkor kezdjük!"
+    },
+    {
+      "jp": "今日[きょう]は私[わたし]が司会[しかい]をします。",
+      "romaji": "Kyō wa watashi ga shikai o shimasu.",
+      "hu": "Ma én vezetem a műsort."
+    },
+    {
+      "jp": "何[なに]かご質問[しつもん]はありませんか。",
+      "romaji": "Nani ka go-shitsumon wa arimasen ka.",
+      "hu": "Van valakinek kérdése?"
+    },
+    {
+      "jp": "時間[じかん]になりましたので、終[お]わりにしたいと思[おも]います。",
+      "romaji": "Jikan ni narimashita node, owari ni shitai to omoimasu.",
+      "hu": "Lejárt az időnk, úgyhogy befejezzük."
+    },
+    {
+      "jp": "拍手[はくしゅ]をお願[ねが]いします。",
+      "romaji": "Hakushu o onegai shimasu.",
+      "hu": "Tapsot kérek!"
+    },
+    {
+      "jp": "どうぞごゆっくり。",
+      "romaji": "Dōzo go-yukkuri.",
+      "hu": "Érezzék jól magukat!"
+    },
+    {
+      "jp": "ご自由[じゆう]にどうぞ。",
+      "romaji": "Go-jiyū ni dōzo.",
+      "hu": "Tessék, vegyenek nyugodtan!"
+    },
+    {
+      "jp": "ぜひ参加[さんか]してください。",
+      "romaji": "Zehi sanka shite kudasai.",
+      "hu": "Jöjjön el mindenképp!"
+    },
+    {
+      "jp": "楽[たの]しみにしています。",
+      "romaji": "Tanoshimi ni shite imasu.",
+      "hu": "Már nagyon várom."
+    }
+  ],
+  "words": [
+    {
+      "title": "Rendezvény",
+      "items": [
+        {
+          "jp": "発表[はっぴょう]",
+          "romaji": "happyō",
+          "hu": "előadás, bemutató"
+        },
+        {
+          "jp": "司会[しかい]",
+          "romaji": "shikai",
+          "hu": "műsorvezetés, műsorvezető"
+        },
+        {
+          "jp": "会場[かいじょう]",
+          "romaji": "kaijō",
+          "hu": "helyszín"
+        },
+        {
+          "jp": "日時[にちじ]",
+          "romaji": "nichiji",
+          "hu": "időpont (nap és óra)"
+        },
+        {
+          "jp": "内容[ないよう]",
+          "romaji": "naiyō",
+          "hu": "tartalom, program"
+        },
+        {
+          "jp": "参加費[さんかひ]",
+          "romaji": "sankahi",
+          "hu": "részvételi díj"
+        },
+        {
+          "jp": "無料[むりょう]",
+          "romaji": "muryō",
+          "hu": "ingyenes"
+        },
+        {
+          "jp": "連絡先[れんらくさき]",
+          "romaji": "renrakusaki",
+          "hu": "elérhetőség"
+        },
+        {
+          "jp": "交流[こうりゅう]",
+          "romaji": "kōryū",
+          "hu": "ismerkedés, kapcsolatépítés"
+        },
+        {
+          "jp": "行[おこな]います",
+          "romaji": "okonaimasu",
+          "hu": "megtart, megrendez"
+        },
+        {
+          "jp": "開[ひら]きます",
+          "romaji": "hirakimasu",
+          "hu": "megnyit, megrendez"
+        }
+      ]
+    },
+    {
+      "title": "Épület és történelem",
+      "items": [
+        {
+          "jp": "建物[たてもの]",
+          "romaji": "tatemono",
+          "hu": "épület"
+        },
+        {
+          "jp": "教会[きょうかい]",
+          "romaji": "kyōkai",
+          "hu": "templom (keresztény)"
+        },
+        {
+          "jp": "お寺[てら]",
+          "romaji": "o-tera",
+          "hu": "buddhista templom"
+        },
+        {
+          "jp": "神社[じんじゃ]",
+          "romaji": "jinja",
+          "hu": "sintó szentély"
+        },
+        {
+          "jp": "世界遺産[せかいいさん]",
+          "romaji": "sekai isan",
+          "hu": "világörökség"
+        },
+        {
+          "jp": "世紀[せいき]",
+          "romaji": "seiki",
+          "hu": "évszázad"
+        },
+        {
+          "jp": "時代[じだい]",
+          "romaji": "jidai",
+          "hu": "kor, korszak"
+        },
+        {
+          "jp": "建[た]てます",
+          "romaji": "tatemasu",
+          "hu": "épít"
+        },
+        {
+          "jp": "設計[せっけい]します",
+          "romaji": "sekkei shimasu",
+          "hu": "tervez (épületet)"
+        },
+        {
+          "jp": "発明[はつめい]します",
+          "romaji": "hatsumei shimasu",
+          "hu": "feltalál"
+        },
+        {
+          "jp": "発見[はっけん]します",
+          "romaji": "hakken shimasu",
+          "hu": "felfedez"
+        }
+      ]
+    },
+    {
+      "title": "Áru és kereskedelem",
+      "note": "Szenvedő alakban gyakoriak: ～されています.",
+      "items": [
+        {
+          "jp": "輸出[ゆしゅつ]します",
+          "romaji": "yushutsu shimasu",
+          "hu": "exportál"
+        },
+        {
+          "jp": "輸入[ゆにゅう]します",
+          "romaji": "yunyū shimasu",
+          "hu": "importál"
+        },
+        {
+          "jp": "発売[はつばい]します",
+          "romaji": "hatsubai shimasu",
+          "hu": "forgalomba hoz"
+        },
+        {
+          "jp": "生産[せいさん]します",
+          "romaji": "seisan shimasu",
+          "hu": "termel, gyárt"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Az ezeréves főváros",
+      "text": "Kiotó a 8. század végétől több mint <b>ezer éven át</b> volt a császári székhely, amíg a 19. század második felében az udvar Tokióba nem költözött. Ezért áll itt a legtöbb régi templom, szentély, kert; több közülük világörökség. Két időszakban van igazán tömeg: <b>cseresznyevirágzáskor</b> (március végétől április elejéig) és az <b>őszi lombszíneződés</b> idején (novemberben). Ilyenkor szállást csak hónapokkal előre lehet foglalni."
+    },
+    {
+      "title": "A rendezvény rendje",
+      "text": "A japán összejövetelnek — legyen az előadás, céges vacsora vagy búcsúbuli — <b>kerete</b> van. Műsorvezető nyitja meg, valaki köszöntőt mond, és senki sem iszik bele a poharába a közös <b>乾杯[かんぱい]</b> előtt. A végén záróbeszéd hangzik el, gyakran közös, ütemes tapssal. Aki felszólal, az megköszöni a lehetőséget, és röviden beszél; a kötetlen beszélgetés csak a hivatalos rész után kezdődik."
+    },
+    {
+      "title": "Mekkora a távolság?",
+      "text": "A japánok beszélgetés közben <b>nagyobb távolságot</b> tartanak, mint a magyarok, és ritkán érnek egymáshoz: kézfogás, ölelés, puszi helyett <b>meghajlás</b> a köszönés. A meghajlás mélysége a tiszteletet fejezi ki. Külföldiként elég egy fejbiccentés — de ha a másik kezet nyújt, nyugodtan fogadd el."
+    },
+    {
+      "title": "Mit vigyél ajándékba?",
+      "text": "Ha Japánba utazol, vigyél magaddal néhány <b>apró, könnyű, jellegzetes</b> ajándékot: őrölt paprikát, mézet, szaloncukrot, hímzett terítőt, képeskönyvet. A drága ajándék zavarba ejt, mert viszonozni kell. Fontos a csomagolás: Japánban a szép papír és a gondos becsomagolás az ajándék része."
+    }
+  ],
+  "reading": {
+    "title": "「ハンガリーの夕[ゆう]べ」のお知[し]らせ",
+    "titleHu": "Értesítés a Magyar estről",
+    "text": [
+      {
+        "jp": "十一月[じゅういちがつ]三日[みっか]に、大学[だいがく]のホールで「ハンガリーの夕[ゆう]べ」が開[ひら]かれます。",
+        "hu": "November harmadikán az egyetem nagytermében megrendezik a Magyar estet."
+      },
+      {
+        "jp": "このイベントは留学生会[りゅうがくせいかい]によって行[おこな]われます。",
+        "hu": "Az eseményt a cserediákok egyesülete szervezi."
+      },
+      {
+        "jp": "六時[ろくじ]から七時[しちじ]にかけて、ハンガリーの音楽[おんがく]が演奏[えんそう]されます。",
+        "hu": "Hattól hétig magyar zenét adnak elő.",
+        "par": true
+      },
+      {
+        "jp": "そのあと、ハンガリーの映画[えいが]が紹介[しょうかい]されます。",
+        "hu": "Utána bemutatnak egy magyar filmet."
+      },
+      {
+        "jp": "この映画[えいが]は有名[ゆうめい]な監督[かんとく]によって作[つく]られました。",
+        "hu": "Ezt a filmet egy híres rendező készítette."
+      },
+      {
+        "jp": "会場[かいじょう]では、ハンガリーのお菓子[かし]も売[う]られます。",
+        "hu": "A helyszínen magyar süteményeket is árulnak."
+      },
+      {
+        "jp": "参加費[さんかひ]は無料[むりょう]です。学生[がくせい]でなくても、だれでも参加[さんか]できます。",
+        "hu": "A részvétel ingyenes. Nem csak diákok: bárki részt vehet.",
+        "par": true
+      },
+      {
+        "jp": "質問[しつもん]は、留学生会[りゅうがくせいかい]のアンナまでメールでお願[ねが]いします。",
+        "hu": "Kérdéseiket e-mailben Annának, a cserediák-egyesülethez küldjék."
+      }
+    ],
+    "words": [
+      {
+        "jp": "夕[ゆう]べ",
+        "hu": "est"
+      },
+      {
+        "jp": "ホール",
+        "hu": "nagyterem"
+      },
+      {
+        "jp": "イベント",
+        "hu": "esemény"
+      },
+      {
+        "jp": "留学生会[りゅうがくせいかい]",
+        "hu": "cserediákok egyesülete"
+      },
+      {
+        "jp": "演奏[えんそう]します",
+        "hu": "előad (zenét)"
+      },
+      {
+        "jp": "紹介[しょうかい]します",
+        "hu": "bemutat"
+      },
+      {
+        "jp": "監督[かんとく]",
+        "hu": "rendező"
+      },
+      {
+        "jp": "お菓子[かし]",
+        "hu": "sütemény, édesség"
+      },
+      {
+        "jp": "参加[さんか]します",
+        "hu": "részt vesz"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Ki szervezi az estet?",
+        "a": "A cserediákok egyesülete",
+        "wrong": [
+          "Az egyetem tanárai",
+          "Egy híres rendező",
+          "A magyar nagykövetség"
+        ],
+        "why": "留学生会[りゅうがくせいかい]によって行[おこな]われます: szenvedő mondatban a によって jelöli, aki a cselekvést végzi."
+      },
+      {
+        "q": "Mi lesz hattól hétig?",
+        "a": "Magyar zene",
+        "wrong": [
+          "Filmvetítés",
+          "Süteményvásár",
+          "Előadás Magyarországról"
+        ],
+        "why": "六時[ろくじ]から七時[しちじ]にかけて、ハンガリーの音楽[おんがく]が演奏[えんそう]されます: a ～から～にかけて időtartamot jelöl."
+      },
+      {
+        "q": "Mennyibe kerül a részvétel?",
+        "a": "Ingyenes",
+        "wrong": [
+          "Ötszáz jenbe",
+          "Csak diákoknak ingyenes",
+          "A szöveg nem mondja meg"
+        ],
+        "why": "参加費[さんかひ]は無料[むりょう]です."
+      },
+      {
+        "q": "Ki vehet részt az esten?",
+        "a": "Bárki",
+        "wrong": [
+          "Csak az egyetem diákjai",
+          "Csak a cserediákok",
+          "Csak a meghívottak"
+        ],
+        "why": "だれでも参加[さんか]できます: kérdőszó + でも = „bárki\"."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "Mi a 書[か]きます szenvedő alakja?",
+      "a": "書[か]かれます",
+      "wrong": [
+        "書[か]けます",
+        "書[か]きられます",
+        "書[か]かせます"
+      ],
+      "why": "1. csoport: か-tő + れます."
+    },
+    {
+      "point": 1,
+      "q": "Mi a 食[た]べます szenvedő alakja?",
+      "a": "食[た]べられます",
+      "wrong": [
+        "食[た]べされます",
+        "食[た]べさせます",
+        "食[た]ばれます"
+      ],
+      "why": "2. csoport: る → られます."
+    },
+    {
+      "point": 1,
+      "q": "Mi a します szenvedő alakja?",
+      "a": "されます",
+      "wrong": [
+        "しられます",
+        "できます",
+        "させます"
+      ],
+      "why": "A します szenvedő alakja rendhagyó: されます."
+    },
+    {
+      "point": 2,
+      "q": "„A megbeszélést háromtól tartják.\" Mi hiányzik?",
+      "jp": "会議[かいぎ]は三時[さんじ]から＿。",
+      "a": "行[おこな]われます",
+      "wrong": [
+        "行[おこな]えます",
+        "行[おこな]わせます",
+        "行[おこな]いられます"
+      ],
+      "why": "行[おこな]う → 行[おこな]われます."
+    },
+    {
+      "point": 2,
+      "q": "„Ezt a templomot ötszáz éve építették.\" Mi hiányzik?",
+      "jp": "この寺[てら]は五百年前[ごひゃくねんまえ]に＿。",
+      "a": "建[た]てられました",
+      "wrong": [
+        "建[た]ちられました",
+        "建[た]てさせました",
+        "建[た]てれました"
+      ],
+      "why": "A 建[た]てる 2. csoportú: 建[た]てられました."
+    },
+    {
+      "point": 3,
+      "q": "„Ezt a képet Picasso festette.\" Mi hiányzik?",
+      "jp": "この絵[え]はピカソ＿かかれました。",
+      "a": "によって",
+      "wrong": [
+        "について",
+        "にとって",
+        "にかけて"
+      ],
+      "why": "Az alkotót szenvedő mondatban によって jelöli."
+    },
+    {
+      "point": 4,
+      "q": "„Júniustól júliusig sok az eső.\" Mi hiányzik?",
+      "jp": "六月[ろくがつ]から七月[しちがつ]＿、雨[あめ]が多[おお]いです。",
+      "a": "にかけて",
+      "wrong": [
+        "によって",
+        "について",
+        "にくらべて"
+      ],
+      "why": "Hozzávetőleges sáv: から～にかけて."
+    },
+    {
+      "point": 5,
+      "q": "„Nem iszunk egy teát vagy valamit?\" Mi hiányzik?",
+      "jp": "お茶[ちゃ]＿飲[の]みませんか。",
+      "a": "でも",
+      "wrong": [
+        "しか",
+        "だけ",
+        "ばかり"
+      ],
+      "why": "Laza példa javaslatban: でも."
+    },
+    {
+      "point": 5,
+      "q": "Mit jelent: この問題[もんだい]は子[こ]どもでもわかります。",
+      "a": "Ezt a feladatot még egy gyerek is érti.",
+      "wrong": [
+        "Ezt a feladatot csak a gyerekek értik.",
+        "Ezt a feladatot a gyerekek nem értik.",
+        "Ez a feladat gyerekekről szól."
+      ],
+      "why": "főnév + でも: még ő is."
+    },
+    {
+      "point": 1,
+      "q": "Mit jelent: この本[ほん]は世界中[せかいじゅう]で読[よ]まれています。",
+      "a": "Ezt a könyvet világszerte olvassák.",
+      "wrong": [
+        "Ezt a könyvet világszerte el lehet olvasni.",
+        "Ezt a könyvet az egész világon árulják.",
+        "Ez a könyv a világról szól."
+      ],
+      "why": "読[よ]まれています: szenvedő alak. (El lehet olvasni: 読[よ]めます.)"
+    },
+    {
+      "point": 1,
+      "q": "Mi a 買[か]います szenvedő alakja?",
+      "a": "買[か]われます",
+      "wrong": [
+        "買[か]えられます",
+        "買[か]あれます",
+        "買[か]いられます"
+      ],
+      "why": "Az う végű igéknél わ + れます: 買[か]う → 買[か]われます."
+    },
+    {
+      "point": 1,
+      "q": "Mi a 来[き]ます szenvedő alakja?",
+      "a": "こられます",
+      "wrong": [
+        "きられます",
+        "くられます",
+        "こらせます"
+      ],
+      "why": "Rendhagyó: くる → こられる."
+    },
+    {
+      "point": 1,
+      "q": "Melyik két alak esik egybe a 2. csoportú igéknél?",
+      "a": "A ható és a szenvedő alak.",
+      "wrong": [
+        "A て-alak és a た-alak.",
+        "A szótári és a szándékos alak.",
+        "A ない-alak és a ば-alak."
+      ],
+      "why": "食[た]べられます: „meg tudja enni\" vagy „megeszik\" — a mondat dönti el."
+    },
+    {
+      "point": 1,
+      "q": "„Angolul az egész világon beszélnek.\" Mi hiányzik?",
+      "jp": "英語[えいご]は世界中[せかいじゅう]で＿います。",
+      "a": "話[はな]されて",
+      "wrong": [
+        "話[はな]して",
+        "話[はな]せて",
+        "話[はな]させて"
+      ],
+      "why": "話[はな]す → 話[はな]される; folyamatos alakban 話[はな]されています."
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent: 東京[とうきょう]は昔[むかし]「江戸[えど]」と呼[よ]ばれていました。",
+      "a": "Tokiót régen Edónak hívták.",
+      "wrong": [
+        "Tokió régen felhívta Edót.",
+        "Edót régen Tokiónak hívták.",
+        "Tokióban régen sokan laktak."
+      ],
+      "why": "～と呼[よ]ばれています: „úgy hívják\"."
+    },
+    {
+      "point": 3,
+      "q": "Miért によって áll ebben a mondatban: この絵[え]はピカソによってかかれました。",
+      "a": "Mert alkotás létrehozóját a によって jelöli.",
+      "wrong": [
+        "Mert a festmény élettelen.",
+        "Mert Picasso külföldi.",
+        "Mert a mondat múlt idejű."
+      ],
+      "why": "Az alkotás igéinél (作[つく]る, 書[か]く, 建[た]てる…) a cselekvő によって-t kap."
+    },
+    {
+      "point": 4,
+      "q": "Melyik mondat helyes?",
+      "a": "九時[くじ]から五時[ごじ]まで働[はたら]きます。",
+      "wrong": [
+        "九時[くじ]から五時[ごじ]にかけて働[はたら]きます。",
+        "九時[くじ]にかけて五時[ごじ]まで働[はたら]きます。",
+        "九時[くじ]まで五時[ごじ]から働[はたら]きます。"
+      ],
+      "why": "Pontos kezdő- és végpontnál から～まで áll."
+    },
+    {
+      "point": 4,
+      "q": "„Ma estétől holnapig várhatóan erős szél fúj.\" Mi hiányzik?",
+      "jp": "今夜[こんや]から明日[あした]＿、強[つよ]い風[かぜ]が吹[ふ]くでしょう。",
+      "a": "にかけて",
+      "wrong": [
+        "について",
+        "によって",
+        "にくらべて"
+      ],
+      "why": "Hozzávetőleges, összefüggő időszak: から～にかけて."
+    },
+    {
+      "point": 5,
+      "q": "Mit jelent: 何[なん]でも食[た]べられます。",
+      "a": "Bármit megeszem.",
+      "wrong": [
+        "Semmit sem tudok megenni.",
+        "Mit lehet itt enni?",
+        "Valamit már ettem."
+      ],
+      "why": "Kérdőszó + でも: „bármi\"."
+    },
+    {
+      "point": 7,
+      "q": "Műsorvezetőként hogyan zárod le a programot?",
+      "a": "これで発表会[はっぴょうかい]を終[お]わります。",
+      "wrong": [
+        "ただ今[いま]から始[はじ]めます。",
+        "ご質問[しつもん]がありましたら、どうぞ。",
+        "次[つぎ]の発表[はっぴょう]に移[うつ]ります。"
+      ],
+      "why": "これで～を終[お]わります: „ezzel lezárom\"."
+    }
+  ]
+}

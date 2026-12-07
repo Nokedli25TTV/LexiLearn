@@ -1,6 +1,6 @@
 // LexiLearn – stats/grammar-stats.js (V13.146)
 // A japán Statisztika „Nyelvtan és ragozás” kártyája: a nyelvtan gyakorlás és a ragozás gyakorló eredményei.
-// Nyelvtan: N3 és Dekiru soronként (begyakorolt / gyakorolható szerkezet, a sáv a begyakorolt arány,
+// Nyelvtan: N3 és Leckék (V13.148, korábban Dekiru) soronként (begyakorolt / gyakorolható szerkezet, a sáv a begyakorolt arány,
 // alatta a pontosság), a legtöbbet rontott szerkezetek. Ragozás: a begyakorolt alakok, csoportonként a
 // pontosság, a legtöbbet rontott ragozások. Mindkét listából „Gyakorlás ezekkel” kör indul, ami a
 // Statisztikába tér vissza. Más módban a kártya rejtve.
@@ -8,7 +8,7 @@ import { currentMode } from '../core/state.js';
 import { escHtml } from '../core/util.js';
 import { conjStatsSummary, practiceConjIds } from '../conj/practice.js';
 import { grammarStatsSummary, practiceGrammarIds } from '../features/grammar-practice.js';
-import { patternHtml } from '../features/grammar.js';
+import { grammarTextHtml, patternHtml } from '../features/grammar.js';
 import { setText, vizEmpty } from './view.js';
 
 let _grammarIds = [];
@@ -33,12 +33,12 @@ function grammarHtml(g) {
     <h3 class="detail-title gst-sub">Legtöbbet rontott szerkezetek</h3>
     <ol class="hw-list">${g.hardest.map(h => `
       <li class="hw-row">
-        <span class="hw-main"><b lang="ja">${patternHtml(h.p.pattern)}</b><span>${escHtml(h.p.name)}</span></span>
+        <span class="hw-main"><b lang="ja">${patternHtml(h.p.pattern)}</b><span>${grammarTextHtml(h.p.name)}</span></span>
         <span class="hw-side"><b>${h.w}</b> hiba · ${pct(h.c, h.c + h.w)}%</span>
       </li>`).join('')}
     </ol>
     <button type="button" class="hw-practice" onclick="practiceHardestGrammar()">Gyakorlás ezekkel · ${g.hardest.length} szerkezet</button>` : '';
-  return `<p class="gst-line">Pontosság: <b>${pct(c, g.answers)}%</b> · ${g.answers} válasz</p>${row('N3', g.n3)}${row('Dekiru', g.dekiru)}${hard}`;
+  return `<p class="gst-line">Pontosság: <b>${pct(c, g.answers)}%</b> · ${g.answers} válasz</p>${row('N3', g.n3)}${row('Leckék', g.dekiru)}${hard}`;
 }
 
 function conjHtml(c) {

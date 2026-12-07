@@ -1,0 +1,1157 @@
+{
+  "id": "l12",
+  "no": 12,
+  "book": "Dekiru 1",
+  "title": "Barátok között",
+  "lead": "Megtanulod a baráti, közvetlen beszédstílust, leírod, ki mit csinál éppen és hogy néz ki, telefonálsz, és főneveket bővítesz egész mondattal.",
+  "cando": [
+    "Barátnak írsz, és vele közvetlen stílusban beszélsz.",
+    "Megmondod, ki mit csinál éppen, és mi a tartós állapota.",
+    "Leírod, hogy néz ki és mit visel valaki.",
+    "Telefonon megbeszélsz egy programot baráttal és tanárral is."
+  ],
+  "intro": [
+    "A japánban minden mondatnál döntened kell: <b>udvarias</b> vagy <b>közvetlen</b> stílusban beszélsz-e. Az eddig tanult です / ます az udvarias stílus: idegennel, tanárral, idősebbel, ügyintézéskor ez a helyes. A <b>közvetlen stílus</b> a családé és a barátoké: itt a mondatok az előző leckében megismert rövid alakokra végződnek.",
+    "A különbség nem durvaság és nem kedvesség kérdése, hanem <b>távolságé</b>. Ha egy barátodhoz です / ます alakban beszélsz, az rideg; ha a tanárodhoz rövid alakban, az tiszteletlen. A legtöbb japán naponta sokszor vált a kettő között aszerint, kivel beszél éppen.",
+    "A lecke másik két nagy témája a <b>～ています</b> (éppen csinál valamit, vagy tartós állapotban van) és a <b>jelzős szerkezet</b>: a japán „aki, ami, amelyik\" mellékmondat, amely nem a főnév után, hanem <b>előtte</b> áll."
+  ],
+  "dialogue": {
+    "title": "Ugyanaz a telefon kétszer",
+    "scene": "Anna vasárnapra filmet szeretne nézni. Először Juit hívja fel, a fogadócsalád lányát; utána a tanárát, Tanaka tanár urat. Figyeld meg, mi változik.",
+    "lines": [
+      {
+        "who": "Jui",
+        "jp": "もしもし。",
+        "romaji": "Moshimoshi.",
+        "hu": "Halló!"
+      },
+      {
+        "who": "Anna",
+        "jp": "もしもし、アンナだけど、今[いま]ちょっといい？",
+        "romaji": "Moshimoshi, Anna da kedo, ima chotto ii?",
+        "hu": "Halló, Anna vagyok. Ráérsz most egy kicsit?"
+      },
+      {
+        "who": "Jui",
+        "jp": "うん、いいよ。どうしたの？",
+        "romaji": "Un, ii yo. Dō shita no?",
+        "hu": "Aha, persze. Mi van?"
+      },
+      {
+        "who": "Anna",
+        "jp": "日曜日[にちようび]に日本[にほん]の映画[えいが]があるんだけど、いっしょに行[い]かない？",
+        "romaji": "Nichiyōbi ni Nihon no eiga ga aru n da kedo, issho ni ikanai?",
+        "hu": "Vasárnap lesz egy japán film. Nem jössz velem?"
+      },
+      {
+        "who": "Jui",
+        "jp": "いいね。何時[なんじ]から？",
+        "romaji": "Ii ne. Nanji kara?",
+        "hu": "Jó ötlet! Mikor kezdődik?"
+      },
+      {
+        "who": "Anna",
+        "jp": "三時[さんじ]から。二時半[にじはん]に駅[えき]の前[まえ]で会[あ]おう。",
+        "romaji": "Sanji kara. Niji han ni eki no mae de aō.",
+        "hu": "Háromkor. Találkozzunk fél háromkor az állomás előtt!"
+      },
+      {
+        "who": "Jui",
+        "jp": "わかった。じゃあね。",
+        "romaji": "Wakatta. Jā ne.",
+        "hu": "Rendben. Akkor szia!"
+      },
+      {
+        "who": "Anna",
+        "jp": "もしもし、アンナです。田中[たなか]先生[せんせい]、今[いま]よろしいですか。",
+        "romaji": "Moshimoshi, Anna desu. Tanaka-sensei, ima yoroshii desu ka.",
+        "hu": "Halló, Anna vagyok. Tanár úr, most nem zavarom?"
+      },
+      {
+        "who": "Tanaka",
+        "jp": "はい、大丈夫[だいじょうぶ]ですよ。",
+        "romaji": "Hai, daijōbu desu yo.",
+        "hu": "Nem, mondja csak."
+      },
+      {
+        "who": "Anna",
+        "jp": "日曜日[にちようび]に日本[にほん]の映画[えいが]があるんですが、いっしょに行[い]きませんか。",
+        "romaji": "Nichiyōbi ni Nihon no eiga ga aru n desu ga, issho ni ikimasen ka.",
+        "hu": "Vasárnap lesz egy japán film. Nem jönne el velünk?"
+      },
+      {
+        "who": "Tanaka",
+        "jp": "いいですね。何時[なんじ]からですか。",
+        "romaji": "Ii desu ne. Nanji kara desu ka.",
+        "hu": "Jó ötlet. Hánykor kezdődik?"
+      },
+      {
+        "who": "Anna",
+        "jp": "三時[さんじ]からです。では、失礼[しつれい]します。",
+        "romaji": "Sanji kara desu. Dewa, shitsurei shimasu.",
+        "hu": "Háromkor. Akkor a viszonthallásra!"
+      }
+    ],
+    "notes": [
+      "A két beszélgetés tartalma ugyanaz, csak a <b>stílus</b> más. Állítsd párba a mondatokat: いい？ ↔ よろしいですか · うん ↔ はい · 行[い]かない？ ↔ 行[い]きませんか · わかった ↔ わかりました · じゃあね ↔ 失礼[しつれい]します.",
+      "Közvetlen stílusban a kérdést nem a か jelzi, hanem az <b>emelkedő hanglejtés</b> (írásban a kérdőjel): いい？ 行[い]かない？ A か itt nyersen hatna.",
+      "Az <b>あるんだけど</b> a ～んですが közvetlen párja: felvezeti a mondanivalót. A だけど a „de\" baráti alakja.",
+      "A <b>会[あ]おう</b> a 会[あ]いましょう közvetlen változata („találkozzunk!\"). Ezt az alakot a 26. leckében tanulod; most elég felismerned.",
+      "A <b>もしもし</b> csak telefonban használatos. A telefonban mindig megmondod a neved: アンナです / アンナだけど."
+    ]
+  },
+  "points": [
+    {
+      "title": "Közvetlen stílus",
+      "sub": "rövid alakok",
+      "pattern": "行[い]きます → 行[い]く · 行[い]きません → 行[い]かない · 行[い]きました → 行[い]った",
+      "body": "Barátok és családtagok között a mondatok <b>rövid alakra</b> végződnek: a ～ます helyén a szótári alak, a ～ません helyén a ない-alak, a ～ました helyén a た-alak áll. Az い-melléknévről egyszerűen lemarad a です; a főnév és a な-melléknév után a です helyén <b>だ</b> áll, de ez gyakran el is marad.",
+      "more": [
+        "A <b>kérdés</b> közvetlen stílusban nem か-val készül, hanem emelkedő hanglejtéssel: 行[い]く？ おいしい？ Főnév és な-melléknév után kérdésben a だ <b>kötelezően elmarad</b>: 学生[がくせい]？ 元気[げんき]？",
+        "Az igen és a nem is megváltozik: <b>うん</b> (igen) és <b>ううん</b> (nem). A mondat végére gyakran kerül よ vagy ね, ezek teszik a rövid alakot barátságossá.",
+        "Minden eddig tanult szerkezetnek megvan a közvetlen párja; a táblázatban a leggyakoribbakat találod."
+      ],
+      "tables": [
+        {
+          "caption": "Udvarias és közvetlen stílus",
+          "head": [
+            "",
+            "Udvarias",
+            "Közvetlen"
+          ],
+          "rows": [
+            [
+              "ige, jelen",
+              "いきます",
+              "いく"
+            ],
+            [
+              "ige, tagadó",
+              "いきません",
+              "いかない"
+            ],
+            [
+              "ige, múlt",
+              "いきました",
+              "いった"
+            ],
+            [
+              "い-mn.",
+              "おいしいです",
+              "おいしい"
+            ],
+            [
+              "な-mn., főnév",
+              "ひまです",
+              "ひま(だ)"
+            ],
+            [
+              "kérdés",
+              "いきますか",
+              "いく？"
+            ],
+            [
+              "igen / nem",
+              "はい / いいえ",
+              "うん / ううん"
+            ]
+          ]
+        },
+        {
+          "caption": "Szerkezetek közvetlen párja",
+          "head": [
+            "Udvarias",
+            "Közvetlen"
+          ],
+          "rows": [
+            [
+              "～たいです",
+              "～たい"
+            ],
+            [
+              "～てください",
+              "～て"
+            ],
+            [
+              "～ないでください",
+              "～ないで"
+            ],
+            [
+              "～たほうがいいです",
+              "～たほうがいい"
+            ],
+            [
+              "～ませんか",
+              "～ない？"
+            ],
+            [
+              "～んですが",
+              "～んだけど"
+            ],
+            [
+              "～ですが / でも",
+              "～けど"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "あした学校[がっこう]へ行[い]く？",
+          "romaji": "Ashita gakkō e iku?",
+          "hu": "Holnap mész suliba?"
+        },
+        {
+          "jp": "うん、行[い]く。",
+          "romaji": "Un, iku.",
+          "hu": "Aha, megyek."
+        },
+        {
+          "jp": "きのうは忙[いそが]しかった。",
+          "romaji": "Kinō wa isogashikatta.",
+          "hu": "Tegnap sok dolgom volt."
+        },
+        {
+          "jp": "今日[きょう]は休[やす]みだ。",
+          "romaji": "Kyō wa yasumi da.",
+          "hu": "Ma szünnap van."
+        },
+        {
+          "jp": "これ、おいしい？",
+          "romaji": "Kore, oishii?",
+          "hu": "Ez finom?"
+        },
+        {
+          "jp": "ううん、あまりおいしくない。",
+          "romaji": "Uun, amari oishiku nai.",
+          "hu": "Nem, nem valami finom."
+        },
+        {
+          "jp": "ちょっと待[ま]って。",
+          "romaji": "Chotto matte.",
+          "hu": "Várj egy kicsit!"
+        }
+      ],
+      "notes": [
+        "A だ a kijelentő mondat végén kemény, határozott hangzású; lányok és nők gyakran elhagyják, vagy よ / ね mögé rejtik: 休[やす]みだよ.",
+        "Naplóban, jegyzetben, újságcikkben is rövid alakok állnak: ott ez nem közvetlenség, hanem semleges írott stílus."
+      ],
+      "mistakes": [
+        {
+          "bad": "おいしいだ。",
+          "good": "おいしい。",
+          "why": "Az い-melléknév után nem áll だ."
+        },
+        {
+          "bad": "元気[げんき]だ？",
+          "good": "元気[げんき]？",
+          "why": "Kérdésben a だ elmarad."
+        },
+        {
+          "bad": "先生[せんせい]、あした来[く]る？",
+          "good": "先生[せんせい]、あした来[き]ますか。",
+          "why": "Tanárhoz udvarias stílusban szólunk."
+        }
+      ],
+      "tip": "Tanárral, idegennel, idősebbel maradj a です / ます alaknál: a rövid alak velük szemben udvariatlan."
+    },
+    {
+      "title": "～ています (folyamat)",
+      "sub": "éppen csinálja",
+      "pattern": "ige て-alak + います",
+      "body": "A <b>ています</b> elsőként azt fejezi ki, ami éppen most zajlik.",
+      "more": [
+        "Képzése: az ige <b>て-alakja + います</b>. Az います itt segédige, és ugyanúgy ragozódik, mint máskor: ～ていません (éppen nem), ～ていました (éppen csinálta), ～ている (közvetlen stílus).",
+        "Olyan igéknél jelent folyamatot, amelyek <b>elnyúló cselekvést</b> neveznek meg: olvas, eszik, ír, fut, esik (az eső). A rákérdezés: 今[いま]何[なに]をしていますか (mit csinálsz éppen?).",
+        "Beszédben az い gyakran kiesik: 読[よ]んで<b>る</b>, 読[よ]んで<b>ます</b>."
+      ],
+      "tables": [
+        {
+          "caption": "A ～ています alakjai",
+          "head": [
+            "",
+            "Udvarias",
+            "Közvetlen"
+          ],
+          "rows": [
+            [
+              "éppen csinálja",
+              "よんでいます",
+              "よんでいる"
+            ],
+            [
+              "éppen nem csinálja",
+              "よんでいません",
+              "よんでいない"
+            ],
+            [
+              "éppen csinálta",
+              "よんでいました",
+              "よんでいた"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "今[いま]本[ほん]を読[よ]んでいます。",
+          "romaji": "Ima hon o yonde imasu.",
+          "hu": "Most éppen könyvet olvasok."
+        },
+        {
+          "jp": "雨[あめ]が降[ふ]っています。",
+          "romaji": "Ame ga futte imasu.",
+          "hu": "Esik az eső."
+        },
+        {
+          "jp": "何[なに]をしていますか。",
+          "romaji": "Nani o shite imasu ka.",
+          "hu": "Mit csinálsz éppen?"
+        },
+        {
+          "jp": "母[はは]は今[いま]料理[りょうり]をしています。",
+          "romaji": "Haha wa ima ryōri o shite imasu.",
+          "hu": "Anyám éppen főz."
+        },
+        {
+          "jp": "電話[でんわ]のとき、晩[ばん]ごはんを食[た]べていました。",
+          "romaji": "Denwa no toki, bangohan o tabete imashita.",
+          "hu": "Amikor telefonáltál, éppen vacsoráztam."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "今[いま]本[ほん]を読[よ]みます。",
+          "good": "今[いま]本[ほん]を読[よ]んでいます。",
+          "why": "Ami éppen most zajlik, azt a ～ています fejezi ki; a ～ます szokást vagy jövőt jelent."
+        }
+      ]
+    },
+    {
+      "title": "～ています (állapot)",
+      "sub": "tartós állapot, foglalkozás",
+      "pattern": "ige て-alak + います",
+      "body": "Ugyanez az alak tartós állapotot is jelent: egy változás eredménye fennáll. Így mondod meg, hol laksz, házas vagy-e, mit tudsz, és azt is, mit visel valaki. Rendszeres tevékenységre, foglalkozásra is ez jár.",
+      "more": [
+        "Sok ige nem elnyúló cselekvést, hanem <b>pillanatnyi változást</b> nevez meg: megházasodik, megtud, felvesz egy ruhát, odaköltözik. Ezeknél a ～ています nem azt jelenti, hogy „éppen csinálja\", hanem azt, hogy a változás megtörtént, és <b>az eredménye fennáll</b>: 結婚[けっこん]しています = házas (nem „éppen házasodik\").",
+        "Ugyanez az alak <b>rendszeres tevékenységet</b> is kifejez: foglalkozást, tanulmányt, szokást. 銀行[ぎんこう]で働[はたら]いています = bankban dolgozik (ott az állása).",
+        "Így a ～ています három dolgot jelenthet; hogy melyiket, azt az ige fajtája és a helyzet dönti el."
+      ],
+      "tables": [
+        {
+          "caption": "A ～ています három jelentése",
+          "head": [
+            "Jelentés",
+            "Példa",
+            "Magyarul"
+          ],
+          "rows": [
+            [
+              "éppen zajló cselekvés",
+              "いま ごはんを たべています。",
+              "Éppen eszem."
+            ],
+            [
+              "fennálló állapot",
+              "あには けっこんしています。",
+              "A bátyám házas."
+            ],
+            [
+              "rendszeres tevékenység",
+              "だいがくで べんきょうしています。",
+              "Egyetemen tanulok."
+            ]
+          ]
+        },
+        {
+          "caption": "Állapotot jelentő gyakori alakok",
+          "head": [
+            "Japánul",
+            "Magyarul"
+          ],
+          "rows": [
+            [
+              "すんでいます",
+              "lakik valahol"
+            ],
+            [
+              "しっています",
+              "tud, ismer"
+            ],
+            [
+              "もっています",
+              "van nála, birtokolja"
+            ],
+            [
+              "けっこんしています",
+              "házas"
+            ],
+            [
+              "きています / はいています",
+              "visel (ruhát)"
+            ],
+            [
+              "めがねを かけています",
+              "szemüveges"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "東京[とうきょう]に住[す]んでいます。",
+          "romaji": "Tōkyō ni sunde imasu.",
+          "hu": "Tokióban lakom."
+        },
+        {
+          "jp": "兄[あに]は結婚[けっこん]しています。",
+          "romaji": "Ani wa kekkon shite imasu.",
+          "hu": "A bátyám házas."
+        },
+        {
+          "jp": "田中[たなか]さんはめがねをかけています。",
+          "romaji": "Tanaka-san wa megane o kakete imasu.",
+          "hu": "Tanaka szemüveget visel."
+        },
+        {
+          "jp": "母[はは]は銀行[ぎんこう]で働[はたら]いています。",
+          "romaji": "Haha wa ginkō de hataraite imasu.",
+          "hu": "Anyám bankban dolgozik."
+        },
+        {
+          "jp": "車[くるま]を持[も]っていますか。",
+          "romaji": "Kuruma o motte imasu ka.",
+          "hu": "Van autód?"
+        },
+        {
+          "jp": "妹[いもうと]は赤[あか]いセーターを着[き]ています。",
+          "romaji": "Imōto wa akai sētā o kite imasu.",
+          "hu": "A húgom piros pulóvert visel."
+        }
+      ],
+      "notes": [
+        "A 住[す]んでいます mellett a hely <b>に</b>-t kap (東京[とうきょう]<b>に</b>住[す]んでいます), a 働[はたら]いています mellett <b>で</b>-t (銀行[ぎんこう]<b>で</b>働[はたら]いています): az előbbi „létezés\", az utóbbi cselekvés.",
+        "A viselés igéi testtájanként mások: 着[き]ています (ing, kabát), はいています (nadrág, cipő), かぶっています (sapka), かけています (szemüveg)."
+      ],
+      "mistakes": [
+        {
+          "bad": "知[し]っていません。",
+          "good": "知[し]りません。",
+          "why": "A „nem tudom\" kivételes: egyszerű tagadó alak, nem ～ていません."
+        },
+        {
+          "bad": "東京[とうきょう]に住[す]みます。",
+          "good": "東京[とうきょう]に住[す]んでいます。",
+          "why": "A lakás tartós állapot: ～ています alakban mondjuk."
+        }
+      ],
+      "tip": "A „tudom\" 知[し]っています, de a „nem tudom\" 知[し]りません (nem 知[し]っていません)."
+    },
+    {
+      "title": "A は B が ～です",
+      "sub": "személyleírás",
+      "pattern": "A は + rész / tulajdonság が + melléknév",
+      "body": "Ha valakiről azt mondod, milyen egy része vagy tulajdonsága, az egész <b>は</b>-t, a rész <b>が</b>-t kap: „ami Annát illeti, a haja hosszú\".",
+      "more": [
+        "A mondatban két szint van. A <b>は</b> megadja, kiről vagy miről beszélünk (ez a téma); a <b>が</b> megnevezi azt a részét vagy tulajdonságát, amelyre a melléknév vonatkozik. Magyarul: „Annának hosszú a haja\", szó szerint: „ami Annát illeti: a haj hosszú\".",
+        "Ugyanezt a mintát már ismered a 好[す]き és a 上手[じょうず] mellől. Személyleírásnál a が-s rész többnyire testrész vagy belső tulajdonság.",
+        "Több tulajdonságot a 9. leckében tanult kapcsoló alak fűz össze: 背[せ]が高[たか]<b>くて</b>、髪[かみ]が長[なが]いです."
+      ],
+      "tables": [
+        {
+          "caption": "Személyleírás",
+          "head": [
+            "Téma は",
+            "Rész が",
+            "Milyen?"
+          ],
+          "rows": [
+            [
+              "アンナさんは",
+              "かみが",
+              "ながいです。"
+            ],
+            [
+              "おとうとは",
+              "せが",
+              "たかいです。"
+            ],
+            [
+              "たなかさんは",
+              "あたまが",
+              "いいです。"
+            ],
+            [
+              "ぞうは",
+              "はなが",
+              "ながいです。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "アンナさんは髪[かみ]が長[なが]いです。",
+          "romaji": "Anna-san wa kami ga nagai desu.",
+          "hu": "Annának hosszú a haja."
+        },
+        {
+          "jp": "弟[おとうと]は背[せ]が高[たか]いです。",
+          "romaji": "Otōto wa se ga takai desu.",
+          "hu": "Az öcsém magas."
+        },
+        {
+          "jp": "この町[まち]は公園[こうえん]が多[おお]いです。",
+          "romaji": "Kono machi wa kōen ga ōi desu.",
+          "hu": "Ebben a városban sok a park."
+        },
+        {
+          "jp": "田中[たなか]さんは頭[あたま]がいいです。",
+          "romaji": "Tanaka-san wa atama ga ii desu.",
+          "hu": "Tanaka okos."
+        },
+        {
+          "jp": "姉[あね]は背[せ]が高[たか]くて、髪[かみ]が短[みじか]いです。",
+          "romaji": "Ane wa se ga takakute, kami ga mijikai desu.",
+          "hu": "A nővérem magas, és rövid a haja."
+        }
+      ],
+      "notes": [
+        "A birtokos szerkezet is helyes (アンナさん<b>の</b>髪[かみ]は長[なが]いです), de az a hajról szól; a は … が szerkezet Annáról."
+      ],
+      "mistakes": [
+        {
+          "bad": "弟[おとうと]は高[たか]いです。",
+          "good": "弟[おとうと]は背[せ]が高[たか]いです。",
+          "why": "Emberre önmagában a 高[たか]い „drágát\" is jelenthetne; a magasságot a 背[せ]が高[たか]い mondja meg."
+        }
+      ]
+    },
+    {
+      "title": "Jelzős szerkezet",
+      "sub": "mondat a főnév előtt",
+      "pattern": "rövid alakú mondat + főnév",
+      "body": "A magyar „aki, ami, amelyik\" mellékmondat japánul a főnév <b>elé</b> kerül, kötőszó nélkül. A jelző mindig megelőzi a jelzett szót, akármilyen hosszú: „a tegnap vett könyv\" = きのう買[か]った本[ほん].",
+      "more": [
+        "A jelzői mondat mindig <b>rövid alakban</b> áll, akkor is, ha a mondat egésze udvarias: きのう買[か]<b>った</b>本[ほん]です (nem „買[か]いました本[ほん]\").",
+        "A jelzői mondat alanya <b>が</b>-t kap, soha nem は-t: わたし<b>が</b>作[つく]ったカレー (a curry, amit én főztem). A は az egész mondat témáját jelölné.",
+        "Bármi lehet jelző: い-melléknév (背[せ]が高[たか]い人[ひと]), な-melléknév な-val (目[め]がきれいな人[ひと]), és ige bármelyik rövid alakja."
+      ],
+      "tables": [
+        {
+          "caption": "Mi állhat a főnév előtt?",
+          "head": [
+            "Jelző",
+            "Példa",
+            "Magyarul"
+          ],
+          "rows": [
+            [
+              "い-mn.",
+              "せが たかい ひと",
+              "magas ember"
+            ],
+            [
+              "な-mn. + な",
+              "しんせつな ひと",
+              "kedves ember"
+            ],
+            [
+              "ige, jelen",
+              "あそこに いる ひと",
+              "az ott álló ember"
+            ],
+            [
+              "ige, ～ている",
+              "めがねを かけている ひと",
+              "a szemüveges ember"
+            ],
+            [
+              "ige, múlt",
+              "きのう あった ひと",
+              "akivel tegnap találkoztam"
+            ],
+            [
+              "ige, tagadó",
+              "たばこを すわない ひと",
+              "aki nem dohányzik"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "これはきのう買[か]った本[ほん]です。",
+          "romaji": "Kore wa kinō katta hon desu.",
+          "hu": "Ez az a könyv, amit tegnap vettem."
+        },
+        {
+          "jp": "めがねをかけている人[ひと]は田中[たなか]さんです。",
+          "romaji": "Megane o kakete iru hito wa Tanaka-san desu.",
+          "hu": "A szemüveges ember Tanaka."
+        },
+        {
+          "jp": "日本[にほん]で撮[と]った写真[しゃしん]を見[み]せます。",
+          "romaji": "Nihon de totta shashin o misemasu.",
+          "hu": "Megmutatom a Japánban készült képeket."
+        },
+        {
+          "jp": "わたしが作[つく]ったカレーを食[た]べてください。",
+          "romaji": "Watashi ga tsukutta karē o tabete kudasai.",
+          "hu": "Kóstold meg a curryt, amit főztem!"
+        },
+        {
+          "jp": "あそこで本[ほん]を読[よ]んでいる人[ひと]はだれですか。",
+          "romaji": "Asoko de hon o yonde iru hito wa dare desu ka.",
+          "hu": "Ki az, aki ott könyvet olvas?"
+        }
+      ],
+      "notes": [
+        "Fordításkor haladj hátulról: előbb keresd meg a főnevet, aztán olvasd el, ami előtte áll.",
+        "A jelzői mondatban a が helyén の is állhat: わたし<b>の</b>作[つく]ったカレー. A jelentés ugyanaz."
+      ],
+      "mistakes": [
+        {
+          "bad": "きのう買[か]いました本[ほん]",
+          "good": "きのう買[か]った本[ほん]",
+          "why": "Főnév előtt rövid alak áll, ～ます alak nem."
+        },
+        {
+          "bad": "わたしは作[つく]ったカレー",
+          "good": "わたしが作[つく]ったカレー",
+          "why": "A jelzői mondat alanya が-t kap."
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "もしもし。",
+      "romaji": "Moshimoshi.",
+      "hu": "Halló! (telefonban)"
+    },
+    {
+      "jp": "今[いま]、よろしいですか。",
+      "romaji": "Ima, yoroshii desu ka.",
+      "hu": "Most nem zavarom?",
+      "note": "A よろしい az いい tiszteletteljes párja."
+    },
+    {
+      "jp": "今[いま]、ちょっといい？",
+      "romaji": "Ima, chotto ii?",
+      "hu": "Ráérsz most egy kicsit?"
+    },
+    {
+      "jp": "返事[へんじ]が遅[おそ]くなって、ごめんなさい。",
+      "romaji": "Henji ga osoku natte, gomen nasai.",
+      "hu": "Ne haragudj, hogy ilyen későn válaszolok."
+    },
+    {
+      "jp": "メール、ありがとう。",
+      "romaji": "Mēru, arigatō.",
+      "hu": "Köszi az e-mailt!"
+    },
+    {
+      "jp": "びっくりしました。",
+      "romaji": "Bikkuri shimashita.",
+      "hu": "Meglepődtem."
+    },
+    {
+      "jp": "ところで、",
+      "romaji": "Tokoro de,",
+      "hu": "Apropó, …",
+      "note": "Témaváltás jelzése a mondat elején."
+    },
+    {
+      "jp": "また連絡[れんらく]します。",
+      "romaji": "Mata renraku shimasu.",
+      "hu": "Majd jelentkezem."
+    },
+    {
+      "jp": "じゃあね。",
+      "romaji": "Jā ne.",
+      "hu": "Szia! (búcsúzáskor)"
+    }
+  ],
+  "words": [
+    {
+      "title": "Közvetlen és udvarias párok",
+      "note": "Ugyanaz a jelentés, más távolság.",
+      "items": [
+        {
+          "jp": "うん",
+          "romaji": "un",
+          "hu": "igen (laza)"
+        },
+        {
+          "jp": "ううん",
+          "romaji": "uun",
+          "hu": "nem (laza)"
+        },
+        {
+          "jp": "ありがとう",
+          "romaji": "arigatō",
+          "hu": "köszi"
+        },
+        {
+          "jp": "ごめん",
+          "romaji": "gomen",
+          "hu": "bocsi"
+        },
+        {
+          "jp": "けど",
+          "romaji": "kedo",
+          "hu": "de (laza)"
+        },
+        {
+          "jp": "とても / とっても",
+          "romaji": "totemo / tottemo",
+          "hu": "nagyon",
+          "say": "とっても"
+        }
+      ]
+    },
+    {
+      "title": "Öltözködés",
+      "note": "A felvételt más-más ige fejezi ki aszerint, hová kerül a ruhadarab.",
+      "items": [
+        {
+          "jp": "着[き]ます",
+          "romaji": "kimasu",
+          "hu": "felvesz (felsőtestre)"
+        },
+        {
+          "jp": "はきます",
+          "romaji": "hakimasu",
+          "hu": "felvesz (lábra, alsótestre)"
+        },
+        {
+          "jp": "かぶります",
+          "romaji": "kaburimasu",
+          "hu": "feltesz (fejre)"
+        },
+        {
+          "jp": "かけます",
+          "romaji": "kakemasu",
+          "hu": "feltesz (szemüveget)"
+        },
+        {
+          "jp": "シャツ",
+          "romaji": "shatsu",
+          "hu": "ing, póló"
+        },
+        {
+          "jp": "セーター",
+          "romaji": "sētā",
+          "hu": "pulóver"
+        },
+        {
+          "jp": "ズボン",
+          "romaji": "zubon",
+          "hu": "nadrág"
+        },
+        {
+          "jp": "スカート",
+          "romaji": "sukāto",
+          "hu": "szoknya"
+        },
+        {
+          "jp": "靴[くつ]",
+          "romaji": "kutsu",
+          "hu": "cipő"
+        },
+        {
+          "jp": "帽子[ぼうし]",
+          "romaji": "bōshi",
+          "hu": "sapka, kalap"
+        },
+        {
+          "jp": "めがね",
+          "romaji": "megane",
+          "hu": "szemüveg"
+        }
+      ]
+    },
+    {
+      "title": "Külső és belső",
+      "items": [
+        {
+          "jp": "背[せ]が高[たか]い",
+          "romaji": "se ga takai",
+          "hu": "magas (ember)"
+        },
+        {
+          "jp": "背[せ]が低[ひく]い",
+          "romaji": "se ga hikui",
+          "hu": "alacsony (ember)"
+        },
+        {
+          "jp": "髪[かみ]",
+          "romaji": "kami",
+          "hu": "haj"
+        },
+        {
+          "jp": "頭[あたま]がいい",
+          "romaji": "atama ga ii",
+          "hu": "okos"
+        },
+        {
+          "jp": "やさしい",
+          "romaji": "yasashii",
+          "hu": "kedves, szelíd"
+        },
+        {
+          "jp": "かっこいい",
+          "romaji": "kakkoii",
+          "hu": "menő, jóképű"
+        },
+        {
+          "jp": "かわいい",
+          "romaji": "kawaii",
+          "hu": "aranyos"
+        },
+        {
+          "jp": "まじめ",
+          "romaji": "majime",
+          "hu": "komoly, szorgalmas (な-mn.)"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "A vonaton nem telefonálunk",
+      "text": "A japán vonatokon, metrókon és buszokon szinte senki sem beszél telefonon. A hangosbemondó minden megállónál kéri, hogy a készülékeket némítsák le (<b>マナーモード</b>, „illem-üzemmód\"), és a beszélgetéstől tartózkodjanak. Aki mégis hívást kap, eltakarja a száját, halkan közli, hogy visszahívja a másikat, és leteszi. Üzenetet írni viszont szabad, ezért a kocsikban mindenki a képernyőjét nézi, csendben."
+    },
+    {
+      "title": "Japán hangulatjelek",
+      "text": "A japán hangulatjeleket (<b>顔文字[かおもじ]</b>, „arc-betűk\") nem kell oldalra döntve olvasni, és a <b>szemre</b> figyelnek, nem a szájra: (^_^) mosoly, (;_;) sírás, (&gt;_&lt;) bosszúság, (?_?) értetlenség. A m(_ _)m mély meghajlást ábrázol: a két m a földre tett kéz, középen a lehajtott fej. Köszönetre és bocsánatkérésre egyaránt használják."
+    },
+    {
+      "title": "Mikor válts közvetlen stílusra?",
+      "text": "Külföldiként a biztos választás mindig a です / ます. Közvetlen stílusra akkor válthatsz, ha a másik <b>egyidős vagy fiatalabb</b>, közeli viszonyban vagytok, és ő maga is így beszél veled. Idősebb ismerős, 先輩[せんぱい], tanár felé akkor is az udvarias stílus marad, ha ő rövid alakokban szól hozzád: a stílus nem kölcsönös, hanem a viszonyt tükrözi."
+    }
+  ],
+  "reading": {
+    "title": "ユイへのメール",
+    "titleHu": "E-mail Juinak",
+    "text": [
+      {
+        "jp": "ユイ、元気[げんき]？わたしは元気[げんき]だよ。",
+        "hu": "Jui, jól vagy? Én jól vagyok."
+      },
+      {
+        "jp": "今[いま]、部屋[へや]で音楽[おんがく]を聞[き]いている。",
+        "hu": "Most a szobámban zenét hallgatok."
+      },
+      {
+        "jp": "きのう、クラスに新[あたら]しい留学生[りゅうがくせい]が来[き]た。名前[なまえ]はマリアさん。",
+        "hu": "Tegnap új cserediák jött az osztályba. Mariának hívják.",
+        "par": true
+      },
+      {
+        "jp": "髪[かみ]が長[なが]くて、背[せ]が高[たか]い人[ひと]だよ。",
+        "hu": "Hosszú hajú, magas lány."
+      },
+      {
+        "jp": "マリアさんは東京[とうきょう]に住[す]んでいるお姉[ねえ]さんのうちから学校[がっこう]に来[き]ている。",
+        "hu": "Maria a Tokióban élő nővérétől jár iskolába."
+      },
+      {
+        "jp": "日本語[にほんご]はまだあまり上手[じょうず]じゃないけど、毎日[まいにち]勉強[べんきょう]している。",
+        "hu": "Japánul még nem tud túl jól, de minden nap tanul."
+      },
+      {
+        "jp": "きのうマリアさんが作[つく]ったクッキーを食[た]べた。とてもおいしかった。",
+        "hu": "Tegnap ettem a kekszből, amit Maria sütött. Nagyon finom volt."
+      },
+      {
+        "jp": "今度[こんど]、三人[さんにん]で会[あ]わない？",
+        "hu": "Legközelebb nem találkozunk hárman?",
+        "par": true
+      }
+    ],
+    "words": [
+      {
+        "jp": "クッキー",
+        "hu": "keksz"
+      },
+      {
+        "jp": "今度[こんど]",
+        "hu": "legközelebb"
+      },
+      {
+        "jp": "三人[さんにん]で",
+        "hu": "hárman"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mit csinál most Anna?",
+        "a": "Zenét hallgat a szobájában",
+        "wrong": [
+          "Kekszet süt Mariával",
+          "Japánul tanul az iskolában",
+          "Tokióban van a nővérénél"
+        ],
+        "why": "今[いま]、部屋[へや]で音楽[おんがく]を聞[き]いている: a ～ている az éppen folyó cselekvés (közvetlen stílusban)."
+      },
+      {
+        "q": "Hogy néz ki Maria?",
+        "a": "Hosszú hajú és magas",
+        "wrong": [
+          "Rövid hajú és magas",
+          "Hosszú hajú és alacsony",
+          "Rövid hajú és alacsony"
+        ],
+        "why": "髪[かみ]が長[なが]くて、背[せ]が高[たか]い人[ひと]: 髪[かみ]が長[なが]い = hosszú hajú, 背[せ]が高[たか]い = magas."
+      },
+      {
+        "q": "Ki lakik Tokióban?",
+        "a": "Maria nővére",
+        "wrong": [
+          "Jui nővére",
+          "Anna családja",
+          "Maria tanára"
+        ],
+        "why": "東京[とうきょう]に住[す]んでいるお姉[ねえ]さん: a főnév elé tett mondat a nővért jellemzi."
+      },
+      {
+        "q": "Mit javasol Anna a levél végén?",
+        "a": "Hogy találkozzanak hárman",
+        "wrong": [
+          "Hogy süssenek együtt kekszet",
+          "Hogy tanuljanak együtt japánul",
+          "Hogy Jui írjon Mariának"
+        ],
+        "why": "三人[さんにん]で会[あ]わない？ — a tagadó kérdés közvetlen stílusban meghívás."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "Mi a 行[い]きました közvetlen (rövid) alakja?",
+      "a": "行[い]った",
+      "wrong": [
+        "行[い]く",
+        "行[い]かない",
+        "行[い]って"
+      ],
+      "why": "A ました rövid párja a た-alak."
+    },
+    {
+      "point": 1,
+      "q": "Mi a 食[た]べません közvetlen alakja?",
+      "a": "食[た]べない",
+      "wrong": [
+        "食[た]べた",
+        "食[た]べる",
+        "食[た]べなかった"
+      ],
+      "why": "A ません rövid párja a ない-alak."
+    },
+    {
+      "point": 1,
+      "q": "„Ma szünnap van.\" Közvetlen stílusban mi hiányzik?",
+      "jp": "今日[きょう]は休[やす]み＿。",
+      "a": "だ",
+      "wrong": [
+        "です",
+        "な",
+        "の"
+      ],
+      "why": "Főnév után a です rövid alakja だ."
+    },
+    {
+      "point": 2,
+      "q": "„Esik az eső.\" Mi hiányzik?",
+      "jp": "雨[あめ]が＿います。",
+      "a": "降[ふ]って",
+      "wrong": [
+        "降[ふ]り",
+        "降[ふ]る",
+        "降[ふ]った"
+      ],
+      "why": "Folyamat: て-alak + います."
+    },
+    {
+      "point": 3,
+      "q": "Melyik mondat jelenti: „Tokióban lakom.\"",
+      "a": "東京[とうきょう]に住[す]んでいます。",
+      "wrong": [
+        "東京[とうきょう]に住[す]みます。",
+        "東京[とうきょう]で住[す]みました。",
+        "東京[とうきょう]を住[す]んでいます。"
+      ],
+      "why": "A lakóhely tartós állapot: 住[す]んでいます, a hely に-vel."
+    },
+    {
+      "point": 4,
+      "q": "„Annának hosszú a haja.\" Mi hiányzik?",
+      "jp": "アンナさんは髪[かみ]＿長[なが]いです。",
+      "a": "が",
+      "wrong": [
+        "を",
+        "に",
+        "で"
+      ],
+      "why": "Az egész は, a rész が."
+    },
+    {
+      "point": 5,
+      "q": "Mit jelent: これはきのう買[か]った本[ほん]です。",
+      "a": "Ez az a könyv, amit tegnap vettem.",
+      "wrong": [
+        "Tegnap ezt a könyvet olvastam.",
+        "Ezt a könyvet holnap veszem meg.",
+        "Ez a könyv tegnap elveszett."
+      ],
+      "why": "A főnév előtti rövid alakú mondat jelző: „a tegnap vett könyv\"."
+    },
+    {
+      "point": 5,
+      "q": "„A szemüveges ember Tanaka.\" Mi hiányzik?",
+      "jp": "めがねを＿人[ひと]は田中[たなか]さんです。",
+      "a": "かけている",
+      "wrong": [
+        "かけています",
+        "かけて",
+        "かけるの"
+      ],
+      "why": "Főnév előtt rövid alak áll: かけている + 人[ひと]."
+    },
+    {
+      "point": 3,
+      "q": "Hogyan mondod: „Nem tudom.\"",
+      "a": "知[し]りません。",
+      "wrong": [
+        "知[し]っていません。",
+        "知[し]りています。",
+        "知[し]らないでください。"
+      ],
+      "why": "Tudom: 知[し]っています; nem tudom: 知[し]りません."
+    },
+    {
+      "point": 3,
+      "q": "„Anyám bankban dolgozik.\" Mi hiányzik?",
+      "jp": "母[はは]は銀行[ぎんこう]で＿。",
+      "a": "働[はたら]いています",
+      "wrong": [
+        "働[はたら]きています",
+        "働[はたら]っています",
+        "働[はたら]んでいます"
+      ],
+      "why": "き → いて; a foglalkozás tartós állapot: 働[はたら]いています."
+    },
+    {
+      "point": 1,
+      "q": "Hogyan kérdezed meg egy barátodtól: „Mész?\"",
+      "a": "行[い]く？",
+      "wrong": [
+        "行[い]くか。",
+        "行[い]くだ？",
+        "行[い]きますだ？"
+      ],
+      "why": "Közvetlen stílusban a kérdést az emelkedő hanglejtés jelzi, か nélkül."
+    },
+    {
+      "point": 1,
+      "q": "Mi az おいしいです közvetlen alakja?",
+      "a": "おいしい",
+      "wrong": [
+        "おいしいだ",
+        "おいしだ",
+        "おいしく"
+      ],
+      "why": "Az い-melléknévről egyszerűen lemarad a です; だ nem kerül utána."
+    },
+    {
+      "point": 1,
+      "q": "Mi a ～てください közvetlen párja?",
+      "a": "～て",
+      "wrong": [
+        "～てだ",
+        "～てか",
+        "～ない"
+      ],
+      "why": "Barátok között a ください elmarad: 待[ま]って, 見[み]て."
+    },
+    {
+      "point": 3,
+      "q": "Mit jelent: 兄[あに]は結婚[けっこん]しています。",
+      "a": "A bátyám házas.",
+      "wrong": [
+        "A bátyám éppen most házasodik.",
+        "A bátyám meg fog házasodni.",
+        "A bátyám házasodni szeretne."
+      ],
+      "why": "A 結婚[けっこん]します pillanatnyi változás: a ～ています az eredmény fennállását jelenti."
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent: 今[いま]晩[ばん]ごはんを食[た]べています。",
+      "a": "Éppen vacsorázom.",
+      "wrong": [
+        "Minden este vacsorázom.",
+        "Már megvacsoráztam.",
+        "Vacsorázni fogok."
+      ],
+      "why": "Elnyúló cselekvésnél a ～ています azt jelenti: éppen zajlik."
+    },
+    {
+      "point": 3,
+      "q": "Melyik ige kell a cipő viselésére?",
+      "a": "はいています",
+      "wrong": [
+        "着[き]ています",
+        "かぶっています",
+        "かけています"
+      ],
+      "why": "Lábra és alsótestre az はきます ige való."
+    },
+    {
+      "point": 5,
+      "q": "„A szemüveges ember, akivel tegnap találkoztam\" — melyik a helyes?",
+      "a": "きのう会[あ]っためがねの人[ひと]",
+      "wrong": [
+        "きのう会[あ]いましためがねの人[ひと]",
+        "めがねの人[ひと]はきのう会[あ]った",
+        "人[ひと]きのう会[あ]っためがねの"
+      ],
+      "why": "A jelzői mondat rövid alakban, a főnév előtt áll."
+    },
+    {
+      "point": 5,
+      "q": "„A curry, amit én főztem.\" Melyik partikula hiányzik?",
+      "jp": "わたし＿作[つく]ったカレー",
+      "a": "が",
+      "wrong": [
+        "は",
+        "を",
+        "に"
+      ],
+      "why": "A jelzői mondat alanya が-t (vagy の-t) kap, は-t nem."
+    },
+    {
+      "q": "Tanárodat hívod telefonon. Hogyan kérdezed meg, ráér-e?",
+      "a": "今[いま]、よろしいですか。",
+      "wrong": [
+        "今[いま]、ちょっといい？",
+        "今[いま]、ひま？",
+        "もしもし、いいね。"
+      ],
+      "why": "Tanárnak az udvarias, tiszteletteljes forma jár: よろしいですか."
+    },
+    {
+      "q": "Mit ábrázol a m(_ _)m hangulatjel?",
+      "a": "mély meghajlást: köszönetet vagy bocsánatkérést",
+      "wrong": [
+        "alvást",
+        "sírást",
+        "dühöt"
+      ],
+      "why": "A két m a földre tett kéz, középen a lehajtott fej."
+    }
+  ]
+}

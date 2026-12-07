@@ -1,11 +1,13 @@
 // V13.134: a Nyelvtan képernyő és az N3 témakörök az olvasóban. A Gyakorlás fülön japán módban mindig ott a
-// „Nyelvtan” sor; a képernyőn N3 / Dekiru választó, a sorok az olvasót nyitják. Az N3 témakör címe, címkéje,
+// „Nyelvtan” sor; a képernyőn N3 / Leckék választó (V13.148), a sorok az olvasót nyitják. Az N3 témakör címe, címkéje,
 // furiganája, a témakörök közti lépés, és a Befejezés után az elolvasott jelölés (a japán statisztikában,
-// a képernyő és a belépő sor is frissül). A Dekiru lecke Befejezése szintén elolvasottnak jelöl.
+// a képernyő és a belépő sor is frissül). A lecke Befejezése szintén elolvasottnak jelöl. V13.148: a Leckék
+// fülön az előkészítő lecke, a Dekiru két könyve és a kiegészítő leckék (a NihonCore tananyaga).
 import { expect, it } from 'vitest';
 import { bootApp } from './harness/boot.js';
+import { courseReady, finishReader } from './harness/course.js';
 
-it('Nyelvtan képernyő: N3 témakörök és Dekiru leckék, furiganás olvasó, elolvasva jelölés', async () => {
+it('Nyelvtan képernyő: N3 témakörök és leckék, furiganás olvasó, elolvasva jelölés', async () => {
   const { api, win } = await bootApp();
   const doc = win.document;
   const today = api.todayKey();
@@ -17,7 +19,7 @@ it('Nyelvtan képernyő: N3 témakörök és Dekiru leckék, furiganás olvasó,
   const entry = slot.querySelector('.grammar-entry-btn');
   expect(entry).not.toBeNull();
   expect(entry.getAttribute('onclick')).toBe('openGrammarScreen()');
-  expect(entry.textContent.replace(/\s+/g, ' ')).toContain('Elolvasva · N3: 0 / 17 · Dekiru: 0 / 48');
+  expect(entry.textContent.replace(/\s+/g, ' ')).toContain('Elolvasva · N3: 0 / 17 · Leckék: 0 / 57');
   expect(entry.nextElementSibling.textContent).toContain('Ragozás'); // V13.145
   expect(entry.nextElementSibling.nextElementSibling.textContent).toContain('Lecke-zárások');
 
@@ -26,7 +28,7 @@ it('Nyelvtan képernyő: N3 témakörök és Dekiru leckék, furiganás olvasó,
   expect(doc.body.dataset.screen).toBe('grammar');
   expect(doc.querySelector('.bottom-nav [data-screen="dashboard"]').classList.contains('active')).toBe(true);
   const tabs = () => [...doc.querySelectorAll('#gs-tabs [role="tab"]')].map(b => [b.textContent, b.getAttribute('aria-selected')]);
-  expect(tabs()).toEqual([['N3', 'true'], ['Dekiru', 'false']]);
+  expect(tabs()).toEqual([['N3', 'true'], ['Leckék', 'false']]);
   expect(doc.getElementById('gs-sub').textContent.replace(/\s+/g, ' ')).toContain('0 / 17 témakör elolvasva');
   const rows = () => [...doc.querySelectorAll('#gs-body .gs-row')];
   expect(rows()).toHaveLength(17);
@@ -68,29 +70,35 @@ it('Nyelvtan képernyő: N3 témakörök és Dekiru leckék, furiganás olvasó,
   expect(rows()[0].textContent).toContain('Elolvasva');
   expect(rows()[1].classList.contains('is-read')).toBe(false);
   expect(doc.getElementById('gs-sub').textContent.replace(/\s+/g, ' ')).toContain('1 / 17 témakör elolvasva');
-  expect(slot.querySelector('.grammar-entry-btn').textContent).toContain('Elolvasva · N3: 1 / 17 · Dekiru: 0 / 48');
+  expect(slot.querySelector('.grammar-entry-btn').textContent).toContain('Elolvasva · N3: 1 / 17 · Leckék: 0 / 57');
 
   // A középső témakörnél előző és következő is van
   api.openGrammar('n3-valtozas');
   expect([...body.querySelectorAll('#gr-toc .gr-nav-btn')].map(b => b.textContent.trim())).toEqual(['1. témakör', '3. témakör']);
   api.closeGrammar();
 
-  // Dekiru fül: könyvenként a 48 lecke; a választás mentődik
+  // Leckék fül: előkészítő, a Dekiru két könyve, kiegészítők (57 lecke); a választás mentődik
   api.setGrammarTab('dekiru');
   expect(win.appData.japanese.practiceOptions.grammarTab).toBe('dekiru');
-  expect(tabs()).toEqual([['N3', 'false'], ['Dekiru', 'true']]);
-  expect([...doc.querySelectorAll('#gs-body .detail-title')].map(h => h.textContent)).toEqual(['Dekiru 1', 'Dekiru 2']);
-  expect(rows()).toHaveLength(48);
-  expect(rows()[3].getAttribute('onclick')).toBe('openGrammar(4)');
-  expect(rows()[3].querySelector('.lt-num').textContent).toBe('4');
+  expect(tabs()).toEqual([['N3', 'false'], ['Leckék', 'true']]);
+  expect([...doc.querySelectorAll('#gs-body .detail-title')].map(h => h.textContent)).toEqual(['Előkészítő', 'Dekiru 1', 'Dekiru 2', 'Kiegészítő leckék']);
+  expect(rows()).toHaveLength(57);
+  expect(rows()[0].getAttribute('onclick')).toBe("openGrammar('l0')");
+  expect(rows()[0].querySelector('.lt-num').textContent).toBe('あ');
+  expect(rows()[0].textContent).toContain('Az írás és a kiejtés');
+  expect(rows()[4].getAttribute('onclick')).toBe('openGrammar(4)');
+  expect(rows()[4].querySelector('.lt-num').textContent).toBe('4');
+  expect(rows()[4].textContent).toContain('8 szerkezet');
+  expect(rows()[49].getAttribute('onclick')).toBe("openGrammar('k1')");
+  expect(rows()[49].querySelector('.lt-num').textContent).toBe('K1');
 
-  // A Dekiru lecke Befejezése is elolvasottnak jelöl
+  // A lecke Befejezése is elolvasottnak jelöl
   api.openGrammar(4);
-  api.grammarGo(6);
-  api.grammarStep(1);
+  expect((await courseReady(api)).state).toBe('ready');
+  expect(finishReader(api)).toBe(true);
   expect(win.appData.japanese.globalStats.grammarRead['4']).toBe(today);
-  expect(rows()[3].classList.contains('is-read')).toBe(true);
-  expect(doc.getElementById('gs-sub').textContent.replace(/\s+/g, ' ')).toContain('1 / 48 lecke elolvasva');
+  expect(rows()[4].classList.contains('is-read')).toBe(true);
+  expect(doc.getElementById('gs-sub').textContent.replace(/\s+/g, ' ')).toContain('1 / 57 lecke elolvasva');
 
   // Ismeretlen témakör nem nyílik meg
   api.openGrammar('n3-nincs');

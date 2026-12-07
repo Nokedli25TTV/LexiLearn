@@ -1,0 +1,1096 @@
+{
+  "id": "l14",
+  "no": 14,
+  "book": "Dekiru 1",
+  "title": "Tervek és vélemények",
+  "lead": "Megmondod, mit csináltál már meg és mit nem, sorba rendezed a teendőket, véleményt mondasz, a terveidről és a vágyaidról beszélsz, és megtanulod az újévi jókívánságokat.",
+  "cando": [
+    "Megmondod, mi van már kész, és mi nincs még.",
+    "Elmondod, mit csinálsz valami előtt és után.",
+    "Véleményt mondasz, és beszélsz a terveidről, céljaidról.",
+    "Újévi jókívánságot mondasz és írsz, és biztatsz valakit."
+  ],
+  "intro": [
+    "Ez a lecke az <b>időről és a jövőről</b> szól. Először azt tanulod meg, hogyan mondod, hogy valami <b>már megtörtént</b> vagy <b>még nem</b> (もう, まだ), és hogyan rendezel sorba két cselekvést (～たあとで, ～るまえに). Itt a japán logikája eltér a magyartól: a „még nem ettem\" nem múlt idő, és a „mielőtt\" előtt soha nem állhat múlt.",
+    "A másik rész arról szól, ami a fejedben van: mit <b>gondolsz</b> (～と思[おも]います), mire <b>vágysz</b> (～がほしい), és mit <b>tervezel</b> (～つもりです). Ezek mind rövid alakhoz kapcsolódnak, és mind a te belső világodról szólnak: más ember gondolatairól, vágyairól a japán csak óvatosan, közvetve beszél.",
+    "A három szerkezet egy fokozatsort is ad a szándék erősségére: a ～たいです puszta vágy, a ～たいと思[おも]います megfontolt óhaj, a ～つもりです pedig már eldöntött terv."
+  ],
+  "dialogue": {
+    "title": "Újév napján a szentélynél",
+    "scene": "Január elseje van. Anna és Jui az év első szentélylátogatására mennek, és útközben a terveikről beszélgetnek.",
+    "lines": [
+      {
+        "who": "Jui",
+        "jp": "アンナさん、明[あ]けましておめでとうございます。",
+        "romaji": "Anna-san, akemashite omedetō gozaimasu.",
+        "hu": "Anna, boldog új évet kívánok!"
+      },
+      {
+        "who": "Anna",
+        "jp": "明[あ]けましておめでとうございます。今年[ことし]もよろしくお願[ねが]いします。",
+        "romaji": "Akemashite omedetō gozaimasu. Kotoshi mo yoroshiku onegai shimasu.",
+        "hu": "Boldog új évet! Az idén is számítok a jóindulatodra."
+      },
+      {
+        "who": "Jui",
+        "jp": "もうお雑煮[ぞうに]を食[た]べましたか。",
+        "romaji": "Mō o-zōni o tabemashita ka.",
+        "hu": "Ettél már újévi levest?"
+      },
+      {
+        "who": "Anna",
+        "jp": "いいえ、まだ食[た]べていません。神社[じんじゃ]へ行[い]ったあとで、食[た]べます。",
+        "romaji": "Iie, mada tabete imasen. Jinja e itta ato de, tabemasu.",
+        "hu": "Nem, még nem ettem. Majd a szentély után eszem."
+      },
+      {
+        "who": "Jui",
+        "jp": "今年[ことし]の目標[もくひょう]は何[なん]ですか。",
+        "romaji": "Kotoshi no mokuhyō wa nan desu ka.",
+        "hu": "Mi az idei célod?"
+      },
+      {
+        "who": "Anna",
+        "jp": "ハンガリーへ帰[かえ]るまえに、日本語[にほんご]の試験[しけん]を受[う]けるつもりです。",
+        "romaji": "Hangarī e kaeru mae ni, nihongo no shiken o ukeru tsumori desu.",
+        "hu": "Mielőtt hazamegyek Magyarországra, le szeretném tenni a japán nyelvvizsgát. Ez a tervem."
+      },
+      {
+        "who": "Jui",
+        "jp": "すごいですね。難[むずか]しいと思[おも]いますが、がんばってください。",
+        "romaji": "Sugoi desu ne. Muzukashii to omoimasu ga, ganbatte kudasai.",
+        "hu": "Ez igen! Szerintem nehéz lesz, de hajrá!"
+      },
+      {
+        "who": "Anna",
+        "jp": "ユイさんの目標[もくひょう]は？",
+        "romaji": "Yui-san no mokuhyō wa?",
+        "hu": "És a te célod?"
+      },
+      {
+        "who": "Jui",
+        "jp": "私[わたし]は英語[えいご]を勉強[べんきょう]したいと思[おも]っています。それから、新[あたら]しい自転車[じてんしゃ]がほしいです。",
+        "romaji": "Watashi wa eigo o benkyō shitai to omotte imasu. Sorekara, atarashii jitensha ga hoshii desu.",
+        "hu": "Én angolul szeretnék tanulni. És szeretnék egy új biciklit."
+      },
+      {
+        "who": "Anna",
+        "jp": "いいですね。じゃあ、神様[かみさま]にお願[ねが]いしましょう。",
+        "romaji": "Ii desu ne. Jā, kamisama ni onegai shimashō.",
+        "hu": "De jó! Akkor kérjük meg az isteneket!"
+      },
+      {
+        "who": "Jui",
+        "jp": "ええ。いい年[とし]にしましょう。",
+        "romaji": "Ee. Ii toshi ni shimashō.",
+        "hu": "Igen. Tegyük jó évvé!"
+      }
+    ],
+    "notes": [
+      "Az <b>明[あ]けましておめでとうございます</b> csak <b>január elseje után</b> hangzik el. Év vége felé, búcsúzáskor a jókívánság: <b>よいお年[とし]を</b> (boldog új évet — előre).",
+      "A <b>今年[ことし]もよろしくお願[ねが]いします</b> a bemutatkozásból ismert mondat újévi változata: az új évre is kéred a másik jóindulatát.",
+      "Anna nem azt mondja, „még nem ettem\" múlt időben: <b>まだ食[た]べていません</b>. A japán úgy látja, hogy az evés még „függőben van\", ezért ～ていません áll.",
+      "Jui azt mondja: 勉強[べんきょう]したいと<b>思[おも]っています</b> (nem 思[おも]います): ez nem pillanatnyi ötlet, hanem egy ideje érlelődő elhatározás.",
+      "Az <b>いい年[とし]にしましょう</b> szó szerint: „tegyük jó évvé\". A ～に します itt változtatást jelent, nem választást."
+    ]
+  },
+  "points": [
+    {
+      "title": "もう・まだ",
+      "sub": "már · még nem",
+      "pattern": "もう ～ました · まだ ～ていません",
+      "body": "A <b>もう</b> + múlt idő azt jelenti: már megtörtént. A „még nem\" <b>まだ</b> + <b>～ていません</b>: a dolog még várat magára, ezért nem a sima múlt tagadása áll. Röviden: いいえ、まだです.",
+      "more": [
+        "A <b>もう</b> („már\") állító múlt idővel áll: もう食[た]べました (már ettem). Kérdésben arra kérdez rá, megtörtént-e valami, amire számítani lehet.",
+        "A <b>まだ</b> („még\") a tagadó válasz szava. A japán a még meg nem történt, de várható cselekvést <b>nem múlt idővel</b> tagadja, hanem <b>～ていません</b> alakkal: a dolog még „nem került megtett állapotba\".",
+        "Különbség: きのう食[た]べませんでした = tegnap nem ettem (lezárt tény). まだ食[た]べていません = még nem ettem (de fogok)."
+      ],
+      "tables": [
+        {
+          "caption": "Már — még nem",
+          "head": [
+            "",
+            "Japánul",
+            "Magyarul"
+          ],
+          "rows": [
+            [
+              "kérdés",
+              "<b>もう</b> たべましたか。",
+              "Ettél már?"
+            ],
+            [
+              "igen",
+              "はい、<b>もう</b> たべました。",
+              "Igen, már ettem."
+            ],
+            [
+              "nem (teljes)",
+              "いいえ、<b>まだ</b> たべていません。",
+              "Nem, még nem ettem."
+            ],
+            [
+              "nem (rövid)",
+              "いいえ、<b>まだ</b>です。",
+              "Nem, még nem."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "もう昼[ひる]ごはんを食[た]べましたか。",
+          "romaji": "Mō hirugohan o tabemashita ka.",
+          "hu": "Ebédeltél már?"
+        },
+        {
+          "jp": "はい、もう食[た]べました。",
+          "romaji": "Hai, mō tabemashita.",
+          "hu": "Igen, már ettem."
+        },
+        {
+          "jp": "いいえ、まだ食[た]べていません。",
+          "romaji": "Iie, mada tabete imasen.",
+          "hu": "Nem, még nem ettem."
+        },
+        {
+          "jp": "もう宿題[しゅくだい]は終[お]わりましたか。",
+          "romaji": "Mō shukudai wa owarimashita ka.",
+          "hu": "Kész van már a házi feladat?"
+        },
+        {
+          "jp": "いいえ、まだです。",
+          "romaji": "Iie, mada desu.",
+          "hu": "Nem, még nem."
+        }
+      ],
+      "notes": [
+        "A まだ állító mondatban azt jelenti: „még mindig\": まだ雨[あめ]が降[ふ]っています (még mindig esik).",
+        "A もう tagadó mondatban: „már nem\": もう時間[じかん]がありません (már nincs idő)."
+      ],
+      "mistakes": [
+        {
+          "bad": "いいえ、まだ食[た]べませんでした。",
+          "good": "いいえ、まだ食[た]べていません。",
+          "why": "A „még nem\" mellett ～ていません áll, nem múlt idejű tagadás."
+        }
+      ],
+      "tip": "A まだ食[た]べませんでした hibás: a „még nem\" mindig ～ていません."
+    },
+    {
+      "title": "～たあとで",
+      "sub": "miután…",
+      "pattern": "た-alak + あとで · főnév + のあとで",
+      "body": "Az <b>あとで</b> előtt mindig た-alak áll, akkor is, ha a jövőről beszélsz: az első cselekvés addigra már lezárult.",
+      "more": [
+        "Az <b>あとで</b> („után\") előtt az ige <b>mindig た-alakban</b> áll. Nem azért, mert a mondat múlt idejű, hanem mert az első cselekvés a második kezdetére már <b>befejeződött</b>.",
+        "A mondat egészének idejét a végén álló ige adja meg: 食[た]べたあとで、行[い]き<b>ます</b> (jövő) / 行[い]き<b>ました</b> (múlt).",
+        "Főnévvel: <b>főnév + の + あとで</b> (食事[しょくじ]のあとで, 授業[じゅぎょう]のあとで)."
+      ],
+      "examples": [
+        {
+          "jp": "仕事[しごと]が終[お]わったあとで、飲[の]みに行[い]きます。",
+          "romaji": "Shigoto ga owatta ato de, nomi ni ikimasu.",
+          "hu": "Munka után elmegyünk inni."
+        },
+        {
+          "jp": "食事[しょくじ]のあとで、散歩[さんぽ]します。",
+          "romaji": "Shokuji no ato de, sanpo shimasu.",
+          "hu": "Evés után sétálok."
+        },
+        {
+          "jp": "映画[えいが]を見[み]たあとで、買[か]い物[もの]をしました。",
+          "romaji": "Eiga o mita ato de, kaimono o shimashita.",
+          "hu": "Miután megnéztük a filmet, vásároltunk."
+        },
+        {
+          "jp": "神社[じんじゃ]へ行[い]ったあとで、ごはんを食[た]べます。",
+          "romaji": "Jinja e itta ato de, gohan o tabemasu.",
+          "hu": "Miután elmentünk a szentélybe, eszünk."
+        },
+        {
+          "jp": "授業[じゅぎょう]のあとで、図書館[としょかん]へ行[い]きます。",
+          "romaji": "Jugyō no ato de, toshokan e ikimasu.",
+          "hu": "Óra után könyvtárba megyek."
+        }
+      ],
+      "notes": [
+        "A 10. leckében tanult ～てから is „miután\"-t jelent. A てから azt hangsúlyozza, hogy a második dolog <i>rögtön és csakis</i> az első után jön; a たあとで egyszerűen időrendet közöl."
+      ],
+      "mistakes": [
+        {
+          "bad": "食[た]べるあとで、行[い]きます。",
+          "good": "食[た]べたあとで、行[い]きます。",
+          "why": "Az あとで előtt mindig た-alak áll, jövő idejű mondatban is."
+        }
+      ]
+    },
+    {
+      "title": "～るまえに",
+      "sub": "mielőtt…",
+      "pattern": "szótári alak + まえに · főnév + のまえに",
+      "body": "A <b>まえに</b> előtt mindig szótári alak áll, akkor is, ha a mondat múlt idejű: amikor a második cselekvés történt, az első még nem zajlott le.",
+      "more": [
+        "A <b>まえに</b> („előtt\") előtt az ige <b>mindig szótári alakban</b> áll. Amikor a főmondat cselekvése történik, az előtte álló cselekvés még <b>nem zajlott le</b>, ezért nem kaphat múlt alakot — akkor sem, ha az egész a múltban történt.",
+        "Főnévvel: <b>főnév + の + まえに</b>. Időtartammal a の elmarad: 三年[さんねん]まえに (három évvel ezelőtt)."
+      ],
+      "tables": [
+        {
+          "caption": "Előtt és után",
+          "head": [
+            "",
+            "Előtte álló alak",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～まえに (előtt)",
+              "<b>szótári alak</b> · főnév + の",
+              "ねる まえに · しょくじの まえに"
+            ],
+            [
+              "～あとで (után)",
+              "<b>た-alak</b> · főnév + の",
+              "ねた あとで · しょくじの あとで"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "寝[ね]るまえに、歯[は]をみがきます。",
+          "romaji": "Neru mae ni, ha o migakimasu.",
+          "hu": "Lefekvés előtt fogat mosok."
+        },
+        {
+          "jp": "日本[にほん]へ来[く]るまえに、日本語[にほんご]を勉強[べんきょう]しました。",
+          "romaji": "Nihon e kuru mae ni, nihongo o benkyō shimashita.",
+          "hu": "Mielőtt Japánba jöttem, japánul tanultam."
+        },
+        {
+          "jp": "授業[じゅぎょう]のまえに、コーヒーを飲[の]みます。",
+          "romaji": "Jugyō no mae ni, kōhī o nomimasu.",
+          "hu": "Óra előtt kávét iszom."
+        },
+        {
+          "jp": "ハンガリーへ帰[かえ]るまえに、試験[しけん]を受[う]けます。",
+          "romaji": "Hangarī e kaeru mae ni, shiken o ukemasu.",
+          "hu": "Mielőtt hazamegyek Magyarországra, vizsgázom."
+        },
+        {
+          "jp": "三年[さんねん]まえに日本[にほん]へ来[き]ました。",
+          "romaji": "Sannen mae ni Nihon e kimashita.",
+          "hu": "Három éve jöttem Japánba."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "日本[にほん]へ来[き]たまえに、勉強[べんきょう]しました。",
+          "good": "日本[にほん]へ来[く]るまえに、勉強[べんきょう]しました。",
+          "why": "A まえに előtt szótári alak áll, múlt idejű mondatban is."
+        }
+      ]
+    },
+    {
+      "title": "～と思います",
+      "sub": "azt hiszem, szerintem",
+      "pattern": "rövid alak + と思[おも]います",
+      "body": "Véleményt és feltevést a <b>と思[おも]います</b> fejez ki. Előtte rövid alak áll; főnév és な-melléknév után <b>だ</b> kell. A tagadás a mondat belsejébe kerül: „azt hiszem, nem jön\".",
+      "more": [
+        "A <b>と</b> itt idéző partikula: azt jelöli, <b>mit</b> gondolsz. Előtte teljes mondat áll rövid alakban, utána a 思[おも]います (gondolom). Magyarul: „azt gondolom, hogy…\", „szerintem…\".",
+        "A japánban a puszta kijelentés határozottnak, néha túl magabiztosnak hat. A と思[おも]います <b>tompít</b>: jelzi, hogy ez a te véleményed, nem megkérdőjelezhetetlen tény. Ezért sokkal gyakoribb, mint a magyar „szerintem\".",
+        "A <b>～と思[おも]っています</b> (folyamatos alak) azt jelenti, hogy egy ideje így gondolod, ez tartós meggyőződésed. Más ember véleményéről is csak így beszélhetsz: 田中[たなか]さんは…と思[おも]っています."
+      ],
+      "tables": [
+        {
+          "caption": "Mi áll a と思[おも]います előtt?",
+          "head": [
+            "Szófaj",
+            "Alak",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "ige",
+              "rövid alak",
+              "くる<b>と おもいます</b> · こない<b>と おもいます</b>"
+            ],
+            [
+              "い-mn.",
+              "alapalak",
+              "おもしろい<b>と おもいます</b>"
+            ],
+            [
+              "な-mn.",
+              "+ <b>だ</b>",
+              "かんたん<b>だと おもいます</b>"
+            ],
+            [
+              "főnév",
+              "+ <b>だ</b>",
+              "がくせい<b>だと おもいます</b>"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "あしたは雨[あめ]が降[ふ]ると思[おも]います。",
+          "romaji": "Ashita wa ame ga furu to omoimasu.",
+          "hu": "Azt hiszem, holnap esni fog."
+        },
+        {
+          "jp": "この映画[えいが]はおもしろいと思[おも]います。",
+          "romaji": "Kono eiga wa omoshiroi to omoimasu.",
+          "hu": "Szerintem ez a film érdekes."
+        },
+        {
+          "jp": "田中[たなか]さんは来[こ]ないと思[おも]います。",
+          "romaji": "Tanaka-san wa konai to omoimasu.",
+          "hu": "Szerintem Tanaka nem jön el."
+        },
+        {
+          "jp": "日本語[にほんご]は簡単[かんたん]だと思[おも]います。",
+          "romaji": "Nihongo wa kantan da to omoimasu.",
+          "hu": "Szerintem a japán nyelv könnyű."
+        },
+        {
+          "jp": "どう思[おも]いますか。",
+          "romaji": "Dō omoimasu ka.",
+          "hu": "Mit gondolsz? Mi a véleményed?"
+        },
+        {
+          "jp": "私[わたし]もそう思[おも]います。",
+          "romaji": "Watashi mo sō omoimasu.",
+          "hu": "Én is így gondolom."
+        }
+      ],
+      "notes": [
+        "Egyetértés: そう思[おも]います. Ellenvetés: そうは思[おも]いません (én nem így gondolom).",
+        "A tagadás a gondolat belsejébe kerül: 来[こ]<b>ない</b>と思[おも]います („azt hiszem, nem jön\"), ritkábban: 来[く]ると思[おも]いません."
+      ],
+      "mistakes": [
+        {
+          "bad": "簡単[かんたん]と思[おも]います。",
+          "good": "簡単[かんたん]だと思[おも]います。",
+          "why": "な-melléknév és főnév után a と előtt だ kell."
+        },
+        {
+          "bad": "おもしろいだと思[おも]います。",
+          "good": "おもしろいと思[おも]います。",
+          "why": "い-melléknév után nincs だ."
+        }
+      ]
+    },
+    {
+      "title": "～たいと思[おも]います",
+      "sub": "megfontolt óhaj",
+      "pattern": "ige ます-tő + たい + と思[おも]います · と思[おも]っています",
+      "body": "A puszta <b>～たいです</b> („akarom, szeretném\") a japán fülnek sokszor túl egyenes, gyerekes vagy követelőző. Ha a vágyadat felnőtt módon, visszafogottan akarod kimondani, hozzáteszed: <b>と思[おも]います</b> — „azt gondolom, hogy szeretnék…\".",
+      "more": [
+        "A <b>～たいと思[おも]っています</b> azt jelzi, hogy a kívánság nem most jutott eszedbe: régebb óta érlelődik benned. Tervekről, célokról, jövőbeli elképzelésekről beszélve ez a legtermészetesebb forma.",
+        "Bemutatkozásban, interjún, hivatalos helyzetben szinte mindig ezt hallod: 日本[にほん]で働[はたら]きたいと思[おも]っています (Japánban szeretnék dolgozni)."
+      ],
+      "examples": [
+        {
+          "jp": "来年[らいねん]日本[にほん]へ留学[りゅうがく]したいと思[おも]います。",
+          "romaji": "Rainen Nihon e ryūgaku shitai to omoimasu.",
+          "hu": "Jövőre szeretnék Japánban tanulni."
+        },
+        {
+          "jp": "英語[えいご]を勉強[べんきょう]したいと思[おも]っています。",
+          "romaji": "Eigo o benkyō shitai to omotte imasu.",
+          "hu": "Angolul szeretnék tanulni (ezt tervezem egy ideje)."
+        },
+        {
+          "jp": "将来[しょうらい]、先生[せんせい]になりたいと思[おも]っています。",
+          "romaji": "Shōrai, sensei ni naritai to omotte imasu.",
+          "hu": "A jövőben tanár szeretnék lenni."
+        }
+      ],
+      "tip": "A ～になりたい („…-vá szeretnék válni\") a foglalkozásról szóló terv szokásos alakja."
+    },
+    {
+      "title": "～がほしいです",
+      "sub": "szeretnék egy…",
+      "pattern": "főnév + が + ほしいです",
+      "body": "A <b>ほしい</b> い-melléknév: amire vágysz, <b>が</b>-t kap, a tagadása ほしくないです. Tárgyra használod; ha cselekedni szeretnél, a ～たい kell.",
+      "more": [
+        "A <b>ほしい</b> い-melléknév, ezért úgy ragozod: ほし<b>くない</b>です (nem kell), ほし<b>かった</b>です (szerettem volna). A szerkezet ugyanaz, mint a 好[す]き-nél: (わたしは) <b>～が</b> ほしいです.",
+        "A ほしい <b>tárgyra</b> vonatkozik (egy bicikli, idő, pénz, barát). Ha <b>cselekedni</b> szeretnél, a ～たい kell: 自転車[じてんしゃ]がほしい (szeretnék egy biciklit) ↔ 自転車[じてんしゃ]を買[か]いたい (szeretnék biciklit venni).",
+        "Akárcsak a たい, a ほしい is a <b>saját</b> vágyadat mondja ki. Feljebbvalót nem illik megkérdezni vele (…がほしいですか); kínálj inkább: …はいかがですか."
+      ],
+      "tables": [
+        {
+          "caption": "ほしい vagy たい?",
+          "head": [
+            "",
+            "Mire vágysz?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～が ほしい",
+              "egy dologra",
+              "あたらしい くつ<b>が ほしい</b>です。"
+            ],
+            [
+              "～たい",
+              "egy cselekvésre",
+              "あたらしい くつを <b>かいたい</b>です。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "新[あたら]しいパソコンがほしいです。",
+          "romaji": "Atarashii pasokon ga hoshii desu.",
+          "hu": "Szeretnék egy új számítógépet."
+        },
+        {
+          "jp": "誕生日[たんじょうび]に何[なに]がほしいですか。",
+          "romaji": "Tanjōbi ni nani ga hoshii desu ka.",
+          "hu": "Mit szeretnél a születésnapodra?"
+        },
+        {
+          "jp": "今[いま]は何[なに]もほしくないです。",
+          "romaji": "Ima wa nani mo hoshikunai desu.",
+          "hu": "Most semmire sem vágyom."
+        },
+        {
+          "jp": "もっと時間[じかん]がほしいです。",
+          "romaji": "Motto jikan ga hoshii desu.",
+          "hu": "Több időt szeretnék."
+        },
+        {
+          "jp": "子[こ]どものとき、犬[いぬ]がほしかったです。",
+          "romaji": "Kodomo no toki, inu ga hoshikatta desu.",
+          "hu": "Gyerekkoromban szerettem volna egy kutyát."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "自転車[じてんしゃ]をほしいです。",
+          "good": "自転車[じてんしゃ]がほしいです。",
+          "why": "A ほしい melléknév, nem tárgyas ige: amire vágysz, が-t kap."
+        }
+      ],
+      "tip": "A ほしい és a たい a saját vágyadról szól; másról legfeljebb kérdezhetsz vele."
+    },
+    {
+      "title": "～つもりです",
+      "sub": "szándékozom",
+      "pattern": "szótári alak / ない-alak + つもりです",
+      "body": "A <b>つもり</b> elhatározott szándékot jelent: „az a tervem, hogy…\". Ha valamit nem szándékozol megtenni, a ない-alak áll előtte.",
+      "more": [
+        "A <b>つもり</b> főnév („szándék\"), ezért a mondat a です-szel zárul. Előtte rövid alak áll: szótári alak (megteszem) vagy ない-alak (nem teszem meg).",
+        "A つもり <b>eldöntött, megfontolt tervet</b> jelent, nem hirtelen ötletet. A vágyból (～たい) így lesz terv: 行[い]きたいです (szeretnék menni) → 行[い]くつもりです (elhatároztam, hogy megyek).",
+        "A tagadásnak két formája van. <b>行[い]かないつもりです</b>: az a tervem, hogy nem megyek. <b>行[い]くつもりはありません</b>: eszem ágában sincs menni — ez erősebb."
+      ],
+      "tables": [
+        {
+          "caption": "A szándék fokozatai",
+          "head": [
+            "Alak",
+            "Mit fejez ki?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～たいです",
+              "vágy",
+              "にほんへ いきたいです。"
+            ],
+            [
+              "～たいと おもいます",
+              "megfontolt óhaj",
+              "にほんへ いきたいと おもいます。"
+            ],
+            [
+              "～つもりです",
+              "eldöntött terv",
+              "にほんへ いく つもりです。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "来年[らいねん]日本[にほん]へ行[い]くつもりです。",
+          "romaji": "Rainen Nihon e iku tsumori desu.",
+          "hu": "Jövőre Japánba szándékozom menni."
+        },
+        {
+          "jp": "夏休[なつやす]みはどこへも行[い]かないつもりです。",
+          "romaji": "Natsuyasumi wa doko e mo ikanai tsumori desu.",
+          "hu": "A nyári szünetben nem szándékozom sehová menni."
+        },
+        {
+          "jp": "大学[だいがく]で何[なに]を勉強[べんきょう]するつもりですか。",
+          "romaji": "Daigaku de nani o benkyō suru tsumori desu ka.",
+          "hu": "Mit szándékozol tanulni az egyetemen?"
+        },
+        {
+          "jp": "日本語[にほんご]の試験[しけん]を受[う]けるつもりです。",
+          "romaji": "Nihongo no shiken o ukeru tsumori desu.",
+          "hu": "Le szándékozom tenni a japán nyelvvizsgát."
+        },
+        {
+          "jp": "たばこはもう吸[す]わないつもりです。",
+          "romaji": "Tabako wa mō suwanai tsumori desu.",
+          "hu": "Elhatároztam, hogy többet nem dohányzom."
+        }
+      ],
+      "notes": [
+        "Más ember szándékáról közvetve beszélünk: 田中[たなか]さんは行[い]くつもりだと言[い]っていました (Tanaka azt mondta, menni szándékozik)."
+      ],
+      "mistakes": [
+        {
+          "bad": "行[い]きますつもりです。",
+          "good": "行[い]くつもりです。",
+          "why": "A つもり előtt rövid alak áll."
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "明[あ]けましておめでとうございます。",
+      "romaji": "Akemashite omedetō gozaimasu.",
+      "hu": "Boldog új évet! (újév után)"
+    },
+    {
+      "jp": "よいお年[とし]を。",
+      "romaji": "Yoi o-toshi o.",
+      "hu": "Boldog új évet! (év végén, előre)"
+    },
+    {
+      "jp": "今年[ことし]もよろしくお願[ねが]いします。",
+      "romaji": "Kotoshi mo yoroshiku onegai shimasu.",
+      "hu": "Az idén is számítok a jóindulatára."
+    },
+    {
+      "jp": "おめでとうございます。",
+      "romaji": "Omedetō gozaimasu.",
+      "hu": "Gratulálok!",
+      "note": "Születésnapra: お誕生日[たんじょうび]おめでとうございます."
+    },
+    {
+      "jp": "楽[たの]しいこともたくさんありますよ。",
+      "romaji": "Tanoshii koto mo takusan arimasu yo.",
+      "hu": "Sok jó dolog is van ám!",
+      "note": "Biztatás annak, aki nehéz időszakról mesél."
+    },
+    {
+      "jp": "がんばります。",
+      "romaji": "Ganbarimasu.",
+      "hu": "Igyekezni fogok.",
+      "note": "A がんばってください biztatásra adott válasz."
+    },
+    {
+      "jp": "気持[きも]ち、よくわかります。",
+      "romaji": "Kimochi, yoku wakarimasu.",
+      "hu": "Jól megértem, mit érzel."
+    },
+    {
+      "jp": "私[わたし]もそうでした。",
+      "romaji": "Watashi mo sō deshita.",
+      "hu": "Én is így voltam vele."
+    },
+    {
+      "jp": "いつでも相談[そうだん]してください。",
+      "romaji": "Itsudemo sōdan shite kudasai.",
+      "hu": "Bármikor fordulj hozzám tanácsért!"
+    }
+  ],
+  "words": [
+    {
+      "title": "Újév",
+      "items": [
+        {
+          "jp": "お正月[しょうがつ]",
+          "romaji": "o-shōgatsu",
+          "hu": "újév"
+        },
+        {
+          "jp": "年賀状[ねんがじょう]",
+          "romaji": "nengajō",
+          "hu": "újévi üdvözlőlap"
+        },
+        {
+          "jp": "初詣[はつもうで]",
+          "romaji": "hatsumōde",
+          "hu": "az év első szentélylátogatása"
+        },
+        {
+          "jp": "おせち",
+          "romaji": "osechi",
+          "hu": "újévi ételsor"
+        },
+        {
+          "jp": "お年玉[としだま]",
+          "romaji": "otoshidama",
+          "hu": "újévi pénzajándék gyerekeknek"
+        },
+        {
+          "jp": "神様[かみさま]",
+          "romaji": "kamisama",
+          "hu": "istenség"
+        },
+        {
+          "jp": "今年[ことし]",
+          "romaji": "kotoshi",
+          "hu": "idén"
+        },
+        {
+          "jp": "来年[らいねん]",
+          "romaji": "rainen",
+          "hu": "jövőre"
+        }
+      ]
+    },
+    {
+      "title": "Tervek, célok",
+      "items": [
+        {
+          "jp": "目標[もくひょう]",
+          "romaji": "mokuhyō",
+          "hu": "cél"
+        },
+        {
+          "jp": "試験[しけん]",
+          "romaji": "shiken",
+          "hu": "vizsga"
+        },
+        {
+          "jp": "受[う]けます",
+          "romaji": "ukemasu",
+          "hu": "letesz (vizsgát)"
+        },
+        {
+          "jp": "合格[ごうかく]します",
+          "romaji": "gōkaku shimasu",
+          "hu": "átmegy (vizsgán)"
+        },
+        {
+          "jp": "卒業[そつぎょう]します",
+          "romaji": "sotsugyō shimasu",
+          "hu": "elvégzi (az iskolát)"
+        },
+        {
+          "jp": "留学[りゅうがく]します",
+          "romaji": "ryūgaku shimasu",
+          "hu": "külföldön tanul"
+        },
+        {
+          "jp": "決[き]まります",
+          "romaji": "kimarimasu",
+          "hu": "eldől"
+        },
+        {
+          "jp": "一生懸命[いっしょうけんめい]",
+          "romaji": "isshōkenmei",
+          "hu": "teljes erőből"
+        }
+      ]
+    },
+    {
+      "title": "Érzelmek",
+      "items": [
+        {
+          "jp": "うれしい",
+          "romaji": "ureshii",
+          "hu": "örül, boldog"
+        },
+        {
+          "jp": "悲[かな]しい",
+          "romaji": "kanashii",
+          "hu": "szomorú"
+        },
+        {
+          "jp": "さびしい",
+          "romaji": "sabishii",
+          "hu": "magányos"
+        },
+        {
+          "jp": "怖[こわ]い",
+          "romaji": "kowai",
+          "hu": "félelmetes; fél"
+        },
+        {
+          "jp": "恥[は]ずかしい",
+          "romaji": "hazukashii",
+          "hu": "szégyelli magát"
+        },
+        {
+          "jp": "心配[しんぱい]",
+          "romaji": "shinpai",
+          "hu": "aggodalom"
+        },
+        {
+          "jp": "不安[ふあん]",
+          "romaji": "fuan",
+          "hu": "bizonytalan, nyugtalan"
+        },
+        {
+          "jp": "困[こま]ります",
+          "romaji": "komarimasu",
+          "hu": "bajban van"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Az év legnagyobb ünnepe",
+      "text": "Japánban az újév (<b>お正月[しょうがつ]</b>) az, ami nálunk a karácsony: ilyenkor mindenki hazautazik a családjához. December végén nagytakarítást tartanak, szilveszter éjjelén a buddhista templomok harangja <b>száznyolcat</b> üt, hogy elűzze az emberi gyarlóságokat. Január első napjaiban a családok szentélybe mennek (<b>初詣[はつもうで]</b>): pénzt dobnak a perselybe, tapsolnak, meghajolnak, és magukban elmondják a kívánságukat."
+    },
+    {
+      "title": "Minden falatnak jelentése van",
+      "text": "Az újévi ételsor, az <b>おせち</b> lakkozott, emeletes dobozban kerül az asztalra, és minden fogása jókívánság. A fekete szójabab egészséget jelent, a garnéla hosszú életet (mert hajlott a háta, mint az öregeknek), a heringikra sok gyermeket. A gyerekek ilyenkor díszes borítékban pénzt kapnak a rokonoktól: ez az <b>お年玉[としだま]</b>."
+    },
+    {
+      "title": "Lap január elsejére",
+      "text": "A japánok karácsonyi lap helyett <b>újévi lapot</b> (<b>年賀状[ねんがじょう]</b>) küldenek. A posta az év végéig gyűjti őket, és mindet január elsején reggel kézbesíti. A lapokon az új év állatövi jegye látható: a tizenkét állat évről évre váltja egymást. A japán időszámítás a császárok uralkodása szerint is számolja az éveket: 2019 óta a <b>令和[れいわ]</b> korszak tart."
+    }
+  ],
+  "reading": {
+    "title": "冬休[ふゆやす]みの計画[けいかく]",
+    "titleHu": "Tervek a téli szünetre",
+    "text": [
+      {
+        "jp": "もうすぐ冬休[ふゆやす]みです。",
+        "hu": "Hamarosan itt a téli szünet."
+      },
+      {
+        "jp": "わたしは冬休[ふゆやす]みに北海道[ほっかいどう]へ行[い]くつもりです。",
+        "hu": "A téli szünetben Hokkaidóra készülök."
+      },
+      {
+        "jp": "飛行機[ひこうき]の切符[きっぷ]はもう買[か]いましたが、ホテルはまだ予約[よやく]していません。",
+        "hu": "A repülőjegyet már megvettem, de szállást még nem foglaltam."
+      },
+      {
+        "jp": "北海道[ほっかいどう]の冬[ふゆ]はとても寒[さむ]いと思[おも]います。",
+        "hu": "Azt hiszem, Hokkaidón nagyon hideg a tél.",
+        "par": true
+      },
+      {
+        "jp": "行[い]くまえに、新[あたら]しいコートを買[か]いたいと思[おも]います。",
+        "hu": "Indulás előtt szeretnék venni egy új kabátot."
+      },
+      {
+        "jp": "暖[あたた]かい手袋[てぶくろ]もほしいです。",
+        "hu": "Meleg kesztyűt is szeretnék."
+      },
+      {
+        "jp": "北海道[ほっかいどう]ではスキーをしたあとで、温泉[おんせん]に入[はい]るつもりです。",
+        "hu": "Hokkaidón síelés után termálfürdőbe megyek.",
+        "par": true
+      },
+      {
+        "jp": "うちへ帰[かえ]ったあとで、みなさんに写真[しゃしん]を見[み]せたいと思[おも]います。",
+        "hu": "Miután hazajöttem, szeretném megmutatni nektek a fényképeket."
+      }
+    ],
+    "words": [
+      {
+        "jp": "計画[けいかく]",
+        "hu": "terv"
+      },
+      {
+        "jp": "予約[よやく]します",
+        "hu": "lefoglal"
+      },
+      {
+        "jp": "コート",
+        "hu": "kabát"
+      },
+      {
+        "jp": "手袋[てぶくろ]",
+        "hu": "kesztyű"
+      },
+      {
+        "jp": "スキー",
+        "hu": "síelés"
+      },
+      {
+        "jp": "見[み]せます",
+        "hu": "megmutat"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mit intézett el már Anna?",
+        "a": "Megvette a repülőjegyet",
+        "wrong": [
+          "Lefoglalta a szállást",
+          "Megvette az új kabátot",
+          "Megvette a kesztyűt"
+        ],
+        "why": "切符[きっぷ]はもう買[か]いましたが、ホテルはまだ予約[よやく]していません: もう = már, まだ + tagadás = még nem."
+      },
+      {
+        "q": "Mit szeretne venni indulás előtt?",
+        "a": "Új kabátot",
+        "wrong": [
+          "Síléceket",
+          "Fényképezőgépet",
+          "Repülőjegyet"
+        ],
+        "why": "行[い]くまえに、新[あたら]しいコートを買[か]いたいと思[おも]います: a ～まえに előtt szótári alak áll."
+      },
+      {
+        "q": "Mit tervez Anna a síelés után?",
+        "a": "Termálfürdőbe megy",
+        "wrong": [
+          "Kabátot vásárol",
+          "Hazarepül",
+          "Fényképeket mutat"
+        ],
+        "why": "スキーをしたあとで、温泉[おんせん]に入[はい]るつもりです: a ～たあとで = miután."
+      },
+      {
+        "q": "Mit gondol Anna Hokkaidó teléről?",
+        "a": "Hogy nagyon hideg",
+        "wrong": [
+          "Hogy nagyon drága",
+          "Hogy enyhe",
+          "Hogy unalmas"
+        ],
+        "why": "とても寒[さむ]いと思[おも]います: a ～と思[おも]います a saját véleményt vezeti be."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Nem, még nem ettem.\" Mi hiányzik?",
+      "jp": "いいえ、まだ＿。",
+      "a": "食[た]べていません",
+      "wrong": [
+        "食[た]べませんでした",
+        "食[た]べました",
+        "食[た]べています"
+      ],
+      "why": "Még nem: まだ + ～ていません."
+    },
+    {
+      "point": 3,
+      "q": "„Lefekvés előtt fogat mosok.\" Mi hiányzik?",
+      "jp": "＿まえに、歯[は]をみがきます。",
+      "a": "寝[ね]る",
+      "wrong": [
+        "寝[ね]た",
+        "寝[ね]て",
+        "寝[ね]ます"
+      ],
+      "why": "A まえに előtt szótári alak áll."
+    },
+    {
+      "point": 2,
+      "q": "„Miután megnéztük a filmet, vásároltunk.\" Mi hiányzik?",
+      "jp": "映画[えいが]を＿あとで、買[か]い物[もの]をしました。",
+      "a": "見[み]た",
+      "wrong": [
+        "見[み]る",
+        "見[み]て",
+        "見[み]ない"
+      ],
+      "why": "Az あとで előtt た-alak áll."
+    },
+    {
+      "point": 4,
+      "q": "„Azt hiszem, holnap esni fog.\" Mi hiányzik?",
+      "jp": "あしたは雨[あめ]が＿と思[おも]います。",
+      "a": "降[ふ]る",
+      "wrong": [
+        "降[ふ]ります",
+        "降[ふ]って",
+        "降[ふ]り"
+      ],
+      "why": "A と思[おも]います előtt rövid alak áll."
+    },
+    {
+      "point": 6,
+      "q": "„Szeretnék egy új számítógépet.\" Mi hiányzik?",
+      "jp": "新[あたら]しいパソコン＿ほしいです。",
+      "a": "が",
+      "wrong": [
+        "に",
+        "で",
+        "へ"
+      ],
+      "why": "Amire vágysz, が-t kap: ～がほしい."
+    },
+    {
+      "point": 7,
+      "q": "„Jövőre Japánba szándékozom menni.\" Mi hiányzik?",
+      "jp": "来年[らいねん]日本[にほん]へ行[い]く＿です。",
+      "a": "つもり",
+      "wrong": [
+        "ほしい",
+        "あとで",
+        "まえに"
+      ],
+      "why": "Szándék: szótári alak + つもりです."
+    },
+    {
+      "point": 1,
+      "q": "Mit jelent: もう宿題[しゅくだい]をしましたか。",
+      "a": "Megcsináltad már a leckét?",
+      "wrong": [
+        "Mikor csinálod meg a leckét?",
+        "Még mindig a leckét csinálod?",
+        "Miért nem csináltad meg a leckét?"
+      ],
+      "why": "もう + múlt idő = már."
+    },
+    {
+      "point": 4,
+      "q": "„Szerintem ő diák.\" Mi hiányzik?",
+      "jp": "彼[かれ]は学生[がくせい]＿と思[おも]います。",
+      "a": "だ",
+      "wrong": [
+        "です",
+        "な",
+        "の"
+      ],
+      "why": "Főnév után だ kell a と思[おも]います elé."
+    },
+    {
+      "point": 2,
+      "q": "„Evés után sétálok.\" Mi hiányzik?",
+      "jp": "食事[しょくじ]＿あとで、散歩[さんぽ]します。",
+      "a": "の",
+      "wrong": [
+        "を",
+        "に",
+        "が"
+      ],
+      "why": "Főnév után: のあとで."
+    },
+    {
+      "point": 6,
+      "q": "Melyik mondat jelenti: „Vizet szeretnék inni.\"",
+      "a": "水[みず]が飲[の]みたいです。",
+      "wrong": [
+        "水[みず]がほしいたいです。",
+        "水[みず]を飲[の]むほしいです。",
+        "水[みず]が飲[の]みほしいです。"
+      ],
+      "why": "Cselekvésre たい, tárgyra ほしい; a kettő nem keverhető."
+    },
+    {
+      "q": "December 30-án búcsúzol a tanárodtól. Melyik jókívánság illik?",
+      "a": "よいお年[とし]を。",
+      "wrong": [
+        "明[あ]けましておめでとうございます。",
+        "お大事[だいじ]に。",
+        "いってらっしゃい。"
+      ],
+      "why": "Év vége előtt よいお年[とし]を; az 明[あ]けまして… csak január elseje után."
+    },
+    {
+      "point": 1,
+      "q": "„Ettél már?\" — „Nem, még nem.\" Melyik a helyes rövid válasz?",
+      "a": "いいえ、まだです。",
+      "wrong": [
+        "いいえ、もうです。",
+        "いいえ、まだでした。",
+        "はい、まだです。"
+      ],
+      "why": "A まだです a まだ～ていません rövid változata."
+    },
+    {
+      "point": 1,
+      "q": "Mit jelent: まだ雨[あめ]が降[ふ]っています。",
+      "a": "Még mindig esik az eső.",
+      "wrong": [
+        "Még nem esik az eső.",
+        "Már esik az eső.",
+        "Már nem esik az eső."
+      ],
+      "why": "Állító mondatban a まだ = „még mindig\"."
+    },
+    {
+      "point": 3,
+      "q": "„Mielőtt Japánba jöttem, japánul tanultam.\" Mi hiányzik?",
+      "jp": "日本[にほん]へ＿まえに、日本語[にほんご]を勉強[べんきょう]しました。",
+      "a": "来[く]る",
+      "wrong": [
+        "来[き]た",
+        "来[き]て",
+        "来[き]ます"
+      ],
+      "why": "A まえに előtt mindig szótári alak áll, múlt idejű mondatban is."
+    },
+    {
+      "point": 2,
+      "q": "„Óra után könyvtárba megyek.\" Mi hiányzik?",
+      "jp": "授業[じゅぎょう]＿あとで、図書館[としょかん]へ行[い]きます。",
+      "a": "の",
+      "wrong": [
+        "を",
+        "に",
+        "だ"
+      ],
+      "why": "Főnév és あとで közé の kerül."
+    },
+    {
+      "point": 4,
+      "q": "Melyik a helyes?",
+      "a": "簡単[かんたん]だと思[おも]います。",
+      "wrong": [
+        "簡単[かんたん]と思[おも]います。",
+        "簡単[かんたん]なと思[おも]います。",
+        "簡単[かんたん]いと思[おも]います。"
+      ],
+      "why": "な-melléknév után a と előtt だ áll."
+    },
+    {
+      "point": 6,
+      "q": "Szeretnél egy új biciklit. Melyik mondat a jó?",
+      "a": "新[あたら]しい自転車[じてんしゃ]がほしいです。",
+      "wrong": [
+        "新[あたら]しい自転車[じてんしゃ]をほしいです。",
+        "新[あたら]しい自転車[じてんしゃ]がほしたいです。",
+        "新[あたら]しい自転車[じてんしゃ]がほしです。"
+      ],
+      "why": "A ほしい い-melléknév, és amire vágysz, が-t kap."
+    },
+    {
+      "point": 7,
+      "q": "Melyik fejez ki eldöntött tervet?",
+      "a": "行[い]くつもりです。",
+      "wrong": [
+        "行[い]きたいです。",
+        "行[い]きませんか。",
+        "行[い]ったほうがいいです。"
+      ],
+      "why": "A つもり megfontolt, eldöntött szándék; a たい csak vágy."
+    },
+    {
+      "point": 5,
+      "q": "Mi a különbség? 勉強[べんきょう]したいです ↔ 勉強[べんきょう]したいと思[おも]っています",
+      "a": "a második visszafogottabb, és tartós elhatározást jelez",
+      "wrong": [
+        "a második múlt idő",
+        "a második más ember vágyát fejezi ki",
+        "nincs különbség, csak hosszabb"
+      ],
+      "why": "A と思[おも]っています tompít, és jelzi, hogy régebb óta így gondolod."
+    },
+    {
+      "q": "Mit csinálnak a japánok az év első szentélylátogatásán?",
+      "a": "pénzt dobnak a perselybe, és magukban kívánnak",
+      "wrong": [
+        "száznyolcszor megkondítják a harangot",
+        "tortát esznek",
+        "ajándékot cserélnek"
+      ],
+      "why": "A 初詣[はつもうで] az év első fohásza; a 108 harangütés szilveszter éjjelén, a buddhista templomokban szól."
+    }
+  ]
+}

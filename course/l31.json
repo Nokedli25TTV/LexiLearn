@@ -1,0 +1,1280 @@
+{
+  "id": "l31",
+  "no": 31,
+  "book": "Dekiru 2",
+  "title": "Útbaigazítás",
+  "lead": "Útbaigazítást kérsz és adsz, elmondod, mit látsz és hallasz, a megfigyeléseidből következtetsz, összehasonlítasz, megmondod, mi változott — és megismered a kanszai nyelvjárást.",
+  "cando": [
+    "Útbaigazítást kérsz és adsz, és megerősíted, hogy jól értetted.",
+    "Elmondod, mit látsz és hallasz, és mire következtetsz belőle.",
+    "Elmondod, mit tudsz már megtenni, amit régen nem.",
+    "Felismered a kanszai nyelvjárás fontosabb szavait, és rákérdezel, ha nem értesz valamit."
+  ],
+  "intro": [
+    "Eltévedtél egy japán városban — vagy éppen te magyarázod el valakinek az utat. Ehhez a negyedik feltételes alak kell, a <b>～と</b>: „ha itt befordul, ott lesz\". A と azt fejezi ki, ami magától, mindig bekövetkezik: az útvonalat, a gép működését, a természet rendjét.",
+    "Az útbaigazításhoz az is kell, hogy elmondd, mi <b>látszik</b> és mi <b>hallatszik</b>. A 見[み]えます és a 聞[き]こえます nem azt jelenti, hogy megnézel vagy meghallgatsz valamit, hanem hogy az magától a szemed elé, a füledbe jut. Amit pedig a jelekből kikövetkeztetsz, azt a <b>～ようです</b> („úgy tűnik\") fejezi ki.",
+    "A lecke a kanszai vidéken játszódik: Oszakában, Kiotóban másképp beszélnek, mint Tokióban. Megtanulod felismerni a legfontosabb különbségeket, összehasonlítani (<b>～に比[くら]べて</b>), és elmondani, mi változott — mit tudsz már, amit régen nem (<b>～ようになりました</b>)."
+  ],
+  "dialogue": {
+    "title": "Merre van az oszakai vár?",
+    "scene": "Anna egyedül kirándul Oszakába. Egy idős nénitől kérdezi meg az utat, aki először nyelvjárásban felel.",
+    "lines": [
+      {
+        "who": "Anna",
+        "jp": "すみません、大阪城[おおさかじょう]へ行[い]きたいんですが、この道[みち]でいいですか。",
+        "romaji": "Sumimasen, Ōsaka-jō e ikitai n desu ga, kono michi de ii desu ka.",
+        "hu": "Elnézést, az oszakai várhoz szeretnék menni. Jó úton járok?"
+      },
+      {
+        "who": "Néni",
+        "jp": "大阪城[おおさかじょう]？歩[ある]いて行[い]くんやったら、ちょっと遠[とお]いで。",
+        "romaji": "Ōsaka-jō? Aruite iku n yattara, chotto tōi de.",
+        "hu": "A várhoz? Ha gyalog megy, kicsit messze van ám."
+      },
+      {
+        "who": "Anna",
+        "jp": "え？すみません、もう一度[いちど]お願[ねが]いします。",
+        "romaji": "E? Sumimasen, mō ichido onegai shimasu.",
+        "hu": "Tessék? Elnézést, megismételné?"
+      },
+      {
+        "who": "Néni",
+        "jp": "あ、ごめんな。歩[ある]いて行[い]くなら、ちょっと遠[とお]いですよ。二十分[にじゅっぷん]ぐらいかかります。",
+        "romaji": "A, gomen na. Aruite iku nara, chotto tōi desu yo. Nijuppun gurai kakarimasu.",
+        "hu": "Ja, bocsánat. Ha gyalog megy, egy kicsit messze van. Úgy húsz perc."
+      },
+      {
+        "who": "Anna",
+        "jp": "大丈夫[だいじょうぶ]です。歩[ある]いて行[い]きます。",
+        "romaji": "Daijōbu desu. Aruite ikimasu.",
+        "hu": "Nem baj, gyalog megyek."
+      },
+      {
+        "who": "Néni",
+        "jp": "ほな、この道[みち]をまっすぐ行[い]くと、大[おお]きい交差点[こうさてん]があります。そこを右[みぎ]に曲[ま]がると、お城[しろ]が見[み]えてきますよ。",
+        "romaji": "Hona, kono michi o massugu iku to, ōkii kōsaten ga arimasu. Soko o migi ni magaru to, o-shiro ga miete kimasu yo.",
+        "hu": "Akkor hát: ha egyenesen megy ezen az úton, lesz egy nagy kereszteződés. Ott jobbra fordul, és már látszani fog a vár."
+      },
+      {
+        "who": "Anna",
+        "jp": "交差点[こうさてん]を右[みぎ]ですね。何[なに]か目印[めじるし]はありますか。",
+        "romaji": "Kōsaten o migi desu ne. Nani ka mejirushi wa arimasu ka.",
+        "hu": "Tehát a kereszteződésnél jobbra. Van valami, amiről megismerem?"
+      },
+      {
+        "who": "Néni",
+        "jp": "角[かど]に大[おお]きい本屋[ほんや]があるから、すぐわかるわ。",
+        "romaji": "Kado ni ōkii hon'ya ga aru kara, sugu wakaru wa.",
+        "hu": "A sarkon van egy nagy könyvesbolt, rögtön megismeri."
+      },
+      {
+        "who": "Anna",
+        "jp": "わかりました。ご親切[しんせつ]に、ありがとうございます。",
+        "romaji": "Wakarimashita. Go-shinsetsu ni, arigatō gozaimasu.",
+        "hu": "Értem. Köszönöm a kedvességét!"
+      },
+      {
+        "who": "Néni",
+        "jp": "かまへん、かまへん。日本語[にほんご]、上手[じょうず]やなあ。",
+        "romaji": "Kamahen, kamahen. Nihongo, jōzu ya nā.",
+        "hu": "Ugyan, semmiség. De jól beszél japánul!"
+      },
+      {
+        "who": "Anna",
+        "jp": "いいえ、まだまだです。あの、「かまへん」はどういう意味[いみ]ですか。",
+        "romaji": "Iie, mada mada desu. Ano, \"kamahen\" wa dō iu imi desu ka.",
+        "hu": "Ó, dehogy, még messze nem. Elnézést, mit jelent a „kamahen\"?"
+      },
+      {
+        "who": "Néni",
+        "jp": "「かまわない」っていうこと。大阪[おおさか]では「～ない」を「～へん」って言[い]うねん。",
+        "romaji": "\"Kamawanai\" tte iu koto. Ōsaka de wa \"~nai\" o \"~hen\" tte iu nen.",
+        "hu": "Azt, hogy „kamavanai\": nem tesz semmit. Oszakában a „-nai\" helyett „-hen\"-t mondunk."
+      },
+      {
+        "who": "Anna",
+        "jp": "そうですか。東京[とうきょう]のことばに比[くら]べて、やわらかく聞[き]こえますね。",
+        "romaji": "Sō desu ka. Tōkyō no kotoba ni kurabete, yawarakaku kikoemasu ne.",
+        "hu": "Értem. A tokiói beszédhez képest lágyabban hangzik."
+      }
+    ],
+    "notes": [
+      "A néni első mondata nyelvjárás: <b>やったら</b> = だったら, a mondatvégi <b>で</b> = よ. Amikor látja, hogy Anna nem érti, köznyelvre vált.",
+      "Anna két jó stratégiát használ: megismételteti a mondatot (<b>もう一度[いちど]お願[ねが]いします</b>), és rákérdez az ismeretlen szóra (<b>～はどういう意味[いみ]ですか</b>).",
+      "Az útbaigazítás két と-ra épül: <b>行[い]くと、…があります</b> (ha megy, ott lesz), <b>曲[ま]がると、…が見[み]えてきます</b> (ha befordul, előtűnik).",
+      "Anna megerősítésül megismétli a lényeget: <b>交差点[こうさてん]を右[みぎ]ですね</b>. Aztán ismertetőjelet kér: <b>目印[めじるし]</b>.",
+      "További kanszai szavak a párbeszédben: <b>ほな</b> = じゃあ, <b>かまへん</b> = かまわない, <b>上手[じょうず]やなあ</b> = 上手[じょうず]だなあ, <b>言[い]うねん</b> = 言[い]うんだ.",
+      "A dicséretre a szerény válasz: <b>まだまだです</b> („még messze nem megy jól\")."
+    ]
+  },
+  "points": [
+    {
+      "title": "～と",
+      "sub": "ha… (mindig így van)",
+      "pattern": "szótári alak + と、…",
+      "body": "Törvényszerű, mindig bekövetkező eredmény: útbaigazítás, gépek működése, természeti jelenségek. Utána nem állhat kérés, javaslat vagy szándék.",
+      "more": [
+        "A と előtt mindig <b>jelen idejű</b> rövid alak áll, akkor is, ha a mondat a múltról szól: 行[い]くと, 行[い]かないと, 寒[さむ]いと, 学生[がくせい]だと.",
+        "Azt fejezi ki, ami az első dolgot <b>magától, szükségszerűen</b> követi: természeti törvény, gép működése, útvonal, megszokás. Magyarul gyakran „amikor\", „valahányszor\".",
+        "Ezért a と után nem állhat akarat: kérés, meghívás, szándék, engedély. Ilyenkor たら kell.",
+        "A <b>～ないと</b> figyelmeztet: „ha nem…, (baj lesz)\". Beszédben a folytatás el is marad: もう行[い]かないと… („mennem kell\")."
+      ],
+      "tables": [
+        {
+          "caption": "A négy feltételes alak",
+          "head": [
+            "Alak",
+            "Mit fejez ki?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "と",
+              "magától, mindig bekövetkezik",
+              "はるに なる<b>と</b>、さくらが さきます。"
+            ],
+            [
+              "ば",
+              "általános feltétel",
+              "ボタンを おせ<b>ば</b>、あきます。"
+            ],
+            [
+              "たら",
+              "egy konkrét eset, sorrend",
+              "えきに つい<b>たら</b>、でんわします。"
+            ],
+            [
+              "なら",
+              "a másik szavára: tanács",
+              "いく<b>なら</b>、あきが いいです。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "まっすぐ行[い]くと、右[みぎ]に銀行[ぎんこう]があります。",
+          "romaji": "Massugu iku to, migi ni ginkō ga arimasu.",
+          "hu": "Ha egyenesen megy, jobbra lesz egy bank."
+        },
+        {
+          "jp": "春[はる]になると、暖[あたた]かくなります。",
+          "romaji": "Haru ni naru to, atatakaku narimasu.",
+          "hu": "Tavasszal felmelegszik az idő."
+        },
+        {
+          "jp": "お金[かね]を入[い]れると、切符[きっぷ]が出[で]ます。",
+          "romaji": "Okane o ireru to, kippu ga demasu.",
+          "hu": "Ha bedobja a pénzt, kijön a jegy."
+        },
+        {
+          "jp": "この角[かど]を左[ひだり]に曲[ま]がると、駅[えき]が見[み]えます。",
+          "romaji": "Kono kado o hidari ni magaru to, eki ga miemasu.",
+          "hu": "Ha ezen a sarkon balra fordul, meglátja az állomást."
+        },
+        {
+          "jp": "急[いそ]がないと、遅[おく]れますよ。",
+          "romaji": "Isoganai to, okuremasu yo.",
+          "hu": "Ha nem sietsz, elkésel."
+        },
+        {
+          "jp": "毎日[まいにち]使[つか]わないと、忘[わす]れてしまいます。",
+          "romaji": "Mainichi tsukawanai to, wasurete shimaimasu.",
+          "hu": "Ha nem használod mindennap, elfelejted."
+        },
+        {
+          "jp": "雨[あめ]の日[ひ]になると、頭[あたま]が痛[いた]くなります。",
+          "romaji": "Ame no hi ni naru to, atama ga itaku narimasu.",
+          "hu": "Esős napokon megfájdul a fejem."
+        },
+        {
+          "jp": "子[こ]どもだと、半額[はんがく]です。",
+          "romaji": "Kodomo da to, hangaku desu.",
+          "hu": "Gyerekeknek félárú."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "駅[えき]に着[つ]くと、電話[でんわ]してください。",
+          "good": "駅[えき]に着[つ]いたら、電話[でんわ]してください。",
+          "why": "A と után nem állhat kérés: az a beszélő akaratát fejezi ki."
+        },
+        {
+          "bad": "春[はる]になったと、暖[あたた]かくなりました。",
+          "good": "春[はる]になると、暖[あたた]かくなりました。",
+          "why": "A と előtt mindig jelen idejű alak áll."
+        }
+      ]
+    },
+    {
+      "title": "Útbaigazítás",
+      "sub": "merre menjek? — így mondd el",
+      "pattern": "～を右[みぎ]に曲[ま]がると、～があります / ～が見[み]えます",
+      "body": "Az útbaigazítás a と alak legtermészetesebb terepe: „ha itt befordul, ott lesz\". A hely, amelyen áthaladsz, <b>を</b>-t kap; amit meglátsz, <b>が</b>-t.",
+      "more": [
+        "A mozgás igéi を-val állnak (19. lecke): 道[みち]<b>を</b>まっすぐ行[い]きます, 角[かど]<b>を</b>曲[ま]がります, 橋[はし]<b>を</b>渡[わた]ります, 公園[こうえん]<b>を</b>通[とお]ります.",
+        "A sarkokat, lámpákat számolod: 一[ひと]つ目[め]の角[かど] (az első sarok), 二[ふた]つ目[め]の信号[しんごう] (a második lámpa). A helyzetet a 右手[みぎて]に, 左手[ひだりて]に, 正面[しょうめん]に szavak adják meg.",
+        "Ha te kérdezel: ～へ行[い]きたいんですが…. Ha megkaptad a választ, ismételd meg a lényeget ね-vel — 二[ふた]つ目[め]の角[かど]を左[ひだり]ですね —, és kérj ismertetőjelet: 何[なに]か目印[めじるし]はありますか."
+      ],
+      "tables": [
+        {
+          "caption": "Az útbaigazítás építőkövei",
+          "head": [
+            "Japánul",
+            "Magyarul"
+          ],
+          "rows": [
+            [
+              "まっすぐ いきます",
+              "egyenesen megy"
+            ],
+            [
+              "かど<b>を</b> みぎに まがります",
+              "a sarkon jobbra fordul"
+            ],
+            [
+              "しんごう<b>を</b> わたります",
+              "átmegy a lámpánál"
+            ],
+            [
+              "はし<b>を</b> わたります",
+              "átmegy a hídon"
+            ],
+            [
+              "ふたつめの かど",
+              "a második sarok"
+            ],
+            [
+              "つきあたり",
+              "az utca vége"
+            ],
+            [
+              "みぎてに / ひだりてに",
+              "jobb / bal kéz felől"
+            ],
+            [
+              "しょうめんに",
+              "szemközt"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "すみません、郵便局[ゆうびんきょく]へ行[い]きたいんですが…。",
+          "romaji": "Sumimasen, yūbinkyoku e ikitai n desu ga…",
+          "hu": "Elnézést, a postára szeretnék menni…"
+        },
+        {
+          "jp": "二[ふた]つ目[め]の角[かど]を左[ひだり]に曲[ま]がってください。",
+          "romaji": "Futatsume no kado o hidari ni magatte kudasai.",
+          "hu": "A második sarkon forduljon balra!"
+        },
+        {
+          "jp": "橋[はし]を渡[わた]ると、右手[みぎて]に公園[こうえん]があります。",
+          "romaji": "Hashi o wataru to, migite ni kōen ga arimasu.",
+          "hu": "Ha átmegy a hídon, jobb kéz felől lesz egy park."
+        },
+        {
+          "jp": "この道[みち]の突[つ]き当[あ]たりに病院[びょういん]があります。",
+          "romaji": "Kono michi no tsukiatari ni byōin ga arimasu.",
+          "hu": "Ennek az utcának a végén van a kórház."
+        },
+        {
+          "jp": "ここから歩[ある]いて何分[なんぷん]ぐらいですか。",
+          "romaji": "Koko kara aruite nanpun gurai desu ka.",
+          "hu": "Innen gyalog hány perc?"
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "橋[はし]に渡[わた]ります。",
+          "good": "橋[はし]を渡[わた]ります。",
+          "why": "A hely, amelyen áthaladsz, を-t kap."
+        }
+      ],
+      "tip": "Jó útbaigazítás = irány + と + amit meglátsz: 曲[ま]がると、～が見[み]えます。"
+    },
+    {
+      "title": "～にくらべて",
+      "sub": "-hoz képest",
+      "pattern": "főnév + にくらべて",
+      "body": "Viszonyítási alapot ad: „ahhoz képest\". A より-nál leíróbb, tárgyilagosabb.",
+      "more": [
+        "A 比[くら]べる azt jelenti: „összehasonlít\". A <b>～に比[くら]べて</b> megadja a viszonyítási alapot, és utána leírás következik: mi több, mi kevesebb, mi lett más.",
+        "A より rövid, hétköznapi összehasonlítás (A は B より高[たか]い). A に比[くら]べて tárgyilagosabb, és gyakran <b>változásról</b> beszél: 去年[きょねん]に比[くら]べて, 昔[むかし]に比[くら]べて, 以前[いぜん]に比[くら]べて.",
+        "Ugyanígy használható a ～と比[くら]べて is."
+      ],
+      "examples": [
+        {
+          "jp": "東京[とうきょう]にくらべて、この町[まち]は静[しず]かです。",
+          "romaji": "Tōkyō ni kurabete, kono machi wa shizuka desu.",
+          "hu": "Tokióhoz képest ez a város csendes."
+        },
+        {
+          "jp": "去年[きょねん]にくらべて、今年[ことし]は暑[あつ]いです。",
+          "romaji": "Kyonen ni kurabete, kotoshi wa atsui desu.",
+          "hu": "A tavalyihoz képest idén meleg van."
+        },
+        {
+          "jp": "兄[あに]にくらべて、私[わたし]は背[せ]が低[ひく]いです。",
+          "romaji": "Ani ni kurabete, watashi wa se ga hikui desu.",
+          "hu": "A bátyámhoz képest alacsony vagyok."
+        },
+        {
+          "jp": "十年前[じゅうねんまえ]に比[くら]べて、物価[ぶっか]が高[たか]くなりました。",
+          "romaji": "Jūnen mae ni kurabete, bukka ga takaku narimashita.",
+          "hu": "Tíz évvel ezelőtthöz képest drágább lett az élet."
+        },
+        {
+          "jp": "都会[とかい]に比[くら]べて、田舎[いなか]は空気[くうき]がきれいです。",
+          "romaji": "Tokai ni kurabete, inaka wa kūki ga kirei desu.",
+          "hu": "A nagyvároshoz képest vidéken tiszta a levegő."
+        },
+        {
+          "jp": "日本語[にほんご]は英語[えいご]に比[くら]べて、発音[はつおん]が簡単[かんたん]だと思[おも]います。",
+          "romaji": "Nihongo wa Eigo ni kurabete, hatsuon ga kantan da to omoimasu.",
+          "hu": "Szerintem a japán kiejtése az angolhoz képest könnyű."
+        }
+      ]
+    },
+    {
+      "title": "みえます・きこえます",
+      "sub": "látszik, hallatszik",
+      "pattern": "A が 見[み]えます / 聞[き]こえます",
+      "body": "Amit szándék nélkül, magától érzékelsz: a szemed elé kerül, a füledbe jut. Amit érzékelsz, <b>が</b>-t kap. (A 見[み]られます azt jelenti: van rá lehetőség, hogy megnézd.)",
+      "more": [
+        "A 見[み]えます és a 聞[き]こえます <b>önálló igék</b>, nem a 見[み]ます és a 聞[き]きます ható alakjai. Azt jelentik: valami a szemed elé kerül, a füledbe jut — akár akarod, akár nem.",
+        "A szabályos ható alak (見[み]られます, 聞[き]けます) mást mond: megvan a <b>lehetőséged</b> rá, hogy megnézd, meghallgasd — ha odamész, ha bekapcsolod.",
+        "Amit érzékelsz, <b>が</b>-t kap; ahonnan érzékeled, から-t; ahol megjelenik, に-t: 正面[しょうめん]に山[やま]が見[み]えます.",
+        "Melléknévvel azt jelentik: „valamilyennek látszik, hangzik\": 若[わか]く見[み]えます, 学生[がくせい]に見[み]えます, やわらかく聞[き]こえます."
+      ],
+      "tables": [
+        {
+          "caption": "Látszik — megnézhető",
+          "head": [
+            "Ige",
+            "Mit jelent?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "みえます",
+              "magától a szemed elé kerül",
+              "ここから うみが みえます。"
+            ],
+            [
+              "みられます",
+              "megvan rá a lehetőség",
+              "ここで ふるい えいがが みられます。"
+            ],
+            [
+              "きこえます",
+              "magától a füledbe jut",
+              "とりの こえが きこえます。"
+            ],
+            [
+              "きけます",
+              "megvan rá a lehetőség",
+              "ここで にほんの おんがくが きけます。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "窓[まど]から海[うみ]が見[み]えます。",
+          "romaji": "Mado kara umi ga miemasu.",
+          "hu": "Az ablakból látszik a tenger."
+        },
+        {
+          "jp": "隣[となり]の部屋[へや]から音楽[おんがく]が聞[き]こえます。",
+          "romaji": "Tonari no heya kara ongaku ga kikoemasu.",
+          "hu": "A szomszéd szobából zene hallatszik."
+        },
+        {
+          "jp": "字[じ]が小[ちい]さくて、よく見[み]えません。",
+          "romaji": "Ji ga chiisakute, yoku miemasen.",
+          "hu": "Kicsik a betűk, nem látom jól."
+        },
+        {
+          "jp": "電話[でんわ]の声[こえ]が小[ちい]さくて、よく聞[き]こえません。",
+          "romaji": "Denwa no koe ga chiisakute, yoku kikoemasen.",
+          "hu": "Halk a hang a telefonban, nem hallom jól."
+        },
+        {
+          "jp": "田中[たなか]さんは若[わか]く見[み]えます。",
+          "romaji": "Tanaka-san wa wakaku miemasu.",
+          "hu": "Tanaka fiatalnak látszik."
+        },
+        {
+          "jp": "この美術館[びじゅつかん]では、有名[ゆうめい]な絵[え]が見[み]られます。",
+          "romaji": "Kono bijutsukan de wa, yūmei na e ga miraremasu.",
+          "hu": "Ebben a múzeumban híres képeket lehet megnézni."
+        },
+        {
+          "jp": "遠[とお]くから祭[まつ]りの音[おと]が聞[き]こえてきました。",
+          "romaji": "Tōku kara matsuri no oto ga kikoete kimashita.",
+          "hu": "Messziről odahallatszott az ünnep zaja."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "窓[まど]から海[うみ]を見[み]えます。",
+          "good": "窓[まど]から海[うみ]が見[み]えます。",
+          "why": "Amit érzékelsz, が-t kap: nem te cselekszel, a dolog látszik."
+        }
+      ]
+    },
+    {
+      "title": "～ようです",
+      "sub": "úgy tűnik",
+      "pattern": "rövid alak + ようです · főnév + のようです · な-melléknév + なようです",
+      "body": "A saját megfigyelésedből (amit látsz, hallasz, érzel) vonsz le következtetést. Óvatos, tárgyilagos megfogalmazás.",
+      "more": [
+        "A ようです akkor jó, ha <b>jelekből következtetsz</b>: hallasz egy hangot, érzel egy illatot, látsz valamit, és ebből gondolsz valamit. Nem vagy biztos benne, de van alapod.",
+        "Úgy kapcsolódik, mint egy főnév: ige és い-melléknév rövid alakja után közvetlenül, な-melléknév után な, főnév után の közbeiktatásával. Maga な-melléknévként ragozódik: ～ような, ～ように, ～ようなので.",
+        "Kellemetlen dolgot is szelídít: 間違[まちが]っています helyett 間違[まちが]っている<b>ようです</b> („úgy tűnik, téves\"). Így jelzel udvariasan hibát vagy panaszt.",
+        "Barátok között a <b>みたい</b> áll a helyén: 留守[るす]みたい (főnév után の nélkül)."
+      ],
+      "tables": [
+        {
+          "caption": "Mi áll a ようです előtt?",
+          "head": [
+            "Szófaj",
+            "Példa",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "ige",
+              "きた ようです",
+              "úgy tűnik, megjött"
+            ],
+            [
+              "い-melléknév",
+              "さむい ようです",
+              "úgy tűnik, hideg van"
+            ],
+            [
+              "な-melléknév",
+              "ひま<b>な</b> ようです",
+              "úgy tűnik, ráér"
+            ],
+            [
+              "főnév",
+              "るす<b>の</b> ようです",
+              "úgy tűnik, nincs otthon"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "田中[たなか]さんは留守[るす]のようです。",
+          "romaji": "Tanaka-san wa rusu no yō desu.",
+          "hu": "Úgy tűnik, Tanaka nincs otthon."
+        },
+        {
+          "jp": "外[そと]は寒[さむ]いようです。",
+          "romaji": "Soto wa samui yō desu.",
+          "hu": "Úgy tűnik, kint hideg van."
+        },
+        {
+          "jp": "だれか来[き]たようです。",
+          "romaji": "Dareka kita yō desu.",
+          "hu": "Úgy tűnik, jött valaki."
+        },
+        {
+          "jp": "電気[でんき]が消[き]えています。もう寝[ね]たようです。",
+          "romaji": "Denki ga kiete imasu. Mō neta yō desu.",
+          "hu": "Le van kapcsolva a villany. Úgy tűnik, már lefeküdt."
+        },
+        {
+          "jp": "どうも風邪[かぜ]を引[ひ]いたようです。",
+          "romaji": "Dōmo kaze o hiita yō desu.",
+          "hu": "Úgy tűnik, megfáztam."
+        },
+        {
+          "jp": "この計算[けいさん]は間違[まちが]っているようですが…。",
+          "romaji": "Kono keisan wa machigatte iru yō desu ga…",
+          "hu": "Úgy tűnik, ez a számítás hibás…"
+        },
+        {
+          "jp": "鍵[かぎ]をなくしてしまったようなんです。",
+          "romaji": "Kagi o nakushite shimatta yō na n desu.",
+          "hu": "Úgy tűnik, elvesztettem a kulcsomat."
+        },
+        {
+          "jp": "留守[るす]みたいですね。",
+          "romaji": "Rusu mitai desu ne.",
+          "hu": "Úgy néz ki, nincs otthon."
+        }
+      ],
+      "notes": [
+        "A <b>どうも</b> („valahogy úgy\") a ようです gyakori kísérője.",
+        "A でしょう puszta feltevés; a ようです megfigyelésre épül."
+      ],
+      "mistakes": [
+        {
+          "bad": "図書館[としょかん]は静[しず]かようです。",
+          "good": "図書館[としょかん]は静[しず]かなようです。",
+          "why": "な-melléknév után な áll a よう előtt."
+        }
+      ]
+    },
+    {
+      "title": "～ようになります",
+      "sub": "már tudok…, rászoktam",
+      "pattern": "szótári alak / ható alak + ようになります · ～なくなります",
+      "body": "Fokozatos változás: valami, ami korábban nem volt, mostanra képesség vagy szokás lett. A tagadó párja: <b>～なくなります</b> („már nem…\").",
+      "more": [
+        "A ようになります <b>változást</b> ír le: korábban nem volt így, mostanra így lett. Két fő használata van.",
+        "<b>Képesség</b>: ható alak + ようになります — „megtanultam\", „már megy\". <b>Szokás, helyzet</b>: szótári alak + ようになります — „rászoktam\", „mostanában már…\".",
+        "Kívánságként: ～ようになりたいです („szeretném megtanulni\"). Tagadó párja: <b>～なくなります</b> („már nem…\").",
+        "A ～ことができます az állapotot közli (tudok); a ～ようになりました a változást (megtanultam)."
+      ],
+      "tables": [
+        {
+          "caption": "Előtte — utána",
+          "head": [
+            "",
+            "Régen",
+            "Most"
+          ],
+          "rows": [
+            [
+              "képesség",
+              "はなせませんでした",
+              "はなせる<b>ように なりました</b>"
+            ],
+            [
+              "szokás",
+              "はしりませんでした",
+              "はしる<b>ように なりました</b>"
+            ],
+            [
+              "megszűnés",
+              "テレビを みました",
+              "テレビを み<b>なく なりました</b>"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "日本語[にほんご]が話[はな]せるようになりました。",
+          "romaji": "Nihongo ga hanaseru yō ni narimashita.",
+          "hu": "Már tudok japánul beszélni."
+        },
+        {
+          "jp": "毎朝[まいあさ]走[はし]るようになりました。",
+          "romaji": "Maiasa hashiru yō ni narimashita.",
+          "hu": "Rászoktam, hogy minden reggel fussak."
+        },
+        {
+          "jp": "最近[さいきん]、テレビを見[み]なくなりました。",
+          "romaji": "Saikin, terebi o minaku narimashita.",
+          "hu": "Mostanában már nem nézek tévét."
+        },
+        {
+          "jp": "漢字[かんじ]が三百[さんびゃく]ぐらい読[よ]めるようになりました。",
+          "romaji": "Kanji ga sanbyaku gurai yomeru yō ni narimashita.",
+          "hu": "Már vagy háromszáz kanjit el tudok olvasni."
+        },
+        {
+          "jp": "日本[にほん]に来[き]てから、魚[さかな]をよく食[た]べるようになりました。",
+          "romaji": "Nihon ni kite kara, sakana o yoku taberu yō ni narimashita.",
+          "hu": "Mióta Japánban vagyok, gyakran eszem halat."
+        },
+        {
+          "jp": "早[はや]く泳[およ]げるようになりたいです。",
+          "romaji": "Hayaku oyogeru yō ni naritai desu.",
+          "hu": "Szeretnék mielőbb megtanulni úszni."
+        },
+        {
+          "jp": "インターネットで切符[きっぷ]が買[か]えるようになりました。",
+          "romaji": "Intānetto de kippu ga kaeru yō ni narimashita.",
+          "hu": "Már az interneten is lehet jegyet venni."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "日本語[にほんご]が話[はな]せるになりました。",
+          "good": "日本語[にほんご]が話[はな]せるようになりました。",
+          "why": "Ige és なります közé ように kell; a ～くなります / ～になります csak melléknévvel és főnévvel áll."
+        }
+      ]
+    },
+    {
+      "title": "関西弁[かんさいべん]",
+      "sub": "így beszélnek Oszakában és Kiotóban",
+      "pattern": "～ない → ～へん · だ → や · いい → ええ",
+      "body": "Japánban sok nyelvjárás él; a legismertebb a kanszai vidéké. Használnod nem kell, de felismerned érdemes: a tévében, humoristáktól, és Kanszaiban az utcán mindenütt ezt hallod.",
+      "more": [
+        "A legfeltűnőbb különbségek: a tagadás <b>～へん</b> (食[た]べへん = 食[た]べない), a だ helyén <b>や</b> áll (本当[ほんとう]や), a mondatvégi よ helyén <b>で</b> vagy <b>わ</b>, az んだ helyén <b>ねん</b>.",
+        "Néhány szó egészen más, mint a köznyelvben; ezeket a táblázatban találod.",
+        "Ha nem értesz valamit, kérdezz rá: 「～」はどういう意味[いみ]ですか. A legtöbben azonnal átváltanak a köznyelvre."
+      ],
+      "tables": [
+        {
+          "caption": "Kanszai — köznyelv",
+          "head": [
+            "Kanszai",
+            "Köznyelv",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "あかん",
+              "だめだ",
+              "nem jó, nem megy"
+            ],
+            [
+              "おおきに",
+              "ありがとう",
+              "köszönöm"
+            ],
+            [
+              "ほんま",
+              "ほんとう",
+              "tényleg"
+            ],
+            [
+              "ええ",
+              "いい",
+              "jó"
+            ],
+            [
+              "なんぼ",
+              "いくら",
+              "mennyibe kerül"
+            ],
+            [
+              "ちゃう",
+              "ちがう",
+              "nem úgy van"
+            ],
+            [
+              "めっちゃ",
+              "とても",
+              "nagyon"
+            ],
+            [
+              "たべへん",
+              "たべない",
+              "nem eszik"
+            ],
+            [
+              "かまへん",
+              "かまわない",
+              "nem gond"
+            ],
+            [
+              "～や",
+              "～だ",
+              "(állítás)"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "これ、なんぼ？",
+          "romaji": "Kore, nanbo?",
+          "hu": "Ez mennyibe kerül? (kanszai)"
+        },
+        {
+          "jp": "ほんまにおおきに。",
+          "romaji": "Honma ni ōkini.",
+          "hu": "Igazán köszönöm. (kanszai)"
+        },
+        {
+          "jp": "それはあかんわ。",
+          "romaji": "Sore wa akan wa.",
+          "hu": "Az nem lesz jó. (kanszai)"
+        },
+        {
+          "jp": "今日[きょう]は行[い]かへん。",
+          "romaji": "Kyō wa ikahen.",
+          "hu": "Ma nem megyek. (kanszai)"
+        },
+        {
+          "jp": "めっちゃおいしいで。",
+          "romaji": "Metcha oishii de.",
+          "hu": "Nagyon finom ám! (kanszai)"
+        }
+      ],
+      "notes": [
+        "A köznyelv neve 共通語[きょうつうご]; a nyelvjárásé 方言[ほうげん]. A nyelvjárások neve ～弁[べん]-re végződik: 関西弁[かんさいべん], 大阪弁[おおさかべん], 京都弁[きょうとべん]."
+      ],
+      "tip": "Elég felismerned. Ha beszélni szeretnéd, előbb hallgasd sokat: a hanglejtése is más."
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "この道[みち]でいいですか。",
+      "romaji": "Kono michi de ii desu ka.",
+      "hu": "Jó úton járok?"
+    },
+    {
+      "jp": "どうやって行[い]けばいいですか。",
+      "romaji": "Dō yatte ikeba ii desu ka.",
+      "hu": "Hogyan jutok oda?"
+    },
+    {
+      "jp": "何[なに]か目印[めじるし]はありますか。",
+      "romaji": "Nani ka mejirushi wa arimasu ka.",
+      "hu": "Van valami, amiről megismerem?"
+    },
+    {
+      "jp": "この地図[ちず]で教[おし]えていただけませんか。",
+      "romaji": "Kono chizu de oshiete itadakemasen ka.",
+      "hu": "Megmutatná ezen a térképen?"
+    },
+    {
+      "jp": "道[みち]に迷[まよ]ってしまいました。",
+      "romaji": "Michi ni mayotte shimaimashita.",
+      "hu": "Eltévedtem."
+    },
+    {
+      "jp": "すみません、よく聞[き]こえませんでした。",
+      "romaji": "Sumimasen, yoku kikoemasen deshita.",
+      "hu": "Elnézést, nem hallottam jól."
+    },
+    {
+      "jp": "ご親切[しんせつ]に、ありがとうございます。",
+      "romaji": "Go-shinsetsu ni, arigatō gozaimasu.",
+      "hu": "Köszönöm a kedvességét!"
+    },
+    {
+      "jp": "助[たす]かりました。",
+      "romaji": "Tasukarimashita.",
+      "hu": "Sokat segített."
+    },
+    {
+      "jp": "まだまだです。",
+      "romaji": "Mada mada desu.",
+      "hu": "Még messze nem megy jól.",
+      "note": "Szerény válasz a dicséretre."
+    },
+    {
+      "jp": "気[き]をつけて。",
+      "romaji": "Ki o tsukete.",
+      "hu": "Vigyázzon magára!"
+    }
+  ],
+  "words": [
+    {
+      "title": "Az utcán",
+      "items": [
+        {
+          "jp": "交差点[こうさてん]",
+          "romaji": "kōsaten",
+          "hu": "kereszteződés"
+        },
+        {
+          "jp": "信号[しんごう]",
+          "romaji": "shingō",
+          "hu": "jelzőlámpa"
+        },
+        {
+          "jp": "角[かど]",
+          "romaji": "kado",
+          "hu": "sarok"
+        },
+        {
+          "jp": "橋[はし]",
+          "romaji": "hashi",
+          "hu": "híd"
+        },
+        {
+          "jp": "横断歩道[おうだんほどう]",
+          "romaji": "ōdan hodō",
+          "hu": "gyalogátkelő"
+        },
+        {
+          "jp": "突[つ]き当[あ]たり",
+          "romaji": "tsukiatari",
+          "hu": "az utca vége"
+        },
+        {
+          "jp": "商店街[しょうてんがい]",
+          "romaji": "shōtengai",
+          "hu": "bevásárlóutca"
+        },
+        {
+          "jp": "地下道[ちかどう]",
+          "romaji": "chikadō",
+          "hu": "aluljáró"
+        },
+        {
+          "jp": "目印[めじるし]",
+          "romaji": "mejirushi",
+          "hu": "ismertetőjel, tájékozódási pont"
+        },
+        {
+          "jp": "正面[しょうめん]",
+          "romaji": "shōmen",
+          "hu": "szemközt"
+        },
+        {
+          "jp": "右手[みぎて]・左手[ひだりて]",
+          "romaji": "migite, hidarite",
+          "hu": "jobb kéz felől, bal kéz felől",
+          "say": "みぎて、ひだりて"
+        }
+      ]
+    },
+    {
+      "title": "Közlekedés",
+      "items": [
+        {
+          "jp": "普通[ふつう]",
+          "romaji": "futsū",
+          "hu": "személyvonat"
+        },
+        {
+          "jp": "急行[きゅうこう]",
+          "romaji": "kyūkō",
+          "hu": "gyorsvonat"
+        },
+        {
+          "jp": "特急[とっきゅう]",
+          "romaji": "tokkyū",
+          "hu": "expressz"
+        },
+        {
+          "jp": "停留所[ていりゅうじょ]",
+          "romaji": "teiryūjo",
+          "hu": "megálló (busz, villamos)"
+        },
+        {
+          "jp": "終点[しゅうてん]",
+          "romaji": "shūten",
+          "hu": "végállomás"
+        },
+        {
+          "jp": "乗[の]り場[ば]",
+          "romaji": "noriba",
+          "hu": "beszállóhely, állomás (taxi, busz)"
+        }
+      ]
+    },
+    {
+      "title": "A mozgás igéi",
+      "note": "Az útvonal mindegyiknél を-t kap.",
+      "items": [
+        {
+          "jp": "曲[ま]がります",
+          "romaji": "magarimasu",
+          "hu": "befordul"
+        },
+        {
+          "jp": "渡[わた]ります",
+          "romaji": "watarimasu",
+          "hu": "átkel"
+        },
+        {
+          "jp": "通[とお]ります",
+          "romaji": "tōrimasu",
+          "hu": "áthalad"
+        },
+        {
+          "jp": "抜[ぬ]けます",
+          "romaji": "nukemasu",
+          "hu": "átjut a túloldalra"
+        },
+        {
+          "jp": "上[あ]がります",
+          "romaji": "agarimasu",
+          "hu": "felmegy"
+        },
+        {
+          "jp": "下[お]ります",
+          "romaji": "orimasu",
+          "hu": "lemegy"
+        },
+        {
+          "jp": "迷[まよ]います",
+          "romaji": "mayoimasu",
+          "hu": "eltéved; tétovázik"
+        },
+        {
+          "jp": "比[くら]べます",
+          "romaji": "kurabemasu",
+          "hu": "összehasonlít"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Cím utcanév nélkül",
+      "text": "A japán városok legtöbb utcájának <b>nincs neve</b>. A cím nem utcából és házszámból áll, hanem egyre kisebb területekből: kerület, körzet, tömb, épület. Egy ismeretlen címet ezért még a helybeliek is nehezen találnak meg — innen a rajzolt térképek, a <b>目印[めじるし]</b> (feltűnő épület, bolt) fontossága, és az, hogy az útbaigazítás mindig azt mondja meg, mit fogsz <i>látni</i>. Ha eltévedtél, a sarki rendőrőrsön szívesen segítenek."
+    },
+    {
+      "title": "Kanszai és Kantó",
+      "text": "Japán két nagy vidéke a <b>Kantó</b> (Tokió környéke) és a <b>Kanszai</b> (Oszaka, Kiotó, Kóbe, Nara). Kanszai volt évszázadokig az ország közepe: itt álltak a régi fővárosok. A két vidék ma is különbözik: más a nyelvjárás, más az ételek ízesítése, más a humor — a japán humoristák nagy része kanszai nyelvjárásban beszél. Ezért hallja egész Japán nap mint nap a tévében."
+    },
+    {
+      "title": "Nyelvjárás és köznyelv",
+      "text": "Az iskolában, a hírekben, hivatalos helyzetben mindenki a <b>köznyelvet</b> (共通語[きょうつうご]) használja; a nyelvjárás az otthon, a barátok, a szülőföld nyelve. A japánok melegnek, személyesnek érzik: aki a saját nyelvjárásában szólal meg, az közelebb engedi magához a másikat. Külföldiként a köznyelv a biztos választás — de ha megtanulsz egy-két helyi szót, örülni fognak neki."
+    },
+    {
+      "title": "A tea útja",
+      "text": "A tea neve a világ nyelveiben két alakban él, mert Kínából két úton terjedt el. A szárazföldi úton az északi kínai <b>cha</b> jutott tovább: innen a japán お茶[ちゃ], az orosz, a török, a hindi szó. A tengeri úton a holland hajósok egy déli kínai nyelvjárás <b>te</b> alakját vitték Európába: ebből lett az angol tea, a német Tee — és a magyar tea is."
+    }
+  ],
+  "reading": {
+    "title": "はじめての大阪[おおさか]",
+    "titleHu": "Először Oszakában",
+    "text": [
+      {
+        "jp": "先週[せんしゅう]、はじめて大阪[おおさか]へ行[い]きました。",
+        "hu": "Múlt héten először jártam Oszakában."
+      },
+      {
+        "jp": "東京[とうきょう]にくらべて、大阪[おおさか]の人[ひと]は話[はな]すのが速[はや]いです。",
+        "hu": "Tokióhoz képest az oszakaiak gyorsabban beszélnek."
+      },
+      {
+        "jp": "お城[しろ]への道[みち]がわからなかったので、駅[えき]の前[まえ]で聞[き]きました。",
+        "hu": "Nem tudtam az utat a várhoz, ezért az állomás előtt megkérdeztem.",
+        "par": true
+      },
+      {
+        "jp": "「この道[みち]をまっすぐ行[い]って、二[ふた]つ目[め]の角[かど]を右[みぎ]に曲[ま]がると、公園[こうえん]があります。」",
+        "hu": "„Ha egyenesen megy ezen az úton, és a második sarkon jobbra fordul, lesz egy park.\""
+      },
+      {
+        "jp": "「公園[こうえん]に入[はい]ると、お城[しろ]が見[み]えますよ。」",
+        "hu": "„Ha bemegy a parkba, már látszik a vár.\""
+      },
+      {
+        "jp": "公園[こうえん]では、鳥[とり]の声[こえ]が聞[き]こえました。",
+        "hu": "A parkban madárcsicsergés hallatszott.",
+        "par": true
+      },
+      {
+        "jp": "お城[しろ]の前[まえ]に人[ひと]がたくさん並[なら]んでいました。人気[にんき]があるようです。",
+        "hu": "A vár előtt sokan álltak sorba. Úgy látszik, népszerű."
+      },
+      {
+        "jp": "はじめは関西弁[かんさいべん]がぜんぜんわかりませんでしたが、三日目[みっかめ]には少[すこ]しわかるようになりました。",
+        "hu": "Eleinte egyáltalán nem értettem a kanszai nyelvjárást, de a harmadik napra már kicsit érteni kezdtem."
+      }
+    ],
+    "words": [
+      {
+        "jp": "はじめて",
+        "hu": "először"
+      },
+      {
+        "jp": "速[はや]い",
+        "hu": "gyors"
+      },
+      {
+        "jp": "まっすぐ",
+        "hu": "egyenesen"
+      },
+      {
+        "jp": "二[ふた]つ目[め]の角[かど]",
+        "hu": "a második sarok"
+      },
+      {
+        "jp": "曲[ま]がります",
+        "hu": "fordul"
+      },
+      {
+        "jp": "並[なら]びます",
+        "hu": "sorba áll"
+      },
+      {
+        "jp": "関西弁[かんさいべん]",
+        "hu": "kanszai nyelvjárás"
+      },
+      {
+        "jp": "三日目[みっかめ]",
+        "hu": "a harmadik nap"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Hol kell jobbra fordulni?",
+        "a": "A második sarkon",
+        "wrong": [
+          "Az első sarkon",
+          "A park után",
+          "Az állomás előtt"
+        ],
+        "why": "二[ふた]つ目[め]の角[かど]を右[みぎ]に曲[ま]がると: a ～と után az következik, ami ilyenkor mindig bekövetkezik."
+      },
+      {
+        "q": "Honnan látszik a vár?",
+        "a": "A parkból",
+        "wrong": [
+          "Az állomásról",
+          "A második sarokról",
+          "Csak a kapujából"
+        ],
+        "why": "公園[こうえん]に入[はい]ると、お城[しろ]が見[み]えますよ: a 見[み]えます = „látszik\" (magától a szem elé kerül)."
+      },
+      {
+        "q": "Miből gondolja Anna, hogy a vár népszerű?",
+        "a": "Sokan álltak sorba előtte",
+        "wrong": [
+          "Drága volt a belépő",
+          "Sok plakát hirdette",
+          "A járókelő mondta neki"
+        ],
+        "why": "人[ひと]がたくさん並[なら]んでいました。人気[にんき]があるようです: a ～ようです a látottakból levont következtetés."
+      },
+      {
+        "q": "Mi változott a harmadik napra?",
+        "a": "Kicsit már értette a nyelvjárást",
+        "wrong": [
+          "Már ő is nyelvjárásban beszélt",
+          "Egyedül is odatalált a várhoz",
+          "Megszokta a tömeget"
+        ],
+        "why": "少[すこ]しわかるようになりました: a ～ようになります = (fokozatosan) képessé válik valamire."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Ha egyenesen megy, jobbra lesz egy bank.\" Mi hiányzik?",
+      "jp": "まっすぐ行[い]く＿、右[みぎ]に銀行[ぎんこう]があります。",
+      "a": "と",
+      "wrong": [
+        "ば",
+        "たら",
+        "のに"
+      ],
+      "why": "Útbaigazítás, törvényszerű eredmény: szótári alak + と."
+    },
+    {
+      "point": 1,
+      "q": "Melyik mondat helyes? (A と után nem állhat kérés, javaslat vagy szándék.)",
+      "a": "春[はる]になると、暖[あたた]かくなります。",
+      "wrong": [
+        "春[はる]になると、旅行[りょこう]しましょう。",
+        "春[はる]になると、遊[あそ]びに来[き]てください。",
+        "春[はる]になると、日本[にほん]へ行[い]きたいです。"
+      ],
+      "why": "A と után magától bekövetkező eredmény áll."
+    },
+    {
+      "point": 3,
+      "q": "„Tokióhoz képest ez a város csendes.\" Mi hiányzik?",
+      "jp": "東京[とうきょう]＿、この町[まち]は静[しず]かです。",
+      "a": "にくらべて",
+      "wrong": [
+        "について",
+        "によって",
+        "にとって"
+      ],
+      "why": "Viszonyítás: ～にくらべて."
+    },
+    {
+      "point": 4,
+      "q": "„Az ablakból látszik a tenger.\" Mi hiányzik?",
+      "jp": "窓[まど]から海[うみ]＿見[み]えます。",
+      "a": "が",
+      "wrong": [
+        "を",
+        "に",
+        "で"
+      ],
+      "why": "A 見[み]えます mellett az, ami látszik, が-t kap."
+    },
+    {
+      "point": 4,
+      "q": "Mit jelent: 字[じ]が小[ちい]さくて、よく見[み]えません。",
+      "a": "Kicsik a betűk, nem látom jól.",
+      "wrong": [
+        "Kicsik a betűk, nem nézem meg.",
+        "Kicsik a betűk, nem szabad megnézni.",
+        "Kicsik a betűk, nem akarom látni."
+      ],
+      "why": "見[み]えません: nem látszik (a szándékomtól függetlenül)."
+    },
+    {
+      "point": 5,
+      "q": "„Úgy tűnik, Tanaka nincs otthon.\" Mi hiányzik?",
+      "jp": "田中[たなか]さんは留守[るす]＿ようです。",
+      "a": "の",
+      "wrong": [
+        "な",
+        "だ",
+        "に"
+      ],
+      "why": "Főnév után: のようです."
+    },
+    {
+      "point": 5,
+      "q": "„Úgy tűnik, jött valaki.\" Mi hiányzik?",
+      "jp": "だれか＿ようです。",
+      "a": "来[き]た",
+      "wrong": [
+        "来[き]ます",
+        "来[き]て",
+        "来[き]たの"
+      ],
+      "why": "A ようです előtt rövid alak áll."
+    },
+    {
+      "point": 6,
+      "q": "„Már tudok japánul beszélni.\" Mi hiányzik?",
+      "jp": "日本語[にほんご]が話[はな]せる＿なりました。",
+      "a": "ように",
+      "wrong": [
+        "ことに",
+        "ために",
+        "そうに"
+      ],
+      "why": "Fokozatos változás: ～ようになりました."
+    },
+    {
+      "point": 6,
+      "q": "„Mostanában már nem nézek tévét.\" Mi hiányzik?",
+      "jp": "最近[さいきん]、テレビを＿なりました。",
+      "a": "見[み]なく",
+      "wrong": [
+        "見[み]ない",
+        "見[み]なくて",
+        "見[み]ず"
+      ],
+      "why": "A tagadó változás: ない → なくなりました."
+    },
+    {
+      "point": 4,
+      "q": "„A szomszéd szobából zene hallatszik.\" Mi hiányzik?",
+      "jp": "隣[となり]の部屋[へや]から音楽[おんがく]が＿。",
+      "a": "聞[き]こえます",
+      "wrong": [
+        "聞[き]きます",
+        "聞[き]かれます",
+        "聞[き]いています"
+      ],
+      "why": "Magától hallatszik: 聞[き]こえます."
+    },
+    {
+      "point": 1,
+      "q": "„Ha nem sietsz, elkésel.\" Mi hiányzik?",
+      "jp": "急[いそ]が＿、遅[おく]れますよ。",
+      "a": "ないと",
+      "wrong": [
+        "なくと",
+        "ないば",
+        "なかったと"
+      ],
+      "why": "A と előtt jelen idejű rövid alak áll: 急[いそ]がないと."
+    },
+    {
+      "point": 2,
+      "q": "„A második sarkon forduljon balra!\" Mi hiányzik?",
+      "jp": "二[ふた]つ目[め]の角[かど]＿左[ひだり]に曲[ま]がってください。",
+      "a": "を",
+      "wrong": [
+        "に",
+        "が",
+        "へ"
+      ],
+      "why": "A hely, amelyen áthaladsz, を-t kap."
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent: 突[つ]き当[あ]たり",
+      "a": "az utca vége",
+      "wrong": [
+        "kereszteződés",
+        "gyalogátkelő",
+        "sarok"
+      ],
+      "why": "A 突[つ]き当[あ]たり az a pont, ahol az út véget ér, és csak jobbra-balra lehet menni."
+    },
+    {
+      "point": 4,
+      "q": "„Halk a hang, nem hallom jól.\" Mi hiányzik?",
+      "jp": "声[こえ]が小[ちい]さくて、よく＿。",
+      "a": "聞[き]こえません",
+      "wrong": [
+        "聞[き]きません",
+        "聞[き]かれません",
+        "聞[き]こえます"
+      ],
+      "why": "Ami magától nem jut a füledbe: 聞[き]こえません."
+    },
+    {
+      "point": 4,
+      "q": "Melyik mondat szól lehetőségről (és nem arról, ami magától látszik)?",
+      "a": "この美術館[びじゅつかん]では、有名[ゆうめい]な絵[え]が見[み]られます。",
+      "wrong": [
+        "窓[まど]から山[やま]が見[み]えます。",
+        "遠[とお]くに海[うみ]が見[み]えます。",
+        "暗[くら]くて、何[なに]も見[み]えません。"
+      ],
+      "why": "A 見[み]られます ható alak: megvan a lehetőség, hogy megnézd."
+    },
+    {
+      "point": 4,
+      "q": "Mit jelent: 田中[たなか]さんは若[わか]く見[み]えます。",
+      "a": "Tanaka fiatalnak látszik.",
+      "wrong": [
+        "Tanaka fiatalokat lát.",
+        "Tanaka fiatalon jól látott.",
+        "Tanakát fiatalok nézik."
+      ],
+      "why": "Melléknév く-alakja + 見[み]えます: „valamilyennek látszik\"."
+    },
+    {
+      "point": 5,
+      "q": "„Le van kapcsolva a villany. Úgy tűnik, már lefeküdt.\" Mi hiányzik?",
+      "jp": "電気[でんき]が消[き]えています。もう寝[ね]た＿。",
+      "a": "ようです",
+      "wrong": [
+        "のようです",
+        "なようです",
+        "ようにです"
+      ],
+      "why": "Ige rövid alakja után közvetlenül áll a ようです."
+    },
+    {
+      "point": 6,
+      "q": "„Mióta Japánban vagyok, gyakran eszem halat.\" Mi hiányzik?",
+      "jp": "日本[にほん]に来[き]てから、魚[さかな]をよく食[た]べる＿。",
+      "a": "ようになりました",
+      "wrong": [
+        "になりました",
+        "くなりました",
+        "そうになりました"
+      ],
+      "why": "Szokás változása: szótári alak + ようになりました."
+    },
+    {
+      "point": 7,
+      "q": "Kanszai nyelvjárásban mit jelent: おおきに",
+      "a": "Köszönöm.",
+      "wrong": [
+        "Nagyon.",
+        "Elnézést.",
+        "Viszlát."
+      ],
+      "why": "おおきに = ありがとう."
+    },
+    {
+      "point": 7,
+      "q": "Kanszai nyelvjárásban hogy mondják: 食[た]べない",
+      "a": "食[た]べへん",
+      "wrong": [
+        "食[た]べや",
+        "食[た]べねん",
+        "食[た]べわ"
+      ],
+      "why": "A kanszai tagadás: ～へん."
+    }
+  ]
+}

@@ -1,0 +1,1411 @@
+{
+  "id": "l4",
+  "no": 4,
+  "book": "Dekiru 1",
+  "title": "Vásárlás és idő",
+  "lead": "Boltban kérsz valamit, megkérdezed az árát, megszámolod, amit veszel, és megmondod, hány óra van és mettől meddig van nyitva egy hely.",
+  "cando": [
+    "Megkérdezed valaminek az árát, és megérted a választ.",
+    "Kérsz valamit a boltban, darabszámmal.",
+    "Megmondod az időt és a hét napját.",
+    "Megkérdezed, mettől meddig tart vagy van nyitva valami."
+  ],
+  "intro": [
+    "Ez a lecke a számokról szól: árak, darabszámok, órák. Három dolog lesz szokatlan. Az egyik, hogy a japán <b>nem tud úgy számolni, hogy „három alma\"</b>: a szám és a dolog közé <b>számlálószó</b> kell, mint a magyarban a „három <i>szál</i> virág\" vagy a „két <i>pár</i> cipő\" esetében — csak itt mindig.",
+    "A másik, hogy a számok egy része <b>megváltoztatja a kiejtését</b> a mögötte álló szó előtt: a 300 nem „さんひゃく\", hanem さんびゃく, a 600 ろっぴゃく. Ezek a változások nem véletlenszerűek, néhány szám (1, 3, 6, 8, 10) mindig hajlamos rájuk; táblázatban megtalálod mindet.",
+    "A harmadik az új partikula, a <b>を</b>: ez jelöli a mondat tárgyát, azt, amire a cselekvés irányul. Egyelőre egyetlen igével használod (ください = adjon), de a 6. leckétől minden tárgyas ige mellett ott lesz."
+  ],
+  "dialogue": {
+    "title": "A boltban",
+    "scene": "Anna a sarki zöldségesnél vásárol, aztán megkérdezi a nyitvatartást.",
+    "lines": [
+      {
+        "who": "Eladó",
+        "jp": "いらっしゃいませ。",
+        "romaji": "Irasshaimase.",
+        "hu": "Üdvözlöm! Fáradjon beljebb!"
+      },
+      {
+        "who": "Anna",
+        "jp": "すみません、この りんごは いくらですか。",
+        "romaji": "Sumimasen, kono ringo wa ikura desu ka.",
+        "hu": "Elnézést, mennyibe kerül ez az alma?"
+      },
+      {
+        "who": "Eladó",
+        "jp": "ひとつ ひゃくえんです。",
+        "romaji": "Hitotsu hyaku-en desu.",
+        "hu": "Darabja száz jen."
+      },
+      {
+        "who": "Anna",
+        "jp": "じゃあ、りんごを みっつ ください。それから、みずを にほん ください。",
+        "romaji": "Jā, ringo o mittsu kudasai. Sorekara, mizu o nihon kudasai.",
+        "hu": "Akkor három almát kérek. És két üveg vizet."
+      },
+      {
+        "who": "Eladó",
+        "jp": "りんごを みっつと みずを にほんですね。ごひゃくえんです。",
+        "romaji": "Ringo o mittsu to mizu o nihon desu ne. Gohyaku-en desu.",
+        "hu": "Három alma és két víz, igaz? Ötszáz jen lesz."
+      },
+      {
+        "who": "Anna",
+        "jp": "はい、ごひゃくえん。",
+        "romaji": "Hai, gohyaku-en.",
+        "hu": "Tessék, ötszáz jen."
+      },
+      {
+        "who": "Eladó",
+        "jp": "ありがとう ございました。",
+        "romaji": "Arigatō gozaimashita.",
+        "hu": "Köszönöm a vásárlást!"
+      },
+      {
+        "who": "Anna",
+        "jp": "すみません、この みせは なんじまでですか。",
+        "romaji": "Sumimasen, kono mise wa nanji made desu ka.",
+        "hu": "Elnézést, meddig van nyitva ez a bolt?"
+      },
+      {
+        "who": "Eladó",
+        "jp": "はちじまでです。にちようびは ろくじまでです。",
+        "romaji": "Hachiji made desu. Nichiyōbi wa rokuji made desu.",
+        "hu": "Nyolcig. Vasárnap hatig."
+      },
+      {
+        "who": "Anna",
+        "jp": "そうですか。いま なんじですか。",
+        "romaji": "Sō desu ka. Ima nanji desu ka.",
+        "hu": "Értem. Most hány óra van?"
+      },
+      {
+        "who": "Eladó",
+        "jp": "ごじはんです。",
+        "romaji": "Goji han desu.",
+        "hu": "Fél hat."
+      }
+    ],
+    "notes": [
+      "Az <b>いらっしゃいませ</b> az eladó köszöntése: minden boltban, étteremben ezt hallod belépéskor. <b>Nem kell rá felelni</b>, elég egy biccentés.",
+      "A <b>じゃあ</b> („akkor hát\") a döntés szava: ezzel jelzed, hogy választottál. A <b>それから</b> („és még\") újabb tételt fűz a rendeléshez.",
+      "Az eladó megismétli a rendelést, és <b>ね</b>-vel zárja: így ellenőrzi, jól értette-e. Ez Japánban általános szokás.",
+      "A vásárlás végén a köszönet <b>múlt időben</b> hangzik el: ありがとう ございました. A múlt idő azt jelzi, hogy valami lezárult.",
+      "A <b>ごじはん</b> öt óra harmincat jelent, vagyis magyarul <b>fél hatot</b>: a japán az elmúlt órához adja a felet, a magyar a következőhöz viszonyít."
+    ]
+  },
+  "points": [
+    {
+      "title": "～を ください",
+      "sub": "„kérek egy…\"",
+      "pattern": "dolog を (mennyiség) ください",
+      "body": "A boltban ennyi elég: megnevezed a dolgot, <b>を</b>, majd <b>ください</b>. A mennyiség a を után, a ください elé kerül, partikula nélkül.",
+      "more": [
+        "A <b>を</b> a mondat <b>tárgyát</b> jelöli: azt, amit kérsz, veszel, eszel, olvasol. A magyar -t ragnak felel meg. A jelét csak erre az egy partikulára használják; a kiejtése egyszerűen „o\".",
+        "A <b>ください</b> jelentése „adjon (nekem)\". Ha darabszámot is mondasz, a sorrend kötött: <b>dolog + を + mennyiség + ください</b>. A mennyiség után <b>nincs partikula</b>.",
+        "Több dolgot a と köt össze: パンと みずを ください. Ha mindegyikhez külön darabszám tartozik, a mennyiségek után jön a と: りんごを みっつと みかんを いつつ ください."
+      ],
+      "tables": [
+        {
+          "caption": "A kérés felépítése",
+          "head": [
+            "Mit?",
+            "を",
+            "Mennyit?",
+            "ください"
+          ],
+          "rows": [
+            [
+              "これ",
+              "を",
+              "",
+              "ください。"
+            ],
+            [
+              "りんご",
+              "を",
+              "みっつ",
+              "ください。"
+            ],
+            [
+              "きって",
+              "を",
+              "にまい",
+              "ください。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "これを ください。",
+          "romaji": "Kore o kudasai.",
+          "hu": "Ezt kérem."
+        },
+        {
+          "jp": "みずを ください。",
+          "romaji": "Mizu o kudasai.",
+          "hu": "Vizet kérek."
+        },
+        {
+          "jp": "りんごを みっつ ください。",
+          "romaji": "Ringo o mittsu kudasai.",
+          "hu": "Három almát kérek."
+        },
+        {
+          "jp": "パンと ぎゅうにゅうを ください。",
+          "romaji": "Pan to gyūnyū o kudasai.",
+          "hu": "Kenyeret és tejet kérek."
+        },
+        {
+          "jp": "りんごを みっつと みかんを いつつ ください。",
+          "romaji": "Ringo o mittsu to mikan o itsutsu kudasai.",
+          "hu": "Három almát és öt mandarint kérek."
+        }
+      ],
+      "notes": [
+        "Udvariasabb, főleg étteremben: <b>～を おねがいします</b>. A jelentése ugyanaz.",
+        "Rámutatva a legegyszerűbb: これを ください (ezt kérem), あれを ください (azt ott kérem)."
+      ],
+      "mistakes": [
+        {
+          "bad": "りんごを みっつを ください。",
+          "good": "りんごを みっつ ください。",
+          "why": "A mennyiség partikula nélkül áll a ください előtt; を csak a dolog után jár."
+        }
+      ]
+    },
+    {
+      "title": "いくらですか",
+      "sub": "árak és nagy számok",
+      "pattern": "～は いくらですか · szám + えん",
+      "body": "Az árra az <b>いくら</b> (mennyi? mennyibe kerül?) kérdez. A válaszban a szám után a pénznem áll: <b>えん</b> (jen). Ehhez a számokat tízezerig kell ismerned.",
+      "more": [
+        "A tízesek, százasok és ezresek úgy épülnek, mint a magyarban: にじゅう (két-tíz), さんびゃく (három-száz), ごせん (öt-ezer). A részeket nagyság szerint sorban mondod: 1550 = せん ごひゃく ごじゅう.",
+        "Három százas és két ezres alak megváltozik: <b>さんびゃく, ろっぴゃく, はっぴゃく</b> és <b>さんぜん, はっせん</b>.",
+        "A legnagyobb különbség: a japán nem ezresével, hanem <b>tízezresével</b> csoportosít. A 10 000 külön egység: <b>まん</b>. Az ötvenezer ezért nem „ötven-ezer\", hanem ごまん (öt-tízezer)."
+      ],
+      "tables": [
+        {
+          "caption": "Tízesek, százasok, ezresek",
+          "head": [
+            "",
+            "Tízes",
+            "Százas",
+            "Ezres"
+          ],
+          "rows": [
+            [
+              "1",
+              "じゅう",
+              "ひゃく",
+              "せん"
+            ],
+            [
+              "2",
+              "にじゅう",
+              "にひゃく",
+              "にせん"
+            ],
+            [
+              "3",
+              "さんじゅう",
+              "<b>さんびゃく</b>",
+              "<b>さんぜん</b>"
+            ],
+            [
+              "4",
+              "よんじゅう",
+              "よんひゃく",
+              "よんせん"
+            ],
+            [
+              "5",
+              "ごじゅう",
+              "ごひゃく",
+              "ごせん"
+            ],
+            [
+              "6",
+              "ろくじゅう",
+              "<b>ろっぴゃく</b>",
+              "ろくせん"
+            ],
+            [
+              "7",
+              "ななじゅう",
+              "ななひゃく",
+              "ななせん"
+            ],
+            [
+              "8",
+              "はちじゅう",
+              "<b>はっぴゃく</b>",
+              "<b>はっせん</b>"
+            ],
+            [
+              "9",
+              "きゅうじゅう",
+              "きゅうひゃく",
+              "きゅうせん"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "この かさは いくらですか。",
+          "romaji": "Kono kasa wa ikura desu ka.",
+          "hu": "Mennyibe kerül ez az esernyő?"
+        },
+        {
+          "jp": "せんごひゃくえんです。",
+          "romaji": "Sen-gohyaku-en desu.",
+          "hu": "Ezerötszáz jen."
+        },
+        {
+          "jp": "この とけいは いちまんえんです。",
+          "romaji": "Kono tokei wa ichiman-en desu.",
+          "hu": "Ez az óra tízezer jen."
+        },
+        {
+          "jp": "ぜんぶで さんびゃくえんです。",
+          "romaji": "Zenbu de sanbyaku-en desu.",
+          "hu": "Összesen háromszáz jen."
+        }
+      ],
+      "notes": [
+        "A 10, a 100 és az 1000 elé <b>nem</b> kell いち: じゅう, ひゃく, せん. A tízezer elé viszont kötelező: <b>いちまん</b>.",
+        "A telefonszámot számjegyenként mondod, a kötőjelet <b>の</b>-nak ejted: 214-5678 → に いち よん の ご ろく なな はち. A nulla ゼロ vagy れい.",
+        "A <b>ぜんぶで</b> annyit tesz: „mindent együttvéve\". Ez az első találkozásod a で partikulával."
+      ],
+      "mistakes": [
+        {
+          "bad": "さんひゃくえん",
+          "good": "さんびゃくえん",
+          "why": "A 3 után a ひゃく zöngés lesz: びゃく. A 6 és a 8 után ぴゃく."
+        },
+        {
+          "bad": "いちせんえん",
+          "good": "せんえん",
+          "why": "Az ezer elé nem kerül いち; a tízezer elé igen (いちまん)."
+        }
+      ]
+    },
+    {
+      "title": "つ・ほん・まい・さつ",
+      "sub": "számlálók",
+      "pattern": "szám + számláló",
+      "body": "Japánul a darabszámhoz számlálószó kell, és azt a tárgy alakja dönti el. <b>～つ</b>: általános (ひとつ, ふたつ, みっつ… tízig). <b>～ほん</b>: hosszú, vékony tárgy (toll, üveg). <b>～まい</b>: lapos (papír, póló, jegy). <b>～さつ</b>: könyv, füzet. A ほん kiejtése változik: いっぽん, にほん, さんぼん.",
+      "more": [
+        "A számlálót a tárgy <b>alakja</b> dönti el, nem a fajtája: az üveg, a toll, az esernyő és a banán egyaránt hosszú és vékony, ezért mind ほん. A levél, a jegy, a póló és a tányér lapos: まい.",
+        "A <b>つ</b> sor régi japán számnevekből áll, ezért egészen más, mint az いち, に, さん: ひとつ, ふたつ, みっつ… Csak <b>tízig</b> létezik; tíz fölött a sima számot mondod (じゅういち).",
+        "A <b>ほん</b> a legtrükkösebb: a szám szerint ほん, ぽん vagy ぼん lesz belőle. A <b>さつ</b> csak az 1, a 8 és a 10 után változtat; a <b>まい</b> teljesen szabályos."
+      ],
+      "tables": [
+        {
+          "caption": "A négy számláló 1-től 10-ig",
+          "head": [
+            "",
+            "つ (általános)",
+            "ほん (hosszú)",
+            "まい (lapos)",
+            "さつ (kötet)"
+          ],
+          "rows": [
+            [
+              "1",
+              "ひとつ",
+              "<b>いっぽん</b>",
+              "いちまい",
+              "<b>いっさつ</b>"
+            ],
+            [
+              "2",
+              "ふたつ",
+              "にほん",
+              "にまい",
+              "にさつ"
+            ],
+            [
+              "3",
+              "みっつ",
+              "<b>さんぼん</b>",
+              "さんまい",
+              "さんさつ"
+            ],
+            [
+              "4",
+              "よっつ",
+              "よんほん",
+              "よんまい",
+              "よんさつ"
+            ],
+            [
+              "5",
+              "いつつ",
+              "ごほん",
+              "ごまい",
+              "ごさつ"
+            ],
+            [
+              "6",
+              "むっつ",
+              "<b>ろっぽん</b>",
+              "ろくまい",
+              "ろくさつ"
+            ],
+            [
+              "7",
+              "ななつ",
+              "ななほん",
+              "ななまい",
+              "ななさつ"
+            ],
+            [
+              "8",
+              "やっつ",
+              "<b>はっぽん</b>",
+              "はちまい",
+              "<b>はっさつ</b>"
+            ],
+            [
+              "9",
+              "ここのつ",
+              "きゅうほん",
+              "きゅうまい",
+              "きゅうさつ"
+            ],
+            [
+              "10",
+              "とお",
+              "<b>じゅっぽん</b>",
+              "じゅうまい",
+              "<b>じゅっさつ</b>"
+            ],
+            [
+              "?",
+              "いくつ",
+              "<b>なんぼん</b>",
+              "なんまい",
+              "なんさつ"
+            ]
+          ]
+        },
+        {
+          "caption": "Mit mivel számolsz?",
+          "head": [
+            "Számláló",
+            "Mire való?",
+            "Példák"
+          ],
+          "rows": [
+            [
+              "つ",
+              "általános: kisebb tárgyak, rendelés",
+              "りんご, ケーキ, かばん"
+            ],
+            [
+              "ほん",
+              "hosszú, vékony tárgyak",
+              "ペン, かさ, みず (üveg)"
+            ],
+            [
+              "まい",
+              "lapos, vékony tárgyak",
+              "かみ, きって, シャツ"
+            ],
+            [
+              "さつ",
+              "könyv, füzet, magazin",
+              "ほん, ノート, ざっし"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "ペンを にほん ください。",
+          "romaji": "Pen o nihon kudasai.",
+          "hu": "Két tollat kérek."
+        },
+        {
+          "jp": "きってを さんまい ください。",
+          "romaji": "Kitte o sanmai kudasai.",
+          "hu": "Három bélyeget kérek."
+        },
+        {
+          "jp": "ノートを いっさつ ください。",
+          "romaji": "Nōto o issatsu kudasai.",
+          "hu": "Egy füzetet kérek."
+        },
+        {
+          "jp": "かさを いっぽん ください。",
+          "romaji": "Kasa o ippon kudasai.",
+          "hu": "Egy esernyőt kérek."
+        },
+        {
+          "jp": "ケーキを ふたつ ください。",
+          "romaji": "Kēki o futatsu kudasai.",
+          "hu": "Két süteményt kérek."
+        },
+        {
+          "jp": "りんごは いくつ ありますか。",
+          "romaji": "Ringo wa ikutsu arimasu ka.",
+          "hu": "Hány alma van?"
+        }
+      ],
+      "notes": [
+        "A „könyv\" szó (ほん) és a hosszú tárgyak számlálója (ほん) véletlenül hangzik egyformán: a könyvet <b>さつ</b>-cal számolod, nem ほん-nal.",
+        "A számláló a létezés igéi mellett is ugyanott áll: つくえの うえに ペンが さんぼん あります."
+      ],
+      "mistakes": [
+        {
+          "bad": "かみを いっぽん ください。",
+          "good": "かみを いちまい ください。",
+          "why": "A papír lapos: まい. A ほん hosszú, vékony tárgyakra való."
+        },
+        {
+          "bad": "ほんを にほん ください。",
+          "good": "ほんを にさつ ください。",
+          "why": "A könyv számlálója さつ, hiába hangzik úgy a neve, mint a ほん számláló."
+        }
+      ],
+      "tip": "Ha nem jut eszedbe a számláló, a ～つ sorral tízig szinte mindent megszámolhatsz."
+    },
+    {
+      "title": "なんの・どこの",
+      "sub": "milyen? honnan való?",
+      "pattern": "なんの ～ · どこの ～ ですか",
+      "body": "A の itt is pontosít. <b>なんの ざっし</b>: miről szóló, milyen magazin. <b>どこの とけい</b>: melyik országban vagy cégnél készült óra.",
+      "more": [
+        "A の-val háromféleképpen kérdezhetsz rá egy dologra. <b>だれの</b>: kié? (tulajdonos) <b>なんの</b>: miről szóló, miféle? (tartalom, fajta) <b>どこの</b>: honnan való, melyik cégé? (eredet, gyártó)",
+        "A válasz ugyanabba a szerkezetbe illik: なんの ほん → りょうり<b>の</b> ほん (szakácskönyv); どこの くるま → にほん<b>の</b> くるま (japán autó)."
+      ],
+      "tables": [
+        {
+          "caption": "Három kérdés a の-val",
+          "head": [
+            "Kérdés",
+            "Mire kérdez?",
+            "Válasz"
+          ],
+          "rows": [
+            [
+              "だれの かさ",
+              "tulajdonos",
+              "たなかさんの かさ"
+            ],
+            [
+              "なんの ざっし",
+              "tartalom, fajta",
+              "スポーツの ざっし"
+            ],
+            [
+              "どこの とけい",
+              "eredet, gyártó",
+              "スイスの とけい"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "それは なんの ざっしですか。",
+          "romaji": "Sore wa nan no zasshi desu ka.",
+          "hu": "Az milyen magazin?"
+        },
+        {
+          "jp": "くるまの ざっしです。",
+          "romaji": "Kuruma no zasshi desu.",
+          "hu": "Autós magazin."
+        },
+        {
+          "jp": "これは どこの とけいですか。",
+          "romaji": "Kore wa doko no tokei desu ka.",
+          "hu": "Ez hol készült óra?"
+        },
+        {
+          "jp": "スイスの とけいです。",
+          "romaji": "Suisu no tokei desu.",
+          "hu": "Svájci óra."
+        },
+        {
+          "jp": "これは なんの ほんですか。",
+          "romaji": "Kore wa nan no hon desu ka.",
+          "hu": "Ez milyen könyv?"
+        },
+        {
+          "jp": "りょうりの ほんです。",
+          "romaji": "Ryōri no hon desu.",
+          "hu": "Szakácskönyv."
+        }
+      ]
+    },
+    {
+      "title": "～じ",
+      "sub": "hány óra van?",
+      "pattern": "いま ～じ です · ～じはん",
+      "body": "Az órát a szám után álló <b>じ</b> jelzi, a felet a <b>はん</b>. Három óra olvasata rendhagyó: <b>よじ</b> (4), <b>しちじ</b> (7), <b>くじ</b> (9). Kérdőszó: <b>なんじ</b>.",
+      "more": [
+        "Az idő kimondásának sorrendje: <b>(délelőtt / délután) + óra + perc</b>. A ごぜん (délelőtt) és a ごご (délután) az óra <b>elé</b> kerül: ごご さんじ = délután három.",
+        "A perc számlálója a <b>ふん</b>, amely egyes számok után <b>ぷん</b>-ra vált. A harminc perc helyett a <b>はん</b> (fél) a megszokott: くじはん = 9:30.",
+        "Vigyázz a magyar „fél\"-lel: a japán az <b>elmúlt</b> órához adja hozzá a felet. A ごじはん 5:30, azaz magyarul <b>fél hat</b>."
+      ],
+      "tables": [
+        {
+          "caption": "Órák",
+          "head": [
+            "",
+            "Olvasat",
+            "",
+            "Olvasat"
+          ],
+          "rows": [
+            [
+              "1",
+              "いちじ",
+              "7",
+              "<b>しちじ</b>"
+            ],
+            [
+              "2",
+              "にじ",
+              "8",
+              "はちじ"
+            ],
+            [
+              "3",
+              "さんじ",
+              "9",
+              "<b>くじ</b>"
+            ],
+            [
+              "4",
+              "<b>よじ</b>",
+              "10",
+              "じゅうじ"
+            ],
+            [
+              "5",
+              "ごじ",
+              "11",
+              "じゅういちじ"
+            ],
+            [
+              "6",
+              "ろくじ",
+              "12",
+              "じゅうにじ"
+            ]
+          ]
+        },
+        {
+          "caption": "Percek",
+          "head": [
+            "",
+            "Olvasat",
+            "",
+            "Olvasat"
+          ],
+          "rows": [
+            [
+              "1",
+              "<b>いっぷん</b>",
+              "6",
+              "<b>ろっぷん</b>"
+            ],
+            [
+              "2",
+              "にふん",
+              "7",
+              "ななふん"
+            ],
+            [
+              "3",
+              "<b>さんぷん</b>",
+              "8",
+              "<b>はっぷん</b>"
+            ],
+            [
+              "4",
+              "<b>よんぷん</b>",
+              "9",
+              "きゅうふん"
+            ],
+            [
+              "5",
+              "ごふん",
+              "10",
+              "<b>じゅっぷん</b>"
+            ],
+            [
+              "15",
+              "じゅうごふん",
+              "30",
+              "さんじゅっぷん / はん"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "いま なんじですか。",
+          "romaji": "Ima nanji desu ka.",
+          "hu": "Hány óra van most?"
+        },
+        {
+          "jp": "よじです。",
+          "romaji": "Yoji desu.",
+          "hu": "Négy óra van."
+        },
+        {
+          "jp": "くじはんです。",
+          "romaji": "Kuji han desu.",
+          "hu": "Fél tíz van."
+        },
+        {
+          "jp": "ごご さんじです。",
+          "romaji": "Gogo sanji desu.",
+          "hu": "Délután három óra van."
+        },
+        {
+          "jp": "しちじ じゅうごふんです。",
+          "romaji": "Shichiji jūgofun desu.",
+          "hu": "Negyed nyolc van."
+        },
+        {
+          "jp": "いま じゅうじ じゅっぷんです。",
+          "romaji": "Ima jūji juppun desu.",
+          "hu": "Most tíz óra tíz perc van."
+        }
+      ],
+      "notes": [
+        "A négy, a hét és a kilenc óra olvasata eltér a megszokottól: <b>よじ, しちじ, くじ</b> — nem „よんじ\", „ななじ\", „きゅうじ\".",
+        "A perc kérdőszava <b>なんぷん</b>."
+      ],
+      "mistakes": [
+        {
+          "bad": "いま よんじです。",
+          "good": "いま よじです。",
+          "why": "A négy óra rendhagyó: よじ."
+        },
+        {
+          "bad": "ろくじはん (= „fél hat\")",
+          "good": "ごじはん (= fél hat, 5:30)",
+          "why": "A はん az előtte kimondott órához ad harminc percet: a ろくじはん 6:30, vagyis fél hét."
+        }
+      ]
+    },
+    {
+      "title": "～ようび",
+      "sub": "a hét napjai",
+      "pattern": "～ようび です",
+      "body": "A hét napjai mind <b>ようび</b>-re végződnek; az elejük sorban: げつ, か, すい, もく, きん, ど, にち. Kérdőszó: <b>なんようび</b>.",
+      "more": [
+        "A hét napjainak neve egy-egy természeti elemből és a <b>ようび</b> (a hét napja) szóból áll. Az elemek sorrendje: hold, tűz, víz, fa, arany, föld, nap.",
+        "A hét napját a です-szel mondod meg: きょうは かようびです. Arról, hogy mikor kell a nap után に partikula, az 5. leckében lesz szó."
+      ],
+      "tables": [
+        {
+          "caption": "A hét napjai",
+          "head": [
+            "Japánul",
+            "Magyarul",
+            "Az elem"
+          ],
+          "rows": [
+            [
+              "げつようび",
+              "hétfő",
+              "hold"
+            ],
+            [
+              "かようび",
+              "kedd",
+              "tűz"
+            ],
+            [
+              "すいようび",
+              "szerda",
+              "víz"
+            ],
+            [
+              "もくようび",
+              "csütörtök",
+              "fa"
+            ],
+            [
+              "きんようび",
+              "péntek",
+              "arany"
+            ],
+            [
+              "どようび",
+              "szombat",
+              "föld"
+            ],
+            [
+              "にちようび",
+              "vasárnap",
+              "nap"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "きょうは なんようびですか。",
+          "romaji": "Kyō wa nan'yōbi desu ka.",
+          "hu": "Milyen nap van ma?"
+        },
+        {
+          "jp": "きんようびです。",
+          "romaji": "Kin'yōbi desu.",
+          "hu": "Péntek van."
+        },
+        {
+          "jp": "やすみは にちようびです。",
+          "romaji": "Yasumi wa nichiyōbi desu.",
+          "hu": "A szünnap vasárnap van."
+        },
+        {
+          "jp": "あしたは どようびです。",
+          "romaji": "Ashita wa doyōbi desu.",
+          "hu": "Holnap szombat lesz."
+        }
+      ],
+      "notes": [
+        "Beszédben a び gyakran lemarad: げつよう, かよう. Naptárban csak az első jel áll."
+      ]
+    },
+    {
+      "title": "～から ～まで",
+      "sub": "mettől meddig",
+      "pattern": "A から B まで",
+      "body": "A <b>から</b> a kezdőpont (-tól), a <b>まで</b> a végpont (-ig): időre és helyre egyaránt. Külön is állhatnak.",
+      "more": [
+        "A <b>から</b> a kezdőpontot, a <b>まで</b> a végpontot jelöli, és ugyanúgy használható <b>időre</b> (くじから), <b>helyre</b> (うちから えきまで) és <b>napokra</b> (げつようびから).",
+        "Nem kötelező mindkettőnek szerepelnie: みせは くじからです (a bolt kilenckor nyit), みせは はちじまでです (a bolt nyolcig van nyitva). A mondatot a です zárja."
+      ],
+      "examples": [
+        {
+          "jp": "ぎんこうは くじから さんじまでです。",
+          "romaji": "Ginkō wa kuji kara sanji made desu.",
+          "hu": "A bank kilenctől háromig van nyitva."
+        },
+        {
+          "jp": "がっこうは げつようびから きんようびまでです。",
+          "romaji": "Gakkō wa getsuyōbi kara kin'yōbi made desu.",
+          "hu": "Iskola hétfőtől péntekig van."
+        },
+        {
+          "jp": "みせは なんじまでですか。",
+          "romaji": "Mise wa nanji made desu ka.",
+          "hu": "Meddig van nyitva a bolt?"
+        },
+        {
+          "jp": "えいがは しちじからです。",
+          "romaji": "Eiga wa shichiji kara desu.",
+          "hu": "A film hétkor kezdődik."
+        },
+        {
+          "jp": "うちから えきまで じゅっぷんです。",
+          "romaji": "Uchi kara eki made juppun desu.",
+          "hu": "Otthonról az állomásig tíz perc."
+        },
+        {
+          "jp": "ゆうびんきょくは なんじから なんじまでですか。",
+          "romaji": "Yūbinkyoku wa nanji kara nanji made desu ka.",
+          "hu": "Mettől meddig van nyitva a posta?"
+        }
+      ],
+      "notes": [
+        "Ezt a から-t már ismered a bemutatkozásból: ハンガリー<b>から</b> きました. Ott is kiindulópontot jelölt."
+      ]
+    },
+    {
+      "title": "～では ありませんか",
+      "sub": "tagadó kérdés",
+      "pattern": "～では (じゃ) ありませんか",
+      "body": "A tagadó alakból is lehet kérdés: <b>～では ありませんか</b> („nem … ez?\"). Akkor használod, ha már sejted a választ, és megerősítést vársz: これは たなかさんの かさでは ありませんか (nem Tanaka esernyője ez?).",
+      "more": [
+        "A válasz logikája <b>fordított</b>, mint a magyarban. A はい azt jelenti: „igazad van, valóban <i>nem</i> az\". Az いいえ azt: „tévedsz, <i>de</i> az\". A japán a kérdés <b>szavaira</b> felel, nem a tényre."
+      ],
+      "tables": [
+        {
+          "caption": "Válasz a tagadó kérdésre",
+          "head": [
+            "Kérdés",
+            "Válasz",
+            "Magyarul"
+          ],
+          "rows": [
+            [
+              "アンナさんの かさでは ありませんか。",
+              "<b>はい</b>、わたしのでは ありません。",
+              "Nem, nem az enyém."
+            ],
+            [
+              "アンナさんの かさでは ありませんか。",
+              "<b>いいえ</b>、わたしのです。",
+              "De, az enyém."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "これは アンナさんの かさでは ありませんか。",
+          "romaji": "Kore wa Anna-san no kasa dewa arimasen ka.",
+          "hu": "Nem Anna esernyője ez?"
+        },
+        {
+          "jp": "はい、わたしのでは ありません。",
+          "romaji": "Hai, watashi no dewa arimasen.",
+          "hu": "Nem, nem az enyém."
+        },
+        {
+          "jp": "いいえ、わたしのです。",
+          "romaji": "Iie, watashi no desu.",
+          "hu": "De, az enyém."
+        }
+      ],
+      "tip": "Ha bizonytalan vagy, mondd ki a teljes mondatot (わたしのです / わたしのでは ありません): abból a はい vagy az いいえ nélkül is világos, mire gondolsz."
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "いらっしゃいませ。",
+      "romaji": "Irasshaimase.",
+      "hu": "Üdvözlöm! Fáradjon beljebb!",
+      "note": "Az eladó mondja a vevőnek; válaszolni nem szokás."
+    },
+    {
+      "jp": "これは いくらですか。",
+      "romaji": "Kore wa ikura desu ka.",
+      "hu": "Ez mennyibe kerül?"
+    },
+    {
+      "jp": "コーヒーを ふたつ おねがいします。",
+      "romaji": "Kōhī o futatsu onegai shimasu.",
+      "hu": "Két kávét kérek szépen.",
+      "note": "Az おねがいします a ください udvariasabb párja; étteremben, pultnál ez a szokásosabb."
+    },
+    {
+      "jp": "ちょっと まって ください。",
+      "romaji": "Chotto matte kudasai.",
+      "hu": "Egy pillanat türelmet!"
+    },
+    {
+      "jp": "たかいですね。",
+      "romaji": "Takai desu ne.",
+      "hu": "Ez drága!"
+    },
+    {
+      "jp": "やすいですね。",
+      "romaji": "Yasui desu ne.",
+      "hu": "Ez olcsó!"
+    },
+    {
+      "jp": "ちょっと かんがえます。",
+      "romaji": "Chotto kangaemasu.",
+      "hu": "Még átgondolom.",
+      "note": "Udvarias mód arra, hogy most nem veszed meg."
+    },
+    {
+      "jp": "また きます。",
+      "romaji": "Mata kimasu.",
+      "hu": "Majd visszajövök."
+    },
+    {
+      "jp": "すみません、きっては ありますか。",
+      "romaji": "Sumimasen, kitte wa arimasu ka.",
+      "hu": "Elnézést, bélyeg van?"
+    },
+    {
+      "jp": "ありがとう ございました。",
+      "romaji": "Arigatō gozaimashita.",
+      "hu": "Köszönöm! (lezárult dologért)"
+    }
+  ],
+  "words": [
+    {
+      "title": "Amit a boltban kérsz",
+      "items": [
+        {
+          "jp": "りんご",
+          "romaji": "ringo",
+          "hu": "alma"
+        },
+        {
+          "jp": "みかん",
+          "romaji": "mikan",
+          "hu": "mandarin"
+        },
+        {
+          "jp": "パン",
+          "romaji": "pan",
+          "hu": "kenyér"
+        },
+        {
+          "jp": "たまご",
+          "romaji": "tamago",
+          "hu": "tojás"
+        },
+        {
+          "jp": "みず",
+          "romaji": "mizu",
+          "hu": "víz"
+        },
+        {
+          "jp": "おちゃ",
+          "romaji": "o-cha",
+          "hu": "zöld tea"
+        },
+        {
+          "jp": "ぎゅうにゅう",
+          "romaji": "gyūnyū",
+          "hu": "tej"
+        },
+        {
+          "jp": "ケーキ",
+          "romaji": "kēki",
+          "hu": "torta, sütemény"
+        },
+        {
+          "jp": "きって",
+          "romaji": "kitte",
+          "hu": "bélyeg"
+        },
+        {
+          "jp": "かみ",
+          "romaji": "kami",
+          "hu": "papír"
+        },
+        {
+          "jp": "ざっし",
+          "romaji": "zasshi",
+          "hu": "magazin"
+        },
+        {
+          "jp": "しんぶん",
+          "romaji": "shinbun",
+          "hu": "újság"
+        },
+        {
+          "jp": "シャツ",
+          "romaji": "shatsu",
+          "hu": "ing, póló"
+        },
+        {
+          "jp": "ペン",
+          "romaji": "pen",
+          "hu": "toll"
+        }
+      ]
+    },
+    {
+      "title": "Pénz",
+      "items": [
+        {
+          "jp": "おかね",
+          "romaji": "o-kane",
+          "hu": "pénz"
+        },
+        {
+          "jp": "えん",
+          "romaji": "en",
+          "hu": "jen"
+        },
+        {
+          "jp": "おつり",
+          "romaji": "o-tsuri",
+          "hu": "visszajáró"
+        },
+        {
+          "jp": "レジ",
+          "romaji": "reji",
+          "hu": "pénztár"
+        },
+        {
+          "jp": "てんいん",
+          "romaji": "ten-in",
+          "hu": "eladó"
+        }
+      ]
+    },
+    {
+      "title": "Idő",
+      "items": [
+        {
+          "jp": "いま",
+          "romaji": "ima",
+          "hu": "most"
+        },
+        {
+          "jp": "きょう",
+          "romaji": "kyō",
+          "hu": "ma"
+        },
+        {
+          "jp": "あした",
+          "romaji": "ashita",
+          "hu": "holnap"
+        },
+        {
+          "jp": "あさ",
+          "romaji": "asa",
+          "hu": "reggel"
+        },
+        {
+          "jp": "ひる",
+          "romaji": "hiru",
+          "hu": "dél, nappal"
+        },
+        {
+          "jp": "よる",
+          "romaji": "yoru",
+          "hu": "este, éjjel"
+        },
+        {
+          "jp": "ごぜん",
+          "romaji": "gozen",
+          "hu": "délelőtt"
+        },
+        {
+          "jp": "ごご",
+          "romaji": "gogo",
+          "hu": "délután"
+        },
+        {
+          "jp": "やすみ",
+          "romaji": "yasumi",
+          "hu": "szünet, szünnap"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Jen: érmék és bankjegyek",
+      "text": "Japán pénze a jen (<b>えん</b>). Hatféle érme van forgalomban: 1, 5, 10, 50, 100 és 500 jenes; az ötösnek és az ötvenesnek lyuk van a közepén. A bankjegyek 1000, 5000 és 10 000 jenesek (kétezres is létezik, de ritka). A japánok ma is sokat fizetnek készpénzzel, ezért az aprónak mindig van szerepe."
+    },
+    {
+      "title": "A pénz nem kézből kézbe megy",
+      "text": "A pénztárnál kis tálca áll a pulton: a pénzt <b>arra teszed</b>, nem az eladó kezébe adod, és a visszajárót is onnan kapod vissza, sokszor hangosan megszámolva. Az eladó minden lépést kimond: mennyit vett át, mennyi a visszajáró. Borravalót sehol sem adnak; ha ott hagyod a pénzt, utánad viszik."
+    },
+    {
+      "title": "A „kicsit…\", ami nemet jelent",
+      "text": "Ha egy boltban azt kérdezed, van-e valami, és az eladó csak annyit mond: <b>ちょっと…</b> (kicsit…), az udvarias <b>nem</b>. A japán eladó nem szívesen mond kerek „nincs\"-et a vevőnek, ezért a mondatot befejezetlenül hagyja, és a hangsúlyból kell értened. Ugyanígy utasíthatsz vissza te is: ちょっと…, egy sajnálkozó mosollyal."
+    }
+  ],
+  "reading": {
+    "title": "えきの まえの パンの みせ",
+    "titleHu": "A pékség az állomás előtt",
+    "text": [
+      {
+        "jp": "えきの まえに パンの みせが あります。",
+        "hu": "Az állomás előtt van egy pékség."
+      },
+      {
+        "jp": "みせは ごぜん しちじから ごご ろくじまでです。",
+        "hu": "A bolt reggel héttől este hatig van nyitva."
+      },
+      {
+        "jp": "やすみは にちようびです。",
+        "hu": "Vasárnap zárva van."
+      },
+      {
+        "jp": "パンは ひとつ ひゃくごじゅうえんです。ケーキは ひとつ さんびゃくえんです。",
+        "hu": "A péksütemény darabja 150 jen. A torta darabja 300 jen."
+      },
+      {
+        "jp": "ぎゅうにゅうも あります。いっぽん にひゃくえんです。",
+        "hu": "Tej is van. Egy doboz 200 jen."
+      },
+      {
+        "jp": "きょうは どようびです。いま ごご ごじです。",
+        "hu": "Ma szombat van. Most délután öt óra van.",
+        "par": true
+      },
+      {
+        "jp": "アンナさんは みせに います。「パンを ふたつと ぎゅうにゅうを いっぽん ください。」",
+        "hu": "Anna a boltban van. „Két péksüteményt és egy tejet kérek.\""
+      },
+      {
+        "jp": "「ぜんぶで ごひゃくえんです。」",
+        "hu": "„Összesen 500 jen.\""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mikor van nyitva a bolt?",
+        "a": "Reggel 7-től este 6-ig",
+        "wrong": [
+          "Reggel 6-tól este 7-ig",
+          "Reggel 7-től este 7-ig",
+          "Délután 5-től 6-ig"
+        ],
+        "why": "ごぜん しちじから ごご ろくじまで: しちじ = 7 óra, ろくじ = 6 óra."
+      },
+      {
+        "q": "Melyik napon van zárva a bolt?",
+        "a": "Vasárnap",
+        "wrong": [
+          "Szombaton",
+          "Hétfőn",
+          "Pénteken"
+        ],
+        "why": "やすみは にちようびです — a szünnap a vasárnap. A szombat (どようび) a mai nap."
+      },
+      {
+        "q": "Mit kér Anna?",
+        "a": "Két péksüteményt és egy tejet",
+        "wrong": [
+          "Egy péksüteményt és két tejet",
+          "Két tortát és egy tejet",
+          "Két péksüteményt és egy tortát"
+        ],
+        "why": "パンを ふたつと ぎゅうにゅうを いっぽん ください: ふたつ = kettő, いっぽん = egy (hosszúkás tárgy)."
+      },
+      {
+        "q": "Mennyit fizet Anna?",
+        "a": "500 jent",
+        "wrong": [
+          "350 jent",
+          "450 jent",
+          "650 jent"
+        ],
+        "why": "ぜんぶで ごひゃくえんです: két péksütemény (2 × 150) és egy tej (200) összesen 500 jen."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 3,
+      "q": "„Három almát kérek.\" Mi hiányzik?",
+      "jp": "りんごを ＿ ください。",
+      "a": "みっつ",
+      "wrong": [
+        "さんまい",
+        "さんぼん",
+        "さんさつ"
+      ],
+      "why": "Az almára az általános ～つ sor jár: みっつ = három darab."
+    },
+    {
+      "point": 3,
+      "q": "Melyik számlálóval számolod a bélyeget? (lapos tárgy)",
+      "a": "～まい",
+      "wrong": [
+        "～ほん",
+        "～さつ",
+        "～にん"
+      ],
+      "why": "Lapos, vékony tárgyakra ～まい jár."
+    },
+    {
+      "point": 5,
+      "q": "„Négy óra van.\" Melyik a helyes olvasat?",
+      "a": "よじです。",
+      "wrong": [
+        "よんじです。",
+        "しじです。",
+        "よっつじです。"
+      ],
+      "why": "A négy óra rendhagyó: よじ."
+    },
+    {
+      "point": 7,
+      "q": "„A bank kilenctől háromig van nyitva.\" Mi hiányzik?",
+      "jp": "ぎんこうは くじ＿ さんじ＿です。",
+      "a": "から … まで",
+      "wrong": [
+        "まで … から",
+        "に … へ",
+        "と … も"
+      ],
+      "why": "から = -tól, まで = -ig."
+    },
+    {
+      "point": 3,
+      "q": "Mit jelent: ペンを にほん ください。",
+      "a": "Két tollat kérek.",
+      "wrong": [
+        "Japán tollat kérek.",
+        "Két könyvet kérek.",
+        "Egy tollat kérek."
+      ],
+      "why": "Itt a にほん = に + ほん, vagyis két darab hosszú tárgy."
+    },
+    {
+      "point": 1,
+      "q": "„Ezt kérem.\" Melyik partikula hiányzik?",
+      "jp": "これ＿ ください。",
+      "a": "を",
+      "wrong": [
+        "に",
+        "で",
+        "と"
+      ],
+      "why": "Amit kérsz, az を-t kap."
+    },
+    {
+      "point": 3,
+      "q": "„Egy füzetet kérek.\" Mi hiányzik?",
+      "jp": "ノートを ＿ ください。",
+      "a": "いっさつ",
+      "wrong": [
+        "いっぽん",
+        "いちまい",
+        "ひとり"
+      ],
+      "why": "Könyvre, füzetre ～さつ jár: いっさつ."
+    },
+    {
+      "point": 5,
+      "q": "„Fél tíz van.\" Melyik a helyes?",
+      "a": "くじはんです。",
+      "wrong": [
+        "きゅうじはんです。",
+        "じゅうじはんです。",
+        "くじからです。"
+      ],
+      "why": "A 9 óra rendhagyó: くじ; a fél: はん. A fél tíz = kilenc és fél."
+    },
+    {
+      "point": 6,
+      "q": "„Milyen nap van ma?\" Mi hiányzik?",
+      "jp": "きょうは ＿ですか。",
+      "a": "なんようび",
+      "wrong": [
+        "なんさい",
+        "だれ",
+        "どれ"
+      ],
+      "why": "A hét napjára なんようび kérdez."
+    },
+    {
+      "point": 7,
+      "q": "Mit jelent: みせは なんじまでですか。",
+      "a": "Meddig van nyitva a bolt?",
+      "wrong": [
+        "Mikor nyit a bolt?",
+        "Hol van a bolt?",
+        "Hány bolt van?"
+      ],
+      "why": "まで = -ig; なんじまで = hány óráig."
+    },
+    {
+      "point": 2,
+      "q": "Hogy kérdezed meg, mennyibe kerül valami?",
+      "a": "いくらですか。",
+      "wrong": [
+        "いくつですか。",
+        "なんじですか。",
+        "どこですか。"
+      ],
+      "why": "Az いくら az árra kérdez; az いくつ a darabszámra."
+    },
+    {
+      "point": 2,
+      "q": "Hogy mondod: 300?",
+      "a": "さんびゃく",
+      "wrong": [
+        "さんひゃく",
+        "さんぴゃく",
+        "みっつひゃく"
+      ],
+      "why": "A 3 után a ひゃく zöngés lesz: さんびゃく."
+    },
+    {
+      "point": 2,
+      "q": "Hogy mondod: 10 000 jen?",
+      "a": "いちまんえん",
+      "wrong": [
+        "まんえん",
+        "じゅうせんえん",
+        "いちせんえん"
+      ],
+      "why": "A tízezer külön egység (まん), és elé kötelező az いち."
+    },
+    {
+      "point": 3,
+      "q": "Melyik számlálóval számolod az esernyőt?",
+      "a": "～ほん",
+      "wrong": [
+        "～まい",
+        "～さつ",
+        "～にん"
+      ],
+      "why": "Az esernyő hosszú és vékony: ほん."
+    },
+    {
+      "point": 3,
+      "q": "„Három üveg vizet kérek.\" Mi hiányzik?",
+      "jp": "みずを ＿ ください。",
+      "a": "さんぼん",
+      "wrong": [
+        "さんほん",
+        "さんぽん",
+        "さんまい"
+      ],
+      "why": "A 3 után a ほん ぼん-ra változik."
+    },
+    {
+      "point": 5,
+      "q": "A ごじはん hány óra?",
+      "a": "5:30 (fél hat)",
+      "wrong": [
+        "4:30 (fél öt)",
+        "5:15 (negyed hat)",
+        "6:30 (fél hét)"
+      ],
+      "why": "A はん az előtte kimondott órához ad harminc percet."
+    },
+    {
+      "point": 5,
+      "q": "Hogy mondod: „hét óra\"?",
+      "a": "しちじ",
+      "wrong": [
+        "ななじ",
+        "しちふん",
+        "なのか"
+      ],
+      "why": "A hét óra olvasata しちじ."
+    },
+    {
+      "q": "Belépsz egy boltba, az eladó azt mondja: いらっしゃいませ。 Mit teszel?",
+      "a": "Semmit nem kell felelned, legfeljebb biccentesz.",
+      "wrong": [
+        "Azt feleled: いらっしゃいませ。",
+        "Azt feleled: おじゃまします。",
+        "Azt feleled: いただきます。"
+      ],
+      "why": "Az いらっしゃいませ az eladó köszöntése; a vevő nem válaszol rá."
+    },
+    {
+      "point": 8,
+      "q": "Azt kérdezik: これは あなたの かさでは ありませんか。 Az esernyő NEM a tiéd. Hogy kezded a választ?",
+      "a": "はい、…",
+      "wrong": [
+        "いいえ、…",
+        "そうです、…",
+        "どうぞ、…"
+      ],
+      "why": "A はい itt azt jelenti: „igazad van, nem az enyém\". A japán a kérdés szavaira felel."
+    },
+    {
+      "point": 6,
+      "q": "Melyik nap a もくようび?",
+      "a": "csütörtök",
+      "wrong": [
+        "kedd",
+        "szerda",
+        "péntek"
+      ],
+      "why": "もく = fa; a sorrend: hold, tűz, víz, fa, arany, föld, nap."
+    }
+  ]
+}

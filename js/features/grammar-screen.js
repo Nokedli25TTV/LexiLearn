@@ -1,22 +1,28 @@
-// LexiLearn – features/grammar-screen.js (V13.134)
+// LexiLearn – features/grammar-screen.js (V13.134, V13.148)
 // Nyelvtan: a Gyakorlás alképernyője (mint a Lecke-zárások). Fent egy kétállású választó: N3 (a Dekiruban
-// nem szereplő N3 szerkezetek témakörönként) és Dekiru (a 48 lecke nyelvtana könyvenként). Minden sor egy
-// egységet nyit a lapozó olvasóban (grammar.js); a Befejezés után a sor elolvasottként látszik a dátummal.
-// A választott fül módonként a gyakorlás beállításai közt mentődik.
+// nem szereplő N3 szerkezetek témakörönként) és Leckék (V13.148: a NihonCore tananyaga: előkészítő lecke, a
+// Dekiru 48 leckéje könyvenként, 8 kiegészítő lecke). Minden sor egy egységet nyit a lapozó olvasóban
+// (grammar.js); a Befejezés után a sor elolvasottként látszik a dátummal.
+// A választott fül módonként a gyakorlás beállításai közt mentődik (a Leckék fül kulcsa a régi 'dekiru').
 import { fmtDay } from '../core/dates.js';
 import { currentMode, state } from '../core/state.js';
 import { saveSettings } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
 import { renderLessonTools } from '../practice/lesson-test.js';
 import { showScreen } from '../ui/screens.js';
+import { prefetchCourse } from './course.js';
 import { grammarLessons, grammarN3Topics, grammarOf, grammarReadOn, grammarSummary, plainText } from './grammar.js';
 import { practicePanelHtml, unitPracticeLine } from './grammar-practice.js';
 
 const TABS = ['n3', 'dekiru'];
+// A leckék csoportjai (a lecke book mezője szerint)
 const BOOKS = [
-  { name: 'Dekiru 1', has: n => n <= 24 },
-  { name: 'Dekiru 2', has: n => n >= 25 }
+  { name: 'Előkészítő', book: 'Előkészítő' },
+  { name: 'Dekiru 1', book: 'Dekiru 1' },
+  { name: 'Dekiru 2', book: 'Dekiru 2' },
+  { name: 'Kiegészítő leckék', book: 'Kiegészítő' }
 ];
+const JA = /[぀-ヿ㐀-鿿]/;
 const CHEVRON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>';
 const CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
 
@@ -41,12 +47,16 @@ function rowHtml(key, num) {
   const n = `${g.points.length} szerkezet`;
   const arg = typeof key === 'string' ? `'${key}'` : key;
   const prac = unitPracticeLine(key); // V13.141: „3 / 7 begyakorolva”
+  // a japán minták a cím alatt; ahol nincs japán minta (az előkészítő lecke), a lecke célja
+  const patterns = g.points.map(p => plainText(p.pattern)).filter(p => JA.test(p));
   const sub = read
     ? `<span>Elolvasva · ${escHtml(fmtDay(read))} · ${prac || n}</span>`
-    : `<span>${n} · <span lang="ja">${escHtml(g.points.map(p => plainText(p.pattern)).join('　'))}</span></span>`;
+    : patterns.length
+      ? `<span>${n} · <span lang="ja">${escHtml(patterns.join('　'))}</span></span>`
+      : `<span>${n} · ${escHtml(g.lead || '')}</span>`;
   return `
     <li><button class="lt-row gs-row${read ? ' is-read' : ''}" onclick="openGrammar(${arg})">
-      <span class="lt-num">${read ? CHECK : num}</span>
+      <span class="lt-num${!read && JA.test(num) ? ' is-ja" lang="ja' : ''}">${read ? CHECK : escHtml(String(num))}</span>
       <span class="lt-main"><b>${escHtml(g.title)}</b>${sub}</span>
       ${CHEVRON}
     </button></li>`;
@@ -54,7 +64,7 @@ function rowHtml(key, num) {
 
 function tabsHtml(tab) {
   const btn = (key, label) => `<button role="tab" id="gs-tab-${key}" class="${tab === key ? 'active' : ''}" aria-selected="${tab === key}" aria-controls="gs-body" tabindex="${tab === key ? 0 : -1}" onclick="setGrammarTab('${key}')">${label}</button>`;
-  return btn('n3', 'N3') + btn('dekiru', 'Dekiru');
+  return btn('n3', 'N3') + btn('dekiru', 'Leckék');
 }
 
 function renderGrammarScreen() {
@@ -73,16 +83,18 @@ function renderGrammarScreen() {
     setHtml('gs-sub', `<span><b>${s.n3.read}</b> / ${s.n3.units} témakör elolvasva</span><span>${s.n3.points} szerkezet</span>`);
     setHtml('gs-body', `
       ${practicePanelHtml('n3')}
-      <p class="lt-note">Az N3 szerkezetei, amelyek a Dekiru leckéiben nem szerepelnek, témakörönként. Ami a Dekiruban már megvolt, azt a Dekiru fülön találod.</p>
+      <p class="lt-note">Az N3 szerkezetei, amelyek a Dekiru leckéiben nem szerepelnek, témakörönként. Ami a Dekiruban már megvolt, azt a Leckék fülön találod.</p>
       <ul class="lt-list">${keys.map((k, i) => rowHtml(k, i + 1)).join('')}</ul>`);
     return;
   }
   const lessons = grammarLessons();
-  const groups = BOOKS.map(b => ({ ...b, lessons: lessons.filter(b.has) })).filter(b => b.lessons.length);
+  const groups = BOOKS.map(b => ({ ...b, lessons: lessons.filter(k => grammarOf(k).book === b.book) })).filter(b => b.lessons.length);
   setHtml('gs-sub', `<span><b>${s.dekiru.read}</b> / ${s.dekiru.units} lecke elolvasva</span><span>${s.dekiru.points} szerkezet</span>`);
   setHtml('gs-body', practicePanelHtml('dekiru') + groups.map(g => `
     <h2 class="detail-title">${g.name}</h2>
-    <ul class="lt-list">${g.lessons.map(n => rowHtml(n, n)).join('')}</ul>`).join(''));
+    <ul class="lt-list">${g.lessons.map(k => rowHtml(k, grammarOf(k).badge || k)).join('')}</ul>`).join(''));
+  // a leckék a háttérben letöltődnek (offline olvasáshoz)
+  prefetchCourse();
 }
 
 // A Befejezés után a lista és a Gyakorlás fül belépő sora frissül

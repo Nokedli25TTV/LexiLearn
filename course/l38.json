@@ -1,0 +1,1304 @@
+{
+  "id": "l38",
+  "no": 38,
+  "book": "Dekiru 2",
+  "title": "Tiszteletteljes beszéd",
+  "lead": "Megismered a tiszteleti nyelvet: hogyan beszélsz a tanárod, a főnököd vagy egy vendég cselekvéseiről, hogyan kérsz tőlük valamit, hogyan telefonálsz először egy ismeretlennek, és hogyan egyeztetsz feltételeket.",
+  "cando": [
+    "Rangban feletted állóval vagy idősebbel beszélsz.",
+    "Először telefonálsz valakinek, akit nem ismersz.",
+    "Megbeszéled egy munka vagy óra feltételeit: időpont, helyszín, díj.",
+    "Megérted a pályaudvarok, boltok, hivatalok udvarias felszólításait."
+  ],
+  "intro": [
+    "Eddig kétféle hangnemet használtál: a baráti rövid alakot és az udvarias です / ます alakot. Van egy harmadik szint is, a <b>tiszteleti nyelv</b> (敬語[けいご]). Akkor szólal meg, ha a másik ember rangban, korban feletted áll, vagy vendég, ügyfél, ismeretlen. A magyar magázáshoz, a „tetszik\" használatához hasonlít — csak sokkal kidolgozottabb.",
+    "A tiszteleti nyelvnek két iránya van. Ebben a leckében az elsőt tanulod: a <b>felemelő</b> alakokat, amelyekkel a <i>másik</i> ember cselekvéseiről beszélsz (先生[せんせい]がいらっしゃいます). A következő leckében jön a párja, a <b>szerény</b> nyelv, amellyel a <i>saját</i> cselekvéseidet teszed lejjebb.",
+    "Három eszközt kapsz, erősség szerint: a szenvedő alakkal azonos <b>～れます / ～られます</b>, az <b>お～になります</b> szerkezet, és néhány gyakori ige külön tiszteleti párja. Ha ezeket felismered, megérted a boltok, pályaudvarok, hivatalok nyelvét — és tudsz úgy telefonálni egy tanárnak, hogy az jó benyomást keltsen."
+  ],
+  "dialogue": {
+    "title": "Telefon Mori tanárnőnek",
+    "scene": "Jui édesanyjának ismerőse, Mori professzor asszony ősszel Budapestre utazik, és szeretne néhány magyarórát venni. Anna felhívja.",
+    "lines": [
+      {
+        "who": "Anna",
+        "jp": "もしもし、アンナと申[もう]しますが、森[もり]先生[せんせい]のお宅[たく]でしょうか。",
+        "romaji": "Moshimoshi, Anna to mōshimasu ga, Mori-sensei no o-taku deshō ka.",
+        "hu": "Halló, Anna vagyok. Mori tanárnő lakását hívtam?"
+      },
+      {
+        "who": "Mori",
+        "jp": "はい、森[もり]です。",
+        "romaji": "Hai, Mori desu.",
+        "hu": "Igen, itt Mori."
+      },
+      {
+        "who": "Anna",
+        "jp": "初[はじ]めまして。ユイさんのお母[かあ]さんから、先生[せんせい]がハンガリー語[ご]を習[なら]いたいとおっしゃっていると聞[き]いたのですが…。",
+        "romaji": "Hajimemashite. Yui-san no okāsan kara, sensei ga Hangarī-go o naraitai to osshatte iru to kiita no desu ga…",
+        "hu": "Örvendek. Jui édesanyjától hallottam, hogy a tanárnő szeretne magyarul tanulni…"
+      },
+      {
+        "who": "Mori",
+        "jp": "ああ、そうなんです。十月[じゅうがつ]にブダペストの大学[だいがく]へ行[い]くことになりまして。あいさつぐらいはできるようになりたいんです。",
+        "romaji": "Ā, sō na n desu. Jūgatsu ni Budapesuto no daigaku e iku koto ni narimashite. Aisatsu gurai wa dekiru yō ni naritai n desu.",
+        "hu": "Ó, igen. Úgy alakult, hogy októberben a budapesti egyetemre megyek. Legalább köszönni szeretnék megtanulni."
+      },
+      {
+        "who": "Anna",
+        "jp": "わかりました。先生[せんせい]は今[いま]までにハンガリー語[ご]を勉強[べんきょう]されたことがありますか。",
+        "romaji": "Wakarimashita. Sensei wa ima made ni Hangarī-go o benkyō sareta koto ga arimasu ka.",
+        "hu": "Értem. Tanult már a tanárnő valaha magyarul?"
+      },
+      {
+        "who": "Mori",
+        "jp": "いいえ、まったくありません。",
+        "romaji": "Iie, mattaku arimasen.",
+        "hu": "Nem, egyáltalán nem."
+      },
+      {
+        "who": "Anna",
+        "jp": "教科書[きょうかしょ]はお持[も]ちになっていますか。",
+        "romaji": "Kyōkasho wa o-mochi ni natte imasu ka.",
+        "hu": "Van tankönyve?"
+      },
+      {
+        "who": "Mori",
+        "jp": "いいえ。何[なに]かいい本[ほん]があれば、教[おし]えてくださいませんか。",
+        "romaji": "Iie. Nani ka ii hon ga areba, oshiete kudasaimasen ka.",
+        "hu": "Nincs. Ha van valami jó könyv, megmondaná, melyik az?"
+      },
+      {
+        "who": "Anna",
+        "jp": "はい。最初[さいしょ]のレッスンのとき、お持[も]ちします。いつがよろしいでしょうか。",
+        "romaji": "Hai. Saisho no ressun no toki, o-mochi shimasu. Itsu ga yoroshii deshō ka.",
+        "hu": "Igen. Az első órára viszek egyet. Mikor lenne alkalmas?"
+      },
+      {
+        "who": "Mori",
+        "jp": "来週[らいしゅう]の水曜日[すいようび]はいかがですか。午後[ごご]は研究室[けんきゅうしつ]におりますので、三時[さんじ]ごろいらっしゃってください。",
+        "romaji": "Raishū no suiyōbi wa ikaga desu ka. Gogo wa kenkyūshitsu ni orimasu node, sanji goro irasshatte kudasai.",
+        "hu": "A jövő szerda megfelelne? Délután a dolgozószobámban vagyok; jöjjön három óra körül."
+      },
+      {
+        "who": "Anna",
+        "jp": "水曜日[すいようび]の三時[さんじ]ですね。大丈夫[だいじょうぶ]です。場所[ばしょ]は大学[だいがく]でよろしいですか。",
+        "romaji": "Suiyōbi no sanji desu ne. Daijōbu desu. Basho wa daigaku de yoroshii desu ka.",
+        "hu": "Szerda, három óra. Nekem megfelel. A helyszín tehát az egyetem?"
+      },
+      {
+        "who": "Mori",
+        "jp": "ええ。正門[せいもん]を入[はい]って右[みぎ]の建物[たてもの]の三階[さんがい]です。わからなかったら、お電話[でんわ]ください。",
+        "romaji": "Ē. Seimon o haitte migi no tatemono no sangai desu. Wakaranakattara, o-denwa kudasai.",
+        "hu": "Igen. A főkapun belépve jobbra, az épület harmadik emeletén. Ha nem találja, telefonáljon!"
+      },
+      {
+        "who": "Anna",
+        "jp": "ありがとうございます。日本[にほん]にいるうちに、できるだけお手伝[てつだ]いしたいと思[おも]います。",
+        "romaji": "Arigatō gozaimasu. Nihon ni iru uchi ni, dekiru dake o-tetsudai shitai to omoimasu.",
+        "hu": "Köszönöm. Amíg Japánban vagyok, szeretnék minél többet segíteni."
+      },
+      {
+        "who": "Mori",
+        "jp": "助[たす]かります。では、水曜日[すいようび]に。",
+        "romaji": "Tasukarimasu. Dewa, suiyōbi ni.",
+        "hu": "Nagy segítség. Akkor szerdán!"
+      },
+      {
+        "who": "Anna",
+        "jp": "はい。よろしくお願[ねが]いいたします。失礼[しつれい]いたします。",
+        "romaji": "Hai. Yoroshiku onegai itashimasu. Shitsurei itashimasu.",
+        "hu": "Igen. Előre is köszönöm. Viszonthallásra!"
+      }
+    ],
+    "notes": [
+      "A hívás nyitánya: <b>～と申[もう]しますが、～のお宅[たく]でしょうか</b>. Az お宅[たく] a másik otthona, tisztelettel.",
+      "Anna a tanárnő szavait az <b>おっしゃる</b> igével idézi (az 言[い]う tiszteleti párja), és a mondatot nyitva hagyja: 聞[き]いたのですが….",
+      "A <b>勉強[べんきょう]されたことがありますか</b> a tiszteleti れる-alakot kapcsolja a ～たことがあります szerkezethez; az <b>お持[も]ちになっていますか</b> pedig az お～になります forma.",
+      "A tanárnő is udvarias: magáról szerényen beszél (<b>おります</b> = います), Annáról tisztelettel (<b>いらっしゃってください</b> = 来[き]てください). Első beszélgetésben ez természetes.",
+      "Anna a saját cselekvésére szerény alakot használ: <b>お持[も]ちします</b>, <b>お手伝[てつだ]いしたい</b> — ezt a következő leckében tanulod meg.",
+      "A megegyezés mondata: <b>～でよろしいですか</b>. A telefonbeszélgetés zárása: <b>失礼[しつれい]いたします</b>."
+    ]
+  },
+  "points": [
+    {
+      "title": "～れます・～られます (tiszteleti)",
+      "sub": "a szenvedő alak mint tisztelet",
+      "pattern": "tisztelt személy は + szenvedő alakú ige",
+      "body": "A szenvedő alak tiszteletet is kifejezhet: ugyanaz az alak, de a tisztelt személy a cselekvő. Ez a tiszteleti beszéd legegyszerűbb, mindennapos formája.",
+      "more": [
+        "Az alak ugyanaz, mint a szenvedőé, de a mondat szerkezete <b>cselekvő marad</b>: a tisztelt ember az alany (は / が), a tárgy megtartja az を-t. 先生[せんせい]は本[ほん]を書[か]かれました = „a tanár úr könyvet írt\".",
+        "Ez a tiszteleti nyelv <b>legenyhébb</b> foka: munkahelyen, hírekben, hivatalos beszédben gyakori. A magyar önözéshez áll a legközelebb.",
+        "A <b>saját</b> cselekvésedre soha nem használhatod — és a hozzád tartozókéra sem, ha kívülállóval beszélsz.",
+        "A 2. csoportú igéknél a られる így három dolgot jelenthet; a mondat többi része dönti el, melyiket."
+      ],
+      "tables": [
+        {
+          "caption": "Egy alak, három jelentés: こられます",
+          "head": [
+            "Jelentés",
+            "Példa",
+            "Magyarul"
+          ],
+          "rows": [
+            [
+              "ható",
+              "あした こられますか。",
+              "El tud jönni holnap?"
+            ],
+            [
+              "szenvedő",
+              "きゅうに ともだちに こられました。",
+              "Váratlanul rám tört a barátom."
+            ],
+            [
+              "tiszteleti",
+              "せんせいは なんじに こられますか。",
+              "Hánykor jön a tanár úr?"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "先生[せんせい]は何時[なんじ]に来[こ]られますか。",
+          "romaji": "Sensei wa nanji ni koraremasu ka.",
+          "hu": "Hánykor érkezik a tanár úr?"
+        },
+        {
+          "jp": "部長[ぶちょう]はもう帰[かえ]られました。",
+          "romaji": "Buchō wa mō kaeraremashita.",
+          "hu": "Az osztályvezető úr már hazament."
+        },
+        {
+          "jp": "この本[ほん]を読[よ]まれましたか。",
+          "romaji": "Kono hon o yomaremashita ka.",
+          "hu": "Olvasta ezt a könyvet?"
+        },
+        {
+          "jp": "社長[しゃちょう]は毎朝[まいあさ]新聞[しんぶん]を読[よ]まれます。",
+          "romaji": "Shachō wa maiasa shinbun o yomaremasu.",
+          "hu": "Az igazgató úr minden reggel újságot olvas."
+        },
+        {
+          "jp": "先生[せんせい]はいつ日本[にほん]へ戻[もど]られますか。",
+          "romaji": "Sensei wa itsu Nihon e modoraremasu ka.",
+          "hu": "Mikor tér vissza a tanár úr Japánba?"
+        },
+        {
+          "jp": "お客様[きゃくさま]はもう出発[しゅっぱつ]されました。",
+          "romaji": "O-kyaku-sama wa mō shuppatsu saremashita.",
+          "hu": "A vendég már elutazott."
+        },
+        {
+          "jp": "どちらで日本語[にほんご]を勉強[べんきょう]されましたか。",
+          "romaji": "Dochira de Nihongo o benkyō saremashita ka.",
+          "hu": "Hol tanult japánul?"
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "私[わたし]は三時[さんじ]に帰[かえ]られます。",
+          "good": "私[わたし]は三時[さんじ]に帰[かえ]ります。",
+          "why": "A tiszteleti alak soha nem vonatkozhat a beszélőre."
+        }
+      ]
+    },
+    {
+      "title": "お～になります",
+      "sub": "tiszteleti forma",
+      "pattern": "お + ige ます-tő + になります",
+      "body": "Udvariasabb, mint a szenvedő alakos forma. A tisztelt személy cselekvésére használod; a sajátodra soha.",
+      "more": [
+        "Képzése: <b>お</b> + ます-tő + <b>になります</b>. A kínai eredetű する-igéknél <b>ご</b> + főnév + になります: ご利用[りよう]になります, ご出発[しゅっぱつ]になります.",
+        "Tiszteletteljesebb, mint a れる-alak, és <b>egyértelmű</b>: nem téveszthető össze a szenvedővel.",
+        "Úgy ragozódik, mint a なります: お帰[かえ]りになりました, お待[ま]ちになっています, お使[つか]いになりますか.",
+        "Az <b>egy szótagos tövű</b> igékkel (見[み]ます, います, 来[き]ます, 寝[ね]ます) nem képezhető: ezeknek külön tiszteleti párjuk van."
+      ],
+      "tables": [
+        {
+          "caption": "A tisztelet három foka",
+          "head": [
+            "Udvarias",
+            "Tiszteleti (れる)",
+            "Tiszteleti (お～になる)"
+          ],
+          "rows": [
+            [
+              "かきます",
+              "かかれます",
+              "おかきに なります"
+            ],
+            [
+              "よみます",
+              "よまれます",
+              "およみに なります"
+            ],
+            [
+              "かえります",
+              "かえられます",
+              "おかえりに なります"
+            ],
+            [
+              "つかいます",
+              "つかわれます",
+              "おつかいに なります"
+            ],
+            [
+              "まちます",
+              "またれます",
+              "おまちに なります"
+            ],
+            [
+              "りようします",
+              "りようされます",
+              "ごりように なります"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "社長[しゃちょう]はもうお帰[かえ]りになりました。",
+          "romaji": "Shachō wa mō okaeri ni narimashita.",
+          "hu": "Az igazgató úr már hazatért."
+        },
+        {
+          "jp": "先生[せんせい]がこの本[ほん]をお書[か]きになりました。",
+          "romaji": "Sensei ga kono hon o okaki ni narimashita.",
+          "hu": "Ezt a könyvet a tanár úr írta."
+        },
+        {
+          "jp": "何[なに]をお飲[の]みになりますか。",
+          "romaji": "Nani o onomi ni narimasu ka.",
+          "hu": "Mit parancsol inni?"
+        },
+        {
+          "jp": "部長[ぶちょう]は何時[なんじ]にお戻[もど]りになりますか。",
+          "romaji": "Buchō wa nanji ni o-modori ni narimasu ka.",
+          "hu": "Hánykor jön vissza az osztályvezető úr?"
+        },
+        {
+          "jp": "こちらのパソコンをご利用[りよう]になりますか。",
+          "romaji": "Kochira no pasokon o go-riyō ni narimasu ka.",
+          "hu": "Ezt a gépet kívánja használni?"
+        },
+        {
+          "jp": "お客様[きゃくさま]がお待[ま]ちになっています。",
+          "romaji": "O-kyaku-sama ga o-machi ni natte imasu.",
+          "hu": "A vendég várakozik."
+        },
+        {
+          "jp": "長[なが]い旅行[りょこう]で、お疲[つか]れになったでしょう。",
+          "romaji": "Nagai ryokō de, o-tsukare ni natta deshō.",
+          "hu": "Bizonyára elfáradt a hosszú úton."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "私[わたし]がお書[か]きになりました。",
+          "good": "私[わたし]が書[か]きました。",
+          "why": "Az お～になります a másik ember cselekvésére való; a sajátodra soha."
+        },
+        {
+          "bad": "先生[せんせい]はもうお見[み]になりましたか。",
+          "good": "先生[せんせい]はもうご覧[らん]になりましたか。",
+          "why": "Az egy szótagos tövű 見[み]ます nem állhat ebben a formában: külön tiszteleti igéje van."
+        }
+      ]
+    },
+    {
+      "title": "Különleges tiszteleti igék",
+      "sub": "いらっしゃいます és társai",
+      "pattern": "いらっしゃいます · 召[め]し上[あ]がります · おっしゃいます · なさいます · ご覧[らん]になります",
+      "body": "Néhány gyakori igének saját tiszteleti párja van: 行[い]く / 来[く]る / いる → <b>いらっしゃいます</b>, 食[た]べる / 飲[の]む → <b>召[め]し上[あ]がります</b>, 言[い]う → <b>おっしゃいます</b>, する → <b>なさいます</b>, 見[み]る → <b>ご覧[らん]になります</b>.",
+      "more": [
+        "A leggyakoribb igéknek saját tiszteleti párjuk van; ezeket egyenként kell megjegyezni. Három ige — 行[い]きます, 来[き]ます, います — egyetlen közös párt kapott: <b>いらっしゃいます</b>.",
+        "Négy tiszteleti ige ます-alakja rendhagyó: a り helyén <b>い</b> áll — いらっしゃ<b>い</b>ます, おっしゃ<b>い</b>ます, なさ<b>い</b>ます, くださ<b>い</b>ます.",
+        "A folyamatos alak tiszteleti formája: ～て<b>いらっしゃいます</b> (待[ま]っていらっしゃいます). A です tiszteleti párja: ～で<b>いらっしゃいます</b> (山田[やまだ]先生[せんせい]でいらっしゃいますか)."
+      ],
+      "tables": [
+        {
+          "caption": "Külön tiszteleti igék",
+          "head": [
+            "Udvarias",
+            "Tiszteleti",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "いきます / きます / います",
+              "いらっしゃいます",
+              "megy, jön, van"
+            ],
+            [
+              "たべます / のみます",
+              "めしあがります",
+              "eszik, iszik"
+            ],
+            [
+              "いいます",
+              "おっしゃいます",
+              "mond"
+            ],
+            [
+              "みます",
+              "ごらんに なります",
+              "néz, megtekint"
+            ],
+            [
+              "します",
+              "なさいます",
+              "csinál"
+            ],
+            [
+              "しっています",
+              "ごぞんじです",
+              "tud, ismer"
+            ],
+            [
+              "くれます",
+              "くださいます",
+              "ad (nekem)"
+            ],
+            [
+              "ねます",
+              "おやすみに なります",
+              "alszik, lefekszik"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "先生[せんせい]は研究室[けんきゅうしつ]にいらっしゃいます。",
+          "romaji": "Sensei wa kenkyūshitsu ni irasshaimasu.",
+          "hu": "A tanár úr a dolgozószobájában van."
+        },
+        {
+          "jp": "どうぞ召[め]し上[あ]がってください。",
+          "romaji": "Dōzo meshiagatte kudasai.",
+          "hu": "Parancsoljon, fogyasszon belőle."
+        },
+        {
+          "jp": "先生[せんせい]は何[なん]とおっしゃいましたか。",
+          "romaji": "Sensei wa nan to osshaimashita ka.",
+          "hu": "Mit mondott a tanár úr?"
+        },
+        {
+          "jp": "先生[せんせい]はこの映画[えいが]をご覧[らん]になりましたか。",
+          "romaji": "Sensei wa kono eiga o goran ni narimashita ka.",
+          "hu": "Látta a tanár úr ezt a filmet?"
+        },
+        {
+          "jp": "山田[やまだ]先生[せんせい]をご存知[ぞんじ]ですか。",
+          "romaji": "Yamada-sensei o go-zonji desu ka.",
+          "hu": "Ismeri Jamada tanár urat?"
+        },
+        {
+          "jp": "日曜日[にちようび]は何[なに]をなさいますか。",
+          "romaji": "Nichiyōbi wa nani o nasaimasu ka.",
+          "hu": "Mit csinál vasárnap?"
+        },
+        {
+          "jp": "どちらからいらっしゃいましたか。",
+          "romaji": "Dochira kara irasshaimashita ka.",
+          "hu": "Honnan érkezett?"
+        },
+        {
+          "jp": "社長[しゃちょう]は今[いま]、お客様[きゃくさま]と話[はな]していらっしゃいます。",
+          "romaji": "Shachō wa ima, o-kyaku-sama to hanashite irasshaimasu.",
+          "hu": "Az igazgató úr éppen egy vendéggel beszél."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "先生[せんせい]は研究室[けんきゅうしつ]にいらっしゃります。",
+          "good": "先生[せんせい]は研究室[けんきゅうしつ]にいらっしゃいます。",
+          "why": "Az いらっしゃる, おっしゃる, なさる, くださる ます-alakjában り helyett い áll."
+        }
+      ]
+    },
+    {
+      "title": "お～ください・ご～ください",
+      "sub": "tiszteleti kérés",
+      "pattern": "お + ます-tő + ください · ご + főnév + ください",
+      "body": "A ～てください tiszteleti változata. Japán eredetű igével <b>お</b>, kínai eredetű (két kanjis, する-val képzett) szóval <b>ご</b> áll.",
+      "more": [
+        "A ～てください udvariasabb párja. <b>お</b> + japán eredetű ige ます-töve + ください; <b>ご</b> + kínai eredetű (する-igéből való) főnév + ください.",
+        "Ez a <b>közönségnek szóló felszólítások</b> nyelve: pályaudvari bemondás, bolti tábla, szállodai tájékoztató, űrlap. Vendégnek, ügyfélnek így mondják meg, mit tegyen.",
+        "Néhány ige a külön tiszteleti alakjából képezi: ご覧[らん]ください (tekintse meg), お召[め]し上[あ]がりください (fogyassza el), お越[こ]しください (fáradjon el hozzánk).",
+        "Kérésként még puhább: お～くださいませんか."
+      ],
+      "tables": [
+        {
+          "caption": "Amit a bemondóban és a táblákon látsz",
+          "head": [
+            "Japánul",
+            "Magyarul"
+          ],
+          "rows": [
+            [
+              "おまちください",
+              "kérjük, várjon"
+            ],
+            [
+              "おすわりください",
+              "foglaljon helyet"
+            ],
+            [
+              "おならびください",
+              "álljanak sorba"
+            ],
+            [
+              "おあつまりください",
+              "gyülekezzenek"
+            ],
+            [
+              "ごちゅういください",
+              "kérjük, vigyázzon"
+            ],
+            [
+              "ごりようください",
+              "vegye igénybe"
+            ],
+            [
+              "ごきにゅうください",
+              "töltse ki"
+            ],
+            [
+              "ごらんください",
+              "tekintse meg"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "こちらにお座[すわ]りください。",
+          "romaji": "Kochira ni osuwari kudasai.",
+          "hu": "Kérem, foglaljon itt helyet."
+        },
+        {
+          "jp": "何[なに]かあれば、ご連絡[れんらく]ください。",
+          "romaji": "Nanika areba, gorenraku kudasai.",
+          "hu": "Ha bármi van, kérem, értesítsen."
+        },
+        {
+          "jp": "足元[あしもと]にご注意[ちゅうい]ください。",
+          "romaji": "Ashimoto ni gochūi kudasai.",
+          "hu": "Kérem, vigyázzon, hová lép."
+        },
+        {
+          "jp": "こちらにお名前[なまえ]とご住所[じゅうしょ]をご記入[きにゅう]ください。",
+          "romaji": "Kochira ni o-namae to go-jūsho o go-kinyū kudasai.",
+          "hu": "Kérem, ide írja be a nevét és a címét."
+        },
+        {
+          "jp": "黄色[きいろ]い線[せん]の内側[うちがわ]までお下[さ]がりください。",
+          "romaji": "Kiiroi sen no uchigawa made o-sagari kudasai.",
+          "hu": "Kérjük, húzódjanak a sárga vonal mögé!"
+        },
+        {
+          "jp": "エレベーターをご利用[りよう]ください。",
+          "romaji": "Erebētā o go-riyō kudasai.",
+          "hu": "Kérjük, használja a liftet!"
+        },
+        {
+          "jp": "どうぞごゆっくりご覧[らん]ください。",
+          "romaji": "Dōzo go-yukkuri goran kudasai.",
+          "hu": "Nézzen körül nyugodtan!"
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "ご待[ま]ちください。",
+          "good": "お待[ま]ちください。",
+          "why": "Japán eredetű ige ます-töve elé お kerül; a ご a kínai eredetű főnevek előtagja."
+        }
+      ]
+    },
+    {
+      "title": "電話[でんわ]をかけます",
+      "sub": "első hívás valakinek, akit nem ismersz",
+      "pattern": "～と申[もう]しますが、～さんはいらっしゃいますか",
+      "body": "Telefonon nincs arc, nincs mosoly: az udvarias formulák még többet számítanak. Az első hívásnak megvan a rendje — ha követed, a másik azonnal tudja, hogy tisztelettel fordulsz hozzá.",
+      "more": [
+        "A lépések: <b>bemutatkozol</b> (～と申[もう]しますが) → megkérdezed, <b>jó helyen jársz-e</b> (～のお宅[たく]でしょうか), vagy azt, hogy <b>ott van-e</b> a keresett ember (～さんはいらっしゃいますか) → megmondod, <b>kitől tudsz róla</b> (～から聞[き]いたのですが…) → elmondod, mit szeretnél → <b>elköszönsz</b> (失礼[しつれい]いたします).",
+        "Ha a keresett ember nincs ott: megkérdezed, mikor jön vissza, és vagy később újra hívod, vagy üzenetet hagysz."
+      ],
+      "tables": [
+        {
+          "caption": "A hívás lépései",
+          "head": [
+            "Lépés",
+            "Mondat"
+          ],
+          "rows": [
+            [
+              "bemutatkozás",
+              "もしもし、～と もうしますが…"
+            ],
+            [
+              "kit keresel",
+              "～さんは いらっしゃいますか。"
+            ],
+            [
+              "honnan tudsz róla",
+              "～から きいたのですが…"
+            ],
+            [
+              "ha nincs ott",
+              "なんじごろ おもどりに なりますか。"
+            ],
+            [
+              "üzenet",
+              "でんごんを おねがい できますか。"
+            ],
+            [
+              "búcsú",
+              "しつれい いたします。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "もしもし、田中[たなか]と申[もう]しますが、山田[やまだ]先生[せんせい]はいらっしゃいますか。",
+          "romaji": "Moshimoshi, Tanaka to mōshimasu ga, Yamada-sensei wa irasshaimasu ka.",
+          "hu": "Halló, Tanaka vagyok. Jamada tanár úr ott van?"
+        },
+        {
+          "jp": "何時[なんじ]ごろお帰[かえ]りになりますか。",
+          "romaji": "Nanji goro o-kaeri ni narimasu ka.",
+          "hu": "Hány óra körül ér haza?"
+        },
+        {
+          "jp": "では、また後[あと]でお電話[でんわ]します。",
+          "romaji": "Dewa, mata ato de o-denwa shimasu.",
+          "hu": "Akkor később újra telefonálok."
+        },
+        {
+          "jp": "伝言[でんごん]をお願[ねが]いできますか。",
+          "romaji": "Dengon o onegai dekimasu ka.",
+          "hu": "Hagyhatnék üzenetet?"
+        },
+        {
+          "jp": "お忙[いそが]しいところ、失礼[しつれい]いたしました。",
+          "romaji": "O-isogashii tokoro, shitsurei itashimashita.",
+          "hu": "Elnézést a zavarásért."
+        }
+      ],
+      "notes": [
+        "A <b>もしもし</b> csak telefonban hangzik el; személyesen megszólítva すみません áll a helyén."
+      ],
+      "tip": "Mielőtt telefonálsz, írd le magadnak a három legfontosabb mondatot."
+    },
+    {
+      "title": "～うちに",
+      "sub": "amíg még…, mielőtt…",
+      "pattern": "szótári alak / ない-alak / い-melléknév + うちに · főnév + のうちに",
+      "body": "Azt jelenti: használd ki az időt, amíg az állapot tart. ない-alakkal: „mielőtt megtörténne\".",
+      "more": [
+        "Az うち eredetileg „belső, belül\": a ～うちに azt jelenti, „amíg még azon az időn <b>belül</b> vagyunk\". Azt sugallja, hogy később már nem lehet, vagy nehezebb lesz.",
+        "<b>Állító alakkal</b>: amíg az állapot tart, tedd meg. 若[わか]いうちに (amíg fiatal vagy), 熱[あつ]いうちに (amíg meleg).",
+        "<b>ない-alakkal</b>: mielőtt a változás bekövetkezne. 暗[くら]くならないうちに (mielőtt besötétedik), 忘[わす]れないうちに (mielőtt elfelejtem).",
+        "Harmadik jelentése: valami <b>észrevétlenül</b> megtörtént közben — 知[し]らないうちに („észre sem vettem, és…\")."
+      ],
+      "tables": [
+        {
+          "caption": "Mi áll az うちに előtt?",
+          "head": [
+            "Szófaj",
+            "Példa",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "ige (szótári)",
+              "にほんに いる うちに",
+              "amíg Japánban vagyok"
+            ],
+            [
+              "ige (ない)",
+              "わすれない うちに",
+              "mielőtt elfelejtem"
+            ],
+            [
+              "い-melléknév",
+              "わかい うちに",
+              "amíg fiatal vagyok"
+            ],
+            [
+              "な-melléknév",
+              "げんき<b>な</b> うちに",
+              "amíg egészséges vagyok"
+            ],
+            [
+              "főnév",
+              "がくせい<b>の</b> うちに",
+              "amíg diák vagyok"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "熱[あつ]いうちに、どうぞ。",
+          "romaji": "Atsui uchi ni, dōzo.",
+          "hu": "Tessék, amíg meleg."
+        },
+        {
+          "jp": "忘[わす]れないうちに、メモしておきます。",
+          "romaji": "Wasurenai uchi ni, memo shite okimasu.",
+          "hu": "Felírom, mielőtt elfelejtem."
+        },
+        {
+          "jp": "日本[にほん]にいるうちに、富士山[ふじさん]に登[のぼ]りたいです。",
+          "romaji": "Nihon ni iru uchi ni, Fujisan ni noboritai desu.",
+          "hu": "Amíg Japánban vagyok, szeretnék felmenni a Fudzsira."
+        },
+        {
+          "jp": "若[わか]いうちに、いろいろな国[くに]へ行[い]きたいです。",
+          "romaji": "Wakai uchi ni, iroiro na kuni e ikitai desu.",
+          "hu": "Amíg fiatal vagyok, szeretnék sok országba eljutni."
+        },
+        {
+          "jp": "暗[くら]くならないうちに、帰[かえ]りましょう。",
+          "romaji": "Kuraku naranai uchi ni, kaerimashō.",
+          "hu": "Menjünk haza, mielőtt besötétedik."
+        },
+        {
+          "jp": "知[し]らないうちに、雨[あめ]がやんでいました。",
+          "romaji": "Shiranai uchi ni, ame ga yande imashita.",
+          "hu": "Észre sem vettem, és már elállt az eső."
+        },
+        {
+          "jp": "学生[がくせい]のうちに、運転免許[うんてんめんきょ]を取[と]っておきます。",
+          "romaji": "Gakusei no uchi ni, unten menkyo o totte okimasu.",
+          "hu": "Amíg diák vagyok, megszerzem a jogosítványt."
+        }
+      ],
+      "notes": [
+        "Az <b>間[あいだ]に</b> semlegesen közli, hogy valami egy időszak alatt történt; az <b>うちに</b> sürget: „amíg még lehet\"."
+      ],
+      "mistakes": [
+        {
+          "bad": "若[わか]いのうちに、旅行[りょこう]したいです。",
+          "good": "若[わか]いうちに、旅行[りょこう]したいです。",
+          "why": "い-melléknév után közvetlenül áll; の csak főnév után kell."
+        }
+      ]
+    },
+    {
+      "title": "～でよろしいですか",
+      "sub": "megegyezés időpontról, helyről, díjról",
+      "pattern": "A でよろしいですか → はい、けっこうです",
+      "body": "Ha valamiben meg kell egyeznetek — mikor, hol, mennyiért —, a japán minden pontot külön megerősíttet. A kérdés: <b>～でよろしいですか</b> („így megfelel?\"); a válasz: <b>はい、けっこうです</b>.",
+      "more": [
+        "A javaslatot puhán vezeted be: <b>できれば</b>… („ha lehet…\"), ～はいかがですか („megfelelne…?\"), ～にお願[ねが]いしたいんですが… („…-ra szeretném kérni\").",
+        "A gyakoriság és az időtartam: 週[しゅう]に二回[にかい] (hetente kétszer), 月[つき]に一回[いっかい] (havonta egyszer), 一回[いっかい]九十分[きゅうじゅっぷん] (alkalmanként 90 perc).",
+        "A megegyezés végén: <b>これからお世話[せわ]になります</b> („köszönöm előre is a segítségét\") — ezzel indul minden új munkakapcsolat."
+      ],
+      "examples": [
+        {
+          "jp": "場所[ばしょ]はこちらでよろしいですか。",
+          "romaji": "Basho wa kochira de yoroshii desu ka.",
+          "hu": "A helyszín itt megfelel?"
+        },
+        {
+          "jp": "できれば、週[しゅう]に二回[にかい]お願[ねが]いしたいんですが…。",
+          "romaji": "Dekireba, shū ni nikai onegai shitai n desu ga…",
+          "hu": "Ha lehet, heti két alkalmat szeretnék kérni…"
+        },
+        {
+          "jp": "木曜日[もくようび]の午後[ごご]はいかがですか。",
+          "romaji": "Mokuyōbi no gogo wa ikaga desu ka.",
+          "hu": "A csütörtök délután megfelelne?"
+        },
+        {
+          "jp": "はい、けっこうです。",
+          "romaji": "Hai, kekkō desu.",
+          "hu": "Igen, megfelel."
+        },
+        {
+          "jp": "これからお世話[せわ]になります。",
+          "romaji": "Kore kara o-sewa ni narimasu.",
+          "hu": "Köszönöm előre is a segítségét."
+        }
+      ],
+      "notes": [
+        "A <b>けっこうです</b> kétértelmű: はい、けっこうです = „megfelel\"; いいえ、けっこうです = „köszönöm, nem kérek\"."
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "どちら様[さま]でしょうか。",
+      "romaji": "Dochira-sama deshō ka.",
+      "hu": "Kihez van szerencsém?",
+      "note": "Telefonban, ha a hívó nem mutatkozott be."
+    },
+    {
+      "jp": "少々[しょうしょう]お待[ま]ちください。",
+      "romaji": "Shōshō o-machi kudasai.",
+      "hu": "Egy pillanat türelmét kérem."
+    },
+    {
+      "jp": "どうぞお入[はい]りください。",
+      "romaji": "Dōzo o-hairi kudasai.",
+      "hu": "Fáradjon be!"
+    },
+    {
+      "jp": "お元気[げんき]でいらっしゃいますか。",
+      "romaji": "O-genki de irasshaimasu ka.",
+      "hu": "Hogy van? (tisztelettel)"
+    },
+    {
+      "jp": "何[なに]になさいますか。",
+      "romaji": "Nani ni nasaimasu ka.",
+      "hu": "Mit parancsol?",
+      "note": "A pincér, az eladó kérdése."
+    },
+    {
+      "jp": "ご存知[ぞんじ]ですか。",
+      "romaji": "Go-zonji desu ka.",
+      "hu": "Tudja? Ismeri?"
+    },
+    {
+      "jp": "お疲[つか]れさまでした。",
+      "romaji": "Otsukaresama deshita.",
+      "hu": "Köszönöm a mai munkát.",
+      "note": "Munka, óra, edzés végén mondják egymásnak."
+    },
+    {
+      "jp": "お先[さき]に失礼[しつれい]します。",
+      "romaji": "O-saki ni shitsurei shimasu.",
+      "hu": "Elnézést, hogy előbb távozom."
+    },
+    {
+      "jp": "よろしくお伝[つた]えください。",
+      "romaji": "Yoroshiku o-tsutae kudasai.",
+      "hu": "Adja át üdvözletemet!"
+    },
+    {
+      "jp": "お気[き]をつけてお帰[かえ]りください。",
+      "romaji": "O-ki o tsukete o-kaeri kudasai.",
+      "hu": "Vigyázzon magára hazafelé!"
+    }
+  ],
+  "words": [
+    {
+      "title": "Akiknek tisztelet jár",
+      "items": [
+        {
+          "jp": "社長[しゃちょう]",
+          "romaji": "shachō",
+          "hu": "igazgató"
+        },
+        {
+          "jp": "部長[ぶちょう]",
+          "romaji": "buchō",
+          "hu": "osztályvezető"
+        },
+        {
+          "jp": "上司[じょうし]",
+          "romaji": "jōshi",
+          "hu": "felettes"
+        },
+        {
+          "jp": "お客様[きゃくさま]",
+          "romaji": "o-kyaku-sama",
+          "hu": "vendég, ügyfél"
+        },
+        {
+          "jp": "奥様[おくさま]",
+          "romaji": "okusama",
+          "hu": "(az ön) felesége"
+        },
+        {
+          "jp": "ご主人[しゅじん]",
+          "romaji": "go-shujin",
+          "hu": "(az ön) férje"
+        },
+        {
+          "jp": "お子[こ]さん",
+          "romaji": "o-ko-san",
+          "hu": "(az ön) gyermeke"
+        },
+        {
+          "jp": "皆様[みなさま]",
+          "romaji": "mina-sama",
+          "hu": "mindenki (tisztelettel)"
+        },
+        {
+          "jp": "お宅[たく]",
+          "romaji": "o-taku",
+          "hu": "(az ön) otthona"
+        }
+      ]
+    },
+    {
+      "title": "Egyeztetés",
+      "items": [
+        {
+          "jp": "時給[じきゅう]",
+          "romaji": "jikyū",
+          "hu": "órabér"
+        },
+        {
+          "jp": "給料[きゅうりょう]",
+          "romaji": "kyūryō",
+          "hu": "fizetés"
+        },
+        {
+          "jp": "条件[じょうけん]",
+          "romaji": "jōken",
+          "hu": "feltétel"
+        },
+        {
+          "jp": "経験[けいけん]",
+          "romaji": "keiken",
+          "hu": "tapasztalat"
+        },
+        {
+          "jp": "日常会話[にちじょうかいわ]",
+          "romaji": "nichijō kaiwa",
+          "hu": "mindennapi társalgás"
+        },
+        {
+          "jp": "伝言[でんごん]",
+          "romaji": "dengon",
+          "hu": "üzenet"
+        },
+        {
+          "jp": "留守[るす]",
+          "romaji": "rusu",
+          "hu": "távollét"
+        },
+        {
+          "jp": "できれば",
+          "romaji": "dekireba",
+          "hu": "ha lehet"
+        },
+        {
+          "jp": "まったく",
+          "romaji": "mattaku",
+          "hu": "(tagadással) egyáltalán nem"
+        }
+      ]
+    },
+    {
+      "title": "A nyelvről",
+      "items": [
+        {
+          "jp": "敬語[けいご]",
+          "romaji": "keigo",
+          "hu": "tiszteleti nyelv"
+        },
+        {
+          "jp": "尊敬語[そんけいご]",
+          "romaji": "sonkeigo",
+          "hu": "felemelő (tiszteleti) nyelv"
+        },
+        {
+          "jp": "謙譲語[けんじょうご]",
+          "romaji": "kenjōgo",
+          "hu": "szerény nyelv"
+        },
+        {
+          "jp": "丁寧語[ていねいご]",
+          "romaji": "teineigo",
+          "hu": "udvarias nyelv (です / ます)"
+        },
+        {
+          "jp": "文法[ぶんぽう]",
+          "romaji": "bunpō",
+          "hu": "nyelvtan"
+        },
+        {
+          "jp": "動詞[どうし]",
+          "romaji": "dōshi",
+          "hu": "ige"
+        },
+        {
+          "jp": "名詞[めいし]",
+          "romaji": "meishi",
+          "hu": "főnév"
+        },
+        {
+          "jp": "形容詞[けいようし]",
+          "romaji": "keiyōshi",
+          "hu": "melléknév"
+        },
+        {
+          "jp": "助詞[じょし]",
+          "romaji": "joshi",
+          "hu": "partikula"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "A tiszteleti nyelv három ága",
+      "text": "A <b>敬語[けいご]</b> három részből áll. Az <b>udvarias nyelv</b> a です / ます: ezt mindenkivel használod, akivel nem vagy bizalmas viszonyban. A <b>felemelő nyelv</b> a másik ember cselekvéseit emeli (いらっしゃいます). A <b>szerény nyelv</b> a saját cselekvéseidet teszi lejjebb (参[まい]ります). A kettő ugyanazt éri el: távolságot teremt közted és a tisztelt ember között. Tisztelet jár az idősebbnek, a rangban feljebb állónak, a vendégnek, az ügyfélnek — és annak, akit még nem ismersz."
+    },
+    {
+      "title": "Telefon-illem",
+      "text": "A telefont a japánok <b>もしもし</b>-sal veszik fel — ezt a szót máshol nem is használják. Cégnél a kezelő rögtön a cég nevét mondja, és a szokásos nyitómondat: いつもお世話[せわ]になっております („köszönjük állandó támogatását\"). A hívást az fejezi be, aki kezdeményezte. A vonaton, buszon <b>nem illik telefonálni</b>: a készüléket néma üzemmódba teszik."
+    },
+    {
+      "title": "Magyar és japán: meglepő rokonság",
+      "text": "A két nyelv nem rokon, mégis sok mindenben hasonlít. Mindkettő <b>toldalékoló</b>: a magyar rag a szó végére tapad (park<i>ba</i>), ahogy a japán partikula a szó után áll (公園[こうえん]<i>に</i>). Mindkettőben a <b>családnév</b> áll elöl. A dátum sorrendje év–hónap–nap, a címé a nagyobb egységtől halad a kisebb felé. Egyikben sincs nyelvtani nem. Ezért a japán sok tekintetben könnyebb a magyar anyanyelvűnek, mint az angolnak."
+    },
+    {
+      "title": "Közmondások",
+      "text": "A japán beszédben gyakoriak a közmondások. <b>猿[さる]も木[き]から落[お]ちる</b> — „a majom is leesik a fáról\": a legügyesebb is hibázhat. <b>石[いし]の上[うえ]にも三年[さんねん]</b> — „a kövön is három év\": aki kitart, annak a hideg kő is átmelegszik. <b>七転[ななころ]び八起[やお]き</b> — „hétszer elesni, nyolcszor felállni\": soha ne add fel."
+    }
+  ],
+  "reading": {
+    "title": "森[もり]先生[せんせい]",
+    "titleHu": "Mori tanárnő",
+    "text": [
+      {
+        "jp": "森[もり]先生[せんせい]は毎朝[まいあさ]八時[はちじ]に大学[だいがく]にいらっしゃいます。",
+        "hu": "Mori tanárnő minden reggel nyolckor érkezik az egyetemre."
+      },
+      {
+        "jp": "研究室[けんきゅうしつ]でコーヒーを召[め]し上[あ]がりながら、新聞[しんぶん]をお読[よ]みになります。",
+        "hu": "A szobájában kávézás közben újságot olvas."
+      },
+      {
+        "jp": "先生[せんせい]はハンガリーに三回[さんかい]行[い]かれたことがあります。ハンガリーのことをよくご存[ぞん]じです。",
+        "hu": "A tanárnő háromszor járt Magyarországon. Jól ismeri az országot."
+      },
+      {
+        "jp": "きのう、先生[せんせい]はわたしの作文[さくぶん]をご覧[らん]になって、「よく書[か]けていますね」とおっしゃいました。",
+        "hu": "Tegnap megnézte a fogalmazásomat, és azt mondta: „Jól sikerült.\"",
+        "par": true
+      },
+      {
+        "jp": "質問[しつもん]があるときは、先生[せんせい]の研究室[けんきゅうしつ]に電話[でんわ]をかけます。",
+        "hu": "Ha kérdésem van, felhívom a tanárnőt a szobájában."
+      },
+      {
+        "jp": "「あしたの三時[さんじ]でよろしいですか。」「ええ、どうぞ。研究室[けんきゅうしつ]の前[まえ]でお待[ま]ちください。」",
+        "hu": "„Megfelel holnap három órakor?\" „Igen, hogyne. Várjon a szobám előtt.\""
+      },
+      {
+        "jp": "先生[せんせい]は来年[らいねん]、大学[だいがく]をおやめになるそうです。",
+        "hu": "Úgy hallom, a tanárnő jövőre otthagyja az egyetemet.",
+        "par": true
+      },
+      {
+        "jp": "先生[せんせい]がいらっしゃるうちに、たくさん質問[しつもん]したいと思[おも]います。",
+        "hu": "Amíg itt van, szeretnék tőle minél többet kérdezni."
+      }
+    ],
+    "words": [
+      {
+        "jp": "研究室[けんきゅうしつ]",
+        "hu": "tanári szoba, kutatószoba"
+      },
+      {
+        "jp": "作文[さくぶん]",
+        "hu": "fogalmazás"
+      },
+      {
+        "jp": "いらっしゃいます",
+        "hu": "(tiszteleti) jön, megy, van"
+      },
+      {
+        "jp": "召[め]し上[あ]がります",
+        "hu": "(tiszteleti) eszik, iszik"
+      },
+      {
+        "jp": "ご存[ぞん]じです",
+        "hu": "(tiszteleti) tudja, ismeri"
+      },
+      {
+        "jp": "ご覧[らん]になります",
+        "hu": "(tiszteleti) megnéz"
+      },
+      {
+        "jp": "おっしゃいます",
+        "hu": "(tiszteleti) mond"
+      },
+      {
+        "jp": "やめます",
+        "hu": "otthagy, abbahagy"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mit csinál a tanárnő reggel a szobájában?",
+        "a": "Kávézik, és újságot olvas",
+        "wrong": [
+          "Fogalmazásokat javít, és teázik",
+          "Telefonon beszél",
+          "Magyarul tanul"
+        ],
+        "why": "コーヒーを召[め]し上[あ]がりながら、新聞[しんぶん]をお読[よ]みになります: 召[め]し上[あ]がります a 飲[の]みます, お読[よ]みになります a 読[よ]みます tiszteleti alakja."
+      },
+      {
+        "q": "Hányszor járt a tanárnő Magyarországon?",
+        "a": "Háromszor",
+        "wrong": [
+          "Egyszer",
+          "Még soha",
+          "Minden évben"
+        ],
+        "why": "ハンガリーに三回[さんかい]行[い]かれたことがあります: 行[い]かれます itt nem szenvedő, hanem tiszteleti alak."
+      },
+      {
+        "q": "Mit mondott a tanárnő Anna fogalmazásáról?",
+        "a": "Hogy jól sikerült",
+        "wrong": [
+          "Hogy sok benne a hiba",
+          "Hogy túl rövid lett",
+          "Hogy írja át az egészet"
+        ],
+        "why": "「よく書[か]けていますね」とおっしゃいました: おっしゃいます = a 言[い]います tiszteleti párja."
+      },
+      {
+        "q": "Miért akar Anna most minél többet kérdezni?",
+        "a": "Mert a tanárnő jövőre elmegy az egyetemről",
+        "wrong": [
+          "Mert közeleg a vizsga",
+          "Mert a tanárnő Magyarországra utazik",
+          "Mert Anna hamarosan hazautazik"
+        ],
+        "why": "来年[らいねん]、大学[だいがく]をおやめになるそうです … いらっしゃるうちに: a ～うちに = „amíg még (tart az állapot)\"."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 2,
+      "q": "„Az igazgató úr már hazatért.\" (tiszteleti) Mi hiányzik?",
+      "jp": "社長[しゃちょう]はもうお帰[かえ]り＿。",
+      "a": "になりました",
+      "wrong": [
+        "しました",
+        "ください",
+        "にしました"
+      ],
+      "why": "Tiszteleti forma: お + ます-tő + になります."
+    },
+    {
+      "point": 2,
+      "q": "Mi a 書[か]きます お～になります alakja?",
+      "a": "お書[か]きになります",
+      "wrong": [
+        "お書[か]くになります",
+        "お書[か]いてになります",
+        "ご書[か]きになります"
+      ],
+      "why": "お + ます-tő (書[か]き) + になります."
+    },
+    {
+      "point": 3,
+      "q": "Melyik a 食[た]べます tiszteleti párja?",
+      "a": "召[め]し上[あ]がります",
+      "wrong": [
+        "いただきます",
+        "いらっしゃいます",
+        "おっしゃいます"
+      ],
+      "why": "召[め]し上[あ]がります: a tisztelt személy eszik. (Az いただきます szerény: én eszem.)"
+    },
+    {
+      "point": 3,
+      "q": "Melyik a 言[い]います tiszteleti párja?",
+      "a": "おっしゃいます",
+      "wrong": [
+        "いらっしゃいます",
+        "なさいます",
+        "召[め]し上[あ]がります"
+      ],
+      "why": "言[い]う → おっしゃいます."
+    },
+    {
+      "point": 3,
+      "q": "„A tanár úr a dolgozószobájában van.\" Mi hiányzik?",
+      "jp": "先生[せんせい]は研究室[けんきゅうしつ]に＿。",
+      "a": "いらっしゃいます",
+      "wrong": [
+        "おります",
+        "あります",
+        "ございます"
+      ],
+      "why": "いる tiszteleti párja: いらっしゃいます. (Az おります szerény.)"
+    },
+    {
+      "point": 4,
+      "q": "„Ha bármi van, kérem, értesítsen.\" Mi hiányzik?",
+      "jp": "何[なに]かあれば、＿ください。",
+      "a": "ご連絡[れんらく]",
+      "wrong": [
+        "お連絡[れんらく]",
+        "連絡[れんらく]になり",
+        "ご連絡[れんらく]して"
+      ],
+      "why": "Kínai eredetű szóval: ご + főnév + ください."
+    },
+    {
+      "point": 6,
+      "q": "„Tessék, amíg meleg.\" Mi hiányzik?",
+      "jp": "熱[あつ]い＿、どうぞ。",
+      "a": "うちに",
+      "wrong": [
+        "までに",
+        "かわりに",
+        "ままに"
+      ],
+      "why": "Amíg az állapot tart: ～うちに."
+    },
+    {
+      "point": 6,
+      "q": "„Felírom, mielőtt elfelejtem.\" Mi hiányzik?",
+      "jp": "＿うちに、メモしておきます。",
+      "a": "忘[わす]れない",
+      "wrong": [
+        "忘[わす]れた",
+        "忘[わす]れて",
+        "忘[わす]れる"
+      ],
+      "why": "Mielőtt megtörténne: ない-alak + うちに."
+    },
+    {
+      "point": 1,
+      "q": "Mit jelent: 部長[ぶちょう]はもう帰[かえ]られました。",
+      "a": "Az osztályvezető úr már hazament (tisztelettel mondva).",
+      "wrong": [
+        "Az osztályvezető haza tudott menni.",
+        "Az osztályvezetőt hazaküldték.",
+        "Az osztályvezető még nem ment haza."
+      ],
+      "why": "A szenvedő alak itt tiszteletet fejez ki."
+    },
+    {
+      "point": 1,
+      "q": "Kinek a cselekvésére használod a tiszteleti alakokat?",
+      "a": "Másokéra, akiket tisztelsz: tanár, főnök, vendég.",
+      "wrong": [
+        "A saját cselekvésedre.",
+        "A saját családtagjaidéra, ha idegennel beszélsz.",
+        "Bárkiére, a barátaidéra is."
+      ],
+      "why": "A tiszteleti nyelv a másikat emeli; magadra és a tieidre nem használod."
+    },
+    {
+      "point": 1,
+      "q": "Mi a 読[よ]みます tiszteleti alakja (れる-forma)?",
+      "a": "読[よ]まれます",
+      "wrong": [
+        "読[よ]められます",
+        "お読[よ]みします",
+        "読[よ]ませます"
+      ],
+      "why": "1. csoport: む → まれます — ugyanaz, mint a szenvedő alak."
+    },
+    {
+      "point": 3,
+      "q": "Melyik a 見[み]ます tiszteleti párja?",
+      "a": "ご覧[らん]になります",
+      "wrong": [
+        "お見[み]になります",
+        "拝見[はいけん]します",
+        "見[み]えます"
+      ],
+      "why": "A 見[み]ます külön tiszteleti igéje: ご覧[らん]になります."
+    },
+    {
+      "point": 3,
+      "q": "Melyik a します tiszteleti párja?",
+      "a": "なさいます",
+      "wrong": [
+        "いたします",
+        "いただきます",
+        "まいります"
+      ],
+      "why": "します → なさいます (tiszteleti); az いたします szerény alak."
+    },
+    {
+      "point": 3,
+      "q": "Melyik a 知[し]っています tiszteleti párja?",
+      "a": "ご存知[ぞんじ]です",
+      "wrong": [
+        "存[ぞん]じております",
+        "お知[し]りです",
+        "拝見[はいけん]しています"
+      ],
+      "why": "知[し]っています → ご存知[ぞんじ]です."
+    },
+    {
+      "point": 3,
+      "q": "Melyik mondat hibás?",
+      "a": "私[わたし]は三時[さんじ]にいらっしゃいます。",
+      "wrong": [
+        "先生[せんせい]は三時[さんじ]にいらっしゃいます。",
+        "お客様[きゃくさま]は三時[さんじ]にいらっしゃいます。",
+        "社長[しゃちょう]は三時[さんじ]にいらっしゃいます。"
+      ],
+      "why": "Tiszteleti igét saját magadra soha nem használhatsz."
+    },
+    {
+      "point": 4,
+      "q": "„Kérem, ide írja be a nevét.\" Mi hiányzik?",
+      "jp": "こちらにお名前[なまえ]を＿ください。",
+      "a": "ご記入[きにゅう]",
+      "wrong": [
+        "お記入[きにゅう]",
+        "ご書[か]き",
+        "お書[か]く"
+      ],
+      "why": "Kínai eredetű főnév elé ご kerül: ご記入[きにゅう]ください."
+    },
+    {
+      "point": 6,
+      "q": "Mit jelent: 若[わか]いうちに、いろいろな国[くに]へ行[い]きたいです。",
+      "a": "Amíg fiatal vagyok, szeretnék sok országba eljutni.",
+      "wrong": [
+        "Fiatalon sok országban jártam.",
+        "Ha megöregszem, sokat utazom.",
+        "A fiatalok sokat utaznak."
+      ],
+      "why": "うちに: amíg az állapot tart."
+    },
+    {
+      "point": 6,
+      "q": "„Menjünk haza, mielőtt besötétedik.\" Mi hiányzik?",
+      "jp": "暗[くら]く＿うちに、帰[かえ]りましょう。",
+      "a": "ならない",
+      "wrong": [
+        "なる",
+        "なった",
+        "なって"
+      ],
+      "why": "ない-alak + うちに: „mielőtt megtörténne\"."
+    },
+    {
+      "point": 5,
+      "q": "Hogyan mutatkozol be udvariasan telefonon?",
+      "a": "もしもし、アンナと申[もう]しますが…。",
+      "wrong": [
+        "もしもし、アンナさんですが…。",
+        "もしもし、アンナとおっしゃいますが…。",
+        "もしもし、アンナでいらっしゃいますが…。"
+      ],
+      "why": "Magadról a szerény 申[もう]します igével beszélsz; さん, おっしゃる, いらっしゃる csak másnak jár."
+    },
+    {
+      "point": 7,
+      "q": "「三時[さんじ]でよろしいですか。」「はい、けっこうです。」 — mit jelent itt a けっこうです?",
+      "a": "Megfelel, rendben van.",
+      "wrong": [
+        "Nem kérem.",
+        "Túl késő.",
+        "Nem tudom."
+      ],
+      "why": "はい、けっこうです = „megfelel\". Elhárításként: いいえ、けっこうです."
+    }
+  ]
+}

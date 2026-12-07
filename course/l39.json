@@ -1,0 +1,1389 @@
+{
+  "id": "l39",
+  "no": 39,
+  "book": "Dekiru 2",
+  "title": "Szerényen szólva",
+  "lead": "Megtanulod, hogyan beszélsz szerényen a saját cselekvéseidről, kiről mikor jár tiszteleti és mikor szerény alak, mire való az お és a ご előtag, hogyan felelsz a dicséretre, és kifejezed, hogy valami könnyű, nehéz vagy túl sok.",
+  "cando": [
+    "Szerényen beszélsz magadról, és udvariasan felajánlod a segítségedet.",
+    "Bemutatkozol egy összejövetelen, és rövid beszédet mondasz.",
+    "Szerényen felelsz a dicséretre.",
+    "Elmondod, mit könnyű vagy nehéz használni, és mi túl sok."
+  ],
+  "intro": [
+    "Az előző leckében a tiszteleti nyelv egyik felét tanultad meg: hogyan <b>emeled</b> a másik ember cselekvéseit. Most a másik fele következik, a <b>szerény nyelv</b> (謙譲語[けんじょうご]): ezzel a <i>saját</i> cselekvéseidet teszed lejjebb. A hatás ugyanaz — a másik feljebb kerül —, csak az irány más. A kettő együtt jár: a tanár いらっしゃいます, te 参[まい]ります.",
+    "A szerény nyelv a magyarból szinte teljesen kiveszett („bátorkodom megkérdezni\", „alázatos szolgája\"), ezért nehéz lefordítani. Japánul viszont mindennapos: így mutatkozol be (田中[たなか]と申[もう]します), így ajánlod fel a segítségedet (お持[も]ちします), így köszönsz el (失礼[しつれい]いたします).",
+    "A legfontosabb kérdés nem az alakok képzése, hanem az, hogy <b>kiről hogyan beszélsz</b>. Erre ad választ a „belső\" és a „külső\" kör — ウチ és ソト — fogalma. A lecke végén két könnyebb, nagyon hasznos szerkezet áll: <b>～やすい / ～にくい</b> (könnyű, nehéz megtenni) és <b>～すぎます</b> (túl…)."
+  ],
+  "dialogue": {
+    "title": "Fogadás a tanszéken",
+    "scene": "Mori tanárnő meghívja Annát a tanszék kis fogadására, és bemutatja a kollégájának, Szuzuki professzornak.",
+    "lines": [
+      {
+        "who": "Mori",
+        "jp": "みなさん、ご紹介[しょうかい]します。こちらはハンガリーからいらっしゃったアンナさんです。",
+        "romaji": "Mina-san, go-shōkai shimasu. Kochira wa Hangarī kara irasshatta Anna-san desu.",
+        "hu": "Bemutatom önöknek: ő Anna, Magyarországról érkezett."
+      },
+      {
+        "who": "Anna",
+        "jp": "初[はじ]めまして。ハンガリーから参[まい]りましたアンナと申[もう]します。どうぞよろしくお願[ねが]いいたします。",
+        "romaji": "Hajimemashite. Hangarī kara mairimashita Anna to mōshimasu. Dōzo yoroshiku onegai itashimasu.",
+        "hu": "Örvendek. Anna vagyok, Magyarországról jöttem. Kérem, fogadjanak szeretettel."
+      },
+      {
+        "who": "Szuzuki",
+        "jp": "鈴木[すずき]です。森[もり]先生[せんせい]からお話[はなし]を伺[うかが]っていますよ。日本語[にほんご]がお上手[じょうず]ですね。",
+        "romaji": "Suzuki desu. Mori-sensei kara o-hanashi o ukagatte imasu yo. Nihongo ga o-jōzu desu ne.",
+        "hu": "Szuzuki vagyok. Mori tanárnőtől már hallottam önről. Milyen jól beszél japánul!"
+      },
+      {
+        "who": "Anna",
+        "jp": "いいえ、まだまだです。敬語[けいご]が難[むずか]しくて、よく間違[まちが]えてしまいます。",
+        "romaji": "Iie, mada mada desu. Keigo ga muzukashikute, yoku machigaete shimaimasu.",
+        "hu": "Ó, dehogy, még messze nem. A tiszteleti nyelv nehéz, sokszor elrontom."
+      },
+      {
+        "who": "Szuzuki",
+        "jp": "日本[にほん]にはいつまでいらっしゃるんですか。",
+        "romaji": "Nihon ni wa itsu made irassharu n desu ka.",
+        "hu": "Meddig marad Japánban?"
+      },
+      {
+        "who": "Anna",
+        "jp": "来週[らいしゅう]の日曜日[にちようび]までおります。短[みじか]すぎて、残念[ざんねん]です。",
+        "romaji": "Raishū no nichiyōbi made orimasu. Mijikasugite, zannen desu.",
+        "hu": "Jövő vasárnapig vagyok itt. Túl rövid, sajnálom."
+      },
+      {
+        "who": "Szuzuki",
+        "jp": "ハンガリーのことを少[すこ]し教[おし]えていただけませんか。",
+        "romaji": "Hangarī no koto o sukoshi oshiete itadakemasen ka.",
+        "hu": "Mesélne egy kicsit Magyarországról?"
+      },
+      {
+        "who": "Anna",
+        "jp": "はい。では、写真[しゃしん]をお見[み]せします。これはブダペストです。",
+        "romaji": "Hai. Dewa, shashin o o-mise shimasu. Kore wa Budapesuto desu.",
+        "hu": "Igen. Akkor mutatok fényképeket. Ez Budapest."
+      },
+      {
+        "who": "Szuzuki",
+        "jp": "きれいですね。ハンガリー語[ご]は覚[おぼ]えやすいですか。",
+        "romaji": "Kirei desu ne. Hangarī-go wa oboeyasui desu ka.",
+        "hu": "De szép! A magyart könnyű megtanulni?"
+      },
+      {
+        "who": "Anna",
+        "jp": "発音[はつおん]は日本人[にほんじん]には言[い]いやすいと思[おも]いますが、文法[ぶんぽう]は覚[おぼ]えにくいかもしれません。",
+        "romaji": "Hatsuon wa Nihonjin ni wa iiyasui to omoimasu ga, bunpō wa oboenikui kamo shiremasen.",
+        "hu": "A kiejtése szerintem a japánoknak könnyű, de a nyelvtanát talán nehéz megjegyezni."
+      },
+      {
+        "who": "Mori",
+        "jp": "アンナさん、どうぞ召[め]し上[あ]がってください。お料理[りょうり]がたくさんありますよ。",
+        "romaji": "Anna-san, dōzo meshiagatte kudasai. O-ryōri ga takusan arimasu yo.",
+        "hu": "Anna, vegyen csak! Sok az étel."
+      },
+      {
+        "who": "Anna",
+        "jp": "ありがとうございます。いただきます。おいしくて、食[た]べすぎてしまいそうです。",
+        "romaji": "Arigatō gozaimasu. Itadakimasu. Oishikute, tabesugite shimaisō desu.",
+        "hu": "Köszönöm, veszek. Olyan finom, hogy a végén még túl sokat eszem."
+      },
+      {
+        "who": "Szuzuki",
+        "jp": "ぜひ一度[いちど]、私[わたし]の研究室[けんきゅうしつ]にも遊[あそ]びに来[き]てください。",
+        "romaji": "Zehi ichido, watashi no kenkyūshitsu ni mo asobi ni kite kudasai.",
+        "hu": "Feltétlenül látogasson el egyszer az én tanszékemre is!"
+      },
+      {
+        "who": "Anna",
+        "jp": "ありがとうございます。ぜひ伺[うかが]います。",
+        "romaji": "Arigatō gozaimasu. Zehi ukagaimasu.",
+        "hu": "Köszönöm. Feltétlenül elmegyek."
+      }
+    ],
+    "notes": [
+      "Ugyanaz az ige két irányban: Mori tanárnő Annáról <b>いらっしゃった</b>-t mond (tiszteleti), Anna magáról <b>参[まい]りました</b>-t (szerény). Mindkettő azt jelenti: „jött\".",
+      "Anna szerény igéi: <b>申[もう]します</b> (言[い]います), <b>おります</b> (います), <b>伺[うかが]います</b> (行[い]きます), <b>いただきます</b> (食[た]べます).",
+      "A <b>お話[はなし]を伺[うかが]っています</b> a 聞[き]く szerény párjával: „hallottam önről\". Az <b>お見[み]せします</b> az お～します forma: „megmutatom önnek\".",
+      "A dicséretre a szerény válasz: <b>いいえ、まだまだです</b>.",
+      "A kínálás tiszteleti (<b>召[め]し上[あ]がってください</b>), az elfogadás szerény (<b>いただきます</b>) — így illik össze a kettő.",
+      "Három könnyű-nehéz: <b>覚[おぼ]えやすい</b>, <b>言[い]いやすい</b>, <b>覚[おぼ]えにくい</b>; és két „túl\": <b>短[みじか]すぎて</b>, <b>食[た]べすぎて</b>."
+    ]
+  },
+  "points": [
+    {
+      "title": "お～します",
+      "sub": "szerény forma",
+      "pattern": "お + ige ます-tő + します · ご + főnév + します",
+      "body": "A <b>szerény nyelv</b> a saját cselekvésedet „teszi lejjebb\", így emeli a másikat. Akkor használod, ha amit teszel, a tisztelt személyt érinti vagy érte történik.",
+      "more": [
+        "Képzése: <b>お</b> + ます-tő + <b>します</b>; kínai eredetű する-igéknél <b>ご</b> + főnév + します (ご案内[あんない]します, ご説明[せつめい]します, ご連絡[れんらく]します).",
+        "Csak akkor használod, ha a cselekvésed a <b>tisztelt embert érinti</b>: neki viszel, neki mutatsz, őt kíséred, neki szólsz. A saját, magányos cselekvéseidre (felkelek, hazamegyek, olvasok) nem való.",
+        "Így ajánlod fel a segítségedet: <b>お～しましょうか</b>. Ez lép a ～てあげます helyébe, amelyet felettesnek nem illik mondani.",
+        "Formailag egyetlen szótag különbözteti meg a tiszteleti párjától: お～<b>になります</b> (a másik teszi) — お～<b>します</b> (én teszem)."
+      ],
+      "tables": [
+        {
+          "caption": "Ki cselekszik?",
+          "head": [
+            "Ki?",
+            "Alak",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "a másik (tiszteleti)",
+              "お～に なります",
+              "せんせいが おもちに なります。"
+            ],
+            [
+              "én (szerény)",
+              "お～します",
+              "わたしが おもちします。"
+            ],
+            [
+              "én (még szerényebb)",
+              "お～いたします",
+              "わたしが おもちいたします。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "お荷物[にもつ]をお持[も]ちします。",
+          "romaji": "Onimotsu o omochi shimasu.",
+          "hu": "Viszem a csomagját."
+        },
+        {
+          "jp": "駅[えき]までお送[おく]りします。",
+          "romaji": "Eki made ookuri shimasu.",
+          "hu": "Kikísérem az állomásig."
+        },
+        {
+          "jp": "あとでご連絡[れんらく]します。",
+          "romaji": "Ato de gorenraku shimasu.",
+          "hu": "Később jelentkezem."
+        },
+        {
+          "jp": "重[おも]そうですね。お手伝[てつだ]いしましょうか。",
+          "romaji": "Omosō desu ne. O-tetsudai shimashō ka.",
+          "hu": "Nehéznek látszik. Segíthetek?"
+        },
+        {
+          "jp": "傘[かさ]をお貸[か]しします。",
+          "romaji": "Kasa o o-kashi shimasu.",
+          "hu": "Kölcsönadom az esernyőmet."
+        },
+        {
+          "jp": "会場[かいじょう]までご案内[あんない]します。",
+          "romaji": "Kaijō made go-annai shimasu.",
+          "hu": "Elkísérem a helyszínre."
+        },
+        {
+          "jp": "結果[けっか]がわかったら、すぐお知[し]らせします。",
+          "romaji": "Kekka ga wakattara, sugu o-shirase shimasu.",
+          "hu": "Amint megvan az eredmény, azonnal értesítem."
+        },
+        {
+          "jp": "こちらでお待[ま]ちしています。",
+          "romaji": "Kochira de o-machi shite imasu.",
+          "hu": "Itt várom önt."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "先生[せんせい]、荷物[にもつ]を持[も]ってあげます。",
+          "good": "先生[せんせい]、荷物[にもつ]をお持[も]ちします。",
+          "why": "Felettesnek a てあげます lekezelő; a szerény お～します a helyes."
+        },
+        {
+          "bad": "私[わたし]は毎朝[まいあさ]六時[ろくじ]にお起[お]きします。",
+          "good": "私[わたし]は毎朝[まいあさ]六時[ろくじ]に起[お]きます。",
+          "why": "A szerény alak csak akkor áll, ha a cselekvésed a tisztelt embert érinti."
+        }
+      ],
+      "tip": "お～になります: a másik cselekszik (tiszteleti). お～します: én cselekszem (szerény)."
+    },
+    {
+      "title": "お～いたします és a szerény igék",
+      "sub": "még szerényebben",
+      "pattern": "お + ます-tő + いたします · 参[まい]ります · 申[もう]します · おります",
+      "body": "Az <b>いたします</b> a します még szerényebb párja. Néhány igének külön szerény alakja van: 行[い]く / 来[く]る → <b>参[まい]ります</b>, 言[い]う → <b>申[もう]します</b>, いる → <b>おります</b>, 食[た]べる / もらう → <b>いただきます</b>, 見[み]る → <b>拝見[はいけん]します</b>.",
+      "more": [
+        "Az <b>いたします</b> a します szerényebb párja: お願[ねが]いします → お願[ねが]いいたします. Levélben, beszédben, üzleti helyzetben ez az alapértelmezett.",
+        "A leggyakoribb igéknek <b>külön szerény párjuk</b> van, ahogy tiszteleti párjuk is. A kettőt együtt érdemes megjegyezni.",
+        "Néhány szerény ige — 参[まい]ります, 申[もう]します, おります, いたします — egyszerűen ünnepélyessé teszi a beszédet, akkor is, ha a cselekvésed senkit sem érint: ハンガリーから参[まい]りました. A pályaudvaron is ezt hallod: まもなく電車[でんしゃ]が参[まい]ります.",
+        "A folyamatos alak szerény formája: ～て<b>おります</b> (存[ぞん]じております, お待[ま]ちしております)."
+      ],
+      "tables": [
+        {
+          "caption": "Udvarias — tiszteleti — szerény",
+          "head": [
+            "Udvarias",
+            "Tiszteleti (a másik)",
+            "Szerény (én)"
+          ],
+          "rows": [
+            [
+              "いきます / きます",
+              "いらっしゃいます",
+              "まいります"
+            ],
+            [
+              "います",
+              "いらっしゃいます",
+              "おります"
+            ],
+            [
+              "いいます",
+              "おっしゃいます",
+              "もうします"
+            ],
+            [
+              "たべます / のみます",
+              "めしあがります",
+              "いただきます"
+            ],
+            [
+              "みます",
+              "ごらんに なります",
+              "はいけんします"
+            ],
+            [
+              "します",
+              "なさいます",
+              "いたします"
+            ],
+            [
+              "しっています",
+              "ごぞんじです",
+              "ぞんじて おります"
+            ],
+            [
+              "ききます / たずねます",
+              "おききに なります",
+              "うかがいます"
+            ],
+            [
+              "あいます",
+              "おあいに なります",
+              "おめに かかります"
+            ],
+            [
+              "もらいます",
+              "—",
+              "いただきます"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "よろしくお願[ねが]いいたします。",
+          "romaji": "Yoroshiku onegai itashimasu.",
+          "hu": "Tisztelettel kérem a szíves támogatását."
+        },
+        {
+          "jp": "田中[たなか]と申[もう]します。",
+          "romaji": "Tanaka to mōshimasu.",
+          "hu": "Tanaka vagyok."
+        },
+        {
+          "jp": "あした三時[さんじ]に参[まい]ります。",
+          "romaji": "Ashita sanji ni mairimasu.",
+          "hu": "Holnap háromra megyek Önhöz."
+        },
+        {
+          "jp": "ハンガリーから参[まい]りました。",
+          "romaji": "Hangarī kara mairimashita.",
+          "hu": "Magyarországról jöttem."
+        },
+        {
+          "jp": "あした、先生[せんせい]のお宅[たく]に伺[うかが]います。",
+          "romaji": "Ashita, sensei no o-taku ni ukagaimasu.",
+          "hu": "Holnap meglátogatom a tanár urat."
+        },
+        {
+          "jp": "お手紙[てがみ]を拝見[はいけん]しました。",
+          "romaji": "O-tegami o haiken shimashita.",
+          "hu": "Elolvastam a levelét."
+        },
+        {
+          "jp": "両親[りょうしん]は京都[きょうと]に住[す]んでおります。",
+          "romaji": "Ryōshin wa Kyōto ni sunde orimasu.",
+          "hu": "A szüleim Kiotóban élnek."
+        },
+        {
+          "jp": "先日[せんじつ]、社長[しゃちょう]にお目[め]にかかりました。",
+          "romaji": "Senjitsu, shachō ni o-me ni kakarimashita.",
+          "hu": "A minap találkoztam az igazgató úrral."
+        },
+        {
+          "jp": "まもなく電車[でんしゃ]が参[まい]ります。",
+          "romaji": "Mamonaku densha ga mairimasu.",
+          "hu": "Hamarosan érkezik a vonat."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "先生[せんせい]は何時[なんじ]に参[まい]りますか。",
+          "good": "先生[せんせい]は何時[なんじ]にいらっしゃいますか。",
+          "why": "A 参[まい]ります szerény: csak magadról és a tieidről mondhatod. A tanárról tiszteleti ige jár."
+        }
+      ]
+    },
+    {
+      "title": "ウチとソト",
+      "sub": "kiről hogyan beszélsz?",
+      "pattern": "ウチ (az enyéim) → szerény · ソト (a kívülállók) → tiszteleti",
+      "body": "A tiszteleti nyelv nem csak a rangon múlik, hanem azon is, ki tartozik <b>hozzád</b> (ウチ: a családod, a céged, a csoportod), és ki a <b>kívülálló</b> (ソト).",
+      "more": [
+        "Kívülállóval beszélve a saját köröd tagjairól is <b>szerényen</b> szólsz — még a főnöködről is. A cégen belül az osztályvezetőnek tisztelet jár; ha azonban egy ügyfél keresi telefonon, róla is szerény igével, cím és さん nélkül beszélsz.",
+        "A családra ugyanez érvényes: másnak az édesanyja お母[かあ]さん, a tiéd 母[はは]; és amit ő üzen, azt a szerény 申[もう]す igével adod át.",
+        "A kör a helyzettel változik: a kollégád a főnökkel szemben ウチ-társad, az ügyféllel szemben mindketten ウチ vagytok."
+      ],
+      "tables": [
+        {
+          "caption": "Ugyanaz a főnök, két helyzet",
+          "head": [
+            "Kivel beszélsz?",
+            "Mit mondasz?"
+          ],
+          "rows": [
+            [
+              "kollégával (ウチ)",
+              "ぶちょうは かいぎしつに いらっしゃいます。"
+            ],
+            [
+              "ügyféllel (ソト)",
+              "ぶちょうの たなかは かいぎしつに おります。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "部長[ぶちょう]は会議室[かいぎしつ]にいらっしゃいます。",
+          "romaji": "Buchō wa kaigishitsu ni irasshaimasu.",
+          "hu": "Az osztályvezető úr a tárgyalóban van."
+        },
+        {
+          "jp": "田中[たなか]は今[いま]、席[せき]を外[はず]しております。",
+          "romaji": "Tanaka wa ima, seki o hazushite orimasu.",
+          "hu": "Tanaka most nincs a helyén."
+        },
+        {
+          "jp": "母[はは]がよろしくと申[もう]しておりました。",
+          "romaji": "Haha ga yoroshiku to mōshite orimashita.",
+          "hu": "Anyám üdvözletét küldi."
+        },
+        {
+          "jp": "父[ちち]は銀行[ぎんこう]に勤[つと]めております。",
+          "romaji": "Chichi wa ginkō ni tsutomete orimasu.",
+          "hu": "Apám bankban dolgozik."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "部長[ぶちょう]の田中[たなか]さんは、今[いま]いらっしゃいません。",
+          "good": "部長[ぶちょう]の田中[たなか]は、今[いま]おりません。",
+          "why": "Ügyfélnek a saját főnöködről szerényen beszélsz: さん nélkül, おります igével."
+        }
+      ],
+      "tip": "Kérdezd meg magadtól: akiről beszélek, az én körömhöz tartozik-e ahhoz képest, akivel beszélek?"
+    },
+    {
+      "title": "お～・ご～",
+      "sub": "udvarias előtag",
+      "pattern": "お + japán eredetű szó · ご + kínai eredetű szó",
+      "body": "A másik emberhez tartozó dolgokat udvarias előtaggal említed: お名前[なまえ], お仕事[しごと], お時間[じかん]; ご家族[かぞく], ご住所[じゅうしょ], ご意見[いけん]. A saját dolgaidra nem teszed ki.",
+      "more": [
+        "Az <b>お</b> többnyire japán eredetű szavak elé kerül (お名前[なまえ], お仕事[しごと], お手紙[てがみ]), a <b>ご</b> kínai eredetű, jellemzően két írásjegyes szavak elé (ご家族[かぞく], ご住所[じゅうしょ], ご意見[いけん]). Vannak kivételek (お電話[でんわ], お食事[しょくじ], お時間[じかん]): ezeket a használat rögzítette.",
+        "Három szerepe van. <b>Tisztelet</b>: ami a másikhoz tartozik (お名前[なまえ], ご家族[かぞく]). <b>Szépítés</b>: mindennapi szavak, bárkivel beszélsz (お茶[ちゃ], お金[かね], ご飯[はん], お菓子[かし]). <b>Szerénység</b>: a te cselekvésed, amely a másikra irányul (お電話[でんわ]します, ご連絡[れんらく]します).",
+        "A <b>saját</b> dolgaidra tiszteleti előtagot nem teszel. Jövevényszavak elé általában nem kerül előtag."
+      ],
+      "tables": [
+        {
+          "caption": "お vagy ご?",
+          "head": [
+            "お～",
+            "Jelentés",
+            "ご～",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "おなまえ",
+              "név",
+              "ごかぞく",
+              "család"
+            ],
+            [
+              "おしごと",
+              "munka",
+              "ごじゅうしょ",
+              "lakcím"
+            ],
+            [
+              "おてがみ",
+              "levél",
+              "ごりょうしん",
+              "szülők"
+            ],
+            [
+              "おへや",
+              "szoba",
+              "ごいけん",
+              "vélemény"
+            ],
+            [
+              "おげんき",
+              "egészség",
+              "ごれんらく",
+              "értesítés"
+            ],
+            [
+              "おでんわ",
+              "telefon",
+              "ごあんない",
+              "kalauzolás"
+            ],
+            [
+              "おじかん",
+              "idő",
+              "ごりょこう",
+              "utazás"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "お名前[なまえ]を教[おし]えていただけますか。",
+          "romaji": "Onamae o oshiete itadakemasu ka.",
+          "hu": "Megmondaná a nevét?"
+        },
+        {
+          "jp": "ご家族[かぞく]はお元気[げんき]ですか。",
+          "romaji": "Gokazoku wa ogenki desu ka.",
+          "hu": "Jól van a kedves családja?"
+        },
+        {
+          "jp": "ご意見[いけん]をお聞[き]かせください。",
+          "romaji": "Goiken o okikase kudasai.",
+          "hu": "Kérem, mondja el a véleményét."
+        },
+        {
+          "jp": "お仕事[しごと]は何[なに]をなさっていますか。",
+          "romaji": "O-shigoto wa nani o nasatte imasu ka.",
+          "hu": "Mivel foglalkozik?"
+        },
+        {
+          "jp": "ご両親[りょうしん]によろしくお伝[つた]えください。",
+          "romaji": "Go-ryōshin ni yoroshiku o-tsutae kudasai.",
+          "hu": "Adja át üdvözletemet a szüleinek."
+        },
+        {
+          "jp": "お時間[じかん]がありましたら、ぜひお越[こ]しください。",
+          "romaji": "O-jikan ga arimashitara, zehi o-koshi kudasai.",
+          "hu": "Ha lesz ideje, feltétlenül látogasson el hozzánk."
+        },
+        {
+          "jp": "あとでお電話[でんわ]します。",
+          "romaji": "Ato de o-denwa shimasu.",
+          "hu": "Később felhívom."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "私[わたし]のお名前[なまえ]はアンナです。",
+          "good": "私[わたし]の名前[なまえ]はアンナです。",
+          "why": "A saját dolgaidra nem teszel tiszteleti előtagot."
+        }
+      ]
+    },
+    {
+      "title": "～やすいです・～にくいです",
+      "sub": "könnyű · nehéz megtenni",
+      "pattern": "ige ます-tő + やすい / にくい",
+      "body": "Az így kapott szó い-melléknév: 書[か]きやすい (könnyű vele írni), 書[か]きにくい (nehéz vele írni).",
+      "more": [
+        "A ます-tőhöz járul, és az eredmény <b>い-melléknév</b>: 書[か]きやすい, 書[か]きやすくない, 書[か]きやすかった, 書[か]きやすくて.",
+        "Két jelentése van. <b>Könnyű / nehéz megtenni</b> — a tárgy, eszköz, hely tulajdonsága: 書[か]きやすいペン, 歩[ある]きにくい靴[くつ], 住[す]みやすい町[まち].",
+        "<b>Hajlamos / nem hajlamos megtörténni</b> — tárgyatlan igével: 壊[こわ]れやすい (törékeny), 変[か]わりやすい (változékony), 汚[よご]れにくい (nehezen koszolódik).",
+        "A 簡単[かんたん] és a 難[むずか]しい a feladatról szól; a やすい és a にくい arról, mennyire esik kézre a cselekvés."
+      ],
+      "tables": [
+        {
+          "caption": "やすい és にくい",
+          "head": [
+            "～やすい",
+            "Jelentés",
+            "～にくい",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "よみやすい",
+              "jól olvasható",
+              "よみにくい",
+              "nehezen olvasható"
+            ],
+            [
+              "つかいやすい",
+              "jól használható",
+              "つかいにくい",
+              "nehezen használható"
+            ],
+            [
+              "わかりやすい",
+              "érthető",
+              "わかりにくい",
+              "nehezen érthető"
+            ],
+            [
+              "あるきやすい",
+              "kényelmes járni benne",
+              "あるきにくい",
+              "nehéz járni benne"
+            ],
+            [
+              "こわれやすい",
+              "törékeny",
+              "こわれにくい",
+              "strapabíró"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "このペンは書[か]きやすいです。",
+          "romaji": "Kono pen wa kakiyasui desu.",
+          "hu": "Ezzel a tollal könnyű írni."
+        },
+        {
+          "jp": "この漢字[かんじ]は覚[おぼ]えにくいです。",
+          "romaji": "Kono kanji wa oboenikui desu.",
+          "hu": "Ezt a kanjit nehéz megjegyezni."
+        },
+        {
+          "jp": "先生[せんせい]の説明[せつめい]はわかりやすいです。",
+          "romaji": "Sensei no setsumei wa wakariyasui desu.",
+          "hu": "A tanár magyarázata könnyen érthető."
+        },
+        {
+          "jp": "この靴[くつ]は歩[ある]きやすいです。",
+          "romaji": "Kono kutsu wa arukiyasui desu.",
+          "hu": "Ebben a cipőben kényelmes járni."
+        },
+        {
+          "jp": "この町[まち]は住[す]みやすいです。",
+          "romaji": "Kono machi wa sumiyasui desu.",
+          "hu": "Ebben a városban jó élni."
+        },
+        {
+          "jp": "字[じ]が小[ちい]さくて、読[よ]みにくいです。",
+          "romaji": "Ji ga chiisakute, yominikui desu.",
+          "hu": "Aprók a betűk, nehéz elolvasni."
+        },
+        {
+          "jp": "このコップは割[わ]れやすいので、気[き]をつけてください。",
+          "romaji": "Kono koppu wa wareyasui node, ki o tsukete kudasai.",
+          "hu": "Ez a pohár törékeny, vigyázzon vele!"
+        },
+        {
+          "jp": "秋[あき]の天気[てんき]は変[か]わりやすいです。",
+          "romaji": "Aki no tenki wa kawariyasui desu.",
+          "hu": "Az őszi idő változékony."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "このペンは書[か]くやすいです。",
+          "good": "このペンは書[か]きやすいです。",
+          "why": "A やすい a ます-tőhöz járul, nem a szótári alakhoz."
+        }
+      ]
+    },
+    {
+      "title": "～すぎます",
+      "sub": "túl…, túlságosan",
+      "pattern": "ige ます-tő + すぎます · い → すぎます · な-melléknév + すぎます",
+      "body": "A mérték meghaladja a kívánatosat. Az い-melléknévről lemarad az い: 大[おお]きい → 大[おお]きすぎます.",
+      "more": [
+        "Kapcsolódása: ige ます-töve (食[た]べすぎます), い-melléknév い nélkül (高[たか]すぎます), な-melléknév töve (静[しず]かすぎます). Rendhagyó: いい → <b>よすぎます</b>, ない → <b>なさすぎます</b>.",
+        "Mindig azt jelenti: <b>több a kelleténél</b>, és ez baj. Dicséretre ezért nem való.",
+        "Az eredmény 2. csoportú ige: 食[た]べすぎる, 食[た]べすぎた, 食[た]べすぎて, 食[た]べすぎないで. Főnévként: <b>食[た]べすぎ</b> (túlevés), 飲[の]みすぎ, 働[はたら]きすぎ.",
+        "Gyakran okot ad: ～すぎて、… („túl…, ezért…\")."
+      ],
+      "tables": [
+        {
+          "caption": "A すぎます képzése",
+          "head": [
+            "Alapszó",
+            "～すぎます",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "たべます",
+              "たべ<b>すぎます</b>",
+              "túl sokat eszik"
+            ],
+            [
+              "のみます",
+              "のみ<b>すぎます</b>",
+              "túl sokat iszik"
+            ],
+            [
+              "たか<b>い</b>",
+              "たか<b>すぎます</b>",
+              "túl drága"
+            ],
+            [
+              "おお<b>い</b>",
+              "おお<b>すぎます</b>",
+              "túl sok"
+            ],
+            [
+              "しずか",
+              "しずか<b>すぎます</b>",
+              "túl csendes"
+            ],
+            [
+              "いい",
+              "<b>よすぎます</b>",
+              "túl jó"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "きのうは食[た]べすぎました。",
+          "romaji": "Kinō wa tabesugimashita.",
+          "hu": "Tegnap túl sokat ettem."
+        },
+        {
+          "jp": "この靴[くつ]は大[おお]きすぎます。",
+          "romaji": "Kono kutsu wa ōkisugimasu.",
+          "hu": "Ez a cipő túl nagy."
+        },
+        {
+          "jp": "この問題[もんだい]は簡単[かんたん]すぎます。",
+          "romaji": "Kono mondai wa kantansugimasu.",
+          "hu": "Ez a feladat túl könnyű."
+        },
+        {
+          "jp": "この部屋[へや]は狭[せま]すぎます。",
+          "romaji": "Kono heya wa semasugimasu.",
+          "hu": "Ez a szoba túl kicsi."
+        },
+        {
+          "jp": "荷物[にもつ]が重[おも]すぎて、持[も]てません。",
+          "romaji": "Nimotsu ga omosugite, motemasen.",
+          "hu": "Túl nehéz a csomag, nem bírom el."
+        },
+        {
+          "jp": "お酒[さけ]を飲[の]みすぎないでください。",
+          "romaji": "O-sake o nomisuginaide kudasai.",
+          "hu": "Ne igyon túl sokat!"
+        },
+        {
+          "jp": "食[た]べすぎは体[からだ]によくないです。",
+          "romaji": "Tabesugi wa karada ni yoku nai desu.",
+          "hu": "A túlevés nem tesz jót a szervezetnek."
+        },
+        {
+          "jp": "働[はたら]きすぎて、病気[びょうき]になりました。",
+          "romaji": "Hatarakisugite, byōki ni narimashita.",
+          "hu": "Túl sokat dolgoztam, és megbetegedtem."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "この靴[くつ]は大[おお]きいすぎます。",
+          "good": "この靴[くつ]は大[おお]きすぎます。",
+          "why": "Az い-melléknévről lemarad az い."
+        }
+      ]
+    },
+    {
+      "title": "いえいえ、まだまだです",
+      "sub": "hogyan felelj a dicséretre?",
+      "pattern": "いえいえ、まだまだです · ～のおかげです · そんなことないですよ",
+      "body": "A japán illem szerint a dicséretet nem egyszerűen megköszönöd: szerényen <b>elhárítod</b>, <b>kisebbíted</b>, vagy <b>másnak tulajdonítod</b>.",
+      "more": [
+        "<b>Elhárítás</b>: いえいえ、まだまだです („ó, még messze nem\"); そんなことないですよ („ugyan, dehogy\"). <b>Kisebbítés</b>: 古[ふる]いんですよ („régi darab\"); 安[やす]かったんです („olcsón vettem\"). <b>Másnak tulajdonítás</b>: 先生[せんせい]のおかげです.",
+        "A saját családodat dicsérik? Azt is szerényen fogadod: いえいえ、家[うち]ではぜんぜん… („ó, otthon egyáltalán nem ilyen\").",
+        "Barátok között szabad örülni: ほんと？うれしい！ És dicsérni mindig illik: お上手[じょうず]ですね, すてきですね, さすがですね."
+      ],
+      "examples": [
+        {
+          "jp": "いえいえ、まだまだです。",
+          "romaji": "Ie ie, mada mada desu.",
+          "hu": "Ó, dehogy, még messze nem megy jól."
+        },
+        {
+          "jp": "そんなことないですよ。",
+          "romaji": "Sonna koto nai desu yo.",
+          "hu": "Ugyan, dehogy."
+        },
+        {
+          "jp": "みなさんのおかげです。",
+          "romaji": "Mina-san no okage desu.",
+          "hu": "Önöknek köszönhető."
+        },
+        {
+          "jp": "すてきな時計[とけい]ですね。",
+          "romaji": "Suteki na tokei desu ne.",
+          "hu": "De szép órája van!"
+        },
+        {
+          "jp": "いえ、古[ふる]いんですよ。",
+          "romaji": "Ie, furui n desu yo.",
+          "hu": "Ó, régi darab."
+        },
+        {
+          "jp": "さすがですね。",
+          "romaji": "Sasuga desu ne.",
+          "hu": "Hát ez igen, ahogy öntől várni lehet!"
+        }
+      ],
+      "notes": [
+        "Külföldiként nem kell túlzásba vinni: az ありがとうございます。でも、まだまだです teljesen rendben van."
+      ]
+    },
+    {
+      "title": "スピーチ",
+      "sub": "rövid beszéd egy összejövetelen",
+      "pattern": "megszólítás → bemutatkozás → téma → tartalom → zárás",
+      "body": "A rövid beszéd a szerény nyelv terepe: magadról szerényen, a hallgatókról tisztelettel beszélsz. A váza mindig ugyanaz, a mondatai készen kaphatók.",
+      "more": [
+        "<b>Nyitás</b>: megszólítás (みなさま), majd bemutatkozás a 参[まい]りました és a 申[もう]します igével. <b>Téma</b>: 今日[きょう]は～についてお話[はな]ししたいと思[おも]います.",
+        "<b>Tartalom</b>: saját élmény (～を経験[けいけん]いたしました), összevetés (<b>一方[いっぽう]</b> — „másfelől\"), és amit másoktól tudsz (～と伺[うかが]いました).",
+        "<b>Zárás</b>: összefoglalod, miről beszéltél, és megköszönöd a figyelmet: ご清聴[せいちょう]ありがとうございました."
+      ],
+      "tables": [
+        {
+          "caption": "A beszéd váza",
+          "head": [
+            "Lépés",
+            "Mondat"
+          ],
+          "rows": [
+            [
+              "megszólítás",
+              "みなさま、はじめまして。"
+            ],
+            [
+              "bemutatkozás",
+              "～から まいりました ～と もうします。"
+            ],
+            [
+              "téma",
+              "きょうは ～に ついて おはなし したいと おもいます。"
+            ],
+            [
+              "összevetés",
+              "いっぽう、～では…"
+            ],
+            [
+              "zárás",
+              "ごせいちょう ありがとうございました。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "みなさま、初[はじ]めまして。ハンガリーから参[まい]りましたアンナと申[もう]します。",
+          "romaji": "Mina-sama, hajimemashite. Hangarī kara mairimashita Anna to mōshimasu.",
+          "hu": "Tisztelt hallgatóim! Anna vagyok, Magyarországról jöttem."
+        },
+        {
+          "jp": "今日[きょう]は、ハンガリーのクリスマスについてお話[はな]ししたいと思[おも]います。",
+          "romaji": "Kyō wa, Hangarī no Kurisumasu ni tsuite o-hanashi shitai to omoimasu.",
+          "hu": "Ma a magyar karácsonyról szeretnék beszélni."
+        },
+        {
+          "jp": "ハンガリーでは、クリスマスは家族[かぞく]と過[す]ごします。",
+          "romaji": "Hangarī de wa, Kurisumasu wa kazoku to sugoshimasu.",
+          "hu": "Magyarországon a karácsonyt a családdal töltjük."
+        },
+        {
+          "jp": "一方[いっぽう]、日本[にほん]では友[とも]だちや恋人[こいびと]と過[す]ごす人[ひと]が多[おお]いと伺[うかが]いました。",
+          "romaji": "Ippō, Nihon de wa tomodachi ya koibito to sugosu hito ga ōi to ukagaimashita.",
+          "hu": "Úgy hallottam, Japánban viszont sokan a barátaikkal vagy a párjukkal töltik."
+        },
+        {
+          "jp": "ご清聴[せいちょう]ありがとうございました。",
+          "romaji": "Go-seichō arigatō gozaimashita.",
+          "hu": "Köszönöm a figyelmüket."
+        }
+      ],
+      "tip": "Az öt példamondat egymás után olvasva egy teljes rövid beszéd."
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "お目[め]にかかれてうれしいです。",
+      "romaji": "O-me ni kakarete ureshii desu.",
+      "hu": "Örülök, hogy megismerhetem."
+    },
+    {
+      "jp": "いつもお世話[せわ]になっております。",
+      "romaji": "Itsumo o-sewa ni natte orimasu.",
+      "hu": "Köszönöm az állandó támogatását.",
+      "note": "Üzleti levél, telefon szokásos nyitómondata."
+    },
+    {
+      "jp": "ご無沙汰[ぶさた]しております。",
+      "romaji": "Go-busata shite orimasu.",
+      "hu": "Elnézést, hogy rég nem jelentkeztem."
+    },
+    {
+      "jp": "申[もう]し訳[わけ]ありません。",
+      "romaji": "Mōshiwake arimasen.",
+      "hu": "Bocsánatot kérek."
+    },
+    {
+      "jp": "恐[おそ]れ入[い]ります。",
+      "romaji": "Osoreirimasu.",
+      "hu": "Nagyon köszönöm; elnézést a fáradságért."
+    },
+    {
+      "jp": "少々[しょうしょう]お待[ま]ちいただけますか。",
+      "romaji": "Shōshō o-machi itadakemasu ka.",
+      "hu": "Várna egy pillanatot?"
+    },
+    {
+      "jp": "いつでもお手伝[てつだ]いします。",
+      "romaji": "Itsu demo o-tetsudai shimasu.",
+      "hu": "Bármikor szívesen segítek."
+    },
+    {
+      "jp": "そろそろ失礼[しつれい]いたします。",
+      "romaji": "Sorosoro shitsurei itashimasu.",
+      "hu": "Lassan mennem kell."
+    },
+    {
+      "jp": "明[あ]けましておめでとうございます。",
+      "romaji": "Akemashite omedetō gozaimasu.",
+      "hu": "Boldog új évet!",
+      "note": "Csak január 1-jétől; előtte: よいお年[とし]を."
+    },
+    {
+      "jp": "今年[ことし]もよろしくお願[ねが]いいたします。",
+      "romaji": "Kotoshi mo yoroshiku onegai itashimasu.",
+      "hu": "Idén is számítok a jóindulatára."
+    }
+  ],
+  "words": [
+    {
+      "title": "Összejövetel",
+      "items": [
+        {
+          "jp": "新年会[しんねんかい]",
+          "romaji": "shinnenkai",
+          "hu": "újévi összejövetel"
+        },
+        {
+          "jp": "忘年会[ぼうねんかい]",
+          "romaji": "bōnenkai",
+          "hu": "évbúcsúztató"
+        },
+        {
+          "jp": "自己紹介[じこしょうかい]",
+          "romaji": "jiko shōkai",
+          "hu": "bemutatkozás"
+        },
+        {
+          "jp": "挨拶[あいさつ]",
+          "romaji": "aisatsu",
+          "hu": "köszönés, köszöntő"
+        },
+        {
+          "jp": "名刺[めいし]",
+          "romaji": "meishi",
+          "hu": "névjegy"
+        },
+        {
+          "jp": "出身[しゅっしん]",
+          "romaji": "shusshin",
+          "hu": "származási hely"
+        },
+        {
+          "jp": "趣味[しゅみ]",
+          "romaji": "shumi",
+          "hu": "hobbi"
+        },
+        {
+          "jp": "印象[いんしょう]",
+          "romaji": "inshō",
+          "hu": "benyomás"
+        },
+        {
+          "jp": "一方[いっぽう]",
+          "romaji": "ippō",
+          "hu": "másfelől, ezzel szemben"
+        }
+      ]
+    },
+    {
+      "title": "Újév",
+      "items": [
+        {
+          "jp": "お正月[しょうがつ]",
+          "romaji": "o-shōgatsu",
+          "hu": "újév"
+        },
+        {
+          "jp": "大晦日[おおみそか]",
+          "romaji": "ōmisoka",
+          "hu": "szilveszter"
+        },
+        {
+          "jp": "年賀状[ねんがじょう]",
+          "romaji": "nengajō",
+          "hu": "újévi üdvözlőlap"
+        },
+        {
+          "jp": "初詣[はつもうで]",
+          "romaji": "hatsumōde",
+          "hu": "az év első szentélylátogatása"
+        },
+        {
+          "jp": "おせち料理[りょうり]",
+          "romaji": "osechi ryōri",
+          "hu": "újévi ünnepi ételek"
+        },
+        {
+          "jp": "お餅[もち]",
+          "romaji": "o-mochi",
+          "hu": "rizslepény"
+        },
+        {
+          "jp": "お年玉[としだま]",
+          "romaji": "o-toshidama",
+          "hu": "újévi zsebpénz"
+        },
+        {
+          "jp": "行事[ぎょうじ]",
+          "romaji": "gyōji",
+          "hu": "ünnep, hagyományos esemény"
+        }
+      ]
+    },
+    {
+      "title": "Túl sok",
+      "items": [
+        {
+          "jp": "食[た]べすぎ",
+          "romaji": "tabesugi",
+          "hu": "túlevés"
+        },
+        {
+          "jp": "飲[の]みすぎ",
+          "romaji": "nomisugi",
+          "hu": "túlzott ivás"
+        },
+        {
+          "jp": "働[はたら]きすぎ",
+          "romaji": "hatarakisugi",
+          "hu": "túlhajszoltság"
+        },
+        {
+          "jp": "量[りょう]",
+          "romaji": "ryō",
+          "hu": "mennyiség"
+        },
+        {
+          "jp": "物価[ぶっか]",
+          "romaji": "bukka",
+          "hu": "árszínvonal"
+        },
+        {
+          "jp": "減[へ]らします",
+          "romaji": "herashimasu",
+          "hu": "csökkent"
+        },
+        {
+          "jp": "増[ふ]やします",
+          "romaji": "fuyashimasu",
+          "hu": "növel"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Az újév",
+      "text": "Japán legnagyobb ünnepe az <b>újév</b> (お正月[しょうがつ]): ilyenkor a család összegyűlik, a boltok és hivatalok napokra bezárnak. Szilveszter éjjelén a templomok harangja száznyolcat üt. Január első napjaiban mindenki elmegy egy szentélybe vagy templomba, előre elkészített ünnepi ételeket és rizslepényes levest eszik — a leves receptje vidékenként más —, a gyerekek pedig borítékban zsebpénzt kapnak. Az újévi lapokat a posta január elsején kézbesíti."
+    },
+    {
+      "title": "A karácsony Japánban",
+      "text": "Japánban a <b>karácsony</b> nem családi és nem vallási ünnep, hanem hangulatos este: a párok együtt vacsoráznak, a családok tejszínes-epres tortát és sült csirkét esznek, a városokat kivilágítják. December 25-én mindenki dolgozik. Ami nálunk a karácsony — hazautazás, családi asztal —, az ott az újév."
+    },
+    {
+      "title": "A dicséret mint udvariasság",
+      "text": "A japánok bőkezűen dicsérnek: ha két mondatot mondasz japánul, biztosan elhangzik, hogy <b>日本語[にほんご]がお上手[じょうず]ですね</b>. Ez nem értékelés, hanem kedvesség — és a helyes válasz nem a „köszönöm\", hanem a szerény elhárítás: いえいえ、まだまだです. Aki a dicséretet magától értetődően elfogadja, az beképzeltnek hat."
+    },
+    {
+      "title": "Mennyi keigo kell?",
+      "text": "A tiszteleti nyelv a japánoknak is nehéz: a pályakezdők a cégeknél külön tanulják. Külföldiként bőven elég, ha <b>pontosan használod a です / ます alakot</b>, ismersz néhány állandó formulát (～と申[もう]します, お願[ねが]いいたします, 失礼[しつれい]いたします), és <b>megérted</b>, amit neked mondanak. A hibát megbocsátják; a túlzásba vitt tiszteleti nyelv viszont barátok között távolságtartásnak hat."
+    }
+  ],
+  "reading": {
+    "title": "新年会[しんねんかい]のスピーチ",
+    "titleHu": "Beszéd az újévi összejövetelen",
+    "text": [
+      {
+        "jp": "みなさま、明[あ]けましておめでとうございます。アンナと申[もう]します。",
+        "hu": "Boldog új évet mindenkinek! Annának hívnak."
+      },
+      {
+        "jp": "ハンガリーから参[まい]りました。去年[きょねん]の四月[しがつ]からこの大学[だいがく]で勉強[べんきょう]しております。",
+        "hu": "Magyarországról jöttem. Tavaly április óta tanulok ezen az egyetemen."
+      },
+      {
+        "jp": "はじめは漢字[かんじ]が多[おお]すぎて、教科書[きょうかしょ]がとても読[よ]みにくかったです。",
+        "hu": "Eleinte túl sok volt a kanji, nagyon nehezen olvastam a tankönyvet.",
+        "par": true
+      },
+      {
+        "jp": "でも、先生[せんせい]の説明[せつめい]はいつもわかりやすくて、少[すこ]しずつ読[よ]めるようになりました。",
+        "hu": "De a tanárnő magyarázata mindig érthető, így lassanként megtanultam olvasni."
+      },
+      {
+        "jp": "きのうはおせち料理[りょうり]をいただきました。おいしくて、食[た]べすぎてしまいました。",
+        "hu": "Tegnap újévi ételeket ettem. Olyan finom volt, hogy túlettem magam.",
+        "par": true
+      },
+      {
+        "jp": "今日[きょう]はハンガリーのお菓子[かし]をお持[も]ちしました。あとでお配[くば]りいたします。",
+        "hu": "Ma magyar süteményt hoztam. Később szétosztom."
+      },
+      {
+        "jp": "日本語[にほんご]はまだまだですが、これからもがんばります。",
+        "hu": "A japánom még messze nem tökéletes, de ezután is igyekezni fogok.",
+        "par": true
+      },
+      {
+        "jp": "今年[ことし]もどうぞよろしくお願[ねが]いいたします。",
+        "hu": "Kérem, idén is fogadjanak jóindulattal."
+      }
+    ],
+    "words": [
+      {
+        "jp": "明[あ]けましておめでとうございます",
+        "hu": "boldog új évet"
+      },
+      {
+        "jp": "申[もう]します",
+        "hu": "(szerény) hívnak; mondom"
+      },
+      {
+        "jp": "参[まい]ります",
+        "hu": "(szerény) jövök, megyek"
+      },
+      {
+        "jp": "少[すこ]しずつ",
+        "hu": "lassanként"
+      },
+      {
+        "jp": "お菓子[かし]",
+        "hu": "sütemény, édesség"
+      },
+      {
+        "jp": "配[くば]ります",
+        "hu": "szétoszt"
+      },
+      {
+        "jp": "がんばります",
+        "hu": "igyekszik"
+      },
+      {
+        "jp": "今年[ことし]",
+        "hu": "idén"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mióta tanul Anna az egyetemen?",
+        "a": "Tavaly április óta",
+        "wrong": [
+          "Idén január óta",
+          "Két éve",
+          "Tavaly szeptember óta"
+        ],
+        "why": "去年[きょねん]の四月[しがつ]から…勉強[べんきょう]しております: a ～ております a ～ています szerény alakja."
+      },
+      {
+        "q": "Mi volt nehéz eleinte?",
+        "a": "A tankönyv olvasása a sok kanji miatt",
+        "wrong": [
+          "A tanárnő magyarázatának megértése",
+          "Az újévi ételek megszokása",
+          "A beszéd megírása"
+        ],
+        "why": "漢字[かんじ]が多[おお]すぎて、教科書[きょうかしょ]がとても読[よ]みにくかったです: ～すぎます = túl sok, ～にくい = nehéz megtenni."
+      },
+      {
+        "q": "Mi történt tegnap?",
+        "a": "Anna túlette magát az újévi ételekből",
+        "wrong": [
+          "Anna magyar süteményt sütött a tanszéknek",
+          "Anna beszédet mondott",
+          "Anna egész nap tanult"
+        ],
+        "why": "おいしくて、食[た]べすぎてしまいました."
+      },
+      {
+        "q": "Mit hozott Anna az összejövetelre?",
+        "a": "Magyar süteményt",
+        "wrong": [
+          "Újévi ételt",
+          "Egy üveg magyar bort",
+          "Tankönyveket"
+        ],
+        "why": "ハンガリーのお菓子[かし]をお持[も]ちしました: az お～します szerény alak — a beszélő a saját cselekvéséről szól."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Viszem a csomagját.\" (szerényen) Mi hiányzik?",
+      "jp": "お荷物[にもつ]をお持[も]ち＿。",
+      "a": "します",
+      "wrong": [
+        "になります",
+        "ください",
+        "でございます"
+      ],
+      "why": "Szerény forma: お + ます-tő + します."
+    },
+    {
+      "point": 1,
+      "q": "Kinek a cselekvéséről szól az お～します forma?",
+      "a": "A sajátomról, amit a másikért teszek.",
+      "wrong": [
+        "A tisztelt személy cselekvéséről.",
+        "Bárki cselekvéséről.",
+        "Csak a családtagjaiméról."
+      ],
+      "why": "A szerény nyelv a beszélő cselekvését teszi lejjebb."
+    },
+    {
+      "point": 2,
+      "q": "Melyik a 言[い]います szerény párja?",
+      "a": "申[もう]します",
+      "wrong": [
+        "おっしゃいます",
+        "参[まい]ります",
+        "なさいます"
+      ],
+      "why": "言[い]う → 申[もう]します (szerény) · おっしゃいます (tiszteleti)."
+    },
+    {
+      "point": 2,
+      "q": "Melyik a 行[い]きます szerény párja?",
+      "a": "参[まい]ります",
+      "wrong": [
+        "いらっしゃいます",
+        "申[もう]します",
+        "おります"
+      ],
+      "why": "行[い]く / 来[く]る → 参[まい]ります."
+    },
+    {
+      "point": 4,
+      "q": "„Jól van a kedves családja?\" Mi hiányzik?",
+      "jp": "＿家族[かぞく]はお元気[げんき]ですか。",
+      "a": "ご",
+      "wrong": [
+        "お",
+        "こ",
+        "を"
+      ],
+      "why": "Kínai eredetű szó előtt: ご家族[かぞく]."
+    },
+    {
+      "point": 5,
+      "q": "„Ezzel a tollal könnyű írni.\" Mi hiányzik?",
+      "jp": "このペンは＿やすいです。",
+      "a": "書[か]き",
+      "wrong": [
+        "書[か]く",
+        "書[か]いて",
+        "書[か]け"
+      ],
+      "why": "ます-tő + やすい."
+    },
+    {
+      "point": 5,
+      "q": "„Ezt a kanjit nehéz megjegyezni.\" Mi hiányzik?",
+      "jp": "この漢字[かんじ]は覚[おぼ]え＿です。",
+      "a": "にくい",
+      "wrong": [
+        "やすい",
+        "ばかり",
+        "らしい"
+      ],
+      "why": "Nehéz megtenni: ます-tő + にくい."
+    },
+    {
+      "point": 6,
+      "q": "„Tegnap túl sokat ettem.\" Mi hiányzik?",
+      "jp": "きのうは＿すぎました。",
+      "a": "食[た]べ",
+      "wrong": [
+        "食[た]べる",
+        "食[た]べて",
+        "食[た]べた"
+      ],
+      "why": "ます-tő + すぎます."
+    },
+    {
+      "point": 6,
+      "q": "„Ez a cipő túl nagy.\" Mi hiányzik?",
+      "jp": "この靴[くつ]は＿すぎます。",
+      "a": "大[おお]き",
+      "wrong": [
+        "大[おお]きい",
+        "大[おお]きく",
+        "大[おお]きな"
+      ],
+      "why": "い-melléknév: az い lemarad a すぎます előtt."
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent: 田中[たなか]と申[もう]します。",
+      "a": "Tanaka vagyok (szerényen mondva).",
+      "wrong": [
+        "Tanaka úr mondta.",
+        "Tanakát keresem.",
+        "Tanaka úr üzeni."
+      ],
+      "why": "申[もう]します: a 言[い]います szerény alakja; bemutatkozáskor használod."
+    },
+    {
+      "point": 2,
+      "q": "Melyik a 見[み]ます szerény párja?",
+      "a": "拝見[はいけん]します",
+      "wrong": [
+        "ご覧[らん]になります",
+        "お見[み]します",
+        "見[み]られます"
+      ],
+      "why": "見[み]ます → 拝見[はいけん]します (szerény); ご覧[らん]になります a tiszteleti párja."
+    },
+    {
+      "point": 2,
+      "q": "Melyik a います szerény párja?",
+      "a": "おります",
+      "wrong": [
+        "いらっしゃいます",
+        "ございます",
+        "まいります"
+      ],
+      "why": "います → おります (szerény); いらっしゃいます a tiszteleti párja."
+    },
+    {
+      "point": 2,
+      "q": "Melyik a 会[あ]います szerény párja?",
+      "a": "お目[め]にかかります",
+      "wrong": [
+        "お会[あ]いになります",
+        "伺[うかが]います",
+        "拝見[はいけん]します"
+      ],
+      "why": "会[あ]います → お目[め]にかかります."
+    },
+    {
+      "point": 2,
+      "q": "„Holnap meglátogatom a tanár urat.\" Mi hiányzik?",
+      "jp": "あした、先生[せんせい]のお宅[たく]に＿。",
+      "a": "伺[うかが]います",
+      "wrong": [
+        "いらっしゃいます",
+        "おっしゃいます",
+        "ご覧[らん]になります"
+      ],
+      "why": "A saját látogatásodról szerényen: 伺[うかが]います."
+    },
+    {
+      "point": 3,
+      "q": "Ügyfél telefonál, a főnöködet keresi, aki nincs bent. Mit mondasz?",
+      "a": "田中[たなか]は今[いま]、おりません。",
+      "wrong": [
+        "田中[たなか]部長[ぶちょう]は今[いま]、いらっしゃいません。",
+        "田中[たなか]さんは今[いま]、いらっしゃいません。",
+        "田中[たなか]部長[ぶちょう]は今[いま]、お出[で]かけになっています。"
+      ],
+      "why": "Kívülállónak a saját főnöködről szerényen beszélsz: さん nélkül, おります igével."
+    },
+    {
+      "point": 4,
+      "q": "Melyik szó elé kerül ご?",
+      "a": "家族[かぞく]",
+      "wrong": [
+        "名前[なまえ]",
+        "仕事[しごと]",
+        "手紙[てがみ]"
+      ],
+      "why": "Kínai eredetű szó: ご家族[かぞく]. A többi お-t kap."
+    },
+    {
+      "point": 4,
+      "q": "Melyik mondat hibás?",
+      "a": "私[わたし]のお名前[なまえ]は田中[たなか]です。",
+      "wrong": [
+        "お名前[なまえ]は何[なん]とおっしゃいますか。",
+        "ご家族[かぞく]はお元気[げんき]ですか。",
+        "お茶[ちゃ]をどうぞ。"
+      ],
+      "why": "A saját nevedre nem teszel tiszteleti előtagot."
+    },
+    {
+      "point": 5,
+      "q": "Mit jelent: このコップは割[わ]れやすいです。",
+      "a": "Ez a pohár törékeny.",
+      "wrong": [
+        "Ezt a poharat könnyű használni.",
+        "Ezt a poharat nehéz eltörni.",
+        "Ez a pohár eltört."
+      ],
+      "why": "Tárgyatlan ige + やすい: „hajlamos rá\" — könnyen eltörik."
+    },
+    {
+      "point": 6,
+      "q": "„Túl nehéz a csomag, nem bírom el.\" Mi hiányzik?",
+      "jp": "荷物[にもつ]が＿、持[も]てません。",
+      "a": "重[おも]すぎて",
+      "wrong": [
+        "重[おも]いすぎて",
+        "重[おも]くすぎて",
+        "重[おも]やすくて"
+      ],
+      "why": "Az い lekopik: 重[おも]い → 重[おも]すぎる; て-alakban okot ad."
+    },
+    {
+      "point": 7,
+      "q": "Megdicsérik a japántudásodat. Mi a szokásos válasz?",
+      "a": "いえいえ、まだまだです。",
+      "wrong": [
+        "はい、上手[じょうず]です。",
+        "当然[とうぜん]です。",
+        "お上手[じょうず]ですね。"
+      ],
+      "why": "A dicséretet szerényen elhárítod: „még messze nem megy jól\"."
+    }
+  ]
+}

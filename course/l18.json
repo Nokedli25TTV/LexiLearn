@@ -1,0 +1,1116 @@
+{
+  "id": "l18",
+  "no": 18,
+  "book": "Dekiru 1",
+  "title": "Készülődés",
+  "lead": "Bizonytalan feltevést mondasz, elmondod, mi hogyan változik és mit határoztál el, repülőjegyet foglalsz, és megismered az adás-kapás tiszteleti igéit.",
+  "cando": [
+    "Megmondod, mi fordulhat elő, és tanácsot adsz az utazónak.",
+    "Elmondod, mi lett valamiből, és mit döntöttél el.",
+    "Jegyet foglalsz egy utazási irodában.",
+    "Tisztelettel beszélsz arról, mit adtál a tanárodnak, és mit kaptál tőle."
+  ],
+  "intro": [
+    "A lecke három gondolatkört fog össze. Az első a <b>bizonytalanság</b>: a ～かもしれません azt mondja, „meglehet\" — gyengébb a 15. leckében tanult ～でしょう-nál, és sokkal gyengébb a puszta kijelentésnél. A japán beszélő szívesen jelzi, mennyire biztos a dolgában; ez nem határozatlanság, hanem pontosság.",
+    "A második a <b>változás</b>. A <b>なります</b> („válik valamivé\") azt fejezi ki, hogy valami magától más lesz; a ～ことにします („úgy döntök\") pedig azt, hogy te hozol változást az elhatározásoddal. A なります és a します ellentétpárja végigkíséri a japán nyelvtant: ami <i>lesz</i>, és amit <i>teszünk</i>.",
+    "A harmadik a <b>rang</b>. A 13. leckében megtanultad az adás-kapás három igéjét; most mindegyik megkapja a tiszteleti párját, amelyet akkor használsz, ha a másik fél feljebb áll nálad: tanár, főnök, idősebb ismerős, vendég."
+  ],
+  "dialogue": {
+    "title": "Mikor utazzunk?",
+    "scene": "Anna szülei haza szeretnék hívni Juit Magyarországra. Jui tanácsot kér Annától, aztán jegyet foglal az utazási irodában.",
+    "lines": [
+      {
+        "who": "Jui",
+        "jp": "ハンガリーへ行[い]きたいんですが、いつごろがいいと思[おも]いますか。",
+        "romaji": "Hangarī e ikitai n desu ga, itsu goro ga ii to omoimasu ka.",
+        "hu": "Szeretnék elmenni Magyarországra. Szerinted mikor érdemes?"
+      },
+      {
+        "who": "Anna",
+        "jp": "三月[さんがつ]はまだ寒[さむ]いかもしれません。四月[しがつ]は暖[あたた]かくなって、花[はな]もきれいですよ。",
+        "romaji": "Sangatsu wa mada samui kamo shiremasen. Shigatsu wa atatakaku natte, hana mo kirei desu yo.",
+        "hu": "Márciusban még hideg lehet. Áprilisban melegebb lesz, és a virágok is szépek."
+      },
+      {
+        "who": "Jui",
+        "jp": "じゃあ、四月[しがつ]に行[い]くことにします。何[なに]を着[き]て行[い]きましょうか。",
+        "romaji": "Jā, shigatsu ni iku koto ni shimasu. Nani o kite ikimashō ka.",
+        "hu": "Akkor úgy döntök, hogy áprilisban megyek. Mit vegyek fel?"
+      },
+      {
+        "who": "Anna",
+        "jp": "寒[さむ]い日[ひ]もあるかもしれませんから、暖[あたた]かい服[ふく]も必要[ひつよう]だと思[おも]います。",
+        "romaji": "Samui hi mo aru kamo shiremasen kara, atatakai fuku mo hitsuyō da to omoimasu.",
+        "hu": "Lehetnek hideg napok is, úgyhogy szerintem meleg ruha is kell."
+      },
+      {
+        "who": "Jui",
+        "jp": "すみません、ブダペストまでのチケットを予約[よやく]したいんですが…。",
+        "romaji": "Sumimasen, Budapesuto made no chiketto o yoyaku shitai n desu ga…",
+        "hu": "Elnézést, jegyet szeretnék foglalni Budapestig…"
+      },
+      {
+        "who": "Ügyintéző",
+        "jp": "ご出発[しゅっぱつ]はいつですか。",
+        "romaji": "Go-shuppatsu wa itsu desu ka.",
+        "hu": "Mikor indulna?"
+      },
+      {
+        "who": "Jui",
+        "jp": "四月三日[しがつみっか]です。いちばん安[やす]いのでお願[ねが]いします。",
+        "romaji": "Shigatsu mikka desu. Ichiban yasui no de onegai shimasu.",
+        "hu": "Április harmadikán. A legolcsóbbat kérem."
+      },
+      {
+        "who": "Ügyintéző",
+        "jp": "ウィーン経由[けいゆ]ですが、よろしいですか。往復[おうふく]で十五万円[じゅうごまんえん]になります。",
+        "romaji": "Wīn keiyu desu ga, yoroshii desu ka. Ōfuku de jūgoman-en ni narimasu.",
+        "hu": "Bécsi átszállással megy; megfelel? Oda-vissza százötvenezer jen lesz."
+      },
+      {
+        "who": "Jui",
+        "jp": "はい、それでお願[ねが]いします。",
+        "romaji": "Hai, sore de onegai shimasu.",
+        "hu": "Igen, azt kérem."
+      },
+      {
+        "who": "Jui",
+        "jp": "アンナさんのお母[かあ]さんにお土産[みやげ]をさしあげたいんですが、何[なに]がいいでしょうか。",
+        "romaji": "Anna-san no okāsan ni o-miyage o sashiagetai n desu ga, nani ga ii deshō ka.",
+        "hu": "Szeretnék ajándékot vinni az édesanyádnak. Mi lenne jó?"
+      },
+      {
+        "who": "Anna",
+        "jp": "母[はは]は日本[にほん]のお茶[ちゃ]が好[す]きです。前[まえ]に田中[たなか]先生[せんせい]にいただいたお茶[ちゃ]を、とても喜[よろこ]んでいました。",
+        "romaji": "Haha wa Nihon no o-cha ga suki desu. Mae ni Tanaka-sensei ni itadaita o-cha o, totemo yorokonde imashita.",
+        "hu": "Anyám szereti a japán teát. A teának, amit korábban Tanaka tanár úrtól kaptunk, nagyon örült."
+      }
+    ],
+    "notes": [
+      "Anna tanácsa két bizonytalan mondat (<b>～かもしれません</b>), és a javaslatot is と思[おも]います-szal tompítja. Így ad tanácsot az, aki nem akar okoskodni.",
+      "A <b>暖[あたた]かくなって</b> a なります て-alakja: „melegebb lesz, és…\". Az い-melléknév く alakja + なります = „valamilyenné válik\".",
+      "Az ügyintéző azt mondja: 十五万円[じゅうごまんえん]<b>になります</b>. Üzletekben, irodákban a です helyett gyakran ez áll: „(az összeg) ennyire jön ki\". Udvariasabbnak hat.",
+      "Jui az idősebb, számára idegen asszonynak <b>さしあげます</b>-t használ (nem あげます); Anna a tanártól kapott teáról azt mondja: <b>いただいた</b> (nem もらった). A rang dönt, nem a tárgy.",
+      "A <b>ご出発[しゅっぱつ]</b> a vevő indulása: a tiszteleti ご előtag a másik ember dolgaira kerül."
+    ]
+  },
+  "points": [
+    {
+      "title": "～かもしれません",
+      "sub": "lehet, hogy…",
+      "pattern": "rövid alak + かもしれません",
+      "body": "Bizonytalan lehetőséget fejez ki: „meglehet, talán\". Rövid alak áll előtte; főnév és な-melléknév után közvetlenül, だ nélkül. Gyengébb, mint a ～でしょう (valószínűleg).",
+      "more": [
+        "A <b>かもしれません</b> szó szerint: „azt sem lehet tudni, hogy…-e\". A beszélő nem állít, csak nem zárja ki a lehetőséget. Magyarul: „lehet, hogy\", „meglehet\", „talán\".",
+        "Előtte <b>rövid alak</b> áll, bármely időben és tagadva is. Főnév és な-melléknév után <b>nincs</b> だ és nincs な: 病気[びょうき]かもしれません, 暇[ひま]かもしれません.",
+        "Közvetlen stílusban: <b>かもしれない</b>, még rövidebben csak <b>かも</b>: 雨[あめ]かも (lehet, hogy esik)."
+      ],
+      "tables": [
+        {
+          "caption": "Mi áll a かもしれません előtt?",
+          "head": [
+            "Szófaj",
+            "Alak",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "ige",
+              "rövid alak",
+              "ふる<b>かもしれません</b> · ふらない<b>かもしれません</b>"
+            ],
+            [
+              "い-mn.",
+              "alapalak",
+              "さむい<b>かもしれません</b>"
+            ],
+            [
+              "な-mn.",
+              "だ / な nélkül",
+              "ひま<b>かもしれません</b>"
+            ],
+            [
+              "főnév",
+              "だ nélkül",
+              "びょうき<b>かもしれません</b>"
+            ]
+          ]
+        },
+        {
+          "caption": "A bizonyosság fokozatai",
+          "head": [
+            "Alak",
+            "Mennyire biztos?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～です / ～ます",
+              "biztos (tény)",
+              "あしたは あめです。"
+            ],
+            [
+              "～でしょう",
+              "valószínű",
+              "あしたは あめでしょう。"
+            ],
+            [
+              "～と おもいます",
+              "személyes vélemény",
+              "あしたは あめだと おもいます。"
+            ],
+            [
+              "～かもしれません",
+              "lehetséges",
+              "あしたは あめかもしれません。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "あしたは雨[あめ]が降[ふ]るかもしれません。",
+          "romaji": "Ashita wa ame ga furu kamo shiremasen.",
+          "hu": "Lehet, hogy holnap esni fog."
+        },
+        {
+          "jp": "電車[でんしゃ]は遅[おく]れるかもしれません。",
+          "romaji": "Densha wa okureru kamo shiremasen.",
+          "hu": "Lehet, hogy késik a vonat."
+        },
+        {
+          "jp": "あの人[ひと]は先生[せんせい]かもしれません。",
+          "romaji": "Ano hito wa sensei kamo shiremasen.",
+          "hu": "Lehet, hogy az az ember tanár."
+        },
+        {
+          "jp": "三月[さんがつ]はまだ寒[さむ]いかもしれません。",
+          "romaji": "Sangatsu wa mada samui kamo shiremasen.",
+          "hu": "Márciusban még hideg lehet."
+        },
+        {
+          "jp": "田中[たなか]さんはもう帰[かえ]ったかもしれません。",
+          "romaji": "Tanaka-san wa mō kaetta kamo shiremasen.",
+          "hu": "Lehet, hogy Tanaka már hazament."
+        }
+      ],
+      "notes": [
+        "A mondat elejére gyakran kerül <b>もしかしたら</b> („könnyen lehet, hogy\"), ahogy a でしょう elé a たぶん."
+      ],
+      "mistakes": [
+        {
+          "bad": "先生[せんせい]だかもしれません。",
+          "good": "先生[せんせい]かもしれません。",
+          "why": "Főnév után a かもしれません elé nem kerül だ."
+        },
+        {
+          "bad": "暇[ひま]なかもしれません。",
+          "good": "暇[ひま]かもしれません。",
+          "why": "な-melléknév után sem な, sem だ nem áll."
+        }
+      ]
+    },
+    {
+      "title": "～くなります・～になります",
+      "sub": "valamilyenné válik",
+      "pattern": "い → くなります · な-melléknév / főnév + になります",
+      "body": "A <b>なります</b> változást jelent: valami magától más lesz. Az い-melléknév végén い helyett <b>く</b> áll, a な-melléknév és a főnév <b>に</b>-t kap.",
+      "more": [
+        "A <b>なります</b> azt fejezi ki, hogy valami <b>magától</b> megváltozik: nem valaki teszi olyanná, hanem olyanná lesz. A változás végállapota áll előtte.",
+        "Három alak: <b>い-melléknév</b>: い → <b>く</b> + なります (寒[さむ]<b>く</b>なります). <b>な-melléknév</b>: + <b>に</b> + なります (きれい<b>に</b>なります). <b>Főnév</b>: + <b>に</b> + なります (医者[いしゃ]<b>に</b>なります).",
+        "Az いい itt is a よい tőből ragozódik: <b>よく</b>なります (jobb lesz, megjavul).",
+        "Életkorra, időpontra, árra is ez az ige: 二十歳[はたち]になりました (húszéves lettem), 春[はる]になりました (tavasz lett), 千円[せんえん]になります (ezer jen lesz)."
+      ],
+      "tables": [
+        {
+          "caption": "Változás: ～なります",
+          "head": [
+            "Szófaj",
+            "Alak",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "い-mn.",
+              "い → <b>く</b>",
+              "さむ<b>く</b> なります"
+            ],
+            [
+              "いい",
+              "<b>よく</b>",
+              "<b>よく</b> なります"
+            ],
+            [
+              "な-mn.",
+              "+ <b>に</b>",
+              "しずか<b>に</b> なります"
+            ],
+            [
+              "főnév",
+              "+ <b>に</b>",
+              "せんせい<b>に</b> なります"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "だんだん寒[さむ]くなります。",
+          "romaji": "Dandan samuku narimasu.",
+          "hu": "Egyre hidegebb lesz."
+        },
+        {
+          "jp": "日本語[にほんご]が上手[じょうず]になりました。",
+          "romaji": "Nihongo ga jōzu ni narimashita.",
+          "hu": "Jobban megy már a japán."
+        },
+        {
+          "jp": "弟[おとうと]は医者[いしゃ]になりました。",
+          "romaji": "Otōto wa isha ni narimashita.",
+          "hu": "Az öcsém orvos lett."
+        },
+        {
+          "jp": "四月[しがつ]は暖[あたた]かくなります。",
+          "romaji": "Shigatsu wa atatakaku narimasu.",
+          "hu": "Áprilisban melegebb lesz."
+        },
+        {
+          "jp": "病気[びょうき]がよくなりました。",
+          "romaji": "Byōki ga yoku narimashita.",
+          "hu": "Meggyógyultam (jobban lett a betegségem)."
+        },
+        {
+          "jp": "来年[らいねん]二十歳[はたち]になります。",
+          "romaji": "Rainen hatachi ni narimasu.",
+          "hu": "Jövőre húszéves leszek."
+        }
+      ],
+      "notes": [
+        "A párja a <b>～くします / ～にします</b>: valaki szándékosan változtat (部屋[へや]をきれいにします = kitakarítom a szobát). Ezt a 21. leckében tanulod.",
+        "A ～てきました / ～ていきます alakkal a változás folyamata is kifejezhető (24. lecke)."
+      ],
+      "mistakes": [
+        {
+          "bad": "寒[さむ]いになります。",
+          "good": "寒[さむ]くなります。",
+          "why": "い-melléknévnél az い helyére く kerül, に nem kell."
+        },
+        {
+          "bad": "きれくなります。",
+          "good": "きれいになります。",
+          "why": "A きれい な-melléknév: に-vel kapcsolódik."
+        }
+      ]
+    },
+    {
+      "title": "～く・～に + ige",
+      "sub": "melléknévből határozó",
+      "pattern": "い → く + ige · な-melléknév + に + ige",
+      "body": "Ugyanezzel a két végződéssel lesz a melléknévből határozó: „hogyan?\". A 早[はや]い-ból 早[はや]く (korán, gyorsan), a きれい-ből きれいに (szépen).",
+      "more": [
+        "Ugyanaz a két végződés, amely a なります előtt áll, a melléknévből <b>határozószót</b> csinál bármely ige előtt. い-melléknév: い → <b>く</b> (早[はや]く, 大[おお]きく, 安[やす]く). な-melléknév: + <b>に</b> (静[しず]かに, きれいに, 簡単[かんたん]に).",
+        "A magyar <i>-an, -en, -ul, -ül</i> képzőnek felel meg: gyors → gyorsan, szép → szépen.",
+        "Az いい határozói alakja <b>よく</b>: ez egyszerre jelenti azt, hogy „jól\" és hogy „gyakran\" (よく分[わ]かります = jól értem; よく行[い]きます = gyakran megyek)."
+      ],
+      "tables": [
+        {
+          "caption": "Melléknévből határozó",
+          "head": [
+            "Melléknév",
+            "Határozó",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "はやい",
+              "はや<b>く</b>",
+              "はやく おきます"
+            ],
+            [
+              "おおきい",
+              "おおき<b>く</b>",
+              "おおきく かきます"
+            ],
+            [
+              "たのしい",
+              "たのし<b>く</b>",
+              "たのしく すごします"
+            ],
+            [
+              "しずか",
+              "しずか<b>に</b>",
+              "しずかに はなします"
+            ],
+            [
+              "じょうず",
+              "じょうず<b>に</b>",
+              "じょうずに うたいます"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "毎朝[まいあさ]早[はや]く起[お]きます。",
+          "romaji": "Maiasa hayaku okimasu.",
+          "hu": "Minden reggel korán kelek."
+        },
+        {
+          "jp": "字[じ]をきれいに書[か]いてください。",
+          "romaji": "Ji o kirei ni kaite kudasai.",
+          "hu": "Kérem, írja szépen a betűket."
+        },
+        {
+          "jp": "静[しず]かに歩[ある]きましょう。",
+          "romaji": "Shizuka ni arukimashō.",
+          "hu": "Menjünk csendben."
+        },
+        {
+          "jp": "もう少[すこ]し大[おお]きく書[か]いてください。",
+          "romaji": "Mō sukoshi ōkiku kaite kudasai.",
+          "hu": "Kérem, írja egy kicsit nagyobban."
+        },
+        {
+          "jp": "毎日[まいにち]楽[たの]しく過[す]ごしています。",
+          "romaji": "Mainichi tanoshiku sugoshite imasu.",
+          "hu": "Minden napom vidáman telik."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "早[はや]いに起[お]きます。",
+          "good": "早[はや]く起[お]きます。",
+          "why": "い-melléknévből く-vel lesz határozó."
+        }
+      ]
+    },
+    {
+      "title": "～ことにします",
+      "sub": "úgy döntök, hogy…",
+      "pattern": "szótári alak / ない-alak + ことにします",
+      "body": "A saját elhatározásodat fejezi ki. Múlt időben (<b>ことにしました</b>) azt jelenti: a döntés már megszületett.",
+      "more": [
+        "A <b>～ことにします</b> a 16. leckében megismert こと-ra épül: a döntés tárgya egy cselekvés, amelyet こと főnevesít. Előtte <b>szótári alak</b> (megteszem) vagy <b>ない-alak</b> (nem teszem meg) áll.",
+        "Az idő számít. <b>～ことにします</b>: most döntök. <b>～ことにしました</b>: már eldöntöttem. <b>～ことにしています</b>: elhatározásból rendszeresen így teszek, ez a szokásom (毎朝[まいあさ]歩[ある]くことにしています).",
+        "Közös döntés javaslata: <b>～ことにしましょう</b> (四月[しがつ]に行[い]くことにしましょう = menjünk áprilisban)."
+      ],
+      "tables": [
+        {
+          "caption": "Választás, döntés, szándék",
+          "head": [
+            "Alak",
+            "Mit fejez ki?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "főnév + に します",
+              "választás dolgok közül",
+              "コーヒーに します。"
+            ],
+            [
+              "ige + ことに します",
+              "elhatározás egy cselekvésről",
+              "いく ことに します。"
+            ],
+            [
+              "ige + つもりです",
+              "meglévő szándék, terv",
+              "いく つもりです。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "夏休[なつやす]みに日本[にほん]へ行[い]くことにしました。",
+          "romaji": "Natsuyasumi ni Nihon e iku koto ni shimashita.",
+          "hu": "Úgy döntöttem, hogy a nyári szünetben Japánba megyek."
+        },
+        {
+          "jp": "今日[きょう]から毎朝[まいあさ]走[はし]ることにします。",
+          "romaji": "Kyō kara maiasa hashiru koto ni shimasu.",
+          "hu": "Elhatároztam, hogy mától minden reggel futok."
+        },
+        {
+          "jp": "お酒[さけ]を飲[の]まないことにしました。",
+          "romaji": "Osake o nomanai koto ni shimashita.",
+          "hu": "Úgy döntöttem, hogy nem iszom alkoholt."
+        },
+        {
+          "jp": "四月[しがつ]に行[い]くことにします。",
+          "romaji": "Shigatsu ni iku koto ni shimasu.",
+          "hu": "Úgy döntök, hogy áprilisban megyek."
+        },
+        {
+          "jp": "毎朝[まいあさ]三十分[さんじゅっぷん]歩[ある]くことにしています。",
+          "romaji": "Maiasa sanjuppun aruku koto ni shite imasu.",
+          "hu": "Minden reggel fél órát gyalogolok (ezt határoztam el)."
+        }
+      ],
+      "notes": [
+        "Ha a döntést <b>más</b> hozta (a cég, az iskola, a körülmények), a ～ことになりました áll: 日本[にほん]へ行[い]くことになりました (úgy alakult, hogy Japánba megyek). Ezt a 32. leckében tanulod."
+      ],
+      "tip": "Főnévvel: コーヒーにします (ezt választom). Igével: 行[い]くことにします (így döntök)."
+    },
+    {
+      "title": "さしあげます",
+      "sub": "adok (tisztelettel)",
+      "pattern": "A は B に C を さしあげます",
+      "body": "Az あげます tiszteleti párja: tanárnak, főnöknek, vendégnek, idősebbnek adsz valamit.",
+      "more": [
+        "A <b>さしあげます</b> az あげます <b>szerény</b> változata: te (vagy a te köröd) adsz valakinek, aki <b>feljebb áll</b>: tanárnak, főnöknek, idős ismerősnek, vendégnek. A szó a kapót emeli föl azzal, hogy az adót lejjebb helyezi.",
+        "A szerkezet és a partikulák ugyanazok, mint az あげます-nél: adó は, kapó に, ajándék を.",
+        "Vigyázat: a kapónak <b>szemtől szemben</b> ne mondd, hogy „さしあげます\": úgy hat, mintha a nagylelkűségedet hangsúlyoznád. Átadáskor ezt mondd: どうぞ / つまらないものですが…."
+      ],
+      "examples": [
+        {
+          "jp": "先生[せんせい]に花[はな]をさしあげました。",
+          "romaji": "Sensei ni hana o sashiagemashita.",
+          "hu": "Virágot adtam a tanárnak."
+        },
+        {
+          "jp": "お客[きゃく]さんにお茶[ちゃ]をさしあげます。",
+          "romaji": "Okyaku-san ni ocha o sashiagemasu.",
+          "hu": "Teát adok a vendégnek."
+        },
+        {
+          "jp": "社長[しゃちょう]に何[なに]をさしあげますか。",
+          "romaji": "Shachō ni nani o sashiagemasu ka.",
+          "hu": "Mit adsz az igazgatónak?"
+        },
+        {
+          "jp": "お客様[きゃくさま]にお土産[みやげ]をさしあげました。",
+          "romaji": "O-kyaku-sama ni o-miyage o sashiagemashita.",
+          "hu": "Ajándékot adtam a vendégnek."
+        }
+      ],
+      "notes": [
+        "A saját családodnak (apádnak, nagymamádnak) mások előtt sima あげます jár: ők a belső körödhöz tartoznak."
+      ]
+    },
+    {
+      "title": "くださいます・いただきます",
+      "sub": "ad nekem · kapok (tisztelettel)",
+      "pattern": "A が C を くださいます · A に C を いただきます",
+      "body": "A くれます tiszteleti párja a <b>くださいます</b>, a もらいます-é az <b>いただきます</b>. A partikulák ugyanazok: aki ad, <b>が</b>-t kap a くださいます mellett, és <b>に</b>-t az いただきます mellett.",
+      "more": [
+        "A <b>くださいます</b> a くれます tiszteleti párja: egy feljebb álló ember ad <b>nekem</b>. A <b>いただきます</b> a もらいます szerény párja: én kapok egy feljebb állótól. Az evés előtti いただきます ugyanez a szó: „alázattal elfogadom\".",
+        "A くださる ige ます-alakja rendhagyó: <b>くださいます</b> (nem „くださります\"). Ebből ered a kérés jól ismert ください alakja is.",
+        "A két mondat itt is párban áll: 先生[せんせい]<b>が</b>本[ほん]をくださいました = 先生[せんせい]<b>に</b>本[ほん]をいただきました."
+      ],
+      "tables": [
+        {
+          "caption": "Az adás-kapás hat igéje",
+          "head": [
+            "Irány",
+            "Azonos szint",
+            "Feljebb állóval"
+          ],
+          "rows": [
+            [
+              "én → más",
+              "あげます",
+              "<b>さしあげます</b>"
+            ],
+            [
+              "más → én",
+              "くれます",
+              "<b>くださいます</b>"
+            ],
+            [
+              "én ← más (kapok)",
+              "もらいます",
+              "<b>いただきます</b>"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "先生[せんせい]が本[ほん]をくださいました。",
+          "romaji": "Sensei ga hon o kudasaimashita.",
+          "hu": "A tanár adott nekem egy könyvet."
+        },
+        {
+          "jp": "先生[せんせい]に辞書[じしょ]をいただきました。",
+          "romaji": "Sensei ni jisho o itadakimashita.",
+          "hu": "Szótárat kaptam a tanártól."
+        },
+        {
+          "jp": "部長[ぶちょう]がお土産[みやげ]をくださいました。",
+          "romaji": "Buchō ga omiyage o kudasaimashita.",
+          "hu": "Az osztályvezető szuvenírt adott nekem."
+        },
+        {
+          "jp": "これは先生[せんせい]にいただいたお茶[ちゃ]です。",
+          "romaji": "Kore wa sensei ni itadaita o-cha desu.",
+          "hu": "Ez az a tea, amelyet a tanár úrtól kaptam."
+        },
+        {
+          "jp": "きれいなハンカチをくださって、ありがとうございました。",
+          "romaji": "Kirei na hankachi o kudasatte, arigatō gozaimashita.",
+          "hu": "Köszönöm, hogy ilyen szép zsebkendőt adott."
+        }
+      ],
+      "notes": [
+        "A rangot nem az életkor, hanem a <b>viszony</b> dönti el: a tanárod akkor is feljebb áll, ha fiatalabb nálad; a vevő mindig feljebb áll az eladónál.",
+        "Köszönetben: ～をくださって、ありがとうございました (köszönöm, hogy …-t adott)."
+      ],
+      "mistakes": [
+        {
+          "bad": "先生[せんせい]が本[ほん]をくださりました。",
+          "good": "先生[せんせい]が本[ほん]をくださいました。",
+          "why": "A くださる ます-alakja rendhagyó: くださいます."
+        },
+        {
+          "bad": "先生[せんせい]に本[ほん]をもらいました。",
+          "good": "先生[せんせい]に本[ほん]をいただきました。",
+          "why": "Nyelvtanilag nem hiba, de tanárról szólva a szerény いただきます illik."
+        }
+      ],
+      "tip": "A くださる ます-alakja rendhagyó: くださいます (nem くださります)."
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "どう思[おも]いますか。",
+      "romaji": "Dō omoimasu ka.",
+      "hu": "Mit gondol? Mi a véleménye?"
+    },
+    {
+      "jp": "いいと思[おも]いますよ。",
+      "romaji": "Ii to omoimasu yo.",
+      "hu": "Szerintem jó ötlet."
+    },
+    {
+      "jp": "お久[ひさ]しぶりです。",
+      "romaji": "O-hisashiburi desu.",
+      "hu": "Rég láttuk egymást!"
+    },
+    {
+      "jp": "先日[せんじつ]はごちそうさまでした。",
+      "romaji": "Senjitsu wa gochisōsama deshita.",
+      "hu": "Köszönöm a múltkori vendéglátást.",
+      "note": "A japánok a következő találkozáskor újra megköszönik a korábbi szívességet."
+    },
+    {
+      "jp": "いいえ、こちらこそ。",
+      "romaji": "Iie, kochira koso.",
+      "hu": "Ugyan, én tartozom köszönettel."
+    },
+    {
+      "jp": "ご家族[かぞく]の皆[みな]さんによろしく。",
+      "romaji": "Go-kazoku no minasan ni yoroshiku.",
+      "hu": "Üdvözlöm a családját."
+    },
+    {
+      "jp": "往復[おうふく]でお願[ねが]いします。",
+      "romaji": "Ōfuku de onegai shimasu.",
+      "hu": "Oda-vissza kérem.",
+      "note": "Csak oda: 片道[かたみち]で."
+    },
+    {
+      "jp": "楽[たの]しみですね。",
+      "romaji": "Tanoshimi desu ne.",
+      "hu": "De jó lesz!"
+    }
+  ],
+  "words": [
+    {
+      "title": "Utazás, repülő",
+      "items": [
+        {
+          "jp": "旅行[りょこう]",
+          "romaji": "ryokō",
+          "hu": "utazás"
+        },
+        {
+          "jp": "空港[くうこう]",
+          "romaji": "kūkō",
+          "hu": "repülőtér"
+        },
+        {
+          "jp": "飛行機[ひこうき]",
+          "romaji": "hikōki",
+          "hu": "repülőgép"
+        },
+        {
+          "jp": "出発[しゅっぱつ]",
+          "romaji": "shuppatsu",
+          "hu": "indulás"
+        },
+        {
+          "jp": "到着[とうちゃく]",
+          "romaji": "tōchaku",
+          "hu": "érkezés"
+        },
+        {
+          "jp": "往復[おうふく]",
+          "romaji": "ōfuku",
+          "hu": "oda-vissza út"
+        },
+        {
+          "jp": "片道[かたみち]",
+          "romaji": "katamichi",
+          "hu": "egy irány"
+        },
+        {
+          "jp": "直行便[ちょっこうびん]",
+          "romaji": "chokkōbin",
+          "hu": "közvetlen járat"
+        },
+        {
+          "jp": "乗[の]り換[か]え",
+          "romaji": "norikae",
+          "hu": "átszállás"
+        },
+        {
+          "jp": "時差[じさ]",
+          "romaji": "jisa",
+          "hu": "időeltolódás"
+        },
+        {
+          "jp": "お土産[みやげ]",
+          "romaji": "o-miyage",
+          "hu": "útról hozott ajándék"
+        }
+      ]
+    },
+    {
+      "title": "Változás",
+      "items": [
+        {
+          "jp": "なります",
+          "romaji": "narimasu",
+          "hu": "válik valamivé, lesz"
+        },
+        {
+          "jp": "始[はじ]まります",
+          "romaji": "hajimarimasu",
+          "hu": "elkezdődik"
+        },
+        {
+          "jp": "終[お]わります",
+          "romaji": "owarimasu",
+          "hu": "véget ér"
+        },
+        {
+          "jp": "だんだん",
+          "romaji": "dandan",
+          "hu": "egyre, fokozatosan"
+        },
+        {
+          "jp": "急[きゅう]に",
+          "romaji": "kyū ni",
+          "hu": "hirtelen"
+        },
+        {
+          "jp": "必要[ひつよう]",
+          "romaji": "hitsuyō",
+          "hu": "szükséges (な-mn.)"
+        },
+        {
+          "jp": "明[あか]るい",
+          "romaji": "akarui",
+          "hu": "világos"
+        },
+        {
+          "jp": "暗[くら]い",
+          "romaji": "kurai",
+          "hu": "sötét"
+        }
+      ]
+    },
+    {
+      "title": "Évszakok",
+      "items": [
+        {
+          "jp": "春[はる]",
+          "romaji": "haru",
+          "hu": "tavasz"
+        },
+        {
+          "jp": "夏[なつ]",
+          "romaji": "natsu",
+          "hu": "nyár"
+        },
+        {
+          "jp": "秋[あき]",
+          "romaji": "aki",
+          "hu": "ősz"
+        },
+        {
+          "jp": "冬[ふゆ]",
+          "romaji": "fuyu",
+          "hu": "tél"
+        },
+        {
+          "jp": "季節[きせつ]",
+          "romaji": "kisetsu",
+          "hu": "évszak"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "A beszélgetés váza és a bólogatás",
+      "text": "Egy udvarias japán beszélgetés három részből áll: <b>köszönés</b>, aztán néhány mondat az <b>időjárásról</b>, a családról vagy a legutóbbi találkozásról, végül az <b>elköszönés</b>. A lényegre rátérni e nélkül nyersnek hat. Közben a hallgató folyamatosan visszajelez: はい, ええ, そうですか, へえ. Ez az <b>相槌[あいづち]</b>: nem egyetértést jelent, csak azt, hogy figyel. Ha csendben hallgatsz, a japán beszélő elbizonytalanodik."
+    },
+    {
+      "title": "A szívességet kétszer köszönjük meg",
+      "text": "Japánban a köszönet nem ér véget a helyszínen. Ha valaki megvendégelt vagy megajándékozott, a <b>következő találkozáskor</b> ezzel kezded: <b>先日[せんじつ]はありがとうございました</b> (köszönöm a múltkorit) vagy <b>ごちそうさまでした</b>. Aki ezt elmulasztja, hálátlannak tűnik. Az útról pedig mindig viszel apró ajándékot (<b>お土産[みやげ]</b>) azoknak, akik otthon maradtak."
+    },
+    {
+      "title": "Rövidítések és az idő",
+      "text": "A japán szereti a hosszú szavakat két-két szótagra rövidíteni: a 関西空港[かんさいくうこう] (Kanszai repülőtér) így lesz <b>関空[かんくう]</b>, a パーソナルコンピューター pedig <b>パソコン</b>. Japánban nincs nyári időszámítás, ezért az időeltolódás Magyarországhoz képest nyáron hét, télen nyolc óra."
+    }
+  ],
+  "reading": {
+    "title": "旅行[りょこう]の準備[じゅんび]",
+    "titleHu": "Készülődés az útra",
+    "text": [
+      {
+        "jp": "来月[らいげつ]、アンナさんといっしょにハンガリーへ行[い]くことにしました。",
+        "hu": "Úgy döntöttem, jövő hónapban Annával Magyarországra megyek."
+      },
+      {
+        "jp": "今[いま]、ハンガリーは春[はる]で、だんだん暖[あたた]かくなります。",
+        "hu": "Magyarországon most tavasz van, egyre melegebb lesz."
+      },
+      {
+        "jp": "でも、夜[よる]は寒[さむ]いかもしれません。セーターもかばんに入[い]れました。",
+        "hu": "De este talán hideg lesz. Pulóvert is tettem a táskába."
+      },
+      {
+        "jp": "先生[せんせい]がハンガリーの本[ほん]をくださいました。",
+        "hu": "A tanárnő adott nekem egy könyvet Magyarországról.",
+        "par": true
+      },
+      {
+        "jp": "その本[ほん]を読[よ]んで、ハンガリー語[ご]のあいさつを少[すこ]し覚[おぼ]えました。",
+        "hu": "Elolvastam, és megtanultam néhány magyar köszönést."
+      },
+      {
+        "jp": "アンナさんのご両親[りょうしん]には、日本[にほん]のお茶[ちゃ]をさしあげるつもりです。",
+        "hu": "Anna szüleinek japán teát szeretnék ajándékozni."
+      },
+      {
+        "jp": "今日[きょう]は部屋[へや]をきれいにそうじして、早[はや]く寝[ね]ます。",
+        "hu": "Ma szépen kitakarítom a szobámat, és korán lefekszem.",
+        "par": true
+      },
+      {
+        "jp": "旅行[りょこう]の日[ひ]が近[ちか]くなって、とても楽[たの]しみです。",
+        "hu": "Közeledik az utazás napja, nagyon várom."
+      }
+    ],
+    "words": [
+      {
+        "jp": "準備[じゅんび]",
+        "hu": "előkészület"
+      },
+      {
+        "jp": "春[はる]",
+        "hu": "tavasz"
+      },
+      {
+        "jp": "だんだん",
+        "hu": "fokozatosan"
+      },
+      {
+        "jp": "セーター",
+        "hu": "pulóver"
+      },
+      {
+        "jp": "あいさつ",
+        "hu": "köszönés"
+      },
+      {
+        "jp": "覚[おぼ]えます",
+        "hu": "megtanul, megjegyez"
+      },
+      {
+        "jp": "ご両親[りょうしん]",
+        "hu": "(valaki) szülei"
+      },
+      {
+        "jp": "そうじします",
+        "hu": "takarít"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mit döntött el Jui?",
+        "a": "Hogy Annával Magyarországra megy",
+        "wrong": [
+          "Hogy egyedül utazik Magyarországra",
+          "Hogy magyarul fog tanulni",
+          "Hogy Anna szüleit Japánba hívja"
+        ],
+        "why": "アンナさんといっしょにハンガリーへ行[い]くことにしました: a ～ことにします a saját döntést fejezi ki."
+      },
+      {
+        "q": "Miért tett Jui pulóvert a táskába?",
+        "a": "Mert este talán hideg lesz",
+        "wrong": [
+          "Mert Magyarországon tél van",
+          "Mert Anna kérte rá",
+          "Mert a tanárnő tanácsolta"
+        ],
+        "why": "夜[よる]は寒[さむ]いかもしれません: a ～かもしれません bizonytalan feltevés („talán\")."
+      },
+      {
+        "q": "Mit kapott Jui a tanárnőtől?",
+        "a": "Egy könyvet Magyarországról",
+        "wrong": [
+          "Egy doboz finom japán zöld teát",
+          "Egy meleg pulóvert",
+          "Egy magyar szótárt"
+        ],
+        "why": "先生[せんせい]がハンガリーの本[ほん]をくださいました: a くださいます a くれます tiszteleti párja."
+      },
+      {
+        "q": "Mit visz Jui Anna szüleinek?",
+        "a": "Japán teát",
+        "wrong": [
+          "Egy könyvet",
+          "Japán édességet",
+          "Pulóvert"
+        ],
+        "why": "ご両親[りょうしん]には、日本[にほん]のお茶[ちゃ]をさしあげるつもりです: a さしあげます az あげます tiszteleti párja."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Lehet, hogy holnap esni fog.\" Mi hiányzik?",
+      "jp": "あしたは雨[あめ]が降[ふ]る＿。",
+      "a": "かもしれません",
+      "wrong": [
+        "ことにします",
+        "になります",
+        "てはいけません"
+      ],
+      "why": "Bizonytalan lehetőség: rövid alak + かもしれません."
+    },
+    {
+      "point": 1,
+      "q": "Melyik mondat helyes: „Lehet, hogy az az ember tanár.\"",
+      "a": "あの人[ひと]は先生[せんせい]かもしれません。",
+      "wrong": [
+        "あの人[ひと]は先生[せんせい]だかもしれません。",
+        "あの人[ひと]は先生[せんせい]なかもしれません。",
+        "あの人[ひと]は先生[せんせい]のかもしれません。"
+      ],
+      "why": "Főnév után közvetlenül áll a かもしれません, だ nélkül."
+    },
+    {
+      "point": 2,
+      "q": "„Egyre hidegebb lesz.\" Mi hiányzik?",
+      "jp": "だんだん＿なります。",
+      "a": "寒[さむ]く",
+      "wrong": [
+        "寒[さむ]い",
+        "寒[さむ]いに",
+        "寒[さむ]に"
+      ],
+      "why": "い-melléknév + なります: い → く."
+    },
+    {
+      "point": 2,
+      "q": "„Az öcsém orvos lett.\" Mi hiányzik?",
+      "jp": "弟[おとうと]は医者[いしゃ]＿なりました。",
+      "a": "に",
+      "wrong": [
+        "く",
+        "を",
+        "で"
+      ],
+      "why": "Főnév + になります."
+    },
+    {
+      "point": 3,
+      "q": "„Kérem, írja szépen a betűket.\" Mi hiányzik?",
+      "jp": "字[じ]を＿書[か]いてください。",
+      "a": "きれいに",
+      "wrong": [
+        "きれいく",
+        "きれいな",
+        "きれいで"
+      ],
+      "why": "A きれい な-melléknév: határozóként きれいに."
+    },
+    {
+      "point": 4,
+      "q": "„Úgy döntöttem, hogy Japánba megyek.\" Mi hiányzik?",
+      "jp": "日本[にほん]へ行[い]く＿にしました。",
+      "a": "こと",
+      "wrong": [
+        "もの",
+        "とき",
+        "の"
+      ],
+      "why": "Elhatározás: szótári alak + ことにします."
+    },
+    {
+      "point": 4,
+      "q": "Mit jelent: お酒[さけ]を飲[の]まないことにしました。",
+      "a": "Úgy döntöttem, hogy nem iszom alkoholt.",
+      "wrong": [
+        "Nem szabad alkoholt innom.",
+        "Lehet, hogy nem iszom alkoholt.",
+        "Még soha nem ittam alkoholt."
+      ],
+      "why": "ない-alak + ことにしました: úgy döntöttem, hogy nem…"
+    },
+    {
+      "point": 5,
+      "q": "„Virágot adtam a tanárnak.\" (tisztelettel) Mi hiányzik?",
+      "jp": "先生[せんせい]に花[はな]を＿。",
+      "a": "さしあげました",
+      "wrong": [
+        "くださいました",
+        "いただきました",
+        "くれました"
+      ],
+      "why": "Tisztelt személynek adok: さしあげます."
+    },
+    {
+      "point": 6,
+      "q": "„Szótárat kaptam a tanártól.\" (tisztelettel) Mi hiányzik?",
+      "jp": "先生[せんせい]に辞書[じしょ]を＿。",
+      "a": "いただきました",
+      "wrong": [
+        "さしあげました",
+        "くださいました",
+        "あげました"
+      ],
+      "why": "Tisztelt személytől kapok: いただきます."
+    },
+    {
+      "point": 6,
+      "q": "Melyik a くれます tiszteleti párja?",
+      "a": "くださいます",
+      "wrong": [
+        "いただきます",
+        "さしあげます",
+        "もらいます"
+      ],
+      "why": "くれます → くださいます · もらいます → いただきます · あげます → さしあげます."
+    },
+    {
+      "point": 1,
+      "q": "Melyik fejezi ki a leggyengébb bizonyosságot?",
+      "a": "雨[あめ]かもしれません。",
+      "wrong": [
+        "雨[あめ]です。",
+        "雨[あめ]でしょう。",
+        "雨[あめ]だと思[おも]います。"
+      ],
+      "why": "A かもしれません csak a lehetőséget hagyja nyitva."
+    },
+    {
+      "point": 1,
+      "q": "Melyik a helyes?",
+      "a": "暇[ひま]かもしれません。",
+      "wrong": [
+        "暇[ひま]なかもしれません。",
+        "暇[ひま]だかもしれません。",
+        "暇[ひま]いかもしれません。"
+      ],
+      "why": "な-melléknév után a かもしれません közvetlenül áll."
+    },
+    {
+      "point": 2,
+      "q": "„Áprilisban melegebb lesz.\" Mi hiányzik?",
+      "jp": "四月[しがつ]は暖[あたた]か＿なります。",
+      "a": "く",
+      "wrong": [
+        "に",
+        "い",
+        "で"
+      ],
+      "why": "い-melléknév: い → く + なります."
+    },
+    {
+      "point": 2,
+      "q": "„Csendes lett.\" Melyik a helyes?",
+      "a": "静[しず]かになりました。",
+      "wrong": [
+        "静[しず]かくなりました。",
+        "静[しず]かいなりました。",
+        "静[しず]かでなりました。"
+      ],
+      "why": "な-melléknév + に + なります."
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent: 病気[びょうき]がよくなりました。",
+      "a": "Jobban lettem, meggyógyultam.",
+      "wrong": [
+        "Gyakran vagyok beteg.",
+        "A betegségem rosszabbodott.",
+        "Jó, hogy beteg lettem."
+      ],
+      "why": "Az いい く-alakja よく: よくなります = jobb lesz."
+    },
+    {
+      "point": 3,
+      "q": "„Kérem, írja nagyobban.\" Mi hiányzik?",
+      "jp": "もう少[すこ]し＿書[か]いてください。",
+      "a": "大[おお]きく",
+      "wrong": [
+        "大[おお]きい",
+        "大[おお]きに",
+        "大[おお]きな"
+      ],
+      "why": "Ige előtt a melléknév határozói alakja áll: い → く."
+    },
+    {
+      "point": 4,
+      "q": "Mi a különbség? 行[い]くことにしました ↔ 行[い]くことにしています",
+      "a": "az első egyszeri döntés, a második elhatározásból fakadó szokás",
+      "wrong": [
+        "az első jövő, a második múlt idő",
+        "az elsőt más döntötte el, a másodikat én",
+        "nincs különbség"
+      ],
+      "why": "A ～ことにしています rendszeresen követett elhatározást jelent."
+    },
+    {
+      "point": 5,
+      "q": "Ajándékot adsz a tanárodnak. Hogyan meséled el ezt másnak?",
+      "a": "先生[せんせい]にお土産[みやげ]をさしあげました。",
+      "wrong": [
+        "先生[せんせい]にお土産[みやげ]をくれました。",
+        "先生[せんせい]にお土産[みやげ]をいただきました。",
+        "先生[せんせい]がお土産[みやげ]をさしあげました。"
+      ],
+      "why": "Feljebb állónak adni: さしあげます."
+    },
+    {
+      "point": 6,
+      "q": "Mi a もらいます szerény párja?",
+      "a": "いただきます",
+      "wrong": [
+        "くださいます",
+        "さしあげます",
+        "あげます"
+      ],
+      "why": "Feljebb állótól kapni: いただきます."
+    },
+    {
+      "q": "Mit jelent az 相槌[あいづち]?",
+      "a": "a hallgató folyamatos visszajelzése: はい, ええ, そうですか",
+      "wrong": [
+        "a meghajlás neve",
+        "az újévi jókívánság",
+        "a búcsúzás formulája"
+      ],
+      "why": "Az 相槌[あいづち] azt jelzi: figyelek; nem feltétlenül egyetértés."
+    }
+  ]
+}

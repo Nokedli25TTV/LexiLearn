@@ -1,0 +1,1145 @@
+{
+  "id": "l20",
+  "no": 20,
+  "book": "Dekiru 1",
+  "title": "Városnézés",
+  "lead": "Megkülönbözteted, hogy valaki csinál valamit, vagy az magától történik, leírod egy tárgy állapotát, vásárolsz a piacon, reklamálsz, és megnevezel ismeretlen dolgokat.",
+  "cando": [
+    "Megkülönbözteted a tárgyas és a tárgyatlan igéket.",
+    "Megmondod, mi van nyitva, bekapcsolva, eltörve.",
+    "Vásárolsz a piacon, és megkérdezed, mi mire való.",
+    "Udvariasan reklamálsz, és megnevezel számodra ismeretlen dolgokat."
+  ],
+  "intro": [
+    "A magyar szívesen mondja: „kinyitottam az ajtót\", „eltörtem a poharat\". A japán gyakran másképp látja ugyanezt: „az ajtó kinyílt\", „a pohár eltört\". Ehhez a nyelvnek <b>igepárjai</b> vannak: az egyik tag <b>tárgyas</b> (valaki tesz valamit egy tárggyal), a másik <b>tárgyatlan</b> (a dolog magától változik meg). A magyarban ez a „kinyit / kinyílik\", „bekapcsol / bekapcsolódik\" különbsége.",
+    "A párok két dologban térnek el. A <b>partikulában</b>: a tárgyas ige tárgya を-t kap, a tárgyatlan ige alanya が-t. És a <b>szemléletben</b>: a tárgyas ige megnevezi a felelőst, a tárgyatlan elhallgatja. Ezért választja a japán a tárgyatlant, amikor nem akar senkit hibáztatni — reklamációnál például így udvarias.",
+    "A tárgyatlan ige + <b>ています</b> pedig az eredményt mutatja: nem azt, hogy „éppen nyílik\", hanem hogy <b>nyitva van</b>. Ezzel írod le, milyen állapotban van egy tárgy."
+  ],
+  "dialogue": {
+    "title": "A vásárcsarnokban",
+    "scene": "Anna elviszi Juit a budapesti vásárcsarnokba. Jui ajándékot keres az otthoniaknak; később kiderül, hogy az egyik mézeskalács eltört.",
+    "lines": [
+      {
+        "who": "Jui",
+        "jp": "わあ、大[おお]きい市場[いちば]ですね。あ、これ、かわいいですね。",
+        "romaji": "Wā, ōkii ichiba desu ne. A, kore, kawaii desu ne.",
+        "hu": "Hű, de nagy piac! Ó, ez de aranyos!"
+      },
+      {
+        "who": "Anna",
+        "jp": "これはメーゼシュカラーチという、はちみつのクッキーです。",
+        "romaji": "Kore wa mēzeshukarāchi to iu, hachimitsu no kukkī desu.",
+        "hu": "Ez a mézeskalács nevű mézes sütemény."
+      },
+      {
+        "who": "Jui",
+        "jp": "いくらでしょうか。",
+        "romaji": "Ikura deshō ka.",
+        "hu": "Vajon mennyibe kerül?"
+      },
+      {
+        "who": "Anna",
+        "jp": "一[ひと]つ二百[にひゃく]フォリントですが、五[いつ]つで八百[はっぴゃく]フォリントです。",
+        "romaji": "Hitotsu nihyaku forinto desu ga, itsutsu de happyaku forinto desu.",
+        "hu": "Darabja kétszáz forint, de ötöt nyolcszázért adnak."
+      },
+      {
+        "who": "Jui",
+        "jp": "じゃあ、五[いつ]つ買[か]います。あの赤[あか]い粉[こな]は何[なに]に使[つか]いますか。",
+        "romaji": "Jā, itsutsu kaimasu. Ano akai kona wa nani ni tsukaimasu ka.",
+        "hu": "Akkor ötöt veszek. Az a piros por mire való?"
+      },
+      {
+        "who": "Anna",
+        "jp": "パプリカです。グヤーシュを作[つく]るときに使[つか]います。",
+        "romaji": "Papurika desu. Guyāshu o tsukuru toki ni tsukaimasu.",
+        "hu": "Az paprika. Gulyás készítésekor használjuk."
+      },
+      {
+        "who": "Jui",
+        "jp": "アンナさん、ちょっと…。さっき買[か]ったクッキーなんですが、一枚[いちまい]割[わ]れているんです。",
+        "romaji": "Anna-san, chotto… Sakki katta kukkī na n desu ga, ichimai warete iru n desu.",
+        "hu": "Anna, egy pillanat… Az előbb vett sütiről van szó: az egyik el van törve."
+      },
+      {
+        "who": "Anna",
+        "jp": "あ、本当[ほんとう]だ。最初[さいしょ]から割[わ]れていたんですか。",
+        "romaji": "A, hontō da. Saisho kara warete ita n desu ka.",
+        "hu": "Tényleg. Már eleve el volt törve?"
+      },
+      {
+        "who": "Jui",
+        "jp": "買[か]うときよく見[み]なかったので、最初[さいしょ]から割[わ]れていたか、後[あと]で割[わ]れたか、わかりません。",
+        "romaji": "Kau toki yoku minakatta node, saisho kara warete ita ka, ato de wareta ka, wakarimasen.",
+        "hu": "Vásárláskor nem néztem meg jól, úgyhogy nem tudom, eleve törött volt-e, vagy később tört el."
+      },
+      {
+        "who": "Anna",
+        "jp": "ちょっとお店[みせ]の人[ひと]に聞[き]いてみますね。",
+        "romaji": "Chotto o-mise no hito ni kiite mimasu ne.",
+        "hu": "Megkérdezem az eladót."
+      },
+      {
+        "who": "Anna",
+        "jp": "大丈夫[だいじょうぶ]です。別[べつ]のと取[と]り替[か]えてもいいと言[い]っています。",
+        "romaji": "Daijōbu desu. Betsu no to torikaete mo ii to itte imasu.",
+        "hu": "Rendben van. Azt mondja, kicserélheted egy másikra."
+      }
+    ],
+    "notes": [
+      "A <b>～という</b> („…nak nevezett\") segít megnevezni valamit, amit a másik nem ismer: メーゼシュカラーチ<b>という</b>クッキー.",
+      "A <b>何[なに]に使[つか]いますか</b> („mire használjuk?\") a cél に-jével kérdez; a válaszban ～ときに使[つか]います vagy ～に使[つか]います áll.",
+      "A reklamáció nem vádol: Jui azt mondja, <b>割[わ]れているんです</b> („el van törve\"), nem azt, hogy valaki eltörte. A tárgyatlan ige elhallgatja a felelőst.",
+      "A <b>最初[さいしょ]から割[わ]れていたか、後[あと]で割[わ]れたか</b> két lehetőséget állít egymás mellé か-val: „eleve törött volt-e, vagy később tört el\".",
+      "A <b>クッキーなんですが…</b> a reklamáció szokásos nyitánya: megnevezi a tárgyat, és a が-val jelzi, hogy probléma következik."
+    ]
+  },
+  "points": [
+    {
+      "title": "Tárgyas és tárgyatlan igék",
+      "sub": "kinyitom · kinyílik",
+      "pattern": "A が B を + tárgyas ige · B が + tárgyatlan ige",
+      "body": "Sok ige párban él. A <b>tárgyas</b> ige mellett valaki tesz valamit egy tárggyal (を): 開[あ]けます. A <b>tárgyatlan</b> ige mellett a dolog magától változik (が): 開[あ]きます. Gyakori párok: 閉[し]めます / 閉[し]まります, つけます / つきます, 消[け]します / 消[き]えます, 始[はじ]めます / 始[はじ]まります, 止[と]めます / 止[と]まります.",
+      "more": [
+        "A <b>tárgyas</b> ige mellett valaki cselekszik, és a cselekvés egy tárgyra irányul: 私[わたし]<b>が</b>ドア<b>を</b>開[あ]けます. A <b>tárgyatlan</b> ige mellett nincs cselekvő: a dolog maga az alany, és vele történik valami: ドア<b>が</b>開[あ]きます.",
+        "A pároknak nincs egyetlen képzési szabálya, de vannak <b>minták</b>. A leggyakoribb: a tárgyas <b>-eru</b>, a tárgyatlan <b>-aru</b> (閉[し]める / 閉[し]まる, 始[はじ]める / 始[はじ]まる, 止[と]める / 止[と]まる). Másik minta: a tárgyas <b>-su</b> végű (消[け]す / 消[き]える, 壊[こわ]す / 壊[こわ]れる, 出[だ]す / 出[で]る).",
+        "A párokat <b>együtt</b> érdemes megtanulni, egy rövid mondattal: ドアを開[あ]ける — ドアが開[あ]く."
+      ],
+      "tables": [
+        {
+          "caption": "Tárgyas és tárgyatlan igék",
+          "head": [
+            "Tárgyas (～を)",
+            "Tárgyatlan (～が)",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "あ<b>け</b>ます",
+              "あ<b>き</b>ます",
+              "kinyit — kinyílik"
+            ],
+            [
+              "し<b>め</b>ます",
+              "し<b>ま</b>ります",
+              "becsuk — becsukódik"
+            ],
+            [
+              "つ<b>け</b>ます",
+              "つ<b>き</b>ます",
+              "bekapcsol — bekapcsolódik"
+            ],
+            [
+              "け<b>し</b>ます",
+              "き<b>え</b>ます",
+              "lekapcsol — kialszik"
+            ],
+            [
+              "こわ<b>し</b>ます",
+              "こわ<b>れ</b>ます",
+              "elront — elromlik"
+            ],
+            [
+              "わ<b>り</b>ます",
+              "わ<b>れ</b>ます",
+              "eltör — eltörik"
+            ],
+            [
+              "い<b>れ</b>ます",
+              "は<b>い</b>ります",
+              "betesz — bemegy"
+            ],
+            [
+              "だ<b>し</b>ます",
+              "で<b>ます</b>",
+              "kivesz — kijön"
+            ],
+            [
+              "はじ<b>め</b>ます",
+              "はじ<b>ま</b>ります",
+              "elkezd — elkezdődik"
+            ],
+            [
+              "と<b>め</b>ます",
+              "と<b>ま</b>ります",
+              "megállít — megáll"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "私[わたし]は窓[まど]を開[あ]けます。",
+          "romaji": "Watashi wa mado o akemasu.",
+          "hu": "Kinyitom az ablakot."
+        },
+        {
+          "jp": "窓[まど]が開[あ]きます。",
+          "romaji": "Mado ga akimasu.",
+          "hu": "Kinyílik az ablak."
+        },
+        {
+          "jp": "電気[でんき]を消[け]しました。",
+          "romaji": "Denki o keshimashita.",
+          "hu": "Lekapcsoltam a villanyt."
+        },
+        {
+          "jp": "電気[でんき]が消[き]えました。",
+          "romaji": "Denki ga kiemashita.",
+          "hu": "Kialudt a villany."
+        },
+        {
+          "jp": "ドアを閉[し]めてください。",
+          "romaji": "Doa o shimete kudasai.",
+          "hu": "Kérem, csukja be az ajtót."
+        },
+        {
+          "jp": "ドアが閉[し]まります。ご注意[ちゅうい]ください。",
+          "romaji": "Doa ga shimarimasu. Go-chūi kudasai.",
+          "hu": "Az ajtók záródnak. Kérjük, vigyázzanak!"
+        },
+        {
+          "jp": "授業[じゅぎょう]は九時[くじ]に始[はじ]まります。",
+          "romaji": "Jugyō wa kuji ni hajimarimasu.",
+          "hu": "Az óra kilenckor kezdődik."
+        }
+      ],
+      "notes": [
+        "A kérés (～てください), a szándék (～つもり), a vágy (～たい) csak <b>tárgyas</b> igével értelmes: a tárgyatlan ige nem akaratlagos. ドアを開[あ]けてください ✓ — „ドアが開[あ]いてください\" ✗.",
+        "A vonaton hallod: ドアが閉[し]まります. A bemondó nem azt mondja, „becsukom az ajtót\", hanem azt, „az ajtó záródik\"."
+      ],
+      "mistakes": [
+        {
+          "bad": "窓[まど]を開[あ]きます。",
+          "good": "窓[まど]が開[あ]きます。",
+          "why": "A tárgyatlan ige mellett az, ami változik, が-t kap."
+        },
+        {
+          "bad": "電気[でんき]が消[け]しました。",
+          "good": "電気[でんき]が消[き]えました。",
+          "why": "Ha a villany magától aludt ki, a tárgyatlan 消[き]える kell."
+        }
+      ]
+    },
+    {
+      "title": "～ています (állapot)",
+      "sub": "nyitva van, be van kapcsolva",
+      "pattern": "B が + tárgyatlan ige て-alak + います",
+      "body": "A tárgyatlan ige + <b>ています</b> nem folyamatot jelent, hanem az eredményt: a változás megtörtént, és az állapot most is fennáll.",
+      "more": [
+        "A 12. leckében láttad: a ～ています pillanatnyi változást jelentő igénél az <b>eredmény fennállását</b> fejezi ki. A tárgyatlan igék szinte mind ilyenek: 開[あ]きます (kinyílik — egy pillanat), 開[あ]いています (nyitva van — állapot).",
+        "Ugyanaz az alak tárgyas igével mást jelent: 窓[まど]を開[あ]けています = (valaki) éppen nyitja az ablakot. A különbséget az ige fajtája és a partikula mutatja.",
+        "Ezzel írod le, amit <b>látsz</b>: milyen állapotban van egy tárgy, egy hely, a természet. Hibás árunál, elromlott gépnél, zárt üzletnél ez a természetes forma."
+      ],
+      "tables": [
+        {
+          "caption": "Ugyanaz az alak, két jelentés",
+          "head": [
+            "",
+            "Mondat",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "tárgyas + ています",
+              "まど<b>を</b> あけています。",
+              "Éppen nyitja az ablakot."
+            ],
+            [
+              "tárgyatlan + ています",
+              "まど<b>が</b> あいています。",
+              "Az ablak nyitva van."
+            ]
+          ]
+        },
+        {
+          "caption": "Állapotok",
+          "head": [
+            "Japánul",
+            "Magyarul"
+          ],
+          "rows": [
+            [
+              "あいています",
+              "nyitva van"
+            ],
+            [
+              "しまっています",
+              "zárva van"
+            ],
+            [
+              "ついています",
+              "be van kapcsolva, ég"
+            ],
+            [
+              "きえています",
+              "le van kapcsolva"
+            ],
+            [
+              "こわれています",
+              "el van romolva"
+            ],
+            [
+              "われています",
+              "el van törve"
+            ],
+            [
+              "とまっています",
+              "áll (megállt)"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "窓[まど]が開[あ]いています。",
+          "romaji": "Mado ga aite imasu.",
+          "hu": "Nyitva van az ablak."
+        },
+        {
+          "jp": "店[みせ]が閉[し]まっています。",
+          "romaji": "Mise ga shimatte imasu.",
+          "hu": "Zárva van a bolt."
+        },
+        {
+          "jp": "テレビがついています。",
+          "romaji": "Terebi ga tsuite imasu.",
+          "hu": "Be van kapcsolva a tévé."
+        },
+        {
+          "jp": "このコップは割[わ]れています。",
+          "romaji": "Kono koppu wa warete imasu.",
+          "hu": "Ez a pohár el van törve."
+        },
+        {
+          "jp": "エアコンが壊[こわ]れています。",
+          "romaji": "Eakon ga kowarete imasu.",
+          "hu": "Elromlott a légkondicionáló."
+        },
+        {
+          "jp": "電気[でんき]が消[き]えています。",
+          "romaji": "Denki ga kiete imasu.",
+          "hu": "Le van kapcsolva a villany."
+        }
+      ],
+      "notes": [
+        "A szándékosan létrehozott állapotra más szerkezet való (tárgyas ige + てあります); ezt a 21. leckében tanulod."
+      ],
+      "mistakes": [
+        {
+          "bad": "店[みせ]が閉[し]めています。",
+          "good": "店[みせ]が閉[し]まっています。",
+          "why": "Állapotot a tárgyatlan ige + ています fejez ki."
+        }
+      ]
+    },
+    {
+      "title": "A か B か",
+      "sub": "vagy · -e",
+      "pattern": "A か B (か)",
+      "body": "Két lehetőség között a <b>か</b> áll: „A vagy B\". Igével és a tagadó párjával azt jelenti: „megteszem-e vagy sem\".",
+      "more": [
+        "A <b>か</b> két főnév között „vagy\"-ot jelent, és a második után is állhat. A partikula (で, に, を…) az utolsó elem után következik: バス<b>か</b>電車[でんしゃ]<b>で</b>.",
+        "Tagmondatok között <b>beágyazott kérdést</b> alkot: ～か、～か = „…-e, vagy …-e\". Előtte rövid alak áll. Ilyenkor a főmondat igéje többnyire わかりません, 知[し]りません, 決[き]めます, 聞[き]きます.",
+        "Az ige és tagadó párja: 行[い]くか行[い]かないか = megyek-e vagy sem. Rövidebben: 行[い]くかどうか (25. lecke)."
+      ],
+      "examples": [
+        {
+          "jp": "バスか電車[でんしゃ]で行[い]きます。",
+          "romaji": "Basu ka densha de ikimasu.",
+          "hu": "Busszal vagy vonattal megyek."
+        },
+        {
+          "jp": "行[い]くか行[い]かないか、まだわかりません。",
+          "romaji": "Iku ka ikanai ka, mada wakarimasen.",
+          "hu": "Még nem tudom, megyek-e vagy sem."
+        },
+        {
+          "jp": "コーヒーか紅茶[こうちゃ]か、決[き]めてください。",
+          "romaji": "Kōhī ka kōcha ka, kimete kudasai.",
+          "hu": "Döntse el: kávé vagy tea."
+        },
+        {
+          "jp": "最初[さいしょ]から割[わ]れていたか、後[あと]で割[わ]れたか、わかりません。",
+          "romaji": "Saisho kara warete ita ka, ato de wareta ka, wakarimasen.",
+          "hu": "Nem tudom, eleve törött volt-e, vagy később tört el."
+        },
+        {
+          "jp": "土曜日[どようび]か日曜日[にちようび]に行[い]きましょう。",
+          "romaji": "Doyōbi ka nichiyōbi ni ikimashō.",
+          "hu": "Menjünk szombaton vagy vasárnap!"
+        }
+      ],
+      "notes": [
+        "Ne keverd a mondatvégi か-val (kérdés) és a なにか típusú szavak か-jával (határozatlan): ez a か választást jelöl."
+      ]
+    },
+    {
+      "title": "～に使[つか]います",
+      "sub": "mire való?",
+      "pattern": "főnév + に 使[つか]います · ige szótári alak + とき(に) 使[つか]います",
+      "body": "Ha egy ismeretlen tárgyról azt akarod megtudni, mire szolgál, a kérdés: <b>何[なに]に使[つか]いますか</b>. A <b>に</b> itt a <b>célt</b> jelöli: „mire használjuk?\". A válaszban a cél főnévként áll a に előtt, vagy egy teljes helyzetet adsz meg a 17. leckében tanult とき-vel.",
+      "more": [
+        "Ugyanez a cél-に áll más igék mellett is: 買[か]い物[もの]<b>に</b>便利[べんり]です (bevásárláshoz praktikus), 料理[りょうり]<b>に</b>時間[じかん]がかかります (a főzéshez idő kell).",
+        "Rokon kérdés a <b>どうやって食[た]べますか</b> (hogyan kell enni?): az elkészítés vagy a használat módjára kérdez."
+      ],
+      "examples": [
+        {
+          "jp": "これは何[なに]に使[つか]いますか。",
+          "romaji": "Kore wa nani ni tsukaimasu ka.",
+          "hu": "Ez mire való?"
+        },
+        {
+          "jp": "料理[りょうり]に使[つか]います。",
+          "romaji": "Ryōri ni tsukaimasu.",
+          "hu": "Főzéshez használjuk."
+        },
+        {
+          "jp": "スープを作[つく]るときに使[つか]います。",
+          "romaji": "Sūpu o tsukuru toki ni tsukaimasu.",
+          "hu": "Leveskészítéskor használjuk."
+        },
+        {
+          "jp": "これはどうやって食[た]べますか。",
+          "romaji": "Kore wa dō yatte tabemasu ka.",
+          "hu": "Ezt hogyan kell enni?"
+        }
+      ],
+      "tip": "A válaszban elég a lényeg: パンにつけます (kenyérre kenjük), そのまま食[た]べます (úgy esszük, ahogy van)."
+    },
+    {
+      "title": "～で (összesen)",
+      "sub": "ennyiért, ennyien, ennyi idő alatt",
+      "pattern": "mennyiség + で",
+      "body": "Mennyiség után a <b>で</b> a keretet adja meg: ennyi darab együtt, ennyi ember együtt, ennyi idő alatt.",
+      "more": [
+        "A mennyiség utáni <b>で</b> az <b>egészet</b> zárja keretbe: ennyi darab együttvéve, ennyi ember együtt, ennyi idő alatt, ennyi pénzből. Magyarul többnyire nincs külön szava, vagy az „-ért\", „alatt\", „-an / -en\" felel meg neki.",
+        "Áraknál különösen hasznos: megkülönbözteti a darabárat az összárat. 一[ひと]つ二百円[にひゃくえん]です (darabja kétszáz), 五[いつ]つ<b>で</b>八百円[はっぴゃくえん]です (öt darab együtt nyolcszáz)."
+      ],
+      "tables": [
+        {
+          "caption": "A で eddigi szerepei",
+          "head": [
+            "Szerep",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "eszköz",
+              "バス<b>で</b> いきます"
+            ],
+            [
+              "a cselekvés helye",
+              "えき<b>で</b> あいます"
+            ],
+            [
+              "ok",
+              "かぜ<b>で</b> やすみます"
+            ],
+            [
+              "anyag",
+              "き<b>で</b> つくります"
+            ],
+            [
+              "keret, összeg",
+              "みっつ<b>で</b> 500えんです · ふたり<b>で</b> いきます"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "これは三[みっ]つで五百円[ごひゃくえん]です。",
+          "romaji": "Kore wa mittsu de gohyaku-en desu.",
+          "hu": "Ebből három darab ötszáz jen."
+        },
+        {
+          "jp": "全部[ぜんぶ]でいくらですか。",
+          "romaji": "Zenbu de ikura desu ka.",
+          "hu": "Összesen mennyibe kerül?"
+        },
+        {
+          "jp": "二人[ふたり]で行[い]きます。",
+          "romaji": "Futari de ikimasu.",
+          "hu": "Ketten megyünk."
+        },
+        {
+          "jp": "一時間[いちじかん]で終[お]わります。",
+          "romaji": "Ichijikan de owarimasu.",
+          "hu": "Egy óra alatt véget ér."
+        },
+        {
+          "jp": "五[いつ]つで八百[はっぴゃく]フォリントです。",
+          "romaji": "Itsutsu de happyaku forinto desu.",
+          "hu": "Öt darab nyolcszáz forint."
+        },
+        {
+          "jp": "この本[ほん]は三日[みっか]で読[よ]みました。",
+          "romaji": "Kono hon wa mikka de yomimashita.",
+          "hu": "Ezt a könyvet három nap alatt olvastam el."
+        }
+      ]
+    },
+    {
+      "title": "どちらか・どちらも",
+      "sub": "valamelyik · mindkettő",
+      "pattern": "どちらか + állítás · どちらも + állítás / tagadás",
+      "body": "Kettő közül: <b>どちらか</b> = az egyik, valamelyik; <b>どちらも</b> = mindkettő, tagadással egyik sem.",
+      "more": [
+        "A <b>どちら</b> (melyik a kettő közül?) ugyanúgy kap か-t és も-t, mint a többi kérdőszó. <b>どちらか</b> = az egyik, valamelyik. <b>どちらも</b> + állítás = mindkettő; + tagadás = egyik sem.",
+        "Három vagy több dolog esetén ugyanez a <b>どれ</b>-vel megy: <b>どれか</b> (valamelyik), <b>どれも</b> (mindegyik / egyik sem)."
+      ],
+      "tables": [
+        {
+          "caption": "Kérdőszó + か / も",
+          "head": [
+            "Kérdőszó",
+            "+ か",
+            "+ も (állító)",
+            "+ も (tagadó)"
+          ],
+          "rows": [
+            [
+              "どちら (kettőből)",
+              "どちらか — az egyik",
+              "どちらも — mindkettő",
+              "どちらも — egyik sem"
+            ],
+            [
+              "どれ (többől)",
+              "どれか — valamelyik",
+              "どれも — mindegyik",
+              "どれも — egyik sem"
+            ],
+            [
+              "なに",
+              "なにか — valami",
+              "—",
+              "なにも — semmi"
+            ],
+            [
+              "だれ",
+              "だれか — valaki",
+              "—",
+              "だれも — senki"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "どちらか一[ひと]つ選[えら]んでください。",
+          "romaji": "Dochira ka hitotsu erande kudasai.",
+          "hu": "Válasszon egyet a kettő közül."
+        },
+        {
+          "jp": "どちらもおいしいです。",
+          "romaji": "Dochira mo oishii desu.",
+          "hu": "Mindkettő finom."
+        },
+        {
+          "jp": "どちらも好[す]きじゃありません。",
+          "romaji": "Dochira mo suki ja arimasen.",
+          "hu": "Egyiket sem szeretem."
+        },
+        {
+          "jp": "どれも同[おな]じ値段[ねだん]です。",
+          "romaji": "Dore mo onaji nedan desu.",
+          "hu": "Mindegyiknek ugyanaz az ára."
+        },
+        {
+          "jp": "どれか一[ひと]つください。",
+          "romaji": "Dore ka hitotsu kudasai.",
+          "hu": "Kérek egyet valamelyikből."
+        }
+      ]
+    },
+    {
+      "title": "～という",
+      "sub": "… nevű",
+      "pattern": "A という B",
+      "body": "Ha a másik valószínűleg nem ismeri a nevet (vagy te nem ismered), a <b>という</b> kapcsolja a nevet a főnévhez: „egy A nevű B\".",
+      "more": [
+        "A <b>～という</b> szó szerint: „…-nak mondott\". A név áll elöl, a fajtát jelölő főnév hátul: メーゼシュカラーチ<b>という</b>クッキー. Akkor használod, ha a nevet a másik (vagy te magad) <b>nem ismeri</b>.",
+        "Ismert névnél nincs rá szükség: 東京[とうきょう]は大[おお]きい町[まち]です. Ha viszont azt mondod: 東京[とうきょう]<b>という</b>町[まち], azzal jelzed: „egy Tokió nevű város\" — feltételezed, hogy a másik nem hallott róla.",
+        "Rákérdezés: <b>何[なん]という</b> + főnév (mi a neve ennek a …?). Önálló mondatként: これは日本語[にほんご]で何[なん]と言[い]いますか (hogy mondják ezt japánul?)."
+      ],
+      "examples": [
+        {
+          "jp": "「さくら」というレストランを知[し]っていますか。",
+          "romaji": "\"Sakura\" to iu resutoran o shitte imasu ka.",
+          "hu": "Ismered a Szakura nevű éttermet?"
+        },
+        {
+          "jp": "これは何[なん]という花[はな]ですか。",
+          "romaji": "Kore wa nan to iu hana desu ka.",
+          "hu": "Mi a neve ennek a virágnak?"
+        },
+        {
+          "jp": "田中[たなか]さんという人[ひと]から電話[でんわ]がありました。",
+          "romaji": "Tanaka-san to iu hito kara denwa ga arimashita.",
+          "hu": "Egy Tanaka nevű ember telefonált."
+        },
+        {
+          "jp": "これはメーゼシュカラーチというクッキーです。",
+          "romaji": "Kore wa mēzeshukarāchi to iu kukkī desu.",
+          "hu": "Ez a mézeskalács nevű sütemény."
+        },
+        {
+          "jp": "これは日本語[にほんご]で何[なん]と言[い]いますか。",
+          "romaji": "Kore wa nihongo de nan to iimasu ka.",
+          "hu": "Hogy mondják ezt japánul?"
+        }
+      ],
+      "notes": [
+        "Beszédben a という helyett gyakran っていう hangzik: 田中[たなか]さんっていう人[ひと]."
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "これ、かわいいですね。",
+      "romaji": "Kore, kawaii desu ne.",
+      "hu": "Ez de aranyos!"
+    },
+    {
+      "jp": "どう違[ちが]いますか。",
+      "romaji": "Dō chigaimasu ka.",
+      "hu": "Miben különböznek?"
+    },
+    {
+      "jp": "半分[はんぶん]でもいいですか。",
+      "romaji": "Hanbun demo ii desu ka.",
+      "hu": "A felét is megvehetem?"
+    },
+    {
+      "jp": "これ、着[き]てみてもいいですか。",
+      "romaji": "Kore, kite mite mo ii desu ka.",
+      "hu": "Ezt felpróbálhatom?"
+    },
+    {
+      "jp": "さっき買[か]ったんですが…。",
+      "romaji": "Sakki katta n desu ga…",
+      "hu": "Az előbb vettem, de…",
+      "note": "A reklamáció nyitánya; a baj megnevezése ezután jön."
+    },
+    {
+      "jp": "取[と]り替[か]えてもらえますか。",
+      "romaji": "Torikaete moraemasu ka.",
+      "hu": "Ki tudná cserélni?"
+    },
+    {
+      "jp": "壊[こわ]れているんです。",
+      "romaji": "Kowarete iru n desu.",
+      "hu": "El van romolva."
+    },
+    {
+      "jp": "よく見[み]て選[えら]んでください。",
+      "romaji": "Yoku mite erande kudasai.",
+      "hu": "Nézze meg jól, és válasszon!"
+    }
+  ],
+  "words": [
+    {
+      "title": "Igepárok: tárgyas — tárgyatlan",
+      "note": "Az első alak mellett を, a második mellett が áll.",
+      "items": [
+        {
+          "jp": "開[あ]けます — 開[あ]きます",
+          "romaji": "akemasu — akimasu",
+          "hu": "kinyit — kinyílik",
+          "say": "あけます、あきます"
+        },
+        {
+          "jp": "閉[し]めます — 閉[し]まります",
+          "romaji": "shimemasu — shimarimasu",
+          "hu": "becsuk — becsukódik",
+          "say": "しめます、しまります"
+        },
+        {
+          "jp": "つけます — つきます",
+          "romaji": "tsukemasu — tsukimasu",
+          "hu": "bekapcsol — bekapcsolódik",
+          "say": "つけます、つきます"
+        },
+        {
+          "jp": "消[け]します — 消[き]えます",
+          "romaji": "keshimasu — kiemasu",
+          "hu": "lekapcsol — kialszik",
+          "say": "けします、きえます"
+        },
+        {
+          "jp": "壊[こわ]します — 壊[こわ]れます",
+          "romaji": "kowashimasu — kowaremasu",
+          "hu": "elront — elromlik",
+          "say": "こわします、こわれます"
+        },
+        {
+          "jp": "割[わ]ります — 割[わ]れます",
+          "romaji": "warimasu — waremasu",
+          "hu": "eltör — eltörik",
+          "say": "わります、われます"
+        },
+        {
+          "jp": "入[い]れます — 入[はい]ります",
+          "romaji": "iremasu — hairimasu",
+          "hu": "betesz — bemegy",
+          "say": "いれます、はいります"
+        },
+        {
+          "jp": "出[だ]します — 出[で]ます",
+          "romaji": "dashimasu — demasu",
+          "hu": "kivesz — kijön",
+          "say": "だします、でます"
+        },
+        {
+          "jp": "始[はじ]めます — 始[はじ]まります",
+          "romaji": "hajimemasu — hajimarimasu",
+          "hu": "elkezd — elkezdődik",
+          "say": "はじめます、はじまります"
+        },
+        {
+          "jp": "止[と]めます — 止[と]まります",
+          "romaji": "tomemasu — tomarimasu",
+          "hu": "megállít — megáll",
+          "say": "とめます、とまります"
+        }
+      ]
+    },
+    {
+      "title": "Ha baj van az áruval",
+      "items": [
+        {
+          "jp": "破[やぶ]れています",
+          "romaji": "yaburete imasu",
+          "hu": "el van szakadva"
+        },
+        {
+          "jp": "汚[よご]れています",
+          "romaji": "yogorete imasu",
+          "hu": "piszkos"
+        },
+        {
+          "jp": "折[お]れています",
+          "romaji": "orete imasu",
+          "hu": "el van törve (hosszú tárgy)"
+        },
+        {
+          "jp": "穴[あな]が開[あ]いています",
+          "romaji": "ana ga aite imasu",
+          "hu": "lyukas"
+        },
+        {
+          "jp": "きずがついています",
+          "romaji": "kizu ga tsuite imasu",
+          "hu": "karcos, sérült"
+        },
+        {
+          "jp": "ひびが入[はい]っています",
+          "romaji": "hibi ga haitte imasu",
+          "hu": "megrepedt"
+        }
+      ]
+    },
+    {
+      "title": "A piacon",
+      "items": [
+        {
+          "jp": "市場[いちば]",
+          "romaji": "ichiba",
+          "hu": "piac"
+        },
+        {
+          "jp": "値段[ねだん]",
+          "romaji": "nedan",
+          "hu": "ár"
+        },
+        {
+          "jp": "はちみつ",
+          "romaji": "hachimitsu",
+          "hu": "méz"
+        },
+        {
+          "jp": "お土産[みやげ]",
+          "romaji": "o-miyage",
+          "hu": "ajándék (útról)"
+        },
+        {
+          "jp": "選[えら]びます",
+          "romaji": "erabimasu",
+          "hu": "kiválaszt"
+        },
+        {
+          "jp": "取[と]り替[か]えます",
+          "romaji": "torikaemasu",
+          "hu": "kicserél"
+        },
+        {
+          "jp": "違[ちが]います",
+          "romaji": "chigaimasu",
+          "hu": "különbözik; nem úgy van"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Miért „eltört\", és miért nem „eltörtem\"?",
+      "text": "A japán beszélő szívesebben írja le, <b>mi történt</b>, mint azt, <b>ki tette</b>. Ha elejtesz egy tányért, a természetes mondat: お皿[さら]が割[わ]れました („a tányér eltört\") — a felelősséget a bocsánatkérés fejezi ki, nem az ige. Ugyanígy hibás árunál sem azt mondod, hogy „önök rosszat adtak\", hanem azt, hogy „el van romolva\". Ez nem kibúvó, hanem tapintat: a helyzetet nevezi meg, nem a bűnöst."
+    },
+    {
+      "title": "Ki köszön kinek?",
+      "text": "Magyarországon köszönünk, ha belépünk egy boltba, a liftbe, a lépcsőházba, ismeretleneknek is. Japánban az ismerősök, szomszédok, kollégák sokat köszönnek egymásnak, de <b>ismeretlenek alig</b>. A boltban az eladó hangosan köszönt (いらっしゃいませ), a vevő viszont nem válaszol. Ez nem udvariatlanság: a két szerep más."
+    },
+    {
+      "title": "Reklamálni csendesen",
+      "text": "A japán boltban a reklamáció halkan, szinte bocsánatkérő hangon kezdődik: すみません、さっき買[か]ったんですが…, és a vevő csak leírja a hibát. Az eladó többnyire azonnal elnézést kér (申[もう]し訳[わけ]ございません), és cserét vagy visszatérítést ajánl. Felemelt hang, követelés ritka; aki így tesz, önmagát hozza kínos helyzetbe."
+    }
+  ],
+  "reading": {
+    "title": "市場[いちば]で",
+    "titleHu": "A piacon",
+    "text": [
+      {
+        "jp": "今日[きょう]、アンナさんと「ナジチャルノク」という市場[いちば]へ行[い]きました。",
+        "hu": "Ma Annával a Nagycsarnok nevű piacra mentünk."
+      },
+      {
+        "jp": "九時[くじ]に着[つ]きましたが、ドアはもう開[あ]いていました。",
+        "hu": "Kilenckor értünk oda, de az ajtó már nyitva volt."
+      },
+      {
+        "jp": "一階[いっかい]には野菜[やさい]や果物[くだもの]の店[みせ]が並[なら]んでいます。",
+        "hu": "A földszinten zöldség- és gyümölcsárusok sorakoznak."
+      },
+      {
+        "jp": "赤[あか]い粉[こな]を売[う]っている店[みせ]がありました。",
+        "hu": "Volt egy bolt, ahol piros port árultak.",
+        "par": true
+      },
+      {
+        "jp": "パプリカという調味料[ちょうみりょう]で、スープに使[つか]います。",
+        "hu": "Paprikának hívják ezt a fűszert, levesbe használják."
+      },
+      {
+        "jp": "辛[から]いか甘[あま]いか、わかりませんでした。聞[き]いてみました。どちらもありました。",
+        "hu": "Nem tudtam, csípős-e vagy édes. Megkérdeztem. Mindkettő volt."
+      },
+      {
+        "jp": "わたしは甘[あま]いのを三[みっ]つ買[か]いました。三[みっ]つで二千[にせん]フォリントでした。",
+        "hu": "Az édesből vettem hármat. A három összesen kétezer forint volt."
+      },
+      {
+        "jp": "店[みせ]を出[で]るとき、かばんが開[あ]いていました。アンナさんがすぐ閉[し]めました。",
+        "hu": "Amikor kijöttünk a boltból, nyitva volt a táskám. Anna rögtön becsukta.",
+        "par": true
+      }
+    ],
+    "words": [
+      {
+        "jp": "市場[いちば]",
+        "hu": "piac"
+      },
+      {
+        "jp": "並[なら]びます",
+        "hu": "sorakozik"
+      },
+      {
+        "jp": "粉[こな]",
+        "hu": "por"
+      },
+      {
+        "jp": "売[う]ります",
+        "hu": "árul"
+      },
+      {
+        "jp": "調味料[ちょうみりょう]",
+        "hu": "fűszer, ízesítő"
+      },
+      {
+        "jp": "辛[から]い",
+        "hu": "csípős"
+      },
+      {
+        "jp": "甘[あま]い",
+        "hu": "édes"
+      },
+      {
+        "jp": "フォリント",
+        "hu": "forint"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Milyen volt az ajtó, amikor odaértek?",
+        "a": "Már nyitva volt",
+        "wrong": [
+          "Még zárva volt",
+          "Éppen akkor nyitották ki",
+          "Nem találták meg"
+        ],
+        "why": "ドアはもう開[あ]いていました: a tárgyatlan 開[あ]きます + ています az állapotot írja le (nyitva van)."
+      },
+      {
+        "q": "Mire használják a paprikát a szöveg szerint?",
+        "a": "Levesbe",
+        "wrong": [
+          "Süteménybe",
+          "Teába",
+          "Gyümölcs mellé"
+        ],
+        "why": "スープに使[つか]います: a に itt a felhasználás célját jelöli."
+      },
+      {
+        "q": "Mit vett Jui?",
+        "a": "Három édes paprikát",
+        "wrong": [
+          "Három csípős paprikát",
+          "Egy édeset és két csípőset",
+          "Csak megnézte, nem vett"
+        ],
+        "why": "甘[あま]いのを三[みっ]つ買[か]いました: a の a „paprika\" szó helyén áll."
+      },
+      {
+        "q": "Mennyit fizetett Jui?",
+        "a": "A háromért összesen kétezer forintot",
+        "wrong": [
+          "Darabjáért kétezer forintot",
+          "A háromért összesen háromezer forintot",
+          "Darabjáért kétszáz forintot"
+        ],
+        "why": "三[みっ]つで二千[にせん]フォリントでした: a mennyiség utáni で = „összesen ennyiért\"."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Kinyitom az ablakot.\" Mi hiányzik?",
+      "jp": "窓[まど]＿開[あ]けます。",
+      "a": "を",
+      "wrong": [
+        "が",
+        "に",
+        "で"
+      ],
+      "why": "A 開[あ]けます tárgyas ige: a tárgya を-t kap."
+    },
+    {
+      "point": 1,
+      "q": "„Kinyílik az ablak.\" Mi hiányzik?",
+      "jp": "窓[まど]＿開[あ]きます。",
+      "a": "が",
+      "wrong": [
+        "を",
+        "に",
+        "で"
+      ],
+      "why": "A 開[あ]きます tárgyatlan: ami változik, が-t kap."
+    },
+    {
+      "point": 1,
+      "q": "Melyik ige tárgyatlan (magától történik)?",
+      "a": "消[き]える",
+      "wrong": [
+        "消[け]す",
+        "開[あ]ける",
+        "閉[し]める"
+      ],
+      "why": "消[け]す = lekapcsol, 消[き]える = kialszik."
+    },
+    {
+      "point": 2,
+      "q": "„Zárva van a bolt.\" Mi hiányzik?",
+      "jp": "店[みせ]が＿います。",
+      "a": "閉[し]まって",
+      "wrong": [
+        "閉[し]めて",
+        "閉[し]まり",
+        "閉[し]まった"
+      ],
+      "why": "Állapot: tárgyatlan ige (閉[し]まります) て-alakja + います."
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent: テレビがついています。",
+      "a": "Be van kapcsolva a tévé.",
+      "wrong": [
+        "Bekapcsolom a tévét.",
+        "Elromlott a tévé.",
+        "Ki van kapcsolva a tévé."
+      ],
+      "why": "Tárgyatlan ige + ています: fennálló állapot."
+    },
+    {
+      "point": 3,
+      "q": "„Busszal vagy vonattal megyek.\" Mi hiányzik?",
+      "jp": "バス＿電車[でんしゃ]で行[い]きます。",
+      "a": "か",
+      "wrong": [
+        "と",
+        "も",
+        "を"
+      ],
+      "why": "A か B = A vagy B."
+    },
+    {
+      "point": 5,
+      "q": "„Ebből három darab ötszáz jen.\" Mi hiányzik?",
+      "jp": "これは三[みっ]つ＿五百円[ごひゃくえん]です。",
+      "a": "で",
+      "wrong": [
+        "に",
+        "を",
+        "が"
+      ],
+      "why": "Mennyiség + で: ennyi együtt."
+    },
+    {
+      "point": 6,
+      "q": "„Mindkettő finom.\" Mi hiányzik?",
+      "jp": "＿おいしいです。",
+      "a": "どちらも",
+      "wrong": [
+        "どちらか",
+        "どちらが",
+        "どれか"
+      ],
+      "why": "どちらも = mindkettő."
+    },
+    {
+      "point": 7,
+      "q": "„Mi a neve ennek a virágnak?\" Mi hiányzik?",
+      "jp": "これは何[なん]＿花[はな]ですか。",
+      "a": "という",
+      "wrong": [
+        "といい",
+        "とか",
+        "のと"
+      ],
+      "why": "A という B: „A nevű B\"."
+    },
+    {
+      "point": 1,
+      "q": "Melyik mondat jelenti: „Lekapcsoltam a villanyt.\"",
+      "a": "電気[でんき]を消[け]しました。",
+      "wrong": [
+        "電気[でんき]が消[き]えました。",
+        "電気[でんき]が消[き]えています。",
+        "電気[でんき]をつけました。"
+      ],
+      "why": "Én tettem: tárgyas ige (消[け]します) を-val."
+    },
+    {
+      "point": 1,
+      "q": "„Kialudt a villany.\" (magától) Melyik a helyes?",
+      "a": "電気[でんき]が消[き]えました。",
+      "wrong": [
+        "電気[でんき]を消[け]しました。",
+        "電気[でんき]が消[け]しました。",
+        "電気[でんき]を消[き]えました。"
+      ],
+      "why": "Magától történt: tárgyatlan ige (消[き]える) + が."
+    },
+    {
+      "point": 1,
+      "q": "Melyik ige tárgyas (valaki csinálja)?",
+      "a": "閉[し]めます",
+      "wrong": [
+        "閉[し]まります",
+        "開[あ]きます",
+        "始[はじ]まります"
+      ],
+      "why": "A 閉[し]めます mellett tárgy áll: ドアを閉[し]めます."
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent: 窓[まど]が開[あ]いています。",
+      "a": "Az ablak nyitva van.",
+      "wrong": [
+        "Valaki éppen nyitja az ablakot.",
+        "Az ablak ki fog nyílni.",
+        "Nyisd ki az ablakot!"
+      ],
+      "why": "Tárgyatlan ige + ています = fennálló állapot."
+    },
+    {
+      "point": 1,
+      "q": "Melyik mondat helyes kérésként?",
+      "a": "ドアを開[あ]けてください。",
+      "wrong": [
+        "ドアが開[あ]いてください。",
+        "ドアを開[あ]いてください。",
+        "ドアが開[あ]けてください。"
+      ],
+      "why": "Kérni csak akaratlagos (tárgyas) cselekvést lehet."
+    },
+    {
+      "point": 2,
+      "q": "Hibás árut vettél. Melyik a legtermészetesebb?",
+      "a": "すみません、これ、壊[こわ]れているんですが…。",
+      "wrong": [
+        "あなたがこれを壊[こわ]しました。",
+        "これを壊[こわ]してください。",
+        "これは壊[こわ]しています。"
+      ],
+      "why": "A reklamáció a helyzetet írja le tárgyatlan igével, nem vádol."
+    },
+    {
+      "point": 5,
+      "q": "„Öt darab nyolcszáz forint.\" Mi hiányzik?",
+      "jp": "五[いつ]つ＿八百[はっぴゃく]フォリントです。",
+      "a": "で",
+      "wrong": [
+        "に",
+        "を",
+        "が"
+      ],
+      "why": "A mennyiség utáni で az összeget, a keretet adja meg."
+    },
+    {
+      "point": 6,
+      "q": "Mit jelent: どれも好[す]きじゃありません。",
+      "a": "Egyiket sem szeretem.",
+      "wrong": [
+        "Mindegyiket szeretem.",
+        "Valamelyiket szeretem.",
+        "Melyiket szereted?"
+      ],
+      "why": "どれも + tagadás = „egyik sem\"."
+    },
+    {
+      "point": 4,
+      "q": "Egy ismeretlen konyhai eszközt látsz. Hogyan kérdezed meg, mire való?",
+      "a": "これは何[なに]に使[つか]いますか。",
+      "wrong": [
+        "これは何[なに]を使[つか]いますか。",
+        "これは何[なに]が使[つか]いますか。",
+        "これは何[なに]で使[つか]いますか。"
+      ],
+      "why": "A cél に-jével kérdezel: „mire használjuk?\"."
+    },
+    {
+      "point": 7,
+      "q": "Mikor használod a ～という szerkezetet?",
+      "a": "ha a nevet a másik (vagy te) valószínűleg nem ismeri",
+      "wrong": [
+        "ha valaki idézetet mond",
+        "ha a név nagyon híres",
+        "csak emberek nevénél"
+      ],
+      "why": "A という ismeretlen nevet kapcsol a fajtát jelölő főnévhez."
+    },
+    {
+      "point": 1,
+      "q": "A japán vonaton ezt hallod: ドアが閉[し]まります。 Mit jelent?",
+      "a": "Az ajtók záródnak.",
+      "wrong": [
+        "Csukja be az ajtót!",
+        "Az ajtó zárva van.",
+        "Ki fogom nyitni az ajtót."
+      ],
+      "why": "Tárgyatlan ige jelen időben: a változás most következik be."
+    }
+  ]
+}

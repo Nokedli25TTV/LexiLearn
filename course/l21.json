@@ -1,0 +1,1262 @@
+{
+  "id": "l21",
+  "no": 21,
+  "book": "Dekiru 1",
+  "title": "Minden készen áll",
+  "lead": "Megmondod, mit milyenné teszel, leírod, mi van szándékosan előkészítve, megnevezel dolgokat, visszaadod, amit más mondott, és végigvezetsz valakit egy bemutatón.",
+  "cando": [
+    "Megkérsz valakit, hogy tegyen valamit halkabbá, világosabbá, rövidebbé.",
+    "Leírod, mi van előkészítve egy teremben, és mi van kiírva.",
+    "Megmondod, minek hívnak valamit, és megkérdezed egy szó jelentését.",
+    "Visszaadod, amit más mondott vagy kérdezett."
+  ],
+  "intro": [
+    "A 18. leckében megtanultad, hogyan <b>lesz</b> valami valamilyen: 寒[さむ]くなります, 元気[げんき]になります. Ott a változás magától történt. Ebben a leckében a párját tanulod meg: valaki <b>szándékosan megváltoztat</b> valamit — lehalkítja a tévét, rendbe teszi a szobát, félbevágja a tortát. Az ige a なります helyett します, a kapcsolódás ugyanaz.",
+    "A második téma az <b>előkészített állapot</b>. A 20. leckében a tárgyatlan ige + ています alakkal azt írtad le, amit látsz: nyitva van az ajtó. Most azt is ki tudod fejezni, hogy valaki <b>okkal, szándékosan</b> hagyta így: a tárgyas ige て-alakja után あります áll. Egy feldíszített terem, egy megterített asztal, egy kiírt név — mind ～てあります.",
+    "A harmadik téma az <b>idézés</b>. A と partikula azt jelöli meg, amit mondanak, kérdeznek, írnak, vagy aminek neveznek valamit. Ezzel mondod meg, minek hívnak egy tárgyat, hogyan mondanak valamit japánul, és mit mondott a tanárod. A lecke helyzete egy iskolai bemutató: közben megtanulod, hogyan vezetsz végig valakit lépésről lépésre egy műveleten."
+  ],
+  "dialogue": {
+    "title": "Japán nap az iskolában",
+    "scene": "Anna iskolájában japán napot tartanak. Jui origamit fog tanítani az osztálynak; Anna megmutatja neki az előkészített termet.",
+    "lines": [
+      {
+        "who": "Anna",
+        "jp": "教室[きょうしつ]はここです。もう準備[じゅんび]がしてありますよ。",
+        "romaji": "Kyōshitsu wa koko desu. Mō junbi ga shite arimasu yo.",
+        "hu": "Ez a terem. Már minden elő van készítve."
+      },
+      {
+        "who": "Jui",
+        "jp": "わあ、壁[かべ]に日本[にほん]の写真[しゃしん]がたくさんはってありますね。",
+        "romaji": "Wā, kabe ni Nihon no shashin ga takusan hatte arimasu ne.",
+        "hu": "Hű, a falra rengeteg japán fénykép van kitéve!"
+      },
+      {
+        "who": "Anna",
+        "jp": "ええ。黒板[こくばん]には「ようこそ」と書[か]いてあります。",
+        "romaji": "Ē. Kokuban ni wa \"yōkoso\" to kaite arimasu.",
+        "hu": "Igen. A táblára pedig az van írva: „Isten hozott\"."
+      },
+      {
+        "who": "Jui",
+        "jp": "机[つくえ]の上[うえ]に置[お]いてある紙[かみ]は何[なん]ですか。",
+        "romaji": "Tsukue no ue ni oite aru kami wa nan desu ka.",
+        "hu": "Mi az a papír, ami a padokra van téve?"
+      },
+      {
+        "who": "Anna",
+        "jp": "折[お]り紙[がみ]です。先生[せんせい]が「一人[ひとり]三枚[さんまい]です」と言[い]いました。",
+        "romaji": "Origami desu. Sensei ga \"hitori sanmai desu\" to iimashita.",
+        "hu": "Origamipapír. A tanár azt mondta: „Fejenként három lap.\""
+      },
+      {
+        "who": "Jui",
+        "jp": "「オリガミ」って、ハンガリー語[ご]で何[なん]といいますか。",
+        "romaji": "\"Origami\" tte, Hangarī-go de nan to iimasu ka.",
+        "hu": "Az „origamit\" hogy mondják magyarul?"
+      },
+      {
+        "who": "Anna",
+        "jp": "ハンガリー語[ご]でも「オリガミ」といいます。同[おな]じですよ。",
+        "romaji": "Hangarī-go demo \"origami\" to iimasu. Onaji desu yo.",
+        "hu": "Magyarul is origaminak mondjuk. Ugyanaz."
+      },
+      {
+        "who": "Jui",
+        "jp": "そうですか。じゃあ、始[はじ]めましょうか。ちょっと暗[くら]いですね。",
+        "romaji": "Sō desu ka. Jā, hajimemashō ka. Chotto kurai desu ne.",
+        "hu": "Tényleg? Akkor kezdjük? Egy kicsit sötét van."
+      },
+      {
+        "who": "Anna",
+        "jp": "電気[でんき]をつけて、明[あか]るくしますね。みなさん、静[しず]かにしてください。",
+        "romaji": "Denki o tsukete, akaruku shimasu ne. Mina-san, shizuka ni shite kudasai.",
+        "hu": "Felkapcsolom a villanyt, hogy világosabb legyen. Figyelem, maradjatok csendben!"
+      },
+      {
+        "who": "Jui",
+        "jp": "まず、紙[かみ]を三角[さんかく]にします。次[つぎ]に、もう少[すこ]し小[ちい]さくします。",
+        "romaji": "Mazu, kami o sankaku ni shimasu. Tsugi ni, mō sukoshi chiisaku shimasu.",
+        "hu": "Először háromszöget hajtunk a papírból. Utána még egy kicsit kisebbre hajtjuk."
+      },
+      {
+        "who": "Jui",
+        "jp": "最後[さいご]に、ここを開[ひら]きます。はい、できました。これは「つる」といいます。",
+        "romaji": "Saigo ni, koko o hirakimasu. Hai, dekimashita. Kore wa \"tsuru\" to iimasu.",
+        "hu": "Végül itt szétnyitjuk. Tessék, kész! Ezt úgy hívják: curu, vagyis daru."
+      }
+    ],
+    "notes": [
+      "A <b>準備[じゅんび]がしてあります</b> a します て-alakjából készült: „az előkészület meg van téve\", vagyis minden készen áll.",
+      "A <b>置[お]いてある紙[かみ]</b> jelzős szerkezet: a てあります rövid alakja (てある) a főnév elé kerül — „a padra tett papír\".",
+      "A <b>「…」と書[か]いてあります</b> két mai mintát kapcsol össze: az idéző と megmondja, <i>mi</i> áll a táblán, a てあります pedig azt, hogy valaki odaírta.",
+      "A <b>って</b> a beszélt nyelv idézője: 「オリガミ」って = 「オリガミ」というのは. Jui egy szóra kérdez rá vele.",
+      "Jui a bemutatót <b>まず</b> (először), <b>次[つぎ]に</b> (utána), <b>最後[さいご]に</b> (végül) szavakkal tagolja. Hosszabb műveletnél közéjük kerül a <b>それから</b> (azután) is.",
+      "A <b>静[しず]かにしてください</b> szó szerint „tegyétek csendessé\": な-melléknév + にします, kérés alakban."
+    ]
+  },
+  "points": [
+    {
+      "title": "～くします・～にします",
+      "sub": "valamilyenné tesz",
+      "pattern": "い → くします · な-melléknév + にします",
+      "body": "A <b>します</b> itt azt jelenti: valaki szándékosan megváltoztat valamit. Ugyanúgy kapcsolódik, mint a なります: い-melléknévnél <b>く</b>, な-melléknévnél <b>に</b>.",
+      "more": [
+        "A します ebben a szerkezetben nem „csinál\", hanem „<b>tesz valamilyenné</b>\". Amit megváltoztatsz, を-t kap; a melléknév ugyanúgy alakul, mint a なります előtt: az い-melléknév い-je く-ra vált (小[ちい]さい → 小[ちい]さく), a な-melléknév に-t kap (静[しず]か → 静[しず]かに).",
+        "A leggyakrabban <b>kérésben</b> hallod: ～くしてください, ～にしてください. Így kéred, hogy valamin változtassanak: a fodrásznál rövidebbre, az étteremben csípősebbre, a boltban olcsóbbra. A <b>もう少[すこ]し</b> („még egy kicsit\") finomítja a kérést.",
+        "A なります és a します párban jár: aki します-t mond, az a cselekvőt is odaérti; aki なります-t, az csak az eredményt nevezi meg."
+      ],
+      "tables": [
+        {
+          "caption": "Magától lesz — valaki teszi",
+          "head": [
+            "",
+            "Magától változik",
+            "Valaki megváltoztatja"
+          ],
+          "rows": [
+            [
+              "い-melléknév",
+              "へや<b>が</b> あかる<b>く</b> なります",
+              "へや<b>を</b> あかる<b>く</b> します"
+            ],
+            [
+              "な-melléknév",
+              "へや<b>が</b> きれい<b>に</b> なります",
+              "へや<b>を</b> きれい<b>に</b> します"
+            ],
+            [
+              "főnév",
+              "むすこ<b>が</b> いしゃ<b>に</b> なります",
+              "むすこ<b>を</b> いしゃ<b>に</b> します"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "部屋[へや]を明[あか]るくします。",
+          "romaji": "Heya o akaruku shimasu.",
+          "hu": "Világosabbá teszem a szobát."
+        },
+        {
+          "jp": "テレビの音[おと]を小[ちい]さくしてください。",
+          "romaji": "Terebi no oto o chiisaku shite kudasai.",
+          "hu": "Kérem, halkítsa le a tévét."
+        },
+        {
+          "jp": "部屋[へや]をきれいにしました。",
+          "romaji": "Heya o kirei ni shimashita.",
+          "hu": "Rendbe tettem a szobát."
+        },
+        {
+          "jp": "髪[かみ]を短[みじか]くしました。",
+          "romaji": "Kami o mijikaku shimashita.",
+          "hu": "Rövidre vágattam a hajam."
+        },
+        {
+          "jp": "もう少[すこ]し安[やす]くしてください。",
+          "romaji": "Mō sukoshi yasuku shite kudasai.",
+          "hu": "Kérem, adja egy kicsit olcsóbban."
+        },
+        {
+          "jp": "字[じ]を大[おお]きくします。",
+          "romaji": "Ji o ōkiku shimasu.",
+          "hu": "Nagyobbra veszem a betűket."
+        }
+      ],
+      "notes": [
+        "A <b>静[しず]かにしてください</b> („maradjanak csendben\") és a <b>きれいにしてください</b> („tegyék rendbe\") szinte állandó kifejezés.",
+        "Az いい alakja itt is rendhagyó: <b>よく</b>します. 味[あじ]をよくします = „javít az ízén\".",
+        "Emberrel kapcsolatban a ～くします a bánásmódot írja le: 子[こ]どもに優[やさ]しくします = „kedvesen bánik a gyerekkel\"."
+      ],
+      "mistakes": [
+        {
+          "bad": "部屋[へや]が明[あか]るくします。",
+          "good": "部屋[へや]を明[あか]るくします。",
+          "why": "Amit megváltoztatsz, を-t kap. A が a なります mellé való: 部屋[へや]が明[あか]るくなります."
+        },
+        {
+          "bad": "きれいくします。",
+          "good": "きれいにします。",
+          "why": "A きれい な-melléknév, hiába végződik い-re: に kell."
+        },
+        {
+          "bad": "音[おと]を小[ちい]さいにしてください。",
+          "good": "音[おと]を小[ちい]さくしてください。",
+          "why": "Az い-melléknév い-je く-ra vált, に nem kerül mellé."
+        }
+      ],
+      "tip": "なります: magától lesz olyan (部屋[へや]が明[あか]るくなります). します: valaki teszi olyanná (部屋[へや]を明[あか]るくします)."
+    },
+    {
+      "title": "főnév + にします",
+      "sub": "valamivé tesz",
+      "pattern": "A を B にします",
+      "body": "Főnévvel ugyanez: valamit valamivé alakítasz, vagy valamilyen értékre állítasz. (A „ezt választom\" jelentésű にします ennek rokona.)",
+      "more": [
+        "Az <b>A を B にします</b> három helyzetben fordul elő. <b>Átalakítás</b>: valamiből valami mást csinálsz (部屋[へや]を子[こ]ども部屋[べや]にします). <b>Beállítás</b>: időpontot, árat, méretet, színt határozol meg (会議[かいぎ]を三時[さんじ]からにします). <b>Választás</b>: a 13. leckéből ismert コーヒーにします — itt a を-s rész többnyire kimarad, mert a helyzetből világos.",
+        "A színek közül az い-melléknevek く-t kapnak (赤[あか]くします), a főnévi színnevek に-t: 茶色[ちゃいろ]にします, 緑[みどり]にします, ピンクにします.",
+        "Emberre is mondható: 息子[むすこ]を医者[いしゃ]にします („orvost nevel a fiából\"). A párja なります-szal: 息子[むすこ]が医者[いしゃ]になります („a fia orvos lesz\")."
+      ],
+      "tables": [
+        {
+          "caption": "A にします három arca",
+          "head": [
+            "Mire való?",
+            "Példa",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "átalakítás",
+              "ケーキを はんぶん<b>に</b> します",
+              "félbevágja a tortát"
+            ],
+            [
+              "beállítás",
+              "パーティーを どようび<b>に</b> します",
+              "szombatra teszi a bulit"
+            ],
+            [
+              "választás",
+              "わたしは コーヒー<b>に</b> します",
+              "én kávét kérek"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "この部屋[へや]を子[こ]ども部屋[べや]にします。",
+          "romaji": "Kono heya o kodomobeya ni shimasu.",
+          "hu": "Ebből a szobából gyerekszobát csinálok."
+        },
+        {
+          "jp": "会議[かいぎ]を三時[さんじ]からにします。",
+          "romaji": "Kaigi o sanji kara ni shimasu.",
+          "hu": "Háromra teszem a megbeszélést."
+        },
+        {
+          "jp": "ケーキを半分[はんぶん]にしてください。",
+          "romaji": "Kēki o hanbun ni shite kudasai.",
+          "hu": "Kérem, vágja félbe a tortát."
+        },
+        {
+          "jp": "髪[かみ]を茶色[ちゃいろ]にしました。",
+          "romaji": "Kami o chairo ni shimashita.",
+          "hu": "Barnára festettem a hajam."
+        },
+        {
+          "jp": "待[ま]ち合[あ]わせは六時[ろくじ]にしましょう。",
+          "romaji": "Machiawase wa rokuji ni shimashō.",
+          "hu": "Legyen a találkozó hatkor!"
+        },
+        {
+          "jp": "両親[りょうしん]は兄[あに]を医者[いしゃ]にしたいと思[おも]っています。",
+          "romaji": "Ryōshin wa ani o isha ni shitai to omotte imasu.",
+          "hu": "A szüleim orvost szeretnének nevelni a bátyámból."
+        }
+      ],
+      "notes": [
+        "A <b>～にします</b> (én döntök így) és a <b>～になります</b> (így alakult) között udvariassági különbség is van. A boltban, szállodában a személyzet gyakran なります-t mond (八百円[はっぴゃくえん]になります — „nyolcszáz jen lesz\"), mert az nem hangzik önkényes döntésnek."
+      ],
+      "mistakes": [
+        {
+          "bad": "この部屋[へや]を子[こ]ども部屋[べや]になります。",
+          "good": "この部屋[へや]を子[こ]ども部屋[べや]にします。",
+          "why": "A を mellé します kell. なります-szal: この部屋[へや]が子[こ]ども部屋[べや]になります."
+        }
+      ]
+    },
+    {
+      "title": "～てあります",
+      "sub": "el van készítve",
+      "pattern": "B が + tárgyas ige て-alak + あります",
+      "body": "Valaki valamilyen céllal megtett valamit, és az eredménye most is látszik. Tárgyas ige áll benne, de a tárgy <b>が</b>-t kap, mert az állapotáról beszélsz.",
+      "more": [
+        "Képzése: <b>tárgyas</b> ige て-alakja + あります. Az, amivel a cselekvés történt, most a mondat alanya, ezért <b>が</b>-t kap: 名前[なまえ]<b>を</b>書[か]きます → 名前[なまえ]<b>が</b>書[か]いてあります. A hely, ahol az eredmény látható, <b>に</b>-t kap, ugyanúgy, mint az あります mellett: 黒板[こくばん]に.",
+        "A szerkezet két dolgot mond egyszerre: valaki megtette, mégpedig <b>szándékosan</b>, valamilyen céllal — és az eredmény most is megvan. Hogy ki tette, az nem derül ki, és nem is fontos. Ezért jó leírásra: mit látsz egy teremben, egy kirakatban, egy megterített asztalon.",
+        "Második jelentése az <b>elintézettség</b>: valami már el van intézve, készen áll. チケットはもう買[か]ってあります = „a jegy már meg van véve\". Ilyenkor gyakran は áll a が helyén, mert a dologról mint témáról beszélsz."
+      ],
+      "tables": [
+        {
+          "caption": "Mit látsz a teremben?",
+          "head": [
+            "Ige",
+            "～てあります",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "かきます",
+              "かいてあります",
+              "fel van írva"
+            ],
+            [
+              "はります",
+              "はってあります",
+              "ki van ragasztva"
+            ],
+            [
+              "おきます",
+              "おいてあります",
+              "oda van téve"
+            ],
+            [
+              "かざります",
+              "かざってあります",
+              "fel van díszítve"
+            ],
+            [
+              "ならべます",
+              "ならべてあります",
+              "sorba van rakva"
+            ],
+            [
+              "いれます",
+              "いれてあります",
+              "bele van téve"
+            ],
+            [
+              "しめます",
+              "しめてあります",
+              "be van csukva"
+            ],
+            [
+              "つけます",
+              "つけてあります",
+              "be van kapcsolva"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "窓[まど]が開[あ]けてあります。",
+          "romaji": "Mado ga akete arimasu.",
+          "hu": "Ki van nyitva az ablak (valaki kinyitotta)."
+        },
+        {
+          "jp": "黒板[こくばん]に名前[なまえ]が書[か]いてあります。",
+          "romaji": "Kokuban ni namae ga kaite arimasu.",
+          "hu": "A táblára fel van írva a név."
+        },
+        {
+          "jp": "机[つくえ]の上[うえ]に花[はな]が飾[かざ]ってあります。",
+          "romaji": "Tsukue no ue ni hana ga kazatte arimasu.",
+          "hu": "Az asztalt virággal díszítették."
+        },
+        {
+          "jp": "壁[かべ]に地図[ちず]がはってあります。",
+          "romaji": "Kabe ni chizu ga hatte arimasu.",
+          "hu": "A falra ki van téve egy térkép."
+        },
+        {
+          "jp": "いすが並[なら]べてあります。",
+          "romaji": "Isu ga narabete arimasu.",
+          "hu": "A székek sorba vannak rakva."
+        },
+        {
+          "jp": "ホテルはもう予約[よやく]してあります。",
+          "romaji": "Hoteru wa mō yoyaku shite arimasu.",
+          "hu": "A szálloda már le van foglalva."
+        },
+        {
+          "jp": "冷蔵庫[れいぞうこ]にジュースが入[い]れてあります。",
+          "romaji": "Reizōko ni jūsu ga irete arimasu.",
+          "hu": "Az üdítő be van téve a hűtőbe."
+        }
+      ],
+      "notes": [
+        "Tagadva: 書[か]いて<b>ありません</b> („nincs felírva\"). Kérdezve: どこに書[か]いてありますか („hol van felírva?\").",
+        "Rövid alakja <b>～てある</b>, és főnév előtt jelzőként is áll: 机[つくえ]の上[うえ]に置[お]いてある本[ほん] = „az asztalra tett könyv\".",
+        "Élőlényre nem használjuk: emberről, állatról nem mondjuk, hogy „oda van téve\"."
+      ],
+      "mistakes": [
+        {
+          "bad": "名前[なまえ]が書[か]いています。",
+          "good": "名前[なまえ]が書[か]いてあります。",
+          "why": "A 書[か]きます tárgyas ige: ています-szal azt jelentené, hogy valaki éppen ír. Az eredményhez あります kell."
+        },
+        {
+          "bad": "窓[まど]が開[あ]いてあります。",
+          "good": "窓[まど]が開[あ]けてあります。",
+          "why": "A てあります elé tárgyas ige kell (開[あ]けます); az 開[あ]きます tárgyatlan."
+        }
+      ]
+    },
+    {
+      "title": "～ています és ～てあります",
+      "sub": "állapot · szándékos eredmény",
+      "pattern": "tárgyatlan + ています · tárgyas + てあります",
+      "body": "Mindkettő állapotot ír le. A <b>tárgyatlan ige + ています</b> csak azt mondja, mit látsz. A <b>tárgyas ige + てあります</b> azt is, hogy valaki szándékosan hagyta így.",
+      "more": [
+        "A két mondat ugyanazt a képet mutatja — nyitva az ajtó —, de mást gondolsz mögé. <b>ドアが開[あ]いています</b>: ezt látom; hogy miért van így, azt nem tudom, vagy nem érdekes. <b>ドアが開[あ]けてあります</b>: valaki kinyitotta, és okkal hagyta így (szellőztet, vendéget vár).",
+        "Ezért a てあります sokszor megnyugtató: „ne aggódj, el van intézve\". A ています néha épp az ellenkezője: 電気[でんき]がついています — „ég a villany\", talán valaki égve felejtette.",
+        "A következő leckében megismered a harmadik rokont, a <b>～ておきます</b> alakot. Az magát az <b>előkészítő cselekvést</b> mondja ki („előre megveszem\"), a てあります pedig az <b>eredményt</b> („meg van véve\")."
+      ],
+      "tables": [
+        {
+          "caption": "Négy mondat egy ablakról",
+          "head": [
+            "Mondat",
+            "Mit mond?"
+          ],
+          "rows": [
+            [
+              "まど<b>を</b> あけています。",
+              "Valaki éppen nyitja az ablakot."
+            ],
+            [
+              "まど<b>を</b> あけました。",
+              "Valaki kinyitotta (hogy most mi van, nem tudjuk)."
+            ],
+            [
+              "まど<b>が</b> あいています。",
+              "Az ablak nyitva van — ezt látom."
+            ],
+            [
+              "まど<b>が</b> あけてあります。",
+              "Az ablak nyitva van, mert valaki szándékosan kinyitotta."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "ドアが開[あ]いています。",
+          "romaji": "Doa ga aite imasu.",
+          "hu": "Nyitva van az ajtó."
+        },
+        {
+          "jp": "ドアが開[あ]けてあります。",
+          "romaji": "Doa ga akete arimasu.",
+          "hu": "Nyitva hagyták az ajtót."
+        },
+        {
+          "jp": "電気[でんき]がつけてあります。",
+          "romaji": "Denki ga tsukete arimasu.",
+          "hu": "Fel van kapcsolva a villany (valaki felkapcsolta)."
+        },
+        {
+          "jp": "かぎがかかっています。",
+          "romaji": "Kagi ga kakatte imasu.",
+          "hu": "Zárva van (kulcsra)."
+        },
+        {
+          "jp": "かぎがかけてあります。",
+          "romaji": "Kagi ga kakete arimasu.",
+          "hu": "Kulcsra van zárva (valaki bezárta)."
+        },
+        {
+          "jp": "エアコンがつけてありますから、涼[すず]しいですよ。",
+          "romaji": "Eakon ga tsukete arimasu kara, suzushii desu yo.",
+          "hu": "Be van kapcsolva a légkondi, úgyhogy hűvös van."
+        }
+      ],
+      "notes": [
+        "Párok, amelyeket érdemes együtt megjegyezni: 開[あ]いています / 開[あ]けてあります · 閉[し]まっています / 閉[し]めてあります · ついています / つけてあります · 消[き]えています / 消[け]してあります · 入[はい]っています / 入[い]れてあります."
+      ],
+      "mistakes": [
+        {
+          "bad": "電気[でんき]がつけています。",
+          "good": "電気[でんき]がついています。",
+          "why": "A が mellé tárgyatlan ige + ています illik (vagy tárgyas ige + てあります: つけてあります)."
+        }
+      ]
+    },
+    {
+      "title": "～といいます",
+      "sub": "úgy hívják · úgy mondják",
+      "pattern": "A は B といいます",
+      "body": "A <b>と</b> idéző partikula: azt jelöli, amit mondanak vagy aminek neveznek valamit. Bemutatkozáskor szerényebb, mint a です.",
+      "more": [
+        "A <b>と</b> itt nem „és\" és nem „-val\": <b>idéző partikula</b>. Azt jelöli meg, ami elhangzik, vagy aminek neveznek valamit — mintha idézőjelbe tennéd. A név után közvetlenül áll, だ nélkül: 田中[たなか]<b>と</b>いいます.",
+        "Négy gyakori helyzet: <b>bemutatkozás</b> (私[わたし]は…といいます; még szerényebb a …と申[もう]します), <b>megnevezés</b> (これは「ゆかた」といいます), <b>rákérdezés egy szóra</b> (…は日本語[にほんご]で何[なん]といいますか), és annak leírása, <b>mit szokás mondani</b> egy helyzetben.",
+        "A 20. leckében tanult <b>～という</b> + főnév ugyanez a szerkezet jelzőként: 「ひまわり」という花[はな] = „a napraforgó nevű virág\". Ha pedig egy szó jelentését adod meg: <b>～という意味[いみ]です</b> („azt jelenti, hogy…\")."
+      ],
+      "tables": [
+        {
+          "caption": "A といいます helyzetei",
+          "head": [
+            "Helyzet",
+            "Minta",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "bemutatkozás",
+              "わたしは A <b>と</b> いいます",
+              "わたしは アンナ<b>と</b> いいます。"
+            ],
+            [
+              "megnevezés",
+              "これは A <b>と</b> いいます",
+              "これは「はし」<b>と</b> いいます。"
+            ],
+            [
+              "rákérdezés",
+              "A は にほんごで なん<b>と</b> いいますか",
+              "「ほん」は えいごで なん<b>と</b> いいますか。"
+            ],
+            [
+              "jelentés",
+              "A は B <b>という</b> いみです",
+              "「きんえん」は「たばこは だめ」<b>という</b> いみです。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "私[わたし]は田中[たなか]といいます。",
+          "romaji": "Watashi wa Tanaka to iimasu.",
+          "hu": "Tanakának hívnak."
+        },
+        {
+          "jp": "これは日本語[にほんご]で何[なん]といいますか。",
+          "romaji": "Kore wa nihongo de nan to iimasu ka.",
+          "hu": "Hogy mondják ezt japánul?"
+        },
+        {
+          "jp": "食事[しょくじ]のまえに「いただきます」といいます。",
+          "romaji": "Shokuji no mae ni \"itadakimasu\" to iimasu.",
+          "hu": "Evés előtt azt mondják: itadakimasu."
+        },
+        {
+          "jp": "この花[はな]は「ひまわり」といいます。",
+          "romaji": "Kono hana wa \"himawari\" to iimasu.",
+          "hu": "Ezt a virágot napraforgónak hívják."
+        },
+        {
+          "jp": "「さようなら」は英語[えいご]で「グッバイ」といいます。",
+          "romaji": "\"Sayōnara\" wa Eigo de \"gubbai\" to iimasu.",
+          "hu": "A „szajónara\" angolul „goodbye\"."
+        },
+        {
+          "jp": "「禁煙[きんえん]」は「たばこを吸[す]ってはいけない」という意味[いみ]です。",
+          "romaji": "\"Kin'en\" wa \"tabako o sutte wa ikenai\" to iu imi desu.",
+          "hu": "A „kin'en\" azt jelenti: tilos dohányozni."
+        }
+      ],
+      "notes": [
+        "A japán idézőjel a <b>「 」</b>. Beszédben persze nem hallatszik: a と jelzi, hol ér véget az idézet.",
+        "Ha nem érted, amit mondtak, kérdezz vissza: それはどういう意味[いみ]ですか („az mit jelent?\")."
+      ],
+      "mistakes": [
+        {
+          "bad": "私[わたし]は田中[たなか]をいいます。",
+          "good": "私[わたし]は田中[たなか]といいます。",
+          "why": "Amit mondasz, vagy aminek nevezel valamit, と-t kap, nem を-t."
+        },
+        {
+          "bad": "これは日本語[にほんご]で何[なに]をいいますか。",
+          "good": "これは日本語[にほんご]で何[なん]といいますか。",
+          "why": "A kérdőszó is と-val áll: 何[なん]と."
+        }
+      ]
+    },
+    {
+      "title": "～といいました",
+      "sub": "azt mondta, hogy…",
+      "pattern": "rövid alak + といいました",
+      "body": "Ha más szavait a sajátoddal adod vissza, a と előtt rövid alak áll; főnév és な-melléknév után <b>だ</b> kell.",
+      "more": [
+        "Kétféleképp adhatod vissza más szavait. <b>Szó szerint</b>: az elhangzott mondat változatlanul, idézőjelben áll, utána と — az udvarias alak is megmarad: 「あした来[き]ます」と言[い]いました. <b>Tartalom szerint</b>: a saját szavaiddal; ilyenkor a と előtt <b>rövid (egyszerű) alak</b> áll: あした来[く]ると言[い]いました.",
+        "Az idézett rész megtartja a <b>saját idejét</b>, ahogy a magyarban is: „azt mondta, jön\" = 来[く]ると言[い]いました. A 来[く]る jelen idejű marad, mert a beszélő akkor a jövőről beszélt.",
+        "Nemcsak az 言[い]います idéz. Ugyanígy と áll a <b>聞[き]きます</b> (kérdez), a <b>答[こた]えます</b> (felel), a <b>書[か]きます</b> (ír) előtt is. A てあります alakkal összekapcsolva megkapod a feliratok mondatát: ～と書[か]いてあります („az van kiírva, hogy…\")."
+      ],
+      "tables": [
+        {
+          "caption": "Rövid alak a と előtt",
+          "head": [
+            "Elhangzott",
+            "Idézve"
+          ],
+          "rows": [
+            [
+              "いきます",
+              "いく <b>と</b> いいました"
+            ],
+            [
+              "いきません",
+              "いかない <b>と</b> いいました"
+            ],
+            [
+              "いきました",
+              "いった <b>と</b> いいました"
+            ],
+            [
+              "おいしいです",
+              "おいしい <b>と</b> いいました"
+            ],
+            [
+              "げんきです",
+              "げんき<b>だ と</b> いいました"
+            ],
+            [
+              "がくせいです",
+              "がくせい<b>だ と</b> いいました"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "田中[たなか]さんはあした来[く]ると言[い]いました。",
+          "romaji": "Tanaka-san wa ashita kuru to iimashita.",
+          "hu": "Tanaka azt mondta, holnap jön."
+        },
+        {
+          "jp": "先生[せんせい]は試験[しけん]は簡単[かんたん]だと言[い]いました。",
+          "romaji": "Sensei wa shiken wa kantan da to iimashita.",
+          "hu": "A tanár azt mondta, a vizsga könnyű."
+        },
+        {
+          "jp": "妹[いもうと]は行[い]きたくないと言[い]いました。",
+          "romaji": "Imōto wa ikitakunai to iimashita.",
+          "hu": "A húgom azt mondta, nem akar menni."
+        },
+        {
+          "jp": "医者[いしゃ]は「三日[みっか]休[やす]んでください」と言[い]いました。",
+          "romaji": "Isha wa \"mikka yasunde kudasai\" to iimashita.",
+          "hu": "Az orvos azt mondta: „Pihenjen három napot.\""
+        },
+        {
+          "jp": "駅員[えきいん]に「次[つぎ]の電車[でんしゃ]は何時[なんじ]ですか」と聞[き]きました。",
+          "romaji": "Ekiin ni \"tsugi no densha wa nanji desu ka\" to kikimashita.",
+          "hu": "Megkérdeztem a vasutast: „Mikor jön a következő vonat?\""
+        },
+        {
+          "jp": "ドアに「押[お]す」と書[か]いてあります。",
+          "romaji": "Doa ni \"osu\" to kaite arimasu.",
+          "hu": "Az ajtóra az van írva: „Tolni\"."
+        },
+        {
+          "jp": "母[はは]は少[すこ]し遅[おそ]くなると言[い]いました。",
+          "romaji": "Haha wa sukoshi osoku naru to iimashita.",
+          "hu": "Anyám azt mondta, kicsit késni fog."
+        }
+      ],
+      "notes": [
+        "Ha valakinek az üzenetét adod át egy harmadik embernek, a természetes alak <b>～と言[い]っていました</b> („azt üzeni, azt mondta\"). Ezt a 34. leckében gyakorlod.",
+        "A kérést, utasítást szó szerinti idézetként a legegyszerűbb visszaadni: 「静[しず]かにしてください」と言[い]いました."
+      ],
+      "mistakes": [
+        {
+          "bad": "試験[しけん]は簡単[かんたん]と言[い]いました。",
+          "good": "試験[しけん]は簡単[かんたん]だと言[い]いました。",
+          "why": "な-melléknév és főnév után a と elé だ kerül."
+        },
+        {
+          "bad": "おいしいだと言[い]いました。",
+          "good": "おいしいと言[い]いました。",
+          "why": "い-melléknév után nincs だ."
+        }
+      ]
+    },
+    {
+      "title": "～って",
+      "sub": "a beszélt nyelv idézője",
+      "pattern": "A って何[なん]ですか · ～って言[い]いました",
+      "body": "Kötetlen beszédben a と, a という és a というのは helyén gyakran <b>って</b> áll. Rövid, gyors, és mindenhol hallod: barátok között, sorozatokban, üzenetekben.",
+      "more": [
+        "Három dolgot helyettesít. <b>Rákérdezés ismeretlen szóra</b>: 「ぶんかさい」って何[なん]ですか = 「ぶんかさい」というのは何[なん]ですか. <b>A téma kiemelése</b> a は helyén, kis csodálkozással: 日本語[にほんご]って、おもしろいですね. <b>Idézés</b> a と helyén: あした来[く]るって言[い]っていました.",
+        "A válaszban megadhatod a jelentést: ～のことです („… az a …\") vagy ～という意味[いみ]です („azt jelenti, hogy…\")."
+      ],
+      "examples": [
+        {
+          "jp": "「ぶんかさい」って何[なん]ですか。",
+          "romaji": "\"Bunkasai\" tte nan desu ka.",
+          "hu": "Mi az a „bunkaszai\"?"
+        },
+        {
+          "jp": "田中[たなか]さんって、どんな人[ひと]ですか。",
+          "romaji": "Tanaka-san tte, donna hito desu ka.",
+          "hu": "Milyen ember az a Tanaka?"
+        },
+        {
+          "jp": "ケンさんはあした来[く]るって言[い]っていましたよ。",
+          "romaji": "Ken-san wa ashita kuru tte itte imashita yo.",
+          "hu": "Ken azt mondta, holnap jön."
+        },
+        {
+          "jp": "日本語[にほんご]って、おもしろいですね。",
+          "romaji": "Nihongo tte, omoshiroi desu ne.",
+          "hu": "A japán nyelv, hát az érdekes!"
+        }
+      ],
+      "notes": [
+        "Csak beszédben és kötetlen írásban (üzenet, csevegés) használd; fogalmazásba, hivatalos levélbe と / という való.",
+        "A válasz kulcsszava a こと: 「ぶんかさい」は学校[がっこう]のお祭[まつ]り<b>のことです</b> — „a bunkaszai az iskolai fesztivál\"."
+      ],
+      "tip": "Ha nem értesz egy szót, ez a leghasznosabb kérdés: 「…」って何[なん]ですか。"
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "みなさん、静[しず]かにしてください。",
+      "romaji": "Mina-san, shizuka ni shite kudasai.",
+      "hu": "Figyelem, maradjatok csendben!",
+      "note": "Tanár, előadó, idegenvezető mondja egy csoportnak."
+    },
+    {
+      "jp": "それでは、始[はじ]めます。",
+      "romaji": "Sore dewa, hajimemasu.",
+      "hu": "Akkor kezdjük."
+    },
+    {
+      "jp": "この絵[え]を見[み]てください。",
+      "romaji": "Kono e o mite kudasai.",
+      "hu": "Nézzétek meg ezt a képet."
+    },
+    {
+      "jp": "一緒[いっしょ]にやってみましょう。",
+      "romaji": "Issho ni yatte mimashō.",
+      "hu": "Próbáljuk meg együtt!"
+    },
+    {
+      "jp": "もう少[すこ]し短[みじか]くしてください。",
+      "romaji": "Mō sukoshi mijikaku shite kudasai.",
+      "hu": "Kérem, legyen egy kicsit rövidebb.",
+      "note": "Fodrásznál, szabónál is így kérsz módosítást."
+    },
+    {
+      "jp": "はい、できました。",
+      "romaji": "Hai, dekimashita.",
+      "hu": "Tessék, kész!"
+    },
+    {
+      "jp": "何[なに]か質問[しつもん]はありますか。",
+      "romaji": "Nani ka shitsumon wa arimasu ka.",
+      "hu": "Van valakinek kérdése?"
+    },
+    {
+      "jp": "今日[きょう]は私[わたし]の学校[がっこう]を紹介[しょうかい]します。",
+      "romaji": "Kyō wa watashi no gakkō o shōkai shimasu.",
+      "hu": "Ma az iskolámat mutatom be."
+    },
+    {
+      "jp": "それはどういう意味[いみ]ですか。",
+      "romaji": "Sore wa dō iu imi desu ka.",
+      "hu": "Az mit jelent?"
+    }
+  ],
+  "words": [
+    {
+      "title": "Az iskolában",
+      "items": [
+        {
+          "jp": "教室[きょうしつ]",
+          "romaji": "kyōshitsu",
+          "hu": "tanterem"
+        },
+        {
+          "jp": "黒板[こくばん]",
+          "romaji": "kokuban",
+          "hu": "tábla"
+        },
+        {
+          "jp": "壁[かべ]",
+          "romaji": "kabe",
+          "hu": "fal"
+        },
+        {
+          "jp": "授業[じゅぎょう]",
+          "romaji": "jugyō",
+          "hu": "tanóra"
+        },
+        {
+          "jp": "制服[せいふく]",
+          "romaji": "seifuku",
+          "hu": "egyenruha"
+        },
+        {
+          "jp": "校則[こうそく]",
+          "romaji": "kōsoku",
+          "hu": "házirend"
+        },
+        {
+          "jp": "入学式[にゅうがくしき]",
+          "romaji": "nyūgakushiki",
+          "hu": "évnyitó, beiratkozási ünnepség"
+        },
+        {
+          "jp": "卒業式[そつぎょうしき]",
+          "romaji": "sotsugyōshiki",
+          "hu": "végzősök búcsúünnepsége"
+        },
+        {
+          "jp": "文化祭[ぶんかさい]",
+          "romaji": "bunkasai",
+          "hu": "iskolai kulturális fesztivál"
+        },
+        {
+          "jp": "運動会[うんどうかい]",
+          "romaji": "undōkai",
+          "hu": "sportnap"
+        }
+      ]
+    },
+    {
+      "title": "Tantárgyak (科目[かもく])",
+      "items": [
+        {
+          "jp": "国語[こくご]",
+          "romaji": "kokugo",
+          "hu": "anyanyelv (japán)"
+        },
+        {
+          "jp": "数学[すうがく]",
+          "romaji": "sūgaku",
+          "hu": "matematika"
+        },
+        {
+          "jp": "英語[えいご]",
+          "romaji": "eigo",
+          "hu": "angol"
+        },
+        {
+          "jp": "歴史[れきし]",
+          "romaji": "rekishi",
+          "hu": "történelem"
+        },
+        {
+          "jp": "地理[ちり]",
+          "romaji": "chiri",
+          "hu": "földrajz"
+        },
+        {
+          "jp": "理科[りか]",
+          "romaji": "rika",
+          "hu": "természettudomány"
+        },
+        {
+          "jp": "音楽[おんがく]",
+          "romaji": "ongaku",
+          "hu": "ének-zene"
+        },
+        {
+          "jp": "美術[びじゅつ]",
+          "romaji": "bijutsu",
+          "hu": "rajz, képzőművészet"
+        },
+        {
+          "jp": "体育[たいいく]",
+          "romaji": "taiiku",
+          "hu": "testnevelés"
+        },
+        {
+          "jp": "書道[しょどう]",
+          "romaji": "shodō",
+          "hu": "kalligráfia"
+        }
+      ]
+    },
+    {
+      "title": "Az előkészület igéi",
+      "note": "Mind tárgyas ige: て-alakjuk után あります állhat.",
+      "items": [
+        {
+          "jp": "はります",
+          "romaji": "harimasu",
+          "hu": "kiragaszt, kitesz"
+        },
+        {
+          "jp": "置[お]きます",
+          "romaji": "okimasu",
+          "hu": "letesz, odatesz"
+        },
+        {
+          "jp": "飾[かざ]ります",
+          "romaji": "kazarimasu",
+          "hu": "díszít"
+        },
+        {
+          "jp": "並[なら]べます",
+          "romaji": "narabemasu",
+          "hu": "sorba rak"
+        },
+        {
+          "jp": "しまいます",
+          "romaji": "shimaimasu",
+          "hu": "eltesz, elpakol"
+        },
+        {
+          "jp": "結[むす]びます",
+          "romaji": "musubimasu",
+          "hu": "megköt"
+        },
+        {
+          "jp": "決[き]めます",
+          "romaji": "kimemasu",
+          "hu": "eldönt, meghatároz"
+        },
+        {
+          "jp": "紹介[しょうかい]します",
+          "romaji": "shōkai shimasu",
+          "hu": "bemutat"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Egyenruha és házirend",
+      "text": "A japán alsó- és felső-középiskolák nagy részében egész évben <b>egyenruhát</b> (制服[せいふく]) hordanak a diákok, külön nyári és téli változatban. A <b>házirend</b> (校則[こうそく]) sok helyen a ruhán túl a hajviseletre, az ékszerre, a sminkre, sőt a részmunkára is kiterjed. Ami a magyar diáknak szigorúnak tűnik, annak ott gyakorlati oldala is van: reggel nem kell azon gondolkodni, mit vegyen fel az ember."
+    },
+    {
+      "title": "Az iskolai év",
+      "text": "A japán tanév <b>áprilisban</b> kezdődik, a cseresznyevirágzás idején: ekkor tartják az évnyitót (入学式[にゅうがくしき]), a végzősöket pedig márciusban búcsúztatják (卒業式[そつぎょうしき]). Az év nagy eseményei a sportnap (運動会[うんどうかい]) és a kulturális fesztivál (文化祭[ぶんかさい]), amelyre az osztályok előadással, kiállítással, büfével készülnek. A tantermet a nap végén maguk a diákok takarítják ki, a délutánt pedig sokan szakkörben, klubban töltik."
+    },
+    {
+      "title": "A felnőttkor ünnepe",
+      "text": "Januárban, a második hétfőn tartják a <b>felnőtté válás napját</b>. A húszévesek a városházán gyűlnek össze: a lányok hosszú ujjú, díszes kimonóban, a fiúk öltönyben vagy hagyományos viseletben. A nagykorúság határa 2022 óta ugyan 18 év, de alkoholt inni és dohányozni továbbra is csak 20 éves kortól szabad, és a legtöbb város ma is a húszéveseket ünnepli."
+    }
+  ],
+  "reading": {
+    "title": "日本[にほん]の日[ひ]の準備[じゅんび]",
+    "titleHu": "Készül a Japán nap",
+    "text": [
+      {
+        "jp": "あしたは学校[がっこう]の「日本[にほん]の日[ひ]」です。準備[じゅんび]はもう終[お]わりました。",
+        "hu": "Holnap lesz az iskolában a „Japán nap\". Az előkészületekkel már végeztünk."
+      },
+      {
+        "jp": "教室[きょうしつ]の壁[かべ]に日本[にほん]の写真[しゃしん]がはってあります。",
+        "hu": "A terem falára japán fényképek vannak kitéve."
+      },
+      {
+        "jp": "机[つくえ]の上[うえ]には折[お]り紙[がみ]が並[なら]べてあります。",
+        "hu": "Az asztalokon origamik vannak kirakva."
+      },
+      {
+        "jp": "折[お]り紙[がみ]で作[つく]った鳥[とり]もあります。この鳥[とり]は日本語[にほんご]で「つる」と言[い]います。",
+        "hu": "Hajtogatott madár is van. Ezt a madarat japánul „curu\"-nak hívják."
+      },
+      {
+        "jp": "暑[あつ]かったので、窓[まど]を開[あ]けて、部屋[へや]を涼[すず]しくしました。",
+        "hu": "Meleg volt, ezért ablakot nyitottunk, és lehűtöttük a termet.",
+        "par": true
+      },
+      {
+        "jp": "ユイさんは「部屋[へや]をもっと明[あか]るくしましょう」と言[い]いました。",
+        "hu": "Jui azt mondta: „Tegyük világosabbá a termet!\""
+      },
+      {
+        "jp": "わたしたちは電気[でんき]を全部[ぜんぶ]つけました。",
+        "hu": "Felkapcsoltuk az összes lámpát."
+      },
+      {
+        "jp": "先生[せんせい]は「とてもきれいにできましたね」と言[い]いました。",
+        "hu": "A tanár azt mondta: „Nagyon szépen sikerült.\""
+      }
+    ],
+    "words": [
+      {
+        "jp": "壁[かべ]",
+        "hu": "fal"
+      },
+      {
+        "jp": "はります",
+        "hu": "kiragaszt"
+      },
+      {
+        "jp": "折[お]り紙[がみ]",
+        "hu": "origami"
+      },
+      {
+        "jp": "並[なら]べます",
+        "hu": "kirak, sorba rak"
+      },
+      {
+        "jp": "明[あか]るい",
+        "hu": "világos"
+      },
+      {
+        "jp": "電気[でんき]をつけます",
+        "hu": "lámpát kapcsol"
+      },
+      {
+        "jp": "できます",
+        "hu": "elkészül"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mi van a terem falán?",
+        "a": "Japán fényképek",
+        "wrong": [
+          "Origami madarak",
+          "Egy nagy térkép",
+          "Még semmi"
+        ],
+        "why": "壁[かべ]に日本[にほん]の写真[しゃしん]がはってあります: a ～てあります valaki által előkészített állapotot jelöl."
+      },
+      {
+        "q": "Hogy hívják japánul a hajtogatott madarat?",
+        "a": "つる",
+        "wrong": [
+          "とり",
+          "おりがみ",
+          "かべ"
+        ],
+        "why": "この鳥[とり]は日本語[にほんご]で「つる」と言[い]います: a ～と言[い]います a megnevezést adja meg (つる = daru)."
+      },
+      {
+        "q": "Miért nyitottak ablakot?",
+        "a": "Mert meleg volt",
+        "wrong": [
+          "Mert sötét volt",
+          "Mert a tanár kérte",
+          "Mert festékszag volt"
+        ],
+        "why": "暑[あつ]かったので、窓[まど]を開[あ]けて、部屋[へや]を涼[すず]しくしました: a ～くします = valamilyenné tesz."
+      },
+      {
+        "q": "Mit javasolt Jui?",
+        "a": "Hogy tegyék világosabbá a termet",
+        "wrong": [
+          "Hogy hűtsék le a termet",
+          "Hogy tegyenek ki több fényképet",
+          "Hogy hajtogassanak még madarat"
+        ],
+        "why": "「部屋[へや]をもっと明[あか]るくしましょう」と言[い]いました: a と előtt az idézett mondat áll."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Kérem, halkítsa le a tévét.\" Mi hiányzik?",
+      "jp": "テレビの音[おと]を＿してください。",
+      "a": "小[ちい]さく",
+      "wrong": [
+        "小[ちい]さい",
+        "小[ちい]さに",
+        "小[ちい]さくて"
+      ],
+      "why": "い-melléknév + します: い → く."
+    },
+    {
+      "point": 1,
+      "q": "„Rendbe tettem a szobát.\" Mi hiányzik?",
+      "jp": "部屋[へや]を＿しました。",
+      "a": "きれいに",
+      "wrong": [
+        "きれいく",
+        "きれいな",
+        "きれいで"
+      ],
+      "why": "な-melléknév + にします."
+    },
+    {
+      "point": 1,
+      "q": "Mit jelent: 部屋[へや]が明[あか]るくなりました。",
+      "a": "Világosabb lett a szoba (magától).",
+      "wrong": [
+        "Világosabbá tettem a szobát.",
+        "Világosabbá kell tenni a szobát.",
+        "A szoba nem lett világosabb."
+      ],
+      "why": "なります: a változás magától történik; a szoba が-t kap."
+    },
+    {
+      "point": 3,
+      "q": "„A táblára fel van írva a név.\" Mi hiányzik?",
+      "jp": "黒板[こくばん]に名前[なまえ]が書[か]いて＿。",
+      "a": "あります",
+      "wrong": [
+        "います",
+        "いきます",
+        "ください"
+      ],
+      "why": "Szándékos eredmény: tárgyas ige て-alakja + あります."
+    },
+    {
+      "point": 3,
+      "q": "„Ki van nyitva az ablak (valaki kinyitotta).\" Mi hiányzik?",
+      "jp": "窓[まど]が＿あります。",
+      "a": "開[あ]けて",
+      "wrong": [
+        "開[あ]いて",
+        "開[あ]け",
+        "開[あ]く"
+      ],
+      "why": "A てあります előtt tárgyas ige áll: 開[あ]けます → 開[あ]けて."
+    },
+    {
+      "point": 4,
+      "q": "Melyik mondat helyes: „Nyitva van az ajtó.\"",
+      "a": "ドアが開[あ]いています。",
+      "wrong": [
+        "ドアを開[あ]いています。",
+        "ドアが開[あ]いてあります。",
+        "ドアを開[あ]きます。"
+      ],
+      "why": "Tárgyatlan ige (開[あ]きます) + ています, が-val."
+    },
+    {
+      "point": 5,
+      "q": "„Tanakának hívnak.\" Mi hiányzik?",
+      "jp": "私[わたし]は田中[たなか]＿いいます。",
+      "a": "と",
+      "wrong": [
+        "を",
+        "に",
+        "が"
+      ],
+      "why": "Az idéző と jelöli a nevet."
+    },
+    {
+      "point": 5,
+      "q": "„Hogy mondják ezt japánul?\" Mi hiányzik?",
+      "jp": "これは日本語[にほんご]で何[なん]＿。",
+      "a": "といいますか",
+      "wrong": [
+        "にしますか",
+        "がありますか",
+        "になりますか"
+      ],
+      "why": "何[なん]といいますか = minek mondják?"
+    },
+    {
+      "point": 6,
+      "q": "„A tanár azt mondta, a vizsga könnyű.\" Mi hiányzik?",
+      "jp": "先生[せんせい]は試験[しけん]は簡単[かんたん]＿と言[い]いました。",
+      "a": "だ",
+      "wrong": [
+        "な",
+        "の",
+        "で"
+      ],
+      "why": "な-melléknév után だ kell az idéző と elé."
+    },
+    {
+      "point": 2,
+      "q": "„Kérem, vágja félbe a tortát.\" Mi hiányzik?",
+      "jp": "ケーキを半分[はんぶん]＿してください。",
+      "a": "に",
+      "wrong": [
+        "く",
+        "を",
+        "で"
+      ],
+      "why": "Főnév + にします."
+    },
+    {
+      "point": 1,
+      "q": "„Kérem, adja egy kicsit olcsóbban.\" Mi hiányzik?",
+      "jp": "もう少[すこ]し＿してください。",
+      "a": "安[やす]く",
+      "wrong": [
+        "安[やす]い",
+        "安[やす]に",
+        "安[やす]くて"
+      ],
+      "why": "Az い-melléknév い-je く-ra vált a します előtt: 安[やす]くします."
+    },
+    {
+      "point": 4,
+      "q": "Melyik mondat mondja azt, hogy valaki szándékosan hagyta nyitva az ablakot?",
+      "a": "窓[まど]が開[あ]けてあります。",
+      "wrong": [
+        "窓[まど]が開[あ]いています。",
+        "窓[まど]を開[あ]けています。",
+        "窓[まど]を開[あ]けました。"
+      ],
+      "why": "A tárgyas ige + てあります azt mondja: valaki céllal megtette, és az eredmény most is megvan."
+    },
+    {
+      "point": 3,
+      "q": "Mit jelent: いすが並[なら]べてあります。",
+      "a": "A székek sorba vannak rakva (valaki elrendezte őket).",
+      "wrong": [
+        "Valaki éppen sorba rakja a székeket.",
+        "A székeket sorba fogják rakni.",
+        "Nincsenek székek."
+      ],
+      "why": "A てあります a szándékos cselekvés eredményét írja le."
+    },
+    {
+      "point": 7,
+      "q": "Mit jelent: 「ゆかた」って何[なん]ですか。",
+      "a": "Mi az a „jukata\"?",
+      "wrong": [
+        "Hol van a jukata?",
+        "Ez jukata?",
+        "Kié a jukata?"
+      ],
+      "why": "A って a というのは beszélt alakja: egy ismeretlen szóra kérdezel rá vele."
+    },
+    {
+      "point": 6,
+      "q": "„Tanaka azt mondta, holnap jön.\" Mi hiányzik?",
+      "jp": "田中[たなか]さんはあした＿と言[い]いました。",
+      "a": "来[く]る",
+      "wrong": [
+        "来[き]て",
+        "来[き]た",
+        "来[こ]ない"
+      ],
+      "why": "A と előtt rövid alak áll, és megtartja a saját idejét: 来[く]る (jönni fog)."
+    },
+    {
+      "point": 3,
+      "q": "Mit jelent: ドアに「押[お]す」と書[か]いてあります。",
+      "a": "Az ajtóra az van írva: „Tolni\".",
+      "wrong": [
+        "Az ajtót be kell csukni.",
+        "Valaki éppen ír az ajtóra.",
+        "Az ajtó nyitva van."
+      ],
+      "why": "Az idéző と megmondja, mi áll ott; a 書[か]いてあります azt, hogy ki van írva."
+    },
+    {
+      "point": 1,
+      "q": "Melyik mondat helyes: „Rövidre vágattam a hajam.\"",
+      "a": "髪[かみ]を短[みじか]くしました。",
+      "wrong": [
+        "髪[かみ]を短[みじか]いにしました。",
+        "髪[かみ]が短[みじか]くしました。",
+        "髪[かみ]を短[みじか]くなりました。"
+      ],
+      "why": "Amit megváltoztatsz, を-t kap; az い-melléknév く-ra vált; az ige します."
+    },
+    {
+      "point": 1,
+      "q": "Melyik mondatban változik meg valami magától?",
+      "a": "部屋[へや]が暗[くら]くなりました。",
+      "wrong": [
+        "部屋[へや]を暗[くら]くしました。",
+        "部屋[へや]を暗[くら]くしてください。",
+        "部屋[へや]を暗[くら]くしましょう。"
+      ],
+      "why": "A が + なります: magától lett sötét. A を + します: valaki tette sötétté."
+    },
+    {
+      "point": 7,
+      "q": "Mit rövidít a beszélt nyelvben a って?",
+      "a": "A と / という idéző szerkezetet.",
+      "wrong": [
+        "A から okhatározót.",
+        "A ています alakot.",
+        "A でしょう alakot."
+      ],
+      "why": "A って a と, a という és a というのは kötetlen megfelelője."
+    },
+    {
+      "point": 5,
+      "q": "„Ezt darunak hívják.\" Mi hiányzik?",
+      "jp": "これは「つる」と＿。",
+      "a": "いいます",
+      "wrong": [
+        "あります",
+        "します",
+        "きます"
+      ],
+      "why": "Megnevezés: A は B といいます."
+    }
+  ]
+}

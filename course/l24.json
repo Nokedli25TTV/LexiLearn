@@ -1,0 +1,1257 @@
+{
+  "id": "l24",
+  "no": 24,
+  "book": "Dekiru 1",
+  "title": "Búcsú",
+  "lead": "Kifejezed, hogy valami feléd tart vagy távolodik, hogy egy változás eddig tartott vagy ezután folytatódik, leírod, milyen állapotban vannak a dolgok körülötted, és megköszönöd mindazt, amit érted tettek.",
+  "cando": [
+    "Megmondod, hogy elmész valamiért és visszajössz, vagy elviszel magaddal valamit.",
+    "Elmondod, mi változott eddig, és mi változik ezután.",
+    "Leírod, mit látsz magad körül.",
+    "Elbúcsúzol, és megírsz egy rövid köszönőlevelet."
+  ],
+  "intro": [
+    "Az utolsó lecke a búcsúé — és két apró igéé, amelyek a magyar igekötők munkáját végzik. A <b>きます</b> („jön\") és az <b>いきます</b> („megy\") a て-alak után megmondja, <b>merre tart</b> a cselekvés: felém, vagy tőlem el. 持[も]ってきます = idehoz, 持[も]っていきます = elvisz.",
+    "Ugyanez a két ige az <b>időben</b> is irányt mutat. Ami a múltból a mostig ér, az „ideér\": 寒[さむ]くなってきました (kezd hideg lenni). Ami a mosttól a jövő felé halad, az „elmegy\": 寒[さむ]くなっていきます (egyre hidegebb lesz). Képzeld úgy, hogy a beszélő a térkép és az időegyenes közepén áll — így mind a négy használat magától értetődik.",
+    "A lecke második fele visszatér a tárgyatlan ige + ています alakhoz, és megmutatja, mennyi mindent le tudsz írni vele: virágzó fát, vizes hajat, zsúfolt vonatot. A végén a búcsú nyelve következik: hogyan köszönöd meg mindazt, amit érted tettek, és mit írsz egy köszönőlevélbe."
+  ],
+  "dialogue": {
+    "title": "Az utolsó este",
+    "scene": "Jui holnap repül haza. Anna segít neki csomagolni; közben eleredt az eső.",
+    "lines": [
+      {
+        "who": "Anna",
+        "jp": "ユイさん、荷物[にもつ]の準備[じゅんび]はできましたか。",
+        "romaji": "Yui-san, nimotsu no junbi wa dekimashita ka.",
+        "hu": "Jui, összepakoltál már?"
+      },
+      {
+        "who": "Jui",
+        "jp": "ええ、だいたい。でも、スーツケースがいっぱいで、閉[し]まらないんです。",
+        "romaji": "Ē, daitai. Demo, sūtsukēsu ga ippai de, shimaranai n desu.",
+        "hu": "Igen, nagyjából. De a bőrönd tele van, és nem csukódik be."
+      },
+      {
+        "who": "Anna",
+        "jp": "お土産[みやげ]がたくさん入[はい]っていますからね。この袋[ふくろ]に入[い]れて持[も]っていきませんか。",
+        "romaji": "O-miyage ga takusan haitte imasu kara ne. Kono fukuro ni irete motte ikimasen ka.",
+        "hu": "Mert sok benne az ajándék. Nem viszed el inkább ebben a szatyorban?"
+      },
+      {
+        "who": "Jui",
+        "jp": "ありがとう。あ、空[そら]が暗[くら]くなってきましたね。",
+        "romaji": "Arigatō. A, sora ga kuraku natte kimashita ne.",
+        "hu": "Köszi. Jé, kezd beborulni."
+      },
+      {
+        "who": "Anna",
+        "jp": "本当[ほんとう]だ。雨[あめ]も降[ふ]ってきました。ちょっと洗濯物[せんたくもの]を入[い]れてきます。",
+        "romaji": "Hontō da. Ame mo futte kimashita. Chotto sentakumono o irete kimasu.",
+        "hu": "Tényleg. Az eső is eleredt. Beszedem gyorsan a ruhákat, mindjárt jövök."
+      },
+      {
+        "who": "Jui",
+        "jp": "この三週間[さんしゅうかん]、本当[ほんとう]に早[はや]かったです。ハンガリー語[ご]も少[すこ]しわかってきました。",
+        "romaji": "Kono sanshūkan, hontō ni hayakatta desu. Hangarī-go mo sukoshi wakatte kimashita.",
+        "hu": "Nagyon gyorsan elment ez a három hét. A magyart is kezdem egy kicsit érteni."
+      },
+      {
+        "who": "Anna",
+        "jp": "私[わたし]も日本語[にほんご]が前[まえ]よりわかってきました。これからも勉強[べんきょう]を続[つづ]けていきます。",
+        "romaji": "Watashi mo Nihongo ga mae yori wakatte kimashita. Kore kara mo benkyō o tsuzukete ikimasu.",
+        "hu": "Én is jobban értem már a japánt, mint azelőtt. Ezután is folytatom a tanulást."
+      },
+      {
+        "who": "Jui",
+        "jp": "アンナさんのおかげで、ハンガリーの料理[りょうり]を食[た]べただけでなく、作[つく]り方[かた]も覚[おぼ]えました。",
+        "romaji": "Anna-san no okage de, Hangarī no ryōri o tabeta dake de naku, tsukurikata mo oboemashita.",
+        "hu": "Neked köszönhetően nemcsak megkóstoltam a magyar ételeket, hanem az elkészítésüket is megtanultam."
+      },
+      {
+        "who": "Anna",
+        "jp": "来年[らいねん]は私[わたし]が日本[にほん]へ行[い]きます。桜[さくら]が咲[さ]いているときに行[い]きたいです。",
+        "romaji": "Rainen wa watashi ga Nihon e ikimasu. Sakura ga saite iru toki ni ikitai desu.",
+        "hu": "Jövőre én megyek Japánba. Akkor szeretnék menni, amikor virágzik a cseresznye."
+      },
+      {
+        "who": "Jui",
+        "jp": "ぜひ来[き]てください。空港[くうこう]まで迎[むか]えに行[い]きますから。",
+        "romaji": "Zehi kite kudasai. Kūkō made mukae ni ikimasu kara.",
+        "hu": "Mindenképp gyere! Kimegyek eléd a reptérre."
+      },
+      {
+        "who": "Anna",
+        "jp": "じゃあ、あしたは私[わたし]が空港[くうこう]まで送[おく]っていきますね。",
+        "romaji": "Jā, ashita wa watashi ga kūkō made okutte ikimasu ne.",
+        "hu": "Holnap pedig én kísérlek ki a reptérre."
+      },
+      {
+        "who": "Jui",
+        "jp": "ありがとう。日本[にほん]に着[つ]いてから、すぐメールします。",
+        "romaji": "Arigatō. Nihon ni tsuite kara, sugu mēru shimasu.",
+        "hu": "Köszi. Amint megérkezem Japánba, rögtön írok."
+      }
+    ],
+    "notes": [
+      "A <b>閉[し]まらないんです</b> tárgyatlan ige tagadva: „nem csukódik be\". Jui nem azt mondja, hogy ő nem tudja becsukni — a bőrönd „nem akar\" becsukódni.",
+      "Egy mondatban a pár két tagja: お土産[みやげ]が<b>入[はい]っています</b> (benne van — állapot), 袋[ふくろ]に<b>入[い]れて</b> (beleteszed — cselekvés).",
+      "A <b>暗[くら]くなってきました</b> és a <b>降[ふ]ってきました</b> változás, amely most ért el a beszélőhöz: kezd sötétedni, eleredt az eső.",
+      "Az <b>入[い]れてきます</b> térbeli: megteszem, és visszajövök. Az <b>送[おく]っていきます</b> a másik irány: elkísérlek innen.",
+      "Anna két mondata egymás tükre: <b>わかってきました</b> (mostanáig) — <b>続[つづ]けていきます</b> (mostantól).",
+      "A <b>咲[さ]いているとき</b> az állapot ています-ét kapcsolja a とき-hez: „amikor virágban áll\"."
+    ]
+  },
+  "points": [
+    {
+      "title": "～てきます (irány)",
+      "sub": "megteszem és jövök · idehoz",
+      "pattern": "ige て-alak + きます",
+      "body": "A <b>きます</b> a beszélő felé mutat. Két gyakori jelentése: elmész, megteszel valamit, és <i>visszajössz</i>; vagy valaki <i>ide</i> hoz, ide jön valahogyan.",
+      "more": [
+        "A きます és az いきます a て-alak után megtartja eredeti jelentését: megmondja, hogy a cselekvés a <b>beszélő felé</b> tart-e, vagy <b>tőle távolodik</b>. A magyarban ezt igekötő végzi: ide-, oda-, el-, vissza-.",
+        "A てきます három gyakori használata. <b>Megteszem, és visszajövök</b>: 買[か]ってきます = elmegyek, megveszem, és jövök. <b>Idehoz, idejön valahogyan</b>: 持[も]ってきます (tárgyat hoz), 連[つ]れてきます (embert hoz), 歩[ある]いてきます (gyalog jön). <b>Valami felém mozdul</b>: 近[ちか]づいてきます (közeledik).",
+        "A mindennapi elköszönés is ez: 行[い]ってきます — „elmegyek, és visszajövök\"."
+      ],
+      "examples": [
+        {
+          "jp": "ちょっと飲[の]み物[もの]を買[か]ってきます。",
+          "romaji": "Chotto nomimono o katte kimasu.",
+          "hu": "Elugrom innivalóért, mindjárt jövök."
+        },
+        {
+          "jp": "行[い]ってきます。",
+          "romaji": "Itte kimasu.",
+          "hu": "Elmentem, majd jövök!"
+        },
+        {
+          "jp": "友[とも]だちがお土産[みやげ]を持[も]ってきました。",
+          "romaji": "Tomodachi ga omiyage o motte kimashita.",
+          "hu": "A barátom hozott szuvenírt."
+        },
+        {
+          "jp": "ちょっとトイレに行[い]ってきます。",
+          "romaji": "Chotto toire ni itte kimasu.",
+          "hu": "Kimegyek a mosdóba, mindjárt jövök."
+        },
+        {
+          "jp": "あした辞書[じしょ]を持[も]ってきてください。",
+          "romaji": "Ashita jisho o motte kite kudasai.",
+          "hu": "Holnap hozzon szótárt!"
+        },
+        {
+          "jp": "妹[いもうと]を連[つ]れてきてもいいですか。",
+          "romaji": "Imōto o tsurete kite mo ii desu ka.",
+          "hu": "Elhozhatom a húgomat?"
+        },
+        {
+          "jp": "向[む]こうから人[ひと]が歩[ある]いてきます。",
+          "romaji": "Mukō kara hito ga aruite kimasu.",
+          "hu": "Szemből gyalog jön valaki."
+        }
+      ],
+      "notes": [
+        "Tárgyat 持[も]ってきます, embert és állatot 連[つ]れてきます — ugyanúgy, mint az いきます esetében.",
+        "Hasznos párok: 聞[き]いてきます („megkérdezem, és jövök\"), 見[み]てきます („megnézem, és jövök\")."
+      ],
+      "mistakes": [
+        {
+          "bad": "飲[の]み物[もの]を買[か]いにきます。",
+          "good": "飲[の]み物[もの]を買[か]ってきます。",
+          "why": "A 買[か]いにきます azt jelenti: „vásárolni jövök ide\". Ha elmész, megveszed, és visszajössz: 買[か]ってきます."
+        }
+      ]
+    },
+    {
+      "title": "～ていきます (irány)",
+      "sub": "elmegy, elvisz",
+      "pattern": "ige て-alak + いきます",
+      "body": "Az <b>いきます</b> a beszélőtől távolodik: valaki vagy valami elmegy innen, vagy elviszel magaddal valamit.",
+      "more": [
+        "Az いきます a beszélő helyétől <b>távolodó</b> mozgást jelöl. <b>Megteszem, aztán megyek</b>: 食[た]べていきます = eszem, mielőtt elmegyek. <b>Elvisz</b>: 持[も]っていきます, 連[つ]れていきます. <b>Távolodik</b>: 帰[かえ]っていきます, 飛[と]んでいきます.",
+        "A nézőpont mindig a <b>beszélőé</b>. Ugyanaz az esernyő: aki otthonról indul, azt mondja, 持[も]っていきます; aki a célnál várja, azt kéri, 持[も]ってきてください."
+      ],
+      "tables": [
+        {
+          "caption": "Ide vagy el?",
+          "head": [
+            "",
+            "～てきます (ide)",
+            "～ていきます (el)"
+          ],
+          "rows": [
+            [
+              "tárgy",
+              "もってきます — idehoz",
+              "もっていきます — elvisz"
+            ],
+            [
+              "ember",
+              "つれてきます — idehoz",
+              "つれていきます — elvisz"
+            ],
+            [
+              "gyalog",
+              "あるいてきます — idesétál",
+              "あるいていきます — elsétál"
+            ],
+            [
+              "vásárlás",
+              "かってきます — megveszi és jön",
+              "かっていきます — megveszi és viszi"
+            ],
+            [
+              "haza",
+              "かえってきます — hazajön",
+              "かえっていきます — hazamegy"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "子[こ]どもが学校[がっこう]へ走[はし]っていきました。",
+          "romaji": "Kodomo ga gakkō e hashitte ikimashita.",
+          "hu": "A gyerek elszaladt az iskolába."
+        },
+        {
+          "jp": "お弁当[べんとう]を持[も]っていきます。",
+          "romaji": "Obentō o motte ikimasu.",
+          "hu": "Viszek uzsonnát."
+        },
+        {
+          "jp": "鳥[とり]が飛[と]んでいきました。",
+          "romaji": "Tori ga tonde ikimashita.",
+          "hu": "Elrepült a madár."
+        },
+        {
+          "jp": "パーティーにワインを持[も]っていきます。",
+          "romaji": "Pātī ni wain o motte ikimasu.",
+          "hu": "Bort viszek a buliba."
+        },
+        {
+          "jp": "駅[えき]まで送[おく]っていきます。",
+          "romaji": "Eki made okutte ikimasu.",
+          "hu": "Elkísérlek az állomásig."
+        },
+        {
+          "jp": "コーヒーを飲[の]んでいきませんか。",
+          "romaji": "Kōhī o nonde ikimasen ka.",
+          "hu": "Nem iszol egy kávét, mielőtt elmész?"
+        },
+        {
+          "jp": "子[こ]どもたちは家[いえ]に帰[かえ]っていきました。",
+          "romaji": "Kodomo-tachi wa ie ni kaette ikimashita.",
+          "hu": "A gyerekek hazamentek."
+        }
+      ],
+      "notes": [
+        "Beszédben az い kiesik: 持[も]って<b>く</b>, 持[も]って<b>った</b>."
+      ],
+      "mistakes": [
+        {
+          "bad": "鳥[とり]が遠[とお]くへ飛[と]んできました。",
+          "good": "鳥[とり]が遠[とお]くへ飛[と]んでいきました。",
+          "why": "Ami távolodik tőled, az いきます. A 飛[と]んできました azt jelenti: iderepült."
+        }
+      ]
+    },
+    {
+      "title": "～てきました (változás eddig)",
+      "sub": "kezd…, egyre inkább",
+      "pattern": "változást jelentő ige て-alak + きました",
+      "body": "Időben is van „felém\": a változás a múltban indult, és mostanra ért ide. Magyarul: „kezd…\", „egyre…\", „eleredt\".",
+      "more": [
+        "A tér után az <b>idő</b>: a „most\" a beszélő helye az időben. Ami a múltból a mostig tart, az „ideér\": ～てきました. Leggyakrabban <b>változást jelentő</b> igével áll: ～くなります, ～になります, 増[ふ]えます (nő), 減[へ]ります (csökken), わかります, 慣[な]れます (megszokik).",
+        "Többnyire múlt idejű (きました), mert a változás már elért a jelenig. Gyakori kísérője a だんだん („fokozatosan\"), a 少[すこ]しずつ („apránként\"), a 最近[さいきん] („mostanában\").",
+        "Második árnyalata: valami <b>megjelenik</b>, és eljut hozzád — 雨[あめ]が降[ふ]ってきました (eleredt), おなかがすいてきました (kezdek megéhezni).",
+        "Harmadik: valamit <b>mostanáig folyamatosan</b> csináltál — 三年間[さんねんかん]日本語[にほんご]を勉強[べんきょう]してきました („három éve tanulok japánul\")."
+      ],
+      "examples": [
+        {
+          "jp": "寒[さむ]くなってきました。",
+          "romaji": "Samuku natte kimashita.",
+          "hu": "Kezd hideg lenni."
+        },
+        {
+          "jp": "日本語[にほんご]がわかってきました。",
+          "romaji": "Nihongo ga wakatte kimashita.",
+          "hu": "Kezdem érteni a japánt."
+        },
+        {
+          "jp": "雨[あめ]が降[ふ]ってきました。",
+          "romaji": "Ame ga futte kimashita.",
+          "hu": "Eleredt az eső."
+        },
+        {
+          "jp": "最近[さいきん]、暖[あたた]かくなってきましたね。",
+          "romaji": "Saikin, atatakaku natte kimashita ne.",
+          "hu": "Mostanában kezd melegedni az idő."
+        },
+        {
+          "jp": "おなかがすいてきました。",
+          "romaji": "Onaka ga suite kimashita.",
+          "hu": "Kezdek megéhezni."
+        },
+        {
+          "jp": "日本[にほん]の生活[せいかつ]に慣[な]れてきました。",
+          "romaji": "Nihon no seikatsu ni narete kimashita.",
+          "hu": "Kezdem megszokni a japán életet."
+        },
+        {
+          "jp": "外国人[がいこくじん]の観光客[かんこうきゃく]が増[ふ]えてきました。",
+          "romaji": "Gaikokujin no kankōkyaku ga fuete kimashita.",
+          "hu": "Egyre több lett a külföldi turista."
+        }
+      ],
+      "notes": [
+        "A sima ～くなりました csak az eredményt közli (hideg lett). A ～くなってきました a folyamatot is érezteti: fokozatosan, mostanra lett hideg — és talán még folytatódik."
+      ],
+      "mistakes": [
+        {
+          "bad": "最近[さいきん]、寒[さむ]くなってきます。",
+          "good": "最近[さいきん]、寒[さむ]くなってきました。",
+          "why": "Ami mostanra már érezhető, az múlt idejű: きました."
+        }
+      ]
+    },
+    {
+      "title": "～ていきます (változás ezután)",
+      "sub": "tovább, ezután is",
+      "pattern": "ige て-alak + いきます",
+      "body": "Időben az いきます a jövő felé mutat: a változás vagy a cselekvés mostantól folytatódik.",
+      "more": [
+        "A tükörképe: a mosttól a <b>jövő felé</b> haladó változás vagy folytatódó cselekvés. Gyakori kísérői: これから (mostantól), これからも (ezután is), どんどん (egyre gyorsabban).",
+        "Jövőbeli feltevést a でしょう vagy a と思[おも]います zár: 増[ふ]えていくでしょう. Elhatározásnál a sima alak áll: 続[つづ]けていきます („folytatni fogom\").",
+        "Múlt időben a távolodó, eltűnő folyamatot írja le: 時間[じかん]が過[す]ぎていきました („telt-múlt az idő\")."
+      ],
+      "tables": [
+        {
+          "caption": "Tér és idő egy képben",
+          "head": [
+            "",
+            "～てきます",
+            "～ていきます"
+          ],
+          "rows": [
+            [
+              "térben",
+              "a beszélő felé (ide)",
+              "a beszélőtől el"
+            ],
+            [
+              "időben",
+              "a múltból a mostig",
+              "a mosttól a jövő felé"
+            ],
+            [
+              "példa",
+              "さむく なってきました",
+              "さむく なっていきます"
+            ],
+            [
+              "magyarul",
+              "kezd hideg lenni",
+              "egyre hidegebb lesz"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "これからも日本語[にほんご]を勉強[べんきょう]していきます。",
+          "romaji": "Kore kara mo nihongo o benkyō shite ikimasu.",
+          "hu": "Ezután is tovább tanulok japánul."
+        },
+        {
+          "jp": "これから暖[あたた]かくなっていきます。",
+          "romaji": "Kore kara atatakaku natte ikimasu.",
+          "hu": "Mostantól egyre melegebb lesz."
+        },
+        {
+          "jp": "観光客[かんこうきゃく]は増[ふ]えていくでしょう。",
+          "romaji": "Kankōkyaku wa fuete iku deshō.",
+          "hu": "A turisták száma valószínűleg tovább nő."
+        },
+        {
+          "jp": "これからどんどん寒[さむ]くなっていきます。",
+          "romaji": "Kore kara dondon samuku natte ikimasu.",
+          "hu": "Mostantól egyre hidegebb lesz."
+        },
+        {
+          "jp": "子[こ]どもの数[かず]は減[へ]っていくと思[おも]います。",
+          "romaji": "Kodomo no kazu wa hette iku to omoimasu.",
+          "hu": "Szerintem a gyerekek száma tovább csökken."
+        },
+        {
+          "jp": "二人[ふたり]で頑張[がんば]っていきましょう。",
+          "romaji": "Futari de ganbatte ikimashō.",
+          "hu": "Csináljuk tovább együtt!"
+        }
+      ],
+      "notes": [
+        "A kettő egymás mellett: 今[いま]まで頑張[がんば]ってきました。これからも頑張[がんば]っていきます。 — „Eddig is igyekeztem, ezután is igyekezni fogok.\""
+      ],
+      "mistakes": [
+        {
+          "bad": "これから暖[あたた]かくなってきました。",
+          "good": "これから暖[あたた]かくなっていきます。",
+          "why": "A これから a jövőre mutat: いきます kell hozzá."
+        }
+      ]
+    },
+    {
+      "title": "～ています (állapot)",
+      "sub": "amit magad körül látsz",
+      "pattern": "B が + tárgyatlan ige て-alak + います",
+      "body": "A tárgyatlan ige + ています-szal írod le, amit látsz: valami megállt, leesett, eltört, és most is úgy van. Nem azt jelenti, hogy éppen történik.",
+      "more": [
+        "A 20. leckében megtanultad: tárgyatlan ige + ています = az eredmény fennáll. Négy helyzetben különösen gyakori.",
+        "<b>Természeti jelenség</b>: 花[はな]が咲[さ]いています (virágban áll), 雪[ゆき]が積[つ]もっています (hó borítja), 星[ほし]が出[で]ています (fent vannak a csillagok).",
+        "<b>Valami rajta van valamin</b>: シャツにボタンがついています; 髪[かみ]に花[はな]びらがついています („szirom van a hajadon\").",
+        "<b>Változás eredménye</b>: 顔[かお]が赤[あか]くなっています (ki van pirulva), 髪[かみ]がぬれています (vizes a haja), 道[みち]が込[こ]んでいます (dugó van).",
+        "<b>Befejezettség</b>, gyakran もう kíséretében és múlt időben: 着[つ]いたとき、店[みせ]はもう閉[し]まっていました („mire odaértem, már zárva volt\")."
+      ],
+      "tables": [
+        {
+          "caption": "Mit látsz? — állapotok",
+          "head": [
+            "Ige",
+            "～ています",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "さきます",
+              "さいています",
+              "virágzik, ki van nyílva"
+            ],
+            [
+              "おちます",
+              "おちています",
+              "le van esve, ott hever"
+            ],
+            [
+              "とまります",
+              "とまっています",
+              "áll (óra, autó)"
+            ],
+            [
+              "ぬれます",
+              "ぬれています",
+              "vizes"
+            ],
+            [
+              "かわきます",
+              "かわいています",
+              "száraz, megszáradt"
+            ],
+            [
+              "よごれます",
+              "よごれています",
+              "piszkos"
+            ],
+            [
+              "こみます",
+              "こんでいます",
+              "zsúfolt"
+            ],
+            [
+              "すきます",
+              "すいています",
+              "üres, kevesen vannak"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "時計[とけい]が止[と]まっています。",
+          "romaji": "Tokei ga tomatte imasu.",
+          "hu": "Áll az óra."
+        },
+        {
+          "jp": "財布[さいふ]が落[お]ちています。",
+          "romaji": "Saifu ga ochite imasu.",
+          "hu": "Egy pénztárca hever a földön."
+        },
+        {
+          "jp": "コップが割[わ]れています。",
+          "romaji": "Koppu ga warete imasu.",
+          "hu": "El van törve a pohár."
+        },
+        {
+          "jp": "公園[こうえん]に桜[さくら]が咲[さ]いています。",
+          "romaji": "Kōen ni sakura ga saite imasu.",
+          "hu": "A parkban virágzik a cseresznye."
+        },
+        {
+          "jp": "髪[かみ]がぬれていますよ。",
+          "romaji": "Kami ga nurete imasu yo.",
+          "hu": "Vizes a hajad!"
+        },
+        {
+          "jp": "この電車[でんしゃ]はすいています。",
+          "romaji": "Kono densha wa suite imasu.",
+          "hu": "Ezen a vonaton kevesen vannak."
+        },
+        {
+          "jp": "シャツが汚[よご]れています。",
+          "romaji": "Shatsu ga yogorete imasu.",
+          "hu": "Piszkos az inged."
+        },
+        {
+          "jp": "着[つ]いたとき、店[みせ]はもう閉[し]まっていました。",
+          "romaji": "Tsuita toki, mise wa mō shimatte imashita.",
+          "hu": "Mire odaértem, a bolt már zárva volt."
+        }
+      ],
+      "notes": [
+        "A múlt idejű ～ていました azt mondja: abban a pillanatban már úgy volt.",
+        "Állapot ez a kettő is: おなかがすいています (éhes vagyok), のどがかわいています (szomjas vagyok) — szó szerint „kiürült a hasam\", „kiszáradt a torkom\"."
+      ],
+      "mistakes": [
+        {
+          "bad": "今[いま]、桜[さくら]が咲[さ]きます。",
+          "good": "今[いま]、桜[さくら]が咲[さ]いています。",
+          "why": "Amit most látsz, az állapot: ています. A 咲[さ]きます általános tényt vagy jövőt jelent."
+        }
+      ]
+    },
+    {
+      "title": "～だけでなく、～も",
+      "sub": "nemcsak…, hanem… is",
+      "pattern": "A だけでなく、B も",
+      "body": "A 19. leckében a だけ azt jelentette: „csak\". A <b>だけでなく</b> ennek a tagadása — „nem csak\" —, a folytatásban pedig a も teszi hozzá a ráadást: „hanem… is\".",
+      "more": [
+        "Főnév után közvetlenül áll: 英語[えいご]だけでなく. Ige és い-melléknév rövid alakja után is: 安[やす]いだけでなく、おいしいです. な-melléknév után な kerül elé: きれいなだけでなく.",
+        "Beszédben a でなく helyén じゃなくて hangzik: 英語[えいご]だけじゃなくて、日本語[にほんご]も…. Levélben, beszédben, fogalmazásban a だけでなく a választékos."
+      ],
+      "examples": [
+        {
+          "jp": "田中[たなか]さんは英語[えいご]だけでなく、中国語[ちゅうごくご]もできます。",
+          "romaji": "Tanaka-san wa Eigo dake de naku, Chūgokugo mo dekimasu.",
+          "hu": "Tanaka nemcsak angolul, hanem kínaiul is tud."
+        },
+        {
+          "jp": "このレストランは安[やす]いだけでなく、おいしいです。",
+          "romaji": "Kono resutoran wa yasui dake de naku, oishii desu.",
+          "hu": "Ez az étterem nemcsak olcsó, hanem finom is."
+        },
+        {
+          "jp": "子[こ]どもだけでなく、大人[おとな]もこのゲームが好[す]きです。",
+          "romaji": "Kodomo dake de naku, otona mo kono gēmu ga suki desu.",
+          "hu": "Nemcsak a gyerekek, a felnőttek is szeretik ezt a játékot."
+        },
+        {
+          "jp": "日曜日[にちようび]だけでなく、土曜日[どようび]も働[はたら]いています。",
+          "romaji": "Nichiyōbi dake de naku, doyōbi mo hataraite imasu.",
+          "hu": "Nemcsak vasárnap, szombaton is dolgozom."
+        }
+      ],
+      "notes": [
+        "Ha a második tagnak saját partikulája van, a も mögéje kerül: 東京[とうきょう]だけでなく、京都[きょうと]<b>にも</b>行[い]きました."
+      ],
+      "mistakes": [
+        {
+          "bad": "英語[えいご]だけでなく、日本語[にほんご]を話[はな]します。",
+          "good": "英語[えいご]だけでなく、日本語[にほんご]も話[はな]します。",
+          "why": "A ráadást a も jelöli; nélküle a mondat második fele nem kapcsolódik az elsőhöz."
+        }
+      ]
+    },
+    {
+      "title": "～のおかげで",
+      "sub": "…-nak köszönhetően",
+      "pattern": "A のおかげで、B (jó eredmény)",
+      "body": "Ha valami jó történt, és megnevezed, kinek vagy minek köszönhető, az <b>おかげ</b> szót használod. Főnév után の-val kapcsolódik: 先生[せんせい]のおかげで („a tanáromnak köszönhetően\").",
+      "more": [
+        "Önállóan: <b>おかげさまで</b> — „hála önöknek\". Így felelsz, ha az egészséged, a munkád, a vizsgád felől érdeklődnek: お元気[げんき]ですか。— はい、おかげさまで。 Nem kell, hogy a másik valóban tett volna érted valamit: a jó sorsodat udvariasan a környezetednek tulajdonítod.",
+        "A párja a <b>～のせいで</b>: „…miatt\" — rossz eredménynél, hibáztatva. A kettő nem cserélhető fel.",
+        "Ige után is állhat, rövid alakkal: 手伝[てつだ]ってくれた<b>おかげで</b>… („annak köszönhetően, hogy segített\")."
+      ],
+      "examples": [
+        {
+          "jp": "先生[せんせい]のおかげで、試験[しけん]に合格[ごうかく]しました。",
+          "romaji": "Sensei no okage de, shiken ni gōkaku shimashita.",
+          "hu": "A tanáromnak köszönhetően átmentem a vizsgán."
+        },
+        {
+          "jp": "おかげさまで、元気[げんき]です。",
+          "romaji": "Okagesama de, genki desu.",
+          "hu": "Köszönöm, jól vagyok."
+        },
+        {
+          "jp": "みなさんのおかげで、楽[たの]しい旅行[りょこう]になりました。",
+          "romaji": "Mina-san no okage de, tanoshii ryokō ni narimashita.",
+          "hu": "Önöknek köszönhetően élvezetes út lett belőle."
+        },
+        {
+          "jp": "友[とも]だちが手伝[てつだ]ってくれたおかげで、早[はや]く終[お]わりました。",
+          "romaji": "Tomodachi ga tetsudatte kureta okage de, hayaku owarimashita.",
+          "hu": "A barátom segítségének köszönhetően hamar végeztem."
+        }
+      ],
+      "notes": [
+        "Köszönőlevélben, búcsúbeszédben szinte kötelező fordulat."
+      ],
+      "mistakes": [
+        {
+          "bad": "雨[あめ]のおかげで、試合[しあい]が中止[ちゅうし]になりました。",
+          "good": "雨[あめ]のせいで、試合[しあい]が中止[ちゅうし]になりました。",
+          "why": "Rossz eredménynél せい áll; az おかげ hálát fejez ki."
+        }
+      ]
+    },
+    {
+      "title": "お礼[れい]の手紙[てがみ]",
+      "sub": "a köszönőlevél váza",
+      "pattern": "megszólítás → érdeklődés → hírek → köszönet → viszontlátás → jókívánság",
+      "body": "A tanult minták egy rövid levélben állnak össze. Az alábbi sorok egymás után olvasva egy teljes köszönőlevelet adnak: Jui írja Annának, miután hazaért Japánba.",
+      "more": [
+        "A levél a címzett megszólításával és a hogyléte felőli érdeklődéssel indul. Ezután egy mondat arról, mi van veled — itt jön jól a ～てきました az időjárás leírására.",
+        "A levél szíve a <b>konkrét köszönet</b>: megnevezed, mit tettek érted (～てくれて、ありがとうございました; idősebbnek ～てくださって). Jó, ha azt is megírod, mi lett belőle: mit tanultál, mit próbáltál ki otthon.",
+        "A zárásban a viszontlátás reménye, üdvözlet a többieknek, jókívánság áll, végül a feladó neve より-val."
+      ],
+      "examples": [
+        {
+          "jp": "アンナさん、お元気[げんき]ですか。",
+          "romaji": "Anna-san, o-genki desu ka.",
+          "hu": "Kedves Anna, hogy vagy?"
+        },
+        {
+          "jp": "日本[にほん]に帰[かえ]って、もう二週間[にしゅうかん]になりました。",
+          "romaji": "Nihon ni kaette, mō nishūkan ni narimashita.",
+          "hu": "Már két hete, hogy hazajöttem Japánba."
+        },
+        {
+          "jp": "こちらは毎日[まいにち]雨[あめ]が降[ふ]って、蒸[む]し暑[あつ]くなってきました。",
+          "romaji": "Kochira wa mainichi ame ga futte, mushiatsuku natte kimashita.",
+          "hu": "Itt mindennap esik, és kezd fülledt meleg lenni."
+        },
+        {
+          "jp": "エゲルやバラトンを案内[あんない]してくれて、本当[ほんとう]にありがとうございました。",
+          "romaji": "Egeru ya Baraton o annai shite kurete, hontō ni arigatō gozaimashita.",
+          "hu": "Igazán köszönöm, hogy megmutattad Egert és a Balatont."
+        },
+        {
+          "jp": "おばあさんのスープを作[つく]ってみました。家族[かぞく]も「おいしい」と言[い]っていました。",
+          "romaji": "Obāsan no sūpu o tsukutte mimashita. Kazoku mo \"oishii\" to itte imashita.",
+          "hu": "Megfőztem a nagymamád levesét. A családom is azt mondta, finom."
+        },
+        {
+          "jp": "来年[らいねん]、日本[にほん]で会[あ]うのを楽[たの]しみにしています。",
+          "romaji": "Rainen, Nihon de au no o tanoshimi ni shite imasu.",
+          "hu": "Alig várom, hogy jövőre Japánban találkozzunk."
+        },
+        {
+          "jp": "おばあさんにもよろしくお伝[つた]えください。",
+          "romaji": "Obāsan ni mo yoroshiku o-tsutae kudasai.",
+          "hu": "Add át üdvözletemet a nagymamádnak is."
+        },
+        {
+          "jp": "では、お体[からだ]に気[き]をつけて。ユイより",
+          "romaji": "Dewa, o-karada ni ki o tsukete. Yui yori",
+          "hu": "Vigyázz magadra! Jui"
+        }
+      ],
+      "notes": [
+        "Idősebbnek, tanárnak a megszólítás ～様[さま] vagy ～先生[せんせい], a köszönet pedig ～てくださって、ありがとうございました.",
+        "A <b>より</b> itt nem összehasonlítás: a feladót jelöli („Juitól\")."
+      ],
+      "tip": "Egy jó köszönőlevél nem hosszú, hanem pontos: nevezd meg, mit köszönsz."
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "お世話[せわ]になりました。",
+      "romaji": "O-sewa ni narimashita.",
+      "hu": "Köszönök mindent, amit értem tettek.",
+      "note": "Búcsúzáskor mondod annak, aki gondodat viselte."
+    },
+    {
+      "jp": "おかげさまで、無事[ぶじ]に着[つ]きました。",
+      "romaji": "Okagesama de, buji ni tsukimashita.",
+      "hu": "Hála önöknek, szerencsésen megérkeztem."
+    },
+    {
+      "jp": "また会[あ]うのを楽[たの]しみにしています。",
+      "romaji": "Mata au no o tanoshimi ni shite imasu.",
+      "hu": "Alig várom, hogy újra találkozzunk."
+    },
+    {
+      "jp": "ご家族[かぞく]のみなさんによろしくお伝[つた]えください。",
+      "romaji": "Go-kazoku no mina-san ni yoroshiku o-tsutae kudasai.",
+      "hu": "Kérem, adja át üdvözletemet a családjának."
+    },
+    {
+      "jp": "どうぞお元気[げんき]で。",
+      "romaji": "Dōzo o-genki de.",
+      "hu": "Minden jót, vigyázzon magára!"
+    },
+    {
+      "jp": "気[き]をつけて帰[かえ]ってください。",
+      "romaji": "Ki o tsukete kaette kudasai.",
+      "hu": "Jó utat hazafelé!"
+    },
+    {
+      "jp": "行[い]ってらっしゃい。",
+      "romaji": "Itterasshai.",
+      "hu": "Menj csak, várunk vissza!",
+      "note": "Az otthon maradó válasza az 行[い]ってきます köszönésre."
+    },
+    {
+      "jp": "ただいま。",
+      "romaji": "Tadaima.",
+      "hu": "Megjöttem!"
+    },
+    {
+      "jp": "おかえりなさい。",
+      "romaji": "Okaerinasai.",
+      "hu": "Isten hozott itthon!"
+    },
+    {
+      "jp": "ゆっくりしていってください。",
+      "romaji": "Yukkuri shite itte kudasai.",
+      "hu": "Érezze otthon magát, maradjon nyugodtan!",
+      "note": "Vendégnek mondják: szó szerint „pihenjen, mielőtt elmegy\"."
+    }
+  ],
+  "words": [
+    {
+      "title": "Búcsú és utazás",
+      "items": [
+        {
+          "jp": "荷物[にもつ]",
+          "romaji": "nimotsu",
+          "hu": "csomag"
+        },
+        {
+          "jp": "スーツケース",
+          "romaji": "sūtsukēsu",
+          "hu": "bőrönd"
+        },
+        {
+          "jp": "お土産[みやげ]",
+          "romaji": "o-miyage",
+          "hu": "ajándék az útról"
+        },
+        {
+          "jp": "空港[くうこう]",
+          "romaji": "kūkō",
+          "hu": "repülőtér"
+        },
+        {
+          "jp": "出発[しゅっぱつ]",
+          "romaji": "shuppatsu",
+          "hu": "indulás"
+        },
+        {
+          "jp": "到着[とうちゃく]",
+          "romaji": "tōchaku",
+          "hu": "érkezés"
+        },
+        {
+          "jp": "見送[みおく]り",
+          "romaji": "miokuri",
+          "hu": "kikísérés, búcsúztatás"
+        },
+        {
+          "jp": "思[おも]い出[で]",
+          "romaji": "omoide",
+          "hu": "emlék"
+        },
+        {
+          "jp": "無事[ぶじ]に",
+          "romaji": "buji ni",
+          "hu": "szerencsésen, baj nélkül"
+        }
+      ]
+    },
+    {
+      "title": "A változás igéi",
+      "note": "Ezek után áll leggyakrabban てきました és ていきます.",
+      "items": [
+        {
+          "jp": "増[ふ]えます",
+          "romaji": "fuemasu",
+          "hu": "nő, szaporodik"
+        },
+        {
+          "jp": "減[へ]ります",
+          "romaji": "herimasu",
+          "hu": "csökken"
+        },
+        {
+          "jp": "変[か]わります",
+          "romaji": "kawarimasu",
+          "hu": "megváltozik"
+        },
+        {
+          "jp": "慣[な]れます",
+          "romaji": "naremasu",
+          "hu": "megszokik"
+        },
+        {
+          "jp": "続[つづ]けます",
+          "romaji": "tsuzukemasu",
+          "hu": "folytat"
+        },
+        {
+          "jp": "咲[さ]きます",
+          "romaji": "sakimasu",
+          "hu": "kinyílik (virág)"
+        },
+        {
+          "jp": "散[ち]ります",
+          "romaji": "chirimasu",
+          "hu": "lehull (szirom)"
+        },
+        {
+          "jp": "ぬれます",
+          "romaji": "nuremasu",
+          "hu": "megázik, vizes lesz"
+        },
+        {
+          "jp": "乾[かわ]きます",
+          "romaji": "kawakimasu",
+          "hu": "megszárad"
+        }
+      ]
+    },
+    {
+      "title": "A változás kísérőszavai",
+      "items": [
+        {
+          "jp": "だんだん",
+          "romaji": "dandan",
+          "hu": "fokozatosan"
+        },
+        {
+          "jp": "どんどん",
+          "romaji": "dondon",
+          "hu": "egyre gyorsabban"
+        },
+        {
+          "jp": "少[すこ]しずつ",
+          "romaji": "sukoshi zutsu",
+          "hu": "apránként"
+        },
+        {
+          "jp": "最近[さいきん]",
+          "romaji": "saikin",
+          "hu": "mostanában"
+        },
+        {
+          "jp": "今[いま]まで",
+          "romaji": "ima made",
+          "hu": "mostanáig"
+        },
+        {
+          "jp": "これから",
+          "romaji": "kore kara",
+          "hu": "mostantól"
+        }
+      ]
+    },
+    {
+      "title": "Rövidített jövevényszavak",
+      "note": "A hosszú idegen szavakat a japán többnyire négy szótagnyira rövidíti.",
+      "items": [
+        {
+          "jp": "デジカメ",
+          "romaji": "dejikame",
+          "hu": "digitális fényképezőgép"
+        },
+        {
+          "jp": "パソコン",
+          "romaji": "pasokon",
+          "hu": "számítógép"
+        },
+        {
+          "jp": "リモコン",
+          "romaji": "rimokon",
+          "hu": "távirányító"
+        },
+        {
+          "jp": "エアコン",
+          "romaji": "eakon",
+          "hu": "légkondicionáló"
+        },
+        {
+          "jp": "スマホ",
+          "romaji": "sumaho",
+          "hu": "okostelefon"
+        },
+        {
+          "jp": "コンビニ",
+          "romaji": "konbini",
+          "hu": "éjjel-nappali kisbolt"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Köszönet levélben",
+      "text": "Aki vendégségből, hosszabb útról hazatér, néhány napon belül <b>köszönőlevelet</b> (お礼[れい]の手紙[てがみ]) vagy üzenetet ír a vendéglátóinak. A levélnek megszokott rendje van: megszólítás, érdeklődés a címzett egészsége felől, egy mondat az évszakról és a saját hogylétedről, majd a <b>konkrét</b> köszönet — nem általában „mindenért\", hanem azért, amit valóban tettek. A végén a viszontlátás reménye és jókívánság áll. A feladó neve után a <b>より</b> („-tól\") szerepel."
+    },
+    {
+      "title": "Elmegyek — megjöttem",
+      "text": "A japán otthon négy állandó mondata: aki elindul, azt mondja, <b>行[い]ってきます</b> („elmegyek, és visszajövök\"); aki marad, azt feleli, <b>行[い]ってらっしゃい</b>. Hazaérkezve <b>ただいま</b> („megjöttem\") hangzik el, a válasz <b>おかえりなさい</b>. Ezek nem üres formulák: az indulót azzal engedik el, hogy visszavárják. Munkahelyen is így köszönnek, ha valaki kilép egy ügyet elintézni."
+    },
+    {
+      "title": "Rövidítés japán módra",
+      "text": "A hosszú jövevényszavak ritkán maradnak épek. A szokásos recept: az összetétel mindkét tagjából az első két szótag marad meg — デジタルカメラ → <b>デジカメ</b>, パーソナルコンピューター → <b>パソコン</b>, リモートコントロール → <b>リモコン</b>. Az eredmény japán szó: a külföldi nem érti, hiába az ő nyelvéből származik. Ha egy katakanás szót nem ismersz fel, gyanakodj rövidítésre."
+    },
+    {
+      "title": "Tanítás után",
+      "text": "A japán diák napja nem ér véget az utolsó órával. A legtöbben <b>klubfoglalkozásra</b> járnak — sport, zene, kalligráfia, teaszertartás —, sokszor mindennap, hétvégén is. Este sokan különórára vagy felvételi-előkészítő iskolába mennek. Ezért számít egy japán vendégnek meglepőnek, hogy a magyar diákok délután egyszerűen hazamennek."
+    }
+  ],
+  "reading": {
+    "title": "お礼[れい]の手紙[てがみ]",
+    "titleHu": "Köszönőlevél",
+    "text": [
+      {
+        "jp": "アンナさんのご家族[かぞく]のみなさん、お元気[げんき]ですか。",
+        "hu": "Kedves Anna családja, hogy vannak?"
+      },
+      {
+        "jp": "わたしは先週[せんしゅう]、日本[にほん]に帰[かえ]ってきました。",
+        "hu": "Múlt héten hazaérkeztem Japánba."
+      },
+      {
+        "jp": "ハンガリーでは本当[ほんとう]にお世話[せわ]になりました。",
+        "hu": "Igazán köszönöm, hogy Magyarországon gondomat viselték."
+      },
+      {
+        "jp": "みなさんのおかげで、とても楽[たの]しい旅行[りょこう]になりました。",
+        "hu": "Önöknek köszönhetően nagyon jó utazás lett belőle."
+      },
+      {
+        "jp": "ブダペストだけでなく、エゲルやバラトンも見[み]ることができました。",
+        "hu": "Nemcsak Budapestet, hanem Egert és a Balatont is láthattam.",
+        "par": true
+      },
+      {
+        "jp": "おばあさんのスープを日本[にほん]で作[つく]ってみました。家族[かぞく]も喜[よろこ]んでいます。",
+        "hu": "Itthon megpróbáltam megfőzni a nagymama levesét. A családom is örül neki."
+      },
+      {
+        "jp": "日本[にほん]はだんだん暑[あつ]くなってきました。",
+        "hu": "Japánban egyre melegebb lett.",
+        "par": true
+      },
+      {
+        "jp": "これからもハンガリー語[ご]の勉強[べんきょう]を続[つづ]けていきます。",
+        "hu": "Ezután is folytatom a magyartanulást."
+      },
+      {
+        "jp": "今度[こんど]は日本[にほん]へ遊[あそ]びに来[き]てください。",
+        "hu": "Legközelebb jöjjenek el Japánba vendégségbe!"
+      }
+    ],
+    "words": [
+      {
+        "jp": "お世話[せわ]になりました",
+        "hu": "köszönöm a gondoskodást"
+      },
+      {
+        "jp": "本当[ほんとう]に",
+        "hu": "igazán"
+      },
+      {
+        "jp": "バラトン",
+        "hu": "a Balaton"
+      },
+      {
+        "jp": "喜[よろこ]びます",
+        "hu": "örül"
+      },
+      {
+        "jp": "続[つづ]けます",
+        "hu": "folytat"
+      },
+      {
+        "jp": "遊[あそ]びに来[き]ます",
+        "hu": "vendégségbe jön"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mikor ért haza Jui Japánba?",
+        "a": "Múlt héten",
+        "wrong": [
+          "Tegnap",
+          "Múlt hónapban",
+          "Még úton van"
+        ],
+        "why": "先週[せんしゅう]、日本[にほん]に帰[かえ]ってきました: a ～てきます a beszélő felé (ide) irányuló mozgás."
+      },
+      {
+        "q": "Mit látott Jui Magyarországon?",
+        "a": "Budapestet, Egert és a Balatont",
+        "wrong": [
+          "Csak Budapestet",
+          "Budapestet és Egert, a Balatont nem",
+          "Csak Egert és a Balatont"
+        ],
+        "why": "ブダペストだけでなく、エゲルやバラトンも: a ～だけでなく、～も = nemcsak…, hanem… is."
+      },
+      {
+        "q": "Mit próbált ki Jui otthon?",
+        "a": "Megfőzte a nagymama levesét",
+        "wrong": [
+          "Elénekelt egy magyar dalt",
+          "Fényképalbumot készített",
+          "Megkóstolt egy magyar bort"
+        ],
+        "why": "おばあさんのスープを日本[にほん]で作[つく]ってみました: a ～てみます = kipróbál."
+      },
+      {
+        "q": "Mit tervez Jui ezután?",
+        "a": "Tovább tanul magyarul",
+        "wrong": [
+          "Visszaköltözik Magyarországra",
+          "Abbahagyja a nyelvtanulást",
+          "Szakácsnak tanul"
+        ],
+        "why": "ハンガリー語[ご]の勉強[べんきょう]を続[つづ]けていきます: a ～ていきます itt a jövőbe tartó folytatást jelzi."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Elugrom innivalóért, és visszajövök.\" Mi hiányzik?",
+      "jp": "飲[の]み物[もの]を買[か]って＿。",
+      "a": "きます",
+      "wrong": [
+        "いきます",
+        "あります",
+        "います"
+      ],
+      "why": "Megteszem és visszajövök: てきます."
+    },
+    {
+      "point": 1,
+      "q": "Mit mondasz, amikor elindulsz otthonról?",
+      "a": "行[い]ってきます。",
+      "wrong": [
+        "行[い]っていきます。",
+        "ただいま。",
+        "おかえりなさい。"
+      ],
+      "why": "行[い]ってきます: elmegyek, és visszajövök."
+    },
+    {
+      "point": 2,
+      "q": "„Elrepült a madár.\" Mi hiányzik?",
+      "jp": "鳥[とり]が飛[と]んで＿。",
+      "a": "いきました",
+      "wrong": [
+        "きました",
+        "ありました",
+        "おきました"
+      ],
+      "why": "Távolodik tőlem: ていきます."
+    },
+    {
+      "point": 3,
+      "q": "„Eleredt az eső.\" Mi hiányzik?",
+      "jp": "雨[あめ]が降[ふ]って＿。",
+      "a": "きました",
+      "wrong": [
+        "いきました",
+        "ありました",
+        "おきました"
+      ],
+      "why": "A változás mostanra ért ide: てきました."
+    },
+    {
+      "point": 3,
+      "q": "Mit jelent: 寒[さむ]くなってきました。",
+      "a": "Kezd hideg lenni.",
+      "wrong": [
+        "Már nincs hideg.",
+        "Hideg volt, amikor megjöttem.",
+        "Hidegben jöttem ide."
+      ],
+      "why": "なってきました: a változás elindult, és mostanra érezhető."
+    },
+    {
+      "point": 4,
+      "q": "„Ezután is tovább tanulok japánul.\" Mi hiányzik?",
+      "jp": "これからも日本語[にほんご]を勉強[べんきょう]して＿。",
+      "a": "いきます",
+      "wrong": [
+        "きました",
+        "あります",
+        "みました"
+      ],
+      "why": "Mostantól a jövő felé: ていきます."
+    },
+    {
+      "point": 5,
+      "q": "„Áll az óra.\" Mi hiányzik?",
+      "jp": "時計[とけい]が＿います。",
+      "a": "止[と]まって",
+      "wrong": [
+        "止[と]めて",
+        "止[と]まり",
+        "止[と]まる"
+      ],
+      "why": "Állapot: tárgyatlan ige (止[と]まります) て-alakja + います."
+    },
+    {
+      "point": 5,
+      "q": "Mit jelent: 財布[さいふ]が落[お]ちています。",
+      "a": "Egy pénztárca hever a földön.",
+      "wrong": [
+        "Elejtem a pénztárcámat.",
+        "Éppen esik le a pénztárca.",
+        "Elvesztettem a pénztárcámat."
+      ],
+      "why": "Tárgyatlan ige + ています: az eredmény állapota, nem folyamat."
+    },
+    {
+      "point": 1,
+      "q": "„A barátom hozott szuvenírt.\" Mi hiányzik?",
+      "jp": "友[とも]だちがお土産[みやげ]を持[も]って＿。",
+      "a": "きました",
+      "wrong": [
+        "いきました",
+        "ありました",
+        "いました"
+      ],
+      "why": "Ide, felém hozta: 持[も]ってきました."
+    },
+    {
+      "point": 5,
+      "q": "Melyik mondat ír le állapotot (nem cselekvést)?",
+      "a": "コップが割[わ]れています。",
+      "wrong": [
+        "コップを割[わ]りました。",
+        "コップを割[わ]っています。",
+        "コップを割[わ]らないでください。"
+      ],
+      "why": "が + tárgyatlan ige + ています: állapot."
+    },
+    {
+      "point": 1,
+      "q": "„Kimegyek a mosdóba, mindjárt jövök.\" Mi hiányzik?",
+      "jp": "ちょっとトイレに行[い]って＿。",
+      "a": "きます",
+      "wrong": [
+        "いきます",
+        "います",
+        "あります"
+      ],
+      "why": "Megteszem, és visszajövök: て-alak + きます."
+    },
+    {
+      "point": 1,
+      "q": "Mit mond az, aki otthon marad, amikor a másik elindul?",
+      "a": "行[い]ってらっしゃい。",
+      "wrong": [
+        "行[い]ってきます。",
+        "ただいま。",
+        "おかえりなさい。"
+      ],
+      "why": "Az induló azt mondja: 行[い]ってきます; a válasz: 行[い]ってらっしゃい."
+    },
+    {
+      "point": 2,
+      "q": "„Bort viszek a buliba.\" Mi hiányzik?",
+      "jp": "パーティーにワインを持[も]って＿。",
+      "a": "いきます",
+      "wrong": [
+        "きます",
+        "います",
+        "あります"
+      ],
+      "why": "Innen elviszed: て-alak + いきます."
+    },
+    {
+      "point": 3,
+      "q": "Mit jelent: 日本[にほん]の生活[せいかつ]に慣[な]れてきました。",
+      "a": "Kezdem megszokni a japán életet.",
+      "wrong": [
+        "Ezután fogom megszokni a japán életet.",
+        "Nem tudom megszokni a japán életet.",
+        "Régen megszoktam, de már elfelejtettem."
+      ],
+      "why": "A てきました a múltból a mostig tartó változást jelzi."
+    },
+    {
+      "point": 4,
+      "q": "„Mostantól egyre hidegebb lesz.\" Mi hiányzik?",
+      "jp": "これからどんどん寒[さむ]くなって＿。",
+      "a": "いきます",
+      "wrong": [
+        "きました",
+        "いました",
+        "あります"
+      ],
+      "why": "A これから a jövőre mutat: a változás a mosttól halad tovább — ていきます."
+    },
+    {
+      "point": 3,
+      "q": "Melyik mondat ír le olyan változást, amely a múltból a mostig tart?",
+      "a": "人[ひと]が増[ふ]えてきました。",
+      "wrong": [
+        "人[ひと]が増[ふ]えていきます。",
+        "人[ひと]が増[ふ]えるでしょう。",
+        "人[ひと]が増[ふ]えません。"
+      ],
+      "why": "てきました: mostanáig. ていきます: mostantól."
+    },
+    {
+      "point": 5,
+      "q": "„Vizes a hajad.\" Mi hiányzik?",
+      "jp": "髪[かみ]が＿いますよ。",
+      "a": "ぬれて",
+      "wrong": [
+        "ぬれ",
+        "ぬれる",
+        "ぬらして"
+      ],
+      "why": "Állapot: tárgyatlan ige て-alakja + います."
+    },
+    {
+      "point": 6,
+      "q": "„Nemcsak olcsó, hanem finom is.\" Mi hiányzik?",
+      "jp": "このレストランは安[やす]い＿、おいしいです。",
+      "a": "だけでなく",
+      "wrong": [
+        "だけ",
+        "しか",
+        "まで"
+      ],
+      "why": "A だけでなく = „nem csak\"; utána jön a ráadás."
+    },
+    {
+      "point": 7,
+      "q": "„A tanáromnak köszönhetően átmentem a vizsgán.\" Mi hiányzik?",
+      "jp": "先生[せんせい]の＿で、試験[しけん]に合格[ごうかく]しました。",
+      "a": "おかげ",
+      "wrong": [
+        "せい",
+        "まえ",
+        "あと"
+      ],
+      "why": "Jó eredménynél おかげ; a せい rossz eredményt, hibáztatást jelez."
+    },
+    {
+      "point": 5,
+      "q": "Mit jelent: 着[つ]いたとき、店[みせ]はもう閉[し]まっていました。",
+      "a": "Mire odaértem, a bolt már zárva volt.",
+      "wrong": [
+        "Amikor odaértem, éppen bezárták a boltot.",
+        "Mire odaértem, a bolt még nyitva volt.",
+        "Odaértem, és bezártam a boltot."
+      ],
+      "why": "A 閉[し]まっていました állapot a múltban: akkor már zárva volt."
+    }
+  ]
+}

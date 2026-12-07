@@ -1,0 +1,1210 @@
+{
+  "id": "l47",
+  "no": 47,
+  "book": "Dekiru 2",
+  "title": "Nyelvtanulás",
+  "lead": "Megtanulod a műveltető-szenvedő alakot, amellyel azt mondod el, mit kellett megtenned akaratod ellenére, beszélsz a nyelvtudásodról készségek és szintek szerint, és megfogalmazod, miért tanulsz nyelvet.",
+  "cando": [
+    "Elmondod, milyen nyelveken tudsz, és melyik készség hogyan megy.",
+    "Elmeséled, mit kellett megtenned akaratod ellenére — és mit köszönhetsz neki.",
+    "Megkülönbözteted: megtettem, megcsináltattam, velem csináltatták.",
+    "Érvelsz amellett, miért érdemes nyelvet tanulni."
+  ],
+  "intro": [
+    "Mindenkinek van története arról, amit gyerekkorában „muszáj volt\": zongoraóra, szódolgozat, úszás. Erre a tapasztalatra a japánnak külön igealakja van: a <b>műveltető-szenvedő</b> (書[か]かせられます, röviden 書[か]かされます). Azt jelenti: én tettem meg, de nem az én akaratomból.",
+    "Ez a japán igeragozás utolsó nagy alakja. A műveltetőből (45–46. lecke) és a szenvedőből (36–37. lecke) épül fel, ezért ha azokat érted, ez már csak összerakás. A lecke egymás mellé teszi mind a négy nézőpontot: teszem, velem teszik, csináltatom, velem csináltatják.",
+    "A téma a nyelvtanulás. Megtanulod elmondani, melyik nyelvet mióta tanulod, mi megy jól és mi nehezen — és megfogalmazni, miért éri meg. Közben kiderül: amit kényszerből kezdtünk, azért később sokszor hálásak vagyunk."
+  ],
+  "dialogue": {
+    "title": "Ki hány nyelven?",
+    "scene": "Ken, Jui és Anna egy kávézóban ül. Szóba kerül, ki hogyan tanult nyelvet — és mi mindenre kényszerítették gyerekkorában.",
+    "lines": [
+      {
+        "who": "Ken",
+        "jp": "アンナさんは何語[なにご]が話[はな]せるの？",
+        "romaji": "Anna-san wa nanigo ga hanaseru no?",
+        "hu": "Anna, te milyen nyelveken beszélsz?"
+      },
+      {
+        "who": "Anna",
+        "jp": "ハンガリー語[ご]と英語[えいご]と、ドイツ語[ご]が少[すこ]し。それから日本語[にほんご]。",
+        "romaji": "Hangarī-go to Eigo to, Doitsu-go ga sukoshi. Sore kara Nihongo.",
+        "hu": "Magyarul, angolul, egy kicsit németül. És japánul."
+      },
+      {
+        "who": "Ken",
+        "jp": "四[よっ]つも！すごいなあ。英語[えいご]はいつから？",
+        "romaji": "Yottsu mo! Sugoi nā. Eigo wa itsu kara?",
+        "hu": "Négyen! Ez igen. Az angolt mióta tanulod?"
+      },
+      {
+        "who": "Anna",
+        "jp": "小学校[しょうがっこう]三年生[さんねんせい]から。毎週[まいしゅう]単語[たんご]のテストがあって、たくさん覚[おぼ]えさせられたよ。",
+        "romaji": "Shōgakkō sannensei kara. Maishū tango no tesuto ga atte, takusan oboesaserareta yo.",
+        "hu": "Harmadik osztálytól. Minden héten szódolgozat volt: rengeteget kellett magolnunk."
+      },
+      {
+        "who": "Ken",
+        "jp": "ぼくも中学[ちゅうがく]で文法[ぶんぽう]ばかり勉強[べんきょう]させられた。だから読[よ]むのはできるけど、話[はな]すのは苦手[にがて]なんだ。",
+        "romaji": "Boku mo chūgaku de bunpō bakari benkyō saserareta. Dakara yomu no wa dekiru kedo, hanasu no wa nigate na n da.",
+        "hu": "Velem is csak nyelvtant tanultattak a felső tagozaton. Ezért olvasni tudok, de beszélni nem nagyon."
+      },
+      {
+        "who": "Jui",
+        "jp": "私[わたし]は子[こ]どものとき、母[はは]にピアノを習[なら]わされたの。毎日[まいにち]一時間[いちじかん]も練習[れんしゅう]させられて、本当[ほんとう]にいやだった。",
+        "romaji": "Watashi wa kodomo no toki, haha ni piano o narawasareta no. Mainichi ichijikan mo renshū saserarete, hontō ni iya datta.",
+        "hu": "Engem gyerekkoromban anyám zongorázni járatott. Naponta egy egész órát kellett gyakorolnom — utáltam."
+      },
+      {
+        "who": "Anna",
+        "jp": "今[いま]は？",
+        "romaji": "Ima wa?",
+        "hu": "És most?"
+      },
+      {
+        "who": "Jui",
+        "jp": "今[いま]は感謝[かんしゃ]している。好[す]きな曲[きょく]が弾[ひ]けるから。",
+        "romaji": "Ima wa kansha shite iru. Suki na kyoku ga hikeru kara.",
+        "hu": "Most hálás vagyok érte. El tudom játszani, amit szeretek."
+      },
+      {
+        "who": "Anna",
+        "jp": "わかる。私[わたし]もドイツ語[ご]は高校[こうこう]の必修[ひっしゅう]で、あまり好[す]きじゃなかった。でも、旅行[りょこう]のとき役[やく]に立[た]ったよ。",
+        "romaji": "Wakaru. Watashi mo Doitsu-go wa kōkō no hisshū de, amari suki ja nakatta. Demo, ryokō no toki yaku ni tatta yo.",
+        "hu": "Megértem. Nekem a német kötelező volt a gimnáziumban, nem nagyon szerettem. De utazáskor jól jött."
+      },
+      {
+        "who": "Ken",
+        "jp": "日本語[にほんご]は？だれかに勉強[べんきょう]させられたの？",
+        "romaji": "Nihongo wa? Dareka ni benkyō saserareta no?",
+        "hu": "És a japán? Azt is valaki tanultatta veled?"
+      },
+      {
+        "who": "Anna",
+        "jp": "ううん、日本語[にほんご]だけは自分[じぶん]で始[はじ]めたの。だから、一番[いちばん]楽[たの]しい。聞[き]くのと話[はな]すのはだいぶできるようになったけど、書[か]くのはまだまだ。",
+        "romaji": "Uun, Nihongo dake wa jibun de hajimeta no. Dakara, ichiban tanoshii. Kiku no to hanasu no wa daibu dekiru yō ni natta kedo, kaku no wa mada mada.",
+        "hu": "Nem, a japánt egyedül azt magamtól kezdtem. Ezért azt élvezem a legjobban. Érteni és beszélni már egész jól megy, de írni még nagyon nem."
+      },
+      {
+        "who": "Jui",
+        "jp": "自分[じぶん]で選[えら]んだものは続[つづ]くよね。",
+        "romaji": "Jibun de eranda mono wa tsuzuku yo ne.",
+        "hu": "Amit magad választasz, azt nem hagyod abba, igaz?"
+      },
+      {
+        "who": "Ken",
+        "jp": "本当[ほんとう]だね。アンナさんの話[はなし]には考[かんが]えさせられたよ。ぼくも英語[えいご]を「させられる」んじゃなくて、自分[じぶん]からやってみる。",
+        "romaji": "Hontō da ne. Anna-san no hanashi ni wa kangaesaserareta yo. Boku mo Eigo o \"saserareru\" n ja nakute, jibun kara yatte miru.",
+        "hu": "Igaz. Elgondolkodtatott, amit mondtál. Én is megpróbálom az angolt: nem úgy, hogy „muszáj\", hanem magamtól."
+      }
+    ],
+    "notes": [
+      "Kényszer, négyszer: <b>覚[おぼ]えさせられた</b>, <b>勉強[べんきょう]させられた</b>, <b>習[なら]わされた</b> (rövid alak), <b>練習[れんしゅう]させられて</b>.",
+      "A <b>考[かんが]えさせられた</b> viszont nem kényszer: „elgondolkodtatott\" — önkéntelen hatás.",
+      "A készségek külön-külön: <b>読[よ]むのはできる</b>, <b>話[はな]すのは苦手[にがて]</b>, <b>書[か]くのはまだまだ</b>.",
+      "A <b>四[よっ]つも</b> és az <b>一時間[いちじかん]も</b>: a も a meglepően nagy mennyiséget jelzi (41. lecke).",
+      "A <b>必修[ひっしゅう]</b> a kötelező tantárgy.",
+      "Ken zárómondata a lecke lényege: <b>「させられる」んじゃなくて、自分[じぶん]から</b> — nem kényszerből, hanem magamtól."
+    ]
+  },
+  "points": [
+    {
+      "title": "Műveltető-szenvedő alak",
+      "sub": "～させられます",
+      "pattern": "műveltető alak: せる → せられます · させる → させられます",
+      "body": "A műveltető alakból képzed a szenvedőt: 食[た]べさせる → 食[た]べさせ<b>られます</b>, 書[か]かせる → 書[か]かせ<b>られます</b>, する → させられます. Jelentése: „velem csináltatják\", vagyis kénytelen vagyok megtenni.",
+      "more": [
+        "Lépésről lépésre épül: szótári alak → műveltető → ennek szenvedő alakja. Mivel a műveltető ige 2. csoportú, a szenvedője mindig <b>～られる</b>: 書[か]かせる → 書[か]かせ<b>られる</b>.",
+        "A kész ige maga is 2. csoportú: させられます — させられない — させられて — させられた.",
+        "A jelentése mindig kényszer: megtettem, de nem volt választásom. A mondat a kelletlen résztvevő szemszögéből szól."
+      ],
+      "tables": [
+        {
+          "caption": "Három lépés",
+          "head": [
+            "Szótári alak",
+            "Műveltető",
+            "Műveltető-szenvedő"
+          ],
+          "rows": [
+            [
+              "かく",
+              "かかせる",
+              "かかせられる"
+            ],
+            [
+              "はなす",
+              "はなさせる",
+              "はなさせられる"
+            ],
+            [
+              "たべる",
+              "たべさせる",
+              "たべさせられる"
+            ],
+            [
+              "みる",
+              "みさせる",
+              "みさせられる"
+            ],
+            [
+              "する",
+              "させる",
+              "させられる"
+            ],
+            [
+              "くる",
+              "こさせる",
+              "こさせられる"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "子[こ]どものとき、毎日[まいにち]野菜[やさい]を食[た]べさせられました。",
+          "romaji": "Kodomo no toki, mainichi yasai o tabesaseraremashita.",
+          "hu": "Gyerekkoromban minden nap megetették velem a zöldséget."
+        },
+        {
+          "jp": "先生[せんせい]に作文[さくぶん]を書[か]かせられました。",
+          "romaji": "Sensei ni sakubun o kakaseraremashita.",
+          "hu": "A tanár fogalmazást íratott velem."
+        },
+        {
+          "jp": "日曜日[にちようび]も働[はたら]かせられました。",
+          "romaji": "Nichiyōbi mo hatarakaseraremashita.",
+          "hu": "Vasárnap is dolgoztattak."
+        },
+        {
+          "jp": "学校[がっこう]で制服[せいふく]を着[き]させられます。",
+          "romaji": "Gakkō de seifuku o kisaseraremasu.",
+          "hu": "Az iskolában egyenruhát hordatnak velünk."
+        },
+        {
+          "jp": "子[こ]どものとき、毎晩[まいばん]九時[くじ]に寝[ね]させられました。",
+          "romaji": "Kodomo no toki, maiban kuji ni nesaseraremashita.",
+          "hu": "Gyerekkoromban minden este kilenckor ágyba dugtak."
+        },
+        {
+          "jp": "会議[かいぎ]で意見[いけん]を発表[はっぴょう]させられました。",
+          "romaji": "Kaigi de iken o happyō saseraremashita.",
+          "hu": "Az értekezleten el kellett mondanom a véleményemet."
+        },
+        {
+          "jp": "嫌[きら]いな魚[さかな]を全部[ぜんぶ]食[た]べさせられて、泣[な]きました。",
+          "romaji": "Kirai na sakana o zenbu tabesaserarete, nakimashita.",
+          "hu": "Az egész halat megetették velem, pedig utálom; sírtam."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "野菜[やさい]を食[た]べられさせました。",
+          "good": "野菜[やさい]を食[た]べさせられました。",
+          "why": "A sorrend kötött: előbb a műveltető (させ), aztán a szenvedő (られ)."
+        }
+      ]
+    },
+    {
+      "title": "Rövid alak",
+      "sub": "～されます",
+      "pattern": "1. csoport: ～せられます → ～されます",
+      "body": "Az 1. csoportú igéknél a beszélt nyelvben a rövidebb alak a gyakoribb: 待[ま]たせられます → 待[ま]た<b>されます</b>, 行[い]かせられます → 行[い]か<b>されます</b>. Kivétel a す-re végződő igék (話[はな]す → 話[はな]させられます) és a 2. csoport.",
+      "more": [
+        "A rövid alak úgy keletkezik, hogy a ～せられる közepe összevonódik: 書[か]か<b>せられ</b>る → 書[か]か<b>され</b>る. Beszédben ma ez a megszokott; írásban mindkettő előfordul.",
+        "A す-re végződő igéknél nincs rövid alak, mert két さ kerülne egymás mellé (話[はな]さされる). A 2. csoportban és a rendhagyóknál sincs."
+      ],
+      "tables": [
+        {
+          "caption": "Teljes és rövid alak",
+          "head": [
+            "Szótári alak",
+            "Teljes",
+            "Rövid"
+          ],
+          "rows": [
+            [
+              "かく",
+              "かかせられる",
+              "かかされる"
+            ],
+            [
+              "いく",
+              "いかせられる",
+              "いかされる"
+            ],
+            [
+              "まつ",
+              "またせられる",
+              "またされる"
+            ],
+            [
+              "よむ",
+              "よませられる",
+              "よまされる"
+            ],
+            [
+              "かう",
+              "かわせられる",
+              "かわされる"
+            ],
+            [
+              "つくる",
+              "つくらせられる",
+              "つくらされる"
+            ],
+            [
+              "ならう",
+              "ならわせられる",
+              "ならわされる"
+            ],
+            [
+              "はなす",
+              "はなさせられる",
+              "—"
+            ],
+            [
+              "たべる",
+              "たべさせられる",
+              "—"
+            ],
+            [
+              "する",
+              "させられる",
+              "—"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "駅[えき]で一時間[いちじかん]も待[ま]たされました。",
+          "romaji": "Eki de ichijikan mo matasaremashita.",
+          "hu": "Egy egész órát várakoztattak az állomáson."
+        },
+        {
+          "jp": "母[はは]に買[か]い物[もの]に行[い]かされました。",
+          "romaji": "Haha ni kaimono ni ikasaremashita.",
+          "hu": "Anyám elküldött vásárolni, pedig nem akartam."
+        },
+        {
+          "jp": "先輩[せんぱい]にお酒[さけ]を飲[の]まされました。",
+          "romaji": "Senpai ni osake o nomasaremashita.",
+          "hu": "Az idősebb kolléga megitatott, pedig nem akartam inni."
+        },
+        {
+          "jp": "小学生[しょうがくせい]のとき、母[はは]に水泳[すいえい]を習[なら]わされました。",
+          "romaji": "Shōgakusei no toki, haha ni suiei o narawasaremashita.",
+          "hu": "Kisiskolás koromban anyám úszni járatott."
+        },
+        {
+          "jp": "友[とも]だちに荷物[にもつ]を持[も]たされました。",
+          "romaji": "Tomodachi ni nimotsu o motasaremashita.",
+          "hu": "A barátom velem vitette a csomagját."
+        },
+        {
+          "jp": "カラオケで歌[うた]を歌[うた]わされました。",
+          "romaji": "Karaoke de uta o utawasaremashita.",
+          "hu": "A karaokéban énekelnem kellett."
+        },
+        {
+          "jp": "店[みせ]で高[たか]いものを買[か]わされました。",
+          "romaji": "Mise de takai mono o kawasaremashita.",
+          "hu": "A boltban rám sóztak valami drágát."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "長[なが]い時間[じかん]話[はな]さされました。",
+          "good": "長[なが]い時間[じかん]話[はな]させられました。",
+          "why": "A す-re végződő igéknek nincs rövid alakjuk."
+        }
+      ]
+    },
+    {
+      "title": "A mondat szerkezete",
+      "sub": "ki kivel mit csináltat",
+      "pattern": "A は B に (C を) + műveltető-szenvedő ige",
+      "body": "Az alany az, aki kénytelen megtenni; aki rákényszeríti, <b>に</b>-t kap. A mondat mindig az alany rosszallását, kelletlenségét fejezi ki.",
+      "more": [
+        "Ugyanaz az esemény két oldalról mondható el. A műveltető mondat annak a szemszöge, aki utasít; a műveltető-szenvedő azé, aki kénytelen engedelmeskedni.",
+        "Aki kényszerít, <b>に</b>-t kap; ha nyilvánvaló vagy általános (az iskola, a cég), el is marad.",
+        "Amit magadtól, szívesen tettél, arra ez az alak nem való: mindig van benne egy kis panasz."
+      ],
+      "tables": [
+        {
+          "caption": "Ugyanaz két szemszögből",
+          "head": [
+            "Kinek a szemszöge?",
+            "Mondat"
+          ],
+          "rows": [
+            [
+              "aki utasít",
+              "ぶちょうは わたし<b>に</b> ほうこくしょを かきなおさせました。"
+            ],
+            [
+              "aki kénytelen megtenni",
+              "わたしは ぶちょう<b>に</b> ほうこくしょを かきなおさせられました。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "私[わたし]は母[はは]に部屋[へや]を掃除[そうじ]させられました。",
+          "romaji": "Watashi wa haha ni heya o sōji saseraremashita.",
+          "hu": "Anyám kitakaríttatta velem a szobát."
+        },
+        {
+          "jp": "学生[がくせい]は先生[せんせい]に漢字[かんじ]を百回[ひゃっかい]書[か]かされました。",
+          "romaji": "Gakusei wa sensei ni kanji o hyakkai kakasaremashita.",
+          "hu": "A tanár százszor leíratta a diákkal a kanjit."
+        },
+        {
+          "jp": "妹[いもうと]は毎日[まいにち]ピアノを練習[れんしゅう]させられています。",
+          "romaji": "Imōto wa mainichi piano o renshū saserarete imasu.",
+          "hu": "A húgomat minden nap zongorázni kényszerítik."
+        },
+        {
+          "jp": "部長[ぶちょう]は私[わたし]に報告書[ほうこくしょ]を書[か]き直[なお]させました。",
+          "romaji": "Buchō wa watashi ni hōkokusho o kakinaosasemashita.",
+          "hu": "Az osztályvezető újraíratta velem a jelentést."
+        },
+        {
+          "jp": "私[わたし]は部長[ぶちょう]に報告書[ほうこくしょ]を書[か]き直[なお]させられました。",
+          "romaji": "Watashi wa buchō ni hōkokusho o kakinaosaseraremashita.",
+          "hu": "Újra kellett írnom a jelentést, mert az osztályvezető rám parancsolt."
+        },
+        {
+          "jp": "学生[がくせい]のとき、一週間[いっしゅうかん]に三冊[さんさつ]も本[ほん]を読[よ]まされました。",
+          "romaji": "Gakusei no toki, isshūkan ni sansatsu mo hon o yomasaremashita.",
+          "hu": "Diákkoromban hetente három könyvet is el kellett olvasnom."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "母[はは]は私[わたし]に皿[さら]を洗[あら]わされました。",
+          "good": "私[わたし]は母[はは]に皿[さら]を洗[あら]わされました。",
+          "why": "Az alany az, aki kénytelen megtenni. A hibás mondat azt jelentené: anyámat kényszerítettem én."
+        }
+      ],
+      "tip": "Három alak egymás mellett: 読[よ]みます (olvasok) · 読[よ]ませます (olvastatok valakivel) · 読[よ]まされます (velem olvastatnak)."
+    },
+    {
+      "title": "する・される・させる・させられる",
+      "sub": "négy nézőpont egy igére",
+      "pattern": "読[よ]みます · 読[よ]まれます · 読[よ]ませます · 読[よ]まされます",
+      "body": "Ugyanarról a cselekvésről négyféleképp beszélhetsz, attól függően, ki a mondat főszereplője, és akarta-e a dolgot.",
+      "more": [
+        "<b>Cselekvő</b>: én teszem. <b>Szenvedő</b>: velem történik, más teszi. <b>Műveltető</b>: mással csináltatom, vagy hagyom, hogy csinálja. <b>Műveltető-szenvedő</b>: velem csináltatják — én teszem, de nem az én akaratomból.",
+        "Ha a dolgot <b>szívesen</b> tetted, és engedélyt kaptál rá, nem a させられる kell, hanem a <b>～させてもらいました</b> (46. lecke)."
+      ],
+      "tables": [
+        {
+          "caption": "Egy ige, öt mondat",
+          "head": [
+            "Alak",
+            "Példa",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "cselekvő",
+              "わたしは ほんを よみました。",
+              "elolvastam"
+            ],
+            [
+              "szenvedő",
+              "わたしは あにに にっきを よまれました。",
+              "elolvasták a naplómat"
+            ],
+            [
+              "műveltető",
+              "せんせいは わたしに ほんを よませました。",
+              "elolvastatta velem"
+            ],
+            [
+              "műveltető-szenvedő",
+              "わたしは せんせいに ほんを よまされました。",
+              "el kellett olvasnom"
+            ],
+            [
+              "engedély (hála)",
+              "わたしは せんせいに ほんを よませて もらいました。",
+              "megengedte, hogy elolvassam"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "私[わたし]は兄[あに]に日記[にっき]を読[よ]まれました。",
+          "romaji": "Watashi wa ani ni nikki o yomaremashita.",
+          "hu": "A bátyám elolvasta a naplómat (és ez bosszant)."
+        },
+        {
+          "jp": "先生[せんせい]は私[わたし]たちに長[なが]い小説[しょうせつ]を読[よ]ませました。",
+          "romaji": "Sensei wa watashitachi ni nagai shōsetsu o yomasemashita.",
+          "hu": "A tanár hosszú regényt olvastatott velünk."
+        },
+        {
+          "jp": "私[わたし]たちは先生[せんせい]に長[なが]い小説[しょうせつ]を読[よ]まされました。",
+          "romaji": "Watashitachi wa sensei ni nagai shōsetsu o yomasaremashita.",
+          "hu": "Hosszú regényt kellett olvasnunk, mert a tanár feladta."
+        },
+        {
+          "jp": "留学[りゅうがく]に行[い]かされました。",
+          "romaji": "Ryūgaku ni ikasaremashita.",
+          "hu": "Külföldre küldtek tanulni (nem én akartam)."
+        },
+        {
+          "jp": "留学[りゅうがく]に行[い]かせてもらいました。",
+          "romaji": "Ryūgaku ni ikasete moraimashita.",
+          "hu": "Elengedtek külföldre tanulni (hálás vagyok érte)."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "行[い]きたかった留学[りゅうがく]に行[い]かされました。",
+          "good": "行[い]きたかった留学[りゅうがく]に行[い]かせてもらいました。",
+          "why": "Amit szívesen tettél, arra nem a させられる való."
+        }
+      ],
+      "tip": "A させられる mindig egy kis panasz."
+    },
+    {
+      "title": "Önkéntelen hatás",
+      "sub": "elgondolkodtat, meglep",
+      "pattern": "A に + 考[かんが]えさせられます / 驚[おどろ]かされます",
+      "body": "Érzést, gondolatot jelentő igékkel nincs benne kényszer: azt jelenti, hogy valami akaratlanul is hatott rád.",
+      "more": [
+        "Az ide tartozó igék: 考[かんが]える, 驚[おどろ]く, 感動[かんどう]する, 感心[かんしん]する, 泣[な]く, 笑[わら]う, がっかりする. Itt senki sem parancsol: valami olyan erősen hat rád, hogy nem tudsz ellenállni.",
+        "Ami hat, az <b>に</b> (gyakran には) partikulát kap: この本[ほん]には…",
+        "Könyvről, filmről, előadásról írt véleményekben gyakori fordulat."
+      ],
+      "examples": [
+        {
+          "jp": "この本[ほん]にはいろいろ考[かんが]えさせられました。",
+          "romaji": "Kono hon ni wa iroiro kangaesaseraremashita.",
+          "hu": "Ez a könyv sok mindenen elgondolkodtatott."
+        },
+        {
+          "jp": "彼[かれ]の日本語[にほんご]には驚[おどろ]かされました。",
+          "romaji": "Kare no nihongo ni wa odorokasaremashita.",
+          "hu": "Lenyűgözött a japántudása."
+        },
+        {
+          "jp": "その話[はなし]に感動[かんどう]させられました。",
+          "romaji": "Sono hanashi ni kandō saseraremashita.",
+          "hu": "Meghatott az a történet."
+        },
+        {
+          "jp": "この映画[えいが]には何度[なんど]も泣[な]かされました。",
+          "romaji": "Kono eiga ni wa nando mo nakasaremashita.",
+          "hu": "Ez a film többször is megríkatott."
+        },
+        {
+          "jp": "友[とも]だちの努力[どりょく]には感心[かんしん]させられます。",
+          "romaji": "Tomodachi no doryoku ni wa kanshin saseraremasu.",
+          "hu": "Lenyűgöz a barátom kitartása."
+        },
+        {
+          "jp": "子[こ]どもの質問[しつもん]には、いつも驚[おどろ]かされます。",
+          "romaji": "Kodomo no shitsumon ni wa, itsumo odorokasaremasu.",
+          "hu": "A gyerekek kérdései mindig meglepnek."
+        },
+        {
+          "jp": "新[あたら]しい店[みせ]の料理[りょうり]にはがっかりさせられました。",
+          "romaji": "Atarashii mise no ryōri ni wa gakkari saseraremashita.",
+          "hu": "Az új étterem konyhája csalódást okozott."
+        }
+      ]
+    },
+    {
+      "title": "聞[き]く・話[はな]す・読[よ]む・書[か]く",
+      "sub": "mit tudsz, és milyen szinten?",
+      "pattern": "～のは得意[とくい]です · ～のは苦手[にがて]です · ～なら、できます",
+      "body": "A nyelvtudás nem egyetlen szám: másképp megy a hallás, a beszéd, az olvasás és az írás. Japánul is külön-külön szokás megmondani, melyik hogyan megy.",
+      "more": [
+        "A négy készséget az ige + の főnevesítésével nevezed meg: 話[はな]すのは好[す]きです · 書[か]くのは苦手[にがて]です.",
+        "A szintet így jelzed: 少[すこ]しだけ (csak egy kicsit) · 日常会話[にちじょうかいわ]なら (a hétköznapi társalgás szintjén) · だいたい (nagyjából) · ぺらぺら (folyékonyan).",
+        "A fejlődést a ～ようになりました mondja el (31. lecke): 聞[き]き取[と]れるようになりました."
+      ],
+      "tables": [
+        {
+          "caption": "Mennyire megy?",
+          "head": [
+            "Szint",
+            "Mondat"
+          ],
+          "rows": [
+            [
+              "csak egy kicsit",
+              "すこしだけ はなせます。"
+            ],
+            [
+              "hétköznapi szinten",
+              "にちじょうかいわなら できます。"
+            ],
+            [
+              "nagyjából értem",
+              "だいたい わかります。"
+            ],
+            [
+              "folyékonyan",
+              "ぺらぺらです。"
+            ],
+            [
+              "még messze nem",
+              "まだまだです。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "英語[えいご]は、読[よ]むのは得意[とくい]ですが、聞[き]くのは苦手[にがて]です。",
+          "romaji": "Eigo wa, yomu no wa tokui desu ga, kiku no wa nigate desu.",
+          "hu": "Angolul olvasni jól tudok, de a hallás utáni értés nehezen megy."
+        },
+        {
+          "jp": "日常会話[にちじょうかいわ]なら、日本語[にほんご]でできます。",
+          "romaji": "Nichijō kaiwa nara, Nihongo de dekimasu.",
+          "hu": "A hétköznapi társalgás megy japánul."
+        },
+        {
+          "jp": "ドイツ語[ご]は少[すこ]しだけ話[はな]せます。",
+          "romaji": "Doitsu-go wa sukoshi dake hanasemasu.",
+          "hu": "Németül csak egy kicsit beszélek."
+        },
+        {
+          "jp": "ニュースがだいたい聞[き]き取[と]れるようになりました。",
+          "romaji": "Nyūsu ga daitai kikitoreru yō ni narimashita.",
+          "hu": "Már nagyjából értem a híreket."
+        },
+        {
+          "jp": "母語[ぼご]はハンガリー語[ご]です。",
+          "romaji": "Bogo wa Hangarī-go desu.",
+          "hu": "Az anyanyelvem a magyar."
+        },
+        {
+          "jp": "漢字[かんじ]があるから、読[よ]むのに時間[じかん]がかかります。",
+          "romaji": "Kanji ga aru kara, yomu no ni jikan ga kakarimasu.",
+          "hu": "A kanjik miatt lassan olvasok."
+        }
+      ],
+      "tip": "Ne egyetlen jegyet adj magadnak: mondd meg, mi megy, és mi nem."
+    },
+    {
+      "title": "A tanulásról beszélni",
+      "sub": "miért és hogyan",
+      "pattern": "～のは、…からです",
+      "body": "Az okot a mondat végére téve hangsúlyozod: „az, hogy…, azért van, mert…\". A の főnevesíti az első tagmondatot.",
+      "more": [
+        "A ～のは…からです szerkezetben a lényeg — az ok — a mondat végére kerül, ott a legnagyobb a súlya.",
+        "A nyelvtanulás mellett kétféle érv szokott elhangzani. A <b>hasznossági</b>: munka, tanulás, utazás. És az <b>emberi</b>: aki a másik nyelvén szól, közelebb kerül hozzá, és megérti, hogyan gondolkodik.",
+        "Vitatéma az is: sok nyelvet egy kicsit, vagy egyet mélyen? Mindkettő mellett van érv — a 42. lecke vitafordulataival mindkettőt ki tudod fejteni."
+      ],
+      "examples": [
+        {
+          "jp": "日本語[にほんご]を勉強[べんきょう]しているのは、日本[にほん]で働[はたら]きたいからです。",
+          "romaji": "Nihongo o benkyō shite iru no wa, Nihon de hatarakitai kara desu.",
+          "hu": "Azért tanulok japánul, mert Japánban szeretnék dolgozni."
+        },
+        {
+          "jp": "外国語[がいこくご]を学[まな]ぶと、考[かんが]え方[かた]が広[ひろ]がります。",
+          "romaji": "Gaikokugo o manabu to, kangaekata ga hirogarimasu.",
+          "hu": "Ha idegen nyelvet tanul az ember, szélesedik a látóköre."
+        },
+        {
+          "jp": "間違[まちが]えてもいいから、たくさん話[はな]すことが大切[たいせつ]です。",
+          "romaji": "Machigaete mo ii kara, takusan hanasu koto ga taisetsu desu.",
+          "hu": "Nem baj, ha hibázol: az a fontos, hogy sokat beszélj."
+        },
+        {
+          "jp": "外国語[がいこくご]ができると、仕事[しごと]を選[えら]ぶとき役[やく]に立[た]ちます。",
+          "romaji": "Gaikokugo ga dekiru to, shigoto o erabu toki yaku ni tachimasu.",
+          "hu": "Ha tudsz idegen nyelvet, az a munkaválasztásnál is hasznos."
+        },
+        {
+          "jp": "相手[あいて]の言葉[ことば]で一言[ひとこと]でも話[はな]せば、すぐ仲良[なかよ]くなれます。",
+          "romaji": "Aite no kotoba de hitokoto demo hanaseba, sugu nakayoku naremasu.",
+          "hu": "Ha csak egy szót is szólsz a másik nyelvén, rögtön közelebb kerültök."
+        },
+        {
+          "jp": "一[ひと]つの言葉[ことば]を深[ふか]く学[まな]ぶほうがいいという人[ひと]もいます。",
+          "romaji": "Hitotsu no kotoba o fukaku manabu hō ga ii to iu hito mo imasu.",
+          "hu": "Van, aki szerint jobb egyetlen nyelvet mélyen megtanulni."
+        },
+        {
+          "jp": "言葉[ことば]を学[まな]ぶことは、その国[くに]の人[ひと]の考[かんが]え方[かた]を学[まな]ぶことです。",
+          "romaji": "Kotoba o manabu koto wa, sono kuni no hito no kangaekata o manabu koto desu.",
+          "hu": "Nyelvet tanulni annyi, mint megismerni, hogyan gondolkodnak az ott élők."
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "何語[なにご]が話[はな]せますか。",
+      "romaji": "Nanigo ga hanasemasu ka.",
+      "hu": "Milyen nyelveken beszél?"
+    },
+    {
+      "jp": "どのくらい勉強[べんきょう]していますか。",
+      "romaji": "Dono kurai benkyō shite imasu ka.",
+      "hu": "Mióta tanulja?"
+    },
+    {
+      "jp": "日本語[にほんご]がお上手[じょうず]ですね。",
+      "romaji": "Nihongo ga o-jōzu desu ne.",
+      "hu": "Milyen jól beszél japánul!"
+    },
+    {
+      "jp": "いいえ、まだまだです。",
+      "romaji": "Iie, mada mada desu.",
+      "hu": "Ó, még messze nem.",
+      "note": "Szerény válasz a dicséretre."
+    },
+    {
+      "jp": "英語[えいご]でもいいですか。",
+      "romaji": "Eigo demo ii desu ka.",
+      "hu": "Angolul is lehet?"
+    },
+    {
+      "jp": "この言葉[ことば]はどういう意味[いみ]ですか。",
+      "romaji": "Kono kotoba wa dō iu imi desu ka.",
+      "hu": "Mit jelent ez a szó?"
+    },
+    {
+      "jp": "仕方[しかた]がありません。",
+      "romaji": "Shikata ga arimasen.",
+      "hu": "Nincs mit tenni."
+    },
+    {
+      "jp": "やりたくなかったんですが…。",
+      "romaji": "Yaritaku nakatta n desu ga…",
+      "hu": "Nem akartam megcsinálni, de…"
+    },
+    {
+      "jp": "今[いま]は感謝[かんしゃ]しています。",
+      "romaji": "Ima wa kansha shite imasu.",
+      "hu": "Ma már hálás vagyok érte."
+    },
+    {
+      "jp": "自分[じぶん]からやってみます。",
+      "romaji": "Jibun kara yatte mimasu.",
+      "hu": "Magamtól fogom megpróbálni."
+    }
+  ],
+  "words": [
+    {
+      "title": "Nyelv és nyelvtudás",
+      "items": [
+        {
+          "jp": "母語[ぼご]",
+          "romaji": "bogo",
+          "hu": "anyanyelv"
+        },
+        {
+          "jp": "外国語[がいこくご]",
+          "romaji": "gaikokugo",
+          "hu": "idegen nyelv"
+        },
+        {
+          "jp": "共通語[きょうつうご]",
+          "romaji": "kyōtsūgo",
+          "hu": "közös nyelv"
+        },
+        {
+          "jp": "方言[ほうげん]",
+          "romaji": "hōgen",
+          "hu": "nyelvjárás"
+        },
+        {
+          "jp": "発音[はつおん]",
+          "romaji": "hatsuon",
+          "hu": "kiejtés"
+        },
+        {
+          "jp": "文法[ぶんぽう]",
+          "romaji": "bunpō",
+          "hu": "nyelvtan"
+        },
+        {
+          "jp": "単語[たんご]",
+          "romaji": "tango",
+          "hu": "szó"
+        },
+        {
+          "jp": "日常会話[にちじょうかいわ]",
+          "romaji": "nichijō kaiwa",
+          "hu": "hétköznapi társalgás"
+        },
+        {
+          "jp": "ぺらぺら",
+          "romaji": "perapera",
+          "hu": "folyékonyan"
+        },
+        {
+          "jp": "聞[き]き取[と]ります",
+          "romaji": "kikitorimasu",
+          "hu": "megért hallás után"
+        },
+        {
+          "jp": "通訳[つうやく]",
+          "romaji": "tsūyaku",
+          "hu": "tolmács, tolmácsolás"
+        },
+        {
+          "jp": "翻訳[ほんやく]",
+          "romaji": "hon'yaku",
+          "hu": "fordítás"
+        }
+      ]
+    },
+    {
+      "title": "Iskola és kötelesség",
+      "items": [
+        {
+          "jp": "必修[ひっしゅう]",
+          "romaji": "hisshū",
+          "hu": "kötelező tantárgy"
+        },
+        {
+          "jp": "科目[かもく]",
+          "romaji": "kamoku",
+          "hu": "tantárgy"
+        },
+        {
+          "jp": "制服[せいふく]",
+          "romaji": "seifuku",
+          "hu": "egyenruha"
+        },
+        {
+          "jp": "当番[とうばん]",
+          "romaji": "tōban",
+          "hu": "ügyelet; aki soros"
+        },
+        {
+          "jp": "残業[ざんぎょう]",
+          "romaji": "zangyō",
+          "hu": "túlóra"
+        },
+        {
+          "jp": "厳[きび]しい",
+          "romaji": "kibishii",
+          "hu": "szigorú"
+        },
+        {
+          "jp": "無理[むり]やり",
+          "romaji": "muriyari",
+          "hu": "erőszakkal, kényszerből"
+        }
+      ]
+    },
+    {
+      "title": "Tapasztalat és hála",
+      "items": [
+        {
+          "jp": "経験[けいけん]",
+          "romaji": "keiken",
+          "hu": "tapasztalat"
+        },
+        {
+          "jp": "機会[きかい]",
+          "romaji": "kikai",
+          "hu": "alkalom, lehetőség"
+        },
+        {
+          "jp": "感謝[かんしゃ]します",
+          "romaji": "kansha shimasu",
+          "hu": "hálás"
+        },
+        {
+          "jp": "感動[かんどう]します",
+          "romaji": "kandō shimasu",
+          "hu": "meghatódik"
+        },
+        {
+          "jp": "感心[かんしん]します",
+          "romaji": "kanshin shimasu",
+          "hu": "elismeréssel néz rá"
+        },
+        {
+          "jp": "努力[どりょく]",
+          "romaji": "doryoku",
+          "hu": "erőfeszítés, kitartás"
+        },
+        {
+          "jp": "続[つづ]けます",
+          "romaji": "tsuzukemasu",
+          "hu": "folytat"
+        },
+        {
+          "jp": "自分[じぶん]から",
+          "romaji": "jibun kara",
+          "hu": "magától, saját indíttatásból"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "A nyelvi útlevél",
+      "text": "Európában a nyelvtudást hat szinten szokás megadni A1-től C2-ig, készségenként külön: hallás utáni értés, olvasás, társalgás, folyamatos beszéd, írás. Az Európa Tanács <b>nyelvi útlevele</b> erre az önértékelésre épül: nem bizonyítvány, hanem pontos kép arról, mit tudsz. A japán nyelvvizsga, a JLPT más rendszer: öt szintje van N5-től N1-ig, és csak az olvasást meg a hallás utáni értést méri — beszélni és írni nem kell rajta."
+    },
+    {
+      "title": "Angol a japán iskolában",
+      "text": "A japán diákok sok évig tanulnak angolul, ma már az általános iskolától. Az oktatás hagyományosan a nyelvtanra, az olvasásra és a felvételi vizsgára készít fel; a beszédre kevesebb idő jut. Ezért mondják sokan magukról: olvasni tudok, beszélni nem. Aki külföldiként japánul szólal meg, azt őszinte lelkesedéssel fogadják — a legkisebb próbálkozásért is dicséret jár."
+    },
+    {
+      "title": "Takarítás az iskolában",
+      "text": "A japán iskolákban a tantermet, a folyosót, sokszor a mosdót is maguk a diákok takarítják, beosztás (当番[とうばん]) szerint. A sportklubokban az edzés a terem felmosásával kezdődik és végződik. Kívülről ez kényszernek látszik — a szándék azonban más: a helyet, amelyet használsz, te tartod rendben, köszönetképpen. Ugyanaz a munka lehet „velem csináltatják\" és „magamtól teszem\": a különbség a hozzáállásban van."
+    },
+    {
+      "title": "Több nyelv, több otthon",
+      "text": "Sok ember életében több nyelv van jelen, és nem mind egyforma erős: az egyiket otthon hallotta, a másikat az iskolában tanulta, a harmadikon csak néhány szót tud a nagyszüleitől. Japánban külön szó van a külföldön felnőtt, majd hazatért gyerekekre: 帰国子女[きこくしじょ]. Az a nyelv is a tiéd, amelyet nem beszélsz hibátlanul — minden nyelv egy újabb ablak, amelyen át a világra és önmagadra nézel."
+    }
+  ],
+  "reading": {
+    "title": "わたしと外国語[がいこくご]",
+    "titleHu": "Én és az idegen nyelvek",
+    "text": [
+      {
+        "jp": "子[こ]どものとき、わたしは母[はは]にピアノを習[なら]わされました。",
+        "hu": "Gyerekkoromban anyám zongorázni járatott."
+      },
+      {
+        "jp": "毎日[まいにち]一時間[いちじかん]練習[れんしゅう]させられて、とても嫌[いや]でした。",
+        "hu": "Naponta egy órát kellett gyakorolnom, nagyon utáltam."
+      },
+      {
+        "jp": "学校[がっこう]では、英語[えいご]の単語[たんご]をたくさん覚[おぼ]えさせられました。",
+        "hu": "Az iskolában rengeteg angol szót kellett megtanulnom."
+      },
+      {
+        "jp": "でも、日本語[にほんご]はだれにも勉強[べんきょう]させられたのではありません。",
+        "hu": "De japánul senki sem kényszerített tanulni.",
+        "par": true
+      },
+      {
+        "jp": "日本[にほん]のアニメを見[み]て、自分[じぶん]から始[はじ]めました。",
+        "hu": "Japán animéket néztem, és magamtól kezdtem el."
+      },
+      {
+        "jp": "今[いま]、日本語[にほんご]を聞[き]くことと読[よ]むことはできますが、書[か]くことはまだ苦手[にがて]です。",
+        "hu": "Most a hallás utáni értés és az olvasás megy, de írni még nem megy jól."
+      },
+      {
+        "jp": "先週[せんしゅう]の授業[じゅぎょう]で日本[にほん]の昔話[むかしばなし]を読[よ]んで、いろいろなことを考[かんが]えさせられました。",
+        "hu": "A múlt heti órán egy japán népmesét olvastunk, és sok mindenen elgondolkodtam.",
+        "par": true
+      },
+      {
+        "jp": "今[いま]は、ピアノを習[なら]わせてくれた母[はは]にも感謝[かんしゃ]しています。",
+        "hu": "Ma már annak is hálás vagyok anyámnak, hogy zongorázni taníttatott."
+      }
+    ],
+    "words": [
+      {
+        "jp": "ピアノ",
+        "hu": "zongora"
+      },
+      {
+        "jp": "嫌[いや]",
+        "hu": "kellemetlen, utálatos"
+      },
+      {
+        "jp": "単語[たんご]",
+        "hu": "szó"
+      },
+      {
+        "jp": "自分[じぶん]から",
+        "hu": "magától"
+      },
+      {
+        "jp": "苦手[にがて]",
+        "hu": "nem megy jól"
+      },
+      {
+        "jp": "昔話[むかしばなし]",
+        "hu": "népmese"
+      },
+      {
+        "jp": "感謝[かんしゃ]します",
+        "hu": "hálás"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mit kellett Annának gyerekkorában csinálnia?",
+        "a": "Zongorázni tanulni",
+        "wrong": [
+          "Japánul tanulni",
+          "Animéket nézni",
+          "Angol könyveket olvasni"
+        ],
+        "why": "母[はは]にピアノを習[なら]わされました: a műveltető-szenvedő alak — „rákényszerítettek, hogy…\"."
+      },
+      {
+        "q": "Hogyan kezdett Anna japánul tanulni?",
+        "a": "Magától, az animék hatására",
+        "wrong": [
+          "Az anyja kérésére",
+          "Az iskolában, kötelezően",
+          "Egy japán barátja miatt"
+        ],
+        "why": "アニメを見[み]て、自分[じぶん]から始[はじ]めました: 自分[じぶん]から = saját elhatározásból."
+      },
+      {
+        "q": "Mi megy még nehezen Annának japánul?",
+        "a": "Az írás",
+        "wrong": [
+          "A hallás utáni értés",
+          "Az olvasás",
+          "A kiejtés"
+        ],
+        "why": "書[か]くことはまだ苦手[にがて]です."
+      },
+      {
+        "q": "Hogyan gondol ma Anna a zongoraleckékre?",
+        "a": "Hálás értük az anyjának",
+        "wrong": [
+          "Még mindig haragszik miattuk",
+          "Sajnálja, hogy abbahagyta",
+          "Már nem emlékszik rájuk"
+        ],
+        "why": "ピアノを習[なら]わせてくれた母[はは]にも感謝[かんしゃ]しています: a ～させてくれます itt hálát fejez ki („megadta a lehetőséget\")."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "Mi a 食[た]べます műveltető-szenvedő alakja?",
+      "a": "食[た]べさせられます",
+      "wrong": [
+        "食[た]べられさせます",
+        "食[た]べさせます",
+        "食[た]べらせます"
+      ],
+      "why": "食[た]べさせる + られます."
+    },
+    {
+      "point": 2,
+      "q": "Mi a 待[ま]ちます rövid műveltető-szenvedő alakja?",
+      "a": "待[ま]たされます",
+      "wrong": [
+        "待[ま]たせます",
+        "待[ま]たれます",
+        "待[ま]ちされます"
+      ],
+      "why": "待[ま]たせられます → 待[ま]たされます."
+    },
+    {
+      "point": 1,
+      "q": "Mi a します műveltető-szenvedő alakja?",
+      "a": "させられます",
+      "wrong": [
+        "されます",
+        "させます",
+        "しられます"
+      ],
+      "why": "させる + られます = させられます."
+    },
+    {
+      "point": 2,
+      "q": "„Egy egész órát várakoztattak az állomáson.\" Mi hiányzik?",
+      "jp": "駅[えき]で一時間[いちじかん]も＿。",
+      "a": "待[ま]たされました",
+      "wrong": [
+        "待[ま]たせました",
+        "待[ま]ちました",
+        "待[ま]てました"
+      ],
+      "why": "Velem történt, akaratom ellenére: 待[ま]たされました."
+    },
+    {
+      "point": 3,
+      "q": "„Anyám kitakaríttatta velem a szobát.\" Mi hiányzik?",
+      "jp": "私[わたし]は母[はは]＿部屋[へや]を掃除[そうじ]させられました。",
+      "a": "に",
+      "wrong": [
+        "を",
+        "が",
+        "で"
+      ],
+      "why": "Aki rákényszerít, に-t kap."
+    },
+    {
+      "point": 3,
+      "q": "Ki takarított? 私[わたし]は母[はは]に部屋[へや]を掃除[そうじ]させられました。",
+      "a": "Én, mert anyám rám parancsolt.",
+      "wrong": [
+        "Anyám, mert megkértem rá.",
+        "Anyám, mert ő akarta.",
+        "Senki, a szoba koszos maradt."
+      ],
+      "why": "Az alany (私[わたし]) végzi a cselekvést, kelletlenül."
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent: 先輩[せんぱい]にお酒[さけ]を飲[の]まされました。",
+      "a": "Az idősebb kolléga megitatott, pedig nem akartam inni.",
+      "wrong": [
+        "Megitattam az idősebb kollégát.",
+        "Az idősebb kolléga megitta az italomat.",
+        "Az idősebb kollégával együtt ittunk."
+      ],
+      "why": "飲[の]まされました: velem itatták."
+    },
+    {
+      "point": 4,
+      "q": "Melyik sorrend helyes: „olvasok · olvastatok valakivel · velem olvastatnak\"?",
+      "a": "読[よ]みます · 読[よ]ませます · 読[よ]まされます",
+      "wrong": [
+        "読[よ]みます · 読[よ]まれます · 読[よ]ませます",
+        "読[よ]みます · 読[よ]まされます · 読[よ]ませます",
+        "読[よ]みます · 読[よ]めます · 読[よ]まれます"
+      ],
+      "why": "Alap · műveltető (せます) · műveltető-szenvedő (されます)."
+    },
+    {
+      "point": 5,
+      "q": "Mit jelent: この本[ほん]にはいろいろ考[かんが]えさせられました。",
+      "a": "Ez a könyv sok mindenen elgondolkodtatott.",
+      "wrong": [
+        "Ezt a könyvet kötelező volt elolvasnom.",
+        "Sokat gondolkodtam, megírjam-e ezt a könyvet.",
+        "Ezen a könyvön nem kell gondolkodni."
+      ],
+      "why": "Gondolatot jelentő igével: akaratlanul is hatott rám."
+    },
+    {
+      "point": 7,
+      "q": "„Azért tanulok japánul, mert Japánban szeretnék dolgozni.\" Mi hiányzik?",
+      "jp": "日本語[にほんご]を勉強[べんきょう]しているのは、日本[にほん]で働[はたら]きたい＿です。",
+      "a": "から",
+      "wrong": [
+        "ので",
+        "ために",
+        "のに"
+      ],
+      "why": "～のは、…からです: az ok a mondat végén."
+    },
+    {
+      "point": 2,
+      "q": "Mi a 書[か]きます rövid műveltető-szenvedő alakja?",
+      "a": "書[か]かされます",
+      "wrong": [
+        "書[か]かれます",
+        "書[か]かせます",
+        "書[か]けされます"
+      ],
+      "why": "書[か]かせられます → 書[か]かされます."
+    },
+    {
+      "point": 1,
+      "q": "Mi a 来[き]ます műveltető-szenvedő alakja?",
+      "a": "こさせられます",
+      "wrong": [
+        "こされます",
+        "きさせられます",
+        "こられます"
+      ],
+      "why": "くる → こさせる → こさせられる."
+    },
+    {
+      "point": 2,
+      "q": "Melyik igének nincs rövid műveltető-szenvedő alakja?",
+      "a": "話[はな]す",
+      "wrong": [
+        "待[ま]つ",
+        "行[い]く",
+        "飲[の]む"
+      ],
+      "why": "A す-re végződő igéknél csak a teljes alak él: 話[はな]させられる."
+    },
+    {
+      "point": 1,
+      "q": "„Az iskolában egyenruhát hordatnak velünk.\" Mi hiányzik?",
+      "jp": "学校[がっこう]で制服[せいふく]を＿。",
+      "a": "着[き]させられます",
+      "wrong": [
+        "着[き]させます",
+        "着[き]られます",
+        "着[き]せます"
+      ],
+      "why": "2. csoport: 着[き]る → 着[き]させる → 着[き]させられる."
+    },
+    {
+      "point": 2,
+      "q": "Ki vitte a csomagot? 私[わたし]は友[とも]だちに荷物[にもつ]を持[も]たされました。",
+      "a": "Én, pedig nem akartam.",
+      "wrong": [
+        "A barátom, mert megkértem.",
+        "A barátom, mert ő akarta.",
+        "Ketten együtt."
+      ],
+      "why": "Az alany az, aki kénytelen megtenni."
+    },
+    {
+      "point": 4,
+      "q": "Szívesen mentél külföldre tanulni, és a szüleid elengedtek. Melyik illik?",
+      "a": "留学[りゅうがく]に行[い]かせてもらいました。",
+      "wrong": [
+        "留学[りゅうがく]に行[い]かされました。",
+        "留学[りゅうがく]に行[い]かせました。",
+        "留学[りゅうがく]に行[い]かれました。"
+      ],
+      "why": "Amit szívesen tettél: ～させてもらいました."
+    },
+    {
+      "point": 5,
+      "q": "Mit jelent: この映画[えいが]には何度[なんど]も泣[な]かされました。",
+      "a": "Ez a film többször is megríkatott.",
+      "wrong": [
+        "Ezt a filmet sírva kellett megnéznem.",
+        "A filmben sokszor sírtak.",
+        "Kényszerítettek, hogy megnézzem a filmet."
+      ],
+      "why": "Érzelmi igével nincs kényszer: önkéntelen hatás."
+    },
+    {
+      "point": 6,
+      "q": "„Angolul olvasni jól tudok.\" Mi hiányzik?",
+      "jp": "英語[えいご]は、読[よ]む＿得意[とくい]です。",
+      "a": "のは",
+      "wrong": [
+        "ことを",
+        "とは",
+        "ので"
+      ],
+      "why": "Ige + の: főnevesítés; utána は."
+    },
+    {
+      "point": 6,
+      "q": "Mit jelent: 日常会話[にちじょうかいわ]なら、できます。",
+      "a": "A hétköznapi társalgás megy.",
+      "wrong": [
+        "Mindennap beszélgetek.",
+        "Csak naponta egyszer megy.",
+        "Folyékonyan beszélek."
+      ],
+      "why": "～なら: „ami azt illeti\" — ezen a szinten megy."
+    },
+    {
+      "point": 4,
+      "q": "Melyik mondat szól a tanár szemszögéből?",
+      "a": "先生[せんせい]は学生[がくせい]に本[ほん]を読[よ]ませました。",
+      "wrong": [
+        "学生[がくせい]は先生[せんせい]に本[ほん]を読[よ]まされました。",
+        "学生[がくせい]は本[ほん]を読[よ]みました。",
+        "学生[がくせい]は先生[せんせい]に本[ほん]を読[よ]んでもらいました。"
+      ],
+      "why": "A műveltető mondat alanya az, aki utasít."
+    }
+  ]
+}

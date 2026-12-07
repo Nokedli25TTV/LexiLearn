@@ -1,0 +1,1280 @@
+{
+  "id": "l11",
+  "no": 11,
+  "book": "Dekiru 1",
+  "title": "Mit tegyek?",
+  "lead": "Megismered az igék rövid (egyszerű) alakjait, tanácsot adsz és kérsz, megmondod, mit ne tegyen valaki, és elboldogulsz az orvosnál.",
+  "cando": [
+    "Képezni tudod a た-alakot és a ない-alakot.",
+    "Tanácsot adsz: mit volna jó megtenni, és mit nem.",
+    "Megkérsz valakit, hogy ne tegyen meg valamit.",
+    "Elmondod az orvosnak, mi a bajod, és megérted az utasításait."
+  ],
+  "intro": [
+    "Eddig minden igét udvarias, ～ます alakban használtál. Ez a lecke megmutatja az igék másik arcát: a <b>rövid</b> (más néven egyszerű vagy közvetlen) alakokat. Négy van belőlük: a szótári alak (jelen állító), a <b>ない-alak</b> (jelen tagadó), a <b>た-alak</b> (múlt állító) és a なかった-alak (múlt tagadó).",
+    "A rövid alakokra két okból van szükség. Az egyik: barátok között ezekkel beszélünk (erről szól majd a 12. lecke). A másik, most fontosabb ok: a japán nyelvtani szerkezetek többsége <b>rövid alakhoz</b> kapcsolódik. A tanács (～たほうがいい), a tiltó kérés (～ないでください) és a magyarázat (～んです) mind ilyen: a mondat belsejében rövid alak áll, és csak a legvégén jelenik meg az udvarias です.",
+    "A jó hír: a た-alakot már tudod. Pontosan úgy képzed, mint a て-alakot, csak て helyett た, で helyett だ áll a végén."
+  ],
+  "dialogue": {
+    "title": "Nem érzem jól magam",
+    "scene": "Anna reggel sápadtan jön le a konyhába. Szató asszony azonnal észreveszi; később Anna az orvosnál ül.",
+    "lines": [
+      {
+        "who": "Szató",
+        "jp": "アンナさん、どうしたんですか。元気[げんき]がないですね。",
+        "romaji": "Anna-san, dō shita n desu ka. Genki ga nai desu ne.",
+        "hu": "Anna, mi a baj? Levertnek tűnsz."
+      },
+      {
+        "who": "Anna",
+        "jp": "頭[あたま]が痛[いた]いんです。熱[ねつ]もあります。",
+        "romaji": "Atama ga itai n desu. Netsu mo arimasu.",
+        "hu": "Fáj a fejem. Lázam is van."
+      },
+      {
+        "who": "Szató",
+        "jp": "それは大変[たいへん]ですね。病院[びょういん]へ行[い]ったほうがいいですよ。",
+        "romaji": "Sore wa taihen desu ne. Byōin e itta hō ga ii desu yo.",
+        "hu": "Ez nem jó. Jobb lenne orvoshoz menned."
+      },
+      {
+        "who": "Anna",
+        "jp": "でも、今日[きょう]はテストがありますから…。",
+        "romaji": "Demo, kyō wa tesuto ga arimasu kara…",
+        "hu": "De ma dolgozatot írunk…"
+      },
+      {
+        "who": "Szató",
+        "jp": "無理[むり]をしないほうがいいですよ。今日[きょう]は休[やす]んでください。",
+        "romaji": "Muri o shinai hō ga ii desu yo. Kyō wa yasunde kudasai.",
+        "hu": "Jobb, ha nem erőlteted meg magad. Ma maradj itthon."
+      },
+      {
+        "who": "Orvos",
+        "jp": "どうしましたか。",
+        "romaji": "Dō shimashita ka.",
+        "hu": "Mi a panasza?"
+      },
+      {
+        "who": "Anna",
+        "jp": "きのうの夜[よる]から頭[あたま]が痛[いた]くて、のども痛[いた]いんです。",
+        "romaji": "Kinō no yoru kara atama ga itakute, nodo mo itai n desu.",
+        "hu": "Tegnap este óta fáj a fejem, és a torkom is."
+      },
+      {
+        "who": "Orvos",
+        "jp": "口[くち]を開[あ]けてください。…風邪[かぜ]ですね。",
+        "romaji": "Kuchi o akete kudasai. … Kaze desu ne.",
+        "hu": "Nyissa ki a száját! … Megfázás."
+      },
+      {
+        "who": "Orvos",
+        "jp": "今日[きょう]はお風呂[ふろ]に入[はい]らないでください。冷[つめ]たいものも飲[の]まないほうがいいです。",
+        "romaji": "Kyō wa o-furo ni hairanaide kudasai. Tsumetai mono mo nomanai hō ga ii desu.",
+        "hu": "Ma ne fürödjön. Hideget se igyon, jobb úgy."
+      },
+      {
+        "who": "Orvos",
+        "jp": "この薬[くすり]を一日[いちにち]に三回[さんかい]飲[の]んでください。",
+        "romaji": "Kono kusuri o ichinichi ni sankai nonde kudasai.",
+        "hu": "Ezt a gyógyszert naponta háromszor vegye be."
+      },
+      {
+        "who": "Anna",
+        "jp": "わかりました。ありがとうございました。",
+        "romaji": "Wakarimashita. Arigatō gozaimashita.",
+        "hu": "Értem. Köszönöm szépen."
+      },
+      {
+        "who": "Orvos",
+        "jp": "お大事[だいじ]に。",
+        "romaji": "O-daiji ni.",
+        "hu": "Jobbulást!"
+      }
+    ],
+    "notes": [
+      "A <b>どうしたんですか</b> („mi történt?\") aggódó kérdés, ha látod, hogy valami baj van. Az orvos hivatalosabban kérdez: <b>どうしましたか</b>.",
+      "Anna válasza <b>んです</b>-re végződik (頭[あたま]が痛[いた]いんです): nem egyszerűen közli a tényt, hanem megmagyarázza, miért néz ki rosszul.",
+      "A <b>病院[びょういん]へ行[い]きます</b> azt jelenti: „orvoshoz megy\". Japánul a rendelő is 病院[びょういん]; a „kórházba kerül, befekszik\" külön szó: 入院[にゅういん]します.",
+      "A gyógyszert japánul nem „beveszik\", hanem <b>megisszák</b>: 薬[くすり]を飲[の]みます, akkor is, ha tabletta.",
+      "Az <b>お大事[だいじ]に</b> a betegnek szóló búcsú: „vigyázzon magára, jobbulást\". Csak betegnek mondjuk."
+    ]
+  },
+  "points": [
+    {
+      "title": "た-alak",
+      "sub": "rövid múlt",
+      "pattern": "て → た · で → だ",
+      "body": "A <b>た-alak</b> az ige rövid múlt ideje: ugyanazt jelenti, mint a ～ました, csak udvarias végződés nélkül. A képzése nem új: fogd a <b>て-alakot</b>, és cseréld a végén a て-t <b>た</b>-ra, a で-t <b>だ</b>-ra.",
+      "more": [
+        "Minden hangváltozás ugyanaz, mint a て-alaknál: 書[か]い<b>て</b> → 書[か]い<b>た</b>, 読[よ]ん<b>で</b> → 読[よ]ん<b>だ</b>, 行[い]っ<b>て</b> → 行[い]っ<b>た</b>. Aki a て-alakot tudja, a た-alakot is tudja.",
+        "Mondat végén önmagában baráti, közvetlen múlt idő (きのう映画[えいが]を見[み]た). De ennél fontosabb, hogy sok szerkezet <b>építőköve</b>: ～たほうがいい (tanács), ～たことがある (tapasztalat), ～たあとで (miután), ～たり (felsorolás)."
+      ],
+      "tables": [
+        {
+          "caption": "A た-alak a て-alakból",
+          "head": [
+            "Csoport",
+            "～ます",
+            "て-alak",
+            "た-alak"
+          ],
+          "rows": [
+            [
+              "I.",
+              "かいます",
+              "かっ<b>て</b>",
+              "かっ<b>た</b>"
+            ],
+            [
+              "I.",
+              "かきます",
+              "かい<b>て</b>",
+              "かい<b>た</b>"
+            ],
+            [
+              "I.",
+              "およぎます",
+              "およい<b>で</b>",
+              "およい<b>だ</b>"
+            ],
+            [
+              "I.",
+              "よみます",
+              "よん<b>で</b>",
+              "よん<b>だ</b>"
+            ],
+            [
+              "I.",
+              "はなします",
+              "はなし<b>て</b>",
+              "はなし<b>た</b>"
+            ],
+            [
+              "I.",
+              "いきます",
+              "いっ<b>て</b>",
+              "いっ<b>た</b>"
+            ],
+            [
+              "II.",
+              "たべます",
+              "たべ<b>て</b>",
+              "たべ<b>た</b>"
+            ],
+            [
+              "III.",
+              "します",
+              "し<b>て</b>",
+              "し<b>た</b>"
+            ],
+            [
+              "III.",
+              "きます",
+              "き<b>て</b>",
+              "き<b>た</b>"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "きのう映画[えいが]を見[み]た。",
+          "romaji": "Kinō eiga o mita.",
+          "hu": "Tegnap megnéztem egy filmet."
+        },
+        {
+          "jp": "朝[あさ]ごはんを食[た]べた。",
+          "romaji": "Asagohan o tabeta.",
+          "hu": "Megreggeliztem."
+        },
+        {
+          "jp": "友[とも]だちに会[あ]った。",
+          "romaji": "Tomodachi ni atta.",
+          "hu": "Találkoztam a barátommal."
+        },
+        {
+          "jp": "日本[にほん]へ行[い]った。",
+          "romaji": "Nihon e itta.",
+          "hu": "Elmentem Japánba."
+        },
+        {
+          "jp": "本[ほん]を読[よ]んだ。",
+          "romaji": "Hon o yonda.",
+          "hu": "Könyvet olvastam."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "読[よ]んた",
+          "good": "読[よ]んだ",
+          "why": "Ahol a て-alak で-re végződik (読[よ]んで), ott a た-alak だ."
+        }
+      ]
+    },
+    {
+      "title": "ない-alak",
+      "sub": "rövid tagadás",
+      "pattern": "1. csoport: i-hang → a-hang + ない · 2. csoport: ます → ない",
+      "body": "A <b>ない-alak</b> az ige rövid tagadó alakja: ugyanazt jelenti, mint a ～ません. A <b>II. csoportnál</b> a ます helyére ない kerül (食[た]べます → 食[た]べない). Az <b>I. csoportnál</b> a ます előtti <b>i</b> hangú szótag <b>a</b> hangúra vált, és ehhez jön a ない (書[か]<b>き</b>ます → 書[か]<b>か</b>ない).",
+      "more": [
+        "Az I. csoport hangváltása a kana-tábla sorain belül mozog: き → か, ぎ → が, し → さ, ち → た, み → ま, び → ば, り → ら.",
+        "Egy csapda: az <b>い</b>-re végződő tő (かいます, あいます) nem „あ\"-ra, hanem <b>わ</b>-ra vált: 買[か]<b>わ</b>ない, 会[あ]<b>わ</b>ない.",
+        "Egyetlen valódi kivétel van: az <b>あります</b> tagadása nem „あらない\", hanem egyszerűen <b>ない</b>.",
+        "A ない-alak い-melléknévként ragozódik tovább: a múltja <b>なかった</b> (行[い]かなかった = nem mentem)."
+      ],
+      "tables": [
+        {
+          "caption": "A ない-alak képzése",
+          "head": [
+            "Csoport",
+            "～ます",
+            "ない-alak",
+            "Mi történt?"
+          ],
+          "rows": [
+            [
+              "I.",
+              "か<b>き</b>ます",
+              "か<b>か</b>ない",
+              "き → か"
+            ],
+            [
+              "I.",
+              "およ<b>ぎ</b>ます",
+              "およ<b>が</b>ない",
+              "ぎ → が"
+            ],
+            [
+              "I.",
+              "はな<b>し</b>ます",
+              "はな<b>さ</b>ない",
+              "し → さ"
+            ],
+            [
+              "I.",
+              "ま<b>ち</b>ます",
+              "ま<b>た</b>ない",
+              "ち → た"
+            ],
+            [
+              "I.",
+              "の<b>み</b>ます",
+              "の<b>ま</b>ない",
+              "み → ま"
+            ],
+            [
+              "I.",
+              "あそ<b>び</b>ます",
+              "あそ<b>ば</b>ない",
+              "び → ば"
+            ],
+            [
+              "I.",
+              "かえ<b>り</b>ます",
+              "かえ<b>ら</b>ない",
+              "り → ら"
+            ],
+            [
+              "I.",
+              "か<b>い</b>ます",
+              "か<b>わ</b>ない",
+              "い → <b>わ</b>"
+            ],
+            [
+              "II.",
+              "たべます",
+              "たべない",
+              "ます → ない"
+            ],
+            [
+              "II.",
+              "みます",
+              "みない",
+              "ます → ない"
+            ],
+            [
+              "III.",
+              "します",
+              "<b>しない</b>",
+              "rendhagyó"
+            ],
+            [
+              "III.",
+              "きます",
+              "<b>こない</b>",
+              "rendhagyó"
+            ],
+            [
+              "kivétel",
+              "あります",
+              "<b>ない</b>",
+              "rendhagyó"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "今日[きょう]は行[い]かない。",
+          "romaji": "Kyō wa ikanai.",
+          "hu": "Ma nem megyek."
+        },
+        {
+          "jp": "お酒[さけ]は飲[の]まない。",
+          "romaji": "Osake wa nomanai.",
+          "hu": "Alkoholt nem iszom."
+        },
+        {
+          "jp": "時間[じかん]がない。",
+          "romaji": "Jikan ga nai.",
+          "hu": "Nincs időm."
+        },
+        {
+          "jp": "今日[きょう]は何[なに]も買[か]わない。",
+          "romaji": "Kyō wa nani mo kawanai.",
+          "hu": "Ma semmit sem veszek."
+        },
+        {
+          "jp": "きのうはどこへも行[い]かなかった。",
+          "romaji": "Kinō wa doko e mo ikanakatta.",
+          "hu": "Tegnap sehová sem mentem."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "買[か]あない",
+          "good": "買[か]わない",
+          "why": "Az い-re végződő tő わ-ra vált."
+        },
+        {
+          "bad": "来[き]ない",
+          "good": "来[こ]ない",
+          "why": "A 来[き]ます ない-alakja こない: a kanji olvasata is megváltozik."
+        },
+        {
+          "bad": "あらない",
+          "good": "ない",
+          "why": "Az あります tagadó rövid alakja egyszerűen ない."
+        }
+      ]
+    },
+    {
+      "title": "A rövid alakok táblája",
+      "sub": "jelen és múlt, állító és tagadó",
+      "pattern": "szótári alak · ない-alak · た-alak · なかった-alak",
+      "body": "Most, hogy ismered a た-alakot és a ない-alakot, összeáll a teljes kép. Minden igének, melléknévnek és főnévi állítmánynak négy rövid alakja van, pontosan úgy, ahogy négy udvarias alakja. A rövid alak az udvarias alak „csupasz\" változata: ugyanazt jelenti, csak nincs benne です vagy ます.",
+      "more": [
+        "A főnévnél és a な-melléknévnél a です rövid alakja <b>だ</b>. Az い-melléknévnél egyszerűen elhagyod a です-t: a melléknév már magában hordozza az időt és a tagadást.",
+        "Ezekre az alakokra épül a következő leckék szinte minden szerkezete, ezért érdemes a táblát újra és újra elővenni."
+      ],
+      "tables": [
+        {
+          "caption": "Ige",
+          "head": [
+            "",
+            "Udvarias",
+            "Rövid"
+          ],
+          "rows": [
+            [
+              "jelen állító",
+              "かきます",
+              "<b>かく</b>"
+            ],
+            [
+              "jelen tagadó",
+              "かきません",
+              "<b>かかない</b>"
+            ],
+            [
+              "múlt állító",
+              "かきました",
+              "<b>かいた</b>"
+            ],
+            [
+              "múlt tagadó",
+              "かきませんでした",
+              "<b>かかなかった</b>"
+            ]
+          ]
+        },
+        {
+          "caption": "い-melléknév",
+          "head": [
+            "",
+            "Udvarias",
+            "Rövid"
+          ],
+          "rows": [
+            [
+              "jelen állító",
+              "やすいです",
+              "<b>やすい</b>"
+            ],
+            [
+              "jelen tagadó",
+              "やすくないです",
+              "<b>やすくない</b>"
+            ],
+            [
+              "múlt állító",
+              "やすかったです",
+              "<b>やすかった</b>"
+            ],
+            [
+              "múlt tagadó",
+              "やすくなかったです",
+              "<b>やすくなかった</b>"
+            ]
+          ]
+        },
+        {
+          "caption": "な-melléknév és főnév",
+          "head": [
+            "",
+            "Udvarias",
+            "Rövid"
+          ],
+          "rows": [
+            [
+              "jelen állító",
+              "あめです",
+              "あめ<b>だ</b>"
+            ],
+            [
+              "jelen tagadó",
+              "あめじゃありません",
+              "あめ<b>じゃない</b>"
+            ],
+            [
+              "múlt állító",
+              "あめでした",
+              "あめ<b>だった</b>"
+            ],
+            [
+              "múlt tagadó",
+              "あめじゃありませんでした",
+              "あめ<b>じゃなかった</b>"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "きのうは雨[あめ]だった。",
+          "romaji": "Kinō wa ame datta.",
+          "hu": "Tegnap esett."
+        },
+        {
+          "jp": "この店[みせ]は安[やす]くない。",
+          "romaji": "Kono mise wa yasuku nai.",
+          "hu": "Ez a bolt nem olcsó."
+        },
+        {
+          "jp": "手紙[てがみ]を書[か]かなかった。",
+          "romaji": "Tegami o kakanakatta.",
+          "hu": "Nem írtam levelet."
+        }
+      ],
+      "tip": "Az い-melléknév rövid alakja után <b>nem</b> áll だ: やすい, nem „やすいだ\"."
+    },
+    {
+      "title": "～ないでください",
+      "sub": "kérem, ne…",
+      "pattern": "ない-alak + でください",
+      "body": "A tiltó kérés: ない-alak + <b>でください</b>.",
+      "more": [
+        "A <b>～ないでください</b> a ～てください tagadó párja: udvarias kérés, hogy valaki <b>ne</b> tegyen meg valamit. Lehet figyelmeztetés (ne lépjen a fűre), aggódó kérés (ne aggódjon) vagy tiltás (ne dohányozzon).",
+        "Barátok között a ください elmarad: 行[い]かないで (ne menj el!). A kérés végi ね itt is puhít: 忘[わす]れないでくださいね."
+      ],
+      "tables": [
+        {
+          "caption": "Kérés és tiltó kérés",
+          "head": [
+            "",
+            "Alak",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "tedd meg",
+              "て-alak + ください",
+              "ここに かいてください。"
+            ],
+            [
+              "ne tedd meg",
+              "ない-alak + でください",
+              "ここに かかないでください。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "ここで写真[しゃしん]を撮[と]らないでください。",
+          "romaji": "Koko de shashin o toranaide kudasai.",
+          "hu": "Kérem, itt ne fényképezzen."
+        },
+        {
+          "jp": "心配[しんぱい]しないでください。",
+          "romaji": "Shinpai shinaide kudasai.",
+          "hu": "Ne aggódjon!"
+        },
+        {
+          "jp": "まだ帰[かえ]らないでください。",
+          "romaji": "Mada kaeranaide kudasai.",
+          "hu": "Kérem, még ne menjen haza."
+        },
+        {
+          "jp": "保険証[ほけんしょう]を忘[わす]れないでくださいね。",
+          "romaji": "Hokenshō o wasurenaide kudasai ne.",
+          "hu": "Ne felejtse otthon a biztosítási kártyát!"
+        },
+        {
+          "jp": "ここでたばこを吸[す]わないでください。",
+          "romaji": "Koko de tabako o suwanaide kudasai.",
+          "hu": "Kérem, itt ne dohányozzon."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "行[い]かなくてください。",
+          "good": "行[い]かないでください。",
+          "why": "A tiltó kérés a ない-alak + で: ないで."
+        }
+      ]
+    },
+    {
+      "title": "～たほうがいいです",
+      "sub": "jobb lenne, ha…",
+      "pattern": "た-alak + ほうがいいです",
+      "body": "Tanácsot a <b>た-alak + ほうがいい</b> ad: „jobban tennéd, ha…\". Bár múlt alak áll benne, a jelenre vagy a jövőre vonatkozik.",
+      "more": [
+        "A szerkezet szó szerint azt mondja: „a megtett változat a jobb\". A <b>た-alak</b> itt nem múlt időt jelent: a tanács a jelenre vagy a jövőre szól.",
+        "Ez a tanács <b>határozott</b>: azt sugallja, hogy ha a másik nem fogadja meg, baj lehet belőle. Beteg embernek, bajban lévőnek mondjuk. A mondat végi よ barátságosabbá teszi.",
+        "Tanácsot kérni így lehet: <b>どうしたらいいですか</b> (mit tegyek?)."
+      ],
+      "examples": [
+        {
+          "jp": "薬[くすり]を飲[の]んだほうがいいです。",
+          "romaji": "Kusuri o nonda hō ga ii desu.",
+          "hu": "Jobb lenne, ha bevennéd a gyógyszert."
+        },
+        {
+          "jp": "早[はや]く寝[ね]たほうがいいですよ。",
+          "romaji": "Hayaku neta hō ga ii desu yo.",
+          "hu": "Jobb lenne korán lefeküdnöd."
+        },
+        {
+          "jp": "病院[びょういん]へ行[い]ったほうがいいです。",
+          "romaji": "Byōin e itta hō ga ii desu.",
+          "hu": "Jobb lenne orvoshoz menned."
+        },
+        {
+          "jp": "今日[きょう]は休[やす]んだほうがいいですよ。",
+          "romaji": "Kyō wa yasunda hō ga ii desu yo.",
+          "hu": "Ma jobb lenne pihenned."
+        },
+        {
+          "jp": "先生[せんせい]に聞[き]いたほうがいいです。",
+          "romaji": "Sensei ni kiita hō ga ii desu.",
+          "hu": "Jobb lenne megkérdezni a tanárt."
+        }
+      ],
+      "notes": [
+        "Feljebbvalónak ne adj így tanácsot: a たほうがいい kioktatónak hat. Tanárnak, főnöknek legfeljebb kérdés formájában javasolj."
+      ],
+      "mistakes": [
+        {
+          "bad": "行[い]くたほうがいいです。",
+          "good": "行[い]ったほうがいいです。",
+          "why": "A ほうがいい elé た-alak kell, nem szótári alak + た."
+        }
+      ]
+    },
+    {
+      "title": "～ないほうがいいです",
+      "sub": "jobb, ha nem…",
+      "pattern": "ない-alak + ほうがいいです",
+      "body": "A tagadó tanácshoz a ない-alak kell: „jobb, ha nem…\".",
+      "more": [
+        "A tagadó tanács <b>jelen idejű</b> ない-alakkal készül: 行[い]か<b>ない</b>ほうがいい. Itt nincs múlt idő, hiába áll az állító párjában た-alak.",
+        "A két szerkezet együtt adja az orvosi tanácsok szokásos párját: mit tegyél, és mit ne."
+      ],
+      "tables": [
+        {
+          "caption": "Tanács: tedd / ne tedd",
+          "head": [
+            "",
+            "Alak",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "jobb, ha megteszed",
+              "<b>た</b>-alak + ほうがいい",
+              "やすん<b>だ</b>ほうがいいです。"
+            ],
+            [
+              "jobb, ha nem teszed",
+              "<b>ない</b>-alak + ほうがいい",
+              "でかけ<b>ない</b>ほうがいいです。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "今日[きょう]は出[で]かけないほうがいいです。",
+          "romaji": "Kyō wa dekakenai hō ga ii desu.",
+          "hu": "Ma jobb, ha nem mész el itthonról."
+        },
+        {
+          "jp": "冷[つめ]たいものを飲[の]まないほうがいいです。",
+          "romaji": "Tsumetai mono o nomanai hō ga ii desu.",
+          "hu": "Jobb, ha nem iszol hideget."
+        },
+        {
+          "jp": "無理[むり]をしないほうがいいですよ。",
+          "romaji": "Muri o shinai hō ga ii desu yo.",
+          "hu": "Jobb, ha nem erőlteted meg magad."
+        },
+        {
+          "jp": "お風呂[ふろ]に入[はい]らないほうがいいです。",
+          "romaji": "O-furo ni hairanai hō ga ii desu.",
+          "hu": "Jobb, ha nem fürdesz."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "行[い]かなかったほうがいいです。",
+          "good": "行[い]かないほうがいいです。",
+          "why": "A tagadó tanácsban a ない-alak jelen idejű marad."
+        }
+      ]
+    },
+    {
+      "title": "～んです",
+      "sub": "magyarázat, ok",
+      "pattern": "rövid alak + んです",
+      "body": "A mondat végi <b>んです</b> magyarázatot ad vagy kér: megindokolod a helyzetet, vagy rákérdezel az okára. Rövid (szótári, た-, ない-) alak áll előtte; főnév és な-melléknév után <b>なんです</b>.",
+      "more": [
+        "Az <b>んです</b> a の + です összevont, beszélt alakja. Azt jelzi, hogy a mondat nem puszta közlés, hanem <b>magyarázat</b> valamire, amit mindketten láttok vagy tudtok. Magyarul körülbelül: „az a helyzet, hogy…\", „ugyanis…\".",
+        "<b>Kérdésben</b> azt mutatja, hogy valamit észrevettél, és az okára vagy kíváncsi: どうしたんですか (látom, baj van — mi történt?). <b>Válaszban</b> megadja a magyarázatot: 頭[あたま]が痛[いた]いんです.",
+        "A 8. leckében tanult ～たいんですが… ugyanez a szerkezet: a たい után álló んです magyarázatként vezeti fel a kérést."
+      ],
+      "tables": [
+        {
+          "caption": "Mi áll az んです előtt?",
+          "head": [
+            "Szófaj",
+            "Alak",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "ige",
+              "rövid alak",
+              "いく<b>んです</b> · いった<b>んです</b>"
+            ],
+            [
+              "い-mn.",
+              "alapalak",
+              "いたい<b>んです</b>"
+            ],
+            [
+              "な-mn.",
+              "+ <b>な</b>",
+              "ひま<b>なんです</b>"
+            ],
+            [
+              "főnév",
+              "+ <b>な</b>",
+              "テスト<b>なんです</b>"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "どうしたんですか。",
+          "romaji": "Dō shita n desu ka.",
+          "hu": "Mi történt? Mi a baj?"
+        },
+        {
+          "jp": "頭[あたま]が痛[いた]いんです。",
+          "romaji": "Atama ga itai n desu.",
+          "hu": "Fáj a fejem (ezért vagyok ilyen)."
+        },
+        {
+          "jp": "きのう寝[ね]なかったんです。",
+          "romaji": "Kinō nenakatta n desu.",
+          "hu": "Tegnap nem aludtam (ez az oka)."
+        },
+        {
+          "jp": "明日[あした]テストなんです。",
+          "romaji": "Ashita tesuto na n desu.",
+          "hu": "Holnap dolgozatot írok, tudja."
+        },
+        {
+          "jp": "どうして食[た]べないんですか。",
+          "romaji": "Dōshite tabenai n desu ka.",
+          "hu": "Miért nem eszel?"
+        }
+      ],
+      "notes": [
+        "Az んです nem kötelező minden mondatban. Ha egyszerű tényt közölsz, a sima です / ます a természetes; az んです akkor kell, ha van mit megmagyarázni.",
+        "Írásban és hivatalos beszédben a teljes alak áll: ～のです."
+      ],
+      "mistakes": [
+        {
+          "bad": "テストだんです。",
+          "good": "テストなんです。",
+          "why": "Főnév és な-melléknév után a だ helyén な áll az んです előtt."
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "どうしましたか。",
+      "romaji": "Dō shimashita ka.",
+      "hu": "Mi a panasza?",
+      "note": "Az orvos, a hivatalnok kérdése; a どうしたんですか aggódóbb, személyesebb."
+    },
+    {
+      "jp": "元気[げんき]がないですね。",
+      "romaji": "Genki ga nai desu ne.",
+      "hu": "Levertnek tűnsz."
+    },
+    {
+      "jp": "それは大変[たいへん]ですね。",
+      "romaji": "Sore wa taihen desu ne.",
+      "hu": "Ez nem jó. Sajnálom.",
+      "note": "Együttérzés, amikor valaki a bajáról beszél."
+    },
+    {
+      "jp": "お大事[だいじ]に。",
+      "romaji": "O-daiji ni.",
+      "hu": "Jobbulást!"
+    },
+    {
+      "jp": "大丈夫[だいじょうぶ]ですか。",
+      "romaji": "Daijōbu desu ka.",
+      "hu": "Jól vagy? Minden rendben?"
+    },
+    {
+      "jp": "ゆっくり休[やす]んでください。",
+      "romaji": "Yukkuri yasunde kudasai.",
+      "hu": "Pihenje ki magát!"
+    },
+    {
+      "jp": "無理[むり]をしないでください。",
+      "romaji": "Muri o shinaide kudasai.",
+      "hu": "Ne erőltesse meg magát!"
+    },
+    {
+      "jp": "気分[きぶん]が悪[わる]いんです。",
+      "romaji": "Kibun ga warui n desu.",
+      "hu": "Rosszul érzem magam."
+    },
+    {
+      "jp": "保険証[ほけんしょう]を持[も]っていますか。",
+      "romaji": "Hokenshō o motte imasu ka.",
+      "hu": "Van önnél biztosítási kártya?"
+    },
+    {
+      "jp": "あちらでお待[ま]ちください。",
+      "romaji": "Achira de o-machi kudasai.",
+      "hu": "Kérem, ott várjon.",
+      "note": "Az お～ください a ～てください tiszteletteljesebb formája; hivatalokban, üzletekben hallod."
+    }
+  ],
+  "words": [
+    {
+      "title": "A test",
+      "items": [
+        {
+          "jp": "頭[あたま]",
+          "romaji": "atama",
+          "hu": "fej"
+        },
+        {
+          "jp": "目[め]",
+          "romaji": "me",
+          "hu": "szem"
+        },
+        {
+          "jp": "耳[みみ]",
+          "romaji": "mimi",
+          "hu": "fül"
+        },
+        {
+          "jp": "口[くち]",
+          "romaji": "kuchi",
+          "hu": "száj"
+        },
+        {
+          "jp": "歯[は]",
+          "romaji": "ha",
+          "hu": "fog"
+        },
+        {
+          "jp": "のど",
+          "romaji": "nodo",
+          "hu": "torok"
+        },
+        {
+          "jp": "おなか",
+          "romaji": "onaka",
+          "hu": "has"
+        },
+        {
+          "jp": "手[て]",
+          "romaji": "te",
+          "hu": "kéz"
+        },
+        {
+          "jp": "足[あし]",
+          "romaji": "ashi",
+          "hu": "láb"
+        },
+        {
+          "jp": "体[からだ]",
+          "romaji": "karada",
+          "hu": "test"
+        }
+      ]
+    },
+    {
+      "title": "Tünetek",
+      "note": "A fájdalmat a ～が痛[いた]いです mondja meg: 頭[あたま]が痛[いた]いです = fáj a fejem.",
+      "items": [
+        {
+          "jp": "痛[いた]い",
+          "romaji": "itai",
+          "hu": "fáj"
+        },
+        {
+          "jp": "熱[ねつ]",
+          "romaji": "netsu",
+          "hu": "láz"
+        },
+        {
+          "jp": "風邪[かぜ]",
+          "romaji": "kaze",
+          "hu": "megfázás"
+        },
+        {
+          "jp": "せき",
+          "romaji": "seki",
+          "hu": "köhögés"
+        },
+        {
+          "jp": "気分[きぶん]",
+          "romaji": "kibun",
+          "hu": "közérzet"
+        },
+        {
+          "jp": "食欲[しょくよく]",
+          "romaji": "shokuyoku",
+          "hu": "étvágy"
+        },
+        {
+          "jp": "アレルギー",
+          "romaji": "arerugī",
+          "hu": "allergia"
+        },
+        {
+          "jp": "けが",
+          "romaji": "kega",
+          "hu": "sérülés"
+        }
+      ]
+    },
+    {
+      "title": "Orvosnál",
+      "items": [
+        {
+          "jp": "病院[びょういん]",
+          "romaji": "byōin",
+          "hu": "kórház, rendelő"
+        },
+        {
+          "jp": "医者[いしゃ]",
+          "romaji": "isha",
+          "hu": "orvos"
+        },
+        {
+          "jp": "看護師[かんごし]",
+          "romaji": "kangoshi",
+          "hu": "ápoló"
+        },
+        {
+          "jp": "薬[くすり]",
+          "romaji": "kusuri",
+          "hu": "gyógyszer"
+        },
+        {
+          "jp": "薬局[やっきょく]",
+          "romaji": "yakkyoku",
+          "hu": "gyógyszertár"
+        },
+        {
+          "jp": "保険証[ほけんしょう]",
+          "romaji": "hokenshō",
+          "hu": "biztosítási kártya"
+        },
+        {
+          "jp": "食後[しょくご]",
+          "romaji": "shokugo",
+          "hu": "étkezés után"
+        },
+        {
+          "jp": "休[やす]みます",
+          "romaji": "yasumimasu",
+          "hu": "pihen; hiányzik"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Lázasan nem fürdünk",
+      "text": "Japánban megfázásra és lázra az első tanács: <b>ne menj be a forró kádba</b>. A mindennapi esti fürdő annyira hozzátartozik az élethez, hogy az orvos külön megmondja, mikor kell kihagyni. A lázas beteg homlokára hideg vizes törölközőt vagy hűsítő tapaszt tesznek. Aki megfázott, az utcán és a vonaton <b>maszkot</b> hord: nem magát védi, hanem a többieket, és ez egyszerű udvariasságnak számít."
+    },
+    {
+      "title": "Tüsszentésre nem jár jókívánság",
+      "text": "Ha valaki tüsszent, a japánok <b>nem mondanak semmit</b>: nincs „egészségedre\". Inkább a tüsszentő szabadkozik egy halk すみません-nel. Egy régi hiedelem szerint ha tüsszentesz, valaki éppen rólad beszél. A betegnek viszont jár a jókívánság: <b>お大事[だいじ]に</b>."
+    },
+    {
+      "title": "Házi gyógymódok",
+      "text": "A megfázás hagyományos japán ellenszere a <b>卵酒[たまござけ]</b> (meleg szaké tojássárgájával és cukorral) és a <b>しょうが湯[ゆ]</b> (forró gyömbérital): mindkettő átmelegíti a testet. Torokfájásra a nyak köré tekert, megsütött póréhagymát ajánlották a nagymamák. A beteg könnyű étele az <b>おかゆ</b>, a híg rizskása."
+    }
+  ],
+  "reading": {
+    "title": "風邪[かぜ]をひきました",
+    "titleHu": "Megfáztam",
+    "text": [
+      {
+        "jp": "きのうの夜[よる]から頭[あたま]が痛[いた]いんです。熱[ねつ]もあります。",
+        "hu": "Tegnap este óta fáj a fejem. Lázam is van."
+      },
+      {
+        "jp": "今朝[けさ]は学校[がっこう]を休[やす]んで、病院[びょういん]へ行[い]きました。",
+        "hu": "Ma reggel nem mentem iskolába, hanem orvoshoz mentem."
+      },
+      {
+        "jp": "お医者[いしゃ]さんはとても親切[しんせつ]でした。",
+        "hu": "Az orvos nagyon kedves volt."
+      },
+      {
+        "jp": "「風邪[かぜ]ですね。薬[くすり]を飲[の]んで、ゆっくり休[やす]んだほうがいいですよ。」",
+        "hu": "„Megfázás. Jobb, ha beveszi a gyógyszert, és alaposan kipiheni magát.\"",
+        "par": true
+      },
+      {
+        "jp": "「今日[きょう]はお風呂[ふろ]に入[はい]らないでください。」",
+        "hu": "„Ma ne fürödjön.\""
+      },
+      {
+        "jp": "「それから、冷[つめ]たいものは飲[の]まないほうがいいです。」",
+        "hu": "„És hideget jobb, ha nem iszik.\""
+      },
+      {
+        "jp": "薬[くすり]は一日[いちにち]に三回[さんかい]飲[の]みます。",
+        "hu": "A gyógyszert naponta háromszor kell bevenni.",
+        "par": true
+      },
+      {
+        "jp": "うちへ帰[かえ]って、すぐ寝[ね]ました。あしたも学校[がっこう]を休[やす]みます。",
+        "hu": "Hazamentem, és rögtön lefeküdtem. Holnap sem megyek iskolába."
+      }
+    ],
+    "words": [
+      {
+        "jp": "痛[いた]い",
+        "hu": "fáj"
+      },
+      {
+        "jp": "今朝[けさ]",
+        "hu": "ma reggel"
+      },
+      {
+        "jp": "ゆっくり休[やす]みます",
+        "hu": "alaposan kipiheni magát"
+      },
+      {
+        "jp": "すぐ",
+        "hu": "rögtön"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mi a baja Annának?",
+        "a": "Fáj a feje, és lázas",
+        "wrong": [
+          "Fáj a hasa, és köhög",
+          "Fáj a foga",
+          "Megsérült a lába"
+        ],
+        "why": "頭[あたま]が痛[いた]いんです。熱[ねつ]もあります: a ～んです magyarázatot ad a helyzetre."
+      },
+      {
+        "q": "Mit tanácsol az orvos?",
+        "a": "Vegye be a gyógyszert, és pihenjen",
+        "wrong": [
+          "Menjen iskolába, de ne sportoljon",
+          "Igyon sok hideg vizet",
+          "Fürödjön meleg vízben"
+        ],
+        "why": "薬[くすり]を飲[の]んで、ゆっくり休[やす]んだほうがいいですよ: a ～たほうがいい tanács."
+      },
+      {
+        "q": "Mit ne csináljon ma Anna?",
+        "a": "Ne fürödjön",
+        "wrong": [
+          "Ne egyen semmit",
+          "Ne aludjon napközben",
+          "Ne vegyen be gyógyszert"
+        ],
+        "why": "お風呂[ふろ]に入[はい]らないでください: a ～ないでください udvarias tiltás."
+      },
+      {
+        "q": "Hányszor kell bevenni a gyógyszert?",
+        "a": "Naponta háromszor",
+        "wrong": [
+          "Naponta egyszer",
+          "Háromnaponta egyszer",
+          "Hetente háromszor"
+        ],
+        "why": "一日[いちにち]に三回[さんかい]: egy napra három alkalom."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "Mi a 飲[の]みます た-alakja?",
+      "a": "飲[の]んだ",
+      "wrong": [
+        "飲[の]みた",
+        "飲[の]った",
+        "飲[の]いた"
+      ],
+      "why": "み → んで, illetve んだ."
+    },
+    {
+      "point": 2,
+      "q": "Mi a 書[か]きます ない-alakja?",
+      "a": "書[か]かない",
+      "wrong": [
+        "書[か]きない",
+        "書[か]くない",
+        "書[か]こない"
+      ],
+      "why": "1. csoport: az i-hang a-hangra vált: き → か."
+    },
+    {
+      "point": 2,
+      "q": "Mi a 買[か]います ない-alakja?",
+      "a": "買[か]わない",
+      "wrong": [
+        "買[か]あない",
+        "買[か]いない",
+        "買[か]らない"
+      ],
+      "why": "Az い-re végződő tőnél わ lesz: 買[か]わない."
+    },
+    {
+      "point": 4,
+      "q": "„Kérem, itt ne fényképezzen.\" Mi hiányzik?",
+      "jp": "ここで写真[しゃしん]を＿ください。",
+      "a": "撮[と]らないで",
+      "wrong": [
+        "撮[と]って",
+        "撮[と]らなくて",
+        "撮[と]りないで"
+      ],
+      "why": "Tiltó kérés: ない-alak + でください."
+    },
+    {
+      "point": 5,
+      "q": "„Jobb lenne, ha bevennéd a gyógyszert.\" Mi hiányzik?",
+      "jp": "薬[くすり]を＿ほうがいいです。",
+      "a": "飲[の]んだ",
+      "wrong": [
+        "飲[の]みます",
+        "飲[の]んで",
+        "飲[の]みたい"
+      ],
+      "why": "Tanács: た-alak + ほうがいい."
+    },
+    {
+      "point": 6,
+      "q": "„Ma jobb, ha nem mész el itthonról.\" Mi hiányzik?",
+      "jp": "今日[きょう]は＿ほうがいいです。",
+      "a": "出[で]かけない",
+      "wrong": [
+        "出[で]かけた",
+        "出[で]かけて",
+        "出[で]かけません"
+      ],
+      "why": "Tagadó tanács: ない-alak + ほうがいい."
+    },
+    {
+      "point": 7,
+      "q": "Mit jelent: どうしたんですか。",
+      "a": "Mi történt? Mi a baj?",
+      "wrong": [
+        "Hogy vagy?",
+        "Mit csinálsz?",
+        "Miért mész el?"
+      ],
+      "why": "A んですか magyarázatot kér: mi az oka annak, amit látok?"
+    },
+    {
+      "point": 2,
+      "q": "Mi a します ない-alakja?",
+      "a": "しない",
+      "wrong": [
+        "すない",
+        "さない",
+        "しらない"
+      ],
+      "why": "A します rendhagyó: しない."
+    },
+    {
+      "point": 7,
+      "q": "„Fáj a fejem.\" (magyarázatként) Mi hiányzik?",
+      "jp": "頭[あたま]が痛[いた]い＿。",
+      "a": "んです",
+      "wrong": [
+        "でした",
+        "ください",
+        "ほうです"
+      ],
+      "why": "Magyarázat: rövid alak + んです."
+    },
+    {
+      "point": 2,
+      "q": "Mi a 来[き]ます ない-alakja?",
+      "a": "こない",
+      "wrong": [
+        "きない",
+        "くない",
+        "こらない"
+      ],
+      "why": "A 来[き]ます rendhagyó: こない."
+    },
+    {
+      "point": 1,
+      "q": "Mi az 行[い]きます た-alakja?",
+      "a": "行[い]った",
+      "wrong": [
+        "行[い]いた",
+        "行[い]きた",
+        "行[い]んだ"
+      ],
+      "why": "A た-alak a て-alakból lesz: 行[い]って → 行[い]った."
+    },
+    {
+      "point": 1,
+      "q": "Mi az 泳[およ]ぎます た-alakja?",
+      "a": "泳[およ]いだ",
+      "wrong": [
+        "泳[およ]いた",
+        "泳[およ]んだ",
+        "泳[およ]った"
+      ],
+      "why": "A て-alak 泳[およ]いで, ezért a た-alak 泳[およ]いだ."
+    },
+    {
+      "point": 2,
+      "q": "Mi az 話[はな]します ない-alakja?",
+      "a": "話[はな]さない",
+      "wrong": [
+        "話[はな]しない",
+        "話[はな]すない",
+        "話[はな]わない"
+      ],
+      "why": "I. csoport: し → さ, ehhez jön a ない."
+    },
+    {
+      "point": 2,
+      "q": "Mi az あります rövid tagadó alakja?",
+      "a": "ない",
+      "wrong": [
+        "あらない",
+        "ありない",
+        "あない"
+      ],
+      "why": "Az あります az egyetlen kivétel: tagadása egyszerűen ない."
+    },
+    {
+      "point": 3,
+      "q": "Mi a 雨[あめ]でした rövid alakja?",
+      "a": "雨[あめ]だった",
+      "wrong": [
+        "雨[あめ]かった",
+        "雨[あめ]だ",
+        "雨[あめ]でした"
+      ],
+      "why": "A です rövid múlt alakja だった."
+    },
+    {
+      "point": 6,
+      "q": "Melyik a helyes tanács? „Jobb, ha nem mész el.\"",
+      "a": "行[い]かないほうがいいです。",
+      "wrong": [
+        "行[い]かなかったほうがいいです。",
+        "行[い]ったないほうがいいです。",
+        "行[い]きませんほうがいいです。"
+      ],
+      "why": "A tagadó tanácsban jelen idejű ない-alak áll."
+    },
+    {
+      "point": 7,
+      "q": "„Holnap dolgozatot írok, tudja.\" Mi hiányzik?",
+      "jp": "明日[あした]テスト＿んです。",
+      "a": "な",
+      "wrong": [
+        "だ",
+        "の",
+        "が"
+      ],
+      "why": "Főnév után な áll az んです előtt."
+    },
+    {
+      "q": "Az orvos azt mondja a végén: お大事[だいじ]に。 Mit jelent?",
+      "a": "Jobbulást!",
+      "wrong": [
+        "Viszontlátásra!",
+        "Egészségére! (tüsszentésre)",
+        "Vigyázzon a gyógyszerre!"
+      ],
+      "why": "Az お大事[だいじ]に a betegnek szóló jókívánság."
+    },
+    {
+      "q": "Mit jelent: 病院[びょういん]へ行[い]きます。",
+      "a": "Orvoshoz megyek.",
+      "wrong": [
+        "Kórházban fekszem.",
+        "Kórházban dolgozom.",
+        "Meglátogatok valakit a kórházban."
+      ],
+      "why": "A 病院[びょういん] a rendelőt is jelenti; a befekvés 入院[にゅういん]します."
+    },
+    {
+      "q": "Mit mondanak a japánok, ha valaki tüsszent?",
+      "a": "Semmit.",
+      "wrong": [
+        "お大事[だいじ]に。",
+        "お元気[げんき]で。",
+        "いただきます。"
+      ],
+      "why": "Tüsszentésre nincs jókívánság; legfeljebb a tüsszentő kér elnézést."
+    }
+  ]
+}

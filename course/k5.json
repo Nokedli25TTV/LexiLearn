@@ -1,0 +1,1131 @@
+{
+  "id": "k5",
+  "no": 53,
+  "book": "Kiegészítő",
+  "badge": "K5",
+  "kicker": "Kiegészítő · JLPT N4",
+  "label": "Kiegészítő lecke",
+  "title": "Közben, éppen, az imént",
+  "lead": "Pontosabban fejezed ki az időt: mi történt valami alatt, mit érdemes megtenni, amíg lehet, mi történt csak nemrég, mi zajlott éppen, és milyen időközönként ismétlődik valami.",
+  "cando": [
+    "Megmondod, mi történt egy időszak alatt — végig vagy egyszer.",
+    "Kifejezed, hogy valami csak nemrég történt, vagy éppen zajlott.",
+    "Megadod, mikor körül és milyen időközönként történik valami.",
+    "Árnyaltan használod az időhatározókat: az imént, mindjárt, végre, hirtelen."
+  ],
+  "intro": [
+    "Az igeidőket már ismered. Ez a lecke azt a finomabb réteget adja hozzá, amellyel az események <b>egymáshoz viszonyított idejét</b> mondod el: mi tartott végig, mi esett bele egy időszakba, mi történt éppen akkor, amikor valami más.",
+    "A középpontban az <b>間[あいだ]</b> szó áll, két változatban. Az <b>あいだ</b> végig tartó állapotot kísér; az <b>あいだに</b> egyetlen eseményt helyez az időszakon belülre. Egyetlen に a különbség, de a mondat második fele egészen más lesz tőle. Rokonuk az <b>うちに</b>: „amíg még lehet\".",
+    "A <b>～たばかり</b> a frissen történt dolgoké, a <b>～ていました</b> a múltban éppen zajlóké. A lecke végén az időpont és az időköz szavai (ごろ, ぐらい, おきに, ごとに) és a leggyakoribb időhatározók következnek."
+  ],
+  "dialogue": {
+    "title": "Videóhívás",
+    "scene": "Anna már otthon van Magyarországon. Egy este videón beszél Juival — Japánban éppen reggel van.",
+    "lines": [
+      {
+        "who": "Jui",
+        "jp": "アンナさん、久[ひさ]しぶり！元気[げんき]？",
+        "romaji": "Anna-san, hisashiburi! Genki?",
+        "hu": "Anna, de rég beszéltünk! Jól vagy?"
+      },
+      {
+        "who": "Anna",
+        "jp": "元気[げんき]だよ。さっき仕事[しごと]から帰[かえ]ってきたばかり。",
+        "romaji": "Genki da yo. Sakki shigoto kara kaette kita bakari.",
+        "hu": "Jól. Épp az imént értem haza a munkából."
+      },
+      {
+        "who": "Jui",
+        "jp": "え、もう仕事[しごと]を始[はじ]めたの？",
+        "romaji": "E, mō shigoto o hajimeta no?",
+        "hu": "Mi, te már dolgozol?"
+      },
+      {
+        "who": "Anna",
+        "jp": "うん、先月[せんげつ]始[はじ]めたばかりで、まだ慣[な]れていないけど。ジュイさんは？",
+        "romaji": "Un, sengetsu hajimeta bakari de, mada narete inai kedo. Jui-san wa?",
+        "hu": "Igen, csak múlt hónapban kezdtem, még nem szoktam meg. És te?"
+      },
+      {
+        "who": "Jui",
+        "jp": "私[わたし]は冬休[ふゆやす]みの間[あいだ]、ずっとアルバイトをしていたよ。",
+        "romaji": "Watashi wa fuyuyasumi no aida, zutto arubaito o shite ita yo.",
+        "hu": "Én a téli szünetben végig dolgoztam."
+      },
+      {
+        "who": "Anna",
+        "jp": "大変[たいへん]だったね。ケンさんは元気[げんき]？",
+        "romaji": "Taihen datta ne. Ken-san wa genki?",
+        "hu": "Az kemény lehetett. Ken jól van?"
+      },
+      {
+        "who": "Jui",
+        "jp": "元気[げんき]。私[わたし]がアルバイトをしている間[あいだ]に、ケンさんは車[くるま]の免許[めんきょ]を取[と]ったんだよ。",
+        "romaji": "Genki. Watashi ga arubaito o shite iru aida ni, Ken-san wa kuruma no menkyo o totta n da yo.",
+        "hu": "Jól. Amíg én dolgoztam, ő megszerezte a jogosítványt."
+      },
+      {
+        "who": "Anna",
+        "jp": "すごい！やっと取[と]れたんだね。",
+        "romaji": "Sugoi! Yatto toreta n da ne.",
+        "hu": "Ez igen! Végre sikerült neki."
+      },
+      {
+        "who": "Jui",
+        "jp": "うん、三回目[さんかいめ]でやっと。あ、ごめん、急[きゅう]に画面[がめん]が止[と]まった。聞[き]こえる？",
+        "romaji": "Un, sankaime de yatto. A, gomen, kyū ni gamen ga tomatta. Kikoeru?",
+        "hu": "Igen, harmadszorra, nagy nehezen. Jaj, bocs, hirtelen megállt a kép. Hallasz?"
+      },
+      {
+        "who": "Anna",
+        "jp": "聞[き]こえるよ。こっちは今[いま]、夜[よる]の十時[じゅうじ]ごろ。そっちは朝[あさ]でしょう？",
+        "romaji": "Kikoeru yo. Kotchi wa ima, yoru no jūji goro. Sotchi wa asa deshō?",
+        "hu": "Hallak. Itt most este tíz körül jár. Nálatok reggel van, ugye?"
+      },
+      {
+        "who": "Jui",
+        "jp": "そう、六時[ろくじ]ごろ。昨日[きのう]アンナさんが電話[でんわ]をくれたとき、私[わたし]は寝[ね]ていたの。ごめんね。",
+        "romaji": "Sō, rokuji goro. Kinō Anna-san ga denwa o kureta toki, watashi wa nete ita no. Gomen ne.",
+        "hu": "Igen, hat óra körül. Tegnap, amikor hívtál, éppen aludtam. Ne haragudj!"
+      },
+      {
+        "who": "Anna",
+        "jp": "ううん、時差[じさ]があるから。じゃあ、一週間[いっしゅうかん]おきに話[はな]そうか。",
+        "romaji": "Uun, jisa ga aru kara. Jā, isshūkan oki ni hanasō ka.",
+        "hu": "Ugyan, ez az időeltolódás miatt van. Akkor beszéljünk kéthetente?"
+      },
+      {
+        "who": "Jui",
+        "jp": "いいね。今度[こんど]はケンさんも呼[よ]ぶね。",
+        "romaji": "Ii ne. Kondo wa Ken-san mo yobu ne.",
+        "hu": "Jó. Legközelebb Kent is hívom."
+      }
+    ],
+    "notes": [
+      "Frissen történt: <b>帰[かえ]ってきたばかり</b> (az imént értem haza), <b>始[はじ]めたばかりで</b> (csak múlt hónapban kezdtem — a beszélő szerint ez „nemrég\").",
+      "Az <b>間[あいだ]</b> és az <b>間[あいだ]に</b> egymás mellett: 冬休[ふゆやす]みの間[あいだ]、ずっと… (végig dolgozott) ↔ アルバイトをしている間[あいだ]に… (közben egyszer megtörtént: Ken letette a vizsgát).",
+      "Múltban éppen zajló: <b>していた</b>, <b>寝[ね]ていた</b>.",
+      "Hozzávetőleges időpont: <b>十時[じゅうじ]ごろ</b>, <b>六時[ろくじ]ごろ</b>.",
+      "Az <b>一週間[いっしゅうかん]おきに</b> azt jelenti: egy hét kihagyásával, vagyis kéthetente.",
+      "Az időhatározók: <b>さっき</b> (az imént), <b>やっと</b> (végre), <b>急[きゅう]に</b> (hirtelen)."
+    ]
+  },
+  "points": [
+    {
+      "title": "～あいだ",
+      "sub": "mialatt (végig)",
+      "pattern": "ige ている-alak / főnév の + 間[あいだ]、…",
+      "body": "Egy időszak <i>teljes hosszában</i> tart a másik cselekvés vagy állapot. Gyakran áll vele a ずっと („végig\").",
+      "more": [
+        "Az 間[あいだ] előtt állhat: ige ～ている alakja (vagy いる, ある szótári alakja), főnév + の, い-melléknév, な-melléknév + な.",
+        "A mondat második felében <b>végig tartó</b> cselekvés vagy állapot áll — ezért gyakori a ずっと és a ～ていました.",
+        "Ha a két tagmondat alanya különbözik, az 間[あいだ]-mondaté <b>が</b>-t kap."
+      ],
+      "examples": [
+        {
+          "jp": "授業[じゅぎょう]の間[あいだ]、ずっと眠[ねむ]かったです。",
+          "romaji": "Jugyō no aida, zutto nemukatta desu.",
+          "hu": "Az óra alatt végig álmos voltam."
+        },
+        {
+          "jp": "夏休[なつやす]みの間[あいだ]、祖母[そぼ]の家[うち]にいました。",
+          "romaji": "Natsuyasumi no aida, sobo no uchi ni imashita.",
+          "hu": "A nyári szünet alatt a nagymamámnál voltam."
+        },
+        {
+          "jp": "日本[にほん]にいる間[あいだ]、毎日[まいにち]写真[しゃしん]を撮[と]りました。",
+          "romaji": "Nihon ni iru aida, mainichi shashin o torimashita.",
+          "hu": "Amíg Japánban voltam, minden nap fényképeztem."
+        },
+        {
+          "jp": "母[はは]が料理[りょうり]をしている間[あいだ]、私[わたし]はテレビを見[み]ていました。",
+          "romaji": "Haha ga ryōri o shite iru aida, watashi wa terebi o mite imashita.",
+          "hu": "Amíg anyám főzött, én tévét néztem."
+        },
+        {
+          "jp": "会議[かいぎ]の間[あいだ]、だれも話[はな]しませんでした。",
+          "romaji": "Kaigi no aida, dare mo hanashimasen deshita.",
+          "hu": "Az értekezlet alatt senki sem szólt."
+        },
+        {
+          "jp": "電車[でんしゃ]に乗[の]っている間[あいだ]、ずっと立[た]っていました。",
+          "romaji": "Densha ni notte iru aida, zutto tatte imashita.",
+          "hu": "A vonaton végig álltam."
+        }
+      ]
+    },
+    {
+      "title": "～あいだに",
+      "sub": "mialatt (egyszer, közben)",
+      "pattern": "ige ている-alak / főnév の + 間[あいだ]に、…",
+      "body": "A <b>に</b> pontszerűvé teszi: az időszakon belül, mielőtt az véget érne, egyszer megtörténik valami.",
+      "more": [
+        "Az 間[あいだ]に után <b>egyszeri esemény</b> áll: megjött, megcsinálom, leesett. Az időszak csak a keretet adja.",
+        "Gyakran van benne egy kis sürgetés: még mielőtt az időszak véget ér."
+      ],
+      "tables": [
+        {
+          "caption": "あいだ és あいだに",
+          "head": [
+            "Alak",
+            "A mondat második fele",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～あいだ",
+              "végig tartó cselekvés, állapot",
+              "るすの あいだ、ねこが ずっと ないて いました。"
+            ],
+            [
+              "～あいだに",
+              "egyszeri esemény",
+              "るすの あいだに、にもつが とどきました。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "留守[るす]の間[あいだ]に、荷物[にもつ]が届[とど]きました。",
+          "romaji": "Rusu no aida ni, nimotsu ga todokimashita.",
+          "hu": "Amíg nem voltam otthon, megjött a csomag."
+        },
+        {
+          "jp": "子[こ]どもが寝[ね]ている間[あいだ]に、掃除[そうじ]をします。",
+          "romaji": "Kodomo ga nete iru aida ni, sōji o shimasu.",
+          "hu": "Amíg a gyerek alszik, kitakarítok."
+        },
+        {
+          "jp": "若[わか]い間[あいだ]に、いろいろな国[くに]へ行[い]きたいです。",
+          "romaji": "Wakai aida ni, iroiro na kuni e ikitai desu.",
+          "hu": "Amíg fiatal vagyok, sok országba szeretnék eljutni."
+        },
+        {
+          "jp": "日本[にほん]にいる間[あいだ]に、富士山[ふじさん]に登[のぼ]りたいです。",
+          "romaji": "Nihon ni iru aida ni, Fujisan ni noboritai desu.",
+          "hu": "Amíg Japánban vagyok, szeretnék felmenni a Fudzsira."
+        },
+        {
+          "jp": "寝[ね]ている間[あいだ]に、雪[ゆき]が降[ふ]りました。",
+          "romaji": "Nete iru aida ni, yuki ga furimashita.",
+          "hu": "Amíg aludtam, leesett a hó."
+        },
+        {
+          "jp": "昼休[ひるやす]みの間[あいだ]に、銀行[ぎんこう]へ行[い]ってきます。",
+          "romaji": "Hiruyasumi no aida ni, ginkō e itte kimasu.",
+          "hu": "Ebédszünetben elugrom a bankba."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "夏休[なつやす]みの間[あいだ]に、ずっと国[くに]にいました。",
+          "good": "夏休[なつやす]みの間[あいだ]、ずっと国[くに]にいました。",
+          "why": "Végig tartó állapot mellett に nélkül áll az 間[あいだ]."
+        }
+      ]
+    },
+    {
+      "title": "～うちに",
+      "sub": "amíg még… (mielőtt megváltozna)",
+      "pattern": "szótári / ない-alak · い-melléknév · な-melléknév + な · főnév + の + うちに",
+      "body": "Az うちに azt fejezi ki: használd ki az időt, amíg az állapot tart — mert meg fog változni. Az あいだに semleges időszakot nevez meg; az うちに mögött ott a sürgetés: „mielőtt késő lesz\".",
+      "more": [
+        "Gyakori a tagadó alakkal: <b>～ないうちに</b> — „mielőtt még…\": 忘[わす]れないうちに („mielőtt elfelejteném\").",
+        "Fokozatos változást is jelölhet: <b>～ているうちに</b> — „miközben…, egyszer csak\"."
+      ],
+      "tables": [
+        {
+          "caption": "あいだに és うちに",
+          "head": [
+            "Alak",
+            "Árnyalat",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～あいだに",
+              "semleges: az időszakon belül",
+              "るすの あいだに、にもつが とどきました。"
+            ],
+            [
+              "～うちに",
+              "sürgető: amíg még lehet",
+              "あつい うちに、たべて ください。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "熱[あつ]いうちに、食[た]べてください。",
+          "romaji": "Atsui uchi ni, tabete kudasai.",
+          "hu": "Egye meg, amíg meleg!"
+        },
+        {
+          "jp": "忘[わす]れないうちに、メモしておきます。",
+          "romaji": "Wasurenai uchi ni, memo shite okimasu.",
+          "hu": "Felírom, mielőtt elfelejteném."
+        },
+        {
+          "jp": "明[あか]るいうちに、帰[かえ]りましょう。",
+          "romaji": "Akarui uchi ni, kaerimashō.",
+          "hu": "Menjünk haza, amíg világos van!"
+        },
+        {
+          "jp": "学生[がくせい]のうちに、たくさん旅行[りょこう]したいです。",
+          "romaji": "Gakusei no uchi ni, takusan ryokō shitai desu.",
+          "hu": "Amíg diák vagyok, sokat szeretnék utazni."
+        },
+        {
+          "jp": "話[はな]しているうちに、仲良[なかよ]くなりました。",
+          "romaji": "Hanashite iru uchi ni, nakayoku narimashita.",
+          "hu": "Beszélgetés közben összebarátkoztunk."
+        }
+      ],
+      "tip": "うちに: az állapot el fog múlni — most kell lépni."
+    },
+    {
+      "title": "～たばかりです",
+      "sub": "csak nemrég…",
+      "pattern": "た-alak + ばかりです",
+      "body": "A beszélő úgy érzi, a cselekvés óta kevés idő telt el. A ～たところです szó szerint „épp most\"; a <b>～たばかり</b> lehet egy hét vagy egy hónap is, ha az a helyzethez képest kevés.",
+      "more": [
+        "A たばかり a <b>beszélő érzését</b> fejezi ki: neki úgy tűnik, kevés idő telt el. A ～たところです tárgyilagos: „pont most fejeződött be\".",
+        "Főnév előtt: ～たばかり<b>の</b> + főnév (買[か]ったばかりの靴[くつ]). Mondat közepén: ～たばかり<b>で</b> (ok), ～たばかり<b>なのに</b> („pedig csak most…\")."
+      ],
+      "tables": [
+        {
+          "caption": "たところ és たばかり",
+          "head": [
+            "Alak",
+            "Mit mond?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～たところです",
+              "épp most fejeződött be (tény)",
+              "いま、えきに ついた ところです。"
+            ],
+            [
+              "～たばかりです",
+              "nemrég — a beszélő szerint kevés idő telt el",
+              "せんげつ にほんに きた ばかりです。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "日本[にほん]に来[き]たばかりです。",
+          "romaji": "Nihon ni kita bakari desu.",
+          "hu": "Nemrég jöttem Japánba."
+        },
+        {
+          "jp": "さっき食[た]べたばかりです。",
+          "romaji": "Sakki tabeta bakari desu.",
+          "hu": "Épp az imént ettem."
+        },
+        {
+          "jp": "この靴[くつ]は先週[せんしゅう]買[か]ったばかりです。",
+          "romaji": "Kono kutsu wa senshū katta bakari desu.",
+          "hu": "Ezt a cipőt csak múlt héten vettem."
+        },
+        {
+          "jp": "買[か]ったばかりの傘[かさ]をなくしました。",
+          "romaji": "Katta bakari no kasa o nakushimashita.",
+          "hu": "Elvesztettem az esernyőt, amit csak most vettem."
+        },
+        {
+          "jp": "入社[にゅうしゃ]したばかりで、まだ何[なに]もわかりません。",
+          "romaji": "Nyūsha shita bakari de, mada nani mo wakarimasen.",
+          "hu": "Csak most léptem be a céghez, még semmit sem tudok."
+        },
+        {
+          "jp": "今[いま]、駅[えき]に着[つ]いたところです。",
+          "romaji": "Ima, eki ni tsuita tokoro desu.",
+          "hu": "Éppen most értem az állomásra."
+        },
+        {
+          "jp": "さっき起[お]きたばかりなのに、もう眠[ねむ]いです。",
+          "romaji": "Sakki okita bakari na noni, mō nemui desu.",
+          "hu": "Csak az imént keltem fel, és máris álmos vagyok."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "先週[せんしゅう]日本[にほん]に来[く]るばかりです。",
+          "good": "先週[せんしゅう]日本[にほん]に来[き]たばかりです。",
+          "why": "A „nemrég\" jelentéshez た-alak kell a ばかり elé."
+        }
+      ]
+    },
+    {
+      "title": "～ていました",
+      "sub": "éppen csinálta · akkoriban",
+      "pattern": "ige て-alak + いました",
+      "body": "A ～ています múlt ideje: egy múltbeli pillanatban éppen zajlott valami, vagy egy múltbeli időszakban tartós állapot volt.",
+      "more": [
+        "Három helyzetben használod. <b>Egy múltbeli pillanatban éppen zajlott</b>: ～とき、…ていました. <b>Múltbeli szokás, tartós állapot</b>: 住[す]んでいました, 働[はたら]いていました. <b>Idézetben</b>: ～と言[い]っていました (34. lecke).",
+        "Az egyszerű múlt tényt közöl (食[た]べました: megettem). A ～ていました azt mondja el, mi volt folyamatban (食[た]べていました: éppen ettem)."
+      ],
+      "examples": [
+        {
+          "jp": "電話[でんわ]が鳴[な]ったとき、シャワーを浴[あ]びていました。",
+          "romaji": "Denwa ga natta toki, shawā o abite imashita.",
+          "hu": "Amikor megszólalt a telefon, éppen zuhanyoztam."
+        },
+        {
+          "jp": "去年[きょねん]は大阪[おおさか]に住[す]んでいました。",
+          "romaji": "Kyonen wa Ōsaka ni sunde imashita.",
+          "hu": "Tavaly Oszakában laktam."
+        },
+        {
+          "jp": "昨日[きのう]の夜[よる]、何[なに]をしていましたか。",
+          "romaji": "Kinō no yoru, nani o shite imashita ka.",
+          "hu": "Mit csináltál tegnap este?"
+        },
+        {
+          "jp": "先生[せんせい]が来[き]たとき、みんな話[はな]していました。",
+          "romaji": "Sensei ga kita toki, minna hanashite imashita.",
+          "hu": "Amikor a tanár bejött, mindenki beszélgetett."
+        },
+        {
+          "jp": "子[こ]どものころ、毎日[まいにち]川[かわ]で遊[あそ]んでいました。",
+          "romaji": "Kodomo no koro, mainichi kawa de asonde imashita.",
+          "hu": "Gyerekkoromban mindennap a folyónál játszottam."
+        },
+        {
+          "jp": "「昨日[きのう]電話[でんわ]したけど…。」「ごめん、寝[ね]ていた。」",
+          "romaji": "\"Kinō denwa shita kedo…\" \"Gomen, nete ita.\"",
+          "hu": "„Tegnap hívtalak…\" „Bocs, aludtam.\""
+        }
+      ]
+    },
+    {
+      "title": "～ごろ・～おきに",
+      "sub": "körül · -onként",
+      "pattern": "időpont + ごろ · időtartam / mennyiség + おきに",
+      "body": "A <b>ごろ</b> hozzávetőleges időpontot ad („három óra tájban\"). Az <b>おきに</b> szabályos időközt: „tízpercenként\", „kétnaponta\".",
+      "more": [
+        "A <b>ごろ</b> időpontra vonatkozik (三時[さんじ]ごろ: három óra tájban). Mennyiségre, időtartamra a <b>ぐらい</b> való (三時間[さんじかん]ぐらい: körülbelül három órát).",
+        "Az <b>おきに</b> percnél, óránál, távolságnál „minden N-edik\": 十分[じゅっぷん]おきに = tízpercenként. Napnál, hétnél, évnél viszont <b>egy kihagyásával</b> értik: 一日[いちにち]おきに = minden második nap.",
+        "Ha egyértelmű akarsz lenni, használd a <b>ごとに</b> szót: 二日[ふつか]ごとに = kétnaponta."
+      ],
+      "tables": [
+        {
+          "caption": "ごろ, ぐらい, おきに, ごとに",
+          "head": [
+            "Szó",
+            "Mire való?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "ごろ",
+              "hozzávetőleges időpont",
+              "三時[さんじ]ごろ"
+            ],
+            [
+              "ぐらい",
+              "hozzávetőleges mennyiség",
+              "三時間[さんじかん]ぐらい"
+            ],
+            [
+              "おきに",
+              "szabályos időköz, távolság",
+              "十分[じゅっぷん]おきに"
+            ],
+            [
+              "ごとに",
+              "minden egyes …-ként",
+              "四年[よねん]ごとに"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "三時[さんじ]ごろ帰[かえ]ります。",
+          "romaji": "Sanji goro kaerimasu.",
+          "hu": "Három óra körül érek haza."
+        },
+        {
+          "jp": "バスは十分[じゅっぷん]おきに来[き]ます。",
+          "romaji": "Basu wa juppun oki ni kimasu.",
+          "hu": "A busz tízpercenként jön."
+        },
+        {
+          "jp": "この薬[くすり]は六時間[ろくじかん]おきに飲[の]んでください。",
+          "romaji": "Kono kusuri wa rokujikan oki ni nonde kudasai.",
+          "hu": "Ezt a gyógyszert hatóránként vegye be."
+        },
+        {
+          "jp": "三時間[さんじかん]ぐらい寝[ね]ました。",
+          "romaji": "Sanjikan gurai nemashita.",
+          "hu": "Körülbelül három órát aludtam."
+        },
+        {
+          "jp": "一日[いちにち]おきに走[はし]っています。",
+          "romaji": "Ichinichi oki ni hashitte imasu.",
+          "hu": "Minden második nap futok."
+        },
+        {
+          "jp": "五[ご]メートルおきに木[き]があります。",
+          "romaji": "Go-mētoru oki ni ki ga arimasu.",
+          "hu": "Ötméterenként áll egy fa."
+        },
+        {
+          "jp": "オリンピックは四年[よねん]ごとにあります。",
+          "romaji": "Orinpikku wa yonen goto ni arimasu.",
+          "hu": "Olimpia négyévente van."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "昨日[きのう]は五時間[ごじかん]ごろ寝[ね]ました。",
+          "good": "昨日[きのう]は五時間[ごじかん]ぐらい寝[ね]ました。",
+          "why": "A ごろ időpontra való; időtartamra ぐらい."
+        }
+      ]
+    },
+    {
+      "title": "さっき・やっと・きゅうに",
+      "sub": "az imént · végre · hirtelen",
+      "pattern": "időhatározó + mondat",
+      "body": "Három gyakori időhatározó: <b>さっき</b> (az imént, nem sokkal ezelőtt), <b>やっと</b> (végre, nagy nehezen), <b>急[きゅう]に</b> (hirtelen, váratlanul).",
+      "more": [
+        "A <b>やっと</b> örömteli: sokáig vártál rá, és végre megvan. A <b>とうとう</b> semleges vagy szomorú is lehet: „végül csak\" — jó és rossz kimenetelre egyaránt.",
+        "A <b>そろそろ</b> azt jelzi, hogy ideje elkezdeni valamit; a <b>もうすぐ</b> azt, hogy valami hamarosan bekövetkezik.",
+        "A <b>急[きゅう]に</b> és a <b>突然[とつぜん]</b> rokon: mindkettő hirtelen változás; a 突然[とつぜん] váratlanabb, írottabb."
+      ],
+      "tables": [
+        {
+          "caption": "Időhatározók a múlttól a jövőig",
+          "head": [
+            "Szó",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "さっき",
+              "az imént"
+            ],
+            [
+              "たった今[いま]",
+              "épp most"
+            ],
+            [
+              "もうすぐ",
+              "mindjárt"
+            ],
+            [
+              "そろそろ",
+              "lassan ideje"
+            ],
+            [
+              "しばらく",
+              "egy ideig"
+            ],
+            [
+              "やっと",
+              "végre (örömmel)"
+            ],
+            [
+              "とうとう",
+              "végül csak"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "さっき田中[たなか]さんから電話[でんわ]がありました。",
+          "romaji": "Sakki Tanaka-san kara denwa ga arimashita.",
+          "hu": "Az imént telefonált Tanaka."
+        },
+        {
+          "jp": "やっと宿題[しゅくだい]が終[お]わりました。",
+          "romaji": "Yatto shukudai ga owarimashita.",
+          "hu": "Végre elkészültem a leckével."
+        },
+        {
+          "jp": "急[きゅう]に雨[あめ]が降[ふ]ってきました。",
+          "romaji": "Kyū ni ame ga futte kimashita.",
+          "hu": "Hirtelen eleredt az eső."
+        },
+        {
+          "jp": "そろそろ帰[かえ]りましょう。",
+          "romaji": "Sorosoro kaerimashō.",
+          "hu": "Lassan induljunk haza!"
+        },
+        {
+          "jp": "もうすぐ春[はる]です。",
+          "romaji": "Mō sugu haru desu.",
+          "hu": "Mindjárt itt a tavasz."
+        },
+        {
+          "jp": "しばらく待[ま]ってください。",
+          "romaji": "Shibaraku matte kudasai.",
+          "hu": "Várjon egy kicsit, kérem!"
+        },
+        {
+          "jp": "とうとう最後[さいご]の日[ひ]になりました。",
+          "romaji": "Tōtō saigo no hi ni narimashita.",
+          "hu": "Végül csak eljött az utolsó nap."
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "久[ひさ]しぶりですね。",
+      "romaji": "Hisashiburi desu ne.",
+      "hu": "Rég láttuk egymást!"
+    },
+    {
+      "jp": "たった今[いま]、着[つ]きました。",
+      "romaji": "Tatta ima, tsukimashita.",
+      "hu": "Épp most érkeztem."
+    },
+    {
+      "jp": "そろそろ失礼[しつれい]します。",
+      "romaji": "Sorosoro shitsurei shimasu.",
+      "hu": "Lassan mennem kell.",
+      "note": "Így jelzed udvariasan, hogy indulsz."
+    },
+    {
+      "jp": "もうすぐ着[つ]きます。",
+      "romaji": "Mō sugu tsukimasu.",
+      "hu": "Mindjárt odaérek."
+    },
+    {
+      "jp": "しばらくお待[ま]ちください。",
+      "romaji": "Shibaraku o-machi kudasai.",
+      "hu": "Egy kis türelmet kérek."
+    },
+    {
+      "jp": "やっと会[あ]えましたね。",
+      "romaji": "Yatto aemashita ne.",
+      "hu": "Végre találkoztunk!"
+    },
+    {
+      "jp": "まだ慣[な]れていません。",
+      "romaji": "Mada narete imasen.",
+      "hu": "Még nem szoktam meg."
+    },
+    {
+      "jp": "今[いま]、何時[なんじ]ごろですか。",
+      "romaji": "Ima, nanji goro desu ka.",
+      "hu": "Körülbelül hány óra van most?"
+    },
+    {
+      "jp": "ちょうど今[いま]、出[で]かけるところです。",
+      "romaji": "Chōdo ima, dekakeru tokoro desu.",
+      "hu": "Éppen indulok."
+    },
+    {
+      "jp": "時間[じかん]があるうちに、どうぞ。",
+      "romaji": "Jikan ga aru uchi ni, dōzo.",
+      "hu": "Amíg van idő, tessék!"
+    }
+  ],
+  "words": [
+    {
+      "title": "Időszak és időköz",
+      "items": [
+        {
+          "jp": "間[あいだ]",
+          "romaji": "aida",
+          "hu": "időköz; alatt, közben"
+        },
+        {
+          "jp": "うちに",
+          "romaji": "uchi ni",
+          "hu": "amíg még…"
+        },
+        {
+          "jp": "ばかり",
+          "romaji": "bakari",
+          "hu": "csak az imént (た-alak után)"
+        },
+        {
+          "jp": "ごろ",
+          "romaji": "goro",
+          "hu": "körül (időpont)"
+        },
+        {
+          "jp": "ぐらい",
+          "romaji": "gurai",
+          "hu": "körülbelül (mennyiség)"
+        },
+        {
+          "jp": "おきに",
+          "romaji": "oki ni",
+          "hu": "-onként; egy kihagyásával"
+        },
+        {
+          "jp": "ごとに",
+          "romaji": "goto ni",
+          "hu": "minden egyes …-ként"
+        },
+        {
+          "jp": "時差[じさ]",
+          "romaji": "jisa",
+          "hu": "időeltolódás"
+        },
+        {
+          "jp": "留守[るす]",
+          "romaji": "rusu",
+          "hu": "távollét otthonról"
+        }
+      ]
+    },
+    {
+      "title": "Időhatározók",
+      "items": [
+        {
+          "jp": "さっき",
+          "romaji": "sakki",
+          "hu": "az imént"
+        },
+        {
+          "jp": "たった今[いま]",
+          "romaji": "tatta ima",
+          "hu": "épp most"
+        },
+        {
+          "jp": "もうすぐ",
+          "romaji": "mō sugu",
+          "hu": "mindjárt"
+        },
+        {
+          "jp": "そろそろ",
+          "romaji": "sorosoro",
+          "hu": "lassan (ideje)"
+        },
+        {
+          "jp": "しばらく",
+          "romaji": "shibaraku",
+          "hu": "egy ideig"
+        },
+        {
+          "jp": "ずっと",
+          "romaji": "zutto",
+          "hu": "végig"
+        },
+        {
+          "jp": "やっと",
+          "romaji": "yatto",
+          "hu": "végre, nagy nehezen"
+        },
+        {
+          "jp": "とうとう",
+          "romaji": "tōtō",
+          "hu": "végül csak"
+        },
+        {
+          "jp": "急[きゅう]に",
+          "romaji": "kyū ni",
+          "hu": "hirtelen"
+        },
+        {
+          "jp": "突然[とつぜん]",
+          "romaji": "totsuzen",
+          "hu": "váratlanul"
+        }
+      ]
+    },
+    {
+      "title": "A párbeszéd szavai",
+      "items": [
+        {
+          "jp": "久[ひさ]しぶり",
+          "romaji": "hisashiburi",
+          "hu": "rég nem látott; rég volt"
+        },
+        {
+          "jp": "慣[な]れます",
+          "romaji": "naremasu",
+          "hu": "megszokik"
+        },
+        {
+          "jp": "免許[めんきょ]",
+          "romaji": "menkyo",
+          "hu": "jogosítvány"
+        },
+        {
+          "jp": "画面[がめん]",
+          "romaji": "gamen",
+          "hu": "képernyő"
+        },
+        {
+          "jp": "聞[き]こえます",
+          "romaji": "kikoemasu",
+          "hu": "hallatszik"
+        },
+        {
+          "jp": "呼[よ]びます",
+          "romaji": "yobimasu",
+          "hu": "hív, meghív"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "A percre pontos menetrend",
+      "text": "A japán vonatok menetrendje percre szól, és a szerelvények tartják is. A nagyvárosi vonalakon csúcsidőben néhány percenként jön vonat (三分[さんぷん]おきに). Ha mégis késés van, az állomáson igazolást adnak róla, amelyet a munkahelyen vagy az iskolában be lehet mutatni. Ebben a világban a ごろ („körül\") és a ちょうど („pontosan\") közti különbség nem szőrszálhasogatás."
+    },
+    {
+      "title": "久[ひさ]しぶり",
+      "text": "Ha régen nem találkoztál valakivel, az első szó: <b>久[ひさ]しぶり</b> — barátnak; <b>お久[ひさ]しぶりです</b> — udvariasan. Hivatalos levélben és idősebbeknek a ご無沙汰[ぶさた]しております járja: „elnézést, hogy régen nem jelentkeztem\". A japán udvariasságban a hosszú hallgatás a te mulasztásod, ezért bocsánatkéréssel illik kezdeni — akkor is, ha a másik sem írt."
+    },
+    {
+      "title": "Az újonc",
+      "text": "Japánban az iskolai és az üzleti év is áprilisban kezdődik: a frissen végzettek ilyenkor lépnek be egyszerre a cégekhez. Az új munkatárs az első évben újoncnak számít, és ezt maga is gyakran mondja: まだ入[はい]ったばかりで… („még csak most kezdtem…\"). Ez egyszerre mentegetőzés és kérés: nézzék el a hibáit, és tanítsák. A ～たばかり így a szerénység egyik eszköze is."
+    }
+  ],
+  "reading": {
+    "title": "留守[るす]のあいだに",
+    "titleHu": "Amíg Jui távol volt",
+    "text": [
+      {
+        "jp": "きのう、ユイさんは十時[じゅうじ]ごろ買[か]い物[もの]に出[で]かけました。",
+        "hu": "Tegnap Jui tíz óra körül elment vásárolni."
+      },
+      {
+        "jp": "ユイさんが出[で]かけているあいだ、弟[おとうと]のたろうくんはずっとゲームをしていました。",
+        "hu": "Amíg Jui távol volt, az öccse, Taro végig játszott."
+      },
+      {
+        "jp": "わたしはそのあいだに、部屋[へや]をそうじしておきました。",
+        "hu": "Én ezalatt kitakarítottam a szobát."
+      },
+      {
+        "jp": "十二時[じゅうにじ]ごろ、急[きゅう]に雨[あめ]が降[ふ]りだしました。",
+        "hu": "Dél körül hirtelen eleredt az eső.",
+        "par": true
+      },
+      {
+        "jp": "洗濯物[せんたくもの]がぬれないうちに、急[いそ]いで中[なか]に入[い]れました。",
+        "hu": "Mielőtt megázott volna a kiteregetett ruha, gyorsan behordtam."
+      },
+      {
+        "jp": "バスは二十分[にじゅっぷん]おきに来[き]ますが、ユイさんはなかなか帰[かえ]ってきませんでした。",
+        "hu": "A busz húszpercenként jár, de Jui csak nem akart hazaérni."
+      },
+      {
+        "jp": "一時[いちじ]ごろ、やっと帰[かえ]ってきました。先月[せんげつ]買[か]ったばかりのかさを、電車[でんしゃ]に忘[わす]れたそうです。",
+        "hu": "Egy óra körül végre megjött. Azt mondta, a múlt hónapban vett, vadonatúj esernyőjét a vonaton felejtette.",
+        "par": true
+      },
+      {
+        "jp": "わたしたちは料理[りょうり]が温[あたた]かいうちに、昼[ひる]ごはんを食[た]べました。",
+        "hu": "Megebédeltünk, amíg még meleg volt az étel."
+      }
+    ],
+    "words": [
+      {
+        "jp": "留守[るす]",
+        "hu": "távollét (otthonról)"
+      },
+      {
+        "jp": "出[で]かけます",
+        "hu": "elmegy otthonról"
+      },
+      {
+        "jp": "ずっと",
+        "hu": "végig"
+      },
+      {
+        "jp": "洗濯物[せんたくもの]",
+        "hu": "kiteregetett ruha"
+      },
+      {
+        "jp": "急[いそ]いで",
+        "hu": "sietve"
+      },
+      {
+        "jp": "温[あたた]かい",
+        "hu": "meleg (étel)"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mit csinált Taro, amíg Jui távol volt?",
+        "a": "Végig játszott",
+        "wrong": [
+          "Takarított",
+          "Aludt",
+          "Az esernyőt kereste"
+        ],
+        "why": "出[で]かけているあいだ、…ずっとゲームをしていました: az あいだ (に nélkül) a teljes időtartamra vonatkozik."
+      },
+      {
+        "q": "Mit csinált közben Anna?",
+        "a": "Kitakarította a szobát",
+        "wrong": [
+          "Ebédet főzött kettejüknek",
+          "Vásárolni ment",
+          "Tévét nézett"
+        ],
+        "why": "そのあいだに、部屋[へや]をそうじしておきました: az あいだに = az időszakon belül, egyszer megtörténő cselekvés."
+      },
+      {
+        "q": "Miért hordta be Anna gyorsan a ruhákat?",
+        "a": "Hogy ne ázzanak meg",
+        "wrong": [
+          "Mert már megszáradtak",
+          "Mert Jui megkérte rá",
+          "Mert besötétedett"
+        ],
+        "why": "洗濯物[せんたくもの]がぬれないうちに: a ～ないうちに = „mielőtt még megtörténne\"."
+      },
+      {
+        "q": "Mi történt Jui esernyőjével?",
+        "a": "A vonaton felejtette",
+        "wrong": [
+          "Eltörte a szél",
+          "Kölcsönadta valakinek",
+          "Otthon hagyta"
+        ],
+        "why": "買[か]ったばかりのかさを、電車[でんしゃ]に忘[わす]れたそうです: a ～たばかり = „éppen csak, nemrég\"."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 2,
+      "q": "„Amíg nem voltam otthon, megjött a csomag.\" Mi hiányzik?",
+      "jp": "留守[るす]の＿、荷物[にもつ]が届[とど]きました。",
+      "a": "間[あいだ]に",
+      "wrong": [
+        "間[あいだ]",
+        "ごろ",
+        "おきに"
+      ],
+      "why": "Egyszeri esemény az időszakon belül: 間[あいだ]に."
+    },
+    {
+      "point": 1,
+      "q": "Melyik mondat jelenti: „végig, az egész idő alatt\"?",
+      "a": "授業[じゅぎょう]の間[あいだ]、ずっと眠[ねむ]かったです。",
+      "wrong": [
+        "授業[じゅぎょう]の間[あいだ]に、電話[でんわ]が鳴[な]りました。",
+        "授業[じゅぎょう]のまえに、電話[でんわ]しました。",
+        "授業[じゅぎょう]のあとで、寝[ね]ました。"
+      ],
+      "why": "に nélkül a 間[あいだ] a teljes időszakra vonatkozik."
+    },
+    {
+      "point": 4,
+      "q": "„Nemrég jöttem Japánba.\" Mi hiányzik?",
+      "jp": "日本[にほん]に＿ばかりです。",
+      "a": "来[き]た",
+      "wrong": [
+        "来[く]る",
+        "来[き]て",
+        "来[こ]ない"
+      ],
+      "why": "A ばかり előtt た-alak áll."
+    },
+    {
+      "point": 4,
+      "q": "„Ezt a cipőt csak múlt héten vettem.\" Mi hiányzik?",
+      "jp": "この靴[くつ]は先週[せんしゅう]買[か]った＿です。",
+      "a": "ばかり",
+      "wrong": [
+        "ところ",
+        "あいだ",
+        "おき"
+      ],
+      "why": "Egy hét távlatából is „nemrég\": ～たばかり. A ～たところ csak a közvetlenül előtte történtre jó."
+    },
+    {
+      "point": 5,
+      "q": "„Amikor megszólalt a telefon, éppen zuhanyoztam.\" Mi hiányzik?",
+      "jp": "電話[でんわ]が鳴[な]ったとき、シャワーを＿。",
+      "a": "浴[あ]びていました",
+      "wrong": [
+        "浴[あ]びます",
+        "浴[あ]びておきます",
+        "浴[あ]びましょう"
+      ],
+      "why": "Múltbeli folyamat: ～ていました."
+    },
+    {
+      "point": 6,
+      "q": "„Három óra körül érek haza.\" Mi hiányzik?",
+      "jp": "三時[さんじ]＿帰[かえ]ります。",
+      "a": "ごろ",
+      "wrong": [
+        "おきに",
+        "ばかり",
+        "あいだ"
+      ],
+      "why": "Hozzávetőleges időpont: ごろ."
+    },
+    {
+      "point": 6,
+      "q": "„A busz tízpercenként jön.\" Mi hiányzik?",
+      "jp": "バスは十分[じゅっぷん]＿来[き]ます。",
+      "a": "おきに",
+      "wrong": [
+        "ごろ",
+        "ばかり",
+        "までに"
+      ],
+      "why": "Szabályos időköz: おきに."
+    },
+    {
+      "point": 7,
+      "q": "„Végre elkészültem a leckével.\" Mi hiányzik?",
+      "jp": "＿宿題[しゅくだい]が終[お]わりました。",
+      "a": "やっと",
+      "wrong": [
+        "急[きゅう]に",
+        "ずっと",
+        "たまに"
+      ],
+      "why": "やっと = végre, nagy nehezen."
+    },
+    {
+      "point": 7,
+      "q": "Mit jelent: 急[きゅう]に雨[あめ]が降[ふ]ってきました。",
+      "a": "Hirtelen eleredt az eső.",
+      "wrong": [
+        "Végre elállt az eső.",
+        "Az imént esett az eső.",
+        "Egész nap esett az eső."
+      ],
+      "why": "急[きゅう]に = hirtelen."
+    },
+    {
+      "point": 5,
+      "q": "Mit jelent: 去年[きょねん]は大阪[おおさか]に住[す]んでいました。",
+      "a": "Tavaly Oszakában laktam.",
+      "wrong": [
+        "Tavaly óta Oszakában lakom.",
+        "Jövőre Oszakában fogok lakni.",
+        "Tavaly Oszakába látogattam."
+      ],
+      "why": "～ていました: múltbeli tartós állapot."
+    },
+    {
+      "point": 3,
+      "q": "„Egye meg, amíg meleg!\" Mi hiányzik?",
+      "jp": "熱[あつ]い＿、食[た]べてください。",
+      "a": "うちに",
+      "wrong": [
+        "あいだ",
+        "ばかり",
+        "ごろ"
+      ],
+      "why": "うちに: amíg az állapot tart — mielőtt megváltozna."
+    },
+    {
+      "point": 1,
+      "q": "„A nyári szünetben végig otthon voltam.\" Melyik helyes?",
+      "a": "夏休[なつやす]みの間[あいだ]、ずっと家[うち]にいました。",
+      "wrong": [
+        "夏休[なつやす]みの間[あいだ]に、ずっと家[うち]にいました。",
+        "夏休[なつやす]みのうちに、ずっと家[うち]にいました。",
+        "夏休[なつやす]みおきに、ずっと家[うち]にいました。"
+      ],
+      "why": "Végig tartó állapot: 間[あいだ], に nélkül."
+    },
+    {
+      "point": 4,
+      "q": "Mit jelent: 買[か]ったばかりの傘[かさ]をなくしました。",
+      "a": "Elvesztettem az esernyőt, amit csak most vettem.",
+      "wrong": [
+        "Csak esernyőt vettem, és elvesztettem.",
+        "Épp esernyőt akartam venni.",
+        "Mindig elvesztem az esernyőmet."
+      ],
+      "why": "～たばかりの + főnév: amit nemrég…"
+    },
+    {
+      "point": 6,
+      "q": "„Körülbelül három órát aludtam.\" Mi hiányzik?",
+      "jp": "三時間[さんじかん]＿寝[ね]ました。",
+      "a": "ぐらい",
+      "wrong": [
+        "ごろ",
+        "おきに",
+        "ばかり"
+      ],
+      "why": "Időtartamra ぐらい; a ごろ időpontra való."
+    },
+    {
+      "point": 6,
+      "q": "Mit jelent: 一日[いちにち]おきに走[はし]っています。",
+      "a": "Minden második nap futok.",
+      "wrong": [
+        "Mindennap futok.",
+        "Naponta egyszer futok.",
+        "Egy napig futottam."
+      ],
+      "why": "Napnál az おきに egy kihagyásával értendő."
+    },
+    {
+      "point": 3,
+      "q": "„Felírom, mielőtt elfelejteném.\" Mi hiányzik?",
+      "jp": "＿うちに、メモしておきます。",
+      "a": "忘[わす]れない",
+      "wrong": [
+        "忘[わす]れる",
+        "忘[わす]れた",
+        "忘[わす]れて"
+      ],
+      "why": "～ないうちに: mielőtt még…"
+    },
+    {
+      "point": 5,
+      "q": "Melyik mondat jelenti: „éppen ettem (amikor…)\"?",
+      "a": "食[た]べていました。",
+      "wrong": [
+        "食[た]べました。",
+        "食[た]べたばかりです。",
+        "食[た]べるところです。"
+      ],
+      "why": "～ていました: a múltban éppen zajlott."
+    },
+    {
+      "point": 7,
+      "q": "Mit jelent: そろそろ帰[かえ]りましょう。",
+      "a": "Lassan induljunk haza!",
+      "wrong": [
+        "Azonnal menjünk haza!",
+        "Végre hazaértünk.",
+        "Hirtelen hazamentünk."
+      ],
+      "why": "そろそろ: lassan ideje."
+    },
+    {
+      "point": 7,
+      "q": "Mit jelent: とうとう最後[さいご]の日[ひ]になりました。",
+      "a": "Végül csak eljött az utolsó nap.",
+      "wrong": [
+        "Hirtelen eljött az utolsó nap.",
+        "Mindjárt itt az utolsó nap.",
+        "Az imént volt az utolsó nap."
+      ],
+      "why": "とうとう: végül csak — jó és rossz kimenetelre is."
+    },
+    {
+      "point": 6,
+      "q": "„Olimpia négyévente van.\" Mi hiányzik?",
+      "jp": "オリンピックは四年[よねん]＿あります。",
+      "a": "ごとに",
+      "wrong": [
+        "ごろに",
+        "うちに",
+        "ばかりに"
+      ],
+      "why": "ごとに: minden egyes …-ként."
+    }
+  ]
+}

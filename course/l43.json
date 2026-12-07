@@ -1,0 +1,1313 @@
+{
+  "id": "l43",
+  "no": 43,
+  "book": "Dekiru 2",
+  "title": "Tanulási tanácsok",
+  "lead": "Megismered a parancsoló és a tiltó alakot, megadod, mi a célod egy állapottal, kifejezed, hogy igyekszel valamit megtenni, megkülönbözteted a よう szerepeit, és megtanulsz írásban érvelni.",
+  "cando": [
+    "Megérted a rövid parancsokat és tiltásokat táblákon, sportban, vészhelyzetben.",
+    "Elmondod, mire törekszel, és mi a célod.",
+    "Beszélsz a tanulási módszereidről, és tanácsot adsz másoknak.",
+    "Érvelsz a véleményed mellett: első ok, második ok, következtetés."
+  ],
+  "intro": [
+    "Ez a lecke a tanulásról szól — és közben két nagyon különböző nyelvi világot mutat meg. Az egyik a <b>parancsé</b>: a rövid, kemény alakok, amelyeket táblán, sportpályán, vészhelyzetben hallasz (止[と]まれ！ 入[はい]るな！). Használnod ritkán kell őket, értened annál inkább.",
+    "A másik a <b>よう</b> szóé, amely eddig már négy szerepben tűnt fel: üzenet (ように言[い]います), változás (ようになります), következtetés (ようです), hasonlat (のようです). Most kettő újabb jön hozzá: a <b>cél</b> (～ように — „hogy…, nehogy…\") és a <b>törekvés</b> (～ようにします — „igyekszem\"). A lecke végén táblázatban látod egymás mellett mind a hatot.",
+    "Megtanulod azt is, miben más a <b>ように</b> és a <b>ために</b> — mindkettő „azért, hogy\", de más igével áll —, és hogyan építs fel egy rövid érvelő szöveget: állítás, első ok, második ok, következtetés."
+  ],
+  "dialogue": {
+    "title": "Hogyan tanulsz?",
+    "scene": "Jui, Ken és Anna a tanulási módszerekről beszélget. Ken az angollal küzd; a kendóedzője szavai is szóba kerülnek.",
+    "lines": [
+      {
+        "who": "Jui",
+        "jp": "アンナさんって、本当[ほんとう]に日本語[にほんご]が上手[じょうず]になったね。どうやって勉強[べんきょう]しているの？",
+        "romaji": "Anna-san tte, hontō ni Nihongo ga jōzu ni natta ne. Dō yatte benkyō shite iru no?",
+        "hu": "Anna, tényleg nagyon jól megy már a japán. Hogyan tanulsz?"
+      },
+      {
+        "who": "Anna",
+        "jp": "そうでもないけど…。毎日[まいにち]少[すこ]しでも日本語[にほんご]を使[つか]うようにしているの。忘[わす]れないように、新[あたら]しい言葉[ことば]はすぐノートに書[か]くし。",
+        "romaji": "Sō demo nai kedo… Mainichi sukoshi demo Nihongo o tsukau yō ni shite iru no. Wasurenai yō ni, atarashii kotoba wa sugu nōto ni kaku shi.",
+        "hu": "Azért nem annyira… Igyekszem mindennap legalább egy kicsit használni a japánt. Az új szavakat pedig rögtön felírom, nehogy elfelejtsem."
+      },
+      {
+        "who": "Ken",
+        "jp": "えらいなあ。ぼくも英語[えいご]がアンナさんのように話[はな]せたらいいなあ。",
+        "romaji": "Erai nā. Boku mo Eigo ga Anna-san no yō ni hanasetara ii nā.",
+        "hu": "Ez igen. Bárcsak én is úgy tudnék angolul, ahogy te japánul!"
+      },
+      {
+        "who": "Anna",
+        "jp": "ケンさんは間違[まちが]いを気[き]にしすぎるんじゃない？間違[まちが]えてもいいから、たくさん話[はな]すようにしたら？",
+        "romaji": "Ken-san wa machigai o ki ni shisugiru n ja nai? Machigaete mo ii kara, takusan hanasu yō ni shitara?",
+        "hu": "Nem aggódsz túl sokat a hibák miatt? Nem baj, ha hibázol: próbálj minél többet beszélni!"
+      },
+      {
+        "who": "Ken",
+        "jp": "そうだね。英語[えいご]の先生[せんせい]にも「間違[まちが]いを恐[おそ]れるな」と言[い]われたよ。",
+        "romaji": "Sō da ne. Eigo no sensei ni mo \"machigai o osoreru na\" to iwareta yo.",
+        "hu": "Igaz. Az angoltanárom is azt mondta: „Ne félj a hibától!\""
+      },
+      {
+        "who": "Jui",
+        "jp": "ケンさんの剣道[けんどう]の先生[せんせい]みたいだね。いつも「走[はし]れ！」「止[と]まるな！」って言[い]っているんでしょう？",
+        "romaji": "Ken-san no kendō no sensei mitai da ne. Itsumo \"hashire!\" \"tomaru na!\" tte itte iru n deshō?",
+        "hu": "Mint a kendóedződ. Az is folyton azt mondja, ugye: „Fuss!\" „Ne állj meg!\""
+      },
+      {
+        "who": "Ken",
+        "jp": "そうそう。昨日[きのう]も「もっと声[こえ]を出[だ]せ！」って言[い]われた。",
+        "romaji": "Sō sō. Kinō mo \"motto koe o dase!\" tte iwareta.",
+        "hu": "Pontosan. Tegnap is rám szólt: „Hangosabban!\""
+      },
+      {
+        "who": "Anna",
+        "jp": "道[みち]の「止[と]まれ」という字[じ]も、同[おな]じ形[かたち]だよね。最初[さいしょ]は読[よ]めなかったけど、今[いま]は読[よ]めるようになった。",
+        "romaji": "Michi no \"tomare\" to iu ji mo, onaji katachi da yo ne. Saisho wa yomenakatta kedo, ima wa yomeru yō ni natta.",
+        "hu": "Az útra festett „tomare\" is ugyanez az alak, ugye? Eleinte nem tudtam elolvasni, de már megy."
+      },
+      {
+        "who": "Jui",
+        "jp": "そう。あれは命令[めいれい]の形[かたち]。友[とも]だちにはあまり使[つか]わないほうがいいよ。",
+        "romaji": "Sō. Are wa meirei no katachi. Tomodachi ni wa amari tsukawanai hō ga ii yo.",
+        "hu": "Igen. Az a parancsoló alak. Barátokkal jobb, ha nem nagyon használod."
+      },
+      {
+        "who": "Anna",
+        "jp": "わかった。ところで、漢字[かんじ]はどうやって覚[おぼ]えたらいいかな。",
+        "romaji": "Wakatta. Tokoro de, kanji wa dō yatte oboetara ii ka na.",
+        "hu": "Rendben. Amúgy hogyan érdemes megjegyezni a kanjikat?"
+      },
+      {
+        "who": "Jui",
+        "jp": "私[わたし]が小学校[しょうがっこう]で習[なら]ったとおりに、何度[なんど]も書[か]いてみたら？書[か]き順[じゅん]のとおりに書[か]くと、覚[おぼ]えやすいよ。",
+        "romaji": "Watashi ga shōgakkō de naratta tōri ni, nando mo kaite mitara? Kakijun no tōri ni kaku to, oboeyasui yo.",
+        "hu": "Próbáld úgy, ahogy én tanultam az általánosban: írd le sokszor! Ha a vonássorrend szerint írod, könnyebb megjegyezni."
+      },
+      {
+        "who": "Anna",
+        "jp": "やってみる。試験[しけん]に合格[ごうかく]できるように、がんばるね。",
+        "romaji": "Yatte miru. Shiken ni gōkaku dekiru yō ni, ganbaru ne.",
+        "hu": "Megpróbálom. Mindent megteszek, hogy sikerüljön a vizsga."
+      },
+      {
+        "who": "Ken",
+        "jp": "がんばれ！ぼくも英語[えいご]、がんばるよ。",
+        "romaji": "Ganbare! Boku mo Eigo, ganbaru yo.",
+        "hu": "Hajrá! Én is rákapcsolok az angolra."
+      }
+    ],
+    "notes": [
+      "A よう ötféleképp szerepel: <b>使[つか]うようにしている</b> (törekvés), <b>忘[わす]れないように</b> (cél), <b>アンナさんのように</b> (hasonlat), <b>話[はな]すようにしたら？</b> (tanács a törekvésre), <b>読[よ]めるようになった</b> (változás).",
+      "Parancs és tiltás idézve: <b>恐[おそ]れるな</b>, <b>走[はし]れ</b>, <b>止[と]まるな</b>, <b>声[こえ]を出[だ]せ</b>. Az edző így beszél; a diák csak idézi.",
+      "Az útburkolatra festett <b>止[と]まれ</b> a 止[と]まります parancsoló alakja: „Állj!\"",
+      "A <b>習[なら]ったとおりに</b> és a <b>書[か]き順[じゅん]のとおりに</b>: „úgy, ahogy tanultam\", „a vonássorrend szerint\".",
+      "A <b>がんばれ！</b> parancsoló alak, mégsem durva: biztatás. Ez a parancsoló alak leggyakoribb, barátságos használata.",
+      "A <b>そうでもないけど…</b> szerény válasz a dicséretre: „azért nem annyira…\"."
+    ]
+  },
+  "points": [
+    {
+      "title": "Parancsoló alak",
+      "sub": "menj! állj!",
+      "pattern": "1. csoport: u-hang → e-hang · 2. csoport: る → ろ",
+      "body": "Nagyon erős felszólítás. Képzése: 行[い]く → 行[い]け, 飲[の]む → 飲[の]め, 食[た]べる → 食[た]べろ, する → しろ, 来[く]る → 来[こ]い. Táblákon, vészhelyzetben, sportban, szoros baráti beszédben és idézett utasításokban találkozol vele; udvarias helyzetben nem használható.",
+      "more": [
+        "Képzése: az <b>1. csoportban</b> a szótári alak utolsó szótagja az e-sorba lép (書[か]く → 書[か]け); a <b>2. csoportban</b> a る helyére ろ kerül (食[た]べる → 食[た]べろ); rendhagyó: する → <b>しろ</b>, 来[く]る → <b>来[こ]い</b>, くれる → <b>くれ</b>.",
+        "Öt helyen találkozol vele. <b>Táblán</b> (止[と]まれ). <b>Vészhelyzetben</b> (逃[に]げろ). <b>Szurkoláskor</b> (頑張[がんば]れ) — itt biztatás, nem durvaság. <b>Felülről lefelé</b>: edző, apa, parancsnok szájából. Végül <b>idézetben</b>: ha egy utasítást továbbadsz, az eredeti hangnemtől függetlenül parancsoló alakba teheted — 父[ちち]に早[はや]く寝[ね]ろと言[い]われました.",
+        "Közeli barátok között, férfias beszédben よ szelídíti: 来[こ]いよ, 見[み]ろよ.",
+        "Szelídebb felszólítások: ～なさい (szülő, tanár; 46. lecke), ～てください."
+      ],
+      "tables": [
+        {
+          "caption": "A parancsoló alak képzése",
+          "head": [
+            "Csoport",
+            "Szótári alak",
+            "Parancsoló alak"
+          ],
+          "rows": [
+            [
+              "1.",
+              "か<b>く</b>",
+              "か<b>け</b>"
+            ],
+            [
+              "1.",
+              "およ<b>ぐ</b>",
+              "およ<b>げ</b>"
+            ],
+            [
+              "1.",
+              "はな<b>す</b>",
+              "はな<b>せ</b>"
+            ],
+            [
+              "1.",
+              "ま<b>つ</b>",
+              "ま<b>て</b>"
+            ],
+            [
+              "1.",
+              "よ<b>む</b>",
+              "よ<b>め</b>"
+            ],
+            [
+              "1.",
+              "はし<b>る</b>",
+              "はし<b>れ</b>"
+            ],
+            [
+              "1.",
+              "か<b>う</b>",
+              "か<b>え</b>"
+            ],
+            [
+              "2.",
+              "たべ<b>る</b>",
+              "たべ<b>ろ</b>"
+            ],
+            [
+              "2.",
+              "み<b>る</b>",
+              "み<b>ろ</b>"
+            ],
+            [
+              "rendhagyó",
+              "する",
+              "<b>しろ</b>"
+            ],
+            [
+              "rendhagyó",
+              "くる",
+              "<b>こい</b>"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "早[はや]く行[い]け！",
+          "romaji": "Hayaku ike!",
+          "hu": "Menj már!"
+        },
+        {
+          "jp": "止[と]まれ！",
+          "romaji": "Tomare!",
+          "hu": "Állj!"
+        },
+        {
+          "jp": "もっと勉強[べんきょう]しろ。",
+          "romaji": "Motto benkyō shiro.",
+          "hu": "Tanulj többet!"
+        },
+        {
+          "jp": "頑張[がんば]れ！",
+          "romaji": "Ganbare!",
+          "hu": "Hajrá!"
+        },
+        {
+          "jp": "危[あぶ]ない！逃[に]げろ！",
+          "romaji": "Abunai! Nigero!",
+          "hu": "Vigyázz! Menekülj!"
+        },
+        {
+          "jp": "父[ちち]に「早[はや]く寝[ね]ろ」と言[い]われました。",
+          "romaji": "Chichi ni \"hayaku nero\" to iwaremashita.",
+          "hu": "Apám rám szólt: „Feküdj már le!\""
+        },
+        {
+          "jp": "こっちへ来[こ]い。",
+          "romaji": "Kotchi e koi.",
+          "hu": "Gyere ide!"
+        },
+        {
+          "jp": "道[みち]に「止[と]まれ」と書[か]いてあります。",
+          "romaji": "Michi ni \"tomare\" to kaite arimasu.",
+          "hu": "Az útra az van felfestve: „Állj!\""
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "先生[せんせい]、ここに名前[なまえ]を書[か]け。",
+          "good": "先生[せんせい]、ここに名前[なまえ]を書[か]いてください。",
+          "why": "A parancsoló alak nagyon nyers: felettesnek, idegennek soha."
+        },
+        {
+          "bad": "もっと食[た]べれ！",
+          "good": "もっと食[た]べろ！",
+          "why": "A 2. csoportban a る helyére ろ kerül."
+        }
+      ]
+    },
+    {
+      "title": "～な (tiltás)",
+      "sub": "ne…!",
+      "pattern": "szótári alak + な",
+      "body": "A parancsoló alak tiltó párja: ugyanolyan erős, ugyanott használatos.",
+      "more": [
+        "A tiltó な a <b>szótári alak</b> után áll: 入[はい]るな, 触[さわ]るな. Ugyanolyan nyers, mint a parancsoló alak, és ugyanott fordul elő: táblán, vészhelyzetben, felülről lefelé, idézetben.",
+        "Barátok között よ szelídíti: 心配[しんぱい]するな<b>よ</b> („ne aggódj már\").",
+        "A な másutt mást jelent — ne keverd. A mondat végi <b>なあ</b> töprengő sóhaj (いいなあ). A <b>ます-tő + な</b> pedig éppen kedveskedő felszólítás, a ～なさい rövidítése: 食[た]べな („egyél csak\").",
+        "A táblákon a tiltás gyakran főnév: ～禁止[きんし]. A vendégnek szóló, nagyon udvarias tiltás: ご遠慮[えんりょ]ください („kérjük, tartózkodjanak tőle\")."
+      ],
+      "tables": [
+        {
+          "caption": "Tiltás öt hangnemben",
+          "head": [
+            "Hangnem",
+            "Mondat"
+          ],
+          "rows": [
+            [
+              "nyers",
+              "はいるな。"
+            ],
+            [
+              "baráti",
+              "はいらないで。"
+            ],
+            [
+              "udvarias",
+              "はいらないで ください。"
+            ],
+            [
+              "tábla",
+              "たちいり きんし"
+            ],
+            [
+              "nagyon udvarias",
+              "ごえんりょ ください。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "ここに入[はい]るな。",
+          "romaji": "Koko ni hairu na.",
+          "hu": "Ide belépni tilos!"
+        },
+        {
+          "jp": "心配[しんぱい]するな。",
+          "romaji": "Shinpai suru na.",
+          "hu": "Ne aggódj!"
+        },
+        {
+          "jp": "触[さわ]るな！",
+          "romaji": "Sawaru na!",
+          "hu": "Ne nyúlj hozzá!"
+        },
+        {
+          "jp": "忘[わす]れるなよ。",
+          "romaji": "Wasureru na yo.",
+          "hu": "El ne felejtsd!"
+        },
+        {
+          "jp": "ここで泳[およ]ぐな。",
+          "romaji": "Koko de oyogu na.",
+          "hu": "Itt fürödni tilos!"
+        },
+        {
+          "jp": "「あきらめるな」と自分[じぶん]に言[い]いました。",
+          "romaji": "\"Akirameru na\" to jibun ni iimashita.",
+          "hu": "Azt mondtam magamnak: „Ne add fel!\""
+        },
+        {
+          "jp": "医者[いしゃ]に、お酒[さけ]を飲[の]むなと言[い]われました。",
+          "romaji": "Isha ni, o-sake o nomu na to iwaremashita.",
+          "hu": "Az orvos megtiltotta, hogy alkoholt igyak."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "ここに入[はい]りな。",
+          "good": "ここに入[はい]るな。",
+          "why": "A tiltó な a szótári alak után áll. A ます-tő + な éppen az ellenkezője: „gyere csak be\"."
+        }
+      ]
+    },
+    {
+      "title": "～のように・～ような",
+      "sub": "úgy, ahogy · olyan, mint",
+      "pattern": "főnév + のように / のような · rövid alak + ように",
+      "body": "Itt a よう példát, mintát ad: „a következőképpen\", „ahogy mondta\", „olyan, mint például\".",
+      "more": [
+        "A のように / のような három dologra jó. <b>Hasonlat</b> (33. és 41. lecke): „olyan, mint\". <b>Példa</b>: 東京[とうきょう]のような大[おお]きい町[まち] — „olyan nagyváros, mint például Tokió\". <b>„Ahogy\"</b>: 次[つぎ]のように (a következőképpen), 先生[せんせい]が言[い]ったように (ahogy a tanár mondta).",
+        "Példaképet így nevezel meg: ～さんのように…たいです („olyan szeretnék lenni, mint ő\").",
+        "Állandó fordulatok: ご存知[ぞんじ]のように („mint tudják\"), 前[まえ]に話[はな]したように („ahogy korábban mondtam\")."
+      ],
+      "examples": [
+        {
+          "jp": "次[つぎ]のように書[か]いてください。",
+          "romaji": "Tsugi no yō ni kaite kudasai.",
+          "hu": "Kérem, a következőképpen írja."
+        },
+        {
+          "jp": "東京[とうきょう]のような大[おお]きい町[まち]に住[す]みたいです。",
+          "romaji": "Tōkyō no yō na ōkii machi ni sumitai desu.",
+          "hu": "Olyan nagyvárosban szeretnék élni, mint Tokió."
+        },
+        {
+          "jp": "先生[せんせい]が言[い]ったように、毎日[まいにち]練習[れんしゅう]しています。",
+          "romaji": "Sensei ga itta yō ni, mainichi renshū shite imasu.",
+          "hu": "Ahogy a tanár mondta, minden nap gyakorolok."
+        },
+        {
+          "jp": "山田[やまだ]さんのように上手[じょうず]に話[はな]したいです。",
+          "romaji": "Yamada-san no yō ni jōzu ni hanashitai desu.",
+          "hu": "Olyan jól szeretnék beszélni, mint Jamada."
+        },
+        {
+          "jp": "ご存知[ぞんじ]のように、来週[らいしゅう]は試験[しけん]があります。",
+          "romaji": "Go-zonji no yō ni, raishū wa shiken ga arimasu.",
+          "hu": "Mint tudják, jövő héten vizsga lesz."
+        },
+        {
+          "jp": "前[まえ]に話[はな]したように、毎日[まいにち]続[つづ]けることが大切[たいせつ]です。",
+          "romaji": "Mae ni hanashita yō ni, mainichi tsuzukeru koto ga taisetsu desu.",
+          "hu": "Ahogy korábban mondtam, az a fontos, hogy mindennap folytasd."
+        }
+      ]
+    },
+    {
+      "title": "～ように (cél)",
+      "sub": "hogy…, nehogy…",
+      "pattern": "ható alak / ない-alak / nem szándékos ige + ように",
+      "body": "Célként egy <i>állapotot</i> adsz meg, amely nem közvetlenül a te akaratodon múlik: hogy lásd, hogy tudd, hogy ne felejtsd el. (Szándékos cselekvésnél ために áll.)",
+      "more": [
+        "A cél ように-je előtt olyan ige áll, amely <b>nem közvetlenül az akaratodon múlik</b>: ható alak (話[はな]せる), tárgyatlan ige (わかる, 見[み]える, 間[ま]に合[あ]う), tagadó alak (忘[わす]れない), vagy más az alanya (子[こ]どもが読[よ]める).",
+        "A leggyakoribb a tagadó: <b>～ないように</b> — „nehogy…\". 忘[わす]れないように, 遅[おく]れないように, 風邪[かぜ]をひかないように.",
+        "A mondat végén <b>kívánság</b>: ～ますように — „bárcsak…\". Ezt írják a szentélyek fatábláira: 合格[ごうかく]できますように.",
+        "Figyelmeztetésként önállóan is áll: 忘[わす]れないように！ („el ne felejtsétek!\")."
+      ],
+      "examples": [
+        {
+          "jp": "忘[わす]れないように、メモします。",
+          "romaji": "Wasurenai yō ni, memo shimasu.",
+          "hu": "Felírom, nehogy elfelejtsem."
+        },
+        {
+          "jp": "よく見[み]えるように、前[まえ]に座[すわ]りました。",
+          "romaji": "Yoku mieru yō ni, mae ni suwarimashita.",
+          "hu": "Előre ültem, hogy jól lássak."
+        },
+        {
+          "jp": "日本語[にほんご]が話[はな]せるように、毎日[まいにち]練習[れんしゅう]します。",
+          "romaji": "Nihongo ga hanaseru yō ni, mainichi renshū shimasu.",
+          "hu": "Minden nap gyakorolok, hogy tudjak japánul beszélni."
+        },
+        {
+          "jp": "風邪[かぜ]をひかないように、暖[あたた]かくしてください。",
+          "romaji": "Kaze o hikanai yō ni, atatakaku shite kudasai.",
+          "hu": "Öltözzön melegen, nehogy megfázzon!"
+        },
+        {
+          "jp": "みんなに聞[き]こえるように、大[おお]きい声[こえ]で話[はな]します。",
+          "romaji": "Minna ni kikoeru yō ni, ōkii koe de hanashimasu.",
+          "hu": "Hangosan beszélek, hogy mindenki hallja."
+        },
+        {
+          "jp": "子[こ]どもでも読[よ]めるように、ひらがなで書[か]きました。",
+          "romaji": "Kodomo demo yomeru yō ni, hiragana de kakimashita.",
+          "hu": "Hiraganával írtam, hogy a gyerekek is el tudják olvasni."
+        },
+        {
+          "jp": "試験[しけん]に合格[ごうかく]できますように。",
+          "romaji": "Shiken ni gōkaku dekimasu yō ni.",
+          "hu": "Bárcsak sikerülne a vizsga!"
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "忘[わす]れないために、メモします。",
+          "good": "忘[わす]れないように、メモします。",
+          "why": "Tagadó cél előtt ように áll, nem ために."
+        }
+      ]
+    },
+    {
+      "title": "～ように vagy ～ために?",
+      "sub": "mindkettő „azért, hogy\" — melyik mikor?",
+      "pattern": "akaratlagos ige + ために · nem akaratlagos ige / tagadás + ように",
+      "body": "A cél kifejezésére két szerkezet van, és az ige fajtája dönt közöttük. A <b>ために</b> előtt olyan ige áll, amelyet te magad, akarattal viszel végbe. Az <b>ように</b> előtt olyan, amelyik nem közvetlenül rajtad múlik.",
+      "more": [
+        "<b>ために</b>: akaratlagos ige szótári alakja, és a két tagmondat alanya ugyanaz. 日本[にほん]へ行[い]く<b>ために</b>、貯金[ちょきん]します.",
+        "<b>ように</b>: ható alak, tárgyatlan ige, tagadó alak, vagy más az alany. 日本[にほん]へ行[い]ける<b>ように</b>、貯金[ちょきん]します.",
+        "Próba: meg tudod-e tenni most rögtön, ha elhatározod? Ha igen (veszek, megyek, tanulok) — ために. Ha nem (tudok, értek, nem felejtek, odaér) — ように."
+      ],
+      "tables": [
+        {
+          "caption": "ために és ように",
+          "head": [
+            "～ために (akaratlagos)",
+            "～ように (nem akaratlagos)"
+          ],
+          "rows": [
+            [
+              "にほんへ いく<b>ために</b>、ちょきんします。",
+              "にほんへ いける<b>ように</b>、ちょきんします。"
+            ],
+            [
+              "かんじを おぼえる<b>ために</b>、まいにち かきます。",
+              "かんじを わすれない<b>ように</b>、まいにち かきます。"
+            ],
+            [
+              "—",
+              "こどもが よめる<b>ように</b>、おおきく かきます。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "日本[にほん]の大学[だいがく]に入[はい]るために、勉強[べんきょう]しています。",
+          "romaji": "Nihon no daigaku ni hairu tame ni, benkyō shite imasu.",
+          "hu": "Azért tanulok, hogy bejussak egy japán egyetemre."
+        },
+        {
+          "jp": "日本[にほん]の大学[だいがく]に入[はい]れるように、勉強[べんきょう]しています。",
+          "romaji": "Nihon no daigaku ni haireru yō ni, benkyō shite imasu.",
+          "hu": "Azért tanulok, hogy bejuthassak egy japán egyetemre."
+        },
+        {
+          "jp": "家族[かぞく]が心配[しんぱい]しないように、毎日[まいにち]連絡[れんらく]します。",
+          "romaji": "Kazoku ga shinpai shinai yō ni, mainichi renraku shimasu.",
+          "hu": "Mindennap jelentkezem, hogy a családom ne aggódjon."
+        },
+        {
+          "jp": "お金[かね]をためるために、アルバイトをしています。",
+          "romaji": "O-kane o tameru tame ni, arubaito o shite imasu.",
+          "hu": "Azért dolgozom részmunkaidőben, hogy pénzt gyűjtsek."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "日本語[にほんご]が上手[じょうず]になるために、練習[れんしゅう]します。",
+          "good": "日本語[にほんご]が上手[じょうず]になるように、練習[れんしゅう]します。",
+          "why": "A なる nem akaratlagos ige: ように kell."
+        }
+      ],
+      "tip": "Tagadó cél („nehogy…\") mindig ～ないように."
+    },
+    {
+      "title": "～ようにします",
+      "sub": "igyekszem, ügyelek rá",
+      "pattern": "szótári alak / ない-alak + ようにします",
+      "body": "Azt fejezi ki, hogy tudatosan törekszel valamire. <b>ようにしています</b>: rendszeresen ügyelsz rá.",
+      "more": [
+        "A ようにします azt fejezi ki: <b>tudatosan törekszel</b> valamire — amennyire tőled telik. Három alakja három helyzet.",
+        "<b>～ようにします</b>: mostantól ügyelni fogok rá. <b>～ようにしています</b>: rendszeresen ügyelek rá, szokásommá tettem. <b>～ようにしてください</b>: kérés — igyekezzen. Ez utóbbi szelídebb a ～てください alaknál: nem eredményt követel, csak igyekezetet.",
+        "A ～ことにします döntés: megteszem. A ～ようにします törekvés: megpróbálom, amennyire lehet."
+      ],
+      "tables": [
+        {
+          "caption": "Változás vagy törekvés?",
+          "head": [
+            "Alak",
+            "Mit fejez ki?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～ように なりました",
+              "így alakult (változás)",
+              "はやく おきる ように なりました。"
+            ],
+            [
+              "～ように しています",
+              "ügyelek rá (törekvés)",
+              "はやく おきる ように しています。"
+            ],
+            [
+              "～ことに しました",
+              "eldöntöttem (döntés)",
+              "はやく おきる ことに しました。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "毎日[まいにち]野菜[やさい]を食[た]べるようにしています。",
+          "romaji": "Mainichi yasai o taberu yō ni shite imasu.",
+          "hu": "Igyekszem minden nap zöldséget enni."
+        },
+        {
+          "jp": "遅[おく]れないようにします。",
+          "romaji": "Okurenai yō ni shimasu.",
+          "hu": "Ügyelni fogok rá, hogy ne késsek."
+        },
+        {
+          "jp": "できるだけ日本語[にほんご]で話[はな]すようにしてください。",
+          "romaji": "Dekiru dake nihongo de hanasu yō ni shite kudasai.",
+          "hu": "Igyekezzen minél többet japánul beszélni."
+        },
+        {
+          "jp": "甘[あま]いものを食[た]べすぎないようにしています。",
+          "romaji": "Amai mono o tabesuginai yō ni shite imasu.",
+          "hu": "Ügyelek rá, hogy ne egyek túl sok édességet."
+        },
+        {
+          "jp": "これからは、早[はや]く寝[ね]るようにします。",
+          "romaji": "Kore kara wa, hayaku neru yō ni shimasu.",
+          "hu": "Mostantól igyekszem korán lefeküdni."
+        },
+        {
+          "jp": "授業[じゅぎょう]に遅[おく]れないようにしてください。",
+          "romaji": "Jugyō ni okurenai yō ni shite kudasai.",
+          "hu": "Igyekezzen nem elkésni az óráról!"
+        },
+        {
+          "jp": "わからない言葉[ことば]は、すぐ調[しら]べるようにしています。",
+          "romaji": "Wakaranai kotoba wa, sugu shiraberu yō ni shite imasu.",
+          "hu": "Az ismeretlen szavaknak igyekszem rögtön utánanézni."
+        }
+      ]
+    },
+    {
+      "title": "～とおりに",
+      "sub": "pontosan úgy, ahogy",
+      "pattern": "szótári alak / た-alak + とおりに · főnév + のとおりに",
+      "body": "Valamit egy minta, utasítás vagy elképzelés szerint, attól el nem térve teszel meg.",
+      "more": [
+        "Képzése: ige szótári vagy た-alakja + とおりに; főnév + <b>の</b>とおりに. Főnévvel összevonva <b>どおりに</b> lesz belőle: 予定[よてい]どおり, 時間[じかん]どおり, 計画[けいかく]どおり.",
+        "Két helyzetben gyakori. <b>Utasítás követése</b>: úgy teszed, ahogy mondták, írták, mutatták. <b>Beigazolódott várakozás</b>: 思[おも]ったとおり („ahogy gondoltam\"), 聞[き]いたとおり („ahogy hallottam\").",
+        "Önálló válaszként: <b>そのとおりです</b> — „pontosan így van\"."
+      ],
+      "examples": [
+        {
+          "jp": "私[わたし]が言[い]うとおりに、書[か]いてください。",
+          "romaji": "Watashi ga iu tōri ni, kaite kudasai.",
+          "hu": "Írja pontosan úgy, ahogy mondom."
+        },
+        {
+          "jp": "説明書[せつめいしょ]のとおりに作[つく]りました。",
+          "romaji": "Setsumeisho no tōri ni tsukurimashita.",
+          "hu": "A leírás szerint raktam össze."
+        },
+        {
+          "jp": "思[おも]ったとおりに、うまくいきました。",
+          "romaji": "Omotta tōri ni, umaku ikimashita.",
+          "hu": "Úgy sikerült, ahogy gondoltam."
+        },
+        {
+          "jp": "レシピに書[か]いてあるとおりに、ケーキを焼[や]きました。",
+          "romaji": "Reshipi ni kaite aru tōri ni, kēki o yakimashita.",
+          "hu": "A recept szerint sütöttem meg a tortát."
+        },
+        {
+          "jp": "予定[よてい]どおりに、三時[さんじ]に着[つ]きました。",
+          "romaji": "Yotei dōri ni, sanji ni tsukimashita.",
+          "hu": "A tervek szerint háromkor megérkeztem."
+        },
+        {
+          "jp": "電車[でんしゃ]は時間[じかん]どおりに来[き]ました。",
+          "romaji": "Densha wa jikan dōri ni kimashita.",
+          "hu": "A vonat pontosan érkezett."
+        },
+        {
+          "jp": "はい、そのとおりです。",
+          "romaji": "Hai, sono tōri desu.",
+          "hu": "Igen, pontosan így van."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "説明書[せつめいしょ]とおりに作[つく]りました。",
+          "good": "説明書[せつめいしょ]のとおりに作[つく]りました。",
+          "why": "Főnév után の kell — vagy összevonva: 説明書[せつめいしょ]どおりに."
+        }
+      ]
+    },
+    {
+      "title": "「よう」のまとめ",
+      "sub": "egy szó, hat szerep",
+      "pattern": "～ように言[い]う · ～ようになる · ～ように · ～ようにする · ～ようだ · ～のようだ",
+      "body": "A よう eredetileg azt jelenti: „mód, kinézet\". Ebből nőtt ki hat különböző használata. Az előtte és az utána álló szó mutatja meg, melyikről van szó.",
+      "more": [
+        "Ha a よう után <b>言[い]う / 頼[たの]む / 伝[つた]える</b> áll: üzenet. Ha <b>なる</b>: változás. Ha <b>する</b>: törekvés. Ha vessző és új tagmondat: cél.",
+        "Ha a よう a mondat végén áll (<b>ようです</b>), két eset van: főnév + の után többnyire hasonlat; ige vagy melléknév után rendszerint következtetés."
+      ],
+      "tables": [
+        {
+          "caption": "A よう hat szerepe",
+          "head": [
+            "Szerep",
+            "Szerkezet",
+            "Lecke"
+          ],
+          "rows": [
+            [
+              "üzenet",
+              "～ように いいます",
+              "29."
+            ],
+            [
+              "változás",
+              "～ように なります",
+              "31."
+            ],
+            [
+              "cél",
+              "～ように、…",
+              "43."
+            ],
+            [
+              "törekvés",
+              "～ように します",
+              "43."
+            ],
+            [
+              "következtetés",
+              "～ようです",
+              "31."
+            ],
+            [
+              "hasonlat",
+              "～のようです",
+              "33., 41."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "明日[あした]来[く]るように言[い]ってください。",
+          "romaji": "Ashita kuru yō ni itte kudasai.",
+          "hu": "Mondja meg neki, hogy holnap jöjjön!"
+        },
+        {
+          "jp": "自転車[じてんしゃ]に乗[の]れるようになりました。",
+          "romaji": "Jitensha ni noreru yō ni narimashita.",
+          "hu": "Megtanultam biciklizni."
+        },
+        {
+          "jp": "けがをしないように、気[き]をつけてください。",
+          "romaji": "Kega o shinai yō ni, ki o tsukete kudasai.",
+          "hu": "Vigyázzon, nehogy megsérüljön!"
+        },
+        {
+          "jp": "毎日[まいにち]歩[ある]くようにしています。",
+          "romaji": "Mainichi aruku yō ni shite imasu.",
+          "hu": "Igyekszem mindennap gyalogolni."
+        },
+        {
+          "jp": "だれもいないようです。",
+          "romaji": "Dare mo inai yō desu.",
+          "hu": "Úgy tűnik, senki sincs ott."
+        },
+        {
+          "jp": "この人形[にんぎょう]は本物[ほんもの]の人[ひと]のようです。",
+          "romaji": "Kono ningyō wa honmono no hito no yō desu.",
+          "hu": "Ez a baba olyan, mint egy igazi ember."
+        }
+      ],
+      "tip": "Ha elbizonytalanodsz, nézd meg, mi áll a よう után: いう, なる, する — vagy semmi."
+    },
+    {
+      "title": "第一[だいいち]に、第二[だいに]に",
+      "sub": "hogyan érvelj írásban?",
+      "pattern": "私[わたし]は～と思[おも]います。第一[だいいち]に、～からです。第二[だいに]に、～からです。",
+      "body": "A japán érvelő szövegnek kötött váza van: előbb az állítás, aztán sorszámozott okok, a végén a következtetés. Ha ezt a vázat követed, a gondolatmeneted akkor is világos lesz, ha a mondataid egyszerűek.",
+      "more": [
+        "Az <b>állítás</b>: 私[わたし]は～と思[おも]います. Az <b>okok</b>: 第一[だいいち]に、～からです。第二[だいに]に、～からです — az ok から-val zárul, mert az állításra felel.",
+        "Az <b>ellenvélemény</b> megemlítése erősíti az érvelést: ～と言[い]う人[ひと]もいます。しかし、… („van, aki azt mondja…; azonban…\").",
+        "A <b>következtetés</b>: ですから、～と思[おも]います („ezért úgy gondolom…\")."
+      ],
+      "examples": [
+        {
+          "jp": "私[わたし]は、スマホは勉強[べんきょう]の役[やく]に立[た]つと思[おも]います。",
+          "romaji": "Watashi wa, sumaho wa benkyō no yaku ni tatsu to omoimasu.",
+          "hu": "Szerintem a telefon hasznos a tanulásban."
+        },
+        {
+          "jp": "第一[だいいち]に、わからない言葉[ことば]をすぐ調[しら]べられるからです。",
+          "romaji": "Daiichi ni, wakaranai kotoba o sugu shiraberareru kara desu.",
+          "hu": "Először is azért, mert az ismeretlen szavaknak rögtön utána lehet nézni."
+        },
+        {
+          "jp": "第二[だいに]に、電車[でんしゃ]の中[なか]でも勉強[べんきょう]できるからです。",
+          "romaji": "Daini ni, densha no naka demo benkyō dekiru kara desu.",
+          "hu": "Másodszor azért, mert a vonaton is lehet tanulni."
+        },
+        {
+          "jp": "「スマホは勉強[べんきょう]のじゃまになる」と言[い]う人[ひと]もいます。",
+          "romaji": "\"Sumaho wa benkyō no jama ni naru\" to iu hito mo imasu.",
+          "hu": "Van, aki azt mondja: a telefon akadályozza a tanulást."
+        },
+        {
+          "jp": "しかし、使[つか]い方[かた]を決[き]めておけば、問題[もんだい]はないと思[おも]います。",
+          "romaji": "Shikashi, tsukaikata o kimete okeba, mondai wa nai to omoimasu.",
+          "hu": "De ha előre eldöntöd, hogyan használod, szerintem nincs gond."
+        },
+        {
+          "jp": "ですから、スマホは上手[じょうず]に使[つか]えばいいと思[おも]います。",
+          "romaji": "Desukara, sumaho wa jōzu ni tsukaeba ii to omoimasu.",
+          "hu": "Ezért úgy gondolom, a telefont ügyesen kell használni, és akkor hasznos."
+        }
+      ],
+      "notes": [
+        "A hat példamondat egymás után olvasva egy teljes rövid érvelés."
+      ],
+      "tip": "Két jó ok többet ér, mint öt gyenge."
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "どうやって勉強[べんきょう]していますか。",
+      "romaji": "Dō yatte benkyō shite imasu ka.",
+      "hu": "Hogyan tanul?"
+    },
+    {
+      "jp": "そうでもないですよ。",
+      "romaji": "Sō demo nai desu yo.",
+      "hu": "Azért nem annyira.",
+      "note": "Szerény válasz a dicséretre."
+    },
+    {
+      "jp": "間違[まちが]えてもいいですよ。",
+      "romaji": "Machigaete mo ii desu yo.",
+      "hu": "Nem baj, ha hibázik."
+    },
+    {
+      "jp": "気[き]にしないでください。",
+      "romaji": "Ki ni shinaide kudasai.",
+      "hu": "Ne törődjön vele!"
+    },
+    {
+      "jp": "やってみます。",
+      "romaji": "Yatte mimasu.",
+      "hu": "Megpróbálom."
+    },
+    {
+      "jp": "いい方法[ほうほう]がありますか。",
+      "romaji": "Ii hōhō ga arimasu ka.",
+      "hu": "Van valami jó módszer?"
+    },
+    {
+      "jp": "役[やく]に立[た]ちます。",
+      "romaji": "Yaku ni tachimasu.",
+      "hu": "Hasznos."
+    },
+    {
+      "jp": "時間[じかん]がもったいないです。",
+      "romaji": "Jikan ga mottainai desu.",
+      "hu": "Kár az időért."
+    },
+    {
+      "jp": "無理[むり]をするなよ。",
+      "romaji": "Muri o suru na yo.",
+      "hu": "Ne erőltesd meg magad!",
+      "note": "Baráti, férfias hang; a よ szelídíti a tiltást."
+    },
+    {
+      "jp": "頑張[がんば]ってください。",
+      "romaji": "Ganbatte kudasai.",
+      "hu": "Sok sikert, hajrá!"
+    }
+  ],
+  "words": [
+    {
+      "title": "Tanulás",
+      "items": [
+        {
+          "jp": "方法[ほうほう]",
+          "romaji": "hōhō",
+          "hu": "módszer"
+        },
+        {
+          "jp": "目標[もくひょう]",
+          "romaji": "mokuhyō",
+          "hu": "cél"
+        },
+        {
+          "jp": "計画[けいかく]",
+          "romaji": "keikaku",
+          "hu": "terv"
+        },
+        {
+          "jp": "習慣[しゅうかん]",
+          "romaji": "shūkan",
+          "hu": "szokás"
+        },
+        {
+          "jp": "間違[まちが]い",
+          "romaji": "machigai",
+          "hu": "hiba"
+        },
+        {
+          "jp": "効率的[こうりつてき]な",
+          "romaji": "kōritsuteki na",
+          "hu": "hatékony"
+        },
+        {
+          "jp": "繰[く]り返[かえ]します",
+          "romaji": "kurikaeshimasu",
+          "hu": "megismétel"
+        },
+        {
+          "jp": "覚[おぼ]えます",
+          "romaji": "oboemasu",
+          "hu": "megjegyez"
+        },
+        {
+          "jp": "気[き]にします",
+          "romaji": "ki ni shimasu",
+          "hu": "törődik vele, aggódik miatta"
+        },
+        {
+          "jp": "役[やく]に立[た]ちます",
+          "romaji": "yaku ni tachimasu",
+          "hu": "hasznára van"
+        },
+        {
+          "jp": "書[か]き順[じゅん]",
+          "romaji": "kakijun",
+          "hu": "vonássorrend"
+        }
+      ]
+    },
+    {
+      "title": "Táblák és tiltások",
+      "items": [
+        {
+          "jp": "止[と]まれ",
+          "romaji": "tomare",
+          "hu": "Állj!"
+        },
+        {
+          "jp": "禁煙[きんえん]",
+          "romaji": "kin'en",
+          "hu": "tilos a dohányzás"
+        },
+        {
+          "jp": "立入禁止[たちいりきんし]",
+          "romaji": "tachiiri kinshi",
+          "hu": "belépni tilos"
+        },
+        {
+          "jp": "駐車禁止[ちゅうしゃきんし]",
+          "romaji": "chūsha kinshi",
+          "hu": "parkolni tilos"
+        },
+        {
+          "jp": "撮影禁止[さつえいきんし]",
+          "romaji": "satsuei kinshi",
+          "hu": "fényképezni tilos"
+        },
+        {
+          "jp": "危険[きけん]",
+          "romaji": "kiken",
+          "hu": "veszély"
+        },
+        {
+          "jp": "注意[ちゅうい]",
+          "romaji": "chūi",
+          "hu": "figyelem, vigyázat"
+        },
+        {
+          "jp": "非常口[ひじょうぐち]",
+          "romaji": "hijōguchi",
+          "hu": "vészkijárat"
+        }
+      ]
+    },
+    {
+      "title": "Az érvelés szavai",
+      "items": [
+        {
+          "jp": "第一[だいいち]に",
+          "romaji": "daiichi ni",
+          "hu": "először is"
+        },
+        {
+          "jp": "第二[だいに]に",
+          "romaji": "daini ni",
+          "hu": "másodszor"
+        },
+        {
+          "jp": "必要[ひつよう]",
+          "romaji": "hitsuyō",
+          "hu": "szükséges"
+        },
+        {
+          "jp": "大事[だいじ]な",
+          "romaji": "daiji na",
+          "hu": "fontos"
+        },
+        {
+          "jp": "意味[いみ]がない",
+          "romaji": "imi ga nai",
+          "hu": "értelmetlen"
+        },
+        {
+          "jp": "じゃまになります",
+          "romaji": "jama ni narimasu",
+          "hu": "akadályoz, útban van"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "A parancs helye",
+      "text": "A parancsoló alakot a mindennapi beszédben alig hallod: túl nyers. Három helyen azonban természetes. <b>Táblákon</b>: az útburkolatra festett 止[と]まれ („Állj!\") mindenütt ott van. <b>Vészhelyzetben</b>: 逃[に]げろ！ („Menekülj!\"). És <b>szurkoláskor</b>: 頑張[がんば]れ！ 行[い]け！ Az animék és mangák hősei viszont folyton így beszélnek — aki tőlük tanul, annak tudnia kell, hogy ez a hang idegenekkel sértő."
+    },
+    {
+      "title": "頑張[がんば]る",
+      "text": "Kevés szó jellemzi jobban a japán gondolkodást, mint a <b>頑張[がんば]る</b>: kitart, mindent belead, nem adja fel. Vizsga, verseny, új munka előtt mindenki ezt mondja: 頑張[がんば]ってください — és a válasz: 頑張[がんば]ります. Az eredménynél is többre tartják az erőfeszítést: aki mindent megtett, azt akkor is megbecsülik, ha nem nyert."
+    },
+    {
+      "title": "Hogyan tanulják a japán gyerekek a kanjit?",
+      "text": "A japán általános iskola hat éve alatt a gyerekek több mint <b>ezer kanjit</b> tanulnak meg. A módszer egyszerű: minden jelet sokszor leírnak, mindig ugyanabban a <b>vonássorrendben</b>, és rendszeresen dolgozatot írnak belőle. A vonássorrend nem öncélú: ettől lesz a jel arányos, és a kéz megjegyzi a mozdulatot. Aki felnőttként tanul, annak is ez a legjobb út: írni kell, nem csak nézni."
+    },
+    {
+      "title": "Nyelvtanulás fejben",
+      "text": "Egy egyszerű, bárhol végezhető gyakorlat: fogalmazd meg magadban japánul, amit éppen látsz és csinálsz. „Ott egy villanyoszlop. Rajta plakát. Odáig megyek.\" Ha elakadsz egy szónál, később utánanézel. Nem kell hozzá partner, és rászoktat arra, hogy <b>egész mondatokban</b> gondolkodj, ne szavakban."
+    }
+  ],
+  "reading": {
+    "title": "先輩[せんぱい]のアドバイス",
+    "titleHu": "A felsőbb éves tanácsai",
+    "text": [
+      {
+        "jp": "試験[しけん]の前[まえ]に、先輩[せんぱい]がアドバイスをくれました。",
+        "hu": "Vizsga előtt egy felsőbb éves tanácsokat adott."
+      },
+      {
+        "jp": "第一[だいいち]に、毎日[まいにち]少[すこ]しずつ勉強[べんきょう]しろ、ということです。",
+        "hu": "Először is: minden nap tanulj egy keveset."
+      },
+      {
+        "jp": "「試験[しけん]の前[まえ]の日[ひ]だけ勉強[べんきょう]するな」と言[い]われました。",
+        "hu": "Azt mondta: „Ne csak a vizsga előtti napon tanulj!\""
+      },
+      {
+        "jp": "第二[だいに]に、忘[わす]れないように、新[あたら]しい言葉[ことば]はすぐノートに書[か]くことです。",
+        "hu": "Másodszor: hogy ne felejtsd el, az új szót rögtön írd be a füzetbe.",
+        "par": true
+      },
+      {
+        "jp": "わたしは先輩[せんぱい]が言[い]ったとおりに、毎晩[まいばん]三十分[さんじゅっぷん]復習[ふくしゅう]するようにしています。",
+        "hu": "Úgy, ahogy mondta, igyekszem minden este fél órát ismételni.",
+        "par": true
+      },
+      {
+        "jp": "それから、夜[よる]十二時[じゅうにじ]までに寝[ね]るようにしています。",
+        "hu": "És igyekszem éjfélig lefeküdni."
+      },
+      {
+        "jp": "先輩[せんぱい]のように日本語[にほんご]が上手[じょうず]になりたいです。",
+        "hu": "Szeretnék olyan jól tudni japánul, mint ő."
+      },
+      {
+        "jp": "試験[しけん]に合格[ごうかく]できるように、がんばります。",
+        "hu": "Igyekszem, hogy átmenjek a vizsgán."
+      }
+    ],
+    "words": [
+      {
+        "jp": "先輩[せんぱい]",
+        "hu": "felsőbb éves, idősebb társ"
+      },
+      {
+        "jp": "アドバイス",
+        "hu": "tanács"
+      },
+      {
+        "jp": "少[すこ]しずつ",
+        "hu": "apránként"
+      },
+      {
+        "jp": "言葉[ことば]",
+        "hu": "szó"
+      },
+      {
+        "jp": "復習[ふくしゅう]します",
+        "hu": "ismétel"
+      },
+      {
+        "jp": "合格[ごうかく]します",
+        "hu": "átmegy (vizsgán)"
+      },
+      {
+        "jp": "がんばります",
+        "hu": "igyekszik"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mi az első tanács?",
+        "a": "Minden nap tanulj egy keveset",
+        "wrong": [
+          "Csak a vizsga előtt tanulj",
+          "Tanulj együtt a társaiddal",
+          "Aludj sokat a vizsga előtt"
+        ],
+        "why": "毎日[まいにち]少[すこ]しずつ勉強[べんきょう]しろ: a 勉強[べんきょう]しろ a します parancsoló alakja."
+      },
+      {
+        "q": "Miért kell az új szót rögtön leírni?",
+        "a": "Hogy ne felejtsd el",
+        "wrong": [
+          "Hogy szebb legyen a füzeted",
+          "Hogy megmutasd a tanárnak",
+          "Hogy gyorsabban tudj írni"
+        ],
+        "why": "忘[わす]れないように: a ～ないように célt fejez ki („nehogy\")."
+      },
+      {
+        "q": "Mit csinál Anna minden este?",
+        "a": "Fél órát ismétel",
+        "wrong": [
+          "Fél órát olvas",
+          "Éjfél utánig tanul",
+          "Új szavakat ír a falra"
+        ],
+        "why": "毎晩[まいばん]三十分[さんじゅっぷん]復習[ふくしゅう]するようにしています: a ～ようにしています = igyekszik rendszeresen megtenni."
+      },
+      {
+        "q": "Mire vágyik Anna?",
+        "a": "Hogy olyan jól tudjon japánul, mint a felsőbb éves",
+        "wrong": [
+          "Hogy ő is tanácsot adhasson majd a fiatalabb diákoknak",
+          "Hogy minél később fekhessen le",
+          "Hogy egyedül, segítség nélkül tanuljon"
+        ],
+        "why": "先輩[せんぱい]のように日本語[にほんご]が上手[じょうず]になりたいです: a ～のように = „úgy, mint\"."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "Mi a 行[い]きます parancsoló alakja?",
+      "a": "行[い]け",
+      "wrong": [
+        "行[い]こ",
+        "行[い]きろ",
+        "行[い]くな"
+      ],
+      "why": "1. csoport: く → け."
+    },
+    {
+      "point": 1,
+      "q": "Mi a 食[た]べます parancsoló alakja?",
+      "a": "食[た]べろ",
+      "wrong": [
+        "食[た]べれ",
+        "食[た]べえ",
+        "食[た]べな"
+      ],
+      "why": "2. csoport: る → ろ."
+    },
+    {
+      "point": 1,
+      "q": "Mi a 来[き]ます parancsoló alakja?",
+      "a": "こい",
+      "wrong": [
+        "きろ",
+        "くろ",
+        "これ"
+      ],
+      "why": "A 来[き]ます rendhagyó: こい."
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent: ここに入[はい]るな。",
+      "a": "Ide belépni tilos!",
+      "wrong": [
+        "Gyere be ide!",
+        "Itt be lehet menni.",
+        "Ide lépj be!"
+      ],
+      "why": "Szótári alak + な: tiltás."
+    },
+    {
+      "point": 4,
+      "q": "„Felírom, nehogy elfelejtsem.\" Mi hiányzik?",
+      "jp": "＿ように、メモします。",
+      "a": "忘[わす]れない",
+      "wrong": [
+        "忘[わす]れる",
+        "忘[わす]れて",
+        "忘[わす]れた"
+      ],
+      "why": "Nehogy: ない-alak + ように."
+    },
+    {
+      "point": 4,
+      "q": "„Előre ültem, hogy jól lássak.\" Mi hiányzik?",
+      "jp": "よく見[み]える＿、前[まえ]に座[すわ]りました。",
+      "a": "ように",
+      "wrong": [
+        "ために",
+        "とおりに",
+        "ような"
+      ],
+      "why": "A 見[み]える nem szándékos ige: ように (nem ために)."
+    },
+    {
+      "point": 6,
+      "q": "„Igyekszem minden nap zöldséget enni.\" Mi hiányzik?",
+      "jp": "毎日[まいにち]野菜[やさい]を食[た]べる＿しています。",
+      "a": "ように",
+      "wrong": [
+        "とおりに",
+        "ような",
+        "ために"
+      ],
+      "why": "Törekvés: ～ようにしています."
+    },
+    {
+      "point": 7,
+      "q": "„A leírás szerint raktam össze.\" Mi hiányzik?",
+      "jp": "説明書[せつめいしょ]＿作[つく]りました。",
+      "a": "のとおりに",
+      "wrong": [
+        "のかわりに",
+        "について",
+        "にとって"
+      ],
+      "why": "Főnév + のとおりに: pontosan aszerint."
+    },
+    {
+      "point": 7,
+      "q": "„Írja pontosan úgy, ahogy mondom.\" Mi hiányzik?",
+      "jp": "私[わたし]が言[い]う＿、書[か]いてください。",
+      "a": "とおりに",
+      "wrong": [
+        "ために",
+        "かわりに",
+        "うちに"
+      ],
+      "why": "Szótári alak + とおりに."
+    },
+    {
+      "point": 1,
+      "q": "Hol találkozol leginkább a parancsoló alakkal?",
+      "a": "Táblákon, vészhelyzetben, sportban, szoros baráti beszédben.",
+      "wrong": [
+        "Tanárral vagy főnökkel beszélve.",
+        "Boltban, az eladó szájából.",
+        "Hivatalos levélben."
+      ],
+      "why": "A parancsoló alak nagyon erős; udvarias helyzetben nem használható."
+    },
+    {
+      "point": 1,
+      "q": "Mi a 待[ま]ちます parancsoló alakja?",
+      "a": "待[ま]て",
+      "wrong": [
+        "待[ま]ちろ",
+        "待[ま]てろ",
+        "待[ま]た"
+      ],
+      "why": "1. csoport: つ → て."
+    },
+    {
+      "point": 1,
+      "q": "Mi a します parancsoló alakja?",
+      "a": "しろ",
+      "wrong": [
+        "しれ",
+        "すれ",
+        "せろ"
+      ],
+      "why": "Rendhagyó: する → しろ."
+    },
+    {
+      "point": 1,
+      "q": "Mit jelent: 頑張[がんば]れ！",
+      "a": "Hajrá!",
+      "wrong": [
+        "Állj meg!",
+        "Ne csináld!",
+        "Gyere ide!"
+      ],
+      "why": "A 頑張[がんば]る parancsoló alakja: biztatás."
+    },
+    {
+      "point": 2,
+      "q": "Melyik mondat tiltás?",
+      "a": "ここで泳[およ]ぐな。",
+      "wrong": [
+        "ここで泳[およ]ぎな。",
+        "ここで泳[およ]げ。",
+        "ここで泳[およ]ごう。"
+      ],
+      "why": "Szótári alak + な: tiltás."
+    },
+    {
+      "point": 5,
+      "q": "„Gyakorolok, hogy jól menjen a japán.\" Mi hiányzik?",
+      "jp": "日本語[にほんご]が上手[じょうず]になる＿、毎日[まいにち]練習[れんしゅう]します。",
+      "a": "ように",
+      "wrong": [
+        "ために",
+        "とおりに",
+        "ような"
+      ],
+      "why": "A なる nem akaratlagos ige: ように."
+    },
+    {
+      "point": 5,
+      "q": "„Azért dolgozom, hogy pénzt gyűjtsek.\" Mi hiányzik?",
+      "jp": "お金[かね]をためる＿、アルバイトをしています。",
+      "a": "ために",
+      "wrong": [
+        "ように",
+        "とおりに",
+        "ようで"
+      ],
+      "why": "A ためる akaratlagos ige, az alany ugyanaz: ために."
+    },
+    {
+      "point": 6,
+      "q": "Mit jelent: 甘[あま]いものを食[た]べすぎないようにしています。",
+      "a": "Ügyelek rá, hogy ne egyek túl sok édességet.",
+      "wrong": [
+        "Már nem eszem édességet.",
+        "Nem tudok édességet enni.",
+        "Megtiltották, hogy édességet egyek."
+      ],
+      "why": "～ようにしています: rendszeresen törekszem rá."
+    },
+    {
+      "point": 8,
+      "q": "Melyik mondat ír le változást (és nem törekvést)?",
+      "a": "早[はや]く起[お]きるようになりました。",
+      "wrong": [
+        "早[はや]く起[お]きるようにしています。",
+        "早[はや]く起[お]きるようにします。",
+        "早[はや]く起[お]きるようにしてください。"
+      ],
+      "why": "ようになりました: így alakult. ようにします: igyekszem."
+    },
+    {
+      "point": 7,
+      "q": "„A vonat pontosan érkezett.\" Mi hiányzik?",
+      "jp": "電車[でんしゃ]は時間[じかん]＿来[き]ました。",
+      "a": "どおりに",
+      "wrong": [
+        "とおりに",
+        "ように",
+        "ために"
+      ],
+      "why": "Főnévvel összevonva: 時間[じかん]どおりに (vagy 時間[じかん]のとおりに)."
+    },
+    {
+      "point": 9,
+      "q": "Érvelő szövegben mivel vezeted be az első okot?",
+      "a": "第一[だいいち]に、～からです。",
+      "wrong": [
+        "最後[さいご]に、～でしょう。",
+        "ところで、～ですか。",
+        "つまり、～ですね。"
+      ],
+      "why": "Az okok sorszámot kapnak, és から-val zárulnak."
+    }
+  ]
+}

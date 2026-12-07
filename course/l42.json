@@ -1,0 +1,1107 @@
+{
+  "id": "l42",
+  "no": 42,
+  "book": "Dekiru 2",
+  "title": "Vita",
+  "lead": "Megmondod, kinek a szempontjából beszélsz, kiemeled a lényeget, udvariasan egyetértesz vagy ellentmondasz, és megtanulod, mit tegyél, ha nem jut eszedbe egy szó, vagy nem érted a másikat.",
+  "cando": [
+    "Megérted egy szerző véleményét egy adott témában.",
+    "Részt veszel egy vitában, és kifejted az álláspontodat.",
+    "Udvariasan egyetértesz, ellentmondasz, visszakérdezel.",
+    "Kisegíted magad, ha nem jut eszedbe egy szó."
+  ],
+  "intro": [
+    "Vitatkozni japánul egészen más, mint magyarul. A cél nem az, hogy a másikat legyőzd, hanem hogy a véleményedet úgy mondd el, hogy a <b>kapcsolat ne sérüljön</b>. Ezért az ellenvetés elismeréssel kezdődik („ez valóban így van, de…\"), az állítás pedig gyakran kérdés formáját ölti („nem lehet, hogy…?\").",
+    "A lecke három szerkezetet ad a nézőpont megjelölésére. A <b>～にとって</b> megmondja, kinek a számára fontos, nehéz, jó valami. A <b>～から見[み]ると</b> azt, honnan nézve látszik úgy. A <b>～こそ</b> pedig egyetlen dolgot emel ki: „éppen ez\".",
+    "A második rész a túlélésről szól. Mit tegyél, ha vita közben nem jut eszedbe egy szó? Ha nem érted, amit a másik mond? A jó nyelvhasználó nem attól jó, hogy mindent tud, hanem attól, hogy <b>kisegíti magát</b>: körülír, visszakérdez, megerősítést kér."
+  ],
+  "dialogue": {
+    "title": "Kell-e egyenruha?",
+    "scene": "A nyelviskola társalgási óráján az iskolai egyenruháról vitatkoznak. A tanárnő vezeti a beszélgetést; Anna, Maria és Li mondja el a véleményét.",
+    "lines": [
+      {
+        "who": "Tanárnő",
+        "jp": "今日[きょう]のテーマは「学校[がっこう]の制服[せいふく]」です。制服[せいふく]は必要[ひつよう]だと思[おも]いますか。アンナさん、どうですか。",
+        "romaji": "Kyō no tēma wa \"gakkō no seifuku\" desu. Seifuku wa hitsuyō da to omoimasu ka. Anna-san, dō desu ka.",
+        "hu": "A mai témánk az iskolai egyenruha. Szükség van rá? Anna, mit gondol?"
+      },
+      {
+        "who": "Anna",
+        "jp": "私[わたし]の国[くに]には制服[せいふく]がありませんから、私[わたし]から見[み]ると、少[すこ]し不思議[ふしぎ]です。毎日[まいにち]同[おな]じ服[ふく]を着[き]るのは、つまらないのではないでしょうか。",
+        "romaji": "Watashi no kuni ni wa seifuku ga arimasen kara, watashi kara miru to, sukoshi fushigi desu. Mainichi onaji fuku o kiru no wa, tsumaranai no dewa nai deshō ka.",
+        "hu": "Nálunk nincs egyenruha, úgyhogy az én szememmel egy kicsit furcsa. Nem unalmas mindennap ugyanazt a ruhát hordani?"
+      },
+      {
+        "who": "Maria",
+        "jp": "たしかにそうですが、親[おや]にとっては便利[べんり]だと思[おも]います。服[ふく]をたくさん買[か]わなくてもいいですから。",
+        "romaji": "Tashika ni sō desu ga, oya ni totte wa benri da to omoimasu. Fuku o takusan kawanakute mo ii desu kara.",
+        "hu": "Ez igaz, de a szülőknek szerintem kényelmes. Nem kell sok ruhát venniük."
+      },
+      {
+        "who": "Li",
+        "jp": "私[わたし]もマリアさんの意見[いけん]に賛成[さんせい]です。それに、制服[せいふく]があれば、朝[あさ]何[なに]を着[き]るか考[かんが]えなくてもいいです。",
+        "romaji": "Watashi mo Maria-san no iken ni sansei desu. Sore ni, seifuku ga areba, asa nani o kiru ka kangaenakute mo ii desu.",
+        "hu": "Én is egyetértek Mariával. Ráadásul ha van egyenruha, reggel nem kell azon gondolkodni, mit vegyünk fel."
+      },
+      {
+        "who": "Anna",
+        "jp": "なるほど。でも、高校生[こうこうせい]にとって一番[いちばん]大切[たいせつ]なのは、自分[じぶん]で考[かんが]えて選[えら]ぶことだと思[おも]います。服[ふく]を選[えら]ぶことこそ、いい練習[れんしゅう]になるのではないでしょうか。",
+        "romaji": "Naruhodo. Demo, kōkōsei ni totte ichiban taisetsu na no wa, jibun de kangaete erabu koto da to omoimasu. Fuku o erabu koto koso, ii renshū ni naru no dewa nai deshō ka.",
+        "hu": "Értem. De szerintem a középiskolásnak az a legfontosabb, hogy maga gondolkodjon és válasszon. Éppen a ruha kiválasztása lehet jó gyakorlat, nem?"
+      },
+      {
+        "who": "Maria",
+        "jp": "すみません、つまり、制服[せいふく]には反対[はんたい]だということですか。",
+        "romaji": "Sumimasen, tsumari, seifuku ni wa hantai da to iu koto desu ka.",
+        "hu": "Elnézést: vagyis ellenzi az egyenruhát?"
+      },
+      {
+        "who": "Anna",
+        "jp": "いいえ、反対[はんたい]ではありません。制服[せいふく]を着[き]てもいいし、着[き]なくてもいい、というのがいいと思[おも]うんです。",
+        "romaji": "Iie, hantai dewa arimasen. Seifuku o kite mo ii shi, kinakute mo ii, to iu no ga ii to omou n desu.",
+        "hu": "Nem, nem ellenzem. Azt tartanám jónak, ha lehetne hordani is, nem hordani is."
+      },
+      {
+        "who": "Li",
+        "jp": "先生[せんせい]から見[み]ると、どうですか。",
+        "romaji": "Sensei kara miru to, dō desu ka.",
+        "hu": "És a tanárnő szemével?"
+      },
+      {
+        "who": "Tanárnő",
+        "jp": "そうですね。教師[きょうし]から見[み]ると、制服[せいふく]のほうが学生[がくせい]を見[み]つけやすいですね。でも、国[くに]によって考[かんが]え方[かた]が違[ちが]って、おもしろいですね。",
+        "romaji": "Sō desu ne. Kyōshi kara miru to, seifuku no hō ga gakusei o mitsukeyasui desu ne. Demo, kuni ni yotte kangaekata ga chigatte, omoshiroi desu ne.",
+        "hu": "Nos, tanárszemmel egyenruhában könnyebb megtalálni a diákokat. De érdekes, mennyire más a felfogás országonként."
+      },
+      {
+        "who": "Maria",
+        "jp": "えーと、学校[がっこう]の…ルール…日本語[にほんご]で何[なん]でしたっけ。",
+        "romaji": "Ēto, gakkō no… rūru… Nihongo de nan deshita kke.",
+        "hu": "Ö… az iskolai… szabályok… hogy is van japánul?"
+      },
+      {
+        "who": "Tanárnő",
+        "jp": "「校則[こうそく]」ですね。",
+        "romaji": "\"Kōsoku\" desu ne.",
+        "hu": "„Kószoku\", vagyis házirend."
+      },
+      {
+        "who": "Maria",
+        "jp": "そうです。校則[こうそく]が厳[きび]しすぎるのは問題[もんだい]だと思[おも]いますが、制服[せいふく]はあってもいいと思[おも]います。",
+        "romaji": "Sō desu. Kōsoku ga kibishisugiru no wa mondai da to omoimasu ga, seifuku wa atte mo ii to omoimasu.",
+        "hu": "Igen. A túl szigorú házirend szerintem gond, de egyenruha nyugodtan lehet."
+      },
+      {
+        "who": "Tanárnő",
+        "jp": "いろいろな意見[いけん]が出[で]ましたね。来週[らいしゅう]は、みなさんの国[くに]の学校[がっこう]について教[おし]えてください。",
+        "romaji": "Iroiro na iken ga demashita ne. Raishū wa, mina-san no kuni no gakkō ni tsuite oshiete kudasai.",
+        "hu": "Sokféle vélemény hangzott el. Jövő héten meséljenek a saját országuk iskoláiról!"
+      }
+    ],
+    "notes": [
+      "Négy nézőpont: <b>私[わたし]から見[み]ると</b> (az én szememmel), <b>親[おや]にとっては</b> (a szülőknek), <b>高校生[こうこうせい]にとって</b> (a középiskolásnak), <b>教師[きょうし]から見[み]ると</b> (tanárszemmel).",
+      "Anna kétszer is kérdésként mondja a véleményét: <b>～のではないでしょうか</b>. Így nem kijelent, hanem felvet.",
+      "Maria ellenvetése elismeréssel indul: <b>たしかにそうですが</b>…. Li egyetértése: <b>～の意見[いけん]に賛成[さんせい]です</b>.",
+      "A <b>つまり、～ということですか</b> visszakérdezés: Maria ellenőrzi, jól értette-e Annát.",
+      "A <b>こそ</b> kiemel: 選[えら]ぶこと<b>こそ</b> — „éppen a választás\".",
+      "Maria kisegíti magát: körülírja a szót (学校[がっこう]のルール), és megkérdezi: <b>日本語[にほんご]で何[なん]でしたっけ</b> („hogy is van japánul?\")."
+    ]
+  },
+  "points": [
+    {
+      "title": "～にとって",
+      "sub": "számára",
+      "pattern": "főnév + にとって",
+      "body": "Azt mondja meg, kinek a szempontjából igaz az értékelés. Utána rendszerint melléknév vagy értékítélet áll.",
+      "more": [
+        "A にとって embert, csoportot, szervezetet jelölő főnév után áll, és azt mondja meg, <b>kinek a szempontjából</b> érvényes az ítélet. Utána értékelés következik: 大切[たいせつ], 難[むずか]しい, 必要[ひつよう], 便利[べんり], いい経験[けいけん], 問題[もんだい].",
+        "Cselekvés vagy érzés nem állhat utána: a saját érzésedet egyszerűen は-val mondod (私[わたし]は…が好[す]きです).",
+        "Szembeállítva: <b>にとっては</b> („neki bezzeg…\"); hozzátéve: <b>にとっても</b> („neki is\").",
+        "Négy hasonló hangzású szerkezetet könnyű összekeverni; a táblázat segít szétválasztani őket."
+      ],
+      "tables": [
+        {
+          "caption": "Négy hasonló szerkezet",
+          "head": [
+            "Szerkezet",
+            "Jelentés",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～に ついて",
+              "-ról, -ről (téma)",
+              "けっこん<b>に ついて</b> はなします。"
+            ],
+            [
+              "～に とって",
+              "számára (szempont)",
+              "わたし<b>に とって</b> たいせつです。"
+            ],
+            [
+              "～に よって",
+              "-tól függően; által",
+              "くに<b>に よって</b> ちがいます。"
+            ],
+            [
+              "～に かけて",
+              "…-ig terjedően",
+              "はるから なつ<b>に かけて</b> さきます。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "私[わたし]にとって、家族[かぞく]がいちばん大切[たいせつ]です。",
+          "romaji": "Watashi ni totte, kazoku ga ichiban taisetsu desu.",
+          "hu": "Számomra a család a legfontosabb."
+        },
+        {
+          "jp": "外国人[がいこくじん]にとって、漢字[かんじ]は難[むずか]しいです。",
+          "romaji": "Gaikokujin ni totte, kanji wa muzukashii desu.",
+          "hu": "A külföldieknek nehéz a kanji."
+        },
+        {
+          "jp": "子[こ]どもにとって、遊[あそ]ぶことは大切[たいせつ]な勉強[べんきょう]です。",
+          "romaji": "Kodomo ni totte, asobu koto wa taisetsu na benkyō desu.",
+          "hu": "A gyereknek a játék fontos tanulás."
+        },
+        {
+          "jp": "日本人[にほんじん]にとって、お正月[しょうがつ]は一年[いちねん]で一番[いちばん]大切[たいせつ]な行事[ぎょうじ]です。",
+          "romaji": "Nihonjin ni totte, o-shōgatsu wa ichinen de ichiban taisetsu na gyōji desu.",
+          "hu": "A japánoknak az újév az év legfontosabb ünnepe."
+        },
+        {
+          "jp": "これは私[わたし]にとっても、いい経験[けいけん]になりました。",
+          "romaji": "Kore wa watashi ni totte mo, ii keiken ni narimashita.",
+          "hu": "Ez nekem is jó tapasztalat volt."
+        },
+        {
+          "jp": "小[ちい]さい会社[かいしゃ]にとって、これは大[おお]きい問題[もんだい]です。",
+          "romaji": "Chiisai kaisha ni totte, kore wa ōkii mondai desu.",
+          "hu": "Egy kis cégnek ez nagy gond."
+        },
+        {
+          "jp": "学生[がくせい]にとって便利[べんり]でも、先生[せんせい]にとっては不便[ふべん]かもしれません。",
+          "romaji": "Gakusei ni totte benri demo, sensei ni totte wa fuben kamo shiremasen.",
+          "hu": "Ami a diáknak kényelmes, az a tanárnak talán kényelmetlen."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "私[わたし]にとって、納豆[なっとう]が嫌[きら]いです。",
+          "good": "私[わたし]は納豆[なっとう]が嫌[きら]いです。",
+          "why": "A にとって után értékelés áll, nem érzés: a saját érzésedet は-val mondod."
+        }
+      ]
+    },
+    {
+      "title": "～からみると",
+      "sub": "… szemével nézve",
+      "pattern": "főnév + から見[み]ると",
+      "body": "Nézőpontot ad: valaki a maga helyéről így látja, így ítéli meg a dolgot.",
+      "more": [
+        "A から見[み]ると két dologra jó. <b>Valakinek a szemével</b>: 親[おや]から見[み]ると — a szülő a maga helyéről így látja. <b>Valami alapján ítélve</b>: 結果[けっか]から見[み]ると — a jelekből erre következtetsz; ilyenkor a mondatot ようです, でしょう, かもしれません zárja.",
+        "Változatai: ～から見[み]れば, ～から見[み]て.",
+        "A にとって azt mondja meg, kinek mit <b>ér</b> valami; a から見[み]ると azt, honnan nézve <b>hogyan látszik</b>."
+      ],
+      "examples": [
+        {
+          "jp": "親[おや]から見[み]ると、子[こ]どもはいつまでも子[こ]どもです。",
+          "romaji": "Oya kara miru to, kodomo wa itsu made mo kodomo desu.",
+          "hu": "A szülő szemében a gyerek mindig gyerek marad."
+        },
+        {
+          "jp": "外国人[がいこくじん]から見[み]ると、この習慣[しゅうかん]は不思議[ふしぎ]です。",
+          "romaji": "Gaikokujin kara miru to, kono shūkan wa fushigi desu.",
+          "hu": "Egy külföldi szemével ez a szokás furcsa."
+        },
+        {
+          "jp": "私[わたし]から見[み]ると、どちらも同[おな]じです。",
+          "romaji": "Watashi kara miru to, dochira mo onaji desu.",
+          "hu": "Az én szememben mindkettő ugyanaz."
+        },
+        {
+          "jp": "この結果[けっか]から見[み]ると、来年[らいねん]は合格[ごうかく]できそうです。",
+          "romaji": "Kono kekka kara miru to, rainen wa gōkaku dekisō desu.",
+          "hu": "Ebből az eredményből ítélve jövőre sikerülhet a vizsga."
+        },
+        {
+          "jp": "日本人[にほんじん]から見[み]ると、ハンガリーの冬[ふゆ]は長[なが]いでしょう。",
+          "romaji": "Nihonjin kara miru to, Hangarī no fuyu wa nagai deshō.",
+          "hu": "Egy japán szemével a magyar tél bizonyára hosszú."
+        },
+        {
+          "jp": "子[こ]どもから見[み]ると、大人[おとな]は何[なん]でもできる人[ひと]です。",
+          "romaji": "Kodomo kara miru to, otona wa nan demo dekiru hito desu.",
+          "hu": "A gyerek szemében a felnőtt mindenre képes."
+        },
+        {
+          "jp": "値段[ねだん]から見[み]ると、あまりいい品物[しなもの]ではないかもしれません。",
+          "romaji": "Nedan kara miru to, amari ii shinamono dewa nai kamo shiremasen.",
+          "hu": "Az árából ítélve talán nem túl jó áru."
+        }
+      ]
+    },
+    {
+      "title": "～こそ",
+      "sub": "éppen, pontosan",
+      "pattern": "főnév + こそ",
+      "body": "Erős kiemelés: „éppen ez, és nem más\". Állandó fordulatokban is él: こちらこそ („én is, részemről\").",
+      "more": [
+        "A こそ a は, a が és az を helyére lép: 今年[ことし]<b>こそ</b>, これ<b>こそ</b>. A に és a で után áll: ～に<b>こそ</b>, ～で<b>こそ</b>.",
+        "A から után különösen gyakori: <b>～からこそ</b> — „éppen azért, mert…\". Így emeled ki, hogy az ok nem akármilyen, hanem a döntő.",
+        "Érzelmes, erős kiemelés: ritkán használd, akkor hat. Rögzült fordulatai: こちらこそ, 今度[こんど]こそ, 今年[ことし]こそ."
+      ],
+      "examples": [
+        {
+          "jp": "今年[ことし]こそ、日本[にほん]へ行[い]きたいです。",
+          "romaji": "Kotoshi koso, Nihon e ikitai desu.",
+          "hu": "Idén aztán tényleg el akarok menni Japánba."
+        },
+        {
+          "jp": "こちらこそ、よろしくお願[ねが]いします。",
+          "romaji": "Kochira koso, yoroshiku onegai shimasu.",
+          "hu": "Részemről a megtiszteltetés."
+        },
+        {
+          "jp": "これこそ私[わたし]が探[さが]していた本[ほん]です。",
+          "romaji": "Kore koso watashi ga sagashite ita hon desu.",
+          "hu": "Éppen ezt a könyvet kerestem."
+        },
+        {
+          "jp": "今度[こんど]こそ合格[ごうかく]したいです。",
+          "romaji": "Kondo koso gōkaku shitai desu.",
+          "hu": "Most aztán tényleg át akarok menni."
+        },
+        {
+          "jp": "好[す]きだからこそ、厳[きび]しく言[い]うんです。",
+          "romaji": "Suki da kara koso, kibishiku iu n desu.",
+          "hu": "Éppen azért mondom szigorúan, mert szeretem."
+        },
+        {
+          "jp": "毎日[まいにち]続[つづ]けることこそ大切[たいせつ]です。",
+          "romaji": "Mainichi tsuzukeru koto koso taisetsu desu.",
+          "hu": "Éppen az a fontos, hogy mindennap folytasd."
+        }
+      ]
+    },
+    {
+      "title": "Egyetértés és ellenvetés",
+      "sub": "さんせいです・はんたいです",
+      "pattern": "～に賛成[さんせい]です · ～に反対[はんたい]です · たしかに～が、…",
+      "body": "Amivel egyetértesz vagy amit ellenzel, <b>に</b>-t kap. Az ellenvetést illik elismeréssel kezdeni: <b>たしかに</b>… („való igaz…, de\").",
+      "more": [
+        "Az egyetértésnek és az ellenvetésnek fokozatai vannak. A japán vitában az ellenvetés szinte mindig <b>elismeréssel</b> indul: előbb igazat adsz a másiknak, és csak azután mondod a magadét.",
+        "A nyílt ellenkezés (～には反対[はんたい]です) erős: szavazáskor, hivatalos állásfoglaláskor természetes, baráti beszélgetésben kemény.",
+        "Az érvelés gerincét kötőszavak adják: <b>問題[もんだい]は</b>～ということです („a gond az, hogy…\"), <b>つまり</b>～のです („vagyis…\"), <b>ですから</b>～と思[おも]います („ezért úgy gondolom…\")."
+      ],
+      "tables": [
+        {
+          "caption": "Az egyetértéstől az ellenvetésig",
+          "head": [
+            "Fokozat",
+            "Mondat"
+          ],
+          "rows": [
+            [
+              "teljes egyetértés",
+              "わたしも そう おもいます。"
+            ],
+            [
+              "tisztelettel",
+              "おっしゃる とおりです。"
+            ],
+            [
+              "részben",
+              "たしかに そうですが、…"
+            ],
+            [
+              "kétely",
+              "そうでしょうか。"
+            ],
+            [
+              "ellenvetés",
+              "わたしは そうは おもいませんが…"
+            ],
+            [
+              "nyílt ellenkezés",
+              "その いけんには はんたいです。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "私[わたし]はその意見[いけん]に賛成[さんせい]です。",
+          "romaji": "Watashi wa sono iken ni sansei desu.",
+          "hu": "Egyetértek ezzel a véleménnyel."
+        },
+        {
+          "jp": "私[わたし]はその考[かんが]えに反対[はんたい]です。",
+          "romaji": "Watashi wa sono kangae ni hantai desu.",
+          "hu": "Ellenzem ezt az elképzelést."
+        },
+        {
+          "jp": "たしかに便利[べんり]ですが、問題[もんだい]もあります。",
+          "romaji": "Tashika ni benri desu ga, mondai mo arimasu.",
+          "hu": "Valóban praktikus, de vannak gondok is."
+        },
+        {
+          "jp": "私[わたし]もそう思[おも]います。",
+          "romaji": "Watashi mo sō omoimasu.",
+          "hu": "Én is így gondolom."
+        },
+        {
+          "jp": "おっしゃるとおりです。",
+          "romaji": "Ossharu tōri desu.",
+          "hu": "Úgy van, ahogy mondja."
+        },
+        {
+          "jp": "それはそうですが、お金[かね]がかかります。",
+          "romaji": "Sore wa sō desu ga, o-kane ga kakarimasu.",
+          "hu": "Ez igaz, de sokba kerül."
+        },
+        {
+          "jp": "そうでしょうか。私[わたし]はそうは思[おも]いませんが…。",
+          "romaji": "Sō deshō ka. Watashi wa sō wa omoimasen ga…",
+          "hu": "Valóban? Én nem így gondolom…"
+        },
+        {
+          "jp": "問題[もんだい]は、時間[じかん]がないということです。",
+          "romaji": "Mondai wa, jikan ga nai to iu koto desu.",
+          "hu": "A gond az, hogy nincs idő."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "その意見[いけん]を賛成[さんせい]です。",
+          "good": "その意見[いけん]に賛成[さんせい]です。",
+          "why": "Amivel egyetértesz vagy amit ellenzel, に-t kap."
+        }
+      ]
+    },
+    {
+      "title": "Vélemény tompítva",
+      "sub": "～のではないでしょうか",
+      "pattern": "rövid alak + のではないでしょうか · ～と思[おも]いますが…",
+      "body": "Vitában a kijelentést kérdéssé szelídíted: „nem lehet, hogy…?\" A befejezetlen <b>～と思[おも]いますが…</b> ugyanezt a tapintatot szolgálja.",
+      "more": [
+        "Képzése: rövid alak + <b>のではないでしょうか</b>; főnév és な-melléknév után な kerül elé (必要[ひつよう]なのではないでしょうか). Beszédben: ～んじゃないでしょうか, ～んじゃないかと思[おも]います.",
+        "A formája tagadó kérdés, a jelentése <b>óvatos állítás</b>: „nem lehet, hogy…?\", „szerintem…, nem?\". A döntést látszólag a másikra hagyja.",
+        "A határozottságnak lépcsői vannak: ～です (tény) → ～と思[おも]います (vélemény) → ～のではないでしょうか (felvetés) → ～と思[おも]いますが… (félbehagyott mondat).",
+        "A másikat így vonod be: ～についてどう思[おも]いますか; ～さんはいかがですか."
+      ],
+      "examples": [
+        {
+          "jp": "それは少[すこ]し違[ちが]うのではないでしょうか。",
+          "romaji": "Sore wa sukoshi chigau no de wa nai deshō ka.",
+          "hu": "Ez talán nem egészen így van, nem gondolja?"
+        },
+        {
+          "jp": "もう少[すこ]し考[かんが]えたほうがいいと思[おも]いますが…。",
+          "romaji": "Mō sukoshi kangaeta hō ga ii to omoimasu ga...",
+          "hu": "Szerintem érdemes volna még gondolkodni rajta…"
+        },
+        {
+          "jp": "皆[みな]さんはどう思[おも]いますか。",
+          "romaji": "Minasan wa dō omoimasu ka.",
+          "hu": "Önök mit gondolnak?"
+        },
+        {
+          "jp": "もう少[すこ]し安[やす]くできるのではないでしょうか。",
+          "romaji": "Mō sukoshi yasuku dekiru no dewa nai deshō ka.",
+          "hu": "Nem lehetne egy kicsit olcsóbban megoldani?"
+        },
+        {
+          "jp": "順番[じゅんばん]が逆[ぎゃく]なんじゃないかと思[おも]います。",
+          "romaji": "Junban ga gyaku na n ja nai ka to omoimasu.",
+          "hu": "Szerintem fordított a sorrend."
+        },
+        {
+          "jp": "それは本当[ほんとう]に必要[ひつよう]なのでしょうか。",
+          "romaji": "Sore wa hontō ni hitsuyō na no deshō ka.",
+          "hu": "Valóban szükség van erre?"
+        },
+        {
+          "jp": "この問題[もんだい]について、山田[やまだ]さんはいかがですか。",
+          "romaji": "Kono mondai ni tsuite, Yamada-san wa ikaga desu ka.",
+          "hu": "Jamada, ön mit gondol erről a kérdésről?"
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "それは問題[もんだい]のではないでしょうか。",
+          "good": "それは問題[もんだい]なのではないでしょうか。",
+          "why": "Főnév és な-melléknév után な kell a の elé."
+        }
+      ]
+    },
+    {
+      "title": "ええと、何[なん]でしたっけ",
+      "sub": "ha nem jut eszedbe a szó, vagy nem érted a másikat",
+      "pattern": "～のことです · ～でしたっけ · つまり、～ということですか",
+      "body": "Senki sem tud minden szót. A jó beszélő nem megáll, hanem <b>kisegíti magát</b>: körülír, visszakérdez, megerősítést kér. Ezek a fogások legalább annyit érnek, mint száz új szó.",
+      "more": [
+        "<b>Ha nem jut eszedbe a szó</b>: írd körül (～のこと, ～のようなもの, ～するところ); mondd más nyelven, és kérdezz rá (英語[えいご]で「…」と言[い]いますが…); vagy kérdezd meg: 日本語[にほんご]で何[なん]でしたっけ.",
+        "A <b>～っけ</b> azt jelzi: tudtad, csak elfelejtetted — „hogy is volt?\". Udvariasan ～でしたっけ, barátok között ～だっけ.",
+        "<b>Ha nem érted a másikat</b>: kérd, hogy ismételje meg (もう一度[いちど]お願[ねが]いします); fogalmazd át a saját szavaiddal (つまり、～ということですか); vagy kérj magyarázatot (それはどういう意味[いみ]ですか).",
+        "Időt nyersz a töltelékszavakkal: ええと…, あのう…, そうですね…, 何[なん]と言[い]うか…."
+      ],
+      "tables": [
+        {
+          "caption": "Fogások bajban",
+          "head": [
+            "Helyzet",
+            "Mit mondasz?"
+          ],
+          "rows": [
+            [
+              "nem jut eszedbe a szó",
+              "～の ことです。"
+            ],
+            [
+              "elfelejtetted",
+              "にほんごで なんでしたっけ。"
+            ],
+            [
+              "nem vagy biztos a szóban",
+              "「～」で あっていますか。"
+            ],
+            [
+              "nem hallottad jól",
+              "もう いちど おねがいします。"
+            ],
+            [
+              "nem érted",
+              "それは どういう いみですか。"
+            ],
+            [
+              "ellenőrzöd, jól érted-e",
+              "つまり、～と いう ことですか。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "ええと、何[なん]と言[い]うか…。",
+          "romaji": "Ēto, nan to iu ka…",
+          "hu": "Ö… hogy is mondjam…"
+        },
+        {
+          "jp": "「学校[がっこう]のルール」のことです。",
+          "romaji": "\"Gakkō no rūru\" no koto desu.",
+          "hu": "Az „iskolai szabályokra\" gondolok."
+        },
+        {
+          "jp": "あの店[みせ]の名前[なまえ]、何[なん]でしたっけ。",
+          "romaji": "Ano mise no namae, nan deshita kke.",
+          "hu": "Hogy is hívják azt a boltot?"
+        },
+        {
+          "jp": "英語[えいご]で「uniform」と言[い]いますが、日本語[にほんご]では何[なん]ですか。",
+          "romaji": "Eigo de \"uniform\" to iimasu ga, Nihongo de wa nan desu ka.",
+          "hu": "Angolul „uniform\"; japánul mi ez?"
+        },
+        {
+          "jp": "つまり、反対[はんたい]だということですか。",
+          "romaji": "Tsumari, hantai da to iu koto desu ka.",
+          "hu": "Vagyis ellenzi, ugye?"
+        },
+        {
+          "jp": "「こうそく」で合[あ]っていますか。",
+          "romaji": "\"Kōsoku\" de atte imasu ka.",
+          "hu": "Jól mondom, hogy „kószoku\"?"
+        }
+      ],
+      "tip": "Ne hallgass el: egy körülírt szó többet ér, mint egy tökéletes, de ki nem mondott mondat."
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "どう思[おも]いますか。",
+      "romaji": "Dō omoimasu ka.",
+      "hu": "Mit gondol?"
+    },
+    {
+      "jp": "私[わたし]の意見[いけん]では…",
+      "romaji": "Watashi no iken de wa…",
+      "hu": "Véleményem szerint…"
+    },
+    {
+      "jp": "理由[りゆう]は二[ふた]つあります。",
+      "romaji": "Riyū wa futatsu arimasu.",
+      "hu": "Két okom van rá."
+    },
+    {
+      "jp": "いい質問[しつもん]ですね。",
+      "romaji": "Ii shitsumon desu ne.",
+      "hu": "Jó kérdés."
+    },
+    {
+      "jp": "難[むずか]しい問題[もんだい]ですね。",
+      "romaji": "Muzukashii mondai desu ne.",
+      "hu": "Nehéz kérdés."
+    },
+    {
+      "jp": "場合[ばあい]によります。",
+      "romaji": "Baai ni yorimasu.",
+      "hu": "Attól függ."
+    },
+    {
+      "jp": "それはちょっと言[い]いすぎだと思[おも]います。",
+      "romaji": "Sore wa chotto iisugi da to omoimasu.",
+      "hu": "Szerintem ez egy kicsit túlzás."
+    },
+    {
+      "jp": "話[はなし]を元[もと]に戻[もど]しましょう。",
+      "romaji": "Hanashi o moto ni modoshimashō.",
+      "hu": "Térjünk vissza a tárgyra!"
+    },
+    {
+      "jp": "もう一度[いちど]説明[せつめい]していただけますか。",
+      "romaji": "Mō ichido setsumei shite itadakemasu ka.",
+      "hu": "Elmagyarázná még egyszer?"
+    },
+    {
+      "jp": "勉強[べんきょう]になりました。",
+      "romaji": "Benkyō ni narimashita.",
+      "hu": "Sokat tanultam belőle."
+    }
+  ],
+  "words": [
+    {
+      "title": "Vita",
+      "items": [
+        {
+          "jp": "意見[いけん]",
+          "romaji": "iken",
+          "hu": "vélemény"
+        },
+        {
+          "jp": "賛成[さんせい]",
+          "romaji": "sansei",
+          "hu": "egyetértés"
+        },
+        {
+          "jp": "反対[はんたい]",
+          "romaji": "hantai",
+          "hu": "ellenvélemény"
+        },
+        {
+          "jp": "理由[りゆう]",
+          "romaji": "riyū",
+          "hu": "ok, indok"
+        },
+        {
+          "jp": "例[れい]",
+          "romaji": "rei",
+          "hu": "példa"
+        },
+        {
+          "jp": "結論[けつろん]",
+          "romaji": "ketsuron",
+          "hu": "következtetés"
+        },
+        {
+          "jp": "立場[たちば]",
+          "romaji": "tachiba",
+          "hu": "álláspont, helyzet"
+        },
+        {
+          "jp": "考[かんが]え方[かた]",
+          "romaji": "kangaekata",
+          "hu": "gondolkodásmód, felfogás"
+        },
+        {
+          "jp": "事情[じじょう]",
+          "romaji": "jijō",
+          "hu": "körülmények, helyzet"
+        },
+        {
+          "jp": "逆[ぎゃく]",
+          "romaji": "gyaku",
+          "hu": "fordított, ellenkező"
+        },
+        {
+          "jp": "順番[じゅんばん]",
+          "romaji": "junban",
+          "hu": "sorrend"
+        }
+      ]
+    },
+    {
+      "title": "Élet és társadalom",
+      "items": [
+        {
+          "jp": "社会[しゃかい]",
+          "romaji": "shakai",
+          "hu": "társadalom"
+        },
+        {
+          "jp": "結婚[けっこん]",
+          "romaji": "kekkon",
+          "hu": "házasság"
+        },
+        {
+          "jp": "独身[どくしん]",
+          "romaji": "dokushin",
+          "hu": "egyedülálló"
+        },
+        {
+          "jp": "恋人[こいびと]",
+          "romaji": "koibito",
+          "hu": "kedves, pár"
+        },
+        {
+          "jp": "収入[しゅうにゅう]",
+          "romaji": "shūnyū",
+          "hu": "jövedelem"
+        },
+        {
+          "jp": "性格[せいかく]",
+          "romaji": "seikaku",
+          "hu": "jellem"
+        },
+        {
+          "jp": "理想[りそう]",
+          "romaji": "risō",
+          "hu": "eszmény, ideál"
+        },
+        {
+          "jp": "出会[であ]い",
+          "romaji": "deai",
+          "hu": "megismerkedés, találkozás"
+        },
+        {
+          "jp": "自由[じゆう]",
+          "romaji": "jiyū",
+          "hu": "szabadság"
+        }
+      ]
+    },
+    {
+      "title": "Az érvelés kötőszavai",
+      "items": [
+        {
+          "jp": "たしかに",
+          "romaji": "tashika ni",
+          "hu": "valóban, kétségtelenül"
+        },
+        {
+          "jp": "しかし",
+          "romaji": "shikashi",
+          "hu": "azonban"
+        },
+        {
+          "jp": "つまり",
+          "romaji": "tsumari",
+          "hu": "vagyis"
+        },
+        {
+          "jp": "ですから",
+          "romaji": "desukara",
+          "hu": "ezért"
+        },
+        {
+          "jp": "それに",
+          "romaji": "sore ni",
+          "hu": "ráadásul"
+        },
+        {
+          "jp": "もちろん",
+          "romaji": "mochiron",
+          "hu": "természetesen"
+        },
+        {
+          "jp": "特[とく]に",
+          "romaji": "toku ni",
+          "hu": "különösen"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Vita harmóniában",
+      "text": "A japán társalgás alapértéke az <b>összhang</b>: a nyílt szembeszállás kínos mindkét félnek. Ezért az ellenvetést elismerés előzi meg, a „nem\" helyén pedig gyakran ez áll: それはちょっと…, vagy 考[かんが]えておきます („még gondolkodom rajta\") — ami többnyire udvarias elutasítás. A hallgatás nem beleegyezés. Aki külföldiként határozottan, egyenesen érvel, azt nem tartják udvariatlannak, de a puhító fordulatokkal sokkal messzebbre jut."
+    },
+    {
+      "title": "Házasság és párkeresés",
+      "text": "Japánban egyre később és egyre kevesebben házasodnak; sokan a sok munka miatt nem találnak párt. A régi szokás, a közvetítő által szervezett bemutatkozás (お見合[みあ]い) helyébe ma társkereső irodák és alkalmazások léptek; a tudatos párkeresésnek külön neve is van. Az esküvő lehet sintó szertartás, templomi stílusú vagy vallás nélküli — hivatalosan azonban a házasság attól érvényes, hogy a pár <b>beadja a bejelentő lapot</b> a hivatalba."
+    },
+    {
+      "title": "A cseresznyevirág",
+      "text": "A japánoknak a <b>cseresznyevirág</b> különleges: tavasszal a hírek naponta közlik, hol tart a virágzás, és mikor várható a teljes pompa. A fák alatt családok, baráti társaságok, munkatársak piknikeznek — ez a 花見[はなみ]. A virág alig egy hétig tart, ezért a mulandóság jelképe; és mivel a tanév áprilisban kezdődik, mindenkinek az életében összefonódik a búcsúval és az új kezdettel."
+    },
+    {
+      "title": "Miről beszélgess egy új ismerőssel?",
+      "text": "Biztonságos témák: az időjárás, a szülőhely, az ételek, a hobbi, az utazás. Kerülendő eleinte a politika, a vallás, a fizetés. Meglepő lehet, hogy az <b>életkorra</b> hamar rákérdeznek: nem tolakodás, hanem tájékozódás — a kor dönti el, ki kinek beszél tiszteletteljesebben. A japánok szívesen kérdeznek a másik országáról, és örülnek, ha te is kérdezel az övékről."
+    }
+  ],
+  "reading": {
+    "title": "制服[せいふく]は必要[ひつよう]か",
+    "titleHu": "Kell-e egyenruha?",
+    "text": [
+      {
+        "jp": "今日[きょう]の授業[じゅぎょう]で、「学校[がっこう]に制服[せいふく]は必要[ひつよう]か」について話[はな]し合[あ]いました。",
+        "hu": "A mai órán arról vitatkoztunk, kell-e iskolai egyenruha."
+      },
+      {
+        "jp": "マリアさんは賛成[さんせい]でした。「制服[せいふく]があれば、毎朝[まいあさ]服[ふく]を選[えら]ばなくてもいいし、親[おや]にとってもお金[かね]がかかりません。」",
+        "hu": "Maria mellette volt: „Ha van egyenruha, nem kell reggelente ruhát választani, és a szülőknek sem kerül sokba.\"",
+        "par": true
+      },
+      {
+        "jp": "リーさんは反対[はんたい]でした。「たしかに便利[べんり]ですが、学生[がくせい]から見[み]ると、自由[じゆう]がないと思[おも]います。」",
+        "hu": "Li ellene volt: „Kétségtelenül praktikus, de a diák szemszögéből nincs szabadság.\"",
+        "par": true
+      },
+      {
+        "jp": "「好[す]きな服[ふく]を着[き]ることこそ、自分[じぶん]らしさではないでしょうか。」",
+        "hu": "„Éppen az adja az egyéniségünket, hogy azt viseljük, amit szeretünk, nem igaz?\""
+      },
+      {
+        "jp": "わたしの国[くに]の学校[がっこう]には制服[せいふく]がありませんでした。",
+        "hu": "Az én hazám iskoláiban nem volt egyenruha.",
+        "par": true
+      },
+      {
+        "jp": "ですから、わたしにとって日本[にほん]の制服[せいふく]はとてもめずらしいです。",
+        "hu": "Ezért számomra a japán egyenruha nagyon különleges."
+      },
+      {
+        "jp": "外国人[がいこくじん]から見[み]ると、かわいいし、日本[にほん]らしい文化[ぶんか]だと思[おも]います。",
+        "hu": "Külföldi szemmel aranyos, és jellegzetesen japán kultúra."
+      },
+      {
+        "jp": "先生[せんせい]は「どちらの意見[いけん]にも理由[りゆう]がありますね」とおっしゃいました。",
+        "hu": "A tanárnő azt mondta: „Mindkét véleménynek megvan az oka.\"",
+        "par": true
+      }
+    ],
+    "words": [
+      {
+        "jp": "制服[せいふく]",
+        "hu": "egyenruha"
+      },
+      {
+        "jp": "必要[ひつよう]",
+        "hu": "szükséges"
+      },
+      {
+        "jp": "話[はな]し合[あ]います",
+        "hu": "megbeszél, megvitat"
+      },
+      {
+        "jp": "賛成[さんせい]",
+        "hu": "egyetértés"
+      },
+      {
+        "jp": "反対[はんたい]",
+        "hu": "ellenzés"
+      },
+      {
+        "jp": "選[えら]びます",
+        "hu": "választ"
+      },
+      {
+        "jp": "親[おや]",
+        "hu": "szülő"
+      },
+      {
+        "jp": "自由[じゆう]",
+        "hu": "szabadság"
+      },
+      {
+        "jp": "自分[じぶん]らしさ",
+        "hu": "egyéniség"
+      },
+      {
+        "jp": "めずらしい",
+        "hu": "ritka, különleges"
+      },
+      {
+        "jp": "意見[いけん]",
+        "hu": "vélemény"
+      },
+      {
+        "jp": "理由[りゆう]",
+        "hu": "ok"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Miért támogatja Maria az egyenruhát?",
+        "a": "Mert nem kell reggel ruhát választani, és olcsóbb",
+        "wrong": [
+          "Mert szebb, mint a saját ruha, és tovább is tart",
+          "Mert a tanárok kérik, és ez az iskola szabálya",
+          "Mert Japánban hagyomány, és mindenki szereti viselni"
+        ],
+        "why": "服[ふく]を選[えら]ばなくてもいいし、親[おや]にとってもお金[かね]がかかりません: a ～にとって = valakinek a számára."
+      },
+      {
+        "q": "Mi Li ellenvetése?",
+        "a": "A diáknak nincs szabadsága",
+        "wrong": [
+          "Az egyenruha túl drága",
+          "Az egyenruha kényelmetlen",
+          "Az egyenruha nem praktikus"
+        ],
+        "why": "学生[がくせい]から見[み]ると、自由[じゆう]がないと思[おも]います: a ～から見[み]ると = valakinek a szemszögéből. Azt, hogy praktikus, Li is elismeri (たしかに)."
+      },
+      {
+        "q": "Volt-e egyenruha Anna iskolájában?",
+        "a": "Nem volt",
+        "wrong": [
+          "Volt, de csak ünnepeken",
+          "Volt, minden nap",
+          "A szöveg nem mondja meg"
+        ],
+        "why": "わたしの国[くに]の学校[がっこう]には制服[せいふく]がありませんでした."
+      },
+      {
+        "q": "Mit mondott a tanárnő a vita végén?",
+        "a": "Mindkét véleménynek megvan az oka",
+        "wrong": [
+          "Mariának van igaza",
+          "Linek van igaza",
+          "A vitát jövő héten folytatják"
+        ],
+        "why": "「どちらの意見[いけん]にも理由[りゆう]がありますね」とおっしゃいました."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Számomra a család a legfontosabb.\" Mi hiányzik?",
+      "jp": "私[わたし]＿、家族[かぞく]がいちばん大切[たいせつ]です。",
+      "a": "にとって",
+      "wrong": [
+        "について",
+        "によって",
+        "にくらべて"
+      ],
+      "why": "Kinek a szempontjából: ～にとって."
+    },
+    {
+      "point": 2,
+      "q": "„A szülő szemében a gyerek mindig gyerek marad.\" Mi hiányzik?",
+      "jp": "親[おや]＿、子[こ]どもはいつまでも子[こ]どもです。",
+      "a": "から見[み]ると",
+      "wrong": [
+        "について",
+        "のかわりに",
+        "だけあって"
+      ],
+      "why": "Nézőpont: ～から見[み]ると."
+    },
+    {
+      "point": 3,
+      "q": "„Idén aztán tényleg el akarok menni Japánba.\" Mi hiányzik?",
+      "jp": "今年[ことし]＿、日本[にほん]へ行[い]きたいです。",
+      "a": "こそ",
+      "wrong": [
+        "しか",
+        "ばかり",
+        "だけあって"
+      ],
+      "why": "Erős kiemelés: ～こそ."
+    },
+    {
+      "point": 3,
+      "q": "Mit jelent: こちらこそ、よろしくお願[ねが]いします。",
+      "a": "Részemről a megtiszteltetés (én kérem ugyanezt).",
+      "wrong": [
+        "Erre tessék, kérem.",
+        "Ezt kérem.",
+        "Ne haragudjon."
+      ],
+      "why": "こちらこそ: „éppen én\", viszonzásként."
+    },
+    {
+      "point": 4,
+      "q": "„Egyetértek ezzel a véleménnyel.\" Mi hiányzik?",
+      "jp": "私[わたし]はその意見[いけん]＿賛成[さんせい]です。",
+      "a": "に",
+      "wrong": [
+        "を",
+        "で",
+        "が"
+      ],
+      "why": "Amivel egyetértesz: ～に賛成[さんせい]です."
+    },
+    {
+      "point": 4,
+      "q": "Melyik jelenti: „ellenzem\"?",
+      "a": "反対[はんたい]です",
+      "wrong": [
+        "賛成[さんせい]です",
+        "大切[たいせつ]です",
+        "不思議[ふしぎ]です"
+      ],
+      "why": "賛成[さんせい] = egyetértés · 反対[はんたい] = ellenzés."
+    },
+    {
+      "point": 4,
+      "q": "„Valóban praktikus, de vannak gondok is.\" Mi hiányzik?",
+      "jp": "＿便利[べんり]ですが、問題[もんだい]もあります。",
+      "a": "たしかに",
+      "wrong": [
+        "まるで",
+        "いくら",
+        "ぜんぜん"
+      ],
+      "why": "Elismerés az ellenvetés előtt: たしかに～が."
+    },
+    {
+      "point": 5,
+      "q": "Melyik a legtapintatosabb ellenvetés?",
+      "a": "それは少[すこ]し違[ちが]うのではないでしょうか。",
+      "wrong": [
+        "それは違[ちが]います。",
+        "それは違[ちが]うよ。",
+        "それはだめです。"
+      ],
+      "why": "A ～のではないでしょうか kérdéssé szelídíti az állítást."
+    },
+    {
+      "point": 3,
+      "q": "„Éppen ezt a könyvet kerestem.\" Mi hiányzik?",
+      "jp": "これ＿私[わたし]が探[さが]していた本[ほん]です。",
+      "a": "こそ",
+      "wrong": [
+        "しか",
+        "でも",
+        "とか"
+      ],
+      "why": "Kiemelés: これこそ."
+    },
+    {
+      "point": 5,
+      "q": "Mit jelent: 皆[みな]さんはどう思[おも]いますか。",
+      "a": "Önök mit gondolnak?",
+      "wrong": [
+        "Önök mit csinálnak?",
+        "Önök hogy vannak?",
+        "Önök mit szeretnének?"
+      ],
+      "why": "どう思[おも]いますか = mi a véleménye?"
+    },
+    {
+      "point": 1,
+      "q": "Melyik mondat helyes?",
+      "a": "私[わたし]は納豆[なっとう]が嫌[きら]いです。",
+      "wrong": [
+        "私[わたし]にとって納豆[なっとう]が嫌[きら]いです。",
+        "私[わたし]について納豆[なっとう]が嫌[きら]いです。",
+        "私[わたし]によって納豆[なっとう]が嫌[きら]いです。"
+      ],
+      "why": "A にとって után értékelés áll, nem érzés."
+    },
+    {
+      "q": "„A szokások országonként mások.\" Mi hiányzik?",
+      "jp": "習慣[しゅうかん]は国[くに]＿違[ちが]います。",
+      "a": "によって",
+      "wrong": [
+        "にとって",
+        "について",
+        "にかけて"
+      ],
+      "why": "によって: „-tól függően\"."
+    },
+    {
+      "q": "„A környezetvédelemről fogok beszélni.\" Mi hiányzik?",
+      "jp": "環境[かんきょう]＿話[はな]します。",
+      "a": "について",
+      "wrong": [
+        "にとって",
+        "によって",
+        "にかけて"
+      ],
+      "why": "について: a beszéd témája."
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent: この結果[けっか]から見[み]ると、来年[らいねん]は合格[ごうかく]できそうです。",
+      "a": "Ebből az eredményből ítélve jövőre sikerülhet a vizsga.",
+      "wrong": [
+        "Ha megnézem az eredményt, jövőre vizsgázom.",
+        "Az eredmény szerint jövőre nem sikerül a vizsga.",
+        "Az eredményt jövőre nézhetem meg."
+      ],
+      "why": "～から見[み]ると: „valami alapján ítélve\"."
+    },
+    {
+      "point": 3,
+      "q": "„Éppen azért mondom szigorúan, mert szeretem.\" Mi hiányzik?",
+      "jp": "好[す]きだから＿、厳[きび]しく言[い]うんです。",
+      "a": "こそ",
+      "wrong": [
+        "だけ",
+        "しか",
+        "でも"
+      ],
+      "why": "～からこそ: „éppen azért, mert\"."
+    },
+    {
+      "point": 4,
+      "q": "Hogyan kezdesz udvarias ellenvetést?",
+      "a": "たしかにそうですが、…",
+      "wrong": [
+        "それは違[ちが]います。",
+        "反対[はんたい]！",
+        "いいえ、だめです。"
+      ],
+      "why": "Az ellenvetés elismeréssel indul: „ez valóban így van, de…\"."
+    },
+    {
+      "point": 4,
+      "q": "Mit jelent: おっしゃるとおりです。",
+      "a": "Úgy van, ahogy mondja.",
+      "wrong": [
+        "Nem értem, amit mond.",
+        "Mondja még egyszer!",
+        "Ezt nem kellett volna mondania."
+      ],
+      "why": "Tiszteletteljes egyetértés: おっしゃる = 言[い]う."
+    },
+    {
+      "point": 6,
+      "q": "Nem jut eszedbe egy szó, pedig tanultad. Mit kérdezel?",
+      "a": "日本語[にほんご]で何[なん]でしたっけ。",
+      "wrong": [
+        "日本語[にほんご]がわかりますか。",
+        "何[なん]と言[い]いましたか。",
+        "日本語[にほんご]は難[むずか]しいですか。"
+      ],
+      "why": "A ～でしたっけ: „hogy is volt?\" — amit tudtál, de elfelejtettél."
+    },
+    {
+      "point": 4,
+      "q": "Mit jelent: 場合[ばあい]によります。",
+      "a": "Attól függ.",
+      "wrong": [
+        "Minden esetben.",
+        "Semmi esetre sem.",
+        "Ebben az esetben igen."
+      ],
+      "why": "場合[ばあい]による: „az esettől függ\"."
+    },
+    {
+      "point": 5,
+      "q": "Mit fejez ki a ～のではないでしょうか?",
+      "a": "Óvatos, kérdésbe csomagolt véleményt.",
+      "wrong": [
+        "Erős tiltást.",
+        "Hallomást.",
+        "Befejezett cselekvést."
+      ],
+      "why": "Formája tagadó kérdés, jelentése szelíd állítás."
+    }
+  ]
+}

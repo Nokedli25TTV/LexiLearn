@@ -1,0 +1,998 @@
+{
+  "id": "l7",
+  "no": 7,
+  "book": "Dekiru 1",
+  "title": "Mit szeretsz?",
+  "lead": "Elmondod, mit szeretsz és mit nem, megindokolod, udvariasan visszautasítasz egy meghívást, és megmondod, milyen gyakran csinálsz valamit.",
+  "cando": [
+    "Beszélsz arról, mit szeretsz, mit nem, és miben vagy jó.",
+    "Megkérdezed és megmondod, miért.",
+    "Udvariasan visszautasítasz egy meghívást, okkal együtt.",
+    "Elmondod, milyen gyakran csinálsz valamit."
+  ],
+  "intro": [
+    "A „szeretem\" magyarul ige. Japánul <b>melléknév</b>: a <b>好[す]き</b> annyit tesz, „kedvelt\", a <b>きらい</b> annyit, „ellenszenves\". A japán mondat ezért nem azt mondja, hogy „én szeretem a zenét\", hanem azt: „ami engem illet, a zene kedvelt\". Ebből következik a lecke legfontosabb szabálya: amit szeretsz, az nem tárgy (を), hanem alany (<b>が</b>).",
+    "Ugyanez a „は … が\" szerkezet tér vissza a képességnél (上手[じょうず], 下手[へた]), a megértésnél (わかります), és később még sok helyen. Érdemes most jól megérteni: a は megadja, <b>kiről</b> beszélünk, a が megnevezi, <b>mire</b> vonatkozik az állítás.",
+    "A lecke másik témája az indoklás és a szembeállítás: a <b>から</b> (mert) és a <b>が</b> (de). Mindkettő a tagmondat <b>végén</b> áll, nem az elején, mint a magyar megfelelője: a japán előbb mondja az okot, aztán azt, hogy „mert\"."
+  ],
+  "dialogue": {
+    "title": "Szakkör-választás",
+    "scene": "Az iskolában szakkörök toboroznak. Annát megszólítja a teniszkör egyik tagja, majd Kennel beszélget arról, ki mit szeret.",
+    "lines": [
+      {
+        "who": "Teniszkör",
+        "jp": "すみません、テニスをしませんか。土曜日[どようび]、時間[じかん]がありませんか。",
+        "romaji": "Sumimasen, tenisu o shimasen ka. Doyōbi, jikan ga arimasen ka.",
+        "hu": "Elnézést, nem teniszeznél velünk? Szombaton nem érsz rá?"
+      },
+      {
+        "who": "Anna",
+        "jp": "すみません、土曜日[どようび]はちょっと…。友[とも]だちに会[あ]いますから。",
+        "romaji": "Sumimasen, doyōbi wa chotto… Tomodachi ni aimasu kara.",
+        "hu": "Ne haragudj, szombaton nem igazán… A barátommal találkozom."
+      },
+      {
+        "who": "Teniszkör",
+        "jp": "そうですか。残念[ざんねん]ですね。",
+        "romaji": "Sō desu ka. Zannen desu ne.",
+        "hu": "Értem. Kár."
+      },
+      {
+        "who": "Ken",
+        "jp": "アンナさんはスポーツが好[す]きですか。",
+        "romaji": "Anna-san wa supōtsu ga suki desu ka.",
+        "hu": "Anna, szereted a sportot?"
+      },
+      {
+        "who": "Anna",
+        "jp": "スポーツはあまり好[す]きじゃありません。でも、音楽[おんがく]は大好[だいす]きです。",
+        "romaji": "Supōtsu wa amari suki ja arimasen. Demo, ongaku wa daisuki desu.",
+        "hu": "A sportot nem nagyon szeretem. A zenét viszont imádom."
+      },
+      {
+        "who": "Ken",
+        "jp": "どんな音楽[おんがく]が好[す]きですか。",
+        "romaji": "Donna ongaku ga suki desu ka.",
+        "hu": "Milyen zenét szeretsz?"
+      },
+      {
+        "who": "Anna",
+        "jp": "ジャズが好[す]きです。よくコンサートへ行[い]きます。ケンさんは？",
+        "romaji": "Jazu ga suki desu. Yoku konsāto e ikimasu. Ken-san wa?",
+        "hu": "A dzsesszt szeretem. Gyakran járok koncertre. És te?"
+      },
+      {
+        "who": "Ken",
+        "jp": "わたしは剣道[けんどう]が好[す]きです。毎朝[まいあさ]練習[れんしゅう]します。",
+        "romaji": "Watashi wa kendō ga suki desu. Maiasa renshū shimasu.",
+        "hu": "Én a kendót szeretem. Minden reggel edzek."
+      },
+      {
+        "who": "Anna",
+        "jp": "え、毎朝[まいあさ]ですか。どうしてですか。",
+        "romaji": "E, maiasa desu ka. Dōshite desu ka.",
+        "hu": "Hogy, minden reggel? Miért?"
+      },
+      {
+        "who": "Ken",
+        "jp": "来月[らいげつ]試合[しあい]がありますから。アンナさんは剣道[けんどう]を知[し]っていますか。",
+        "romaji": "Raigetsu shiai ga arimasu kara. Anna-san wa kendō o shitte imasu ka.",
+        "hu": "Mert jövő hónapban versenyem lesz. Ismered a kendót, Anna?"
+      },
+      {
+        "who": "Anna",
+        "jp": "いいえ、知[し]りません。でも、見[み]たいです。",
+        "romaji": "Iie, shirimasen. Demo, mitai desu.",
+        "hu": "Nem, nem ismerem. De szívesen megnézném."
+      }
+    ],
+    "notes": [
+      "Anna a visszautasításkor <b>nem mondja ki a nemet</b>. Megnevezi a napot (土曜日[どようび]は), félbehagyja a mondatot (ちょっと…), és odatesz egy okot から-val. Ez a japán visszautasítás teljes receptje.",
+      "A スポーツ<b>は</b>あまり好[す]きじゃありません mondatban a が helyén は áll: tagadásban és szembeállításban a は kiemeli, miről van szó („a sportot <i>éppen</i> nem\").",
+      "A <b>でも</b> („de, viszont\") mondat <b>elején</b> áll, és új mondatot kezd; a tagmondat végi が ugyanezt fejezi ki egy mondaton belül.",
+      "A <b>知[し]っています</b> (tudom, ismerem) tagadása nem „知[し]っていません\", hanem <b>知[し]りません</b>. A tudás állapot, ezért ～ています alakban áll; a nem-tudás egyszerű tény.",
+      "A <b>残念[ざんねん]ですね</b> („de kár\") a csalódás udvarias kifejezése: így veszed tudomásul, ha valaki nemet mond."
+    ]
+  },
+  "points": [
+    {
+      "title": "～が 好きです",
+      "sub": "szeretem, nem szeretem",
+      "pattern": "A は B が 好[す]きです · きらいです",
+      "body": "A <b>好[す]き</b> és a <b>きらい</b> japánul melléknév, nem ige: „számomra a zene kedvelt\". Ezért amit szeretsz, az <b>が</b>-t kap, nem を-t. Tagadás: 好[す]きじゃありません. A きらい erős szó; finomabb így: あまり 好[す]きじゃありません.",
+      "more": [
+        "A mondat szerkezete: <b>(kinek) は + (mi) が + 好[す]きです</b>. A は-s rész a téma (akiről szó van), a が-s rész az, amire az érzés vonatkozik. Ha magadról beszélsz, a わたしは elhagyható.",
+        "A 好[す]き és a きらい <b>な-melléknév</b>, ezért úgy tagadod, mint a főnevet: 好[す]き<b>じゃ ありません</b>. Jelzőként な-val áll: 好[す]き<b>な</b>音楽[おんがく] (a kedvenc zeném).",
+        "Fokozatok: 大好[だいす]き (imádom) → 好[す]き → あまり好[す]きじゃありません (nem nagyon szeretem) → きらい (nem szeretem) → 大[だい]きらい (utálom). A きらい nyers szó: ételre, dologra mondhatod, emberre ritkán."
+      ],
+      "tables": [
+        {
+          "caption": "Mennyire szereted?",
+          "head": [
+            "Japánul",
+            "Magyarul"
+          ],
+          "rows": [
+            [
+              "大好[だいす]きです",
+              "imádom"
+            ],
+            [
+              "好[す]きです",
+              "szeretem"
+            ],
+            [
+              "あまり好[す]きじゃありません",
+              "nem nagyon szeretem"
+            ],
+            [
+              "きらいです",
+              "nem szeretem"
+            ],
+            [
+              "大[だい]きらいです",
+              "utálom"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "わたしは音楽[おんがく]が好[す]きです。",
+          "romaji": "Watashi wa ongaku ga suki desu.",
+          "hu": "Szeretem a zenét."
+        },
+        {
+          "jp": "魚[さかな]はあまり好[す]きじゃありません。",
+          "romaji": "Sakana wa amari suki ja arimasen.",
+          "hu": "A halat nem nagyon szeretem."
+        },
+        {
+          "jp": "どんなスポーツが好[す]きですか。",
+          "romaji": "Donna supōtsu ga suki desu ka.",
+          "hu": "Milyen sportot szeretsz?"
+        },
+        {
+          "jp": "日本[にほん]の食[た]べ物[もの]で何[なに]が好[す]きですか。",
+          "romaji": "Nihon no tabemono de nani ga suki desu ka.",
+          "hu": "Mit szeretsz a japán ételek közül?"
+        },
+        {
+          "jp": "すしが大好[だいす]きです。",
+          "romaji": "Sushi ga daisuki desu.",
+          "hu": "Imádom a szusit."
+        },
+        {
+          "jp": "好[す]きな食[た]べ物[もの]は何[なに]ですか。",
+          "romaji": "Suki na tabemono wa nan desu ka.",
+          "hu": "Mi a kedvenc ételed?"
+        }
+      ],
+      "notes": [
+        "Ha egy csoporton belül kérdezel, a csoportot <b>で</b> jelöli: スポーツ<b>で</b>何[なに]が好[す]きですか (a sportok közül mit szeretsz?).",
+        "A <b>どんな</b> + főnév fajtára kérdez: どんな音楽[おんがく]が好[す]きですか (milyen zenét szeretsz?).",
+        "Más emberről is mondhatod: 田中[たなか]さんは魚[さかな]が好[す]きです. A は-s rész mindig az, aki érez."
+      ],
+      "mistakes": [
+        {
+          "bad": "音楽[おんがく]を好[す]きです。",
+          "good": "音楽[おんがく]が好[す]きです。",
+          "why": "A 好[す]き melléknév, nem tárgyas ige: amit szeretsz, az が-t kap."
+        },
+        {
+          "bad": "好[す]くないです。",
+          "good": "好[す]きじゃありません。",
+          "why": "A 好[す]き な-melléknév: úgy tagadod, mint a főnevet."
+        }
+      ]
+    },
+    {
+      "title": "～が 上手[じょうず]です・わかります",
+      "sub": "jó benne, érti",
+      "pattern": "A は B が 上手[じょうず]です · 下手[へた]です · わかります",
+      "body": "A 好[す]き mintájára működik még néhány fontos szó: mindegyik mellett <b>が</b> jelöli azt, amire vonatkozik. <b>上手[じょうず]</b> = ügyes, jól megy neki; <b>下手[へた]</b> = ügyetlen, nem megy neki; <b>わかります</b> = érti.",
+      "more": [
+        "A <b>上手[じょうず]</b> dicséret, ezért <b>másra</b> mondjuk. A saját ügyességedről szerényebb szó illik: <b>得意[とくい]</b> (erősségem). Ha azt mondják neked, hogy 日本語[にほんご]が上手[じょうず]ですね, az illendő válasz a szabadkozás: いいえ、まだまだです (ó, még messze vagyok attól).",
+        "A <b>わかります</b> mellett a megértés mértékét határozószó adja meg: よく (jól), 少[すこ]し (egy kicsit), あまり + tagadás (nem nagyon), ぜんぜん + tagadás (egyáltalán nem)."
+      ],
+      "tables": [
+        {
+          "caption": "が-t kérő szavak",
+          "head": [
+            "Szó",
+            "Jelentés",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "すき",
+              "szereti",
+              "おんがく<b>が</b> すきです"
+            ],
+            [
+              "きらい",
+              "nem szereti",
+              "さかな<b>が</b> きらいです"
+            ],
+            [
+              "じょうず",
+              "ügyes benne",
+              "うた<b>が</b> じょうずです"
+            ],
+            [
+              "へた",
+              "nem megy neki",
+              "え<b>が</b> へたです"
+            ],
+            [
+              "わかります",
+              "érti",
+              "えいご<b>が</b> わかります"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "田中[たなか]さんは歌[うた]が上手[じょうず]です。",
+          "romaji": "Tanaka-san wa uta ga jōzu desu.",
+          "hu": "Tanaka jól énekel."
+        },
+        {
+          "jp": "わたしは絵[え]が下手[へた]です。",
+          "romaji": "Watashi wa e ga heta desu.",
+          "hu": "Nem megy nekem a rajzolás."
+        },
+        {
+          "jp": "日本語[にほんご]が少[すこ]しわかります。",
+          "romaji": "Nihongo ga sukoshi wakarimasu.",
+          "hu": "Egy kicsit értek japánul."
+        },
+        {
+          "jp": "英語[えいご]はぜんぜんわかりません。",
+          "romaji": "Eigo wa zenzen wakarimasen.",
+          "hu": "Angolul egyáltalán nem értek."
+        }
+      ],
+      "notes": [
+        "A <b>知[し]っています</b> (tudom, ismerem) viszont tárgyas: 剣道[けんどう]<b>を</b>知[し]っていますか. Tagadása: <b>知[し]りません</b>."
+      ],
+      "mistakes": [
+        {
+          "bad": "わたしは日本語[にほんご]が上手[じょうず]です。",
+          "good": "わたしは日本語[にほんご]が少[すこ]しわかります。",
+          "why": "A 上手[じょうず] dicséret: magadra mondva dicsekvésnek hat."
+        }
+      ]
+    },
+    {
+      "title": "どうして・～から",
+      "sub": "miért? mert…",
+      "pattern": "どうしてですか。 — ～から。",
+      "body": "Az okra a <b>どうして</b> kérdez. A válaszban az okot kifejező mondat végére <b>から</b> kerül: előbb az ok, utána a „mert\". Két tagmondatot is összeköt: ok + から、következmény.",
+      "more": [
+        "A <b>から</b> azt a tagmondatot zárja, amely az <b>okot</b> mondja meg. A sorrend ezért fordított a magyarhoz képest: <b>ok + から、következmény</b>. Magyarul: „mivel…, ezért…\".",
+        "A から előtt udvarias alak áll (～ます, ～です), és a mondat végén is. A következményt el is hagyhatod, ha a helyzetből világos: 時間[じかん]がありませんから。",
+        "A <b>どうして</b> kérdésre mindig から-val felelsz. A どうしてですか önálló kérdés: „miért (van ez így)?\". Lazább párja a なんで, hivatalosabb a なぜ."
+      ],
+      "tables": [
+        {
+          "caption": "Két から",
+          "head": [
+            "",
+            "Mi után áll?",
+            "Jelentés",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "kiindulópont",
+              "főnév után",
+              "-tól, -ból",
+              "くじ<b>から</b> · うち<b>から</b>"
+            ],
+            [
+              "ok",
+              "mondat után",
+              "mert, mivel",
+              "あめです<b>から</b>"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "どうして行[い]きませんか。",
+          "romaji": "Dōshite ikimasen ka.",
+          "hu": "Miért nem mész el?"
+        },
+        {
+          "jp": "時間[じかん]がありませんから。",
+          "romaji": "Jikan ga arimasen kara.",
+          "hu": "Mert nincs időm."
+        },
+        {
+          "jp": "日本[にほん]が好[す]きですから、日本語[にほんご]を勉強[べんきょう]します。",
+          "romaji": "Nihon ga suki desu kara, nihongo o benkyō shimasu.",
+          "hu": "Szeretem Japánt, ezért tanulok japánul."
+        },
+        {
+          "jp": "明日[あした]テストがありますから、今晩[こんばん]勉強[べんきょう]します。",
+          "romaji": "Ashita tesuto ga arimasu kara, konban benkyō shimasu.",
+          "hu": "Holnap dolgozatot írunk, ezért ma este tanulok."
+        },
+        {
+          "jp": "雨[あめ]ですから、行[い]きません。",
+          "romaji": "Ame desu kara, ikimasen.",
+          "hu": "Esik az eső, ezért nem megyek."
+        }
+      ],
+      "notes": [
+        "Az ok után álló から-t mindig a <b>mondat</b> végéhez tedd, ne az elejére: a japánban nincs mondatkezdő „mert\".",
+        "Visszautasításkor az ok önmagában, félbehagyva is elég: 友[とも]だちに会[あ]いますから… (mert a barátommal találkozom…)."
+      ],
+      "mistakes": [
+        {
+          "bad": "から時間[じかん]がありません、行[い]きません。",
+          "good": "時間[じかん]がありませんから、行[い]きません。",
+          "why": "A から az okot kifejező tagmondat <b>végén</b> áll."
+        }
+      ],
+      "tip": "Ez a から nem ugyanaz, mint a „-tól\" (九時[くじ]から): az főnév után áll, ez mondat után."
+    },
+    {
+      "title": "～は…が、～は…",
+      "sub": "szembeállítás",
+      "pattern": "A は ～が、B は ～",
+      "body": "A tagmondat végi <b>が</b> „de\"-t jelent. Ha két dolgot szembeállítasz, mindkettő <b>は</b>-t kap, akkor is, ha amúgy が vagy を járna neki.",
+      "more": [
+        "A tagmondat végi <b>が</b> ellentétet fejez ki („de, viszont\"), és két tagmondatot köt össze. Előtte udvarias alak áll: 好[す]きです<b>が</b>、…",
+        "Ha két dolgot <b>szembeállítasz</b>, mindkettőt は emeli ki — akkor is, ha egyébként が vagy を járna neki. Ez a は „kontrasztív\": azt mondja, „ez igen, az viszont nem\".",
+        "Ez a が nem ugyanaz, mint az alanyt jelölő が. Az alany-が egy <b>főnév</b> után áll, az ellentétes が egy <b>tagmondat</b> végén."
+      ],
+      "tables": [
+        {
+          "caption": "A は átveszi a が és a を helyét",
+          "head": [
+            "Sima mondat",
+            "Szembeállítva"
+          ],
+          "rows": [
+            [
+              "にく<b>が</b> すきです。",
+              "にく<b>は</b> すきですが、さかな<b>は</b> すきじゃありません。"
+            ],
+            [
+              "コーヒー<b>を</b> のみます。",
+              "コーヒー<b>は</b> のみますが、おちゃ<b>は</b> のみません。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "肉[にく]は好[す]きですが、魚[さかな]は好[す]きじゃありません。",
+          "romaji": "Niku wa suki desu ga, sakana wa suki ja arimasen.",
+          "hu": "A húst szeretem, de a halat nem."
+        },
+        {
+          "jp": "コーヒーは飲[の]みますが、お茶[ちゃ]は飲[の]みません。",
+          "romaji": "Kōhī wa nomimasu ga, ocha wa nomimasen.",
+          "hu": "Kávét iszom, de teát nem."
+        },
+        {
+          "jp": "日本語[にほんご]は難[むずか]しいですが、おもしろいです。",
+          "romaji": "Nihongo wa muzukashii desu ga, omoshiroi desu.",
+          "hu": "A japán nehéz, de érdekes."
+        },
+        {
+          "jp": "土曜日[どようび]は行[い]きますが、日曜日[にちようび]は行[い]きません。",
+          "romaji": "Doyōbi wa ikimasu ga, nichiyōbi wa ikimasen.",
+          "hu": "Szombaton megyek, de vasárnap nem."
+        }
+      ],
+      "notes": [
+        "Mondat elején a „de\" a <b>でも</b>: 肉[にく]は好[す]きです。でも、魚[さかな]は好[す]きじゃありません。",
+        "A が puhíthat is: すみませんが、… (elnézést, de…) — itt nincs valódi ellentét, csak felvezeti a kérést."
+      ]
+    },
+    {
+      "title": "よく・ときどき・あまり・ぜんぜん",
+      "sub": "milyen gyakran",
+      "pattern": "よく / ときどき + ～ます · あまり / ぜんぜん + ～ません",
+      "body": "A gyakoriságot jelölő szó az ige elé kerül. A <b>よく</b> (gyakran) és a <b>ときどき</b> (néha) állító igével áll; az <b>あまり</b> (nem nagyon) és a <b>ぜんぜん</b> (egyáltalán nem) mindig tagadóval.",
+      "more": [
+        "A gyakoriság szavai két csoportba tartoznak, és a csoport megszabja az ige alakját. <b>いつも, よく, ときどき</b> → állító ige. <b>あまり, ぜんぜん</b> → <b>kötelezően tagadó</b> ige.",
+        "Az あまり és a ぜんぜん önmagában nem tagad: a tagadást az ige hordozza. Az あまり + tagadás = „nem nagyon\", a ぜんぜん + tagadás = „egyáltalán nem\"."
+      ],
+      "tables": [
+        {
+          "caption": "Milyen gyakran?",
+          "head": [
+            "Szó",
+            "Jelentés",
+            "Az ige"
+          ],
+          "rows": [
+            [
+              "いつも",
+              "mindig",
+              "állító"
+            ],
+            [
+              "よく",
+              "gyakran",
+              "állító"
+            ],
+            [
+              "ときどき",
+              "néha",
+              "állító"
+            ],
+            [
+              "あまり",
+              "nem nagyon",
+              "<b>tagadó</b>"
+            ],
+            [
+              "ぜんぜん",
+              "egyáltalán nem",
+              "<b>tagadó</b>"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "よく映画[えいが]を見[み]ます。",
+          "romaji": "Yoku eiga o mimasu.",
+          "hu": "Gyakran nézek filmet."
+        },
+        {
+          "jp": "ときどき料理[りょうり]をします。",
+          "romaji": "Tokidoki ryōri o shimasu.",
+          "hu": "Néha főzök."
+        },
+        {
+          "jp": "テレビはあまり見[み]ません。",
+          "romaji": "Terebi wa amari mimasen.",
+          "hu": "Tévét nem nagyon nézek."
+        },
+        {
+          "jp": "お酒[さけ]はぜんぜん飲[の]みません。",
+          "romaji": "Osake wa zenzen nomimasen.",
+          "hu": "Alkoholt egyáltalán nem iszom."
+        },
+        {
+          "jp": "いつも七時[しちじ]に起[お]きます。",
+          "romaji": "Itsumo shichiji ni okimasu.",
+          "hu": "Mindig hétkor kelek."
+        },
+        {
+          "jp": "よくスポーツをしますか。",
+          "romaji": "Yoku supōtsu o shimasu ka.",
+          "hu": "Gyakran sportolsz?"
+        }
+      ],
+      "notes": [
+        "Ugyanezek a szavak mértéket is kifejeznek melléknév előtt: あまり好[す]きじゃありません (nem nagyon szeretem). A 8. leckében erről bővebben lesz szó.",
+        "Az 5. leckében tanult pontos gyakoriság (週[しゅう]に二回[にかい]) és ezek a szavak kiegészítik egymást: az egyik számot mond, a másik benyomást."
+      ],
+      "mistakes": [
+        {
+          "bad": "テレビはあまり見[み]ます。",
+          "good": "テレビはあまり見[み]ません。",
+          "why": "Az あまり mellett az ige mindig tagadó."
+        },
+        {
+          "bad": "ぜんぜん好[す]きです。",
+          "good": "ぜんぜん好[す]きじゃありません。",
+          "why": "A ぜんぜん is tagadó alakot kér."
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "すみません、今日[きょう]はちょっと…。",
+      "romaji": "Sumimasen, kyō wa chotto…",
+      "hu": "Ne haragudj, ma nem igazán…",
+      "note": "A visszautasítás alapmondata: a befejezést a másik kitalálja."
+    },
+    {
+      "jp": "残念[ざんねん]ですね。",
+      "romaji": "Zannen desu ne.",
+      "hu": "De kár!"
+    },
+    {
+      "jp": "また今度[こんど]お願[ねが]いします。",
+      "romaji": "Mata kondo onegai shimasu.",
+      "hu": "Majd legközelebb, kérlek.",
+      "note": "Így jelzed, hogy máskor szívesen mennél."
+    },
+    {
+      "jp": "どうしてですか。",
+      "romaji": "Dōshite desu ka.",
+      "hu": "Miért?"
+    },
+    {
+      "jp": "いっしょにがんばりましょう。",
+      "romaji": "Issho ni ganbarimashō.",
+      "hu": "Igyekezzünk együtt!"
+    },
+    {
+      "jp": "はじめてですが、大丈夫[だいじょうぶ]ですか。",
+      "romaji": "Hajimete desu ga, daijōbu desu ka.",
+      "hu": "Most csinálom először; nem baj?",
+      "note": "A 大丈夫[だいじょうぶ] = „rendben van, nem gond\"."
+    },
+    {
+      "jp": "失礼[しつれい]します。",
+      "romaji": "Shitsurei shimasu.",
+      "hu": "Elnézést. (belépve vagy távozva)",
+      "note": "Tanári szobába, irodába belépve és onnan kijövet is ezt mondod."
+    },
+    {
+      "jp": "いいですよ。",
+      "romaji": "Ii desu yo.",
+      "hu": "Persze, rendben."
+    }
+  ],
+  "words": [
+    {
+      "title": "Hobbik, szakkörök",
+      "items": [
+        {
+          "jp": "音楽[おんがく]",
+          "romaji": "ongaku",
+          "hu": "zene"
+        },
+        {
+          "jp": "映画[えいが]",
+          "romaji": "eiga",
+          "hu": "film"
+        },
+        {
+          "jp": "漫画[まんが]",
+          "romaji": "manga",
+          "hu": "manga, képregény"
+        },
+        {
+          "jp": "アニメ",
+          "romaji": "anime",
+          "hu": "anime"
+        },
+        {
+          "jp": "歌[うた]",
+          "romaji": "uta",
+          "hu": "ének, dal"
+        },
+        {
+          "jp": "絵[え]",
+          "romaji": "e",
+          "hu": "kép, festmény"
+        },
+        {
+          "jp": "料理[りょうり]",
+          "romaji": "ryōri",
+          "hu": "főzés"
+        },
+        {
+          "jp": "旅行[りょこう]",
+          "romaji": "ryokō",
+          "hu": "utazás"
+        },
+        {
+          "jp": "練習[れんしゅう]",
+          "romaji": "renshū",
+          "hu": "gyakorlás, edzés"
+        },
+        {
+          "jp": "試合[しあい]",
+          "romaji": "shiai",
+          "hu": "mérkőzés, verseny"
+        }
+      ]
+    },
+    {
+      "title": "Sportok",
+      "note": "A dzsúdó, a kendó, a karate és az aikidó Japánban született.",
+      "items": [
+        {
+          "jp": "サッカー",
+          "romaji": "sakkā",
+          "hu": "foci"
+        },
+        {
+          "jp": "テニス",
+          "romaji": "tenisu",
+          "hu": "tenisz"
+        },
+        {
+          "jp": "野球[やきゅう]",
+          "romaji": "yakyū",
+          "hu": "baseball"
+        },
+        {
+          "jp": "水泳[すいえい]",
+          "romaji": "suiei",
+          "hu": "úszás"
+        },
+        {
+          "jp": "柔道[じゅうどう]",
+          "romaji": "jūdō",
+          "hu": "dzsúdó"
+        },
+        {
+          "jp": "剣道[けんどう]",
+          "romaji": "kendō",
+          "hu": "kendó"
+        },
+        {
+          "jp": "空手[からて]",
+          "romaji": "karate",
+          "hu": "karate"
+        },
+        {
+          "jp": "合気道[あいきどう]",
+          "romaji": "aikidō",
+          "hu": "aikidó"
+        }
+      ]
+    },
+    {
+      "title": "Ételek, italok",
+      "items": [
+        {
+          "jp": "肉[にく]",
+          "romaji": "niku",
+          "hu": "hús"
+        },
+        {
+          "jp": "魚[さかな]",
+          "romaji": "sakana",
+          "hu": "hal"
+        },
+        {
+          "jp": "野菜[やさい]",
+          "romaji": "yasai",
+          "hu": "zöldség"
+        },
+        {
+          "jp": "果物[くだもの]",
+          "romaji": "kudamono",
+          "hu": "gyümölcs"
+        },
+        {
+          "jp": "お酒[さけ]",
+          "romaji": "o-sake",
+          "hu": "alkohol; szaké"
+        },
+        {
+          "jp": "甘[あま]いもの",
+          "romaji": "amai mono",
+          "hu": "édesség"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Idősebb és fiatalabb: 先輩[せんぱい] és 後輩[こうはい]",
+      "text": "A japán iskolában, szakkörben, munkahelyen mindenkinek tudnia kell, ki érkezett előbb. Aki akár csak egy évvel fölötted jár, az a <b>先輩[せんぱい]</b>-od: tisztelettel szólsz hozzá, köszönéskor meghajolsz előtte, és ő cserébe tanít, segít. Aki utánad jött, az a <b>後輩[こうはい]</b>-od. Ez a viszony a felső tagozatban kezdődik, a szakkörökben a legerősebb, és sokszor egy életen át megmarad."
+    },
+    {
+      "title": "Kör vagy klub?",
+      "text": "Az egyetemeken kétféle közösség működik. A <b>サークル</b> (kör) lazább, baráti társaság: a hangsúly az együttléten van. A <b>クラブ</b> vagy <b>部[ぶ]</b> (klub, szakosztály) komolyabb: rendszeres, kemény edzések, versenyek, szigorú rend. Egy sportklubban a heti hat edzés sem ritka; aki belép, az a szabadidejének nagy részét odaadja."
+    },
+    {
+      "title": "A nem, amit nem mondanak ki",
+      "text": "A japán beszélgetésben a nyílt visszautasítás udvariatlan, mert kellemetlen helyzetbe hozza a másikat. Ezért a „nem\" helyett <b>jelzéseket</b> használnak: ちょっと… (kicsit…), 考[かんが]えておきます (majd meggondolom), 難[むずか]しいですね (hát, ez nehéz). Ha ezeket hallod, az nemet jelent, és nem illik tovább erősködni."
+    }
+  ],
+  "reading": {
+    "title": "スポーツと音楽[おんがく]",
+    "titleHu": "Sport és zene",
+    "text": [
+      {
+        "jp": "アンナさんはスポーツが好[す]きです。",
+        "hu": "Anna szereti a sportot."
+      },
+      {
+        "jp": "テニスは上手[じょうず]ですが、水泳[すいえい]はあまり上手[じょうず]じゃありません。",
+        "hu": "Teniszezni jól tud, de úszni nem nagyon."
+      },
+      {
+        "jp": "よく土曜日[どようび]にケンさんとテニスをします。",
+        "hu": "Szombaton gyakran teniszezik Kennel."
+      },
+      {
+        "jp": "ケンさんはテニスがとても上手[じょうず]です。毎日[まいにち]練習[れんしゅう]しますから。",
+        "hu": "Ken nagyon jól teniszezik. Mert minden nap edz."
+      },
+      {
+        "jp": "ユイさんはスポーツがあまり好[す]きじゃありません。",
+        "hu": "Jui nem nagyon szereti a sportot.",
+        "par": true
+      },
+      {
+        "jp": "音楽[おんがく]が好[す]きです。ときどきコンサートに行[い]きます。",
+        "hu": "A zenét szereti. Néha koncertre megy."
+      },
+      {
+        "jp": "アンナさんは日本[にほん]の歌[うた]がぜんぜんわかりませんが、ユイさんといっしょによく聞[き]きます。",
+        "hu": "Anna egyáltalán nem érti a japán dalokat, de Juival együtt gyakran hallgatja őket."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Miben nem nagyon ügyes Anna?",
+        "a": "Az úszásban",
+        "wrong": [
+          "A teniszben",
+          "A fociban",
+          "Az éneklésben"
+        ],
+        "why": "水泳[すいえい]はあまり上手[じょうず]じゃありません: az あまり tagadással „nem nagyon\"."
+      },
+      {
+        "q": "Miért teniszezik Ken nagyon jól?",
+        "a": "Mert minden nap edz",
+        "wrong": [
+          "Mert szombatonként Annával játszik",
+          "Mert szereti a zenét",
+          "Mert gyakran jár meccsre"
+        ],
+        "why": "毎日[まいにち]練習[れんしゅう]しますから: a mondat végi から az okot adja meg."
+      },
+      {
+        "q": "Mit szeret Jui?",
+        "a": "A zenét",
+        "wrong": [
+          "A sportot",
+          "A teniszt",
+          "Az úszást"
+        ],
+        "why": "ユイさんはスポーツがあまり好[す]きじゃありません。音楽[おんがく]が好[す]きです."
+      },
+      {
+        "q": "Mit csinál Anna a japán dalokkal?",
+        "a": "Nem érti, de gyakran hallgatja őket",
+        "wrong": [
+          "Érti őket, de ritkán hallgatja",
+          "Nem érti, ezért nem hallgatja őket",
+          "Jól érti, és gyakran énekli őket"
+        ],
+        "why": "ぜんぜんわかりませんが、…よく聞[き]きます: a が itt „de\", a よく „gyakran\"."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Szeretem a zenét.\" Melyik partikula hiányzik?",
+      "jp": "音楽[おんがく]＿好[す]きです。",
+      "a": "が",
+      "wrong": [
+        "を",
+        "に",
+        "で"
+      ],
+      "why": "A 好[す]き melléknév, ezért a tárgya が-t kap."
+    },
+    {
+      "point": 3,
+      "q": "„Mert nincs időm.\" Mi hiányzik?",
+      "jp": "時間[じかん]がありません＿。",
+      "a": "から",
+      "wrong": [
+        "まで",
+        "か",
+        "も"
+      ],
+      "why": "Az ok mondata után から áll."
+    },
+    {
+      "point": 5,
+      "q": "Melyik mondat helyes?",
+      "a": "テレビはあまり見[み]ません。",
+      "wrong": [
+        "テレビはあまり見[み]ます。",
+        "テレビはぜんぜん見[み]ます。",
+        "テレビはよく見[み]ませんです。"
+      ],
+      "why": "Az あまり és a ぜんぜん mindig tagadó igével jár."
+    },
+    {
+      "point": 4,
+      "q": "„A húst szeretem, de a halat nem.\" Mi hiányzik?",
+      "jp": "肉[にく]は好[す]きです＿、魚[さかな]は好[す]きじゃありません。",
+      "a": "が",
+      "wrong": [
+        "から",
+        "と",
+        "も"
+      ],
+      "why": "A tagmondat végi が = „de\"."
+    },
+    {
+      "point": 5,
+      "q": "Mit jelent: ときどき料理[りょうり]をします。",
+      "a": "Néha főzök.",
+      "wrong": [
+        "Gyakran főzök.",
+        "Nem nagyon főzök.",
+        "Soha nem főzök."
+      ],
+      "why": "ときどき = néha."
+    },
+    {
+      "point": 1,
+      "q": "„Milyen sportot szeretsz?\" Mi hiányzik?",
+      "jp": "＿スポーツが好[す]きですか。",
+      "a": "どんな",
+      "wrong": [
+        "どうして",
+        "だれ",
+        "どこ"
+      ],
+      "why": "Főnév előtt „milyen\": どんな."
+    },
+    {
+      "point": 3,
+      "q": "„Miért nem mész el?\" Mi hiányzik?",
+      "jp": "＿行[い]きませんか。",
+      "a": "どうして",
+      "wrong": [
+        "どんな",
+        "だれの",
+        "なんの"
+      ],
+      "why": "Az okra どうして kérdez."
+    },
+    {
+      "point": 5,
+      "q": "Melyik mondat jelenti: „Alkoholt egyáltalán nem iszom.\"",
+      "a": "お酒[さけ]はぜんぜん飲[の]みません。",
+      "wrong": [
+        "お酒[さけ]はぜんぜん飲[の]みます。",
+        "お酒[さけ]はよく飲[の]みます。",
+        "お酒[さけ]はときどき飲[の]みます。"
+      ],
+      "why": "ぜんぜん + tagadó ige = egyáltalán nem."
+    },
+    {
+      "point": 5,
+      "q": "„A halat nem nagyon szeretem.\" Mi hiányzik?",
+      "jp": "魚[さかな]は＿好[す]きじゃありません。",
+      "a": "あまり",
+      "wrong": [
+        "よく",
+        "ときどき",
+        "どんな"
+      ],
+      "why": "Tagadással az あまり jelenti: „nem nagyon\"."
+    },
+    {
+      "point": 3,
+      "q": "Mit jelent: 日本[にほん]が好[す]きですから、日本語[にほんご]を勉強[べんきょう]します。",
+      "a": "Szeretem Japánt, ezért tanulok japánul.",
+      "wrong": [
+        "Japánul tanulok, de nem szeretem Japánt.",
+        "Japánból jöttem, és japánul tanulok.",
+        "Szeretnék Japánban tanulni."
+      ],
+      "why": "ok + から、következmény: „mert…, ezért…\"."
+    },
+    {
+      "point": 1,
+      "q": "Melyik mondatban jók a partikulák?",
+      "a": "わたしは音楽[おんがく]が好[す]きです。",
+      "wrong": [
+        "わたしは音楽[おんがく]を好[す]きです。",
+        "わたしが音楽[おんがく]は好[す]きます。",
+        "わたしは音楽[おんがく]に好[す]きです。"
+      ],
+      "why": "A 好[す]き melléknév: amit szeretsz, が-t kap, és a mondatot です zárja."
+    },
+    {
+      "point": 1,
+      "q": "Hogy mondod: „a kedvenc ételem\"?",
+      "a": "好[す]きな食[た]べ物[もの]",
+      "wrong": [
+        "好[す]きい食[た]べ物[もの]",
+        "好[す]きの食[た]べ物[もの]",
+        "好[す]き食[た]べ物[もの]"
+      ],
+      "why": "A 好[す]き な-melléknév: jelzőként な-val kapcsolódik a főnévhez."
+    },
+    {
+      "point": 3,
+      "q": "„Esik, ezért nem megyek.\" Hol áll a から?",
+      "a": "雨[あめ]ですから、行[い]きません。",
+      "wrong": [
+        "から雨[あめ]です、行[い]きません。",
+        "雨[あめ]です、行[い]きませんから。",
+        "雨[あめ]から、行[い]きませんです。"
+      ],
+      "why": "A から az okot kifejező tagmondat végén áll, a következmény utána jön."
+    },
+    {
+      "point": 2,
+      "q": "Azt mondják neked: 日本語[にほんご]が上手[じょうず]ですね。 Mi az illendő válasz?",
+      "a": "いいえ、まだまだです。",
+      "wrong": [
+        "はい、上手[じょうず]です。",
+        "はい、好[す]きです。",
+        "いいえ、きらいです。"
+      ],
+      "why": "A dicséretet szabadkozással fogadjuk: „ó, még messze vagyok attól\"."
+    },
+    {
+      "point": 2,
+      "q": "„Egy kicsit értek japánul.\" Melyik partikula hiányzik?",
+      "jp": "日本語[にほんご]＿少[すこ]しわかります。",
+      "a": "が",
+      "wrong": [
+        "を",
+        "に",
+        "で"
+      ],
+      "why": "A わかります mellett az, amit értesz, が-t kap."
+    },
+    {
+      "point": 2,
+      "q": "Mi a 知[し]っています tagadása?",
+      "a": "知[し]りません",
+      "wrong": [
+        "知[し]っていません",
+        "知[し]りないです",
+        "知[し]くないです"
+      ],
+      "why": "A tudás állapot (～ています), a nem-tudás egyszerű tény: 知[し]りません."
+    },
+    {
+      "q": "Szombatra hívnak, de nem érsz rá. Melyik a legudvariasabb válasz?",
+      "a": "すみません、土曜日[どようび]はちょっと…。",
+      "wrong": [
+        "いいえ、行[い]きません。",
+        "土曜日[どようび]はきらいです。",
+        "いいえ、好[す]きじゃありません。"
+      ],
+      "why": "A japán nem mondja ki a nemet: megnevezi a napot, és félbehagyja a mondatot."
+    },
+    {
+      "point": 4,
+      "q": "Mit jelent: 日本語[にほんご]は難[むずか]しいですが、おもしろいです。",
+      "a": "A japán nehéz, de érdekes.",
+      "wrong": [
+        "A japán nehéz, mert érdekes.",
+        "A japán nem nehéz, hanem érdekes.",
+        "A japán nehéz és unalmas."
+      ],
+      "why": "A tagmondat végi が ellentétet fejez ki: „de\"."
+    },
+    {
+      "q": "Ki a 先輩[せんぱい]?",
+      "a": "aki előbb érkezett az iskolába, szakkörbe, munkahelyre",
+      "wrong": [
+        "aki fiatalabb nálad",
+        "a tanár",
+        "az osztálytárs, aki veled egyidős"
+      ],
+      "why": "A 先輩[せんぱい] a fölötted járó; a fiatalabb a 後輩[こうはい]."
+    },
+    {
+      "point": 5,
+      "q": "„Mindig hétkor kelek.\" Melyik szó hiányzik?",
+      "jp": "＿七時[しちじ]に起[お]きます。",
+      "a": "いつも",
+      "wrong": [
+        "あまり",
+        "ぜんぜん",
+        "どうして"
+      ],
+      "why": "Az いつも = „mindig\"; az あまり és a ぜんぜん tagadó igét kérne."
+    }
+  ]
+}

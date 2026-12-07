@@ -1,0 +1,1320 @@
+{
+  "id": "l46",
+  "no": 46,
+  "book": "Dekiru 2",
+  "title": "Megbeszélés",
+  "lead": "Megismered a szelíd utasítást, a műveltető alak további használatait, megtanulsz többféle hangnemben engedélyt kérni — és megbeszélni egy nézeteltérést úgy, hogy mindkét fél jól jöjjön ki belőle.",
+  "cando": [
+    "Megbeszélsz egy nézeteltérést, és közös szabályt javasolsz.",
+    "Engedélyt kérsz barátnak, tanárnak, főnöknek — mindig a megfelelő hangnemben.",
+    "Elmondod, ki kiből milyen érzést váltott ki.",
+    "Rövid visszajelzésekkel mutatod, hogy figyelsz a másikra."
+  ],
+  "intro": [
+    "A félreértés után jön a megbeszélés. Ez a lecke ott folytatja, ahol az előző abbahagyta: hogyan hozod szóba, ami zavar, hogyan hallgatod meg a másikat, és hogyan állapodtok meg egy szabályban.",
+    "A nyelvtan a műveltető alakot viszi tovább. Megtanulod, mikor kap a személy <b>を</b>-t a に helyett, hogyan fejezed ki, hogy valaki megnevettetett vagy megharagított — és hogy a műveltetőből épül fel a japán <b>engedélykérés</b> is: a ～させてください szó szerint annyit tesz, „engedje, hogy megtegyem\". Ebből négy udvariassági fokozat lesz.",
+    "Mellette megismered a <b>～なさい</b> utasítást, amelyet a szülők és a tanárok használnak, és a japán beszélgetés egyik legfontosabb szokását: az <b>あいづち</b>-t, a hallgató rövid visszajelzéseit."
+  ],
+  "dialogue": {
+    "title": "Két lakótárs",
+    "scene": "Anna és Maria a nyelviskola kollégiumában lakik egy lakásban. Előző este feszült volt a hangulat; Anna szóba hozza.",
+    "lines": [
+      {
+        "who": "Anna",
+        "jp": "マリアさん、ちょっと話[はなし]をさせてくれない？",
+        "romaji": "Maria-san, chotto hanashi o sasete kurenai?",
+        "hu": "Maria, beszélhetnénk egy kicsit?"
+      },
+      {
+        "who": "Maria",
+        "jp": "うん、いいよ。どうしたの？",
+        "romaji": "Un, ii yo. Dō shita no?",
+        "hu": "Persze. Mi a baj?"
+      },
+      {
+        "who": "Anna",
+        "jp": "昨日[きのう]の夜[よる]、私[わたし]、何[なに]か怒[おこ]らせた？マリアさん、何[なに]も言[い]わずに部屋[へや]に入[はい]ってしまったから。",
+        "romaji": "Kinō no yoru, watashi, nanika okoraseta? Maria-san, nani mo iwazu ni heya ni haitte shimatta kara.",
+        "hu": "Tegnap este megharagítottalak valamivel? Egy szó nélkül bementél a szobádba."
+      },
+      {
+        "who": "Maria",
+        "jp": "ううん、怒[おこ]っていないよ。ただ、ちょっと…。",
+        "romaji": "Uun, okotte inai yo. Tada, chotto…",
+        "hu": "Nem, nem haragszom. Csak hát…"
+      },
+      {
+        "who": "Anna",
+        "jp": "何[なに]かあったら、聞[き]かせて。言[い]ってくれないと、わからないから。",
+        "romaji": "Nanika attara, kikasete. Itte kurenai to, wakaranai kara.",
+        "hu": "Ha van valami, mondd el! Ha nem szólsz, nem tudhatom."
+      },
+      {
+        "who": "Maria",
+        "jp": "じゃあ、言[い]うね。アンナさんは夜遅[よるおそ]くまで電話[でんわ]で話[はな]すでしょう？私[わたし]は朝[あさ]早[はや]いから、もう少[すこ]し静[しず]かにしてくれない？",
+        "romaji": "Jā, iu ne. Anna-san wa yoru osoku made denwa de hanasu deshō? Watashi wa asa hayai kara, mō sukoshi shizuka ni shite kurenai?",
+        "hu": "Jó, akkor elmondom. Te késő estig telefonálsz, ugye? Én korán kelek — nem lehetne egy kicsit halkabban?"
+      },
+      {
+        "who": "Anna",
+        "jp": "ああ、ごめん。気[き]がつかなかった。家族[かぞく]を心配[しんぱい]させたくなくて、毎晩[まいばん]電話[でんわ]しているんだ。",
+        "romaji": "Ā, gomen. Ki ga tsukanakatta. Kazoku o shinpai sasetaku nakute, maiban denwa shite iru n da.",
+        "hu": "Jaj, ne haragudj! Észre sem vettem. Nem akarom, hogy a családom aggódjon, ezért hívom őket minden este."
+      },
+      {
+        "who": "Maria",
+        "jp": "そうだったの。じゃあ、十時[じゅうじ]からは居間[いま]で話[はな]してくれる？",
+        "romaji": "Sō datta no. Jā, jūji kara wa ima de hanashite kureru?",
+        "hu": "Ja, értem. Akkor tíz után a nappaliban beszélnél?"
+      },
+      {
+        "who": "Anna",
+        "jp": "うん、そうする。私[わたし]からも一[ひと]つお願[ねが]いしていい？",
+        "romaji": "Un, sō suru. Watashi kara mo hitotsu onegai shite ii?",
+        "hu": "Jó, úgy lesz. Kérhetek én is valamit?"
+      },
+      {
+        "who": "Maria",
+        "jp": "もちろん。",
+        "romaji": "Mochiron.",
+        "hu": "Hát persze."
+      },
+      {
+        "who": "Anna",
+        "jp": "洗濯機[せんたくき]を使[つか]う日[ひ]を決[き]めさせて。いつも使[つか]えなくて、困[こま]っているの。",
+        "romaji": "Sentakuki o tsukau hi o kimesasete. Itsumo tsukaenakute, komatte iru no.",
+        "hu": "Hadd jelöljem ki, mely napokon mosok! Soha nem jutok a mosógéphez, és ez gond."
+      },
+      {
+        "who": "Maria",
+        "jp": "ごめん、ごめん。じゃあ、月[げつ]・水[すい]・金[きん]はアンナさんが使[つか]って。",
+        "romaji": "Gomen, gomen. Jā, getsu, sui, kin wa Anna-san ga tsukatte.",
+        "hu": "Bocsi, bocsi. Akkor hétfőn, szerdán és pénteken legyen a tiéd."
+      },
+      {
+        "who": "Anna",
+        "jp": "ありがとう。寮[りょう]の管理人[かんりにん]さんにも「けんかしないで、よく話[はな]し合[あ]いなさい」と言[い]われたしね。",
+        "romaji": "Arigatō. Ryō no kanrinin-san ni mo \"kenka shinaide, yoku hanashiainasai\" to iwareta shi ne.",
+        "hu": "Köszi. A gondnok is megmondta: „Ne veszekedjetek, beszéljétek meg!\""
+      },
+      {
+        "who": "Maria",
+        "jp": "本当[ほんとう]だね。これからは、何[なん]でも早[はや]めに言[い]うようにしよう。",
+        "romaji": "Hontō da ne. Kore kara wa, nan demo hayame ni iu yō ni shiyō.",
+        "hu": "Igaz. Mostantól mindent mondjunk meg idejében!"
+      }
+    ],
+    "notes": [
+      "Baráti engedélykérés: <b>話[はなし]をさせてくれない？</b> („megengednéd, hogy beszéljek?\"), <b>決[き]めさせて</b> („hadd döntsem el\").",
+      "Érzést kiváltó műveltető: <b>怒[おこ]らせた？</b> („megharagítottalak?\"), <b>心配[しんぱい]させたくなくて</b> („nem akarom, hogy aggódjanak\").",
+      "A <b>聞[き]かせて</b> szó szerint: „hadd halljam\" — vagyis „mondd el\".",
+      "A <b>話[はな]し合[あ]いなさい</b> a gondnok szava: felülről jövő, de nem durva utasítás. Anna csak idézi.",
+      "A kérés előtt mindketten megindokolják, mi a helyzetük (朝[あさ]早[はや]いから · 使[つか]えなくて) — az ok megelőzi a kérést.",
+      "A zárás: <b>言[い]うようにしよう</b> — „törekedjünk rá, hogy megmondjuk\" (43. lecke)."
+    ]
+  },
+  "points": [
+    {
+      "title": "～なさい",
+      "sub": "utasítás felülről",
+      "pattern": "ige ます-tő + なさい",
+      "body": "Szülő, tanár, edző mondja annak, akiért felel: határozott, de nem durva. Feladatok utasításaiban is ez áll (答[こた]えなさい).",
+      "more": [
+        "Képzése: az ige <b>ます-töve</b> + なさい: 食[た]べます → 食[た]べなさい, 書[か]きます → 書[か]きなさい, します → しなさい, 来[き]ます → 来[き]なさい.",
+        "Aki mondja, az <b>felelős</b> azért, akinek mondja: szülő, tanár, edző. Egyenrangúnak vagy felettesnek soha — kioktatásnak hatna.",
+        "A tankönyvek és vizsgák utasításai is ebben az alakban állnak: 答[こた]えなさい, 選[えら]びなさい, 書[か]きなさい.",
+        "Három mindennapi köszönés ugyanezt az alakot őrzi: <b>おやすみなさい</b> („pihenj!\"), <b>お帰[かえ]りなさい</b> („térj haza!\"), <b>ごめんなさい</b> („bocsáss meg!\")."
+      ],
+      "tables": [
+        {
+          "caption": "Felszólítás négy hangnemben",
+          "head": [
+            "Hangnem",
+            "Alak",
+            "Ki mondja?"
+          ],
+          "rows": [
+            [
+              "nyers parancs",
+              "はやく しろ。",
+              "edző, vészhelyzet"
+            ],
+            [
+              "utasítás felülről",
+              "はやく しなさい。",
+              "szülő, tanár"
+            ],
+            [
+              "baráti kérés",
+              "はやく して。",
+              "barát, családtag"
+            ],
+            [
+              "udvarias kérés",
+              "はやく して ください。",
+              "bárki"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "早[はや]く起[お]きなさい。",
+          "romaji": "Hayaku okinasai.",
+          "hu": "Kelj fel gyorsan!"
+        },
+        {
+          "jp": "宿題[しゅくだい]をしなさい。",
+          "romaji": "Shukudai o shinasai.",
+          "hu": "Csináld meg a leckét!"
+        },
+        {
+          "jp": "よく聞[き]きなさい。",
+          "romaji": "Yoku kikinasai.",
+          "hu": "Figyelj jól!"
+        },
+        {
+          "jp": "正[ただ]しい答[こた]えを一[ひと]つ選[えら]びなさい。",
+          "romaji": "Tadashii kotae o hitotsu erabinasai.",
+          "hu": "Válaszd ki az egyetlen helyes választ!"
+        },
+        {
+          "jp": "野菜[やさい]も食[た]べなさい。",
+          "romaji": "Yasai mo tabenasai.",
+          "hu": "A zöldséget is edd meg!"
+        },
+        {
+          "jp": "静[しず]かにしなさい。",
+          "romaji": "Shizuka ni shinasai.",
+          "hu": "Maradj csendben!"
+        },
+        {
+          "jp": "母[はは]に「早[はや]く寝[ね]なさい」と言[い]われました。",
+          "romaji": "Haha ni \"hayaku nenasai\" to iwaremashita.",
+          "hu": "Anyám rám szólt, hogy feküdjek le."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "先生[せんせい]、ここに座[すわ]りなさい。",
+          "good": "先生[せんせい]、こちらにお座[すわ]りください。",
+          "why": "A ～なさい csak felülről lefelé hangozhat el."
+        },
+        {
+          "bad": "早[はや]く食[た]べるなさい。",
+          "good": "早[はや]く食[た]べなさい。",
+          "why": "A なさい a ます-tőhöz járul, nem a szótári alakhoz."
+        }
+      ]
+    },
+    {
+      "title": "Műveltető mondat tárgy nélkül",
+      "sub": "elküld, hagy",
+      "pattern": "A は B を + tárgyatlan ige műveltető alakja",
+      "body": "Ha az igének nincs tárgya (行[い]く, 立[た]つ, 遊[あそ]ぶ), a cselekvésre késztetett személy <b>を</b>-t kap. A jelentés itt is lehet „kényszerít\" vagy „hagy\".",
+      "more": [
+        "A szabály egyszerű: ha az igének <b>van tárgya</b> (を), a személy に-t kap, mert egy mondatban nem áll két を. Ha <b>nincs tárgya</b>, a személy maga kapja a を-t.",
+        "A „hagy, enged\" jelentés itt gyakori: 遊[あそ]ばせます (hagyja játszani), 休[やす]ませます (hagyja pihenni).",
+        "Ebből a szerkezetből való az udvarias <b>お待[ま]たせしました</b> is: szó szerint „megvárakoztattam önt\"."
+      ],
+      "tables": [
+        {
+          "caption": "に vagy を?",
+          "head": [
+            "Az ige",
+            "A személy",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "tárgyas (van を)",
+              "に",
+              "こども<b>に</b> ほんを よませます。"
+            ],
+            [
+              "tárgyatlan (nincs を)",
+              "を",
+              "こども<b>を</b> こうえんで あそばせます。"
+            ],
+            [
+              "érzelmi ige",
+              "を",
+              "ともだち<b>を</b> わらわせます。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "先生[せんせい]は学生[がくせい]を立[た]たせました。",
+          "romaji": "Sensei wa gakusei o tatasemashita.",
+          "hu": "A tanár felállította a diákot."
+        },
+        {
+          "jp": "母[はは]は弟[おとうと]を買[か]い物[もの]に行[い]かせました。",
+          "romaji": "Haha wa otōto o kaimono ni ikasemashita.",
+          "hu": "Anyám elküldte az öcsémet vásárolni."
+        },
+        {
+          "jp": "子[こ]どもを公園[こうえん]で遊[あそ]ばせます。",
+          "romaji": "Kodomo o kōen de asobasemasu.",
+          "hu": "Hagyom a gyereket a parkban játszani."
+        },
+        {
+          "jp": "お待[ま]たせしました。",
+          "romaji": "O-matase shimashita.",
+          "hu": "Köszönöm a türelmét!"
+        },
+        {
+          "jp": "コーチは選手[せんしゅ]を毎日[まいにち]走[はし]らせます。",
+          "romaji": "Kōchi wa senshu o mainichi hashirasemasu.",
+          "hu": "Az edző mindennap futtatja a játékosokat."
+        },
+        {
+          "jp": "疲[つか]れているようだから、少[すこ]し休[やす]ませましょう。",
+          "romaji": "Tsukarete iru yō da kara, sukoshi yasumasemashō.",
+          "hu": "Fáradtnak látszik, hagyjuk egy kicsit pihenni."
+        },
+        {
+          "jp": "部長[ぶちょう]は田中[たなか]さんを大阪[おおさか]へ出張[しゅっちょう]させました。",
+          "romaji": "Buchō wa Tanaka-san o Ōsaka e shutchō sasemashita.",
+          "hu": "Az osztályvezető Oszakába küldte Tanakát kiküldetésre."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "母[はは]は弟[おとうと]を部屋[へや]を掃除[そうじ]させました。",
+          "good": "母[はは]は弟[おとうと]に部屋[へや]を掃除[そうじ]させました。",
+          "why": "Ha az igének már van を-s tárgya, a személy に-t kap."
+        }
+      ]
+    },
+    {
+      "title": "Érzést kiváltó műveltető",
+      "sub": "megnevettet, megharagít",
+      "pattern": "A は B を + 笑[わら]わせます / 心配[しんぱい]させます / 怒[おこ]らせます",
+      "body": "Érzelmet, önkéntelen reakciót jelentő igékkel a műveltető azt jelenti: valaki kiváltja a másikból. Az érintett személy <b>を</b>-t kap.",
+      "more": [
+        "Az ide tartozó igék: 笑[わら]う, 泣[な]く, 怒[おこ]る, 驚[おどろ]く, 喜[よろこ]ぶ, 悲[かな]しむ, 困[こま]る, 心配[しんぱい]する, びっくりする, がっかりする, 安心[あんしん]する. A személy mindig <b>を</b>-t kap.",
+        "Az alany nemcsak ember lehet: egy hír, egy esemény is kiválthat érzést.",
+        "Gyakran áll ～てしまいました alakban — hiszen többnyire akaratlanul történik: 怒[おこ]らせてしまいました.",
+        "A szándék tagadása: ～させたくないです („nem szeretném, hogy…\")."
+      ],
+      "tables": [
+        {
+          "caption": "Érzelem — és aki kiváltja",
+          "head": [
+            "Érzelem",
+            "Műveltető",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "わらう",
+              "わらわせる",
+              "megnevettet"
+            ],
+            [
+              "なく",
+              "なかせる",
+              "megríkat"
+            ],
+            [
+              "おこる",
+              "おこらせる",
+              "megharagít"
+            ],
+            [
+              "おどろく",
+              "おどろかせる",
+              "meglep"
+            ],
+            [
+              "よろこぶ",
+              "よろこばせる",
+              "megörvendeztet"
+            ],
+            [
+              "しんぱいする",
+              "しんぱいさせる",
+              "aggodalmat okoz"
+            ],
+            [
+              "がっかりする",
+              "がっかりさせる",
+              "csalódást okoz"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "冗談[じょうだん]を言[い]って、みんなを笑[わら]わせました。",
+          "romaji": "Jōdan o itte, minna o warawasemashita.",
+          "hu": "Viccelődtem, és megnevettettem mindenkit."
+        },
+        {
+          "jp": "両親[りょうしん]を心配[しんぱい]させたくないです。",
+          "romaji": "Ryōshin o shinpai sasetakunai desu.",
+          "hu": "Nem szeretném, hogy a szüleim aggódjanak."
+        },
+        {
+          "jp": "友[とも]だちを怒[おこ]らせてしまいました。",
+          "romaji": "Tomodachi o okorasete shimaimashita.",
+          "hu": "Megharagítottam a barátomat."
+        },
+        {
+          "jp": "びっくりさせないでよ。",
+          "romaji": "Bikkuri sasenaide yo.",
+          "hu": "Ne ijesztgess!"
+        },
+        {
+          "jp": "妹[いもうと]を泣[な]かせてしまいました。",
+          "romaji": "Imōto o nakasete shimaimashita.",
+          "hu": "Megríkattam a húgomat."
+        },
+        {
+          "jp": "合格[ごうかく]の知[し]らせは両親[りょうしん]を喜[よろこ]ばせました。",
+          "romaji": "Gōkaku no shirase wa ryōshin o yorokobasemashita.",
+          "hu": "A sikeres vizsga híre megörvendeztette a szüleimet."
+        },
+        {
+          "jp": "返事[へんじ]が遅[おく]れて、友[とも]だちをがっかりさせました。",
+          "romaji": "Henji ga okurete, tomodachi o gakkari sasemashita.",
+          "hu": "Későn válaszoltam, és csalódást okoztam a barátomnak."
+        }
+      ]
+    },
+    {
+      "title": "～させてください",
+      "sub": "hadd…",
+      "pattern": "műveltető ige て-alak + ください",
+      "body": "Engedélyt kérsz a saját cselekvésedhez: „engedje meg, hogy megtegyem\".",
+      "more": [
+        "A logikája: a ～させる „megengedi, hogy megtegyem\", a ～てください „kérem\". Együtt: „kérem, engedje meg, hogy megtegyem\". A cselekvő tehát <b>te vagy</b>.",
+        "Ez a döntő különbség a ～てください alakhoz képest, ahol a <b>másik</b> cselekszik.",
+        "Felajánlásként is jó: 私[わたし]に手伝[てつだ]わせてください („hadd segítsek\").",
+        "Baráti alakja a puszta て-alak: 休[やす]ませて, 見[み]させて, 言[い]わせて."
+      ],
+      "tables": [
+        {
+          "caption": "Ki cselekszik?",
+          "head": [
+            "Mondat",
+            "Ki teszi?",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "しゃしんを とって ください。",
+              "a másik",
+              "Fényképezzen, kérem!"
+            ],
+            [
+              "しゃしんを とらせて ください。",
+              "én",
+              "Hadd fényképezzek!"
+            ],
+            [
+              "しゃしんを みせて ください。",
+              "a másik",
+              "Mutassa meg a képet!"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "私[わたし]に払[はら]わせてください。",
+          "romaji": "Watashi ni harawasete kudasai.",
+          "hu": "Hadd fizessek én!"
+        },
+        {
+          "jp": "少[すこ]し考[かんが]えさせてください。",
+          "romaji": "Sukoshi kangaesasete kudasai.",
+          "hu": "Hadd gondolkodjam egy kicsit."
+        },
+        {
+          "jp": "今日[きょう]は早[はや]く帰[かえ]らせてください。",
+          "romaji": "Kyō wa hayaku kaerasete kudasai.",
+          "hu": "Engedje meg, hogy ma korábban hazamenjek."
+        },
+        {
+          "jp": "私[わたし]にも手伝[てつだ]わせてください。",
+          "romaji": "Watashi ni mo tetsudawasete kudasai.",
+          "hu": "Hadd segítsek én is!"
+        },
+        {
+          "jp": "一言[ひとこと]言[い]わせてください。",
+          "romaji": "Hitokoto iwasete kudasai.",
+          "hu": "Hadd mondjak egy szót!"
+        },
+        {
+          "jp": "ちょっと休[やす]ませて。",
+          "romaji": "Chotto yasumasete.",
+          "hu": "Hadd pihenjek egy kicsit!"
+        },
+        {
+          "jp": "その話[はなし]、聞[き]かせてください。",
+          "romaji": "Sono hanashi, kikasete kudasai.",
+          "hu": "Mesélje el, kérem!"
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "写真[しゃしん]を撮[と]ってください。",
+          "good": "写真[しゃしん]を撮[と]らせてください。",
+          "why": "Ha te akarsz fényképezni, ez hibás: a 撮[と]ってください azt jelenti, hogy a másik fényképezzen."
+        }
+      ]
+    },
+    {
+      "title": "～させていただけませんか",
+      "sub": "megengedné, hogy…?",
+      "pattern": "műveltető ige て-alak + いただけませんか / いただきます",
+      "body": "A legudvariasabb engedélykérés. Kijelentő alakja (<b>～させていただきます</b>) hivatalos bejelentés: „engedelmükkel megteszem\".",
+      "more": [
+        "Az いただく a „kap\" szerény igéje: a ～させていただけませんか szó szerint „megkaphatnám-e, hogy engedi?\". Még óvatosabb: ～させていただけないでしょうか.",
+        "A kijelentő <b>～させていただきます</b> bejelentés: „engedelmükkel megteszem\". Üzletben, hivatalban, előadáson állandóan hallod — a zárva tartó bolt ajtaján is ez áll.",
+        "Vigyázz a képzéssel: az 1. csoportban nincs さ. 読[よ]<b>ま</b>せていただきます a helyes; a 読[よ]<b>まさ</b>せていただきます gyakori, de hibás alak."
+      ],
+      "examples": [
+        {
+          "jp": "この部屋[へや]を使[つか]わせていただけませんか。",
+          "romaji": "Kono heya o tsukawasete itadakemasen ka.",
+          "hu": "Megengedné, hogy használjam ezt a termet?"
+        },
+        {
+          "jp": "写真[しゃしん]を撮[と]らせていただけませんか。",
+          "romaji": "Shashin o torasete itadakemasen ka.",
+          "hu": "Megengedné, hogy lefényképezzem?"
+        },
+        {
+          "jp": "それでは、始[はじ]めさせていただきます。",
+          "romaji": "Sore de wa, hajimesasete itadakimasu.",
+          "hu": "Akkor, ha megengedik, elkezdem."
+        },
+        {
+          "jp": "明日[あした]、休[やす]ませていただけませんか。",
+          "romaji": "Ashita, yasumasete itadakemasen ka.",
+          "hu": "Megengedné, hogy holnap szabadnapot vegyek ki?"
+        },
+        {
+          "jp": "少[すこ]し質問[しつもん]させていただけないでしょうか。",
+          "romaji": "Sukoshi shitsumon sasete itadakenai deshō ka.",
+          "hu": "Megengedné, hogy feltegyek néhány kérdést?"
+        },
+        {
+          "jp": "本日[ほんじつ]は休[やす]ませていただきます。",
+          "romaji": "Honjitsu wa yasumasete itadakimasu.",
+          "hu": "Ma zárva tartunk."
+        },
+        {
+          "jp": "自己紹介[じこしょうかい]させていただきます。",
+          "romaji": "Jikoshōkai sasete itadakimasu.",
+          "hu": "Engedjék meg, hogy bemutatkozzam."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "読[よ]まさせていただきます。",
+          "good": "読[よ]ませていただきます。",
+          "why": "Az 1. csoportú igénél a műveltető ～せる, nem ～させる."
+        }
+      ]
+    },
+    {
+      "title": "Engedélykérés négy hangnemben",
+      "sub": "baráttól a főnökig",
+      "pattern": "～(さ)せて · ～(さ)せてくれない？ · ～(さ)せてください · ～(さ)せていただけませんか",
+      "body": "Ugyanazt a kérést négyféleképp mondhatod el, attól függően, kihez szólsz. Az ige ugyanaz marad — a vége és a bevezető szó változik.",
+      "more": [
+        "A kérést <b>bevezető szó</b> készíti elő: barátnak 悪[わる]いけど („ne haragudj, de\"), ismerősnek és tanárnak すみませんが, főnöknek és ügyfélnek 申[もう]し訳[わけ]ありませんが.",
+        "A kérés előtt mondd meg az okot: ～ので、… Az indokolt kérés nem követelés.",
+        "A ちょっと és a 少[すこ]し kicsinyíti a kérést: „csak egy kicsit\"."
+      ],
+      "tables": [
+        {
+          "caption": "Az engedélykérés lépcsői",
+          "head": [
+            "Kinek?",
+            "Bevezető",
+            "Kérés"
+          ],
+          "rows": [
+            [
+              "közeli barát",
+              "—",
+              "つかわせて。"
+            ],
+            [
+              "barát, ismerős",
+              "悪[わる]いけど、",
+              "つかわせて くれない？"
+            ],
+            [
+              "tanár, idegen",
+              "すみませんが、",
+              "つかわせて ください。"
+            ],
+            [
+              "főnök, ügyfél",
+              "申[もう]し訳[わけ]ありませんが、",
+              "つかわせて いただけませんか。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "悪[わる]いけど、パソコンを使[つか]わせてくれない？",
+          "romaji": "Warui kedo, pasokon o tsukawasete kurenai?",
+          "hu": "Ne haragudj, használhatnám a gépedet?"
+        },
+        {
+          "jp": "すみませんが、ここで待[ま]たせてください。",
+          "romaji": "Sumimasen ga, koko de matasete kudasai.",
+          "hu": "Elnézést, hadd várjak itt!"
+        },
+        {
+          "jp": "申[もう]し訳[わけ]ありませんが、今日[きょう]は早退[そうたい]させていただけませんか。",
+          "romaji": "Mōshiwake arimasen ga, kyō wa sōtai sasete itadakemasen ka.",
+          "hu": "Nagyon sajnálom, de elmehetnék ma a munkaidő vége előtt?"
+        },
+        {
+          "jp": "熱[ねつ]があるので、今日[きょう]の練習[れんしゅう]は休[やす]ませてください。",
+          "romaji": "Netsu ga aru node, kyō no renshū wa yasumasete kudasai.",
+          "hu": "Lázas vagyok, hadd hagyjam ki a mai edzést!"
+        },
+        {
+          "jp": "私[わたし]にも一口[ひとくち]食[た]べさせて。",
+          "romaji": "Watashi ni mo hitokuchi tabesasete.",
+          "hu": "Hadd kóstoljam meg én is!"
+        }
+      ],
+      "tip": "Előbb az ok, aztán a kérés: ～ので、～させていただけませんか。"
+    },
+    {
+      "title": "～させてくれます",
+      "sub": "megengedi nekem",
+      "pattern": "A が (私[わたし]に / を) + műveltető ige て-alak + くれます",
+      "body": "Valaki megengedi, lehetővé teszi, hogy megtegyek valamit, és ezért hálás vagyok.",
+      "more": [
+        "A műveltetőhöz az adás-kapás igéi is hozzátehetők, és ettől lesz világos, ki kinek enged. <b>～させてくれます</b>: ő megengedi nekem. <b>～させてあげます</b>: én megengedem neki. <b>～させてもらいます</b>: megkapom az engedélyt.",
+        "A puszta műveltető semleges vagy kényszerítő; a ～てくれる hálát tesz hozzá. 父[ちち]は私[わたし]に英語[えいご]を習[なら]わせました: apám taníttatott — akartam vagy sem. 習[なら]わせてくれました: megadta a lehetőséget, és örülök neki.",
+        "Tagadva: ～させてくれません — „nem engedi (pedig szeretném)\"."
+      ],
+      "tables": [
+        {
+          "caption": "Ki enged kinek?",
+          "head": [
+            "Alak",
+            "Jelentés",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～させて くれます",
+              "ő megengedi nekem",
+              "ちちが つかわせて くれました。"
+            ],
+            [
+              "～させて あげます",
+              "én megengedem neki",
+              "おとうとに つかわせて あげました。"
+            ],
+            [
+              "～させて もらいます",
+              "engedélyt kapok",
+              "せんぱいに つかわせて もらいました。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "父[ちち]は私[わたし]を留学[りゅうがく]させてくれました。",
+          "romaji": "Chichi wa watashi o ryūgaku sasete kuremashita.",
+          "hu": "Apám megengedte, hogy külföldön tanuljak."
+        },
+        {
+          "jp": "先生[せんせい]が早[はや]く帰[かえ]らせてくれました。",
+          "romaji": "Sensei ga hayaku kaerasete kuremashita.",
+          "hu": "A tanár megengedte, hogy korábban hazamenjek."
+        },
+        {
+          "jp": "友[とも]だちが新[あたら]しいゲームを使[つか]わせてくれました。",
+          "romaji": "Tomodachi ga atarashii gēmu o tsukawasete kuremashita.",
+          "hu": "A barátom megengedte, hogy kipróbáljam az új játékát."
+        },
+        {
+          "jp": "両親[りょうしん]は一人[ひとり]で旅行[りょこう]させてくれません。",
+          "romaji": "Ryōshin wa hitori de ryokō sasete kuremasen.",
+          "hu": "A szüleim nem engednek egyedül utazni."
+        },
+        {
+          "jp": "子[こ]どもに好[す]きな本[ほん]を選[えら]ばせてあげました。",
+          "romaji": "Kodomo ni suki na hon o erabasete agemashita.",
+          "hu": "Hagytam, hogy a gyerek válassza ki, melyik könyv tetszik neki."
+        },
+        {
+          "jp": "先輩[せんぱい]にコンピューターを使[つか]わせてもらいました。",
+          "romaji": "Senpai ni konpyūtā o tsukawasete moraimashita.",
+          "hu": "A szenpaim megengedte, hogy használjam a számítógépét."
+        },
+        {
+          "jp": "祖母[そぼ]は私[わたし]に着物[きもの]を着[き]させてくれました。",
+          "romaji": "Sobo wa watashi ni kimono o kisasete kuremashita.",
+          "hu": "A nagymamám megengedte, hogy felvegyem a kimonóját."
+        }
+      ]
+    },
+    {
+      "title": "あいづち",
+      "sub": "jelzed, hogy figyelsz",
+      "pattern": "はい · ええ · そうですか · そうですね · なるほど · へえ",
+      "body": "A japán beszélgetésben a hallgató sem hallgat: néhány másodpercenként rövid szóval, bólintással jelzi, hogy követi a másikat. Ezek az あいづち-k. Nélkülük a beszélő elbizonytalanodik: azt hiszi, nem figyelsz, vagy megbántódtál.",
+      "more": [
+        "Az あいづち <b>nem egyetértés</b>: a はい itt annyit tesz, „hallom, értem\" — nem azt, hogy „igen, úgy van\".",
+        "A hanglejtés számít: az ereszkedő そうですか tudomásulvétel („értem\"), az emelkedő kétely vagy meglepetés („tényleg?\").",
+        "Telefonban még sűrűbb: ha sokáig hallgatsz, a másik megkérdezi: もしもし？",
+        "Udvarias és baráti változata is van — ugyanaz a jelzés, más hangnemben."
+      ],
+      "tables": [
+        {
+          "caption": "A leggyakoribb visszajelzések",
+          "head": [
+            "Mit jelez?",
+            "Udvarias",
+            "Baráti"
+          ],
+          "rows": [
+            [
+              "figyelek",
+              "はい。/ ええ。",
+              "うん。"
+            ],
+            [
+              "értem",
+              "そうですか。",
+              "そっか。/ そうなんだ。"
+            ],
+            [
+              "egyetértek",
+              "そうですね。",
+              "そうだね。"
+            ],
+            [
+              "meglep",
+              "へえ、そうなんですか。",
+              "へえ。/ えー。"
+            ],
+            [
+              "most értettem meg",
+              "なるほど。",
+              "なるほどね。"
+            ],
+            [
+              "tényleg?",
+              "本当[ほんとう]ですか。",
+              "ほんと？"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "「昨日[きのう]、財布[さいふ]をなくしたんです。」「えっ、本当[ほんとう]ですか。」",
+          "romaji": "\"Kinō, saifu o nakushita n desu.\" \"E, hontō desu ka.\"",
+          "hu": "„Tegnap elvesztettem a pénztárcámat.\" „Jaj, tényleg?\""
+        },
+        {
+          "jp": "「でも、駅[えき]に届[とど]いていました。」「そうですか。よかったですね。」",
+          "romaji": "\"Demo, eki ni todoite imashita.\" \"Sō desu ka. Yokatta desu ne.\"",
+          "hu": "„De leadták az állomáson.\" „Értem. De jó!\""
+        },
+        {
+          "jp": "「日本[にほん]では、よく戻[もど]ってくるそうです。」「へえ、そうなんですか。」",
+          "romaji": "\"Nihon de wa, yoku modotte kuru sō desu.\" \"Hē, sō na n desu ka.\"",
+          "hu": "„Japánban állítólag gyakran visszakerül.\" „Nahát, tényleg?\""
+        },
+        {
+          "jp": "「だから、名前[なまえ]を書[か]いておくといいですよ。」「なるほど。」",
+          "romaji": "\"Dakara, namae o kaite oku to ii desu yo.\" \"Naruhodo.\"",
+          "hu": "„Ezért érdemes ráírni a neved.\" „Ja, értem már.\""
+        }
+      ],
+      "tip": "Bólints is hozzá: az あいづち fele mozdulat."
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "ちょっと話[はな]したいことがあるんですが。",
+      "romaji": "Chotto hanashitai koto ga aru n desu ga.",
+      "hu": "Szeretnék megbeszélni valamit."
+    },
+    {
+      "jp": "何[なに]かあったら、言[い]ってください。",
+      "romaji": "Nanika attara, itte kudasai.",
+      "hu": "Ha bármi van, szóljon!"
+    },
+    {
+      "jp": "お待[ま]たせしてすみません。",
+      "romaji": "O-matase shite sumimasen.",
+      "hu": "Elnézést, hogy megvárakoztattam."
+    },
+    {
+      "jp": "ルールを決[き]めましょう。",
+      "romaji": "Rūru o kimemashō.",
+      "hu": "Állapodjunk meg a szabályokban!"
+    },
+    {
+      "jp": "お互[たが]いに気[き]をつけましょう。",
+      "romaji": "O-tagai ni ki o tsukemashō.",
+      "hu": "Figyeljünk oda egymásra!"
+    },
+    {
+      "jp": "言[い]ってくれて、ありがとう。",
+      "romaji": "Itte kurete, arigatō.",
+      "hu": "Köszönöm, hogy szóltál."
+    },
+    {
+      "jp": "気[き]がつきませんでした。",
+      "romaji": "Ki ga tsukimasen deshita.",
+      "hu": "Nem vettem észre."
+    },
+    {
+      "jp": "これからは気[き]をつけます。",
+      "romaji": "Kore kara wa ki o tsukemasu.",
+      "hu": "Mostantól odafigyelek."
+    },
+    {
+      "jp": "私[わたし]からも一[ひと]つお願[ねが]いしていいですか。",
+      "romaji": "Watashi kara mo hitotsu onegai shite ii desu ka.",
+      "hu": "Kérhetek én is valamit?"
+    },
+    {
+      "jp": "申[もう]し訳[わけ]ありませんでした。",
+      "romaji": "Mōshiwake arimasen deshita.",
+      "hu": "Nagyon sajnálom, elnézést kérek.",
+      "note": "A legudvariasabb bocsánatkérés."
+    }
+  ],
+  "words": [
+    {
+      "title": "Megbeszélés",
+      "items": [
+        {
+          "jp": "話[はな]し合[あ]い",
+          "romaji": "hanashiai",
+          "hu": "megbeszélés"
+        },
+        {
+          "jp": "話[はな]し合[あ]います",
+          "romaji": "hanashiaimasu",
+          "hu": "megbeszél, megtárgyal"
+        },
+        {
+          "jp": "決[き]めます",
+          "romaji": "kimemasu",
+          "hu": "eldönt, megállapodik"
+        },
+        {
+          "jp": "お互[たが]いに",
+          "romaji": "o-tagai ni",
+          "hu": "kölcsönösen, egymásra"
+        },
+        {
+          "jp": "我慢[がまん]します",
+          "romaji": "gaman shimasu",
+          "hu": "tűr, türtőzteti magát"
+        },
+        {
+          "jp": "違[ちが]い",
+          "romaji": "chigai",
+          "hu": "különbség"
+        },
+        {
+          "jp": "察[さっ]します",
+          "romaji": "sasshimasu",
+          "hu": "megsejt, kitalál"
+        },
+        {
+          "jp": "態度[たいど]",
+          "romaji": "taido",
+          "hu": "viselkedés, hozzáállás"
+        },
+        {
+          "jp": "表情[ひょうじょう]",
+          "romaji": "hyōjō",
+          "hu": "arckifejezés"
+        },
+        {
+          "jp": "けんかします",
+          "romaji": "kenka shimasu",
+          "hu": "veszekszik"
+        }
+      ]
+    },
+    {
+      "title": "Az érzelmek igéi",
+      "note": "Ezekből lesz az érzést kiváltó műveltető.",
+      "items": [
+        {
+          "jp": "笑[わら]います",
+          "romaji": "waraimasu",
+          "hu": "nevet"
+        },
+        {
+          "jp": "泣[な]きます",
+          "romaji": "nakimasu",
+          "hu": "sír"
+        },
+        {
+          "jp": "怒[おこ]ります",
+          "romaji": "okorimasu",
+          "hu": "megharagszik"
+        },
+        {
+          "jp": "驚[おどろ]きます",
+          "romaji": "odorokimasu",
+          "hu": "meglepődik"
+        },
+        {
+          "jp": "喜[よろこ]びます",
+          "romaji": "yorokobimasu",
+          "hu": "örül"
+        },
+        {
+          "jp": "悲[かな]しみます",
+          "romaji": "kanashimimasu",
+          "hu": "szomorkodik"
+        },
+        {
+          "jp": "がっかりします",
+          "romaji": "gakkari shimasu",
+          "hu": "csalódik"
+        },
+        {
+          "jp": "安心[あんしん]します",
+          "romaji": "anshin shimasu",
+          "hu": "megnyugszik"
+        }
+      ]
+    },
+    {
+      "title": "A feladatok nyelve",
+      "note": "Tankönyvben, vizsgán ilyen utasításokkal találkozol.",
+      "items": [
+        {
+          "jp": "問題[もんだい]",
+          "romaji": "mondai",
+          "hu": "feladat"
+        },
+        {
+          "jp": "質問[しつもん]",
+          "romaji": "shitsumon",
+          "hu": "kérdés"
+        },
+        {
+          "jp": "答[こた]え",
+          "romaji": "kotae",
+          "hu": "válasz"
+        },
+        {
+          "jp": "正[ただ]しい",
+          "romaji": "tadashii",
+          "hu": "helyes"
+        },
+        {
+          "jp": "適当[てきとう]な",
+          "romaji": "tekitō na",
+          "hu": "megfelelő, odaillő"
+        },
+        {
+          "jp": "選[えら]びなさい",
+          "romaji": "erabinasai",
+          "hu": "válaszd ki!"
+        },
+        {
+          "jp": "書[か]きなさい",
+          "romaji": "kakinasai",
+          "hu": "írd le!"
+        },
+        {
+          "jp": "直[なお]しなさい",
+          "romaji": "naoshinasai",
+          "hu": "javítsd ki!"
+        },
+        {
+          "jp": "線[せん]を引[ひ]きなさい",
+          "romaji": "sen o hikinasai",
+          "hu": "húzd alá!"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Szavak nélkül: 以心伝心[いしんでんしん]",
+      "text": "A japán beszélgetésben sok minden kimondatlan marad. Az eszmény az <b>以心伝心[いしんでんしん]</b>: a szív szavak nélkül is átadja, amit érez. A hallgató dolga, hogy az arcból, a hangból, a helyzetből <b>megsejtse</b> (察[さっ]する), mit szeretne a másik — a beszélő pedig véleménye előtt végiggondolja, hogyan fog esni a szava. Aki más kultúrából jön, annak ez eleinte rejtvény. Vegyes társaságban a japánok is egyre gyakrabban mondják: amit nem mondasz ki, azt nem lehet tudni."
+    },
+    {
+      "title": "A bocsánatkérés",
+      "text": "Ha kárt vagy kellemetlenséget okoztál, Japánban először bocsánatot kérsz — magyarázkodás nélkül. Az ok részletezése könnyen kifogásnak hat. Az 申[もう]し訳[わけ]ありません szó szerint azt jelenti: „nincs mentségem\". Komolyabb esetben a bocsánatkérést többször megismétlik, a kárt megtérítik, és gyakran egy doboz süteménnyel keresik fel a másikat. A cél nem annyira a felelős megnevezése, mint a kapcsolat helyreállítása."
+    },
+    {
+      "title": "„Hiányzol\" — japánul",
+      "text": "Vannak mondatok, amelyeket nem lehet szóról szóra átültetni. A „hiányzol\"-ra nincs egyetlen japán szó: körül kell írni — 会[あ]いたい („találkozni szeretnék veled\") vagy いなくてさびしい („magányos vagyok nélküled\"). Az érzés ugyanaz, a kifejezése más: japánul az erős érzelmeket ritkábban mondják ki egyenesen, inkább a helyzetre bízzák."
+    },
+    {
+      "title": "Ölelés helyett meghajlás",
+      "text": "Japánban a köszönés testi érintés nélkül történik: kézfogás, puszi, ölelés helyett meghajolnak. Ez a közeli kapcsolatokra is igaz — évek után viszontlátott családtagok sem feltétlenül ölelik meg egymást a repülőtéren. Aki magyar szokás szerint puszit ad, zavarba hozhatja a másikat. A szeretet jele itt inkább a gondoskodás: egy csésze tea, egy becsomagolt útravaló."
+    }
+  ],
+  "reading": {
+    "title": "店長[てんちょう]との相談[そうだん]",
+    "titleHu": "Megbeszélés az üzletvezetővel",
+    "text": [
+      {
+        "jp": "わたしは週[しゅう]に三回[さんかい]、本屋[ほんや]でアルバイトをしています。",
+        "hu": "Hetente háromszor könyvesboltban dolgozom."
+      },
+      {
+        "jp": "店長[てんちょう]はやさしい人[ひと]で、わたしにいろいろな仕事[しごと]をさせてくれます。",
+        "hu": "Az üzletvezető kedves ember, sokféle munkát rám bíz."
+      },
+      {
+        "jp": "でも、来月[らいげつ]は試験[しけん]があります。両親[りょうしん]を心配[しんぱい]させたくないので、勉強[べんきょう]しなければなりません。",
+        "hu": "De jövő hónapban vizsgám van. Nem szeretném aggasztani a szüleimet, ezért tanulnom kell.",
+        "par": true
+      },
+      {
+        "jp": "それで、店長[てんちょう]に相談[そうだん]しました。",
+        "hu": "Ezért megbeszéltem az üzletvezetővel."
+      },
+      {
+        "jp": "「来月[らいげつ]は週[しゅう]に一回[いっかい]だけ働[はたら]かせていただけませんか。」",
+        "hu": "„Megengedné, hogy jövő hónapban csak heti egyszer dolgozzam?\""
+      },
+      {
+        "jp": "店長[てんちょう]は「いいですよ。試験[しけん]のほうが大事[だいじ]です。しっかり勉強[べんきょう]しなさい」と言[い]ってくれました。",
+        "hu": "Az üzletvezető azt mondta: „Rendben. A vizsga fontosabb. Tanulj rendesen!\"",
+        "par": true
+      },
+      {
+        "jp": "「そのかわり、試験[しけん]が終[お]わったら、土曜日[どようび]も来[こ]させてください。」",
+        "hu": "„Cserébe a vizsga után hadd jöjjek szombaton is!\""
+      },
+      {
+        "jp": "店長[てんちょう]は笑[わら]って、「それは助[たす]かります」と言[い]いました。",
+        "hu": "Az üzletvezető nevetett: „Az nagy segítség lesz.\""
+      }
+    ],
+    "words": [
+      {
+        "jp": "店長[てんちょう]",
+        "hu": "üzletvezető"
+      },
+      {
+        "jp": "いろいろな",
+        "hu": "sokféle"
+      },
+      {
+        "jp": "心配[しんぱい]します",
+        "hu": "aggódik"
+      },
+      {
+        "jp": "相談[そうだん]します",
+        "hu": "megbeszél, tanácsot kér"
+      },
+      {
+        "jp": "大事[だいじ]",
+        "hu": "fontos"
+      },
+      {
+        "jp": "しっかり",
+        "hu": "rendesen, alaposan"
+      },
+      {
+        "jp": "そのかわり",
+        "hu": "cserébe"
+      },
+      {
+        "jp": "助[たす]かります",
+        "hu": "nagy segítség"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Milyen gyakran dolgozik most Anna?",
+        "a": "Hetente háromszor",
+        "wrong": [
+          "Hetente egyszer",
+          "Minden nap",
+          "Csak szombaton"
+        ],
+        "why": "週[しゅう]に三回[さんかい]、本屋[ほんや]でアルバイトをしています."
+      },
+      {
+        "q": "Miért akar jövő hónapban kevesebbet dolgozni?",
+        "a": "Mert vizsgája lesz",
+        "wrong": [
+          "Mert elutazik",
+          "Mert megbetegedett",
+          "Mert másik munkát talált"
+        ],
+        "why": "来月[らいげつ]は試験[しけん]があります。両親[りょうしん]を心配[しんぱい]させたくないので…: az érzést kiváltó műveltetőnél az érintett を-t kap."
+      },
+      {
+        "q": "Mit kért Anna az üzletvezetőtől?",
+        "a": "Hogy jövő hónapban csak heti egyszer dolgozhasson",
+        "wrong": [
+          "Hogy jövő hónaptól több fizetést kapjon",
+          "Hogy egy hónapig egyáltalán ne kelljen bejönnie",
+          "Hogy munka közben a boltban tanulhasson"
+        ],
+        "why": "週[しゅう]に一回[いっかい]だけ働[はたら]かせていただけませんか: a ～させていただけませんか nagyon udvarias engedélykérés."
+      },
+      {
+        "q": "Mit ajánlott fel Anna cserébe?",
+        "a": "Hogy a vizsga után szombaton is bejön",
+        "wrong": [
+          "Hogy maga helyett hoz egy barátot",
+          "Hogy egy hétig ingyen dolgozik",
+          "Hogy esténként tovább marad"
+        ],
+        "why": "試験[しけん]が終[お]わったら、土曜日[どようび]も来[こ]させてください: a ～させてください = „engedje meg, hogy…\"."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Kelj fel gyorsan!\" (szülő a gyereknek) Mi hiányzik?",
+      "jp": "早[はや]く起[お]き＿。",
+      "a": "なさい",
+      "wrong": [
+        "ください",
+        "なら",
+        "ながら"
+      ],
+      "why": "Utasítás felülről: ます-tő + なさい."
+    },
+    {
+      "point": 3,
+      "q": "„Megnevettettem mindenkit.\" Mi hiányzik?",
+      "jp": "みんな＿笑[わら]わせました。",
+      "a": "を",
+      "wrong": [
+        "に",
+        "が",
+        "で"
+      ],
+      "why": "Érzést kiváltó műveltetőnél az érintett を-t kap."
+    },
+    {
+      "point": 4,
+      "q": "„Hadd fizessek én!\" Mi hiányzik?",
+      "jp": "私[わたし]に払[はら]わ＿ください。",
+      "a": "せて",
+      "wrong": [
+        "れて",
+        "して",
+        "させられて"
+      ],
+      "why": "払[はら]う → 払[はら]わせる → 払[はら]わせてください."
+    },
+    {
+      "point": 4,
+      "q": "„Hadd gondolkodjam egy kicsit.\" Mi hiányzik?",
+      "jp": "少[すこ]し＿ください。",
+      "a": "考[かんが]えさせて",
+      "wrong": [
+        "考[かんが]えて",
+        "考[かんが]えられて",
+        "考[かんが]えせて"
+      ],
+      "why": "A 考[かんが]える 2. csoportú: 考[かんが]えさせて."
+    },
+    {
+      "point": 5,
+      "q": "Melyik a legudvariasabb engedélykérés?",
+      "a": "使[つか]わせていただけませんか。",
+      "wrong": [
+        "使[つか]ってもいい？",
+        "使[つか]わせて。",
+        "使[つか]いたいです。"
+      ],
+      "why": "～させていただけませんか: a legtiszteletteljesebb forma."
+    },
+    {
+      "point": 7,
+      "q": "Mit jelent: 父[ちち]は私[わたし]を留学[りゅうがく]させてくれました。",
+      "a": "Apám megengedte, hogy külföldön tanuljak.",
+      "wrong": [
+        "Apám külföldön tanult helyettem.",
+        "Apám megtiltotta, hogy külföldön tanuljak.",
+        "Apámat külföldre küldtem tanulni."
+      ],
+      "why": "～させてくれました: megengedte nekem, és hálás vagyok érte."
+    },
+    {
+      "point": 5,
+      "q": "Mit jelent: それでは、始[はじ]めさせていただきます。",
+      "a": "Akkor, ha megengedik, elkezdem.",
+      "wrong": [
+        "Akkor kérem, kezdjék el.",
+        "Akkor el kellett kezdenem.",
+        "Akkor megengedem, hogy elkezdjék."
+      ],
+      "why": "～させていただきます: udvarias bejelentés a saját cselekvésemről."
+    },
+    {
+      "point": 2,
+      "q": "„Anyám elküldte az öcsémet vásárolni.\" Mi hiányzik?",
+      "jp": "母[はは]は弟[おとうと]を買[か]い物[もの]に＿。",
+      "a": "行[い]かせました",
+      "wrong": [
+        "行[い]かれました",
+        "行[い]けました",
+        "行[い]きさせました"
+      ],
+      "why": "行[い]く → 行[い]かせます."
+    },
+    {
+      "point": 1,
+      "q": "Ki mondja leginkább: 宿題[しゅくだい]をしなさい。",
+      "a": "Szülő a gyerekének.",
+      "wrong": [
+        "Diák a tanárának.",
+        "Eladó a vásárlónak.",
+        "Beosztott a főnökének."
+      ],
+      "why": "A なさい felülről lefelé irányuló utasítás."
+    },
+    {
+      "point": 3,
+      "q": "„Megharagítottam a barátomat.\" Mi hiányzik?",
+      "jp": "友[とも]だちを＿しまいました。",
+      "a": "怒[おこ]らせて",
+      "wrong": [
+        "怒[おこ]られて",
+        "怒[おこ]って",
+        "怒[おこ]れて"
+      ],
+      "why": "怒[おこ]る → 怒[おこ]らせる: kiváltottam belőle."
+    },
+    {
+      "point": 1,
+      "q": "Mi a 食[た]べます ～なさい alakja?",
+      "a": "食[た]べなさい",
+      "wrong": [
+        "食[た]べるなさい",
+        "食[た]べてなさい",
+        "食[た]べろなさい"
+      ],
+      "why": "ます-tő + なさい."
+    },
+    {
+      "point": 2,
+      "q": "„A tanár felállította a diákot.\" Mi hiányzik?",
+      "jp": "先生[せんせい]は学生[がくせい]＿立[た]たせました。",
+      "a": "を",
+      "wrong": [
+        "に",
+        "が",
+        "で"
+      ],
+      "why": "Tárgyatlan igénél a személy を-t kap."
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent szó szerint: お待[ま]たせしました。",
+      "a": "Megvárakoztattam önt.",
+      "wrong": [
+        "Vártam önre.",
+        "Várjon, kérem!",
+        "Nem kell várnia."
+      ],
+      "why": "A 待[ま]たせる a 待[ま]つ műveltető alakja."
+    },
+    {
+      "point": 4,
+      "q": "Te szeretnél fényképezni. Mit mondasz?",
+      "a": "写真[しゃしん]を撮[と]らせてください。",
+      "wrong": [
+        "写真[しゃしん]を撮[と]ってください。",
+        "写真[しゃしん]を撮[と]られてください。",
+        "写真[しゃしん]を撮[と]りなさい。"
+      ],
+      "why": "～させてください: engedje, hogy én tegyem."
+    },
+    {
+      "point": 5,
+      "q": "Melyik alak helyes?",
+      "a": "読[よ]ませていただきます。",
+      "wrong": [
+        "読[よ]まさせていただきます。",
+        "読[よ]みさせていただきます。",
+        "読[よ]められていただきます。"
+      ],
+      "why": "Az 1. csoportú igénél a műveltető ～せる: 読[よ]ませる."
+    },
+    {
+      "point": 5,
+      "q": "Mit jelent a bolt ajtaján: 本日[ほんじつ]は休[やす]ませていただきます。",
+      "a": "Ma zárva tartunk.",
+      "wrong": [
+        "Ma pihenhet nálunk.",
+        "Ma engedélyt kérünk.",
+        "Ma nyitva vagyunk."
+      ],
+      "why": "～させていただきます: udvarias bejelentés."
+    },
+    {
+      "point": 6,
+      "q": "A barátod gépét szeretnéd használni. Melyik illik?",
+      "a": "悪[わる]いけど、使[つか]わせてくれない？",
+      "wrong": [
+        "申[もう]し訳[わけ]ありませんが、使[つか]わせていただけませんか。",
+        "使[つか]いなさい。",
+        "使[つか]わせろ。"
+      ],
+      "why": "Barátnak: 悪[わる]いけど + ～させてくれない？"
+    },
+    {
+      "point": 8,
+      "q": "Mit jelez beszélgetés közben az ereszkedő hanglejtésű そうですか。?",
+      "a": "Tudomásul vettem, értem.",
+      "wrong": [
+        "Nem hiszem el.",
+        "Teljesen egyetértek.",
+        "Kérlek, ismételd meg!"
+      ],
+      "why": "Az あいづち azt jelzi, hogy figyelsz — nem azt, hogy egyetértesz."
+    },
+    {
+      "point": 7,
+      "q": "Mit jelent: 両親[りょうしん]は一人[ひとり]で旅行[りょこう]させてくれません。",
+      "a": "A szüleim nem engednek egyedül utazni.",
+      "wrong": [
+        "A szüleim nem utaznak egyedül.",
+        "A szüleim egyedül küldenek utazni.",
+        "A szüleimet nem engedem egyedül utazni."
+      ],
+      "why": "～させてくれません: nem engedi (pedig szeretném)."
+    },
+    {
+      "point": 1,
+      "q": "Melyik köszönés őrzi a ～なさい alakot?",
+      "a": "おやすみなさい",
+      "wrong": [
+        "おはようございます",
+        "こんにちは",
+        "さようなら"
+      ],
+      "why": "おやすみなさい: szó szerint „pihenj!\"."
+    }
+  ]
+}

@@ -1,0 +1,1017 @@
+{
+  "id": "l17",
+  "no": 17,
+  "book": "Dekiru 1",
+  "title": "Szabad és tilos",
+  "lead": "Megmondod, mikor mit csinálsz, bejelentkezel egy szállodába, megérted és elmondod, mi szabad és mi tilos, és két állítást egy mondatba kötsz.",
+  "cando": [
+    "Megmondod, mit teszel egy adott helyzetben vagy időpontban.",
+    "Engedélyt kérsz, megadod vagy udvariasan megtagadod.",
+    "Megérted a házirendet és a tiltó táblákat.",
+    "Bejelentkezel egy szállodába, és rákérdezel a szolgáltatásokra."
+  ],
+  "intro": [
+    "A lecke első fele az <b>időről</b> szól: a <b>とき</b> („amikor\") két mondatot köt össze. A とき maga főnév („idő, alkalom\"), ezért az előtte álló rész úgy kapcsolódik hozzá, mint egy jelző a főnévhez: főnév の-val, な-melléknév な-val, ige rövid alakban.",
+    "Az igazi újdonság az, hogy a とき előtt álló ige <b>ideje nem azt jelenti, amit a magyarban</b>. A szótári alak és a た-alak közötti választás nem a múltat és a jelent különbözteti meg, hanem azt, hogy a főmondat eseményekor az a cselekvés <b>megtörtént-e már</b>. Ez a japán időszemlélet egyik kulcsa, és a 14. lecke ～まえに / ～あとで szabályával rokon.",
+    "A második fél a <b>szabályokról</b> szól: engedély (～てもいいです) és tilalom (～てはいけません). A kettő egymás tükörképe, és együtt adják a házirendek, táblák, útmutatók nyelvét."
+  ],
+  "dialogue": {
+    "title": "A szálloda recepcióján",
+    "scene": "Anna és a szülei, akik látogatóba jöttek Japánba, megérkeznek egy kiotói szállodába.",
+    "lines": [
+      {
+        "who": "Recepciós",
+        "jp": "いらっしゃいませ。",
+        "romaji": "Irasshaimase.",
+        "hu": "Üdvözlöm önöket!"
+      },
+      {
+        "who": "Anna",
+        "jp": "すみません、予約[よやく]をしているんですが…。アンナ・コヴァーチです。",
+        "romaji": "Sumimasen, yoyaku o shite iru n desu ga… Anna Kovāchi desu.",
+        "hu": "Elnézést, foglalásunk van… Kovács Anna néven."
+      },
+      {
+        "who": "Recepciós",
+        "jp": "コヴァーチ様[さま]ですね。こちらにお名前[なまえ]とご住所[じゅうしょ]をお書[か]きください。",
+        "romaji": "Kovāchi-sama desu ne. Kochira ni o-namae to go-jūsho o o-kaki kudasai.",
+        "hu": "Kovács kisasszony, igaz? Kérem, ide írja a nevét és a címét."
+      },
+      {
+        "who": "Anna",
+        "jp": "あのう、この漢字[かんじ]は何[なん]と読[よ]みますか。",
+        "romaji": "Anō, kono kanji wa nan to yomimasu ka.",
+        "hu": "Öö, ezt a kanjit hogyan kell olvasni?"
+      },
+      {
+        "who": "Recepciós",
+        "jp": "「れんらくさき」です。電話番号[でんわばんごう]をお書[か]きください。",
+        "romaji": "\"Renrakusaki\" desu. Denwa bangō o o-kaki kudasai.",
+        "hu": "„Renrakuszaki\", elérhetőség. Kérem, a telefonszámát írja be."
+      },
+      {
+        "who": "Recepciós",
+        "jp": "お部屋[へや]は三階[さんがい]で、朝[あさ]ごはんは一階[いっかい]の食堂[しょくどう]です。",
+        "romaji": "O-heya wa sangai de, asagohan wa ikkai no shokudō desu.",
+        "hu": "A szobájuk a harmadik szinten van, a reggeli a földszinti étteremben."
+      },
+      {
+        "who": "Anna",
+        "jp": "部屋[へや]で朝[あさ]ごはんを食[た]べてもいいですか。",
+        "romaji": "Heya de asagohan o tabete mo ii desu ka.",
+        "hu": "A szobában is reggelizhetünk?"
+      },
+      {
+        "who": "Recepciós",
+        "jp": "申[もう]し訳[わけ]ありません。お食事[しょくじ]は食堂[しょくどう]でお願[ねが]いします。",
+        "romaji": "Mōshiwake arimasen. O-shokuji wa shokudō de onegai shimasu.",
+        "hu": "Nagyon sajnálom. Az étkezést az étteremben kérjük."
+      },
+      {
+        "who": "Anna",
+        "jp": "ロビーのパソコンを使[つか]ってもいいですか。",
+        "romaji": "Robī no pasokon o tsukatte mo ii desu ka.",
+        "hu": "Használhatjuk a hallban lévő számítógépet?"
+      },
+      {
+        "who": "Recepciós",
+        "jp": "はい、どうぞ。出[で]かけるとき、フロントに鍵[かぎ]をお預[あず]けください。",
+        "romaji": "Hai, dōzo. Dekakeru toki, furonto ni kagi o o-azuke kudasai.",
+        "hu": "Igen, tessék. Amikor elmennek, kérem, adják le a kulcsot a recepción."
+      },
+      {
+        "who": "Anna",
+        "jp": "わかりました。ありがとうございます。",
+        "romaji": "Wakarimashita. Arigatō gozaimasu.",
+        "hu": "Értem. Köszönöm szépen."
+      }
+    ],
+    "notes": [
+      "A recepciós a vendég nevéhez <b>様[さま]</b>-t tesz: ez a さん tiszteletteljesebb változata, vevőnek, vendégnek, címzettnek jár.",
+      "A tiszteleti <b>お / ご</b> előtag a vendég dolgaira kerül: お名前[なまえ], ご住所[じゅうしょ], お部屋[へや]. Japán eredetű szavak elé többnyire お, kínai eredetűek elé ご áll.",
+      "A <b>何[なん]と読[よ]みますか</b> („minek olvassuk?\") az a kérdés, amellyel egy ismeretlen kanji olvasatára rákérdezel. A と itt idéző partikula.",
+      "A tiltás itt sem hangzik el nyíltan: a recepciós bocsánatot kér, és megmondja, hol <i>lehet</i> enni. A ～てはいけません szemtől szemben túl kemény volna.",
+      "A <b>出[で]かけるとき</b> szótári alakban áll: a kulcsot <i>indulás előtt</i>, még a szállodában kell leadni."
+    ]
+  },
+  "points": [
+    {
+      "title": "～とき",
+      "sub": "amikor (főnév, melléknév)",
+      "pattern": "főnév + のとき · い-melléknév + とき · な-melléknév + なとき",
+      "body": "A <b>とき</b> maga is főnév („idő, alkalom\"), ezért úgy kapcsolódik, ahogy a főnévhez szokás: főnév után <b>の</b>, な-melléknév után <b>な</b> kell elé, az い-melléknév közvetlenül áll előtte.",
+      "more": [
+        "A とき előtt álló szó úgy viselkedik, mint egy jelző. <b>Főnév + の</b>: 子[こ]ども<b>の</b>とき. <b>な-melléknév + な</b>: 暇[ひま]<b>な</b>とき. <b>い-melléknév</b> közvetlenül: 寒[さむ]いとき.",
+        "A とき után állhat に (pontos időpontot hangsúlyoz) vagy は (szembeállít), de többnyire partikula nélkül, vesszővel áll.",
+        "Múltra vonatkoztatva a melléknév maradhat jelen alakban is: 若[わか]いとき、よく旅行[りょこう]しました (fiatal koromban sokat utaztam)."
+      ],
+      "tables": [
+        {
+          "caption": "Mi áll a とき előtt?",
+          "head": [
+            "Szófaj",
+            "Alak",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "főnév",
+              "+ <b>の</b>",
+              "こども<b>の</b> とき"
+            ],
+            [
+              "な-mn.",
+              "+ <b>な</b>",
+              "ひま<b>な</b> とき"
+            ],
+            [
+              "い-mn.",
+              "alapalak",
+              "さむい とき"
+            ],
+            [
+              "ige",
+              "rövid alak",
+              "いく とき · いった とき · いかない とき"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "子[こ]どものとき、東京[とうきょう]に住[す]んでいました。",
+          "romaji": "Kodomo no toki, Tōkyō ni sunde imashita.",
+          "hu": "Gyerekkoromban Tokióban laktam."
+        },
+        {
+          "jp": "暇[ひま]なとき、本[ほん]を読[よ]みます。",
+          "romaji": "Hima na toki, hon o yomimasu.",
+          "hu": "Amikor ráérek, olvasok."
+        },
+        {
+          "jp": "寒[さむ]いとき、コートを着[き]ます。",
+          "romaji": "Samui toki, kōto o kimasu.",
+          "hu": "Amikor hideg van, kabátot veszek."
+        },
+        {
+          "jp": "学生[がくせい]のとき、よく旅行[りょこう]しました。",
+          "romaji": "Gakusei no toki, yoku ryokō shimashita.",
+          "hu": "Diákkoromban sokat utaztam."
+        },
+        {
+          "jp": "若[わか]いとき、たくさん勉強[べんきょう]したほうがいいです。",
+          "romaji": "Wakai toki, takusan benkyō shita hō ga ii desu.",
+          "hu": "Fiatalon érdemes sokat tanulni."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "子[こ]どもとき",
+          "good": "子[こ]どものとき",
+          "why": "Főnév és とき közé の kell."
+        },
+        {
+          "bad": "暇[ひま]のとき",
+          "good": "暇[ひま]なとき",
+          "why": "な-melléknév な-val kapcsolódik a とき-hoz."
+        }
+      ]
+    },
+    {
+      "title": "～るとき・～たとき",
+      "sub": "amikor (ige)",
+      "pattern": "szótári alak + とき · た-alak + とき",
+      "body": "Ige után az alak azt mutatja, hogy a főmondat idején a cselekvés <i>lezárult-e már</i>. Szótári alak: még nem (előtte vagy közben). た-alak: már megtörtént (utána).",
+      "more": [
+        "A szabály: kérdezd meg, <b>a főmondat pillanatában</b> megtörtént-e már a とき előtti cselekvés. Ha még <b>nem</b> (előtte állsz vagy közben vagy) → <b>szótári alak</b>. Ha <b>igen</b> (már lezárult) → <b>た-alak</b>.",
+        "A mondat egészének idejét továbbra is a végén álló ige adja meg. A két idő független egymástól: 行[い]くとき、買[か]い<b>ました</b> (múltban történt, de a vásárlás az út <i>előtt</i> volt).",
+        "Mozgásigéknél a különbség különösen éles: 帰[かえ]<b>る</b>とき = útban hazafelé vagy indulás előtt; 帰[かえ]<b>った</b>とき = miután hazaértél."
+      ],
+      "tables": [
+        {
+          "caption": "Szótári alak vagy た-alak?",
+          "head": [
+            "",
+            "A cselekvés a főmondat idején…",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "いく とき",
+              "még nem zárult le (előtte, közben)",
+              "にほんへ いく とき、くうこうで かいました。"
+            ],
+            [
+              "いった とき",
+              "már megtörtént (utána)",
+              "にほんへ いった とき、きょうとで かいました。"
+            ]
+          ]
+        },
+        {
+          "caption": "Köszönések ugyanezzel a logikával",
+          "head": [
+            "Mikor?",
+            "Mit mondasz?"
+          ],
+          "rows": [
+            [
+              "でかける とき (induláskor)",
+              "いってきます。"
+            ],
+            [
+              "かえった とき (hazaérve)",
+              "ただいま。"
+            ],
+            [
+              "ごはんを たべる とき (evés előtt)",
+              "いただきます。"
+            ],
+            [
+              "ごはんを たべた とき (evés után)",
+              "ごちそうさまでした。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "日本[にほん]へ行[い]くとき、かばんを買[か]いました。",
+          "romaji": "Nihon e iku toki, kaban o kaimashita.",
+          "hu": "Amikor Japánba készültem, vettem egy táskát."
+        },
+        {
+          "jp": "日本[にほん]へ行[い]ったとき、かばんを買[か]いました。",
+          "romaji": "Nihon e itta toki, kaban o kaimashita.",
+          "hu": "Amikor Japánban jártam, vettem egy táskát."
+        },
+        {
+          "jp": "道[みち]がわからないとき、地図[ちず]を見[み]ます。",
+          "romaji": "Michi ga wakaranai toki, chizu o mimasu.",
+          "hu": "Amikor nem tudom az utat, megnézem a térképet."
+        },
+        {
+          "jp": "出[で]かけるとき、鍵[かぎ]をかけます。",
+          "romaji": "Dekakeru toki, kagi o kakemasu.",
+          "hu": "Amikor elmegyek otthonról, bezárom az ajtót."
+        },
+        {
+          "jp": "うちへ帰[かえ]ったとき、「ただいま」と言[い]います。",
+          "romaji": "Uchi e kaetta toki, \"tadaima\" to iimasu.",
+          "hu": "Amikor hazaérek, azt mondom: „megjöttem\"."
+        },
+        {
+          "jp": "寝[ね]るとき、「おやすみなさい」と言[い]います。",
+          "romaji": "Neru toki, \"oyasuminasai\" to iimasu.",
+          "hu": "Lefekvéskor azt mondom: „jó éjszakát\"."
+        }
+      ],
+      "notes": [
+        "A tagadó alak (～ないとき) és az állapotot jelentő alakok (あるとき, いるとき, ～ているとき) egyidejűséget fejeznek ki: 時間[じかん]がないとき (amikor nincs időm)."
+      ],
+      "mistakes": [
+        {
+          "bad": "うちへ帰[かえ]るとき、「ただいま」と言[い]います。",
+          "good": "うちへ帰[かえ]ったとき、「ただいま」と言[い]います。",
+          "why": "A „megjöttem\" akkor hangzik el, amikor már hazaértél: た-alak kell."
+        }
+      ],
+      "tip": "A とき előtti alak nem a mondat idejét adja meg: 行[い]くとき = még úton vagy indulás előtt, 行[い]ったとき = már odaértél."
+    },
+    {
+      "title": "～てはいけません",
+      "sub": "tilos",
+      "pattern": "ige て-alak + はいけません",
+      "body": "Szabályt, tilalmat fejez ki: „nem szabad\". Táblákon, házirendben gyakori; egy embernek szemtől szemben mondva kemény, oda a ～ないでください illik.",
+      "more": [
+        "A <b>～てはいけません</b> szó szerint: „ha megteszed, az nem megy\". <b>Szabályt</b> mond ki: általános érvényű tilalom, amelyet nem a beszélő talált ki. Házirendben, közlekedési szabályban, szülő és gyerek, tanár és diák között természetes.",
+        "Egy felnőttnek szemtől szemben mondva <b>kemény</b>. Ha megkérsz valakit, hogy ne tegyen valamit, a ～ないでください való; ha nagyon udvarias akarsz lenni: ご遠慮[えんりょ]ください (kérjük, tartózkodjon tőle).",
+        "Beszédben a ては összevonódik: <b>～ちゃいけない</b>, a では pedig <b>～じゃいけない</b>. Rokon alak a ～てはだめです (nem jó, ha…)."
+      ],
+      "tables": [
+        {
+          "caption": "Engedély és tilalom",
+          "head": [
+            "",
+            "Alak",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "szabad",
+              "て-alak + <b>も いいです</b>",
+              "ここで たべ<b>ても いいです</b>。"
+            ],
+            [
+              "tilos",
+              "て-alak + <b>は いけません</b>",
+              "ここで たべ<b>ては いけません</b>。"
+            ],
+            [
+              "kérem, ne",
+              "ない-alak + <b>で ください</b>",
+              "ここで たべ<b>ないで ください</b>。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "ここでたばこを吸[す]ってはいけません。",
+          "romaji": "Koko de tabako o sutte wa ikemasen.",
+          "hu": "Itt tilos dohányozni."
+        },
+        {
+          "jp": "美術館[びじゅつかん]で写真[しゃしん]を撮[と]ってはいけません。",
+          "romaji": "Bijutsukan de shashin o totte wa ikemasen.",
+          "hu": "A múzeumban tilos fényképezni."
+        },
+        {
+          "jp": "この部屋[へや]に入[はい]ってはいけません。",
+          "romaji": "Kono heya ni haitte wa ikemasen.",
+          "hu": "Ebbe a szobába tilos belépni."
+        },
+        {
+          "jp": "図書館[としょかん]で大[おお]きい声[こえ]で話[はな]してはいけません。",
+          "romaji": "Toshokan de ōkii koe de hanashite wa ikemasen.",
+          "hu": "A könyvtárban tilos hangosan beszélni."
+        },
+        {
+          "jp": "ここに車[くるま]を止[と]めてはいけません。",
+          "romaji": "Koko ni kuruma o tomete wa ikemasen.",
+          "hu": "Itt tilos parkolni."
+        }
+      ],
+      "notes": [
+        "Táblákon rövidebben áll: <b>禁煙[きんえん]</b> (dohányozni tilos), <b>立入禁止[たちいりきんし]</b> (belépni tilos), <b>撮影禁止[さつえいきんし]</b> (fényképezni tilos)."
+      ],
+      "mistakes": [
+        {
+          "bad": "ここでたばこを吸[す]いますはいけません。",
+          "good": "ここでたばこを吸[す]ってはいけません。",
+          "why": "A はいけません elé て-alak kell."
+        }
+      ]
+    },
+    {
+      "title": "～てもいいですか",
+      "sub": "szabad? (és a válaszok)",
+      "pattern": "ige て-alak + もいいですか",
+      "body": "Az engedélykérést már ismered. Az igenlő válasz: <b>ええ、いいですよ</b> vagy <b>どうぞ</b>. A tiltó válasz: <b>いいえ、いけません</b> (szabály), vagy udvariasabban a <b>～ないでください</b>.",
+      "more": [
+        "A kérdésre adott válaszok egy skálát alkotnak a szívélyestől a szigorúig. Engedély: <b>ええ、どうぞ</b> · <b>はい、いいですよ</b>. Puha elutasítás: <b>すみません、ちょっと…</b>. Kérés, hogy ne: <b>～ないでください</b>. Szabályra hivatkozó tiltás: <b>いいえ、いけません</b>.",
+        "A <b>～てもいいです</b> kijelentésként engedélyt <b>ad</b>: ここで写真[しゃしん]を撮[と]ってもいいです (itt szabad fényképezni). A よ a végén barátságosabbá teszi.",
+        "Főnévvel és melléknévvel is működik: 鉛筆[えんぴつ]でもいいですか (ceruza is jó?), 高[たか]くてもいいです (drága is lehet)."
+      ],
+      "examples": [
+        {
+          "jp": "この電話[でんわ]を使[つか]ってもいいですか。",
+          "romaji": "Kono denwa o tsukatte mo ii desu ka.",
+          "hu": "Használhatom ezt a telefont?"
+        },
+        {
+          "jp": "ええ、いいですよ。どうぞ。",
+          "romaji": "Ee, ii desu yo. Dōzo.",
+          "hu": "Persze, tessék."
+        },
+        {
+          "jp": "すみません、ここでは使[つか]わないでください。",
+          "romaji": "Sumimasen, koko de wa tsukawanaide kudasai.",
+          "hu": "Elnézést, itt kérem, ne használja."
+        },
+        {
+          "jp": "ここで写真[しゃしん]を撮[と]ってもいいですよ。",
+          "romaji": "Koko de shashin o totte mo ii desu yo.",
+          "hu": "Itt nyugodtan lehet fényképezni."
+        },
+        {
+          "jp": "いいえ、いけません。",
+          "romaji": "Iie, ikemasen.",
+          "hu": "Nem, azt nem szabad."
+        }
+      ],
+      "notes": [
+        "Feljebbvalótól engedélyt kérni udvariasabb így: ～てもよろしいですか vagy ～てもいいでしょうか."
+      ]
+    },
+    {
+      "title": "A は B で、C は D です",
+      "sub": "két állítás egy mondatban",
+      "pattern": "A は B で、C は D です",
+      "body": "A <b>で</b> itt a です て-alakja: két főneves (vagy な-mellékneves) mondatot köt össze. Az első fél végén nem áll です, csak で.",
+      "more": [
+        "A <b>で</b> itt a です kapcsoló (て-) alakja. Ugyanaz a で, amellyel a 9. leckében な-mellékneveket és főneveket kötöttél össze; most két teljes, főnévi állítmányú mondatot kapcsol egybe.",
+        "A két tagmondat lehet egyszerű felsorolás („A ez, B meg az\"), vagy ugyanarról a dologról mond két tényt: 田中[たなか]さんは日本人[にほんじん]<b>で</b>、医者[いしゃ]です (Tanaka japán, és orvos).",
+        "Az udvariasság és az idő itt is csak a mondat végén jelenik meg."
+      ],
+      "tables": [
+        {
+          "caption": "Kapcsoló alakok összefoglalva",
+          "head": [
+            "Szófaj",
+            "Mondat végén",
+            "Mondat közepén"
+          ],
+          "rows": [
+            [
+              "ige",
+              "たべます",
+              "たべ<b>て</b>、…"
+            ],
+            [
+              "い-mn.",
+              "やすいです",
+              "やす<b>くて</b>、…"
+            ],
+            [
+              "な-mn.",
+              "しずかです",
+              "しずか<b>で</b>、…"
+            ],
+            [
+              "főnév",
+              "がくせいです",
+              "がくせい<b>で</b>、…"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "兄[あに]は会社員[かいしゃいん]で、姉[あね]は学生[がくせい]です。",
+          "romaji": "Ani wa kaishain de, ane wa gakusei desu.",
+          "hu": "A bátyám irodai dolgozó, a nővérem diák."
+        },
+        {
+          "jp": "朝[あさ]ごはんは七時[しちじ]からで、夕[ゆう]ごはんは六時[ろくじ]からです。",
+          "romaji": "Asagohan wa shichiji kara de, yūgohan wa rokuji kara desu.",
+          "hu": "A reggeli hét órától van, a vacsora hattól."
+        },
+        {
+          "jp": "これは部屋[へや]の鍵[かぎ]で、あれは玄関[げんかん]の鍵[かぎ]です。",
+          "romaji": "Kore wa heya no kagi de, are wa genkan no kagi desu.",
+          "hu": "Ez a szoba kulcsa, az pedig a bejárati ajtóé."
+        },
+        {
+          "jp": "部屋[へや]は三階[さんがい]で、食堂[しょくどう]は一階[いっかい]です。",
+          "romaji": "Heya wa sangai de, shokudō wa ikkai desu.",
+          "hu": "A szoba a harmadik szinten van, az étkező a földszinten."
+        },
+        {
+          "jp": "田中[たなか]さんは日本人[にほんじん]で、医者[いしゃ]です。",
+          "romaji": "Tanaka-san wa nihonjin de, isha desu.",
+          "hu": "Tanaka japán, és orvos."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "兄[あに]は会社員[かいしゃいん]です、姉[あね]は学生[がくせい]です。",
+          "good": "兄[あに]は会社員[かいしゃいん]で、姉[あね]は学生[がくせい]です。",
+          "why": "Egy mondaton belül a です kapcsoló alakja で; két です vesszővel nem köthető össze."
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "予約[よやく]をしているんですが…。",
+      "romaji": "Yoyaku o shite iru n desu ga…",
+      "hu": "Foglalásom van…"
+    },
+    {
+      "jp": "チェックインをお願[ねが]いします。",
+      "romaji": "Chekkuin o onegai shimasu.",
+      "hu": "Szeretnék bejelentkezni."
+    },
+    {
+      "jp": "チェックアウトは何時[なんじ]までですか。",
+      "romaji": "Chekkuauto wa nanji made desu ka.",
+      "hu": "Meddig kell kijelentkezni?"
+    },
+    {
+      "jp": "カードで払[はら]ってもいいですか。",
+      "romaji": "Kādo de haratte mo ii desu ka.",
+      "hu": "Fizethetek kártyával?"
+    },
+    {
+      "jp": "荷物[にもつ]を預[あず]けることはできますか。",
+      "romaji": "Nimotsu o azukeru koto wa dekimasu ka.",
+      "hu": "Itt lehet hagyni megőrzésre a csomagot?"
+    },
+    {
+      "jp": "この漢字[かんじ]は何[なん]と読[よ]みますか。",
+      "romaji": "Kono kanji wa nan to yomimasu ka.",
+      "hu": "Hogyan kell olvasni ezt a kanjit?"
+    },
+    {
+      "jp": "これ、もらってもいいですか。",
+      "romaji": "Kore, moratte mo ii desu ka.",
+      "hu": "Ezt elvihetem?",
+      "note": "Szórólapra, térképre, menetrendre: ami ki van téve."
+    },
+    {
+      "jp": "お気[き]をつけて。",
+      "romaji": "O-ki o tsukete.",
+      "hu": "Vigyázzon magára! Jó utat!"
+    }
+  ],
+  "words": [
+    {
+      "title": "Szálloda",
+      "items": [
+        {
+          "jp": "ホテル",
+          "romaji": "hoteru",
+          "hu": "szálloda"
+        },
+        {
+          "jp": "旅館[りょかん]",
+          "romaji": "ryokan",
+          "hu": "hagyományos japán fogadó"
+        },
+        {
+          "jp": "フロント",
+          "romaji": "furonto",
+          "hu": "recepció"
+        },
+        {
+          "jp": "予約[よやく]",
+          "romaji": "yoyaku",
+          "hu": "foglalás"
+        },
+        {
+          "jp": "鍵[かぎ]",
+          "romaji": "kagi",
+          "hu": "kulcs"
+        },
+        {
+          "jp": "荷物[にもつ]",
+          "romaji": "nimotsu",
+          "hu": "csomag"
+        },
+        {
+          "jp": "食堂[しょくどう]",
+          "romaji": "shokudō",
+          "hu": "étkező, étterem"
+        },
+        {
+          "jp": "お風呂[ふろ]",
+          "romaji": "o-furo",
+          "hu": "fürdő"
+        },
+        {
+          "jp": "泊[と]まります",
+          "romaji": "tomarimasu",
+          "hu": "megszáll"
+        },
+        {
+          "jp": "預[あず]けます",
+          "romaji": "azukemasu",
+          "hu": "megőrzésre lead"
+        }
+      ]
+    },
+    {
+      "title": "A bejelentkező lap rovatai",
+      "items": [
+        {
+          "jp": "国籍[こくせき]",
+          "romaji": "kokuseki",
+          "hu": "állampolgárság"
+        },
+        {
+          "jp": "年齢[ねんれい]",
+          "romaji": "nenrei",
+          "hu": "életkor"
+        },
+        {
+          "jp": "連絡先[れんらくさき]",
+          "romaji": "renrakusaki",
+          "hu": "elérhetőség"
+        },
+        {
+          "jp": "パスポート番号[ばんごう]",
+          "romaji": "pasupōto bangō",
+          "hu": "útlevélszám"
+        },
+        {
+          "jp": "一泊[いっぱく]",
+          "romaji": "ippaku",
+          "hu": "egy éjszaka"
+        },
+        {
+          "jp": "二泊[にはく]",
+          "romaji": "nihaku",
+          "hu": "két éjszaka"
+        }
+      ]
+    },
+    {
+      "title": "Szabályok igéi",
+      "items": [
+        {
+          "jp": "吸[す]います",
+          "romaji": "suimasu",
+          "hu": "szív (cigarettát)"
+        },
+        {
+          "jp": "止[と]めます",
+          "romaji": "tomemasu",
+          "hu": "megállít, leparkol"
+        },
+        {
+          "jp": "入[はい]ります",
+          "romaji": "hairimasu",
+          "hu": "belép"
+        },
+        {
+          "jp": "触[さわ]ります",
+          "romaji": "sawarimasu",
+          "hu": "megérint"
+        },
+        {
+          "jp": "捨[す]てます",
+          "romaji": "sutemasu",
+          "hu": "eldob"
+        },
+        {
+          "jp": "払[はら]います",
+          "romaji": "haraimasu",
+          "hu": "fizet"
+        },
+        {
+          "jp": "渡[わた]します",
+          "romaji": "watashimasu",
+          "hu": "átad"
+        },
+        {
+          "jp": "禁止[きんし]",
+          "romaji": "kinshi",
+          "hu": "tilos (táblán)"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Szálloda, fogadó, kapszula",
+      "text": "Japánban négyféle szállás közül választhatsz. A <b>ホテル</b> nyugati stílusú: ágy, saját fürdőszoba. A <b>旅館[りょかん]</b> hagyományos fogadó: tatamis szoba, este kiterített futon, közös forró fürdő, és a vacsorát gyakran a szobában szolgálják fel. A <b>カプセルホテル</b> olcsó, emeletes fülkékből áll, ahol éppen csak aludni lehet. Fiataloknak ott az ifjúsági szálló (<b>ユースホステル</b>)."
+    },
+    {
+      "title": "A négyes és a kilences balszerencsés",
+      "text": "A japánban a <b>négy</b> egyik olvasata (し) ugyanúgy hangzik, mint a „halál\" szó, a <b>kilencé</b> (く) pedig úgy, mint a „szenvedés\". Ezért sok szállodában és kórházban nincs 4-es és 9-es szoba, a parkolókból is kimaradhat ez a két szám, és ajándékba nem illik négy darabot adni valamiből. A <b>nyolcas</b> viszont szerencsés: a kanjija (八[はち]) lefelé szélesedik, mint a kiteljesedő jövő."
+    },
+    {
+      "title": "Köszönet előre és utólag",
+      "text": "A japán a köszönetet is idő szerint ragozza. Ha valamiért <b>előre</b> vagy éppen most mondasz köszönetet, <b>ありがとうございます</b> a helyes. Ha a dolog már <b>megtörtént és lezárult</b> (segítettek, kiszolgáltak, véget ért az óra), a múlt idejű <b>ありがとうございました</b> jár. A szállodából távozva ezért az utóbbit mondod."
+    }
+  ],
+  "reading": {
+    "title": "旅館[りょかん]のきまり",
+    "titleHu": "A fogadó szabályai",
+    "text": [
+      {
+        "jp": "わたしたちの旅館[りょかん]へようこそ。",
+        "hu": "Üdvözöljük a fogadónkban!"
+      },
+      {
+        "jp": "朝[あさ]ごはんは七時[しちじ]から九時[くじ]までで、晩[ばん]ごはんは六時[ろくじ]から八時[はちじ]までです。",
+        "hu": "A reggeli héttől kilencig, a vacsora hattól nyolcig van."
+      },
+      {
+        "jp": "部屋[へや]に入[はい]るとき、スリッパをぬいでください。",
+        "hu": "Amikor belép a szobába, vegye le a papucsot."
+      },
+      {
+        "jp": "温泉[おんせん]は夜[よる]十一時[じゅういちじ]まで入[はい]ってもいいです。",
+        "hu": "A fürdőt este tizenegyig lehet használni.",
+        "par": true
+      },
+      {
+        "jp": "温泉[おんせん]に入[はい]るとき、タオルをお湯[ゆ]に入[い]れてはいけません。",
+        "hu": "Fürdés közben a törülközőt nem szabad a vízbe tenni."
+      },
+      {
+        "jp": "部屋[へや]でたばこを吸[す]ってはいけません。",
+        "hu": "A szobában tilos dohányozni."
+      },
+      {
+        "jp": "出[で]かけるとき、かぎをフロントに預[あず]けてください。",
+        "hu": "Amikor elmegy, adja le a kulcsot a recepción.",
+        "par": true
+      },
+      {
+        "jp": "困[こま]ったとき、いつでもフロントに電話[でんわ]してください。",
+        "hu": "Ha bármi gond adódik, bármikor telefonáljon a recepcióra."
+      }
+    ],
+    "words": [
+      {
+        "jp": "旅館[りょかん]",
+        "hu": "hagyományos japán fogadó"
+      },
+      {
+        "jp": "きまり",
+        "hu": "szabály"
+      },
+      {
+        "jp": "ぬぎます",
+        "hu": "levesz (cipőt, ruhát)"
+      },
+      {
+        "jp": "タオル",
+        "hu": "törülköző"
+      },
+      {
+        "jp": "お湯[ゆ]",
+        "hu": "meleg víz"
+      },
+      {
+        "jp": "たばこを吸[す]います",
+        "hu": "dohányzik"
+      },
+      {
+        "jp": "フロント",
+        "hu": "recepció"
+      },
+      {
+        "jp": "預[あず]けます",
+        "hu": "megőrzésre lead"
+      },
+      {
+        "jp": "困[こま]ります",
+        "hu": "bajban van"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mikor van a vacsora?",
+        "a": "Hattól nyolcig",
+        "wrong": [
+          "Héttől kilencig",
+          "Hattól kilencig",
+          "Nyolctól tizenegyig"
+        ],
+        "why": "晩[ばん]ごはんは六時[ろくじ]から八時[はちじ]までです. A héttől kilencig tartó idő a reggelié: a で a két tagmondatot köti össze."
+      },
+      {
+        "q": "Mit kell tenni, amikor belépünk a szobába?",
+        "a": "Le kell venni a papucsot",
+        "wrong": [
+          "Le kell adni a kulcsot",
+          "Fel kell venni a papucsot",
+          "Telefonálni kell a recepcióra"
+        ],
+        "why": "部屋[へや]に入[はい]るとき、スリッパをぬいでください: a ～るとき a belépés pillanatára (még előtte) vonatkozik."
+      },
+      {
+        "q": "Mit nem szabad a fürdőben?",
+        "a": "A törülközőt a vízbe tenni",
+        "wrong": [
+          "Este tíz után bemenni a fürdőbe",
+          "Papucs nélkül bemenni",
+          "Törülközőt bevinni"
+        ],
+        "why": "タオルをお湯[ゆ]に入[い]れてはいけません: a ～てはいけません tiltás."
+      },
+      {
+        "q": "Mi a teendő a kulccsal, ha a vendég elmegy?",
+        "a": "Le kell adni a recepción",
+        "wrong": [
+          "Magával kell vinnie",
+          "A szobában kell hagynia",
+          "Az ajtóban kell hagynia"
+        ],
+        "why": "出[で]かけるとき、かぎをフロントに預[あず]けてください."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Gyerekkoromban Tokióban laktam.\" Mi hiányzik?",
+      "jp": "子[こ]ども＿とき、東京[とうきょう]に住[す]んでいました。",
+      "a": "の",
+      "wrong": [
+        "な",
+        "だ",
+        "に"
+      ],
+      "why": "Főnév után: のとき."
+    },
+    {
+      "point": 1,
+      "q": "„Amikor ráérek, olvasok.\" Mi hiányzik?",
+      "jp": "暇[ひま]＿とき、本[ほん]を読[よ]みます。",
+      "a": "な",
+      "wrong": [
+        "の",
+        "だ",
+        "い"
+      ],
+      "why": "な-melléknév után: なとき."
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent: 日本[にほん]へ行[い]ったとき、かばんを買[か]いました。",
+      "a": "Japánban vettem a táskát, amikor már ott voltam.",
+      "wrong": [
+        "Az út előtt, még itthon vettem a táskát.",
+        "Japánba menet elveszett a táskám.",
+        "Japánban szeretnék táskát venni."
+      ],
+      "why": "た-alak + とき: az odautazás már megtörtént, amikor vásároltál."
+    },
+    {
+      "point": 3,
+      "q": "„Itt tilos dohányozni.\" Mi hiányzik?",
+      "jp": "ここでたばこを吸[す]って＿。",
+      "a": "はいけません",
+      "wrong": [
+        "もいいです",
+        "ください",
+        "みます"
+      ],
+      "why": "Tilalom: て-alak + はいけません."
+    },
+    {
+      "point": 3,
+      "q": "„A múzeumban tilos fényképezni.\" Mi hiányzik?",
+      "jp": "美術館[びじゅつかん]で写真[しゃしん]を＿はいけません。",
+      "a": "撮[と]って",
+      "wrong": [
+        "撮[と]る",
+        "撮[と]った",
+        "撮[と]り"
+      ],
+      "why": "A はいけません előtt て-alak áll."
+    },
+    {
+      "point": 5,
+      "q": "„A bátyám irodai dolgozó, a nővérem diák.\" Mi hiányzik?",
+      "jp": "兄[あに]は会社員[かいしゃいん]＿、姉[あね]は学生[がくせい]です。",
+      "a": "で",
+      "wrong": [
+        "と",
+        "も",
+        "くて"
+      ],
+      "why": "A です て-alakja で: ez köti össze a két állítást."
+    },
+    {
+      "point": 4,
+      "q": "Valaki megkérdezi: ここに車[くるま]を止[と]めてもいいですか。 Melyik válasz tiltja meg?",
+      "a": "いいえ、止[と]めてはいけません。",
+      "wrong": [
+        "ええ、いいですよ。",
+        "はい、どうぞ。",
+        "いいえ、止[と]めてもいいです。"
+      ],
+      "why": "A tiltás: ～てはいけません."
+    },
+    {
+      "point": 1,
+      "q": "„Amikor hideg van, kabátot veszek.\" Mi hiányzik?",
+      "jp": "＿とき、コートを着[き]ます。",
+      "a": "寒[さむ]い",
+      "wrong": [
+        "寒[さむ]いの",
+        "寒[さむ]いな",
+        "寒[さむ]くて"
+      ],
+      "why": "い-melléknév közvetlenül áll a とき előtt."
+    },
+    {
+      "point": 2,
+      "q": "Melyik mondat mondja azt, hogy a táskát még az út előtt vetted?",
+      "a": "日本[にほん]へ行[い]くとき、かばんを買[か]いました。",
+      "wrong": [
+        "日本[にほん]へ行[い]ったとき、かばんを買[か]いました。",
+        "日本[にほん]へ行[い]って、かばんを買[か]いました。",
+        "日本[にほん]でかばんを買[か]ったことがあります。"
+      ],
+      "why": "Szótári alak + とき: az utazás még nem zárult le, amikor vásároltál."
+    },
+    {
+      "point": 3,
+      "q": "„Ebbe a szobába tilos belépni.\" Mi hiányzik?",
+      "jp": "この部屋[へや]に＿はいけません。",
+      "a": "入[はい]って",
+      "wrong": [
+        "入[はい]て",
+        "入[はい]いて",
+        "入[はい]りて"
+      ],
+      "why": "A 入[はい]ります 1. csoportú ige: り → って."
+    },
+    {
+      "point": 1,
+      "q": "„Diákkoromban sokat utaztam.\" Mi hiányzik?",
+      "jp": "学生[がくせい]＿とき、よく旅行[りょこう]しました。",
+      "a": "の",
+      "wrong": [
+        "な",
+        "だ",
+        "に"
+      ],
+      "why": "Főnév és とき közé の kerül."
+    },
+    {
+      "point": 2,
+      "q": "Hazaértél, és azt mondod: ただいま。 Melyik a helyes leírás?",
+      "a": "うちへ帰[かえ]ったとき、「ただいま」と言[い]います。",
+      "wrong": [
+        "うちへ帰[かえ]るとき、「ただいま」と言[い]います。",
+        "うちへ帰[かえ]ってとき、「ただいま」と言[い]います。",
+        "うちへ帰[かえ]りますとき、「ただいま」と言[い]います。"
+      ],
+      "why": "A hazaérkezés már megtörtént, amikor megszólalsz: た-alak."
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent: 日本[にほん]へ行[い]くとき、空港[くうこう]でおみやげを買[か]いました。",
+      "a": "Az ajándékot még az út előtt, induláskor vettem.",
+      "wrong": [
+        "Az ajándékot Japánban vettem, megérkezés után.",
+        "Az ajándékot hazaérkezés után vettem.",
+        "Ajándékot fogok venni, amikor Japánba megyek."
+      ],
+      "why": "A szótári alak (行[い]く) azt jelzi: az út akkor még nem zárult le."
+    },
+    {
+      "point": 3,
+      "q": "Mi a különbség? ～てはいけません ↔ ～ないでください",
+      "a": "az első szabályt mond ki, a második személyes kérés",
+      "wrong": [
+        "az első udvariasabb",
+        "az első engedély, a második tiltás",
+        "nincs különbség"
+      ],
+      "why": "A てはいけません általános tilalom; embernek szemtől szemben a ないでください illik."
+    },
+    {
+      "point": 4,
+      "q": "„Itt szabad fényképezni.\" Melyik a helyes?",
+      "a": "ここで写真[しゃしん]を撮[と]ってもいいです。",
+      "wrong": [
+        "ここで写真[しゃしん]を撮[と]ってはいけません。",
+        "ここで写真[しゃしん]を撮[と]らないでください。",
+        "ここで写真[しゃしん]を撮[と]るもいいです。"
+      ],
+      "why": "Az engedély: て-alak + もいいです."
+    },
+    {
+      "point": 1,
+      "q": "Hogyan kérdezel rá egy kanji olvasatára?",
+      "a": "この漢字[かんじ]は何[なん]と読[よ]みますか。",
+      "wrong": [
+        "この漢字[かんじ]は何[なに]を読[よ]みますか。",
+        "この漢字[かんじ]はどこで読[よ]みますか。",
+        "この漢字[かんじ]はだれが読[よ]みますか。"
+      ],
+      "why": "A 何[なん]と読[よ]みますか = „minek olvassuk?\"; a と idéző partikula."
+    },
+    {
+      "point": 5,
+      "q": "„Tanaka japán, és orvos.\" Mi hiányzik?",
+      "jp": "田中[たなか]さんは日本人[にほんじん]＿、医者[いしゃ]です。",
+      "a": "で",
+      "wrong": [
+        "と",
+        "くて",
+        "も"
+      ],
+      "why": "A です kapcsoló alakja で."
+    },
+    {
+      "q": "A szállodából távozva megköszönöd a szolgáltatást. Melyik a helyes?",
+      "a": "ありがとうございました。",
+      "wrong": [
+        "ありがとうございます。",
+        "いただきます。",
+        "いらっしゃいませ。"
+      ],
+      "why": "Lezárult dologért múlt időben mondunk köszönetet."
+    },
+    {
+      "q": "Miért hiányzik sok japán szállodából a 4-es szoba?",
+      "a": "mert a négyes egyik olvasata (し) úgy hangzik, mint a „halál\"",
+      "wrong": [
+        "mert a négyes a császár száma",
+        "mert a négyes kanjija nehéz",
+        "mert négyen nem lakhatnak egy szobában"
+      ],
+      "why": "A 4 (し) és a 9 (く) balszerencsés számnak számít."
+    },
+    {
+      "q": "Mi a 旅館[りょかん]?",
+      "a": "hagyományos japán fogadó tatamis szobával és futonnal",
+      "wrong": [
+        "kapszulahotel",
+        "ifjúsági szálló",
+        "nyugati stílusú szálloda"
+      ],
+      "why": "A 旅館[りょかん]-ban tatami, futon és közös forró fürdő vár."
+    }
+  ]
+}

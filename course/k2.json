@@ -1,0 +1,1157 @@
+{
+  "id": "k2",
+  "no": 50,
+  "book": "Kiegészítő",
+  "badge": "K2",
+  "kicker": "Kiegészítő · JLPT N5",
+  "label": "Kiegészítő lecke",
+  "title": "A mondat vége",
+  "lead": "A mondat végi kis szócskák adják meg a hangulatot: egyetértést vársz, újat közölsz, megerősítést kérsz, töprengsz vagy felkiáltasz. Megtanulod, melyiket mikor használd — és melyiket elég felismerni.",
+  "cando": [
+    "Megkülönbözteted a ね, a よ és a よね használatát.",
+    "Kifejezed, hogy töprengsz vagy rácsodálkozol valamire.",
+    "Megérted a baráti kérdő és felkiáltó fordulatokat.",
+    "Felismered a filmekben, animékben hallott mondatvégi szócskákat."
+  ],
+  "intro": [
+    "Magyarul a hangulatot a hanglejtés, egy-egy „ugye\", „hát\", „na\" adja meg. Japánul erre külön szócskák szolgálnak a mondat legvégén. Nem változtatnak a mondat tartalmán — azt mutatják meg, <b>hogyan viszonyulsz</b> ahhoz, amit mondasz, és a másikhoz, akinek mondod.",
+    "A két legfontosabb a <b>ね</b> és a <b>よ</b>. A ね közös tudásra épít: „te is így látod, ugye?\" A よ új információt ad át: „ezt te nem tudod, figyelj.\" Aki ezt a kettőt jól használja, annak a japánja egyszerre természetesebb és kedvesebb lesz.",
+    "A többi szócska a saját gondolataidról szól (なあ, かな), a baráti kérdésről (の, かい, だい) és a rácsodálkozásról (じゃないか). Néhányat — ぞ, ぜ, わ, さ — elég megértened: ezek a filmek és a mangák világában gyakoribbak, mint az udvarias hétköznapi beszédben."
+  ],
+  "dialogue": {
+    "title": "Séta közben",
+    "scene": "Jui és Anna a városban sétál. Észrevesznek egy új kávézót, aztán összefutnak Kennel.",
+    "lines": [
+      {
+        "who": "Jui",
+        "jp": "いい天気[てんき]だね。",
+        "romaji": "Ii tenki da ne.",
+        "hu": "Szép idő van, ugye?"
+      },
+      {
+        "who": "Anna",
+        "jp": "そうだね。空[そら]がきれいだなあ。",
+        "romaji": "Sō da ne. Sora ga kirei da nā.",
+        "hu": "Bizony. De szép az ég!"
+      },
+      {
+        "who": "Jui",
+        "jp": "あ、あそこに新[あたら]しいカフェがあるよ。",
+        "romaji": "A, asoko ni atarashii kafe ga aru yo.",
+        "hu": "Nézd, ott egy új kávézó!"
+      },
+      {
+        "who": "Anna",
+        "jp": "本当[ほんとう]だ。おいしいかな。",
+        "romaji": "Hontō da. Oishii ka na.",
+        "hu": "Tényleg. Vajon jó?"
+      },
+      {
+        "who": "Jui",
+        "jp": "ケンさんが「ケーキがおいしいよ」と言[い]っていたよ。",
+        "romaji": "Ken-san ga \"kēki ga oishii yo\" to itte ita yo.",
+        "hu": "Ken azt mondta, finom a süteményük."
+      },
+      {
+        "who": "Anna",
+        "jp": "じゃあ、入[はい]らない？",
+        "romaji": "Jā, hairanai?",
+        "hu": "Akkor bemegyünk?"
+      },
+      {
+        "who": "Jui",
+        "jp": "いいね。でも、高[たか]いかな。",
+        "romaji": "Ii ne. Demo, takai ka na.",
+        "hu": "Jó ötlet. De vajon nem drága?"
+      },
+      {
+        "who": "Anna",
+        "jp": "学生[がくせい]も多[おお]いから、高[たか]くないよね。",
+        "romaji": "Gakusei mo ōi kara, takaku nai yo ne.",
+        "hu": "Sok bent a diák, szóval nem lehet drága, ugye?"
+      },
+      {
+        "who": "Jui",
+        "jp": "そうだね。あ、ケンさんじゃない？",
+        "romaji": "Sō da ne. A, Ken-san ja nai?",
+        "hu": "Igaz. Nézd, az nem Ken?"
+      },
+      {
+        "who": "Ken",
+        "jp": "やあ、二人[ふたり]とも。どこへ行[い]くんだい。",
+        "romaji": "Yā, futari tomo. Doko e iku n dai.",
+        "hu": "Sziasztok! Hát ti hová mentek?"
+      },
+      {
+        "who": "Jui",
+        "jp": "あのカフェ。ケンさんも来[く]る？",
+        "romaji": "Ano kafe. Ken-san mo kuru?",
+        "hu": "Abba a kávézóba. Jössz te is?"
+      },
+      {
+        "who": "Ken",
+        "jp": "行[い]きたいなあ。でも、今日[きょう]はアルバイトがあるよ。",
+        "romaji": "Ikitai nā. Demo, kyō wa arubaito ga aru yo.",
+        "hu": "De mennék! Csak ma dolgozom."
+      },
+      {
+        "who": "Anna",
+        "jp": "残念[ざんねん]だね。じゃあ、また今度[こんど]ね。",
+        "romaji": "Zannen da ne. Jā, mata kondo ne.",
+        "hu": "Kár. Akkor majd legközelebb, jó?"
+      },
+      {
+        "who": "Ken",
+        "jp": "うん。あ、もう三時[さんじ]じゃないか。じゃ、またね。",
+        "romaji": "Un. A, mō sanji ja nai ka. Ja, mata ne.",
+        "hu": "Jó. Jaj, hiszen már három óra! Na, sziasztok!"
+      }
+    ],
+    "notes": [
+      "A <b>ね</b> közös élmény: いい天気[てんき]だね, そうだね, 残念[ざんねん]だね — mindketten ugyanazt látják, érzik.",
+      "A <b>よ</b> új információ: カフェがあるよ (Anna még nem vette észre), アルバイトがあるよ (a lányok nem tudták).",
+      "A <b>よね</b> megerősítést kér: 高[たか]くないよね — Anna így gondolja, de Juitól vár igazolást.",
+      "Magukban töprengenek, sóhajtanak: <b>おいしいかな</b>, <b>高[たか]いかな</b>, <b>きれいだなあ</b>, <b>行[い]きたいなあ</b>.",
+      "Ken férfias, meleg kérdése: <b>どこへ行[い]くんだい</b>. A rácsodálkozása: <b>もう三時[さんじ]じゃないか</b>.",
+      "A <b>ケンさんじゃない？</b> emelkedő hanglejtéssel nem tagadás: „az nem Ken?\""
+    ]
+  },
+  "points": [
+    {
+      "title": "～ね",
+      "sub": "ugye, nemde",
+      "pattern": "mondat + ね",
+      "body": "Olyasmiről beszélsz, amit a másik is tud vagy lát, és egyetértést, megerősítést vársz. Együttérzést is kifejez.",
+      "more": [
+        "A ね négy helyzetben gyakori. <b>Egyetértést vársz</b>: 暑[あつ]いですね. <b>Együttérzel</b>: 大変[たいへん]ですね. <b>Visszaigazolsz</b>, amit hallottál: 三時[さんじ]ですね. <b>Szelídítesz</b> egy kérést: 来[き]てくださいね.",
+        "A válasz a ね-re: そうですね („bizony\").",
+        "Amit csak te tudsz — a nevedet, a foglalkozásodat —, arra nem teszel ね-t: a másik nem tudhat egyetérteni vele.",
+        "Mondat elején megszólítás: あのね、… („figyelj csak…\") · ねえ、… („hé…\")."
+      ],
+      "examples": [
+        {
+          "jp": "いい天気[てんき]ですね。",
+          "romaji": "Ii tenki desu ne.",
+          "hu": "Szép időnk van, ugye?"
+        },
+        {
+          "jp": "この料理[りょうり]、おいしいですね。",
+          "romaji": "Kono ryōri, oishii desu ne.",
+          "hu": "Finom ez az étel, nem?"
+        },
+        {
+          "jp": "大変[たいへん]ですね。",
+          "romaji": "Taihen desu ne.",
+          "hu": "Ez nehéz lehet."
+        },
+        {
+          "jp": "三時[さんじ]ですね。わかりました。",
+          "romaji": "Sanji desu ne. Wakarimashita.",
+          "hu": "Három órakor, ugye. Értem."
+        },
+        {
+          "jp": "忘[わす]れないでくださいね。",
+          "romaji": "Wasurenaide kudasai ne.",
+          "hu": "Ne felejtse el, jó?"
+        },
+        {
+          "jp": "「暑[あつ]いですね。」「そうですね。」",
+          "romaji": "\"Atsui desu ne.\" \"Sō desu ne.\"",
+          "hu": "„Meleg van, ugye?\" „Bizony.\""
+        },
+        {
+          "jp": "あのね、ちょっと聞[き]いて。",
+          "romaji": "Ano ne, chotto kiite.",
+          "hu": "Figyelj csak, hallgass meg!"
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "はじめまして。私[わたし]はアンナですね。",
+          "good": "はじめまして。私[わたし]はアンナです。",
+          "why": "A ね közös tudásra épít. A saját nevedet a másik még nem tudja."
+        }
+      ]
+    },
+    {
+      "title": "～よ",
+      "sub": "tudd meg, figyelj",
+      "pattern": "mondat + よ",
+      "body": "Olyat mondasz, amit a másik (szerinted) nem tud: új információ, figyelmeztetés, biztatás. Túl sokszor használva kioktatóan hat.",
+      "more": [
+        "A よ négy helyzetben gyakori. <b>Új információ</b>: 電車[でんしゃ]が来[き]ましたよ. <b>Figyelmeztetés</b>: 危[あぶ]ないですよ. <b>Megnyugtatás</b>: 大丈夫[だいじょうぶ]ですよ. <b>Biztatás, hívás</b>: 行[い]きましょうよ.",
+        "A よ azt üzeni: „ezt én tudom, te nem\". Ezért tanárnak, főnöknek ritkán mondod — kioktatásnak hathat.",
+        "Kérdésre adott válaszban „hát persze\" árnyalata lehet: 「来[き]ますか。」「行[い]きますよ。」"
+      ],
+      "examples": [
+        {
+          "jp": "この本[ほん]、面白[おもしろ]いですよ。",
+          "romaji": "Kono hon, omoshiroi desu yo.",
+          "hu": "Ez a könyv érdekes ám!"
+        },
+        {
+          "jp": "電車[でんしゃ]が来[き]ましたよ。",
+          "romaji": "Densha ga kimashita yo.",
+          "hu": "Megjött a vonat!"
+        },
+        {
+          "jp": "そこは危[あぶ]ないですよ。",
+          "romaji": "Soko wa abunai desu yo.",
+          "hu": "Ott veszélyes, vigyázz!"
+        },
+        {
+          "jp": "大丈夫[だいじょうぶ]ですよ。",
+          "romaji": "Daijōbu desu yo.",
+          "hu": "Nincs semmi baj, nyugodjon meg!"
+        },
+        {
+          "jp": "その電車[でんしゃ]は京都[きょうと]へ行[い]きませんよ。",
+          "romaji": "Sono densha wa Kyōto e ikimasen yo.",
+          "hu": "Az a vonat nem megy Kiotóba!"
+        },
+        {
+          "jp": "いっしょに行[い]きましょうよ。",
+          "romaji": "Issho ni ikimashō yo.",
+          "hu": "Menjünk együtt, na!"
+        },
+        {
+          "jp": "駅[えき]はあちらですよ。",
+          "romaji": "Eki wa achira desu yo.",
+          "hu": "Az állomás arra van."
+        }
+      ],
+      "tip": "A kettő együtt: よね. Ezzel megerősítést kérsz valamire, amit te is úgy tudsz: あしたですよね („Holnap, ugye?\")."
+    },
+    {
+      "title": "～よね",
+      "sub": "úgy tudom — ugye?",
+      "pattern": "mondat + よね",
+      "body": "A よ és a ね együtt: valamit te is úgy tudsz vagy gondolsz, de nem vagy egészen biztos benne, ezért megerősítést kérsz a másiktól.",
+      "more": [
+        "A puszta ね-nél a dolog mindkettőtöknek nyilvánvaló. A よね-nél <b>te úgy tudod</b>, és a másiktól várod az igazolást.",
+        "Egyetértést váró véleményre is jó: 難[むずか]しいよね („nehéz, nem igaz?\")."
+      ],
+      "tables": [
+        {
+          "caption": "ね, よ, よね",
+          "head": [
+            "Szócska",
+            "Mit üzen?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "ね",
+              "mindketten tudjuk — egyetértesz?",
+              "さむいですね。"
+            ],
+            [
+              "よ",
+              "te nem tudod — elmondom",
+              "そとは さむいですよ。"
+            ],
+            [
+              "よね",
+              "úgy tudom — megerősíted?",
+              "あしたは やすみですよね。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "明日[あした]は休[やす]みですよね。",
+          "romaji": "Ashita wa yasumi desu yo ne.",
+          "hu": "Holnap szünet van, ugye?"
+        },
+        {
+          "jp": "会議[かいぎ]は三時[さんじ]からですよね。",
+          "romaji": "Kaigi wa sanji kara desu yo ne.",
+          "hu": "Az értekezlet háromkor kezdődik, igaz?"
+        },
+        {
+          "jp": "この漢字[かんじ]は難[むずか]しいよね。",
+          "romaji": "Kono kanji wa muzukashii yo ne.",
+          "hu": "Ez a kanji nehéz, nem igaz?"
+        },
+        {
+          "jp": "アンナさんはハンガリー人[じん]ですよね。",
+          "romaji": "Anna-san wa Hangarī-jin desu yo ne.",
+          "hu": "Anna magyar, ugye?"
+        }
+      ],
+      "tip": "Ha biztos vagy benne: ね. Ha csak úgy tudod: よね."
+    },
+    {
+      "title": "～なあ",
+      "sub": "de…! (magadnak mondva)",
+      "pattern": "rövid alak + なあ",
+      "body": "Felkiáltás, sóhaj: a saját érzésedet mondod ki, nem a másiknak szól. Vágyat is kifejez.",
+      "more": [
+        "A なあ előtt rövid alak áll: 寒[さむ]いなあ, きれいだなあ, 疲[つか]れたなあ. Röviden な is lehet.",
+        "Nem a másiknak szól: hangosan gondolkodsz. Ha a másiknak mondod udvariasan ugyanezt, ねえ lesz belőle: きれいですねえ.",
+        "A ～たいなあ vágyakozás; az いいなあ szelíd irigység: „de jó neked\"."
+      ],
+      "examples": [
+        {
+          "jp": "いいなあ。",
+          "romaji": "Ii nā.",
+          "hu": "De jó neked!"
+        },
+        {
+          "jp": "寒[さむ]いなあ。",
+          "romaji": "Samui nā.",
+          "hu": "De hideg van!"
+        },
+        {
+          "jp": "日本[にほん]へ行[い]きたいなあ。",
+          "romaji": "Nihon e ikitai nā.",
+          "hu": "Bárcsak elmehetnék Japánba!"
+        },
+        {
+          "jp": "おなかがすいたなあ。",
+          "romaji": "Onaka ga suita nā.",
+          "hu": "De megéheztem!"
+        },
+        {
+          "jp": "きれいだなあ。",
+          "romaji": "Kirei da nā.",
+          "hu": "De szép!"
+        },
+        {
+          "jp": "疲[つか]れたなあ。",
+          "romaji": "Tsukareta nā.",
+          "hu": "De elfáradtam!"
+        },
+        {
+          "jp": "あの人[ひと]は歌[うた]が上手[じょうず]だなあ。",
+          "romaji": "Ano hito wa uta ga jōzu da nā.",
+          "hu": "De jól énekel!"
+        }
+      ]
+    },
+    {
+      "title": "～かな・～かしら",
+      "sub": "vajon…",
+      "pattern": "rövid alak + かな / かしら",
+      "body": "Töprengés: magadtól kérdezed. A <b>かな</b> általános; a <b>かしら</b> nőies és ritkuló.",
+      "more": [
+        "A かな előtt rövid alak áll; főnév és な-melléknév után <b>nincs だ</b>: 雨[あめ]かな, 大丈夫[だいじょうぶ]かな.",
+        "Magadnak teszed fel a kérdést — de ha a másik hallja, szelíd, közvetett kérdésnek is veheti.",
+        "A <b>どうかな</b> udvarias kétely: „hát, nem is tudom\" — sokszor burkolt „nem\".",
+        "Udvarias megfelelője a ～でしょうか (a ～でしょう a 15. leckéből ismerős)."
+      ],
+      "examples": [
+        {
+          "jp": "あしたは晴[は]れるかな。",
+          "romaji": "Ashita wa hareru kana.",
+          "hu": "Vajon holnap szép idő lesz?"
+        },
+        {
+          "jp": "彼[かれ]は来[く]るかな。",
+          "romaji": "Kare wa kuru kana.",
+          "hu": "Vajon eljön?"
+        },
+        {
+          "jp": "これでいいかしら。",
+          "romaji": "Kore de ii kashira.",
+          "hu": "Vajon így jó lesz?"
+        },
+        {
+          "jp": "今[いま]、何時[なんじ]かな。",
+          "romaji": "Ima, nanji ka na.",
+          "hu": "Vajon hány óra lehet?"
+        },
+        {
+          "jp": "どうかな。",
+          "romaji": "Dō ka na.",
+          "hu": "Hát, nem is tudom."
+        },
+        {
+          "jp": "明日[あした]は雨[あめ]かな。",
+          "romaji": "Ashita wa ame ka na.",
+          "hu": "Vajon holnap esni fog?"
+        },
+        {
+          "jp": "この道[みち]でいいかな。",
+          "romaji": "Kono michi de ii ka na.",
+          "hu": "Vajon jó úton járok?"
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "明日[あした]は雨[あめ]だかな。",
+          "good": "明日[あした]は雨[あめ]かな。",
+          "why": "Főnév és な-melléknév után nincs だ a かな előtt."
+        }
+      ]
+    },
+    {
+      "title": "～かい・～だい",
+      "sub": "baráti kérdés",
+      "pattern": "rövid alak + かい (igen–nem) · kérdőszó + だい",
+      "body": "Meleg, kissé férfias kérdőforma: idősebb mondja fiatalabbnak, barát barátnak. Eldöntendő kérdésben <b>かい</b>, kérdőszóval <b>だい</b>.",
+      "more": [
+        "Ezt a két szócskát elég felismerned. Idősebb férfiak beszédében, mesékben, mangákban gyakori; a mai hétköznapi beszédben ritka.",
+        "A <b>だい</b> kérdőszóval áll, gyakran んだい alakban: どこへ行[い]くんだい, 何[なん]だい.",
+        "A semleges baráti megfelelők: 元気[げんき]？ · どうしたの？"
+      ],
+      "tables": [
+        {
+          "caption": "Ugyanaz a kérdés három hangnemben",
+          "head": [
+            "Hangnem",
+            "Eldöntendő",
+            "Kérdőszavas"
+          ],
+          "rows": [
+            [
+              "udvarias",
+              "げんきですか。",
+              "どう しましたか。"
+            ],
+            [
+              "kötetlen",
+              "げんき？",
+              "どう したの？"
+            ],
+            [
+              "meleg, férfias",
+              "げんきかい。",
+              "どう したんだい。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "元気[げんき]かい。",
+          "romaji": "Genki kai.",
+          "hu": "Jól vagy?"
+        },
+        {
+          "jp": "もう食[た]べたかい。",
+          "romaji": "Mō tabeta kai.",
+          "hu": "Ettél már?"
+        },
+        {
+          "jp": "どうしたんだい。",
+          "romaji": "Dō shita n dai.",
+          "hu": "Mi történt veled?"
+        },
+        {
+          "jp": "一人[ひとり]で大丈夫[だいじょうぶ]かい。",
+          "romaji": "Hitori de daijōbu kai.",
+          "hu": "Boldogulsz egyedül?"
+        },
+        {
+          "jp": "それは何[なん]だい。",
+          "romaji": "Sore wa nan dai.",
+          "hu": "Hát az meg mi?"
+        },
+        {
+          "jp": "だれと行[い]くんだい。",
+          "romaji": "Dare to iku n dai.",
+          "hu": "Kivel mész?"
+        }
+      ]
+    },
+    {
+      "title": "～じゃないか",
+      "sub": "hiszen…!",
+      "pattern": "rövid alak + じゃないか · udvariasan: じゃないですか",
+      "body": "Nem valódi kérdés: emlékeztetsz, szemrehányást teszel vagy rácsodálkozol. Udvarias alakja じゃないですか, illetve ではありませんか.",
+      "more": [
+        "Három dolgot fejez ki. <b>Szemrehányás</b>: 約束[やくそく]したじゃないか. <b>Rácsodálkozás</b>: すごいじゃないか · あ、アンナさんじゃないですか. <b>Meggyőzés</b>: いいじゃないか („miért ne? jó az\").",
+        "Kötetlen beszédben a か elmarad, és a hanglejtés emelkedik: いいじゃない？ — „jó, nem?\".",
+        "A hanglejtés különbözteti meg a valódi tagadástól: ereszkedve 本[ほん]じゃない („nem könyv\"), emelkedve いいじゃない？ („jó, nem?\")."
+      ],
+      "examples": [
+        {
+          "jp": "いいじゃないか。",
+          "romaji": "Ii ja nai ka.",
+          "hu": "Hát nem jó? Jó az!"
+        },
+        {
+          "jp": "約束[やくそく]したじゃないか。",
+          "romaji": "Yakusoku shita ja nai ka.",
+          "hu": "Hiszen megígérted!"
+        },
+        {
+          "jp": "もう十二時[じゅうにじ]じゃないですか。",
+          "romaji": "Mō jūniji ja nai desu ka.",
+          "hu": "Hiszen már tizenkét óra van!"
+        },
+        {
+          "jp": "あ、アンナさんじゃないですか。",
+          "romaji": "A, Anna-san ja nai desu ka.",
+          "hu": "Nahát, hiszen ez Anna!"
+        },
+        {
+          "jp": "すごいじゃないか。",
+          "romaji": "Sugoi ja nai ka.",
+          "hu": "Hát ez nagyszerű!"
+        },
+        {
+          "jp": "これ、いいじゃない？",
+          "romaji": "Kore, ii ja nai?",
+          "hu": "Ez jó, nem?"
+        },
+        {
+          "jp": "だから言[い]ったじゃないか。",
+          "romaji": "Dakara itta ja nai ka.",
+          "hu": "Ugye megmondtam!"
+        }
+      ]
+    },
+    {
+      "title": "～の？・～の。",
+      "sub": "baráti kérdés és magyarázat",
+      "pattern": "rövid alak + の？ · rövid alak + の。",
+      "body": "A mondat végi の a kötetlen beszéd egyik leggyakoribb szócskája. Emelkedő hanglejtéssel <b>kérdés</b>: érdeklődő, magyarázatot váró. Ereszkedővel <b>magyarázat</b>: szelíden megindokolsz valamit.",
+      "more": [
+        "Főnév és な-melléknév után <b>な</b> kerül elé: 休[やす]み<b>な</b>の？ · 好[す]き<b>な</b>の。",
+        "A puszta kérdésnél (行[い]く？) melegebb: azt jelzi, hogy észrevettél valamit, és arra kérdezel rá.",
+        "Udvarias megfelelője a ～んですか / ～んです (11. lecke)."
+      ],
+      "examples": [
+        {
+          "jp": "どこへ行[い]くの？",
+          "romaji": "Doko e iku no?",
+          "hu": "Hová mész?"
+        },
+        {
+          "jp": "どうしたの？",
+          "romaji": "Dō shita no?",
+          "hu": "Mi történt?"
+        },
+        {
+          "jp": "今日[きょう]は休[やす]みなの？",
+          "romaji": "Kyō wa yasumi na no?",
+          "hu": "Ma szabadnapos vagy?"
+        },
+        {
+          "jp": "「食[た]べないの？」「うん、おなかが痛[いた]いの。」",
+          "romaji": "\"Tabenai no?\" \"Un, onaka ga itai no.\"",
+          "hu": "„Nem eszel?\" „Nem, fáj a hasam.\""
+        },
+        {
+          "jp": "この歌[うた]、大好[だいす]きなの。",
+          "romaji": "Kono uta, daisuki na no.",
+          "hu": "Imádom ezt a dalt."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "今日[きょう]は休[やす]みの？",
+          "good": "今日[きょう]は休[やす]みなの？",
+          "why": "Főnév és な-melléknév után な kell a の elé."
+        }
+      ]
+    },
+    {
+      "title": "ぞ・ぜ・わ・さ",
+      "sub": "amit filmekben és animékben hallasz",
+      "pattern": "rövid alak + ぞ / ぜ / わ / さ",
+      "body": "Néhány mondatvégi szócskát elég felismerned: az udvarias mindennapi beszédben nem használod őket, de filmben, mangában, baráti társaságban gyakran elhangzanak.",
+      "more": [
+        "<b>ぞ</b>: erős, férfias nyomaték — figyelmeztetés vagy önbiztatás.",
+        "<b>ぜ</b>: laza, férfias — barátok között.",
+        "<b>わ</b>: lágy nyomaték. A hagyományos női beszédben emelkedő hanglejtéssel hangzik; Oszaka környékén mindenki használja, ereszkedővel.",
+        "<b>さ</b>: könnyed, magától értetődő kijelentés; mondat közben töltelékszó is: それでさ、…"
+      ],
+      "tables": [
+        {
+          "caption": "Négy szócska, négy hangulat",
+          "head": [
+            "Szócska",
+            "Hangulat",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "ぞ",
+              "erős nyomaték, figyelmeztetés",
+              "あぶないぞ。"
+            ],
+            [
+              "ぜ",
+              "laza, férfias",
+              "いい てんきだぜ。"
+            ],
+            [
+              "わ",
+              "lágy nyomaték",
+              "つかれたわ。"
+            ],
+            [
+              "さ",
+              "könnyed kijelentés",
+              "だいじょうぶさ。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "危[あぶ]ないぞ。",
+          "romaji": "Abunai zo.",
+          "hu": "Vigyázz, veszélyes!"
+        },
+        {
+          "jp": "よし、頑張[がんば]るぞ。",
+          "romaji": "Yoshi, ganbaru zo.",
+          "hu": "Na, hajrá, megcsinálom!"
+        },
+        {
+          "jp": "今日[きょう]は疲[つか]れたわ。",
+          "romaji": "Kyō wa tsukareta wa.",
+          "hu": "Jaj, ma elfáradtam."
+        },
+        {
+          "jp": "心配[しんぱい]ないさ。",
+          "romaji": "Shinpai nai sa.",
+          "hu": "Ugyan, nincs miért aggódni."
+        }
+      ],
+      "tip": "Elég megérteni őket: udvarias beszédben a ね és a よ mindenre elég."
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "そうですね。",
+      "romaji": "Sō desu ne.",
+      "hu": "Bizony, így van."
+    },
+    {
+      "jp": "そうですよ。",
+      "romaji": "Sō desu yo.",
+      "hu": "De bizony!",
+      "note": "Megerősíted, amit a másik kérdezett."
+    },
+    {
+      "jp": "そうですよね。",
+      "romaji": "Sō desu yo ne.",
+      "hu": "Ugye, hogy így van?"
+    },
+    {
+      "jp": "いいですね。",
+      "romaji": "Ii desu ne.",
+      "hu": "De jó! Jó ötlet."
+    },
+    {
+      "jp": "すごいですね。",
+      "romaji": "Sugoi desu ne.",
+      "hu": "Ez igen!"
+    },
+    {
+      "jp": "大変[たいへん]でしたね。",
+      "romaji": "Taihen deshita ne.",
+      "hu": "Nehéz lehetett."
+    },
+    {
+      "jp": "気[き]をつけてくださいね。",
+      "romaji": "Ki o tsukete kudasai ne.",
+      "hu": "Vigyázzon magára, jó?"
+    },
+    {
+      "jp": "そうかなあ。",
+      "romaji": "Sō ka nā.",
+      "hu": "Hát, nem tudom…",
+      "note": "Szelíd kétkedés."
+    },
+    {
+      "jp": "本当[ほんとう]ですか。",
+      "romaji": "Hontō desu ka.",
+      "hu": "Tényleg?"
+    },
+    {
+      "jp": "またね。",
+      "romaji": "Mata ne.",
+      "hu": "Szia, majd találkozunk!"
+    }
+  ],
+  "words": [
+    {
+      "title": "Mondatvégi szócskák",
+      "items": [
+        {
+          "jp": "ね",
+          "romaji": "ne",
+          "hu": "ugye (egyetértést vársz)"
+        },
+        {
+          "jp": "よ",
+          "romaji": "yo",
+          "hu": "figyelj, tudd meg (új információ)"
+        },
+        {
+          "jp": "よね",
+          "romaji": "yo ne",
+          "hu": "ugye, jól tudom?"
+        },
+        {
+          "jp": "なあ",
+          "romaji": "nā",
+          "hu": "de…! (sóhaj, felkiáltás)"
+        },
+        {
+          "jp": "かな",
+          "romaji": "ka na",
+          "hu": "vajon…"
+        },
+        {
+          "jp": "かしら",
+          "romaji": "kashira",
+          "hu": "vajon… (nőies, ritkuló)"
+        },
+        {
+          "jp": "の",
+          "romaji": "no",
+          "hu": "baráti kérdés vagy magyarázat"
+        },
+        {
+          "jp": "ぞ",
+          "romaji": "zo",
+          "hu": "erős, férfias nyomaték"
+        },
+        {
+          "jp": "わ",
+          "romaji": "wa",
+          "hu": "lágy nyomaték"
+        }
+      ]
+    },
+    {
+      "title": "Időjárás és benyomások",
+      "note": "A ね leggyakoribb terepe: a közös élmény.",
+      "items": [
+        {
+          "jp": "天気[てんき]",
+          "romaji": "tenki",
+          "hu": "időjárás"
+        },
+        {
+          "jp": "暑[あつ]い",
+          "romaji": "atsui",
+          "hu": "meleg, forró (idő)"
+        },
+        {
+          "jp": "寒[さむ]い",
+          "romaji": "samui",
+          "hu": "hideg (idő)"
+        },
+        {
+          "jp": "涼[すず]しい",
+          "romaji": "suzushii",
+          "hu": "hűvös, kellemes"
+        },
+        {
+          "jp": "暖[あたた]かい",
+          "romaji": "atatakai",
+          "hu": "enyhe, meleg"
+        },
+        {
+          "jp": "空[そら]",
+          "romaji": "sora",
+          "hu": "ég"
+        },
+        {
+          "jp": "すごい",
+          "romaji": "sugoi",
+          "hu": "nagyszerű, elképesztő"
+        },
+        {
+          "jp": "残念[ざんねん]な",
+          "romaji": "zannen na",
+          "hu": "sajnálatos; kár"
+        }
+      ]
+    },
+    {
+      "title": "A beszélgetés szavai",
+      "items": [
+        {
+          "jp": "本当[ほんとう]",
+          "romaji": "hontō",
+          "hu": "igaz, tényleg"
+        },
+        {
+          "jp": "大丈夫[だいじょうぶ]な",
+          "romaji": "daijōbu na",
+          "hu": "rendben lévő"
+        },
+        {
+          "jp": "約束[やくそく]",
+          "romaji": "yakusoku",
+          "hu": "ígéret, megbeszélt találkozó"
+        },
+        {
+          "jp": "暇[ひま]な",
+          "romaji": "hima na",
+          "hu": "ráérő"
+        },
+        {
+          "jp": "急[いそ]ぎます",
+          "romaji": "isogimasu",
+          "hu": "siet"
+        },
+        {
+          "jp": "危[あぶ]ない",
+          "romaji": "abunai",
+          "hu": "veszélyes"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Miért kell a ね?",
+      "text": "A japán beszélgetés célja sokszor nem az információcsere, hanem a közös hangulat megteremtése. Az いい天気[てんき]です közlés: úgy hangzik, mint egy időjárás-jelentés. Az いい天気[てんき]ですね meghívás: „te is így érzed, ugye?\" — és a válasz szinte kötelezően そうですね. Az időjárásról szóló rövid párbeszéd a japán udvariasság alapja: szomszéddal, eladóval, kollégával naponta lejátszódik."
+    },
+    {
+      "title": "A hanglejtés is jelent",
+      "text": "Ugyanaz a szócska mást jelent más dallammal. Az emelkedő ね kérdez („ugye?\"), az ereszkedő egyetért („bizony\"), az elnyújtott ねえ érzelmet fejez ki („de szép…\"). A よ lágyan ejtve kedves figyelmeztetés, keményen ejtve kioktatás. A じゃない ereszkedve tagadás (ez nem könyv), emelkedve egyetértést vár (jó, nem?). Ezért érdemes a szócskákat mindig hang után, mondatban megtanulni."
+    },
+    {
+      "title": "Férfias, nőies — és a filmek nyelve",
+      "text": "A nyelvkönyvek régebben élesen elválasztották a „férfias\" (ぞ, ぜ, かい, だい) és a „nőies\" (わ, かしら) mondatvégeket. A mai fiatalok beszédében ez a különbség sokat halványult: a legtöbben semleges alakokat használnak. A filmek, animék és mangák viszont ma is ezekkel a szócskákkal rajzolják meg a szereplőket — a kemény hőst, az előkelő hölgyet, a bölcs öreget. Felismerni jó; utánozni a mindennapi életben nem érdemes."
+    }
+  ],
+  "reading": {
+    "title": "花見[はなみ]の日[ひ]",
+    "titleHu": "Virágnéző nap",
+    "text": [
+      {
+        "jp": "今日[きょう]はユイさんとケンさんと公園[こうえん]へ花見[はなみ]に行[い]った。",
+        "hu": "Ma Juival és Kennel virágnézőbe mentünk a parkba."
+      },
+      {
+        "jp": "ユイ「わあ、きれいだね。」",
+        "hu": "Jui: „Hű, de szép, ugye?\"",
+        "par": true
+      },
+      {
+        "jp": "ケン「あそこにいい場所[ばしょ]があるよ。」",
+        "hu": "Ken: „Ott van egy jó hely.\""
+      },
+      {
+        "jp": "わたし「お弁当[べんとう]、足[た]りるかな。」",
+        "hu": "Én: „Vajon elég lesz az ebéd?\""
+      },
+      {
+        "jp": "ユイ「大丈夫[だいじょうぶ]。たくさん作[つく]ったの。」",
+        "hu": "Jui: „Nyugi. Sokat csináltam.\""
+      },
+      {
+        "jp": "ケン「このたまごやき、おいしいなあ。」",
+        "hu": "Ken: „De finom ez a tojásrolád!\""
+      },
+      {
+        "jp": "ユイ「来年[らいねん]も三人[さんにん]で来[き]たいね。」ケン「うん、約束[やくそく]だよ。」",
+        "hu": "Jui: „Jövőre is jó volna eljönni hárman, nem?\" Ken: „Jó, megígérem.\""
+      },
+      {
+        "jp": "来年[らいねん]もここで桜[さくら]を見[み]ることができるかな。きっとできるよね。",
+        "hu": "Vajon jövőre is láthatom itt a cseresznyevirágot? Biztosan, ugye?",
+        "par": true
+      }
+    ],
+    "words": [
+      {
+        "jp": "花見[はなみ]",
+        "hu": "cseresznyevirág-nézés"
+      },
+      {
+        "jp": "場所[ばしょ]",
+        "hu": "hely"
+      },
+      {
+        "jp": "足[た]ります",
+        "hu": "elég"
+      },
+      {
+        "jp": "たまごやき",
+        "hu": "tojásrolád"
+      },
+      {
+        "jp": "約束[やくそく]",
+        "hu": "ígéret"
+      },
+      {
+        "jp": "桜[さくら]",
+        "hu": "cseresznyevirág"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Hová mentek hárman?",
+        "a": "Virágnézőbe a parkba",
+        "wrong": [
+          "Moziba",
+          "Hegyet mászni",
+          "Étterembe ebédelni"
+        ],
+        "why": "公園[こうえん]へ花見[はなみ]に行[い]った."
+      },
+      {
+        "q": "Mi miatt aggódik Anna?",
+        "a": "Hogy elég lesz-e az ebéd",
+        "wrong": [
+          "Hogy esni fog-e az eső",
+          "Hogy találnak-e helyet",
+          "Hogy ízleni fog-e az étel"
+        ],
+        "why": "お弁当[べんとう]、足[た]りるかな: a かな magunknak feltett kérdés („vajon…?\")."
+      },
+      {
+        "q": "Mit mond Ken a tojásroládról?",
+        "a": "Hogy nagyon finom",
+        "wrong": [
+          "Hogy kevés belőle",
+          "Hogy túl édes",
+          "Hogy ő készítette"
+        ],
+        "why": "おいしいなあ: a なあ a beszélő saját, felkiáltó érzését fejezi ki."
+      },
+      {
+        "q": "Mit szeretne Jui jövőre?",
+        "a": "Újra eljönni hárman",
+        "wrong": [
+          "Egyedül eljönni",
+          "Másik parkba menni",
+          "Több ebédet hozni"
+        ],
+        "why": "来年[らいねん]も三人[さんにん]で来[き]たいね: a ね egyetértést vár a többiektől."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Szép időnk van, ugye?\" Mi hiányzik?",
+      "jp": "いい天気[てんき]です＿。",
+      "a": "ね",
+      "wrong": [
+        "よ",
+        "かい",
+        "なあ"
+      ],
+      "why": "Egyetértést vársz: ね."
+    },
+    {
+      "point": 2,
+      "q": "„Megjött a vonat!\" (a másik nem vette észre) Mi hiányzik?",
+      "jp": "電車[でんしゃ]が来[き]ました＿。",
+      "a": "よ",
+      "wrong": [
+        "ね",
+        "かな",
+        "かい"
+      ],
+      "why": "Új információ a másiknak: よ."
+    },
+    {
+      "point": 4,
+      "q": "Mit fejez ki: 寒[さむ]いなあ。",
+      "a": "Felkiáltást, amit magadnak mondasz: de hideg van!",
+      "wrong": [
+        "Kérdést: hideg van?",
+        "Figyelmeztetést a másiknak.",
+        "Tiltást."
+      ],
+      "why": "A なあ a saját érzés kimondása."
+    },
+    {
+      "point": 5,
+      "q": "„Vajon holnap szép idő lesz?\" Mi hiányzik?",
+      "jp": "あしたは晴[は]れる＿。",
+      "a": "かな",
+      "wrong": [
+        "よ",
+        "ね",
+        "じゃないか"
+      ],
+      "why": "Töprengés: かな."
+    },
+    {
+      "point": 6,
+      "q": "Ki mondja leginkább: 元気[げんき]かい。",
+      "a": "Idősebb férfi fiatalabbnak, barátságosan.",
+      "wrong": [
+        "Diák a tanárának.",
+        "Eladó a vásárlónak.",
+        "Hivatalos levélben írják."
+      ],
+      "why": "A かい meleg, de bizalmas kérdőforma."
+    },
+    {
+      "point": 7,
+      "q": "Mit jelent: 約束[やくそく]したじゃないか。",
+      "a": "Hiszen megígérted!",
+      "wrong": [
+        "Nem ígérted meg?",
+        "Ne ígérd meg!",
+        "Megígéred?"
+      ],
+      "why": "A じゃないか emlékeztet, szemrehányást tesz."
+    },
+    {
+      "point": 2,
+      "q": "Mikor használsz よ-t?",
+      "a": "Amikor olyat mondasz, amit a másik szerinted nem tud.",
+      "wrong": [
+        "Amikor egyetértést vársz.",
+        "Amikor magadban töprengsz.",
+        "Amikor kérdezel."
+      ],
+      "why": "よ: új információ, figyelmeztetés."
+    },
+    {
+      "point": 1,
+      "q": "Mikor használsz ね-t?",
+      "a": "Amikor egyetértést, megerősítést vársz.",
+      "wrong": [
+        "Amikor új információt közölsz.",
+        "Amikor parancsolsz.",
+        "Amikor tiltasz."
+      ],
+      "why": "ね: közös tudás, egyetértés."
+    },
+    {
+      "point": 4,
+      "q": "„Bárcsak elmehetnék Japánba!\" Mi hiányzik?",
+      "jp": "日本[にほん]へ行[い]きたい＿。",
+      "a": "なあ",
+      "wrong": [
+        "かい",
+        "だい",
+        "じゃないか"
+      ],
+      "why": "Vágy, sóhaj: なあ."
+    },
+    {
+      "point": 5,
+      "q": "Melyik a かな nőies, ritkább párja?",
+      "a": "かしら",
+      "wrong": [
+        "かい",
+        "だい",
+        "なあ"
+      ],
+      "why": "かしら: ugyanaz a töprengés, nőies stílusban."
+    },
+    {
+      "point": 3,
+      "q": "„Holnap szünet van, ugye? (úgy tudom)\" Mi hiányzik?",
+      "jp": "明日[あした]は休[やす]みです＿。",
+      "a": "よね",
+      "wrong": [
+        "よ",
+        "かな",
+        "なあ"
+      ],
+      "why": "よね: úgy tudod, és megerősítést kérsz."
+    },
+    {
+      "point": 1,
+      "q": "Melyik mondat hibás bemutatkozáskor?",
+      "a": "私[わたし]はアンナですね。",
+      "wrong": [
+        "私[わたし]はアンナです。",
+        "アンナです。よろしくお願[ねが]いします。",
+        "アンナと言[い]います。"
+      ],
+      "why": "A ね közös tudásra épít; a nevedet a másik még nem tudja."
+    },
+    {
+      "point": 5,
+      "q": "„Vajon holnap esni fog?\" Melyik helyes?",
+      "a": "明日[あした]は雨[あめ]かな。",
+      "wrong": [
+        "明日[あした]は雨[あめ]だかな。",
+        "明日[あした]は雨[あめ]ですかな。",
+        "明日[あした]は雨[あめ]なあ。"
+      ],
+      "why": "Főnév után nincs だ a かな előtt."
+    },
+    {
+      "point": 8,
+      "q": "„Ma szabadnapos vagy?\" (baráti) Mi hiányzik?",
+      "jp": "今日[きょう]は休[やす]み＿？",
+      "a": "なの",
+      "wrong": [
+        "の",
+        "だの",
+        "かの"
+      ],
+      "why": "Főnév után な + の."
+    },
+    {
+      "point": 5,
+      "q": "Mit jelent: どうかな。",
+      "a": "Hát, nem is tudom.",
+      "wrong": [
+        "Hogy vagy?",
+        "Mi történt?",
+        "Hogyan kell?"
+      ],
+      "why": "Szelíd kétely — sokszor burkolt „nem\"."
+    },
+    {
+      "point": 9,
+      "q": "Ki mondja leginkább: 危[あぶ]ないぞ。",
+      "a": "Férfi, erős figyelmeztetésként.",
+      "wrong": [
+        "Bolti eladó a vevőnek.",
+        "Diák a tanárának.",
+        "Bemondó a híradóban."
+      ],
+      "why": "A ぞ erős, férfias nyomaték."
+    },
+    {
+      "point": 7,
+      "q": "Mit fejez ki: あ、アンナさんじゃないですか。",
+      "a": "Meglepett ráismerést: „hiszen ez Anna!\"",
+      "wrong": [
+        "Tagadást: „ez nem Anna.\"",
+        "Kérdést: „hol van Anna?\"",
+        "Szemrehányást Annának."
+      ],
+      "why": "A じゃないですか itt rácsodálkozás, nem tagadás."
+    },
+    {
+      "point": 2,
+      "q": "A barátod nem tudja, hogy a vonat nem megy Kiotóba. Mit mondasz?",
+      "a": "その電車[でんしゃ]は京都[きょうと]へ行[い]かないよ。",
+      "wrong": [
+        "その電車[でんしゃ]は京都[きょうと]へ行[い]かないね。",
+        "その電車[でんしゃ]は京都[きょうと]へ行[い]かないかな。",
+        "その電車[でんしゃ]は京都[きょうと]へ行[い]かないなあ。"
+      ],
+      "why": "Új információ a másiknak: よ."
+    },
+    {
+      "point": 1,
+      "q": "Mit felelsz erre: 暑[あつ]いですね。",
+      "a": "そうですね。",
+      "wrong": [
+        "いいえ、暑[あつ]いです。",
+        "はい、どうぞ。",
+        "どういたしまして。"
+      ],
+      "why": "A ね egyetértést vár: そうですね."
+    },
+    {
+      "point": 4,
+      "q": "Melyik mondat magadnak szóló sóhaj?",
+      "a": "おなかがすいたなあ。",
+      "wrong": [
+        "おなかがすきましたか。",
+        "おなかがすいたよ。",
+        "おなかがすいたの？"
+      ],
+      "why": "A なあ nem a másiknak szól: hangosan gondolkodsz."
+    }
+  ]
+}

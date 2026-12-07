@@ -1,0 +1,1260 @@
+{
+  "id": "l25",
+  "no": 25,
+  "book": "Dekiru 2",
+  "title": "A repülőtéren",
+  "lead": "Megmondod, mit tartasz valószínűnek és mire számítasz biztosan, kérdést ágyazol a mondatba („nem tudom, hol…\", „nem tudom, …-e\"), és megismered a barátok közti kérdezés formáit.",
+  "cando": [
+    "Válaszolsz az útlevél-ellenőrzés kérdéseire, és megérted a belépőkártya rovatait.",
+    "Megmondod, mit tartasz valószínűnek, és mire számítasz biztosan.",
+    "Elmondod, mit nem tudsz, mit kell megkérdezned vagy eldöntened.",
+    "Baráti hangon kérdezel, és megnyugtatsz valakit, aki bajba került."
+  ],
+  "intro": [
+    "Ezzel a leckével a tananyag második fele kezdődik. Az eddigi leckékben főleg udvarias, です / ます végű mondatokat tanultál; innentől a <b>rövid (egyszerű) alak</b> kerül a középpontba. Egyrészt ezzel beszélnek egymással a barátok, másrészt szinte minden összetettebb szerkezet erre épül: a feltevés, a beágyazott kérdés, az idézés, a feltételes mondat.",
+    "A lecke első témája a <b>bizonyosság foka</b>. A japán beszélő ritkán jelent ki valamit kerek perec, ha nem a saját szemével látta: a mondat végével jelzi, hogy csak feltételezi (<b>～だろう</b>), vagy jó oka van úgy gondolni (<b>～はずです</b>).",
+    "A második téma a <b>beágyazott kérdés</b>. A magyarban azt mondod: „nem tudom, <i>hol</i> van\", „megkérdezem, van-<i>e</i> hely\". Japánul a kérdés rövid alakban áll, és か vagy かどうか zárja. Végül megtanulod a barátok közti kérdést (<b>～の？</b>) és a töprengő <b>～かな</b> végződést."
+  ],
+  "dialogue": {
+    "title": "Megérkezés Japánba",
+    "scene": "Anna egy évvel később Japánba repül, hogy meglátogassa Juit. Előbb az útlevél-ellenőrzésen válaszol a tisztviselőnek, közben Jui és Ken a kijáratnál várja.",
+    "lines": [
+      {
+        "who": "Tisztviselő",
+        "jp": "パスポートをお願[ねが]いします。旅行[りょこう]の目的[もくてき]は何[なん]ですか。",
+        "romaji": "Pasupōto o onegai shimasu. Ryokō no mokuteki wa nan desu ka.",
+        "hu": "Kérem az útlevelét. Mi az utazás célja?"
+      },
+      {
+        "who": "Anna",
+        "jp": "観光[かんこう]です。友[とも]だちに会[あ]いに来[き]ました。",
+        "romaji": "Kankō desu. Tomodachi ni ai ni kimashita.",
+        "hu": "Turizmus. A barátaimat jöttem meglátogatni."
+      },
+      {
+        "who": "Tisztviselő",
+        "jp": "何日[なんにち]ぐらい滞在[たいざい]する予定[よてい]ですか。どこに泊[と]まるか、決[き]まっていますか。",
+        "romaji": "Nannichi gurai taizai suru yotei desu ka. Doko ni tomaru ka, kimatte imasu ka.",
+        "hu": "Hány napig tervez maradni? Eldőlt már, hol száll meg?"
+      },
+      {
+        "who": "Anna",
+        "jp": "三週間[さんしゅうかん]です。京都[きょうと]の友[とも]だちの家[いえ]に泊[と]まります。",
+        "romaji": "Sanshūkan desu. Kyōto no tomodachi no ie ni tomarimasu.",
+        "hu": "Három hétig. Kiotóban, a barátnőméknél szállok meg."
+      },
+      {
+        "who": "Tisztviselő",
+        "jp": "では、指[ゆび]をここに置[お]いて、カメラを見[み]てください。はい、けっこうです。",
+        "romaji": "Dewa, yubi o koko ni oite, kamera o mite kudasai. Hai, kekkō desu.",
+        "hu": "Akkor tegye ide az ujját, és nézzen a kamerába. Köszönöm, rendben."
+      },
+      {
+        "who": "Ken",
+        "jp": "アンナさん、まだ出[で]てこないね。飛行機[ひこうき]はもう着[つ]いているはずだけど。",
+        "romaji": "Anna-san, mada dete konai ne. Hikōki wa mō tsuite iru hazu da kedo.",
+        "hu": "Anna még mindig nem jött ki. Pedig a gépnek már le kellett szállnia."
+      },
+      {
+        "who": "Jui",
+        "jp": "荷物[にもつ]を待[ま]っているんだろうと思[おも]う。あ、来[き]た！アンナさん！",
+        "romaji": "Nimotsu o matte iru n darō to omou. A, kita! Anna-san!",
+        "hu": "Szerintem a csomagjára vár. Ó, ott jön! Anna!"
+      },
+      {
+        "who": "Anna",
+        "jp": "ユイさん、ケンさん！久[ひさ]しぶり！迎[むか]えに来[き]てくれて、ありがとう。",
+        "romaji": "Yui-san, Ken-san! Hisashiburi! Mukae ni kite kurete, arigatō.",
+        "hu": "Jui, Ken! De rég láttalak titeket! Köszi, hogy kijöttetek elém."
+      },
+      {
+        "who": "Jui",
+        "jp": "遅[おそ]かったね。どうしたの？",
+        "romaji": "Osokatta ne. Dō shita no?",
+        "hu": "Sokáig tartott. Mi történt?"
+      },
+      {
+        "who": "Anna",
+        "jp": "スーツケースがなかなか出[で]てこなかったの。出[で]てくるかどうか、心配[しんぱい]だった。",
+        "romaji": "Sūtsukēsu ga nakanaka dete konakatta no. Dete kuru ka dō ka, shinpai datta.",
+        "hu": "Sehogy sem akart kijönni a bőröndöm. Aggódtam, hogy egyáltalán előkerül-e."
+      },
+      {
+        "who": "Ken",
+        "jp": "疲[つか]れただろう。荷物[にもつ]、持[も]つよ。",
+        "romaji": "Tsukareta darō. Nimotsu, motsu yo.",
+        "hu": "Biztos elfáradtál. Add, viszem a csomagod."
+      },
+      {
+        "who": "Anna",
+        "jp": "ありがとう。京都[きょうと]行[ゆ]きのバスは何時[なんじ]に出[で]るか、わかる？",
+        "romaji": "Arigatō. Kyōto-yuki no basu wa nanji ni deru ka, wakaru?",
+        "hu": "Köszi. Tudjátok, hánykor indul a kiotói busz?"
+      },
+      {
+        "who": "Jui",
+        "jp": "三時[さんじ]に出[で]るはず。間[ま]に合[あ]うかな。急[いそ]ごう！",
+        "romaji": "Sanji ni deru hazu. Ma ni au ka na. Isogō!",
+        "hu": "Elvileg háromkor. Vajon elérjük? Siessünk!"
+      }
+    ],
+    "notes": [
+      "A tisztviselő kérdése beágyazott kérdés: <b>どこに泊[と]まるか</b>、決[き]まっていますか — „eldőlt-e már, [hogy] hol száll meg\".",
+      "A barátok egymás közt <b>rövid alakban</b> beszélnek: 着[つ]いているはずだ, 思[おも]う, 持[も]つよ. Ugyanez udvariasan: はずです, 思[おも]います, 持[も]ちますよ.",
+      "Ken <b>はず</b>-t mond, mert van alapja (a menetrend): „a gépnek már le kellett szállnia\". Jui <b>だろう</b>-t, mert csak sejti, miért késik Anna.",
+      "A <b>どうしたの？</b> kérdés, emelkedő hanglejtéssel. Anna válaszában a <b>出[で]てこなかったの</b> ereszkedő hanglejtésű magyarázat.",
+      "A <b>なかなか</b> tagadással: „sehogy sem, csak nem akar\". Állítással mást jelent: „egész jól, meglehetősen\".",
+      "A <b>疲[つか]れただろう</b> itt nem feltevés a jövőről, hanem együttérzés: „biztos elfáradtál\"."
+    ]
+  },
+  "points": [
+    {
+      "title": "～だろうとおもいます",
+      "sub": "azt hiszem, valószínűleg",
+      "pattern": "rövid alak + だろう (と思[おも]います)",
+      "body": "A <b>だろう</b> a でしょう rövid alakja: feltevés. A と思[おも]います hozzátéve udvarias, óvatos vélemény lesz belőle. Főnév és な-melléknév után közvetlenül áll, だ nélkül.",
+      "more": [
+        "A <b>だろう</b> a mondat végén áll, a rövid alak után. Arról beszélsz vele, amit nem tudsz biztosan, és ami nem tőled függ: az időjárásról, mások dolgairól, a jövőről.",
+        "Önmagában a だろう határozott, kissé férfias hangú, és írott szövegben gyakori. Beszélgetésben többnyire <b>～だろうと思[おも]います</b> lesz belőle, vagy udvarias párja, a <b>～でしょう</b> áll a helyén. Felettesnek a puszta だろう udvariatlan.",
+        "Emelkedő hanglejtéssel visszakérdez („ugye?\"), együttérző hangon pedig azt jelenti: „biztosan…\": 疲[つか]れただろう („biztos elfáradtál\").",
+        "Más feltevését is így idézed: ～だろうと言[い]っていました („azt mondta, valószínűleg…\")."
+      ],
+      "tables": [
+        {
+          "caption": "Mi áll a だろう előtt?",
+          "head": [
+            "Szófaj",
+            "Jelen",
+            "Múlt"
+          ],
+          "rows": [
+            [
+              "ige",
+              "いく だろう",
+              "いった だろう"
+            ],
+            [
+              "い-melléknév",
+              "たかい だろう",
+              "たかかった だろう"
+            ],
+            [
+              "な-melléknév",
+              "べんり だろう",
+              "べんりだった だろう"
+            ],
+            [
+              "főnév",
+              "がくせい だろう",
+              "がくせいだった だろう"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "飛行機[ひこうき]は遅[おく]れるだろうと思[おも]います。",
+          "romaji": "Hikōki wa okureru darō to omoimasu.",
+          "hu": "Azt hiszem, a gép késni fog."
+        },
+        {
+          "jp": "あしたは晴[は]れるだろう。",
+          "romaji": "Ashita wa hareru darō.",
+          "hu": "Holnap valószínűleg kisüt a nap."
+        },
+        {
+          "jp": "彼[かれ]はもう着[つ]いただろうと思[おも]います。",
+          "romaji": "Kare wa mō tsuita darō to omoimasu.",
+          "hu": "Azt hiszem, ő már megérkezett."
+        },
+        {
+          "jp": "たぶん電車[でんしゃ]のほうが速[はや]いだろうと思[おも]います。",
+          "romaji": "Tabun densha no hō ga hayai darō to omoimasu.",
+          "hu": "Azt hiszem, vonattal valószínűleg gyorsabb."
+        },
+        {
+          "jp": "店[みせ]の人[ひと]は、修理[しゅうり]は一週間[いっしゅうかん]ぐらいかかるだろうと言[い]っていました。",
+          "romaji": "Mise no hito wa, shūri wa isshūkan gurai kakaru darō to itte imashita.",
+          "hu": "A boltban azt mondták, a javítás valószínűleg egy hétig tart."
+        },
+        {
+          "jp": "長[なが]い旅行[りょこう]で疲[つか]れただろう。",
+          "romaji": "Nagai ryokō de tsukareta darō.",
+          "hu": "Biztos elfáradtál a hosszú úton."
+        },
+        {
+          "jp": "あの人[ひと]は学生[がくせい]だろうと思[おも]います。",
+          "romaji": "Ano hito wa gakusei darō to omoimasu.",
+          "hu": "Azt hiszem, ő diák."
+        }
+      ],
+      "notes": [
+        "Gyakori kísérői: たぶん („valószínűleg\"), きっと („biztosan\").",
+        "Tagadva a だろう előtti rész változik: 来[こ]ないだろう („valószínűleg nem jön\")."
+      ],
+      "mistakes": [
+        {
+          "bad": "地下鉄[ちかてつ]が便利[べんり]だだろう。",
+          "good": "地下鉄[ちかてつ]が便利[べんり]だろう。",
+          "why": "な-melléknév és főnév után jelen időben nincs だ a だろう előtt."
+        },
+        {
+          "bad": "私[わたし]はあした行[い]くだろうと思[おも]います。",
+          "good": "私[わたし]はあした行[い]くつもりです。",
+          "why": "A saját szándékod nem feltevés: arra a つもり vagy a szándékos alak való."
+        }
+      ]
+    },
+    {
+      "title": "～はずです",
+      "sub": "elvileg, úgy kell lennie",
+      "pattern": "rövid alak + はずです · főnév + のはず · な-melléknév + なはず",
+      "body": "Megalapozott várakozás: van okod úgy gondolni (menetrend, ígéret, logika). A はず főnév, ezért főnév után <b>の</b>, な-melléknév után <b>な</b> kell elé.",
+      "more": [
+        "A <b>はず</b> főnév: nagyjából azt jelenti, „amire a józan ész szerint számítani lehet\". Ezért kapcsolódik úgy, mint egy főnév: ige és い-melléknév rövid alakja után közvetlenül, な-melléknév után <b>な</b>, főnév után <b>の</b> közbeiktatásával.",
+        "Mindig van mögötte <b>indok</b>, amit gyakran ki is mondasz から-val vagy ので-vel: menetrend, ígéret, tapasztalat, logika. Ha nincs alapod, csak sejtesz valamit, だろう kell.",
+        "Kétféle tagadása van. <b>～ないはずです</b>: „elvileg nem…\" (今日[きょう]は来[こ]ないはずです). <b>～はずがありません</b>: „kizárt, hogy…\" — ez sokkal erősebb.",
+        "Múlt időben a meghiúsult várakozást fejezi ki: <b>～はずでした</b> („úgy kellett volna lennie, de nem úgy lett\")."
+      ],
+      "tables": [
+        {
+          "caption": "Mi áll a はず előtt?",
+          "head": [
+            "Szófaj",
+            "Példa",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "ige",
+              "くる はずです",
+              "elvileg jön"
+            ],
+            [
+              "い-melléknév",
+              "やすい はずです",
+              "elvileg olcsó"
+            ],
+            [
+              "な-melléknév",
+              "しずか<b>な</b> はずです",
+              "elvileg csendes"
+            ],
+            [
+              "főnév",
+              "やすみ<b>の</b> はずです",
+              "elvileg szünnap"
+            ],
+            [
+              "múlt",
+              "やすみ<b>だった</b> はずです",
+              "elvileg szünnap volt"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "荷物[にもつ]はもう届[とど]いているはずです。",
+          "romaji": "Nimotsu wa mō todoite iru hazu desu.",
+          "hu": "A csomagnak már meg kellett érkeznie."
+        },
+        {
+          "jp": "田中[たなか]さんは今日[きょう]休[やす]みのはずです。",
+          "romaji": "Tanaka-san wa kyō yasumi no hazu desu.",
+          "hu": "Tanakának ma elvileg szabadnapja van."
+        },
+        {
+          "jp": "この道[みち]で合[あ]っているはずです。",
+          "romaji": "Kono michi de atte iru hazu desu.",
+          "hu": "Elvileg ez a jó út."
+        },
+        {
+          "jp": "山田[やまだ]さんは十年[じゅうねん]アメリカに住[す]んでいましたから、英語[えいご]が上手[じょうず]なはずです。",
+          "romaji": "Yamada-san wa jūnen Amerika ni sunde imashita kara, Eigo ga jōzu na hazu desu.",
+          "hu": "Jamada tíz évig élt Amerikában, úgyhogy bizonyára jól tud angolul."
+        },
+        {
+          "jp": "この店[みせ]は九時[くじ]に開[あ]くはずです。",
+          "romaji": "Kono mise wa kuji ni aku hazu desu.",
+          "hu": "Ennek a boltnak elvileg kilenckor kell nyitnia."
+        },
+        {
+          "jp": "バスは三時[さんじ]に来[く]るはずでしたが、まだ来[き]ません。",
+          "romaji": "Basu wa sanji ni kuru hazu deshita ga, mada kimasen.",
+          "hu": "A busznak háromkor kellett volna jönnie, de még nincs itt."
+        },
+        {
+          "jp": "彼[かれ]が知[し]らないはずがありません。",
+          "romaji": "Kare ga shiranai hazu ga arimasen.",
+          "hu": "Kizárt, hogy ne tudná."
+        }
+      ],
+      "notes": [
+        "Állandó fordulat: <b>そんなはずはありません</b> — „az nem lehet!\".",
+        "A magyar „kell\" itt nem kötelességet jelent (az ～なければなりません), hanem logikus következtetést."
+      ],
+      "mistakes": [
+        {
+          "bad": "今日[きょう]は休[やす]みはずです。",
+          "good": "今日[きょう]は休[やす]みのはずです。",
+          "why": "A はず főnév: főnév után の, な-melléknév után な kell elé."
+        },
+        {
+          "bad": "私[わたし]はあした行[い]くはずです。",
+          "good": "私[わたし]はあした行[い]く予定[よてい]です。",
+          "why": "A saját akaratodtól függő tervre nem mondunk はず-t."
+        }
+      ],
+      "tip": "だろう: puszta feltevés. はずです: van rá alapod. A saját szándékodra nem használod."
+    },
+    {
+      "title": "きっと・たぶん・もしかしたら",
+      "sub": "a bizonyosság fokai",
+      "pattern": "きっと～はずです · たぶん～だろうと思[おも]います · もしかしたら～かもしれません",
+      "body": "A határozószó és a mondat vége együtt mutatja meg, mennyire vagy biztos a dolgodban. A kettő összetartozik: a きっと mellé határozott, a もしかしたら mellé bizonytalan mondatvég illik.",
+      "more": [
+        "A skála tetején a tény áll (～です, ～ます); alatta a megalapozott várakozás (～はずです), a feltevés (～でしょう, ～だろうと思[おも]います), a puszta lehetőség (～かもしれません, 18. lecke), legalul pedig az, hogy nem tudod (～かどうか、わかりません).",
+        "Ha valaki tanácsot vagy tájékoztatást kér, ezzel a skálával felelsz becsületesen: megmondod, amit tudsz, és azt is, mennyire vagy biztos benne."
+      ],
+      "tables": [
+        {
+          "caption": "Mennyire biztos?",
+          "head": [
+            "Fokozat",
+            "Határozószó",
+            "A mondat vége"
+          ],
+          "rows": [
+            [
+              "biztos, van rá oka",
+              "きっと",
+              "～はずです"
+            ],
+            [
+              "nagyon valószínű",
+              "きっと / たぶん",
+              "～でしょう"
+            ],
+            [
+              "valószínű (vélemény)",
+              "たぶん",
+              "～だろうと おもいます"
+            ],
+            [
+              "lehet, hogy",
+              "もしかしたら",
+              "～かもしれません"
+            ],
+            [
+              "nem tudja",
+              "—",
+              "～かどうか、わかりません"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "きっと間[ま]に合[あ]うはずです。",
+          "romaji": "Kitto ma ni au hazu desu.",
+          "hu": "Biztosan odaérünk."
+        },
+        {
+          "jp": "たぶん雨[あめ]は降[ふ]らないでしょう。",
+          "romaji": "Tabun ame wa furanai deshō.",
+          "hu": "Valószínűleg nem fog esni."
+        },
+        {
+          "jp": "もしかしたら、道[みち]を間違[まちが]えたかもしれません。",
+          "romaji": "Moshi ka shitara, michi o machigaeta kamo shiremasen.",
+          "hu": "Lehet, hogy eltévesztettük az utat."
+        },
+        {
+          "jp": "何時[なんじ]に終[お]わるか、まだわかりません。",
+          "romaji": "Nanji ni owaru ka, mada wakarimasen.",
+          "hu": "Még nem tudom, hánykor lesz vége."
+        }
+      ],
+      "notes": [
+        "A <b>ぜったい</b> („egészen biztosan\") erősebb a きっと-nál; barátok között gyakori, hivatalos helyzetben túl erős."
+      ],
+      "mistakes": [
+        {
+          "bad": "もしかしたら、来[く]るはずです。",
+          "good": "もしかしたら、来[く]るかもしれません。",
+          "why": "A もしかしたら bizonytalanságot jelez; a はず megalapozott várakozás — a kettő nem fér össze."
+        }
+      ]
+    },
+    {
+      "title": "kérdőszó + ～か",
+      "sub": "kérdés a mondatban",
+      "pattern": "kérdőszó + rövid alak + か、…",
+      "body": "Ha egy kérdés egy nagyobb mondat része („nem tudom, hol van\"), a beágyazott rész rövid alakban áll, és <b>か</b> zárja. Főnév és な-melléknév után nincs だ.",
+      "more": [
+        "A beágyazott kérdés megtartja a kérdőszavát, rövid alakra vált, és <b>か</b> zárja; utána jön a főmondat. A magyar „hogy\" kötőszónak nincs megfelelője.",
+        "A か-s rész úgy viselkedik, mint egy főnév: állhatna utána を vagy が, de ezeket rendszerint elhagyjuk: 何時[なんじ]に着[つ]くか（を）教[おし]えてください.",
+        "A főmondat igéi jellemzően a tudás és a kérdezés igéi: わかります, 知[し]っています, 教[おし]えます, 聞[き]きます, 調[しら]べます, 決[き]めます, 覚[おぼ]えています, 忘[わす]れます.",
+        "A beágyazott rész ideje szabad: 何[なに]を買[か]うか (mit vesz), 何[なに]を買[か]ったか (mit vett)."
+      ],
+      "tables": [
+        {
+          "caption": "Egyenes kérdésből beágyazott kérdés",
+          "head": [
+            "Kérdés",
+            "Beágyazva"
+          ],
+          "rows": [
+            [
+              "どこへ いきますか。",
+              "どこへ いく<b>か</b>、わかりません。"
+            ],
+            [
+              "どれが いいですか。",
+              "どれが いい<b>か</b>、おしえてください。"
+            ],
+            [
+              "なにが すきですか。",
+              "なにが すき<b>か</b>、ききました。"
+            ],
+            [
+              "あの ひとは だれですか。",
+              "あの ひとが だれ<b>か</b>、しっていますか。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "トイレがどこにあるか、教[おし]えてください。",
+          "romaji": "Toire ga doko ni aru ka, oshiete kudasai.",
+          "hu": "Mondja meg, kérem, hol van a mosdó."
+        },
+        {
+          "jp": "何時[なんじ]に着[つ]くか、わかりません。",
+          "romaji": "Nanji ni tsuku ka, wakarimasen.",
+          "hu": "Nem tudom, hánykor érkezünk."
+        },
+        {
+          "jp": "だれが来[く]るか、知[し]っていますか。",
+          "romaji": "Dare ga kuru ka, shitte imasu ka.",
+          "hu": "Tudod, ki jön?"
+        },
+        {
+          "jp": "どこに泊[と]まるか、まだ決[き]めていません。",
+          "romaji": "Doko ni tomaru ka, mada kimete imasen.",
+          "hu": "Még nem döntöttem el, hol szállok meg."
+        },
+        {
+          "jp": "この漢字[かんじ]はどう読[よ]むか、教[おし]えてください。",
+          "romaji": "Kono kanji wa dō yomu ka, oshiete kudasai.",
+          "hu": "Mondja meg, kérem, hogyan kell olvasni ezt a kanjit."
+        },
+        {
+          "jp": "昨日[きのう]何[なに]を食[た]べたか、覚[おぼ]えていません。",
+          "romaji": "Kinō nani o tabeta ka, oboete imasen.",
+          "hu": "Nem emlékszem, mit ettem tegnap."
+        },
+        {
+          "jp": "あの人[ひと]がだれか、知[し]っていますか。",
+          "romaji": "Ano hito ga dare ka, shitte imasu ka.",
+          "hu": "Tudja, ki az az ember?"
+        },
+        {
+          "jp": "どれが一番[いちばん]安[やす]いか、調[しら]べてみます。",
+          "romaji": "Dore ga ichiban yasui ka, shirabete mimasu.",
+          "hu": "Megnézem, melyik a legolcsóbb."
+        }
+      ],
+      "notes": [
+        "A beágyazott mondat alanya rendszerint が-t kap, nem は-t: 田中[たなか]さん<b>が</b>いつ来[く]るか、わかりません."
+      ],
+      "mistakes": [
+        {
+          "bad": "トイレがどこにありますか、わかりません。",
+          "good": "トイレがどこにあるか、わかりません。",
+          "why": "A beágyazott kérdés rövid alakban áll; a ます-alak csak a mondat végén jelenik meg."
+        },
+        {
+          "bad": "どこにあるかと、わかりません。",
+          "good": "どこにあるか、わかりません。",
+          "why": "A beágyazott kérdés után nem áll と: az az idézéshez tartozik (～と言[い]いました)."
+        }
+      ]
+    },
+    {
+      "title": "～かどうか",
+      "sub": "hogy …-e",
+      "pattern": "rövid alak + かどうか、…",
+      "body": "Ha a beágyazott kérdésben nincs kérdőszó (igen–nem kérdés), a <b>かどうか</b> jelenti: „vajon …-e vagy sem\".",
+      "more": [
+        "Ha a kérdésben nincs kérdőszó, vagyis igennel vagy nemmel lehet rá felelni, a beágyazott változatot <b>かどうか</b> zárja. Szó szerint: „…-e, vagy hogy [van]\". A magyar „-e\" toldaléknak felel meg.",
+        "Ugyanúgy kapcsolódik, mint a か: rövid alak után, főnév és な-melléknév után だ nélkül. Tagadó alak ritkán áll előtte: az állító forma már magában foglalja a „vagy nem\"-et.",
+        "Jellemző főmondatok: わかりません, 知[し]りません, 聞[き]いてみます, 確[たし]かめます, 心配[しんぱい]です, まだ決[き]めていません."
+      ],
+      "tables": [
+        {
+          "caption": "か vagy かどうか?",
+          "head": [
+            "A kérdés",
+            "Beágyazva"
+          ],
+          "rows": [
+            [
+              "kérdőszóval: いつ きますか。",
+              "いつ くる<b>か</b>、わかりません。"
+            ],
+            [
+              "kérdőszó nélkül: きますか。",
+              "くる<b>かどうか</b>、わかりません。"
+            ],
+            [
+              "két lehetőség: いきますか、いきませんか。",
+              "いく<b>か</b> いかない<b>か</b>、わかりません。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "間[ま]に合[あ]うかどうか、わかりません。",
+          "romaji": "Ma ni au ka dō ka, wakarimasen.",
+          "hu": "Nem tudom, odaérek-e időben."
+        },
+        {
+          "jp": "席[せき]が空[あ]いているかどうか、聞[き]いてみます。",
+          "romaji": "Seki ga aite iru ka dō ka, kiite mimasu.",
+          "hu": "Megkérdezem, van-e szabad hely."
+        },
+        {
+          "jp": "おいしいかどうか、食[た]べてみてください。",
+          "romaji": "Oishii ka dō ka, tabete mite kudasai.",
+          "hu": "Kóstolja meg, finom-e."
+        },
+        {
+          "jp": "予約[よやく]が必要[ひつよう]かどうか、電話[でんわ]で聞[き]いてみます。",
+          "romaji": "Yoyaku ga hitsuyō ka dō ka, denwa de kiite mimasu.",
+          "hu": "Telefonon megkérdezem, kell-e foglalni."
+        },
+        {
+          "jp": "試験[しけん]に合格[ごうかく]するかどうか、心配[しんぱい]です。",
+          "romaji": "Shiken ni gōkaku suru ka dō ka, shinpai desu.",
+          "hu": "Aggódom, hogy átmegyek-e a vizsgán."
+        },
+        {
+          "jp": "この答[こた]えが正[ただ]しいかどうか、チェックしてください。",
+          "romaji": "Kono kotae ga tadashii ka dō ka, chekku shite kudasai.",
+          "hu": "Kérem, ellenőrizze, helyes-e ez a válasz."
+        },
+        {
+          "jp": "行[い]くかどうか、まだ決[き]めていません。",
+          "romaji": "Iku ka dō ka, mada kimete imasen.",
+          "hu": "Még nem döntöttem el, megyek-e."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "いつ来[く]るかどうか、わかりません。",
+          "good": "いつ来[く]るか、わかりません。",
+          "why": "Kérdőszó mellett csak か áll."
+        },
+        {
+          "bad": "便利[べんり]だかどうか、わかりません。",
+          "good": "便利[べんり]かどうか、わかりません。",
+          "why": "な-melléknév és főnév után nincs だ."
+        }
+      ],
+      "tip": "Kérdőszóval csak か áll: どこにあるか. A どこにあるかどうか hibás."
+    },
+    {
+      "title": "～の？",
+      "sub": "baráti kérdés",
+      "pattern": "rövid alak + の？ · főnév / な-melléknév + なの？",
+      "body": "A ～んですか baráti, közvetlen változata: emelkedő hanglejtéssel kérdez, és magyarázatot, részleteket vár. Tanárral, idegennel ne használd.",
+      "more": [
+        "A mondat végi <b>の</b> az udvarias ～んです rövid, baráti megfelelője. <b>Emelkedő</b> hanglejtéssel kérdés (～んですか), amely magyarázatot, részleteket vár. <b>Ereszkedő</b> hanglejtéssel lágy magyarázat (～んです); ezt a formát főleg nők és gyerekek használják.",
+        "Baráti beszédben a kérdő か többnyire elmarad: az emelkedő hanglejtés maga a kérdés (行[い]く？). A か itt nyersen, férfiasan hat. A の？ ehhez képest érdeklődést, törődést visz a kérdésbe.",
+        "Ugyanúgy kapcsolódik, mint a ～んです: rövid alak után közvetlenül, főnév és な-melléknév után <b>な</b>-val: 休[やす]みなの？ 好[す]きなの？"
+      ],
+      "tables": [
+        {
+          "caption": "Udvarias és baráti kérdés",
+          "head": [
+            "Udvarias",
+            "Baráti"
+          ],
+          "rows": [
+            [
+              "どこへ いくんですか。",
+              "どこへ いく<b>の</b>？"
+            ],
+            [
+              "どうしたんですか。",
+              "どうした<b>の</b>？"
+            ],
+            [
+              "やすみなんですか。",
+              "やすみ<b>なの</b>？"
+            ],
+            [
+              "いきますか。",
+              "いく？"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "どこへ行[い]くの？",
+          "romaji": "Doko e iku no?",
+          "hu": "Hová mész?"
+        },
+        {
+          "jp": "どうしたの？",
+          "romaji": "Dō shita no?",
+          "hu": "Mi történt veled?"
+        },
+        {
+          "jp": "あした、休[やす]みなの？",
+          "romaji": "Ashita, yasumi na no?",
+          "hu": "Holnap szabad vagy?"
+        },
+        {
+          "jp": "まだ来[き]ていないの？",
+          "romaji": "Mada kite inai no?",
+          "hu": "Még nem jött meg?"
+        },
+        {
+          "jp": "何[なに]を探[さが]しているの？",
+          "romaji": "Nani o sagashite iru no?",
+          "hu": "Mit keresel?"
+        },
+        {
+          "jp": "どうして食[た]べないの？",
+          "romaji": "Dōshite tabenai no?",
+          "hu": "Miért nem eszel?"
+        },
+        {
+          "jp": "ちょっと頭[あたま]が痛[いた]いの。",
+          "romaji": "Chotto atama ga itai no.",
+          "hu": "Egy kicsit fáj a fejem."
+        }
+      ],
+      "notes": [
+        "Baráti beszédben a partikulák is gyakran kimaradnak: これ、食[た]べる？ („megeszed ezt?\").",
+        "Igenlő válasz: うん. Tagadó: ううん. Töprengő: うーん („hát…\")."
+      ],
+      "mistakes": [
+        {
+          "bad": "あした、休[やす]みだの？",
+          "good": "あした、休[やす]みなの？",
+          "why": "Főnév és な-melléknév után な áll a の előtt."
+        },
+        {
+          "bad": "先生[せんせい]、どこへ行[い]くの？",
+          "good": "先生[せんせい]、どこへ行[い]くんですか。",
+          "why": "Tanárnak a の？ túl közvetlen; legalább んですか kell."
+        }
+      ]
+    },
+    {
+      "title": "～かな",
+      "sub": "vajon…?",
+      "pattern": "rövid alak + かな（あ）",
+      "body": "A mondat végi <b>かな</b> félig magadnak szól: „vajon…?\", „kíváncsi vagyok, …\". Barátok között töprengést, aggodalmat vagy óvatos kérdést fejez ki.",
+      "more": [
+        "A か (kérdés) és a な (magadban tett megjegyzés) kapcsolata. Ugyanúgy kapcsolódik, mint a beágyazott か: rövid alak után, főnév és な-melléknév után だ nélkül: 大丈夫[だいじょうぶ]かな.",
+        "Három gyakori használata: <b>töprengés</b> (何[なに]がいいかな), <b>aggodalom</b> (間[ま]に合[あ]うかな), és finom <b>javaslat</b>, amikor a másik véleményét várod (チョコレートはどうかな).",
+        "Elnyújtva — <b>かなあ</b> — még töprengőbb. Udvarias megfelelője a <b>～でしょうか</b>: 何[なに]がいいでしょうか."
+      ],
+      "examples": [
+        {
+          "jp": "あしたは晴[は]れるかな。",
+          "romaji": "Ashita wa hareru ka na.",
+          "hu": "Vajon holnap kisüt a nap?"
+        },
+        {
+          "jp": "お土産[みやげ]は何[なに]がいいかな。",
+          "romaji": "O-miyage wa nani ga ii ka na.",
+          "hu": "Vajon mi lenne jó ajándéknak?"
+        },
+        {
+          "jp": "一人[ひとり]で大丈夫[だいじょうぶ]かな。",
+          "romaji": "Hitori de daijōbu ka na.",
+          "hu": "Vajon egyedül is menni fog?"
+        },
+        {
+          "jp": "この道[みち]で合[あ]っているかな。",
+          "romaji": "Kono michi de atte iru ka na.",
+          "hu": "Vajon jó úton járunk?"
+        }
+      ],
+      "notes": [
+        "Tanárnak, idegennek ne mondd: a かな közvetlen hangú. Helyette: ～でしょうか."
+      ],
+      "tip": "Ha nem vagy biztos magadban, a かな a legtermészetesebb mondatvég barátok között."
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "パスポートを見[み]せてください。",
+      "romaji": "Pasupōto o misete kudasai.",
+      "hu": "Kérem az útlevelét."
+    },
+    {
+      "jp": "荷物[にもつ]はどこで受[う]け取[と]りますか。",
+      "romaji": "Nimotsu wa doko de uketorimasu ka.",
+      "hu": "Hol lehet átvenni a csomagot?"
+    },
+    {
+      "jp": "荷物[にもつ]が出[で]てきません。",
+      "romaji": "Nimotsu ga dete kimasen.",
+      "hu": "Nem jön ki a csomagom."
+    },
+    {
+      "jp": "久[ひさ]しぶり！",
+      "romaji": "Hisashiburi!",
+      "hu": "De rég láttalak!",
+      "note": "Udvariasan: お久[ひさ]しぶりです."
+    },
+    {
+      "jp": "どうしよう。",
+      "romaji": "Dō shiyō.",
+      "hu": "Most mit csináljak?"
+    },
+    {
+      "jp": "大丈夫[だいじょうぶ]、心配[しんぱい]しないで。",
+      "romaji": "Daijōbu, shinpai shinaide.",
+      "hu": "Semmi baj, ne aggódj."
+    },
+    {
+      "jp": "空港[くうこう]の人[ひと]に聞[き]いてみるね。",
+      "romaji": "Kūkō no hito ni kiite miru ne.",
+      "hu": "Megkérdezem a reptéri személyzetet."
+    },
+    {
+      "jp": "お疲[つか]れさま。",
+      "romaji": "Otsukaresama.",
+      "hu": "Biztos elfáradtál!",
+      "note": "Hosszú út, munka, edzés után mondják egymásnak."
+    },
+    {
+      "jp": "そんなはずはありません。",
+      "romaji": "Sonna hazu wa arimasen.",
+      "hu": "Az nem lehet!"
+    },
+    {
+      "jp": "ちょっと確[たし]かめてみます。",
+      "romaji": "Chotto tashikamete mimasu.",
+      "hu": "Mindjárt utánanézek."
+    }
+  ],
+  "words": [
+    {
+      "title": "A repülőtéren",
+      "items": [
+        {
+          "jp": "空港[くうこう]",
+          "romaji": "kūkō",
+          "hu": "repülőtér"
+        },
+        {
+          "jp": "飛行機[ひこうき]",
+          "romaji": "hikōki",
+          "hu": "repülőgép"
+        },
+        {
+          "jp": "便[びん]",
+          "romaji": "bin",
+          "hu": "járat"
+        },
+        {
+          "jp": "入国審査[にゅうこくしんさ]",
+          "romaji": "nyūkoku shinsa",
+          "hu": "útlevél-ellenőrzés belépéskor"
+        },
+        {
+          "jp": "税関[ぜいかん]",
+          "romaji": "zeikan",
+          "hu": "vám"
+        },
+        {
+          "jp": "乗[の]り換[か]え",
+          "romaji": "norikae",
+          "hu": "átszállás"
+        },
+        {
+          "jp": "遅[おく]れます",
+          "romaji": "okuremasu",
+          "hu": "késik"
+        },
+        {
+          "jp": "届[とど]きます",
+          "romaji": "todokimasu",
+          "hu": "megérkezik (küldemény)"
+        },
+        {
+          "jp": "間[ま]に合[あ]います",
+          "romaji": "ma ni aimasu",
+          "hu": "időben odaér"
+        },
+        {
+          "jp": "確[たし]かめます",
+          "romaji": "tashikamemasu",
+          "hu": "ellenőriz, megbizonyosodik"
+        }
+      ]
+    },
+    {
+      "title": "A belépőkártya rovatai",
+      "note": "A nyomtatványok szavai írásban gyakoriak; beszédben egyszerűbb szó áll a helyükön.",
+      "items": [
+        {
+          "jp": "氏名[しめい]",
+          "romaji": "shimei",
+          "hu": "név"
+        },
+        {
+          "jp": "国籍[こくせき]",
+          "romaji": "kokuseki",
+          "hu": "állampolgárság"
+        },
+        {
+          "jp": "生年月日[せいねんがっぴ]",
+          "romaji": "seinengappi",
+          "hu": "születési dátum"
+        },
+        {
+          "jp": "住所[じゅうしょ]",
+          "romaji": "jūsho",
+          "hu": "lakcím"
+        },
+        {
+          "jp": "職業[しょくぎょう]",
+          "romaji": "shokugyō",
+          "hu": "foglalkozás"
+        },
+        {
+          "jp": "旅券番号[りょけんばんごう]",
+          "romaji": "ryoken bangō",
+          "hu": "útlevélszám"
+        },
+        {
+          "jp": "目的[もくてき]",
+          "romaji": "mokuteki",
+          "hu": "cél"
+        },
+        {
+          "jp": "観光[かんこう]",
+          "romaji": "kankō",
+          "hu": "turizmus"
+        },
+        {
+          "jp": "留学[りゅうがく]",
+          "romaji": "ryūgaku",
+          "hu": "külföldi tanulás"
+        },
+        {
+          "jp": "滞在[たいざい]",
+          "romaji": "taizai",
+          "hu": "tartózkodás"
+        },
+        {
+          "jp": "連絡先[れんらくさき]",
+          "romaji": "renrakusaki",
+          "hu": "elérhetőség"
+        },
+        {
+          "jp": "記入[きにゅう]します",
+          "romaji": "kinyū shimasu",
+          "hu": "kitölt (űrlapot)"
+        }
+      ]
+    },
+    {
+      "title": "Mennyire biztos?",
+      "items": [
+        {
+          "jp": "ぜったい",
+          "romaji": "zettai",
+          "hu": "egészen biztosan"
+        },
+        {
+          "jp": "きっと",
+          "romaji": "kitto",
+          "hu": "biztosan, minden bizonnyal"
+        },
+        {
+          "jp": "たぶん",
+          "romaji": "tabun",
+          "hu": "valószínűleg"
+        },
+        {
+          "jp": "もしかしたら",
+          "romaji": "moshi ka shitara",
+          "hu": "lehet, hogy"
+        },
+        {
+          "jp": "なかなか",
+          "romaji": "nakanaka",
+          "hu": "(tagadással) sehogy sem"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Belépés Japánba",
+      "text": "A japán repülőtéren a külföldi utastól <b>ujjlenyomatot</b> vesznek, és <b>fényképet</b> készítenek róla; az utas belépőkártyát és vámnyilatkozatot tölt ki (ma már előre, online is megteheti). A tisztviselő kérdései rövidek és kiszámíthatók: az utazás célja, a tartózkodás hossza, a szállás. Elég röviden, udvariasan felelni: 観光[かんこう]です, 三週間[さんしゅうかん]です."
+    },
+    {
+      "title": "Az egyes és a hetes",
+      "text": "A japánok kézírásban is a nyomtatott számjegyeket követik: az 1 egyetlen függőleges vonal, a 7 szárán nincs áthúzás. A magyar kézírás hosszú felhúzású egyesét ezért könnyen <b>hetesnek</b> nézik, az áthúzott hetes pedig szokatlan nekik. Űrlapon, bankban, jelszó megadásakor írd a számokat a lehető legegyszerűbb formában."
+    },
+    {
+      "title": "Ha késik vagy elvész valami",
+      "text": "Ha a bőröndöd nem érkezik meg, a csomagkiadónál lévő pultnál jelentheted; a megkerült csomagot rendszerint <b>futár</b> viszi a szállásodra. A japán csomagküldő szolgálatok egyébként is a mindennapok részei: sokan a reptérről előre a szállodába küldik a bőröndjüket. Az elveszett tárgyak nagy része pedig megkerül: a megtalálók leadják az állomáson vagy a rendőrőrsön."
+    },
+    {
+      "title": "Két hangnem",
+      "text": "Japánul minden mondat elárulja, milyen viszonyban vagy a másikkal. Ismeretlennel, idősebbel, hivatalos helyzetben <b>udvarias alak</b> (です / ます) jár; barátok, családtagok, osztálytársak között <b>rövid alak</b>. A váltás nem magától történik: a japánok gyakran megbeszélik, mikor térnek át a közvetlen hangra. Kezdőként az udvarias alak mindig biztonságos — a rövid alakot viszont értened kell, mert körülötted mindenki azt használja."
+    }
+  ],
+  "reading": {
+    "title": "空港[くうこう]で",
+    "titleHu": "A repülőtéren",
+    "text": [
+      {
+        "jp": "やっと日本[にほん]の空港[くうこう]に着[つ]きました。",
+        "hu": "Végre megérkeztem a japán reptérre."
+      },
+      {
+        "jp": "ケンさんとユイさんが迎[むか]えに来[く]るはずです。",
+        "hu": "Kennek és Juinak ki kell jönnie elém."
+      },
+      {
+        "jp": "でも、出口[でぐち]にだれもいません。二人[ふたり]がどこにいるか、わかりません。",
+        "hu": "De a kijáratnál nincs senki. Nem tudom, hol vannak."
+      },
+      {
+        "jp": "飛行機[ひこうき]が一時間[いちじかん]早[はや]く着[つ]いたので、たぶんまだ来[き]ていないのだろうと思[おも]います。",
+        "hu": "A gép egy órával korábban érkezett, úgyhogy valószínűleg még nem értek ide.",
+        "par": true
+      },
+      {
+        "jp": "もしかしたら、道[みち]が混[こ]んでいるのかもしれません。",
+        "hu": "Az is lehet, hogy dugó van az úton."
+      },
+      {
+        "jp": "わたしのメールを読[よ]んだかどうか、電話[でんわ]で聞[き]いてみます。",
+        "hu": "Felhívom őket, megkérdezem, olvasták-e az e-mailemet."
+      },
+      {
+        "jp": "そのとき、ユイさんが走[はし]ってきました。「アンナさん、ごめんね。待[ま]った？」",
+        "hu": "Ekkor odafutott Jui. „Anna, bocsi! Sokat vártál?\"",
+        "par": true
+      },
+      {
+        "jp": "きっと楽[たの]しい一年[いちねん]になるでしょう。",
+        "hu": "Biztosan jó évem lesz."
+      }
+    ],
+    "words": [
+      {
+        "jp": "やっと",
+        "hu": "végre"
+      },
+      {
+        "jp": "迎[むか]えに来[き]ます",
+        "hu": "elé jön"
+      },
+      {
+        "jp": "出口[でぐち]",
+        "hu": "kijárat"
+      },
+      {
+        "jp": "混[こ]んでいます",
+        "hu": "zsúfolt; dugó van"
+      },
+      {
+        "jp": "走[はし]ってきます",
+        "hu": "odafut"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Kinek kell Anna elé jönnie?",
+        "a": "Kennek és Juinak",
+        "wrong": [
+          "Csak Juinak",
+          "A fogadócsaládnak",
+          "A tanárának"
+        ],
+        "why": "ケンさんとユイさんが迎[むか]えに来[く]るはずです: a ～はずです azt fejezi ki, hogy valaminek így kell lennie."
+      },
+      {
+        "q": "Miért nincsenek még ott Anna szerint?",
+        "a": "Mert a gép egy órával korábban érkezett",
+        "wrong": [
+          "Mert elfelejtették, melyik nap jön",
+          "Mert rossz kijárathoz mentek",
+          "Mert Anna nem írt nekik"
+        ],
+        "why": "一時間[いちじかん]早[はや]く着[つ]いたので、たぶんまだ来[き]ていないのだろうと思[おも]います: a たぶん ～だろう feltevés."
+      },
+      {
+        "q": "Mit akar Anna megkérdezni telefonon?",
+        "a": "Hogy olvasták-e az e-mailjét",
+        "wrong": [
+          "Hogy melyik kijáratnál vannak",
+          "Hogy mikor indul a busz",
+          "Hogy hol lehet taxit fogni"
+        ],
+        "why": "メールを読[よ]んだかどうか: a ～かどうか az eldöntendő kérdést építi be a mondatba („vajon … -e\")."
+      },
+      {
+        "q": "Mi történik a végén?",
+        "a": "Jui odafut Annához",
+        "wrong": [
+          "Anna taxiba ül",
+          "Anna egyedül vár tovább",
+          "Ken felhívja Annát"
+        ],
+        "why": "そのとき、ユイさんが走[はし]ってきました."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Azt hiszem, a gép késni fog.\" Mi hiányzik?",
+      "jp": "飛行機[ひこうき]は遅[おく]れる＿と思[おも]います。",
+      "a": "だろう",
+      "wrong": [
+        "です",
+        "ます",
+        "かどうか"
+      ],
+      "why": "Feltevés: rövid alak + だろう + と思[おも]います."
+    },
+    {
+      "point": 2,
+      "q": "„Tanakának ma elvileg szabadnapja van.\" Mi hiányzik?",
+      "jp": "田中[たなか]さんは今日[きょう]休[やす]み＿はずです。",
+      "a": "の",
+      "wrong": [
+        "な",
+        "だ",
+        "に"
+      ],
+      "why": "Főnév után: のはずです."
+    },
+    {
+      "point": 2,
+      "q": "„A csomagnak már meg kellett érkeznie.\" Mi hiányzik?",
+      "jp": "荷物[にもつ]はもう届[とど]いている＿です。",
+      "a": "はず",
+      "wrong": [
+        "かどうか",
+        "だろう",
+        "とき"
+      ],
+      "why": "Megalapozott várakozás: rövid alak + はずです."
+    },
+    {
+      "point": 4,
+      "q": "„Nem tudom, hánykor érkezünk.\" Mi hiányzik?",
+      "jp": "何時[なんじ]に着[つ]く＿、わかりません。",
+      "a": "か",
+      "wrong": [
+        "かどうか",
+        "と",
+        "を"
+      ],
+      "why": "Kérdőszó mellett a beágyazott kérdést か zárja, nem かどうか."
+    },
+    {
+      "point": 5,
+      "q": "„Nem tudom, odaérek-e időben.\" Mi hiányzik?",
+      "jp": "間[ま]に合[あ]う＿、わかりません。",
+      "a": "かどうか",
+      "wrong": [
+        "だろう",
+        "はず",
+        "ので"
+      ],
+      "why": "Kérdőszó nélküli beágyazott kérdés: かどうか."
+    },
+    {
+      "point": 4,
+      "q": "Melyik mondat helyes: „Mondja meg, kérem, hol van a mosdó.\"",
+      "a": "トイレがどこにあるか、教[おし]えてください。",
+      "wrong": [
+        "トイレがどこにあるかどうか、教[おし]えてください。",
+        "トイレがどこにありますと、教[おし]えてください。",
+        "トイレがどこにあるの、教[おし]えてください。"
+      ],
+      "why": "Kérdőszó + rövid alak + か."
+    },
+    {
+      "point": 6,
+      "q": "Mit jelent: どこへ行[い]くの？",
+      "a": "Hová mész? (baráti)",
+      "wrong": [
+        "Hová menjek?",
+        "El kell menned?",
+        "Hová mentél?"
+      ],
+      "why": "A の？ baráti kérdés; a 行[い]く jelen idejű."
+    },
+    {
+      "point": 6,
+      "q": "„Holnap szabad vagy?\" (baráti) Mi hiányzik?",
+      "jp": "あした、休[やす]み＿の？",
+      "a": "な",
+      "wrong": [
+        "だ",
+        "で",
+        "に"
+      ],
+      "why": "Főnév után: なの？"
+    },
+    {
+      "point": 2,
+      "q": "Melyik mondat fejez ki megalapozott várakozást (például a menetrend alapján)?",
+      "a": "電車[でんしゃ]は十時[じゅうじ]に着[つ]くはずです。",
+      "wrong": [
+        "電車[でんしゃ]は十時[じゅうじ]に着[つ]くだろう。",
+        "電車[でんしゃ]は十時[じゅうじ]に着[つ]くかもしれません。",
+        "電車[でんしゃ]は十時[じゅうじ]に着[つ]くの？"
+      ],
+      "why": "A はずです mögött ok áll; a だろう és a かもしれません csak feltevés."
+    },
+    {
+      "point": 5,
+      "q": "„Kóstolja meg, finom-e.\" Mi hiányzik?",
+      "jp": "おいしい＿、食[た]べてみてください。",
+      "a": "かどうか",
+      "wrong": [
+        "だろう",
+        "はず",
+        "のに"
+      ],
+      "why": "Igen–nem kérdés beágyazva: かどうか."
+    },
+    {
+      "point": 1,
+      "q": "„Azt hiszem, ő diák.\" Mi hiányzik?",
+      "jp": "あの人[ひと]は学生[がくせい]＿と思[おも]います。",
+      "a": "だろう",
+      "wrong": [
+        "だだろう",
+        "なだろう",
+        "でだろう"
+      ],
+      "why": "Főnév után a だろう közvetlenül áll."
+    },
+    {
+      "point": 2,
+      "q": "Melyik mondat helyes: „Bizonyára jól tud angolul.\"",
+      "a": "英語[えいご]が上手[じょうず]なはずです。",
+      "wrong": [
+        "英語[えいご]が上手[じょうず]はずです。",
+        "英語[えいご]が上手[じょうず]のはずです。",
+        "英語[えいご]が上手[じょうず]だはずです。"
+      ],
+      "why": "な-melléknév után な áll a はず előtt."
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent: そんなはずはありません。",
+      "a": "Az nem lehet!",
+      "wrong": [
+        "Úgy kell lennie.",
+        "Nem tudom biztosan.",
+        "Valószínűleg úgy van."
+      ],
+      "why": "A はずはありません a várakozás tagadása: „kizárt\"."
+    },
+    {
+      "point": 2,
+      "q": "A saját tervedről beszélsz: „Holnap elmegyek.\" Melyik mondat nem jó?",
+      "a": "あした行[い]くはずです。",
+      "wrong": [
+        "あした行[い]くつもりです。",
+        "あした行[い]きます。",
+        "あした行[い]く予定[よてい]です。"
+      ],
+      "why": "A はず következtetés; a saját akaratodtól függő dologra nem használjuk."
+    },
+    {
+      "point": 4,
+      "q": "„Még nem döntöttem el, hol szállok meg.\" Mi hiányzik?",
+      "jp": "どこに泊[と]まる＿、まだ決[き]めていません。",
+      "a": "か",
+      "wrong": [
+        "かどうか",
+        "の",
+        "と"
+      ],
+      "why": "Kérdőszavas beágyazott kérdést か zár."
+    },
+    {
+      "point": 5,
+      "q": "„Megkérdezem, kell-e foglalni.\" Mi hiányzik?",
+      "jp": "予約[よやく]が必要[ひつよう]＿、聞[き]いてみます。",
+      "a": "かどうか",
+      "wrong": [
+        "だかどうか",
+        "なかどうか",
+        "とどうか"
+      ],
+      "why": "Kérdőszó nélküli beágyazott kérdés: かどうか; な-melléknév után だ nélkül."
+    },
+    {
+      "point": 4,
+      "q": "Melyik mondat helyes?",
+      "a": "いつ来[く]るか、わかりません。",
+      "wrong": [
+        "いつ来[く]るかどうか、わかりません。",
+        "いつ来[き]ますか、わかりません。",
+        "いつ来[く]るの、わかりません。"
+      ],
+      "why": "Kérdőszó mellett か áll, a beágyazott rész rövid alakban."
+    },
+    {
+      "point": 6,
+      "q": "Mit jelent: 何[なに]を探[さが]しているの？",
+      "a": "Mit keresel?",
+      "wrong": [
+        "Megtaláltad, amit kerestél?",
+        "Hol keresed?",
+        "Mit fogsz keresni?"
+      ],
+      "why": "A の？ a ～んですか baráti megfelelője."
+    },
+    {
+      "point": 7,
+      "q": "Mit jelent: あしたは晴[は]れるかな。",
+      "a": "Vajon holnap kisüt a nap?",
+      "wrong": [
+        "Holnap biztosan kisüt a nap.",
+        "Holnap nem süt ki a nap.",
+        "Tegnap kisütött a nap."
+      ],
+      "why": "A かな töprengő kérdés: „vajon…?\"."
+    },
+    {
+      "point": 3,
+      "q": "Melyik határozószó illik a ～かもしれません mellé?",
+      "a": "もしかしたら",
+      "wrong": [
+        "きっと",
+        "ぜったい",
+        "なかなか"
+      ],
+      "why": "A もしかしたら („lehet, hogy\") bizonytalan mondatvéggel jár együtt."
+    }
+  ]
+}

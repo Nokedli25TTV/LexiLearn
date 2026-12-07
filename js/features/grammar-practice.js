@@ -16,7 +16,7 @@ import { logActivity } from '../habit/goal.js';
 import { speakWord } from '../practice/tts.js';
 import { showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
-import { N3_PREFIX, closeGrammar, completeGrammarUnit, grammarLessons, grammarN3Topics, grammarOf, grammarReadOn, openGrammar, patternHtml } from './grammar.js';
+import { N3_PREFIX, closeGrammar, completeGrammarUnit, grammarKey, grammarLessons, grammarN3Topics, grammarOf, grammarReadOn, grammarTextHtml, grammarUnitLabel, openGrammar, patternHtml } from './grammar.js';
 import { findPattern, patternForms, readingText, sentenceHtml } from './grammar-match.js';
 
 const MASTER_STREAK = 3;
@@ -29,16 +29,16 @@ const SPEAKER = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" str
 const ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
 
 const isN3 = key => typeof key === 'string' && key.startsWith(N3_PREFIX);
-const normKey = key => (isN3(key) ? key : Number(key));
+const normKey = grammarKey; // N3: 'n3:…'; leckék: 6, 'l0', 'k1' (V13.148)
 const pointId = (key, p) => `${key}|${p.pattern}`;
 const unitName = key => {
   const g = grammarOf(key);
   if (!g) return '';
-  return isN3(key) ? `N3 · ${g.title}` : `${key}. lecke · ${g.title}`;
+  return isN3(key) ? `N3 · ${g.title}` : `${grammarUnitLabel(key)} · ${g.title}`;
 };
 // V13.147: a kérdés címkéje. Kiegészítésnél a rossz válaszok más egységekből jönnek, ezért ott az egység neve
 // elárulná a helyeset: válasz előtt csak a gyűjtemény látszik, a válasz után az egység.
-const kindLabel = (it, answered = false) => (it.type === 'fill' && !answered ? `${isN3(it.key) ? 'N3' : 'Dekiru'} · Kiegészítés` : unitName(it.key));
+const kindLabel = (it, answered = false) => (it.type === 'fill' && !answered ? `${isN3(it.key) ? 'N3' : 'Leckék'} · Kiegészítés` : unitName(it.key));
 const $ = id => document.getElementById(id);
 const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
@@ -50,7 +50,8 @@ function practicable(key) {
   key = normKey(key);
   if (_cache.has(key)) return _cache.get(key);
   const g = grammarOf(key);
-  const list = (g?.points || []).map((p, i) => {
+  // az előkészítő lecke (írás, kiejtés) nem gyakorolható így
+  const list = (g?.own ? [] : g?.points || []).map((p, i) => {
     const forms = patternForms(p.pattern);
     const hits = (p.ex || []).map(([ja], exIdx) => ({ exIdx, hit: findPattern(ja, forms) })).filter(h => h.hit);
     return { key, i, p, id: pointId(key, p), hits };
@@ -179,7 +180,7 @@ function startGrammarPractice() {
   const entries = scopeKeys(coll, o.scope).flatMap(practicable);
   if (!entries.length) { showToast(o.scope === 'read' ? 'Előbb olvass el legalább egy egységet, vagy válaszd a Mind lehetőséget.' : 'Nincs gyakorolható szerkezet.'); return false; }
   const ordered = entries.map(x => ({ x, s: needScore(x.id) + Math.random() * 0.9 })).sort((a, b) => b.s - a.s).map(e => e.x);
-  return run(buildRound(ordered, o.type, ROUND_SIZE), { title: coll === 'n3' ? 'N3' : 'Dekiru', origin: 'grammar' });
+  return run(buildRound(ordered, o.type, ROUND_SIZE), { title: coll === 'n3' ? 'N3' : 'Leckék', origin: 'grammar' });
 }
 
 // Egy lecke / témakör gyakorlása az olvasó végéről: elolvasottnak jelöli, és minden szerkezete egyszer
@@ -206,7 +207,7 @@ function run(items, meta) {
 
 function optionHtml(o, type, idx) {
   const label = type === 'meaning'
-    ? `<span class="gq-opt-name">${escHtml(o.p.name)}</span>`
+    ? `<span class="gq-opt-name">${grammarTextHtml(o.p.name)}</span>`
     : `<span class="gq-opt-pattern" lang="ja">${patternHtml(o.p.pattern)}</span>`;
   return `<button type="button" class="gq-opt${type === 'fill' ? ' is-ja' : ''}" data-i="${idx}" onclick="grammarQuizPick(${idx})">${label}</button>`;
 }
@@ -259,14 +260,14 @@ function grammarQuizPick(i) {
   if (kindEl) kindEl.textContent = kindLabel(it, true);
   const fb = $('gq-feedback');
   if (fb) {
-    const what = `<span class="gq-fb-pattern" lang="ja">${patternHtml(it.p.pattern)}</span><span class="gq-fb-name">${escHtml(it.p.name)}</span>`;
+    const what = `<span class="gq-fb-pattern" lang="ja">${patternHtml(it.p.pattern)}</span><span class="gq-fb-name">${grammarTextHtml(it.p.name)}</span>`;
     fb.innerHTML = `
       <div class="gq-fb-line">
         <span class="${ok ? 'kq-ok' : 'gq-fb-wrong'}">${ok ? `Helyes${res.justMastered ? ' · begyakorolt' : ''}` : 'Helyesen:'}</span>
         <button type="button" class="kq-speak" onclick="speakGrammarQuiz()" aria-label="A mondat felolvasása">${SPEAKER}</button>
       </div>
       <div class="gq-fb-what">${what}</div>
-      ${!ok && it.p.watch ? `<p class="gq-fb-watch">${escHtml(it.p.watch)}</p>` : ''}
+      ${!ok && it.p.watch ? `<p class="gq-fb-watch">${grammarTextHtml(it.p.watch)}</p>` : ''}
       ${!ok ? `<button type="button" class="gq-fb-open" onclick="openGrammarFromQuiz()">Megnézem a nyelvtanban</button>` : ''}`;
   }
   if (ok) {
@@ -321,7 +322,7 @@ function finish() {
   if (fill) fill.style.transform = 'scaleX(1)';
   $('screen-grammar-quiz')?.classList.add('is-end');
   const row = it => `
-    <li class="re-err gq-end-row"><span class="re-err-word"><span lang="ja">${patternHtml(it.p.pattern)}</span><span class="re-err-kind">${it.type === 'meaning' ? 'jelentés' : 'kiegészítés'}</span></span><span class="re-err-meaning">${escHtml(it.p.name)}</span></li>`;
+    <li class="re-err gq-end-row"><span class="re-err-word"><span lang="ja">${patternHtml(it.p.pattern)}</span><span class="re-err-kind">${it.type === 'meaning' ? 'jelentés' : 'kiegészítés'}</span></span><span class="re-err-meaning">${grammarTextHtml(it.p.name)}</span></li>`;
   const actions = wrong
     ? `<button class="cta-learn cta-compact" onclick="grammarQuizRetry()"><span class="cta-main">Hibásak újra · ${misses.length} kérdés</span></button>
        <button class="btn-quiet" onclick="grammarQuizAgain()">Új kör</button>

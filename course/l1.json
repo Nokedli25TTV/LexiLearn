@@ -1,0 +1,1226 @@
+{
+  "id": "l1",
+  "no": 1,
+  "book": "Dekiru 1",
+  "title": "Bemutatkozás",
+  "lead": "Az első japán mondataid: bemutatkozol, megmondod, ki vagy és honnan jöttél, és vissza is kérdezel.",
+  "cando": [
+    "Bemutatkozol, és megérted, ha más bemutatkozik.",
+    "Megmondod, mi a foglalkozásod, honnan jöttél, hány éves vagy és hányadikos.",
+    "Egyszerű kérdést teszel fel, és igennel vagy nemmel válaszolsz.",
+    "Tudod, kit hogyan szólíts meg, és mit mondj az első találkozáskor."
+  ],
+  "intro": [
+    "Ebben a leckében egyetlen mondatfajtát tanulsz meg, de azt alaposan: <b>„A az B\"</b>. Ezzel már be tudsz mutatkozni, meg tudod mondani a foglalkozásodat, a nemzetiségedet, az életkorodat, és rá tudsz kérdezni ugyanezekre.",
+    "Mielőtt belevágsz, négy dolog, amiben a japán mondat más, mint a magyar. <b>Az állítmány mindig a mondat végén áll.</b> A szavak szerepét a mögéjük tett rövid szócskák, a <b>partikulák</b> mutatják (は, の, も, か): ezek a magyar ragok és névutók rokonai, csak külön szóként állnak. <b>Névelő nincs</b>, a főnévnek <b>nincs többes száma</b>, és az igét <b>nem ragozzuk személy szerint</b>: ugyanaz a です áll az „én\", a „te\" és az „ők\" mellett is.",
+    "A negyedik: a japán <b>kihagyja, ami a helyzetből egyértelmű</b>. Ha magadról beszélsz, nem kell minden mondatot azzal kezdened, hogy „én\". Ettől nem leszel udvariatlan, sőt: így hangzik természetesen."
+  ],
+  "dialogue": {
+    "title": "Első találkozás",
+    "scene": "Anna magyar cserediák, most érkezett Japánba. Az iskolában Tanaka tanár úr fogadja.",
+    "lines": [
+      {
+        "who": "Tanaka",
+        "jp": "はじめまして。たなかです。",
+        "romaji": "Hajimemashite. Tanaka desu.",
+        "hu": "Örvendek. Tanaka vagyok."
+      },
+      {
+        "who": "Anna",
+        "jp": "はじめまして。アンナです。ハンガリーから きました。",
+        "romaji": "Hajimemashite. Anna desu. Hangarī kara kimashita.",
+        "hu": "Örvendek. Anna vagyok. Magyarországról jöttem."
+      },
+      {
+        "who": "Anna",
+        "jp": "どうぞ よろしく おねがいします。",
+        "romaji": "Dōzo yoroshiku onegai shimasu.",
+        "hu": "Kérem, fogadjon jó szívvel."
+      },
+      {
+        "who": "Tanaka",
+        "jp": "こちらこそ、よろしく おねがいします。アンナさんは こうこうせいですか。",
+        "romaji": "Kochira koso, yoroshiku onegai shimasu. Anna-san wa kōkōsei desu ka.",
+        "hu": "Részemről a szerencse. Anna gimnazista?"
+      },
+      {
+        "who": "Anna",
+        "jp": "はい、こうこうの にねんせいです。たなかさんは せんせいですか。",
+        "romaji": "Hai, kōkō no ninensei desu. Tanaka-san wa sensei desu ka.",
+        "hu": "Igen, a gimnázium második évfolyamára járok. Ön tanár?"
+      },
+      {
+        "who": "Tanaka",
+        "jp": "はい、にほんごの きょうしです。",
+        "romaji": "Hai, nihongo no kyōshi desu.",
+        "hu": "Igen, japántanár vagyok."
+      },
+      {
+        "who": "Anna",
+        "jp": "そうですか。",
+        "romaji": "Sō desu ka.",
+        "hu": "Értem."
+      },
+      {
+        "who": "Tanaka",
+        "jp": "アンナさんの しゅみは なんですか。",
+        "romaji": "Anna-san no shumi wa nan desu ka.",
+        "hu": "Mi a hobbija, Anna?"
+      },
+      {
+        "who": "Anna",
+        "jp": "しゅみは おんがくです。",
+        "romaji": "Shumi wa ongaku desu.",
+        "hu": "A hobbim a zene."
+      },
+      {
+        "who": "Tanaka",
+        "jp": "わたしの しゅみも おんがくです。",
+        "romaji": "Watashi no shumi mo ongaku desu.",
+        "hu": "Az én hobbim is a zene."
+      }
+    ],
+    "notes": [
+      "A <b>はじめまして</b> csak az <b>első</b> találkozáskor hangzik el. Aki már ismerősöd, annak こんにちは-val köszönsz.",
+      "A bemutatkozás váza mindig ugyanaz: はじめまして → a neved + です → honnan jöttél → どうぞ よろしく おねがいします. Ezt egyben érdemes megtanulni.",
+      "Anna végig <b>„たなかさん\"</b>-nak szólítja a tanárt, Tanaka pedig <b>„アンナさん\"</b>-nak őt: a japán a „te / ön\" helyett a másik <b>nevét</b> mondja. Az あなた (te, ön) szót ilyenkor nem használjuk.",
+      "Tanaka magáról <b>きょうし</b>-t mond, Anna róla <b>せんせい</b>-t. Mindkettő „tanár\": a きょうし a foglalkozás neve, a せんせい tiszteletet kifejező megszólítás, ezért magadra nem mondod.",
+      "A <b>そうですか</b> itt nem kérdés: ereszkedő hanglejtéssel annyit tesz, hogy „értem\", „valóban\"."
+    ]
+  },
+  "points": [
+    {
+      "title": "～は ～です",
+      "sub": "„A az B\"",
+      "pattern": "A は B です",
+      "body": "A japán mondat végén áll az állítmány. A <b>は</b> megjelöli, miről beszélünk, a <b>です</b> pedig udvariassá és lezárttá teszi a mondatot. Névelő nincs, és a „vagyok / vagy / van\" sem kell külön: a „Diák vagyok\" három szó.",
+      "more": [
+        "A <b>は</b> előtt az áll, amiről a mondat szól: ez a mondat <b>témája</b>. Magyarul így érzékeltetheted: „ami engem illet: diák\". Ami a は után jön, az az állítás a témáról.",
+        "Ha a téma a helyzetből világos, <b>elhagyod</b>. Bemutatkozáskor nem azt mondod, hogy わたしは アンナです, hanem egyszerűen: アンナです. A わたしは akkor kell, ha hangsúlyozod, hogy rólad van szó („én viszont…\"), vagy ha más is szóba került.",
+        "A <b>です</b> nem létige. Nem azt jelenti, hogy valami „létezik\" vagy „ott van\": csak lezárja és udvariassá teszi az állítást. A „van valahol\" igéit a 3. leckében tanulod (あります, います)."
+      ],
+      "tables": [
+        {
+          "caption": "A mondat felépítése",
+          "head": [
+            "Téma",
+            "は",
+            "Állítás",
+            "です"
+          ],
+          "rows": [
+            [
+              "わたし",
+              "は",
+              "がくせい",
+              "です。"
+            ],
+            [
+              "やまださん",
+              "は",
+              "せんせい",
+              "です。"
+            ],
+            [
+              "(わたしは)",
+              "",
+              "アンナ",
+              "です。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "わたしは がくせいです。",
+          "romaji": "Watashi wa gakusei desu.",
+          "hu": "Diák vagyok."
+        },
+        {
+          "jp": "やまださんは せんせいです。",
+          "romaji": "Yamada-san wa sensei desu.",
+          "hu": "Jamada úr tanár."
+        },
+        {
+          "jp": "わたしは ハンガリーじんです。",
+          "romaji": "Watashi wa Hangarī-jin desu.",
+          "hu": "Magyar vagyok."
+        },
+        {
+          "jp": "アンナです。",
+          "romaji": "Anna desu.",
+          "hu": "Anna vagyok."
+        },
+        {
+          "jp": "ちちは いしゃです。",
+          "romaji": "Chichi wa isha desu.",
+          "hu": "Az apám orvos."
+        }
+      ],
+      "notes": [
+        "A は partikula írásban a „ha\" jele, de <b>„wa\"</b>-nak ejtjük. Csak a partikula ilyen: a szavak belsejében a は rendesen „ha\" (はい = hai).",
+        "A です végén az „u\" alig hallatszik: nagyjából „desz\".",
+        "Nincs külön „vagyok / vagy / van / vagyunk\": a です minden személyre és számra ugyanaz.",
+        "Az „én\" nem csak わたし lehet: fiúk gyakran ぼく-ot mondanak. Kezdőként a わたし mindig jó."
+      ],
+      "mistakes": [
+        {
+          "bad": "わたしは です がくせい。",
+          "good": "わたしは がくせいです。",
+          "why": "A です mindig a mondat legvégén áll, közvetlenül az állítás után."
+        },
+        {
+          "bad": "あなたは がくせいですか。",
+          "good": "アンナさんは がくせいですか。",
+          "why": "Nyelvtanilag nem hibás, de a másikat a <b>nevén</b> szólítjuk; az あなた idegenül, néha kifejezetten bántóan hat."
+        }
+      ],
+      "tip": "Ha a téma már elhangzott, a következő mondatban ne ismételd meg: a japán fülnek a sok わたしは nehézkes."
+    },
+    {
+      "title": "～さん",
+      "sub": "megszólítás",
+      "pattern": "név + さん · név + せんせい",
+      "body": "A <b>さん</b> a név után áll, és nagyjából az „úr / asszony / kisasszony\" helyén szerepel, de sokkal hétköznapibb: szinte mindenkinek kijár, akivel udvarias vagy. Nem függ sem nemtől, sem kortól.",
+      "more": [
+        "A legfontosabb szabály: <b>a saját nevedhez soha nem teszed hozzá</b>. A さん a másik ember megtisztelése; magadat megtisztelni nevetséges volna.",
+        "Tanárt, orvost, ügyvédet, mestert a さん helyett <b>せんせい</b>-jel szólítasz meg: たなかせんせい. Harmadik személyt bemutatni a <b>こちらは ～さんです</b> mondattal szokás (ő itt …)."
+      ],
+      "tables": [
+        {
+          "caption": "Megszólítások",
+          "head": [
+            "Utótag",
+            "Kinek?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "さん",
+              "bárkinek, akivel udvarias vagy",
+              "やまださん"
+            ],
+            [
+              "せんせい",
+              "tanárnak, orvosnak, mesternek",
+              "たなかせんせい"
+            ],
+            [
+              "くん",
+              "fiúnak, fiatalabb férfinak",
+              "けんくん"
+            ],
+            [
+              "ちゃん",
+              "kisgyereknek, közeli barátnőnek",
+              "はなちゃん"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "やまださんは かいしゃいんです。",
+          "romaji": "Yamada-san wa kaishain desu.",
+          "hu": "Jamada irodai dolgozó."
+        },
+        {
+          "jp": "こちらは リーさんです。",
+          "romaji": "Kochira wa Rī-san desu.",
+          "hu": "Ő itt Lí."
+        },
+        {
+          "jp": "たなかせんせいは にほんごの せんせいです。",
+          "romaji": "Tanaka-sensei wa nihongo no sensei desu.",
+          "hu": "Tanaka tanár úr japántanár."
+        }
+      ],
+      "notes": [
+        "A さん a családnévhez és az utónévhez is járulhat; idegenekkel és munkahelyen a <b>családnév + さん</b> a megszokott.",
+        "A saját családtagjaidról másnak beszélve sem használsz さん-t."
+      ],
+      "mistakes": [
+        {
+          "bad": "わたしは アンナさんです。",
+          "good": "わたしは アンナです。",
+          "why": "A さん másoknak jár: a saját nevedhez soha nem teszed hozzá."
+        }
+      ]
+    },
+    {
+      "title": "～の",
+      "sub": "birtok és hovatartozás",
+      "pattern": "A の B",
+      "body": "A <b>の</b> két főnevet köt össze: az első pontosítja a másodikat. Magyarul ez sokszor birtokos szerkezet vagy jelző: „a barátom könyve\", „egyetemi hallgató\". A sorrend a magyar birtokos szerkezetével egyezik: elöl a birtokos.",
+      "more": [
+        "A の mindig azt jelzi, hogy az előtte álló szó <b>pontosítja</b> a mögötte állót. A fő szó a <b>második</b>: a にほんごの せんせい tanár (aki japánt tanít), nem nyelv.",
+        "Többet is egymás után fűzhetsz: わたしの ともだちの なまえ = a barátom neve. Ilyenkor is hátulról előre haladsz a fordítással."
+      ],
+      "tables": [
+        {
+          "caption": "Mit fejezhet ki a の?",
+          "head": [
+            "Viszony",
+            "Példa",
+            "Magyarul"
+          ],
+          "rows": [
+            [
+              "birtokos",
+              "わたしの なまえ",
+              "a nevem"
+            ],
+            [
+              "hovatartozás",
+              "さくらこうこうの がくせい",
+              "a Szakura gimnázium diákja"
+            ],
+            [
+              "fajta, tartalom",
+              "にほんごの せんせい",
+              "japántanár"
+            ],
+            [
+              "eredet",
+              "にほんの くるま",
+              "japán autó"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "わたしの なまえは アンナです。",
+          "romaji": "Watashi no namae wa Anna desu.",
+          "hu": "A nevem Anna."
+        },
+        {
+          "jp": "にほんごの せんせいです。",
+          "romaji": "Nihongo no sensei desu.",
+          "hu": "Japántanár."
+        },
+        {
+          "jp": "だいがくの がくせいです。",
+          "romaji": "Daigaku no gakusei desu.",
+          "hu": "Egyetemi hallgató vagyok."
+        },
+        {
+          "jp": "わたしの ともだちの なまえは ケンです。",
+          "romaji": "Watashi no tomodachi no namae wa Ken desu.",
+          "hu": "A barátom neve Ken."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "せんせいの にほんご",
+          "good": "にほんごの せんせい",
+          "why": "A sorrend megfordítja a jelentést: a せんせいの にほんご „a tanár japán nyelvtudása\" volna. Mindig a pontosító szó áll elöl."
+        }
+      ],
+      "tip": "A magyar összetett szó vagy -i képzős jelző japánul nagyon gyakran の: egyetemi hallgató = だいがくの がくせい."
+    },
+    {
+      "title": "～じん・～ご",
+      "sub": "nemzetiség és nyelv",
+      "pattern": "ország + じん · ország + ご",
+      "body": "Az ország neve után álló <b>じん</b> az ott élő embert jelenti, a <b>ご</b> pedig a nyelvet: にほん (Japán) → にほんじん (japán ember), にほんご (japán nyelv).",
+      "more": [
+        "Egy fontos kivétel van: az angol nyelv <b>えいご</b>, nem az ország nevéből képezzük. Az amerikaiak és a britek nyelve egyaránt えいご.",
+        "A külföldi országnevek katakanával íródnak, és a japán hangrendszerhez igazodnak: ハンガリー, ドイツ, アメリカ."
+      ],
+      "tables": [
+        {
+          "caption": "Ország, ember, nyelv",
+          "head": [
+            "Ország",
+            "Ember",
+            "Nyelv",
+            "Magyarul"
+          ],
+          "rows": [
+            [
+              "にほん",
+              "にほんじん",
+              "にほんご",
+              "Japán"
+            ],
+            [
+              "ハンガリー",
+              "ハンガリーじん",
+              "ハンガリーご",
+              "Magyarország"
+            ],
+            [
+              "アメリカ",
+              "アメリカじん",
+              "<b>えいご</b>",
+              "Amerika"
+            ],
+            [
+              "イギリス",
+              "イギリスじん",
+              "<b>えいご</b>",
+              "Nagy-Britannia"
+            ],
+            [
+              "ドイツ",
+              "ドイツじん",
+              "ドイツご",
+              "Németország"
+            ],
+            [
+              "フランス",
+              "フランスじん",
+              "フランスご",
+              "Franciaország"
+            ],
+            [
+              "ちゅうごく",
+              "ちゅうごくじん",
+              "ちゅうごくご",
+              "Kína"
+            ],
+            [
+              "かんこく",
+              "かんこくじん",
+              "かんこくご",
+              "Dél-Korea"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "リーさんは ちゅうごくじんです。",
+          "romaji": "Rī-san wa Chūgoku-jin desu.",
+          "hu": "Lí kínai."
+        },
+        {
+          "jp": "スミスさんは アメリカじんですか。",
+          "romaji": "Sumisu-san wa Amerika-jin desu ka.",
+          "hu": "Smith amerikai?"
+        },
+        {
+          "jp": "やまださんは えいごの せんせいです。",
+          "romaji": "Yamada-san wa eigo no sensei desu.",
+          "hu": "Jamada angoltanár."
+        }
+      ],
+      "notes": [
+        "Így kérdezel rá: <b>なにじんですか</b> (milyen nemzetiségű?) és <b>なにごですか</b> (milyen nyelv?). Itt kivételesen なに áll, nem なん."
+      ]
+    },
+    {
+      "title": "～から きました",
+      "sub": "„…-ból jöttem\"",
+      "pattern": "hely + から きました",
+      "body": "Bemutatkozáskor így mondod meg, honnan jöttél. A <b>から</b> partikula a kiindulópontot jelöli (-ból, -ről, -tól), a <b>きました</b> pedig azt jelenti: „jöttem\". Az igékkel az 5. leckében foglalkozol; ezt a mondatot most egyben tanuld meg.",
+      "more": [
+        "Országot és várost is mondhatsz: ハンガリーから きました, ブダペストから きました. A rákérdezés: <b>どこから きましたか</b> (honnan jött?)."
+      ],
+      "examples": [
+        {
+          "jp": "ハンガリーから きました。",
+          "romaji": "Hangarī kara kimashita.",
+          "hu": "Magyarországról jöttem."
+        },
+        {
+          "jp": "どこから きましたか。",
+          "romaji": "Doko kara kimashita ka.",
+          "hu": "Honnan jött?"
+        },
+        {
+          "jp": "たなかさんは にほんから きました。",
+          "romaji": "Tanaka-san wa Nihon kara kimashita.",
+          "hu": "Tanaka Japánból jött."
+        }
+      ],
+      "tip": "A ハンガリーじんです és a ハンガリーから きました nem ugyanaz: az első a nemzetiségedet, a második az indulásod helyét mondja meg."
+    },
+    {
+      "title": "～か",
+      "sub": "kérdés",
+      "pattern": "A は B ですか",
+      "body": "Kérdéshez nem kell megfordítani a szórendet: a mondat végére <b>か</b> kerül, és kérdőjel helyett is ez áll. A válasz <b>はい</b> (igen) vagy <b>いいえ</b> (nem).",
+      "more": [
+        "A か a beszélt kérdőjel. Udvarias mondatban a kérdés végére hagyományosan <b>pont</b> kerül, nem kérdőjel: a か már jelzi, hogy kérdezel. A hanglejtés a mondat végén emelkedik.",
+        "Az igenlő válaszban megismételheted az állítást (はい、がくせいです), vagy röviden rábólinthatsz: <b>はい、そうです</b> (igen, így van). A tagadó válasz rövid formája: <b>いいえ、ちがいます</b> (nem, nem így van). A teljes tagadó mondatot a következő leckében tanulod."
+      ],
+      "examples": [
+        {
+          "jp": "たなかさんは がくせいですか。",
+          "romaji": "Tanaka-san wa gakusei desu ka.",
+          "hu": "Tanaka diák?"
+        },
+        {
+          "jp": "はい、がくせいです。",
+          "romaji": "Hai, gakusei desu.",
+          "hu": "Igen, diák."
+        },
+        {
+          "jp": "いいえ、かいしゃいんです。",
+          "romaji": "Iie, kaishain desu.",
+          "hu": "Nem, irodai dolgozó."
+        },
+        {
+          "jp": "はい、そうです。",
+          "romaji": "Hai, sō desu.",
+          "hu": "Igen, így van."
+        },
+        {
+          "jp": "いいえ、ちがいます。",
+          "romaji": "Iie, chigaimasu.",
+          "hu": "Nem, nem így van."
+        }
+      ],
+      "notes": [
+        "A <b>そうですか</b> alakra kérdés, de ereszkedő hanglejtéssel azt jelenti: „értem\", „á, szóval így\". Ne válaszolj rá igennel.",
+        "Az いいえ kimondva elég határozott; a japánok szívesebben kerülik a kerek „nem\"-et, és inkább a helyes adatot mondják meg."
+      ]
+    },
+    {
+      "title": "なんですか",
+      "sub": "„mi?\"",
+      "pattern": "A は なんですか",
+      "body": "A <b>なん</b> (mi?) oda kerül, ahová a válasz: a です elé. Így kérdezel rá a névre, a hobbira, a foglalkozásra.",
+      "more": [
+        "A japán kérdőszó nem megy a mondat elejére, hanem <b>ott marad, ahová a válasz kerül</b>. A kérdés és a felelet ezért pontosan ugyanolyan szerkezetű: しゅみは <b>なん</b>ですか → しゅみは <b>おんがく</b>です.",
+        "A „mi?\" alapalakja <b>なに</b>; a です, a の és a számlálószók előtt rövidül <b>なん</b>-ra (なんですか, なんさい, なんねんせい).",
+        "Az <b>お</b> a szó elején tiszteletet fejez ki: おなまえ = az ön neve. Csak <b>másra</b> használod; a saját nevedről beszélve elmarad: わたしの なまえは…"
+      ],
+      "examples": [
+        {
+          "jp": "おなまえは なんですか。",
+          "romaji": "O-namae wa nan desu ka.",
+          "hu": "Mi a neve?"
+        },
+        {
+          "jp": "しゅみは なんですか。",
+          "romaji": "Shumi wa nan desu ka.",
+          "hu": "Mi a hobbid?"
+        },
+        {
+          "jp": "しゅみは おんがくです。",
+          "romaji": "Shumi wa ongaku desu.",
+          "hu": "A hobbim a zene."
+        },
+        {
+          "jp": "おしごとは なんですか。",
+          "romaji": "O-shigoto wa nan desu ka.",
+          "hu": "Mi a foglalkozása?"
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "わたしの おなまえは アンナです。",
+          "good": "わたしの なまえは アンナです。",
+          "why": "A tiszteleti お a másik embernek jár, magunkra nem tesszük ki."
+        },
+        {
+          "bad": "なんですか しゅみは。",
+          "good": "しゅみは なんですか。",
+          "why": "A kérdőszó a です elé kerül, a szórend ugyanaz, mint a kijelentő mondatban."
+        }
+      ]
+    },
+    {
+      "title": "～も",
+      "sub": "„is\"",
+      "pattern": "A も B です",
+      "body": "Ha valamire ugyanaz igaz, mint az előzőre, a は helyére <b>も</b> kerül. A kettő egyszerre nem állhat.",
+      "more": [
+        "A も a は <b>helyére</b> lép, nem mellé: a „はも\" együtt nem létezik. Ugyanígy váltja majd fel a が és a を partikulát is.",
+        "A も-val arra utalsz vissza, ami előbb elhangzott, ezért önálló első mondatban ritkán áll."
+      ],
+      "examples": [
+        {
+          "jp": "わたしは がくせいです。リーさんも がくせいです。",
+          "romaji": "Watashi wa gakusei desu. Rī-san mo gakusei desu.",
+          "hu": "Diák vagyok. Lí is diák."
+        },
+        {
+          "jp": "わたしも ハンガリーじんです。",
+          "romaji": "Watashi mo Hangarī-jin desu.",
+          "hu": "Én is magyar vagyok."
+        },
+        {
+          "jp": "やまださんも せんせいですか。",
+          "romaji": "Yamada-san mo sensei desu ka.",
+          "hu": "Jamada is tanár?"
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "リーさんはも がくせいです。",
+          "good": "リーさんも がくせいです。",
+          "why": "A も kiszorítja a は-t; a kettő egyszerre nem állhat."
+        }
+      ]
+    },
+    {
+      "title": "～さい・～ねんせい",
+      "sub": "életkor és évfolyam",
+      "pattern": "szám + さい · szám + ねんせい",
+      "body": "Az életkort a szám után álló <b>さい</b> jelzi, az évfolyamot a <b>ねんせい</b>. Néhány szám kiejtése ilyenkor megváltozik: 1 éves <i>issai</i>, 8 éves <i>hassai</i>, 10 éves <i>jussai</i>; a 20 éves pedig rendhagyóan <i>hatachi</i>.",
+      "more": [
+        "Az életkor a szám + <b>さい</b>. Néhány szám a さい előtt megrövidül és megkettőzi a mássalhangzót (1, 8, 10), a húszévesre pedig külön szó van: <b>はたち</b>.",
+        "Az évfolyam a szám + <b>ねんせい</b> („évi tanuló\"). Az iskola típusát a の-val teszed elé: こうこうの にねんせい, だいがくの いちねんせい."
+      ],
+      "tables": [
+        {
+          "caption": "Életkor",
+          "head": [
+            "",
+            "Olvasat",
+            "",
+            "Olvasat"
+          ],
+          "rows": [
+            [
+              "1",
+              "<b>いっさい</b>",
+              "7",
+              "ななさい"
+            ],
+            [
+              "2",
+              "にさい",
+              "8",
+              "<b>はっさい</b>"
+            ],
+            [
+              "3",
+              "さんさい",
+              "9",
+              "きゅうさい"
+            ],
+            [
+              "4",
+              "よんさい",
+              "10",
+              "<b>じゅっさい</b>"
+            ],
+            [
+              "5",
+              "ごさい",
+              "20",
+              "<b>はたち</b>"
+            ],
+            [
+              "6",
+              "ろくさい",
+              "?",
+              "なんさい"
+            ]
+          ]
+        },
+        {
+          "caption": "Évfolyam",
+          "head": [
+            "",
+            "Olvasat"
+          ],
+          "rows": [
+            [
+              "1.",
+              "いちねんせい"
+            ],
+            [
+              "2.",
+              "にねんせい"
+            ],
+            [
+              "3.",
+              "さんねんせい"
+            ],
+            [
+              "4.",
+              "<b>よねんせい</b>"
+            ],
+            [
+              "?",
+              "なんねんせい"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "わたしは じゅうはっさいです。",
+          "romaji": "Watashi wa jūhassai desu.",
+          "hu": "Tizennyolc éves vagyok."
+        },
+        {
+          "jp": "いもうとは にねんせいです。",
+          "romaji": "Imōto wa ninensei desu.",
+          "hu": "A húgom másodikos."
+        },
+        {
+          "jp": "なんさいですか。",
+          "romaji": "Nansai desu ka.",
+          "hu": "Hány éves?"
+        },
+        {
+          "jp": "あには はたちです。",
+          "romaji": "Ani wa hatachi desu.",
+          "hu": "A bátyám húszéves."
+        },
+        {
+          "jp": "なんねんせいですか。",
+          "romaji": "Nannensei desu ka.",
+          "hu": "Hányadikos vagy?"
+        }
+      ],
+      "notes": [
+        "A negyedik évfolyam <b>よねんせい</b>, nem „よんねんせい\".",
+        "Felnőttől udvariasabb így kérdezni az életkort: <b>おいくつですか</b>. A なんさいですか gyerekhez, fiatalhoz illik."
+      ],
+      "tip": "A 18 éves じゅうはっさい, a 21 éves にじゅういっさい: az utolsó számjegy dönti el, kell-e rövidülés."
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "はじめまして。",
+      "romaji": "Hajimemashite.",
+      "hu": "Örvendek. (első találkozáskor)",
+      "note": "Szó szerint: „először\". Csak akkor mondod, ha valakivel először találkozol."
+    },
+    {
+      "jp": "どうぞ よろしく おねがいします。",
+      "romaji": "Dōzo yoroshiku onegai shimasu.",
+      "hu": "Kérem, fogadjon jó szívvel.",
+      "note": "A bemutatkozás zárómondata; magyarul nincs pontos megfelelője. Barátok között elég annyi: よろしく."
+    },
+    {
+      "jp": "こちらこそ。",
+      "romaji": "Kochira koso.",
+      "hu": "Részemről a szerencse.",
+      "note": "Válasz a よろしく おねがいします-ra és a köszönetre is: „én is, sőt én még inkább\"."
+    },
+    {
+      "jp": "おはよう ございます。",
+      "romaji": "Ohayō gozaimasu.",
+      "hu": "Jó reggelt kívánok!",
+      "note": "Körülbelül délelőtt tízig. Barátnak, családtagnak: おはよう."
+    },
+    {
+      "jp": "こんにちは。",
+      "romaji": "Konnichiwa.",
+      "hu": "Jó napot kívánok!",
+      "note": "A végén álló は itt is „wa\"-nak hangzik."
+    },
+    {
+      "jp": "こんばんは。",
+      "romaji": "Konbanwa.",
+      "hu": "Jó estét kívánok!"
+    },
+    {
+      "jp": "さようなら。",
+      "romaji": "Sayōnara.",
+      "hu": "Viszontlátásra!",
+      "note": "Hosszabb időre szóló búcsú. Aki holnap is látja a másikat, inkább azt mondja: じゃあ、また (na, szia)."
+    },
+    {
+      "jp": "ありがとう ございます。",
+      "romaji": "Arigatō gozaimasu.",
+      "hu": "Köszönöm szépen."
+    },
+    {
+      "jp": "すみません。",
+      "romaji": "Sumimasen.",
+      "hu": "Elnézést!",
+      "note": "Bocsánatkérés, de megszólítás is: ezzel kezded, ha ismeretlentől kérdezel valamit."
+    },
+    {
+      "jp": "にほんへ ようこそ。",
+      "romaji": "Nihon e yōkoso.",
+      "hu": "Isten hozott Japánban!",
+      "note": "A へ partikulát „e\"-nek ejtjük."
+    }
+  ],
+  "words": [
+    {
+      "title": "Foglalkozások",
+      "note": "A ～せい végű szavak tanulót jelentenek: こうこうせい = gimnazista, だいがくせい = egyetemista.",
+      "items": [
+        {
+          "jp": "がくせい",
+          "romaji": "gakusei",
+          "hu": "diák, hallgató"
+        },
+        {
+          "jp": "こうこうせい",
+          "romaji": "kōkōsei",
+          "hu": "középiskolás"
+        },
+        {
+          "jp": "だいがくせい",
+          "romaji": "daigakusei",
+          "hu": "egyetemista"
+        },
+        {
+          "jp": "せんせい",
+          "romaji": "sensei",
+          "hu": "tanár (megszólítás is)"
+        },
+        {
+          "jp": "きょうし",
+          "romaji": "kyōshi",
+          "hu": "tanár (a foglalkozás neve)"
+        },
+        {
+          "jp": "かいしゃいん",
+          "romaji": "kaishain",
+          "hu": "irodai dolgozó"
+        },
+        {
+          "jp": "いしゃ",
+          "romaji": "isha",
+          "hu": "orvos"
+        },
+        {
+          "jp": "エンジニア",
+          "romaji": "enjinia",
+          "hu": "mérnök"
+        }
+      ]
+    },
+    {
+      "title": "Hobbik",
+      "items": [
+        {
+          "jp": "しゅみ",
+          "romaji": "shumi",
+          "hu": "hobbi"
+        },
+        {
+          "jp": "おんがく",
+          "romaji": "ongaku",
+          "hu": "zene"
+        },
+        {
+          "jp": "スポーツ",
+          "romaji": "supōtsu",
+          "hu": "sport"
+        },
+        {
+          "jp": "サッカー",
+          "romaji": "sakkā",
+          "hu": "foci"
+        },
+        {
+          "jp": "えいが",
+          "romaji": "eiga",
+          "hu": "film, mozi"
+        },
+        {
+          "jp": "どくしょ",
+          "romaji": "dokusho",
+          "hu": "olvasás"
+        },
+        {
+          "jp": "りょうり",
+          "romaji": "ryōri",
+          "hu": "főzés"
+        },
+        {
+          "jp": "りょこう",
+          "romaji": "ryokō",
+          "hu": "utazás"
+        },
+        {
+          "jp": "ゲーム",
+          "romaji": "gēmu",
+          "hu": "játék (videojáték)"
+        }
+      ]
+    },
+    {
+      "title": "Számok 1–10",
+      "note": "A 4-nek, a 7-nek és a 9-nek két olvasata van; hogy mikor melyik kell, azt a szám után álló szó dönti el.",
+      "items": [
+        {
+          "jp": "いち",
+          "romaji": "ichi",
+          "hu": "1"
+        },
+        {
+          "jp": "に",
+          "romaji": "ni",
+          "hu": "2"
+        },
+        {
+          "jp": "さん",
+          "romaji": "san",
+          "hu": "3"
+        },
+        {
+          "jp": "よん / し",
+          "romaji": "yon / shi",
+          "hu": "4",
+          "say": "よん"
+        },
+        {
+          "jp": "ご",
+          "romaji": "go",
+          "hu": "5"
+        },
+        {
+          "jp": "ろく",
+          "romaji": "roku",
+          "hu": "6"
+        },
+        {
+          "jp": "なな / しち",
+          "romaji": "nana / shichi",
+          "hu": "7",
+          "say": "なな"
+        },
+        {
+          "jp": "はち",
+          "romaji": "hachi",
+          "hu": "8"
+        },
+        {
+          "jp": "きゅう / く",
+          "romaji": "kyū / ku",
+          "hu": "9",
+          "say": "きゅう"
+        },
+        {
+          "jp": "じゅう",
+          "romaji": "jū",
+          "hu": "10"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Meghajlás és kézfogás",
+      "text": "Japánban bemutatkozáskor és köszönéskor <b>meghajolnak</b>: derékból, egyenes háttal, lesütött szemmel. Minél mélyebb a meghajlás, annál nagyobb a tisztelet. Kezet egymás között nem fognak; külföldivel kedvességből igen, de ha bizonytalan vagy, egy kis meghajlás mindig jó választás. A はじめまして és a よろしく おねがいします is meghajlással együtt hangzik el."
+    },
+    {
+      "title": "Előbb a családnév",
+      "text": "A japánok a nevüket ugyanabban a sorrendben mondják, mint a magyarok: <b>elöl a családnév</b>, utána az utónév. A やまだ たろう családneve やまだ. A megszólítás alapja a családnév + さん; utónéven csak a család és a közeli barátok szólítják egymást."
+    },
+    {
+      "title": "Hányadikos vagy?",
+      "text": "Az évfolyamot iskolatípusonként számolják újra. Az általános iskola (<b>しょうがっこう</b>) hat év, hatéves kortól; az alsó középiskola (<b>ちゅうがっこう</b>) három év; a felső középiskola (<b>こうこう</b>) szintén három; az egyetem (<b>だいがく</b>) négy. Egy tizenhét éves diák ezért nem „tizenegyedikes\", hanem こうこうの にねんせい: a gimnázium másodikosa."
+    }
+  ],
+  "reading": {
+    "title": "わたしと ケンさん",
+    "titleHu": "Én és Ken",
+    "text": [
+      {
+        "jp": "はじめまして。わたしは アンナです。",
+        "hu": "Örvendek. Anna vagyok."
+      },
+      {
+        "jp": "ハンガリーから きました。ハンガリーじんです。",
+        "hu": "Magyarországról jöttem. Magyar vagyok."
+      },
+      {
+        "jp": "じゅうななさいです。こうこうせいです。",
+        "hu": "Tizenhét éves vagyok. Gimnazista vagyok."
+      },
+      {
+        "jp": "しゅみは おんがくです。",
+        "hu": "A hobbim a zene."
+      },
+      {
+        "jp": "ケンさんは わたしの ともだちです。",
+        "hu": "Ken a barátom.",
+        "par": true
+      },
+      {
+        "jp": "ケンさんは にほんじんです。ケンさんも じゅうななさいです。",
+        "hu": "Ken japán. Ő is tizenhét éves."
+      },
+      {
+        "jp": "ケンさんの しゅみは サッカーです。",
+        "hu": "Ken hobbija a foci."
+      },
+      {
+        "jp": "たなかさんは ケンさんの せんせいです。えいごの せんせいです。",
+        "hu": "Tanaka úr Ken tanára. Angoltanár."
+      }
+    ],
+    "words": [
+      {
+        "jp": "ともだち",
+        "hu": "barát"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Honnan jött Anna?",
+        "a": "Magyarországról",
+        "wrong": [
+          "Japánból",
+          "Nagy-Britanniából",
+          "Amerikából"
+        ],
+        "why": "A szövegben: ハンガリーから きました — „Magyarországról jöttem\"."
+      },
+      {
+        "q": "Hány éves Ken?",
+        "a": "Tizenhét",
+        "wrong": [
+          "Tizenhat",
+          "Tizennyolc",
+          "Tíz"
+        ],
+        "why": "ケンさんも じゅうななさいです: a も miatt ő is annyi, mint Anna, vagyis じゅうなな (17)."
+      },
+      {
+        "q": "Mi Ken hobbija?",
+        "a": "A foci",
+        "wrong": [
+          "A zene",
+          "Az utazás",
+          "A főzés"
+        ],
+        "why": "ケンさんの しゅみは サッカーです. A zene (おんがく) Anna hobbija."
+      },
+      {
+        "q": "Ki Tanaka úr?",
+        "a": "Ken angoltanára",
+        "wrong": [
+          "Anna japántanára",
+          "Ken barátja",
+          "Anna osztálytársa"
+        ],
+        "why": "たなかさんは ケンさんの せんせいです。えいごの せんせいです — Ken tanára, és angolt tanít."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Diák vagyok.\" Melyik partikula hiányzik?",
+      "jp": "わたし＿ がくせいです。",
+      "a": "は",
+      "wrong": [
+        "の",
+        "か",
+        "を"
+      ],
+      "why": "A は jelöli, miről szól a mondat: „ami engem illet, diák\"."
+    },
+    {
+      "point": 3,
+      "q": "„A nevem Anna.\" Melyik partikula hiányzik?",
+      "jp": "わたし＿ なまえは アンナです。",
+      "a": "の",
+      "wrong": [
+        "は",
+        "も",
+        "か"
+      ],
+      "why": "A の köti össze a birtokost a birtokkal: わたしの なまえ = az én nevem."
+    },
+    {
+      "point": 6,
+      "q": "Hogyan lesz kérdés ebből: たなかさんは せんせいです。",
+      "a": "たなかさんは せんせいですか。",
+      "wrong": [
+        "たなかさんか せんせいです。",
+        "か たなかさんは せんせいです。",
+        "たなかさんは か せんせいです。"
+      ],
+      "why": "A szórend nem változik, a か a mondat legvégére kerül."
+    },
+    {
+      "point": 8,
+      "q": "„Lí is diák.\" Melyik partikula hiányzik?",
+      "jp": "リーさん＿ がくせいです。",
+      "a": "も",
+      "wrong": [
+        "は",
+        "の",
+        "か"
+      ],
+      "why": "Az „is\" a も: a は helyére lép."
+    },
+    {
+      "point": 7,
+      "q": "Mit jelent: しゅみは なんですか。",
+      "a": "Mi a hobbid?",
+      "wrong": [
+        "Ez a hobbid?",
+        "A hobbim a zene.",
+        "Kinek a hobbija?"
+      ],
+      "why": "A なん = „mi?\", és a です elé kerül, oda, ahová a válasz."
+    },
+    {
+      "point": 6,
+      "q": "Tanaka diák? A válasz: „Nem, irodai dolgozó.\" Melyik szóval kezded?",
+      "a": "いいえ",
+      "wrong": [
+        "はい",
+        "も",
+        "なん"
+      ],
+      "why": "Tagadó válasz elején いいえ áll."
+    },
+    {
+      "point": 9,
+      "q": "Hogyan mondod: „Tizennyolc éves vagyok.\"",
+      "a": "わたしは じゅうはっさいです。",
+      "wrong": [
+        "わたしは じゅうはちねんせいです。",
+        "わたしの じゅうはっさいです。",
+        "わたしは じゅうはっさいですか。"
+      ],
+      "why": "Életkor: szám + さい; a 8 kiejtése itt はっ."
+    },
+    {
+      "point": 2,
+      "q": "Melyik mondat helytelen?",
+      "a": "わたしは アンナさんです。",
+      "wrong": [
+        "わたしは アンナです。",
+        "やまださんは せんせいです。",
+        "リーさんも がくせいです。"
+      ],
+      "why": "A さん másoknak jár: a saját nevedhez nem teszed hozzá."
+    },
+    {
+      "point": 3,
+      "q": "„Japántanár.\" Melyik partikula hiányzik?",
+      "jp": "にほんご＿ せんせいです。",
+      "a": "の",
+      "wrong": [
+        "は",
+        "も",
+        "か"
+      ],
+      "why": "A の köti a pontosító főnevet a másikhoz: a japán nyelv tanára."
+    },
+    {
+      "point": 9,
+      "q": "Mit jelent: いもうとは にねんせいです。",
+      "a": "A húgom másodikos.",
+      "wrong": [
+        "A húgom kétéves.",
+        "Két húgom van.",
+        "A húgom a második gyerek."
+      ],
+      "why": "ねんせい = évfolyam; a kétéves にさい lenne."
+    },
+    {
+      "point": 5,
+      "q": "Melyik mondatot mondod CSAK az első találkozáskor?",
+      "a": "はじめまして。",
+      "wrong": [
+        "こんにちは。",
+        "すみません。",
+        "さようなら。"
+      ],
+      "why": "A はじめまして szó szerint „először\": ismerősnek már nem mondod."
+    },
+    {
+      "point": 2,
+      "q": "Valaki azt mondja: よろしく おねがいします。 Mit felelsz?",
+      "a": "こちらこそ。",
+      "wrong": [
+        "いいえ。",
+        "そうですか。",
+        "はじめまして。"
+      ],
+      "why": "A こちらこそ = „részemről a szerencse\": visszaadja az udvariasságot."
+    },
+    {
+      "point": 5,
+      "q": "„Magyarországról jöttem.\" Melyik partikula hiányzik?",
+      "jp": "ハンガリー＿ きました。",
+      "a": "から",
+      "wrong": [
+        "は",
+        "の",
+        "も"
+      ],
+      "why": "A から a kiindulópontot jelöli: -ból, -ről."
+    },
+    {
+      "point": 4,
+      "q": "Hogy mondod: „angol nyelv\"?",
+      "a": "えいご",
+      "wrong": [
+        "イギリスご",
+        "アメリカご",
+        "えいじん"
+      ],
+      "why": "Az angol nyelv kivétel: nem az ország nevéből képezzük."
+    },
+    {
+      "point": 2,
+      "q": "Tanaka tanár. Hogyan szólítod meg?",
+      "a": "たなかせんせい",
+      "wrong": [
+        "たなかくん",
+        "たなかちゃん",
+        "たなかきょうし"
+      ],
+      "why": "Tanárt a nevével és a せんせい utótaggal szólítunk meg; a きょうし csak a foglalkozás neve."
+    },
+    {
+      "point": 9,
+      "q": "Hogy mondod: „húszéves\"?",
+      "a": "はたち",
+      "wrong": [
+        "にじゅっさい",
+        "にじゅうさい",
+        "はつか"
+      ],
+      "why": "A húszévesre külön szó van: はたち."
+    },
+    {
+      "point": 9,
+      "q": "Egy tizenhét éves japán diák a felső középiskola második évfolyamára jár. Hogy mondja?",
+      "a": "こうこうの にねんせいです。",
+      "wrong": [
+        "こうこうの じゅういちねんせいです。",
+        "にねんせいの こうこうです。",
+        "こうこうは にさいです。"
+      ],
+      "why": "Az évfolyamot iskolatípusonként újraszámolják, és az iskola a の-val áll elöl."
+    },
+    {
+      "point": 7,
+      "q": "Melyik a helyes kérdés a névre?",
+      "a": "おなまえは なんですか。",
+      "wrong": [
+        "なんですか おなまえは。",
+        "おなまえは なにですか。",
+        "おなまえの なんですか。"
+      ],
+      "why": "A kérdőszó a です elé kerül, és ott なん alakban áll."
+    },
+    {
+      "point": 6,
+      "q": "Mit jelent ereszkedő hanglejtéssel: そうですか。",
+      "a": "Értem.",
+      "wrong": [
+        "Tényleg így van?",
+        "Igen, így van.",
+        "Nem így van."
+      ],
+      "why": "Ereszkedő hanglejtéssel nem kérdés, hanem tudomásulvétel."
+    },
+    {
+      "point": 2,
+      "q": "Melyik szó áll a „te / ön\" helyén egy udvarias japán mondatban?",
+      "a": "a másik ember neve + さん",
+      "wrong": [
+        "あなた",
+        "わたし",
+        "こちら"
+      ],
+      "why": "A japán a megszólított nevét használja; az あなた idegenül hat."
+    }
+  ]
+}

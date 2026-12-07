@@ -1,0 +1,1094 @@
+{
+  "id": "l41",
+  "no": 41,
+  "book": "Dekiru 2",
+  "title": "Bemutató",
+  "lead": "Hasonlattal élsz, érzékelteted, hogy valamiből meglepően sok van, kifejezed, hogy nincs más lehetőség, elismeréssel szólsz, rákérdezel egy szóra, és japánul összefoglalsz egy rendezvényt.",
+  "cando": [
+    "Rákérdezel arra, amit nem ismersz, és segítséget kérsz egy szó lefordításához.",
+    "Japánul összefoglalsz egy magyar rendezvényt vagy szokást.",
+    "Hasonlattal írod le, amit láttál.",
+    "Kifejezed, hogy egy mennyiség meglepően nagy."
+  ],
+  "intro": [
+    "Ebben a leckében a saját világodat mutatod be japánul: egy magyar ünnepet, rendezvényt, szokást. Ez nehezebb, mint elsőre látszik, mert sok mindenre <b>nincs japán szó</b>. Megtanulod, hogyan kérdezz rá egy szóra, hogyan kérj segítséget a megfogalmazáshoz — és hogy néha nincs más hátra, mint katakanával leírni a magyar szót.",
+    "Négy kifejezőeszközt kapsz hozzá. A <b>まるで～のようです</b> hasonlat: „mintha…\". A mennyiség utáni <b>も</b> a meglepetést érzékelteti: „négyezren <i>is</i> eljöttek\". A <b>～しかありません</b> a kényszerhelyzetet mondja ki: „nincs más hátra\". A <b>～だけあって</b> elismerést fejez ki: „nem hiába…\".",
+    "A lecke végén összeáll egy rövid ismertető: mikor, hol, mi történik, és milyen volt. Ez a váz később bármire jó — egy fesztiválra, egy kiállításra, egy családi ünnepre."
+  ],
+  "dialogue": {
+    "title": "A busójárás japánul",
+    "scene": "Anna a mohácsi busójárásról ír ismertetőt a japánklub lapjába. Néhány szóhoz Jui segítségét kéri.",
+    "lines": [
+      {
+        "who": "Anna",
+        "jp": "ユイさん、ちょっと手伝[てつだ]ってくれない？ハンガリーのお祭[まつ]りについて日本語[にほんご]で書[か]いているんだけど…。",
+        "romaji": "Yui-san, chotto tetsudatte kurenai? Hangarī no o-matsuri ni tsuite Nihongo de kaite iru n da kedo…",
+        "hu": "Jui, segítenél egy kicsit? Egy magyar ünnepről írok japánul…"
+      },
+      {
+        "who": "Jui",
+        "jp": "いいよ。どんなお祭[まつ]り？",
+        "romaji": "Ii yo. Donna o-matsuri?",
+        "hu": "Persze. Milyen ünnep?"
+      },
+      {
+        "who": "Anna",
+        "jp": "「ブショーヤーラーシュ」というお祭[まつ]り。冬[ふゆ]の終[お]わりに、こわい仮面[かめん]をつけた人[ひと]たちが町[まち]を歩[ある]くの。",
+        "romaji": "\"Bushōyārāshu\" to iu o-matsuri. Fuyu no owari ni, kowai kamen o tsuketa hito-tachi ga machi o aruku no.",
+        "hu": "A busójárás. A tél végén ijesztő álarcos emberek járják a várost."
+      },
+      {
+        "who": "Jui",
+        "jp": "へえ、まるで日本[にほん]の「なまはげ」のようだね。",
+        "romaji": "Hē, marude Nihon no \"namahage\" no yō da ne.",
+        "hu": "Nahát, ez egészen olyan, mint a japán namahage!"
+      },
+      {
+        "who": "Anna",
+        "jp": "「なまはげ」って何[なに]？",
+        "romaji": "\"Namahage\" tte nani?",
+        "hu": "Mi az a „namahage\"?"
+      },
+      {
+        "who": "Jui",
+        "jp": "秋田[あきた]のお祭[まつ]りで、鬼[おに]の仮面[かめん]をつけた人[ひと]が家[いえ]に来[く]るの。あとで写真[しゃしん]を見[み]せるね。",
+        "romaji": "Akita no o-matsuri de, oni no kamen o tsuketa hito ga ie ni kuru no. Ato de shashin o miseru ne.",
+        "hu": "Akitai ünnep: démonálarcos emberek járnak házról házra. Majd mutatok képet."
+      },
+      {
+        "who": "Anna",
+        "jp": "見[み]たい！ところで、「busó」は日本語[にほんご]で何[なん]と書[か]いたらいいと思[おも]う？",
+        "romaji": "Mitai! Tokoro de, \"busó\" wa Nihongo de nan to kaitara ii to omou?",
+        "hu": "De megnézném! Egyébként szerinted hogyan írjam japánul azt, hogy „busó\"?"
+      },
+      {
+        "who": "Jui",
+        "jp": "うーん、決[き]まった言葉[ことば]はないから、カタカナで書[か]くしかないかな。",
+        "romaji": "Ūn, kimatta kotoba wa nai kara, katakana de kaku shika nai ka na.",
+        "hu": "Hm, nincs rá bevett szó, úgyhogy csak katakanával lehet leírni."
+      },
+      {
+        "who": "Anna",
+        "jp": "そうだね。それから、「mask」は「かめん」でいい？漢字[かんじ]はどう書[か]くの？",
+        "romaji": "Sō da ne. Sore kara, \"mask\" wa \"kamen\" de ii? Kanji wa dō kaku no?",
+        "hu": "Igaz. És a „maszk\" az „kamen\", ugye? Hogyan kell kanjival írni?"
+      },
+      {
+        "who": "Jui",
+        "jp": "「仮名[かな]」の「仮[か]」と、「面白[おもしろ]い」の「面[おも]」だよ。あとで書[か]いてあげる。",
+        "romaji": "\"Kana\" no \"ka\" to, \"omoshiroi\" no \"omo\" da yo. Ato de kaite ageru.",
+        "hu": "A „kana\" szó „ka\" jele, meg az „omosiroi\" „omo\" jele. Majd leírom neked."
+      },
+      {
+        "who": "Anna",
+        "jp": "ありがとう。毎年[まいとし]、何万人[なんまんにん]も見[み]に来[く]るそうだよ。",
+        "romaji": "Arigatō. Maitoshi, nanmannin mo mi ni kuru sō da yo.",
+        "hu": "Köszi. Állítólag minden évben több tízezren jönnek el megnézni."
+      },
+      {
+        "who": "Jui",
+        "jp": "何万人[なんまんにん]も！有名[ゆうめい]なお祭[まつ]りだけあって、すごいね。",
+        "romaji": "Nanmannin mo! Yūmei na o-matsuri dake atte, sugoi ne.",
+        "hu": "Több tízezren! Nem hiába híres ünnep: ez igen!"
+      },
+      {
+        "who": "Anna",
+        "jp": "書[か]けたら、最後[さいご]にチェックしてくれない？",
+        "romaji": "Kaketara, saigo ni chekku shite kurenai?",
+        "hu": "Ha megírtam, átnéznéd a végén?"
+      },
+      {
+        "who": "Jui",
+        "jp": "もちろん。がんばってね！",
+        "romaji": "Mochiron. Ganbatte ne!",
+        "hu": "Hát persze. Hajrá!"
+      }
+    ],
+    "notes": [
+      "A <b>～というお祭[まつ]り</b> megnevez valamit, amit a másik nem ismer (20. lecke). Jui visszakérdezése: <b>～って何[なに]？</b> (21. lecke).",
+      "A <b>まるで～のようだ</b> hasonlat: Jui a saját világából keres párhuzamot.",
+      "A <b>何[なん]と書[か]いたらいいと思[おも]う？</b> tanácsot kér: a ～たらいい szerkezet (27. lecke) a と思[おも]う? kérdéssel.",
+      "A <b>カタカナで書[か]くしかない</b> kimondja: nincs más lehetőség. A végén a かな tompítja.",
+      "A kanjit a japánok <b>ismert szóval nevezik meg</b>: „a kana szó ka jele\". Így mondják el telefonban, hogyan kell leírni egy nevet.",
+      "A <b>何万人[なんまんにん]も</b> a meglepően nagy számot érzékelteti; Jui visszhangként megismétli. A <b>だけあって</b> elismerés: „nem hiába híres\"."
+    ]
+  },
+  "points": [
+    {
+      "title": "まるで～ようです",
+      "sub": "mintha…",
+      "pattern": "まるで + főnév のようです · まるで + rövid alak + ようです",
+      "body": "Hasonlat: valami olyan, mintha más volna, pedig nem az. A <b>まるで</b> („egészen, szinte\") nyomatékosítja. Ige előtt のように, főnév előtt のような.",
+      "more": [
+        "A 33. leckében megtanultad a hasonlító よう és みたい alakot. A <b>まるで</b> ezt nyomatékosítja: „egészen olyan, mintha\" — és egyértelművé teszi, hogy <b>hasonlatról</b> van szó, nem következtetésről.",
+        "Főnév után <b>の</b>よう; ige rövid alakja után közvetlenül よう. Múlt idejű igével: „mintha … volna\" — まるで夢[ゆめ]を見[み]ているようでした.",
+        "Három alakja: ～のようです (a mondat végén), ～のような + főnév, ～のように + ige vagy melléknév. Beszédben: <b>まるで～みたい</b>."
+      ],
+      "examples": [
+        {
+          "jp": "まるで夢[ゆめ]のようです。",
+          "romaji": "Marude yume no yō desu.",
+          "hu": "Mintha álom volna."
+        },
+        {
+          "jp": "彼[かれ]はまるで日本人[にほんじん]のように日本語[にほんご]を話[はな]します。",
+          "romaji": "Kare wa marude nihonjin no yō ni nihongo o hanashimasu.",
+          "hu": "Úgy beszél japánul, mintha japán volna."
+        },
+        {
+          "jp": "この人形[にんぎょう]はまるで生[い]きているようです。",
+          "romaji": "Kono ningyō wa marude ikite iru yō desu.",
+          "hu": "Ez a baba olyan, mintha élne."
+        },
+        {
+          "jp": "雪[ゆき]が降[ふ]って、まるで絵[え]のような景色[けしき]です。",
+          "romaji": "Yuki ga futte, marude e no yō na keshiki desu.",
+          "hu": "Esik a hó: a táj olyan, mint egy festmény."
+        },
+        {
+          "jp": "まるで映画[えいが]の中[なか]にいるようでした。",
+          "romaji": "Marude eiga no naka ni iru yō deshita.",
+          "hu": "Mintha egy filmben lettem volna."
+        },
+        {
+          "jp": "あの二人[ふたり]はまるで兄弟[きょうだい]みたいです。",
+          "romaji": "Ano futari wa marude kyōdai mitai desu.",
+          "hu": "Ők ketten olyanok, mintha testvérek volnának."
+        },
+        {
+          "jp": "彼女[かのじょ]はまるで歌手[かしゅ]のように歌[うた]います。",
+          "romaji": "Kanojo wa marude kashu no yō ni utaimasu.",
+          "hu": "Úgy énekel, mint egy énekesnő."
+        }
+      ],
+      "notes": [
+        "A まるで csak valótlan hasonlatra jó. Ha a jelekből komolyan következtetsz („úgy tűnik, esik\"), まるで nélkül mondod: 雨[あめ]が降[ふ]っているようです."
+      ],
+      "mistakes": [
+        {
+          "bad": "まるで夢[ゆめ]ようです。",
+          "good": "まるで夢[ゆめ]のようです。",
+          "why": "Főnév és よう közé の kell."
+        }
+      ]
+    },
+    {
+      "title": "～も (mennyiség)",
+      "sub": "egész, annyi mint",
+      "pattern": "szám + számláló + も",
+      "body": "Mennyiség után a <b>も</b> azt fejezi ki, hogy az sok, több a vártnál. Az „egy\" + számláló + も tagadással ellenkezőleg: „egy sem\".",
+      "more": [
+        "Szám + számláló után a <b>も</b> azt jelzi: a beszélő <b>soknak</b> érzi. Ugyanaz a tény しか + tagadással <b>kevésnek</b> hat. A számot magában mondva semleges.",
+        "Kérdőszóval határozatlan nagy mennyiség lesz belőle: 何人[なんにん]も (sokan), 何度[なんど]も (sokszor), 何時間[なんじかん]も (órákon át).",
+        "Az „egy\" + számláló + も <b>tagadással</b> az ellenkezőjét jelenti: 一人[ひとり]も (senki sem), 一度[いちど]も (egyszer sem), 一[ひと]つも (egy sem).",
+        "Beszélgetésben a meglepett fél visszhangozza: 「四時間[よじかん]かかりました。」— 「四時間[よじかん]も！」"
+      ],
+      "tables": [
+        {
+          "caption": "Sok vagy kevés?",
+          "head": [
+            "Mondat",
+            "Mit érzékeltet?"
+          ],
+          "rows": [
+            [
+              "せんえん<b>も</b> あります。",
+              "ezer jenem is van — sok"
+            ],
+            [
+              "せんえん あります。",
+              "ezer jenem van — semleges"
+            ],
+            [
+              "せんえん<b>しか</b> ありません。",
+              "csak ezer jenem van — kevés"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "駅[えき]まで一時間[いちじかん]もかかりました。",
+          "romaji": "Eki made ichijikan mo kakarimashita.",
+          "hu": "Egy egész órába telt az állomásig."
+        },
+        {
+          "jp": "ケーキを三[みっ]つも食[た]べました。",
+          "romaji": "Kēki o mittsu mo tabemashita.",
+          "hu": "Három szelet tortát is megettem."
+        },
+        {
+          "jp": "一人[ひとり]も来[き]ませんでした。",
+          "romaji": "Hitori mo kimasen deshita.",
+          "hu": "Senki sem jött el."
+        },
+        {
+          "jp": "昨日[きのう]は十時間[じゅうじかん]も寝[ね]ました。",
+          "romaji": "Kinō wa jūjikan mo nemashita.",
+          "hu": "Tegnap tíz órát is aludtam."
+        },
+        {
+          "jp": "この本[ほん]を何度[なんど]も読[よ]みました。",
+          "romaji": "Kono hon o nando mo yomimashita.",
+          "hu": "Sokszor elolvastam ezt a könyvet."
+        },
+        {
+          "jp": "コンサートに三万人[さんまんにん]も来[き]たそうです。",
+          "romaji": "Konsāto ni sanmannin mo kita sō desu.",
+          "hu": "Állítólag harmincezren is eljöttek a koncertre."
+        },
+        {
+          "jp": "一度[いちど]も行[い]ったことがありません。",
+          "romaji": "Ichido mo itta koto ga arimasen.",
+          "hu": "Egyszer sem voltam ott."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "一人[ひとり]も来[き]ました。",
+          "good": "一人[ひとり]も来[き]ませんでした。",
+          "why": "Az „egy\" + számláló + も csak tagadással áll: „egy sem\"."
+        }
+      ]
+    },
+    {
+      "title": "～しかありません",
+      "sub": "csak ennyi van · nincs más hátra",
+      "pattern": "főnév + しかありません · szótári alak + しかありません",
+      "body": "Főnévvel: csak ennyi van, és ez kevés. Igével: nincs más választás, mint megtenni.",
+      "more": [
+        "Főnévvel a しか (19. lecke) azt jelenti: csak ennyi van, és ez kevés. <b>Igével</b> — szótári alak + しかありません — azt: <b>nincs más választás</b>, mint megtenni. Beletörődés van benne.",
+        "Barátok között: ～しかない; a végén a かな vagy a ね tompítja.",
+        "A ～なければなりません szabályt, kötelességet mond ki; a ～しかありません kényszerhelyzetet: minden más út bezárult."
+      ],
+      "examples": [
+        {
+          "jp": "時間[じかん]が十分[じゅっぷん]しかありません。",
+          "romaji": "Jikan ga juppun shika arimasen.",
+          "hu": "Csak tíz percünk van."
+        },
+        {
+          "jp": "もう歩[ある]くしかありません。",
+          "romaji": "Mō aruku shika arimasen.",
+          "hu": "Nincs más hátra, gyalogolni kell."
+        },
+        {
+          "jp": "自分[じぶん]でやるしかありません。",
+          "romaji": "Jibun de yaru shika arimasen.",
+          "hu": "Nincs más választásom, magamnak kell megcsinálnom."
+        },
+        {
+          "jp": "バスがないので、タクシーで帰[かえ]るしかありません。",
+          "romaji": "Basu ga nai node, takushī de kaeru shika arimasen.",
+          "hu": "Nincs busz, nincs más hátra: taxival megyek haza."
+        },
+        {
+          "jp": "電気[でんき]がつかないから、今晩[こんばん]はもう寝[ね]るしかない。",
+          "romaji": "Denki ga tsukanai kara, konban wa mō neru shika nai.",
+          "hu": "Nincs áram, ma este már csak lefeküdni lehet."
+        },
+        {
+          "jp": "決[き]まった言葉[ことば]がないので、カタカナで書[か]くしかありません。",
+          "romaji": "Kimatta kotoba ga nai node, katakana de kaku shika arimasen.",
+          "hu": "Nincs rá bevett szó, csak katakanával lehet leírni."
+        },
+        {
+          "jp": "だれも手伝[てつだ]ってくれないから、一人[ひとり]でがんばるしかない。",
+          "romaji": "Dare mo tetsudatte kurenai kara, hitori de ganbaru shika nai.",
+          "hu": "Senki sem segít, egyedül kell megbirkóznom vele."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "もう歩[ある]いてしかありません。",
+          "good": "もう歩[ある]くしかありません。",
+          "why": "A しかありません előtt szótári alak áll."
+        }
+      ]
+    },
+    {
+      "title": "～だけあって",
+      "sub": "nem hiába…",
+      "pattern": "rövid alak / főnév + だけあって",
+      "body": "Elismerést fejez ki: az eredmény megfelel annak, amit az előzmény alapján várni lehetett.",
+      "more": [
+        "Kapcsolódása: főnév + だけあって; ige és い-melléknév rövid alakja + だけあって; な-melléknév + <b>な</b> + だけあって.",
+        "A だけあって <b>elismerés</b>: az eredmény megfelel annak, amit a háttér — hírnév, gyakorlás, ár, tapasztalat — alapján várni lehet. Rossz eredményre nem mondjuk.",
+        "Több, mint a ので: az okon túl a beszélő <b>csodálatát</b> is kifejezi. Gyakori kísérője a <b>さすが</b> („ahogy várni lehetett\")."
+      ],
+      "examples": [
+        {
+          "jp": "有名[ゆうめい]な店[みせ]だけあって、とてもおいしいです。",
+          "romaji": "Yūmei na mise dake atte, totemo oishii desu.",
+          "hu": "Nem hiába híres ez az étterem: nagyon finom."
+        },
+        {
+          "jp": "日本[にほん]に十年[じゅうねん]住[す]んでいただけあって、日本語[にほんご]が上手[じょうず]です。",
+          "romaji": "Nihon ni jūnen sunde ita dake atte, nihongo ga jōzu desu.",
+          "hu": "Nem hiába élt tíz évet Japánban: jól beszél japánul."
+        },
+        {
+          "jp": "高[たか]いだけあって、このカメラはきれいに撮[と]れます。",
+          "romaji": "Takai dake atte, kono kamera wa kirei ni toremasu.",
+          "hu": "Nem hiába drága: ez a gép szép képeket csinál."
+        },
+        {
+          "jp": "さすが京都[きょうと]だけあって、古[ふる]いお寺[てら]が多[おお]いですね。",
+          "romaji": "Sasuga Kyōto dake atte, furui o-tera ga ōi desu ne.",
+          "hu": "Hiába, ez Kiotó: sok a régi templom."
+        },
+        {
+          "jp": "毎日[まいにち]練習[れんしゅう]しているだけあって、上手[じょうず]ですね。",
+          "romaji": "Mainichi renshū shite iru dake atte, jōzu desu ne.",
+          "hu": "Látszik, hogy mindennap gyakorol: ügyes."
+        },
+        {
+          "jp": "人気[にんき]があるだけあって、この店[みせ]はいつも込[こ]んでいます。",
+          "romaji": "Ninki ga aru dake atte, kono mise wa itsumo konde imasu.",
+          "hu": "Nem hiába népszerű: ez a bolt mindig tele van."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "この店[みせ]は有名[ゆうめい]だだけあって、おいしいです。",
+          "good": "この店[みせ]は有名[ゆうめい]なだけあって、おいしいです。",
+          "why": "な-melléknév után な áll a だけあって előtt."
+        }
+      ]
+    },
+    {
+      "title": "～というのは",
+      "sub": "mit jelent az, hogy…",
+      "pattern": "「A」というのは + B です / 何[なん]ですか",
+      "body": "Ezzel kérdezel rá egy ismeretlen szóra, és ezzel adsz meghatározást is.",
+      "more": [
+        "Rákérdezés: <b>「A」というのは何[なん]ですか</b> (udvarias), 「A」って何[なに]？ (baráti; 21. lecke). Írott, hivatalos szövegben: 「A」とは….",
+        "Meghatározás: A というのは B <b>のことです</b> („A az a B\"), vagy A というのは B <b>ということです</b> / B <b>という意味[いみ]です</b> („A azt jelenti, hogy B\").",
+        "Így magyarázod el egy japánnak a magyar szavakat — és így érted meg a japán szavakat, ha elmagyarázzák."
+      ],
+      "examples": [
+        {
+          "jp": "「祭[まつ]り」というのは何[なん]ですか。",
+          "romaji": "\"Matsuri\" to iu no wa nan desu ka.",
+          "hu": "Mi az a macuri?"
+        },
+        {
+          "jp": "「花見[はなみ]」というのは、桜[さくら]を見[み]ながら楽[たの]しむことです。",
+          "romaji": "\"Hanami\" to iu no wa, sakura o minagara tanoshimu koto desu.",
+          "hu": "A hanami azt jelenti: cseresznyevirág-nézés közben szórakozni."
+        },
+        {
+          "jp": "それはどういう意味[いみ]ですか。",
+          "romaji": "Sore wa dō iu imi desu ka.",
+          "hu": "Az mit jelent?"
+        },
+        {
+          "jp": "「食[た]べ放題[ほうだい]」というのは、好[す]きなだけ食[た]べられるということです。",
+          "romaji": "\"Tabehōdai\" to iu no wa, suki na dake taberareru to iu koto desu.",
+          "hu": "A „tabehódai\" azt jelenti: annyit ehetsz, amennyit akarsz."
+        },
+        {
+          "jp": "「コスプレ」というのは、アニメの人[ひと]の服[ふく]を着[き]ることです。",
+          "romaji": "\"Kosupure\" to iu no wa, anime no hito no fuku o kiru koto desu.",
+          "hu": "A „cosplay\" azt jelenti: anime-szereplőnek öltözni."
+        },
+        {
+          "jp": "「上映[じょうえい]」というのは、映画[えいが]を見[み]せることです。",
+          "romaji": "\"Jōei\" to iu no wa, eiga o miseru koto desu.",
+          "hu": "A „dzsóei\" azt jelenti: filmvetítés."
+        }
+      ]
+    },
+    {
+      "title": "～は日本語[にほんご]で何[なん]と言[い]いますか",
+      "sub": "hogyan kérj segítséget egy szóhoz?",
+      "pattern": "～は日本語[にほんご]で何[なん]と言[い]いますか · ～と書[か]いたらいいですか · ～で正[ただ]しいですか",
+      "body": "Ha japánul írsz, négyféle kérdésre lesz szükséged: mi a szó, helyes-e a megfogalmazás, hogyan kell leírni — és mit tegyél, ha nincs rá szó.",
+      "more": [
+        "<b>A szó</b>: ～は日本語[にほんご]で何[なん]と言[い]いますか. <b>A helyesség</b>: この言[い]い方[かた]は正[ただ]しいですか; ～でいいですか.",
+        "<b>Az írás</b>: 漢字[かんじ]でどう書[か]きますか. A japánok a kanjit ismert szóval vagy az olvasatával nevezik meg — így lehet szóban, telefonon is „lebetűzni\".",
+        "<b>Ha nincs megfelelője</b>: カタカナで書[か]くしかありません, és mellé egy rövid magyarázat. Az anyanyelvű válasza gyakran: ～のほうがいいと思[おも]います, ～のほうが自然[しぜん]です."
+      ],
+      "tables": [
+        {
+          "caption": "Négy kérdés egy szóról",
+          "head": [
+            "Mire kérdezel?",
+            "Mondat"
+          ],
+          "rows": [
+            [
+              "a szóra",
+              "～は にほんごで なんと いいますか。"
+            ],
+            [
+              "a helyességre",
+              "この いいかたは ただしいですか。"
+            ],
+            [
+              "az írásra",
+              "かんじで どう かきますか。"
+            ],
+            [
+              "a természetességre",
+              "しぜんな にほんごですか。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "「ticket」は日本語[にほんご]で何[なん]と言[い]いますか。",
+          "romaji": "\"Ticket\" wa Nihongo de nan to iimasu ka.",
+          "hu": "Hogy mondják japánul azt, hogy „ticket\"?"
+        },
+        {
+          "jp": "この言[い]い方[かた]は正[ただ]しいですか。",
+          "romaji": "Kono iikata wa tadashii desu ka.",
+          "hu": "Helyes ez a megfogalmazás?"
+        },
+        {
+          "jp": "「じかん」は漢字[かんじ]でどう書[か]きますか。",
+          "romaji": "\"Jikan\" wa kanji de dō kakimasu ka.",
+          "hu": "Hogyan kell kanjival leírni azt, hogy „dzsikan\"?"
+        },
+        {
+          "jp": "「時[とき]」と「間[あいだ]」と書[か]きます。",
+          "romaji": "\"Toki\" to \"aida\" to kakimasu.",
+          "hu": "A „toki\" és az „aida\" jelével írjuk."
+        },
+        {
+          "jp": "それなら、「上映[じょうえい]」のほうがいいと思[おも]います。",
+          "romaji": "Sore nara, \"jōei\" no hō ga ii to omoimasu.",
+          "hu": "Akkor szerintem jobb a „dzsóei\" szó."
+        },
+        {
+          "jp": "できたら、最後[さいご]にチェックしてくれませんか。",
+          "romaji": "Dekitara, saigo ni chekku shite kuremasen ka.",
+          "hu": "Ha elkészültem, átnéznéd a végén?"
+        }
+      ],
+      "tip": "Előbb próbáld meg magad megfogalmazni, és csak a kész szöveget nézesd át: abból tanulsz a legtöbbet."
+    },
+    {
+      "title": "イベントの紹介[しょうかい]",
+      "sub": "hogyan foglalj össze egy rendezvényt?",
+      "pattern": "いつ · どこで · 何[なに]が → 内容[ないよう] → 感想[かんそう]",
+      "body": "Egy jó ismertető három részből áll: a tények (mikor, hol, mi), a tartalom (mit lehet ott csinálni), és a saját benyomásod. Mindegyikhez megvan a megfelelő nyelvtani eszköz.",
+      "more": [
+        "<b>Tények</b>: szenvedő alak — ～が行[おこな]われます, ～が開[ひら]かれます; a hely megnevezése: ～という所[ところ]で.",
+        "<b>Tartalom</b>: ～があります; ható alak (～が見[み]られます, ～が食[た]べられます); felsorolás ～し、～し.",
+        "<b>Benyomás</b>: ～ておどろきました; hasonlat (まるで～ようでした); hallomás (～そうです). A zárás: ぜひ来[き]てください."
+      ],
+      "examples": [
+        {
+          "jp": "ハンガリーのモハーチという町[まち]では、毎年[まいとし]二月[にがつ]に「ブショーヤーラーシュ」というお祭[まつ]りが行[おこな]われます。",
+          "romaji": "Hangarī no Mohāchi to iu machi de wa, maitoshi nigatsu ni \"Bushōyārāshu\" to iu o-matsuri ga okonawaremasu.",
+          "hu": "Mohácson, egy magyar városban minden februárban megrendezik a busójárást."
+        },
+        {
+          "jp": "人々[ひとびと]はこわい仮面[かめん]をつけて、町[まち]を歩[ある]きます。",
+          "romaji": "Hitobito wa kowai kamen o tsukete, machi o arukimasu.",
+          "hu": "Az emberek ijesztő álarcot viselve járják a várost."
+        },
+        {
+          "jp": "冬[ふゆ]を追[お]い出[だ]して、春[はる]を呼[よ]ぶためのお祭[まつ]りです。",
+          "romaji": "Fuyu o oidashite, haru o yobu tame no o-matsuri desu.",
+          "hu": "A tél kiűzésére és a tavasz hívására szolgáló ünnep."
+        },
+        {
+          "jp": "音楽[おんがく]も聞[き]けるし、ハンガリーの料理[りょうり]も食[た]べられるし、一日中[いちにちじゅう]楽[たの]しめます。",
+          "romaji": "Ongaku mo kikeru shi, Hangarī no ryōri mo taberareru shi, ichinichijū tanoshimemasu.",
+          "hu": "Zenét is hallgathatsz, magyar ételeket is ehetsz: egész nap jól szórakozol."
+        },
+        {
+          "jp": "私[わたし]も行[い]きましたが、人[ひと]が多[おお]くておどろきました。",
+          "romaji": "Watashi mo ikimashita ga, hito ga ōkute odorokimashita.",
+          "hu": "Én is voltam: meglepett, mennyi az ember."
+        },
+        {
+          "jp": "機会[きかい]があったら、ぜひ見[み]に来[き]てください。",
+          "romaji": "Kikai ga attara, zehi mi ni kite kudasai.",
+          "hu": "Ha alkalmuk lesz rá, feltétlenül jöjjenek el megnézni!"
+        }
+      ],
+      "notes": [
+        "A hat példamondat egymás után olvasva egy teljes rövid ismertető."
+      ],
+      "tip": "Előbb a tények, aztán a te hangod: az ismertetőt a saját élményed teszi érdekessé."
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "ちょっと手伝[てつだ]ってくれない？",
+      "romaji": "Chotto tetsudatte kurenai?",
+      "hu": "Segítenél egy kicsit?"
+    },
+    {
+      "jp": "これ、日本語[にほんご]で何[なん]て言[い]うの？",
+      "romaji": "Kore, Nihongo de nan te iu no?",
+      "hu": "Ezt hogy mondják japánul?",
+      "note": "Baráti forma; udvariasan: 何[なん]と言[い]いますか."
+    },
+    {
+      "jp": "決[き]まった言葉[ことば]はないと思[おも]います。",
+      "romaji": "Kimatta kotoba wa nai to omoimasu.",
+      "hu": "Szerintem nincs rá bevett szó."
+    },
+    {
+      "jp": "そのまま書[か]いてもいいですよ。",
+      "romaji": "Sono mama kaite mo ii desu yo.",
+      "hu": "Úgy is leírhatja, ahogy van."
+    },
+    {
+      "jp": "意味[いみ]はわかります。",
+      "romaji": "Imi wa wakarimasu.",
+      "hu": "Az értelme világos."
+    },
+    {
+      "jp": "ちょっと変[へん]ですね。",
+      "romaji": "Chotto hen desu ne.",
+      "hu": "Egy kicsit furcsán hangzik."
+    },
+    {
+      "jp": "自然[しぜん]な日本語[にほんご]ですね。",
+      "romaji": "Shizen na Nihongo desu ne.",
+      "hu": "Természetes japán mondat."
+    },
+    {
+      "jp": "えっ、そんなに？",
+      "romaji": "E, sonna ni?",
+      "hu": "Tényleg annyi?"
+    },
+    {
+      "jp": "まるで夢[ゆめ]みたい！",
+      "romaji": "Marude yume mitai!",
+      "hu": "Mintha álmodnék!"
+    },
+    {
+      "jp": "がんばってね！",
+      "romaji": "Ganbatte ne!",
+      "hu": "Hajrá!"
+    }
+  ],
+  "words": [
+    {
+      "title": "Rendezvények",
+      "items": [
+        {
+          "jp": "お祭[まつ]り",
+          "romaji": "o-matsuri",
+          "hu": "ünnep, fesztivál"
+        },
+        {
+          "jp": "展覧会[てんらんかい]",
+          "romaji": "tenrankai",
+          "hu": "kiállítás"
+        },
+        {
+          "jp": "上映[じょうえい]",
+          "romaji": "jōei",
+          "hu": "vetítés"
+        },
+        {
+          "jp": "販売[はんばい]",
+          "romaji": "hanbai",
+          "hu": "árusítás"
+        },
+        {
+          "jp": "入場料[にゅうじょうりょう]",
+          "romaji": "nyūjōryō",
+          "hu": "belépődíj"
+        },
+        {
+          "jp": "会場[かいじょう]",
+          "romaji": "kaijō",
+          "hu": "helyszín"
+        },
+        {
+          "jp": "周辺[しゅうへん]",
+          "romaji": "shūhen",
+          "hu": "környék"
+        },
+        {
+          "jp": "仮面[かめん]",
+          "romaji": "kamen",
+          "hu": "álarc"
+        },
+        {
+          "jp": "衣装[いしょう]",
+          "romaji": "ishō",
+          "hu": "jelmez, viselet"
+        },
+        {
+          "jp": "鬼[おに]",
+          "romaji": "oni",
+          "hu": "démon, ördög"
+        }
+      ]
+    },
+    {
+      "title": "Mennyiség és meglepetés",
+      "items": [
+        {
+          "jp": "何度[なんど]も",
+          "romaji": "nando mo",
+          "hu": "sokszor"
+        },
+        {
+          "jp": "何人[なんにん]も",
+          "romaji": "nannin mo",
+          "hu": "sokan"
+        },
+        {
+          "jp": "何時間[なんじかん]も",
+          "romaji": "nanjikan mo",
+          "hu": "órákon át"
+        },
+        {
+          "jp": "一度[いちど]も",
+          "romaji": "ichido mo",
+          "hu": "(tagadással) egyszer sem"
+        },
+        {
+          "jp": "まるで",
+          "romaji": "marude",
+          "hu": "mintha, egészen olyan"
+        },
+        {
+          "jp": "さすが",
+          "romaji": "sasuga",
+          "hu": "ahogy várni lehetett"
+        },
+        {
+          "jp": "すっかり",
+          "romaji": "sukkari",
+          "hu": "teljesen"
+        },
+        {
+          "jp": "驚[おどろ]きます",
+          "romaji": "odorokimasu",
+          "hu": "meglepődik"
+        }
+      ]
+    },
+    {
+      "title": "A megfogalmazás szavai",
+      "items": [
+        {
+          "jp": "翻訳[ほんやく]",
+          "romaji": "hon'yaku",
+          "hu": "fordítás (írásban)"
+        },
+        {
+          "jp": "通訳[つうやく]",
+          "romaji": "tsūyaku",
+          "hu": "tolmácsolás"
+        },
+        {
+          "jp": "言[い]い方[かた]",
+          "romaji": "iikata",
+          "hu": "megfogalmazás"
+        },
+        {
+          "jp": "正[ただ]しい",
+          "romaji": "tadashii",
+          "hu": "helyes"
+        },
+        {
+          "jp": "自然[しぜん]な",
+          "romaji": "shizen na",
+          "hu": "természetes"
+        },
+        {
+          "jp": "変[へん]な",
+          "romaji": "hen na",
+          "hu": "furcsa"
+        },
+        {
+          "jp": "まとめます",
+          "romaji": "matomemasu",
+          "hu": "összefoglal"
+        },
+        {
+          "jp": "紹介[しょうかい]します",
+          "romaji": "shōkai shimasu",
+          "hu": "bemutat"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "Álarcos ünnepek",
+      "text": "A mohácsi busójárásnak van japán rokona. Akita vidékén szilveszter éjjelén <b>なまはげ</b> járja a falvakat: szalmaruhás, démonálarcos férfiak kopogtatnak be a házakba, és nagy hangon azt kérdezik, vannak-e rossz gyerekek vagy lusta emberek. A háziak itallal, étellel kínálják őket, hogy szerencsét hozzanak az új évre. A busójárás és a japán álarcos látogatók szokása egyaránt szerepel a világ szellemi örökségének listáján."
+    },
+    {
+      "title": "Kézjelek",
+      "text": "A gesztusok nem egyetemesek. A japán, ha azt mondja, <b>„én\"</b>, nem a mellére, hanem az <b>orrára mutat</b>. A „gyere ide\" intésnél a tenyér lefelé néz — a magyar szemnek ez elhessegetésnek hat. A két alkarból vagy két mutatóujjból formált <b>kereszt</b> azt jelenti: nem, tilos, nincs. Az arc előtt legyező kéz: „nem, nem én\". Ha bizonytalan vagy, inkább mondd ki: egy félreértett gesztus többet árt, mint egy nyelvtani hiba."
+    },
+    {
+      "title": "Anime, manga, cosplay",
+      "text": "A <b>コスプレ</b> japán szóalkotás: az angol „costume play\" rövidítése, vagyis beöltözés egy anime-, manga- vagy játékszereplőnek. Tokióban évente kétszer rendeznek hatalmas képregényvásárt, ahová több százezren mennek el. A világ sok országában vannak hasonló találkozók — és sok nyelvtanuló éppen az anime miatt kezd japánul tanulni."
+    },
+    {
+      "title": "Okinava hangja",
+      "text": "Japán legdélebbi szigetcsoportja, <b>Okinava</b> évszázadokig önálló királyság volt, saját nyelvvel, zenével, konyhával. Jellegzetes hangszere a kígyóbőrrel bevont, háromhúros <b>szansin</b>, a japán samiszen rokona. Az okinavai dallamok ma is felismerhetők a japán popzenében: a régi hangzás új ruhában tér vissza."
+    }
+  ],
+  "reading": {
+    "title": "ブショーヤーラーシュ",
+    "titleHu": "A busójárás",
+    "text": [
+      {
+        "jp": "ハンガリーのモハーチという町[まち]で、毎年[まいとし]二月[にがつ]に「ブショーヤーラーシュ」というお祭[まつ]りが行[おこな]われます。",
+        "hu": "A magyarországi Mohácson minden februárban megrendezik a busójárást."
+      },
+      {
+        "jp": "「ブショー」というのは、こわい仮面[かめん]をかぶった人[ひと]のことです。",
+        "hu": "A „busó\" ijesztő álarcot viselő embert jelent."
+      },
+      {
+        "jp": "仮面[かめん]は木[き]で作[つく]られていて、まるで鬼[おに]のようです。",
+        "hu": "Az álarc fából készül, szinte olyan, mint egy démon."
+      },
+      {
+        "jp": "お祭[まつ]りは六日間[むいかかん]も続[つづ]きます。",
+        "hu": "Az ünnep hat teljes napig tart.",
+        "par": true
+      },
+      {
+        "jp": "小[ちい]さい町[まち]ですが、観光客[かんこうきゃく]が何万人[なんまんにん]も来[き]ます。",
+        "hu": "Kis város, mégis több tízezer turista érkezik."
+      },
+      {
+        "jp": "ホテルは少[すこ]ししかありませんから、早[はや]く予約[よやく]しなければなりません。",
+        "hu": "Szálloda csak kevés van, ezért korán kell foglalni."
+      },
+      {
+        "jp": "有名[ゆうめい]なお祭[まつ]りだけあって、外国[がいこく]でもよく知[し]られています。",
+        "hu": "Híres ünnep, így nem csoda, hogy külföldön is jól ismerik.",
+        "par": true
+      },
+      {
+        "jp": "最後[さいご]の日[ひ]には、大[おお]きい火[ひ]をたいて、冬[ふゆ]にさよならを言[い]います。",
+        "hu": "Az utolsó napon nagy tüzet raknak, és elbúcsúztatják a telet."
+      }
+    ],
+    "words": [
+      {
+        "jp": "モハーチ",
+        "hu": "Mohács"
+      },
+      {
+        "jp": "お祭[まつ]り",
+        "hu": "ünnep, fesztivál"
+      },
+      {
+        "jp": "仮面[かめん]をかぶります",
+        "hu": "álarcot visel"
+      },
+      {
+        "jp": "鬼[おに]",
+        "hu": "démon, ördög"
+      },
+      {
+        "jp": "六日間[むいかかん]",
+        "hu": "hat napig"
+      },
+      {
+        "jp": "続[つづ]きます",
+        "hu": "tart, folytatódik"
+      },
+      {
+        "jp": "観光客[かんこうきゃく]",
+        "hu": "turista"
+      },
+      {
+        "jp": "外国[がいこく]",
+        "hu": "külföld"
+      },
+      {
+        "jp": "最後[さいご]",
+        "hu": "utolsó"
+      },
+      {
+        "jp": "火[ひ]をたきます",
+        "hu": "tüzet rak"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mit jelent a „busó\"?",
+        "a": "Ijesztő álarcot viselő embert",
+        "wrong": [
+          "A város régi, török kori nevét",
+          "Egy téli ételt",
+          "A tavasz első napját"
+        ],
+        "why": "「ブショー」というのは、こわい仮面[かめん]をかぶった人[ひと]のことです: a ～というのは…のことです meghatározást ad."
+      },
+      {
+        "q": "Miből készül az álarc?",
+        "a": "Fából",
+        "wrong": [
+          "Papírból",
+          "Bőrből",
+          "Fémből"
+        ],
+        "why": "仮面[かめん]は木[き]で作[つく]られていて: a で az alapanyagot jelöli."
+      },
+      {
+        "q": "Miért kell korán szállást foglalni?",
+        "a": "Mert kevés a szálloda",
+        "wrong": [
+          "Mert drágák a szállodák",
+          "Mert februárban sok zárva van",
+          "Mert csak csoportokat fogadnak"
+        ],
+        "why": "ホテルは少[すこ]ししかありませんから: a しかありません = „csak ennyi van\" (kevés)."
+      },
+      {
+        "q": "Mi történik az utolsó napon?",
+        "a": "Nagy tüzet raknak, és elbúcsúztatják a telet",
+        "wrong": [
+          "Díjat kap a legszebb álarc készítője",
+          "A turisták is álarcot kapnak ajándékba",
+          "A busók átvonulnak a szomszéd városba"
+        ],
+        "why": "最後[さいご]の日[ひ]には、大[おお]きい火[ひ]をたいて、冬[ふゆ]にさよならを言[い]います."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Mintha álom volna.\" Mi hiányzik?",
+      "jp": "＿夢[ゆめ]のようです。",
+      "a": "まるで",
+      "wrong": [
+        "いくら",
+        "ぜひ",
+        "たしかに"
+      ],
+      "why": "Hasonlat: まるで～のようです."
+    },
+    {
+      "point": 1,
+      "q": "„Úgy beszél japánul, mintha japán volna.\" Mi hiányzik?",
+      "jp": "彼[かれ]はまるで日本人[にほんじん]＿日本語[にほんご]を話[はな]します。",
+      "a": "のように",
+      "wrong": [
+        "のような",
+        "みたいな",
+        "そうに"
+      ],
+      "why": "Ige előtt: のように."
+    },
+    {
+      "point": 2,
+      "q": "„Egy egész órába telt az állomásig.\" Mi hiányzik?",
+      "jp": "駅[えき]まで一時間[いちじかん]＿かかりました。",
+      "a": "も",
+      "wrong": [
+        "しか",
+        "だけ",
+        "まで"
+      ],
+      "why": "A mennyiség sok: szám + も."
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent: 一人[ひとり]も来[き]ませんでした。",
+      "a": "Senki sem jött el.",
+      "wrong": [
+        "Egy ember jött el.",
+        "Csak egy ember jött el.",
+        "Sokan eljöttek."
+      ],
+      "why": "一人[ひとり]も + tagadás = egy ember sem."
+    },
+    {
+      "point": 3,
+      "q": "„Csak tíz percünk van.\" Mi hiányzik?",
+      "jp": "時間[じかん]が十分[じゅっぷん]＿ありません。",
+      "a": "しか",
+      "wrong": [
+        "だけ",
+        "まで",
+        "ばかり"
+      ],
+      "why": "しか + tagadás: csak ennyi."
+    },
+    {
+      "point": 3,
+      "q": "„Nincs más hátra, gyalogolni kell.\" Mi hiányzik?",
+      "jp": "もう＿しかありません。",
+      "a": "歩[ある]く",
+      "wrong": [
+        "歩[ある]いて",
+        "歩[ある]き",
+        "歩[ある]いた"
+      ],
+      "why": "Szótári alak + しかありません."
+    },
+    {
+      "point": 4,
+      "q": "„Nem hiába híres ez az étterem: nagyon finom.\" Mi hiányzik?",
+      "jp": "有名[ゆうめい]な店[みせ]＿、とてもおいしいです。",
+      "a": "だけあって",
+      "wrong": [
+        "のに",
+        "しかなくて",
+        "かわりに"
+      ],
+      "why": "A várakozásnak megfelelő eredmény: ～だけあって."
+    },
+    {
+      "point": 4,
+      "q": "Mit jelent: 高[たか]いだけあって、このカメラはきれいに撮[と]れます。",
+      "a": "Nem hiába drága: ez a gép szép képeket csinál.",
+      "wrong": [
+        "Drága, pedig nem csinál szép képeket.",
+        "Csak a drága gépek csinálnak szép képet.",
+        "Ez a gép drága, de megveszem."
+      ],
+      "why": "～だけあって: megéri az árát."
+    },
+    {
+      "point": 5,
+      "q": "„Mi az a macuri?\" Mi hiányzik?",
+      "jp": "「祭[まつ]り」＿何[なん]ですか。",
+      "a": "というのは",
+      "wrong": [
+        "といっても",
+        "とか",
+        "として"
+      ],
+      "why": "Ismeretlen szóra rákérdezés: ～というのは何[なん]ですか."
+    },
+    {
+      "point": 3,
+      "q": "Melyik mondat jelenti: „Nincs más választásom, magamnak kell megcsinálnom.\"",
+      "a": "自分[じぶん]でやるしかありません。",
+      "wrong": [
+        "自分[じぶん]でやるだけあります。",
+        "自分[じぶん]でやるかもしれません。",
+        "自分[じぶん]でやらなくてもいいです。"
+      ],
+      "why": "Ige + しかありません: nincs más lehetőség."
+    },
+    {
+      "point": 1,
+      "q": "Hogy hangzik beszélt nyelven: まるで兄弟[きょうだい]のようです。",
+      "a": "まるで兄弟[きょうだい]みたいです。",
+      "wrong": [
+        "まるで兄弟[きょうだい]のみたいです。",
+        "まるで兄弟[きょうだい]そうです。",
+        "まるで兄弟[きょうだい]らしいです。"
+      ],
+      "why": "A みたい a よう beszélt megfelelője; előtte nincs の."
+    },
+    {
+      "point": 2,
+      "q": "„Tegnap tíz órát is aludtam.\" Mi hiányzik?",
+      "jp": "昨日[きのう]は十時間[じゅうじかん]＿寝[ね]ました。",
+      "a": "も",
+      "wrong": [
+        "しか",
+        "だけ",
+        "まで"
+      ],
+      "why": "Mennyiség + も: a beszélő soknak érzi."
+    },
+    {
+      "point": 3,
+      "q": "Melyik mondat fejezi ki, hogy a beszélő kevésnek érzi a pénzt?",
+      "a": "千円[せんえん]しかありません。",
+      "wrong": [
+        "千円[せんえん]もあります。",
+        "千円[せんえん]あります。",
+        "千円[せんえん]ぐらいあります。"
+      ],
+      "why": "しか + tagadás: „csak ennyi\" — kevés."
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent: 何度[なんど]も読[よ]みました。",
+      "a": "Sokszor elolvastam.",
+      "wrong": [
+        "Hányszor olvastad el?",
+        "Egyszer sem olvastam el.",
+        "Egyszer elolvastam."
+      ],
+      "why": "Kérdőszó + számláló + も: „sok\"."
+    },
+    {
+      "point": 3,
+      "q": "„Nincs busz, taxival kell hazamennem.\" Mi hiányzik?",
+      "jp": "バスがないので、タクシーで帰[かえ]る＿。",
+      "a": "しかありません",
+      "wrong": [
+        "だけあります",
+        "ばかりです",
+        "ほどです"
+      ],
+      "why": "Szótári alak + しかありません: nincs más választás."
+    },
+    {
+      "point": 4,
+      "q": "Mit fejez ki a だけあって?",
+      "a": "Elismerést: az eredmény megfelel annak, amit várni lehetett.",
+      "wrong": [
+        "Csalódást: az eredmény rosszabb a vártnál.",
+        "Tiltást.",
+        "Bizonytalan sejtést."
+      ],
+      "why": "„Nem hiába…\": a háttérből adódó jó eredmény."
+    },
+    {
+      "point": 4,
+      "q": "„Látszik, hogy mindennap gyakorol: ügyes.\" Mi hiányzik?",
+      "jp": "毎日[まいにち]練習[れんしゅう]している＿、上手[じょうず]ですね。",
+      "a": "だけあって",
+      "wrong": [
+        "のに",
+        "しか",
+        "ばかり"
+      ],
+      "why": "Rövid alak + だけあって: elismerő ok."
+    },
+    {
+      "point": 6,
+      "q": "Hogyan kérdezed meg egy szó japán megfelelőjét?",
+      "a": "「ticket」は日本語[にほんご]で何[なん]と言[い]いますか。",
+      "wrong": [
+        "「ticket」は日本語[にほんご]を何[なに]が言[い]いますか。",
+        "「ticket」は日本語[にほんご]に何[なに]を言[い]いますか。",
+        "「ticket」は日本語[にほんご]へ何[なん]と言[い]いますか。"
+      ],
+      "why": "A nyelv で-t kap, az idézett szó と-t: ～で何[なん]と言[い]いますか."
+    },
+    {
+      "point": 6,
+      "q": "Egy magyar szónak nincs japán megfelelője. Mit tehetsz?",
+      "a": "カタカナで書[か]くしかありません。",
+      "wrong": [
+        "ひらがなで書[か]いてはいけません。",
+        "漢字[かんじ]で書[か]かなければなりません。",
+        "書[か]かないほうがいいです。"
+      ],
+      "why": "Idegen szót katakanával írunk át, és mellé magyarázatot adunk."
+    },
+    {
+      "q": "Mit jelent Japánban, ha valaki a saját orrára mutat?",
+      "a": "„Én.\"",
+      "wrong": [
+        "„Fáj az orrom.\"",
+        "„Rossz szag van.\"",
+        "„Nem tudom.\""
+      ],
+      "why": "A japán az orrára mutatva jelzi: „én\"."
+    }
+  ]
+}

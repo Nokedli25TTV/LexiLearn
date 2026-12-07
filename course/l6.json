@@ -1,0 +1,1145 @@
+{
+  "id": "l6",
+  "no": 6,
+  "book": "Dekiru 1",
+  "title": "Mindennapok",
+  "lead": "Elmondod, mit csinálsz egy átlagos napon és hol, megmondod, miért mész valahová, és programot javasolsz valakinek.",
+  "cando": [
+    "Beszélsz a napi teendőidről, sorrendben.",
+    "Megmondod, hol csinálsz valamit, és miért mész valahová.",
+    "Meghívsz valakit, és elfogadod vagy udvariasan elhárítod a meghívást.",
+    "Megismered az igék három csoportját és a szótári alakot."
+  ],
+  "intro": [
+    "Az előző leckében csak mozogni tudtál: menni, jönni, hazamenni. Most megjönnek a <b>hétköznapi cselekvések</b>: enni, inni, olvasni, tanulni, találkozni. Ezekhez két új szerep kell a mondatban: a <b>tárgy</b> (mit?), amelyet a <b>を</b> jelöl, és a <b>cselekvés helye</b> (hol?), amelyet a <b>で</b>.",
+    "Ez az a lecke, ahol a に és a で először ütközik. Mindkettőt fordíthatod úgy, hogy „-ban, -ben\", mégsem cserélhetők fel: a に azt mondja meg, hol <b>van</b> valami, a で azt, hol <b>történik</b> valami. Ha ezt most megjegyzed, sok későbbi hibától megkíméled magad.",
+    "A lecke végén megismered az igék <b>szótári alakját</b> és a három igecsoportot. Egyelőre nem kell vele mondatot alkotnod: arra való, hogy a szótárban megtaláld az igét, és hogy a következő leckékben meg tudd képezni a többi alakot."
+  ],
+  "dialogue": {
+    "title": "Program holnapra",
+    "scene": "Ken a szünetben megszólítja Annát: szótárt szeretne venni, és nem akar egyedül menni.",
+    "lines": [
+      {
+        "who": "Ken",
+        "jp": "アンナさん、明日[あした]の午後[ごご]、時間[じかん]がありますか。",
+        "romaji": "Anna-san, ashita no gogo, jikan ga arimasu ka.",
+        "hu": "Anna, holnap délután ráérsz?"
+      },
+      {
+        "who": "Anna",
+        "jp": "はい、ありますよ。",
+        "romaji": "Hai, arimasu yo.",
+        "hu": "Igen, ráérek."
+      },
+      {
+        "who": "Ken",
+        "jp": "駅[えき]の近[ちか]くの本屋[ほんや]へ辞書[じしょ]を買[か]いに行[い]きます。いっしょに行[い]きませんか。",
+        "romaji": "Eki no chikaku no hon-ya e jisho o kai ni ikimasu. Issho ni ikimasen ka.",
+        "hu": "Az állomás melletti könyvesboltba megyek szótárt venni. Nem jönnél velem?"
+      },
+      {
+        "who": "Anna",
+        "jp": "ええ、いいですね。行[い]きましょう。",
+        "romaji": "Ee, ii desu ne. Ikimashō.",
+        "hu": "De, jó ötlet. Menjünk!"
+      },
+      {
+        "who": "Ken",
+        "jp": "じゃあ、二時[にじ]に駅[えき]の前[まえ]で会[あ]いましょう。",
+        "romaji": "Jā, niji ni eki no mae de aimashō.",
+        "hu": "Akkor találkozzunk kettőkor az állomás előtt!"
+      },
+      {
+        "who": "Anna",
+        "jp": "はい。それから、喫茶店[きっさてん]でコーヒーを飲[の]みませんか。",
+        "romaji": "Hai. Sorekara, kissaten de kōhī o nomimasen ka.",
+        "hu": "Rendben. És utána nem innánk egy kávét egy kávézóban?"
+      },
+      {
+        "who": "Ken",
+        "jp": "いいですね。そうしましょう。",
+        "romaji": "Ii desu ne. Sō shimashō.",
+        "hu": "Jó ötlet. Legyen úgy!"
+      },
+      {
+        "who": "Anna",
+        "jp": "ケンさんは毎朝[まいあさ]何時[なんじ]に起[お]きますか。",
+        "romaji": "Ken-san wa maiasa nanji ni okimasu ka.",
+        "hu": "Ken, te hánykor kelsz reggelente?"
+      },
+      {
+        "who": "Ken",
+        "jp": "六時[ろくじ]に起[お]きます。そして、公園[こうえん]で一時間[いちじかん]ジョギングをします。",
+        "romaji": "Rokuji ni okimasu. Soshite, kōen de ichijikan jogingu o shimasu.",
+        "hu": "Hatkor kelek. És egy órát kocogok a parkban."
+      },
+      {
+        "who": "Anna",
+        "jp": "すごいですね。わたしは七時半[しちじはん]に起[お]きます。",
+        "romaji": "Sugoi desu ne. Watashi wa shichiji han ni okimasu.",
+        "hu": "Ez igen! Én fél nyolckor kelek."
+      },
+      {
+        "who": "Ken",
+        "jp": "じゃあ、また明日[あした]。",
+        "romaji": "Jā, mata ashita.",
+        "hu": "Akkor holnap találkozunk!"
+      }
+    ],
+    "notes": [
+      "A meghívás előtt Ken <b>előkészíti a terepet</b>: megkérdezi, ráér-e Anna (時間[じかん]がありますか). Japánul udvariatlan ajtóstul rontani a meghívással; előbb megadod a másiknak a lehetőséget, hogy elegánsan kitérjen.",
+      "A 駅[えき]の前[まえ]<b>で</b>会[あ]いましょう mondatban で áll, nem に: a találkozás <b>cselekvés</b>, és a で mondja meg, hol történik.",
+      "A <b>そうしましょう</b> („csináljuk úgy\") beleegyezés egy javaslatba. Az <b>ええ</b> a はい lazább, barátságosabb párja; a jelentése ugyanaz.",
+      "A <b>そして</b> („és\") egyszerűen hozzáfűz egy újabb mondatot; a <b>それから</b> („azután\") időrendet is jelez. Egy nap elmesélésekor ez a két szó köti össze a mondatokat.",
+      "A <b>じゃあ、また明日[あした]</b> hétköznapi búcsú azok között, akik másnap is találkoznak. Még rövidebben: じゃあ、また."
+    ]
+  },
+  "points": [
+    {
+      "title": "～を",
+      "sub": "a cselekvés tárgya",
+      "pattern": "tárgy を + ige",
+      "body": "Amire a cselekvés irányul (mit eszel, mit olvasol), azt a <b>を</b> jelöli (kiejtve: <i>o</i>). A magyar -t rag megfelelője.",
+      "more": [
+        "Tárgyas igének azt hívjuk, amelyik mellett megmondható, <b>mire</b> irányul a cselekvés: 食[た]べます (eszik valamit), 飲[の]みます (iszik valamit), 見[み]ます (néz valamit), します (csinál valamit).",
+        "Egy ige mellett <b>egyetlen を</b> állhat. Ha több tárgyad van, a と köti össze őket, és a を csak az utolsó után jön: パン<b>と</b>ハム<b>を</b>食[た]べます.",
+        "A <b>します</b> („csinál\") igével a cselekvést jelentő főnévből ige lesz: 勉強[べんきょう] (tanulás) → 勉強[べんきょう]します (tanul). Az ilyen igéknél kétféleképpen mondhatod meg, <i>mit</i> tanulsz."
+      ],
+      "tables": [
+        {
+          "caption": "A します-igék két szerkezete",
+          "head": [
+            "Szerkezet",
+            "Példa",
+            "Magyarul"
+          ],
+          "rows": [
+            [
+              "tárgy を + főnév + します",
+              "にほんご<b>を</b> べんきょうします",
+              "japánt tanulok"
+            ],
+            [
+              "tárgy の + főnév を + します",
+              "にほんご<b>の</b> べんきょう<b>を</b> します",
+              "japán tanulmányokat folytatok"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "朝[あさ]パンを食[た]べます。",
+          "romaji": "Asa pan o tabemasu.",
+          "hu": "Reggel kenyeret eszem."
+        },
+        {
+          "jp": "毎晩[まいばん]本[ほん]を読[よ]みます。",
+          "romaji": "Maiban hon o yomimasu.",
+          "hu": "Minden este könyvet olvasok."
+        },
+        {
+          "jp": "何[なに]を飲[の]みますか。",
+          "romaji": "Nani o nomimasu ka.",
+          "hu": "Mit iszol?"
+        },
+        {
+          "jp": "パンとたまごを食[た]べます。",
+          "romaji": "Pan to tamago o tabemasu.",
+          "hu": "Kenyeret és tojást eszem."
+        },
+        {
+          "jp": "日本語[にほんご]を勉強[べんきょう]します。",
+          "romaji": "Nihongo o benkyō shimasu.",
+          "hu": "Japánt tanulok."
+        },
+        {
+          "jp": "日曜日[にちようび]にテニスをします。",
+          "romaji": "Nichiyōbi ni tenisu o shimasu.",
+          "hu": "Vasárnap teniszezem."
+        }
+      ],
+      "notes": [
+        "A を írásban külön jel, de a kiejtése egyszerűen <b>„o\"</b>.",
+        "A kérdésben a kérdőszó kapja a を-t: 何[なに]<b>を</b>しますか (mit csinálsz?).",
+        "Semleges tagadás: 何[なに]も食[た]べません (semmit sem eszem) — a も kiszorítja a を-t."
+      ],
+      "mistakes": [
+        {
+          "bad": "日本語[にほんご]を勉強[べんきょう]をします。",
+          "good": "日本語[にほんご]を勉強[べんきょう]します。",
+          "why": "Egy ige mellett csak egy を lehet. Vagy: 日本語[にほんご]<b>の</b>勉強[べんきょう]をします."
+        }
+      ]
+    },
+    {
+      "title": "～で",
+      "sub": "a cselekvés helye",
+      "pattern": "hely で + cselekvés",
+      "body": "Ahol valamit <i>csinálsz</i>, azt a <b>で</b> jelöli. Ne keverd a に-vel: a に a létezés helye (あります, います) és a mozgás célja.",
+      "more": [
+        "A で-nek ez már a második szerepe: az 5. leckében az <b>eszközt</b> jelölte (バスで), most a <b>cselekvés helyét</b>. A kettőben közös, hogy a cselekvés <i>körülményét</i> adják meg.",
+        "A döntő kérdés: az ige <b>létezést</b> vagy <b>cselekvést</b> fejez-e ki? あります, います → に. Minden más ige (eszik, olvas, tanul, találkozik, vásárol) → で."
+      ],
+      "tables": [
+        {
+          "caption": "に vagy で?",
+          "head": [
+            "",
+            "Partikula",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "hol van?",
+              "に",
+              "としょかん<b>に</b> います"
+            ],
+            [
+              "hová megy?",
+              "に / へ",
+              "としょかん<b>に</b> いきます"
+            ],
+            [
+              "hol csinálja?",
+              "で",
+              "としょかん<b>で</b> べんきょうします"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "図書館[としょかん]で勉強[べんきょう]します。",
+          "romaji": "Toshokan de benkyō shimasu.",
+          "hu": "A könyvtárban tanulok."
+        },
+        {
+          "jp": "うちで晩[ばん]ごはんを食[た]べます。",
+          "romaji": "Uchi de bangohan o tabemasu.",
+          "hu": "Otthon vacsorázom."
+        },
+        {
+          "jp": "どこで買[か]いましたか。",
+          "romaji": "Doko de kaimashita ka.",
+          "hu": "Hol vetted?"
+        },
+        {
+          "jp": "駅[えき]の前[まえ]で友[とも]だちに会[あ]います。",
+          "romaji": "Eki no mae de tomodachi ni aimasu.",
+          "hu": "Az állomás előtt találkozom a barátommal."
+        },
+        {
+          "jp": "学校[がっこう]で昼[ひる]ごはんを食[た]べます。",
+          "romaji": "Gakkō de hirugohan o tabemasu.",
+          "hu": "Az iskolában ebédelek."
+        }
+      ],
+      "notes": [
+        "Az 会[あ]います (találkozik) mellett az, akivel találkozol, <b>に</b>-t kap: 友[とも]だち<b>に</b>会[あ]います. A と is helyes (友[とも]だちと会[あ]います), ha a találkozót közösen beszéltétek meg.",
+        "Egy mondatban lehet で és を is: 喫茶店[きっさてん]<b>で</b>コーヒー<b>を</b>飲[の]みます. A szokásos sorrend: idő, hely, tárgy, ige."
+      ],
+      "mistakes": [
+        {
+          "bad": "図書館[としょかん]に勉強[べんきょう]します。",
+          "good": "図書館[としょかん]で勉強[べんきょう]します。",
+          "why": "A tanulás cselekvés: a helyét で jelöli."
+        },
+        {
+          "bad": "図書館[としょかん]でいます。",
+          "good": "図書館[としょかん]にいます。",
+          "why": "Az います létezést fejez ki: a helyét に jelöli."
+        }
+      ],
+      "tip": "図書館[としょかん]<b>に</b> います = a könyvtárban vagyok · 図書館[としょかん]<b>で</b> 読[よ]みます = a könyvtárban olvasok."
+    },
+    {
+      "title": "～に 行きます",
+      "sub": "miért megyek oda",
+      "pattern": "hely へ + (ige ます nélkül / főnév) に 行[い]きます",
+      "body": "A mozgás célját az ige <b>ます nélküli alakja + に</b> fejezi ki: 買[か]います → <b>買[か]いに</b> 行[い]きます (megyek vásárolni). Cselekvést jelentő főnév is állhat itt: 買[か]い物[もの]に, 散歩[さんぽ]に.",
+      "more": [
+        "A cél kifejezéséhez az ige <b>ます előtti részét</b> (a ます-tövet) veszed, és に-t teszel utána: 買[か]い<b>ます</b> → 買[か]い<b>に</b>, 食[た]べ<b>ます</b> → 食[た]べ<b>に</b>, 見[み]<b>ます</b> → 見[み]<b>に</b>.",
+        "Ez a szerkezet csak a három <b>mozgásigével</b> működik: 行[い]きます, 来[き]ます, 帰[かえ]ります. A helyet továbbra is へ vagy に jelöli, így egy mondatban két に is lehet: デパート<b>に</b>かばんを買[か]い<b>に</b>行[い]きます.",
+        "A します-igéknél a し elhagyható: 勉強[べんきょう]しに行[い]きます vagy egyszerűen 勉強[べんきょう]に行[い]きます."
+      ],
+      "tables": [
+        {
+          "caption": "A cél alakja",
+          "head": [
+            "～ます",
+            "Cél",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "かいます",
+              "かい<b>に</b>",
+              "ほんを かいに いきます"
+            ],
+            [
+              "たべます",
+              "たべ<b>に</b>",
+              "すしを たべに いきます"
+            ],
+            [
+              "みます",
+              "み<b>に</b>",
+              "えいがを みに いきます"
+            ],
+            [
+              "あいます",
+              "あい<b>に</b>",
+              "ともだちに あいに いきます"
+            ],
+            [
+              "べんきょうします",
+              "べんきょう(し)<b>に</b>",
+              "にほんごを べんきょうしに きました"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "デパートへかばんを買[か]いに行[い]きます。",
+          "romaji": "Depāto e kaban o kai ni ikimasu.",
+          "hu": "Az áruházba megyek táskát venni."
+        },
+        {
+          "jp": "友[とも]だちのうちへ遊[あそ]びに行[い]きました。",
+          "romaji": "Tomodachi no uchi e asobi ni ikimashita.",
+          "hu": "Elmentem a barátomhoz vendégségbe."
+        },
+        {
+          "jp": "公園[こうえん]へ散歩[さんぽ]に行[い]きます。",
+          "romaji": "Kōen e sanpo ni ikimasu.",
+          "hu": "A parkba megyek sétálni."
+        },
+        {
+          "jp": "日本[にほん]へ日本語[にほんご]を勉強[べんきょう]しに来[き]ました。",
+          "romaji": "Nihon e nihongo o benkyō shi ni kimashita.",
+          "hu": "Japánba japánt tanulni jöttem."
+        },
+        {
+          "jp": "うちへ昼[ひる]ごはんを食[た]べに帰[かえ]ります。",
+          "romaji": "Uchi e hirugohan o tabe ni kaerimasu.",
+          "hu": "Hazamegyek ebédelni."
+        },
+        {
+          "jp": "何[なに]をしに行[い]きますか。",
+          "romaji": "Nani o shi ni ikimasu ka.",
+          "hu": "Mit csinálni mész oda?"
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "かばんを買[か]いますに行[い]きます。",
+          "good": "かばんを買[か]いに行[い]きます。",
+          "why": "A に elé a ます nélküli tő kerül."
+        }
+      ]
+    },
+    {
+      "title": "～ませんか",
+      "sub": "meghívás",
+      "pattern": "ige + ませんか",
+      "body": "A tagadó kérdés udvarias meghívás: „nem …-nánk?\" Azt jelzi, hogy a döntést a másikra bízod.",
+      "more": [
+        "A <b>～ませんか</b> alakra tagadó kérdés, de nem azt kérdezi, hogy „nem csinálod-e\": <b>meghívás</b>. A tagadó forma itt udvariassági eszköz: nyitva hagyja a kaput, a másik könnyen mondhat nemet.",
+        "A meghívást gyakran az <b>いっしょに</b> (együtt) vezeti be. Elfogadni így szokás: <b>ええ、いいですね</b>. Elhárítani pedig úgy, hogy megnevezed az időpontot, és félbehagyod a mondatot: <b>すみません、明日[あした]はちょっと…</b>"
+      ],
+      "tables": [
+        {
+          "caption": "Meghívás és válasz",
+          "head": [
+            "",
+            "Mondat",
+            "Magyarul"
+          ],
+          "rows": [
+            [
+              "meghívás",
+              "いっしょに いきませんか。",
+              "Nem mennénk együtt?"
+            ],
+            [
+              "elfogadás",
+              "ええ、いいですね。いきましょう。",
+              "De, jó ötlet. Menjünk!"
+            ],
+            [
+              "elhárítás",
+              "すみません、きょうは ちょっと…。",
+              "Ne haragudj, ma nem igazán…"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "いっしょに映画[えいが]を見[み]ませんか。",
+          "romaji": "Issho ni eiga o mimasen ka.",
+          "hu": "Nem néznénk meg együtt egy filmet?"
+        },
+        {
+          "jp": "コーヒーを飲[の]みませんか。",
+          "romaji": "Kōhī o nomimasen ka.",
+          "hu": "Nem iszol egy kávét?"
+        },
+        {
+          "jp": "日曜日[にちようび]にいっしょにテニスをしませんか。",
+          "romaji": "Nichiyōbi ni issho ni tenisu o shimasen ka.",
+          "hu": "Nem teniszeznénk együtt vasárnap?"
+        }
+      ],
+      "notes": [
+        "A kerek „nem megyek\" (行[い]きません) meghívásra adott válaszként nyers. A ちょっと… azért udvarias, mert nem mondja ki a nemet."
+      ],
+      "mistakes": [
+        {
+          "bad": "いっしょに行[い]きますか。",
+          "good": "いっしょに行[い]きませんか。",
+          "why": "Az 行[い]きますか egyszerű kérdés („mész?\"); meghívásnak a tagadó kérdő alak kell."
+        }
+      ]
+    },
+    {
+      "title": "～ましょう",
+      "sub": "javaslat, beleegyezés",
+      "pattern": "ige + ましょう",
+      "body": "A <b>ましょう</b> közös cselekvésre szólít: „…-junk!\". Gyakran ez a válasz a meghívásra. Ha nemet mondasz, elég ennyi: <b>すみません、ちょっと…</b> (elnézést, most nem igazán).",
+      "more": [
+        "A <b>～ましょう</b> közös cselekvésre szólít: magyarul a többes szám első személyű felszólító mód felel meg neki („menjünk\", „együnk\"). Képzése: a ます helyére ましょう kerül.",
+        "A két alak munkamegosztása: a <b>～ませんか</b> <i>kérdez</i> (még nem tudod, mit szól a másik), a <b>～ましょう</b> <i>kijelent</i> (már megegyeztetek, vagy biztosra veszed a beleegyezést). Ezért lesz a meghívásra adott igenlő válasz ましょう."
+      ],
+      "tables": [
+        {
+          "caption": "Három alak egymás mellett",
+          "head": [
+            "Alak",
+            "Mit fejez ki?",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～ます",
+              "kijelentés",
+              "えいがを みます。 — Filmet nézek."
+            ],
+            [
+              "～ませんか",
+              "meghívás",
+              "えいがを みませんか。 — Nem néznénk filmet?"
+            ],
+            [
+              "～ましょう",
+              "közös elhatározás",
+              "えいがを みましょう。 — Nézzünk filmet!"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "ええ、見[み]ましょう。",
+          "romaji": "Ee, mimashō.",
+          "hu": "Jó, nézzük meg!"
+        },
+        {
+          "jp": "駅[えき]で会[あ]いましょう。",
+          "romaji": "Eki de aimashō.",
+          "hu": "Találkozzunk az állomáson!"
+        },
+        {
+          "jp": "少[すこ]し休[やす]みましょう。",
+          "romaji": "Sukoshi yasumimashō.",
+          "hu": "Pihenjünk egy kicsit!"
+        },
+        {
+          "jp": "じゃあ、三時[さんじ]に行[い]きましょう。",
+          "romaji": "Jā, sanji ni ikimashō.",
+          "hu": "Akkor menjünk háromkor!"
+        }
+      ],
+      "notes": [
+        "A találkozó megbeszélésének kész mondata: <b>(időpont) に (hely) で 会[あ]いましょう</b>.",
+        "Tanár az órán: はじめましょう (kezdjük!), おわりましょう (fejezzük be!)."
+      ]
+    },
+    {
+      "title": "そして・それから",
+      "sub": "mondatok összefűzése",
+      "pattern": "mondat。そして、mondat。 · mondat。それから、mondat。",
+      "body": "Ha el akarod mesélni a napodat, a mondatokat össze kell kötnöd. Erre két szó szolgál, mindkettő a <b>következő mondat elején</b> áll. A <b>そして</b> egyszerűen hozzáad („és\"); a <b>それから</b> azt is jelzi, hogy valami <b>utána</b> történt („azután\", „és még\").",
+      "more": [
+        "A そして tulajdonságokat és tényeket is összeköthet, a それから inkább eseményeket időrendben. Rendeléskor a それから azt jelenti: „és még kérek…\".",
+        "Ezek kötőszavak, nem partikulák: nem tapadnak az előző szóhoz, előttük a mondat pontra végződik. Főneveket továbbra is a と köt össze."
+      ],
+      "examples": [
+        {
+          "jp": "朝[あさ]六時[ろくじ]に起[お]きます。そして、朝[あさ]ごはんを食[た]べます。",
+          "romaji": "Asa rokuji ni okimasu. Soshite, asagohan o tabemasu.",
+          "hu": "Reggel hatkor kelek. És megreggelizem."
+        },
+        {
+          "jp": "図書館[としょかん]で勉強[べんきょう]しました。それから、うちへ帰[かえ]りました。",
+          "romaji": "Toshokan de benkyō shimashita. Sorekara, uchi e kaerimashita.",
+          "hu": "A könyvtárban tanultam. Azután hazamentem."
+        },
+        {
+          "jp": "新聞[しんぶん]を読[よ]みます。それから、学校[がっこう]へ行[い]きます。",
+          "romaji": "Shinbun o yomimasu. Sorekara, gakkō e ikimasu.",
+          "hu": "Újságot olvasok. Azután iskolába megyek."
+        }
+      ],
+      "tip": "Naplót vagy beszámolót így építhetsz: első mondat, そして…, それから…, それから… A múlt idejű végződést (～ました) minden mondat megkapja."
+    },
+    {
+      "title": "Az igék három csoportja",
+      "sub": "a szótári alak",
+      "pattern": "I. csoport: ～う · II. csoport: ～る · III. csoport: くる, する",
+      "body": "Minden japán igének van egy <b>szótári alakja</b>: ebben a formában áll a szótárban, és mindig <b>u hangra</b> végződik. Az eddig tanult ～ます alak ennek az udvarias változata. A szótári alak alapján az igék három csoportba tartoznak, és a későbbi leckékben minden új alakot csoportonként másképp képzünk.",
+      "more": [
+        "<b>I. csoport</b> (ötfokú igék): a ～ます előtt mindig <b>i</b> hangú szótag áll; a szótári alakban ez <b>u</b> hangúra vált: かき<b>ます</b> → か<b>く</b>, のみ<b>ます</b> → の<b>む</b>, あい<b>ます</b> → あ<b>う</b>.",
+        "<b>II. csoport</b> (egyfokú igék): a ～ます helyére egyszerűen <b>る</b> kerül: たべ<b>ます</b> → たべ<b>る</b>, み<b>ます</b> → み<b>る</b>. A る előtt mindig e vagy i hang áll.",
+        "<b>III. csoport</b>: a két rendhagyó ige, <b>きます → くる</b> és <b>します → する</b>, valamint minden する-val képzett ige (勉強[べんきょう]する)."
+      ],
+      "tables": [
+        {
+          "caption": "Szótári alak és ～ます alak",
+          "head": [
+            "Csoport",
+            "Szótári alak",
+            "～ます alak",
+            "Jelentés"
+          ],
+          "rows": [
+            [
+              "I.",
+              "あ<b>う</b>",
+              "あ<b>い</b>ます",
+              "találkozik"
+            ],
+            [
+              "I.",
+              "か<b>く</b>",
+              "か<b>き</b>ます",
+              "ír"
+            ],
+            [
+              "I.",
+              "はな<b>す</b>",
+              "はな<b>し</b>ます",
+              "beszél"
+            ],
+            [
+              "I.",
+              "ま<b>つ</b>",
+              "ま<b>ち</b>ます",
+              "vár"
+            ],
+            [
+              "I.",
+              "よ<b>む</b>",
+              "よ<b>み</b>ます",
+              "olvas"
+            ],
+            [
+              "I.",
+              "つく<b>る</b>",
+              "つく<b>り</b>ます",
+              "készít"
+            ],
+            [
+              "II.",
+              "たべ<b>る</b>",
+              "たべます",
+              "eszik"
+            ],
+            [
+              "II.",
+              "み<b>る</b>",
+              "みます",
+              "néz"
+            ],
+            [
+              "II.",
+              "おき<b>る</b>",
+              "おきます",
+              "felkel"
+            ],
+            [
+              "II.",
+              "ね<b>る</b>",
+              "ねます",
+              "lefekszik"
+            ],
+            [
+              "III.",
+              "<b>くる</b>",
+              "<b>き</b>ます",
+              "jön"
+            ],
+            [
+              "III.",
+              "<b>する</b>",
+              "<b>し</b>ます",
+              "csinál"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "「食[た]べます」の辞書形[じしょけい]は「食[た]べる」です。",
+          "romaji": "\"Tabemasu\" no jishokei wa \"taberu\" desu.",
+          "hu": "A „tabemasu\" szótári alakja „taberu\"."
+        },
+        {
+          "jp": "「行[い]きます」の辞書形[じしょけい]は「行[い]く」です。",
+          "romaji": "\"Ikimasu\" no jishokei wa \"iku\" desu.",
+          "hu": "Az „ikimasu\" szótári alakja „iku\"."
+        },
+        {
+          "jp": "「します」の辞書形[じしょけい]は「する」です。",
+          "romaji": "\"Shimasu\" no jishokei wa \"suru\" desu.",
+          "hu": "A „shimasu\" szótári alakja „suru\"."
+        }
+      ],
+      "notes": [
+        "Honnan tudod, melyik csoport? Ha a ～ます előtt <b>e</b> hang áll (たべ, ね), az ige szinte biztosan II. csoportú. Ha <b>i</b> hang áll, többnyire I. csoportú — de néhány rövid ige (みます, おきます, います) a II. csoportba tartozik; ezeket meg kell jegyezni.",
+        "Van néhány ige, amelynek a szótári alakja <b>える / いる</b> végű, tehát II. csoportúnak látszik, mégis az I. csoport szerint ragozódik: 帰[かえ]る → 帰[かえ]ります, 走[はし]る → 走[はし]ります, 入[はい]る → 入[はい]ります, 切[き]る → 切[き]ります.",
+        "A はなします (beszél) I. csoportú ige; ne keverd a III. csoportú します-szal, csak mert ugyanúgy végződik."
+      ],
+      "mistakes": [
+        {
+          "bad": "帰[かえ]ます",
+          "good": "帰[かえ]ります",
+          "why": "A 帰[かえ]る I. csoportú, hiába える végű: a る-ból り lesz, nem esik ki."
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "時間[じかん]がありますか。",
+      "romaji": "Jikan ga arimasu ka.",
+      "hu": "Ráérsz? Van időd?",
+      "note": "A meghívás bevezetője."
+    },
+    {
+      "jp": "ええ、いいですね。",
+      "romaji": "Ee, ii desu ne.",
+      "hu": "De, jó ötlet!",
+      "note": "Így fogadsz el egy meghívást."
+    },
+    {
+      "jp": "すみません、明日[あした]はちょっと…。",
+      "romaji": "Sumimasen, ashita wa chotto…",
+      "hu": "Ne haragudj, holnap nem igazán jó…",
+      "note": "Udvarias elhárítás: a mondatot nem fejezed be, az okot nem kell megmondanod."
+    },
+    {
+      "jp": "そうしましょう。",
+      "romaji": "Sō shimashō.",
+      "hu": "Legyen úgy!"
+    },
+    {
+      "jp": "すごいですね。",
+      "romaji": "Sugoi desu ne.",
+      "hu": "Ez igen! Nem semmi!"
+    },
+    {
+      "jp": "じゃあ、また明日[あした]。",
+      "romaji": "Jā, mata ashita.",
+      "hu": "Akkor holnap találkozunk!"
+    },
+    {
+      "jp": "おやすみなさい。",
+      "romaji": "Oyasuminasai.",
+      "hu": "Jó éjszakát!"
+    },
+    {
+      "jp": "お先[さき]に失礼[しつれい]します。",
+      "romaji": "O-saki ni shitsurei shimasu.",
+      "hu": "Elnézést, hogy előbb megyek.",
+      "note": "Így búcsúzik, aki hamarabb indul haza, mint a többiek: munkahelyen, szakkörön mindennapos."
+    }
+  ],
+  "words": [
+    {
+      "title": "Egy nap igéi",
+      "note": "A szótári alakjukat a lecke utolsó pontjában találod.",
+      "items": [
+        {
+          "jp": "起[お]きます",
+          "romaji": "okimasu",
+          "hu": "felkel"
+        },
+        {
+          "jp": "寝[ね]ます",
+          "romaji": "nemasu",
+          "hu": "lefekszik, alszik"
+        },
+        {
+          "jp": "食[た]べます",
+          "romaji": "tabemasu",
+          "hu": "eszik"
+        },
+        {
+          "jp": "飲[の]みます",
+          "romaji": "nomimasu",
+          "hu": "iszik"
+        },
+        {
+          "jp": "見[み]ます",
+          "romaji": "mimasu",
+          "hu": "néz, lát"
+        },
+        {
+          "jp": "聞[き]きます",
+          "romaji": "kikimasu",
+          "hu": "hallgat, hall"
+        },
+        {
+          "jp": "読[よ]みます",
+          "romaji": "yomimasu",
+          "hu": "olvas"
+        },
+        {
+          "jp": "書[か]きます",
+          "romaji": "kakimasu",
+          "hu": "ír"
+        },
+        {
+          "jp": "買[か]います",
+          "romaji": "kaimasu",
+          "hu": "vesz, vásárol"
+        },
+        {
+          "jp": "会[あ]います",
+          "romaji": "aimasu",
+          "hu": "találkozik"
+        },
+        {
+          "jp": "作[つく]ります",
+          "romaji": "tsukurimasu",
+          "hu": "készít, csinál"
+        },
+        {
+          "jp": "勉強[べんきょう]します",
+          "romaji": "benkyō shimasu",
+          "hu": "tanul"
+        },
+        {
+          "jp": "働[はたら]きます",
+          "romaji": "hatarakimasu",
+          "hu": "dolgozik"
+        },
+        {
+          "jp": "休[やす]みます",
+          "romaji": "yasumimasu",
+          "hu": "pihen"
+        }
+      ]
+    },
+    {
+      "title": "Étkezések",
+      "items": [
+        {
+          "jp": "朝[あさ]ごはん",
+          "romaji": "asagohan",
+          "hu": "reggeli"
+        },
+        {
+          "jp": "昼[ひる]ごはん",
+          "romaji": "hirugohan",
+          "hu": "ebéd"
+        },
+        {
+          "jp": "晩[ばん]ごはん",
+          "romaji": "bangohan",
+          "hu": "vacsora"
+        },
+        {
+          "jp": "ごはん",
+          "romaji": "gohan",
+          "hu": "főtt rizs; étkezés"
+        },
+        {
+          "jp": "お弁当[べんとう]",
+          "romaji": "o-bentō",
+          "hu": "dobozos ebéd"
+        }
+      ]
+    },
+    {
+      "title": "Hová menjünk?",
+      "items": [
+        {
+          "jp": "映画館[えいがかん]",
+          "romaji": "eigakan",
+          "hu": "mozi"
+        },
+        {
+          "jp": "喫茶店[きっさてん]",
+          "romaji": "kissaten",
+          "hu": "kávézó"
+        },
+        {
+          "jp": "レストラン",
+          "romaji": "resutoran",
+          "hu": "étterem"
+        },
+        {
+          "jp": "デパート",
+          "romaji": "depāto",
+          "hu": "áruház"
+        },
+        {
+          "jp": "美術館[びじゅつかん]",
+          "romaji": "bijutsukan",
+          "hu": "szépművészeti múzeum"
+        },
+        {
+          "jp": "温泉[おんせん]",
+          "romaji": "onsen",
+          "hu": "termálfürdő"
+        },
+        {
+          "jp": "カラオケ",
+          "romaji": "karaoke",
+          "hu": "karaoke"
+        },
+        {
+          "jp": "コンサート",
+          "romaji": "konsāto",
+          "hu": "koncert"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "A kádban nem mosakszunk",
+      "text": "A japán fürdőben a kád (<b>お風呂[ふろ]</b>) nem a tisztálkodás, hanem az <b>ellazulás</b> helye. A család tagjai egymás után ugyanabban a forró vízben ülnek, ezért a kádba csak tisztán szabad belépni: előtte a kád mellett, kis széken ülve szappanozod és öblíted le magad. A kádban szappant, sampont használni komoly illetlenség. Ugyanez a szabály a termálfürdőkben (<b>温泉[おんせん]</b>) is."
+    },
+    {
+      "title": "Rizs és leves reggelire",
+      "text": "A hagyományos japán reggeli nem édes: egy tál rizs (<b>ごはん</b>), miszoleves, sült hal, savanyúság, és sokaknál erjesztett szójabab (<b>納豆[なっとう]</b>). A ごはん szó egyszerre jelent főtt rizst és étkezést: az 朝[あさ]ごはん szó szerint „reggeli rizs\". Ma persze sokan pirítóst és kávét reggeliznek."
+    },
+    {
+      "title": "A tanítás után kezdődik a nap másik fele",
+      "text": "A japán diákok az órák után sokáig az iskolában maradnak: délután zajlanak a szakkörök és a sportfoglalkozások (<b>部活[ぶかつ]</b>), és szinte mindenki tagja valamelyiknek. A boltok később nyitnak és később zárnak, mint nálunk, a sarki kisboltok (<b>コンビニ</b>) pedig éjjel-nappal nyitva vannak."
+    }
+  ],
+  "reading": {
+    "title": "ケンさんの日曜日[にちようび]",
+    "titleHu": "Ken vasárnapja",
+    "text": [
+      {
+        "jp": "ケンさんは日曜日[にちようび]、九時[くじ]に起[お]きます。",
+        "hu": "Ken vasárnap kilenckor kel."
+      },
+      {
+        "jp": "朝[あさ]ごはんを食[た]べます。それから、部屋[へや]で音楽[おんがく]を聞[き]きます。",
+        "hu": "Megreggelizik. Aztán a szobájában zenét hallgat."
+      },
+      {
+        "jp": "昼[ひる]は駅[えき]の前[まえ]の喫茶店[きっさてん]でアンナさんに会[あ]います。",
+        "hu": "Délben az állomás előtti kávézóban találkozik Annával."
+      },
+      {
+        "jp": "二人[ふたり]はコーヒーを飲[の]みます。そして、ケーキを食[た]べます。",
+        "hu": "Kávét isznak. És tortát esznek."
+      },
+      {
+        "jp": "「アンナさん、いっしょに映画[えいが]を見[み]に行[い]きませんか。」",
+        "hu": "„Anna, nem megyünk el együtt megnézni egy filmet?\"",
+        "par": true
+      },
+      {
+        "jp": "「いいですね。行[い]きましょう。」",
+        "hu": "„Jó ötlet. Menjünk!\""
+      },
+      {
+        "jp": "二人[ふたり]は映画館[えいがかん]で日本[にほん]の映画[えいが]を見[み]ます。",
+        "hu": "A moziban japán filmet néznek."
+      },
+      {
+        "jp": "夜[よる]、ケンさんはうちで晩[ばん]ごはんを食[た]べます。十一時[じゅういちじ]に寝[ね]ます。",
+        "hu": "Este Ken otthon vacsorázik. Tizenegykor fekszik le."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mit csinál Ken reggeli után?",
+        "a": "Zenét hallgat a szobájában",
+        "wrong": [
+          "Filmet néz a moziban",
+          "Kávét iszik a kávézóban",
+          "Vacsorát főz otthon"
+        ],
+        "why": "それから、部屋[へや]で音楽[おんがく]を聞[き]きます: a それから azt jelzi, mi jön a reggeli után."
+      },
+      {
+        "q": "Hol találkozik Ken Annával?",
+        "a": "Az állomás előtti kávézóban",
+        "wrong": [
+          "A mozi előtt",
+          "Ken szobájában",
+          "Az állomás előtti könyvesboltban"
+        ],
+        "why": "駅[えき]の前[まえ]の喫茶店[きっさてん]で: a で a találkozás helyét jelöli."
+      },
+      {
+        "q": "Mit javasol Ken Annának?",
+        "a": "Hogy menjenek el filmet nézni",
+        "wrong": [
+          "Hogy igyanak még egy kávét",
+          "Hogy vacsorázzanak együtt",
+          "Hogy hallgassanak zenét"
+        ],
+        "why": "映画[えいが]を見[み]に行[い]きませんか: a ～ませんか meghívás, a 見[み]に a célt mondja meg."
+      },
+      {
+        "q": "Hol vacsorázik Ken?",
+        "a": "Otthon",
+        "wrong": [
+          "A kávézóban",
+          "Egy étteremben",
+          "Annáéknál"
+        ],
+        "why": "うちで晩[ばん]ごはんを食[た]べます: うち = otthon."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Könyvet olvasok.\" Melyik partikula hiányzik?",
+      "jp": "本[ほん]＿読[よ]みます。",
+      "a": "を",
+      "wrong": [
+        "が",
+        "に",
+        "で"
+      ],
+      "why": "A cselekvés tárgyát a を jelöli."
+    },
+    {
+      "point": 2,
+      "q": "„A könyvtárban tanulok.\" Melyik partikula hiányzik?",
+      "jp": "図書館[としょかん]＿勉強[べんきょう]します。",
+      "a": "で",
+      "wrong": [
+        "に",
+        "へ",
+        "を"
+      ],
+      "why": "A cselekvés helye で; a に a létezés helye lenne."
+    },
+    {
+      "point": 3,
+      "q": "„Megyek táskát venni.\" Mi hiányzik?",
+      "jp": "かばんを＿行[い]きます。",
+      "a": "買[か]いに",
+      "wrong": [
+        "買[か]いますに",
+        "買[か]いで",
+        "買[か]いを"
+      ],
+      "why": "A cél: az ige ます nélküli alakja + に."
+    },
+    {
+      "point": 4,
+      "q": "Mit jelent: いっしょに映画[えいが]を見[み]ませんか。",
+      "a": "Nem néznénk meg együtt egy filmet?",
+      "wrong": [
+        "Nem nézek filmet.",
+        "Együtt néztünk filmet.",
+        "Nem láttad a filmet?"
+      ],
+      "why": "A ～ませんか meghívás, nem tagadás."
+    },
+    {
+      "point": 5,
+      "q": "Hogyan mondod: „Találkozzunk az állomáson!\"",
+      "a": "駅[えき]で会[あ]いましょう。",
+      "wrong": [
+        "駅[えき]に会[あ]いません。",
+        "駅[えき]を会[あ]います。",
+        "駅[えき]で会[あ]いましたか。"
+      ],
+      "why": "Közös cselekvésre a ～ましょう szólít; a hely で."
+    },
+    {
+      "point": 1,
+      "q": "„Mit iszol?\" Melyik partikula hiányzik?",
+      "jp": "何[なに]＿飲[の]みますか。",
+      "a": "を",
+      "wrong": [
+        "で",
+        "に",
+        "へ"
+      ],
+      "why": "A cselekvés tárgya を; a kérdőszó is megkapja."
+    },
+    {
+      "point": 2,
+      "q": "Melyik mondat jelenti: „A könyvtárban vagyok.\"",
+      "a": "図書館[としょかん]にいます。",
+      "wrong": [
+        "図書館[としょかん]でいます。",
+        "図書館[としょかん]をいます。",
+        "図書館[としょかん]へいます。"
+      ],
+      "why": "A létezés helye に; a で a cselekvés helye."
+    },
+    {
+      "point": 5,
+      "q": "Válasz a meghívásra: „Jó, igyunk!\"",
+      "a": "ええ、飲[の]みましょう。",
+      "wrong": [
+        "ええ、飲[の]みません。",
+        "いいえ、飲[の]みましょう。",
+        "ええ、飲[の]みましたか。"
+      ],
+      "why": "Beleegyezés: ええ + ～ましょう."
+    },
+    {
+      "point": 3,
+      "q": "„A parkba megyek sétálni.\" Melyik partikula hiányzik?",
+      "jp": "公園[こうえん]へ散歩[さんぽ]＿行[い]きます。",
+      "a": "に",
+      "wrong": [
+        "を",
+        "が",
+        "と"
+      ],
+      "why": "A mozgás célja: főnév vagy ます nélküli ige + に."
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent: うちで晩[ばん]ごはんを食[た]べます。",
+      "a": "Otthon vacsorázom.",
+      "wrong": [
+        "Hazamegyek vacsorázni.",
+        "Otthon van a vacsora.",
+        "Nem vacsorázom otthon."
+      ],
+      "why": "で = a cselekvés helye, を = a tárgy."
+    },
+    {
+      "point": 2,
+      "q": "„A kávézóban kávét iszom.\" Melyik két partikula hiányzik?",
+      "jp": "喫茶店[きっさてん]＿コーヒー＿飲[の]みます。",
+      "a": "で … を",
+      "wrong": [
+        "に … を",
+        "で … が",
+        "を … で"
+      ],
+      "why": "A cselekvés helye で, a tárgy を."
+    },
+    {
+      "point": 2,
+      "q": "Melyik mondat helyes?",
+      "a": "図書館[としょかん]にいます。",
+      "wrong": [
+        "図書館[としょかん]でいます。",
+        "図書館[としょかん]をいます。",
+        "図書館[としょかん]といます。"
+      ],
+      "why": "Az います létezést fejez ki: a helyét に jelöli."
+    },
+    {
+      "point": 3,
+      "q": "Hogy mondod: „megyek filmet nézni\"?",
+      "a": "映画[えいが]を見[み]に行[い]きます。",
+      "wrong": [
+        "映画[えいが]を見[み]ますに行[い]きます。",
+        "映画[えいが]を見[み]で行[い]きます。",
+        "映画[えいが]に見[み]を行[い]きます。"
+      ],
+      "why": "A cél: a ます nélküli tő + に, utána a mozgásige."
+    },
+    {
+      "point": 4,
+      "q": "A barátod azt mondja: いっしょに行[い]きませんか。 El akarod fogadni. Mit felelsz?",
+      "a": "ええ、行[い]きましょう。",
+      "wrong": [
+        "いいえ、行[い]きません。",
+        "ええ、行[い]きませんか。",
+        "はい、行[い]きました。"
+      ],
+      "why": "A meghívásra a beleegyező válasz a ～ましょう."
+    },
+    {
+      "point": 4,
+      "q": "Udvariasan el akarsz hárítani egy holnapi meghívást. Melyik a legjobb?",
+      "a": "すみません、明日[あした]はちょっと…。",
+      "wrong": [
+        "いいえ、行[い]きません。",
+        "明日[あした]は行[い]きましょう。",
+        "そうしましょう。"
+      ],
+      "why": "A japán nem mondja ki a nemet: a ちょっと… félbehagyott mondata az udvarias elhárítás."
+    },
+    {
+      "point": 7,
+      "q": "Mi a 食[た]べます szótári alakja?",
+      "a": "食[た]べる",
+      "wrong": [
+        "食[た]ぶ",
+        "食[た]べく",
+        "食[た]べす"
+      ],
+      "why": "II. csoportú ige: a ます helyére る kerül."
+    },
+    {
+      "point": 7,
+      "q": "Mi a 書[か]きます szótári alakja?",
+      "a": "書[か]く",
+      "wrong": [
+        "書[か]きる",
+        "書[か]る",
+        "書[か]きう"
+      ],
+      "why": "I. csoportú ige: a ます előtti i hangból (き) u hang (く) lesz."
+    },
+    {
+      "point": 7,
+      "q": "Melyik ige tartozik a III. (rendhagyó) csoportba?",
+      "a": "します",
+      "wrong": [
+        "話[はな]します",
+        "食[た]べます",
+        "読[よ]みます"
+      ],
+      "why": "A III. csoport két igéje a きます és a します; a 話[はな]します I. csoportú."
+    },
+    {
+      "point": 1,
+      "q": "„Japánt tanulok.\" Melyik mondat HIBÁS?",
+      "a": "日本語[にほんご]を勉強[べんきょう]をします。",
+      "wrong": [
+        "日本語[にほんご]を勉強[べんきょう]します。",
+        "日本語[にほんご]の勉強[べんきょう]をします。",
+        "毎日[まいにち]日本語[にほんご]を勉強[べんきょう]します。"
+      ],
+      "why": "Egy ige mellett csak egy を állhat."
+    },
+    {
+      "q": "Mit NEM szabad csinálni a japán fürdőkádban?",
+      "a": "szappannal mosakodni",
+      "wrong": [
+        "forró vízben ülni",
+        "pihenni",
+        "csendben lenni"
+      ],
+      "why": "A kád vizét többen használják: előtte, a kádon kívül kell megmosakodni."
+    }
+  ]
+}

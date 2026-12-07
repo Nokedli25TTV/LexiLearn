@@ -5,7 +5,6 @@
 // nyelvtana, nap szava, kandzsi / radikál, ha már elkezdted, írás). Koppintásra elindul: az ismétlés és a
 // nyelvtan közvetlenül, a gyakorlós feladatok az indító lappal (features/quest-launcher.js), előre
 // kitöltött szűrőkkel. Az indítás az ablak függvényein át megy (nincs körkörös import).
-import { GRAMMAR_NOTES } from '../core/data.js';
 import { todayKey } from '../core/dates.js';
 import { MODES, appData, currentMode, state, unitOf } from '../core/state.js';
 import { saveStats } from '../core/storage.js';
@@ -15,6 +14,7 @@ import { getCurrentLessonProgress, logActivity } from '../habit/goal.js';
 import { wordLessons } from '../library/filters.js';
 import { getDueCards } from '../srs/schedule.js';
 import { canAnimate } from '../ui/motion.js';
+import { courseMeta } from './course.js';
 
 const svg = body => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const glyph = ch => `<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17.5" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">${ch}</text></svg>`;
@@ -45,7 +45,7 @@ const CHEVRON = '<svg class="dq-chev" width="16" height="16" viewBox="0 0 24 24"
 
 const ACC = { szó: 'szót', kanji: 'kandzsit', radikál: 'radikált' }; // tárgyeset: „Gyakorolj 10 szót”
 const accUnit = (mode = currentMode) => ACC[unitOf(mode)] || 'szót';
-const hasGrammarFor = lesson => currentMode === 'japanese' && !!GRAMMAR_NOTES[Number(lesson)]?.points?.length;
+const hasGrammarFor = lesson => currentMode === 'japanese' && !!courseMeta(Number(lesson))?.points?.length; // V13.148: a lecke (NihonCore)
 const startedIn = mode => (appData[mode]?.words || []).some(isStartedWord);
 const pickOne = list => (list.length ? shuffle(list)[0] : null);
 const quest = (type, target, label, params = {}) => ({ type, target, progress: 0, completed: false, label, params });
@@ -99,7 +99,7 @@ function generateDailyQuests() {
   habit.push(quest('Speed5in30', 5, '5 helyes válasz 30 mp alatt', { windowStart: null }));
 
   /* ── Tartalom ── */
-  if (lesson && hasGrammarFor(lesson)) content.push(quest('GrammarRead', 1, `Olvasd végig ${az(lesson)} ${lesson}. lecke nyelvtanát`, { lesson }));
+  if (lesson && hasGrammarFor(lesson)) content.push(quest('GrammarRead', 1, `Olvasd végig ${az(lesson)} ${lesson}. leckét`, { lesson }));
   if (mode === 'japanese' && startedIn('kanji')) content.push(quest('KanjiPractice', 10, 'Gyakorolj 10 kandzsit', { mode: 'kanji' }));
   if ((mode === 'japanese' || mode === 'kanji') && startedIn('radicals')) content.push(quest('RadicalPractice', 10, 'Gyakorolj 10 radikált', { mode: 'radicals' }));
   if (mode === 'kanji') content.push(quest('WritingPractice', 5, 'Írj le 5 kandzsit vonásonként'));

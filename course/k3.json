@@ -1,0 +1,1314 @@
+{
+  "id": "k3",
+  "no": 51,
+  "book": "Kiegészítő",
+  "badge": "K3",
+  "kicker": "Kiegészítő · JLPT N5",
+  "label": "Kiegészítő lecke",
+  "title": "Beszélt nyelvi rövidítések",
+  "lead": "A hétköznapi beszédben a hosszú alakok összehúzódnak. Megismered a „kell\" és a „tilos\" változatait, a leggyakoribb rövidítéseket, és azt, hogy melyik helyzetben melyik illik — hogy megértsd, amit a filmekben és a barátaidtól hallasz.",
+  "cando": [
+    "Felismered a „kell\" és a „tilos\" rövid, beszélt alakjait.",
+    "Megérted a ～ちゃう, ～てる, ～とく, ～って alakokat.",
+    "Visszafejted a rövid alakot a tankönyvi, teljes alakra.",
+    "Tudod, mikor illik rövid alakot használni és mikor nem."
+  ],
+  "intro": [
+    "A tankönyv teljes alakokat tanít: 行[い]かなければなりません, 食[た]べてしまいました, 読[よ]んでいます. Az anyanyelvűek azonban barátok között szinte soha nem mondják így: a hosszú alakok a beszédben <b>összehúzódnak</b>, ahogy magyarul a „nem tudom\"-ból „nemtom\" lesz.",
+    "Ezek a rövidítések szabályosak. A <b>ては</b>-ból mindig <b>ちゃ</b> lesz, a <b>てしまう</b>-ból <b>ちゃう</b>, a <b>ている</b>-ból <b>てる</b>, a <b>ておく</b>-ból <b>とく</b>. Ha a néhány szabályt ismered, bármelyik rövid alakot vissza tudod fejteni a teljesre.",
+    "A lecke célja elsősorban a <b>megértés</b>: filmben, animében, baráti beszélgetésben ezekkel találkozol. Használni akkor kezdd őket, amikor már biztosan érzed, kivel beszélsz kötetlenül — hivatalos helyzetben és írásban a teljes alak a helyes."
+  ],
+  "dialogue": {
+    "title": "Még nincs kész a lecke",
+    "scene": "Este van. Jui benéz Annához, aki a házi feladata fölött ül.",
+    "lines": [
+      {
+        "who": "Jui",
+        "jp": "アンナさん、何[なに]してるの？",
+        "romaji": "Anna-san, nani shiteru no?",
+        "hu": "Anna, mit csinálsz?"
+      },
+      {
+        "who": "Anna",
+        "jp": "宿題[しゅくだい]。明日[あした]までに出[だ]さなきゃ。",
+        "romaji": "Shukudai. Ashita made ni dasanakya.",
+        "hu": "Leckét írok. Holnapra le kell adnom."
+      },
+      {
+        "who": "Jui",
+        "jp": "え、まだやってないの？",
+        "romaji": "E, mada yattenai no?",
+        "hu": "Mi, még nem csináltad meg?"
+      },
+      {
+        "who": "Anna",
+        "jp": "うん。昨日[きのう]はテレビを見[み]て、そのまま寝[ね]ちゃった。",
+        "romaji": "Un. Kinō wa terebi o mite, sono mama nechatta.",
+        "hu": "Nem. Tegnap tévét néztem, és úgy, ahogy voltam, elaludtam."
+      },
+      {
+        "who": "Jui",
+        "jp": "だめだよ、遅[おそ]くまでテレビを見[み]ちゃ。",
+        "romaji": "Dame da yo, osoku made terebi o micha.",
+        "hu": "Nem szabad késő estig tévézni!"
+      },
+      {
+        "who": "Anna",
+        "jp": "わかってる。ところで、ケンさんは？",
+        "romaji": "Wakatteru. Tokoro de, Ken-san wa?",
+        "hu": "Tudom én. Apropó, Ken hol van?"
+      },
+      {
+        "who": "Jui",
+        "jp": "今日[きょう]は来[こ]ないって。アルバイトだって言[い]ってた。",
+        "romaji": "Kyō wa konai tte. Arubaito da tte itteta.",
+        "hu": "Azt mondta, ma nem jön. Dolgozik."
+      },
+      {
+        "who": "Anna",
+        "jp": "そっか。あ、もうこんな時間[じかん]！図書館[としょかん]へ行[い]かなくちゃ。",
+        "romaji": "Sokka. A, mō konna jikan! Toshokan e ikanakucha.",
+        "hu": "Ja, értem. Jaj, már ennyi az idő! El kell mennem a könyvtárba."
+      },
+      {
+        "who": "Jui",
+        "jp": "図書館[としょかん]って、駅[えき]の前[まえ]の？",
+        "romaji": "Toshokan tte, eki no mae no?",
+        "hu": "A könyvtárba? Abba, amelyik az állomás előtt van?"
+      },
+      {
+        "who": "Anna",
+        "jp": "うん。あそこは九時[くじ]に閉[し]まっちゃうから。",
+        "romaji": "Un. Asoko wa kuji ni shimatchau kara.",
+        "hu": "Igen. Az kilenckor bezár."
+      },
+      {
+        "who": "Jui",
+        "jp": "じゃあ、急[いそ]がなきゃね。傘[かさ]、忘[わす]れちゃだめだよ。雨[あめ]が降[ふ]ってるから。",
+        "romaji": "Jā, isoganakya ne. Kasa, wasurecha dame da yo. Ame ga futteru kara.",
+        "hu": "Akkor sietned kell. Az esernyőt ne felejtsd itthon: esik."
+      },
+      {
+        "who": "Anna",
+        "jp": "ありがとう。じゃ、行[い]ってくるね。",
+        "romaji": "Arigatō. Ja, itte kuru ne.",
+        "hu": "Köszi. Na, megyek, mindjárt jövök."
+      }
+    ],
+    "notes": [
+      "„Kell\", háromszor: <b>出[だ]さなきゃ</b> (← 出[だ]さなければ), <b>行[い]かなくちゃ</b> (← 行[い]かなくては), <b>急[いそ]がなきゃ</b>. A mondat vége (いけない) mindenütt elmarad.",
+      "„Tilos\": <b>見[み]ちゃ</b> (← 見[み]ては) és <b>忘[わす]れちゃだめ</b> (← 忘[わす]れてはだめ).",
+      "A ～てしまう röviden: <b>寝[ね]ちゃった</b> (← 寝[ね]てしまった), <b>閉[し]まっちゃう</b> (← 閉[し]まってしまう).",
+      "A ～ている röviden: <b>してる</b>, <b>やってない</b>, <b>わかってる</b>, <b>言[い]ってた</b>, <b>降[ふ]ってる</b>.",
+      "A って három szerepben: <b>来[こ]ないって</b> (azt mondta), <b>アルバイトだって</b> (idézet), <b>図書館[としょかん]って</b> (témajelölő: „a könyvtár, az…\").",
+      "A <b>じゃ</b> a では, a <b>そっか</b> a そうか beszélt alakja."
+    ]
+  },
+  "points": [
+    {
+      "title": "～なくてはいけません",
+      "sub": "kell (változatok)",
+      "pattern": "ない-alak: ない → なくては / なければ + いけません / なりません",
+      "body": "A „kell\" négyféleképpen állhat össze: <b>なければ</b> vagy <b>なくては</b>, utána <b>なりません</b> vagy <b>いけません</b>. A jelentés ugyanaz; a なりません inkább általános szabály, az いけません személyesebb.",
+      "more": [
+        "A „kell\" szerkezete kettős tagadás: „ha nem teszem meg, az nem jó\". Az első fele <b>なければ</b> vagy <b>なくては</b> (mindkettő: „ha nem…\"), a második <b>なりません</b> vagy <b>いけません</b> („nem megy, nem jó\").",
+        "Van egy harmadik változat is, a beszédben ez a leggyakoribb: <b>～ないと いけません</b>.",
+        "A なりません általános szabályra, kötelességre illik; az いけません személyesebb, a beszélő saját helyzetére."
+      ],
+      "tables": [
+        {
+          "caption": "A „kell\" változatai",
+          "head": [
+            "Első fél",
+            "Második fél",
+            "Stílus"
+          ],
+          "rows": [
+            [
+              "～なければ",
+              "なりません",
+              "írott, szabály"
+            ],
+            [
+              "～なければ",
+              "いけません",
+              "általános"
+            ],
+            [
+              "～なくては",
+              "いけません / なりません",
+              "általános"
+            ],
+            [
+              "～ないと",
+              "いけません",
+              "beszélt"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "もう帰[かえ]らなくてはいけません。",
+          "romaji": "Mō kaeranakute wa ikemasen.",
+          "hu": "Most már haza kell mennem."
+        },
+        {
+          "jp": "明日[あした]までに出[だ]さなくてはなりません。",
+          "romaji": "Ashita made ni dasanakute wa narimasen.",
+          "hu": "Holnapig le kell adnom."
+        },
+        {
+          "jp": "毎日[まいにち]練習[れんしゅう]しなければいけません。",
+          "romaji": "Mainichi renshū shinakereba ikemasen.",
+          "hu": "Minden nap gyakorolnom kell."
+        },
+        {
+          "jp": "九時[くじ]までに会社[かいしゃ]に着[つ]かなくてはなりません。",
+          "romaji": "Kuji made ni kaisha ni tsukanakute wa narimasen.",
+          "hu": "Kilencre a cégnél kell lennem."
+        },
+        {
+          "jp": "日本[にほん]では家[いえ]で靴[くつ]を脱[ぬ]がなければなりません。",
+          "romaji": "Nihon de wa ie de kutsu o nuganakereba narimasen.",
+          "hu": "Japánban otthon le kell venni a cipőt."
+        },
+        {
+          "jp": "もっと野菜[やさい]を食[た]べないといけません。",
+          "romaji": "Motto yasai o tabenai to ikemasen.",
+          "hu": "Több zöldséget kell ennem."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "もう行[い]かないくてはいけません。",
+          "good": "もう行[い]かなくてはいけません。",
+          "why": "A ない-alakból: ない → なくては."
+        }
+      ]
+    },
+    {
+      "title": "～なくちゃ・～なきゃ",
+      "sub": "kell (beszélt)",
+      "pattern": "なくては → なくちゃ · なければ → なきゃ",
+      "body": "Beszédben a なくては <b>なくちゃ</b>-ra, a なければ <b>なきゃ</b>-ra rövidül, és a mondat vége (いけない) gyakran el is marad.",
+      "more": [
+        "Három rövid alak él egymás mellett: <b>なくちゃ</b>, <b>なきゃ</b> és a puszta <b>ないと</b>. Mindhárom után elmaradhat az いけない — a hallgató úgyis érti.",
+        "Ha a mondat vége megmarad, az is rövid alakban áll: なきゃいけない, なくちゃならない.",
+        "Barátok, család között természetes; tanárnak, főnöknek a teljes alakot mondod."
+      ],
+      "tables": [
+        {
+          "caption": "Teljes és rövid „kell\"",
+          "head": [
+            "Teljes alak",
+            "Rövid alak",
+            "Példa"
+          ],
+          "rows": [
+            [
+              "～なくては (いけない)",
+              "～なくちゃ",
+              "いかなくちゃ。"
+            ],
+            [
+              "～なければ (ならない)",
+              "～なきゃ",
+              "いかなきゃ。"
+            ],
+            [
+              "～ないと (いけない)",
+              "～ないと",
+              "いかないと。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "もう行[い]かなくちゃ。",
+          "romaji": "Mō ikanakucha.",
+          "hu": "Mennem kell."
+        },
+        {
+          "jp": "早[はや]く起[お]きなきゃ。",
+          "romaji": "Hayaku okinakya.",
+          "hu": "Korán kell kelnem."
+        },
+        {
+          "jp": "宿題[しゅくだい]をしなくちゃいけない。",
+          "romaji": "Shukudai o shinakucha ikenai.",
+          "hu": "Meg kell csinálnom a leckét."
+        },
+        {
+          "jp": "もう寝[ね]ないと。",
+          "romaji": "Mō nenai to.",
+          "hu": "Le kell már feküdnöm."
+        },
+        {
+          "jp": "薬[くすり]を飲[の]まなきゃ。",
+          "romaji": "Kusuri o nomanakya.",
+          "hu": "Be kell vennem a gyógyszert."
+        },
+        {
+          "jp": "明日[あした]は早[はや]いから、帰[かえ]らなくちゃ。",
+          "romaji": "Ashita wa hayai kara, kaeranakucha.",
+          "hu": "Holnap korán kelek, haza kell mennem."
+        },
+        {
+          "jp": "母[はは]に電話[でんわ]しなきゃいけない。",
+          "romaji": "Haha ni denwa shinakya ikenai.",
+          "hu": "Fel kell hívnom anyámat."
+        }
+      ]
+    },
+    {
+      "title": "～ちゃいけない・～じゃいけない",
+      "sub": "tilos (beszélt)",
+      "pattern": "ては → ちゃ · では → じゃ",
+      "body": "A ～てはいけません beszélt alakja. Ha a て-alak で-re végződik (読[よ]んで, 遊[あそ]んで), a rövidítés <b>じゃ</b>.",
+      "more": [
+        "A szabály a て-alak végéhez igazodik: ha <b>て</b>-re végződik, a ては-ból <b>ちゃ</b> lesz; ha <b>で</b>-re, a では-ból <b>じゃ</b>.",
+        "A beszédben az いけません helyén többnyire <b>だめ</b> áll: 見[み]ちゃだめ.",
+        "A mondat vége itt is elmaradhat, ha a helyzetből világos: 見[み]ちゃ！"
+      ],
+      "tables": [
+        {
+          "caption": "ては → ちゃ, では → じゃ",
+          "head": [
+            "て-alak",
+            "Teljes tiltás",
+            "Rövid tiltás"
+          ],
+          "rows": [
+            [
+              "たべて",
+              "たべては だめ",
+              "たべちゃ だめ"
+            ],
+            [
+              "みて",
+              "みては だめ",
+              "みちゃ だめ"
+            ],
+            [
+              "いって",
+              "いっては だめ",
+              "いっちゃ だめ"
+            ],
+            [
+              "よんで",
+              "よんでは だめ",
+              "よんじゃ だめ"
+            ],
+            [
+              "あそんで",
+              "あそんでは だめ",
+              "あそんじゃ だめ"
+            ],
+            [
+              "のんで",
+              "のんでは だめ",
+              "のんじゃ だめ"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "それを食[た]べちゃいけません。",
+          "romaji": "Sore o tabecha ikemasen.",
+          "hu": "Azt nem szabad megenni."
+        },
+        {
+          "jp": "ここで遊[あそ]んじゃいけないよ。",
+          "romaji": "Koko de asonja ikenai yo.",
+          "hu": "Itt nem szabad játszani!"
+        },
+        {
+          "jp": "人[ひと]の日記[にっき]を読[よ]んじゃだめだよ。",
+          "romaji": "Hito no nikki o yonja dame da yo.",
+          "hu": "Más naplóját nem szabad elolvasni."
+        },
+        {
+          "jp": "ここに入[はい]っちゃだめ。",
+          "romaji": "Koko ni haitcha dame.",
+          "hu": "Ide nem szabad bemenni!"
+        },
+        {
+          "jp": "まだ見[み]ちゃだめだよ。",
+          "romaji": "Mada micha dame da yo.",
+          "hu": "Még nem szabad megnézni!"
+        },
+        {
+          "jp": "お酒[さけ]を飲[の]んじゃいけません。",
+          "romaji": "O-sake o nonja ikemasen.",
+          "hu": "Nem szabad alkoholt inni."
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "人[ひと]の手紙[てがみ]を読[よ]んちゃだめ。",
+          "good": "人[ひと]の手紙[てがみ]を読[よ]んじゃだめ。",
+          "why": "Ha a て-alak で-re végződik (読[よ]んで), a rövidítés じゃ."
+        }
+      ]
+    },
+    {
+      "title": "～ちゃう・～じゃう",
+      "sub": "a ～てしまう röviden",
+      "pattern": "てしまう → ちゃう · でしまう → じゃう",
+      "body": "A ～てしまいます (megtörtént, és bánom) a beszédben szinte mindig így hangzik. Múlt időben: ちゃった, じゃった.",
+      "more": [
+        "A ちゃう maga 1. csoportú igeként ragozódik: ちゃう — ちゃった — ちゃって — ちゃわない. Udvariasan: ちゃいます, ちゃいました.",
+        "A ～てしまう mindkét jelentése megmarad: <b>befejeztem</b> (やっちゃった: „megcsináltam az egészet\") és <b>megtörtént, bánom</b> (忘[わす]れちゃった).",
+        "Gyakran jelzi azt is, hogy valami akaratlanul történt: 寝[ね]ちゃった („elaludtam\")."
+      ],
+      "tables": [
+        {
+          "caption": "てしまう → ちゃう",
+          "head": [
+            "Teljes alak",
+            "Rövid alak"
+          ],
+          "rows": [
+            [
+              "たべて しまう",
+              "たべちゃう"
+            ],
+            [
+              "たべて しまった",
+              "たべちゃった"
+            ],
+            [
+              "たべて しまいました",
+              "たべちゃいました"
+            ],
+            [
+              "のんで しまう",
+              "のんじゃう"
+            ],
+            [
+              "のんで しまった",
+              "のんじゃった"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "全部[ぜんぶ]食[た]べちゃった。",
+          "romaji": "Zenbu tabechatta.",
+          "hu": "Megettem az egészet."
+        },
+        {
+          "jp": "財布[さいふ]を忘[わす]れちゃった。",
+          "romaji": "Saifu o wasurechatta.",
+          "hu": "Otthon felejtettem a pénztárcám."
+        },
+        {
+          "jp": "遅[おく]れちゃう！",
+          "romaji": "Okurechau!",
+          "hu": "El fogok késni!"
+        },
+        {
+          "jp": "ジュースを飲[の]んじゃった。",
+          "romaji": "Jūsu o nonjatta.",
+          "hu": "Megittam a gyümölcslevet."
+        },
+        {
+          "jp": "バスが行[い]っちゃった。",
+          "romaji": "Basu ga itchatta.",
+          "hu": "Elment a busz!"
+        },
+        {
+          "jp": "宿題[しゅくだい]、もうやっちゃったよ。",
+          "romaji": "Shukudai, mō yatchatta yo.",
+          "hu": "A leckét már megcsináltam."
+        },
+        {
+          "jp": "電車[でんしゃ]で寝[ね]ちゃいました。",
+          "romaji": "Densha de nechaimashita.",
+          "hu": "Elaludtam a vonaton."
+        },
+        {
+          "jp": "早[はや]く食[た]べないと、冷[さ]めちゃうよ。",
+          "romaji": "Hayaku tabenai to, samechau yo.",
+          "hu": "Egyél gyorsan, mert kihűl!"
+        }
+      ],
+      "mistakes": [
+        {
+          "bad": "ジュースを全部[ぜんぶ]飲[の]んちゃった。",
+          "good": "ジュースを全部[ぜんぶ]飲[の]んじゃった。",
+          "why": "Ha a て-alak で-re végződik (飲[の]んで), a rövidítés じゃう."
+        }
+      ]
+    },
+    {
+      "title": "～てる・～てた",
+      "sub": "a ～ている röviden",
+      "pattern": "ている → てる · ていた → てた",
+      "body": "A ～ています い-je a beszédben eltűnik: 読[よ]んでいる → 読[よ]んでる, 知[し]っている → 知[し]ってる.",
+      "more": [
+        "Az い minden alakban kiesik: ている → てる, ていた → てた, ていない → てない, ていて → てて, ています → てます.",
+        "A で-re végződő て-alaknál: 読[よ]んでいる → 読[よ]んでる.",
+        "Ez a rövidítés a legkevésbé „laza\": a ～てます udvarias beszélgetésben is megszokott. Írásban azért a teljes alakot használd."
+      ],
+      "tables": [
+        {
+          "caption": "ている → てる",
+          "head": [
+            "Teljes alak",
+            "Rövid alak"
+          ],
+          "rows": [
+            [
+              "まって いる",
+              "まってる"
+            ],
+            [
+              "まって いた",
+              "まってた"
+            ],
+            [
+              "まって いない",
+              "まってない"
+            ],
+            [
+              "まって います",
+              "まってます"
+            ],
+            [
+              "よんで いる",
+              "よんでる"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "何[なに]してるの？",
+          "romaji": "Nani shiteru no?",
+          "hu": "Mit csinálsz?"
+        },
+        {
+          "jp": "今[いま]、本[ほん]を読[よ]んでる。",
+          "romaji": "Ima, hon o yonderu.",
+          "hu": "Most éppen olvasok."
+        },
+        {
+          "jp": "知[し]ってる？",
+          "romaji": "Shitteru?",
+          "hu": "Tudtad?"
+        },
+        {
+          "jp": "雨[あめ]が降[ふ]ってるよ。",
+          "romaji": "Ame ga futteru yo.",
+          "hu": "Esik az eső."
+        },
+        {
+          "jp": "まだ食[た]べてない。",
+          "romaji": "Mada tabetenai.",
+          "hu": "Még nem ettem."
+        },
+        {
+          "jp": "昨日[きのう]、何[なに]してた？",
+          "romaji": "Kinō, nani shiteta?",
+          "hu": "Mit csináltál tegnap?"
+        },
+        {
+          "jp": "今[いま]、駅[えき]で待[ま]ってます。",
+          "romaji": "Ima, eki de mattemasu.",
+          "hu": "Most az állomáson várok."
+        }
+      ]
+    },
+    {
+      "title": "～とく・～どく",
+      "sub": "a ～ておく röviden",
+      "pattern": "ておく → とく · でおく → どく",
+      "body": "A ～ておきます („előre megteszem\", „úgy hagyom\"; 22. lecke) a beszédben összehúzódik: a て és az お egybeolvad.",
+      "more": [
+        "A とく 1. csoportú igeként ragozódik: とく — といた — といて — とかない.",
+        "Kérésként is gyakori: 置[お]いといて („hagyd ott\"), 言[い]っといて („szólj neki előre\")."
+      ],
+      "tables": [
+        {
+          "caption": "ておく → とく",
+          "head": [
+            "Teljes alak",
+            "Rövid alak"
+          ],
+          "rows": [
+            [
+              "かって おく",
+              "かっとく"
+            ],
+            [
+              "して おく",
+              "しとく"
+            ],
+            [
+              "よんで おく",
+              "よんどく"
+            ],
+            [
+              "おいて おいて",
+              "おいといて"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "飲[の]み物[もの]を買[か]っとくね。",
+          "romaji": "Nomimono o kattoku ne.",
+          "hu": "Veszek előre innivalót, jó?"
+        },
+        {
+          "jp": "この本[ほん]、読[よ]んどいて。",
+          "romaji": "Kono hon, yondoite.",
+          "hu": "Ezt a könyvet olvasd el addig!"
+        },
+        {
+          "jp": "予約[よやく]しといたよ。",
+          "romaji": "Yoyaku shitoita yo.",
+          "hu": "Lefoglaltam előre."
+        },
+        {
+          "jp": "そこに置[お]いといて。",
+          "romaji": "Soko ni oitoite.",
+          "hu": "Hagyd csak ott!"
+        }
+      ]
+    },
+    {
+      "title": "～って",
+      "sub": "azt mondta · az a…",
+      "pattern": "と / という / は → って",
+      "body": "A <b>って</b> három dolgot helyettesít: az idéző と-t („azt mondta, hogy\"), a という-t („nevű, az, hogy\") és témajelölőként a は-t.",
+      "more": [
+        "Az idéző と helyén: ～って言[い]った, ～って聞[き]いた. Főnév és な-melléknév után <b>だって</b>: 雨[あめ]だって.",
+        "A mondat végén egyedül is megáll: „azt mondta\" vagy „azt mondják\": 来[こ]ないって.",
+        "A という helyén megnevez vagy rákérdez egy szóra: 「たこやき」って何[なに]？",
+        "A は helyén témát emel ki, gyakran véleménnyel: 日本語[にほんご]って面白[おもしろ]いね.",
+        "A 何[なん]と-ból 何[なん]て lesz: 何[なん]て言[い]ったの？"
+      ],
+      "tables": [
+        {
+          "caption": "A って három szerepe",
+          "head": [
+            "Mit helyettesít?",
+            "Teljes alak",
+            "Beszélt alak"
+          ],
+          "rows": [
+            [
+              "と (idézet)",
+              "こないと いいました。",
+              "こないって いった。"
+            ],
+            [
+              "という (megnevezés)",
+              "すしと いう たべもの",
+              "すしって たべもの"
+            ],
+            [
+              "は (téma)",
+              "にほんごは おもしろいね。",
+              "にほんごって おもしろいね。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "田中[たなか]さんは来[こ]ないって。",
+          "romaji": "Tanaka-san wa konai tte.",
+          "hu": "Tanaka azt mondta, nem jön."
+        },
+        {
+          "jp": "「すし」って何[なん]ですか。",
+          "romaji": "\"Sushi\" tte nan desu ka.",
+          "hu": "Mi az, hogy szusi?"
+        },
+        {
+          "jp": "あした雨[あめ]だって聞[き]いたよ。",
+          "romaji": "Ashita ame da tte kiita yo.",
+          "hu": "Azt hallottam, holnap esni fog."
+        },
+        {
+          "jp": "「たこやき」って食[た]べ物[もの]、知[し]ってる？",
+          "romaji": "\"Takoyaki\" tte tabemono, shitteru?",
+          "hu": "Ismered azt az ételt, hogy takojaki?"
+        },
+        {
+          "jp": "日本語[にほんご]って面白[おもしろ]いね。",
+          "romaji": "Nihongo tte omoshiroi ne.",
+          "hu": "A japán érdekes, ugye?"
+        },
+        {
+          "jp": "先生[せんせい]が明日[あした]テストをするって。",
+          "romaji": "Sensei ga ashita tesuto o suru tte.",
+          "hu": "A tanár azt mondta, holnap dolgozat lesz."
+        },
+        {
+          "jp": "何[なん]て言[い]ったの？",
+          "romaji": "Nan te itta no?",
+          "hu": "Mit mondtál?"
+        }
+      ]
+    },
+    {
+      "title": "じゃ・んだ・わかんない",
+      "sub": "még néhány rövidülés",
+      "pattern": "では → じゃ · のだ → んだ · ら / る → ん",
+      "body": "A beszédben nemcsak az igevégek rövidülnek: néhány gyakori szó és hang is megváltozik. Ezek olyan megszokottak, hogy sokszor észre sem veszed őket.",
+      "more": [
+        "<b>では → じゃ</b>: じゃありません, それじゃ, じゃ、また.",
+        "<b>の → ん</b>: 行[い]くのです → 行[い]くんです.",
+        "<b>ら・る → ん</b>: わからない → わかんない; 何[なに]してるの → 何[なに]してんの.",
+        "Néhány szó nyomatékos vagy lazább alakot kap: やはり → やっぱり; とても → とっても; すみません → すいません."
+      ],
+      "tables": [
+        {
+          "caption": "Teljes és beszélt alak",
+          "head": [
+            "Teljes alak",
+            "Beszélt alak"
+          ],
+          "rows": [
+            [
+              "では ありません",
+              "じゃ ありません"
+            ],
+            [
+              "それでは",
+              "それじゃ"
+            ],
+            [
+              "わからない",
+              "わかんない"
+            ],
+            [
+              "すみません",
+              "すいません"
+            ],
+            [
+              "やはり",
+              "やっぱり"
+            ],
+            [
+              "とても",
+              "とっても"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "これは私[わたし]のじゃありません。",
+          "romaji": "Kore wa watashi no ja arimasen.",
+          "hu": "Ez nem az enyém."
+        },
+        {
+          "jp": "全然[ぜんぜん]わかんない。",
+          "romaji": "Zenzen wakannai.",
+          "hu": "Egyáltalán nem értem."
+        },
+        {
+          "jp": "やっぱり行[い]かない。",
+          "romaji": "Yappari ikanai.",
+          "hu": "Mégsem megyek."
+        },
+        {
+          "jp": "すいません、ちょっといいですか。",
+          "romaji": "Suimasen, chotto ii desu ka.",
+          "hu": "Elnézést, egy pillanatra!"
+        },
+        {
+          "jp": "それじゃ、また来週[らいしゅう]。",
+          "romaji": "Sore ja, mata raishū.",
+          "hu": "Akkor jövő héten találkozunk!"
+        }
+      ]
+    },
+    {
+      "title": "Mikor rövid, mikor teljes?",
+      "sub": "a helyzet dönt",
+      "pattern": "barátok: rövid · udvarias beszéd: részben · írás: teljes",
+      "body": "A rövidítések nem hibák: az anyanyelvűek így beszélnek. De nem mindenhová illenek — azt, hogy melyik alak a jó, a helyzet dönti el.",
+      "more": [
+        "<b>Barátok, család</b>: minden rövid alak természetes.",
+        "<b>Udvarias beszéd</b> (です/ます): néhány rövidítés itt is megszokott — ～てます, ～んです, じゃありません, ～ちゃいました. A なきゃ és a って már túl laza.",
+        "<b>Írás, hivatalos helyzet</b>: teljes alakok. Dolgozatban, hivatalos levélben, állásinterjún ne rövidíts.",
+        "Baráti üzenetben viszont a beszélt alakokat írják."
+      ],
+      "tables": [
+        {
+          "caption": "Ugyanaz a mondat három helyzetben",
+          "head": [
+            "Helyzet",
+            "Mondat"
+          ],
+          "rows": [
+            [
+              "barátnak",
+              "もう いかなきゃ。"
+            ],
+            [
+              "udvarias beszédben",
+              "もう いかないと いけません。"
+            ],
+            [
+              "írásban",
+              "もう いかなければ なりません。"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "jp": "今[いま]、何[なに]してる？",
+          "romaji": "Ima, nani shiteru?",
+          "hu": "Mit csinálsz éppen? (barátnak)"
+        },
+        {
+          "jp": "今[いま]、何[なに]をしていますか。",
+          "romaji": "Ima, nani o shite imasu ka.",
+          "hu": "Mit csinál most? (udvariasan)"
+        },
+        {
+          "jp": "教科書[きょうかしょ]を忘[わす]れちゃいました。",
+          "romaji": "Kyōkasho o wasurechaimashita.",
+          "hu": "Otthon felejtettem a tankönyvet. (udvarias beszédben)"
+        },
+        {
+          "jp": "教科書[きょうかしょ]を忘[わす]れてしまいました。",
+          "romaji": "Kyōkasho o wasurete shimaimashita.",
+          "hu": "Sajnos otthon felejtettem a tankönyvet. (hivatalosan, írásban)"
+        }
+      ],
+      "tip": "Előbb értsd meg mindet; használni azokat kezdd, amelyeket a barátaidtól hallasz."
+    }
+  ],
+  "phrases": [
+    {
+      "jp": "もう帰[かえ]らなきゃ。",
+      "romaji": "Mō kaeranakya.",
+      "hu": "Ideje hazaindulnom."
+    },
+    {
+      "jp": "しまった！",
+      "romaji": "Shimatta!",
+      "hu": "Jaj, a csudába!",
+      "note": "A ～てしまう igéjéből: „megtörtént a baj\"."
+    },
+    {
+      "jp": "どうしちゃったの？",
+      "romaji": "Dō shichatta no?",
+      "hu": "Hát veled meg mi lett?"
+    },
+    {
+      "jp": "遅[おく]れちゃだめだよ。",
+      "romaji": "Okurecha dame da yo.",
+      "hu": "El ne késs!"
+    },
+    {
+      "jp": "知[し]らなかった。",
+      "romaji": "Shiranakatta.",
+      "hu": "Nem tudtam."
+    },
+    {
+      "jp": "わかってるよ。",
+      "romaji": "Wakatteru yo.",
+      "hu": "Tudom én!"
+    },
+    {
+      "jp": "何[なん]だって？",
+      "romaji": "Nan da tte?",
+      "hu": "Micsoda?!"
+    },
+    {
+      "jp": "ちょっと待[ま]ってて。",
+      "romaji": "Chotto mattete.",
+      "hu": "Várj egy kicsit!",
+      "note": "待[ま]っていて → 待[ま]ってて."
+    },
+    {
+      "jp": "やっちゃった。",
+      "romaji": "Yatchatta.",
+      "hu": "Hoppá, ezt elrontottam."
+    },
+    {
+      "jp": "そうなんだって。",
+      "romaji": "Sō na n da tte.",
+      "hu": "Állítólag így van."
+    }
+  ],
+  "words": [
+    {
+      "title": "„Kell\" és „tilos\" — beszélt alakok",
+      "items": [
+        {
+          "jp": "なくちゃ",
+          "romaji": "nakucha",
+          "hu": "kell (← なくては)"
+        },
+        {
+          "jp": "なきゃ",
+          "romaji": "nakya",
+          "hu": "kell (← なければ)"
+        },
+        {
+          "jp": "ないと",
+          "romaji": "nai to",
+          "hu": "kell (← ないといけない)"
+        },
+        {
+          "jp": "ちゃだめ",
+          "romaji": "cha dame",
+          "hu": "nem szabad (← てはだめ)"
+        },
+        {
+          "jp": "じゃだめ",
+          "romaji": "ja dame",
+          "hu": "nem szabad (← ではだめ)"
+        },
+        {
+          "jp": "だめ",
+          "romaji": "dame",
+          "hu": "nem jó, tilos"
+        }
+      ]
+    },
+    {
+      "title": "Rövidült alakok",
+      "items": [
+        {
+          "jp": "ちゃう",
+          "romaji": "chau",
+          "hu": "← てしまう"
+        },
+        {
+          "jp": "じゃう",
+          "romaji": "jau",
+          "hu": "← でしまう"
+        },
+        {
+          "jp": "てる",
+          "romaji": "teru",
+          "hu": "← ている"
+        },
+        {
+          "jp": "とく",
+          "romaji": "toku",
+          "hu": "← ておく"
+        },
+        {
+          "jp": "って",
+          "romaji": "tte",
+          "hu": "← と / という / は"
+        },
+        {
+          "jp": "じゃ",
+          "romaji": "ja",
+          "hu": "← では"
+        },
+        {
+          "jp": "んだ",
+          "romaji": "n da",
+          "hu": "← のだ"
+        }
+      ]
+    },
+    {
+      "title": "Hangváltozatok és a párbeszéd szavai",
+      "items": [
+        {
+          "jp": "やっぱり",
+          "romaji": "yappari",
+          "hu": "mégis; ahogy gondoltam (← やはり)"
+        },
+        {
+          "jp": "すいません",
+          "romaji": "suimasen",
+          "hu": "elnézést (← すみません)"
+        },
+        {
+          "jp": "とっても",
+          "romaji": "tottemo",
+          "hu": "nagyon (← とても)"
+        },
+        {
+          "jp": "そっか",
+          "romaji": "sokka",
+          "hu": "ja, értem (← そうか)"
+        },
+        {
+          "jp": "そのまま",
+          "romaji": "sono mama",
+          "hu": "úgy, ahogy van"
+        },
+        {
+          "jp": "急[いそ]ぎます",
+          "romaji": "isogimasu",
+          "hu": "siet"
+        },
+        {
+          "jp": "閉[し]まります",
+          "romaji": "shimarimasu",
+          "hu": "bezár, becsukódik"
+        },
+        {
+          "jp": "出[だ]します",
+          "romaji": "dashimasu",
+          "hu": "bead, lead"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    {
+      "title": "A tankönyv és az utca",
+      "text": "Aki csak tankönyvből tanult, az első japán baráti beszélgetésben meglepődik: alig ért valamit, pedig a szavakat ismeri. Az ok a rövidítés. Fordítva is igaz: aki animéből tanult, az túl lazán beszél, és nem veszi észre, hogy a tanárával, egy eladóval vagy egy idősebb emberrel ez udvariatlan. A jó nyelvtudáshoz mindkét réteg kell — és annak ismerete, melyik hová való."
+    },
+    {
+      "title": "Az üzenetek nyelve",
+      "text": "A csevegőprogramokban a japánok úgy írnak, ahogy beszélnek: rövid alakokkal, mondatvégi szócskákkal, sok matricával. Japánban a legelterjedtebb üzenetküldő a LINE. Egy barátnak írt üzenetben a 行[い]かなきゃ vagy a 寝[ね]ちゃった teljesen természetes; ugyanez egy tanárnak vagy munkahelyi címzettnek írva már nem illik — oda teljes, udvarias alakok kellenek."
+    },
+    {
+      "title": "Kiotó és Oszaka hangja",
+      "text": "A rövidítések tájanként is mások. Kiotó és Oszaka vidékén, a Kanszai régióban a tagadás ～ない helyett gyakran ～へん (わからへん: „nem értem\"), a だめ helyett あかん hangzik, a 本当[ほんとう] helyett ほんま, a köszönet pedig おおきに. Ezeket nem kell használnod, de ha arra jársz, jó tudni, hogy nem egy másik nyelvet hallasz: csak a japán egyik színét."
+    }
+  ],
+  "reading": {
+    "title": "ユイからのメッセージ",
+    "titleHu": "Üzenetek Juitól",
+    "text": [
+      {
+        "jp": "ユイ「アンナ、今[いま]何[なに]してる？」",
+        "hu": "Jui: „Anna, mit csinálsz most?\""
+      },
+      {
+        "jp": "アンナ「宿題[しゅくだい]してる。あしたまでに出[だ]さなきゃ。」",
+        "hu": "Anna: „Házit írok. Holnapig be kell adnom.\""
+      },
+      {
+        "jp": "ユイ「わたしはもう終[お]わっちゃった。」",
+        "hu": "Jui: „Én már végeztem vele.\""
+      },
+      {
+        "jp": "アンナ「いいなあ。三番[さんばん]の問題[もんだい]がぜんぜんわかんない。」",
+        "hu": "Anna: „De jó neked. A hármas feladatot egyáltalán nem értem.\""
+      },
+      {
+        "jp": "ユイ「先生[せんせい]が、辞書[じしょ]を使[つか]っちゃいけないって言[い]ってたよ。」",
+        "hu": "Jui: „A tanár azt mondta, nem szabad szótárt használni.\"",
+        "par": true
+      },
+      {
+        "jp": "アンナ「そっか。じゃ、もう少[すこ]し考[かんが]えてみる。」",
+        "hu": "Anna: „Értem. Akkor még gondolkodom rajta egy kicsit.\""
+      },
+      {
+        "jp": "ユイ「あした雨[あめ]だって。かさ、かばんに入[い]れとくといいよ。」",
+        "hu": "Jui: „Azt mondják, holnap esik. Érdemes előre betenned az esernyőt a táskádba.\"",
+        "par": true
+      },
+      {
+        "jp": "アンナ「ありがとう。今[いま]入[い]れとく。じゃ、またあした。」",
+        "hu": "Anna: „Köszi. Most beteszem. Akkor holnap találkozunk.\""
+      }
+    ],
+    "words": [
+      {
+        "jp": "メッセージ",
+        "hu": "üzenet"
+      },
+      {
+        "jp": "宿題[しゅくだい]を出[だ]します",
+        "hu": "beadja a házit"
+      },
+      {
+        "jp": "三番[さんばん]の問題[もんだい]",
+        "hu": "a hármas feladat"
+      },
+      {
+        "jp": "そっか",
+        "hu": "értem (közvetlen)"
+      },
+      {
+        "jp": "考[かんが]えます",
+        "hu": "gondolkodik"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mit csinál éppen Anna?",
+        "a": "Házit ír",
+        "wrong": [
+          "Szótárt keres",
+          "Esernyőt pakol",
+          "Juinál vendégeskedik"
+        ],
+        "why": "宿題[しゅくだい]してる: a してる a している rövidült, beszélt alakja."
+      },
+      {
+        "q": "Meddig kell beadni a házit?",
+        "a": "Holnapig",
+        "wrong": [
+          "Ma estig",
+          "Jövő hétig",
+          "Már tegnap kellett volna"
+        ],
+        "why": "あしたまでに出[だ]さなきゃ: a ～なきゃ a ～なければなりません rövidülése („muszáj\")."
+      },
+      {
+        "q": "Mit mondott a tanár?",
+        "a": "Hogy nem szabad szótárt használni",
+        "wrong": [
+          "Hogy a hármas feladat nem kötelező",
+          "Hogy holnap elmarad az óra",
+          "Hogy mindenki hozzon esernyőt"
+        ],
+        "why": "使[つか]っちゃいけないって言[い]ってたよ: ～ちゃいけない = ～てはいけない, a って az idézet jele."
+      },
+      {
+        "q": "Mit tanácsol Jui a végén?",
+        "a": "Hogy Anna tegye be előre az esernyőt",
+        "wrong": [
+          "Hogy Anna kérjen segítséget a tanártól",
+          "Hogy Anna hagyja ki a hármas feladatot",
+          "Hogy Anna feküdjön le korán"
+        ],
+        "why": "かばんに入[い]れとくといいよ: a ～とく a ～ておく rövidülése („előre megtenni\")."
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "point": 1,
+      "q": "„Most már haza kell mennem.\" Mi hiányzik?",
+      "jp": "もう帰[かえ]ら＿いけません。",
+      "a": "なくては",
+      "wrong": [
+        "なくても",
+        "ないで",
+        "なくて"
+      ],
+      "why": "Kell: なくては + いけません."
+    },
+    {
+      "point": 2,
+      "q": "Minek a rövid alakja: 行[い]かなくちゃ",
+      "a": "行[い]かなくては(いけない)",
+      "wrong": [
+        "行[い]かなくてもいい",
+        "行[い]かないでください",
+        "行[い]ってはいけない"
+      ],
+      "why": "なくては → なくちゃ."
+    },
+    {
+      "point": 2,
+      "q": "Mit jelent: 早[はや]く起[お]きなきゃ。",
+      "a": "Korán kell kelnem.",
+      "wrong": [
+        "Nem kell korán kelnem.",
+        "Nem szabad korán kelnem.",
+        "Korán keltem."
+      ],
+      "why": "なきゃ = なければ(ならない): kell."
+    },
+    {
+      "point": 3,
+      "q": "Minek a rövid alakja: 食[た]べちゃいけません",
+      "a": "食[た]べてはいけません",
+      "wrong": [
+        "食[た]べてしまいます",
+        "食[た]べなくてはいけません",
+        "食[た]べてもいいです"
+      ],
+      "why": "ては → ちゃ."
+    },
+    {
+      "point": 4,
+      "q": "Minek a rövid alakja: 食[た]べちゃった",
+      "a": "食[た]べてしまった",
+      "wrong": [
+        "食[た]べてはいけない",
+        "食[た]べていた",
+        "食[た]べなくちゃ"
+      ],
+      "why": "てしまった → ちゃった."
+    },
+    {
+      "point": 4,
+      "q": "Mi a 飲[の]んでしまった beszélt alakja?",
+      "a": "飲[の]んじゃった",
+      "wrong": [
+        "飲[の]んちゃった",
+        "飲[の]みちゃった",
+        "飲[の]んでた"
+      ],
+      "why": "でしまった → じゃった."
+    },
+    {
+      "point": 5,
+      "q": "Minek a rövid alakja: 読[よ]んでる",
+      "a": "読[よ]んでいる",
+      "wrong": [
+        "読[よ]んでくる",
+        "読[よ]んである",
+        "読[よ]んでおく"
+      ],
+      "why": "ている → てる."
+    },
+    {
+      "point": 7,
+      "q": "Mit jelent: 田中[たなか]さんは来[こ]ないって。",
+      "a": "Tanaka azt mondta, nem jön.",
+      "wrong": [
+        "Tanaka nem jöhet.",
+        "Tanaka ne jöjjön!",
+        "Tanaka vajon jön?"
+      ],
+      "why": "A mondat végi って = と言[い]っていました."
+    },
+    {
+      "point": 9,
+      "q": "Hol használod ezeket a rövid alakokat?",
+      "a": "Barátok, család között, kötetlen beszédben.",
+      "wrong": [
+        "Hivatalos levélben.",
+        "Tanárral, főnökkel beszélve.",
+        "Vizsgadolgozatban."
+      ],
+      "why": "A rövidítések bizalmas stílusúak; udvarias helyzetben a teljes alak kell."
+    },
+    {
+      "point": 3,
+      "q": "„Itt nem szabad játszani!\" (baráti) Mi hiányzik?",
+      "jp": "ここで＿いけないよ。",
+      "a": "遊[あそ]んじゃ",
+      "wrong": [
+        "遊[あそ]んちゃ",
+        "遊[あそ]びちゃ",
+        "遊[あそ]んで"
+      ],
+      "why": "遊[あそ]んでは → 遊[あそ]んじゃ."
+    },
+    {
+      "point": 2,
+      "q": "Minek a rövid alakja: もう寝[ね]ないと。",
+      "a": "寝[ね]ないといけない",
+      "wrong": [
+        "寝[ね]ないでください",
+        "寝[ね]ないと思[おも]う",
+        "寝[ね]ないほうがいい"
+      ],
+      "why": "A ～ないと után az いけない marad el: „kell\"."
+    },
+    {
+      "point": 3,
+      "q": "Mi a 読[よ]んではいけない beszélt alakja?",
+      "a": "読[よ]んじゃいけない",
+      "wrong": [
+        "読[よ]んちゃいけない",
+        "読[よ]みちゃいけない",
+        "読[よ]んでちゃいけない"
+      ],
+      "why": "では → じゃ."
+    },
+    {
+      "point": 6,
+      "q": "Minek a rövid alakja: 買[か]っとく",
+      "a": "買[か]っておく",
+      "wrong": [
+        "買[か]っている",
+        "買[か]ってしまう",
+        "買[か]ってくる"
+      ],
+      "why": "ておく → とく."
+    },
+    {
+      "point": 4,
+      "q": "Mit jelent: バスが行[い]っちゃった。",
+      "a": "Elment a busz (sajnos).",
+      "wrong": [
+        "Elmegyek busszal.",
+        "A busz még nem ment el.",
+        "Busszal kell mennem."
+      ],
+      "why": "行[い]ってしまった → 行[い]っちゃった."
+    },
+    {
+      "point": 5,
+      "q": "Mi a まだ食[た]べていない beszélt alakja?",
+      "a": "まだ食[た]べてない",
+      "wrong": [
+        "まだ食[た]べちゃない",
+        "まだ食[た]べとない",
+        "まだ食[た]べなきゃ"
+      ],
+      "why": "ていない → てない: az い kiesik."
+    },
+    {
+      "point": 7,
+      "q": "Mit helyettesít a って: 日本語[にほんご]って面白[おもしろ]いね。",
+      "a": "A は témajelölőt.",
+      "wrong": [
+        "Az idéző と-t.",
+        "A を tárgyjelölőt.",
+        "A の birtokjelölőt."
+      ],
+      "why": "Itt a って témát emel ki."
+    },
+    {
+      "point": 8,
+      "q": "Minek a beszélt alakja: わかんない",
+      "a": "わからない",
+      "wrong": [
+        "わかれない",
+        "わかりたい",
+        "わかっていない"
+      ],
+      "why": "A ら hang ん-re rövidül."
+    },
+    {
+      "point": 9,
+      "q": "Állásinterjún vagy. Melyik illik?",
+      "a": "毎日[まいにち]練習[れんしゅう]しなければなりません。",
+      "wrong": [
+        "毎日[まいにち]練習[れんしゅう]しなきゃ。",
+        "毎日[まいにち]練習[れんしゅう]しなくちゃ。",
+        "毎日[まいにち]練習[れんしゅう]しないと。"
+      ],
+      "why": "Hivatalos helyzetben a teljes alak a helyes."
+    },
+    {
+      "point": 7,
+      "q": "Mit jelent: 先生[せんせい]が明日[あした]テストをするって。",
+      "a": "A tanár azt mondta, holnap dolgozat lesz.",
+      "wrong": [
+        "A tanár holnap dolgozatot ír.",
+        "Holnap a tanárnak kell dolgozatot írnia.",
+        "Kérdezd meg a tanárt a dolgozatról!"
+      ],
+      "why": "A mondat végi って: „azt mondta, hogy…\"."
+    },
+    {
+      "point": 5,
+      "q": "Melyik rövid alak megszokott udvarias beszédben is?",
+      "a": "待[ま]ってます",
+      "wrong": [
+        "行[い]かなきゃ",
+        "来[こ]ないって",
+        "わかんない"
+      ],
+      "why": "A ～てます udvarias beszélgetésben is elfogadott."
+    }
+  ]
+}
