@@ -13,10 +13,10 @@ it('Ragozás: belépő sor, képernyő, gépelős és választós kör, napló, 
   const ja = win.appData.japanese;
   const today = api.todayKey();
   api.setMode('japanese');
-  api.showScreen('modules');
+  api.showScreen('dashboard'); api.setPracticeView('modules');
 
-  // A belépő kártya a Modulok fülön, a Nyelvtan után
-  const entry = doc.querySelector('#mod-body .conj-entry-btn');
+  // A belépő kártya a Gyakorlás Modulok nézetében, a Nyelvtan után
+  const entry = doc.querySelector('#practice-modules .conj-entry-btn');
   expect(entry.getAttribute('onclick')).toBe('openConjScreen()');
   expect(text(entry)).toContain('Ragozás');
 
@@ -92,11 +92,11 @@ it('Ragozás: belépő sor, képernyő, gépelős és választós kör, napló, 
   // Begyakorolt: 3 egymás utáni helyes
   ['a', 'b', 'c'].forEach(() => api.recordConjAnswer('たべる', 'te', 'te', true));
   expect(api.conjLevel('たべる|te')).toBe('mastered');
-  api.showScreen('modules');
-  expect(text(doc.querySelector('#mod-body .conj-entry-btn'))).toMatch(/\d+ alak begyakorolva/);
+  api.showScreen('dashboard'); api.setPracticeView('modules');
+  expect(text(doc.querySelector('#practice-modules .conj-entry-btn'))).toMatch(/\d+ alak begyakorolva/);
 
   // Angol módban nem indul, és nincs belépő
   api.setMode('english');
   expect(api.startConjRound()).toBe(false);
-  expect(doc.querySelector('#mod-body .conj-entry-btn')).toBeNull();
+  expect(doc.querySelector('#practice-modules .conj-entry-btn')).toBeNull();
 });

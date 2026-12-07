@@ -5,7 +5,7 @@ import { appData, currentMode, diffOrder, state } from '../core/state.js';
 import { saveStats, saveWords } from '../core/storage.js';
 import { introducedDate, isLearnedWord, isStartedWord } from '../goal/jlpt.js';
 import { isKanjiReady, knownRadicals } from '../goal/radical-path.js';
-import { REVIEW_BATCH_SIZE } from '../srs/schedule.js';
+import { REVIEW_BATCH_SIZE, dueForecast } from '../srs/schedule.js';
 
 /* ══════════════════════════════════════════════════════
    V13: NAPI SZOKÁS MOTOR – új szavak, napi cél, mai ismétlés
@@ -180,4 +180,21 @@ function markWordIntroduced(word) {
   saveStats();
 }
 
-export { _lastActivityTs, ACTIVE_BREAK_S, ACTIVE_GAP_CAP_S, DAILY_LOG_MAX_DAYS, DEFAULT_DAILY_GOAL, describePoolSource, getCurrentLessonProgress, getDailyGoal, getNewWordPool, getReviewBatch, getTodayWords, hasPoolFilters, isNewWord, LEARN_BATCH_SIZE, logActivity, markWordIntroduced, REVIEW_BATCH_OPTIONS, REVIEW_STYLES, getReviewStyle };
+// V13.155: a mai teendők adatai egy helyen: a Kezdőlap fő gombjai és a Gyakorlás Szavak nézetének indítósorai
+// ugyanebből számolnak (esedékes ismétlés és a mostani adag, a napi penzum és a következő új adag, percben is)
+function todayPlan() {
+  const goal = getDailyGoal();
+  const learnedToday = getTodayWords().length;
+  const pool = getNewWordPool();
+  const forecast = dueForecast(state.words);
+  const due = forecast.due;
+  const batch = Math.min(due, getReviewBatch());
+  const goalReached = learnedToday >= goal;
+  const nextBatch = Math.max(0, Math.min(goal - learnedToday, LEARN_BATCH_SIZE, pool.length));
+  return {
+    goal, learnedToday, goalReached, pool, forecast, due, batch, nextBatch,
+    reviewMins: Math.max(1, Math.round(batch * 0.2)), learnMins: Math.max(1, Math.round(nextBatch * 0.5))
+  };
+}
+
+export { _lastActivityTs, ACTIVE_BREAK_S, ACTIVE_GAP_CAP_S, DAILY_LOG_MAX_DAYS, DEFAULT_DAILY_GOAL, describePoolSource, getCurrentLessonProgress, getDailyGoal, getNewWordPool, getReviewBatch, getTodayWords, hasPoolFilters, todayPlan, isNewWord, LEARN_BATCH_SIZE, logActivity, markWordIntroduced, REVIEW_BATCH_OPTIONS, REVIEW_STYLES, getReviewStyle };

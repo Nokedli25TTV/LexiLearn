@@ -943,7 +943,7 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
   bottom: calc(var(--nav-gap) + var(--safe-b));
   z-index: 150;
   display: grid;
-  grid-template-columns: repeat(5, 1fr); /* V13.155: Modulok fül */
+  grid-template-columns: repeat(4, 1fr);
   height: var(--nav-h);
   padding: 6px;
   border-radius: 999px;
@@ -953,7 +953,7 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
   top: 6px;
   bottom: 6px;
   left: 6px;
-  width: calc((100% - 12px) / 5);
+  width: calc((100% - 12px) / 4);
   border-radius: 999px;
   background: var(--glass-lens);
   box-shadow: inset 0 1px 0 var(--glass-highlight), 0 1px 4px oklch(0.2 0.02 165 / 0.12);
@@ -990,7 +990,7 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
   .bottom-nav {
     left: 50%;
     right: auto;
-    width: 500px;
+    width: 420px;
     bottom: 18px;
     transform: translateX(-50%);
   }
@@ -1103,23 +1103,28 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
 @media (hover: hover) { .lesson-test-btn:hover { border-color: var(--primary-h); } }
 .lesson-test-btn.is-closed .lesson-hard-main { color: var(--text); }
 .lesson-tools-slot .lesson-hard-btn:first-child { margin-top: 12px; }
-/* V13.154: a modulok kártyái a NihonCore Modulok oldalának mintájára: balra a modul kandzsija színes csempén (zöld
-   vagy korall), jobbra a kategória kis nagybetűkkel, a cím, két sorban a leírás, alatta a haladás a haladás
-   zöldjével. V13.155 óta a Modulok fülön (#screen-modules); széles kijelzőn két kártya egymás mellett. */
-.module-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; margin-top: 16px; }
-.mod-intro { margin: 14px 0 0; }
-.modules-page { max-width: 760px; } /* széles kijelzőn két kártya egymás mellett */
+/* V13.154: a modulok kártyái a NihonCore Modulok oldalának mintájára: balra a modul kandzsija színes csempén, jobbra
+   a kategória kis nagybetűkkel, a cím, két sorban a leírás, alatta a haladás a haladás zöldjével, a szélén nyíl.
+   V13.155: a Gyakorlás fül Modulok nézetében; modulonként saját csempeszín (zöld, korall, kék, lila, borostyán),
+   hogy sok modul mellett is megkülönböztethetők legyenek. Széles oszlopban két kártya egymás mellett. */
+:root { --mod-blue-bg: #e3eefc; --mod-blue: #1d5fbf; --mod-violet-bg: #efe8fb; --mod-violet: #6a3fb5; --mod-amber-bg: #fcefd2; --mod-amber: #865600; }
+[data-theme="dark"] { --mod-blue-bg: rgba(88, 166, 255, 0.15); --mod-blue: #79b8ff; --mod-violet-bg: rgba(167, 139, 250, 0.16); --mod-violet: #bba6ff; --mod-amber-bg: rgba(244, 183, 64, 0.14); --mod-amber: #f2c46b; }
+.module-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
 .module-card {
-  width: 100%; display: grid; grid-template-columns: 52px minmax(0, 1fr); align-content: start; column-gap: 14px; row-gap: 2px;
+  width: 100%; display: grid; grid-template-columns: 52px minmax(0, 1fr) 18px; align-content: start; column-gap: 14px; row-gap: 2px;
   padding: 16px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface);
   color: var(--text); font-family: 'Nunito', sans-serif; text-align: left; cursor: pointer;
   transition: border-color 0.18s, transform 140ms var(--ease-out);
 }
 .module-card > * { grid-column: 2; min-width: 0; }
 .module-card > .module-icon { grid-column: 1; grid-row: 1 / span 4; }
+.module-card > .module-chev { grid-column: 3; grid-row: 1 / span 4; align-self: center; color: var(--text-3); }
 .module-icon { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 14px; font-size: 26px; font-weight: 700; line-height: 1; }
 .module-icon.is-green { background: var(--primary-dim); color: var(--primary-h); }
 .module-icon.is-coral { background: var(--accent-dim); color: var(--accent-h); }
+.module-icon.is-blue { background: var(--mod-blue-bg); color: var(--mod-blue); }
+.module-icon.is-violet { background: var(--mod-violet-bg); color: var(--mod-violet); }
+.module-icon.is-amber { background: var(--mod-amber-bg); color: var(--mod-amber); }
 .module-phase { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); }
 .module-title { font-size: 17px; font-weight: 900; line-height: 1.3; color: var(--text); }
 .module-desc {
@@ -1131,6 +1136,51 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
 @media (hover: hover) { .module-card:hover { border-color: var(--primary-h); } }
 .module-card:focus-visible { outline: 2px solid var(--primary-h); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .module-card { transition: none; } .module-card:active { transform: none; } }
+
+/* V13.155: a Gyakorlás fül két nézete. Felül teljes szélességű kétállású választó (Szavak, Modulok; csak japán
+   módban). A Szavak nézet teteje: a lecke kártyája (választó gomb, alatta a megtanult szavak sávja), a kiválasztott
+   lecke sorai, majd két alacsony indítósor (Ismétlés korallban, Új szavak a haladás halvány zöldjén), utánuk a
+   keresés és a szólista. A Modulok nézetben a dokk rejtve (a kijelölés a szólistához tartozik). */
+.practice-views { margin-bottom: 14px; }
+.practice-views button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; font-size: 15px; }
+.practice-views button svg { flex: none; }
+.practice-views button.active { color: var(--primary-h); }
+.practice-modules .pv-intro { margin: 0 0 12px; font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--text-2); }
+#screen-dashboard.is-modules .lib-aside { display: none; }
+@media (min-width: 961px) { #screen-dashboard.is-modules .lib { grid-template-columns: minmax(0, 1fr); max-width: 820px; } }
+.pl-pick {
+  width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto 20px; align-items: center; column-gap: 10px; row-gap: 9px;
+  padding: 11px 12px 12px 14px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface);
+  color: var(--text); font-family: 'Nunito', sans-serif; text-align: left; cursor: pointer;
+}
+.pl-main { min-width: 0; }
+.pl-main b { display: block; font-size: 16px; font-weight: 900; line-height: 1.25; }
+.pl-main small { display: block; font-size: 13px; font-weight: 600; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-count { font-size: 13px; font-weight: 700; color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pl-count b { font-size: 15px; font-weight: 900; color: var(--primary-h); }
+.pl-pick > svg { color: var(--text-2); }
+.pl-pick .lesson-progress { grid-column: 1 / -1; height: 6px; }
+@media (hover: hover) { .pl-pick:hover { border-color: var(--text-3); } }
+.pl-pick:focus-visible { outline: 2px solid var(--primary-h); outline-offset: 2px; }
+.practice-lesson:not(:empty) + .lesson-tools-slot .lesson-hard-btn:first-child { margin-top: 8px; }
+.practice-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 8px 0 14px; }
+.practice-actions:empty { display: none; }
+.pa-row {
+  width: 100%; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  min-height: 58px; padding: 9px 12px; border: 1px solid transparent; border-radius: 16px;
+  font-family: 'Nunito', sans-serif; text-align: left; cursor: pointer; transition: transform 140ms var(--ease-out);
+}
+.pa-head { display: flex; align-items: center; gap: 7px; }
+.pa-head svg { flex: none; }
+.pa-row b { font-size: 15.5px; font-weight: 900; line-height: 1.2; }
+.pa-row small { font-size: 12.5px; font-weight: 700; line-height: 1.3; }
+.pa-row.is-review { background: var(--cta); color: var(--cta-ink); box-shadow: 0 10px 24px -14px var(--cta-glow); }
+.pa-row.is-review small { opacity: 0.82; }
+.pa-row.is-learn { background: var(--primary-dim); color: var(--primary-h); }
+.pa-row.is-learn small { color: var(--text-2); }
+.pa-row:active { transform: scale(0.985); }
+.pa-row:focus-visible { outline: 2px solid var(--primary-h); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .pa-row { transition: none; } .pa-row:active { transform: none; } }
 /* V13.132: a Lecke-zárások belépője a Statisztika Dekiru-fülén, a leckelista fölött */
 .dekiru-tests-slot .lesson-hard-btn { margin: 0 0 14px; }
 /* V13.35: a lecke nyelvtana – semleges sor, alatta a szerkezetek egy sorban, levágva */

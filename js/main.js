@@ -20,6 +20,7 @@ import { closeGrammar, grammarGo, grammarStep, openGrammar, speakGrammar, startC
 import { courseDialogueJp, courseDialoguePlay, courseLinePeek, courseQuickPick, courseSay, toggleCourseRomaji } from './features/course-reader.js';
 import { courseQuizAgain, courseQuizBack, courseQuizGo, courseQuizNext, courseQuizPick, courseQuizPlay, courseQuizRetry, courseQuizShowText, courseQuizSpeak, quitCourseQuiz } from './features/course-quiz.js';
 import { grammarScreenBack, openGrammarScreen, setGrammarTab } from './features/grammar-screen.js';
+import { setPracticeView } from './features/practice-views.js';
 import { practiceHardestConj, practiceHardestGrammar } from './stats/grammar-stats.js';
 import { conjBuildCheck, conjBuildStem, conjBuildSuffix, conjDontKnow, conjHint, conjNext, conjPick, conjPreview, conjQuizDone, conjRetryWrong, conjScreenBack, conjSubmitTyped, openConjScreen, quitConjQuiz, setConjInput, setConjScope, speakConj, startConjRound, toggleConjGroup, toggleConjTheme } from './conj/practice.js';
 import { counterChoose, counterDontKnow, counterHint, counterNext, counterPick, counterPreview, counterQuizDone, counterRetryWrong, counterScreenBack, counterSubmitTyped, openCounterScreen, quitCounterQuiz, setCounterInput, speakCounter, startCounterRound, toggleCounter } from './counter/practice.js';
@@ -54,7 +55,7 @@ import './stats/model.js';
 import { renderDekiruLessonStats, renderStats, switchStatsTab } from './stats/view.js';
 import { practiceWeekWords, shiftWeek, showWeekScreen } from './stats/week.js';
 import './ui/confetti.js';
-import { setMode, showScreen } from './ui/screens.js';
+import { openPracticeModules, setMode, showScreen } from './ui/screens.js';
 import './ui/swipe.js';
 import { initV6Features, toggleTheme } from './ui/theme.js';
 import { initViewportFix } from './ui/viewport-fix.js';
@@ -167,6 +168,8 @@ Object.assign(window, {
   courseDialogueJp, courseDialoguePlay, courseLinePeek, courseQuickPick, courseSay, toggleCourseRomaji, // V13.148: a lecke-olvasó
   startCourseRound, courseQuizAgain, courseQuizBack, courseQuizGo, courseQuizNext, courseQuizPick, courseQuizPlay, courseQuizRetry, courseQuizShowText, courseQuizSpeak, quitCourseQuiz, // V13.149: a lecke körei
   openGrammarScreen,
+  openPracticeModules,
+  setPracticeView,
   grammarScreenBack,
   setGrammarTab,
   practiceHardestConj, practiceHardestGrammar, // V13.146

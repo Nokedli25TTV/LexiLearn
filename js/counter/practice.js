@@ -20,7 +20,7 @@ import { saveSettings, saveStats } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
 import { logActivity } from '../habit/goal.js';
 import { speakWord } from '../practice/tts.js';
-import { showScreen } from '../ui/screens.js';
+import { openPracticeModules, showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
 import { CATEGORIES, COUNTERS } from './data.js';
 import { Article, NUMS, acceptedFor, counterMistake, counterOf, counterOk, diagnose, explainChange, interpretAnswer, irregular, itemsOf, options, reading, written } from './engine.js';
@@ -128,7 +128,7 @@ function buildQuestions(opts = cnOpts(), count = ROUND_SIZE) {
 /* ── A Számlálók képernyő ────────────────────────────────── */
 
 function openCounterScreen() { showScreen('counter'); }
-function counterScreenBack() { showScreen('modules'); } // V13.155: a Modulok fülre
+function counterScreenBack() { openPracticeModules(); } // V13.155: a Gyakorlás Modulok nézetébe
 
 function toggleCounter(cid) {
   if (!COUNTER_IDS.includes(cid)) return;
@@ -240,7 +240,7 @@ function counterEntryHtml() {
   const mastered = d ? Object.keys(d.items || {}).filter(id => levelOf(id) === 'mastered').length : 0;
   // V13.154: modulkártya (a NihonCore Modulok oldalának mintájára)
   return moduleCardHtml({
-    cls: 'counter-entry-btn', onclick: 'openCounterScreen()', icon: '数', tone: 'green', phase: 'Számolás', title: 'Számlálók',
+    cls: 'counter-entry-btn', onclick: 'openCounterScreen()', icon: '数', tone: 'blue', phase: 'Számolás', title: 'Számlálók',
     desc: '本, 枚, 冊, 人 és a többi: az olvasatok 1-től 10-ig.',
     meta: mastered ? `${mastered} olvasat begyakorolva · ${COUNTERS.length} számlálószó` : `JLPT N5–N3 · ${COUNTERS.length} számlálószó`
   });

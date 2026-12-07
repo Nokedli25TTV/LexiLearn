@@ -19,7 +19,7 @@ import { saveSettings, saveStats } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
 import { logActivity } from '../habit/goal.js';
 import { speakWord } from '../practice/tts.js';
-import { showScreen } from '../ui/screens.js';
+import { openPracticeModules, showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
 import { DT_CATEGORIES, DT_ITEMS } from './data.js';
 import { dtAccepted, dtBuildOptions, dtBuildable, dtCategory, dtDiagnose, dtExplain, dtItem, dtItemsIn, dtMatch, dtOptions } from './engine.js';
@@ -122,7 +122,7 @@ function buildQuestions(opts = dtOpts(), count = ROUND_SIZE) {
 /* ── A Dátum és idő képernyő ─────────────────────────────── */
 
 function openDatetimeScreen() { showScreen('datetime'); }
-function datetimeScreenBack() { showScreen('modules'); } // V13.155: a Modulok fülre
+function datetimeScreenBack() { openPracticeModules(); } // V13.155: a Gyakorlás Modulok nézetébe
 
 function toggleDtCategory(cat) {
   if (!CAT_IDS.includes(cat)) return;
@@ -232,7 +232,7 @@ function datetimeEntryHtml() {
   const mastered = masteredCount();
   // V13.154: modulkártya (a NihonCore Modulok oldalának mintájára)
   return moduleCardHtml({
-    cls: 'datetime-entry-btn', onclick: 'openDatetimeScreen()', icon: '時', tone: 'green', phase: 'Naptár és óra', title: 'Dátum és idő',
+    cls: 'datetime-entry-btn', onclick: 'openDatetimeScreen()', icon: '時', tone: 'violet', phase: 'Naptár és óra', title: 'Dátum és idő',
     desc: 'Hónapok, napok, időpontok és évek, sok rendhagyó olvasattal.',
     meta: mastered ? `${mastered} kifejezés begyakorolva · ${DT_ITEMS.length} kifejezés` : `JLPT N5 · ${DT_ITEMS.length} kifejezés`
   });

@@ -25,7 +25,8 @@ it('minden inline eseménykezelő létező window függvényt hív', async () =>
 
   api.setMode('japanese');
   const ja = win.appData.japanese;
-  for (const screen of ['home', 'dashboard', 'modules', 'stats', 'profile', 'grammar']) { api.showScreen(screen); snap(); }
+  for (const screen of ['home', 'dashboard', 'stats', 'profile', 'grammar']) { api.showScreen(screen); snap(); }
+  api.showScreen('dashboard'); api.setPracticeView('modules'); snap(); api.setPracticeView('words'); // V13.155: a Modulok nézet kártyái
   api.showScreen('dashboard');
   for (const menu of ['lesson', 'status', 'day', 'tags', 'diff', 'list', 'sort']) { api.toggleFilterMenu(menu); snap(); api.closeFilterMenu(); }
   api.toggleDockSettings(true); snap(); api.toggleDockSettings(false);

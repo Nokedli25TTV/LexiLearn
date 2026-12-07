@@ -33,7 +33,7 @@ const STATIC_ASSETS = [
   './js/core/counters.js', // V13.32
   './js/features/word-info.js', // V13.33
   './js/features/grammar.js', // V13.35
-  './js/features/modules-screen.js', // V13.155
+  './js/features/practice-views.js', // V13.155
   './js/features/course.js',
   './js/features/course-reader.js', // V13.148
   './js/features/course-quiz.js', // V13.149

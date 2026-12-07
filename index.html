@@ -124,6 +124,30 @@
         </button>
       </div>
 
+      <!-- V13.155: két nézet egy fülön (japán módban): Szavak (alapból) és Modulok. A váltás csak a nézetet cseréli,
+           a lecke, a szűrők és a kijelölés megmarad (features/practice-views.js) -->
+      <div class="segmented practice-views" id="practice-views" role="tablist" aria-label="Gyakorlás nézete" hidden>
+        <button role="tab" id="pv-words" class="active" aria-selected="true" aria-controls="practice-words" onclick="setPracticeView('words')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 21V5.5"/></svg>
+          Szavak
+        </button>
+        <button role="tab" id="pv-modules" aria-selected="false" aria-controls="practice-modules" onclick="setPracticeView('modules')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+          Modulok
+        </button>
+      </div>
+
+      <!-- V13.155: Modulok nézet: a modulok kártyái (Nyelvtan, Ragozás, Számlálók, Dátum és idő, Lecke-zárások) -->
+      <div class="practice-modules" id="practice-modules" role="tabpanel" aria-labelledby="pv-modules" hidden></div>
+
+      <!-- V13.155: Szavak nézet: felül a lecke (választó és haladás), a lecke sorai, az Ismétlés és az Új szavak,
+           alatta a keresés, a szűrők és a szólista -->
+      <div class="practice-words" id="practice-words" role="tabpanel" aria-labelledby="pv-words">
+      <div class="practice-lesson" id="practice-lesson"></div>
+      <!-- V13.35: ha egy lecke van kiválasztva: a lecke nyelvtana és a zárása -->
+      <div class="lesson-tools-slot" id="lesson-tools-slot" hidden></div>
+      <div class="practice-actions" id="practice-actions"></div>
+
       <!-- Keresés + lenyíló szűrő pillák (a menük a #filter-menu-be renderelődnek) -->
       <div class="lib-filters" id="lib-filters">
         <label class="lib-search">
@@ -140,8 +164,6 @@
           <span id="sort-label">A → Z</span>
         </button>
       </div>
-      <!-- V13.35: ha egy lecke van kiválasztva: a lecke nyelvtana és a zárása (V13.155: a modulok a Modulok fülön) -->
-      <div class="lesson-tools-slot" id="lesson-tools-slot" hidden></div>
       <div class="list-toolbar list-toolbar-2">
         <div class="segmented segmented-sm" role="tablist" aria-label="Nézet">
           <button role="tab" id="vtab-words" class="active" aria-selected="true" onclick="switchViewTab('words')">Szavak</button>
@@ -153,6 +175,7 @@
       <div id="word-list-view"><div class="word-list" id="word-list" role="group" aria-label="Szólista"></div></div>
       <div id="sentence-list-view" style="display:none"><div class="sentence-list" id="sentence-list"></div></div>
       <div class="list-sentinel" id="list-sentinel" aria-hidden="true"></div>
+      </div>
 
       <div class="filter-menu" id="filter-menu" role="dialog" aria-modal="false" hidden></div>
     </div>
@@ -335,19 +358,7 @@
   </div>
 </div>
 
-<!-- V13.155: Modulok (alsó menü): a japán mód moduljai kártyákon, a NihonCore Modulok oldalának mintájára;
-     a tartalmat a features/modules-screen.js rajzolja -->
-<main id="screen-modules" class="screen">
-  <div class="profile modules-page">
-    <header class="jl-screen-head">
-      <h1 class="page-title">Modulok</h1>
-      <div class="goal-sub" id="mod-sub"></div>
-    </header>
-    <div id="mod-body"></div>
-  </div>
-</main>
-
-<!-- V13.152: Számlálók (V13.155 óta a Modulok alatt, japán módban): számlálószavak, válaszadás, olvasatok, haladás -->
+<!-- V13.152: Számlálók (V13.155 óta a Gyakorlás Modulok nézetéből, japán módban): számlálószavak, válaszadás, olvasatok, haladás -->
 <div id="screen-counter" class="screen">
   <div class="stats jl-screen lt-screen cj-screen cn-screen">
     <header class="jl-screen-head">
@@ -376,7 +387,7 @@
   </div>
 </div>
 
-<!-- V13.153: Dátum és idő (V13.155 óta a Modulok alatt, japán módban): kategóriák, válaszadás, olvasatok, haladás -->
+<!-- V13.153: Dátum és idő (V13.155 óta a Gyakorlás Modulok nézetéből, japán módban): kategóriák, válaszadás, olvasatok, haladás -->
 <div id="screen-datetime" class="screen">
   <div class="stats jl-screen lt-screen cj-screen cn-screen dt-screen">
     <header class="jl-screen-head">
@@ -779,10 +790,6 @@
   <button class="nav-item" data-screen="dashboard" onclick="showScreen('dashboard')">
     <span class="nav-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="14" rx="2.5"/><path d="M7 3h11.5A2.5 2.5 0 0 1 21 5.5V17"/></svg></span>
     Gyakorlás
-  </button>
-  <button class="nav-item" data-screen="modules" onclick="showScreen('modules')">
-    <span class="nav-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>
-    Modulok
   </button>
   <button class="nav-item" data-screen="stats" onclick="showScreen('stats')">
     <span class="nav-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>

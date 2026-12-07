@@ -130,7 +130,7 @@ function lessonTestsCardHtml() {
   if (!hasLessonTest()) return '';
   const s = lessonTestSummary();
   return moduleCardHtml({
-    cls: 'lesson-tests-card', onclick: 'openLessonTests()', icon: '試', tone: 'coral', phase: 'Számonkérés', title: 'Lecke-zárások',
+    cls: 'lesson-tests-card', onclick: 'openLessonTests()', icon: '試', tone: 'amber', phase: 'Számonkérés', title: 'Lecke-zárások',
     desc: 'Ha egy lecke minden szava megtanult, vegyes körrel lezárod.',
     meta: s.ready ? `${s.closed} lezárva · ${s.ready} zárható most` : `${s.closed} / ${s.lessons} lecke lezárva`
   });

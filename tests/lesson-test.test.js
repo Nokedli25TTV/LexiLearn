@@ -49,7 +49,7 @@ it('Lecke-zárás: csak megtanult lecke, mérés tanítás nélkül, hallás kik
   // Lecke-zárások: lista könyvenként, állapottal
   api.openLessonTests();
   expect(doc.body.dataset.screen).toBe('lessons');
-  expect(doc.querySelector('.bottom-nav [data-screen="modules"]').classList.contains('active')).toBe(true);
+  expect(doc.querySelector('.bottom-nav [data-screen="dashboard"]').classList.contains('active')).toBe(true);
   expect(doc.getElementById('lt-title').textContent).toBe('Lecke-zárások');
   expect(doc.getElementById('lt-back-label').textContent).toBe('Modulok'); // V13.155
   expect(doc.getElementById('lt-back').getAttribute('aria-label')).toBe('Vissza: Modulok');
@@ -194,7 +194,7 @@ it('Lecke-zárás: csak megtanult lecke, mérés tanítás nélkül, hallás kik
   api.finishSession();
   expect(text(doc.getElementById('lt-body'))).toContain('Legutóbb minden szó ült.');
 
-  // Gyakorlás fül: egy lecke kiválasztva → a lecke nyelvtana és a zárás sora; a modulok (V13.155 óta) a Modulok fülön
+  // Gyakorlás fül: egy lecke kiválasztva → a lecke nyelvtana és a zárás sora; a modulok (V13.155 óta) a Modulok nézetben
   api.setLessonFilter('2');
   const slot = doc.getElementById('lesson-tools-slot');
   expect(slot.hidden).toBe(false);
@@ -206,12 +206,14 @@ it('Lecke-zárás: csak megtanult lecke, mérés tanítás nélkül, hallás kik
   expect(text(slot)).toContain(`${lesson3All.length - 1} / ${lesson3All.length} szó megtanult · a záráshoz mind kell`);
   api.setLessonFilter('all');
   expect(slot.hidden).toBe(true);
-  // Modulok fül: a Lecke-zárások kártyája az utolsó, a zárások állásával
-  api.showScreen('modules');
-  const modCards = [...doc.querySelectorAll('#mod-body .module-card')];
+  // Modulok nézet: a Lecke-zárások kártyája az utolsó, a zárások állásával
+  api.showScreen('dashboard');
+  api.setPracticeView('modules');
+  const modCards = [...doc.querySelectorAll('#practice-modules .module-card')];
   expect(modCards.map(b => b.getAttribute('onclick'))).toEqual(['openGrammarScreen()', 'openConjScreen()', 'openCounterScreen()', 'openDatetimeScreen()', 'openLessonTests()']);
   // a 2. lecke első köre 90%-tól lezárta a leckét, alatta zárható maradt
   expect(text(modCards.at(-1).querySelector('.module-meta'))).toBe(pct >= 90 ? '2 / 48 lecke lezárva' : '1 lezárva · 1 zárható most');
+  api.setPracticeView('words');
 
   // Lezárt lecke: a Kezdőlapról eltűnik, a menüben és a Statisztikában "lezárva"
   ja.globalStats.lessonTests['2'] = { date: '2026-09-29', pct: 95, total: lesson2.length, best: 95 };

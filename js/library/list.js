@@ -11,6 +11,7 @@ import { PRACTICE_LEARNED_CORRECT, isLearnedWord } from '../goal/jlpt.js';
 import { UI_ICONS, _openMenu, renderFilterBar, renderFilterMenu } from './menus.js';
 import { showToast } from '../ui/toast.js';
 import { renderLessonTools } from '../practice/lesson-test.js';
+import { renderPracticePanel, renderPracticeViews } from '../features/practice-views.js';
 import { renderKanaPractice } from '../kana/views.js';
 
 /* ══════════════════════════════════════════════════════
@@ -26,6 +27,7 @@ function renderDashboard() {
   renderFilterBar();
   applyFilters();
   renderPracticeDock();
+  renderPracticeViews(); // V13.155: Szavak | Modulok
 }
 
 /* ── Szólista (lapozva) ── */
@@ -52,6 +54,7 @@ function applyFilters() {
   const countLabel = document.getElementById('word-count-label');
   if (countLabel) countLabel.textContent = `${filtered.length.toLocaleString('hu-HU')} ${unitOf()}`;
   renderLessonTools(); // V13.35: egy lecke kiválasztva → nyelvtan és Lecke-zárás
+  renderPracticePanel(); // V13.155: a lecke kártyája és az indítósorok a Szavak nézet tetején
 
   renderActiveList();
   updateSelectAllBtn();

@@ -25,7 +25,7 @@ import { escHtml } from '../core/util.js';
 import { isStartedWord } from '../goal/jlpt.js';
 import { logActivity } from '../habit/goal.js';
 import { speakWord } from '../practice/tts.js';
-import { showScreen } from '../ui/screens.js';
+import { openPracticeModules, showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
 import { GROUPS, accepted, allowedForms, buildOptions, buildable, charDiff, classify, conjBase, conjugate, diagnose, distractors, explain, formsFor, isAdj, split, withKanji } from './engine.js';
 import { CORE_ADJECTIVES } from './adjectives.js';
@@ -201,7 +201,7 @@ function buildQuestions(opts = cjOpts(), count = ROUND_SIZE) {
 /* ── A Ragozás képernyő ──────────────────────────────────── */
 
 function openConjScreen() { showScreen('conj'); }
-function conjScreenBack() { showScreen('modules'); } // V13.155: a Modulok fülre
+function conjScreenBack() { openPracticeModules(); } // V13.155: a Gyakorlás Modulok nézetébe
 
 function toggleConjGroup(key) {
   if (!GROUP_BY_KEY[key]) return;

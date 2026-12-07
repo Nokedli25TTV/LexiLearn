@@ -224,7 +224,7 @@ it('lecke sor a Gyakorlás fülön, betöltés, lapok, gyors kérdés, tartalom,
   expect(await api.openGrammar(99)).toBe(false);
   expect(modal.classList.contains('open')).toBe(false);
 
-  // Több lecke kiválasztva: nincs lecke sor (V13.124); a modulok (V13.155 óta) a Modulok fülön, így a hely üres
+  // Több lecke kiválasztva: nincs lecke sor (V13.124); a modulok (V13.155 óta) a Modulok nézetben, így a hely üres
   api.setLessonFilter('4');
   api.toggleLesson('5');
   expect(slot.querySelector('.lesson-grammar-btn')).toBeNull();

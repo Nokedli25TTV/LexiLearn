@@ -131,7 +131,7 @@ function grammarEntryHtml() {
   const sub = `Elolvasva · ${s.n3.units ? `${part('N3', s.n3)} · ` : ''}${part('Leckék', s.dekiru)}`;
   // V13.154: modulkártya (a NihonCore Modulok oldalának mintájára)
   return moduleCardHtml({
-    cls: 'grammar-entry-btn', onclick: 'openGrammarScreen()', icon: '文', tone: 'coral', phase: 'Mondatszintű nyelvtan', title: 'Nyelvtan',
+    cls: 'grammar-entry-btn', onclick: 'openGrammarScreen()', icon: '文', tone: 'green', phase: 'Mondatszintű nyelvtan', title: 'Nyelvtan',
     desc: 'A Dekiru leckéi és az N3 témakörei, gyakorló körrel.', meta: sub
   });
 }

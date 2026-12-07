@@ -63,10 +63,12 @@ function onFiltersChanged({ close = false } = {}) {
    Egyetlen #filter-menu konténer, a nyitó gomb alá pozicionálva. A pillák a scrim
    fölött maradnak, így egy koppintással át lehet váltani egy másik menüre. */
 let _openMenu = null;
+let _menuAnchor = null; // V13.155: más nyitó gomb (pl. a Szavak nézet lecke-választója) CSS-szelektora
 let _tagQuery = '';
 
-function toggleFilterMenu(key) {
+function toggleFilterMenu(key, anchor = null) {
   if (_openMenu === key) { closeFilterMenu(); return; }
+  _menuAnchor = typeof anchor === 'string' ? anchor : null;
   const fromKeyboard = !!document.activeElement?.matches?.(':focus-visible');
   toggleDockSettings(false);
   const menu = document.getElementById('filter-menu');
@@ -88,7 +90,8 @@ function closeFilterMenu() {
   syncMenuTriggers();
   if (!_dockOpen) setScrim(false);
   // Billentyűzettel használva a fókusz visszakerül a nyitó gombra
-  if (hadFocus) document.querySelector(`[data-menu="${key}"]`)?.focus();
+  if (hadFocus) ((_menuAnchor && document.querySelector(_menuAnchor)) || document.querySelector(`[data-menu="${key}"]`))?.focus();
+  _menuAnchor = null;
 }
 
 function syncMenuTriggers() {
@@ -112,7 +115,7 @@ function renderFilterMenu() {
 function positionFilterMenu() {
   const menu = document.getElementById('filter-menu');
   const host = document.getElementById('lib-main');
-  const trigger = document.querySelector(`[data-menu="${_openMenu}"]`);
+  const trigger = (_menuAnchor && document.querySelector(_menuAnchor)) || document.querySelector(`[data-menu="${_openMenu}"]`);
   if (!menu || !host || !trigger) return;
   const triggerBottom = trigger.getBoundingClientRect().bottom;
   menu.style.top = (triggerBottom - host.getBoundingClientRect().top + 8) + 'px';

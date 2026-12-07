@@ -17,10 +17,10 @@ it('Számlálók: belépő sor, képernyő, választós, két lépés és gépel
   const ja = win.appData.japanese;
   const today = api.todayKey();
   api.setMode('japanese');
-  api.showScreen('modules');
+  api.showScreen('dashboard'); api.setPracticeView('modules');
 
-  // A belépő kártya a Modulok fülön, a Ragozás után
-  const entry = doc.querySelector('#mod-body .counter-entry-btn');
+  // A belépő kártya a Gyakorlás Modulok nézetében, a Ragozás után
+  const entry = doc.querySelector('#practice-modules .counter-entry-btn');
   expect(entry.getAttribute('onclick')).toBe('openCounterScreen()');
   expect(entry.previousElementSibling.classList.contains('conj-entry-btn')).toBe(true);
   expect(text(entry)).toContain('Számlálók');
@@ -30,7 +30,7 @@ it('Számlálók: belépő sor, képernyő, választós, két lépés és gépel
   // A képernyő: a számlálók öt kategóriában, alapból kilenc bekapcsolva
   api.openCounterScreen();
   expect(doc.body.dataset.screen).toBe('counter');
-  expect(doc.querySelector('.bottom-nav [data-screen="modules"]').classList.contains('active')).toBe(true);
+  expect(doc.querySelector('.bottom-nav [data-screen="dashboard"]').classList.contains('active')).toBe(true);
   expect([...doc.querySelectorAll('#cn-body .cj-sublabel')].map(text)).toEqual(['Élőlények', 'Tárgyak', 'Általános', 'Italok és adagok', 'Helyek és események']);
   const on = () => [...doc.querySelectorAll('#cn-body .cn-chip.is-on')].map(b => text(b.querySelector('b')));
   expect(on()).toEqual(['人 nin', '匹 hiki', '枚 mai', '本 hon', '冊 satsu', '足 soku', '台 dai', 'つ tsu', '個 ko']);
@@ -178,12 +178,12 @@ it('Számlálók: belépő sor, képernyő, választós, két lépés és gépel
   ja.globalStats.counters.items['mai|5'] = { s: 2, c: 2, w: 0 };
   expect(api.recordCounterAnswer('mai', 5, true).justMastered).toBe(true);
   expect(api.counterLevel('mai|5')).toBe('mastered');
-  api.showScreen('modules');
-  expect(text(doc.querySelector('#mod-body .counter-entry-btn'))).toContain('olvasat begyakorolva · 12 számlálószó');
+  api.showScreen('dashboard'); api.setPracticeView('modules');
+  expect(text(doc.querySelector('#practice-modules .counter-entry-btn'))).toContain('olvasat begyakorolva · 12 számlálószó');
 
   // Angol módban nincs belépő, a képernyő figyelmeztet
   api.setMode('english');
-  expect(doc.querySelector('#mod-body .counter-entry-btn')).toBeNull();
+  expect(doc.querySelector('#practice-modules .counter-entry-btn')).toBeNull();
   api.openCounterScreen();
   expect(text(doc.getElementById('cn-body'))).toContain('A számlálók gyakorló a japán módhoz tartozik.');
 });

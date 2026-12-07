@@ -16,7 +16,7 @@ import { renderKanaSelect } from '../kana/views.js';
 import { renderConjScreen } from '../conj/practice.js';
 import { renderCounterScreen } from '../counter/practice.js';
 import { renderDatetimeScreen } from '../datetime/practice.js';
-import { renderModulesScreen } from '../features/modules-screen.js';
+import { setPracticeViewValue } from '../features/practice-views.js';
 
 /* ══════════════════════════════════════════════════════
    MÓD VÁLTÁSA ÉS ZÁSZLÓK CSERÉJE
@@ -55,12 +55,11 @@ function setMode(mode, isInit = false) {
     if (active === 'grammarquiz') showScreen('dashboard');
     if (active === 'coursequiz') showScreen('dashboard'); // V13.149
     if (active === 'conj') renderConjScreen();
-    if (active === 'conjquiz') showScreen('modules');
+    if (active === 'conjquiz') openPracticeModules();
     if (active === 'counter') renderCounterScreen(); // V13.152
-    if (active === 'counterquiz') showScreen('modules');
+    if (active === 'counterquiz') openPracticeModules();
     if (active === 'datetime') renderDatetimeScreen(); // V13.153
-    if (active === 'datetimequiz') showScreen('modules');
-    if (active === 'modules') renderModulesScreen(); // V13.155
+    if (active === 'datetimequiz') openPracticeModules();
   }
 }
 
@@ -83,11 +82,10 @@ const SCREENS = {
   counter: 'screen-counter', // V13.152: Számlálók (a Gyakorlás alatt)
   counterquiz: 'screen-counter-quiz', // V13.152: a számlálók köre (fejléc és alsó menü nélkül)
   datetime: 'screen-datetime', // V13.153: Dátum és idő (a Gyakorlás alatt)
-  datetimequiz: 'screen-datetime-quiz', // V13.153: a dátum és idő köre (fejléc és alsó menü nélkül)
-  modules: 'screen-modules' // V13.155: Modulok (alsó menü): a japán mód moduljai kártyákon
+  datetimequiz: 'screen-datetime-quiz' // V13.153: a dátum és idő köre (fejléc és alsó menü nélkül)
 };
-// V13.155: a modulok alképernyői a Modulok fül alatt
-const NAV_PARENT = { goal: 'stats', week: 'stats', lessons: 'modules', grammar: 'modules', kanasel: 'dashboard', conj: 'modules', counter: 'modules', datetime: 'modules' };
+// A modulok alképernyői a Gyakorlás alatt (V13.155: a Modulok nézetből nyílnak, és oda térnek vissza)
+const NAV_PARENT = { goal: 'stats', week: 'stats', lessons: 'dashboard', grammar: 'dashboard', kanasel: 'dashboard', conj: 'dashboard', counter: 'dashboard', datetime: 'dashboard' };
 
 function showScreen(name) {
   const key = SCREENS[name] ? name : 'home';
@@ -123,7 +121,12 @@ function showScreen(name) {
   if (key === 'conj') renderConjScreen();
   if (key === 'counter') renderCounterScreen();
   if (key === 'datetime') renderDatetimeScreen();
-  if (key === 'modules') renderModulesScreen();
 }
 
-export { SCREENS, setMode, showScreen };
+// V13.155: a Gyakorlás fül Modulok nézete (a modulok vissza gombja és a körből kilépés ide visz)
+function openPracticeModules() {
+  setPracticeViewValue('modules');
+  showScreen('dashboard');
+}
+
+export { SCREENS, openPracticeModules, setMode, showScreen };
