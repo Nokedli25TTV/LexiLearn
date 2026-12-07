@@ -90,6 +90,16 @@ it('minden inline eseménykezelő létező window függvényt hív', async () =>
   api.quitConjQuiz();
   api.showScreen('stats'); snap(); // V13.146: a nyelvtan és ragozás kártya (gyakorlás ezekkel)
 
+  // V13.152: számlálók (a képernyő, mindhárom válaszadás, a visszajelzés, az eredmény)
+  api.openCounterScreen(); snap();
+  api.startCounterRound(); snap();
+  api.counterDontKnow(); snap();
+  api.setCounterInput('two'); api.startCounterRound(); snap();
+  api.setCounterInput('type'); api.startCounterRound(); api.counterHint(); snap();
+  for (let i = 0; i < 20 && !win.document.getElementById('screen-counter-quiz').classList.contains('is-end'); i++) { api.counterDontKnow(); api.counterNext(); }
+  snap();
+  api.quitCounterQuiz();
+
   // V13.141: nyelvtan gyakorlás (a Nyelvtan panelje, az olvasó vége, a kör, a visszajelzés, az eredmény)
   api.setMode('japanese');
   api.openGrammarScreen(); snap();

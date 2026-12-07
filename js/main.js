@@ -1,4 +1,4 @@
-// LexiLearn – belépési pont (V13.151)
+// LexiLearn – belépési pont (V13.152)
 // 1) betölti az összes modult, 2) az inline eseménykezelőknek (onclick="…") és a
 // firebase-sync.js-nek a window-ra teszi a szükséges függvényeket, 3) elindítja az appot
 // ugyanabban a sorrendben, ahogy az egykori app.js tette.
@@ -22,6 +22,7 @@ import { courseQuizAgain, courseQuizBack, courseQuizGo, courseQuizNext, courseQu
 import { grammarScreenBack, openGrammarScreen, setGrammarTab } from './features/grammar-screen.js';
 import { practiceHardestConj, practiceHardestGrammar } from './stats/grammar-stats.js';
 import { conjBuildCheck, conjBuildStem, conjBuildSuffix, conjDontKnow, conjHint, conjNext, conjPick, conjPreview, conjQuizDone, conjRetryWrong, conjScreenBack, conjSubmitTyped, openConjScreen, quitConjQuiz, setConjInput, setConjScope, speakConj, startConjRound, toggleConjGroup, toggleConjTheme } from './conj/practice.js';
+import { counterChoose, counterDontKnow, counterHint, counterNext, counterPick, counterPreview, counterQuizDone, counterRetryWrong, counterScreenBack, counterSubmitTyped, openCounterScreen, quitCounterQuiz, setCounterInput, speakCounter, startCounterRound, toggleCounter } from './counter/practice.js';
 import { grammarQuizAgain, grammarQuizDone, grammarQuizNext, grammarQuizPick, grammarQuizRetry, openGrammarFromQuiz, practiceGrammarUnit, quitGrammarQuiz, setGrammarPracticeScope, setGrammarPracticeType, speakGrammarQuiz, startGrammarPractice } from './features/grammar-practice.js';
 import { closeKanaInfo, kanaSelectBack, openKanaInfo, openKanaSelect, practiceHardestKana, setKanaInput, setKanaOrder, setKanaSelTable, setKanaTable, speakKana, stepKanaCount, toggleKanaChar, toggleKanaDir, toggleKanaGroup, toggleKanaRow, writeKanaRow } from './kana/views.js';
 import { kanaDontKnow, kanaNewRound, kanaNext, kanaPick, kanaQuizDone, kanaRetryWrong, kanaSubmitTyped, quitKanaQuiz, startKanaRound, startKanaWriteRow } from './kana/quiz.js';
@@ -172,6 +173,9 @@ Object.assign(window, {
   conjDontKnow, conjNext, conjPick, conjPreview, conjQuizDone, conjRetryWrong, conjScreenBack, conjSubmitTyped, openConjScreen, quitConjQuiz,
   setConjInput, setConjScope, speakConj, startConjRound, toggleConjGroup,
   conjBuildCheck, conjBuildStem, conjBuildSuffix, conjHint, toggleConjTheme, // V13.150: alapigék, Építés, súgó
+  // V13.152: számlálók
+  counterChoose, counterDontKnow, counterHint, counterNext, counterPick, counterPreview, counterQuizDone, counterRetryWrong, counterScreenBack, counterSubmitTyped,
+  openCounterScreen, quitCounterQuiz, setCounterInput, speakCounter, startCounterRound, toggleCounter,
   // V13.141: nyelvtan gyakorlás
   grammarQuizAgain, grammarQuizDone, grammarQuizNext, grammarQuizPick, grammarQuizRetry, openGrammarFromQuiz, practiceGrammarUnit, quitGrammarQuiz,
   setGrammarPracticeScope, setGrammarPracticeType, speakGrammarQuiz, startGrammarPractice,
@@ -225,7 +229,7 @@ Object.assign(window, {
 /* ══════════════════════════════════════════════════════
    DEBUG ÉS BIZTONSÁGI ELLENŐRZÉS
 ══════════════════════════════════════════════════════ */
-console.log("[LexiLearn] V13.151 indítása...");
+console.log("[LexiLearn] V13.152 indítása...");
 initV6Features();
 initViewportFix(); // V13.20: iOS 26 standalone – a fix sávok ne csússzanak el a billentyűzet után
 initLibraryEvents();

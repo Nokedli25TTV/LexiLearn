@@ -14,6 +14,7 @@ import { renderLessonsScreen } from '../practice/lesson-tests-screen.js';
 import { renderGrammarScreen } from '../features/grammar-screen.js';
 import { renderKanaSelect } from '../kana/views.js';
 import { renderConjScreen } from '../conj/practice.js';
+import { renderCounterScreen } from '../counter/practice.js';
 
 /* ══════════════════════════════════════════════════════
    MÓD VÁLTÁSA ÉS ZÁSZLÓK CSERÉJE
@@ -53,6 +54,8 @@ function setMode(mode, isInit = false) {
     if (active === 'coursequiz') showScreen('dashboard'); // V13.149
     if (active === 'conj') renderConjScreen();
     if (active === 'conjquiz') showScreen('dashboard');
+    if (active === 'counter') renderCounterScreen(); // V13.152
+    if (active === 'counterquiz') showScreen('dashboard');
   }
 }
 
@@ -71,9 +74,11 @@ const SCREENS = {
   grammarquiz: 'screen-grammar-quiz', // V13.141: a nyelvtani gyakorlás köre (fejléc és alsó menü nélkül)
   coursequiz: 'screen-course-quiz', // V13.149: a lecke körei (fejléc és alsó menü nélkül)
   conj: 'screen-conj', // V13.145: Ragozás (a Gyakorlás alatt)
-  conjquiz: 'screen-conj-quiz' // V13.145: a ragozás köre (fejléc és alsó menü nélkül)
+  conjquiz: 'screen-conj-quiz', // V13.145: a ragozás köre (fejléc és alsó menü nélkül)
+  counter: 'screen-counter', // V13.152: Számlálók (a Gyakorlás alatt)
+  counterquiz: 'screen-counter-quiz' // V13.152: a számlálók köre (fejléc és alsó menü nélkül)
 };
-const NAV_PARENT = { goal: 'stats', week: 'stats', lessons: 'dashboard', grammar: 'dashboard', kanasel: 'dashboard', conj: 'dashboard' };
+const NAV_PARENT = { goal: 'stats', week: 'stats', lessons: 'dashboard', grammar: 'dashboard', kanasel: 'dashboard', conj: 'dashboard', counter: 'dashboard' };
 
 function showScreen(name) {
   const key = SCREENS[name] ? name : 'home';
@@ -107,6 +112,7 @@ function showScreen(name) {
   if (key === 'grammar') renderGrammarScreen();
   if (key === 'kanasel') renderKanaSelect();
   if (key === 'conj') renderConjScreen();
+  if (key === 'counter') renderCounterScreen();
 }
 
 export { SCREENS, setMode, showScreen };

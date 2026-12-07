@@ -200,7 +200,7 @@ it('Lecke-zárás: csak megtanult lecke, mérés tanítás nélkül, hallás kik
   expect(text(slot)).toContain('2. lecke zárása');
   // V13.132: egy lecke kiválasztva is ott a Lecke-zárások belépője (a lecke nyelvtana, a lecke zárása, V13.134 óta
   // a Nyelvtan belépője, Lecke-zárások)
-  expect([...slot.querySelectorAll('button')].map(b => b.getAttribute('onclick')).slice(-4)).toEqual(['openLessonTests(2)', 'openGrammarScreen()', 'openConjScreen()', 'openLessonTests()']); // V13.145: Ragozás
+  expect([...slot.querySelectorAll('button')].map(b => b.getAttribute('onclick')).slice(-5)).toEqual(['openLessonTests(2)', 'openGrammarScreen()', 'openConjScreen()', 'openCounterScreen()', 'openLessonTests()']); // V13.145: Ragozás, V13.152: Számlálók
   if (pct < 90) expect(text(slot)).toContain(`Legutóbb ${pct}%`);
   api.setLessonFilter('3');
   expect(text(slot)).toContain(`${lesson3All.length - 1} / ${lesson3All.length} szó megtanult · a záráshoz mind kell`);
@@ -208,7 +208,7 @@ it('Lecke-zárás: csak megtanult lecke, mérés tanítás nélkül, hallás kik
   expect(slot.hidden).toBe(false);
   expect(text(slot)).toContain('Lecke-zárások');
   // V13.134: lecke nélkül a Nyelvtan és a Lecke-zárások belépője
-  expect([...slot.querySelectorAll('button')].map(b => b.getAttribute('onclick'))).toEqual(['openGrammarScreen()', 'openConjScreen()', 'openLessonTests()']);
+  expect([...slot.querySelectorAll('button')].map(b => b.getAttribute('onclick'))).toEqual(['openGrammarScreen()', 'openConjScreen()', 'openCounterScreen()', 'openLessonTests()']);
 
   // Lezárt lecke: a Kezdőlapról eltűnik, a menüben és a Statisztikában "lezárva"
   ja.globalStats.lessonTests['2'] = { date: '2026-09-29', pct: 95, total: lesson2.length, best: 95 };

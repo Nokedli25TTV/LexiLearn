@@ -864,17 +864,19 @@ body[data-screen="kanaquiz"] #app-header,
 body[data-screen="grammarquiz"] #app-header,
 body[data-screen="coursequiz"] #app-header,
 body[data-screen="conjquiz"] #app-header,
+body[data-screen="counterquiz"] #app-header,
 body[data-screen="practice"] .bottom-nav,
 body[data-screen="roundend"] .bottom-nav,
 body[data-screen="kanaquiz"] .bottom-nav,
 body[data-screen="grammarquiz"] .bottom-nav,
 body[data-screen="coursequiz"] .bottom-nav,
-body[data-screen="conjquiz"] .bottom-nav { display: none; }
+body[data-screen="conjquiz"] .bottom-nav,
+body[data-screen="counterquiz"] .bottom-nav { display: none; }
 
-body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]):not([data-screen="grammarquiz"]):not([data-screen="coursequiz"]):not([data-screen="conjquiz"]) {
+body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]):not([data-screen="grammarquiz"]):not([data-screen="coursequiz"]):not([data-screen="conjquiz"]):not([data-screen="counterquiz"]) {
   padding-bottom: calc(var(--nav-floor) + 20px);
 }
-body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]):not([data-screen="grammarquiz"]):not([data-screen="coursequiz"]):not([data-screen="conjquiz"]) .toast {
+body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]):not([data-screen="grammarquiz"]):not([data-screen="coursequiz"]):not([data-screen="conjquiz"]):not([data-screen="counterquiz"]) .toast {
   bottom: calc(var(--nav-floor) + 12px);
 }
 /* A rejtett toast már nem lóghat be a navigáció fölé */
@@ -4021,13 +4023,13 @@ body.mode-kana[data-screen="dashboard"]:not([data-screen="practice"]):not([data-
 .cj-group.is-on { border-color: transparent; background: var(--primary-dim); }
 .cj-group.is-on .cj-group-check { border: none; background: var(--primary); }
 .cj-note { margin: 10px 0 0; }
-#screen-conj-quiz .kq-wrap {
+#screen-conj-quiz .kq-wrap, #screen-counter-quiz .kq-wrap {
   max-width: 560px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column;
   padding: calc(12px + var(--safe-t)) 16px calc(96px + var(--safe-b));
 }
-#screen-conj-quiz.is-end .kq-wrap { padding: 0; }
-#screen-conj-quiz.is-end .kq-top { display: none; }
-#screen-conj-quiz.is-end .kq-body { margin-top: 0; }
+#screen-conj-quiz.is-end .kq-wrap, #screen-counter-quiz.is-end .kq-wrap { padding: 0; }
+#screen-conj-quiz.is-end .kq-top, #screen-counter-quiz.is-end .kq-top { display: none; }
+#screen-conj-quiz.is-end .kq-body, #screen-counter-quiz.is-end .kq-body { margin-top: 0; }
 .cq-card { gap: 6px; padding: 20px 16px 12px; }
 .cq-dict { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0 2px; }
 .cq-word { font-size: 44px; font-weight: 700; line-height: 1.2; color: var(--text); }
@@ -4120,6 +4122,45 @@ mark.cj-add { padding: 0 1px; border-radius: 4px; background: var(--success-bg);
   .cj-piece:hover:not(:disabled):not(.is-picked) { border-color: var(--primary-h); }
 }
 @media (prefers-reduced-motion: reduce) { .cj-piece { transition: none; } }
+
+/* V13.152: a NihonCore Számláló moduljából. A képernyőn a számlálók a Ragozás csoport-soraival (balra a kandzsi és
+   a romaji, alatta mit számol, jobbra a tárgyak száma). Az Olvasatok nyitható sorai: a kandzsi nagyban, a nyíl
+   nyitáskor lefelé fordul; belül a leírás, az 1–10 két oszlopban (1–5, 6–10; a rendhagyó sorok halvány zöldek) és
+   a tárgyak tördelve. A kártyán a szám nagyban a tárgy japán neve előtt. Két lépésnél a számlálók gombjai öt
+   oszlopban. A magyarázatok japán részei (いっぽん, 3本) nem törnek szó közben. */
+.cn-refs { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.cn-ref { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.cn-ref summary {
+  min-height: 56px; display: flex; align-items: center; gap: 12px; padding: 8px 14px; list-style: none; cursor: pointer;
+  border-radius: 16px; font-size: 14px; font-weight: 600; color: var(--text-2);
+}
+.cn-ref summary::-webkit-details-marker { display: none; }
+.cn-ref summary > b { min-width: 28px; font-size: 24px; font-weight: 700; color: var(--text); text-align: center; }
+.cn-ref summary > span { flex: 1; min-width: 0; }
+.cn-ref summary > span b { font-weight: 800; color: var(--text); }
+.cn-ref summary svg { flex: none; color: var(--text-3); transition: transform 0.2s var(--ease-out); }
+.cn-ref[open] summary svg { transform: rotate(90deg); }
+.cn-ref summary:focus-visible { outline: 2px solid var(--primary-h); outline-offset: 2px; }
+.cn-ref-body { display: flex; flex-direction: column; gap: 12px; padding: 0 14px 14px; }
+.cn-ref-desc { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--text-2); }
+.cn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); grid-auto-flow: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.cn-grid li { min-width: 0; display: flex; align-items: baseline; gap: 10px; padding: 6px 12px; border-radius: 12px; background: var(--surface-2); }
+.cn-grid small { min-width: 16px; font-size: 12px; font-weight: 800; color: var(--text-3); text-align: right; font-variant-numeric: tabular-nums; }
+.cn-grid span { min-width: 0; font-size: 16px; font-weight: 700; color: var(--text); word-break: keep-all; }
+.cn-grid li.is-irr { background: var(--primary-dim); }
+.cn-grid li.is-irr span { color: var(--primary-h); }
+.cn-ref-items { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; font-size: 13px; font-weight: 600; color: var(--text-2); }
+.cn-ref-items span[lang="ja"] { font-weight: 700; color: var(--text); }
+.cn-prompt { display: flex; align-items: baseline; justify-content: center; gap: 12px; padding: 6px 0 2px; }
+.cn-num { font-size: 44px; font-weight: 900; line-height: 1.2; color: var(--primary-h); font-variant-numeric: tabular-nums; }
+.cn-two { gap: 8px; }
+.cn-ja { word-break: keep-all; white-space: nowrap; }
+.cn-pills { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.cn-pills .cj-piece { min-width: 0; padding: 4px 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .cn-ref summary:hover { background: var(--surface-2); }
+}
+@media (prefers-reduced-motion: reduce) { .cn-ref summary svg { transition: none; } }
 
 /* ══════════════════════════════════════════════════════
    V13.146: STATISZTIKA – NYELVTAN ÉS RAGOZÁS
