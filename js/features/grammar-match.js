@@ -5,6 +5,9 @@
 // a magyar szavak és a zárójel nélkül (a zárójeles rész nélkül is), a több részes minta (～さえ～ば)
 // részenként is, és ragozott tövekkel (ます → ました, 込む → 込んだ, 上がる → 上がった, だ / です / か nélkül).
 // A keresés a szóközöket nem nézi, és a kandzsis alakon és a furigana kanáján is fut (恐[おそ]れ = おそれ).
+// V13.147: a több részes minta (～を ～ます, ～から ～まで) részei sorrendben, köztük szabad hellyel is
+// megtalálhatók („sorozat”); a találatnak ilyenkor több szakasza van, a jellemzők (nem ます / です) a kulcsok.
+// Egy több részes minta általános végződése (ます) magában már nem találat: az a mondat mást emelne ki.
 // Tiszta modul (DOM nélkül), a tests/unit/grammar-match.test.js méri.
 
 const RUBY = /([㐀-鿿々〆ヶ]+)\[([ぁ-ゖー]+)\]/g;
@@ -19,6 +22,7 @@ const OVERRIDES = {
 };
 // Általános végződések: csak akkor kihagyandók, ha a mintában nincs jellemzőbb rész
 const GENERIC = new Set(['ます', 'ません', 'です', 'でした', 'ました', 'ください', 'ある', 'いる', 'する']);
+const isGeneric = p => GENERIC.has(p) || GENERIC.has(p.replace(/か$/, '')); // ですか is
 
 // u-sor → i-sor (ます-tő) és a て-alak töve
 const MASU = { う: 'い', く: 'き', ぐ: 'ぎ', す: 'し', つ: 'ち', ぬ: 'に', ぶ: 'び', む: 'み', る: 'り' };
@@ -27,10 +31,32 @@ const I_TO_TE = { い: 'っ', ち: 'っ', り: 'っ', み: 'ん', び: 'ん', �
 
 const keep = f => f.length >= 2 || KANJI.test(f);
 
+// Sorozat: a részek elválasztója a keresőalakban; két rész között legfeljebb ennyi jel lehet
+const SEQ = '…';
+const MAX_GAP = 16;
+// Az egyjegyű partikula a sorozatban csak szó végén számít (utána szóköz vagy 、): így a mondatvégi
+// ～ますか か-ja nem lesz egy beágyazott kérdés („～か ～か”) második tagja
+const PARTICLES = new Set(['を', 'で', 'に', 'へ', 'と', 'が', 'は', 'も', 'か', 'や', 'の', 'し', 'ば']);
+// Az általános végződések ragozott alakjai a sorozatban (a hosszabb elöl)
+const GENERIC_ALT = {
+  ます: ['ませんでした', 'ましょう', 'ました', 'ません', 'ます'],
+  ません: ['ませんでした', 'ません'],
+  ました: ['ました'],
+  です: ['でした', 'です'],
+  でした: ['でした'],
+  ください: ['ください'],
+  ある: ['あります', 'ありました', 'ある', 'あった'],
+  いる: ['います', 'いました', 'いる', 'いた'],
+  する: ['します', 'しました', 'する', 'した']
+};
+
 function variants(f) {
   const out = [f];
   if (f.includes('だから')) out.push(f.replace('だから', 'ですから'));
-  if (/(だ|です|か)$/.test(f) && f.length > 2) out.push(f.replace(/(だ|です|か)$/, ''));
+  if (/(だ|です|か)$/.test(f) && f.length > 2) {
+    const cut = f.replace(/(だ|です|か)$/, '');
+    if (!GENERIC.has(cut)) out.push(cut); // ですか → です nem: az egy válaszmondat です-jét emelné ki
+  }
   if (f.endsWith('する') && f.length > 2) { out.push(`${f.slice(0, -2)}し`); return out; } // する → し (した, します)
   if (f.endsWith('ます') && f.length > 2) {
     const stem = f.slice(0, -2);
@@ -70,7 +96,15 @@ function patternForms(pattern) {
         }
         const parts = o.split('～').map(s => s.replace(/[\s()]+/g, '')).filter(s => JA.test(s));
         add(parts.join(''), 1000);
-        if (parts.length > 1) parts.forEach(p => add(p, GENERIC.has(p) ? 0 : 500));
+        if (parts.length > 1) {
+          // a részek sorrendben, köztük szabad hellyel; egy egyjegyű partikula csak így számít
+          // (vagy ha ugyanaz ismétlődik: ～も ～も, ～か ～か)
+          if (parts.some(keep) || parts.every(p => p === parts[0])) {
+            const seq = parts.join(SEQ);
+            if (!(scores.get(seq) >= 800 + seq.length)) scores.set(seq, 800 + seq.length);
+          }
+          parts.forEach(p => { if (!GENERIC.has(p)) add(p, 500); });
+        }
       }
     }
   }
@@ -92,7 +126,8 @@ function tokenize(ja) {
   return tokens;
 }
 
-// Szóköz nélküli szöveg, karakterenként a jel sorszámával (kandzsis vagy kanás olvasat szerint)
+// Szóköz nélküli szöveg, karakterenként a jel sorszámával (kandzsis vagy kanás olvasat szerint);
+// bnd: a karakter után szóhatár van (szóköz vagy 、 következik)
 function compact(tokens, useReading) {
   let text = '';
   const map = [];
@@ -100,21 +135,74 @@ function compact(tokens, useReading) {
     const str = useReading && t.reading ? t.reading : t.base;
     for (const ch of str) { if (/\s/.test(ch)) continue; text += ch; map.push(ti); }
   });
-  return { text, map };
+  const bnd = map.map((ti, i) => map[i + 1] !== ti && /^[\s、，]/.test(tokens[ti + 1]?.base || ''));
+  return { text, map, bnd };
 }
 
-// A minta helye a példában: { t0, t1 } (a jelek tartománya, mindkét vég benne), text (a kihagyott rész)
+// Egy sorozatrész lehetséges alakjai: az általános végződés ragozva, a többi a saját ragozott töveivel
+function partAlts(part) {
+  if (GENERIC_ALT[part]) return GENERIC_ALT[part];
+  return [...new Set(variants(part).filter(v => v === part || keep(v)))].sort((a, b) => b.length - a.length);
+}
+
+// A sorozat részei sorrendben: az utolsó rész minden előfordulásától visszafelé a legközelebbi előző rész
+// (így a partikula a hozzá tartozó szóé: でんしゃで … いきます → a második で). [[kezdet, hossz], …] vagy null
+function findSequence(view, parts) {
+  const { text, bnd } = view;
+  const n = parts.length;
+  const alts = parts.map(partAlts);
+  const ok = (k, i, a) => !(parts[k].length === 1 && PARTICLES.has(parts[k])) || bnd[i + a.length - 1];
+  const ends = [];
+  for (const a of alts[n - 1]) for (let i = text.indexOf(a); i >= 0; i = text.indexOf(a, i + 1)) if (ok(n - 1, i, a)) ends.push([i, a.length]);
+  ends.sort((x, y) => x[0] - y[0] || y[1] - x[1]);
+  for (const last of ends) {
+    const res = [last];
+    let cur = last[0];
+    for (let k = n - 2; k >= 0 && res.length; k--) {
+      let best = null;
+      for (const a of alts[k]) {
+        let i = cur - a.length >= 0 ? text.lastIndexOf(a, cur - a.length) : -1;
+        while (i >= 0 && !ok(k, i, a)) i = i > 0 ? text.lastIndexOf(a, i - 1) : -1;
+        if (i < 0 || cur - (i + a.length) > MAX_GAP) continue;
+        if (!best || i + a.length > best[0] + best[1] || (i + a.length === best[0] + best[1] && a.length > best[1])) best = [i, a.length];
+      }
+      if (best) { res.unshift(best); cur = best[0]; } else res.length = 0;
+    }
+    if (res.length === n) return res;
+  }
+  return null;
+}
+
+const segText = (tokens, s) => tokens.slice(s.t0, s.t1 + 1).map(t => t.base).join('').trim();
+
+// A minta helye a példában: { t0, t1 } (az első és az utolsó szakasz jelei, mindkét vég benne), segs
+// (a szakaszok; key: a kihagyandó, jellemző rész), text (a kulcsszakaszok szövege), form (a talált alak)
 function findPattern(ja, forms) {
   const tokens = tokenize(ja);
   const views = [compact(tokens, false), compact(tokens, true)];
   for (const f of forms) {
     for (const v of views) {
-      const i = v.text.indexOf(f);
-      if (i < 0) continue;
-      const t0 = v.map[i];
-      const t1 = v.map[i + f.length - 1];
-      const text = tokens.slice(t0, t1 + 1).map(t => t.base).join('').trim();
-      return { t0, t1, text, form: f };
+      let segs;
+      if (f.includes(SEQ)) {
+        const parts = f.split(SEQ);
+        const found = findSequence(v, parts);
+        if (!found) continue;
+        const allGeneric = parts.every(isGeneric);
+        segs = found.map(([i, len], k) => ({ t0: v.map[i], t1: v.map[i + len - 1], key: allGeneric || !isGeneric(parts[k]) }));
+        // ugyanarra a jelre eső szakaszok (egy furigana alatt) egybeolvadnak
+        segs = segs.reduce((acc, s) => {
+          const prev = acc[acc.length - 1];
+          if (prev && s.t0 <= prev.t1) { prev.t1 = Math.max(prev.t1, s.t1); prev.key = prev.key || s.key; } else acc.push({ ...s });
+          return acc;
+        }, []);
+      } else {
+        const i = v.text.indexOf(f);
+        if (i < 0) continue;
+        segs = [{ t0: v.map[i], t1: v.map[i + f.length - 1], key: true }];
+      }
+      segs.forEach(s => { s.text = segText(tokens, s); });
+      const text = segs.filter(s => s.key).map(s => s.text).join(' ');
+      return { t0: segs[0].t0, t1: segs[segs.length - 1].t1, segs, text, form: f };
     }
   }
   return null;
@@ -123,17 +211,25 @@ function findPattern(ja, forms) {
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const tokenHtml = t => (t.reading ? `<ruby>${esc(t.base)}<rt>${esc(t.reading)}</rt></ruby>` : esc(t.base));
 
-// A példamondat HTML-je a mintával: 'blank' (üres hely), 'mark' (kiemelve) vagy 'reveal' (a helyes rész kiemelve)
+// A példamondat HTML-je a mintával: 'blank' (a kulcsszakaszok helyén üres hely, a többi szakasz látszik),
+// 'mark' (minden szakasz kiemelve) vagy 'reveal' (a helyes rész kiemelve)
 function sentenceHtml(ja, hit, mode = 'mark') {
   const tokens = tokenize(ja);
   if (!hit) return tokens.map(tokenHtml).join('');
-  const before = tokens.slice(0, hit.t0).map(tokenHtml).join('');
-  const inner = tokens.slice(hit.t0, hit.t1 + 1).map(tokenHtml).join('').trim();
-  const after = tokens.slice(hit.t1 + 1).map(tokenHtml).join('');
-  const mid = mode === 'blank'
-    ? `<span class="gq-blank" aria-label="kihagyott rész">${' '.repeat(Math.max(4, Math.min(10, hit.text.length * 2)))}</span>`
-    : `<mark class="gq-mark${mode === 'reveal' ? ' is-reveal' : ''}">${inner}</mark>`;
-  return before + mid + after;
+  const segs = hit.segs || [{ t0: hit.t0, t1: hit.t1, text: hit.text, key: true }];
+  let out = '';
+  let ti = 0;
+  for (const sg of segs) {
+    out += tokens.slice(ti, sg.t0).map(tokenHtml).join('');
+    const inner = tokens.slice(sg.t0, sg.t1 + 1).map(tokenHtml).join('').trim();
+    if (mode === 'blank') {
+      out += sg.key
+        ? `<span class="gq-blank" aria-label="kihagyott rész">${' '.repeat(Math.max(4, Math.min(10, sg.text.length * 2)))}</span>`
+        : inner;
+    } else out += `<mark class="gq-mark${mode === 'reveal' ? ' is-reveal' : ''}">${inner}</mark>`;
+    ti = sg.t1 + 1;
+  }
+  return out + tokens.slice(ti).map(tokenHtml).join('');
 }
 
 // A felolvasáshoz: a furigana olvasata, ruby nélkül

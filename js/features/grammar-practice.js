@@ -36,6 +36,9 @@ const unitName = key => {
   if (!g) return '';
   return isN3(key) ? `N3 · ${g.title}` : `${key}. lecke · ${g.title}`;
 };
+// V13.147: a kérdés címkéje. Kiegészítésnél a rossz válaszok más egységekből jönnek, ezért ott az egység neve
+// elárulná a helyeset: válasz előtt csak a gyűjtemény látszik, a válasz után az egység.
+const kindLabel = (it, answered = false) => (it.type === 'fill' && !answered ? `${isN3(it.key) ? 'N3' : 'Dekiru'} · Kiegészítés` : unitName(it.key));
 const $ = id => document.getElementById(id);
 const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
@@ -219,7 +222,7 @@ function renderQuestion() {
   G.cur = { it, t0: now(), done: false };
   $('gq-body').innerHTML = `
     <div class="kq-card gq-card">
-      <p class="kq-kind">${escHtml(unitName(it.key))}</p>
+      <p class="kq-kind" id="gq-kind">${escHtml(kindLabel(it))}</p>
       <p class="gq-ask">${it.type === 'meaning' ? 'Mit jelent a kiemelt rész?' : 'Melyik szerkezet illik a helyére?'}</p>
       <p class="gq-ja" id="gq-ja" lang="ja">${sentenceHtml(ja, it.hit, it.type === 'fill' ? 'blank' : 'mark')}</p>
       <p class="gq-hu" id="gq-hu"${it.type === 'fill' ? '' : ' hidden'}>${escHtml(hu)}</p>
@@ -252,6 +255,8 @@ function grammarQuizPick(i) {
   if (jaEl) jaEl.innerHTML = sentenceHtml(ja, it.hit, 'reveal');
   const huEl = $('gq-hu');
   if (huEl) huEl.hidden = false;
+  const kindEl = $('gq-kind');
+  if (kindEl) kindEl.textContent = kindLabel(it, true);
   const fb = $('gq-feedback');
   if (fb) {
     const what = `<span class="gq-fb-pattern" lang="ja">${patternHtml(it.p.pattern)}</span><span class="gq-fb-name">${escHtml(it.p.name)}</span>`;

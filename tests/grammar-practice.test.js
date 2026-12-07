@@ -96,6 +96,12 @@ it('Nyelvtan gyakorlás: olvasó végéről és a panelről, napló, konzisztenc
   expect(st().items.every(it => it.key === 'n3-ido' && it.type === 'fill')).toBe(true);
   expect(doc.querySelector('#gq-ja .gq-blank')).not.toBeNull();
   expect(doc.getElementById('gq-hu').hidden).toBe(false);
+  // V13.147: a rossz válaszok más egységekből jönnek, ezért válasz előtt az egység neve nem látszik
+  const kind = () => text(doc.getElementById('gq-kind'));
+  expect(kind()).toBe('N3 · Kiegészítés');
+  api.grammarQuizPick(st().cur.it.options.findIndex(o => o.ok));
+  expect(kind()).toMatch(/^N3 · .+/);
+  expect(kind()).not.toBe('N3 · Kiegészítés');
   api.quitGrammarQuiz();
   expect(doc.body.dataset.screen).toBe('grammar');
 
@@ -107,6 +113,7 @@ it('Nyelvtan gyakorlás: olvasó végéről és a panelről, napló, konzisztenc
   expect(st().items).toHaveLength(10);
   expect(st().items.every(it => typeof it.key === 'number' && it.type === 'meaning')).toBe(true);
   expect(doc.querySelector('#gq-ja .gq-mark')).not.toBeNull();
+  expect(text(doc.getElementById('gq-kind'))).toMatch(/^\d+\. lecke · /); // jelentésnél az egység neve marad
   api.quitGrammarQuiz();
 
   // Angol módban nem indul

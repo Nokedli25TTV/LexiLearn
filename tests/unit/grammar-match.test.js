@@ -1,7 +1,8 @@
 // V13.141: a nyelvtani gyakorlás keresője (js/features/grammar-match.js). A szerkezet mintáját megtalálja a
 // saját példamondatában (ragozott alakban, furigana mögött is), hogy ott kihagyható vagy kiemelhető legyen.
 // Az N3 minden szerkezete gyakorolható, a Dekiruból a mondatba nem illeszthető alapszerkezetek (A は B です,
-// igecsoportok, て-alak) maradnak ki.
+// igecsoportok, て-alak) maradnak ki. V13.147: a több részes minta részei sorrendben, köztük szabad hellyel
+// (～を ～ます, ～から ～まで); a jellemző rész a kulcs, az általános végződés magában nem találat.
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -55,5 +56,34 @@ describe('nyelvtani gyakorlás: a minta a példamondatban', () => {
     expect(sentenceHtml(ja, hit, 'mark')).toContain('<mark class="gq-mark"><ruby>最中<rt>さいちゅう</rt></ruby>に</mark>');
     expect(sentenceHtml(ja, hit, 'reveal')).toContain('gq-mark is-reveal');
     expect(readingText(ja)).toBe('かいぎの さいちゅうに でんわが なりました。');
+  });
+
+  it('V13.147: több részes minta sorozatként; kulcs a jellemző rész, a ます / ですか nem', () => {
+    const hit = findPattern('なにを のみますか。', patternForms('～を ～ます'));
+    expect(hit.segs.map(s => [s.text, s.key])).toEqual([['を', true], ['ます', false]]);
+    expect(hit.text).toBe('を');
+    const blank = sentenceHtml('なにを のみますか。', hit, 'blank');
+    expect(blank.match(/gq-blank/g)).toHaveLength(1);
+    expect(blank).toContain('のみますか');
+    expect(sentenceHtml('なにを のみますか。', hit, 'mark').match(/<mark/g)).toHaveLength(2);
+    // a partikula a hozzá tartozó szóé (でんしゃで: a második で), ragozott ます (ました) is jó
+    const de = findPattern('でんしゃで がっこうへ いきました。', patternForms('～で ～ます'));
+    expect(de.segs.map(s => s.text)).toEqual(['で', 'ました']);
+    expect(sentenceHtml('でんしゃで がっこうへ いきました。', de, 'blank')).toMatch(/^でんしゃ<span class="gq-blank"/);
+    // mindkét rész kulcs: két üres hely
+    const kara = findPattern('えきから がっこうまで ごふんです。', patternForms('～から ～まで'));
+    expect(kara.segs.map(s => [s.text, s.key])).toEqual([['から', true], ['まで', true]]);
+    expect(sentenceHtml('えきから がっこうまで ごふんです。', kara, 'blank').match(/gq-blank/g)).toHaveLength(2);
+    // ismétlődő partikula; a mondatvégi か (いますか。) nem egy beágyazott kérdés tagja
+    expect(findPattern('にくも さかなも すきです。', patternForms('～も ～も')).segs.map(s => s.text)).toEqual(['も', 'も']);
+    expect(findPattern('ほんとうか うそか わかりません。', patternForms('～か ～か'))).not.toBeNull();
+    expect(findPattern('なんじに はじまるか しって いますか。', patternForms('～か ～か'))).toBeNull();
+  });
+
+  it('V13.147: az általános végződés magában nem találat egy jellemzőbb mintához', () => {
+    expect(findPattern('はい、そうです。', patternForms('～ですか'))).toBeNull(); // a válasz です-je nem kérdés
+    expect(findPattern('りょうりの ほんです。', patternForms('なんの／どこの ～ですか'))).toBeNull();
+    expect(findPattern('あさ パンと たまごを たべます。', patternForms('～を ～ます')).form).toBe('を…ます');
+    expect(findPattern('あした がっこうへ いきます。', patternForms('～ます／～ません／～ました／～ませんでした')).text).toBe('ます');
   });
 });
