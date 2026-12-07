@@ -17,6 +17,7 @@ import { showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
 import { showQuestion } from './engine.js';
 import { grammarEntryHtml, grammarRowHtml } from '../features/grammar.js';
+import { conjEntryHtml } from '../conj/practice.js';
 import { grantRestore } from '../features/streak.js';
 
 const PASS_PCT = 90;
@@ -141,7 +142,7 @@ function renderLessonTools() {
   const f = state.filters || {};
   const lessons = Array.isArray(f.lesson) ? f.lesson : [];
   let html = '';
-  if (hasLessonTest()) html = (lessons.length === 1 ? grammarRowHtml(lessons[0]) + testRowHtml(lessons[0]) : '') + grammarEntryHtml() + overviewRowHtml();
+  if (hasLessonTest()) html = (lessons.length === 1 ? grammarRowHtml(lessons[0]) + testRowHtml(lessons[0]) : '') + grammarEntryHtml() + conjEntryHtml() + overviewRowHtml();
   slot.innerHTML = html.trim();
   slot.hidden = !slot.innerHTML;
 }

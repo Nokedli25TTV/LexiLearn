@@ -18,7 +18,8 @@ it('Nyelvtan képernyő: N3 témakörök és Dekiru leckék, furiganás olvasó,
   expect(entry).not.toBeNull();
   expect(entry.getAttribute('onclick')).toBe('openGrammarScreen()');
   expect(entry.textContent.replace(/\s+/g, ' ')).toContain('Elolvasva · N3: 0 / 17 · Dekiru: 0 / 48');
-  expect(entry.nextElementSibling.textContent).toContain('Lecke-zárások');
+  expect(entry.nextElementSibling.textContent).toContain('Ragozás'); // V13.145
+  expect(entry.nextElementSibling.nextElementSibling.textContent).toContain('Lecke-zárások');
 
   // A képernyő: alapból az N3 fül, a témakörök sorai a szerkezetek számával
   api.openGrammarScreen();

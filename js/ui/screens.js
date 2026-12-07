@@ -13,6 +13,7 @@ import { renderWeekScreen } from '../stats/week.js';
 import { renderLessonsScreen } from '../practice/lesson-tests-screen.js';
 import { renderGrammarScreen } from '../features/grammar-screen.js';
 import { renderKanaSelect } from '../kana/views.js';
+import { renderConjScreen } from '../conj/practice.js';
 
 /* ══════════════════════════════════════════════════════
    MÓD VÁLTÁSA ÉS ZÁSZLÓK CSERÉJE
@@ -49,6 +50,8 @@ function setMode(mode, isInit = false) {
     if (active === 'kanasel') renderKanaSelect();
     if (active === 'kanaquiz') showScreen('dashboard'); // módváltáskor a kana kör véget ér
     if (active === 'grammarquiz') showScreen('dashboard');
+    if (active === 'conj') renderConjScreen();
+    if (active === 'conjquiz') showScreen('dashboard');
   }
 }
 
@@ -64,9 +67,11 @@ const SCREENS = {
   grammar: 'screen-grammar', // V13.134: Nyelvtan (N3 témakörök és a Dekiru leckéi), a Gyakorlás alatt
   kanaquiz: 'screen-kana-quiz', // V13.139: a kana kör (fejléc és alsó menü nélkül)
   kanasel: 'screen-kana-select', // V13.139: kanák kiválasztása a táblából, a Gyakorlás alatt
-  grammarquiz: 'screen-grammar-quiz' // V13.141: a nyelvtani gyakorlás köre (fejléc és alsó menü nélkül)
+  grammarquiz: 'screen-grammar-quiz', // V13.141: a nyelvtani gyakorlás köre (fejléc és alsó menü nélkül)
+  conj: 'screen-conj', // V13.145: Ragozás (a Gyakorlás alatt)
+  conjquiz: 'screen-conj-quiz' // V13.145: a ragozás köre (fejléc és alsó menü nélkül)
 };
-const NAV_PARENT = { goal: 'stats', week: 'stats', lessons: 'dashboard', grammar: 'dashboard', kanasel: 'dashboard' };
+const NAV_PARENT = { goal: 'stats', week: 'stats', lessons: 'dashboard', grammar: 'dashboard', kanasel: 'dashboard', conj: 'dashboard' };
 
 function showScreen(name) {
   const key = SCREENS[name] ? name : 'home';
@@ -99,6 +104,7 @@ function showScreen(name) {
   if (key === 'lessons') renderLessonsScreen();
   if (key === 'grammar') renderGrammarScreen();
   if (key === 'kanasel') renderKanaSelect();
+  if (key === 'conj') renderConjScreen();
 }
 
 export { SCREENS, setMode, showScreen };

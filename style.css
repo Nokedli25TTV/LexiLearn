@@ -862,15 +862,17 @@ body[data-screen="practice"] #app-header,
 body[data-screen="roundend"] #app-header,
 body[data-screen="kanaquiz"] #app-header,
 body[data-screen="grammarquiz"] #app-header,
+body[data-screen="conjquiz"] #app-header,
 body[data-screen="practice"] .bottom-nav,
 body[data-screen="roundend"] .bottom-nav,
 body[data-screen="kanaquiz"] .bottom-nav,
-body[data-screen="grammarquiz"] .bottom-nav { display: none; }
+body[data-screen="grammarquiz"] .bottom-nav,
+body[data-screen="conjquiz"] .bottom-nav { display: none; }
 
-body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]):not([data-screen="grammarquiz"]) {
+body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]):not([data-screen="grammarquiz"]):not([data-screen="conjquiz"]) {
   padding-bottom: calc(var(--nav-floor) + 20px);
 }
-body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]):not([data-screen="grammarquiz"]) .toast {
+body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]):not([data-screen="grammarquiz"]):not([data-screen="conjquiz"]) .toast {
   bottom: calc(var(--nav-floor) + 12px);
 }
 /* A rejtett toast már nem lóghat be a navigáció fölé */
@@ -3767,3 +3769,50 @@ body.mode-kana[data-screen="dashboard"]:not([data-screen="practice"]):not([data-
   font: 900 15px 'Nunito', sans-serif; cursor: pointer; transition: transform 140ms var(--ease-out);
 }
 .gr-practice-btn:active { transform: scale(0.98); }
+
+/* ══════════════════════════════════════════════════════
+   V13.145: RAGOZÁS GYAKORLÓ
+   A képernyő a kana beállítások mintája (Profil-szakaszok); az alakcsoportok kijelölhető sorok (kijelölve a
+   kijelölt sor halvány zöldje és zöld pipa), jobbra a Dekiru-lecke, ahol az alak először szerepel. A kör a
+   kana kör keretén: a szótári alak nagyban (kandzsi, alatta a kana), a jelentés, a kért alak, alatta
+   a gépelés élő kana-előnézettel vagy négy kanás lehetőség.
+══════════════════════════════════════════════════════ */
+.cj-body { display: flex; flex-direction: column; }
+.cj-body .pf-section { padding: 18px 0; }
+.cj-body .pf-section:first-child { padding-top: 4px; border-top: none; }
+.cj-groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+@media (min-width: 640px) { .cj-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cj-group {
+  min-width: 0; min-height: 58px; display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: 12px;
+  padding: 8px 14px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text);
+  font-family: 'Nunito', sans-serif; text-align: left; cursor: pointer; transition: background-color 0.18s, border-color 0.18s, transform 140ms var(--ease-out);
+}
+.cj-group:active { transform: scale(0.98); }
+.cj-group-check { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--border); color: var(--on-strong); }
+.cj-group-text { min-width: 0; display: flex; flex-direction: column; }
+.cj-group-text b { font-size: 15px; font-weight: 800; }
+.cj-group-text span { overflow: hidden; font-size: 13px; font-weight: 600; color: var(--text-2); text-overflow: ellipsis; white-space: nowrap; }
+.cj-group-lesson { font-size: 12px; font-weight: 700; color: var(--text-3); white-space: nowrap; }
+.cj-group.is-on { border-color: transparent; background: var(--primary-dim); }
+.cj-group.is-on .cj-group-check { border: none; background: var(--primary); }
+.cj-note { margin: 10px 0 0; }
+#screen-conj-quiz .kq-wrap {
+  max-width: 560px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column;
+  padding: calc(12px + var(--safe-t)) 16px calc(96px + var(--safe-b));
+}
+#screen-conj-quiz.is-end .kq-wrap { padding: 0; }
+#screen-conj-quiz.is-end .kq-top { display: none; }
+#screen-conj-quiz.is-end .kq-body { margin-top: 0; }
+.cq-card { gap: 6px; padding: 20px 16px 12px; }
+.cq-dict { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0 2px; }
+.cq-word { font-size: 44px; font-weight: 700; line-height: 1.2; color: var(--text); }
+.cq-reading { font-size: 17px; font-weight: 700; color: var(--text-2); }
+.cq-meaning { font-size: 15px; font-weight: 600; color: var(--text-2); }
+.cq-target { margin-top: 6px; font-size: 16px; font-weight: 700; color: var(--text-2); }
+.cq-target b { font-weight: 900; color: var(--primary-h); }
+.cq-feedback { flex-direction: column; min-height: 48px; }
+.cq-feedback .gq-fb-line { width: 100%; }
+.cq-fb-kanji { margin-left: 6px; font-weight: 700; color: var(--text-2); }
+.cq-preview { text-align: center; }
+.cq-options { grid-template-columns: minmax(0, 1fr); }
+.cq-options .cq-opt { min-height: 58px; font-size: 22px; font-weight: 700; word-break: keep-all; }

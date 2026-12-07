@@ -79,6 +79,16 @@ it('minden inline eseménykezelő létező window függvényt hív', async () =>
   api.startPractice(); snap();
   expect(win.document.querySelector('#question-area .wr-tools')).not.toBeNull();
 
+  // V13.145: ragozás (a képernyő, gépelős és választós kör, eredmény)
+  api.setMode('japanese');
+  api.openConjScreen(); snap();
+  api.startConjRound(); snap();
+  api.conjDontKnow(); snap();
+  api.setConjInput('choice'); api.startConjRound(); snap();
+  for (let i = 0; i < 20 && !win.document.getElementById('screen-conj-quiz').classList.contains('is-end'); i++) { api.conjDontKnow(); api.conjNext(); }
+  snap();
+  api.quitConjQuiz();
+
   // V13.141: nyelvtan gyakorlás (a Nyelvtan panelje, az olvasó vége, a kör, a visszajelzés, az eredmény)
   api.setMode('japanese');
   api.openGrammarScreen(); snap();
@@ -107,4 +117,5 @@ it('minden inline eseménykezelő létező window függvényt hív', async () =>
   expect(seen.size).toBeGreaterThan(40);
   const missing = [...seen].filter(n => typeof win[n] !== 'function' && !['event', 'document'].includes(n));
   expect(missing).toEqual([]);
-});
+  // V13.145: a teszt az összes képernyőt bejárja (egyedül ~10 mp); a teljes, párhuzamos futásban ennek többszöröse is lehet
+}, 120000);
