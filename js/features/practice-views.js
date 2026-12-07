@@ -13,6 +13,7 @@ import { currentMode, NEW_ITEMS, state, unitOf } from '../core/state.js';
 import { escHtml } from '../core/util.js';
 import { counterEntryHtml } from '../counter/practice.js';
 import { datetimeEntryHtml } from '../datetime/practice.js';
+import { sentenceEntryHtml } from '../sentence/practice.js';
 import { isLearnedWord } from '../goal/jlpt.js';
 import { todayPlan } from '../habit/goal.js';
 import { getLessonOptions, lessonsLabel, selectedLessons, wordLessons } from '../library/filters.js';
@@ -33,7 +34,7 @@ function setPracticeView(v) {
 }
 
 function modulesCards() {
-  return [grammarEntryHtml(), conjEntryHtml(), counterEntryHtml(), datetimeEntryHtml(), lessonTestsCardHtml()].filter(Boolean);
+  return [grammarEntryHtml(), sentenceEntryHtml(), conjEntryHtml(), counterEntryHtml(), datetimeEntryHtml(), lessonTestsCardHtml()].filter(Boolean);
 }
 
 function renderPracticeViews() {

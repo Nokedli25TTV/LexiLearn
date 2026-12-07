@@ -50,11 +50,12 @@ export async function bootApp({ seed = 1 } = {}) {
   }
   if (typeof globalThis.requestAnimationFrame !== 'function') globalThis.requestAnimationFrame = cb => setTimeout(cb, 16);
   for (const f of DATA_FILES) vm.runInThisContext(read(f), { filename: f });
-  // V13.148: a leckék (course/<id>.json?v=…) a lemezről jönnek; minden más kérés a valódi fetch-hez megy
+  // V13.148: a leckék (course/<id>.json?v=…) a lemezről jönnek; V13.157: a Mondat-Mester mondatai
+  // (mondat/sentences.json?v=…) is; minden más kérés a valódi fetch-hez megy
   const realFetch = globalThis.fetch;
   globalThis.fetch = async (url, ...rest) => {
     const u = String(url);
-    if (u.startsWith('course/')) {
+    if (u.startsWith('course/') || u.startsWith('mondat/')) {
       const text = read(u.split('?')[0]);
       return { ok: true, status: 200, json: async () => JSON.parse(text), text: async () => text };
     }

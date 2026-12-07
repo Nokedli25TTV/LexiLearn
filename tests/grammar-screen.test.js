@@ -22,10 +22,10 @@ it('Nyelvtan képernyő: N3 témakörök és leckék, furiganás olvasó, elolva
   expect(entry).not.toBeNull();
   expect(entry.getAttribute('onclick')).toBe('openGrammarScreen()');
   expect(entry.textContent.replace(/\s+/g, ' ')).toContain('Elolvasva · N3: 0 / 17 · Leckék: 0 / 57');
-  expect(entry.nextElementSibling.textContent).toContain('Ragozás'); // V13.145
-  expect(entry.nextElementSibling.nextElementSibling.textContent).toContain('Számlálók'); // V13.152
-  expect(entry.nextElementSibling.nextElementSibling.nextElementSibling.textContent).toContain('Dátum és idő'); // V13.153
-  expect(entry.nextElementSibling.nextElementSibling.nextElementSibling.nextElementSibling.textContent).toContain('Lecke-zárások');
+  // utána a Mondat-Mester (V13.157), a Ragozás (V13.145), a Számlálók (V13.152), a Dátum és idő (V13.153), a Lecke-zárások
+  const after = [];
+  for (let el = entry.nextElementSibling; el; el = el.nextElementSibling) after.push(el.querySelector('.module-title').textContent);
+  expect(after).toEqual(['Mondat-Mester', 'Ragozás', 'Számlálók', 'Dátum és idő', 'Lecke-zárások']);
 
   // A képernyő: alapból az N3 fül, a témakörök sorai a szerkezetek számával
   api.openGrammarScreen();

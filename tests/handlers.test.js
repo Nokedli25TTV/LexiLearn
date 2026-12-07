@@ -112,6 +112,17 @@ it('minden inline eseménykezelő létező window függvényt hív', async () =>
   snap();
   api.quitDatetimeQuiz();
 
+  // V13.157: Mondat-Mester (a betöltés, a képernyő, mindkét mód, a visszajelzés, az eredmény)
+  api.openSentenceScreen(); snap();
+  await api.loadSentences(); await wait(0); snap();
+  const s1 = api.loadedSentences().find(s => s.id === 's_n5_001');
+  api.runSentenceItems([s1], 'particles'); snap();
+  api.sentencePick('ga'); api.sentencePick('wo'); api.sentenceCheck(); snap();
+  api.sentenceNext(); snap();
+  api.runSentenceItems([s1], 'puzzle'); [4, 0, 1, 2, 3].forEach(api.sentenceMove); snap();
+  api.sentenceCheck(); snap();
+  api.quitSentenceQuiz();
+
   // V13.141: nyelvtan gyakorlás (a Nyelvtan panelje, az olvasó vége, a kör, a visszajelzés, az eredmény)
   api.setMode('japanese');
   api.openGrammarScreen(); snap();

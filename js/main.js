@@ -1,4 +1,4 @@
-// LexiLearn – belépési pont (V13.156)
+// LexiLearn – belépési pont (V13.157)
 // 1) betölti az összes modult, 2) az inline eseménykezelőknek (onclick="…") és a
 // firebase-sync.js-nek a window-ra teszi a szükséges függvényeket, 3) elindítja az appot
 // ugyanabban a sorrendben, ahogy az egykori app.js tette.
@@ -25,6 +25,7 @@ import { practiceHardestConj, practiceHardestGrammar } from './stats/grammar-sta
 import { conjBuildCheck, conjBuildStem, conjBuildSuffix, conjDontKnow, conjHint, conjNext, conjPick, conjPreview, conjQuizDone, conjRetryWrong, conjScreenBack, conjSubmitTyped, openConjScreen, quitConjQuiz, setConjInput, setConjScope, speakConj, startConjRound, toggleConjGroup, toggleConjTheme } from './conj/practice.js';
 import { counterChoose, counterDontKnow, counterHint, counterNext, counterPick, counterPreview, counterQuizDone, counterRetryWrong, counterScreenBack, counterSubmitTyped, openCounterScreen, quitCounterQuiz, setCounterInput, speakCounter, startCounterRound, toggleCounter } from './counter/practice.js';
 import { datetimeBuildCheck, datetimeBuildPart, datetimeBuildUnit, datetimeDontKnow, datetimeHint, datetimeNext, datetimePick, datetimePreview, datetimeQuizDone, datetimeRetryWrong, datetimeScreenBack, datetimeSubmitTyped, openDatetimeScreen, quitDatetimeQuiz, setDatetimeInput, speakDatetime, startDatetimeRound, toggleDtCategory } from './datetime/practice.js';
+import { openSentenceScreen, quitSentenceQuiz, renderSentenceScreen, sentenceCheck, sentenceDontKnow, sentenceMove, sentenceNext, sentencePick, sentenceQuizDone, sentenceRetryWrong, sentenceScreenBack, sentenceSlot, setSentenceCount, setSentenceLevel, setSentenceMode, speakSentence, startSentenceRound, toggleSentenceFocus, toggleSentenceHelper } from './sentence/practice.js';
 import { grammarQuizAgain, grammarQuizDone, grammarQuizNext, grammarQuizPick, grammarQuizRetry, openGrammarFromQuiz, practiceGrammarUnit, quitGrammarQuiz, setGrammarPracticeScope, setGrammarPracticeType, speakGrammarQuiz, startGrammarPractice } from './features/grammar-practice.js';
 import { closeKanaInfo, kanaSelectBack, openKanaInfo, openKanaSelect, practiceHardestKana, setKanaInput, setKanaOrder, setKanaSelTable, setKanaTable, speakKana, stepKanaCount, toggleKanaChar, toggleKanaDir, toggleKanaGroup, toggleKanaRow, writeKanaRow } from './kana/views.js';
 import { kanaDontKnow, kanaNewRound, kanaNext, kanaPick, kanaQuizDone, kanaRetryWrong, kanaSubmitTyped, quitKanaQuiz, startKanaRound, startKanaWriteRow } from './kana/quiz.js';
@@ -184,6 +185,10 @@ Object.assign(window, {
   // V13.153: dátum és idő
   datetimeBuildCheck, datetimeBuildPart, datetimeBuildUnit, datetimeDontKnow, datetimeHint, datetimeNext, datetimePick, datetimePreview, datetimeQuizDone, datetimeRetryWrong,
   datetimeScreenBack, datetimeSubmitTyped, openDatetimeScreen, quitDatetimeQuiz, setDatetimeInput, speakDatetime, startDatetimeRound, toggleDtCategory,
+  // V13.157: Mondat-Mester
+  openSentenceScreen, quitSentenceQuiz, renderSentenceScreen, sentenceCheck, sentenceDontKnow, sentenceMove, sentenceNext, sentencePick, sentenceQuizDone,
+  sentenceRetryWrong, sentenceScreenBack, sentenceSlot, setSentenceCount, setSentenceLevel, setSentenceMode, speakSentence, startSentenceRound,
+  toggleSentenceFocus, toggleSentenceHelper,
   // V13.141: nyelvtan gyakorlás
   grammarQuizAgain, grammarQuizDone, grammarQuizNext, grammarQuizPick, grammarQuizRetry, openGrammarFromQuiz, practiceGrammarUnit, quitGrammarQuiz,
   setGrammarPracticeScope, setGrammarPracticeType, speakGrammarQuiz, startGrammarPractice,
@@ -237,7 +242,7 @@ Object.assign(window, {
 /* ══════════════════════════════════════════════════════
    DEBUG ÉS BIZTONSÁGI ELLENŐRZÉS
 ══════════════════════════════════════════════════════ */
-console.log("[LexiLearn] V13.156 indítása...");
+console.log("[LexiLearn] V13.157 indítása...");
 initV6Features();
 initViewportFix(); // V13.20: iOS 26 standalone – a fix sávok ne csússzanak el a billentyűzet után
 initLibraryEvents();
