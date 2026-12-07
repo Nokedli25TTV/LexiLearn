@@ -4042,6 +4042,69 @@ body.mode-kana[data-screen="dashboard"]:not([data-screen="practice"]):not([data-
 .cq-options { grid-template-columns: minmax(0, 1fr); }
 .cq-options .cq-opt { min-height: 58px; font-size: 22px; font-weight: 700; word-break: keep-all; }
 
+/* V13.150: a NihonCore Ragozójából. Az alapigék témái a csoportok mintájára (jobbra az igék száma). A kártyán
+   a súgó halvány zöld kapszulákban (Tő, Toldalék). Hibánál a beírt alak a hibás jelek áthúzásával, a helyesben a
+   javított jel zöld háttérrel, a felismert hiba egy mondatban (vastag címmel), a szabály, az alapigéknél a
+   példamondat Felület 2 blokkban és a megjegyzés. Építés: a tő öt gombja (kicsi sor-címke, alatta a kana) és a
+   toldalék gombjai tördelve, kijelölve a kijelölt sor halvány zöldje; alul az összerakott alak szaggatott
+   keretben és az Ellenőrzés. A kör végén alakonként teljesítménysorok. */
+.cj-themes { margin-top: 12px; }
+.cj-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.cj-hint-btn { display: inline-flex; align-items: center; gap: 6px; }
+.cj-hint-btn svg { flex: none; }
+.cj-hints { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; margin-top: 6px; }
+.cj-hints[hidden] { display: none; }
+.cj-hints p { display: inline-flex; align-items: baseline; gap: 8px; padding: 4px 14px; border-radius: 999px; background: var(--primary-dim); }
+.cj-hints span, .cj-yours > span { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-2); }
+.cj-hints b { font-size: 20px; font-weight: 800; line-height: 1.5; color: var(--primary-h); }
+.cj-yours { width: 100%; display: flex; align-items: baseline; gap: 10px; text-align: left; }
+.cj-yours b { font-size: 18px; font-weight: 800; color: var(--text-2); }
+mark.cj-del { background: none; color: var(--error); text-decoration: line-through; text-decoration-thickness: 2px; }
+mark.cj-add { padding: 0 1px; border-radius: 4px; background: var(--success-bg); color: var(--success); }
+.cj-diag { width: 100%; max-width: 60ch; font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--text); text-align: left; }
+.cj-diag b { font-weight: 900; }
+.cq-feedback .gq-fb-watch { width: 100%; text-align: left; }
+.cj-ex { width: 100%; display: grid; gap: 2px; margin-top: 2px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); text-align: left; }
+.cj-ex span:first-child { font-size: 17px; font-weight: 600; line-height: 1.6; color: var(--text); }
+.cj-ex span + span { font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--text-2); }
+.cj-vnote { width: 100%; font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--text-2); text-align: left; }
+.cj-build { display: flex; flex-direction: column; gap: 8px; }
+.cj-build-label { font-size: 13px; font-weight: 800; color: var(--text-2); }
+.cj-build-label span { font-weight: 600; color: var(--text-3); }
+.cj-build-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.cj-build-stems { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.cj-build-stems.is-long { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cj-build-stems.is-one { grid-template-columns: minmax(0, 1fr); }
+.cj-build-stems .cj-piece { min-width: 0; padding: 4px 2px; }
+.cj-build-stems .cj-piece span { font-size: 19px; }
+.cj-piece {
+  flex: 1 0 auto; min-width: 58px; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 4px 10px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text);
+  font-family: 'Nunito', sans-serif; cursor: pointer; transition: background-color 0.18s, border-color 0.18s, transform 140ms var(--ease-out);
+}
+.cj-piece small { font-size: 11px; font-weight: 800; letter-spacing: 0.04em; color: var(--text-3); }
+.cj-piece span { font-size: 20px; font-weight: 700; line-height: 1.35; word-break: keep-all; }
+.cj-piece:active:not(:disabled) { transform: scale(0.97); }
+.cj-piece:disabled { cursor: default; }
+.cj-piece.is-picked { border-color: var(--primary-h); background: var(--primary-dim); }
+.cj-piece.is-picked small { color: var(--primary-h); }
+.cj-piece.is-correct { border-color: transparent; background: var(--success); color: var(--on-strong); }
+.cj-piece.is-wrong { border-color: transparent; background: var(--error); color: var(--on-strong); }
+.cj-piece.is-correct small, .cj-piece.is-wrong small { color: var(--on-strong); }
+.cj-piece.is-dim { color: var(--text-3); }
+.cj-build-bottom { display: flex; align-items: stretch; gap: 10px; margin-top: 6px; }
+.cj-build-preview {
+  flex: 1; min-width: 0; min-height: 58px; display: flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1.5px dashed var(--border); border-radius: 16px; font-size: 22px; font-weight: 800; color: var(--text); word-break: keep-all;
+}
+.cj-plus { font-size: 16px; color: var(--text-3); }
+.cj-breakdown .detail-title { margin: 0 0 4px; }
+.cj-breakdown .perf-row:last-of-type { border-bottom: none; }
+@media (hover: hover) and (pointer: fine) {
+  .cj-piece:hover:not(:disabled):not(.is-picked) { border-color: var(--primary-h); }
+}
+@media (prefers-reduced-motion: reduce) { .cj-piece { transition: none; } }
+
 /* ══════════════════════════════════════════════════════
    V13.146: STATISZTIKA – NYELVTAN ÉS RAGOZÁS
    Széles kártya két oszloppal (telefonon egymás alatt): teljesítménysorok (a sáv a begyakorolt arány,

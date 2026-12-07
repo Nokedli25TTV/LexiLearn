@@ -1,4 +1,4 @@
-// LexiLearn – conj/practice.js (V13.145)
+// LexiLearn – conj/practice.js (V13.145, V13.150)
 // Ragozás gyakorló japán módban: a Gyakorlás alképernyője (#screen-conj) és a kör (#screen-conj-quiz).
 // A képernyőn az alakok csoportjai (udvarias, て-alak, egyszerű, … a Dekiru-lecke számával, ahol először
 // szerepelnek), a szavak köre (alapból a tanult igék és melléknevek, ha kevés, a Dekiru első leckéinek szavaival
@@ -7,6 +7,11 @@
 // helyes alak (kandzsival, ha lehet) és hibánál a szabály egy mondatban.
 // A válaszok a japán napi naplóba kerülnek, és a nap tanult nap (a felhasználó döntése); a szavak tanulási
 // adatait (megtanult, ismétlés) nem érinti. Egy alak (szó × alak) 3 egymás utáni helyes válasz után begyakorolt.
+// V13.150 (a NihonCore Ragozójából): az Alapigék köre (168 gyakori ige témák szerint, jelentéssel és
+// példamondattal, conj/verbs.js), műveltető-szenvedő alak, Építés (a tő a godan sorai közül, utána a
+// toldalék), súgó (először a tő, aztán a toldalék; a súgós helyes válasz nem visz közelebb a begyakoroláshoz),
+// a hibás válasz felismerése (másik alak, csoport-tévesztés, rossz sor, kis っ …) jelenkénti eltéréssel, az
+// alapigéknél a példamondat és a megjegyzés, a kör végén alakonkénti bontás.
 import { WORD_NOTES } from '../core/data.js';
 import { fmtDuration, todayKey } from '../core/dates.js';
 import { romajiToHiragana } from '../core/romaji.js';
@@ -18,7 +23,8 @@ import { logActivity } from '../habit/goal.js';
 import { speakWord } from '../practice/tts.js';
 import { showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
-import { GROUPS, accepted, allowedForms, classify, conjBase, conjugate, distractors, explain, formsFor, isAdj, withKanji } from './engine.js';
+import { GROUPS, accepted, allowedForms, buildOptions, buildable, charDiff, classify, conjBase, conjugate, diagnose, distractors, explain, formsFor, isAdj, split, withKanji } from './engine.js';
+import { CORE_VERBS } from './verbs.js';
 
 const ROUND_SIZE = 10;
 const MIN_POOL = 12;          // ennyi szó alatt a tanultakat a Dekiru első leckéivel egészítjük ki
@@ -26,10 +32,24 @@ const MASTER_STREAK = 3;
 const ROUNDS_KEPT = 40;
 const AUTO_NEXT_MS = 1000;
 const DEFAULT_GROUPS = ['polite', 'te', 'plain'];
-const SCOPES = { learned: 'Tanult', dekiru: 'Dekiru', all: 'Mind' };
+const SCOPES = { learned: 'Tanult', core: 'Alapigék', dekiru: 'Dekiru', all: 'Mind' };
+const INPUTS = { type: 'Gépelés', choice: 'Választós', build: 'Építés' };
+// V13.150: az alapigék témái (a NihonCore Ragozójából); alapból a mindennapi és a mozgást jelentő igék
+const THEMES = [
+  { key: 'daily', name: 'Mindennapok', sub: '飲む, 書く, 話す' },
+  { key: 'movement', name: 'Mozgás', sub: '行く, 帰る, 走る' },
+  { key: 'transitivity', name: 'Tárgyas és tárgyatlan párok', sub: '開ける / 開く, 止める / 止まる' },
+  { key: 'clothing', name: 'Öltözködés', sub: '着る, 脱ぐ, 履く' },
+  { key: 'giving', name: 'Adás-kapás', sub: '上げる, 貰う, くれる' },
+  { key: 'state', name: 'Állapot és érzékelés', sub: '分かる, 見える, 疲れる' },
+  { key: 'weather', name: 'Időjárás', sub: '降る, 吹く, 咲く' }
+];
+const DEFAULT_THEMES = ['daily', 'movement'];
+const THEME_KEYS = THEMES.map(t => t.key);
 const CHEVRON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>';
 const CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
 const SPEAKER = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+const BULB = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>';
 const ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
 const GROUP_BY_KEY = Object.fromEntries(GROUPS.map(g => [g.key, g]));
 
@@ -52,7 +72,22 @@ function conjWords() {
   return [...seen.values()];
 }
 
-function scopeWords(scope, all = conjWords()) {
+// V13.150: az alapigék (conj/verbs.js). A kulcs a kana (a haladás így közös a szótár azonos szavával); ha két
+// alapige kanája egyezik, de másként ragozódik (帰る / 変える, 切る / 着る), a kandzsi is a kulcs része
+let _core = null;
+function coreWords() {
+  if (_core) return _core;
+  const clsOf = new Map();
+  CORE_VERBS.forEach(v => { const set = clsOf.get(v.kana) || new Set(); set.add(v.cls); clsOf.set(v.kana, set); });
+  _core = CORE_VERBS.map(v => ({
+    w: { en: clsOf.get(v.kana).size > 1 ? `${v.kana}（${v.kanji}）` : v.kana, kanji: v.kanji, hu: v.hu, level: v.level, ex: v.ex, note: v.note },
+    cls: v.cls, base: v.kana, core: true, pseudo: !!v.pseudo, theme: v.theme
+  }));
+  return _core;
+}
+
+function scopeWords(scope, all = conjWords(), themes = cjOpts().themes) {
+  if (scope === 'core') { const on = new Set(themes); return coreWords().filter(x => on.has(x.theme)); }
   if (scope === 'all') return all;
   const dekiru = all.filter(x => x.w.lesson && (x.w.source === 'dekiru' || x.w.book)).sort((a, b) => firstLesson(a.w) - firstLesson(b.w));
   if (scope === 'dekiru') return dekiru;
@@ -79,10 +114,12 @@ function levelOf(id) {
 }
 
 function cjOpts() {
-  const o = { groups: DEFAULT_GROUPS, scope: 'learned', input: 'type', ...(appData.japanese.practiceOptions?.conj || {}) };
+  const o = { groups: DEFAULT_GROUPS, scope: 'learned', input: 'type', themes: DEFAULT_THEMES, ...(appData.japanese.practiceOptions?.conj || {}) };
   o.groups = (Array.isArray(o.groups) ? o.groups : DEFAULT_GROUPS).filter(g => GROUP_BY_KEY[g]);
+  o.themes = (Array.isArray(o.themes) ? o.themes : DEFAULT_THEMES).filter(t => THEME_KEYS.includes(t));
+  if (!o.themes.length) o.themes = DEFAULT_THEMES;
   if (!SCOPES[o.scope]) o.scope = 'learned';
-  if (o.input !== 'type' && o.input !== 'choice') o.input = 'type';
+  if (!INPUTS[o.input]) o.input = 'type';
   return o;
 }
 function setCjOpts(patch) {
@@ -91,18 +128,19 @@ function setCjOpts(patch) {
   saveSettings();
 }
 
-function recordConjAnswer(kana, form, group, ok) {
+// hinted: súgóval (V13.150): helyesnek számít, de a sorozat nem nő (nem visz közelebb a begyakoroláshoz)
+function recordConjAnswer(kana, form, group, ok, hinted = false) {
   const d = cjData();
   const id = itemId(kana, form);
   const prev = d.items[id] || { s: 0, c: 0, w: 0 };
-  d.items[id] = { s: ok ? (prev.s || 0) + 1 : 0, c: (prev.c || 0) + (ok ? 1 : 0), w: (prev.w || 0) + (ok ? 0 : 1), t: todayKey() };
+  d.items[id] = { s: ok ? (prev.s || 0) + (hinted ? 0 : 1) : 0, c: (prev.c || 0) + (ok ? 1 : 0), w: (prev.w || 0) + (ok ? 0 : 1), t: todayKey() };
   const tot = d.totals[group] || { c: 0, w: 0 };
   d.totals[group] = { c: tot.c + (ok ? 1 : 0), w: tot.w + (ok ? 0 : 1) };
   const gs = appData.japanese.globalStats;
   if (!gs.studyDays) gs.studyDays = {};
   gs.studyDays[todayKey()] = true;
   logActivity({ correct: ok }); // japán módban: a napi napló, és ment
-  return { justMastered: ok && d.items[id].s === MASTER_STREAK };
+  return { justMastered: ok && !hinted && d.items[id].s === MASTER_STREAK };
 }
 
 /* ── A kör kérdései ──────────────────────────────────────── */
@@ -117,15 +155,18 @@ function shuffle(a) {
   return out;
 }
 
-// A szavak × a kiválasztott csoportok alakjai; a gyengébbek elöl, szavanként legfeljebb kettő
+// A szavak × a kiválasztott csoportok alakjai; a gyengébbek elöl, szavanként legfeljebb kettő.
+// Építésnél csak az építhető alakok (szabályos ige, sorváltós alak)
 function buildQuestions(opts = cjOpts(), count = ROUND_SIZE) {
   const groups = new Set(opts.groups);
   const items = [];
-  for (const { w, cls, base } of scopeWords(opts.scope)) {
+  for (const x of scopeWords(opts.scope, undefined, opts.themes)) {
+    const { w, cls, base } = x;
     const forms = formsFor(cls);
     for (const f of allowedForms(base, cls)) {
       const g = forms[f].group;
-      if (groups.has(g)) items.push({ w, cls, base, form: f, group: g, id: itemId(w.en, f) });
+      if (!groups.has(g) || (opts.input === 'build' && !buildable(base, cls, f))) continue;
+      items.push({ w, cls, base, form: f, group: g, id: itemId(w.en, f), core: !!x.core, pseudo: !!x.pseudo });
     }
   }
   const ordered = items.map(q => ({ q, s: needScore(q.id) + Math.random() * 1.5 })).sort((a, b) => b.s - a.s).map(x => x.q);
@@ -155,7 +196,15 @@ function toggleConjGroup(key) {
   renderConjScreen();
 }
 function setConjScope(s) { if (SCOPES[s]) { setCjOpts({ scope: s }); renderConjScreen(); } }
-function setConjInput(v) { if (v === 'type' || v === 'choice') { setCjOpts({ input: v }); renderConjScreen(); } }
+function setConjInput(v) { if (INPUTS[v]) { setCjOpts({ input: v }); renderConjScreen(); } }
+function toggleConjTheme(key) {
+  if (!THEME_KEYS.includes(key)) return;
+  const themes = cjOpts().themes;
+  const next = themes.includes(key) ? themes.filter(t => t !== key) : [...themes, key];
+  if (!next.length) { showToast('Legalább egy téma kell.'); return; }
+  setCjOpts({ themes: THEME_KEYS.filter(k => next.includes(k)) });
+  renderConjScreen();
+}
 
 function progressHtml() {
   const d = appData.japanese.globalStats.conjugation;
@@ -188,7 +237,7 @@ function renderConjScreen() {
     return;
   }
   const o = cjOpts();
-  const words = scopeWords(o.scope);
+  const words = scopeWords(o.scope, undefined, o.themes);
   const verbs = words.filter(x => !isAdj(x.cls)).length;
   const adjs = words.length - verbs;
   const total = buildQuestions(o, 10000).length;
@@ -203,6 +252,26 @@ function renderConjScreen() {
     </button>`;
   };
   const seg = (label, items, active, fn) => `<div class="segmented" role="radiogroup" aria-label="${label}">${items.map(([k, name]) => `<button role="radio" class="${active === k ? 'active' : ''}" aria-checked="${active === k}" onclick="${fn}('${k}')">${name}</button>`).join('')}</div>`;
+  const themeCount = Object.fromEntries(THEMES.map(t => [t.key, coreWords().filter(x => x.theme === t.key).length]));
+  const themeChip = t => {
+    const on = o.themes.includes(t.key);
+    return `<button type="button" class="cj-group${on ? ' is-on' : ''}" aria-pressed="${on}" onclick="toggleConjTheme('${t.key}')">
+      <span class="cj-group-check" aria-hidden="true">${on ? CHECK : ''}</span>
+      <span class="cj-group-text"><b>${escHtml(t.name)}</b><span lang="ja">${escHtml(t.sub)}</span></span>
+      <span class="cj-group-lesson">${themeCount[t.key]} ige</span>
+    </button>`;
+  };
+  const scopeNote = {
+    learned: `A már elkezdett és megtanult igék és melléknevek; ha ${MIN_POOL}-nél kevesebb, a Dekiru első leckéinek szavaival egészül ki.`,
+    core: `${coreWords().length} gyakori ige témák szerint, jelentéssel és példamondattal. Válaszd ki a témákat:`,
+    dekiru: 'A Dekiru mindkét könyvének igéi és melléknevei, akkor is, ha a szót még nem tanultad.',
+    all: 'A szótár összes igéje és mellékneve, aminek ismert a csoportja.'
+  }[o.scope];
+  const inputNote = {
+    type: 'Romajival gépelsz, alatta élőben látszik a kana (tabete → たべて); kanával is beírhatod. A súgó előbb a tövet, aztán a toldalékot mutatja.',
+    choice: 'Négy alak közül választasz; a rossz lehetőségek a másik csoport szabályával vagy rossz hangváltozással készülnek.',
+    build: 'Előbb a tövet választod (az u-igéknél az a, i, u, e, o sor közül), aztán a toldalékot. A て- és た-alak, a parancsoló, a műveltető-szenvedő, a rendhagyó igék és a melléknevek itt nem szerepelnek.'
+  }[o.input];
   body.innerHTML = `
     <section class="pf-section" aria-labelledby="cj-forms">
       <h2 class="pf-title" id="cj-forms">Alakok</h2>
@@ -211,17 +280,18 @@ function renderConjScreen() {
     <section class="pf-section" aria-labelledby="cj-scope">
       <h2 class="pf-title" id="cj-scope">Szavak</h2>
       ${seg('Szavak', Object.entries(SCOPES), o.scope, 'setConjScope')}
-      <p class="pf-text cj-note">${o.scope === 'learned' ? `A már elkezdett és megtanult igék és melléknevek; ha ${MIN_POOL}-nél kevesebb, a Dekiru első leckéinek szavaival egészül ki.` : o.scope === 'dekiru' ? 'A Dekiru mindkét könyvének igéi és melléknevei, akkor is, ha a szót még nem tanultad.' : 'A szótár összes igéje és mellékneve, aminek ismert a csoportja.'}</p>
+      <p class="pf-text cj-note">${scopeNote}</p>
+      ${o.scope === 'core' ? `<div class="cj-groups cj-themes">${THEMES.map(themeChip).join('')}</div>` : ''}
     </section>
     <section class="pf-section" aria-labelledby="cj-input">
       <h2 class="pf-title" id="cj-input">Válaszadás</h2>
-      ${seg('Válaszadás', [['type', 'Gépelés'], ['choice', 'Választós']], o.input, 'setConjInput')}
-      <p class="pf-text cj-note">${o.input === 'type' ? 'Romajival gépelsz, alatta élőben látszik a kana (tabete → たべて); kanával is beírhatod.' : 'Négy alak közül választasz; a rossz lehetőségek a másik csoport szabályával vagy rossz hangváltozással készülnek.'}</p>
+      ${seg('Válaszadás', Object.entries(INPUTS), o.input, 'setConjInput')}
+      <p class="pf-text cj-note">${inputNote}</p>
     </section>
     ${progressHtml()}
     <div class="kana-start">
       <button class="cta-learn cta-compact" onclick="startConjRound()" ${n ? '' : 'disabled'}>
-        <span class="cta-main">${n ? `Kör indítása · ${n} kérdés` : 'Nincs ragozható szó'}</span>
+        <span class="cta-main">${n ? `Kör indítása · ${n} kérdés` : o.input === 'build' ? 'Nincs építhető alak' : 'Nincs ragozható szó'}</span>
       </button>
     </div>`;
 }
@@ -262,16 +332,45 @@ function run(items, input, origin = 'conj') {
   return true;
 }
 
-function dictHtml(w) {
-  const kanji = w.kanji && !/[・／/]/.test(w.kanji) ? w.kanji : null;
+// A szótári alak: kandzsi, alatta a kana (a szótár szavainál a bejegyzés, a zárójeles környezettel)
+function dictHtml(q) {
+  const w = q.w;
+  const kanji = w.kanji && !/[・／/]/.test(w.kanji) && w.kanji !== q.base ? w.kanji : null;
+  const reading = q.core ? q.base : w.en;
   return kanji
-    ? `<span class="cq-word" lang="ja">${escHtml(kanji)}</span><span class="cq-reading" lang="ja">${escHtml(w.en)}</span>`
-    : `<span class="cq-word" lang="ja">${escHtml(w.en)}</span>`;
+    ? `<span class="cq-word" lang="ja">${escHtml(kanji)}</span><span class="cq-reading" lang="ja">${escHtml(reading)}</span>`
+    : `<span class="cq-word" lang="ja">${escHtml(reading)}</span>`;
 }
 
 function optionsFor(q) {
   const right = conjugate(q.base, q.cls, q.form);
   return shuffle([right, ...shuffle(distractors(q.base, q.cls, q.form)).slice(0, 3)]);
+}
+
+const kindOf = q => (isAdj(q.cls) ? (q.cls === 'iadj' ? 'i-melléknév' : 'na-melléknév') : q.core && q.w.level ? `Ige · ${q.w.level}` : 'Ige');
+
+// V13.150: Építés: a tő (u-igénél öt sor) és a toldalék gombjai, alatta az összerakott alak
+function buildHtml(c) {
+  const b = c.build;
+  const ru = b.stems.length === 1;
+  const long = Math.max(...b.stems.map(st => [...st.kana].length)) > 3;
+  const piece = (cls, i, text, small, fn, on) => `<button type="button" class="cj-piece ${cls}${on ? ' is-picked' : ''}" data-i="${i}" aria-pressed="${on}" onclick="${fn}(${i})">${small ? `<small>${small}</small>` : ''}<span lang="ja">${escHtml(text)}</span></button>`;
+  return `
+    <div class="cj-build" role="group" aria-label="Építés">
+      <p class="cj-build-label">1. Tő${ru ? ' <span>· ru-ige: a る elmarad</span>' : ' <span>· melyik sor?</span>'}</p>
+      <div class="cj-build-row cj-build-stems${ru ? ' is-one' : long ? ' is-long' : ''}">${b.stems.map((st, i) => piece('cj-stem', i, st.kana, st.col === 'ru' ? 'tő' : `${st.col}-sor`, 'conjBuildStem', c.pick.stem === i)).join('')}</div>
+      <p class="cj-build-label">2. Toldalék</p>
+      <div class="cj-build-row cj-build-sufs">${b.suffixes.map((sf, i) => piece('cj-suf', i, sf, '', 'conjBuildSuffix', c.pick.suffix === i)).join('')}</div>
+      <div class="cj-build-bottom">
+        <p class="cj-build-preview" id="cj-build-preview" aria-live="polite">${buildPreview(c)}</p>
+        <button type="button" class="kq-check" id="cj-build-check" onclick="conjBuildCheck()" ${c.pick.stem !== null && c.pick.suffix !== null ? '' : 'disabled'}>Ellenőrzés</button>
+      </div>
+    </div>`;
+}
+function buildPreview(c) {
+  const st = c.pick.stem !== null ? c.build.stems[c.pick.stem].kana : '…';
+  const sf = c.pick.suffix !== null ? c.build.suffixes[c.pick.suffix] : '…';
+  return `<span lang="ja">${escHtml(st)}</span><span class="cj-plus">+</span><span lang="ja">${escHtml(sf)}</span>`;
 }
 
 function renderQuestion() {
@@ -281,31 +380,84 @@ function renderQuestion() {
   if (fill) fill.style.transform = `scaleX(${C.idx / n})`;
   const count = $('cq-count');
   if (count) count.textContent = `${C.idx + 1} / ${n}`;
-  const typed = C.input === 'type';
-  const options = typed ? [] : optionsFor(q);
-  C.cur = { q, typed, options, done: false, t0: now() };
+  // Építésnél a nem építhető alak (a Statisztikából vagy régi beállításból indított kör) választós lesz
+  const build = C.input === 'build' ? buildOptions(q.base, q.cls, q.form) : null;
+  const mode = C.input === 'build' ? (build ? 'build' : 'choice') : C.input;
+  const typed = mode === 'type';
+  const options = mode === 'choice' ? optionsFor(q) : [];
+  const sp = split(q.base, q.cls, q.form);
+  const hintable = mode !== 'build' && !!(sp && sp.stem && sp.suffix);
+  C.cur = { q, mode, typed, build, options, done: false, t0: now(), hint: 0, sp: hintable ? sp : null, pick: { stem: build && build.stems.length === 1 ? 0 : null, suffix: null } };
   const formLabel = formsFor(q.cls)[q.form].label;
-  const answerArea = typed
+  const answerArea = mode === 'type'
     ? `<form class="kq-type cq-type" onsubmit="conjSubmitTyped(event)" autocomplete="off">
         <input id="cq-input" class="kq-input" type="text" inputmode="latin" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="romaji vagy kana" aria-label="A ragozott alak" oninput="conjPreview()">
         <button type="submit" class="kq-check">Ellenőrzés</button>
       </form>
       <div class="kana-preview cq-preview" id="cq-preview" aria-live="polite"></div>`
-    : `<div class="kq-options cq-options" role="group" aria-label="Lehetőségek">${options.map((o, i) => `
+    : mode === 'build'
+      ? buildHtml(C.cur)
+      : `<div class="kq-options cq-options" role="group" aria-label="Lehetőségek">${options.map((o, i) => `
         <button type="button" class="kq-opt is-kana cq-opt" data-i="${i}" lang="ja" onclick="conjPick(${i})">${escHtml(o)}</button>`).join('')}
       </div>`;
   $('cq-body').innerHTML = `
     <div class="kq-card cq-card">
-      <p class="kq-kind">${isAdj(q.cls) ? (q.cls === 'iadj' ? 'i-melléknév' : 'na-melléknév') : 'Ige'}</p>
-      <div class="cq-dict">${dictHtml(q.w)}</div>
+      <p class="kq-kind">${escHtml(kindOf(q))}</p>
+      <div class="cq-dict">${dictHtml(q)}</div>
       <p class="cq-meaning">${escHtml(q.w.hu)}</p>
       <p class="cq-target"><span>→</span> <b>${escHtml(formLabel)}</b></p>
+      <div class="cj-hints" id="cj-hints" hidden></div>
       <div class="kq-feedback cq-feedback" id="cq-feedback" aria-live="polite"></div>
     </div>
-    <button type="button" class="kq-dunno" id="cq-dunno" onclick="conjDontKnow()">Nem tudom</button>
+    <div class="cj-tools">
+      ${hintable ? `<button type="button" class="kq-dunno cj-hint-btn" id="cj-hint" onclick="conjHint()">${BULB}<span>Súgó</span></button>` : ''}
+      <button type="button" class="kq-dunno" id="cq-dunno" onclick="conjDontKnow()">Nem tudom</button>
+    </div>
     ${answerArea}
     <div class="next-bar" id="cq-next" hidden><button class="next-btn" onclick="conjNext()">Tovább ${ARROW}</button></div>`;
   if (typed) setTimeout(() => $('cq-input')?.focus({ preventScroll: true }), 30);
+}
+
+// V13.150: súgó: először a tő, másodszorra a toldalék
+function conjHint() {
+  const c = C?.cur;
+  if (!c || c.done || !c.sp || c.hint >= 2) return;
+  c.hint++;
+  const box = $('cj-hints');
+  if (box) {
+    box.hidden = false;
+    box.innerHTML = `<p><span>Tő</span> <b lang="ja">${escHtml(c.sp.stem)}</b></p>${c.hint > 1 ? ` <p><span>Toldalék</span> <b lang="ja">${escHtml(c.sp.suffix)}</b></p>` : ''}`;
+  }
+  if (c.hint >= 2) $('cj-hint')?.setAttribute('disabled', '');
+  if (c.typed) $('cq-input')?.focus({ preventScroll: true });
+}
+
+// V13.150: Építés: a tő és a toldalék kiválasztása, ellenőrzés
+function pickPiece(kind, i) {
+  const c = C?.cur;
+  if (!c || c.done || c.mode !== 'build') return;
+  i = Number(i);
+  const list = kind === 'stem' ? c.build.stems : c.build.suffixes;
+  if (!(i >= 0 && i < list.length)) return;
+  c.pick[kind] = i;
+  document.querySelectorAll(`#cq-body .cj-${kind === 'stem' ? 'stem' : 'suf'}`).forEach(b => {
+    const on = Number(b.dataset.i) === i;
+    b.classList.toggle('is-picked', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  const prev = $('cj-build-preview');
+  if (prev) prev.innerHTML = buildPreview(c);
+  const check = $('cj-build-check');
+  if (check) check.disabled = c.pick.stem === null || c.pick.suffix === null;
+}
+function conjBuildStem(i) { pickPiece('stem', i); }
+function conjBuildSuffix(i) { pickPiece('suffix', i); }
+function conjBuildCheck() {
+  const c = C?.cur;
+  if (!c || c.done || c.mode !== 'build' || c.pick.stem === null || c.pick.suffix === null) return;
+  const st = c.build.stems[c.pick.stem];
+  const sf = c.build.suffixes[c.pick.suffix];
+  answer(st.col === c.build.stem && sf === c.build.suffix, st.kana + sf);
 }
 
 // Gépelés: romaji → kana élő előnézet
@@ -321,15 +473,19 @@ function conjPreview() {
   prev.textContent = /[a-z]/i.test(input.value) ? toKanaInput(input.value) : '';
 }
 
+// A jelek: a beírtban a hibás jel, a helyesben a hiányzó jel kiemelve
+const diffHtml = (chars, cls) => chars.map(x => (x.ok ? escHtml(x.ch) : `<mark class="${cls}">${escHtml(x.ch)}</mark>`)).join('');
+
 function answer(ok, given) {
   const c = C?.cur;
   if (!c || c.done) return;
   c.done = true;
   const { q } = c;
   const right = conjugate(q.base, q.cls, q.form);
-  const res = recordConjAnswer(q.w.en, q.form, q.group, ok);
+  const hinted = ok && c.hint > 0;
+  const res = recordConjAnswer(q.w.en, q.form, q.group, ok, hinted);
   if (res.justMastered) C.mastered.push(q);
-  C.answers.push({ q, ok, ms: now() - c.t0, given, right });
+  C.answers.push({ q, ok, ms: now() - c.t0, given, right, hinted });
   document.querySelectorAll('#cq-body .cq-opt').forEach(b => {
     const o = c.options[Number(b.dataset.i)];
     b.disabled = true;
@@ -337,17 +493,39 @@ function answer(ok, given) {
   });
   const input = $('cq-input');
   if (input) { input.disabled = true; input.classList.add(ok ? 'is-correct' : 'is-wrong'); }
-  document.querySelector('#cq-body .kq-check')?.setAttribute('disabled', '');
+  document.querySelectorAll('#cq-body .kq-check').forEach(b => b.setAttribute('disabled', ''));
   $('cq-dunno')?.setAttribute('disabled', '');
+  $('cj-hint')?.setAttribute('disabled', '');
+  if (c.build) {
+    const mark = (sel, isRight, picked) => document.querySelectorAll(`#cq-body ${sel}`).forEach(b => {
+      const i = Number(b.dataset.i);
+      b.disabled = true;
+      b.classList.remove('is-picked');
+      b.classList.add(isRight(i) ? 'is-correct' : i === picked ? 'is-wrong' : 'is-dim');
+    });
+    mark('.cj-stem', i => c.build.stems[i].col === c.build.stem, c.pick.stem);
+    mark('.cj-suf', i => c.build.suffixes[i] === c.build.suffix, c.pick.suffix);
+  }
+  // V13.150: a hiba felismerése (a beírt, választott vagy összerakott alakból) és gépelésnél a jelenkénti eltérés
+  const givenKana = given == null ? '' : c.typed ? toKanaInput(given) : String(given);
+  const diag = !ok && givenKana ? diagnose(q.base, q.cls, q.form, givenKana, { pseudo: q.pseudo }) : null;
+  const rightKana = toKanaInput(right);
+  const diff = !ok && c.typed && /^[ぁ-ゖー]+$/.test(givenKana) && givenKana !== rightKana ? charDiff(givenKana, rightKana) : null;
   const kanji = withKanji(q.w.kanji, q.base, right);
+  const ex = q.core ? q.w.ex : null;
   const fb = $('cq-feedback');
   if (fb) {
     fb.innerHTML = `
       <div class="gq-fb-line">
-        <span class="${ok ? 'kq-ok' : 'gq-fb-wrong'}">${ok ? `Helyes${res.justMastered ? ' · begyakorolt' : ''}` : 'Helyesen:'} <b lang="ja">${escHtml(right)}</b>${kanji ? ` <span class="cq-fb-kanji" lang="ja">${escHtml(kanji)}</span>` : ''}</span>
+        <span class="${ok ? 'kq-ok' : 'gq-fb-wrong'}">${ok ? `Helyes${hinted ? ' · súgóval' : res.justMastered ? ' · begyakorolt' : ''}` : 'Helyesen:'} <b lang="ja">${diff && right === rightKana ? diffHtml(diff.right, 'cj-add') : escHtml(right)}</b>${kanji ? ` <span class="cq-fb-kanji" lang="ja">${escHtml(kanji)}</span>` : ''}</span>
         <button type="button" class="kq-speak" onclick="speakConj()" aria-label="Felolvasás: ${escHtml(right)}">${SPEAKER}</button>
       </div>
-      ${ok ? '' : `<p class="gq-fb-watch">${escHtml(explain(q.base, q.cls, q.form))}</p>`}`;
+      ${ok ? '' : `
+      ${diff ? `<p class="cj-yours"><span>Te</span> <b lang="ja">${diffHtml(diff.given, 'cj-del')}</b></p>` : ''}
+      ${diag ? `<p class="cj-diag"><b>${escHtml(diag.title)}.</b> ${escHtml(diag.text)}</p>` : ''}
+      <p class="gq-fb-watch">${escHtml(explain(q.base, q.cls, q.form))}</p>
+      ${ex ? `<p class="cj-ex"><span lang="ja">${escHtml(ex.jp)}</span><span>${escHtml(ex.hu)}</span></p>` : ''}
+      ${q.core && q.w.note ? `<p class="cj-vnote">${escHtml(q.w.note)}</p>` : ''}`}`;
   }
   if (ok) {
     _timer = setTimeout(conjNext, AUTO_NEXT_MS);
@@ -359,10 +537,10 @@ function answer(ok, given) {
 
 function conjPick(i) {
   const c = C?.cur;
-  if (!c || c.done || c.typed) return;
+  if (!c || c.done || c.mode !== 'choice') return;
   const o = c.options[Number(i)];
   if (o === undefined) return;
-  answer(o === conjugate(c.q.base, c.q.cls, c.q.form), o);
+  answer(accepted(c.q.base, c.q.cls, c.q.form).includes(o), o);
 }
 function conjSubmitTyped(e) {
   e?.preventDefault?.();
@@ -435,6 +613,7 @@ function finish() {
         <div class="kpi"><dt class="kpi-label">Hibás</dt><dd class="kpi-value">${wrong}</dd></div>
         <div class="kpi"><dt class="kpi-label">Idő</dt><dd class="kpi-value">${fmtSecs(ms)}</dd></div>
       </dl>
+      ${breakdownHtml(C.answers)}
       ${C.mastered.length ? `
       <section class="re-learned">
         <h2 class="detail-title">Begyakorolt ebben a körben · ${C.mastered.length}</h2>
@@ -450,6 +629,30 @@ function finish() {
   C.cur = null;
 }
 
+// V13.150: alakonként (ha a körben több alak volt)
+function breakdownHtml(answers) {
+  const by = new Map();
+  answers.forEach(a => {
+    const key = `${isAdj(a.q.cls) ? 'a' : 'v'}:${a.q.form}`;
+    const r = by.get(key) || { label: formsFor(a.q.cls)[a.q.form].label.replace(/\s*\(.*\)$/, ''), c: 0, n: 0 };
+    r.n++;
+    if (a.ok) r.c++;
+    by.set(key, r);
+  });
+  if (by.size < 2) return '';
+  const rows = [...by.values()].map(r => `
+    <div class="perf-row">
+      <span class="perf-name">${escHtml(r.label)}<small>${r.c} / ${r.n} helyes</small></span>
+      <span class="perf-track"><span class="perf-fill" style="transform: scaleX(${r.c / r.n})"></span></span>
+      <span class="perf-pct">${Math.round((r.c / r.n) * 100)}%</span>
+    </div>`).join('');
+  return `
+      <section class="cj-breakdown" aria-labelledby="cj-bd">
+        <h2 class="detail-title" id="cj-bd">Alakonként</h2>
+        ${rows}
+      </section>`;
+}
+
 function conjRetryWrong() {
   if (!C?.misses?.length) return;
   run(shuffle(C.misses), C.input, C.origin);
@@ -463,10 +666,13 @@ function quitConjQuiz() {
 
 /* ── A Statisztika kártyája (V13.146) ─────────────────────── */
 
+// A haladás kulcsa → a szó (az alapigék és a szótár szavai; azonos kulcsnál a szótár szava)
+const wordsByKey = () => new Map([...coreWords(), ...conjWords()].map(x => [x.w.en, x]));
+
 // Összesítés: begyakorolt alakok, csoportonként a pontosság, a legtöbbet rontott ragozások
 function conjStatsSummary(limit = 5) {
   const d = appData.japanese.globalStats.conjugation || { items: {}, totals: {} };
-  const byEn = new Map(conjWords().map(x => [x.w.en, x]));
+  const byEn = wordsByKey();
   const items = Object.entries(d.items || {});
   const mastered = items.filter(([id]) => levelOf(id) === 'mastered').length;
   const groups = GROUPS.filter(g => d.totals?.[g.key]).map(g => ({ key: g.key, name: g.name, ...d.totals[g.key] }));
@@ -486,12 +692,12 @@ function conjStatsSummary(limit = 5) {
 // Kör a megadott ragozásokból (a Statisztika „Gyakorlás ezekkel” gombja); a vége a Statisztikába tér vissza
 function practiceConjIds(ids) {
   if (!isJa() || !ids?.length) return false;
-  const byEn = new Map(conjWords().map(x => [x.w.en, x]));
+  const byEn = wordsByKey();
   const items = ids.map(id => {
     const [en, form] = id.split('|');
     const x = byEn.get(en);
     const f = x && formsFor(x.cls)[form];
-    return f ? { w: x.w, cls: x.cls, base: x.base, form, group: f.group, id } : null;
+    return f ? { w: x.w, cls: x.cls, base: x.base, form, group: f.group, id, core: !!x.core, pseudo: !!x.pseudo } : null;
   }).filter(Boolean);
   if (!items.length) return false;
   return run(shuffle(items), cjOpts().input, 'stats');
@@ -506,13 +712,14 @@ if (typeof document !== 'undefined') {
     if (e.key === 'Escape') { e.preventDefault(); quitConjQuiz(); return; }
     const c = C.cur;
     if (!c) return;
-    if (!c.done && !c.typed && /^[1-4]$/.test(e.key)) { e.preventDefault(); conjPick(Number(e.key) - 1); return; }
+    if (!c.done && c.mode === 'choice' && /^[1-4]$/.test(e.key)) { e.preventDefault(); conjPick(Number(e.key) - 1); return; }
+    if (!c.done && c.mode === 'build' && e.key === 'Enter') { e.preventDefault(); conjBuildCheck(); return; }
     if (c.done && e.key === 'Enter') { e.preventDefault(); conjNext(); }
   });
 }
 
 export {
-  buildQuestions, conjDontKnow, conjEntryHtml, conjStatsSummary, conjugateFor, practiceConjIds, conjNext, conjPick, conjPreview, conjQuizDone, conjQuizState, conjRetryWrong, conjScreenBack,
-  conjSubmitTyped, conjWords, levelOf as conjLevel, openConjScreen, quitConjQuiz, recordConjAnswer, renderConjScreen, scopeWords,
-  setConjInput, setConjScope, speakConj, startConjRound, toKanaInput, toggleConjGroup
+  buildQuestions, conjBuildCheck, conjBuildStem, conjBuildSuffix, conjDontKnow, conjEntryHtml, conjHint, conjStatsSummary, conjugateFor, practiceConjIds, conjNext, conjPick, conjPreview, conjQuizDone, conjQuizState, conjRetryWrong, conjScreenBack,
+  conjSubmitTyped, conjWords, coreWords as conjCoreWords, levelOf as conjLevel, openConjScreen, quitConjQuiz, recordConjAnswer, renderConjScreen, scopeWords,
+  setConjInput, setConjScope, speakConj, startConjRound, toKanaInput, toggleConjGroup, toggleConjTheme
 };
