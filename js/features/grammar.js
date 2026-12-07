@@ -20,6 +20,7 @@ import { findPattern, patternForms } from './grammar-match.js';
 import { courseId, courseKey, courseKeys, courseLabel, courseMeta, loadCourseLesson, loadedCourseLesson, prefetchCourse } from './course.js';
 import { buildCourseLaps, courseQuickPick, lapBlocked, romajiOn, romajiToggleHtml, setCourseContext, stopDialogue } from './course-reader.js';
 import { runCourseRound, setCourseQuizResume } from './course-quiz.js';
+import { moduleCardHtml } from '../ui/module-card.js';
 
 const CHEVRON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>';
 const BACK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>';
@@ -128,12 +129,11 @@ function grammarEntryHtml() {
   const s = grammarSummary();
   const part = (name, x) => `${name}: ${x.read} / ${x.units}`;
   const sub = `Elolvasva · ${s.n3.units ? `${part('N3', s.n3)} · ` : ''}${part('Leckék', s.dekiru)}`;
-  return `
-    <button class="lesson-hard-btn grammar-entry-btn" onclick="openGrammarScreen()">
-      <span class="lesson-hard-main">Nyelvtan</span>
-      <span class="lesson-hard-sub">${escHtml(sub)}</span>
-      ${CHEVRON}
-    </button>`;
+  // V13.154: modulkártya (a NihonCore Modulok oldalának mintájára)
+  return moduleCardHtml({
+    cls: 'grammar-entry-btn', onclick: 'openGrammarScreen()', icon: '文', tone: 'coral', phase: 'Mondatszintű nyelvtan', title: 'Nyelvtan',
+    desc: 'A Dekiru leckéi és az N3 témakörei, gyakorló körrel.', meta: sub
+  });
 }
 
 /* ── A teljes képernyős olvasó ──────────────────────────── */

@@ -30,6 +30,7 @@ import { showToast } from '../ui/toast.js';
 import { GROUPS, accepted, allowedForms, buildOptions, buildable, charDiff, classify, conjBase, conjugate, diagnose, distractors, explain, formsFor, isAdj, split, withKanji } from './engine.js';
 import { CORE_ADJECTIVES } from './adjectives.js';
 import { CORE_VERBS } from './verbs.js';
+import { moduleCardHtml } from '../ui/module-card.js';
 
 const ROUND_SIZE = 10;
 const MIN_POOL = 12;          // ennyi szó alatt a tanultakat a Dekiru első leckéivel egészítjük ki
@@ -55,7 +56,6 @@ const THEMES = [
 ];
 const DEFAULT_THEMES = ['daily', 'movement', 'iadj', 'naadj'];
 const THEME_KEYS = THEMES.map(t => t.key);
-const CHEVRON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>';
 const CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
 const SPEAKER = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
 const BULB = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>';
@@ -325,13 +325,12 @@ function conjEntryHtml() {
   if (!isJa()) return '';
   const d = appData.japanese.globalStats.conjugation;
   const mastered = d ? Object.keys(d.items || {}).filter(id => levelOf(id) === 'mastered').length : 0;
-  const sub = mastered ? `${mastered} alak begyakorolva · igék és melléknevek` : 'Igék és melléknevek: ます, て, ない és a többi';
-  return `
-    <button class="lesson-hard-btn conj-entry-btn" onclick="openConjScreen()">
-      <span class="lesson-hard-main">Ragozás</span>
-      <span class="lesson-hard-sub">${escHtml(sub)}</span>
-      ${CHEVRON}
-    </button>`;
+  // V13.154: modulkártya (a NihonCore Modulok oldalának mintájára)
+  return moduleCardHtml({
+    cls: 'conj-entry-btn', onclick: 'openConjScreen()', icon: '活', tone: 'coral', phase: 'Igeragozás', title: 'Ragozás',
+    desc: 'Igék és melléknevek: ます, て, ない és a többi alak, hibamagyarázattal.',
+    meta: mastered ? `${mastered} alak begyakorolva · igék és melléknevek` : 'JLPT N5–N3 · igék és melléknevek'
+  });
 }
 
 /* ── A kör ───────────────────────────────────────────────── */

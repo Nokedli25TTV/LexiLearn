@@ -24,7 +24,8 @@ it('Számlálók: belépő sor, képernyő, választós, két lépés és gépel
   expect(entry.getAttribute('onclick')).toBe('openCounterScreen()');
   expect(entry.previousElementSibling.classList.contains('conj-entry-btn')).toBe(true);
   expect(text(entry)).toContain('Számlálók');
-  expect(text(entry)).toContain('つ, 人, 本, 枚 és a többi');
+  expect(text(entry)).toContain('本, 枚, 冊, 人 és a többi: az olvasatok 1-től 10-ig.');
+  expect(text(entry.querySelector('.module-meta'))).toBe('JLPT N5–N3 · 12 számlálószó');
 
   // A képernyő: a számlálók öt kategóriában, alapból kilenc bekapcsolva
   api.openCounterScreen();

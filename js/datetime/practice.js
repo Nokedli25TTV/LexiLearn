@@ -23,6 +23,7 @@ import { showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
 import { DT_CATEGORIES, DT_ITEMS } from './data.js';
 import { dtAccepted, dtBuildOptions, dtBuildable, dtCategory, dtDiagnose, dtExplain, dtItem, dtItemsIn, dtMatch, dtOptions } from './engine.js';
+import { moduleCardHtml } from '../ui/module-card.js';
 
 const ROUND_SIZE = 10;
 const MASTER_STREAK = 3;
@@ -229,13 +230,12 @@ function renderDatetimeScreen() {
 function datetimeEntryHtml() {
   if (!isJa()) return '';
   const mastered = masteredCount();
-  const sub = mastered ? `${mastered} kifejezés begyakorolva · ${DT_ITEMS.length} kifejezés` : 'Hónapok, napok, időpontok, évek és a többi';
-  return `
-    <button class="lesson-hard-btn datetime-entry-btn" onclick="openDatetimeScreen()">
-      <span class="lesson-hard-main">Dátum és idő</span>
-      <span class="lesson-hard-sub">${escHtml(sub)}</span>
-      ${CHEVRON}
-    </button>`;
+  // V13.154: modulkártya (a NihonCore Modulok oldalának mintájára)
+  return moduleCardHtml({
+    cls: 'datetime-entry-btn', onclick: 'openDatetimeScreen()', icon: '時', tone: 'green', phase: 'Naptár és óra', title: 'Dátum és idő',
+    desc: 'Hónapok, napok, időpontok és évek, sok rendhagyó olvasattal.',
+    meta: mastered ? `${mastered} kifejezés begyakorolva · ${DT_ITEMS.length} kifejezés` : `JLPT N5 · ${DT_ITEMS.length} kifejezés`
+  });
 }
 
 /* ── A kör ───────────────────────────────────────────────── */

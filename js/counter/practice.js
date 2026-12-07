@@ -24,6 +24,7 @@ import { showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
 import { CATEGORIES, COUNTERS } from './data.js';
 import { Article, NUMS, acceptedFor, counterMistake, counterOf, counterOk, diagnose, explainChange, interpretAnswer, irregular, itemsOf, options, reading, written } from './engine.js';
+import { moduleCardHtml } from '../ui/module-card.js';
 
 const ROUND_SIZE = 10;
 const MASTER_STREAK = 3;
@@ -237,13 +238,12 @@ function counterEntryHtml() {
   if (!isJa()) return '';
   const d = appData.japanese.globalStats.counters;
   const mastered = d ? Object.keys(d.items || {}).filter(id => levelOf(id) === 'mastered').length : 0;
-  const sub = mastered ? `${mastered} olvasat begyakorolva · ${COUNTERS.length} számlálószó` : 'つ, 人, 本, 枚 és a többi, 1-től 10-ig';
-  return `
-    <button class="lesson-hard-btn counter-entry-btn" onclick="openCounterScreen()">
-      <span class="lesson-hard-main">Számlálók</span>
-      <span class="lesson-hard-sub">${escHtml(sub)}</span>
-      ${CHEVRON}
-    </button>`;
+  // V13.154: modulkártya (a NihonCore Modulok oldalának mintájára)
+  return moduleCardHtml({
+    cls: 'counter-entry-btn', onclick: 'openCounterScreen()', icon: '数', tone: 'green', phase: 'Számolás', title: 'Számlálók',
+    desc: '本, 枚, 冊, 人 és a többi: az olvasatok 1-től 10-ig.',
+    meta: mastered ? `${mastered} olvasat begyakorolva · ${COUNTERS.length} számlálószó` : `JLPT N5–N3 · ${COUNTERS.length} számlálószó`
+  });
 }
 
 /* ── A kör ───────────────────────────────────────────────── */

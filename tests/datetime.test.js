@@ -24,7 +24,8 @@ it('Dátum és idő: belépő sor, képernyő, választós, Építés és gépel
   expect(entry.getAttribute('onclick')).toBe('openDatetimeScreen()');
   expect(entry.previousElementSibling.classList.contains('counter-entry-btn')).toBe(true);
   expect(text(entry)).toContain('Dátum és idő');
-  expect(text(entry)).toContain('Hónapok, napok, időpontok, évek és a többi');
+  expect(text(entry)).toContain('Hónapok, napok, időpontok és évek, sok rendhagyó olvasattal.');
+  expect(text(entry.querySelector('.module-meta'))).toBe('JLPT N5 · 289 kifejezés');
 
   // A képernyő: tíz kategória, alapból négy bekapcsolva
   api.openDatetimeScreen();
