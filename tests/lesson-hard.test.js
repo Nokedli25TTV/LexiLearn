@@ -20,7 +20,7 @@ it('a leckekártya alatti gomb a lecke nehéz szavaival indít, a kijelölést n
   expect(api.lessonHardWords(1).map(w => w.id).sort()).toEqual([flagged.id, missed.id].sort());
 
   api.showScreen('home');
-  const btn = doc.querySelector('#home-current-lesson .lesson-hard-btn');
+  const btn = doc.querySelector('#home-more-rows .lesson-hard-btn');
   expect(btn.textContent.replace(/\s+/g, ' ')).toContain('1. lecke: nehéz szavak');
   expect(btn.textContent).toContain('2 szó');
 
@@ -36,5 +36,5 @@ it('a leckekártya alatti gomb a lecke nehéz szavaival indít, a kijelölést n
   // Ha nincs nehéz szó, nincs gomb
   flagged.lessonFocus = false; missed.stats.streak = 3;
   api.showScreen('home');
-  expect(doc.querySelector('#home-current-lesson .lesson-hard-btn')).toBeNull();
+  expect(doc.querySelector('#home-more-rows .lesson-hard-btn')).toBeNull();
 });

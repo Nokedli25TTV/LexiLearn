@@ -61,11 +61,11 @@ it('minden inline eseménykezelő létező window függvényt hív', async () =>
   ja.globalStats.daily = { ...(ja.globalStats.daily || {}), '2026-09-22': { a: 6, c: 4, k: 0, g: 0, s: 200 } };
   ja.globalStats.studyDays = { ...(ja.globalStats.studyDays || {}), '2026-09-22': true };
   api.showScreen('home'); snap();
-  expect(win.document.querySelector('#home-actions .wk-link')).not.toBeNull();
+  expect(win.document.querySelector('#home-more-rows .wk-link')).not.toBeNull();
   api.showWeekScreen(-1); snap();
   expect(win.document.querySelector('#week-body .wk-practice')).not.toBeNull();
   api.showScreen('home');
-  expect(win.document.querySelector('#home-actions .wk-link')).toBeNull(); // megnézted, eltűnik
+  expect(win.document.querySelector('#home-more-rows .wk-link')).toBeNull(); // megnézted, eltűnik
 
   // V13.9: kandzsi kártya (a hátoldalon a vonássorrend újrajátszás gombja)
   api.setMode('kanji');

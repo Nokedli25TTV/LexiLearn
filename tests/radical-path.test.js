@@ -92,11 +92,13 @@ it('Radikál-útvonal: számítás, cél, felületek', async () => {
   expect(doc.getElementById('jlpt-card-title').textContent).toBe('Radikál-útvonal · cél 80%');
   expect(doc.querySelector('#jlpt-card-body .rp-cover').textContent).toContain(`${Math.floor(lessons[0].text * 100)}%`);
   api.showScreen('home');
-  const line = doc.querySelector('#home-actions .home-jlpt:not(.home-leech):not(.wk-link)').textContent;
+  const line = doc.querySelector('#home-more-rows .home-jlpt:not(.home-leech):not(.wk-link)').textContent;
   expect(line).toContain('2. lecke');
   expect(line).toContain('szöveg 13%');
   expect(doc.querySelector('#home-current-lesson .lesson-card-head b').textContent).toBe('2. lecke');
-  expect(doc.querySelector('#home-current-lesson .lesson-card-meta').textContent).toContain('10 radikál van hátra');
+  // V13.156: tömör kártya: a hátralévő a haladásból olvasható, alatta a következő adag
+  expect(doc.querySelector('#home-current-lesson .lesson-card-head span').textContent).toBe('0 / 10 megtanult');
+  expect(doc.querySelector('#home-current-lesson .lesson-card-next').textContent).toBe('Következő adag: 5 radikál a 2. leckéből');
 
   // Tanulás vége: ha egy lecke teljessé vált, egy sor jelzi
   [...lessons[1].radicals].forEach(ch => { byChar(ch).stats.learnedAt = '2026-09-29'; });

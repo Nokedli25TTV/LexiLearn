@@ -25,7 +25,7 @@ it('napi feladatok: generálás, kártya, indító lap, haladás', async () => {
     expect(g.list.some(q => ['LearnWords', 'LessonWords', 'TagMaster', 'MistakeCleanup', 'GhostHunter'].includes(q.type))).toBe(true);
   }
 
-  // A kártya a Napi penzum alatt, a cselekvések fölött
+  // A kártya a Kezdőlap Továbbiak szekciójában
   const tagWord = ja.words.find(w => (w.tags || []).includes('melléknevek'));
   ja.dailyQuests = { date: today, list: [
     { id: 'q0', type: 'TagMaster', target: 10, progress: 0, completed: false, label: 'Tematikus nap: "melléknevek"', params: { tag: 'melléknevek' } },
@@ -33,10 +33,12 @@ it('napi feladatok: generálás, kártya, indító lap, haladás', async () => {
     { id: 'q2', type: 'KanjiPractice', target: 2, progress: 0, completed: false, label: 'Gyakorolj 10 kandzsit', params: { mode: 'kanji' } }
   ] };
   api.renderDailyQuests();
+  // V13.156: a Továbbiak szekcióban (a fő cselekvések és az aktuális lecke után), a fejlécében az állásuk
   const home = doc.querySelector('#screen-home .home');
   const order = [...home.children].map(el => el.id || el.className);
-  expect(order.indexOf('dq')).toBeGreaterThan(order.indexOf('home-goal'));
-  expect(order.indexOf('dq')).toBeLessThan(order.indexOf('home-actions'));
+  expect(order.indexOf('home-more')).toBeGreaterThan(order.indexOf('home-actions'));
+  expect(order.indexOf('home-more')).toBeGreaterThan(order.indexOf('home-current-lesson'));
+  expect(doc.querySelector('#home-more-body .dq #daily-quests-container')).not.toBeNull();
   const rows = [...doc.querySelectorAll('#daily-quests-container .dq-item')];
   expect(rows).toHaveLength(3);
   expect(rows[0].tagName).toBe('BUTTON');

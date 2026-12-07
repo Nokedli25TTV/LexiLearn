@@ -31,7 +31,7 @@ it('Radikálok mód: adat, napi sorrend, szűrő, kártyák, összekötés, gyak
 
   // A JLPT-haladás nem a radikáloké: a Kezdőlapon az útvonal sora és leckekártyája látszik
   api.showScreen('home');
-  expect(doc.querySelector('#home-actions .home-jlpt:not(.home-leech):not(.wk-link)').textContent).toContain('Útvonal');
+  expect(doc.querySelector('#home-more-rows .home-jlpt:not(.home-leech):not(.wk-link)').textContent).toContain('Útvonal');
   expect(doc.querySelector('#home-current-lesson .lesson-card-kicker').textContent).toBe('Aktuális lecke · Radikál-útvonal');
 
   // Tanulókártya: busu-név, olvasat, kandzsik ezzel a radikállal

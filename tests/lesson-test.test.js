@@ -36,7 +36,7 @@ it('Lecke-zárás: csak megtanult lecke, mérés tanítás nélkül, hallás kik
   expect(api.lessonReadiness(3).missing.map(w => w.id)).toEqual([learning.id]);
   expect(api.suggestedLessonTest()).toBe(2);
   api.showScreen('home');
-  const row = doc.querySelector('#home-current-lesson .lesson-test-btn');
+  const row = doc.querySelector('#home-more-rows .lesson-test-btn');
   expect(text(row)).toContain('2. lecke zárása');
   expect(text(row)).toContain(`Zárható · ${lesson2.length} szó egyszer, vegyes kérdésekkel`);
   expect(row.getAttribute('onclick')).toBe('openLessonTests(2)');
@@ -220,7 +220,7 @@ it('Lecke-zárás: csak megtanult lecke, mérés tanítás nélkül, hallás kik
   expect(api.isLessonClosed(2)).toBe(true);
   expect(api.suggestedLessonTest()).toBeNull();
   api.showScreen('home');
-  expect(doc.querySelector('#home-current-lesson .lesson-test-btn')).toBeNull();
+  expect(doc.querySelector('#home-more-rows .lesson-test-btn')).toBeNull();
   expect(api.lessonMenuHtml()).toMatch(/2\. lecke[\s\S]*?lezárva/);
   api.setLessonFilter('2');
   expect(text(slot)).toContain('Lezárva · legjobb 95%');

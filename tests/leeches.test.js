@@ -19,7 +19,7 @@ it('makacs szavak: felismerés, kezdőlapi sor, lista szűrő, kijelölés', asy
   expect(api.getLeeches().map(w => w.id)).toEqual([practiceLeech.id, srsLeech.id]);
 
   api.showScreen('home');
-  const row = doc.querySelector('#home-actions .home-leech');
+  const row = doc.querySelector('#home-more-rows .home-leech');
   expect(row.textContent.replace(/\s+/g, ' ')).toContain('2 szó többször is kifogott rajtad');
 
   ja.filters.lesson = ['3'];
@@ -37,5 +37,5 @@ it('makacs szavak: felismerés, kezdőlapi sor, lista szűrő, kijelölés', asy
   practiceLeech.stats.streak = 3;
   expect(api.isLeech(practiceLeech)).toBe(false);
   api.showScreen('home');
-  expect(doc.querySelector('#home-actions .home-leech').textContent).toContain('1 szó');
+  expect(doc.querySelector('#home-more-rows .home-leech').textContent).toContain('1 szó');
 });

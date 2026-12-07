@@ -28,7 +28,7 @@
 <!-- IndexedDB könyvtár (localForage) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js"></script>
 
-<link rel="stylesheet" href="style.css?v=13.155">
+<link rel="stylesheet" href="style.css?v=13.156">
 </head>
 <body data-screen="home">
 
@@ -72,22 +72,27 @@
 <main id="screen-home" class="screen active">
   <!-- V13.139: Kana módban ez látszik a szavas Kezdőlap helyett -->
   <div class="kana-view" id="kana-home"></div>
+  <!-- V13.156: 1. üdvözlés és konzisztencia, 2. a hét, 3. Napi cél, 4–5. Ismétlés és Új szavak, 6. Aktuális lecke, 7. Továbbiak -->
   <div class="home">
     <section class="home-hello">
-      <p class="home-greeting" id="home-greeting">Szia</p>
-      <div class="streak-line">
-        <span class="streak-value" id="home-streak-text">0 nap</span>
-        <span class="streak-label">konzisztencia</span>
+      <div class="hello-row">
+        <div class="hello-text">
+          <h1 class="home-greeting" id="home-greeting">Szia</h1>
+          <p class="streak-hint" id="home-streak-hint"></p>
+        </div>
+        <div class="streak-badge" aria-label="Konzisztencia">
+          <svg class="streak-flame" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.6 2.2c.4 3-1 4.6-2.5 6.2C8.6 10 7 11.7 7 14.6 7 18.2 9.3 21 12.4 21c3.4 0 5.6-2.7 5.6-6.2 0-2.3-1-4-2.2-5.3-.2 1.4-.9 2.5-2 3 .4-3.5-.4-7.2-1.2-10.3z"/></svg>
+          <span class="streak-badge-text"><span class="streak-value" id="home-streak-text">0 nap</span><span class="streak-label">konzisztencia</span></span>
+        </div>
       </div>
-      <p class="streak-hint" id="home-streak-hint"></p>
       <div class="week-tracker" id="week-tracker"></div>
       <div class="streak-restore" id="streak-restore"></div>
     </section>
 
-    <section class="goal" id="home-goal" aria-labelledby="goal-label">
+    <section class="goal home-goal" id="home-goal" aria-labelledby="goal-label">
       <div class="goal-head">
-        <span class="goal-label" id="goal-label">Napi penzum</span>
-        <span class="goal-count"><strong id="goal-done">0</strong> / <span id="goal-total">10</span> <span id="goal-unit">új szó</span></span>
+        <span class="goal-label" id="goal-label">Napi cél</span>
+        <span class="goal-count"><strong id="goal-done">0</strong> / <span id="goal-total">10</span> <span id="goal-unit" hidden></span></span>
       </div>
       <div class="goal-bar" id="goal-bar" role="progressbar" aria-labelledby="goal-label" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
         <div class="goal-bar-fill" id="goal-bar-fill"></div>
@@ -95,18 +100,28 @@
       <div class="goal-source" id="goal-source"></div>
     </section>
 
-    <!-- V13.63: a napi feladatok a Napi penzum alatt, koppintásra indulnak -->
-    <section class="dq" aria-labelledby="quests-title">
-      <div class="dq-head">
-        <h2 class="dq-label" id="quests-title">Napi feladatok</h2>
-        <span class="dq-done" id="quests-done"></span>
-      </div>
-      <div class="dq-list" id="daily-quests-container"></div>
-    </section>
+    <div class="home-actions" id="home-actions"></div>
 
     <section id="home-current-lesson" hidden></section>
 
-    <div class="home-actions" id="home-actions"></div>
+    <!-- V13.156: a másodlagos sorok (napi feladatok, nehéz és makacs szavak, N3 felé, a múlt hét) összecsukva -->
+    <section class="home-more" id="home-more">
+      <button class="home-more-btn" id="home-more-btn" aria-expanded="false" aria-controls="home-more-body" onclick="toggleHomeMore()">
+        <span class="home-more-text"><b>Továbbiak</b><small id="home-more-sum"></small></span>
+        <svg class="home-more-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="home-more-body" id="home-more-body" hidden>
+        <!-- V13.63: a napi feladatok koppintásra indulnak -->
+        <section class="dq" aria-labelledby="quests-title">
+          <div class="dq-head">
+            <h2 class="dq-label" id="quests-title">Napi feladatok</h2>
+            <span class="dq-done" id="quests-done"></span>
+          </div>
+          <div class="dq-list" id="daily-quests-container"></div>
+        </section>
+        <div class="home-more-rows" id="home-more-rows"></div>
+      </div>
+    </section>
   </div>
 </main>
 
@@ -880,23 +895,23 @@
 <div class="toast" id="toast"></div>
 
 <!-- Statikus szótár-adatok (klasszikus scriptek, kézzel szerkeszthetők) -->
-<script src="data.js?v=13.155"></script>
-<script src="japanese_words.js?v=13.155"></script>
-<script src="jlpt_n3_words.js?v=13.155"></script>
-<script src="dekiru.js?v=13.155"></script>
-<script src="dekiru2.js?v=13.155"></script>
-<script src="kanji_data.js?v=13.155"></script>
-<script src="radicals_data.js?v=13.155"></script>
-<script src="japanese_sentences.js?v=13.155"></script>
-<script src="japanese_sentences2.js?v=13.155"></script>
-<script src="japanese_sentences3.js?v=13.155"></script>
-<script src="english_sentences2.js?v=13.155"></script>
-<script src="word_notes.js?v=13.155"></script>
-<script src="course_index.js?v=13.155"></script>
-<script src="grammar_n3.js?v=13.155"></script>
-<script src="kanji_notes.js?v=13.155"></script>
+<script src="data.js?v=13.156"></script>
+<script src="japanese_words.js?v=13.156"></script>
+<script src="jlpt_n3_words.js?v=13.156"></script>
+<script src="dekiru.js?v=13.156"></script>
+<script src="dekiru2.js?v=13.156"></script>
+<script src="kanji_data.js?v=13.156"></script>
+<script src="radicals_data.js?v=13.156"></script>
+<script src="japanese_sentences.js?v=13.156"></script>
+<script src="japanese_sentences2.js?v=13.156"></script>
+<script src="japanese_sentences3.js?v=13.156"></script>
+<script src="english_sentences2.js?v=13.156"></script>
+<script src="word_notes.js?v=13.156"></script>
+<script src="course_index.js?v=13.156"></script>
+<script src="grammar_n3.js?v=13.156"></script>
+<script src="kanji_notes.js?v=13.156"></script>
 <!-- V13.3: a fenti adatokat eval nélkül gyűjti a window.LEXI_DATA-ba -->
-<script src="data-registry.js?v=13.155"></script>
+<script src="data-registry.js?v=13.156"></script>
 
 <!-- V13.3: ES modulok nem futnak file:// alól (duplakattintással megnyitott index.html) -->
 <script>
@@ -912,8 +927,8 @@
 
 <!-- V13.3: az alkalmazás ES modulokként (js/). A main.js a firebase-sync előtt fut,
      hogy az auth / szinkron események hallgatói már feliratkozva legyenek. -->
-<script type="module" src="js/main.js?v=13.155"></script>
-<script type="module" src="firebase-sync.js?v=13.155"></script>
+<script type="module" src="js/main.js?v=13.156"></script>
+<script type="module" src="firebase-sync.js?v=13.156"></script>
 
 </body>
 </html>

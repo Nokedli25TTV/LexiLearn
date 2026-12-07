@@ -6,12 +6,11 @@ import { az, escHtml } from '../core/util.js';
 import { checkDailyReset, renderDailyQuests } from '../features/quests.js';
 import { RESTORE_ICON, applyRestore, calcStreak, renderWeekTracker, restoreWindow, restoresLeft } from '../features/streak.js';
 import { saveStats } from '../core/storage.js';
-import { LEARN_BATCH_SIZE, describePoolSource, getCurrentLessonProgress, getDailyGoal, getNewWordPool, getReviewBatch, getTodayWords } from './goal.js';
+import { describePoolSource, getCurrentLessonProgress, todayPlan } from './goal.js';
 import { applyFilters } from '../library/list.js';
 import { closeFilterMenu, renderFilterBar } from '../library/menus.js';
 import { showToast } from '../ui/toast.js';
 import { countTo, pulse } from '../ui/motion.js';
-import { dueForecast } from '../srs/schedule.js';
 import { goalLineHtml } from '../goal/view.js';
 import { weekHomeRowHtml } from '../stats/week.js';
 import { leechHomeRowHtml, lessonHardWords } from '../features/leeches.js';
@@ -19,8 +18,29 @@ import { lessonTestHomeRowHtml } from '../practice/lesson-test.js';
 import { renderKanaHome } from '../kana/views.js';
 
 /* ── KEZDŐLAP ─────────────────────────────────────────── */
+// V13.156: új felépítés (a felhasználó terve szerint): egy kérdésre felel, mit érdemes most tanulni.
+// 1. üdvözlés és konzisztencia egy sorban, 2. a hét, 3. Napi cél (ismétlés és új szavak együtt), 4. Ismétlés (korall),
+// 5. Új szavak (a haladás halvány zöldjén), 6. Aktuális lecke, 7. Továbbiak: összecsukható (napi feladatok, a lecke
+// nehéz szavai és zárása, makacs szavak, N3 felé, a múlt hét, az ismétlési sor). A számok a meglévő forrásokból:
+// todayPlan() (goal.js), a napi feladatok, a heti sor, a JLPT-sor.
 // V13.65: melyik módban láttuk már a mai napot tanulás nélkül (a pötty kiemeléséhez)
 const _studiedSeen = new Map();
+const MORE_KEY = 'lexi_home_more';
+const readMoreOpen = () => { try { return localStorage.getItem(MORE_KEY) === '1'; } catch (e) { return false; } };
+
+const CHEV = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>';
+const ICON_REVIEW = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>';
+const ICON_BOOK = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg>';
+
+// Ma ismételt kártyák (mindkét irány): a kártya mai értékelése, ha nem az első (az új szavak külön számítanak)
+function reviewedToday(today = todayKey()) {
+  let n = 0;
+  state.words.forEach(w => ['srs', 'srsRev'].forEach(f => {
+    const s = w.stats?.[f];
+    if (s && s.last === today && (s.reps || 0) > 1) n++;
+  }));
+  return n;
+}
 
 function renderHome() {
   if (!document.getElementById('screen-home')) return;
@@ -50,53 +70,50 @@ function renderHome() {
   if (studiedToday && _studiedSeen.get(todayKeyMode) === false) pulse(document.querySelector('#week-tracker .today-studied'), 'is-popped');
   _studiedSeen.set(todayKeyMode, studiedToday);
 
-  // ── Napi cél ──
-  const goal = getDailyGoal();
-  const learnedToday = getTodayWords().length;
-  const goalReached = learnedToday >= goal;
-  const pct = Math.min(1, learnedToday / goal);
+  // ── Napi cél: a mai ismétlés és az új szavak együtt ──
+  const plan = todayPlan();
+  const { goal, learnedToday, goalReached, pool, forecast, due, batch } = plan;
+  const unit = unitOf();
+  const revDone = reviewedToday(today);
+  const revTarget = revDone + due;
+  const newDone = Math.min(learnedToday, goal);
+  const done = revDone + newDone;
+  const total = revTarget + goal;
+  const pct = total ? Math.min(1, done / total) : 1;
   const goalDoneEl = document.getElementById('goal-done');
-  if (countTo(goalDoneEl, `goal:${currentMode}`, learnedToday)) pulse(goalDoneEl);
-  setText('goal-total', goal);
-  setText('goal-unit', `új ${unitOf()}`);
+  if (countTo(goalDoneEl, `goal:${currentMode}`, done)) pulse(goalDoneEl);
+  setText('goal-total', total);
+  setText('goal-unit', '');
   const goalSection = document.getElementById('home-goal');
-  if (goalSection) goalSection.classList.toggle('is-done', goalReached);
+  if (goalSection) goalSection.classList.toggle('is-done', done >= total);
   const bar = document.getElementById('goal-bar');
   if (bar) {
-    bar.setAttribute('aria-valuemax', goal);
-    bar.setAttribute('aria-valuenow', Math.min(learnedToday, goal));
+    bar.setAttribute('aria-valuemax', total);
+    bar.setAttribute('aria-valuenow', Math.min(done, total));
     bar.style.setProperty('--p', pct);
   }
-
-  const pool = getNewWordPool();
   const source = document.getElementById('goal-source');
   if (source) {
-    source.innerHTML = `<span>Forrás: <b>${escHtml(describePoolSource())}</b> · ${pool.length} új ${unitOf()}</span>`;
+    source.innerHTML = (revTarget > 0 ? `<span><b>${revDone} / ${revTarget}</b> ismétlés</span> · ` : '') +
+      `<span><b>${newDone} / ${goal}</b> új ${unit}</span>`;
   }
   renderCurrentLesson();
 
   // ── Fő cselekvések ──
-  // V13.5: előbb az esedékes ismétlés (korall fő gomb), utána az új szavak (másodlagos).
-  // Ha nincs esedékes, az új szavak tanulása a fő gomb, mint eddig.
-  const forecast = dueForecast(state.words);
-  const due = forecast.due;
-  const unit = unitOf();
-  const arrow = `<span class="cta-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>`;
-
+  // V13.5: előbb az esedékes ismétlés (korall fő gomb), utána az új szavak (másodlagos, a haladás halvány zöldjén).
+  // Ha nincs esedékes, az új szavak tanulása a fő gomb.
   let reviewHtml = '';
   if (due > 0) {
-    const batch = Math.min(due, getReviewBatch());
-    const mins = Math.max(1, Math.round(batch * 0.2));
     reviewHtml = `
       <button class="cta-learn" onclick="startReviewSession()">
+        <span class="cta-ico">${ICON_REVIEW}</span>
         <span class="cta-main">Ismétlés <span class="count-chip">${due}</span></span>
-        <span class="cta-sub">${due > batch ? `${batch} kártya most` : `${batch} esedékes`} · kb. ${mins} perc</span>
-        ${arrow}
+        <span class="cta-sub">${due > batch ? `${batch} kártya most` : `${batch} esedékes`} · kb. ${plan.reviewMins} perc</span>
+        ${CHEV}
       </button>`;
   }
 
-  const remaining = goal - learnedToday;
-  const nextBatch = Math.min(remaining, LEARN_BATCH_SIZE, pool.length);
+  const nextBatch = plan.nextBatch;
   let learnHtml;
   if (goalReached) {
     learnHtml = `
@@ -117,12 +134,14 @@ function renderHome() {
        </div>
      </div>`;
   } else {
-    const mins = Math.max(1, Math.round(nextBatch * 0.5));
+    // a forrás ott, ahol nincs leckekártya (a japán és a radikál mód a leckekártyán mutatja)
+    const src = currentMode === 'japanese' || currentMode === 'radicals' ? '' : ` · ${escHtml(describePoolSource())}`;
     learnHtml = `
       <button class="${due > 0 ? 'cta-review' : 'cta-learn'}" onclick="startLearnSession()">
+        <span class="cta-ico">${ICON_BOOK}</span>
         <span class="cta-main">Új ${NEW_ITEMS[currentMode] || 'szavak'} tanulása</span>
-        <span class="cta-sub">${nextBatch} ${unit} · kb. ${mins} perc</span>
-        ${due > 0 ? '' : arrow}
+        <span class="cta-sub">${nextBatch} ${unit} · kb. ${plan.learnMins} perc${src}</span>
+        ${CHEV}
       </button>`;
   }
 
@@ -131,16 +150,60 @@ function renderHome() {
   const forecastHtml = hasSchedule
     ? `<p class="home-forecast">${due > 0 ? '' : '<span>Mára nincs esedékes ismétlés.</span> '}<span>Holnap <b>${forecast.tomorrow}</b> · a következő 7 napban <b>${forecast.week}</b></span></p>`
     : '';
+  const actions = document.getElementById('home-actions');
+  if (actions) actions.innerHTML = reviewHtml + learnHtml + forecastHtml;
+
+  renderDailyQuests();
+  renderHomeMore();
+}
+
+// ── Továbbiak: összecsukható; fejlécében a tartalma egy sorban (a napi feladatok állása elöl) ──
+function renderHomeMore() {
+  const rows = document.getElementById('home-more-rows');
+  const host = document.getElementById('home-more');
+  if (!rows || !host) return;
+  const p = getCurrentLessonProgress();
   const hasReviewCards = state.words.some(w => w.stats?.srs || w.stats?.srsSuspended);
   const queueHtml = hasReviewCards
     ? '<button class="review-queue-link" onclick="openReviewQueue()">Ismétlési sor megtekintése és kezelése</button>'
     : '';
-
-  const actions = document.getElementById('home-actions');
+  const parts = [
+    ['lesson-hard', p ? lessonHardButtonHtml(p.lesson) : ''],
+    ['lesson-test', lessonTestHomeRowHtml()],
+    ['leech', leechHomeRowHtml()],
+    ['goal', goalLineHtml()],
+    ['week', weekHomeRowHtml()]
+  ];
   // V13.13: hetente egyszer egy csendes sor a lezárt hétről (megnézés után eltűnik)
-  if (actions) actions.innerHTML = reviewHtml + learnHtml + forecastHtml + queueHtml + goalLineHtml() + leechHomeRowHtml() + weekHomeRowHtml();
+  rows.innerHTML = parts.map(([, h]) => h).join('') + queueHtml;
+  const quests = document.getElementById('quests-done')?.textContent.trim();
+  const has = key => !!parts.find(([k]) => k === key)[1];
+  const goalWord = currentMode === 'radicals' ? 'útvonal' : currentMode === 'kanji' ? 'kandzsik' : 'N3 felé';
+  const sum = [
+    quests ? `Napi feladatok ${quests}` : '',
+    has('lesson-hard') || has('leech') ? 'nehéz szavak' : '',
+    has('lesson-test') ? 'lecke-zárás' : '',
+    has('goal') ? goalWord : '',
+    has('week') ? 'múlt hét' : ''
+  ].filter(Boolean);
+  const sumEl = document.getElementById('home-more-sum');
+  if (sumEl) sumEl.textContent = sum.join(' · ');
+  setHomeMoreOpen(readMoreOpen());
+}
 
-  renderDailyQuests();
+function setHomeMoreOpen(open) {
+  const btn = document.getElementById('home-more-btn');
+  const body = document.getElementById('home-more-body');
+  if (!btn || !body) return;
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  body.hidden = !open;
+  document.getElementById('home-more')?.classList.toggle('is-open', open);
+}
+
+function toggleHomeMore() {
+  const open = !readMoreOpen();
+  try { localStorage.setItem(MORE_KEY, open ? '1' : '0'); } catch (e) { /* privát mód */ }
+  setHomeMoreOpen(open);
 }
 
 // V13.101: konzisztencia-visszaállítás a heti sáv alatt, csak a kimaradt nap utáni napon. Ugyanaz a sor, mint a
@@ -201,15 +264,17 @@ function renderCurrentLesson() {
     ? (radical ? 'Az útvonal minden radikálja elkezdve.' : 'Minden Dekiru-lecke szava elkezdve.')
     : p.next.length
       ? `Következő adag: ${p.next.map(x => `${x.count} ${unit} ${az(x.lesson)} ${x.lesson}. leckéből`).join(' és ')}`
-      : 'A mai napi penzum teljesítve.';
+      : `${p.remaining} ${unit} van hátra · a mai penzum teljesítve`;
+  // V13.156: tömör kártya (ikon, a lecke, a haladás, a következő adag, nyíl); a nehéz szavak és a zárás a Továbbiakban
   host.innerHTML = `
     <button class="lesson-card" onclick="openCurrentLesson(${p.lesson})">
+      <span class="lesson-card-ico">${ICON_BOOK}</span>
       <span class="lesson-card-kicker">Aktuális lecke · ${kicker}</span>
       <span class="lesson-card-head"><b>${p.lesson}. lecke</b><span>${p.learned} / ${p.total} megtanult</span></span>
       <span class="lesson-progress" style="--p:${pct}" role="progressbar" aria-label="${p.lesson}. lecke haladása" aria-valuemin="0" aria-valuemax="${p.total}" aria-valuenow="${p.learned}"><i></i></span>
-      <span class="lesson-card-meta">${p.remaining} ${unit} van hátra · ${p.reviewing} ismétlés alatt</span>
       <span class="lesson-card-next">${escHtml(next)}</span>
-    </button>${lessonHardButtonHtml(p.lesson)}${lessonTestHomeRowHtml()}`;
+      ${CHEV}
+    </button>`;
 }
 
 // V13.18: egy koppintással a lecke nehéz szavai (zászlós, makacs, elrontott), ha van ilyen
@@ -239,4 +304,4 @@ function clearFilters() {
   showToast('Szűrők törölve');
 }
 
-export { clearFilters, openCurrentLesson, openPoolSource, renderCurrentLesson, renderHome, restoreStreak, streakRestoreHtml };
+export { clearFilters, openCurrentLesson, openPoolSource, renderCurrentLesson, renderHome, renderHomeMore, restoreStreak, streakRestoreHtml, toggleHomeMore };

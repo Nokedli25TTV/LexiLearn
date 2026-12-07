@@ -27,7 +27,7 @@ it('kész kandzsik előre, Kezdőlap sor, tanulás végi jelzés, tudott radiká
   expect(api.describePoolSource()).toMatch(/^Kanji \d+\. lecke · sorrendben$/);
   const status0 = api.kanjiUnlockStatus(rad.words, kan.words);
   expect(status0).toMatchObject({ known: 0, ready: [expect.anything(), expect.anything()] }); // 西, 川: nincs felbontás
-  const line0 = doc.querySelector('#home-actions .home-unlock');
+  const line0 = doc.querySelector('#home-more-rows .home-unlock');
   expect(line0.textContent.replace(/\s+/g, ' ').trim()).toBe(`Radikálok Az 1. radikál-lecke ${status0.nextLesson.unlocks.length} kandzsit nyit meg`);
   expect(line0.getAttribute('onclick')).toBe("setMode('radicals')");
 
@@ -51,7 +51,7 @@ it('kész kandzsik előre, Kezdőlap sor, tanulás végi jelzés, tudott radiká
   api.showScreen('home');
   const status1 = api.kanjiUnlockStatus(rad.words, kan.words);
   expect(status1.nextLesson.lesson).toBe(2);
-  expect(doc.querySelector('#home-actions .home-unlock .home-jlpt-value').textContent)
+  expect(doc.querySelector('#home-more-rows .home-unlock .home-jlpt-value').textContent)
     .toBe(`${status1.ready.length} kandzsi kész · 2. lecke: +${status1.nextLesson.unlocks.length}`);
 
   // Kandzsi kártya: a tudott radikálok pipát kapnak (休: 亻 人 és 木 is megvan)

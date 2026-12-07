@@ -155,7 +155,10 @@ export async function capture(api, win, reseed) {
     streak: text(win, 'home-streak-text'),
     hint: text(win, 'home-streak-hint'),
     goal: `${text(win, 'goal-done')}/${text(win, 'goal-total')} ${text(win, 'goal-unit')}`,
-    week: html(win, 'week-tracker')
+    week: html(win, 'week-tracker'),
+    lesson: html(win, 'home-current-lesson'), // V13.156
+    more: html(win, 'home-more-rows'),
+    moreSum: text(win, 'home-more-sum')
   };
 
   // ── Napi feladatok ──
@@ -225,7 +228,8 @@ export async function capture(api, win, reseed) {
       pool: api.getNewWordPool().length,
       poolFirst: ids(api.getNewWordPool().slice(0, 8)),
       goal: api.getDailyGoal(),
-      actions: html(win, 'home-actions')
+      actions: html(win, 'home-actions'),
+      more: html(win, 'home-more-rows') // V13.156: a másodlagos sorok a Továbbiakban
     };
     api.showScreen('dashboard');
     out[mode].pills = html(win, 'filter-pills');

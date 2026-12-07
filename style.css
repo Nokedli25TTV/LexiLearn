@@ -1002,25 +1002,31 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
   margin: 0 auto;
   padding: 24px 16px 8px;
 }
-.home { display: flex; flex-direction: column; gap: 20px; }
+.home { display: flex; flex-direction: column; gap: 14px; padding-top: 18px; }
+/* V13.156: egységes kártyák: felület, hajszálvonal, finom árnyék (sötétben alig látható) */
+:root { --card-shadow: 0 1px 2px oklch(0.3 0.03 160 / 0.05), 0 6px 18px -10px oklch(0.3 0.03 160 / 0.18); }
+[data-theme="dark"] { --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.28); }
 
-.home-greeting { font-size: 15px; font-weight: 700; color: var(--text-2); }
-.streak-line {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 2px;
-  font-size: 28px;
-  font-weight: 900;
-  letter-spacing: -0.01em;
-  color: var(--text);
-  line-height: 1.15;
+/* V13.156: fejléc: balra az üdvözlés és egy rövid mondat, jobbra a konzisztencia jelvénye (SVG láng, korall);
+   alatta a hét hét napja egy kártyán */
+.hello-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.hello-text { min-width: 0; padding-top: 2px; }
+.home-greeting { margin: 0; font-size: 26px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.15; color: var(--text); }
+.streak-hint { margin-top: 4px; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--text-2); }
+.streak-badge {
+  flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 10px;
+  border-radius: 16px; background: var(--accent-dim);
 }
-@keyframes flameIn { from { transform: scale(0.6); } to { transform: scale(1); } }
-.streak-hint { margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--text-3); }
-.home .week-tracker { margin: 16px 0 0; gap: 6px; }
+.streak-flame { flex: none; color: var(--accent); }
+.streak-badge-text { display: grid; line-height: 1.15; }
+.home .streak-value { font-size: 18px; font-weight: 900; letter-spacing: 0; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.home .streak-label { font-size: 11px; font-weight: 800; color: var(--accent-h); }
+.home .week-tracker {
+  margin: 12px 0 0; gap: 4px; padding: 10px 10px 12px;
+  border: 1px solid var(--border); border-radius: 18px; background: var(--surface); box-shadow: var(--card-shadow);
+}
 .home .week-day-label { font-size: 10px; }
-.home .week-day-dot { border-radius: 10px; font-size: 12px; }
+.home .week-day-dot { width: min(100%, 38px); margin: 0 auto; border-radius: 10px; font-size: 12px; }
 
 /* Napi cél */
 .goal {
@@ -1056,6 +1062,13 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
   color: var(--text-3);
 }
 .goal-source b { color: var(--text-2); font-weight: 800; }
+/* V13.156: a Kezdőlap Napi célja: az ismétlés és az új szavak együtt, alatta a kettő külön egy sorban */
+.home-goal { padding: 14px 16px 12px; border-radius: 20px; box-shadow: var(--card-shadow); }
+.home-goal .goal-head { align-items: center; margin-bottom: 10px; }
+.home-goal .goal-count strong { font-size: 24px; }
+.home-goal .goal-bar { height: 10px; }
+.home-goal .goal-source { justify-content: flex-start; flex-wrap: wrap; gap: 2px 8px; margin-top: 8px; }
+.home-goal .goal-source span { white-space: nowrap; }
 .link-btn {
   flex: none;
   padding: 8px 0;
@@ -1071,20 +1084,29 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
 
 /* Fő gombok */
 .home-actions { display: flex; flex-direction: column; gap: 12px; }
+/* V13.156: tömör leckekártya: balra a könyv ikonja zöld csempén, középen a lecke és a haladás, jobbra nyíl */
 .lesson-card {
-  width: 100%; display: flex; flex-direction: column; gap: 8px; padding: 16px 18px;
+  width: 100%; display: grid; grid-template-columns: 44px minmax(0, 1fr) 18px; align-items: center;
+  column-gap: 14px; row-gap: 6px; padding: 14px 14px 14px 16px;
   border: 1px solid var(--border); border-radius: 20px; background: var(--surface); color: var(--text);
+  box-shadow: var(--card-shadow);
   font-family: 'Nunito', sans-serif; text-align: left; cursor: pointer; transition: border-color 0.18s, transform 140ms var(--ease-out);
 }
 .lesson-card:active { transform: scale(0.985); }
 @media (hover: hover) { .lesson-card:hover { border-color: var(--primary-h); } }
+.lesson-card > * { grid-column: 2; }
+.lesson-card-ico {
+  grid-column: 1; grid-row: 1 / span 4; width: 44px; height: 44px; display: grid; place-items: center;
+  border-radius: 14px; background: var(--primary-dim); color: var(--primary-h);
+}
+.lesson-card > svg { grid-column: 3; grid-row: 1 / span 4; color: var(--text-3); }
 .lesson-card-kicker { font-size: 11px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary-h); }
 .lesson-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.lesson-card-head b { font-size: 20px; font-weight: 900; }
-.lesson-card-head > span { font-size: 13px; font-weight: 700; color: var(--text-2); }
+.lesson-card-head b { font-size: 18px; font-weight: 900; }
+.lesson-card-head > span { font-size: 13px; font-weight: 700; color: var(--text-2); white-space: nowrap; }
 .lesson-progress { --p: 0; display: block; height: 8px; overflow: hidden; border-radius: 999px; background: var(--surface-2); }
 .lesson-progress i { display: block; width: calc(var(--p) * 100%); height: 100%; border-radius: inherit; background: var(--primary-h); }
-.lesson-card-meta, .lesson-card-next { font-size: 13px; font-weight: 650; color: var(--text-2); }
+.lesson-card-meta, .lesson-card-next { font-size: 13px; font-weight: 650; line-height: 1.35; color: var(--text-2); }
 .lesson-card-next { color: var(--text-3); }
 /* V13.18: a lecke nehéz szavai egy koppintással (a leckekártya alatt, terrakotta: a zászló színe) */
 .lesson-hard-btn {
@@ -1258,6 +1280,27 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
   vertical-align: 2px;
 }
 .cta-learn .count-chip { background: oklch(0.2 0.03 40 / 0.14); color: inherit; }
+/* V13.156: a Kezdőlap fő gombjai: balra ikon, középen a cím és egy sor, jobbra nyíl. Az Ismétlés (vagy ha nincs
+   esedékes, az Új szavak) korall; ha mindkettő van, az Új szavak másodlagos, a haladás halvány zöldjén. */
+.home-actions { gap: 10px; }
+.home-actions .cta-learn, .home-actions .cta-review {
+  grid-template-columns: 44px minmax(0, 1fr) 18px; column-gap: 14px; padding: 14px 14px 14px 16px; border-radius: 20px;
+}
+.home-actions .cta-learn { min-height: 80px; }
+.home-actions .cta-review {
+  min-height: 68px; border: 1px solid color-mix(in srgb, var(--primary-h) 18%, transparent);
+  background: var(--primary-dim); color: var(--primary-h);
+}
+@media (hover: hover) { .home-actions .cta-review:hover:not(:disabled) { border-color: var(--primary-h); } }
+.home-actions .cta-main, .home-actions .cta-sub { grid-column: 2; }
+.home-actions .cta-main { font-size: 18px; }
+.home-actions .cta-review .cta-sub { color: var(--text-2); }
+.cta-ico {
+  grid-column: 1; grid-row: 1 / span 2; width: 44px; height: 44px; display: grid; place-items: center;
+  border-radius: 14px; background: oklch(1 0 0 / 0.28);
+}
+.cta-review .cta-ico { background: var(--surface); }
+.home-actions .cta-learn > svg, .home-actions .cta-review > svg { grid-column: 3; grid-row: 1 / span 2; opacity: 0.75; }
 
 /* Állapot üzenetek (cél kész / elfogyott a forrás) */
 .home-note {
@@ -1793,6 +1836,31 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
   font: 800 13px 'Nunito', sans-serif; cursor: pointer;
 }
 @media (hover: hover) { .review-queue-link:hover { text-decoration: underline; } }
+
+/* V13.156: Továbbiak: összecsukható szekció a Kezdőlap alján. Fejlécében egy sorban, mi van benne; kinyitva a napi
+   feladatok, a lecke nehéz szavai és zárása, a makacs szavak, az N3 felé sor, a múlt hét és az ismétlési sor. */
+.home-more { border: 1px solid var(--border); border-radius: 20px; background: var(--surface); box-shadow: var(--card-shadow); }
+.home-more-btn {
+  width: 100%; min-height: 56px; display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+  border: none; border-radius: 20px; background: none; color: var(--text);
+  font-family: 'Nunito', sans-serif; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.home-more-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.home-more-text b { font-size: 15px; font-weight: 900; }
+.home-more-text small {
+  overflow: hidden; font-size: 13px; font-weight: 650; color: var(--text-2); text-overflow: ellipsis; white-space: nowrap;
+}
+.home-more-text small:empty, .home-more.is-open .home-more-text small { display: none; } /* nyitva a tartalom maga látszik */
+.home-more-chev { flex: none; color: var(--text-3); transition: transform 200ms var(--ease-out); }
+.home-more.is-open .home-more-chev { transform: rotate(180deg); }
+.home-more-body { display: grid; gap: 10px; padding: 2px 12px 14px; }
+.home-more-body[hidden] { display: none; }
+.home-more-body .dq-head { margin-top: 4px; }
+.home-more-rows { display: grid; gap: 10px; }
+.home-more-rows:empty { display: none; }
+.home-more-rows .lesson-hard-btn { margin-top: 0; }
+.home-more-rows .review-queue-link { justify-self: center; }
+@media (prefers-reduced-motion: reduce) { .home-more-chev { transition: none; } }
 
 /* Ismétlési sor és statisztikai szólisták */
 .inspector-modal { max-width: 620px; }
@@ -3369,10 +3437,6 @@ html.gr-lock, html.gr-lock body { overflow: hidden; }
 .detail-sort { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; font-weight: 700; color: var(--text-2); }
 .detail-sort select { width: auto; min-height: 40px; font-size: 14px; }
 
-/* Kezdőlap: konzisztencia szám + címke (láng emoji helyett) */
-.streak-line { align-items: baseline; gap: 8px; }
-.streak-value { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
-.streak-label { font-size: 15px; font-weight: 700; color: var(--text-2); }
 .home-quests .quest-daily-word { color: var(--text-2); background: var(--surface-2); }
 
 @media (prefers-reduced-motion: reduce) {
