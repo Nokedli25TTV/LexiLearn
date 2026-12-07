@@ -3,12 +3,15 @@
 // magyarázata és a csapdák; végül a valódi szótár minden ragozható szaván: minden alak kana, és van magyarázat.
 // V13.150: műveltető-szenvedő alak (rövid alakkal), tő + toldalék, az Építés lehetőségei, a hiba felismerése,
 // a jelenkénti eltérés, és az alapigék (conj/verbs.js) mind ragozhatók.
+// V13.151: a melléknevek udvarias alakjai és változataik, a típuskérdés, az Építés a melléknevekre (az いい két
+// töve), a melléknév-hibák felismerése, és az alapmelléknevek (conj/adjectives.js) mind ragozhatók.
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { ADJ_FORMS, VERB_FORMS, accepted, allowedForms, buildOptions, buildable, charDiff, classify, conjBase, conjugate, diagnose, distractors, explain, split, withKanji } from '../../js/conj/engine.js';
+import { CORE_ADJECTIVES } from '../../js/conj/adjectives.js';
 import { CORE_VERBS } from '../../js/conj/verbs.js';
 
 const U = 'u-ige (1. csoport)';
@@ -93,6 +96,10 @@ describe('ragozás: a motor', () => {
       n++;
       for (const f of allowedForms(kana, cls)) {
         const out = conjugate(kana, cls, f);
+        if (f === 'type') { // a típuskérdés válasza a típus neve, a csapda a másik típus
+          if (out !== (cls === 'iadj' ? 'i-melléknév' : 'na-melléknév') || distractors(kana, cls, f).length !== 1 || !explain(kana, cls, f)) bad.push(`${kana} típus ${out}`);
+          continue;
+        }
         if (!out || !/^[ぁ-ゖァ-ヶー]+$/.test(out) || !explain(kana, cls, f) || distractors(kana, cls, f).length < 3) bad.push(`${kana} ${f} ${out}`);
         if (!(VERB_FORMS[f] || ADJ_FORMS[f])) bad.push(`${kana} ismeretlen alak ${f}`);
       }
@@ -132,7 +139,7 @@ describe('ragozás: V13.150 (a NihonCore Ragozójából)', () => {
     expect(buildable('のむ', 'u', 'te')).toBe(false);
     expect(buildable('のむ', 'u', 'imp')).toBe(false);
     expect(buildable('する', 'suru', 'masu')).toBe(false);
-    expect(buildable('たかい', 'iadj', 'neg')).toBe(false);
+    expect(buildable('たかい', 'iadj', 'type')).toBe(false); // V13.151: a melléknevek építhetők, a típuskérdés nem
     const b = buildOptions('のむ', 'u', 'nai', () => 0.5);
     expect(b.stems.map(x => `${x.col}:${x.kana}`)).toEqual(['a:のま', 'i:のみ', 'u:のむ', 'e:のめ', 'o:のも']);
     expect(b.stem).toBe('a');
@@ -141,7 +148,7 @@ describe('ragozás: V13.150 (a NihonCore Ragozójából)', () => {
     expect(new Set(b.suffixes).size).toBe(5);
     expect(b.suffixes).toContain('ない');
     const r = buildOptions('たべる', 'ru', 'vol');
-    expect(r.stems).toEqual([{ col: 'ru', kana: 'たべ' }]);
+    expect(r.stems).toEqual([{ col: 'ru', kana: 'たべ', label: 'tő' }]);
     expect(r.suffixes).toContain('よう');
   });
 
@@ -195,5 +202,97 @@ describe('ragozás: V13.150 (a NihonCore Ragozójából)', () => {
     expect(conjugate('かえる', by('kaeru_g').cls, 'nai')).toBe('かえらない');
     expect(conjugate('かえる', by('kaeru_change').cls, 'nai')).toBe('かえない');
     expect(conjugate('いる', by('iru_need').cls, 'masu')).toBe('いります');
+  });
+});
+
+describe('ragozás: V13.151 (a NihonCore Melléknév moduljából)', () => {
+  it('udvarias alakok, a na-melléknév főnév előtt, a változatok', () => {
+    const all = (kana, cls) => allowedForms(kana, cls).filter(f => f !== 'type').map(f => conjugate(kana, cls, f));
+    expect(all('たかい', 'iadj')).toEqual(['たかくない', 'たかかった', 'たかくなかった', 'たかくて', 'たかいです', 'たかくないです', 'たかかったです', 'たかくなかったです']);
+    expect(all('しずか', 'naadj')).toEqual(['しずかじゃない', 'しずかだった', 'しずかじゃなかった', 'しずかで', 'しずかです', 'しずかではありません', 'しずかでした', 'しずかではありませんでした', 'しずかな']);
+    // az いい töve よ, de a jelen udvarias alak いいです
+    expect(['pol', 'polneg', 'polpast'].map(f => conjugate('いい', 'iadj', f))).toEqual(['いいです', 'よくないです', 'よかったです']);
+    expect(conjugate('かっこいい', 'iadj', 'polpastneg')).toBe('かっこよくなかったです');
+    // főnév előtt csak a na-melléknév kap な-t
+    expect(allowedForms('たかい', 'iadj')).not.toContain('mod');
+    expect(conjugate('たかい', 'iadj', 'mod')).toBeNull();
+    expect(accepted('しずか', 'naadj', 'polneg')).toEqual(['しずかではありません', 'しずかじゃありません', 'しずかじゃないです', 'しずかではないです']);
+    expect(accepted('しずか', 'naadj', 'polpastneg')).toContain('しずかじゃなかったです');
+    expect(accepted('たかい', 'iadj', 'polneg')).toEqual(['たかくないです', 'たかくありません']);
+    expect(accepted('いい', 'iadj', 'polpastneg')).toEqual(['よくなかったです', 'よくありませんでした']);
+    expect(explain('しずか', 'naadj', 'polneg')).toContain('じゃありません');
+    expect(explain('しずか', 'naadj', 'mod')).toContain('しずかな + főnév');
+    expect(explain('たかい', 'iadj', 'pol')).toContain('たかいです');
+    expect(withKanji('静か', 'しずか', 'しずかではありません')).toBe('静かではありません');
+    // a csapdák: a másik típus szabálya, ugyanannak a csoportnak a többi alakja; a változat nem csapda
+    expect(distractors('たかい', 'iadj', 'polpast')).toContain('たかいでした');
+    expect(distractors('きれい', 'naadj', 'polneg')).toEqual(expect.arrayContaining(['きれいくないです', 'きれくないです']));
+    expect(distractors('きれい', 'naadj', 'polneg')).not.toContain('きれいじゃありません');
+    expect(distractors('しずか', 'naadj', 'mod')).toEqual(expect.arrayContaining(['しずか', 'しずかの']));
+    expect(distractors('たかい', 'iadj', 'polneg').every(d => !/^たか(くない|かった|くなかった|くて)$/.test(d))).toBe(true); // udvarias kérdésre nincs egyszerű alak
+  });
+
+  it('a típuskérdés: i- vagy na-melléknév?', () => {
+    expect(conjugate('きれい', 'naadj', 'type')).toBe('na-melléknév');
+    expect(accepted('おおきい', 'iadj', 'type')).toEqual(['i-melléknév']);
+    expect(distractors('きれい', 'naadj', 'type')).toEqual(['i-melléknév']);
+    expect(explain('きれい', 'naadj', 'type')).toContain('bár い-re végződik');
+    expect(explain('たかい', 'iadj', 'type')).toContain('たかくない');
+    expect(split('きれい', 'naadj', 'type')).toBeNull();
+    expect(buildable('きれい', 'naadj', 'type')).toBe(false);
+    expect(diagnose('きれい', 'naadj', 'type', 'i-melléknév')).toBeNull();
+  });
+
+  it('Építés: egy tő (az いい-nél kettő), a csapda a másik típus toldaléka', () => {
+    expect(split('たかい', 'iadj', 'pol')).toEqual({ stem: 'たか', suffix: 'いです' });
+    expect(split('いい', 'iadj', 'pol')).toEqual({ stem: 'い', suffix: 'いです' });
+    expect(split('しずか', 'naadj', 'mod')).toEqual({ stem: 'しずか', suffix: 'な' });
+    const b = buildOptions('たかい', 'iadj', 'polneg', () => 0.5);
+    expect(b.stems).toEqual([{ col: 'adj', kana: 'たか', label: 'tő' }]);
+    expect(b.suffixes).toHaveLength(5);
+    expect(b.suffixes).toEqual(expect.arrayContaining(['くないです', 'ではありません']));
+    expect(b.suffixes.filter(x => ['くない', 'かった'].includes(x))).toEqual([]); // ugyanabból a csoportból
+    const ii = buildOptions('いい', 'iadj', 'past', () => 0.5);
+    expect(ii.stems.map(x => `${x.col}:${x.kana}`)).toEqual(['i:い', 'yo:よ']);
+    expect(ii.stem).toBe('yo');
+    expect(buildOptions('いい', 'iadj', 'pol', () => 0.5).stem).toBe('i');
+    const na = buildOptions('しずか', 'naadj', 'mod', () => 0.5);
+    expect(na.stems).toEqual([{ col: 'na', kana: 'しずか', label: 'tő' }]);
+    expect(na.suffixes).toEqual(expect.arrayContaining(['な', 'の']));
+    expect(na.note).toContain('na-melléknév');
+  });
+
+  it('a melléknév-hibák felismerése', () => {
+    const t = (kana, cls, form, given) => diagnose(kana, cls, form, given)?.title;
+    expect(t('いい', 'iadj', 'polneg', 'いくないです')).toBe('いい-kivétel');
+    expect(t('かっこいい', 'iadj', 'past', 'かっこいかった')).toBe('いい-kivétel');
+    expect(t('しずか', 'naadj', 'mod', 'しずか')).toBe('Hiányzó な');
+    expect(t('しずか', 'naadj', 'mod', 'しずかの')).toBe('Hiányzó な');
+    expect(t('たかい', 'iadj', 'pol', 'たかい')).toBe('Hiányzó です');
+    expect(t('たかい', 'iadj', 'polneg', 'たかくない')).toBe('Hiányzó です');
+    expect(t('たかい', 'iadj', 'polpast', 'たかいでした')).toBe('Melléknév-tévesztés');
+    expect(t('たかい', 'iadj', 'polneg', 'たかいじゃないです')).toBe('Melléknév-tévesztés');
+    expect(t('しずか', 'naadj', 'polneg', 'しずかくないです')).toBe('Melléknév-tévesztés');
+    expect(t('きれい', 'naadj', 'polpast', 'きれかったです')).toBe('Melléknév-tévesztés');
+    expect(t('しずか', 'naadj', 'polneg', 'しずかでした')).toBe('Másik alak');
+    expect(t('たかい', 'iadj', 'polpast', 'たかかったでした')).toBe('Rossz toldalék');
+    expect(diagnose('しずか', 'naadj', 'polneg', 'しずかじゃありません')).toBeNull(); // elfogadott változat
+  });
+
+  it('az alapmelléknevek: 109 i- és 40 na-melléknév, minden alakjuk kana, van magyarázat és csapda', () => {
+    expect(CORE_ADJECTIVES).toHaveLength(149);
+    expect(CORE_ADJECTIVES.filter(a => a.cls === 'iadj')).toHaveLength(109);
+    const bad = [];
+    for (const a of CORE_ADJECTIVES) {
+      if (!['iadj', 'naadj'].includes(a.cls) || (a.cls === 'iadj' && !a.kana.endsWith('い'))) bad.push(`${a.kana} osztály ${a.cls}`);
+      if (!a.hu || !a.ex?.jp || !a.ex?.hu || !/^N[1-5]$/.test(a.level)) bad.push(`${a.kana} adat`);
+      for (const f of allowedForms(a.kana, a.cls)) {
+        if (f === 'type') continue;
+        const out = conjugate(a.kana, a.cls, f);
+        if (!out || !/^[ぁ-ゖー]+$/.test(out) || !explain(a.kana, a.cls, f) || distractors(a.kana, a.cls, f).length < 3 || !buildable(a.kana, a.cls, f)) bad.push(`${a.kana} ${f} ${out}`);
+      }
+    }
+    expect(bad).toEqual([]);
+    expect(conjugate('きもちいい', 'iadj', 'neg')).toBe('きもちよくない');
   });
 });

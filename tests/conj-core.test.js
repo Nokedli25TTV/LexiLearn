@@ -16,18 +16,19 @@ it('Ragozás: alapigék, Építés, súgó, hibafelismerés, alakonként', async
   const st = () => api.conjQuizState();
   const body = () => doc.getElementById('cq-body');
 
-  // Alapigék: a témák, alapból kettő; az utolsó téma nem kapcsolható ki
+  // Alapszavak (V13.151: az igék és a melléknevek): a témák, alapból az igéknél kettő és a két melléknév-téma;
+  // az utolsó téma nem kapcsolható ki
   api.setConjScope('core');
   const themes = () => [...doc.querySelectorAll('#cj-body .cj-themes .cj-group')];
-  expect(themes()).toHaveLength(7);
-  expect(themes().filter(b => b.classList.contains('is-on')).map(b => text(b.querySelector('b')))).toEqual(['Mindennapok', 'Mozgás']);
+  expect(themes()).toHaveLength(9);
+  expect(themes().filter(b => b.classList.contains('is-on')).map(b => text(b.querySelector('b')))).toEqual(['Mindennapok', 'Mozgás', 'i-melléknevek', 'na-melléknevek']);
   expect(text(themes()[0].querySelector('.cj-group-lesson'))).toBe('58 ige');
   expect(text(doc.getElementById('cj-sub'))).toContain('83 ige');
   api.toggleConjTheme('weather');
-  expect(ja.practiceOptions.conj.themes).toEqual(['daily', 'movement', 'weather']);
-  api.toggleConjTheme('daily'); api.toggleConjTheme('movement'); api.toggleConjTheme('weather');
-  expect(ja.practiceOptions.conj.themes).toEqual(['weather']);
-  api.toggleConjTheme('daily'); api.toggleConjTheme('movement'); api.toggleConjTheme('weather');
+  expect(ja.practiceOptions.conj.themes).toEqual(['daily', 'movement', 'weather', 'iadj', 'naadj']);
+  ['daily', 'movement', 'weather', 'iadj', 'naadj'].forEach(api.toggleConjTheme);
+  expect(ja.practiceOptions.conj.themes).toEqual(['naadj']);
+  ['daily', 'movement', 'naadj'].forEach(api.toggleConjTheme);
   expect(api.scopeWords('core').every(x => x.core && ['daily', 'movement'].includes(x.theme))).toBe(true);
 
   // A műveltető-szenvedő csoport a 47. leckénél
@@ -36,7 +37,7 @@ it('Ragozás: alapigék, Építés, súgó, hibafelismerés, alakonként', async
 
   // Építés: csak építhető alakok (u- és ru-igék, sorváltós alakok); a tő és a toldalék gombjai
   api.setConjInput('build');
-  expect([...doc.querySelectorAll('#cj-body .segmented [aria-checked="true"]')].map(text)).toEqual(['Alapigék', 'Építés']);
+  expect([...doc.querySelectorAll('#cj-body .segmented [aria-checked="true"]')].map(text)).toEqual(['Alapszavak', 'Építés']);
   expect(api.startConjRound()).toBe(true);
   expect(st().items.every(q => ['u', 'iku', 'ru'].includes(q.cls) && !['te', 'ta', 'imp', 'causpass'].includes(q.form))).toBe(true);
   let c = st().cur;

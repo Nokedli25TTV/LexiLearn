@@ -4037,7 +4037,7 @@ body.mode-kana[data-screen="dashboard"]:not([data-screen="practice"]):not([data-
 .cq-target b { font-weight: 900; color: var(--primary-h); }
 .cq-feedback { flex-direction: column; min-height: 48px; }
 .cq-feedback .gq-fb-line { width: 100%; }
-.cq-fb-kanji { margin-left: 6px; font-weight: 700; color: var(--text-2); }
+.cq-fb-kanji { display: inline-block; margin-left: 6px; font-weight: 700; color: var(--text-2); }
 .cq-preview { text-align: center; }
 .cq-options { grid-template-columns: minmax(0, 1fr); }
 .cq-options .cq-opt { min-height: 58px; font-size: 22px; font-weight: 700; word-break: keep-all; }
@@ -4099,6 +4099,22 @@ mark.cj-add { padding: 0 1px; border-radius: 4px; background: var(--success-bg);
 }
 .cj-plus { font-size: 16px; color: var(--text-3); }
 .cj-breakdown .detail-title { margin: 0 0 4px; }
+/* V13.151: a NihonCore Melléknév moduljából. Az Alapszavak témái két kis címke alatt (Igék, Melléknevek). A
+   típuskérdés két egymás melletti gombja: felül a típus neve, alatta halványan a szabálya. Az いい Építésénél
+   két tő egymás mellett. Elfogadott változatnál (じゃありません) egy halvány sor: a te alakod is jó. A helyes alak
+   és a kandzsis alakja nem törik szó közben (高かっ / たです). */
+.cj-sublabel { margin: 14px 0 -4px; font-size: 13px; font-weight: 800; color: var(--text-2); }
+.cj-sublabel + .cj-themes { margin-top: 8px; }
+.cq-options.cj-type-opts { grid-template-columns: 1fr 1fr; }
+.cq-options .cj-type-opt { min-height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 10px 8px; }
+.cj-type-opt b { font-size: 19px; font-weight: 900; line-height: 1.2; }
+.cj-type-opt small { font-size: 12px; font-weight: 700; line-height: 1.35; color: var(--text-2); word-break: normal; }
+.cj-type-opt.is-correct small, .cj-type-opt.is-wrong small { color: var(--on-strong); }
+.cj-type-opt.is-dim small { color: var(--text-3); }
+.cj-build-stems.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cj-alt { width: 100%; font-size: 14px; font-weight: 600; color: var(--text-2); text-align: left; }
+.cj-alt b { font-weight: 800; color: var(--text); }
+.gq-fb-line b[lang="ja"] { word-break: keep-all; }
 .cj-breakdown .perf-row:last-of-type { border-bottom: none; }
 @media (hover: hover) and (pointer: fine) {
   .cj-piece:hover:not(:disabled):not(.is-picked) { border-color: var(--primary-h); }
