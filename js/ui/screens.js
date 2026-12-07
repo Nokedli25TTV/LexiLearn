@@ -15,6 +15,7 @@ import { renderGrammarScreen } from '../features/grammar-screen.js';
 import { renderKanaSelect } from '../kana/views.js';
 import { renderConjScreen } from '../conj/practice.js';
 import { renderCounterScreen } from '../counter/practice.js';
+import { renderDatetimeScreen } from '../datetime/practice.js';
 
 /* ══════════════════════════════════════════════════════
    MÓD VÁLTÁSA ÉS ZÁSZLÓK CSERÉJE
@@ -56,6 +57,8 @@ function setMode(mode, isInit = false) {
     if (active === 'conjquiz') showScreen('dashboard');
     if (active === 'counter') renderCounterScreen(); // V13.152
     if (active === 'counterquiz') showScreen('dashboard');
+    if (active === 'datetime') renderDatetimeScreen(); // V13.153
+    if (active === 'datetimequiz') showScreen('dashboard');
   }
 }
 
@@ -76,9 +79,11 @@ const SCREENS = {
   conj: 'screen-conj', // V13.145: Ragozás (a Gyakorlás alatt)
   conjquiz: 'screen-conj-quiz', // V13.145: a ragozás köre (fejléc és alsó menü nélkül)
   counter: 'screen-counter', // V13.152: Számlálók (a Gyakorlás alatt)
-  counterquiz: 'screen-counter-quiz' // V13.152: a számlálók köre (fejléc és alsó menü nélkül)
+  counterquiz: 'screen-counter-quiz', // V13.152: a számlálók köre (fejléc és alsó menü nélkül)
+  datetime: 'screen-datetime', // V13.153: Dátum és idő (a Gyakorlás alatt)
+  datetimequiz: 'screen-datetime-quiz' // V13.153: a dátum és idő köre (fejléc és alsó menü nélkül)
 };
-const NAV_PARENT = { goal: 'stats', week: 'stats', lessons: 'dashboard', grammar: 'dashboard', kanasel: 'dashboard', conj: 'dashboard', counter: 'dashboard' };
+const NAV_PARENT = { goal: 'stats', week: 'stats', lessons: 'dashboard', grammar: 'dashboard', kanasel: 'dashboard', conj: 'dashboard', counter: 'dashboard', datetime: 'dashboard' };
 
 function showScreen(name) {
   const key = SCREENS[name] ? name : 'home';
@@ -113,6 +118,7 @@ function showScreen(name) {
   if (key === 'kanasel') renderKanaSelect();
   if (key === 'conj') renderConjScreen();
   if (key === 'counter') renderCounterScreen();
+  if (key === 'datetime') renderDatetimeScreen();
 }
 
 export { SCREENS, setMode, showScreen };

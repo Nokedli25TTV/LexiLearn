@@ -22,7 +22,8 @@ it('Nyelvtan képernyő: N3 témakörök és leckék, furiganás olvasó, elolva
   expect(entry.textContent.replace(/\s+/g, ' ')).toContain('Elolvasva · N3: 0 / 17 · Leckék: 0 / 57');
   expect(entry.nextElementSibling.textContent).toContain('Ragozás'); // V13.145
   expect(entry.nextElementSibling.nextElementSibling.textContent).toContain('Számlálók'); // V13.152
-  expect(entry.nextElementSibling.nextElementSibling.nextElementSibling.textContent).toContain('Lecke-zárások');
+  expect(entry.nextElementSibling.nextElementSibling.nextElementSibling.textContent).toContain('Dátum és idő'); // V13.153
+  expect(entry.nextElementSibling.nextElementSibling.nextElementSibling.nextElementSibling.textContent).toContain('Lecke-zárások');
 
   // A képernyő: alapból az N3 fül, a témakörök sorai a szerkezetek számával
   api.openGrammarScreen();

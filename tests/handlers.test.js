@@ -100,6 +100,17 @@ it('minden inline eseménykezelő létező window függvényt hív', async () =>
   snap();
   api.quitCounterQuiz();
 
+  // V13.153: dátum és idő (a képernyő, mindhárom válaszadás, a visszajelzés, az eredmény)
+  api.openDatetimeScreen(); snap();
+  api.startDatetimeRound(); snap();
+  api.datetimeDontKnow(); snap();
+  api.setDatetimeInput('build'); api.runDatetimeItems([{ id: 'm4', item: api.dtItem('m4') }], 'build'); api.datetimeBuildPart(0); api.datetimeBuildUnit(0); snap();
+  api.datetimeBuildCheck(); snap();
+  api.setDatetimeInput('type'); api.startDatetimeRound(); api.datetimeHint(); snap();
+  for (let i = 0; i < 20 && !win.document.getElementById('screen-datetime-quiz').classList.contains('is-end'); i++) { api.datetimeDontKnow(); api.datetimeNext(); }
+  snap();
+  api.quitDatetimeQuiz();
+
   // V13.141: nyelvtan gyakorlás (a Nyelvtan panelje, az olvasó vége, a kör, a visszajelzés, az eredmény)
   api.setMode('japanese');
   api.openGrammarScreen(); snap();

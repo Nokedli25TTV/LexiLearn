@@ -865,18 +865,20 @@ body[data-screen="grammarquiz"] #app-header,
 body[data-screen="coursequiz"] #app-header,
 body[data-screen="conjquiz"] #app-header,
 body[data-screen="counterquiz"] #app-header,
+body[data-screen="datetimequiz"] #app-header,
 body[data-screen="practice"] .bottom-nav,
 body[data-screen="roundend"] .bottom-nav,
 body[data-screen="kanaquiz"] .bottom-nav,
 body[data-screen="grammarquiz"] .bottom-nav,
 body[data-screen="coursequiz"] .bottom-nav,
 body[data-screen="conjquiz"] .bottom-nav,
-body[data-screen="counterquiz"] .bottom-nav { display: none; }
+body[data-screen="counterquiz"] .bottom-nav,
+body[data-screen="datetimequiz"] .bottom-nav { display: none; }
 
-body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]):not([data-screen="grammarquiz"]):not([data-screen="coursequiz"]):not([data-screen="conjquiz"]):not([data-screen="counterquiz"]) {
+body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]):not([data-screen="grammarquiz"]):not([data-screen="coursequiz"]):not([data-screen="conjquiz"]):not([data-screen="counterquiz"]):not([data-screen="datetimequiz"]) {
   padding-bottom: calc(var(--nav-floor) + 20px);
 }
-body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]):not([data-screen="grammarquiz"]):not([data-screen="coursequiz"]):not([data-screen="conjquiz"]):not([data-screen="counterquiz"]) .toast {
+body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]):not([data-screen="grammarquiz"]):not([data-screen="coursequiz"]):not([data-screen="conjquiz"]):not([data-screen="counterquiz"]):not([data-screen="datetimequiz"]) .toast {
   bottom: calc(var(--nav-floor) + 12px);
 }
 /* A rejtett toast már nem lóghat be a navigáció fölé */
@@ -4023,13 +4025,13 @@ body.mode-kana[data-screen="dashboard"]:not([data-screen="practice"]):not([data-
 .cj-group.is-on { border-color: transparent; background: var(--primary-dim); }
 .cj-group.is-on .cj-group-check { border: none; background: var(--primary); }
 .cj-note { margin: 10px 0 0; }
-#screen-conj-quiz .kq-wrap, #screen-counter-quiz .kq-wrap {
+#screen-conj-quiz .kq-wrap, #screen-counter-quiz .kq-wrap, #screen-datetime-quiz .kq-wrap {
   max-width: 560px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column;
   padding: calc(12px + var(--safe-t)) 16px calc(96px + var(--safe-b));
 }
-#screen-conj-quiz.is-end .kq-wrap, #screen-counter-quiz.is-end .kq-wrap { padding: 0; }
-#screen-conj-quiz.is-end .kq-top, #screen-counter-quiz.is-end .kq-top { display: none; }
-#screen-conj-quiz.is-end .kq-body, #screen-counter-quiz.is-end .kq-body { margin-top: 0; }
+#screen-conj-quiz.is-end .kq-wrap, #screen-counter-quiz.is-end .kq-wrap, #screen-datetime-quiz.is-end .kq-wrap { padding: 0; }
+#screen-conj-quiz.is-end .kq-top, #screen-counter-quiz.is-end .kq-top, #screen-datetime-quiz.is-end .kq-top { display: none; }
+#screen-conj-quiz.is-end .kq-body, #screen-counter-quiz.is-end .kq-body, #screen-datetime-quiz.is-end .kq-body { margin-top: 0; }
 .cq-card { gap: 6px; padding: 20px 16px 12px; }
 .cq-dict { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0 2px; }
 .cq-word { font-size: 44px; font-weight: 700; line-height: 1.2; color: var(--text); }
@@ -4161,6 +4163,27 @@ mark.cj-add { padding: 0 1px; border-radius: 4px; background: var(--success-bg);
   .cn-ref summary:hover { background: var(--surface-2); }
 }
 @media (prefers-reduced-motion: reduce) { .cn-ref summary svg { transition: none; } }
+
+/* ══════════════════════════════════════════════════════
+   V13.153: DÁTUM ÉS IDŐ
+   A Számlálók képernyőjének és körének mintájára: kategória-sorok, olvasatok kategóriánként (kandzsi, kana,
+   jelentés; a rendhagyók kiemelve), a kör kártyáján a kifejezés, Építésnél a számrész és az egység.
+══════════════════════════════════════════════════════ */
+.dt-ref summary > span > span { font-weight: 600; }
+.dt-list { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.dt-list li { display: grid; grid-template-columns: minmax(4.6em, auto) minmax(0, 1fr); align-items: baseline; gap: 12px; padding: 7px 12px; border-radius: 12px; background: var(--surface-2); }
+.dt-list li > b { font-size: 16px; font-weight: 700; color: var(--text); word-break: keep-all; white-space: nowrap; }
+.dt-list li > span { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.dt-list li > span > span { font-size: 15px; font-weight: 700; color: var(--text); word-break: keep-all; overflow-wrap: anywhere; }
+.dt-list li > span > small { font-size: 12px; font-weight: 600; color: var(--text-3); }
+.dt-list li.is-irr { background: var(--primary-dim); }
+.dt-list li.is-irr > span > span { color: var(--primary-h); }
+.dt-word.is-long { font-size: 34px; }
+.dt-ja { word-break: keep-all; white-space: nowrap; }
+.dt-build .cj-build-stems.is-xlong .cj-piece span { font-size: 16px; }
+.dt-build .cj-build-sufs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.dt-build .cj-build-sufs .cj-piece { min-width: 0; padding: 4px 2px; }
+.dt-build .cj-build-sufs .cj-piece span { font-size: 18px; }
 
 /* ══════════════════════════════════════════════════════
    V13.146: STATISZTIKA – NYELVTAN ÉS RAGOZÁS
