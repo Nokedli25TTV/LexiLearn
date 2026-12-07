@@ -867,6 +867,7 @@ body[data-screen="conjquiz"] #app-header,
 body[data-screen="counterquiz"] #app-header,
 body[data-screen="datetimequiz"] #app-header,
 body[data-screen="sentencequiz"] #app-header,
+body[data-screen="listeningquiz"] #app-header,
 body[data-screen="practice"] .bottom-nav,
 body[data-screen="roundend"] .bottom-nav,
 body[data-screen="kanaquiz"] .bottom-nav,
@@ -875,12 +876,13 @@ body[data-screen="coursequiz"] .bottom-nav,
 body[data-screen="conjquiz"] .bottom-nav,
 body[data-screen="counterquiz"] .bottom-nav,
 body[data-screen="datetimequiz"] .bottom-nav,
-body[data-screen="sentencequiz"] .bottom-nav { display: none; }
+body[data-screen="sentencequiz"] .bottom-nav,
+body[data-screen="listeningquiz"] .bottom-nav { display: none; }
 
-body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]):not([data-screen="grammarquiz"]):not([data-screen="coursequiz"]):not([data-screen="conjquiz"]):not([data-screen="counterquiz"]):not([data-screen="datetimequiz"]):not([data-screen="sentencequiz"]) {
+body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]):not([data-screen="grammarquiz"]):not([data-screen="coursequiz"]):not([data-screen="conjquiz"]):not([data-screen="counterquiz"]):not([data-screen="datetimequiz"]):not([data-screen="sentencequiz"]):not([data-screen="listeningquiz"]) {
   padding-bottom: calc(var(--nav-floor) + 20px);
 }
-body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]):not([data-screen="grammarquiz"]):not([data-screen="coursequiz"]):not([data-screen="conjquiz"]):not([data-screen="counterquiz"]):not([data-screen="datetimequiz"]):not([data-screen="sentencequiz"]) .toast {
+body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]):not([data-screen="grammarquiz"]):not([data-screen="coursequiz"]):not([data-screen="conjquiz"]):not([data-screen="counterquiz"]):not([data-screen="datetimequiz"]):not([data-screen="sentencequiz"]):not([data-screen="listeningquiz"]) .toast {
   bottom: calc(var(--nav-floor) + 12px);
 }
 /* A rejtett toast már nem lóghat be a navigáció fölé */
@@ -1131,8 +1133,8 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
    a kategória kis nagybetűkkel, a cím, két sorban a leírás, alatta a haladás a haladás zöldjével, a szélén nyíl.
    V13.155: a Gyakorlás fül Modulok nézetében; modulonként saját csempeszín (zöld, korall, kék, lila, borostyán),
    hogy sok modul mellett is megkülönböztethetők legyenek. Széles oszlopban két kártya egymás mellett. */
-:root { --mod-blue-bg: #e3eefc; --mod-blue: #1d5fbf; --mod-violet-bg: #efe8fb; --mod-violet: #6a3fb5; --mod-amber-bg: #fcefd2; --mod-amber: #865600; --mod-teal-bg: #d9f0f2; --mod-teal: #0d6570; }
-[data-theme="dark"] { --mod-blue-bg: rgba(88, 166, 255, 0.15); --mod-blue: #79b8ff; --mod-violet-bg: rgba(167, 139, 250, 0.16); --mod-violet: #bba6ff; --mod-amber-bg: rgba(244, 183, 64, 0.14); --mod-amber: #f2c46b; --mod-teal-bg: rgba(64, 196, 214, 0.14); --mod-teal: #6fd3e0; }
+:root { --mod-blue-bg: #e3eefc; --mod-blue: #1d5fbf; --mod-violet-bg: #efe8fb; --mod-violet: #6a3fb5; --mod-amber-bg: #fcefd2; --mod-amber: #865600; --mod-teal-bg: #d9f0f2; --mod-teal: #0d6570; --mod-rose-bg: #fbe3ee; --mod-rose: #a3245e; }
+[data-theme="dark"] { --mod-blue-bg: rgba(88, 166, 255, 0.15); --mod-blue: #79b8ff; --mod-violet-bg: rgba(167, 139, 250, 0.16); --mod-violet: #bba6ff; --mod-amber-bg: rgba(244, 183, 64, 0.14); --mod-amber: #f2c46b; --mod-teal-bg: rgba(64, 196, 214, 0.14); --mod-teal: #6fd3e0; --mod-rose-bg: rgba(236, 92, 156, 0.15); --mod-rose: #f49cc4; }
 .module-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
 .module-card {
   width: 100%; display: grid; grid-template-columns: 52px minmax(0, 1fr) 18px; align-content: start; column-gap: 14px; row-gap: 2px;
@@ -1150,6 +1152,7 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
 .module-icon.is-violet { background: var(--mod-violet-bg); color: var(--mod-violet); }
 .module-icon.is-amber { background: var(--mod-amber-bg); color: var(--mod-amber); }
 .module-icon.is-teal { background: var(--mod-teal-bg); color: var(--mod-teal); }
+.module-icon.is-rose { background: var(--mod-rose-bg); color: var(--mod-rose); } /* V13.158: Hallás & Kiejtés */
 .module-phase { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); }
 .module-title { font-size: 17px; font-weight: 900; line-height: 1.3; color: var(--text); }
 .module-desc {
@@ -4170,13 +4173,13 @@ body.mode-kana[data-screen="dashboard"]:not([data-screen="practice"]):not([data-
 .cj-group.is-on { border-color: transparent; background: var(--primary-dim); }
 .cj-group.is-on .cj-group-check { border: none; background: var(--primary); }
 .cj-note { margin: 10px 0 0; }
-#screen-conj-quiz .kq-wrap, #screen-counter-quiz .kq-wrap, #screen-datetime-quiz .kq-wrap, #screen-sentence-quiz .kq-wrap {
+#screen-conj-quiz .kq-wrap, #screen-counter-quiz .kq-wrap, #screen-datetime-quiz .kq-wrap, #screen-sentence-quiz .kq-wrap, #screen-listening-quiz .kq-wrap {
   max-width: 560px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column;
   padding: calc(12px + var(--safe-t)) 16px calc(96px + var(--safe-b));
 }
-#screen-conj-quiz.is-end .kq-wrap, #screen-counter-quiz.is-end .kq-wrap, #screen-datetime-quiz.is-end .kq-wrap, #screen-sentence-quiz.is-end .kq-wrap { padding: 0; }
-#screen-conj-quiz.is-end .kq-top, #screen-counter-quiz.is-end .kq-top, #screen-datetime-quiz.is-end .kq-top, #screen-sentence-quiz.is-end .kq-top { display: none; }
-#screen-conj-quiz.is-end .kq-body, #screen-counter-quiz.is-end .kq-body, #screen-datetime-quiz.is-end .kq-body, #screen-sentence-quiz.is-end .kq-body { margin-top: 0; }
+#screen-conj-quiz.is-end .kq-wrap, #screen-counter-quiz.is-end .kq-wrap, #screen-datetime-quiz.is-end .kq-wrap, #screen-sentence-quiz.is-end .kq-wrap, #screen-listening-quiz.is-end .kq-wrap { padding: 0; }
+#screen-conj-quiz.is-end .kq-top, #screen-counter-quiz.is-end .kq-top, #screen-datetime-quiz.is-end .kq-top, #screen-sentence-quiz.is-end .kq-top, #screen-listening-quiz.is-end .kq-top { display: none; }
+#screen-conj-quiz.is-end .kq-body, #screen-counter-quiz.is-end .kq-body, #screen-datetime-quiz.is-end .kq-body, #screen-sentence-quiz.is-end .kq-body, #screen-listening-quiz.is-end .kq-body { margin-top: 0; }
 .cq-card { gap: 6px; padding: 20px 16px 12px; }
 .cq-dict { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0 2px; }
 .cq-word { font-size: 44px; font-weight: 700; line-height: 1.2; color: var(--text); }
@@ -4400,6 +4403,76 @@ mark.cj-add { padding: 0 1px; border-radius: 4px; background: var(--success-bg);
   .mm-slot:hover:not(:disabled) { border-color: var(--primary-h); }
 }
 @media (prefers-reduced-motion: reduce) { .mm-slot { transition: none; } }
+
+/* V13.158: Hallás & Kiejtés (a NihonCore Hallás & Kiejtés moduljából). A beállítások a többi modul mintájára (mód,
+   lejátszási tempó, kör hossza, adaptív kapcsoló, haladás a hangcsapdák hibáival). A kártyán felül a mód és a
+   kategória, Mondatoknál a magyar fordítás; középen a nagy, kerek Lejátszás gomb (első lejátszásig lassan lüktet)
+   és mellette a Lassan gomb; alatta a lejátszások száma. Felismerésnél négy lehetőség két oszlopban (kana és
+   jelentés), diktálásnál a beíró mező élő kana-előnézettel. Hibánál a mora-bontás oszloponként (fent a beírt, lent
+   a helyes), hogy a mondat is tördelhető maradjon. */
+.ls-traps { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.ls-traps li { display: inline-flex; align-items: baseline; gap: 8px; min-height: 36px; padding: 7px 12px; border-radius: 999px; background: var(--surface-2); color: var(--text-2); font-size: 14px; font-weight: 700; }
+.ls-traps b { font-weight: 900; color: var(--text); }
+.ls-retry { align-self: flex-start; margin-top: 12px; }
+.ls-card { gap: 8px; }
+.ls-context { max-width: 40ch; margin: 2px 0 0; font-size: 18px; font-weight: 800; line-height: 1.4; color: var(--text); }
+.ls-context span { display: block; margin-bottom: 2px; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
+.ls-audio { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 10px 0 2px; }
+.ls-play {
+  width: 104px; height: 104px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  padding: 0; border: none; border-radius: 50%; background: var(--primary); color: var(--on-strong);
+  font: 800 13px 'Nunito', sans-serif; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms var(--ease-out), background-color 0.18s;
+}
+.ls-play svg { margin-left: 4px; }
+.ls-play:active:not(:disabled) { transform: scale(0.95); }
+@media (hover: hover) { .ls-play:hover:not(:disabled) { background: var(--primary-h); } }
+.ls-play.is-pulse { animation: ls-pulse 1.8s var(--ease-out) infinite; }
+@keyframes ls-pulse { 0% { box-shadow: 0 0 0 0 var(--primary-dim); } 70% { box-shadow: 0 0 0 16px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+.ls-slow {
+  min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 16px; border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface); color: var(--text); font: 800 15px 'Nunito', sans-serif; cursor: pointer;
+}
+.ls-slow small { font-size: 13px; font-weight: 700; color: var(--text-2); }
+@media (hover: hover) { .ls-slow:hover:not(:disabled) { border-color: var(--primary-h); } }
+.ls-play:disabled, .ls-slow:disabled, .kq-speak:disabled { opacity: 0.45; cursor: default; animation: none; }
+.ls-replays { min-height: 18px; margin: 0; font-size: 13px; font-weight: 700; color: var(--text-3); }
+.ls-fallback { max-width: 40ch; margin: 0; padding: 10px 14px; border-radius: 14px; background: var(--surface-2); color: var(--text-2); font-size: 15px; font-weight: 700; line-height: 1.5; }
+.ls-fallback[hidden] { display: none; }
+.ls-fallback b { font-size: 18px; font-weight: 800; color: var(--text); }
+.ls-prompt { margin: 6px 0 0; font-size: 16px; font-weight: 800; color: var(--text-2); }
+.ls-feedback { width: 100%; min-width: 0; }
+.ls-feedback:empty { min-height: 0; }
+/* hosszú mondatnál a japán sor is törhet (a gq-fb-line japán része keep-all) */
+.ls-feedback .gq-fb-line > span { min-width: 0; }
+.ls-feedback .gq-fb-line b[lang="ja"], .ls-feedback .cj-diag b[lang="ja"] { overflow-wrap: anywhere; }
+.ls-meaning { width: 100%; margin: 0; font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--text-2); text-align: left; }
+.ls-meaning span { margin-right: 6px; font-weight: 800; color: var(--text); }
+.ls-ok { color: var(--success); font-weight: 900; }
+.ls-bad { color: var(--error); font-weight: 900; }
+.ls-diff { width: 100%; text-align: left; }
+.ls-diff-key { margin: 4px 0 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; color: var(--text-3); }
+.ls-cols { display: flex; flex-wrap: wrap; gap: 4px; }
+.ls-col { display: inline-flex; flex-direction: column; gap: 3px; }
+.ls-col > span {
+  min-width: 34px; min-height: 34px; display: grid; place-items: center; padding: 0 5px; border-radius: 9px;
+  font-size: 18px; font-weight: 700; line-height: 1; white-space: nowrap;
+}
+.ls-col .is-eq { background: var(--surface-2); color: var(--text); }
+.ls-col .is-sub, .ls-col .is-ins { background: var(--error-bg); color: var(--error); }
+.ls-col .is-ok, .ls-col .is-miss { background: var(--success-bg); color: var(--success); }
+.ls-col .is-gap { color: var(--text-3); }
+.ls-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ls-opt { min-height: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 10px 8px; }
+.ls-opt-jp { font-size: 26px; font-weight: 700; line-height: 1.25; }
+.ls-opt small { font-size: 13px; font-weight: 700; line-height: 1.3; color: var(--text-2); }
+.ls-opt.is-correct small, .ls-opt.is-wrong small { color: inherit; }
+.ls-type .kq-input { font-size: 20px; }
+.kpi-strip.ls-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 480px) { .kpi-strip.ls-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+#screen-listening-quiz .re-err-kind { white-space: normal; }
+#screen-listening-quiz .re-err-word { line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) { .ls-play.is-pulse { animation: none; } .ls-play { transition: none; } }
 
 /* ══════════════════════════════════════════════════════
    V13.146: STATISZTIKA – NYELVTAN ÉS RAGOZÁS

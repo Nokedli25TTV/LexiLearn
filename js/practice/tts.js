@@ -126,8 +126,9 @@ function notifyNoSpeech() {
   showToast('A kiejtés most nem érhető el. Ellenőrizd az internetkapcsolatot.');
 }
 
-function googleTtsUrl(text, lang) {
-  return `https://translate.googleapis.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(text)}&tl=${lang}&client=gtx${lang === 'ja' ? '&ttsspeed=0.85' : ''}`;
+// V13.158: natural: természetes tempó (a Hallás & Kiejtés a lejátszás sebességével lassít, mint a NihonCore)
+function googleTtsUrl(text, lang, natural = false) {
+  return `https://translate.googleapis.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(text)}&tl=${lang}&client=gtx${lang === 'ja' && !natural ? '&ttsspeed=0.85' : ''}`;
 }
 
 /* ── V13.25: hivatkozó (Referer) nélküli lejátszás ──
@@ -205,7 +206,10 @@ function _onTTSFinished(version) {
   if (cb) cb();
 }
 
-function speakWord(text, forceHungarian = false) {
+/* V13.158: opts.speed: a lejátszás sebessége (a Google-hang természetes tempójához mérve, pl. 0.75; a Hallás &
+   Kiejtés tempói); opts.onError: hívódik, ha a szó egyik hangon sem szólalt meg (a hívó a szöveget mutatja) */
+function speakWord(text, forceHungarian = false, opts = {}) {
+  const speed = opts && opts.speed > 0 ? opts.speed : 0;
   applyAudioSession();
   _ttsVersion++;
   const ver = _ttsVersion;
@@ -229,7 +233,7 @@ function speakWord(text, forceHungarian = false) {
   // Tartalék: a böngésző beépített beszédmotorja
   function useSpeechSynthesis(reason = 'hosszú szöveg') {
     if (_ttsVersion !== ver) return; // közben már másik szó szól
-    const noSpeech = why => { logTts(text, `nem szólt (${why})`); notifyNoSpeech(); _onTTSFinished(ver); };
+    const noSpeech = why => { logTts(text, `nem szólt (${why})`); notifyNoSpeech(); _onTTSFinished(ver); if (opts && typeof opts.onError === 'function') opts.onError(); };
     if (!window.speechSynthesis) { noSpeech(reason); return; }
     const voices = window.speechSynthesis.getVoices();
     const locale = TTS_LOCALES[lang];
@@ -242,7 +246,7 @@ function speakWord(text, forceHungarian = false) {
                || matching.find(v => v.lang.replace('_', '-').toLowerCase() === locale.toLowerCase())
                || matching[0];
     if (voice) u.voice = voice;
-    u.rate = lang === 'ja' ? 0.9 : 1.0;
+    u.rate = speed ? Math.max(0.5, Math.min(1.2, speed)) : lang === 'ja' ? 0.9 : 1.0;
     // Androidon az onend néha elmarad: a várakozó gyakorlás ne akadjon el
     const guard = setTimeout(() => _onTTSFinished(ver), Math.max(5000, text.length * 350));
     u.onend = () => { clearTimeout(guard); _onTTSFinished(ver); };
@@ -261,7 +265,9 @@ function speakWord(text, forceHungarian = false) {
     if (_ttsVersion !== ver) return;
     const audio = _getTTSAudio();
     audio.onended = null; audio.onerror = null; audio.onplaying = null; // tiszta lap a reuse miatt
-    audio.src = googleTtsUrl(text, lang);
+    audio.src = googleTtsUrl(text, lang, !!speed);
+    // az elem újrahasznált: a sebesség minden szónál beáll (a betöltés a defaultPlaybackRate-re állítja vissza)
+    try { audio.defaultPlaybackRate = speed || 1; audio.playbackRate = speed || 1; } catch (e) { /* régi böngésző */ }
     _currentTTSAudio = audio;
     const askedAt = Date.now();
     // Védőkapcsoló: az onerror, a play().catch() és az időkorlát egyszerre is elsülhet –

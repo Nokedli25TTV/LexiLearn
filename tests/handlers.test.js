@@ -123,6 +123,25 @@ it('minden inline eseménykezelő létező window függvényt hív', async () =>
   api.sentenceCheck(); snap();
   api.quitSentenceQuiz();
 
+  // V13.158: Hallás & Kiejtés (a képernyő, a három mód, a lejátszás, a visszajelzés, az eredmény)
+  api.openListeningScreen(); snap();
+  api.toggleListeningAdaptive(); api.setListeningTier('advanced'); api.setListeningCount('5'); snap();
+  api.startListeningRound(); api.listeningPlay(); api.listeningPlay(true); snap();
+  api.listeningPick(0); api.listeningReplay(); snap();
+  api.listeningNext(); api.listeningDontKnow(); snap();
+  api.setListeningMode('dictation'); api.startListeningRound();
+  win.document.getElementById('lsq-input').value = 'tooka'; api.listeningPreview(); snap();
+  api.listeningSubmit(); snap();
+  for (let i = 0; i < 20 && !win.document.getElementById('screen-listening-quiz').classList.contains('is-end'); i++) { api.listeningDontKnow(); api.listeningNext(); }
+  snap();
+  api.listeningRetryWrong(); snap();
+  api.quitListeningQuiz();
+  api.setListeningMode('pro'); snap();
+  await api.loadProSentences(); await wait(0); snap();
+  api.startListeningRound(); snap();
+  api.quitListeningQuiz();
+  api.setListeningMode('recognition');
+
   // V13.141: nyelvtan gyakorlás (a Nyelvtan panelje, az olvasó vége, a kör, a visszajelzés, az eredmény)
   api.setMode('japanese');
   api.openGrammarScreen(); snap();

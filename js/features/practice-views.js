@@ -3,8 +3,8 @@
 // - Szavak (alapból): felül a lecke kártyája (választó gomb a lecke-szűrő menüjével, alatta a megtanult szavak
 //   sávja; egyetlen alacsony gomb), a kiválasztott lecke sorai (nyelvtan, zárás), az Ismétlés és az Új szavak
 //   indítója egymás mellett, utánuk a keresés, a szűrők és a szólista. Mind alacsony, hogy a lista közel maradjon.
-// - Modulok (csak japán módban): a modulok kártyái (Nyelvtan, Ragozás, Számlálók, Dátum és idő, Lecke-zárások;
-//   később a többi NihonCore-modul is ide kerül).
+// - Modulok (csak japán módban): a modulok kártyái (Nyelvtan, Mondat-Mester, Ragozás, Számlálók, Dátum és idő,
+//   V13.158: Hallás & Kiejtés, Lecke-zárások; később a többi NihonCore-modul is ide kerül).
 // A váltás csak a nézetet cseréli: a lecke, a szűrők, a keresés és a kijelölés megmarad, és semmi nem indul el.
 // A nézet a munkamenetben megmarad (a modulok képernyői ide térnek vissza), indításkor mindig Szavak.
 import { conjEntryHtml } from '../conj/practice.js';
@@ -14,6 +14,7 @@ import { escHtml } from '../core/util.js';
 import { counterEntryHtml } from '../counter/practice.js';
 import { datetimeEntryHtml } from '../datetime/practice.js';
 import { sentenceEntryHtml } from '../sentence/practice.js';
+import { listeningEntryHtml } from '../listening/practice.js';
 import { isLearnedWord } from '../goal/jlpt.js';
 import { todayPlan } from '../habit/goal.js';
 import { getLessonOptions, lessonsLabel, selectedLessons, wordLessons } from '../library/filters.js';
@@ -34,7 +35,7 @@ function setPracticeView(v) {
 }
 
 function modulesCards() {
-  return [grammarEntryHtml(), sentenceEntryHtml(), conjEntryHtml(), counterEntryHtml(), datetimeEntryHtml(), lessonTestsCardHtml()].filter(Boolean);
+  return [grammarEntryHtml(), sentenceEntryHtml(), conjEntryHtml(), counterEntryHtml(), datetimeEntryHtml(), listeningEntryHtml(), lessonTestsCardHtml()].filter(Boolean);
 }
 
 function renderPracticeViews() {

@@ -17,6 +17,7 @@ import { renderConjScreen } from '../conj/practice.js';
 import { renderCounterScreen } from '../counter/practice.js';
 import { renderDatetimeScreen } from '../datetime/practice.js';
 import { renderSentenceScreen } from '../sentence/practice.js';
+import { renderListeningScreen } from '../listening/practice.js';
 import { setPracticeViewValue } from '../features/practice-views.js';
 
 /* ══════════════════════════════════════════════════════
@@ -63,6 +64,8 @@ function setMode(mode, isInit = false) {
     if (active === 'datetimequiz') openPracticeModules();
     if (active === 'sentence') renderSentenceScreen(); // V13.157
     if (active === 'sentencequiz') openPracticeModules();
+    if (active === 'listening') renderListeningScreen(); // V13.158
+    if (active === 'listeningquiz') openPracticeModules();
   }
 }
 
@@ -87,10 +90,12 @@ const SCREENS = {
   datetime: 'screen-datetime', // V13.153: Dátum és idő (a Gyakorlás alatt)
   datetimequiz: 'screen-datetime-quiz', // V13.153: a dátum és idő köre (fejléc és alsó menü nélkül)
   sentence: 'screen-sentence', // V13.157: Mondat-Mester (a Gyakorlás alatt)
-  sentencequiz: 'screen-sentence-quiz' // V13.157: a Mondat-Mester köre (fejléc és alsó menü nélkül)
+  sentencequiz: 'screen-sentence-quiz', // V13.157: a Mondat-Mester köre (fejléc és alsó menü nélkül)
+  listening: 'screen-listening', // V13.158: Hallás & Kiejtés (a Gyakorlás alatt)
+  listeningquiz: 'screen-listening-quiz' // V13.158: a Hallás & Kiejtés köre (fejléc és alsó menü nélkül)
 };
 // A modulok alképernyői a Gyakorlás alatt (V13.155: a Modulok nézetből nyílnak, és oda térnek vissza)
-const NAV_PARENT = { goal: 'stats', week: 'stats', lessons: 'dashboard', grammar: 'dashboard', kanasel: 'dashboard', conj: 'dashboard', counter: 'dashboard', datetime: 'dashboard', sentence: 'dashboard' };
+const NAV_PARENT = { goal: 'stats', week: 'stats', lessons: 'dashboard', grammar: 'dashboard', kanasel: 'dashboard', conj: 'dashboard', counter: 'dashboard', datetime: 'dashboard', sentence: 'dashboard', listening: 'dashboard' };
 
 function showScreen(name) {
   const key = SCREENS[name] ? name : 'home';
@@ -127,6 +132,7 @@ function showScreen(name) {
   if (key === 'counter') renderCounterScreen();
   if (key === 'datetime') renderDatetimeScreen();
   if (key === 'sentence') renderSentenceScreen();
+  if (key === 'listening') renderListeningScreen();
 }
 
 // V13.155: a Gyakorlás fül Modulok nézete (a modulok vissza gombja és a körből kilépés ide visz)
