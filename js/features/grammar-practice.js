@@ -417,6 +417,37 @@ function unitPracticeLine(key) {
   return started ? `${m} / ${n} begyakorolva` : '';
 }
 
+/* ── A Statisztika kártyája (V13.146) ─────────────────────── */
+
+// Gyűjteményenként a gyakorolható és a begyakorolt szerkezetek, a válaszok; a legtöbbet rontott szerkezetek
+function grammarStatsSummary(limit = 5) {
+  const out = {};
+  const all = [];
+  for (const coll of ['n3', 'dekiru']) {
+    const entries = collectionKeys(coll).flatMap(practicable);
+    all.push(...entries);
+    let c = 0;
+    let w = 0;
+    entries.forEach(x => { const s = pointStats(x.id); if (s) { c += s.c || 0; w += s.w || 0; } });
+    out[coll] = { total: entries.length, mastered: entries.filter(x => levelOf(x.id) === 'mastered').length, c, w };
+  }
+  out.hardest = all.map(x => ({ x, s: pointStats(x.id) })).filter(e => e.s && e.s.w > 0)
+    .sort((a, b) => b.s.w / (b.s.c + b.s.w) - a.s.w / (a.s.c + a.s.w) || b.s.w - a.s.w)
+    .slice(0, limit)
+    .map(e => ({ ...e.x, c: e.s.c, w: e.s.w }));
+  out.answers = out.n3.c + out.n3.w + out.dekiru.c + out.dekiru.w;
+  return out;
+}
+
+// Kör a megadott szerkezetekből (a Statisztika „Gyakorlás ezekkel” gombja); a vége a Statisztikába tér vissza
+function practiceGrammarIds(ids) {
+  if (currentMode !== 'japanese' || !ids?.length) return false;
+  const want = new Set(ids);
+  const entries = ['n3', 'dekiru'].flatMap(coll => collectionKeys(coll).flatMap(practicable)).filter(x => want.has(x.id));
+  if (!entries.length) return false;
+  return run(buildRound(shuffle(entries), gpOpts().type, entries.length), { title: 'Legnehezebb szerkezetek', origin: 'stats' });
+}
+
 const grammarQuizState = () => G;
 
 if (typeof document !== 'undefined') {
@@ -433,7 +464,7 @@ if (typeof document !== 'undefined') {
 }
 
 export {
-  grammarQuizAgain, grammarQuizDone, grammarQuizNext, grammarQuizPick, grammarQuizRetry, grammarQuizState, levelOf as grammarPointLevel,
+  grammarQuizAgain, grammarQuizDone, grammarQuizNext, grammarQuizPick, grammarQuizRetry, grammarQuizState, grammarStatsSummary, practiceGrammarIds, levelOf as grammarPointLevel,
   openGrammarFromQuiz, practicable, practicableCount, practicePanelHtml, practiceGrammarUnit, quitGrammarQuiz, recordGrammarAnswer,
   setGrammarPracticeScope, setGrammarPracticeType, speakGrammarQuiz, startGrammarPractice, unitPracticeLine
 };

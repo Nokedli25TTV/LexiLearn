@@ -3816,3 +3816,21 @@ body.mode-kana[data-screen="dashboard"]:not([data-screen="practice"]):not([data-
 .cq-preview { text-align: center; }
 .cq-options { grid-template-columns: minmax(0, 1fr); }
 .cq-options .cq-opt { min-height: 58px; font-size: 22px; font-weight: 700; word-break: keep-all; }
+
+/* ══════════════════════════════════════════════════════
+   V13.146: STATISZTIKA – NYELVTAN ÉS RAGOZÁS
+   Széles kártya két oszloppal (telefonon egymás alatt): teljesítménysorok (a sáv a begyakorolt arány,
+   illetve a pontosság), alattuk a legtöbbet rontottak a Legnehezebb szavak listájának mintájára.
+══════════════════════════════════════════════════════ */
+.gst-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; padding-bottom: 10px; }
+@media (min-width: 900px) { .gst-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; } }
+.gst-col { min-width: 0; }
+.gst-title { margin: 0 0 4px; font-size: 15px; font-weight: 800; color: var(--text); }
+.gst-sub { margin: 16px 0 8px; }
+.gst-line { margin: 2px 0 4px; font-size: 13px; font-weight: 600; color: var(--text-2); }
+.gst-line b { font-weight: 800; color: var(--text); }
+.gst-col .perf-row:last-of-type { border-bottom: none; }
+.gst-col .hw-main b rt { color: var(--text-2); font-weight: 700; }
+.gst-col .hw-main b { line-height: 1.6; }
+.gst-col .hw-main b, .gst-col .hw-main span { overflow: visible; white-space: normal; text-overflow: clip; overflow-wrap: anywhere; }
+.gst-col .hw-row { padding-top: 10px; padding-bottom: 10px; }

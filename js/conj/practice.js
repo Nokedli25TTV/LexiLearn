@@ -253,9 +253,9 @@ function startConjRound() {
   return run(items, o.input);
 }
 
-function run(items, input) {
+function run(items, input, origin = 'conj') {
   clearTimeout(_timer);
-  C = { items, input, idx: 0, answers: [], mastered: [], saved: false, cur: null };
+  C = { items, input, origin, idx: 0, answers: [], mastered: [], saved: false, cur: null };
   showScreen('conjquiz');
   $('screen-conj-quiz')?.classList.remove('is-end');
   renderQuestion();
@@ -452,13 +452,49 @@ function finish() {
 
 function conjRetryWrong() {
   if (!C?.misses?.length) return;
-  run(shuffle(C.misses), C.input);
+  run(shuffle(C.misses), C.input, C.origin);
 }
-function conjQuizDone() { C = null; showScreen('conj'); }
+function conjQuizDone() { const origin = C?.origin || 'conj'; C = null; showScreen(origin); }
 function quitConjQuiz() {
   clearTimeout(_timer);
   if (C && !C.saved && C.answers.length && !$('screen-conj-quiz')?.classList.contains('is-end')) saveRound();
   conjQuizDone();
+}
+
+/* ── A Statisztika kártyája (V13.146) ─────────────────────── */
+
+// Összesítés: begyakorolt alakok, csoportonként a pontosság, a legtöbbet rontott ragozások
+function conjStatsSummary(limit = 5) {
+  const d = appData.japanese.globalStats.conjugation || { items: {}, totals: {} };
+  const byEn = new Map(conjWords().map(x => [x.w.en, x]));
+  const items = Object.entries(d.items || {});
+  const mastered = items.filter(([id]) => levelOf(id) === 'mastered').length;
+  const groups = GROUPS.filter(g => d.totals?.[g.key]).map(g => ({ key: g.key, name: g.name, ...d.totals[g.key] }));
+  const hardest = items.filter(([, s]) => s.w > 0)
+    .sort((a, b) => b[1].w / (b[1].c + b[1].w) - a[1].w / (a[1].c + a[1].w) || b[1].w - a[1].w)
+    .map(([id, s]) => {
+      const [en, form] = id.split('|');
+      const x = byEn.get(en);
+      if (!x || !formsFor(x.cls)[form]) return null;
+      return { id, en, form, base: x.base, cls: x.cls, w: s.w, c: s.c, right: conjugate(x.base, x.cls, form), label: formsFor(x.cls)[form].label };
+    })
+    .filter(Boolean)
+    .slice(0, limit);
+  return { mastered, groups, hardest, answers: groups.reduce((n, g) => n + g.c + g.w, 0) };
+}
+
+// Kör a megadott ragozásokból (a Statisztika „Gyakorlás ezekkel” gombja); a vége a Statisztikába tér vissza
+function practiceConjIds(ids) {
+  if (!isJa() || !ids?.length) return false;
+  const byEn = new Map(conjWords().map(x => [x.w.en, x]));
+  const items = ids.map(id => {
+    const [en, form] = id.split('|');
+    const x = byEn.get(en);
+    const f = x && formsFor(x.cls)[form];
+    return f ? { w: x.w, cls: x.cls, base: x.base, form, group: f.group, id } : null;
+  }).filter(Boolean);
+  if (!items.length) return false;
+  return run(shuffle(items), cjOpts().input, 'stats');
 }
 
 const conjQuizState = () => C;
@@ -476,7 +512,7 @@ if (typeof document !== 'undefined') {
 }
 
 export {
-  buildQuestions, conjDontKnow, conjEntryHtml, conjugateFor, conjNext, conjPick, conjPreview, conjQuizDone, conjQuizState, conjRetryWrong, conjScreenBack,
+  buildQuestions, conjDontKnow, conjEntryHtml, conjStatsSummary, conjugateFor, practiceConjIds, conjNext, conjPick, conjPreview, conjQuizDone, conjQuizState, conjRetryWrong, conjScreenBack,
   conjSubmitTyped, conjWords, levelOf as conjLevel, openConjScreen, quitConjQuiz, recordConjAnswer, renderConjScreen, scopeWords,
   setConjInput, setConjScope, speakConj, startConjRound, toKanaInput, toggleConjGroup
 };

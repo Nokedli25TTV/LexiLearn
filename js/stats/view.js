@@ -3,6 +3,7 @@
 import { HU_MONTHS, addDays, dateKey, fmtDay, fmtDayLong, fmtDuration, fmtNum, lastNDays, startOfWeek } from '../core/dates.js';
 import { appData, currentMode, MODE_LABELS, state, unitOf } from '../core/state.js';
 import { renderKanaStats } from '../kana/views.js';
+import { renderGrammarStatsCard } from './grammar-stats.js';
 import { escHtml } from '../core/util.js';
 import { calcStreak } from '../features/streak.js';
 import { getDailyGoal } from '../habit/goal.js';
@@ -60,6 +61,7 @@ function renderStats() {
   renderAccuracyChart(idx);
   renderFocusChart(idx);
   renderInsights(); // V13.64: előrejelzés, szókincs növekedése, legnehezebb szavak
+  renderGrammarStatsCard(); // V13.146: nyelvtan és ragozás (japán módban)
   renderStatsDetails();
 }
 

@@ -1,4 +1,4 @@
-// LexiLearn – belépési pont (V13.145)
+// LexiLearn – belépési pont (V13.146)
 // 1) betölti az összes modult, 2) az inline eseménykezelőknek (onclick="…") és a
 // firebase-sync.js-nek a window-ra teszi a szükséges függvényeket, 3) elindítja az appot
 // ugyanabban a sorrendben, ahogy az egykori app.js tette.
@@ -18,6 +18,7 @@ import { replayStrokes } from './features/strokes.js';
 import { closeWordInfo, openWordInfo, wordInfoBack } from './features/word-info.js';
 import { closeGrammar, grammarGo, grammarStep, openGrammar, speakGrammar, toggleGrammarToc } from './features/grammar.js';
 import { grammarScreenBack, openGrammarScreen, setGrammarTab } from './features/grammar-screen.js';
+import { practiceHardestConj, practiceHardestGrammar } from './stats/grammar-stats.js';
 import { conjDontKnow, conjNext, conjPick, conjPreview, conjQuizDone, conjRetryWrong, conjScreenBack, conjSubmitTyped, openConjScreen, quitConjQuiz, setConjInput, setConjScope, speakConj, startConjRound, toggleConjGroup } from './conj/practice.js';
 import { grammarQuizAgain, grammarQuizDone, grammarQuizNext, grammarQuizPick, grammarQuizRetry, openGrammarFromQuiz, practiceGrammarUnit, quitGrammarQuiz, setGrammarPracticeScope, setGrammarPracticeType, speakGrammarQuiz, startGrammarPractice } from './features/grammar-practice.js';
 import { closeKanaInfo, kanaSelectBack, openKanaInfo, openKanaSelect, practiceHardestKana, setKanaInput, setKanaOrder, setKanaSelTable, setKanaTable, speakKana, stepKanaCount, toggleKanaChar, toggleKanaDir, toggleKanaGroup, toggleKanaRow, writeKanaRow } from './kana/views.js';
@@ -162,6 +163,7 @@ Object.assign(window, {
   openGrammarScreen,
   grammarScreenBack,
   setGrammarTab,
+  practiceHardestConj, practiceHardestGrammar, // V13.146
   // V13.145: ragozás gyakorló
   conjDontKnow, conjNext, conjPick, conjPreview, conjQuizDone, conjRetryWrong, conjScreenBack, conjSubmitTyped, openConjScreen, quitConjQuiz,
   setConjInput, setConjScope, speakConj, startConjRound, toggleConjGroup,
@@ -218,7 +220,7 @@ Object.assign(window, {
 /* ══════════════════════════════════════════════════════
    DEBUG ÉS BIZTONSÁGI ELLENŐRZÉS
 ══════════════════════════════════════════════════════ */
-console.log("[LexiLearn] V13.145 indítása...");
+console.log("[LexiLearn] V13.146 indítása...");
 initV6Features();
 initViewportFix(); // V13.20: iOS 26 standalone – a fix sávok ne csússzanak el a billentyűzet után
 initLibraryEvents();

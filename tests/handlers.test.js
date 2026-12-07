@@ -88,6 +88,7 @@ it('minden inline eseménykezelő létező window függvényt hív', async () =>
   for (let i = 0; i < 20 && !win.document.getElementById('screen-conj-quiz').classList.contains('is-end'); i++) { api.conjDontKnow(); api.conjNext(); }
   snap();
   api.quitConjQuiz();
+  api.showScreen('stats'); snap(); // V13.146: a nyelvtan és ragozás kártya (gyakorlás ezekkel)
 
   // V13.141: nyelvtan gyakorlás (a Nyelvtan panelje, az olvasó vége, a kör, a visszajelzés, az eredmény)
   api.setMode('japanese');
