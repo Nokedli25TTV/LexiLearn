@@ -10,7 +10,8 @@
 // számláló leírása. Az elfogadott további számláló (ペン: 本 vagy つ) is jó, a visszajelzés kiírja.
 // A haladás olvasatonként (számláló × szám) a japán globalStats.counters-ben; egy olvasat 3 egymás utáni helyes
 // válasz után begyakorolt; a válaszok a napi naplóba kerülnek, és a nap tanult nap. Gépelésnél a súgó a
-// számlálót mutatja; a súgós helyes válasz nem visz közelebb a begyakoroláshoz.
+// számlálót mutatja; a súgós helyes válasz nem visz közelebb a begyakoroláshoz. A haladás és a visszajelzés a
+// használt számlálóé (a ペン つ-val: tsu|3 és みっつ, a つ szabályával), lásd interpretAnswer (engine.js).
 import { charDiff } from '../conj/engine.js';
 import { toKanaInput } from '../conj/practice.js';
 import { fmtDuration, todayKey } from '../core/dates.js';
@@ -22,7 +23,7 @@ import { speakWord } from '../practice/tts.js';
 import { showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
 import { CATEGORIES, COUNTERS } from './data.js';
-import { Article, NUMS, accepted, acceptedFor, counterMistake, counterOf, counterOk, diagnose, explainChange, irregular, itemsOf, options, reading, written } from './engine.js';
+import { Article, NUMS, acceptedFor, counterMistake, counterOf, counterOk, diagnose, explainChange, interpretAnswer, irregular, itemsOf, options, reading, written } from './engine.js';
 
 const ROUND_SIZE = 10;
 const MASTER_STREAK = 3;
@@ -367,26 +368,29 @@ const JA_RUN = /[0-9]*[\u3040-\u30ff\u3400-\u9fff][\u3040-\u30ff\u3400-\u9fff]*/
 const jaHtml = t => escHtml(t).replace(JA_RUN, m => `<span lang="ja" class="cn-ja">${m}</span>`);
 const diffHtml = (chars, cls) => chars.map(x => (x.ok ? escHtml(x.ch) : `<mark class="${cls}">${escHtml(x.ch)}</mark>`)).join('');
 
-// A válasz kiértékelése. given: a választott / beírt olvasat (kana vagy romaji), chosen: a választott számláló (két lépés)
-function answer(ok, given, chosen = null) {
+// A válasz kiértékelése. given: a választott / beírt olvasat (kana vagy romaji, Nem tudomnál null); chosen: a
+// választott számláló (két lépés); among: a szóba jöhető számlálók (választós). Az értelmezés (interpretAnswer) adja
+// a használt számlálót: ennek a haladása változik, ennek az olvasata a helyes alak, ehhez mér a felismerés, ennek
+// a szabálya és a leírása látszik (a ペン つ-val: みっつ, a つ szabályával; a 本-val: さんぼん, mint eddig).
+function answer(given, { chosen = null, among = null } = {}) {
   const c = C?.cur;
   if (!c || c.done) return;
   c.done = true;
   const { q } = c;
-  const P = counterOf(q.cid);
-  const right = reading(q.cid, q.n);
   const givenKana = given == null ? '' : c.typed ? toKanaInput(given) : String(given);
-  // az elfogadott válasz melyik számlálóval (a ペン-nél a つ is jó)
-  const usedCid = ok ? (chosen || acceptedFor(q.item, q.n).get(givenKana) || q.cid) : q.cid;
-  const shown = ok && usedCid !== q.cid ? givenKana : right;
+  const A = interpretAnswer(q.item, q.n, givenKana, { chosen, among });
+  const { ok, cid: usedCid, right } = A;
+  const P = counterOf(q.cid); // a tárgy elsődleges számlálója
+  const U = counterOf(usedCid); // a használt számláló
   const hinted = ok && c.hint > 0;
-  const res = recordCounterAnswer(q.cid, q.n, ok, hinted);
-  if (res.justMastered) C.mastered.push(q);
-  C.answers.push({ q, ok, ms: now() - c.t0, given, right, hinted });
+  const res = recordCounterAnswer(usedCid, q.n, ok, hinted);
+  if (res.justMastered) C.mastered.push({ ...q, cid: usedCid });
+  c.shown = right;
+  C.answers.push({ q, cid: usedCid, ok, ms: now() - c.t0, given, right, hinted });
   document.querySelectorAll('#cnq-body .cq-opt').forEach(b => {
     const o = c.options[Number(b.dataset.i)];
     b.disabled = true;
-    b.classList.add(o === right ? 'is-correct' : o === given ? 'is-wrong' : 'is-dim');
+    b.classList.add(acceptedFor(q.item, q.n).has(o) ? 'is-correct' : o === given ? 'is-wrong' : 'is-dim');
   });
   document.querySelectorAll('#cnq-body .cn-pill').forEach(b => {
     const id = c.pills[Number(b.dataset.i)];
@@ -399,25 +403,23 @@ function answer(ok, given, chosen = null) {
   document.querySelectorAll('#cnq-body .kq-check').forEach(b => b.setAttribute('disabled', ''));
   $('cnq-dunno')?.setAttribute('disabled', '');
   $('cnq-hint')?.setAttribute('disabled', '');
-  // a hiba felismerése: két lépésnél előbb a számláló, aztán az olvasat
-  const counterDiag = !ok && chosen ? counterMistake(q.item, chosen) : null;
-  const target = !ok && chosen && !counterDiag ? reading(chosen, q.n) : right;
-  const diag = counterDiag || (!ok && givenKana ? diagnose(q.item, q.n, givenKana) : null);
-  const diff = !ok && c.typed && /^[ぁ-ゖー]+$/.test(givenKana) && givenKana !== target ? charDiff(givenKana, target) : null;
-  const rule = irregular(q.cid, q.n) ? explainChange(q.cid, q.n) : `${written(q.cid, q.n)}: szabályos, a szám és a számláló egymás után (${right}).`;
+  // a hiba felismerése: két lépésnél előbb a számláló, aztán az olvasat (a használt számlálóhoz mérve)
+  const diag = ok ? null : A.wrongCounter ? counterMistake(q.item, A.wrongCounter) : givenKana ? diagnose(q.item, q.n, givenKana, A.target) : null;
+  const diff = !ok && c.typed && /^[ぁ-ゖー]+$/.test(givenKana) && givenKana !== right ? charDiff(givenKana, right) : null;
+  const rule = irregular(usedCid, q.n) ? explainChange(usedCid, q.n) : `${written(usedCid, q.n)}: szabályos, a szám és a számláló egymás után (${right}).`;
   const fb = $('cnq-feedback');
   if (fb) {
     fb.innerHTML = `
       <div class="gq-fb-line">
-        <span class="${ok ? 'kq-ok' : 'gq-fb-wrong'}">${ok ? `Helyes${hinted ? ' · súgóval' : res.justMastered ? ' · begyakorolt' : ''}` : 'Helyesen:'} <b lang="ja">${diff && target === right ? diffHtml(diff.right, 'cj-add') : escHtml(shown)}</b> <span class="cq-fb-kanji" lang="ja">${escHtml(written(usedCid, q.n))}</span></span>
-        <button type="button" class="kq-speak" onclick="speakCounter()" aria-label="Felolvasás: ${escHtml(shown)}">${SPEAKER}</button>
+        <span class="${ok ? 'kq-ok' : 'gq-fb-wrong'}">${ok ? `Helyes${hinted ? ' · súgóval' : res.justMastered ? ' · begyakorolt' : ''}` : 'Helyesen:'} <b lang="ja">${diff ? diffHtml(diff.right, 'cj-add') : escHtml(right)}</b> <span class="cq-fb-kanji" lang="ja">${escHtml(written(usedCid, q.n))}</span></span>
+        <button type="button" class="kq-speak" onclick="speakCounter()" aria-label="Felolvasás: ${escHtml(right)}">${SPEAKER}</button>
       </div>
-      ${ok && usedCid !== q.cid ? `<p class="cj-alt">A <span lang="ja">${escHtml(counterOf(usedCid).jp)}</span> is jó. ${Article(q.item.hu)} ${escHtml(q.item.hu)} számlálója főleg <span lang="ja">${escHtml(P.jp)}</span>: <b lang="ja">${escHtml(right)}</b></p>` : ''}
+      ${ok && usedCid !== q.cid ? `<p class="cj-alt">A <span lang="ja">${escHtml(U.jp)}</span> is jó. ${Article(q.item.hu)} ${escHtml(q.item.hu)} számlálója főleg <span lang="ja">${escHtml(P.jp)}</span>: <b lang="ja">${escHtml(reading(q.cid, q.n))}</b></p>` : ''}
       ${ok ? '' : `
       ${diff ? `<p class="cj-yours"><span>Te</span> <b lang="ja">${diffHtml(diff.given, 'cj-del')}</b></p>` : ''}
       ${diag ? `<p class="cj-diag"><b>${escHtml(diag.title)}.</b> ${jaHtml(diag.text)}</p>` : ''}
       ${diag?.text === rule ? '' : `<p class="gq-fb-watch">${jaHtml(rule)}</p>`}
-      <p class="cj-vnote"><span lang="ja">${escHtml(P.jp)}</span> (${escHtml(P.romaji)}): ${jaHtml(P.desc)}</p>`}`;
+      <p class="cj-vnote"><span lang="ja">${escHtml(U.jp)}</span> (${escHtml(U.romaji)}): ${jaHtml(U.desc)}</p>`}`;
   }
   if (ok) {
     _timer = setTimeout(counterNext, usedCid !== q.cid ? AUTO_NEXT_MS * 2 : AUTO_NEXT_MS);
@@ -432,7 +434,9 @@ function counterPick(i) {
   if (!c || c.done || c.mode !== 'choice') return;
   const o = c.options[Number(i)];
   if (o === undefined) return;
-  answer(acceptedFor(c.q.item, c.q.n).has(o), o);
+  // választósnál csak azok a számlálók jönnek szóba, amelyeknek az olvasata a lehetőségek közt van
+  const ok = acceptedFor(c.q.item, c.q.n);
+  answer(o, { among: [...new Set(c.options.filter(x => ok.has(x)).map(x => ok.get(x)))] });
 }
 function counterSubmitTyped(e) {
   e?.preventDefault?.();
@@ -441,18 +445,13 @@ function counterSubmitTyped(e) {
   if (c.mode === 'two' && c.pick === null) { showToast('Előbb válaszd ki a számlálót.'); return; }
   const raw = $('cnq-input')?.value || '';
   if (!raw.trim()) { $('cnq-input')?.focus(); return; }
-  const kana = toKanaInput(raw);
-  if (c.mode === 'two') {
-    const chosen = c.pills[c.pick];
-    answer(counterOk(c.q.item, chosen) && accepted(chosen, c.q.n).includes(kana), raw.trim(), chosen);
-    return;
-  }
-  answer(acceptedFor(c.q.item, c.q.n).has(kana), raw.trim());
+  answer(raw.trim(), { chosen: c.mode === 'two' ? c.pills[c.pick] : null });
 }
-function counterDontKnow() { if (C?.cur && !C.cur.done) answer(false, null, C.cur.mode === 'two' && C.cur.pick !== null ? C.cur.pills[C.cur.pick] : null); }
+function counterDontKnow() { if (C?.cur && !C.cur.done) answer(null, { chosen: C.cur.mode === 'two' && C.cur.pick !== null ? C.cur.pills[C.cur.pick] : null }); }
+// Válasz előtt a kérdés számlálójának olvasata, utána a helyes alak (a használt számlálóval)
 function speakCounter() {
   const c = C?.cur;
-  if (c) speakWord(reading(c.q.cid, c.q.n), false);
+  if (c) speakWord(c.done && c.shown ? c.shown : reading(c.q.cid, c.q.n), false);
 }
 
 function counterNext() {
@@ -477,7 +476,7 @@ function saveRound() {
 function breakdownHtml(answers) {
   const by = new Map();
   answers.forEach(a => {
-    const k = counterOf(a.q.cid);
+    const k = counterOf(a.cid);
     const r = by.get(k.id) || { k, c: 0, n: 0 };
     r.n++;
     if (a.ok) r.c++;
@@ -509,8 +508,9 @@ function finish() {
   const fill = $('cnq-fill');
   if (fill) fill.style.transform = 'scaleX(1)';
   $('screen-counter-quiz')?.classList.add('is-end');
-  const row = q => `
-    <li class="re-err gq-end-row"><span class="re-err-word"><span lang="ja">${escHtml(q.item.jp)} ${q.n} → ${escHtml(reading(q.cid, q.n))}</span><span class="re-err-kind">${escHtml(q.item.hu)} · ${escHtml(written(q.cid, q.n))}</span></span><span class="re-err-meaning">${jaHtml(irregular(q.cid, q.n) ? explainChange(q.cid, q.n) : `${counterOf(q.cid).jp}: ${counterOf(q.cid).hu}`)}</span></li>`;
+  // a hibák a használt számlálóval (a ペン つ-val: ペン 3 → みっつ)
+  const row = ({ q, cid }) => `
+    <li class="re-err gq-end-row"><span class="re-err-word"><span lang="ja">${escHtml(q.item.jp)} ${q.n} → ${escHtml(reading(cid, q.n))}</span><span class="re-err-kind">${escHtml(q.item.hu)} · ${escHtml(written(cid, q.n))}</span></span><span class="re-err-meaning">${jaHtml(irregular(cid, q.n) ? explainChange(cid, q.n) : `${counterOf(cid).jp}: ${counterOf(cid).hu}`)}</span></li>`;
   const actions = wrong
     ? `<button class="cta-learn cta-compact" onclick="counterRetryWrong()"><span class="cta-main">Hibásak újra · ${misses.length} kérdés</span></button>
        <button class="btn-quiet" onclick="startCounterRound()">Új kör</button>
@@ -541,7 +541,7 @@ function finish() {
       ${misses.length ? `
       <section class="re-errors">
         <h2 class="detail-title">Nem ült · ${misses.length}</h2>
-        <ul class="re-err-list">${misses.map(a => row(a.q)).join('')}</ul>
+        <ul class="re-err-list">${misses.map(row).join('')}</ul>
       </section>` : ''}
       <div class="re-actions">${actions}</div>
     </div>`;

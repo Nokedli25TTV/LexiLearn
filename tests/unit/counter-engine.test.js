@@ -3,9 +3,11 @@
 // írott alak, a naiv szabályos alak, a választós mód csapdái (a tárgy egyetlen elfogadott olvasata sem csapda), a
 // hiba felismerése (hangváltozás, zöngésülés, japán számnév, よ-alak, hiányzó kis っ és p-hang, 3階 / 3回, másik
 // számláló, másik szám, elírás), és minden tárgy minden számára: négy különböző lehetőség, és van magyarázat.
+// Hibajavítás (BUG-001, BUG-002): a válasz értelmezése a használt számlálóval (interpretAnswer, attemptedCounter),
+// és a felismerés a használt számlálóhoz mérve (diagnose target-tel); nélküle a működés a korábbi.
 import { describe, expect, it } from 'vitest';
 import { CATEGORIES, COUNTERS, ITEMS } from '../../js/counter/data.js';
-import { NUMS, accepted, acceptedFor, counterMistake, counterOk, diagnose, explainChange, irregular, itemsOf, naive, options, reading, written } from '../../js/counter/engine.js';
+import { NUMS, accepted, acceptedFor, attemptedCounter, counterMistake, counterOk, diagnose, explainChange, interpretAnswer, irregular, itemsOf, naive, options, reading, written } from '../../js/counter/engine.js';
 
 const item = id => ITEMS.find(i => i.id === id);
 const seq = vals => { let i = 0; return () => vals[i++ % vals.length]; };
@@ -117,5 +119,54 @@ describe('számlálók: a motor', () => {
       expect(explainChange(it.primary, n)).toBeTruthy();
       opts.filter(o => o !== reading(it.primary, n)).forEach(o => expect(diagnose(it, n, o)).not.toBeNull());
     }));
+  });
+
+  it('a válasz értelmezése: a használt számláló (BUG-001, BUG-002)', () => {
+    const pen = item('pen');
+    // két lépés: a választott számláló, ha illik a tárgyhoz; az olvasatnak az övének kell lennie
+    expect(interpretAnswer(pen, 3, 'みっつ', { chosen: 'tsu' })).toEqual({ cid: 'tsu', ok: true, right: 'みっつ', target: 'tsu', wrongCounter: null });
+    expect(interpretAnswer(pen, 3, 'いちつ', { chosen: 'tsu' })).toEqual({ cid: 'tsu', ok: false, right: 'みっつ', target: 'tsu', wrongCounter: null });
+    expect(interpretAnswer(pen, 3, 'さんぼん', { chosen: 'hon' })).toEqual({ cid: 'hon', ok: true, right: 'さんぼん', target: 'hon', wrongCounter: null });
+    expect(interpretAnswer(pen, 3, 'さんぼん', { chosen: 'tsu' })).toMatchObject({ cid: 'tsu', ok: false, right: 'みっつ' });
+    expect(interpretAnswer(pen, 3, 'さんまい', { chosen: 'mai' })).toEqual({ cid: 'hon', ok: false, right: 'さんぼん', target: null, wrongCounter: 'mai' });
+    // gépelés, választós: a beírt alakból
+    expect(interpretAnswer(pen, 3, 'さんぼん')).toEqual({ cid: 'hon', ok: true, right: 'さんぼん', target: null, wrongCounter: null });
+    expect(interpretAnswer(pen, 3, 'みっつ')).toEqual({ cid: 'tsu', ok: true, right: 'みっつ', target: 'tsu', wrongCounter: null });
+    expect(interpretAnswer(pen, 10, 'じっぽん')).toMatchObject({ cid: 'hon', ok: true, right: 'じゅっぽん' });
+    expect(interpretAnswer(pen, 3, '')).toMatchObject({ cid: 'hon', ok: false });
+    // a választósnál csak a lehetőségek közti számlálók jönnek szóba
+    expect(interpretAnswer(pen, 3, 'みっつ', { among: ['hon'] })).toMatchObject({ cid: 'hon', ok: false });
+  });
+
+  it('a hibás válasz melyik számlálóval készült', () => {
+    const pen = item('pen');
+    expect(['さんほん', 'いちほん', 'にほん', 'さんまい', 'さんぼ', 'xyz', ''].map(g => attemptedCounter(pen, 3, g))).toEqual(['hon', 'hon', 'hon', 'hon', 'hon', 'hon', 'hon']);
+    expect(['さんつ', 'ひとつ', 'いちつ', 'みつ'].map(g => attemptedCounter(pen, 3, g))).toEqual(['tsu', 'tsu', 'tsu', 'tsu']);
+    expect(attemptedCounter(item('enpitsu'), 3, 'みっつ', ['hon'])).toBe('hon');
+    expect(attemptedCounter(item('ringo'), 3, 'さんぼん')).toBe('tsu'); // további számláló nélkül mindig az elsődleges
+  });
+
+  it('a felismerés a használt számlálóhoz mérve; nélküle változatlan', () => {
+    const pen = item('pen');
+    expect(diagnose(pen, 3, 'いちつ', 'tsu')).toBeNull();
+    expect(diagnose(pen, 3, 'みっつ', 'tsu')).toBeNull();
+    expect(diagnose(pen, 3, 'さんつ', 'tsu')).toEqual({ title: 'Japán számnév', text: explainChange('tsu', 3) });
+    expect(diagnose(pen, 3, 'みつ', 'tsu')).toEqual({ title: 'Hiányzó kis っ', text: explainChange('tsu', 3) });
+    expect(diagnose(pen, 3, 'ひとつ', 'tsu')).toEqual({ title: 'Másik szám', text: 'Ez az 1 olvasata (一つ). A 3: みっつ.' });
+    expect(diagnose(pen, 3, 'さんまい', 'tsu')).toEqual({ title: 'Másik számláló', text: 'Ez a 枚 számlálóval mondott alak. A つ számlálóval: みっつ.' });
+    // a választott és a beírt számláló eltér (mindkettő jó lenne a tárgyhoz)
+    expect(diagnose(pen, 3, 'みっつ', 'hon')).toEqual({ title: 'Másik számláló', text: 'Ez a つ számlálóval mondott alak. A 本 számlálóval: さんぼん.' });
+    expect(diagnose(pen, 3, 'さんぼん', 'tsu')).toEqual({ title: 'Másik számláló', text: 'Ez a 本 számlálóval mondott alak. A つ számlálóval: みっつ.' });
+    // az elsődleges számlálóval mérve a szöveg a korábbi
+    expect(diagnose(pen, 3, 'さんまい', 'hon')).toEqual(diagnose(pen, 3, 'さんまい'));
+    expect(diagnose(pen, 3, 'さんまい').text).toBe('Ez a 枚 számlálóval mondott alak. A toll számlálója 本: hosszú, vékony tárgyak.');
+    expect(diagnose(pen, 3, 'みっつ')).toBeNull(); // választás nélkül a további számláló olvasata jó
+    // minden tárgy minden további számlálójával: a helyes olvasat nem hiba, a naiv alak a változás fajtájával
+    ITEMS.filter(it => it.alt).forEach(it => it.alt.forEach(cid => NUMS.forEach(n => {
+      expect(diagnose(it, n, reading(cid, n), cid)).toBeNull();
+      const nv = naive(cid, n);
+      if (nv) expect(diagnose(it, n, nv, cid)).toMatchObject({ text: explainChange(cid, n) });
+      expect(interpretAnswer(it, n, reading(cid, n))).toMatchObject({ cid, ok: true });
+    })));
   });
 });

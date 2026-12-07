@@ -5,7 +5,9 @@
 // ななにん a しちにん mellett). A választós mód csapdái a NihonCore szerint: a „naiv szabályos” alak (いちほん),
 // a számláló másik számának olvasata, a つ (vagy a 枚, 本) ugyanazzal a számmal. A hibás válasz felismerése:
 // hangváltozás, zöngésülés, japán számnév, よ-alak, hiányzó kis っ vagy p-hang, 3階 / 3回, másik számláló,
-// másik szám, elírás.
+// másik szám, elírás. A válasz értelmezése (interpretAnswer) egy helyen: melyik számlálóval készült (két lépésnél a
+// választott, egyébként a beírt alakból felismert), helyes-e, mi a helyes olvasat ezzel a számlálóval; a haladás,
+// a visszajelzés és a felismerés ugyanezt használja (a ペン つ-val adott válasza a つ-é, nem a 本-é).
 import { COUNTERS, ITEMS } from './data.js';
 
 const BY_ID = Object.fromEntries(COUNTERS.map(c => [c.id, c]));
@@ -115,12 +117,14 @@ const article = w => (/^[aáeéiíoóöőuúüű]/i.test(String(w)) || /^(1|5)$/
 const Article = w => (article(w) === 'az' ? 'Az' : 'A');
 const CHANGE_TITLE = { 'sokuon-p': 'Hangváltozás', 'sokuon-s': 'Hangváltozás', 'sokuon-k': 'Hangváltozás', 'rendaku-b': 'Zöngésülés', 'rendaku-z': 'Zöngésülés', 'rendaku-g': 'Zöngésülés', native: 'Japán számnév', 'yo-form': 'よ-alak' };
 
-// A hibás válasz (kanával) felismerése: { title, text } vagy null
-function diagnose(item, n, given) {
+// A hibás válasz (kanával) felismerése: { title, text } vagy null. target: a számláló, amelyhez a választ mérjük (két
+// lépésnél a választott, gépelésnél a felismert további számláló); nélküle az elsődleges, és a tárgy bármelyik
+// elfogadott olvasata jó (a korábbi működés).
+function diagnose(item, n, given, target = null) {
   const g = String(given || '');
-  const cid = item.primary;
+  const cid = target || item.primary;
   const right = reading(cid, n);
-  if (!g || !right || acceptedFor(item, n).has(g)) return null;
+  if (!g || !right || (target ? accepted(cid, n).includes(g) : acceptedFor(item, n).has(g))) return null;
   const P = BY_ID[cid];
   // 3階 / 3回
   if (cid === 'kai_floor' && n === 3 && g === 'さんかい') return { title: 'Zöngésülés', text: 'A 3階 (emelet) zöngésül: さんがい. A 3回 (alkalom) viszont さんかい.' };
@@ -129,9 +133,13 @@ function diagnose(item, n, given) {
   if (g === naive(cid, n)) return { title: CHANGE_TITLE[changeOf(cid, n)] || 'Rendhagyó', text: explainChange(cid, n) };
   if (right.includes('っ') && g === right.replace('っ', '')) return { title: 'Hiányzó kis っ', text: explainChange(cid, n) };
   if (changeOf(cid, n) === 'sokuon-p' && g === right.replace(/[ぱぴぷぺぽ]/, ch => P2H[ch])) return { title: 'Hiányzó p-hang', text: explainChange(cid, n) };
-  // másik számláló ugyanazzal a számmal
-  const other = COUNTERS.find(c => !counterOk(item, c.id) && accepted(c.id, n).includes(g));
-  if (other) return { title: 'Másik számláló', text: `Ez a ${other.jp} számlálóval mondott alak. ${Article(item.hu)} ${item.hu} számlálója ${P.jp}: ${P.hu}.` };
+  // másik számláló ugyanazzal a számmal (a mért számlálónál a tárgy másik elfogadott számlálója is az)
+  const other = COUNTERS.find(c => (target ? c.id !== cid : !counterOk(item, c.id)) && accepted(c.id, n).includes(g));
+  if (other) {
+    return cid === item.primary && !counterOk(item, other.id)
+      ? { title: 'Másik számláló', text: `Ez a ${other.jp} számlálóval mondott alak. ${Article(item.hu)} ${item.hu} számlálója ${P.jp}: ${P.hu}.` }
+      : { title: 'Másik számláló', text: `Ez a ${other.jp} számlálóval mondott alak. A ${P.jp} számlálóval: ${right}.` };
+  }
   // a számláló másik száma
   const m = NUMS.find(x => x !== n && accepted(cid, x).includes(g));
   if (m) return { title: 'Másik szám', text: `Ez ${article(m)} ${m} olvasata (${written(cid, m)}). ${Article(n)} ${n}: ${right}.` };
@@ -147,6 +155,36 @@ function counterMistake(item, cid) {
   return C ? { title: 'Rossz számláló', text: `${Article(item.hu)} ${item.hu} számlálója ${P.jp}, nem ${C.jp}. ${P.jp}: ${P.hu}.` } : null;
 }
 
+// A hibás (vagy helyes) válasz melyik elfogadott számlálóval készült: helyesnél az olvasat számlálója; hibásnál az,
+// amelyiknek az alakjára hasonlít (a naiv alakja, egy másik száma, vagy egyértelműen közelebb van az olvasatához,
+// legfeljebb két jel eltéréssel); egyébként az elsődleges. among: a szóba jöhető számlálók (választósnál csak azok,
+// amelyeknek az olvasata a lehetőségek közt van); az elsődleges mindig szóba jön.
+function attemptedCounter(item, n, given, among = null) {
+  const g = String(given || '');
+  const cids = countersFor(item).filter(cid => cid === item.primary || !among || among.includes(cid));
+  if (!g) return item.primary;
+  const first = test => cids.find(test);
+  const found = first(cid => accepted(cid, n).includes(g))
+    || first(cid => g === naive(cid, n))
+    || first(cid => NUMS.some(m => m !== n && accepted(cid, m).includes(g)));
+  if (found) return found;
+  const d = cids.map(cid => distance(g, reading(cid, n)));
+  const best = d.indexOf(Math.min(...d));
+  return best > 0 && d[best] < d[0] && d[best] <= 2 ? cids[best] : item.primary;
+}
+
+// Egy válasz értelmezése: { cid: a használt számláló, ok, right: a helyes olvasat ezzel a számlálóval, target: a
+// felismeréshez mért számláló (null: az elsődleges, a korábbi működés), wrongCounter: két lépésnél a tárgyhoz nem
+// illő választott számláló }. given: kana; chosen: a választott számláló (két lépés); among: lásd attemptedCounter.
+// Két lépésnél a választott számlálónak illenie kell a tárgyhoz, és az olvasatnak az övének kell lennie; a tárgyhoz
+// nem illő számlálónál a kérdés számlálója a hibás (a 枚 olvasatát nem rontotta el, a tárgy számlálóját nem tudta).
+function interpretAnswer(item, n, given, { chosen = null, among = null } = {}) {
+  const g = String(given || '');
+  if (chosen && !counterOk(item, chosen)) return { cid: item.primary, ok: false, right: reading(item.primary, n), target: null, wrongCounter: chosen };
+  const cid = chosen || attemptedCounter(item, n, g, among);
+  return { cid, ok: accepted(cid, n).includes(g), right: reading(cid, n), target: chosen || (cid === item.primary ? null : cid), wrongCounter: null };
+}
+
 const itemsOf = cid => ITEMS.filter(i => i.primary === cid);
 
-export { Article, NUMS, accepted, acceptedFor, article, counterMistake, counterOf, counterOk, countersFor, diagnose, explainChange, irregular, itemsOf, naive, options, reading, written };
+export { Article, NUMS, accepted, acceptedFor, article, attemptedCounter, counterMistake, counterOf, counterOk, countersFor, diagnose, explainChange, interpretAnswer, irregular, itemsOf, naive, options, reading, written };
