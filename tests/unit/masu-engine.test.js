@@ -10,7 +10,7 @@ import {
 } from '../../js/masu/data.js';
 import {
   MASU_COMBO_TOTAL, masuCategoryOn, masuCheck, masuContext, masuDefaultFilters, masuDictForm, masuDrillOptions, masuDrillPoints, masuForm,
-  masuMatrixTasks, masuPool, masuPrompt, masuStateKey
+  masuExample, masuMatrixTasks, masuPool, masuPrompt, masuStateKey
 } from '../../js/masu/engine.js';
 
 const seeded = (seed = 7) => () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
@@ -45,7 +45,7 @@ describe('Alap igék: adat', () => {
 
   it('a magyar szövegekben nincs emoji, gondolatjel és felkiáltójel', () => {
     const texts = [
-      MASU_EXPLANATION.hu, ...MASU_CATEGORIES.flatMap(c => [c.name, c.hint]), ...Object.values(MASU_SENTENCES).map(s => s.hu),
+      MASU_EXPLANATION.hu, ...MASU_CATEGORIES.flatMap(c => [c.name, c.hint]), ...Object.values(MASU_SENTENCES).flatMap(s => [...s.hu.s, ...s.hu.q]),
       ...Object.values(MASU_PROMPTS).flatMap(p => [...p.forms, ...(p.ask || []), ...p.subjects]), ...MASU_DRILL_CARDS.map(c => c.tag),
       ...Object.values(MASU_VERBS).map(v => v.meaning)
     ];
@@ -71,6 +71,54 @@ describe('Alap igék: alak', () => {
     expect(ALL_STATES).toHaveLength(64);
     expect(new Set(ALL_STATES.map(s => masuForm(s).jp)).size).toBe(64);
     expect(new Set(ALL_STATES.map(masuStateKey)).size).toBe(64);
+  });
+});
+
+describe('Alap igék: a bemutató példamondata', () => {
+  it('a magyar fordítás is az alakot követi: mind a 64 alak', () => {
+    MASU_VERB_ORDER.forEach(verb => {
+      const hus = new Set();
+      ALL_STATES.filter(s => s.verb === verb).forEach(st => {
+        const ex = masuExample(st);
+        hus.add(ex.hu);
+        expect(ex.jp).toBe(ex.before + masuForm(st).jp + (st.question ? '？' : '。'));
+        expect(ex.hu).toMatch(st.question ? /\?$/ : /\.$/); // kérdés kérdőjellel, kijelentés ponttal
+        expect(/\b(nem|nincs)\b/i.test(ex.hu)).toBe(st.polarity === 'Negative'); // tagadásban nem vagy nincs, állításban egyik sem
+        expect(ex.hu).not.toMatch(/\(|\)/); // nincs zárójeles alapjelentés
+      });
+      expect(hus.size).toBe(8); // nyolc alak, nyolc különböző magyar mondat
+    });
+  });
+
+  it('jelen és múlt, állító és tagadó, kijelentő és kérdő', () => {
+    const ex = (verb, tense, polarity, question) => { const e = masuExample({ verb, tense, polarity, question }); return [e.jp, e.hu]; };
+    expect(ex('tabemasu', 'Non-past', 'Affirmative', false)).toEqual(['おいしい寿司を食べます。', 'Finom sushit eszem.']);
+    expect(ex('tabemasu', 'Non-past', 'Negative', false)).toEqual(['おいしい寿司を食べません。', 'Nem eszem finom sushit.']);
+    expect(ex('tabemasu', 'Past', 'Affirmative', false)).toEqual(['おいしい寿司を食べました。', 'Finom sushit ettem.']);
+    expect(ex('tabemasu', 'Past', 'Negative', false)).toEqual(['おいしい寿司を食べませんでした。', 'Nem ettem finom sushit.']);
+    expect(ex('tabemasu', 'Non-past', 'Affirmative', true)).toEqual(['おいしい寿司を食べますか？', 'Finom sushit eszel?']);
+    expect(ex('tabemasu', 'Non-past', 'Negative', true)).toEqual(['おいしい寿司を食べませんか？', 'Nem eszel finom sushit?']);
+    expect(ex('tabemasu', 'Past', 'Affirmative', true)).toEqual(['おいしい寿司を食べましたか？', 'Finom sushit ettél?']);
+    expect(ex('tabemasu', 'Past', 'Negative', true)).toEqual(['おいしい寿司を食べませんでしたか？', 'Nem ettél finom sushit?']);
+    expect(ex('arimasu', 'Non-past', 'Affirmative', false)).toEqual(['机の上に本があります。', 'Az asztalon van egy könyv.']);
+    expect(ex('arimasu', 'Non-past', 'Negative', false)).toEqual(['机の上に本がありません。', 'Az asztalon nincs könyv.']);
+    expect(ex('arimasu', 'Past', 'Affirmative', true)).toEqual(['机の上に本がありましたか？', 'Volt egy könyv az asztalon?']);
+    expect(ex('imasu', 'Past', 'Negative', true)).toEqual(['公園に犬がいませんでしたか？', 'Nem volt kutya a parkban?']);
+    expect(ex('nomimasu', 'Past', 'Negative', false)).toEqual(['毎朝、抹茶を飲みませんでした。', 'Reggelente nem ittam matchát.']);
+    expect(ex('kaimasu', 'Non-past', 'Negative', true)).toEqual(['東京でお土産を買いませんか？', 'Tokióban nem veszel szuvenírt?']);
+    expect(ex('kimasu', 'Non-past', 'Affirmative', true)).toEqual(['友達のボティさんが来ますか？', 'Eljön a barátom, Boti?']);
+    expect(ex('kaerimasu', 'Past', 'Negative', false)).toEqual(['夜、ホテルへ帰りませんでした。', 'Este nem mentem vissza a hotelbe.']);
+  });
+
+  it('a 行きます mondatában múltban 昨日 (tegnap) áll a 明日 (holnap) helyett', () => {
+    const ex = (tense, polarity, question) => { const e = masuExample({ verb: 'ikimasu', tense, polarity, question }); return [e.jp, e.hu]; };
+    expect(ex('Non-past', 'Affirmative', false)).toEqual(['明日、日本へ行きます。', 'Holnap Japánba megyek.']);
+    expect(ex('Non-past', 'Negative', true)).toEqual(['明日、日本へ行きませんか？', 'Holnap nem mész Japánba?']);
+    expect(ex('Past', 'Affirmative', false)).toEqual(['昨日、日本へ行きました。', 'Tegnap Japánba mentem.']);
+    expect(ex('Past', 'Negative', true)).toEqual(['昨日、日本へ行きませんでしたか？', 'Tegnap nem mentél Japánba?']);
+    // a többi igénél nincs múlt idejű változat
+    MASU_VERB_ORDER.filter(v => v !== 'ikimasu').forEach(v => expect(MASU_SENTENCES[v].beforePast).toBeUndefined());
+    expect(masuExample({ verb: 'nincs', tense: 'Past', polarity: 'Negative', question: false })).toBeNull();
   });
 });
 

@@ -17,12 +17,12 @@ import { moduleCardHtml } from '../ui/module-card.js';
 import { openPracticeModules, showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
 import {
-  MASU_CATEGORIES, MASU_DRILL_CARDS, MASU_DRILL_LIMIT_MS, MASU_EXPLANATION, MASU_POLARITIES, MASU_POLARITY_LABELS, MASU_SENTENCES,
+  MASU_CATEGORIES, MASU_DRILL_CARDS, MASU_DRILL_LIMIT_MS, MASU_EXPLANATION, MASU_POLARITIES, MASU_POLARITY_LABELS,
   MASU_SUFFIXES, MASU_TENSE_LABELS, MASU_TENSES, MASU_VERB_ORDER, MASU_VERBS
 } from './data.js';
 import {
   MASU_COMBO_TOTAL, MASU_MATRIX_PTS, masuCategoryOn, masuCheck, masuDefaultFilters, masuDictForm, masuDrillOptions, masuDrillPoints,
-  masuForm, masuMatrixTasks, masuPool, masuShuffle
+  masuExample, masuForm, masuMatrixTasks, masuPool, masuShuffle
 } from './engine.js';
 
 const ROUNDS_KEPT = 40;
@@ -108,7 +108,7 @@ const demo = { verb: 'arimasu', tense: 'Non-past', polarity: 'Affirmative', ques
 // Az eredmény: az alak (a toldalék és a か kiemelve), a romaji, a példamondat
 function demoOutHtml() {
   const out = masuForm(demo);
-  const ctx = MASU_SENTENCES[demo.verb];
+  const ex = masuExample(demo); // a magyar is a kiválasztott alakban
   return `
         <div class="mv-demo-head">
           <p class="mv-demo-label">Az ige most</p>
@@ -117,8 +117,8 @@ function demoOutHtml() {
         <p class="mv-form" lang="ja"><span class="mv-stem">${escHtml(out.parts.stem.jp)}</span><span class="mv-suffix">${escHtml(out.parts.suffix.jp)}</span>${out.parts.question ? `<span class="mv-qmark">${out.parts.question.jp}</span>` : ''}</p>
         <p class="mv-form-ro"><span>${escHtml(out.parts.stem.roman)}</span><span class="mv-suffix">${escHtml(out.parts.suffix.roman)}</span>${out.parts.question ? `<span class="mv-qmark">${escHtml(out.parts.question.roman)}</span>` : ''}</p>
         <p class="mv-demo-label">Példamondat</p>
-        <p class="mv-example" lang="ja">${escHtml(ctx.before)}<b>${escHtml(out.jp)}</b>${demo.question ? '？' : '。'}</p>
-        <p class="mv-example-hu">${escHtml(ctx.hu)}</p>`;
+        <p class="mv-example" lang="ja">${escHtml(ex.before)}<b>${escHtml(out.jp)}</b>${demo.question ? '？' : '。'}</p>
+        <p class="mv-example-hu">${escHtml(ex.hu)}</p>`;
 }
 // A kapcsolók: idő, polaritás, kérdő alak, alattuk az igék kategóriánként
 function demoCtlHtml() {

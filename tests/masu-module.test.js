@@ -57,7 +57,7 @@ it('Alap igék: kártya, magyarázat, bemutató, beállítások, Összerakó, Gy
   // A bemutató: alapból あります; az ige, az idő, a polaritás és a kérdő alak élőben váltja az alakot és a mondatot
   const demo = () => doc.getElementById('mv-demo-box');
   const demoOut = () => [text(demo().querySelector('.mv-form')), text(demo().querySelector('.mv-form .mv-suffix')), text(demo().querySelector('.mv-form-ro')), text(demo().querySelector('.mv-example')), text(demo().querySelector('.mv-example-hu'))];
-  expect(demoOut()).toEqual(['あります', 'ます', 'arimasu', '机の上に本があります。', 'Az asztalon (van) egy könyv']);
+  expect(demoOut()).toEqual(['あります', 'ます', 'arimasu', '机の上に本があります。', 'Az asztalon van egy könyv.']);
   expect([...demo().querySelectorAll('.mv-cat')].map(text)).toEqual(['Létezés', 'Fogyasztás', 'Mozgás']);
   expect([...demo().querySelectorAll('[role="radio"].chip')].map(text)).toEqual(['あります élettelen', 'います élő', '食べます eszik', '飲みます iszik', '買います vesz', '行きます megy', '来ます jön', '帰ります hazatér']);
   expect([...demo().querySelectorAll('.segmented [role="radio"]')].map(b => [text(b), b.getAttribute('aria-checked')])).toEqual([['Most', 'true'], ['Régen', 'false'], ['Állítás', 'true'], ['Tagadás', 'false']]);
@@ -76,9 +76,31 @@ it('Alap igék: kártya, magyarázat, bemutató, beállítások, Összerakó, Gy
   api.toggleMasuDemoQuestion();
   expect(doc.activeElement.dataset.k).toBe('dq');
   expect(demo().querySelector('[data-k="dq"]').getAttribute('aria-checked')).toBe('true');
-  expect(demoOut()).toEqual(['食べませんでしたか', 'ませんでした', 'tabemasen deshita ka', 'おいしい寿司を食べませんでしたか？', 'Finom sushit (eszem)']);
+  expect(demoOut()).toEqual(['食べませんでしたか', 'ませんでした', 'tabemasen deshita ka', 'おいしい寿司を食べませんでしたか？', 'Nem ettél finom sushit?']);
   expect(text(demo().querySelector('.mv-form .mv-qmark'))).toBe('か');
   api.setMasuDemoVerb('nincs'); api.setMasuDemoTense('Future'); // ismeretlen érték: nem változik
+  expect(text(demo().querySelector('.mv-form'))).toBe('食べませんでしたか');
+  // A magyar fordítás is a kiválasztott alakban: idő, polaritás és kérdő alak szerint
+  const pair = () => [text(demo().querySelector('.mv-example')), text(demo().querySelector('.mv-example-hu'))];
+  api.toggleMasuDemoQuestion(); // kijelentő
+  expect(pair()).toEqual(['おいしい寿司を食べませんでした。', 'Nem ettem finom sushit.']);
+  api.setMasuDemoPolarity('Affirmative');
+  expect(pair()).toEqual(['おいしい寿司を食べました。', 'Finom sushit ettem.']);
+  api.setMasuDemoTense('Non-past');
+  expect(pair()).toEqual(['おいしい寿司を食べます。', 'Finom sushit eszem.']);
+  api.setMasuDemoPolarity('Negative');
+  expect(pair()).toEqual(['おいしい寿司を食べません。', 'Nem eszem finom sushit.']);
+  api.toggleMasuDemoQuestion(); // kérdő
+  expect(pair()).toEqual(['おいしい寿司を食べませんか？', 'Nem eszel finom sushit?']);
+  api.setMasuDemoPolarity('Affirmative');
+  expect(pair()).toEqual(['おいしい寿司を食べますか？', 'Finom sushit eszel?']);
+  api.setMasuDemoTense('Past');
+  expect(pair()).toEqual(['おいしい寿司を食べましたか？', 'Finom sushit ettél?']);
+  api.setMasuDemoVerb('ikimasu'); // múltban 昨日 (tegnap) a 明日 (holnap) helyett
+  expect(pair()).toEqual(['昨日、日本へ行きましたか？', 'Tegnap Japánba mentél?']);
+  api.setMasuDemoTense('Non-past'); api.setMasuDemoPolarity('Negative'); api.toggleMasuDemoQuestion();
+  expect(pair()).toEqual(['明日、日本へ行きません。', 'Holnap nem megyek Japánba.']);
+  api.setMasuDemoVerb('tabemasu'); api.setMasuDemoTense('Past'); api.toggleMasuDemoQuestion();
   expect(text(demo().querySelector('.mv-form'))).toBe('食べませんでしたか');
   const audio = api._getTTSAudio();
   audio.play = () => new Promise(() => {});

@@ -6,7 +6,7 @@
 // a kiválasztott alakok engedik (a NihonCore véletlenül, ismétléssel húzott), és a magyar mondatok ragozva.
 // A nevek masu… előtaggal, mert a tesztkörnyezet minden modul exportját egy helyre gyűjti.
 import {
-  MASU_CATEGORIES, MASU_POLARITIES, MASU_PROMPTS, MASU_QUESTION, MASU_SUFFIXES, MASU_TENSES, MASU_VERB_ORDER, MASU_VERBS
+  MASU_CATEGORIES, MASU_POLARITIES, MASU_PROMPTS, MASU_QUESTION, MASU_SENTENCES, MASU_SUFFIXES, MASU_TENSES, MASU_VERB_ORDER, MASU_VERBS
 } from './data.js';
 
 export const MASU_MATRIX_PTS = 10; // a NihonCore összesítője: helyes feladatonként 10
@@ -82,6 +82,17 @@ export function masuContext(state) {
   const cat = MASU_VERBS[state.verb]?.cat;
   const first = cat === 'existence' ? (state.verb === 'arimasu' ? 'élettelen' : 'élő') : cat === 'consumption' ? 'fogyasztás' : cat === 'movement' ? 'mozgás' : state.verb;
   return [first, state.tense === 'Past' ? 'múlt' : 'jelen', state.polarity === 'Affirmative' ? 'állító' : 'tagadó', state.question ? 'kérdő' : 'kijelentő'].join(' · ');
+}
+
+// A bemutató példamondata az alakhoz: a japán (az ige előtti rész, múltban a múlt idejű változata, ha van; az alak; 。
+// vagy ？) és a magyar fordítás ugyanabban az időben, polaritásban és formában
+export function masuExample(state) {
+  const ex = MASU_SENTENCES[state.verb];
+  const form = masuForm(state);
+  if (!ex || !form) return null;
+  const before = state.tense === 'Past' && ex.beforePast ? ex.beforePast : ex.before;
+  const hu = (state.question ? ex.hu.q : ex.hu.s)[formIndex(state.tense, state.polarity)];
+  return { before, jp: before + form.jp + (state.question ? '？' : '。'), hu };
 }
 
 export const masuStateKey = s => `${s.verb}|${s.tense}|${s.polarity}|${s.question ? 'q' : 's'}`;

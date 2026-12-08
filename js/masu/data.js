@@ -1,7 +1,7 @@
 // LexiLearn – masu/data.js (V13.161)
 // Az Alap igék adata, a NihonCore „Alap igék (Masu forma)” moduljából (js/data/core.js, NIHONCORE_MODULES
 // ['arimasu-imasu']) kézzel átvéve, 1:1-ben: a magyarázat, a három kategória, a 8 ige töve (romaji és japán), a
-// toldalékok, a kérdő か, az idő és a polaritás neve, a bemutató példamondatai és a Gyorskör 10 kártyája. Az emojik
+// toldalékok, a kérdő か, az idő és a polaritás neve, a bemutató példamondatai (a magyar fordítás alakonként, lásd ott) és a Gyorskör 10 kártyája. Az emojik
 // (a NihonCore ikonjai) nélkül: a LexiLearn a japán alakot mutatja.
 // A nevek MASU_ előtaggal, mert a tesztkörnyezet minden modul exportját egy helyre gyűjti.
 
@@ -43,16 +43,69 @@ export const MASU_QUESTION = { roman: ' ka', jp: 'か' };
 export const MASU_TENSE_LABELS = { 'Non-past': 'Most', Past: 'Régen' };
 export const MASU_POLARITY_LABELS = { Affirmative: 'Állítás', Negative: 'Tagadás' };
 
-// A bemutató példamondatai: a mondat az ige előtt, a magyar jelentés
+// A bemutató példamondatai: a mondat az ige előtt, és a magyar fordítás mind a 8 alakra. A NihonCore egy
+// alapjelentést adott („Az asztalon (van) egy könyv”), és az az alak váltásakor sem változott; itt a magyar is követi
+// az időt, a polaritást és a kérdő alakot. hu.s: kijelentés, hu.q: kérdés (második személyben, mint az Összerakóban);
+// mindkettő [most állító, most tagadó, régen állító, régen tagadó], mint a MASU_PROMPTS. beforePast: a múlt idejű
+// mondat eleje, ha a NihonCore időhatározója múltban értelmetlen (明日…行きました: holnap mentem), itt 昨日 (tegnap).
 export const MASU_SENTENCES = {
-  arimasu: { before: '机の上に本が', hu: 'Az asztalon (van) egy könyv' },
-  imasu: { before: '公園に犬が', hu: 'A parkban (van) egy kutya' },
-  tabemasu: { before: 'おいしい寿司を', hu: 'Finom sushit (eszem)' },
-  nomimasu: { before: '毎朝、抹茶を', hu: 'Minden reggel matchát (iszom)' },
-  kaimasu: { before: '東京でお土産を', hu: 'Tokióban szuvenírt (veszek)' },
-  ikimasu: { before: '明日、日本へ', hu: 'Holnap Japánba (megyek)' },
-  kimasu: { before: '友達のボティさんが', hu: 'A barátom, Boti (jön)' },
-  kaerimasu: { before: '夜、ホテルへ', hu: 'Este a hotelbe (visszatérek)' }
+  arimasu: {
+    before: '机の上に本が',
+    hu: {
+      s: ['Az asztalon van egy könyv.', 'Az asztalon nincs könyv.', 'Az asztalon volt egy könyv.', 'Az asztalon nem volt könyv.'],
+      q: ['Van egy könyv az asztalon?', 'Nincs könyv az asztalon?', 'Volt egy könyv az asztalon?', 'Nem volt könyv az asztalon?']
+    }
+  },
+  imasu: {
+    before: '公園に犬が',
+    hu: {
+      s: ['A parkban van egy kutya.', 'A parkban nincs kutya.', 'A parkban volt egy kutya.', 'A parkban nem volt kutya.'],
+      q: ['Van egy kutya a parkban?', 'Nincs kutya a parkban?', 'Volt egy kutya a parkban?', 'Nem volt kutya a parkban?']
+    }
+  },
+  tabemasu: {
+    before: 'おいしい寿司を',
+    hu: {
+      s: ['Finom sushit eszem.', 'Nem eszem finom sushit.', 'Finom sushit ettem.', 'Nem ettem finom sushit.'],
+      q: ['Finom sushit eszel?', 'Nem eszel finom sushit?', 'Finom sushit ettél?', 'Nem ettél finom sushit?']
+    }
+  },
+  nomimasu: {
+    before: '毎朝、抹茶を',
+    hu: {
+      s: ['Reggelente matchát iszom.', 'Reggelente nem iszom matchát.', 'Reggelente matchát ittam.', 'Reggelente nem ittam matchát.'],
+      q: ['Reggelente matchát iszol?', 'Reggelente nem iszol matchát?', 'Reggelente matchát ittál?', 'Reggelente nem ittál matchát?']
+    }
+  },
+  kaimasu: {
+    before: '東京でお土産を',
+    hu: {
+      s: ['Tokióban szuvenírt veszek.', 'Tokióban nem veszek szuvenírt.', 'Tokióban szuvenírt vettem.', 'Tokióban nem vettem szuvenírt.'],
+      q: ['Tokióban szuvenírt veszel?', 'Tokióban nem veszel szuvenírt?', 'Tokióban szuvenírt vettél?', 'Tokióban nem vettél szuvenírt?']
+    }
+  },
+  ikimasu: {
+    before: '明日、日本へ',
+    beforePast: '昨日、日本へ',
+    hu: {
+      s: ['Holnap Japánba megyek.', 'Holnap nem megyek Japánba.', 'Tegnap Japánba mentem.', 'Tegnap nem mentem Japánba.'],
+      q: ['Holnap Japánba mész?', 'Holnap nem mész Japánba?', 'Tegnap Japánba mentél?', 'Tegnap nem mentél Japánba?']
+    }
+  },
+  kimasu: {
+    before: '友達のボティさんが',
+    hu: {
+      s: ['A barátom, Boti eljön.', 'A barátom, Boti nem jön el.', 'A barátom, Boti eljött.', 'A barátom, Boti nem jött el.'],
+      q: ['Eljön a barátom, Boti?', 'Nem jön el a barátom, Boti?', 'Eljött a barátom, Boti?', 'Nem jött el a barátom, Boti?']
+    }
+  },
+  kaerimasu: {
+    before: '夜、ホテルへ',
+    hu: {
+      s: ['Este visszamegyek a hotelbe.', 'Este nem megyek vissza a hotelbe.', 'Este visszamentem a hotelbe.', 'Este nem mentem vissza a hotelbe.'],
+      q: ['Este visszamész a hotelbe?', 'Este nem mész vissza a hotelbe?', 'Este visszamentél a hotelbe?', 'Este nem mentél vissza a hotelbe?']
+    }
+  }
 };
 
 // A Gyorskör 10 kártyája (a NihonCore sorrendjében; a körben megkeverve). tag: a NihonCore felirata
