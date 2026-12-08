@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { PATH_STEPS, PATH_UNITS } from '../../js/path/data.js';
 import {
-  PATH_LEVELS, PATH_PASS, PATH_QUIZ_SCREEN, PATH_READY_MODULES, pathLessonStep, pathOpenUnits, pathRecordInto, pathStepById, pathStepState,
+  PATH_HIDDEN_STEPS, PATH_LEVELS, PATH_PASS, PATH_QUIZ_SCREEN, PATH_READY_MODULES, pathLessonStep, pathOpenUnits, pathRecordInto, pathStepById, pathStepState,
   pathStepsReady, pathView
 } from '../../js/path/engine.js';
 import { PATTERN_MODES } from '../../js/patterns/engine.js';
@@ -26,6 +26,8 @@ const allOn = values => Object.fromEntries(Object.keys(values).map(k => [k, true
 const BAD = /—|!|"|\.\.\.|\p{Extended_Pictographic}/u;
 const READY = pathStepsReady();
 const EXAMS = ['t04', 't08', 'd12', 't16', 't20', 'd24', 'n5', 't28', 't32', 'd36', 't40', 't44', 'd48', 'n4'];
+// V13.164: a dolgozatok lépései megjelennek, a próbavizsgáké (n5, n4) a V13.165-től
+const SHOWN_EXAMS = EXAMS.filter(id => !['n5', 'n4'].includes(id));
 
 describe('Tanulási út: az adat', () => {
   it('296 lépés 53 fejezetben; minden lépés pontosan egy fejezetben, az út sorrendjében', () => {
@@ -47,9 +49,11 @@ describe('Tanulási út: az adat', () => {
     expect(PATH_STEPS.filter(s => s.level === 'zero').map(s => s.id)).toEqual(['l0-lesson', 'kana-hira', 'kana-kata']);
     expect(PATH_STEPS.filter(s => s.optional).map(s => s.id)).toEqual(EXAMS);
     PATH_STEPS.filter(s => s.module === 'exam').forEach(s => { expect(s.optional).toBe(true); expect(s.exam).toBe(s.id); });
-    // a dolgozatok a V13.164-től: addig a lépéseik nem jelennek meg
-    expect(PATH_READY_MODULES.has('exam')).toBe(false);
-    expect(READY).toHaveLength(282);
+    // a dolgozatok a V13.164-től jelennek meg (a próbavizsgák a V13.165-től)
+    expect(PATH_READY_MODULES.has('exam')).toBe(true);
+    expect([...PATH_HIDDEN_STEPS]).toEqual(['n5', 'n4']);
+    expect(READY).toHaveLength(294);
+    expect(READY.filter(s => s.module === 'exam').map(s => s.id)).toEqual(SHOWN_EXAMS);
     expect(Object.keys(PATH_QUIZ_SCREEN).sort()).toEqual([...PATH_READY_MODULES].sort());
     expect(pathStepById('kana-hira')).toMatchObject({ module: 'kana', preset: { script: 'h' }, glyph: 'あ', title: 'Hiragana' });
     expect(pathStepById('nincs')).toBeNull();
@@ -158,9 +162,9 @@ describe('Tanulási út: a motor', () => {
   it('a nem kötelező lépés nem állítja meg az utat, és nem számít bele a haladásba', () => {
     const ready = new Set([...PATH_READY_MODULES, 'exam']);
     const v = pathView(store('zero'), {}, ready);
-    expect(v.rows).toHaveLength(296);
+    expect(v.rows).toHaveLength(294);
     expect(v.total).toBe(282);
-    expect(v.rows.filter(r => r.optional).map(r => r.step.id)).toEqual(EXAMS);
+    expect(v.rows.filter(r => r.optional).map(r => r.step.id)).toEqual(SHOWN_EXAMS);
     // minden kötelező kész: a dolgozat nem következő lépés, az út kész
     const done = Object.fromEntries(PATH_STEPS.filter(s => s.module !== 'lesson').map(s => [s.id, { best: 1, done: true }]));
     const rounds = {};

@@ -1,6 +1,6 @@
 // V13.154: a modulok kártyái a NihonCore Modulok oldalának mintájára. V13.155: a kártyák a Gyakorlás fül Modulok
 // nézetében (a Szavak | Modulok választó második állása): Nyelvtan, Nyelvtani minták (V13.159), Mondat-Mester (V13.157),
-// Alap igék (V13.161), Ragozás, Számlálók, Dátum és idő, Szabad fordítás (V13.160), Hallás & Kiejtés (V13.158), Lecke-zárások; mindegyiken a kandzsi ikon (emoji nélkül) saját csempeszínnel, a kategória, a cím, a leírás, a
+// Alap igék (V13.161), Ragozás, Számlálók, Dátum és idő, Szabad fordítás (V13.160), Hallás & Kiejtés (V13.158), Dolgozatok (V13.164), Lecke-zárások; mindegyiken a kandzsi ikon (emoji nélkül) saját csempeszínnel, a kategória, a cím, a leírás, a
 // haladás és a nyíl. A modulok alképernyői alatt a Gyakorlás pont világít, a vissza gombjuk a Modulok nézetbe visz.
 // A Statisztika Dekiru-fülén a Lecke-zárások sor marad.
 import { expect, it } from 'vitest';
@@ -17,15 +17,15 @@ it('Modulok nézet: kártyák, színek, sorrend, visszaút a Modulok nézetbe', 
   api.setPracticeView('modules');
   const mods = doc.getElementById('practice-modules');
   expect(mods.hidden).toBe(false);
-  expect(text(mods.querySelector('.pv-intro'))).toBe('10 modul. Mindegyik külön is megnyitható: te választod a módot, a szűrőket és a kör hosszát.');
+  expect(text(mods.querySelector('.pv-intro'))).toBe('11 modul. Mindegyik külön is megnyitható: te választod a módot, a szűrőket és a kör hosszát.');
 
   const cards = [...mods.querySelectorAll('.module-list .module-card')];
   const pick = sel => cards.map(c => text(c.querySelector(sel)));
-  expect(pick('.module-title')).toEqual(['Nyelvtan', 'Nyelvtani minták', 'Mondat-Mester', 'Alap igék', 'Ragozás', 'Számlálók', 'Dátum és idő', 'Szabad fordítás', 'Hallás & Kiejtés', 'Lecke-zárások']);
-  expect(pick('.module-icon')).toEqual(['文', '型', '句', '動', '活', '数', '時', '作', '聴', '試']);
-  expect(cards.map(c => c.querySelector('.module-icon').className)).toEqual(['module-icon is-green', 'module-icon is-olive', 'module-icon is-teal', 'module-icon is-brown', 'module-icon is-coral', 'module-icon is-blue', 'module-icon is-violet', 'module-icon is-slate', 'module-icon is-rose', 'module-icon is-amber']);
-  expect(pick('.module-phase')).toEqual(['Mondatszintű nyelvtan', 'Mintázatok', 'Mondatépítés', 'Masu-alak', 'Igeragozás', 'Számolás', 'Naptár és óra', 'Magyarról japánra', 'Hallás', 'Számonkérés']);
-  expect(cards.map(c => c.getAttribute('onclick'))).toEqual(['openGrammarScreen()', 'openPatternsScreen()', 'openSentenceScreen()', 'openMasuScreen()', 'openConjScreen()', 'openCounterScreen()', 'openDatetimeScreen()', 'openProductionScreen()', 'openListeningScreen()', 'openLessonTests()']);
+  expect(pick('.module-title')).toEqual(['Nyelvtan', 'Nyelvtani minták', 'Mondat-Mester', 'Alap igék', 'Ragozás', 'Számlálók', 'Dátum és idő', 'Szabad fordítás', 'Hallás & Kiejtés', 'Dolgozatok', 'Lecke-zárások']);
+  expect(pick('.module-icon')).toEqual(['文', '型', '句', '動', '活', '数', '時', '作', '聴', '験', '試']);
+  expect(cards.map(c => c.querySelector('.module-icon').className)).toEqual(['module-icon is-green', 'module-icon is-olive', 'module-icon is-teal', 'module-icon is-brown', 'module-icon is-coral', 'module-icon is-blue', 'module-icon is-violet', 'module-icon is-slate', 'module-icon is-rose', 'module-icon is-indigo', 'module-icon is-amber']);
+  expect(pick('.module-phase')).toEqual(['Mondatszintű nyelvtan', 'Mintázatok', 'Mondatépítés', 'Masu-alak', 'Igeragozás', 'Számolás', 'Naptár és óra', 'Magyarról japánra', 'Hallás', 'Időre is', 'Számonkérés']);
+  expect(cards.map(c => c.getAttribute('onclick'))).toEqual(['openGrammarScreen()', 'openPatternsScreen()', 'openSentenceScreen()', 'openMasuScreen()', 'openConjScreen()', 'openCounterScreen()', 'openDatetimeScreen()', 'openProductionScreen()', 'openListeningScreen()', 'openExamScreen()', 'openLessonTests()']);
   cards.forEach(c => {
     expect(c.tagName).toBe('BUTTON');
     expect(c.querySelector('.module-icon').getAttribute('aria-hidden')).toBe('true');
@@ -41,7 +41,8 @@ it('Modulok nézet: kártyák, színek, sorrend, visszaút a Modulok nézetbe', 
   expect(text(cards[3].querySelector('.module-meta'))).toBe('JLPT N5 · 8 ige');
   expect(text(cards[7].querySelector('.module-meta'))).toBe('JLPT N5–N3 · 1692 mondat');
   expect(text(cards[8].querySelector('.module-meta'))).toBe('134 hanganyag · 1065 mondat');
-  expect(text(cards[9].querySelector('.module-meta'))).toMatch(/^\d+ (lezárva · \d+ zárható most|\/ \d+ lecke lezárva)$/);
+  expect(text(cards[9].querySelector('.module-meta'))).toBe('12 dolgozat · 30 vagy 60 perc');
+  expect(text(cards[10].querySelector('.module-meta'))).toMatch(/^\d+ (lezárva · \d+ zárható most|\/ \d+ lecke lezárva)$/);
 
   // A modulok alképernyői alatt a Gyakorlás pont világít; a vissza gomb „Modulok”, és a Modulok nézetbe visz
   const nav = () => doc.querySelector('.bottom-nav [data-screen="dashboard"]');
@@ -55,6 +56,7 @@ it('Modulok nézet: kártyák, színek, sorrend, visszaút a Modulok nézetbe', 
     ['openDatetimeScreen', 'datetimeScreenBack', 'datetime'],
     ['openProductionScreen', 'productionScreenBack', 'production'],
     ['openListeningScreen', 'listeningScreenBack', 'listening'],
+    ['openExamScreen', 'examScreenBack', 'exam'],
     ['openLessonTests', 'lessonTestsBack', 'lessons']
   ].forEach(([open, close, screen]) => {
     api[open]();

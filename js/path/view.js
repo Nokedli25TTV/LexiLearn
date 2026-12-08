@@ -8,7 +8,8 @@
 //     állapottal (kész a legjobb eredménnyel, következő, átugorva, nem kötelező, a 60%-os feltétel), alul a kezdőpont;
 //   · a lépés indítása (startPathStep): a lecke-lépésnél az olvasó (a magyarázat, a végén az ellenőrző kör) vagy a
 //     lecke köre (olvasás, hallás utáni kör); a többinél a modul köre a lépés beállításaival, a saját beállításaid
-//     átírása nélkül. A kör végén a lépés eredménye (path/session.js).
+//     átírása nélkül. A kör végén a lépés eredménye (path/session.js). V13.164: a dolgozat-lépés a dolgozat lobbiját
+//     nyitja (exam/practice.js); az eredménye akárhonnan indult, a lépéshez számít.
 import { currentMode } from '../core/state.js';
 import { saveStats } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
@@ -24,6 +25,7 @@ import { startMasuRound } from '../masu/practice.js';
 import { loadProSentences, startListeningRound } from '../listening/practice.js';
 import { loadProduction, startProductionRound } from '../production/practice.js';
 import { startKanaRound } from '../kana/quiz.js';
+import { openExam } from '../exam/practice.js';
 import { kanaIn } from '../kana/data.js';
 import { MASU_CATEGORIES, MASU_VERB_ORDER } from '../masu/data.js';
 import { masuDefaultFilters } from '../masu/engine.js';
@@ -245,7 +247,9 @@ const LAUNCH = {
     const go = () => startListeningRound({ mode });
     return mode === 'pro' ? loadProSentences().then(go, () => { loadFail(); return false; }) : go();
   },
-  production: () => loadProduction().then(() => startProductionRound(), () => { loadFail(); return false; })
+  production: () => loadProduction().then(() => startProductionRound(), () => { loadFail(); return false; }),
+  // V13.164: a dolgozat a lobbijában indul (a beállításaival); az eredménye akárhonnan nyílt, a lépéshez számít
+  exam: step => openExam(step.exam, 'path')
 };
 
 // A lépés indítása (a térképről, a Kezdőlapról, a kör végéről). A munkamenet a kör előtt kezdődik, így a kör vége a
@@ -256,7 +260,7 @@ function startPathStep(id) {
   if (!launch) return false;
   if (step.module !== 'kana') {
     if (!isJa()) setMode('japanese'); // a kana kör végéről: vissza a japán módba
-    beginPathSession(step);
+    if (step.module !== 'exam') beginPathSession(step);
   }
   const res = launch(step);
   const settle = ok => { if (!ok) endPathSession(); return !!ok; };

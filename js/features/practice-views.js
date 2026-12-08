@@ -5,8 +5,8 @@
 //   indítója egymás mellett, utánuk a keresés, a szűrők és a szólista. Mind alacsony, hogy a lista közel maradjon.
 // - Modulok (csak japán módban): a modulok kártyái (Nyelvtan, Mondat-Mester, Ragozás, Számlálók, Dátum és idő,
 //   V13.158: Hallás & Kiejtés, V13.159: Nyelvtani minták a Nyelvtan után, V13.160: Szabad fordítás a Dátum és idő
-//   után, V13.161: Alap igék a Mondat-Mester után, a Ragozás előtt, Lecke-zárások; később a többi NihonCore-modul is
-//   ide kerül).
+//   után, V13.161: Alap igék a Mondat-Mester után, a Ragozás előtt, V13.164: Dolgozatok a Hallás & Kiejtés után,
+//   Lecke-zárások; később a többi NihonCore-modul is ide kerül).
 // A váltás csak a nézetet cseréli: a lecke, a szűrők, a keresés és a kijelölés megmarad, és semmi nem indul el.
 // A nézet a munkamenetben megmarad (a modulok képernyői ide térnek vissza), indításkor mindig Szavak.
 import { conjEntryHtml } from '../conj/practice.js';
@@ -20,6 +20,7 @@ import { listeningEntryHtml } from '../listening/practice.js';
 import { patternsEntryHtml } from '../patterns/practice.js';
 import { productionEntryHtml } from '../production/practice.js';
 import { masuEntryHtml } from '../masu/practice.js';
+import { examEntryHtml } from '../exam/practice.js';
 import { isLearnedWord } from '../goal/jlpt.js';
 import { todayPlan } from '../habit/goal.js';
 import { getLessonOptions, lessonsLabel, selectedLessons, wordLessons } from '../library/filters.js';
@@ -40,7 +41,7 @@ function setPracticeView(v) {
 }
 
 function modulesCards() {
-  return [grammarEntryHtml(), patternsEntryHtml(), sentenceEntryHtml(), masuEntryHtml(), conjEntryHtml(), counterEntryHtml(), datetimeEntryHtml(), productionEntryHtml(), listeningEntryHtml(), lessonTestsCardHtml()].filter(Boolean);
+  return [grammarEntryHtml(), patternsEntryHtml(), sentenceEntryHtml(), masuEntryHtml(), conjEntryHtml(), counterEntryHtml(), datetimeEntryHtml(), productionEntryHtml(), listeningEntryHtml(), examEntryHtml(), lessonTestsCardHtml()].filter(Boolean);
 }
 
 function renderPracticeViews() {
