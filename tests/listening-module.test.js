@@ -21,10 +21,11 @@ it('Hallás & Kiejtés: kártya, beállítások, lejátszás, felismerés, dikt�
   api.setMode('japanese');
   api.showScreen('dashboard'); api.setPracticeView('modules');
 
-  // A kártya a Modulok nézetben, a Dátum és idő után
+  // A kártya a Modulok nézetben, a Dátum és idő után (V13.160: köztük a Szabad fordítás)
   const entry = () => doc.querySelector('#practice-modules .listening-entry-btn');
   expect(entry().getAttribute('onclick')).toBe('openListeningScreen()');
-  expect(entry().previousElementSibling.classList.contains('datetime-entry-btn')).toBe(true);
+  expect(entry().previousElementSibling.classList.contains('production-entry-btn')).toBe(true);
+  expect(entry().previousElementSibling.previousElementSibling.classList.contains('datetime-entry-btn')).toBe(true);
   expect(text(entry().querySelector('.module-icon'))).toBe('聴');
   expect(entry().querySelector('.module-icon').className).toBe('module-icon is-rose');
   expect(text(entry().querySelector('.module-phase'))).toBe('Hallás');

@@ -95,7 +95,7 @@ it('Gyakorlás: Szavak | Modulok választó, lecke kártya, indítósorok, álla
   expect(tabs()).toEqual([['Szavak', 'false', false], ['Modulok', 'true', true]]);
   expect([words.hidden, mods.hidden]).toEqual([true, false]);
   expect(doc.getElementById('screen-dashboard').classList.contains('is-modules')).toBe(true);
-  expect(mods.querySelectorAll('.module-card')).toHaveLength(8); // V13.158: + Hallás & Kiejtés; V13.159: + Nyelvtani minták
+  expect(mods.querySelectorAll('.module-card')).toHaveLength(9); // V13.158: + Hallás & Kiejtés; V13.159: + Nyelvtani minták; V13.160: + Szabad fordítás
   expect(doc.body.dataset.screen).toBe(screenBefore);
   api.setPracticeView('words');
   expect([words.hidden, mods.hidden]).toEqual([false, true]);

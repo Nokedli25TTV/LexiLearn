@@ -869,6 +869,7 @@ body[data-screen="datetimequiz"] #app-header,
 body[data-screen="sentencequiz"] #app-header,
 body[data-screen="listeningquiz"] #app-header,
 body[data-screen="patternsquiz"] #app-header,
+body[data-screen="productionquiz"] #app-header,
 body[data-screen="practice"] .bottom-nav,
 body[data-screen="roundend"] .bottom-nav,
 body[data-screen="kanaquiz"] .bottom-nav,
@@ -879,12 +880,13 @@ body[data-screen="counterquiz"] .bottom-nav,
 body[data-screen="datetimequiz"] .bottom-nav,
 body[data-screen="sentencequiz"] .bottom-nav,
 body[data-screen="listeningquiz"] .bottom-nav,
-body[data-screen="patternsquiz"] .bottom-nav { display: none; }
+body[data-screen="patternsquiz"] .bottom-nav,
+body[data-screen="productionquiz"] .bottom-nav { display: none; }
 
-body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]):not([data-screen="grammarquiz"]):not([data-screen="coursequiz"]):not([data-screen="conjquiz"]):not([data-screen="counterquiz"]):not([data-screen="datetimequiz"]):not([data-screen="sentencequiz"]):not([data-screen="listeningquiz"]):not([data-screen="patternsquiz"]) {
+body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]):not([data-screen="grammarquiz"]):not([data-screen="coursequiz"]):not([data-screen="conjquiz"]):not([data-screen="counterquiz"]):not([data-screen="datetimequiz"]):not([data-screen="sentencequiz"]):not([data-screen="listeningquiz"]):not([data-screen="patternsquiz"]):not([data-screen="productionquiz"]) {
   padding-bottom: calc(var(--nav-floor) + 20px);
 }
-body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]):not([data-screen="grammarquiz"]):not([data-screen="coursequiz"]):not([data-screen="conjquiz"]):not([data-screen="counterquiz"]):not([data-screen="datetimequiz"]):not([data-screen="sentencequiz"]):not([data-screen="listeningquiz"]):not([data-screen="patternsquiz"]) .toast {
+body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]):not([data-screen="grammarquiz"]):not([data-screen="coursequiz"]):not([data-screen="conjquiz"]):not([data-screen="counterquiz"]):not([data-screen="datetimequiz"]):not([data-screen="sentencequiz"]):not([data-screen="listeningquiz"]):not([data-screen="patternsquiz"]):not([data-screen="productionquiz"]) .toast {
   bottom: calc(var(--nav-floor) + 12px);
 }
 /* A rejtett toast már nem lóghat be a navigáció fölé */
@@ -1135,8 +1137,8 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
    a kategória kis nagybetűkkel, a cím, két sorban a leírás, alatta a haladás a haladás zöldjével, a szélén nyíl.
    V13.155: a Gyakorlás fül Modulok nézetében; modulonként saját csempeszín (zöld, korall, kék, lila, borostyán),
    hogy sok modul mellett is megkülönböztethetők legyenek. Széles oszlopban két kártya egymás mellett. */
-:root { --mod-blue-bg: #e3eefc; --mod-blue: #1d5fbf; --mod-violet-bg: #efe8fb; --mod-violet: #6a3fb5; --mod-amber-bg: #fcefd2; --mod-amber: #865600; --mod-teal-bg: #d9f0f2; --mod-teal: #0d6570; --mod-rose-bg: #fbe3ee; --mod-rose: #a3245e; --mod-olive-bg: #eef1d6; --mod-olive: #566300; }
-[data-theme="dark"] { --mod-blue-bg: rgba(88, 166, 255, 0.15); --mod-blue: #79b8ff; --mod-violet-bg: rgba(167, 139, 250, 0.16); --mod-violet: #bba6ff; --mod-amber-bg: rgba(244, 183, 64, 0.14); --mod-amber: #f2c46b; --mod-teal-bg: rgba(64, 196, 214, 0.14); --mod-teal: #6fd3e0; --mod-rose-bg: rgba(236, 92, 156, 0.15); --mod-rose: #f49cc4; --mod-olive-bg: rgba(190, 205, 90, 0.15); --mod-olive: #cdd97a; }
+:root { --mod-blue-bg: #e3eefc; --mod-blue: #1d5fbf; --mod-violet-bg: #efe8fb; --mod-violet: #6a3fb5; --mod-amber-bg: #fcefd2; --mod-amber: #865600; --mod-teal-bg: #d9f0f2; --mod-teal: #0d6570; --mod-rose-bg: #fbe3ee; --mod-rose: #a3245e; --mod-olive-bg: #eef1d6; --mod-olive: #566300; --mod-slate-bg: #e4e9f0; --mod-slate: #34495f; }
+[data-theme="dark"] { --mod-blue-bg: rgba(88, 166, 255, 0.15); --mod-blue: #79b8ff; --mod-violet-bg: rgba(167, 139, 250, 0.16); --mod-violet: #bba6ff; --mod-amber-bg: rgba(244, 183, 64, 0.14); --mod-amber: #f2c46b; --mod-teal-bg: rgba(64, 196, 214, 0.14); --mod-teal: #6fd3e0; --mod-rose-bg: rgba(236, 92, 156, 0.15); --mod-rose: #f49cc4; --mod-olive-bg: rgba(190, 205, 90, 0.15); --mod-olive: #cdd97a; --mod-slate-bg: rgba(160, 180, 210, 0.16); --mod-slate: #b9c9de; }
 .module-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
 .module-card {
   width: 100%; display: grid; grid-template-columns: 52px minmax(0, 1fr) 18px; align-content: start; column-gap: 14px; row-gap: 2px;
@@ -1156,6 +1158,7 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
 .module-icon.is-teal { background: var(--mod-teal-bg); color: var(--mod-teal); }
 .module-icon.is-rose { background: var(--mod-rose-bg); color: var(--mod-rose); } /* V13.158: Hallás & Kiejtés */
 .module-icon.is-olive { background: var(--mod-olive-bg); color: var(--mod-olive); } /* V13.159: Nyelvtani minták */
+.module-icon.is-slate { background: var(--mod-slate-bg); color: var(--mod-slate); } /* V13.160: Szabad fordítás */
 .module-phase { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); }
 .module-title { font-size: 17px; font-weight: 900; line-height: 1.3; color: var(--text); }
 .module-desc {
@@ -4176,13 +4179,13 @@ body.mode-kana[data-screen="dashboard"]:not([data-screen="practice"]):not([data-
 .cj-group.is-on { border-color: transparent; background: var(--primary-dim); }
 .cj-group.is-on .cj-group-check { border: none; background: var(--primary); }
 .cj-note { margin: 10px 0 0; }
-#screen-conj-quiz .kq-wrap, #screen-counter-quiz .kq-wrap, #screen-datetime-quiz .kq-wrap, #screen-sentence-quiz .kq-wrap, #screen-listening-quiz .kq-wrap, #screen-patterns-quiz .kq-wrap {
+#screen-conj-quiz .kq-wrap, #screen-counter-quiz .kq-wrap, #screen-datetime-quiz .kq-wrap, #screen-sentence-quiz .kq-wrap, #screen-listening-quiz .kq-wrap, #screen-patterns-quiz .kq-wrap, #screen-production-quiz .kq-wrap {
   max-width: 560px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column;
   padding: calc(12px + var(--safe-t)) 16px calc(96px + var(--safe-b));
 }
-#screen-conj-quiz.is-end .kq-wrap, #screen-counter-quiz.is-end .kq-wrap, #screen-datetime-quiz.is-end .kq-wrap, #screen-sentence-quiz.is-end .kq-wrap, #screen-listening-quiz.is-end .kq-wrap, #screen-patterns-quiz.is-end .kq-wrap { padding: 0; }
-#screen-conj-quiz.is-end .kq-top, #screen-counter-quiz.is-end .kq-top, #screen-datetime-quiz.is-end .kq-top, #screen-sentence-quiz.is-end .kq-top, #screen-listening-quiz.is-end .kq-top, #screen-patterns-quiz.is-end .kq-top { display: none; }
-#screen-conj-quiz.is-end .kq-body, #screen-counter-quiz.is-end .kq-body, #screen-datetime-quiz.is-end .kq-body, #screen-sentence-quiz.is-end .kq-body, #screen-listening-quiz.is-end .kq-body, #screen-patterns-quiz.is-end .kq-body { margin-top: 0; }
+#screen-conj-quiz.is-end .kq-wrap, #screen-counter-quiz.is-end .kq-wrap, #screen-datetime-quiz.is-end .kq-wrap, #screen-sentence-quiz.is-end .kq-wrap, #screen-listening-quiz.is-end .kq-wrap, #screen-patterns-quiz.is-end .kq-wrap, #screen-production-quiz.is-end .kq-wrap { padding: 0; }
+#screen-conj-quiz.is-end .kq-top, #screen-counter-quiz.is-end .kq-top, #screen-datetime-quiz.is-end .kq-top, #screen-sentence-quiz.is-end .kq-top, #screen-listening-quiz.is-end .kq-top, #screen-patterns-quiz.is-end .kq-top, #screen-production-quiz.is-end .kq-top { display: none; }
+#screen-conj-quiz.is-end .kq-body, #screen-counter-quiz.is-end .kq-body, #screen-datetime-quiz.is-end .kq-body, #screen-sentence-quiz.is-end .kq-body, #screen-listening-quiz.is-end .kq-body, #screen-patterns-quiz.is-end .kq-body, #screen-production-quiz.is-end .kq-body { margin-top: 0; }
 .cq-card { gap: 6px; padding: 20px 16px 12px; }
 .cq-dict { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0 2px; }
 .cq-word { font-size: 44px; font-weight: 700; line-height: 1.2; color: var(--text); }
@@ -4533,6 +4536,70 @@ mark.cj-add { padding: 0 1px; border-radius: 4px; background: var(--success-bg);
 .pt-chev { flex: none; margin-left: auto; color: var(--text-3); transition: transform 0.2s var(--ease-out); }
 details[open] > summary .pt-chev { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { .pt-chev { transition: none; } }
+
+/* V13.160: Szabad fordítás (a NihonCore Szabad fordítás moduljából). A beállítások a többi modul mintájára (szint és
+   forrás chipekkel, a mondatok számával; segítség, kör hossza; haladás ítéletenként). A kártyán felül a mód, a szint és
+   a nyelvtani példáknál a minta, alatta a magyar mondat nagyban; a kártya alatt a szabad beírás három sorban, balra
+   zárva, alatta romajinál élőben a kana, alul a ragadós Ellenőrzés. Visszajelzés: az ítélet a pontokkal (helyes zöld,
+   közel jó és még gyakorold borostyán, rossz piros, Nem tudom semleges), egy mondatban a magyarázata, a beírt mondat
+   szavanként színes kapszulákban (a helyén zöld, máshol a mondatban borostyán, elírás a jelenkénti javítással, nem
+   illik piros, a hiányzó szaggatott keretben) jelmagyarázattal, a mintamondat Felület 2 blokkban, a nyelvtani
+   példáknál a minta, és ha kell, az „Az én válaszom is helyes” gomb. */
+.pd-intro { margin: 0 0 4px; }
+.pd-retry { align-self: flex-start; margin-top: 12px; }
+.pd-card { gap: 6px; }
+.pd-task-label { margin: 6px 0 0; font-size: 13px; font-weight: 800; color: var(--text-2); }
+.pd-hu { max-width: 32ch; margin: 0 0 4px; font-size: 22px; font-weight: 800; line-height: 1.35; color: var(--text); overflow-wrap: anywhere; }
+.pd-form { display: grid; gap: 6px; margin-top: 14px; }
+.pd-input-label { text-align: left; }
+.pd-input {
+  display: block; width: 100%; min-height: 104px; padding: 12px 14px; resize: vertical;
+  font-size: 20px; font-weight: 700; line-height: 1.5; text-align: left;
+}
+.pd-input:disabled { opacity: 1; background: var(--surface-2); }
+.pd-preview { min-height: 28px; margin-top: 2px; font-size: 19px; line-height: 1.5; text-align: left; overflow-wrap: anywhere; }
+.pd-feedback { align-items: stretch; gap: 10px; text-align: left; }
+.pd-feedback:empty { display: none; }
+.pd-verdict { min-width: 0; }
+.pd-verdict b { font-size: 18px; font-weight: 900; }
+.pd-verdict.is-good b { color: var(--success); }
+.pd-verdict.is-mid b { color: var(--mod-amber); }
+.pd-verdict.is-bad b { color: var(--error); }
+.pd-verdict.is-neutral b { color: var(--text); }
+.pd-sub { margin: -4px 0 0; font-size: 14.5px; font-weight: 600; line-height: 1.45; color: var(--text-2); }
+.pd-diff { display: grid; gap: 6px; }
+.pd-diff-label, .pd-model-label { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
+.pd-toks { display: flex; flex-wrap: wrap; gap: 6px; }
+.pd-tok {
+  display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 2px 6px; max-width: 100%; padding: 4px 10px;
+  border: 1px solid transparent; border-radius: 10px; font-size: 18px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere;
+}
+.pd-tok.is-correct { background: var(--success-bg); color: var(--success); }
+.pd-tok.is-misplaced { background: var(--mod-amber-bg); color: var(--mod-amber); }
+.pd-tok.is-typo { border-color: var(--border); background: var(--surface-2); color: var(--text); }
+.pd-tok.is-wrong { background: var(--error-bg); color: var(--error); }
+.pd-tok.is-missing { border: 1px dashed var(--text-3); color: var(--text-2); }
+.pd-ch-del { color: var(--error); text-decoration: line-through; text-decoration-thickness: 2px; }
+.pd-ch-ins { border-radius: 4px; background: var(--success-bg); color: var(--success); }
+.pd-tok-fix { font-size: 15px; font-weight: 700; color: var(--text-2); white-space: nowrap; }
+.pd-tok-fix b { font-weight: 900; color: var(--text); }
+.pd-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 2px 0 0; font-size: 12.5px; font-weight: 700; color: var(--text-3); }
+.pd-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.pd-dot { width: 10px; height: 10px; flex: none; border-radius: 3px; }
+.pd-dot.is-correct { background: var(--success); }
+.pd-dot.is-misplaced { background: var(--mod-amber); }
+.pd-dot.is-typo { border: 1.5px solid var(--text-3); }
+.pd-dot.is-wrong { background: var(--error); }
+.pd-model { display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); }
+.pd-model-jp { margin: 2px 0 0; font-size: 19px; font-weight: 700; line-height: 1.6; color: var(--text); overflow-wrap: anywhere; }
+.pd-model-ro { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--text-2); }
+.pd-model-hu { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.45; color: var(--text); }
+.pd-pattern { text-align: left; }
+.pd-accept { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; }
+.pd-results { display: grid; gap: 2px; }
+.pd-results .detail-title { margin: 0 0 4px; }
+#screen-production-quiz .re-err-word { line-height: 1.5; white-space: normal; overflow-wrap: anywhere; }
+#screen-production-quiz .re-err-kind, #screen-production-quiz .re-err-meaning { white-space: normal; }
 #screen-patterns-quiz .re-err-kind { white-space: normal; }
 #screen-patterns-quiz .re-err-word { line-height: 1.5; }
 #screen-patterns-quiz .re-err-meaning { white-space: normal; }
