@@ -16,8 +16,9 @@
 //     Vissza az útra is).
 // Tárolás: a kitöltések a japán globalStats.exams-ben (legfeljebb 200, a statisztikával szinkronizál), a beállítások
 // a practiceOptions.exam-ben, a futó dolgozat az eszközön (localStorage, 7 napig: kilépés vagy újratöltés után a
-// lobbiból folytatható; az óra a távollét alatt áll). A válaszok a napi naplóba kerülnek, és a nap tanult nap. A
-// dolgozat a tanulási út nem kötelező lépése: 60%-tól kész, akárhonnan nyílt meg.
+// lobbiból folytatható). Az óra a távollét alatt áll: kilépve, és akkor is, ha a lap csak háttérbe kerül (lezárt
+// telefon, másik alkalmazás). A válaszok a napi naplóba kerülnek, és a nap tanult nap. A dolgozat a tanulási út nem
+// kötelező lépése: 60%-tól kész, akárhonnan nyílt meg.
 import { todayKey } from '../core/dates.js';
 import { appData, currentMode } from '../core/state.js';
 import { saveSettings, saveStats } from '../core/storage.js';
@@ -77,10 +78,11 @@ function setExamOpts(patch) {
 // távollét alatt áll: a hátralévő idő mentődik, nem a lejárat időpontja. A javító kör nem mentődik.
 function saveRun() {
   if (!R || R.done || R.retry || !R.items.length) return;
+  const now = R.pausedAt || Date.now(); // háttérben az óra áll: a megállás pillanatának állása mentődik
   try {
     localStorage.setItem(RUN_KEY, JSON.stringify({
       exam: R.exam.id, savedTs: Date.now(), examMode: R.examMode, score: R.score,
-      elapsedMs: Date.now() - R.startTs, leftMs: R.examMode ? Math.max(0, R.endTs - Date.now()) : 0,
+      elapsedMs: now - R.startTs, leftMs: R.examMode ? Math.max(0, R.endTs - now) : 0,
       items: R.items.map(({ picked, order, tray, ...it }) => it),
       results: R.results.map(({ item, ...r }) => ({ ...r, i: R.items.indexOf(item) }))
     }));
@@ -350,9 +352,31 @@ function tick() {
     if (v) { v.textContent = `Helyes: ${R.results.filter(r => r.correct).length}`; v.classList.remove('is-low'); }
     return;
   }
-  const left = R.endTs - Date.now();
+  const left = R.endTs - (R.pausedAt || Date.now());
   if (v) { v.textContent = fmtTime(left); v.classList.toggle('is-low', left <= LOW_MS); }
-  if (left <= 0 && !R.done) finish(true);
+  if (left <= 0 && !R.done && !R.pausedAt) finish(true);
+}
+// A lap háttérbe kerülésekor (lezárt telefon, másik alkalmazás vagy fül) az óra megáll: a megállás pillanata
+// rögzül, az óra leáll, és a dolgozat elmentődik (a hátralévő idővel). Visszatéréskor az óra a megállás óta eltelt
+// idővel később jár le, és újraindul; a távollét a kitöltés idejébe sem számít bele (gyakorló módban sem).
+function pauseExamClock() {
+  if (!R || R.done || R.pausedAt) return;
+  R.pausedAt = Date.now();
+  clearInterval(R.timer);
+  R.timer = null;
+  saveRun();
+}
+function resumeExamClock() {
+  if (!R || R.done || !R.pausedAt) return;
+  const away = Math.max(0, Date.now() - R.pausedAt);
+  R.pausedAt = 0;
+  R.startTs += away;
+  if (R.examMode) {
+    R.endTs += away;
+    clearInterval(R.timer);
+    R.timer = setInterval(tick, 1000);
+  }
+  tick();
 }
 // A kör képernyőjét elhagyva (a kilépés gombja nélkül is) a futó dolgozat elmentődik és megáll
 function examOnScreen(key) {
@@ -828,9 +852,12 @@ if (typeof document !== 'undefined') {
     e.preventDefault();
     examNext();
   });
-  // az óra állása akkor is mentődjön, ha a lap háttérbe kerül vagy bezárul
-  if (typeof window !== 'undefined') window.addEventListener('pagehide', saveRun);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) saveRun(); });
+  // háttérben az óra áll (és a dolgozat elmentődik), visszatéréskor onnan folytatódik; bezáráskor is mentődik
+  if (typeof window !== 'undefined') {
+    window.addEventListener('pagehide', saveRun);
+    window.addEventListener('pageshow', () => { if (!document.hidden) resumeExamClock(); });
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pauseExamClock(); else resumeExamClock(); });
 }
 
 export {
