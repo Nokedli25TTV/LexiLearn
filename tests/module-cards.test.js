@@ -41,7 +41,7 @@ it('Modulok nézet: kártyák, színek, sorrend, visszaút a Modulok nézetbe', 
   expect(text(cards[3].querySelector('.module-meta'))).toBe('JLPT N5 · 8 ige');
   expect(text(cards[7].querySelector('.module-meta'))).toBe('JLPT N5–N3 · 1692 mondat');
   expect(text(cards[8].querySelector('.module-meta'))).toBe('134 hanganyag · 1065 mondat');
-  expect(text(cards[9].querySelector('.module-meta'))).toBe('12 dolgozat · 30 vagy 60 perc');
+  expect(text(cards[9].querySelector('.module-meta'))).toBe('14 dolgozat · 30–90 perc');
   expect(text(cards[10].querySelector('.module-meta'))).toMatch(/^\d+ (lezárva · \d+ zárható most|\/ \d+ lecke lezárva)$/);
 
   // A modulok alképernyői alatt a Gyakorlás pont világít; a vissza gomb „Modulok”, és a Modulok nézetbe visz

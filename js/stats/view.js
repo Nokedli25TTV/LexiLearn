@@ -13,6 +13,7 @@ import { renderJlptCard } from '../goal/view.js';
 import { renderWeekLink } from './week.js';
 import { renderInsights } from './insights.js';
 import { PASS_PCT, lessonTestsEntryHtml } from '../practice/lesson-test.js';
+import { renderExamStats } from '../exam/stats.js';
 
 const HEAT_LEVEL_LABELS = ['Nem tanultál', 'Aktív nap', 'Napi penzum', 'Penzum + ismétlés', 'Intenzív nap'];
 
@@ -485,6 +486,10 @@ function renderStatsDetails() {
   const words = state.words;
   const dekiruBtn = document.getElementById('dekiru-tab-btn');
   if (dekiruBtn) dekiruBtn.style.display = currentMode === 'japanese' ? '' : 'none';
+  // V13.165: a Dolgozatok fül is csak japán módban; más módban a japán fülről a témakörökre vált
+  const examsBtn = document.getElementById('exams-tab-btn');
+  if (examsBtn) examsBtn.style.display = currentMode === 'japanese' ? '' : 'none';
+  if (currentMode !== 'japanese' && ['dekiru', 'exams'].some(t => document.getElementById(`stats-${t}-tab`)?.hidden === false)) switchStatsTab('topics');
 
   // Szintek
   const levels = currentMode === 'english' ? ['B1', 'B2', 'C1', 'C2'] : ['N5', 'N4', 'N3', 'N2', 'N1'];
@@ -537,6 +542,7 @@ function renderStatsDetails() {
   }).join(''));
 
   if (document.getElementById('stats-dekiru-tab') && !document.getElementById('stats-dekiru-tab').hidden) renderDekiruLessonStats();
+  if (document.getElementById('stats-exams-tab')?.hidden === false) renderExamStats();
 }
 
 // V13.19: a gyakorlásban megtanult szavak az előzmény sorában (a szó maga, ha még megvan)
@@ -583,7 +589,7 @@ function renderDekiruLessonStats() {
 }
 
 function switchStatsTab(tab) {
-  ['topics', 'words', 'history', 'dekiru'].forEach(t => {
+  ['topics', 'words', 'history', 'dekiru', 'exams'].forEach(t => {
     const panel = document.getElementById(`stats-${t}-tab`);
     if (panel) panel.hidden = t !== tab;
   });
@@ -592,7 +598,17 @@ function switchStatsTab(tab) {
     btn.classList.toggle('is-active', on);
     btn.setAttribute('aria-selected', on ? 'true' : 'false');
   });
+  // V13.165: a görgethető fülsorban a kiválasztott fül látszódjon (a sor végén a Dolgozatok kilóghatna)
+  const row = document.querySelector('.detail-tabs');
+  const act = row?.querySelector(`[data-tab="${tab}"]`);
+  if (row && act && row.scrollWidth > row.clientWidth) {
+    const r = row.getBoundingClientRect();
+    const b = act.getBoundingClientRect();
+    if (b.right > r.right - 24) row.scrollLeft += b.right - r.right + 24;
+    else if (b.left < r.left + 16) row.scrollLeft -= r.left + 16 - b.left;
+  }
   if (tab === 'dekiru') renderDekiruLessonStats();
+  if (tab === 'exams') renderExamStats();
 }
 
 export { dataTable, deltaChip, HEAT_LEVEL_LABELS, hideVizTip, niceMaxMinutes, perfRowsHtml, renderAccuracyChart, renderConsistencyHeatmap, renderDekiruLessonStats, renderFocusChart, renderKpis, renderMaturity, renderStats, renderStatsDetails, renderStreakProgress, setHtml, setText, showVizTip, _statsResizeTimer, switchStatsTab, trendHtml, vizEmpty, xDayLabels };

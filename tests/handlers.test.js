@@ -31,7 +31,7 @@ it('minden inline eseménykezelő létező window függvényt hív', async () =>
   for (const menu of ['lesson', 'status', 'day', 'tags', 'diff', 'list', 'sort']) { api.toggleFilterMenu(menu); snap(); api.closeFilterMenu(); }
   api.toggleDockSettings(true); snap(); api.toggleDockSettings(false);
   api.switchViewTab('sentences'); snap(); api.switchViewTab('words');
-  ['topics', 'words', 'history', 'dekiru'].forEach(t => { api.showScreen('stats'); api.switchStatsTab(t); snap(); });
+  ['topics', 'words', 'history', 'dekiru', 'exams'].forEach(t => { api.showScreen('stats'); api.switchStatsTab(t); snap(); });
 
   ja.words.slice(0, 12).forEach(w => ja.selectedIds.add(w.id));
   for (const type of ['classic', 'hardcore', 'sentenceFill', 'flashcard3d']) {

@@ -8,13 +8,13 @@
 //     nincs kész;
 //   · a nem kötelező lépés (dolgozat) nem állítja meg az utat, és nem számít bele a haladásba;
 //   · a következő lépés az első kötelező, nem átugrott és még nem kész lépés.
-// V13.164: a dolgozatok (exam) lépései is megjelennek, a próbavizsgáké (n5, n4) a V13.165-től (PATH_HIDDEN_STEPS).
+// V13.164: a dolgozatok (exam) lépései is megjelennek; V13.165: a próbavizsgáké (n5, n4) is (PATH_HIDDEN_STEPS üres).
 import { PATH_STEPS, PATH_UNITS } from './data.js';
 
 export const PATH_PASS = 0.6;
 export const PATH_LEVELS = { zero: 'Nulláról kezdem', kana: 'A kanát már olvasom' };
 export const PATH_READY_MODULES = new Set(['lesson', 'kana', 'patterns', 'sentence', 'conj', 'datetime', 'masu', 'counter', 'listening', 'production', 'exam']);
-export const PATH_HIDDEN_STEPS = new Set(['n5', 'n4']);
+export const PATH_HIDDEN_STEPS = new Set();
 // a modul körének képernyője (a lépés köre ott fut; ezen kívül a lépés munkamenete véget ér)
 export const PATH_QUIZ_SCREEN = {
   lesson: 'coursequiz', kana: 'kanaquiz', patterns: 'patternsquiz', sentence: 'sentencequiz', conj: 'conjquiz', datetime: 'datetimequiz',

@@ -1,5 +1,5 @@
 // V13.164: Dolgozatok a NihonCore Dolgozatok oldalából. A Gyakorlás Modulok nézetében a Hallás & Kiejtés után (験,
-// indigó csempe); a képernyőn a dolgozatok listája (a próbavizsgák a V13.165-ig nélkül), egy dolgozat lobbija (Mielőtt
+// indigó csempe); a képernyőn a dolgozatok listája (a V13.165-től a próbavizsgákkal), egy dolgozat lobbija (Mielőtt
 // elkezded, Miből áll, beállítások, korábbi eredmények, Kezdés), a kör gyakorló módban (minden kérdés után magyarázat)
 // és vizsga-módban (óra, a választás a Tovább-ig módosítható, visszajelzés nélkül), kilépés és folytatás (az eszközön),
 // eldobás, az idő lejárta (a hátralévő kérdés hibának számít), az eredmény (részenként, leckénként, hibák), Hibáim újra
@@ -26,18 +26,18 @@ it('Dolgozatok: lista, lobbi, beállítások, gyakorló és vizsga-mód, folytat
   const entry = () => doc.querySelector('#practice-modules .exam-entry-btn');
   expect(entry().getAttribute('onclick')).toBe('openExamScreen()');
   expect(entry().previousElementSibling.classList.contains('listening-entry-btn')).toBe(true);
-  expect(text(entry().querySelector('.module-meta'))).toBe('12 dolgozat · 30 vagy 60 perc');
+  expect(text(entry().querySelector('.module-meta'))).toBe('14 dolgozat · 30–90 perc');
 
-  // A lista: 12 dolgozat (a próbavizsgák nélkül), még egyik sincs megírva
+  // A lista: 14 dolgozat (a V13.165-től a két próbavizsgával), még egyik sincs megírva
   api.openExamScreen();
   expect(screen()).toBe('exam');
   expect(doc.querySelector('.bottom-nav [data-screen="dashboard"]').classList.contains('active')).toBe(true);
   expect(text(doc.getElementById('ex-title'))).toBe('Dolgozatok');
   expect(text(doc.getElementById('ex-back-label'))).toBe('Modulok');
-  expect([...doc.querySelectorAll('#ex-sub > span')].map(text)).toEqual(['12 dolgozat', 'JLPT N5–N4', 'Nem kötelező']);
+  expect([...doc.querySelectorAll('#ex-sub > span')].map(text)).toEqual(['14 dolgozat', 'JLPT N5–N4', 'Nem kötelező']);
   const rows = [...body.querySelectorAll('.ex-row')];
-  expect(rows).toHaveLength(12);
-  expect(rows.map(r => r.getAttribute('onclick'))).toEqual(['t04', 't08', 'd12', 't16', 't20', 'd24', 't28', 't32', 'd36', 't40', 't44', 'd48'].map(id => `openExam('${id}')`));
+  expect(rows).toHaveLength(14);
+  expect(rows.map(r => r.getAttribute('onclick'))).toEqual(['t04', 't08', 'd12', 't16', 't20', 'd24', 't28', 't32', 'd36', 't40', 't44', 'd48', 'n5', 'n4'].map(id => `openExam('${id}')`));
   expect(text(rows[0].querySelector('.ex-row-kicker'))).toBe('Kis teszt · 30 perc');
   expect(text(rows[0].querySelector('.ex-row-title'))).toBe('1. teszt: 1–4. lecke');
   expect(text(rows[0].querySelector('.ex-row-sub'))).toBe('30 kérdés · még nem írtad meg');
@@ -45,8 +45,13 @@ it('Dolgozatok: lista, lobbi, beállítások, gyakorló és vizsga-mód, folytat
   expect(text(rows[2].querySelector('.ex-row-kicker'))).toBe('Nagy dolgozat · 60 perc');
   expect(text(rows[2].querySelector('.ex-row-sub'))).toBe('60 kérdés · még nem írtad meg');
   expect(rows[2].classList.contains('is-big')).toBe(true);
+  expect(text(rows[12].querySelector('.ex-row-kicker'))).toBe('Próbavizsga · 70 perc');
+  expect(text(rows[12].querySelector('.ex-row-sub'))).toBe('50 kérdés · még nem írtad meg');
+  expect(text(rows[13].querySelector('.ex-row-kicker'))).toBe('Próbavizsga · 90 perc');
+  expect(text(rows[13].querySelector('.ex-row-sub'))).toBe('60 kérdés · még nem írtad meg');
+  expect(rows[13].classList.contains('is-mock')).toBe(true);
   expect(text(body)).not.toMatch(/—|!/);
-  expect(text(body)).not.toContain('Próbavizsga');
+  expect(text(body.querySelector('.ex-intro'))).toContain('a két könyv végén egy-egy próbavizsga a JLPT mintájára');
 
   // A lobbi: amíg a leckék töltődnek, a Kezdés nem nyomható
   api.openExam('t04');
@@ -257,7 +262,7 @@ it('Dolgozatok: lista, lobbi, beállítások, gyakorló és vizsga-mód, folytat
   // Vissza: lobbi → lista → Modulok
   api.examScreenBack();
   expect(screen()).toBe('exam');
-  expect(body.querySelectorAll('.ex-row')).toHaveLength(12);
+  expect(body.querySelectorAll('.ex-row')).toHaveLength(14);
   expect(text(body.querySelector('.ex-row .ex-row-sub'))).toMatch(/^30 kérdés · 2 kitöltés · utoljára \d{4}\. \d\d\. \d\d\.$/);
   expect(text(body.querySelector('.ex-row .ex-row-score'))).toBe('93%');
   expect(body.querySelector('.ex-row .ex-row-score').getAttribute('aria-label')).toBe('Legjobb: 93%');

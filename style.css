@@ -5071,6 +5071,60 @@ details[open] > summary .pt-chev { transform: rotate(180deg); }
 .ex-rev-why { font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--text-2); }
 .ex-rev-meta { font-size: 12px; font-weight: 750; color: var(--text-3); }
 
+/* V13.165: a próbavizsga a listában, a részei a lobbiban, és a szünet két rész között */
+.ex-row.is-mock { border-color: color-mix(in oklab, var(--mod-indigo) 55%, var(--border)); }
+.ex-row.is-mock .ex-glyph { box-shadow: inset 0 0 0 1.5px var(--mod-indigo); }
+.ex-row.is-mock.is-passed .ex-glyph { box-shadow: inset 0 0 0 1.5px var(--primary-h); }
+.ex-part.is-head { background: var(--surface-2); }
+.ex-part.is-head .ex-part-name { font-weight: 900; }
+.ex-part.is-head .ex-part-n { color: var(--text); }
+.ex-part.is-head ~ .ex-part:not(.is-head) { padding-left: 28px; }
+.ex-break { gap: 8px; padding: 24px 18px 20px; }
+.ex-break-title { margin: 0; font-size: 22px; font-weight: 900; line-height: 1.25; color: var(--text); overflow-wrap: anywhere; }
+.ex-break-text { margin: 0; max-width: 46ch; }
+.ex-break-next {
+  width: 100%; display: grid; gap: 2px; margin-top: 10px; padding: 14px 16px; text-align: left;
+  border: 1px solid color-mix(in oklab, var(--mod-indigo) 35%, var(--border)); border-radius: 16px; background: var(--mod-indigo-bg);
+}
+.ex-break-next .wi-label { margin: 0; }
+.ex-break-next strong { font-size: 17px; font-weight: 900; line-height: 1.3; color: var(--text); overflow-wrap: anywhere; }
+.ex-break-meta { font-size: 14px; font-weight: 700; color: var(--text-2); font-variant-numeric: tabular-nums; }
+
+/* V13.165: a Statisztika Dolgozatok füle */
+#exam-stats { display: grid; gap: 14px; }
+.exs-empty { display: grid; justify-items: start; gap: 6px; padding: 18px 16px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); }
+.exs-empty-title { margin: 4px 0 0; font-size: 16px; font-weight: 900; color: var(--text); }
+.exs-empty .viz-empty { max-width: 62ch; padding: 0; }
+.exs-go, .exs-again { min-height: 44px; padding: 0 18px; border: 1.5px solid var(--primary-h); border-radius: 14px; background: var(--surface); color: var(--primary-h); font-weight: 900; }
+.exs-kpis { margin: 0; }
+.exs-card { display: grid; gap: 4px; padding-bottom: 16px; }
+.exs-card.is-big { border-color: color-mix(in oklab, var(--mod-indigo) 35%, var(--border)); }
+.exs-head { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; margin-bottom: 8px; }
+.exs-titles { min-width: 0; }
+.exs-titles .viz-title { margin: 0; overflow-wrap: anywhere; }
+.exs-titles .viz-note { margin-bottom: 0; }
+.exs-best { font-size: 20px; font-weight: 900; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.exs-best.is-ok { color: var(--success); }
+.exs-chart { min-width: 0; overflow: hidden; }
+.exs-chart svg { display: block; max-width: 100%; height: auto; }
+.exs-one { padding: 4px 0 8px; }
+.exs-card .detail-title { margin: 14px 0 6px; }
+.exs-again { justify-self: start; margin-top: 12px; }
+.exs-todo-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; padding-bottom: 10px; }
+.exs-todo-link {
+  min-width: 0; display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 8px; border: 1px solid var(--border); border-radius: 14px;
+  background: var(--surface); color: var(--text); font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 800; text-align: left; cursor: pointer;
+  transition: border-color 0.18s;
+}
+.exs-todo-link .ex-glyph { width: 32px; height: 32px; border-radius: 10px; font-size: 16px; }
+@media (hover: hover) { .exs-todo-link:hover { border-color: var(--primary-h); } .exs-again:hover, .exs-go:hover { background: var(--primary-dim); } }
+.exs-weak .ex-lesson-grid { padding-bottom: 10px; }
+/* keskeny kártyában a rész neve a sáv fölé kerül (különben a szó közepén törne) */
+@media (max-width: 520px) {
+  .exs-card .perf-row { grid-template-columns: minmax(0, 1fr) 44px; gap: 4px 12px; padding: 8px 0; }
+  .exs-card .perf-name { grid-column: 1 / -1; overflow-wrap: normal; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ex-row, .ex-lesson { transition: none; }
   .ex-row:active, .ex-lesson:active { transform: none; }

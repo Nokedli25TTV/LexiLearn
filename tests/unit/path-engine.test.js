@@ -26,8 +26,8 @@ const allOn = values => Object.fromEntries(Object.keys(values).map(k => [k, true
 const BAD = /—|!|"|\.\.\.|\p{Extended_Pictographic}/u;
 const READY = pathStepsReady();
 const EXAMS = ['t04', 't08', 'd12', 't16', 't20', 'd24', 'n5', 't28', 't32', 'd36', 't40', 't44', 'd48', 'n4'];
-// V13.164: a dolgozatok lépései megjelennek, a próbavizsgáké (n5, n4) a V13.165-től
-const SHOWN_EXAMS = EXAMS.filter(id => !['n5', 'n4'].includes(id));
+// V13.165: a dolgozatok lépései a próbavizsgákéval (n5, n4) együtt mind megjelennek
+const SHOWN_EXAMS = EXAMS;
 
 describe('Tanulási út: az adat', () => {
   it('296 lépés 53 fejezetben; minden lépés pontosan egy fejezetben, az út sorrendjében', () => {
@@ -49,10 +49,10 @@ describe('Tanulási út: az adat', () => {
     expect(PATH_STEPS.filter(s => s.level === 'zero').map(s => s.id)).toEqual(['l0-lesson', 'kana-hira', 'kana-kata']);
     expect(PATH_STEPS.filter(s => s.optional).map(s => s.id)).toEqual(EXAMS);
     PATH_STEPS.filter(s => s.module === 'exam').forEach(s => { expect(s.optional).toBe(true); expect(s.exam).toBe(s.id); });
-    // a dolgozatok a V13.164-től jelennek meg (a próbavizsgák a V13.165-től)
+    // a dolgozatok a V13.164-től jelennek meg, a próbavizsgák a V13.165-től: nincs rejtett lépés
     expect(PATH_READY_MODULES.has('exam')).toBe(true);
-    expect([...PATH_HIDDEN_STEPS]).toEqual(['n5', 'n4']);
-    expect(READY).toHaveLength(294);
+    expect([...PATH_HIDDEN_STEPS]).toEqual([]);
+    expect(READY).toHaveLength(296);
     expect(READY.filter(s => s.module === 'exam').map(s => s.id)).toEqual(SHOWN_EXAMS);
     expect(Object.keys(PATH_QUIZ_SCREEN).sort()).toEqual([...PATH_READY_MODULES].sort());
     expect(pathStepById('kana-hira')).toMatchObject({ module: 'kana', preset: { script: 'h' }, glyph: 'あ', title: 'Hiragana' });
@@ -162,7 +162,7 @@ describe('Tanulási út: a motor', () => {
   it('a nem kötelező lépés nem állítja meg az utat, és nem számít bele a haladásba', () => {
     const ready = new Set([...PATH_READY_MODULES, 'exam']);
     const v = pathView(store('zero'), {}, ready);
-    expect(v.rows).toHaveLength(294);
+    expect(v.rows).toHaveLength(296);
     expect(v.total).toBe(282);
     expect(v.rows.filter(r => r.optional).map(r => r.step.id)).toEqual(SHOWN_EXAMS);
     // minden kötelező kész: a dolgozat nem következő lépés, az út kész

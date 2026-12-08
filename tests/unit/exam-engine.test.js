@@ -1,5 +1,5 @@
 // V13.164: a dolgozatok adata és motorja (js/exam/data.js, js/exam/engine.js), a NihonCore dolgozataiból
-// (tools/import-exams.mjs). Az adat: 8 kis teszt, 4 nagy dolgozat, 2 próbavizsga (ez utóbbiak a V13.165-ig rejtve), a
+// (tools/import-exams.mjs). Az adat: 8 kis teszt, 4 nagy dolgozat, 2 próbavizsga (a V13.165-től látszanak), a
 // tanulási út lépéseivel egyező azonosítókkal. A motor: az ismétlés leckéi, a terv szerinti kérdésszám (hanggal és
 // hang nélkül), a kérdések a LexiLearn adatából (minden dolgozatnál a teljes kérdésszám, érvényes válaszlehetőségekkel,
 // ismétlődés nélkül, kb. 80% a saját leckékből), a beírt válasz ellenőrzése (kana, romaji, kanji, változat, kiejtés
@@ -41,9 +41,9 @@ describe('Dolgozatok: az adat', () => {
     expect(examById('t04')).toMatchObject({ title: '1. teszt: 1–4. lecke', lessons: ['l1', 'l2', 'l3', 'l4'] });
     expect(examById('n5')).toMatchObject({ level: 'N5', plan: { quiz: 10, listen: 14 }, parts: [{ minutes: 40 }, { minutes: 30, secs: ['listen'] }] });
     expect(examById('nincs')).toBeNull();
-    // a próbavizsgák a V13.165-ig rejtve
-    expect([...EXAM_HIDDEN]).toEqual(['n5', 'n4']);
-    expect(examsShown().map(e => e.id)).toEqual(['t04', 't08', 'd12', 't16', 't20', 'd24', 't28', 't32', 'd36', 't40', 't44', 'd48']);
+    // a próbavizsgák a V13.165-től látszanak: nincs rejtett dolgozat
+    expect([...EXAM_HIDDEN]).toEqual([]);
+    expect(examsShown().map(e => e.id)).toEqual(['t04', 't08', 'd12', 't16', 't20', 'd24', 't28', 't32', 'd36', 't40', 't44', 'd48', 'n5', 'n4']);
   });
 
   it('az ismétlés leckéi: a tanulási úton a dolgozat első leckéje előttiek, az előkészítő és a saját leckék nélkül', () => {

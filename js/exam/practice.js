@@ -1,8 +1,8 @@
-// LexiLearn – exam/practice.js (V13.164)
+// LexiLearn – exam/practice.js (V13.165)
 // A dolgozatok japán módban, a NihonCore Dolgozatok oldalából: a Gyakorlás Modulok nézetének alképernyője
 // (#screen-exam: a dolgozatok listája és egy dolgozat lobbija) és a kör (#screen-exam-quiz, fejléc és alsó menü nélkül).
-//   · Lista: a dolgozatok (kis teszt, nagy dolgozat) a fajtájukkal, idejükkel, kérdésszámukkal, a legjobb
-//     eredménnyel, a kitöltések számával és az utolsó nappal.
+//   · Lista: a dolgozatok (kis teszt, nagy dolgozat, a két könyv végén próbavizsga) a fajtájukkal, idejükkel,
+//     kérdésszámukkal, a legjobb eredménnyel, a kitöltések számával és az utolsó nappal.
 //   · Lobbi: a félbehagyott dolgozat (Folytatom, Eldobom), Mielőtt elkezded (hány lecke, ismétlés), Miből áll
 //     (részenként a kérdésszám, a leckék), a beállítások (vizsga-mód: időre, romaji, magyar segítség, hang), a korábbi
 //     eredmények (az utolsó öt, a legjobb, a változás az első óta), Kezdés.
@@ -10,13 +10,16 @@
 //     végén látszik, mi volt jó; gyakorló módban nincs idő, és minden kérdés után jön a magyarázat. Kérdések: négy
 //     válasz, mondat összerakása, beírás (romajival is: élőben kana). Ami az idő lejártáig nem került sorra,
 //     megválaszolatlan (hibának számít).
+//   · A próbavizsga (N5, N4) külön mért részekből áll (nyelvtan és olvasás, hallás): mindegyik a saját idejével indul,
+//     a lejárt idő csak az adott részt zárja le. A részek között szünet van: az óra áll, a következő rész a gombbal
+//     indul, és az előzőhöz nem lehet visszatérni. Hang nélkül a hallás rész kimarad (más kérdés nem kerül a helyére).
 //   · Az eredmény: eltalált kérdések és százalék (60%-tól megvan), az előző kitöltéshez mérve, az idő és a mód,
 //     részenként és leckénként (a gyenge leckék megnyithatók), a hibák a helyes válasszal, az olvasott szövegek
 //     fordítása; Hibáim újra (gyakorló módban, nem számít kitöltésnek), Megírom újra, Minden dolgozat (az útról nyitva
 //     Vissza az útra is).
 // Tárolás: a kitöltések a japán globalStats.exams-ben (legfeljebb 200, a statisztikával szinkronizál), a beállítások
 // a practiceOptions.exam-ben, a futó dolgozat az eszközön (localStorage, 7 napig: kilépés vagy újratöltés után a
-// lobbiból folytatható). Az óra a távollét alatt áll: kilépve, és akkor is, ha a lap csak háttérbe kerül (lezárt
+// lobbiból folytatható, a szünetben is). Az óra a távollét alatt és a szünetben áll: kilépve, és akkor is, ha a lap csak háttérbe kerül (lezárt
 // telefon, másik alkalmazás). A válaszok a napi naplóba kerülnek, és a nap tanult nap. A dolgozat a tanulási út nem
 // kötelező lépése: 60%-tól kész, akárhonnan nyílt meg.
 import { todayKey } from '../core/dates.js';
@@ -38,8 +41,9 @@ import { pathRecordInto, pathStepById } from '../path/engine.js';
 import { currentPathView, pathEndHtml, pathStore } from '../path/session.js';
 import {
   EXAM_PASS, EXAM_SECTIONS, EXAM_SEC_ORDER, EXAM_SEC_SHORT, buildExam, examAnswerText, examById, examCheckPuzzle, examCheckTyped, examCount,
-  examInputKana, examKindName, examLessonChip, examLessonName, examMinutes, examOptionRomaji, examPct, examPlanSummary, examPushAttempt,
-  EXAM_LESSON_ORDER, examReviewLessons, examRomaji, examsShown, examTally, examTrendText, examWeakLessons
+  examInputKana, examIsMock, examKindName, examLessonChip, examLessonName, examMinutes, examOptionRomaji, examParts, examPartMinutes, examPct,
+  examPlanSummary, examPushAttempt, EXAM_LESSON_ORDER, examReviewLessons, examRomaji, examRunMinutes, examRunParts, examsShown, examTally,
+  examTrendText, examWeakLessons
 } from './engine.js';
 
 const RUN_KEY = 'lexi_exam_run';
@@ -75,14 +79,16 @@ function setExamOpts(patch) {
 }
 
 // A futó dolgozat (eszköz-helyi): újratöltés, véletlen bezárás vagy kilépés után a lobbiból folytatható. Az óra a
-// távollét alatt áll: a hátralévő idő mentődik, nem a lejárat időpontja. A javító kör nem mentődik.
+// távollét alatt áll: a (rész) hátralévő ideje mentődik, nem a lejárat időpontja. Két rész között a szünet mentődik
+// (inBreak): a folytatás a szünetkártyáról indul. A javító kör nem mentődik.
 function saveRun() {
   if (!R || R.done || R.retry || !R.items.length) return;
   const now = R.pausedAt || Date.now(); // háttérben az óra áll: a megállás pillanatának állása mentődik
+  const upTo = R.inBreak ? R.breakTs || now : now; // a szünet ideje nem számít bele a kitöltés idejébe
   try {
     localStorage.setItem(RUN_KEY, JSON.stringify({
-      exam: R.exam.id, savedTs: Date.now(), examMode: R.examMode, score: R.score,
-      elapsedMs: now - R.startTs, leftMs: R.examMode ? Math.max(0, R.endTs - now) : 0,
+      exam: R.exam.id, savedTs: Date.now(), examMode: R.examMode, score: R.score, inBreak: !!R.inBreak,
+      elapsedMs: upTo - R.startTs, leftMs: R.examMode && !R.inBreak ? Math.max(0, R.endTs - now) : 0,
       items: R.items.map(({ picked, order, tray, ...it }) => it),
       results: R.results.map(({ item, ...r }) => ({ ...r, i: R.items.indexOf(item) }))
     }));
@@ -97,6 +103,12 @@ function loadRun(examId) {
   } catch (e) { return null; }
 }
 function clearRun() { try { localStorage.removeItem(RUN_KEY); } catch (e) { /* privát mód */ } }
+// a mentett kör két rész között áll-e (a szünetben, vagy az előző rész utolsó válasza után zárult be a lap)
+function runInBreak(st) {
+  const at = (st.results || []).length;
+  return !!st.inBreak || (at > 0 && at < st.items.length && (st.items[at].part || 0) !== (st.items[at - 1].part || 0));
+}
+const multiPart = items => new Set(items.map(it => it.part || 0)).size > 1;
 
 /* ── A dolgozat adatai (a leckék, a mondatok és a minták; a képernyő első megnyitásakor töltődnek be) ── */
 
@@ -171,10 +183,10 @@ function renderIndex(body, sub) {
     const best = mine.reduce((m, a) => Math.max(m, examPct(a.correct, a.total)), -1);
     const last = mine[mine.length - 1];
     return `
-      <button type="button" class="ex-row${ex.kind === 'big' ? ' is-big' : ''}${best >= PASS100 ? ' is-passed' : ''}" onclick="openExam('${ex.id}')">
+      <button type="button" class="ex-row${ex.kind === 'big' ? ' is-big' : examIsMock(ex) ? ' is-big is-mock' : ''}${best >= PASS100 ? ' is-passed' : ''}" onclick="openExam('${ex.id}')">
         <span class="ex-glyph" lang="ja" aria-hidden="true">${escHtml(ex.glyph)}</span>
         <span class="ex-row-text">
-          <span class="ex-row-kicker">${examKindName(ex)} · ${examMinutes(ex)} perc</span>
+          <span class="ex-row-kicker">${examKindName(ex)} · ${examMinutes(ex, planOpts(ex))} perc</span>
           <span class="ex-row-title">${escHtml(ex.title)}</span>
           <span class="ex-row-sub">${examCount(ex, planOpts(ex))} kérdés · ${mine.length ? `${mine.length} kitöltés · utoljára ${fmtDate(last.ts)}` : 'még nem írtad meg'}</span>
         </span>
@@ -183,7 +195,7 @@ function renderIndex(body, sub) {
       </button>`;
   }).join('');
   body.innerHTML = `
-    <p class="pf-text ex-intro">Négy leckénként egy kis teszt (30 perc), tizenkét leckénként egy nagy dolgozat (60 perc). Minden kitöltés más kérdésekből áll, és elmentődik: látod, mennyit fejlődtél.</p>
+    <p class="pf-text ex-intro">Négy leckénként egy kis teszt (30 perc), tizenkét leckénként egy nagy dolgozat (60 perc), a két könyv végén egy-egy próbavizsga a JLPT mintájára. Minden kitöltés más kérdésekből áll, és elmentődik: látod, mennyit fejlődtél.</p>
     <div class="ex-list">${rows}</div>`;
 }
 
@@ -217,13 +229,22 @@ function renderLobby(ex, body, sub) {
   }
   const plan = examPlanSummary(ex, planOpts(ex, o));
   const count = examCount(ex, planOpts(ex, o));
-  if (sub) sub.innerHTML = `<span>${examKindName(ex)}</span><span><b>${examMinutes(ex)}</b> perc</span><span><b>${count}</b> kérdés</span>`;
+  const mins = examMinutes(ex, planOpts(ex, o));
+  const mock = examIsMock(ex);
+  const lparts = examParts(ex, planOpts(ex, o)); // a próbavizsga részei (hang nélkül a hallás nélkül)
+  const multi = lparts.length > 1;
+  const partMins = lparts.map(pt => `${pt.minutes} perc`).join(' + ');
+  if (sub) sub.innerHTML = `<span>${examKindName(ex)}</span><span><b>${mins}</b> perc</span><span><b>${count}</b> kérdés</span>`;
   const saved = loadRun(ex.id);
+  const savedBreak = saved && runInBreak(saved);
+  const savedLeft = !saved ? '' : saved.examMode
+    ? (savedBreak ? ' · a következő rész előtt <span class="ex-nw">(vizsga-mód)</span>' : ` · ${fmtTime(saved.leftMs)} van hátra${multiPart(saved.items) ? ' a részből' : ''} <span class="ex-nw">(vizsga-mód)</span>`)
+    : `${savedBreak ? ' · a következő rész előtt' : ''} · <span class="ex-nw">gyakorló mód</span>`;
   const resume = !saved ? '' : `
     <section class="ex-resume" aria-labelledby="ex-resume-title">
       <div class="ex-resume-text">
         <p class="ex-resume-title" id="ex-resume-title">Félbehagyott dolgozatod van</p>
-        <p class="ex-resume-sub">${saved.results.length} / ${saved.items.length} kérdés megvan${saved.examMode ? ` · ${fmtTime(saved.leftMs)} van hátra <span class="ex-nw">(vizsga-mód)</span>` : ' · <span class="ex-nw">gyakorló mód</span>'}</p>
+        <p class="ex-resume-sub">${saved.results.length} / ${saved.items.length} kérdés megvan${savedLeft}</p>
       </div>
       <div class="ex-resume-actions">
         <button type="button" class="btn-quiet ex-resume-go" onclick="resumeExam()">Folytatom</button>
@@ -236,8 +257,14 @@ function renderLobby(ex, body, sub) {
         <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
       </button>
       <p class="pf-text cj-note" id="ex-${key}-text">${note}</p>`;
-  const parts = EXAM_SEC_ORDER.filter(s => plan[s] > 0).map(s => `
-        <li class="ex-part"><span class="ex-part-name">${EXAM_SECTIONS[s]}</span><span class="ex-part-n">${plan[s]} kérdés</span></li>`).join('');
+  const secRow = s => `
+        <li class="ex-part"><span class="ex-part-name">${EXAM_SECTIONS[s]}</span><span class="ex-part-n">${plan[s]} kérdés</span></li>`;
+  // a próbavizsgánál részenként: a rész neve és ideje, alatta a kérdésfajták
+  const parts = !ex.parts ? EXAM_SEC_ORDER.filter(s => plan[s] > 0).map(secRow).join('')
+    : lparts.map((pt, i) => `
+        <li class="ex-part is-head"><span class="ex-part-name">${i + 1}. rész: ${escHtml(pt.title)}</span><span class="ex-part-n">${pt.minutes} perc</span></li>${EXAM_SEC_ORDER.filter(s => pt.secs.includes(s) && plan[s] > 0).map(secRow).join('')}`).join('');
+  const timeText = o.examMode ? `${mins} perced van${multi ? ` (${partMins})` : ''}, és csak a végén látod, mit találtál el.` : 'Nincs idő, és minden kérdés után jön a magyarázat.';
+  const mockText = !mock ? '' : `${multi ? (o.examMode ? ' A részek ideje külön fut, és a következő részből nem lehet visszalépni: ahogy a valódi vizsgán.' : ' A részek között szünet van, és a következő részből nem lehet visszalépni.') : ''} A vizsga szókincs- és írásjegy-része itt nincs benne.`;
   let cta;
   if (!ready) {
     cta = _failed === ex.id
@@ -254,7 +281,7 @@ function renderLobby(ex, body, sub) {
     </section>
     <section class="pf-section" aria-labelledby="ex-before">
       <h2 class="pf-title" id="ex-before">Mielőtt elkezded</h2>
-      <p class="pf-text">${o.examMode ? `${examMinutes(ex)} perced van, és csak a végén látod, mit találtál el.` : 'Nincs idő, és minden kérdés után jön a magyarázat.'} Ha közben kilépsz, innen folytathatod. A dolgozathoz ${PASS100}% kell, és minden kitöltés más kérdésekből áll.</p>
+      <p class="pf-text">${timeText}${mockText} Ha közben kilépsz, innen folytathatod. ${mock ? 'A próbavizsgához' : 'A dolgozathoz'} ${PASS100}% kell, és minden kitöltés más kérdésekből áll.</p>
     </section>
     <section class="pf-section" aria-labelledby="ex-parts">
       <h2 class="pf-title" id="ex-parts">Miből áll</h2>
@@ -263,10 +290,10 @@ function renderLobby(ex, body, sub) {
     </section>
     <section class="pf-section" aria-labelledby="ex-settings">
       <h2 class="pf-title" id="ex-settings">Beállítások</h2>
-      ${toggle('examMode', 'Vizsga-mód: időre', `Fut az óra (${examMinutes(ex)} perc), és csak a végén látod, mit találtál el: mint a JLPT-n. Kikapcsolva nincs idő, és minden kérdés után jön a magyarázat.`)}
+      ${toggle('examMode', 'Vizsga-mód: időre', `Fut az óra (${multi ? `${partMins}, részenként külön` : `${mins} perc`}), és csak a végén látod, mit találtál el: mint a JLPT-n. Kikapcsolva nincs idő, és minden kérdés után jön a magyarázat.`)}
       ${toggle('romaji', 'Romaji segítség', 'A japán szavak alatt látszik az átírás. Kikapcsolva csak a kana és a kanji marad.')}
       ${toggle('hu', 'Magyar segítség', 'A mondatok alatt látszik a fordítás, ahol az nem maga a feladat.')}
-      ${toggle('audio', 'Hanggal', 'Van hallás rész: a mondatot meghallgatod. Kikapcsolva a hallás rész kimarad, a helyére olvasós kérdés kerül.')}
+      ${toggle('audio', 'Hanggal', `Van hallás rész: a mondatot meghallgatod. Kikapcsolva a hallás rész kimarad${mock ? '.' : ', a helyére olvasós kérdés kerül.'}`)}
     </section>
     <section class="pf-section" aria-labelledby="ex-history">
       <h2 class="pf-title" id="ex-history">Korábbi eredményeid</h2>
@@ -285,16 +312,17 @@ function examEntryHtml() {
   const atts = examAttempts();
   const shown = examsShown();
   const best = atts.reduce((m, a) => Math.max(m, examPct(a.correct, a.total)), 0);
+  const mins = shown.map(ex => examMinutes(ex));
   return moduleCardHtml({
     cls: 'exam-entry-btn', onclick: 'openExamScreen()', icon: '験', tone: 'indigo', phase: 'Időre is', title: 'Dolgozatok',
-    desc: 'Négy leckénként kis teszt, tizenkét leckénként nagy dolgozat.',
-    meta: atts.length ? `${atts.length} kitöltés · legjobb ${best}%` : `${shown.length} dolgozat · 30 vagy 60 perc`
+    desc: 'Kis tesztek, nagy dolgozatok és két JLPT-próbavizsga.',
+    meta: atts.length ? `${atts.length} kitöltés · legjobb ${best}%` : `${shown.length} dolgozat · ${Math.min(...mins)}–${Math.max(...mins)} perc`
   });
 }
 
 /* ── A kör ────────────────────────────────────────────────── */
 
-let R = null; // { exam, items, idx, results, startTs, endTs, timer, examMode, retry, score, done, cur, origin, opts }
+let R = null; // { exam, items, idx, results, startTs, endTs, timer, examMode, retry, score, done, cur, origin, opts, parts, inBreak, breakTs, pausedAt }
 
 function startExam() {
   const ex = _view.exam ? examById(_view.exam) : null;
@@ -303,8 +331,9 @@ function startExam() {
   const items = buildExam(ex, examCtx(), { audio: o.audio });
   if (!items.length) { showToast('Ehhez a dolgozathoz most nincs kérdés.'); return false; }
   clearRun(); // új kitöltés: a korábbi félbehagyott lezárul
-  R = { exam: ex, items, idx: 0, results: [], score: 0, examMode: o.examMode, retry: false, origin: _view.origin, done: false, startTs: Date.now() };
-  R.endTs = R.examMode ? R.startTs + examMinutes(ex) * 60000 : 0;
+  R = { exam: ex, items, idx: 0, results: [], score: 0, examMode: o.examMode, retry: false, origin: _view.origin, done: false, startTs: Date.now(), inBreak: false };
+  // az óra részenként indul (részek nélkül a dolgozat teljes idejével)
+  R.endTs = R.examMode ? R.startTs + examPartMinutes(ex, items[0].part || 0) * 60000 : 0;
   beginRun();
   saveRun();
   return true;
@@ -319,7 +348,10 @@ function resumeExam() {
     origin: _view.origin, done: false, startTs: Date.now() - (st.elapsedMs || 0)
   };
   R.idx = R.results.length;
-  R.endTs = R.examMode ? Date.now() + (st.leftMs || 0) : 0;
+  // két rész között maradt abba: a következő rész a szünetkártyáról indul (az óra addig áll)
+  R.inBreak = runInBreak(st);
+  R.breakTs = R.inBreak ? Date.now() : 0;
+  R.endTs = R.examMode && !R.inBreak ? Date.now() + (st.leftMs || 0) : 0;
   beginRun();
   return true;
 }
@@ -330,7 +362,7 @@ function startRetry(items) {
   const ex = R.exam;
   R = {
     exam: ex, items: items.map(({ picked, order, tray, ...it }) => ({ ...it, ...(it.options ? { options: shuffle(it.options) } : {}) })),
-    idx: 0, results: [], score: 0, examMode: false, retry: true, origin: R.origin, done: false, startTs: Date.now(), endTs: 0
+    idx: 0, results: [], score: 0, examMode: false, retry: true, origin: R.origin, done: false, startTs: Date.now(), endTs: 0, inBreak: false
   };
   beginRun();
 }
@@ -338,12 +370,13 @@ function examRetry() { if (R?.wrong?.length) startRetry(R.wrong.map(r => r.item)
 
 function beginRun() {
   R.opts = examOpts();
+  R.parts = R.retry ? [] : examRunParts(R.exam, R.items); // a javító körben nincsenek részek
   showScreen('examquiz');
   $('screen-exam-quiz')?.classList.remove('is-end');
   clearInterval(R.timer);
-  if (R.examMode) R.timer = setInterval(tick, 1000);
+  if (R.examMode && !R.inBreak) R.timer = setInterval(tick, 1000);
   tick();
-  if (R.idx >= R.items.length) finish(false); else renderCard();
+  if (R.idx >= R.items.length) finish(false); else if (R.inBreak) showBreak(false); else renderCard();
 }
 function tick() {
   if (!R) return;
@@ -352,9 +385,68 @@ function tick() {
     if (v) { v.textContent = `Helyes: ${R.results.filter(r => r.correct).length}`; v.classList.remove('is-low'); }
     return;
   }
+  if (R.inBreak) { if (v) { v.textContent = '–'; v.classList.remove('is-low'); } return; } // két rész között az óra áll
   const left = R.endTs - (R.pausedAt || Date.now());
   if (v) { v.textContent = fmtTime(left); v.classList.toggle('is-low', left <= LOW_MS); }
-  if (left <= 0 && !R.done && !R.pausedAt) finish(true);
+  if (left <= 0 && !R.done && !R.pausedAt) timeUp();
+}
+// Lejárt az idő. Részekre bontott vizsgánál csak az a rész zárul le: ami belőle nem került sorra, megválaszolatlan
+// (hibának számít), és jön a szünet, utána a következő rész a saját idejével.
+function timeUp() {
+  const cur = R.items[R.idx]?.part || 0;
+  let end = R.idx;
+  while (end < R.items.length && (R.items[end].part || 0) === cur) end++;
+  if (R.retry || end >= R.items.length) { finish(true); return; }
+  for (let i = R.results.length; i < end; i++) pushTimeout(R.items[i]);
+  R.idx = end;
+  showBreak(true);
+}
+// Két rész között: az óra áll, a következő rész a gombbal indul; az előzőhöz nem lehet visszatérni. A szünet ideje
+// nem számít bele a kitöltés idejébe.
+function showBreak(wasTimeUp) {
+  if (!R.inBreak) R.breakTs = Date.now();
+  R.inBreak = true;
+  clearInterval(R.timer);
+  R.timer = null;
+  R.endTs = 0;
+  R.cur = null;
+  speakWord('');
+  saveRun();
+  updateBar();
+  tick();
+  const ex = R.exam;
+  const it = R.items[R.idx];
+  const prevIt = R.items[R.idx - 1];
+  const pt = R.parts.find(p => p.i === (it.part || 0));
+  const prev = prevIt ? ex.parts?.[prevIt.part || 0] : null;
+  $('exq-body').innerHTML = `
+    <section class="kq-card ex-card ex-break" aria-labelledby="exq-break-title">
+      <p class="kq-kind">${wasTimeUp ? 'Lejárt az idő' : 'Rész vége'}</p>
+      <h2 class="ex-break-title" id="exq-break-title">${prev ? `Vége: ${escHtml(prev.title)}` : 'Vége az előző résznek'}</h2>
+      <p class="pf-text ex-break-text">${wasTimeUp ? 'Ami nem került sorra, az megválaszolatlan marad. ' : ''}Ehhez a részhez már nem lehet visszatérni. Ha készen állsz, indítsd el a következőt${R.examMode ? ': az óra akkor indul újra.' : '.'}</p>
+      <div class="ex-break-next">
+        <span class="wi-label">Következik</span>
+        <strong>${(it.part || 0) + 1}. rész: ${escHtml(pt?.title || '')}</strong>
+        <span class="ex-break-meta">${pt?.count || 0} kérdés${R.examMode && pt ? ` · ${pt.minutes} perc` : ''}</span>
+      </div>
+    </section>
+    <div class="next-bar"><button class="next-btn" id="exq-part-start" onclick="examStartPart()">A következő rész indítása ${ARROW}</button></div>`;
+  if (typeof window !== 'undefined') window.scrollTo?.(0, 0);
+  setTimeout(() => $('exq-part-start')?.focus({ preventScroll: true }), 30);
+}
+// A következő rész indítása a szünetkártyáról: az óra a rész saját idejével indul
+function examStartPart() {
+  if (!R || R.done || !R.inBreak || R.pausedAt) return;
+  const now = Date.now();
+  R.startTs += Math.max(0, now - (R.breakTs || now));
+  R.inBreak = false;
+  R.breakTs = 0;
+  R.endTs = R.examMode ? now + examPartMinutes(R.exam, R.items[R.idx].part || 0) * 60000 : 0;
+  clearInterval(R.timer);
+  if (R.examMode) R.timer = setInterval(tick, 1000);
+  tick();
+  saveRun();
+  renderCard();
 }
 // A lap háttérbe kerülésekor (lezárt telefon, másik alkalmazás vagy fül) az óra megáll: a megállás pillanata
 // rögzül, az óra leáll, és a dolgozat elmentődik (a hátralévő idővel). Visszatéréskor az óra a megállás óta eltelt
@@ -370,6 +462,8 @@ function resumeExamClock() {
   if (!R || R.done || !R.pausedAt) return;
   const away = Math.max(0, Date.now() - R.pausedAt);
   R.pausedAt = 0;
+  // a szünetben az óra amúgy is áll: a szünet ideje (a távollétet is beleértve) a következő rész indításakor esik ki
+  if (R.inBreak) { tick(); return; }
   R.startTs += away;
   if (R.examMode) {
     R.endTs += away;
@@ -396,7 +490,7 @@ function updateBar() {
   const count = $('exq-count');
   if (count) count.textContent = `${Math.min(R.idx + 1, n)} / ${n}`;
   const sec = $('exq-sec');
-  if (sec) sec.textContent = it ? `${EXAM_SEC_SHORT[it.sec]}${R.retry ? ' · Hibáim újra' : ''}` : '';
+  if (sec) sec.textContent = !it ? '' : R.inBreak ? 'Szünet' : `${R.parts?.length > 1 ? `${(it.part || 0) + 1}. rész · ` : ''}${EXAM_SEC_SHORT[it.sec]}${R.retry ? ' · Hibáim újra' : ''}`;
 }
 
 const kindLine = it => `${EXAM_SECTIONS[it.sec]}${it.lesson ? ` · ${examLessonName(it.lesson)}` : ''}`;
@@ -660,6 +754,8 @@ function examNext() {
   if (!R || R.done || !R.cur?.done) return;
   R.idx++;
   if (R.idx >= R.items.length) { finish(false); return; }
+  // új, külön mért rész kezdődik: előbb szünet (a javító körben nincsenek részek)
+  if (!R.retry && (R.items[R.idx].part || 0) !== (R.items[R.idx - 1].part || 0)) { showBreak(false); return; }
   renderCard();
 }
 
@@ -670,6 +766,7 @@ const pushTimeout = it => R.results.push({ key: it.key, sec: it.sec, lesson: it.
 function finish(timeUp) {
   if (!R || R.done) return;
   R.done = true;
+  R.inBreak = false;
   clearInterval(R.timer);
   speakWord('');
   // ami az idő lejártáig nem került sorra, az megválaszolatlan (hibának számít)
@@ -685,7 +782,7 @@ function finish(timeUp) {
   const ex = R.exam;
   const att = {
     id: `e${Date.now()}${Math.random().toString(36).slice(2, 7)}`, ts: Date.now(), exam: ex.id, kind: ex.kind,
-    examMode: !!R.examMode, timeUp: !!timeUp, durationMs, limitMs: R.examMode ? examMinutes(ex) * 60000 : 0,
+    examMode: !!R.examMode, timeUp: !!timeUp, durationMs, limitMs: R.examMode ? examRunMinutes(ex, R.items) * 60000 : 0,
     total, correct, sections, lessons, opts: { romaji: !!R.opts.romaji, hu: !!R.opts.hu, audio: !!R.opts.audio },
     wrong: R.wrong.slice(0, 60).map(r => ({ k: r.key, s: r.sec, l: r.lesson, c: r.errorCode }))
   };
@@ -746,7 +843,11 @@ function showSummary(att, timeUp, pathHtml) {
   const wrong = R.wrong;
   const readIds = [];
   R.items.forEach(it => { if (it.kind === 'passage' && !readIds.includes(it.lesson) && passageOf(it)) readIds.push(it.lesson); });
-  const note = (passed ? 'A dolgozathoz 60% kell: megvan.' : 'A dolgozathoz 60% kell. Nézd át a hibáidat, és írd meg újra: más kérdéseket kapsz.')
+  const mock = examIsMock(ex);
+  const note = (mock
+    ? (passed ? `A próbavizsgához itt ${PASS100}% kell: megvan. A valódi vizsgán a részekben külön is el kell érni egy minimumot: nézd meg lent, melyik részed a leggyengébb.`
+      : `A próbavizsgához itt ${PASS100}% kell. Nézd át a hibáidat és a gyengébb leckéket, aztán írd meg újra: más kérdéseket kapsz.`)
+    : passed ? `A dolgozathoz ${PASS100}% kell: megvan.` : `A dolgozathoz ${PASS100}% kell. Nézd át a hibáidat, és írd meg újra: más kérdéseket kapsz.`)
     + (prevP !== null ? ` Az előző kitöltésed ${prevP}% volt${p > prevP ? `: +${p - prevP} százalékpont.` : p < prevP ? '.' : ', most is annyi.'}` : '');
   const lessonKeys = Object.keys(att.lessons).sort((a, b) => EXAM_LESSON_ORDER.indexOf(a) - EXAM_LESSON_ORDER.indexOf(b));
   // a fő gomb a Hibáim újra (hibátlanul a Megírom újra), alatta egy sorban a többi; az út csak az útról nyitva
@@ -757,7 +858,7 @@ function showSummary(att, timeUp, pathHtml) {
   $('exq-body').innerHTML = `
     <div class="round-end gq-end ex-end">
       <header class="re-head">
-        <h1 class="re-title">${timeUp ? 'Lejárt az idő' : passed ? 'Megvan a dolgozat' : 'Ez most még nem lett meg'}</h1>
+        <h1 class="re-title">${timeUp ? 'Lejárt az idő' : passed ? (mock ? 'Megvan a próbavizsga' : 'Megvan a dolgozat') : 'Ez most még nem lett meg'}</h1>
         <p class="re-subtitle">${escHtml(ex.title)}</p>
       </header>
       ${pathHtml}
@@ -862,6 +963,6 @@ if (typeof document !== 'undefined') {
 
 export {
   discardExamRun, examAgain, examDontKnow, examEntryHtml, examInput, examKey, examMove, examNext, examOnScreen, examPick, examPlay, examQuizState,
-  examReload, examRetry, examScreenBack, examShowText, examSubmit, examToList, examToPath, finish as finishExam, loadExamData, openExam,
+  examReload, examRetry, examScreenBack, examShowText, examStartPart, examSubmit, examToList, examToPath, finish as finishExam, loadExamData, openExam,
   openExamLesson, openExamScreen, quitExamQuiz, renderExamScreen, resumeExam, startExam, toggleExamSetting
 };

@@ -1,8 +1,9 @@
-// LexiLearn – exam/engine.js (V13.164)
+// LexiLearn – exam/engine.js (V13.164, próbavizsgák: V13.165)
 // A dolgozatok motorja, a NihonCore dolgozat-oldalának logikája 1:1-ben (tiszta: nincs DOM, nincs mentés; a nevek
 // exam… előtaggal, mert a tesztkörnyezet minden modul exportját egy helyre gyűjti).
 //   · Kis teszt 4 leckénként (30 perc, 30 kérdés), nagy dolgozat 12 leckénként (60 perc, 60 kérdés); a próbavizsga
-//     (kind: 'mock') saját tervet (plan) és külön mért részeket (parts) hoz (a felülete a V13.165-ben jön).
+//     (kind: 'mock', N5 és N4) saját tervet (plan) és külön mért részeket (parts) hoz: a kérdések a részük szerint
+//     (it.part), a részek ideje külön fut; hang nélkül a csak hallásból álló rész kimarad, és nem kerül a helyére más.
 //   · A kérdések kitöltésenként a leckék anyagából állnak össze, azonos arányokkal: kb. 80% a dolgozat saját
 //     leckéiből, 20% a korábbiakból (a tanulási út sorrendjében a dolgozat első leckéje előttiek, az előkészítő nélkül).
 //   · Részek: gram (nyelvtan és mondatértés), part (partikulák és mondatépítés), write (ragozás és beírás), read
@@ -40,8 +41,8 @@ export const EXAM_PLAN = {
 };
 const REVIEW_SHARE = 0.2;
 export const EXAM_KIND_NAME = { quick: 'Kis teszt', big: 'Nagy dolgozat', mock: 'Próbavizsga' };
-// A próbavizsgák felülete a V13.165-ben jön: addig nem jelennek meg
-export const EXAM_HIDDEN = new Set(['n5', 'n4']);
+// V13.164-ben a próbavizsgák rejtve voltak; V13.165 óta minden dolgozat látszik (a halmaz a rejtéshez megmarad)
+export const EXAM_HIDDEN = new Set();
 
 const BY_ID = new Map(EXAMS.map(e => [e.id, e]));
 export const examById = id => BY_ID.get(id) || null;
@@ -435,6 +436,15 @@ export function examPlanSummary(ex, { audio = true, passages = true } = {}) {
 export const examParts = (ex, { audio = true } = {}) => (ex.parts || []).filter(pt => audio || pt.secs.join() !== 'listen');
 export const examMinutes = (ex, o = {}) => (ex.parts ? examParts(ex, o).reduce((s, pt) => s + pt.minutes, 0) : ex.minutes || (ex.kind === 'big' ? 60 : 30));
 export const examCount = (ex, o = {}) => Object.values(examPlanSummary(ex, o)).reduce((a, v) => a + v, 0);
+// egy rész ideje percben (részek nélkül a dolgozat ideje)
+export const examPartMinutes = (ex, i) => (ex.parts ? ex.parts[i]?.minutes || 0 : examMinutes(ex));
+// egy kitöltés részei a kérdései szerint (hang nélkül a hallás rész nincs benne): { i, title, minutes, count }
+export function examRunParts(ex, items) {
+  const idx = [...new Set(items.map(it => it.part || 0))].sort((a, b) => a - b);
+  return idx.map(i => ({ i, title: ex.parts?.[i]?.title || '', minutes: examPartMinutes(ex, i), count: items.filter(it => (it.part || 0) === i).length }));
+}
+// a kitöltés időkerete percben: a benne lévő részek ideje összesen
+export const examRunMinutes = (ex, items) => examRunParts(ex, items).reduce((s, p) => s + p.minutes, 0);
 
 /* ── A válasz ellenőrzése ─────────────────────────────────── */
 
