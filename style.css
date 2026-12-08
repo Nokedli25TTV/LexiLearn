@@ -4874,14 +4874,15 @@ details[open] > summary .pt-chev { transform: rotate(180deg); }
 .path-step-desc { font-size: 13px; font-weight: 600; line-height: 1.35; color: var(--text-2); overflow-wrap: anywhere; }
 .path-step-meta { font-size: 12px; font-weight: 800; color: var(--text-3); }
 .path-step .path-glyph { background: var(--surface-2); color: var(--text-2); }
-.path-step.is-done .path-glyph { background: var(--primary-dim); color: var(--primary-h); }
+/* a csempe alatt fut az idővonal: a halvány (sötétben áttetsző) színek a felületre rétegezve, hogy ne lássék át */
+.path-step.is-done .path-glyph { background: linear-gradient(var(--primary-dim), var(--primary-dim)), var(--surface); color: var(--primary-h); }
 .path-step.is-done .path-step-meta { color: var(--success); }
 .path-step.is-next .path-step-btn { border-color: color-mix(in oklab, var(--accent) 60%, transparent); background: color-mix(in oklab, var(--accent-dim) 60%, transparent); }
 .path-step.is-next .path-glyph { background: var(--accent); color: var(--on-strong); }
 .path-step.is-next .path-step-meta { color: var(--accent-h); }
 .path-step.is-skipped .path-step-title, .path-step.is-skipped .path-step-desc { color: var(--text-3); }
 .path-step.is-skipped .path-glyph { opacity: 0.6; }
-.path-step.is-optional .path-glyph { background: none; border: 1.5px dashed var(--border); }
+.path-step.is-optional .path-glyph { background: var(--surface); border: 1.5px dashed var(--border); }
 
 .path-foot { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0 8px; }
 .path-level { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 10px; font-size: 13px; font-weight: 650; color: var(--text-2); text-align: center; }
