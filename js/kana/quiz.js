@@ -14,7 +14,8 @@
 // visszajelzés azt is megmondja, mi volt, amit választottál vagy beírtál (A tsu a ツ olvasata.).
 import { fmtDuration } from '../core/dates.js';
 import { escHtml } from '../core/util.js';
-import { showScreen } from '../ui/screens.js';
+import { setMode, showScreen } from '../ui/screens.js';
+import { pathActive, pathRoundEnd } from '../path/session.js';
 import { showToast } from '../ui/toast.js';
 import { initWriting, isWritingCorrect, resetWritingOutline, writingPadHtml } from '../practice/writing.js';
 import { SCRIPTS, distractorPool, isAccepted, isWritable, kanaOf, kanaReaderOf, normRomaji, rowOf } from './data.js';
@@ -36,8 +37,8 @@ const $ = id => document.getElementById(id);
 
 /* ── Indítás ─────────────────────────────────────────────── */
 
-function startKanaRound() {
-  const opts = kanaOpts();
+function startKanaRound(over = null) {
+  const opts = over ? { ...kanaOpts(), ...over } : kanaOpts(); // V13.163: a tanulási út lépése (a mentett beállítások érintetlenek)
   const items = buildQuestions(opts);
   if (!items.length) { showToast('Válassz ki legalább egy kanát.'); return false; }
   return runRound(items, opts.input);
@@ -388,11 +389,12 @@ function finishRound() {
   const fill = $('kq-fill');
   if (fill) fill.style.transform = 'scaleX(1)';
   $('screen-kana-quiz')?.classList.add('is-end');
+  const path = pathRoundEnd('kana', correct, total); // V13.163: a tanulási út lépésének eredménye
   const actions = wrong
     ? `<button class="cta-learn cta-compact" onclick="kanaRetryWrong()"><span class="cta-main">Hibásak újra · ${misses.length} kérdés</span></button>
-       <button class="btn-quiet" onclick="kanaNewRound()">Új kör</button>
+       <button class="btn-quiet" onclick="${path.active ? 'pathStepAgain()' : 'kanaNewRound()'}">Új kör</button>
        <button class="btn-quiet" onclick="kanaQuizDone()">Vissza</button>`
-    : `<button class="cta-learn cta-compact" onclick="kanaNewRound()"><span class="cta-main">Új kör</span></button>
+    : `<button class="cta-learn cta-compact" onclick="${path.active ? 'pathStepAgain()' : 'kanaNewRound()'}"><span class="cta-main">Új kör</span></button>
        <button class="btn-quiet" onclick="kanaQuizDone()">Vissza</button>`;
   $('kq-body').innerHTML = `
     <div class="round-end kana-end">
@@ -400,6 +402,7 @@ function finishRound() {
         <h1 class="re-title">${!total ? 'Átrajzolás' : wrong ? 'Kör vége' : 'Hibátlan kör'}</h1>
         <p class="re-subtitle">${escHtml(scripts)} · ${escHtml(dirs)} · ${total} kérdés${traced}</p>
       </header>
+      ${path.html}
       ${total ? `
       <section class="goal re-score${p === 1 ? ' is-done' : ''}" aria-label="Pontosság">
         <div class="goal-head"><span class="goal-label">Pontosság</span><span class="goal-count"><strong>${Math.round(p * 100)}%</strong> helyes</span></div>
@@ -435,15 +438,19 @@ function kanaRetryWrong() {
   runRound(kanaWithBoards(shuffle(Q.misses)), Q.input, { again: Q.again, back: Q.back }); // a párosítás hibásai újra táblán
 }
 function kanaNewRound() { if (Q?.again) Q.again(); else startKanaRound(); }
-function kanaQuizDone() { const back = Q?.back || 'dashboard'; Q = null; showScreen(back); }
+// V13.163: a tanulási út lépéséről indított kör után vissza a japán módba, az útra
+function leaveKanaQuiz(back) {
+  Q = null;
+  if (pathActive('kana')) { setMode('japanese'); showScreen('path'); return; }
+  showScreen(back);
+}
+function kanaQuizDone() { leaveKanaQuiz(Q?.back || 'dashboard'); }
 
 // Kilépés a kör közben: az eddigi válaszok megmaradnak
 function quitKanaQuiz() {
   clearTimeout(_timer);
   if (Q && !Q.saved && Q.answers.length && !$('screen-kana-quiz')?.classList.contains('is-end')) saveRound();
-  const back = Q?.back || 'dashboard';
-  Q = null;
-  showScreen(back);
+  leaveKanaQuiz(Q?.back || 'dashboard');
 }
 
 const kanaQuizState = () => Q;

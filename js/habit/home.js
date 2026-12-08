@@ -16,6 +16,7 @@ import { weekHomeRowHtml } from '../stats/week.js';
 import { leechHomeRowHtml, lessonHardWords } from '../features/leeches.js';
 import { lessonTestHomeRowHtml } from '../practice/lesson-test.js';
 import { renderKanaHome } from '../kana/views.js';
+import { renderPathHome } from '../path/view.js';
 
 /* ── KEZDŐLAP ─────────────────────────────────────────── */
 // V13.156: új felépítés (a felhasználó terve szerint): egy kérdésre felel, mit érdemes most tanulni.
@@ -98,6 +99,7 @@ function renderHome() {
       `<span><b>${newDone} / ${goal}</b> új ${unit}</span>`;
   }
   renderCurrentLesson();
+  renderPathHome(); // V13.163: a tanulási út kártyája (japán módban)
 
   // ── Fő cselekvések ──
   // V13.5: előbb az esedékes ismétlés (korall fő gomb), utána az új szavak (másodlagos, a haladás halvány zöldjén).

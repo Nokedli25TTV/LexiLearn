@@ -22,6 +22,8 @@ import { renderPatternsScreen } from '../patterns/practice.js';
 import { renderProductionScreen } from '../production/practice.js';
 import { renderMasuScreen } from '../masu/practice.js';
 import { setPracticeViewValue } from '../features/practice-views.js';
+import { pathOnScreen } from '../path/session.js';
+import { renderPathScreen } from '../path/view.js';
 
 /* ══════════════════════════════════════════════════════
    MÓD VÁLTÁSA ÉS ZÁSZLÓK CSERÉJE
@@ -75,6 +77,7 @@ function setMode(mode, isInit = false) {
     if (active === 'productionquiz') openPracticeModules();
     if (active === 'masu') renderMasuScreen(); // V13.161
     if (active === 'masuquiz') openPracticeModules();
+    if (active === 'path') { if (mode === 'japanese') renderPathScreen(); else showScreen('home'); } // V13.163: az út csak japán módban
   }
 }
 
@@ -107,13 +110,15 @@ const SCREENS = {
   production: 'screen-production', // V13.160: Szabad fordítás (a Gyakorlás alatt)
   productionquiz: 'screen-production-quiz', // V13.160: a Szabad fordítás köre (fejléc és alsó menü nélkül)
   masu: 'screen-masu', // V13.161: Alap igék (a Gyakorlás alatt)
-  masuquiz: 'screen-masu-quiz' // V13.161: az Alap igék köre (fejléc és alsó menü nélkül)
+  masuquiz: 'screen-masu-quiz', // V13.161: az Alap igék köre (fejléc és alsó menü nélkül)
+  path: 'screen-path' // V13.163: a tanulási út (a Kezdőlap alatt)
 };
 // A modulok alképernyői a Gyakorlás alatt (V13.155: a Modulok nézetből nyílnak, és oda térnek vissza)
-const NAV_PARENT = { goal: 'stats', week: 'stats', lessons: 'dashboard', grammar: 'dashboard', kanasel: 'dashboard', conj: 'dashboard', counter: 'dashboard', datetime: 'dashboard', sentence: 'dashboard', listening: 'dashboard', patterns: 'dashboard', production: 'dashboard', masu: 'dashboard' };
+const NAV_PARENT = { goal: 'stats', week: 'stats', lessons: 'dashboard', grammar: 'dashboard', kanasel: 'dashboard', conj: 'dashboard', counter: 'dashboard', datetime: 'dashboard', sentence: 'dashboard', listening: 'dashboard', patterns: 'dashboard', production: 'dashboard', masu: 'dashboard', path: 'home' };
 
 function showScreen(name) {
   const key = SCREENS[name] ? name : 'home';
+  pathOnScreen(key); // V13.163: a tanulási út lépésének munkamenete a kör képernyőjén kívül véget ér
   closeLibraryOverlays();
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   const target = document.getElementById(SCREENS[key]);
@@ -151,6 +156,7 @@ function showScreen(name) {
   if (key === 'patterns') renderPatternsScreen();
   if (key === 'production') renderProductionScreen();
   if (key === 'masu') renderMasuScreen();
+  if (key === 'path') renderPathScreen();
 }
 
 // V13.155: a Gyakorlás fül Modulok nézete (a modulok vissza gombja és a körből kilépés ide visz)

@@ -42,10 +42,31 @@ export function particleSolvable(s) {
 }
 
 // opts: { level, mode, fn: { Affirmative: true, … }, tense: { … }, reg: { … } }
+// V13.163: a tanulási út lépése (a NihonCore matchesIdRanges és matchesParticleFocus szabálya). Felsorolt mondatoknál
+// (ids) pontosan azok; különben a leckéhez kötött mondat (lesson mező) nem kerül a körbe (az csak a saját lépésében jön
+// elő), az idRanges az s_n5_NNN mondatok tartománya, a particlesOnly: minden partikula ezek közül, a particlesAny:
+// legalább egy ezek közül
+export function sentenceStepMatch(s, step) {
+  if (!step) return true;
+  if (step.ids) return step.ids.includes(s.id);
+  if (s.lesson) return false;
+  if (step.idRanges) {
+    const m = /^s_n5_(\d+)$/.exec(s.id || '');
+    if (!m) return false;
+    const n = Number(m[1]);
+    if (!step.idRanges.some(([a, b]) => n >= a && n <= b)) return false;
+  }
+  const ps = (s.tokens || []).filter(t => t.type === 'particle').map(t => t.jp);
+  if (step.particlesOnly && !(ps.length && ps.every(p => step.particlesOnly.includes(p)))) return false;
+  if (step.particlesAny && !ps.some(p => step.particlesAny.includes(p))) return false;
+  return true;
+}
+
 export function filterSentences(list, opts) {
   return (list || []).filter(s => {
     if (s.level !== opts.level) return false;
     if (opts.mode === 'particles' && !particleSolvable(s)) return false;
+    if (opts.step && !sentenceStepMatch(s, opts.step)) return false;
     if (!opts.fn[sentenceFunction(s)]) return false;
     if (!opts.tense[s.metadata.tense]) return false;
     if (!opts.reg[s.metadata.register]) return false;

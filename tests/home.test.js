@@ -25,7 +25,7 @@ it('Kezdőlap: sorrend, Napi cél, fő gombok, tömör lecke, Továbbiak', async
   api.showScreen('home');
   const home = doc.querySelector('#screen-home .home');
   expect([...home.children].map(el => el.id || el.className))
-    .toEqual(['home-hello', 'home-goal', 'home-actions', 'home-current-lesson', 'home-more']);
+    .toEqual(['home-hello', 'home-goal', 'home-actions', 'home-current-lesson', 'home-path', 'home-more']);
 
   // Fejléc: üdvözlés, egy rövid mondat, jobbra a konzisztencia jelvénye SVG lánggal
   expect(doc.getElementById('home-greeting').tagName).toBe('H1');

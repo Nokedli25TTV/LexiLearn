@@ -29,6 +29,7 @@ import {
   PROD_LEVEL_ORDER, PROD_PTS, PROD_SOURCES, PROD_VERDICT_ORDER, PROD_VERDICTS, prodAcceptGain, prodCountFor, prodDiagnose, prodDontKnowDiag,
   prodFromRomaji, prodIsCorrect, prodIsKanaDominant, prodPickRound, prodPool, prodPoolCounts
 } from './engine.js';
+import { pathActive, pathRoundEnd } from '../path/session.js';
 
 const ROUNDS_KEPT = 40;
 const COUNTS = [3, 6, 10, 20];
@@ -239,9 +240,9 @@ function productionEntryHtml() {
 
 let R = null;
 
-function startProductionRound() {
+function startProductionRound(over = null) {
   if (!isJa() || !loaded()) return false;
-  const o = pdOpts();
+  const o = over ? { ...pdOpts(), ...over } : pdOpts(); // V13.163: a tanulási út lépése a saját beállításokat felülírja (mentés nélkül)
   const cards = buildProductionRound(o);
   if (!cards.length) { showToast('Nincs mondat ezen a szinten.'); return false; }
   return run(cards, o);
@@ -474,11 +475,12 @@ function finish() {
     <li class="re-err gq-end-row"><span class="re-err-word"><span lang="ja">${escHtml(card.kana)}</span><span class="re-err-kind">JLPT ${card.jlpt} · ${escHtml(why)}</span></span><span class="re-err-meaning">${escHtml(card.hu)}</span></li>`;
   };
   const misses = R.misses;
+  const path = pathRoundEnd('production', correct, total); // V13.163: a tanulási út lépésének eredménye
   const actions = misses.length
     ? `<button class="cta-learn cta-compact" onclick="productionRetryWrong()"><span class="cta-main">Hibásak újra · ${misses.length} mondat</span></button>
-       <button class="btn-quiet" onclick="startProductionRound()">Új kör</button>
+       <button class="btn-quiet" onclick="${path.active ? 'pathStepAgain()' : 'startProductionRound()'}">Új kör</button>
        <button class="btn-quiet" onclick="productionQuizDone()">Vissza</button>`
-    : `<button class="cta-learn cta-compact" onclick="startProductionRound()"><span class="cta-main">Új kör</span></button>
+    : `<button class="cta-learn cta-compact" onclick="${path.active ? 'pathStepAgain()' : 'startProductionRound()'}"><span class="cta-main">Új kör</span></button>
        <button class="btn-quiet" onclick="productionQuizDone()">Vissza</button>`;
   $('pdq-body').innerHTML = `
     <div class="round-end gq-end">
@@ -486,6 +488,7 @@ function finish() {
         <h1 class="re-title">${misses.length ? 'Kör vége' : 'Hibátlan kör'}</h1>
         <p class="re-subtitle">Szabad fordítás · ${total} mondat · ${fmtSecs(ms)}</p>
       </header>
+      ${path.html}
       <section class="goal re-score${p === 1 ? ' is-done' : ''}" aria-label="Pontosság">
         <div class="goal-head"><span class="goal-label">Pontosság</span><span class="goal-count"><strong>${Math.round(p * 100)}%</strong> helyes</span></div>
         <div class="goal-bar" style="--p:${p}"><div class="goal-bar-fill"></div></div>
@@ -517,7 +520,7 @@ function productionRetryWrong() {
   for (let i = cards.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cards[i], cards[j]] = [cards[j], cards[i]]; }
   run(cards, { ...pdOpts(), romaji: R.romaji });
 }
-function productionQuizDone() { R = null; showScreen('production'); }
+function productionQuizDone() { R = null; showScreen(pathActive('production') ? 'path' : 'production'); }
 function quitProductionQuiz() {
   speakWord('');
   if (R && !R.saved && R.answers.length && !$('screen-production-quiz')?.classList.contains('is-end')) saveRound();

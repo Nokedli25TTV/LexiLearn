@@ -24,6 +24,7 @@ import { showToast } from '../ui/toast.js';
 import { DT_CATEGORIES, DT_ITEMS } from './data.js';
 import { dtAccepted, dtBuildOptions, dtBuildable, dtCategory, dtDiagnose, dtExplain, dtItem, dtItemsIn, dtMatch, dtOptions } from './engine.js';
 import { moduleCardHtml } from '../ui/module-card.js';
+import { pathActive, pathRoundEnd } from '../path/session.js';
 
 const ROUND_SIZE = 10;
 const MASTER_STREAK = 3;
@@ -243,9 +244,9 @@ function datetimeEntryHtml() {
 let D = null;
 let _timer = null;
 
-function startDatetimeRound() {
+function startDatetimeRound(over = null) {
   if (!isJa()) return false;
-  const o = dtOpts();
+  const o = over ? { ...dtOpts(), ...over } : dtOpts(); // V13.163: a tanulási út lépése a saját beállításokat felülírja (mentés nélkül)
   const items = buildQuestions(o);
   if (!items.length) { showToast('Nincs gyakorolható kifejezés.'); return false; }
   return run(items, o.input);
@@ -522,11 +523,12 @@ function finish() {
   $('screen-datetime-quiz')?.classList.add('is-end');
   const row = ({ q }) => `
     <li class="re-err gq-end-row"><span class="re-err-word"><span lang="ja">${escHtml(q.item.kanji)} → ${escHtml(q.item.kana)}</span><span class="re-err-kind">${escHtml(q.item.hu)}</span></span><span class="re-err-meaning">${jaHtml(dtExplain(q.item))}</span></li>`;
+  const path = pathRoundEnd('datetime', correct, total); // V13.163: a tanulási út lépésének eredménye
   const actions = wrong
     ? `<button class="cta-learn cta-compact" onclick="datetimeRetryWrong()"><span class="cta-main">Hibásak újra · ${misses.length} kérdés</span></button>
-       <button class="btn-quiet" onclick="startDatetimeRound()">Új kör</button>
+       <button class="btn-quiet" onclick="${path.active ? 'pathStepAgain()' : 'startDatetimeRound()'}">Új kör</button>
        <button class="btn-quiet" onclick="datetimeQuizDone()">Vissza</button>`
-    : `<button class="cta-learn cta-compact" onclick="startDatetimeRound()"><span class="cta-main">Új kör</span></button>
+    : `<button class="cta-learn cta-compact" onclick="${path.active ? 'pathStepAgain()' : 'startDatetimeRound()'}"><span class="cta-main">Új kör</span></button>
        <button class="btn-quiet" onclick="datetimeQuizDone()">Vissza</button>`;
   $('dtq-body').innerHTML = `
     <div class="round-end gq-end">
@@ -534,6 +536,7 @@ function finish() {
         <h1 class="re-title">${wrong ? 'Kör vége' : 'Hibátlan kör'}</h1>
         <p class="re-subtitle">Dátum és idő · ${total} kérdés</p>
       </header>
+      ${path.html}
       <section class="goal re-score${p === 1 ? ' is-done' : ''}" aria-label="Pontosság">
         <div class="goal-head"><span class="goal-label">Pontosság</span><span class="goal-count"><strong>${Math.round(p * 100)}%</strong> helyes</span></div>
         <div class="goal-bar" style="--p:${p}"><div class="goal-bar-fill"></div></div>
@@ -563,7 +566,7 @@ function datetimeRetryWrong() {
   if (!D?.misses?.length) return;
   run(shuffle(D.misses), D.input);
 }
-function datetimeQuizDone() { D = null; showScreen('datetime'); }
+function datetimeQuizDone() { D = null; showScreen(pathActive('datetime') ? 'path' : 'datetime'); }
 function quitDatetimeQuiz() {
   clearTimeout(_timer);
   if (D && !D.saved && D.answers.length && !$('screen-datetime-quiz')?.classList.contains('is-end')) saveRound();

@@ -4754,3 +4754,162 @@ details[open] > summary .pt-chev { transform: rotate(180deg); }
 .gst-col .hw-main b { line-height: 1.6; }
 .gst-col .hw-main b, .gst-col .hw-main span { overflow: visible; white-space: normal; text-overflow: clip; overflow-wrap: anywhere; }
 .gst-col .hw-row { padding-top: 10px; padding-bottom: 10px; }
+
+/* ══════════════════════════════════════════════════════
+   V13.163: TANULÁSI ÚT
+   A Kezdőlap kártyája (a következő lépés egy koppintással, alatta a haladás és az út), az út képernyője
+   (fejezetek, bennük a lépések idővonala: kész zöld pipával, a következő korall kerettel) és a lépés
+   eredménye a kör végén. A japán jel a lépés csempéjén (mint a NihonCore útján), a LexiLearn színeivel.
+══════════════════════════════════════════════════════ */
+.path-glyph {
+  position: relative; flex: none; width: 40px; height: 40px; display: grid; place-items: center;
+  border-radius: 12px; background: var(--primary-dim); color: var(--primary-h);
+  font-size: 19px; font-weight: 800; line-height: 1;
+}
+.path-glyph.is-lg { width: 48px; height: 48px; border-radius: 14px; font-size: 23px; }
+.path-glyph-check {
+  position: absolute; right: -5px; bottom: -5px; width: 20px; height: 20px; display: grid; place-items: center;
+  border: 2px solid var(--surface); border-radius: 50%; background: var(--success); color: var(--on-strong); font-style: normal;
+}
+.path-glyph-check svg { width: 11px; height: 11px; }
+
+/* A Kezdőlap (és az út képernyőjének) kártyája: egy felület, két koppintási terület */
+.path-home {
+  display: flex; flex-direction: column; overflow: hidden;
+  border: 1px solid var(--border); border-radius: 20px; background: var(--surface); box-shadow: var(--card-shadow);
+}
+.path-card {
+  width: 100%; display: grid; grid-template-columns: 48px minmax(0, 1fr) 18px; align-items: center;
+  column-gap: 14px; row-gap: 3px; padding: 14px 14px 14px 16px;
+  border: none; background: none; color: var(--text); font-family: 'Nunito', sans-serif; text-align: left; cursor: pointer;
+  transition: background-color 0.18s, transform 140ms var(--ease-out);
+}
+.path-card:active { transform: scale(0.985); }
+@media (hover: hover) { .path-card:hover { background: color-mix(in oklab, var(--primary-dim) 45%, transparent); } }
+.path-card > * { grid-column: 2; }
+.path-card > .path-glyph { grid-column: 1; grid-row: 1 / span 4; align-self: start; }
+.path-card > svg { grid-column: 3; grid-row: 1 / span 4; color: var(--text-3); }
+.path-card-kicker { font-size: 11px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-h); }
+.path-card-title { font-size: 18px; font-weight: 900; line-height: 1.25; overflow-wrap: anywhere; }
+.path-card-desc { font-size: 14px; font-weight: 650; line-height: 1.4; color: var(--text-2); overflow-wrap: anywhere; }
+.path-card-meta { margin-top: 2px; font-size: 12px; font-weight: 800; color: var(--text-3); }
+.path-home:not(.is-finished):not(.path-onboard) > .path-card > .path-glyph { background: var(--accent-dim); color: var(--accent-h); }
+.path-home.is-finished .path-card-kicker { color: var(--primary-h); }
+.path-card-map {
+  width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto 18px; align-items: center; column-gap: 12px;
+  min-height: 48px; padding: 8px 14px 8px 16px; border: none; border-top: 1px solid var(--border); background: none;
+  color: var(--text-2); font-family: 'Nunito', sans-serif; text-align: left; cursor: pointer; transition: background-color 0.18s;
+}
+@media (hover: hover) { .path-card-map:hover { background: var(--surface-2); } }
+.path-card-map > svg { color: var(--text-3); }
+.path-card-map-text { display: inline-flex; align-items: baseline; gap: 10px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.path-card-map-text b { font-weight: 900; color: var(--primary-h); }
+
+/* Honnan indulsz? */
+.path-onboard { gap: 8px; padding: 16px; }
+.path-onboard .path-card-kicker { color: var(--primary-h); }
+.path-onboard-title { margin: 0; font-size: 20px; font-weight: 900; color: var(--text); }
+.path-onboard-sub { margin: 0 0 4px; font-size: 14px; font-weight: 650; line-height: 1.4; color: var(--text-2); }
+.path-onboard-opt {
+  width: 100%; min-height: 64px; display: grid; grid-template-columns: 40px minmax(0, 1fr) 18px; align-items: center; column-gap: 12px;
+  padding: 10px 12px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text);
+  font-family: 'Nunito', sans-serif; text-align: left; cursor: pointer; transition: border-color 0.18s, transform 140ms var(--ease-out);
+}
+.path-onboard-opt:active { transform: scale(0.985); }
+@media (hover: hover) { .path-onboard-opt:hover { border-color: var(--primary-h); } }
+.path-onboard-opt > svg { color: var(--text-3); }
+.path-onboard-text { display: grid; gap: 2px; min-width: 0; }
+.path-onboard-text b { font-size: 16px; font-weight: 900; }
+.path-onboard-text span { font-size: 13px; font-weight: 650; line-height: 1.35; color: var(--text-2); }
+
+/* Az út képernyője */
+.path-screen { max-width: 760px; }
+.path-body { display: flex; flex-direction: column; gap: 14px; }
+.path-progress { margin-top: -6px; }
+.path-progress .lesson-progress { height: 10px; }
+.path-units { display: flex; flex-direction: column; gap: 10px; }
+.path-unit { border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
+.path-unit.is-current { border-color: color-mix(in oklab, var(--accent) 55%, var(--border)); }
+.path-unit-head {
+  width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto 18px; align-items: center; column-gap: 10px; row-gap: 2px;
+  padding: 12px 14px 12px 16px; border: none; border-radius: 18px; background: none; color: var(--text);
+  font-family: 'Nunito', sans-serif; text-align: left; cursor: pointer;
+}
+.path-unit-head > * { grid-column: 1; }
+.path-unit-count { grid-column: 2; grid-row: 1 / span 3; }
+.path-unit-head > .path-unit-chev { grid-column: 3; grid-row: 1 / span 3; color: var(--text-3); transition: transform 200ms var(--ease-out); }
+.path-unit.is-open .path-unit-chev { transform: rotate(180deg); }
+.path-unit-kicker { font-size: 11px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
+.path-unit.is-current .path-unit-kicker { color: var(--accent-h); }
+.path-unit-title { font-size: 16px; font-weight: 900; line-height: 1.3; overflow-wrap: anywhere; }
+.path-unit-sub { font-size: 13px; font-weight: 650; line-height: 1.35; color: var(--text-2); overflow-wrap: anywhere; }
+.path-unit-count {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px;
+  background: var(--surface-2); color: var(--text-2); font-size: 13px; font-weight: 800; white-space: nowrap;
+}
+.path-unit-count.is-done { background: var(--success-bg); color: var(--success); }
+.path-unit-count svg { width: 12px; height: 12px; }
+
+/* A lépések idővonala: a csempéket függőleges vonal köti össze */
+.path-steps { margin: 0; padding: 0 10px 10px; list-style: none; }
+.path-steps[hidden] { display: none; }
+.path-step { position: relative; }
+.path-step::before {
+  content: ''; position: absolute; left: 25px; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--border);
+}
+.path-step:first-child::before { top: 26px; }
+.path-step:last-child::before { bottom: calc(100% - 26px); }
+.path-step:only-child::before { display: none; }
+.path-step.is-done::before { background: color-mix(in oklab, var(--success) 45%, var(--border)); }
+.path-step-btn {
+  position: relative; width: 100%; display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: start;
+  column-gap: 12px; row-gap: 2px; padding: 9px 8px; border: 1px solid transparent; border-radius: 14px;
+  background: none; color: var(--text); font-family: 'Nunito', sans-serif; text-align: left; cursor: pointer;
+  transition: background-color 0.18s;
+}
+@media (hover: hover) { .path-step-btn:hover { background: var(--surface-2); } }
+.path-step-btn > * { grid-column: 2; }
+.path-step-btn > .path-glyph { grid-column: 1; grid-row: 1 / span 3; width: 32px; height: 32px; border-radius: 10px; font-size: 16px; }
+.path-step-title { font-size: 15px; font-weight: 850; line-height: 1.3; overflow-wrap: anywhere; }
+.path-step-desc { font-size: 13px; font-weight: 600; line-height: 1.35; color: var(--text-2); overflow-wrap: anywhere; }
+.path-step-meta { font-size: 12px; font-weight: 800; color: var(--text-3); }
+.path-step .path-glyph { background: var(--surface-2); color: var(--text-2); }
+.path-step.is-done .path-glyph { background: var(--primary-dim); color: var(--primary-h); }
+.path-step.is-done .path-step-meta { color: var(--success); }
+.path-step.is-next .path-step-btn { border-color: color-mix(in oklab, var(--accent) 60%, transparent); background: color-mix(in oklab, var(--accent-dim) 60%, transparent); }
+.path-step.is-next .path-glyph { background: var(--accent); color: var(--on-strong); }
+.path-step.is-next .path-step-meta { color: var(--accent-h); }
+.path-step.is-skipped .path-step-title, .path-step.is-skipped .path-step-desc { color: var(--text-3); }
+.path-step.is-skipped .path-glyph { opacity: 0.6; }
+.path-step.is-optional .path-glyph { background: none; border: 1.5px dashed var(--border); }
+
+.path-foot { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0 8px; }
+.path-level { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 10px; font-size: 13px; font-weight: 650; color: var(--text-2); text-align: center; }
+.path-level b { font-weight: 850; color: var(--text); }
+
+/* A lépés eredménye a kör végén (a modul összesítője fölött) */
+.path-end {
+  display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: start; column-gap: 12px; row-gap: 12px;
+  padding: 14px 16px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); text-align: left;
+}
+.path-end.is-ok { border-color: color-mix(in oklab, var(--success) 45%, var(--border)); background: color-mix(in oklab, var(--success-bg) 55%, var(--surface)); }
+.path-end:not(.is-ok) .path-glyph { background: var(--accent-dim); color: var(--accent-h); }
+.path-end-text { min-width: 0; display: grid; gap: 2px; }
+.path-end-kicker { margin: 0; font-size: 11px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
+.path-end-title { margin: 0; font-size: 16px; font-weight: 900; line-height: 1.3; color: var(--text); overflow-wrap: anywhere; }
+.path-end-sub { margin: 0; font-size: 14px; font-weight: 650; line-height: 1.4; color: var(--text-2); }
+.path-end.is-ok .path-end-sub { color: var(--success); font-weight: 750; }
+.path-end-go {
+  grid-column: 1 / -1; width: 100%; min-height: 52px; display: grid; gap: 1px; justify-items: center; padding: 8px 16px;
+  border: 1px solid color-mix(in oklab, var(--success) 40%, var(--border)); border-radius: 14px; background: var(--surface); color: var(--primary-h);
+  font-family: 'Nunito', sans-serif; cursor: pointer; transition: background-color 0.18s, transform 140ms var(--ease-out);
+}
+.path-end-go span { font-size: 15px; font-weight: 900; }
+.path-end-go small { max-width: 100%; font-size: 12px; font-weight: 700; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.path-end-go:active { transform: scale(0.985); }
+@media (hover: hover) { .path-end-go:hover { border-color: var(--primary-h); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .path-card, .path-onboard-opt, .path-end-go, .path-unit-chev { transition: none; }
+  .path-card:active, .path-onboard-opt:active, .path-end-go:active { transform: none; }
+}

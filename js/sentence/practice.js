@@ -22,6 +22,7 @@ import { openPracticeModules, showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
 import { PARTICLES, SENTENCE_COUNT, SENTENCE_LEVELS, SENTENCES_HASH, SENTENCES_URL } from './data.js';
 import { DIMS, LEVELS, LEVEL_NAMES, MODES, PUZZLE_TITLES, analyseSlot, checkParticles, filterSentences, metaLabel, particleById, sentenceFunction, sentenceJp, slotIndices, validatePuzzle } from './engine.js';
+import { pathActive, pathRoundEnd } from '../path/session.js';
 
 const MASTER_STREAK = 3;
 const ROUNDS_KEPT = 40;
@@ -254,9 +255,10 @@ function sentenceEntryHtml() {
 
 let R = null;
 
-function startSentenceRound() {
+function startSentenceRound(over = null) {
   if (!isJa() || !_sentences) return false;
-  const o = mmOpts();
+  const o = over ? { ...mmOpts(), ...over } : mmOpts(); // V13.163: a tanulási út lépése a saját beállításokat felülírja (mentés nélkül)
+  if (o.step) Object.assign(o, allDims()); // a lépés köre a mondat fajtájára, idejére és stílusára nem szűr (mint a NihonCore-ban)
   const items = buildRound(o);
   if (!items.length) { showToast('Nincs megfelelő mondat.'); return false; }
   return run(items, o.mode);
@@ -574,11 +576,12 @@ function finish() {
   $('screen-sentence-quiz')?.classList.add('is-end');
   const row = s => `
     <li class="re-err gq-end-row"><span class="re-err-word"><span lang="ja">${escHtml(sentenceJp(s))}</span><span class="re-err-kind">${escHtml(kindLine(s, false))}</span></span><span class="re-err-meaning">${escHtml(s.translation)}</span></li>`;
+  const path = pathRoundEnd('sentence', correct, total); // V13.163: a tanulási út lépésének eredménye
   const actions = wrong
     ? `<button class="cta-learn cta-compact" onclick="sentenceRetryWrong()"><span class="cta-main">Hibásak újra · ${misses.length} mondat</span></button>
-       <button class="btn-quiet" onclick="startSentenceRound()">Új kör</button>
+       <button class="btn-quiet" onclick="${path.active ? 'pathStepAgain()' : 'startSentenceRound()'}">Új kör</button>
        <button class="btn-quiet" onclick="sentenceQuizDone()">Vissza</button>`
-    : `<button class="cta-learn cta-compact" onclick="startSentenceRound()"><span class="cta-main">Új kör</span></button>
+    : `<button class="cta-learn cta-compact" onclick="${path.active ? 'pathStepAgain()' : 'startSentenceRound()'}"><span class="cta-main">Új kör</span></button>
        <button class="btn-quiet" onclick="sentenceQuizDone()">Vissza</button>`;
   $('mmq-body').innerHTML = `
     <div class="round-end gq-end">
@@ -586,6 +589,7 @@ function finish() {
         <h1 class="re-title">${wrong ? 'Kör vége' : 'Hibátlan kör'}</h1>
         <p class="re-subtitle">Mondat-Mester · ${MODES[R.mode]} · ${total} mondat</p>
       </header>
+      ${path.html}
       <section class="goal re-score${p === 1 ? ' is-done' : ''}" aria-label="Pontosság">
         <div class="goal-head"><span class="goal-label">Pontosság</span><span class="goal-count"><strong>${Math.round(p * 100)}%</strong> helyes</span></div>
         <div class="goal-bar" style="--p:${p}"><div class="goal-bar-fill"></div></div>
@@ -614,7 +618,7 @@ function sentenceRetryWrong() {
   if (!R?.misses?.length) return;
   run(shuffle(R.misses), R.mode);
 }
-function sentenceQuizDone() { R = null; showScreen('sentence'); }
+function sentenceQuizDone() { R = null; showScreen(pathActive('sentence') ? 'path' : 'sentence'); }
 function quitSentenceQuiz() {
   if (R && !R.saved && R.answers.length && !$('screen-sentence-quiz')?.classList.contains('is-end')) saveRound();
   sentenceQuizDone();

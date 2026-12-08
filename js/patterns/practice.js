@@ -29,6 +29,7 @@ import {
   PATTERN_ADAPTIVE_MIN, BOX_LABELS, HINT_COST, INTERVALS_DAYS, PATTERN_LEVEL_ORDER, PATTERN_MODES, activePool, patternCategoryName, diagnoseCloze, diagnoseTranslate, patternErrorText,
   exampleItemId, highlightParts, itemIdsFor, patternItemId, patternOptions, pickRound, patternPoints, srsBoxes, srsDue, srsQuality, srsRecord, translateTray
 } from './engine.js';
+import { pathActive, pathRoundEnd } from '../path/session.js';
 
 const MASTER_STREAK = 3;
 const ROUNDS_KEPT = 40;
@@ -330,9 +331,9 @@ function patternsEntryHtml() {
 
 let R = null;
 
-function startPatternsRound() {
+function startPatternsRound(over = null) {
   if (!isJa() || !_patterns) return false;
-  const o = ptOpts();
+  const o = over ? { ...ptOpts(), ...over } : ptOpts(); // V13.163: a tanulási út lépése a saját beállításokat felülírja (mentés nélkül)
   const cards = buildPatternRound(o);
   if (!cards.length) { showToast('Nincs kiválasztott minta.'); return false; }
   return run(cards, o);
@@ -734,11 +735,12 @@ function finish() {
   $('screen-patterns-quiz')?.classList.add('is-end');
   const row = (pt, extra = '') => `
     <li class="re-err gq-end-row"><span class="re-err-word"><span lang="ja">${ja(pt.label)}</span><span class="re-err-kind">${escHtml(patternCategoryName(pt.category))} · ${pt.jlpt}${extra}</span></span><span class="re-err-meaning">${ja(pt.summary)}</span></li>`;
+  const path = pathRoundEnd('patterns', correct, total); // V13.163: a tanulási út lépésének eredménye
   const actions = wrong
     ? `<button class="cta-learn cta-compact" onclick="patternsRetryWrong()"><span class="cta-main">Hibásak újra · ${misses.length} minta</span></button>
-       <button class="btn-quiet" onclick="startPatternsRound()">Új kör</button>
+       <button class="btn-quiet" onclick="${path.active ? 'pathStepAgain()' : 'startPatternsRound()'}">Új kör</button>
        <button class="btn-quiet" onclick="patternsQuizDone()">Vissza</button>`
-    : `<button class="cta-learn cta-compact" onclick="startPatternsRound()"><span class="cta-main">Új kör</span></button>
+    : `<button class="cta-learn cta-compact" onclick="${path.active ? 'pathStepAgain()' : 'startPatternsRound()'}"><span class="cta-main">Új kör</span></button>
        <button class="btn-quiet" onclick="patternsQuizDone()">Vissza</button>`;
   const errTitle = code => (code === 'wrong_order' ? 'Rossz sorrend' : patternErrorText(code || 'empty').title);
   $('ptq-body').innerHTML = `
@@ -747,6 +749,7 @@ function finish() {
         <h1 class="re-title">${wrong ? 'Kör vége' : 'Hibátlan kör'}</h1>
         <p class="re-subtitle">Nyelvtani minták · ${PATTERN_MODES[R.mode]} · ${total} kártya · ${fmtSecs(ms)}</p>
       </header>
+      ${path.html}
       <section class="goal re-score${p === 1 ? ' is-done' : ''}" aria-label="Pontosság">
         <div class="goal-head"><span class="goal-label">Pontosság</span><span class="goal-count"><strong>${Math.round(p * 100)}%</strong> helyes</span></div>
         <div class="goal-bar" style="--p:${p}"><div class="goal-bar-fill"></div></div>
@@ -786,7 +789,7 @@ function patternsRetryWrong() {
   for (let i = cards.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cards[i], cards[j]] = [cards[j], cards[i]]; }
   run(cards, o);
 }
-function patternsQuizDone() { R = null; showScreen('patterns'); }
+function patternsQuizDone() { R = null; showScreen(pathActive('patterns') ? 'path' : 'patterns'); }
 function quitPatternsQuiz() {
   speakWord('');
   if (R && !R.saved && R.answers.length && !$('screen-patterns-quiz')?.classList.contains('is-end')) saveRound();

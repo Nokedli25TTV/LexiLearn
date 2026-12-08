@@ -24,6 +24,7 @@ import {
   MASU_COMBO_TOTAL, MASU_MATRIX_PTS, masuCategoryOn, masuCheck, masuDefaultFilters, masuDictForm, masuDrillOptions, masuDrillPoints,
   masuExample, masuForm, masuMatrixTasks, masuPool, masuShuffle
 } from './engine.js';
+import { pathActive, pathRoundEnd } from '../path/session.js';
 
 const ROUNDS_KEPT = 40;
 const COUNTS = [1, 5, 10, 16]; // a NihonCore lobbijának gombjai
@@ -324,9 +325,9 @@ let R = null;
 let _timer = null;
 const stopTimer = () => { if (_timer) { clearTimeout(_timer); _timer = null; } };
 
-function startMasuRound() {
+function startMasuRound(over = null) {
   if (!isJa()) return false;
-  const o = msOpts();
+  const o = over ? { ...msOpts(), ...over } : msOpts(); // V13.163: a tanulási út lépése a saját beállításokat felülírja (mentés nélkül)
   if (o.mode === 'drill') return run('drill', masuShuffle(MASU_DRILL_CARDS), o);
   const tasks = masuMatrixTasks(masuPool(o), o.count);
   if (!tasks.length) { showToast('Nincs kiválasztott alak.'); return false; }
@@ -611,12 +612,13 @@ function finish() {
     return `
     <li class="re-err gq-end-row"><span class="re-err-word"><span lang="ja">${escHtml(right.jp)}</span><span class="re-err-kind">${escHtml(a.card.tag)} · ${a.timedOut ? 'Lejárt az idő' : 'Rossz alak'}</span></span><span class="re-err-meaning">${escHtml(MASU_VERBS[a.card.verb].stemRoman + 'masu')} · ${escHtml(MASU_VERBS[a.card.verb].meaning)}</span></li>`;
   };
+  const path = pathRoundEnd('masu', correct, total); // V13.163: a tanulási út lépésének eredménye
   const actions = matrix
     ? (missed.length
       ? `<button class="cta-learn cta-compact" onclick="masuRetryWrong()"><span class="cta-main">Hibásak újra · ${missed.length} feladat</span></button>
-       <button class="btn-quiet" onclick="startMasuRound()">Új kör</button>
+       <button class="btn-quiet" onclick="${path.active ? 'pathStepAgain()' : 'startMasuRound()'}">Új kör</button>
        <button class="btn-quiet" onclick="masuQuizDone()">Vissza</button>`
-      : `<button class="cta-learn cta-compact" onclick="startMasuRound()"><span class="cta-main">Új kör</span></button>
+      : `<button class="cta-learn cta-compact" onclick="${path.active ? 'pathStepAgain()' : 'startMasuRound()'}"><span class="cta-main">Új kör</span></button>
        <button class="btn-quiet" onclick="masuQuizDone()">Vissza</button>`)
     : `<button class="cta-learn cta-compact" onclick="masuDrillAgain()"><span class="cta-main">Még egyszer</span></button>
        <button class="btn-quiet" onclick="masuQuizDone()">Vissza</button>`;
@@ -627,6 +629,7 @@ function finish() {
         <h1 class="re-title">${title}</h1>
         <p class="re-subtitle">${MODES[R.mode]} · ${total} ${matrix ? 'feladat' : 'kártya'} · ${fmtSecs(ms)}</p>
       </header>
+      ${path.html}
       <section class="goal re-score${p === 1 ? ' is-done' : ''}" aria-label="Pontosság">
         <div class="goal-head"><span class="goal-label">Pontosság</span><span class="goal-count"><strong>${pct}%</strong> helyes</span></div>
         <div class="goal-bar" style="--p:${p}"><div class="goal-bar-fill"></div></div>
@@ -651,7 +654,7 @@ function masuRetryWrong() {
   run('matrix', masuShuffle(R.misses), { ...msOpts(), verbs: R.verbs });
 }
 function masuDrillAgain() { run('drill', masuShuffle(MASU_DRILL_CARDS), msOpts()); }
-function masuQuizDone() { stopTimer(); R = null; showScreen('masu'); }
+function masuQuizDone() { stopTimer(); R = null; showScreen(pathActive('masu') ? 'path' : 'masu'); }
 function quitMasuQuiz() {
   stopTimer();
   speakWord('');

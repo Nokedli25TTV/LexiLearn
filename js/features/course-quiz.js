@@ -15,6 +15,7 @@ import { escHtml } from '../core/util.js';
 import { logActivity } from '../habit/goal.js';
 import { speakWord } from '../practice/tts.js';
 import { showScreen } from '../ui/screens.js';
+import { pathActive, pathRoundEnd } from '../path/session.js';
 import { courseKey, courseLabel } from './course.js';
 import { hasJa, ja, rich, say, shuffle } from './course-text.js';
 
@@ -241,6 +242,7 @@ function finish() {
   const total = R.answers.length;
   const correct = R.answers.filter(a => a.ok).length;
   const pct = total ? Math.round((correct / total) * 100) : 0;
+  const wasPassed = !!roundStat(R.lesson.id, R.kind)?.passed; // V13.163: a tanulási út lépéséhez (kész volt-e előtte)
   if (!R.retry) {
     R.base = { passed: pct >= PASS };
     recordRound(R.lesson.id, R.kind, pct);
@@ -268,14 +270,17 @@ function finish() {
     const ask = q.listen ? q.ex.jp : q.jp || q.q;
     return `<li class="re-err gq-end-row lq-end-row"><span class="lq-end-q"${hasJa(ask) ? ' lang="ja"' : ''}>${ja(ask)}</span><span class="lq-end-a"${hasJa(q.a) ? ' lang="ja"' : ''}>${ja(q.a)}</span></li>`;
   };
+  // V13.163: a tanulási út lépéséről indított kör: a lépés eredménye, és a Vissza az útra visz
+  const path = pathRoundEnd('lesson', correct, total, { retry: R.retry, lesson: R.lesson.id, round: R.kind, wasDone: wasPassed });
+  const backLabel = path.active ? 'Vissza az útra' : 'Vissza a leckéhez';
   const primary = missed.length ? ['courseQuizRetry()', `Hibáim újra · ${missed.length} kérdés`]
     : !passed ? ['courseQuizAgain()', 'Új kör']
     : nextKind ? [`courseQuizGo('${nextKind}')`, KIND_NAME[nextKind]]
-    : ['courseQuizBack()', 'Vissza a leckéhez'];
+    : ['courseQuizBack()', backLabel];
   const quiet = [
     primary[0] !== 'courseQuizAgain()' ? ['courseQuizAgain()', 'Új kör'] : null,
     missed.length && passed && nextKind ? [`courseQuizGo('${nextKind}')`, KIND_NAME[nextKind]] : null,
-    primary[0] !== 'courseQuizBack()' ? ['courseQuizBack()', 'Vissza a leckéhez'] : null
+    primary[0] !== 'courseQuizBack()' ? ['courseQuizBack()', backLabel] : null
   ].filter(Boolean);
   const set = R.kind === 'read' ? readingOf(R.lesson) : null;
   $('lq-body').innerHTML = `
@@ -284,6 +289,7 @@ function finish() {
         <h1 class="re-title">${title}</h1>
         <p class="re-subtitle">${escHtml(courseLabel(R.key))} · ${KIND_NAME[R.kind]}${R.retry ? ' · Hibáim újra' : ''} · ${total} kérdés</p>
       </header>
+      ${path.html}
       <section class="goal re-score${passed && !missed.length ? ' is-done' : ''}" aria-label="Eredmény">
         <div class="goal-head"><span class="goal-label">Eredmény</span><span class="goal-count"><strong>${correct} / ${total}</strong> · ${pct}%</span></div>
         <div class="goal-bar" style="--p:${total ? correct / total : 0}"><div class="goal-bar-fill"></div></div>
@@ -321,6 +327,7 @@ function courseQuizBack() {
   if (!R) return;
   const { key, origin } = R;
   R = null;
+  if (pathActive('lesson')) { showScreen('path'); return; } // V13.163: a tanulási útról indult
   showScreen(origin);
   if (_resume) _resume(key);
 }

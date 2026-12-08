@@ -23,6 +23,7 @@ import { openPracticeModules, showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
 import { AUDIO_CATEGORIES, AUDIO_LESSONS, PRO_COUNT, PRO_HASH, PRO_LEVELS, PRO_URL, AUDIO_TIERS } from './data.js';
 import { ADAPTIVE_MIN, LISTENING_MODES, AUDIO_TRAPS, categoryName, choiceOptions, classifyDictation, diagnoseChoice, errorOf, lessonWeight, nextPenalty, pickQueue, playSpeed, pointsFor, romajiToKana, tierOf } from './engine.js';
+import { pathActive, pathRoundEnd } from '../path/session.js';
 
 const MASTER_STREAK = 3;
 const ROUNDS_KEPT = 40;
@@ -231,9 +232,9 @@ function listeningEntryHtml() {
 
 let R = null;
 
-function startListeningRound() {
+function startListeningRound(over = null) {
   if (!isJa()) return false;
-  const o = lsOpts();
+  const o = over ? { ...lsOpts(), ...over } : lsOpts(); // V13.163: a tanulási út lépése a saját beállításokat felülírja (mentés nélkül)
   if (o.mode === 'pro' && !_pro) { renderListeningScreen(); return false; }
   const cards = buildListeningRound(o);
   if (!cards.length) { showToast('Nincs gyakorolható kártya.'); return false; }
@@ -486,11 +487,12 @@ function finish() {
   const unit = R.mode === 'pro' ? 'mondat' : 'kártya';
   const row = a => `
     <li class="re-err gq-end-row"><span class="re-err-word"><span lang="ja">${escHtml(a.item.text)}</span><span class="re-err-kind">${escHtml(a.item.romaji)}${a.chosen ? ` · nem <span lang="ja">${escHtml(a.chosen)}</span>` : ''}</span></span><span class="re-err-meaning">${escHtml(a.item.hu)} · ${escHtml(errorOf(a.code).title)}</span></li>`;
+  const path = pathRoundEnd('listening', correct, total); // V13.163: a tanulási út lépésének eredménye
   const actions = wrong
     ? `<button class="cta-learn cta-compact" onclick="listeningRetryWrong()"><span class="cta-main">Hibásak újra · ${misses.length} ${unit}</span></button>
-       <button class="btn-quiet" onclick="startListeningRound()">Új kör</button>
+       <button class="btn-quiet" onclick="${path.active ? 'pathStepAgain()' : 'startListeningRound()'}">Új kör</button>
        <button class="btn-quiet" onclick="listeningQuizDone()">Vissza</button>`
-    : `<button class="cta-learn cta-compact" onclick="startListeningRound()"><span class="cta-main">Új kör</span></button>
+    : `<button class="cta-learn cta-compact" onclick="${path.active ? 'pathStepAgain()' : 'startListeningRound()'}"><span class="cta-main">Új kör</span></button>
        <button class="btn-quiet" onclick="listeningQuizDone()">Vissza</button>`;
   $('lsq-body').innerHTML = `
     <div class="round-end gq-end">
@@ -498,6 +500,7 @@ function finish() {
         <h1 class="re-title">${wrong ? 'Kör vége' : 'Hibátlan kör'}</h1>
         <p class="re-subtitle">Hallás & Kiejtés · ${LISTENING_MODES[R.mode]} · ${total} ${unit} · ${fmtSecs(ms)}</p>
       </header>
+      ${path.html}
       <section class="goal re-score${p === 1 ? ' is-done' : ''}" aria-label="Pontosság">
         <div class="goal-head"><span class="goal-label">Pontosság</span><span class="goal-count"><strong>${Math.round(p * 100)}%</strong> helyes</span></div>
         <div class="goal-bar" style="--p:${p}"><div class="goal-bar-fill"></div></div>
@@ -530,7 +533,7 @@ function listeningRetryWrong() {
   const items = pickQueue(R.misses, R.misses.length);
   run(items.map(item => (o.mode === 'recognition' ? { item, options: choiceOptions(item) } : { item })), o);
 }
-function listeningQuizDone() { R = null; showScreen('listening'); }
+function listeningQuizDone() { R = null; showScreen(pathActive('listening') ? 'path' : 'listening'); }
 function quitListeningQuiz() {
   speakWord('');
   if (R && !R.saved && R.answers.length && !$('screen-listening-quiz')?.classList.contains('is-end')) saveRound();

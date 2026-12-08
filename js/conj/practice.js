@@ -31,6 +31,7 @@ import { GROUPS, accepted, allowedForms, buildOptions, buildable, charDiff, clas
 import { CORE_ADJECTIVES } from './adjectives.js';
 import { CORE_VERBS } from './verbs.js';
 import { moduleCardHtml } from '../ui/module-card.js';
+import { pathActive, pathRoundEnd } from '../path/session.js';
 
 const ROUND_SIZE = 10;
 const MIN_POOL = 12;          // ennyi szó alatt a tanultakat a Dekiru első leckéivel egészítjük ki
@@ -181,7 +182,9 @@ function buildQuestions(opts = cjOpts(), count = ROUND_SIZE) {
     const forms = formsFor(cls);
     for (const f of allowedForms(base, cls)) {
       const g = forms[f].group;
-      if (!groups.has(g) || (opts.input === 'build' && !buildable(base, cls, f))) continue;
+      // V13.163: a tanulási út lépése alakokat sorol fel (igénél a nevük, melléknévnél a típussal: iadj:pol, naadj:mod)
+      const inForms = opts.forms ? opts.forms.includes(f) || opts.forms.includes(`${cls}:${f}`) : groups.has(g);
+      if (!inForms || (opts.input === 'build' && !buildable(base, cls, f))) continue;
       items.push({ w, cls, base, form: f, group: g, id: itemId(w.en, f), core: !!x.core, pseudo: !!x.pseudo });
     }
   }
@@ -338,9 +341,9 @@ function conjEntryHtml() {
 let C = null;
 let _timer = null;
 
-function startConjRound() {
+function startConjRound(over = null) {
   if (!isJa()) return false;
-  const o = cjOpts();
+  const o = over ? { ...cjOpts(), ...over } : cjOpts(); // V13.163: a tanulási út lépése a saját beállításokat felülírja (mentés nélkül)
   const items = buildQuestions(o);
   if (!items.length) { showToast('Nincs ragozható szó a kiválasztott alakokhoz.'); return false; }
   return run(items, o.input);
@@ -634,11 +637,12 @@ function finish() {
   $('screen-conj-quiz')?.classList.add('is-end');
   const row = (q, right) => `
     <li class="re-err gq-end-row"><span class="re-err-word"><span lang="ja">${escHtml(q.base)} → ${escHtml(right)}</span><span class="re-err-kind">${escHtml(formsFor(q.cls)[q.form].label)}</span></span><span class="re-err-meaning">${escHtml(explain(q.base, q.cls, q.form))}</span></li>`;
+  const path = pathRoundEnd('conj', correct, total); // V13.163: a tanulási út lépésének eredménye
   const actions = wrong
     ? `<button class="cta-learn cta-compact" onclick="conjRetryWrong()"><span class="cta-main">Hibásak újra · ${misses.length} kérdés</span></button>
-       <button class="btn-quiet" onclick="startConjRound()">Új kör</button>
+       <button class="btn-quiet" onclick="${path.active ? 'pathStepAgain()' : 'startConjRound()'}">Új kör</button>
        <button class="btn-quiet" onclick="conjQuizDone()">Vissza</button>`
-    : `<button class="cta-learn cta-compact" onclick="startConjRound()"><span class="cta-main">Új kör</span></button>
+    : `<button class="cta-learn cta-compact" onclick="${path.active ? 'pathStepAgain()' : 'startConjRound()'}"><span class="cta-main">Új kör</span></button>
        <button class="btn-quiet" onclick="conjQuizDone()">Vissza</button>`;
   $('cq-body').innerHTML = `
     <div class="round-end gq-end">
@@ -646,6 +650,7 @@ function finish() {
         <h1 class="re-title">${wrong ? 'Kör vége' : 'Hibátlan kör'}</h1>
         <p class="re-subtitle">Ragozás · ${total} kérdés</p>
       </header>
+      ${path.html}
       <section class="goal re-score${p === 1 ? ' is-done' : ''}" aria-label="Pontosság">
         <div class="goal-head"><span class="goal-label">Pontosság</span><span class="goal-count"><strong>${Math.round(p * 100)}%</strong> helyes</span></div>
         <div class="goal-bar" style="--p:${p}"><div class="goal-bar-fill"></div></div>
@@ -699,7 +704,7 @@ function conjRetryWrong() {
   if (!C?.misses?.length) return;
   run(shuffle(C.misses), C.input, C.origin);
 }
-function conjQuizDone() { const origin = C?.origin || 'conj'; C = null; showScreen(origin); }
+function conjQuizDone() { const origin = C?.origin || 'conj'; C = null; showScreen(pathActive('conj') ? 'path' : origin); }
 function quitConjQuiz() {
   clearTimeout(_timer);
   if (C && !C.saved && C.answers.length && !$('screen-conj-quiz')?.classList.contains('is-end')) saveRound();

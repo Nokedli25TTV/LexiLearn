@@ -34,7 +34,8 @@ function shuffled(arr, rnd) {
 /* ── A készlet ───────────────────────────────────────────── */
 
 // A szintek és a kategóriák szerinti készlet (a jegyzékre és a teljes adatra is működik)
-export const activePool = (list, opts) => (list || []).filter(p => opts.jlpt?.[p.jlpt] && opts.cats?.[p.category]);
+// V13.163: a tanulási út lépése felsorolt mintákkal (only): akkor pontosan azok, a szint- és kategória-szűrő nélkül
+export const activePool = (list, opts) => (list || []).filter(p => (opts.only ? opts.only.includes(p.id) : opts.jlpt?.[p.jlpt] && opts.cats?.[p.category]));
 
 // Az ütemező elemei: a felismerés és a fordítás mintánként, a kiegészítés példánként egy
 export const patternItemId = p => p.id;

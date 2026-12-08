@@ -25,6 +25,7 @@ import { showToast } from '../ui/toast.js';
 import { CATEGORIES, COUNTERS } from './data.js';
 import { Article, NUMS, acceptedFor, counterMistake, counterOf, counterOk, diagnose, explainChange, interpretAnswer, irregular, itemsOf, options, reading, written } from './engine.js';
 import { moduleCardHtml } from '../ui/module-card.js';
+import { pathActive, pathRoundEnd } from '../path/session.js';
 
 const ROUND_SIZE = 10;
 const MASTER_STREAK = 3;
@@ -251,9 +252,9 @@ function counterEntryHtml() {
 let C = null;
 let _timer = null;
 
-function startCounterRound() {
+function startCounterRound(over = null) {
   if (!isJa()) return false;
-  const o = cnOpts();
+  const o = over ? { ...cnOpts(), ...over } : cnOpts(); // V13.163: a tanulási út lépése a saját beállításokat felülírja (mentés nélkül)
   const items = buildQuestions(o);
   if (!items.length) { showToast('Nincs gyakorolható számláló.'); return false; }
   return run(items, o.input, o.counters);
@@ -511,11 +512,12 @@ function finish() {
   // a hibák a használt számlálóval (a ペン つ-val: ペン 3 → みっつ)
   const row = ({ q, cid }) => `
     <li class="re-err gq-end-row"><span class="re-err-word"><span lang="ja">${escHtml(q.item.jp)} ${q.n} → ${escHtml(reading(cid, q.n))}</span><span class="re-err-kind">${escHtml(q.item.hu)} · ${escHtml(written(cid, q.n))}</span></span><span class="re-err-meaning">${jaHtml(irregular(cid, q.n) ? explainChange(cid, q.n) : `${counterOf(cid).jp}: ${counterOf(cid).hu}`)}</span></li>`;
+  const path = pathRoundEnd('counter', correct, total); // V13.163: a tanulási út lépésének eredménye
   const actions = wrong
     ? `<button class="cta-learn cta-compact" onclick="counterRetryWrong()"><span class="cta-main">Hibásak újra · ${misses.length} kérdés</span></button>
-       <button class="btn-quiet" onclick="startCounterRound()">Új kör</button>
+       <button class="btn-quiet" onclick="${path.active ? 'pathStepAgain()' : 'startCounterRound()'}">Új kör</button>
        <button class="btn-quiet" onclick="counterQuizDone()">Vissza</button>`
-    : `<button class="cta-learn cta-compact" onclick="startCounterRound()"><span class="cta-main">Új kör</span></button>
+    : `<button class="cta-learn cta-compact" onclick="${path.active ? 'pathStepAgain()' : 'startCounterRound()'}"><span class="cta-main">Új kör</span></button>
        <button class="btn-quiet" onclick="counterQuizDone()">Vissza</button>`;
   $('cnq-body').innerHTML = `
     <div class="round-end gq-end">
@@ -523,6 +525,7 @@ function finish() {
         <h1 class="re-title">${wrong ? 'Kör vége' : 'Hibátlan kör'}</h1>
         <p class="re-subtitle">Számlálók · ${total} kérdés</p>
       </header>
+      ${path.html}
       <section class="goal re-score${p === 1 ? ' is-done' : ''}" aria-label="Pontosság">
         <div class="goal-head"><span class="goal-label">Pontosság</span><span class="goal-count"><strong>${Math.round(p * 100)}%</strong> helyes</span></div>
         <div class="goal-bar" style="--p:${p}"><div class="goal-bar-fill"></div></div>
@@ -552,7 +555,7 @@ function counterRetryWrong() {
   if (!C?.misses?.length) return;
   run(shuffle(C.misses), C.input, C.pills);
 }
-function counterQuizDone() { C = null; showScreen('counter'); }
+function counterQuizDone() { C = null; showScreen(pathActive('counter') ? 'path' : 'counter'); }
 function quitCounterQuiz() {
   clearTimeout(_timer);
   if (C && !C.saved && C.answers.length && !$('screen-counter-quiz')?.classList.contains('is-end')) saveRound();

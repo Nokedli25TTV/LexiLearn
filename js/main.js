@@ -1,4 +1,4 @@
-// LexiLearn – belépési pont (V13.162)
+// LexiLearn – belépési pont (V13.163)
 // 1) betölti az összes modult, 2) az inline eseménykezelőknek (onclick="…") és a
 // firebase-sync.js-nek a window-ra teszi a szükséges függvényeket, 3) elindítja az appot
 // ugyanabban a sorrendben, ahogy az egykori app.js tette.
@@ -61,6 +61,7 @@ import { renderDekiruLessonStats, renderStats, switchStatsTab } from './stats/vi
 import { practiceWeekWords, shiftWeek, showWeekScreen } from './stats/week.js';
 import './ui/confetti.js';
 import { openPracticeModules, setMode, showScreen } from './ui/screens.js';
+import { openPathScreen, pathStepAgain, setPathLevel, startPathStep, togglePathUnit, togglePathUnitsAll } from './path/view.js';
 import './ui/swipe.js';
 import { initV6Features, toggleTheme } from './ui/theme.js';
 import { initViewportFix } from './ui/viewport-fix.js';
@@ -204,6 +205,8 @@ Object.assign(window, {
   openProductionScreen, productionAccept, productionDontKnow, productionInput, productionKey, productionNext, productionQuizDone, productionRetryWrong,
   productionScreenBack, productionSpeak, productionSubmit, quitProductionQuiz, setProductionCount, startProductionRound, toggleProductionLevel,
   toggleProductionRomaji, toggleProductionSource,
+  // V13.163: tanulási út
+  openPathScreen, pathStepAgain, setPathLevel, startPathStep, togglePathUnit, togglePathUnitsAll,
   // V13.161: Alap igék
   masuCheckTask, masuDemoSpeak, masuDrillAgain, masuDrillPick, masuNext, masuPickCell, masuPickVerb, masuQuizDone, masuRetryWrong, masuScreenBack, masuSpeak,
   openMasuScreen, quitMasuQuiz, setMasuCount, setMasuDemoPolarity, setMasuDemoTense, setMasuDemoVerb, setMasuMode, setMasuTime, startMasuRound,
@@ -261,7 +264,7 @@ Object.assign(window, {
 /* ══════════════════════════════════════════════════════
    DEBUG ÉS BIZTONSÁGI ELLENŐRZÉS
 ══════════════════════════════════════════════════════ */
-console.log("[LexiLearn] V13.162 indítása...");
+console.log("[LexiLearn] V13.163 indítása...");
 initV6Features();
 initViewportFix(); // V13.20: iOS 26 standalone – a fix sávok ne csússzanak el a billentyűzet után
 initLibraryEvents();
