@@ -210,7 +210,7 @@ it('Lecke-zárás: csak megtanult lecke, mérés tanítás nélkül, hallás kik
   api.showScreen('dashboard');
   api.setPracticeView('modules');
   const modCards = [...doc.querySelectorAll('#practice-modules .module-card')];
-  expect(modCards.map(b => b.getAttribute('onclick'))).toEqual(['openGrammarScreen()', 'openPatternsScreen()', 'openSentenceScreen()', 'openConjScreen()', 'openCounterScreen()', 'openDatetimeScreen()', 'openProductionScreen()', 'openListeningScreen()', 'openLessonTests()']);
+  expect(modCards.map(b => b.getAttribute('onclick'))).toEqual(['openGrammarScreen()', 'openPatternsScreen()', 'openSentenceScreen()', 'openMasuScreen()', 'openConjScreen()', 'openCounterScreen()', 'openDatetimeScreen()', 'openProductionScreen()', 'openListeningScreen()', 'openLessonTests()']);
   // a 2. lecke első köre 90%-tól lezárta a leckét, alatta zárható maradt
   expect(text(modCards.at(-1).querySelector('.module-meta'))).toBe(pct >= 90 ? '2 / 48 lecke lezárva' : '1 lezárva · 1 zárható most');
   api.setPracticeView('words');

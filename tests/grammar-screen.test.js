@@ -22,10 +22,10 @@ it('Nyelvtan képernyő: N3 témakörök és leckék, furiganás olvasó, elolva
   expect(entry).not.toBeNull();
   expect(entry.getAttribute('onclick')).toBe('openGrammarScreen()');
   expect(entry.textContent.replace(/\s+/g, ' ')).toContain('Elolvasva · N3: 0 / 17 · Leckék: 0 / 57');
-  // utána a Nyelvtani minták (V13.159), a Mondat-Mester (V13.157), a Ragozás (V13.145), a Számlálók (V13.152), a Dátum és idő (V13.153), a Szabad fordítás (V13.160), a Hallás & Kiejtés (V13.158), a Lecke-zárások
+  // utána a Nyelvtani minták (V13.159), a Mondat-Mester (V13.157), az Alap igék (V13.161), a Ragozás (V13.145), a Számlálók (V13.152), a Dátum és idő (V13.153), a Szabad fordítás (V13.160), a Hallás & Kiejtés (V13.158), a Lecke-zárások
   const after = [];
   for (let el = entry.nextElementSibling; el; el = el.nextElementSibling) after.push(el.querySelector('.module-title').textContent);
-  expect(after).toEqual(['Nyelvtani minták', 'Mondat-Mester', 'Ragozás', 'Számlálók', 'Dátum és idő', 'Szabad fordítás', 'Hallás & Kiejtés', 'Lecke-zárások']);
+  expect(after).toEqual(['Nyelvtani minták', 'Mondat-Mester', 'Alap igék', 'Ragozás', 'Számlálók', 'Dátum és idő', 'Szabad fordítás', 'Hallás & Kiejtés', 'Lecke-zárások']);
 
   // A képernyő: alapból az N3 fül, a témakörök sorai a szerkezetek számával
   api.openGrammarScreen();

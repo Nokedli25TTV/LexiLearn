@@ -20,6 +20,7 @@ import { renderSentenceScreen } from '../sentence/practice.js';
 import { renderListeningScreen } from '../listening/practice.js';
 import { renderPatternsScreen } from '../patterns/practice.js';
 import { renderProductionScreen } from '../production/practice.js';
+import { renderMasuScreen } from '../masu/practice.js';
 import { setPracticeViewValue } from '../features/practice-views.js';
 
 /* ══════════════════════════════════════════════════════
@@ -72,6 +73,8 @@ function setMode(mode, isInit = false) {
     if (active === 'patternsquiz') openPracticeModules();
     if (active === 'production') renderProductionScreen(); // V13.160
     if (active === 'productionquiz') openPracticeModules();
+    if (active === 'masu') renderMasuScreen(); // V13.161
+    if (active === 'masuquiz') openPracticeModules();
   }
 }
 
@@ -102,10 +105,12 @@ const SCREENS = {
   patterns: 'screen-patterns', // V13.159: Nyelvtani minták (a Gyakorlás alatt)
   patternsquiz: 'screen-patterns-quiz', // V13.159: a Nyelvtani minták köre (fejléc és alsó menü nélkül)
   production: 'screen-production', // V13.160: Szabad fordítás (a Gyakorlás alatt)
-  productionquiz: 'screen-production-quiz' // V13.160: a Szabad fordítás köre (fejléc és alsó menü nélkül)
+  productionquiz: 'screen-production-quiz', // V13.160: a Szabad fordítás köre (fejléc és alsó menü nélkül)
+  masu: 'screen-masu', // V13.161: Alap igék (a Gyakorlás alatt)
+  masuquiz: 'screen-masu-quiz' // V13.161: az Alap igék köre (fejléc és alsó menü nélkül)
 };
 // A modulok alképernyői a Gyakorlás alatt (V13.155: a Modulok nézetből nyílnak, és oda térnek vissza)
-const NAV_PARENT = { goal: 'stats', week: 'stats', lessons: 'dashboard', grammar: 'dashboard', kanasel: 'dashboard', conj: 'dashboard', counter: 'dashboard', datetime: 'dashboard', sentence: 'dashboard', listening: 'dashboard', patterns: 'dashboard', production: 'dashboard' };
+const NAV_PARENT = { goal: 'stats', week: 'stats', lessons: 'dashboard', grammar: 'dashboard', kanasel: 'dashboard', conj: 'dashboard', counter: 'dashboard', datetime: 'dashboard', sentence: 'dashboard', listening: 'dashboard', patterns: 'dashboard', production: 'dashboard', masu: 'dashboard' };
 
 function showScreen(name) {
   const key = SCREENS[name] ? name : 'home';
@@ -145,6 +150,7 @@ function showScreen(name) {
   if (key === 'listening') renderListeningScreen();
   if (key === 'patterns') renderPatternsScreen();
   if (key === 'production') renderProductionScreen();
+  if (key === 'masu') renderMasuScreen();
 }
 
 // V13.155: a Gyakorlás fül Modulok nézete (a modulok vissza gombja és a körből kilépés ide visz)
