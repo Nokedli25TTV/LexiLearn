@@ -8,7 +8,7 @@
      Tanulási adatok → SOHA nem kerülnek ide (IndexedDB kezeli)
 ══════════════════════════════════════════════════════ */
 
-const CACHE_NAME = 'lexilearn-v13-158';
+const CACHE_NAME = 'lexilearn-v13-159';
 // A vonássorrend-adat (1,7 MB) igény szerint töltődik le, és az app frissítései túlélik.
 // Ha a tools/build-kanjivg.mjs újragenerálja a fájlokat, ezt a nevet kell léptetni.
 const KANJIVG_CACHE = 'lexilearn-kanjivg-1';
@@ -88,6 +88,9 @@ const STATIC_ASSETS = [
   './js/listening/data.js', // V13.158 (a Mondatok mód mondatai: mondat/listening.json, a leckék tárában)
   './js/listening/engine.js',
   './js/listening/practice.js',
+  './js/patterns/data.js', // V13.159 (a minták: mondat/patterns.json, a leckék tárában)
+  './js/patterns/engine.js',
+  './js/patterns/practice.js',
   './js/stats/grammar-stats.js', // V13.146
   './js/kana/data.js', // V13.139
   './js/kana/store.js',
@@ -209,7 +212,7 @@ self.addEventListener('fetch', event => {
 
   /* V13.148: leckék: cache-first a pontos URL-re (a kivonattal); új változatnál a régi kimegy.
      V13.157: a Mondat-Mester mondatai (mondat/sentences.json) ugyanígy; V13.158: a Hallás & Kiejtés mondatai
-     (mondat/listening.json) is */
+     (mondat/listening.json) is; V13.159: a Nyelvtani minták (mondat/patterns.json) is */
   if (url.origin === self.location.origin && (url.pathname.includes('/course/') || url.pathname.includes('/mondat/'))) {
     event.respondWith(
       caches.open(COURSE_CACHE).then(async cache => {

@@ -5,11 +5,12 @@
 // saját csempeszín, hogy sok modul mellett is megkülönböztethetők legyenek.
 import { escHtml } from '../core/util.js';
 
-const TONES = ['green', 'coral', 'blue', 'violet', 'amber', 'teal', 'rose'];
+const TONES = ['green', 'coral', 'blue', 'violet', 'amber', 'teal', 'rose', 'olive'];
 const CHEVRON = '<svg class="module-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>';
 
 // cls: a modul saját osztálya (a tesztek és a stílus ezzel keresik); tone: green | coral | blue | violet | amber | teal
-// | rose (V13.157: a teal a Mondat-Mesteré; V13.158: a rose a Hallás & Kiejtésé)
+// | rose | olive (V13.157: a teal a Mondat-Mesteré; V13.158: a rose a Hallás & Kiejtésé; V13.159: az olive a Nyelvtani
+// mintáké)
 function moduleCardHtml({ cls = '', onclick, icon, tone = 'green', phase, title, desc, meta = '' }) {
   return `
     <button type="button" class="module-card${cls ? ` ${cls}` : ''}" onclick="${onclick}">

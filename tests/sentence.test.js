@@ -25,7 +25,7 @@ it('Mondat-Mester: kártya, betöltés, beállítások, partikula-kitöltő, puz
   // A kártya a Modulok nézetben, a Nyelvtan után
   const entry = () => doc.querySelector('#practice-modules .sentence-entry-btn');
   expect(entry().getAttribute('onclick')).toBe('openSentenceScreen()');
-  expect(entry().previousElementSibling.classList.contains('grammar-entry-btn')).toBe(true);
+  expect(entry().previousElementSibling.classList.contains('patterns-entry-btn')).toBe(true); // V13.159: a Nyelvtani minták után
   expect(text(entry().querySelector('.module-icon'))).toBe('句');
   expect(entry().querySelector('.module-icon').className).toBe('module-icon is-teal');
   expect(text(entry().querySelector('.module-phase'))).toBe('Mondatépítés');

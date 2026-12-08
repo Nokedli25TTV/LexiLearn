@@ -1,4 +1,4 @@
-// LexiLearn – belépési pont (V13.158)
+// LexiLearn – belépési pont (V13.159)
 // 1) betölti az összes modult, 2) az inline eseménykezelőknek (onclick="…") és a
 // firebase-sync.js-nek a window-ra teszi a szükséges függvényeket, 3) elindítja az appot
 // ugyanabban a sorrendben, ahogy az egykori app.js tette.
@@ -26,6 +26,7 @@ import { conjBuildCheck, conjBuildStem, conjBuildSuffix, conjDontKnow, conjHint,
 import { counterChoose, counterDontKnow, counterHint, counterNext, counterPick, counterPreview, counterQuizDone, counterRetryWrong, counterScreenBack, counterSubmitTyped, openCounterScreen, quitCounterQuiz, setCounterInput, speakCounter, startCounterRound, toggleCounter } from './counter/practice.js';
 import { datetimeBuildCheck, datetimeBuildPart, datetimeBuildUnit, datetimeDontKnow, datetimeHint, datetimeNext, datetimePick, datetimePreview, datetimeQuizDone, datetimeRetryWrong, datetimeScreenBack, datetimeSubmitTyped, openDatetimeScreen, quitDatetimeQuiz, setDatetimeInput, speakDatetime, startDatetimeRound, toggleDtCategory } from './datetime/practice.js';
 import { openSentenceScreen, quitSentenceQuiz, renderSentenceScreen, sentenceCheck, sentenceDontKnow, sentenceMove, sentenceNext, sentencePick, sentenceQuizDone, sentenceRetryWrong, sentenceScreenBack, sentenceSlot, setSentenceCount, setSentenceLevel, setSentenceMode, speakSentence, startSentenceRound, toggleSentenceFocus, toggleSentenceHelper } from './sentence/practice.js';
+import { openPatternsScreen, patternsCheck, patternsDontKnow, patternsHint, patternsMove, patternsNext, patternsPick, patternsPreview, patternsQuizDone, patternsRetryWrong, patternsScreenBack, patternsSpeak, patternsSubmit, quitPatternsQuiz, resetPatternsSchedule, setPatternsCategories, setPatternsCount, setPatternsMode, startPatternsRound, togglePatternsCategory, togglePatternsLevel, togglePatternsOption } from './patterns/practice.js';
 import { listeningDontKnow, listeningNext, listeningPick, listeningPlay, listeningPreview, listeningQuizDone, listeningReplay, listeningRetryWrong, listeningScreenBack, listeningSubmit, openListeningScreen, quitListeningQuiz, setListeningCount, setListeningMode, setListeningTier, startListeningRound, toggleListeningAdaptive } from './listening/practice.js';
 import { grammarQuizAgain, grammarQuizDone, grammarQuizNext, grammarQuizPick, grammarQuizRetry, openGrammarFromQuiz, practiceGrammarUnit, quitGrammarQuiz, setGrammarPracticeScope, setGrammarPracticeType, speakGrammarQuiz, startGrammarPractice } from './features/grammar-practice.js';
 import { closeKanaInfo, kanaSelectBack, openKanaInfo, openKanaSelect, practiceHardestKana, setKanaInput, setKanaOrder, setKanaSelTable, setKanaTable, speakKana, stepKanaCount, toggleKanaChar, toggleKanaDir, toggleKanaGroup, toggleKanaRow, writeKanaRow } from './kana/views.js';
@@ -193,6 +194,10 @@ Object.assign(window, {
   // V13.158: Hallás & Kiejtés
   listeningDontKnow, listeningNext, listeningPick, listeningPlay, listeningPreview, listeningQuizDone, listeningReplay, listeningRetryWrong, listeningScreenBack,
   listeningSubmit, openListeningScreen, quitListeningQuiz, setListeningCount, setListeningMode, setListeningTier, startListeningRound, toggleListeningAdaptive,
+  // V13.159: Nyelvtani minták
+  openPatternsScreen, patternsCheck, patternsDontKnow, patternsHint, patternsMove, patternsNext, patternsPick, patternsPreview, patternsQuizDone, patternsRetryWrong,
+  patternsScreenBack, patternsSpeak, patternsSubmit, quitPatternsQuiz, resetPatternsSchedule, setPatternsCategories, setPatternsCount, setPatternsMode, startPatternsRound,
+  togglePatternsCategory, togglePatternsLevel, togglePatternsOption,
   // V13.141: nyelvtan gyakorlás
   grammarQuizAgain, grammarQuizDone, grammarQuizNext, grammarQuizPick, grammarQuizRetry, openGrammarFromQuiz, practiceGrammarUnit, quitGrammarQuiz,
   setGrammarPracticeScope, setGrammarPracticeType, speakGrammarQuiz, startGrammarPractice,
@@ -246,7 +251,7 @@ Object.assign(window, {
 /* ══════════════════════════════════════════════════════
    DEBUG ÉS BIZTONSÁGI ELLENŐRZÉS
 ══════════════════════════════════════════════════════ */
-console.log("[LexiLearn] V13.158 indítása...");
+console.log("[LexiLearn] V13.159 indítása...");
 initV6Features();
 initViewportFix(); // V13.20: iOS 26 standalone – a fix sávok ne csússzanak el a billentyűzet után
 initLibraryEvents();
