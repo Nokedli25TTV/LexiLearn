@@ -6,6 +6,8 @@
 // V13.140: harmadik kérdésfajta az írás (romaji → a jel megrajzolása vonásonként), csak az egyjegyű kanákra.
 // Egy kana 3 egymás utáni helyes válasz után megtanult (bármelyik kérdésfajtában); fokozatok: új,
 // gyakorolandó (az utolsó válasz rossz), megerősítendő (1), jól megy (2), megtanult (3+).
+// V13.162: negyedik kérdésfajta a párosítás (a NihonCore Párosítója): a párosítás-kérdések legfeljebb öt jelből
+// álló táblákba állnak, egy táblán nincs két azonos hangzású jel; a tábla minden jele külön válasz.
 import { todayKey } from '../core/dates.js';
 import { appData } from '../core/state.js';
 import { saveSettings, saveStats } from '../core/storage.js';
@@ -21,7 +23,8 @@ const LEVELS = [
   { key: 'bad', name: 'Gyakorolandó' },
   { key: 'new', name: 'Új' }
 ];
-const DIRS = { read: 'olvasás', rec: 'felismerés', write: 'írás' };
+const DIRS = { read: 'olvasás', rec: 'felismerés', match: 'párosítás', write: 'írás' };
+const KANA_MATCH_SIZE = 5;
 const DEFAULT_OPTS = { sel: null, dirs: ['read'], input: 'choice', order: 'smart', count: 20, table: 'h', selTable: 'h' };
 const COUNT_MIN = 5;
 const COUNT_MAX = 100;
@@ -143,8 +146,60 @@ function buildQuestions(opts = kanaOpts(), rnd = Math.random) {
   } else {
     picked = shuffleWith(items, rnd).slice(0, count);
   }
-  return spread(shuffleWith(picked, rnd));
+  return kanaWithBoards(shuffleWith(picked, rnd), rnd);
 }
+
+// V13.162: a párosítás táblái. Kiegyenlített méret (7 jel: 4 + 3, nem 5 + 2), egy táblán nincs két azonos
+// hangzású (あ és ア, じ és ぢ, お és を). Ami így egyedül maradna, az egy másik táblára kerül, ahol van hely
+// (legfeljebb öt jel), vagy cserével: egy tábla, ahová illik, egy jelét átadja egy olyannak, ahol van hely
+// (10 jel お-val és を-val így is 5 + 5), vagy egy nagyobb tábla egy jelével új táblát alkot. Ami így sem fér
+// el (お, を és egy harmadik jel), annak nincs párja (singles).
+function kanaMatchBoards(chars) {
+  const list = chars.map(kanaOf).filter(Boolean);
+  if (!list.length) return { boards: [], singles: [] };
+  const cap = Math.ceil(list.length / Math.ceil(list.length / KANA_MATCH_SIZE));
+  const clash = (b, k) => b.some(y => y.sound === k.sound);
+  const boards = [];
+  list.forEach(k => {
+    const b = boards.find(x => x.length < cap && !clash(x, k));
+    if (b) b.push(k); else boards.push([k]);
+  });
+  const full = boards.filter(b => b.length > 1);
+  const singles = [];
+  boards.filter(b => b.length === 1).forEach(([k]) => {
+    const room = full.find(b => b.length < KANA_MATCH_SIZE && !clash(b, k));
+    if (room) { room.push(k); return; }
+    for (const a of full.filter(b => !clash(b, k))) {
+      for (const to of full.filter(b => b !== a && b.length < KANA_MATCH_SIZE)) {
+        const x = a.find(y => !clash(to, y));
+        if (x) { a.splice(a.indexOf(x), 1); to.push(x); a.push(k); return; }
+      }
+    }
+    // egy legalább háromjelű tábla átad egy jelet, és azzal új táblát alkot (お あ い + を → お い, を あ)
+    const donor = full.find(b => b.length > 2);
+    const x = donor?.find(y => y.sound !== k.sound);
+    if (x) { donor.splice(donor.indexOf(x), 1); full.push([x, k]); return; }
+    singles.push(k.char);
+  });
+  return { boards: full.map(b => b.map(k => k.char)), singles };
+}
+
+// A kör kérdései táblákkal: a párosítás-kérdésekből táblák lesznek, a pár nélküli jel olvasásként jön (ha az
+// már szerepel, felismerésként); a táblák a többi kérdés közé keverednek
+function kanaWithBoards(list, rnd = Math.random) {
+  const match = list.filter(q => q.dir === 'match');
+  if (!match.length) return spread(list);
+  const { boards, singles } = kanaMatchBoards(match.map(q => q.ch));
+  const rest = list.filter(q => q.dir !== 'match');
+  const has = new Set(rest.map(q => `${q.ch}|${q.dir}`));
+  singles.forEach(ch => {
+    const dir = ['read', 'rec'].find(d => !has.has(`${ch}|${d}`));
+    if (dir) rest.push({ ch, dir });
+  });
+  return spread(shuffleWith([...rest, ...boards.map(b => ({ ch: b.join(''), dir: 'match', board: b }))], rnd));
+}
+// Egy kérdés súlya a számlálóban: a tábla annyi kérdés, ahány jel van rajta
+const kanaQuestionWeight = q => q.board?.length || 1;
 function shuffleWith(arr, rnd) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
@@ -172,7 +227,7 @@ function hardestKana(limit = 10) {
 }
 
 export {
-  COUNT_MAX, COUNT_MIN, DIRS, LEVELS, MASTER_STREAK, buildQuestions, groupState, hardestKana, isMastered, itemStats, kanaData,
-  kanaOpts, levelCounts, levelOf, needScore, questionPool, recordKanaAnswer, saveKanaRound, selectedSet, setKanaOpts, setSelection,
-  shuffleWith, toggleChars
+  COUNT_MAX, COUNT_MIN, DIRS, KANA_MATCH_SIZE, LEVELS, MASTER_STREAK, buildQuestions, groupState, hardestKana, isMastered, itemStats, kanaData,
+  kanaMatchBoards, kanaOpts, kanaQuestionWeight, kanaWithBoards, levelCounts, levelOf, needScore, questionPool, recordKanaAnswer, saveKanaRound,
+  selectedSet, setKanaOpts, setSelection, shuffleWith, toggleChars
 };

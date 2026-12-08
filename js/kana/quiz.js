@@ -8,18 +8,26 @@
 // V13.140: írás-kérdésnél a romaji alatt a kandzsi írásgyakorlás rajzfelülete (practice/writing.js): hibátlanul
 // vagy javítással kész = helyes; segítséggel vagy Nem tudommal = hibás; körvonallal átrajzolva csak gyakorlás
 // (nem számít bele), ahogy a Kandzsi módban is. A körvonal minden kör elején kikapcsol.
+// V13.162 (a NihonCore kana trénerével összevetve): párosítás-kérdés (öt jel, öt olvasat egy táblán; előbb az
+// egyik oldalon koppintasz, aztán a párján; a hibás pár a jelnél számít, a Nem tudom a maradék párokat mutatja
+// meg), a számláló a táblát annyi kérdésnek veszi, ahány jel van rajta (6–10 / 20); rossz válasznál a
+// visszajelzés azt is megmondja, mi volt, amit választottál vagy beírtál (A tsu a ツ olvasata.).
 import { fmtDuration } from '../core/dates.js';
 import { escHtml } from '../core/util.js';
 import { showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
 import { initWriting, isWritingCorrect, resetWritingOutline, writingPadHtml } from '../practice/writing.js';
-import { SCRIPTS, distractorPool, isAccepted, isWritable, kanaOf, rowOf } from './data.js';
-import { DIRS, buildQuestions, itemStats, kanaOpts, recordKanaAnswer, saveKanaRound, shuffleWith } from './store.js';
+import { SCRIPTS, distractorPool, isAccepted, isWritable, kanaOf, kanaReaderOf, normRomaji, rowOf } from './data.js';
+import {
+  DIRS, buildQuestions, itemStats, kanaOpts, kanaQuestionWeight, kanaWithBoards, recordKanaAnswer, saveKanaRound, shuffleWith
+} from './store.js';
 
 const SPEAKER = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
 const ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
 const AUTO_NEXT_MS = 650;
 const AUTO_NEXT_WRITE_MS = 1100; // íráskor a kész jel egy kicsit tovább látszik
+const AUTO_NEXT_MATCH_MS = 900;  // a kész tábla is
+const MISS_FLASH_MS = 450;       // a hibás pár ennyi ideig piros
 
 let Q = null;   // a futó kör
 let _timer = null;
@@ -79,6 +87,7 @@ function shuffle(a) {
 
 function renderQuestion() {
   const q = Q.items[Q.idx];
+  if (q.dir === 'match') { renderMatchQuestion(q); return; }
   const k = kanaOf(q.ch);
   if (q.dir === 'write') { renderWriteQuestion(q, k); return; }
   const typed = Q.input === 'type' && q.dir === 'read';
@@ -114,12 +123,15 @@ const NEXT_BAR = `
       <button class="next-btn" onclick="kanaNext()">Tovább ${ARROW}</button>
     </div>`;
 
+// A számláló kérdésekben: a tábla annyi, ahány jel van rajta (6–10 / 20)
 function updateTop() {
-  const n = Q.items.length;
+  const total = Q.items.reduce((n, q) => n + kanaQuestionWeight(q), 0);
+  const start = Q.items.slice(0, Q.idx).reduce((n, q) => n + kanaQuestionWeight(q), 0);
+  const w = kanaQuestionWeight(Q.items[Q.idx]);
   const fill = $('kq-fill');
-  if (fill) fill.style.transform = `scaleX(${Q.idx / n})`;
+  if (fill) fill.style.transform = `scaleX(${start / total})`;
   const count = $('kq-count');
-  if (count) count.textContent = `${Q.idx + 1} / ${n}`;
+  if (count) count.textContent = `${w > 1 ? `${start + 1}–${start + w}` : start + 1} / ${total}`;
 }
 
 function streakText(k) {
@@ -159,12 +171,133 @@ function writeDone(result) {
   answer(isWritingCorrect(result), null);
 }
 
+// V13.162: párosítás. Bal oldalt a jelek, jobbra az olvasatok, mindkettő keverve. Egy koppintás kijelöl, a
+// másik oldalon a második párt alkot; ugyanazon az oldalon másikra koppintva a kijelölés átvált.
+function renderMatchQuestion(q) {
+  const board = q.board.map(kanaOf);
+  const scripts = [...new Set(board.map(k => k.script))].map(s => SCRIPTS[s]).join(' és ');
+  Q.cur = { q, match: true, left: shuffle(board), right: shuffle(board), pick: null, paired: new Set(), missed: new Map(), done: false, t0: now() };
+  updateTop();
+  const btn = (k, side, i) => `<button type="button" class="kq-mbtn${side === 'k' ? ' is-kana' : ''}" data-side="${side}" data-ch="${k.char}" aria-pressed="false" onclick="kanaMatchPick('${side}', ${i})"${side === 'k' ? ' lang="ja"' : ''}>${side === 'k' ? k.char : escHtml(k.romaji)}</button>`;
+  $('kq-body').innerHTML = `
+    <div class="kq-card is-match">
+      <p class="kq-kind">${escHtml(scripts)} · ${DIRS.match}</p>
+      <p class="kq-task">Párosítsd a jeleket az olvasatukkal.</p>
+      <div class="kq-feedback" id="kq-feedback" aria-live="polite"></div>
+    </div>
+    <button type="button" class="kq-dunno" id="kq-dunno" onclick="kanaDontKnow()">Nem tudom</button>
+    <div class="kq-match" role="group" aria-label="Párosítás">
+      <div class="kq-mcol" aria-label="Jelek">${Q.cur.left.map((k, i) => btn(k, 'k', i)).join('')}</div>
+      <div class="kq-mcol" aria-label="Olvasatok">${Q.cur.right.map((k, i) => btn(k, 'r', i)).join('')}</div>
+    </div>
+    ${NEXT_BAR}`;
+}
+
+function paintMatch() {
+  const c = Q.cur;
+  document.querySelectorAll('#kq-body .kq-mbtn').forEach(b => {
+    const on = !!c.pick && c.pick.side === b.dataset.side && c.pick.k.char === b.dataset.ch;
+    const paired = c.paired.has(b.dataset.ch);
+    b.classList.toggle('is-picked', on);
+    b.setAttribute('aria-pressed', String(on));
+    b.classList.toggle('is-paired', paired && !c.revealed?.has(b.dataset.ch));
+    b.classList.toggle('is-revealed', !!c.revealed?.has(b.dataset.ch));
+    b.classList.toggle('is-missed', c.done && c.missed.has(b.dataset.ch)); // a tábla végén: ezt elsőre nem találtad el
+    b.disabled = paired || c.done;
+  });
+}
+
+function kanaMatchPick(side, i) {
+  const c = Q?.cur;
+  if (!c || !c.match || c.done || (side !== 'k' && side !== 'r')) return;
+  const k = (side === 'k' ? c.left : c.right)[Number(i)];
+  if (!k || c.paired.has(k.char)) return;
+  if (!c.pick || c.pick.side === side) {
+    c.pick = c.pick && c.pick.side === side && c.pick.k === k ? null : { side, k };
+    paintMatch();
+    return;
+  }
+  const kana = side === 'k' ? k : c.pick.k;
+  const reading = side === 'k' ? c.pick.k : k;
+  c.pick = null;
+  const fb = $('kq-feedback');
+  if (kana === reading) {
+    c.paired.add(kana.char);
+    if (fb) fb.innerHTML = `<span class="kq-ok"><b lang="ja">${kana.char}</b> · ${escHtml(kana.romaji)}</span>`;
+    paintMatch();
+    if (c.paired.size === c.left.length) finishMatch();
+    return;
+  }
+  // a hibás pár a jelnél számít: azt kell még tanulni
+  if (!c.missed.has(kana.char)) c.missed.set(kana.char, reading);
+  if (fb) fb.innerHTML = `<span class="kq-miss"><b lang="ja">${kana.char}</b> nem ${escHtml(reading.romaji)}</span>`;
+  paintMatch();
+  const flash = [...document.querySelectorAll('#kq-body .kq-mbtn')].filter(b => (b.dataset.side === 'k' && b.dataset.ch === kana.char) || (b.dataset.side === 'r' && b.dataset.ch === reading.char));
+  flash.forEach(b => b.classList.add('is-miss'));
+  setTimeout(() => flash.forEach(b => b.classList.remove('is-miss')), MISS_FLASH_MS);
+}
+
+// A tábla vége: a tábla minden jele egy válasz (helyes, ha elsőre jó párt kapott); hiba nélkül magától lép tovább
+function finishMatch() {
+  const c = Q.cur;
+  c.done = true;
+  c.pick = null;
+  const ms = (now() - c.t0) / c.left.length;
+  c.left.forEach(k => {
+    const ok = !c.missed.has(k.char);
+    const res = recordKanaAnswer(k.char, 'match', ok, ms);
+    if (res?.justMastered && !Q.mastered.includes(k.char)) Q.mastered.push(k.char);
+    Q.answers.push({ ch: k.char, dir: 'match', ok, ms, given: c.missed.get(k.char) || null });
+  });
+  paintMatch();
+  $('kq-dunno')?.setAttribute('disabled', '');
+  const misses = c.left.filter(k => c.missed.has(k.char));
+  const fb = $('kq-feedback');
+  if (fb) {
+    fb.innerHTML = misses.length
+      ? `<span class="kq-right">${misses.length > 1 ? 'Elhibázott párok' : 'Elhibázott pár'}: ${misses.map(k => `<b lang="ja">${k.char}</b> ${escHtml(k.romaji)}`).join(', ')}</span>`
+      : `<span class="kq-ok">Hibátlan · ${c.left.length} pár</span>`;
+  }
+  if (misses.length) showNext();
+  else _timer = setTimeout(kanaNext, AUTO_NEXT_MATCH_MS);
+}
+
+// Nem tudom a táblán: a még párosítatlan jelek hibásak, és a párjuk megjelenik
+function matchDontKnow() {
+  const c = Q.cur;
+  c.revealed = new Set();
+  c.left.filter(k => !c.paired.has(k.char)).forEach(k => {
+    c.paired.add(k.char);
+    c.revealed.add(k.char);
+    if (!c.missed.has(k.char)) c.missed.set(k.char, null);
+  });
+  finishMatch();
+}
+
 function showNext() {
   const next = $('kq-next');
   if (next) { next.hidden = false; setTimeout(() => next.querySelector('button')?.focus({ preventScroll: true }), 30); }
 }
 
 /* ── Válasz ──────────────────────────────────────────────── */
+
+// V13.162: a rossz válasz magyarázata: mi az, amit választottál vagy beírtál (a NihonCore visszajelzése szerint)
+const art = w => (/^[aeiou]/i.test(w) ? 'az' : 'a');
+const Art = w => (art(w) === 'az' ? 'Az' : 'A');
+function whyHtml(c, given) {
+  if (!given) return '';
+  if (typeof given === 'string') {
+    const typed = normRomaji(given);
+    if (!typed) return '';
+    const other = kanaReaderOf(c.k.script, typed);
+    return other
+      ? `${Art(typed)} <b>${escHtml(typed)}</b> ${art(other.romaji)} <b lang="ja">${other.char}</b> olvasata.`
+      : `${Art(typed)} <b>${escHtml(typed)}</b> egyik ${SCRIPTS[c.k.script].toLowerCase()} jel olvasata sem.`;
+  }
+  return c.q.dir === 'read'
+    ? `${Art(given.romaji)} <b>${escHtml(given.romaji)}</b> ${art(given.romaji)} <b lang="ja">${given.char}</b> olvasata.`
+    : `${Art(given.romaji)} <b lang="ja">${given.char}</b> olvasata <b>${escHtml(given.romaji)}</b>.`;
+}
 
 function answer(ok, given) {
   const c = Q?.cur;
@@ -191,7 +324,8 @@ function answer(ok, given) {
     fb.innerHTML = ok
       ? `<span class="kq-ok">Helyes${res?.justMastered ? ' · megtanult' : ''}</span>`
       : `<span class="kq-right">Helyesen: <b lang="ja">${c.k.char}</b> · <b>${escHtml(c.k.romaji)}</b></span>
-         <button type="button" class="kq-speak" onclick="speakKana('${c.k.char}')" aria-label="Felolvasás: ${c.k.char}">${SPEAKER}</button>`;
+         <button type="button" class="kq-speak" onclick="speakKana('${c.k.char}')" aria-label="Felolvasás: ${c.k.char}">${SPEAKER}</button>${
+  given ? `<span class="kq-why">${whyHtml(c, given)}</span>` : ''}`;
   }
   if (ok) _timer = setTimeout(kanaNext, c.write ? AUTO_NEXT_WRITE_MS : AUTO_NEXT_MS);
   else showNext();
@@ -199,11 +333,15 @@ function answer(ok, given) {
 
 function kanaPick(i) {
   const c = Q?.cur;
-  if (!c || c.done || c.write) return;
+  if (!c || c.done || c.write || c.match) return;
   const o = c.options[Number(i)];
   if (o) answer(o === c.k, o);
 }
-function kanaDontKnow() { if (Q?.cur && !Q.cur.done && !Q.cur.write) answer(false, null); }
+function kanaDontKnow() {
+  const c = Q?.cur;
+  if (!c || c.done || c.write) return;
+  if (c.match) matchDontKnow(); else answer(false, null);
+}
 function kanaSubmitTyped(e) {
   e?.preventDefault?.();
   const c = Q?.cur;
@@ -283,7 +421,7 @@ function finishRound() {
       <section class="re-errors">
         <h2 class="detail-title">Nem ült · ${misses.length}</h2>
         <ul class="re-err-list">${misses.map(a => `
-          <li class="re-err"><span class="re-err-word"><span lang="ja">${a.ch}</span><span class="re-err-kind">${DIRS[a.dir]}</span></span><span class="re-err-meaning">${escHtml(kanaOf(a.ch).romaji)}${a.given ? ` · te: <span${a.dir === 'rec' ? ' lang="ja"' : ''}>${escHtml(typeof a.given === 'string' ? a.given : (a.dir === 'read' ? a.given.romaji : a.given.char))}</span>` : ''}</span></li>`).join('')}
+          <li class="re-err"><span class="re-err-word"><span lang="ja">${a.ch}</span><span class="re-err-kind">${DIRS[a.dir]}</span></span><span class="re-err-meaning">${escHtml(kanaOf(a.ch).romaji)}${a.given ? ` · te: <span${a.dir === 'rec' ? ' lang="ja"' : ''}>${escHtml(typeof a.given === 'string' ? a.given : (a.dir === 'rec' ? a.given.char : a.given.romaji))}</span>` : ''}</span></li>`).join('')}
         </ul>
       </section>` : ''}
       <div class="re-actions">${actions}</div>
@@ -294,7 +432,7 @@ function finishRound() {
 
 function kanaRetryWrong() {
   if (!Q?.misses?.length) return;
-  runRound(shuffle(Q.misses), Q.input, { again: Q.again, back: Q.back });
+  runRound(kanaWithBoards(shuffle(Q.misses)), Q.input, { again: Q.again, back: Q.back }); // a párosítás hibásai újra táblán
 }
 function kanaNewRound() { if (Q?.again) Q.again(); else startKanaRound(); }
 function kanaQuizDone() { const back = Q?.back || 'dashboard'; Q = null; showScreen(back); }
@@ -322,6 +460,6 @@ if (typeof document !== 'undefined') {
 }
 
 export {
-  kanaDontKnow, kanaNewRound, kanaNext, kanaPick, kanaQuizDone, kanaQuizState, kanaRetryWrong, kanaSubmitTyped, quitKanaQuiz, startKanaRound,
-  startKanaWriteRow
+  kanaDontKnow, kanaMatchPick, kanaNewRound, kanaNext, kanaPick, kanaQuizDone, kanaQuizState, kanaRetryWrong, kanaSubmitTyped, quitKanaQuiz,
+  startKanaRound, startKanaWriteRow
 };

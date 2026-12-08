@@ -1,4 +1,4 @@
-// LexiLearn – belépési pont (V13.161)
+// LexiLearn – belépési pont (V13.162)
 // 1) betölti az összes modult, 2) az inline eseménykezelőknek (onclick="…") és a
 // firebase-sync.js-nek a window-ra teszi a szükséges függvényeket, 3) elindítja az appot
 // ugyanabban a sorrendben, ahogy az egykori app.js tette.
@@ -32,7 +32,7 @@ import { openProductionScreen, productionAccept, productionDontKnow, productionI
 import { listeningDontKnow, listeningNext, listeningPick, listeningPlay, listeningPreview, listeningQuizDone, listeningReplay, listeningRetryWrong, listeningScreenBack, listeningSubmit, openListeningScreen, quitListeningQuiz, setListeningCount, setListeningMode, setListeningTier, startListeningRound, toggleListeningAdaptive } from './listening/practice.js';
 import { grammarQuizAgain, grammarQuizDone, grammarQuizNext, grammarQuizPick, grammarQuizRetry, openGrammarFromQuiz, practiceGrammarUnit, quitGrammarQuiz, setGrammarPracticeScope, setGrammarPracticeType, speakGrammarQuiz, startGrammarPractice } from './features/grammar-practice.js';
 import { closeKanaInfo, kanaSelectBack, openKanaInfo, openKanaSelect, practiceHardestKana, setKanaInput, setKanaOrder, setKanaSelTable, setKanaTable, speakKana, stepKanaCount, toggleKanaChar, toggleKanaDir, toggleKanaGroup, toggleKanaRow, writeKanaRow } from './kana/views.js';
-import { kanaDontKnow, kanaNewRound, kanaNext, kanaPick, kanaQuizDone, kanaRetryWrong, kanaSubmitTyped, quitKanaQuiz, startKanaRound, startKanaWriteRow } from './kana/quiz.js';
+import { kanaDontKnow, kanaMatchPick, kanaNewRound, kanaNext, kanaPick, kanaQuizDone, kanaRetryWrong, kanaSubmitTyped, quitKanaQuiz, startKanaRound, startKanaWriteRow } from './kana/quiz.js';
 import { openQuest } from './features/quests.js';
 import { practiceHardestWords } from './stats/insights.js';
 import { closeQuestLauncher, openQuestLauncher, qlAnyLesson, qlSetStatus, qlToggleLesson, startQuestPractice } from './features/quest-launcher.js';
@@ -214,7 +214,7 @@ Object.assign(window, {
   // V13.139: Kana mód
   kanaSelectBack, openKanaSelect, practiceHardestKana, setKanaInput, setKanaOrder, setKanaSelTable, setKanaTable, speakKana, stepKanaCount,
   toggleKanaChar, toggleKanaDir, toggleKanaGroup, toggleKanaRow,
-  kanaDontKnow, kanaNewRound, kanaNext, kanaPick, kanaQuizDone, kanaRetryWrong, kanaSubmitTyped, quitKanaQuiz, startKanaRound,
+  kanaDontKnow, kanaMatchPick, kanaNewRound, kanaNext, kanaPick, kanaQuizDone, kanaRetryWrong, kanaSubmitTyped, quitKanaQuiz, startKanaRound,
   // V13.140: kana írás (a kana lapja, a sor írása)
   closeKanaInfo, openKanaInfo, startKanaWriteRow, writeKanaRow,
   startNextRound,
@@ -261,7 +261,7 @@ Object.assign(window, {
 /* ══════════════════════════════════════════════════════
    DEBUG ÉS BIZTONSÁGI ELLENŐRZÉS
 ══════════════════════════════════════════════════════ */
-console.log("[LexiLearn] V13.161 indítása...");
+console.log("[LexiLearn] V13.162 indítása...");
 initV6Features();
 initViewportFix(); // V13.20: iOS 26 standalone – a fix sávok ne csússzanak el a billentyűzet után
 initLibraryEvents();

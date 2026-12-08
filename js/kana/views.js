@@ -5,7 +5,7 @@
 //    katakana); a cella színe a kana állapota. V13.140: koppintásra alulról a kana lapja nyílik: a vonássorrend
 //    megrajzolódik, a jel felolvasódik, és innen indul a jel sorának írása.
 //  - Gyakorlás: mit gyakorolsz (írás × csoport gyorsválasztó, egyenként a táblából), kérdésfajták (olvasás,
-//    felismerés, V13.140-től írás), válaszadás, sorrend, kérdésszám, Kör indítása.
+//    felismerés, V13.140-től írás, V13.162-től párosítás), válaszadás, sorrend, kérdésszám, Kör indítása.
 //  - Kanák kiválasztása (alképernyő): a tábla kijelölő változata, soronként és csoportonként is.
 //  - Statisztika: megtanultak, pontosság, állapot írásonként, kérdésfajtánként, a legtöbbet hibázott
 //    kanák és a legutóbbi körök.
@@ -273,6 +273,8 @@ function renderKanaPractice() {
         <h2 class="pf-title" id="kp-dirs">Kérdések</h2>
         ${dirToggle('read', 'Olvasás', 'かな → romaji')}
         ${dirToggle('rec', 'Felismerés', 'romaji → かな')}
+        ${dirToggle('match', 'Párosítás', 'かな ↔ romaji')}
+        ${o.dirs.includes('match') ? '<p class="pf-text kana-seg-note">Öt jel és öt olvasat egy táblán: koppints egy jelre, aztán az olvasatára. Egy táblán nincs két azonos hangzású jel.</p>' : ''}
         ${dirToggle('write', 'Írás', 'romaji → rajzolva', false)}
         ${o.dirs.includes('write') ? `<p class="pf-text kana-seg-note">Ujjal rajzolod meg a jelet, vonásonként, a helyes sorrendben.${yoonPicked ? ' Az összevont hangok (きゃ, しゅ…) két jelből állnak, ezeket az írás kihagyja.' : ''}</p>` : ''}
       </section>

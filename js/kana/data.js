@@ -4,6 +4,9 @@
 // Romaji: Hepburn a kijelzésben; gépelésnél a kunrei alakot is elfogadjuk (si, ti, tu, hu, zi, sya…).
 // Az azonos hangzásúak (じ/ぢ, ず/づ, お/を, じゃ/ぢゃ) nem lehetnek egymás rossz válaszai.
 // V13.140: írni az egyjegyű kanákat lehet (írásonként 71); az összevont hang két jel (き + ゃ), az írásnál kimarad.
+// V13.162 (a NihonCore kana trénerével összevetve): a NihonCore további hasonló alakú csoportjai a saját
+// csoportjaink után, második szinten; egy jel minden csoportja számít (eddig csak az első); a ぢ és づ
+// gépelve dji és dzu is lehet; kanaReaderOf: melyik jel olvasata egy beírt romaji (a hibás válasz magyarázatához).
 
 const COLS = ['a', 'i', 'u', 'e', 'o'];
 const YOON_COLS = ['ya', 'yu', 'yo'];
@@ -56,7 +59,7 @@ const SCRIPTS = { h: 'Hiragana', k: 'Katakana' };
 
 // Gépelésnél elfogadott más átírások (kunrei-siki és gyakori változatok)
 const ALT = {
-  shi: ['si'], chi: ['ti'], tsu: ['tu'], fu: ['hu'], ji: ['zi'], wo: ['o'], n: ['nn', 'm'],
+  shi: ['si'], chi: ['ti'], tsu: ['tu'], fu: ['hu'], ji: ['zi'], wo: ['o'], n: ['nn', 'm'], di: ['dji'], du: ['dzu'],
   sha: ['sya'], shu: ['syu'], sho: ['syo'], cha: ['tya', 'cya'], chu: ['tyu', 'cyu'], cho: ['tyo', 'cyo'],
   ja: ['zya', 'jya'], ju: ['zyu', 'jyu'], jo: ['zyo', 'jyo']
 };
@@ -65,6 +68,8 @@ const LOOKALIKES = [
   'あお', 'いり', 'うら', 'きさち', 'こに', 'ぬめ', 'ねれわ', 'るろ', 'はほけ', 'まも', 'たな', 'すむ',
   'シツ', 'ソンリ', 'クケタ', 'ワウフラ', 'ノメ', 'コユロ', 'チテ', 'ナメヌス', 'ヲラ', 'セヤ', 'マムア', 'ルレ', 'エユ'
 ];
+// V13.162: a NihonCore összetéveszthető csoportjaiból azok a párok, amelyek fent még nem szerepelnek
+const LOOKALIKES_MORE = ['はほま', 'ぬめね', 'るろら', 'こにた', 'くへ', 'しつ', 'コユヨ', 'ノメソ', 'ヲヨ'];
 
 const toKatakana = s => [...s].map(c => String.fromCharCode(c.charCodeAt(0) + 0x60)).join('');
 const primary = romaji => romaji.replace(/\s*\(.*\)$/, '');
@@ -82,7 +87,7 @@ function build() {
           char: script === 'h' ? hira : toKatakana(hira), script, group: g.key, rowKey, row, col, romaji,
           // a hangzás kulcsa: azonos hangzásúak nem lehetnek egymás rossz válaszai (を: o)
           sound: hira === 'を' ? 'o' : main,
-          accept: [...new Set([main, ...(paren ? [paren] : []), ...(ALT[main] || [])])]
+          accept: [...new Set([main, ...(paren ? [paren, ...(ALT[paren] || [])] : []), ...(ALT[main] || [])])]
         });
       }));
     }
@@ -101,15 +106,20 @@ const rowOf = ch => { const k = kanaOf(ch); return k ? KANA.filter(x => x.script
 // Gépelt válasz: kisbetű, szóköz, kötőjel és aposztróf nélkül; a hosszú magánhangzó jele (ā) is egyszerűsödik
 const normRomaji = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[\s'’\-.]/g, '');
 const isAccepted = (k, typed) => k.accept.includes(normRomaji(typed));
+// Melyik jel olvasata a beírt romaji, ugyanabban az írásban (a gépelt rossz válasz magyarázatához)
+const kanaReaderOf = (script, typed) => KANA.find(x => x.script === script && isAccepted(x, typed)) || null;
 
 // Rossz válaszok jelöltjei, a legjobbak elöl: hasonló alak, zöngés párja, ugyanaz a sor, ugyanaz az oszlop, többi
 function distractorPool(k) {
   const same = KANA.filter(x => x.script === k.script && x.char !== k.char && x.sound !== k.sound);
-  const look = LOOKALIKES.find(g => g.includes(k.char));
+  const near = groups => (k.char.length === 1 ? groups.filter(g => g.includes(k.char)).join('') : '');
+  const look = near(LOOKALIKES);
+  const more = near(LOOKALIKES_MORE);
   const base = k.char.normalize('NFD')[0];
   const voiced = x => x.char.normalize('NFD')[0] === base && x.char.length === k.char.length;
   const tiers = [
-    x => look && look.includes(x.char) && k.char.length === 1,
+    x => look.includes(x.char),
+    x => more.includes(x.char),
     voiced,
     x => x.group === k.group && x.rowKey === k.rowKey,
     x => x.group === k.group && x.col === k.col,
@@ -121,4 +131,4 @@ function distractorPool(k) {
   return out;
 }
 
-export { COLS, GROUPS, KANA, SCRIPTS, YOON_COLS, distractorPool, isAccepted, isWritable, kanaIn, kanaOf, normRomaji, primary, rowOf };
+export { COLS, GROUPS, KANA, SCRIPTS, YOON_COLS, distractorPool, isAccepted, isWritable, kanaIn, kanaOf, kanaReaderOf, normRomaji, primary, rowOf };

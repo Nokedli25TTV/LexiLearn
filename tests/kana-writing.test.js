@@ -24,7 +24,7 @@ it('Kana írás: beállítás, kör rajzolással, összesítés, statisztika, a 
   api.setMode('kana');
   api.showScreen('dashboard');
   const toggles = () => [...doc.querySelectorAll('#kana-practice .kana-dir')];
-  expect(toggles().map(t => text(t))).toEqual(['Olvasás かな → romaji', 'Felismerés romaji → かな', 'Írás romaji → rajzolva']);
+  expect(toggles().map(t => text(t))).toEqual(['Olvasás かな → romaji', 'Felismerés romaji → かな', 'Párosítás かな ↔ romaji', 'Írás romaji → rajzolva']);
   api.toggleKanaDir('write');
   api.toggleKanaDir('read');
   expect(ja.practiceOptions.kana.dirs).toEqual(['write']);
