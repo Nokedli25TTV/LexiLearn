@@ -1,6 +1,6 @@
 // LexiLearn – kana/views.js (V13.139, V13.140)
-// A Kana mód képernyői. A mód a fejléc ötödik gombja; ilyenkor a Kezdőlap, a Gyakorlás és a Statisztika
-// a saját kana nézetét mutatja (body.mode-kana), a szavas tartalom rejtve marad.
+// A Kana mód képernyői. A mód a japán nyelv Kana területe (V13.166: a fejléc területválasztójából); ilyenkor
+// a Kezdőlap, a Gyakorlás és a Statisztika a saját kana nézetét mutatja (body.mode-kana), a szavas tartalom rejtve marad.
 //  - Kezdőlap: a megtanult kanák sávja írásonként, a Gyakorlás gomb, alatta a kana-tábla (hiragana /
 //    katakana); a cella színe a kana állapota. V13.140: koppintásra alulról a kana lapja nyílik: a vonássorrend
 //    megrajzolódik, a jel felolvasódik, és innen indul a jel sorának írása.

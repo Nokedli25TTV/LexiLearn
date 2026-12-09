@@ -14,7 +14,9 @@ it('Radikálok mód: adat, napi sorrend, szűrő, kártyák, összekötés, gyak
   expect(hito).toMatchObject({ id: 'rad_人', hu: 'ember', romaji: 'hito', lesson: 1, path: 4, diff: 'N5', source: 'data_js' });
   expect(hito.tags).toEqual(['önálló kandzsi is']);
   expect(rad.words.find(w => w.en === '丶')).toMatchObject({ diff: '–', tags: ['csak elemként'] });
-  expect(doc.getElementById('mode-radicals').classList.contains('active')).toBe(true);
+  // V13.166: a fejléc területválasztója mutatja a módot (az öt módgomb helyett)
+  expect(doc.getElementById('area-pick').dataset.area).toBe('radicals');
+  expect(doc.querySelector('#area-pick .nav-pick-label').textContent).toBe('Radikál');
 
   // Napi sorrend: a Radikál-útvonal (V13.24)
   const pool = api.getNewWordPool();

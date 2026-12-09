@@ -1,4 +1,4 @@
-// LexiLearn – belépési pont (V13.165)
+// LexiLearn – belépési pont (V13.166)
 // 1) betölti az összes modult, 2) az inline eseménykezelőknek (onclick="…") és a
 // firebase-sync.js-nek a window-ra teszi a szükséges függvényeket, 3) elindítja az appot
 // ugyanabban a sorrendben, ahogy az egykori app.js tette.
@@ -61,6 +61,7 @@ import { renderDekiruLessonStats, renderStats, switchStatsTab } from './stats/vi
 import { practiceWeekWords, shiftWeek, showWeekScreen } from './stats/week.js';
 import './ui/confetti.js';
 import { openPracticeModules, setMode, showScreen } from './ui/screens.js';
+import { chooseArea, chooseLang, closeAreaPicker, closeLangSheet, openAreaPicker, openLangSheet } from './ui/nav.js';
 import { openPathScreen, pathStepAgain, setPathLevel, startPathStep, togglePathUnit, togglePathUnitsAll } from './path/view.js';
 import {
   discardExamRun, examAgain, examDontKnow, examInput, examKey, examMove, examNext, examPick, examPlay, examReload, examRetry, examScreenBack,
@@ -156,6 +157,7 @@ Object.assign(window, {
   setLessonFilter,
   setListFilter,
   setMode,
+  openLangSheet, closeLangSheet, chooseLang, openAreaPicker, closeAreaPicker, chooseArea, // V13.166: nyelv és tanulási terület
   setPracticeOption,
   setSort,
   setStatusFilter,
@@ -271,7 +273,7 @@ Object.assign(window, {
 /* ══════════════════════════════════════════════════════
    DEBUG ÉS BIZTONSÁGI ELLENŐRZÉS
 ══════════════════════════════════════════════════════ */
-console.log("[LexiLearn] V13.165 indítása...");
+console.log("[LexiLearn] V13.166 indítása...");
 initV6Features();
 initViewportFix(); // V13.20: iOS 26 standalone – a fix sávok ne csússzanak el a billentyűzet után
 initLibraryEvents();

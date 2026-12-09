@@ -47,10 +47,21 @@ const unitOf = (mode = currentMode) => (mode === 'kanji' ? 'kanji' : mode === 'r
 // V13.26: a „Új … tanulása” gomb többes száma módonként (alapból: szavak)
 const NEW_ITEMS = { kanji: 'kandzsik', radicals: 'radikálok' };
 
+// V13.166: kétlépcsős navigáció: előbb a nyelv (angol, japán), azon belül a tanulási terület (ez a mód).
+// A japán nyelv területei: Szókincs (japanese), Kandzsi, Radikál, Kana; az angolé csak a Szókincs.
+const LANG_AREAS = { english: ['english'], japanese: ['japanese', 'kanji', 'radicals', 'kana'] };
+const langOf = (mode = currentMode) => (mode === 'english' ? 'english' : 'japanese');
+// Nyelvenként az utoljára használt terület (a lexi_settings-ben mentődik, a tanulási adatokhoz nem nyúl)
+const lastArea = { english: 'english', japanese: 'japanese' };
+function setLastArea(src) {
+  Object.keys(LANG_AREAS).forEach(lang => { if (LANG_AREAS[lang].includes(src?.[lang])) lastArea[lang] = src[lang]; });
+}
+
 // V13.3: a módváltás egyetlen helye (ES modulban a state/currentMode élő kötés, kívülről nem írható)
 function setCurrentMode(mode) {
   currentMode = mode;
   state = appData[currentMode];
+  if (LANG_AREAS[langOf(mode)].includes(mode)) lastArea[langOf(mode)] = mode; // V13.166
 }
 
-export { MODES, MODE_LABELS, NEW_ITEMS, appData, createEmptyState, currentMode, diffOrder, isCharMode, setCurrentMode, state, unitOf };
+export { LANG_AREAS, MODES, MODE_LABELS, NEW_ITEMS, appData, createEmptyState, currentMode, diffOrder, isCharMode, langOf, lastArea, setCurrentMode, setLastArea, state, unitOf };

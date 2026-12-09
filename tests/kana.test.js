@@ -16,10 +16,11 @@ it('Kana mód: tábla, beállítások, kör, megtanult, eredmény, statisztika, 
   const dailyBefore = JSON.stringify(ja.globalStats.daily || {});
   const historyBefore = (ja.globalStats.sessionHistory || []).length;
 
-  // Módváltás: a fejléc gombja, a body jelzése, a Kezdőlapon a tábla (hiragana, 107 jel)
+  // Módváltás: a fejléc területválasztója, a body jelzése, a Kezdőlapon a tábla (hiragana, 107 jel)
   api.setMode('kana');
   expect(doc.body.classList.contains('mode-kana')).toBe(true);
-  expect(doc.getElementById('mode-kana').classList.contains('active')).toBe(true);
+  expect(doc.getElementById('area-pick').dataset.area).toBe('kana'); // V13.166: a fejléc területválasztója
+  expect(doc.querySelector('#area-pick .nav-pick-label').textContent).toBe('Kana');
   api.showScreen('home');
   const cells = () => [...doc.querySelectorAll('#kana-home .kt-cell')];
   expect(cells()).toHaveLength(107);

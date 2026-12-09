@@ -1,7 +1,7 @@
 // LexiLearn – core/storage.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
 import { DEKIRU_LESSONS, JAPANESE_WORDS, KANJI_DATA, MY_CUSTOM_LISTS, RADICALS_DATA, SAMPLE_WORDS } from './data.js';
-import { MODES, appData, createEmptyState, currentMode } from './state.js';
+import { MODES, appData, createEmptyState, currentMode, lastArea, setLastArea } from './state.js';
 import { renderHome } from '../habit/home.js';
 import { renderDashboard } from '../library/list.js';
 import { setMode } from '../ui/screens.js';
@@ -236,7 +236,7 @@ const UI_VERSION = 13;
 
 // ── Belső segéd: aktuális állapot → 4 mentési objektum ──────────
 function _buildSaveObjects() {
-  const words = {}, stats = {}, playlists = {}, settings = { lastMode: currentMode, theme: document.documentElement.getAttribute('data-theme') || 'dark', uiVersion: UI_VERSION };
+  const words = {}, stats = {}, playlists = {}, settings = { lastMode: currentMode, lastArea: { ...lastArea }, theme: document.documentElement.getAttribute('data-theme') || 'dark', uiVersion: UI_VERSION };
   MODES.forEach(lang => {
     words[lang]     = appData[lang].words;
     stats[lang]     = { globalStats: appData[lang].globalStats, dailyQuests: appData[lang].dailyQuests };
@@ -273,6 +273,7 @@ async function saveState() {
 
 // ── Betöltő segéd: parsed objektumból appData feltöltése ────────
 function _applyParsedData(words, stats, playlists, settings) {
+  if (settings?.lastArea) setLastArea(settings.lastArea); // V13.166: nyelvenként az utolsó terület
   MODES.forEach(lang => {
     if (words?.[lang])     appData[lang].words = words[lang];
     if (playlists?.[lang]) appData[lang].playlists = playlists[lang];

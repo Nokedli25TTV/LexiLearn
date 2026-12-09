@@ -54,7 +54,7 @@ it('Tanulási út: kezdőpont, Kezdőlap, az út képernyője, lépés indítás
   api.openPathScreen();
   expect(doc.body.dataset.screen).toBe('path');
   expect(doc.querySelector('.bottom-nav [data-screen="home"]').classList.contains('active')).toBe(true);
-  expect(doc.getElementById('mode-japanese').classList.contains('active')).toBe(true);
+  expect(doc.getElementById('area-pick').dataset.area).toBe('japanese'); // V13.166: a fejléc területválasztója
 
   // Az út képernyője: haladás, a következő lépés, a fejezetek (a mostani és az utána következő kettő nyitva)
   const body = doc.getElementById('path-body');
@@ -231,7 +231,7 @@ it('Tanulási út: kezdőpont, Kezdőlap, az út képernyője, lépés indítás
   const kanaSaved = JSON.stringify(ja.practiceOptions?.kana || null);
   await api.startPathStep('kana-hira');
   expect(doc.body.dataset.screen).toBe('kanaquiz');
-  expect(doc.getElementById('mode-kana').classList.contains('active')).toBe(true);
+  expect(doc.getElementById('area-pick').dataset.area).toBe('kana');
   const Q = api.kanaQuizState();
   expect(Q.items.every(it => it.dir === 'read' && /^[ぁ-ん]$/.test(it.ch))).toBe(true);
   expect(Q.items.length).toBeGreaterThan(0);
@@ -243,7 +243,7 @@ it('Tanulási út: kezdőpont, Kezdőlap, az út képernyője, lépés indítás
   expect(JSON.stringify(ja.practiceOptions?.kana || null)).toBe(kanaSaved);
   api.kanaQuizDone();
   expect(doc.body.dataset.screen).toBe('path');
-  expect(doc.getElementById('mode-japanese').classList.contains('active')).toBe(true);
+  expect(doc.getElementById('area-pick').dataset.area).toBe('japanese');
   expect(text(doc.getElementById('path-sub'))).toBe('5 / 282 lépés kész');
 
   // Kezdőlap: a következő lépés és a haladás

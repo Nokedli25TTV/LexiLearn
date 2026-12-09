@@ -22,4 +22,4 @@ it('Tanulási út: minden lépés elindítja a körét (a lecke magyarázata az 
     if (step.module === 'kana') api.setMode('japanese');
   }
   expect(bad).toEqual([]);
-});
+}, 90000); // V13.166: mind a 296 lépés köre egy tesztben; lassabb gépen, párhuzamos futásban a 30 mp-es alap kevés

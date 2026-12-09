@@ -1,6 +1,6 @@
 // LexiLearn – ui/screens.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
-import { setCurrentMode, state } from '../core/state.js';
+import { currentMode, setCurrentMode, state } from '../core/state.js';
 import { saveSettings } from '../core/storage.js';
 import { renderProfile } from '../features/profile.js';
 import { renderHome } from '../habit/home.js';
@@ -25,16 +25,15 @@ import { setPracticeViewValue } from '../features/practice-views.js';
 import { pathOnScreen } from '../path/session.js';
 import { renderPathScreen } from '../path/view.js';
 import { examOnScreen, renderExamScreen } from '../exam/practice.js';
+import { renderNavPickers } from './nav.js';
 
 /* ══════════════════════════════════════════════════════
    MÓD VÁLTÁSA ÉS ZÁSZLÓK CSERÉJE
 ══════════════════════════════════════════════════════ */
-function setMode(mode, isInit = false) {
+// V13.166: a fejlécben a nyelv és a tanulási terület választója mutatja a módot (az öt módgomb helyett)
+function applyMode(mode) {
   setCurrentMode(mode);
-  
-  document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
-  const activeBtn = document.getElementById('mode-' + mode);
-  if (activeBtn) activeBtn.classList.add('active');
+  renderNavPickers();
   // V13.139: Kana módban a Kezdőlap, a Gyakorlás és a Statisztika a saját kana nézetét mutatja
   document.body.classList.toggle('mode-kana', mode === 'kana');
 
@@ -45,7 +44,10 @@ function setMode(mode, isInit = false) {
   const searchInput = document.getElementById('search-input');
   if (searchInput) searchInput.value = state.filters.search || '';
   validateDayFilter();
+}
 
+function setMode(mode, isInit = false) {
+  applyMode(mode);
   if (!isInit) {
     saveSettings(); // Módváltás csak beállítást érint
     renderDashboard();
@@ -166,10 +168,21 @@ function showScreen(name) {
   if (key === 'exam') renderExamScreen();
 }
 
+// V13.166: a nyelv- és a területválasztó ide visz: a terület kezdőoldala, az alsó menüben a Kezdőlap.
+// Más módnál a mód vált (a mentett adatokhoz nem nyúl), az éppen látható képernyőt nem rajzolja újra fölöslegesen.
+function openArea(mode) {
+  if (mode !== currentMode) {
+    applyMode(mode);
+    saveSettings();
+    renderDashboard();
+  }
+  showScreen('home');
+}
+
 // V13.155: a Gyakorlás fül Modulok nézete (a modulok vissza gombja és a körből kilépés ide visz)
 function openPracticeModules() {
   setPracticeViewValue('modules');
   showScreen('dashboard');
 }
 
-export { SCREENS, openPracticeModules, setMode, showScreen };
+export { SCREENS, openArea, openPracticeModules, setMode, showScreen };
