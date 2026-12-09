@@ -32,7 +32,8 @@ if ('serviceWorker' in navigator) {
 function showUpdateToast(reg) {
   const toast = document.getElementById('toast');
   if (!toast) return;
-  toast.innerHTML = 'Új verzió érhető el. <a href="#" style="color:inherit;text-decoration:underline;margin-left:6px;" onclick="activateNewSW(event)">Frissítés</a>';
+  // V13.168: valódi gomb (nem link); a toast pointer-events: none, a gombot a CSS külön kattinthatóvá teszi
+  toast.innerHTML = 'Új verzió érhető el. <button type="button" class="toast-action" onclick="activateNewSW(event)">Frissítés</button>';
   toast.classList.add('show');
   window._pendingSWReg = reg;
 }

@@ -31,6 +31,14 @@
   --new-ink: var(--accent-h);          /* "új" szavak száma a menükben */
   --star: oklch(0.72 0.16 75);         /* Fókusz Lista csillag */
   --seg-active: var(--surface);        /* kiválasztott szegmens: világosabb a sávnál */
+
+  /* V13.168: a korábban szövegnek látszó műveletek egységes gombkerete. A színek a téma tokenjeiből keverednek,
+     így a sötét témában külön érték nélkül is igazodnak (a data-theme a <html>-en van, ott oldódnak fel). */
+  --soft-bg: color-mix(in oklch, var(--text) 4%, transparent);
+  --soft-line: var(--border);
+  --soft-hover: color-mix(in oklch, var(--primary) 9%, transparent);
+  --soft-hover-line: color-mix(in oklch, var(--primary-h) 55%, var(--border));
+  --soft-press: color-mix(in oklch, var(--primary) 18%, transparent);
 }
 
 /* ═════ ÉJSZAKAI MÓD SZÍNEI (V13: zöld felé tört semlegesek, alapértelmezett téma) ═════ */
@@ -90,6 +98,8 @@ body, .app-header, .card, .modal, .q-card, .search-input, .sort-select, .btn, .o
 .app-header .logo { justify-self: start; }
 .app-header .account-btn { justify-self: end; }
 .logo { font-family: 'Lora', serif; font-size: 20px; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 8px; cursor: pointer; }
+/* V13.168: a logó <button> (a Kezdőlapra visz); márkajel marad, csak érintésre és rámutatásra kap hátteret */
+button.logo { min-height: 44px; margin-left: -10px; padding: 0 10px; border: none; border-radius: 12px; background: none; -webkit-tap-highlight-color: transparent; }
 .logo em { color: var(--accent); font-style: normal; }
 
 
@@ -98,8 +108,8 @@ body, .app-header, .card, .modal, .q-card, .search-input, .sort-select, .btn, .o
 .btn-primary:hover { background: var(--primary-h); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(45,106,79,0.3); }
 .btn-outline { background: transparent; border: 2px solid var(--border); color: var(--text-2); }
 .btn-outline:hover { border-color: var(--primary); color: var(--primary-h); background: var(--primary-dim); }
-.btn-ghost { background: transparent; color: var(--text-2); padding: 8px 12px; }
-.btn-ghost:hover { background: var(--surface-2); color: var(--text); }
+.btn-ghost { border: 1px solid var(--soft-line); background: var(--soft-bg); color: var(--text-2); padding: 8px 14px; } /* V13.168: keretes (a lekerekítés a .btn-é, mint a szomszéd gomboké) */
+@media (hover: hover) { .btn-ghost:hover { color: var(--text); } }
 .btn-lg { padding: 14px 28px; font-size: 16px; border-radius: 14px; }
 .btn-sm { padding: 6px 12px; font-size: 12px; }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
@@ -169,7 +179,7 @@ body, .app-header, .card, .modal, .q-card, .search-input, .sort-select, .btn, .o
 .opt-btn.opt-char { font-size: 32px; font-weight: 500; line-height: 1.1; padding-top: 10px; padding-bottom: 10px; }
 .opt-btn.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); }
 .opt-btn.wrong { background: var(--error-bg); border-color: var(--error); color: var(--error); }
-.dont-know { color: var(--text-3); font-size: 13px; font-weight: 600; background: transparent; border: none; cursor: pointer; font-family: 'Nunito', sans-serif; padding: 8px 16px; border-radius: 8px; width: 100%; }
+.dont-know { display: flex; align-items: center; justify-content: center; width: fit-content; max-width: 100%; margin-inline: auto; min-height: 44px; padding: 0 18px; border: 1px solid var(--soft-line); border-radius: 999px; background: var(--soft-bg); color: var(--text-2); font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Nunito', sans-serif; } /* V13.168: keretes, középre igazított gomb */
 
 /* ── Kör vége (V13.8) ──
    A tanulás / ismétlés vége képernyők mintája: egyszínű eredmény-sáv, csendes számsor
@@ -1079,18 +1089,23 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
 .home-goal .goal-bar { height: 10px; }
 .home-goal .goal-source { justify-content: flex-start; flex-wrap: wrap; gap: 2px 8px; margin-top: 8px; }
 .home-goal .goal-source span { white-space: nowrap; }
+/* V13.168: a zöld, linkszerű műveletek (Hogyan jött ki…?) keretes gombok */
 .link-btn {
   flex: none;
-  padding: 8px 0;
-  border: none;
-  background: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--soft-line);
+  border-radius: 999px;
+  background: var(--soft-bg);
   color: var(--primary-h);
   font-family: 'Nunito', sans-serif;
   font-size: 13px;
   font-weight: 800;
+  text-align: left;
   cursor: pointer;
 }
-@media (hover: hover) { .link-btn:hover { text-decoration: underline; } }
 
 /* Fő gombok */
 .home-actions { display: flex; flex-direction: column; gap: 12px; }
@@ -1848,10 +1863,9 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
 .home-forecast b { font-weight: 800; color: var(--text); }
 .home-forecast span { display: inline-block; }
 .review-queue-link {
-  min-height: 44px; border: none; background: none; color: var(--primary-h);
+  min-height: 44px; padding: 0 16px; border: 1px solid var(--soft-line); border-radius: 999px; background: var(--soft-bg); color: var(--primary-h);
   font: 800 13px 'Nunito', sans-serif; cursor: pointer;
 }
-@media (hover: hover) { .review-queue-link:hover { text-decoration: underline; } }
 
 /* V13.156: Továbbiak: összecsukható szekció a Kezdőlap alján. Fejlécében egy sorban, mi van benne; kinyitva a napi
    feladatok, a lecke nehéz szavai és zárása, a makacs szavak, az N3 felé sor, a múlt hét és az ismétlési sor. */
@@ -1901,7 +1915,8 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
 .inspect-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
 .inspect-empty, .inspect-limit { padding: 18px 4px; font-size: 14px; color: var(--text-2); }
 .inspect-suspended { margin-top: 16px; }
-.inspect-suspended summary { min-height: 44px; padding: 12px 4px; color: var(--text-2); font-size: 13px; font-weight: 800; cursor: pointer; }
+.inspect-suspended summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--soft-line); border-radius: 999px; background: var(--soft-bg); list-style: none; color: var(--text-2); font-size: 13px; font-weight: 800; cursor: pointer; }
+.inspect-suspended[open] summary { margin-bottom: 4px; }
 .inspect-explain { margin: 14px 0; font-size: 13px; font-weight: 600; line-height: 1.55; color: var(--text-2); }
 .calc-equation { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; padding: 16px; border-radius: 16px; background: var(--primary-dim); color: var(--text-2); font-size: 13px; font-weight: 700; }
 .calc-equation b { color: var(--text); font-size: 18px; }
@@ -1978,8 +1993,14 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
 .learn-done-actions { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
 .btn-quiet {
   min-height: 48px;
-  border: none;
-  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 18px;
+  border: 1px solid var(--soft-line); /* V13.168: másodlagos művelet keretes gombként */
+  border-radius: 14px;
+  background: var(--soft-bg);
   color: var(--text-2);
   font-family: 'Nunito', sans-serif;
   font-size: 15px;
@@ -2089,16 +2110,16 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
 .pf-toggle[hidden] { display: none; }
 .pf-toggle[aria-checked="true"] .switch-thumb { transform: translateX(20px); }
 
-.pf-list { display: flex; flex-direction: column; }
+.pf-list { display: flex; flex-direction: column; gap: 8px; }
 .pf-item {
   min-height: 54px;
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 0 2px;
-  border: none;
-  border-bottom: 1px solid var(--border);
-  background: none;
+  padding: 0 14px;
+  border: 1px solid var(--soft-line); /* V13.168: elválasztó vonal helyett keretes sor */
+  border-radius: 14px;
+  background: var(--soft-bg);
   color: var(--text);
   font-family: 'Nunito', sans-serif;
   font-size: 16px;
@@ -2106,7 +2127,6 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
   text-align: left;
   cursor: pointer;
 }
-.pf-item:last-child { border-bottom: none; }
 .pf-item svg { color: var(--text-3); }
 @media (hover: hover) { .pf-item:hover { color: var(--primary-h); } }
 
@@ -2313,9 +2333,11 @@ body[data-screen="dashboard"]:not([data-screen="practice"]):not([data-screen="ro
   background: var(--surface);
 }
 .menu-link {
-  padding: 10px 6px;
-  border: none;
-  background: none;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--soft-line);
+  border-radius: 999px;
+  background: var(--soft-bg);
   color: var(--text-2);
   font: 800 14px 'Nunito', sans-serif;
   cursor: pointer;
@@ -2398,11 +2420,11 @@ body[data-screen="dashboard"]:not([data-screen="practice"]):not([data-screen="ro
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 40px;
-  padding: 0 12px;
-  border: none;
-  border-radius: 12px;
-  background: none;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--soft-line);
+  border-radius: 999px;
+  background: var(--soft-bg);
   color: var(--primary-h);
   font: 800 14px 'Nunito', sans-serif;
   cursor: pointer;
@@ -2897,7 +2919,7 @@ body[data-screen="dashboard"]:not([data-screen="practice"]):not([data-screen="ro
 .mat-seg.m2, .mat-sw.m2 { background: var(--mat-2); }
 .mat-seg.m3, .mat-sw.m3 { background: var(--mat-3); }
 .mat-legend { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; list-style: none; }
-.mat-legend li > button { width: 100%; display: grid; grid-template-columns: 12px minmax(0, 1fr) auto 44px; align-items: center; gap: 10px; padding: 2px 0; border: none; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.mat-legend li > button { width: 100%; min-height: 44px; display: grid; grid-template-columns: 12px minmax(0, 1fr) auto 44px; align-items: center; gap: 10px; padding: 0 12px; border: 1px solid var(--soft-line); border-radius: 12px; background: var(--soft-bg); color: inherit; font: inherit; text-align: left; cursor: pointer; } /* V13.168: keretes sorok */
 .mat-sw { width: 12px; height: 12px; border-radius: 3px; }
 .mat-name { font-weight: 700; color: var(--text); }
 .mat-count { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
@@ -2963,9 +2985,18 @@ body[data-screen="dashboard"]:not([data-screen="practice"]):not([data-screen="ro
 .viz-tip-label { margin-top: 2px; font-size: 12px; font-weight: 600; opacity: 0.78; }
 
 /* Táblázatos nézet (minden ábra WCAG-tiszta párja) */
-.viz-table { margin-top: 12px; border-top: 1px solid var(--border); }
-.viz-table summary { min-height: 44px; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--text-2); cursor: pointer; }
-.viz-table[open] summary { margin-bottom: 4px; }
+.viz-table { margin-top: 14px; }
+/* V13.168: a lenyíló (Adatok táblázatban, Hogyan számoljuk?) keretes gomb, nyíllal */
+.viz-table summary { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; border: 1px solid var(--soft-line); border-radius: 999px; background: var(--soft-bg); list-style: none; font-size: 13px; font-weight: 800; color: var(--text-2); cursor: pointer; }
+.viz-table summary::-webkit-details-marker, .inspect-suspended summary::-webkit-details-marker { display: none; }
+.viz-table summary:not(:has(svg))::after, .inspect-suspended summary::after {
+  content: ''; flex: none; width: 7px; height: 7px; margin: -3px 2px 0 2px;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform 0.2s var(--ease-out);
+}
+.viz-table[open] summary:not(:has(svg))::after, .inspect-suspended[open] summary::after { margin-top: 3px; transform: rotate(-135deg); }
+.viz-table[open] summary { margin-bottom: 8px; }
+/* A lenyíló summary nem button: a közös 3 px-es zöld fókuszkeretet itt kapja meg (a böngésző alapkerete helyett) */
+.viz-table summary:focus-visible, .inspect-suspended summary:focus-visible { outline: 3px solid var(--primary-h); outline-offset: 2px; }
 .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .data-table th { padding: 8px 10px 6px 0; border-bottom: 1px solid var(--border); text-align: left; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); white-space: nowrap; }
 .data-table td { padding: 8px 10px 8px 0; border-bottom: 1px solid color-mix(in oklch, var(--border) 60%, transparent); color: var(--text); font-variant-numeric: tabular-nums; }
@@ -2989,7 +3020,7 @@ body[data-screen="dashboard"]:not([data-screen="practice"]):not([data-screen="ro
 .jl-track-value { margin-right: auto; }
 .jl-track-label + .jl-track-value { margin-left: auto; margin-right: 0; }
 .jl-track-value { font-size: 21px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); }
-.jl-track-open { padding: 0; border: none; background: none; font-family: 'Nunito', sans-serif; text-align: left; cursor: pointer; }
+.jl-track-open { min-height: 44px; display: inline-flex; align-items: baseline; padding: 6px 12px; border: 1px solid var(--soft-line); border-radius: 12px; background: var(--soft-bg); font-family: 'Nunito', sans-serif; text-align: left; cursor: pointer; } /* V13.168: keretes */
 .jl-track-open:hover { color: var(--primary-h); }
 .jl-track-value.is-big { font-size: 32px; }
 .jl-track-unit { margin-left: 4px; font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--text-2); }
@@ -3056,15 +3087,13 @@ body[data-screen="dashboard"]:not([data-screen="practice"]):not([data-screen="ro
 .wk-link-value b { font-weight: 800; color: var(--text); }
 
 /* V13.32: a kártya alján a továbblépések sorai (JLPT-kártya) */
-.card-links { margin-top: 10px; border-top: 1px solid var(--border); }
-.card-link {
-  width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0;
-  border: none; border-bottom: 1px solid var(--border); background: none; color: var(--primary-h);
+.card-links { display: grid; gap: 8px; margin-top: 14px; }
+.card-link { /* V13.168: elválasztó vonalak helyett keretes sorok */
+  width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px 0 14px;
+  border: 1px solid var(--soft-line); border-radius: 14px; background: var(--soft-bg); color: var(--primary-h);
   font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 800; text-align: left; cursor: pointer;
 }
-.card-link:last-child { border-bottom: none; }
 .card-link svg { flex: none; color: var(--text-3); }
-@media (hover: hover) { .card-link:hover span { text-decoration: underline; } }
 
 /* V13.32: számlálószó-címke a kártyákon ("Számláló · emberek"): semleges, nem színes pilla */
 .counter-tag {
@@ -3134,16 +3163,16 @@ body[data-screen="dashboard"]:not([data-screen="practice"]):not([data-screen="ro
 .miss-label { margin-right: 6px; }
 .miss-line b { font-weight: 800; }
 .miss-more {
-  justify-self: start; display: inline-flex; align-items: center; gap: 2px; min-height: 44px; margin: -6px 0 -8px;
-  padding: 0; border: none; background: none; color: var(--primary-h);
+  justify-self: start; display: inline-flex; align-items: center; gap: 2px; min-height: 44px; margin: 2px 0 0;
+  padding: 0 10px 0 14px; border: 1px solid var(--soft-line); border-radius: 999px; background: var(--soft-bg); color: var(--primary-h);
   font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 800; cursor: pointer;
 }
 
 .word-info-modal { max-width: 520px; }
 #word-info-body { padding-bottom: 8px; }
 .wi-back {
-  display: inline-flex; align-items: center; gap: 2px; min-height: 40px; margin: -8px 0 4px -6px; padding: 0 10px 0 2px;
-  border: none; background: none; color: var(--primary-h); font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 2px; min-height: 44px; margin: -4px 0 8px; padding: 0 14px 0 6px;
+  border: 1px solid var(--soft-line); border-radius: 999px; background: var(--soft-bg); color: var(--primary-h); font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 800; cursor: pointer;
 }
 .wi-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .wi-word { font-size: 34px; font-weight: 900; line-height: 1.15; color: var(--text); overflow-wrap: anywhere; }
@@ -3166,7 +3195,7 @@ body[data-screen="dashboard"]:not([data-screen="practice"]):not([data-screen="ro
 .wi-rel-btn b { flex: none; font-size: 17px; font-weight: 800; }
 .wi-rel-btn span { flex: 1; min-width: 0; overflow: hidden; color: var(--text-2); font-size: 14px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
 .wi-rel-btn svg { flex: none; color: var(--text-3); }
-@media (hover: hover) { .wi-rel-btn:hover { background: var(--surface-2); } .miss-more:hover { text-decoration: underline; } }
+@media (hover: hover) { .wi-rel-btn:hover { background: var(--surface-2); } }
 .wi-example { font-size: 18px; line-height: 1.75; color: var(--text); }
 .wi-example .fc-highlight { color: var(--cta); font-weight: 800; }
 [data-theme="light"] .wi-example .fc-highlight { color: var(--accent-h); }
@@ -3268,15 +3297,14 @@ html.gr-lock, html.gr-lock body { overflow: hidden; }
 .gr-toc-pattern { font-size: 16px; font-weight: 800; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
 .gr-toc-name { font-size: 13px; font-weight: 700; line-height: 1.35; color: var(--text-2); }
 .gr-nav { display: flex; justify-content: space-between; gap: 12px; }
-.gr-toc .gr-nav { padding: 2px 10px; border-top: 1px solid var(--border); }
+.gr-toc .gr-nav { padding: 10px; border-top: 1px solid var(--border); }
 .gr-nav-btn {
-  display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 6px;
-  border: none; background: none; color: var(--primary-h); font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 14px 0 8px;
+  border: 1px solid var(--soft-line); border-radius: 999px; background: var(--soft-bg); color: var(--primary-h); font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 800; cursor: pointer;
 }
-.gr-nav-btn.is-next { margin-left: auto; }
+.gr-nav-btn.is-next { margin-left: auto; padding: 0 8px 0 14px; }
 @media (hover: hover) {
   .gr-icon-btn:hover, .gr-toc-btn[aria-expanded="false"]:hover, .gr-prev:not(:disabled):hover { background: var(--surface-2); }
-  .gr-nav-btn:hover { text-decoration: underline; }
 }
 @media (min-width: 720px) {
   .gr-top { padding-top: calc(18px + var(--safe-t)); }
@@ -3300,10 +3328,10 @@ html.gr-lock, html.gr-lock body { overflow: hidden; }
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  margin-left: -8px;
-  padding: 0 10px 0 4px;
-  border: none;
-  background: none;
+  padding: 0 16px 0 8px;
+  border: 1px solid var(--soft-line); /* V13.168: a vissza gomb keretes */
+  border-radius: 999px;
+  background: var(--soft-bg);
   color: var(--text-2);
   font-family: 'Nunito', sans-serif;
   font-size: 15px;
@@ -3332,7 +3360,7 @@ html.gr-lock, html.gr-lock body { overflow: hidden; }
 .goal-track:first-child { padding-top: 8px; border-top: none; }
 .goal-track .home-section-title { margin-bottom: 10px; }
 .jl-mature { margin: 2px 0 14px; font-size: 13px; font-weight: 600; color: var(--text-2); }
-.jl-calc-open { margin: -8px 0 10px; }
+.jl-calc-open { margin: 0 0 12px; }
 
 /* ── V13.13: Heti összefoglaló (a Statisztika alképernyője) ──
    A meglévő elemekből épül: heti pöttysor, KPI sáv, semleges lista, csendes sor. Új szín nincs. */
@@ -3785,7 +3813,7 @@ body.mode-kana[data-screen="dashboard"]:not([data-screen="practice"]):not([data-
 .kq-right b { font-weight: 900; }
 .kq-speak { width: 44px; height: 44px; flex: none; display: grid; place-items: center; padding: 0; border: none; border-radius: 50%; background: var(--surface-2); color: var(--text-2); cursor: pointer; }
 .kq-dunno {
-  align-self: flex-start; min-height: 40px; padding: 0 16px; border: 1px solid var(--border); border-radius: 999px; background: none;
+  align-self: flex-start; min-height: 40px; padding: 0 16px; border: 1px solid var(--soft-line); border-radius: 999px; background: var(--soft-bg);
   color: var(--text-2); font: 800 14px 'Nunito', sans-serif; cursor: pointer;
 }
 .kq-dunno:disabled { color: var(--text-3); cursor: default; }
@@ -4024,6 +4052,14 @@ body.mode-kana[data-screen="dashboard"]:not([data-screen="practice"]):not([data-
 .cr-lines .gr-speak { margin-top: 2px; }
 .cr-who { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
 .cr-dialogue.is-jp-only .gr-ex-text { cursor: pointer; }
+/* V13.168: Csak japánul módban soronként Fordítás gomb (a sorra koppintás is működik) */
+.cr-peek {
+  display: none; justify-self: start; align-items: center; min-height: 40px; margin-top: 6px; padding: 0 14px;
+  border: 1px solid var(--soft-line); border-radius: 999px; background: var(--soft-bg); color: var(--primary-h);
+  font: 800 13px 'Nunito', sans-serif; cursor: pointer;
+}
+.cr-dialogue.is-jp-only .cr-peek { display: inline-flex; }
+.cr-peek[aria-expanded="true"] { border-color: transparent; background: var(--primary-dim); }
 .cr-dialogue.is-jp-only .gr-ex:not(.is-peek) .gr-hu { display: none; }
 
 /* Szabály és példák */
@@ -4144,7 +4180,7 @@ body.mode-kana[data-screen="dashboard"]:not([data-screen="practice"]):not([data-
   box-shadow: 0 10px 24px -12px color-mix(in oklab, var(--primary) 70%, transparent); transition: transform 140ms var(--ease-out);
 }
 .lq-play:active { transform: scale(0.95); }
-.lq-show { min-height: 40px; padding: 0 12px; border: none; background: none; color: var(--text-2); font: 700 13px 'Nunito', sans-serif; cursor: pointer; }
+.lq-show { min-height: 44px; padding: 0 16px; border: 1px solid var(--soft-line); border-radius: 999px; background: var(--soft-bg); color: var(--text-2); font: 700 13px 'Nunito', sans-serif; cursor: pointer; }
 .lq-show[hidden], .lq-listen-text[hidden], .lq-dunno[hidden] { display: none; }
 .lq-listen-text { text-align: center; }
 .lq-heard { display: grid; gap: 0; }
@@ -4523,7 +4559,7 @@ mark.cj-add { padding: 0 1px; border-radius: 4px; background: var(--success-bg);
    összefoglalója (hibánál a szerkezete és a magyarázata is), a teljes mondat Felület 2 blokkban. */
 .pt-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .pt-head .pf-title { margin: 0; }
-.pt-all { min-height: 36px; padding: 0 14px; }
+.pt-all { min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 14px; } /* V13.168: a címsor melletti kis művelet kerek, 44 px-es gomb */
 .pt-retry { align-self: flex-start; margin-top: 12px; }
 .pt-boxes { margin-top: 12px; }
 .pt-srs-reset { margin-top: 10px; }
@@ -5241,4 +5277,65 @@ body.nav-locked { overflow: hidden; }
   .area-page { transition: opacity 120ms linear, visibility 0s linear 120ms; }
   .area-page.open { transition: opacity 120ms linear, visibility 0s; }
   .screen.nav-enter { animation: none; }
+}
+
+/* ══════════════════════════════════════════════════════
+   V13.168: EGYSÉGES GOMBÁLLAPOTOK a korábban szövegnek látszó műveleteken
+   Nem globális szabály: csak a felsorolt osztályokra hat. Az alapforma (keret, halvány háttér, lekerekítés,
+   legalább 44 px magasság) az egyes osztályok saját szabályában van; itt a közös hover, lenyomás és mozgás.
+   A fókuszkeret a meglévő :focus-visible szabályból jön (3 px zöld). A kiemelt dolgozat-gombok
+   (exs-go, exs-again, ex-resume-go) saját színüket megtartják.
+══════════════════════════════════════════════════════ */
+:where(.goal-back, .wi-back, .link-btn, .review-queue-link, .miss-more, .gr-nav-btn, .btn-quiet, .dont-know, .lq-show, .menu-link,
+  .tool-btn, .btn-ghost, .kq-dunno, .cr-peek, .viz-table summary, .inspect-suspended summary,
+  .card-link, .pf-item, .mat-legend li > button, .jl-track-open, button.logo) {
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 140ms var(--ease-out);
+}
+@media (hover: hover) {
+  :where(.goal-back, .wi-back, .link-btn, .review-queue-link, .miss-more, .gr-nav-btn, .btn-quiet:not(.exs-go, .exs-again, .ex-resume-go),
+    .dont-know, .lq-show, .menu-link, .tool-btn, .btn-ghost, .kq-dunno, .cr-peek, .viz-table summary, .inspect-suspended summary,
+    .card-link, .pf-item, .mat-legend li > button, .jl-track-open):hover:not(:disabled) {
+    border-color: var(--soft-hover-line);
+    background-color: var(--soft-hover);
+  }
+  button.logo:hover { background-color: var(--soft-hover); }
+}
+/* Lenyomva: zöld árnyalat és enyhe összehúzódás (a sorok kevésbé, mert szélesek) */
+:where(.goal-back, .wi-back, .link-btn, .review-queue-link, .miss-more, .gr-nav-btn, .btn-quiet:not(.exs-go, .exs-again, .ex-resume-go),
+  .dont-know, .lq-show, .menu-link, .tool-btn, .btn-ghost, .kq-dunno, .cr-peek, .viz-table summary, .inspect-suspended summary,
+  button.logo):active:not(:disabled) {
+  background-color: var(--soft-press);
+  transform: scale(0.97);
+}
+:where(.card-link, .pf-item, .mat-legend li > button, .jl-track-open):active:not(:disabled) {
+  background-color: var(--soft-press);
+  transform: scale(0.985);
+}
+/* A display beállítása ne írja felül a hidden attribútumot */
+:is(.goal-back, .wi-back, .link-btn, .review-queue-link, .miss-more, .gr-nav-btn, .btn-quiet, .dont-know, .lq-show, .menu-link,
+  .tool-btn, .card-link, .pf-item, .jl-track-open)[hidden] { display: none; }
+
+/* Frissítési értesítő: a Frissítés valódi gomb. A toast maga nem fogja el a koppintást (pointer-events: none),
+   ezért a gomb csak a látható toaston kattintható. */
+.toast-action {
+  display: inline-flex; align-items: center; min-height: 40px; margin-left: 8px; padding: 0 14px;
+  border: 1px solid color-mix(in oklch, currentColor 45%, transparent); border-radius: 999px;
+  background: color-mix(in oklch, currentColor 14%, transparent); color: inherit;
+  font: 800 13px 'Nunito', sans-serif; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background-color 160ms var(--ease-out), transform 140ms var(--ease-out);
+}
+.toast.show .toast-action { pointer-events: auto; }
+.toast-action:focus-visible { outline-color: currentColor; }
+.toast-action:active { transform: scale(0.97); }
+@media (hover: hover) { .toast-action:hover { background: color-mix(in oklch, currentColor 24%, transparent); } }
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.goal-back, .wi-back, .link-btn, .review-queue-link, .miss-more, .gr-nav-btn, .btn-quiet, .dont-know, .lq-show, .menu-link,
+    .tool-btn, .btn-ghost, .kq-dunno, .cr-peek, .viz-table summary, .inspect-suspended summary,
+    .card-link, .pf-item, .mat-legend li > button, .jl-track-open, button.logo, .toast-action) { transition: none; }
+  :where(.goal-back, .wi-back, .link-btn, .review-queue-link, .miss-more, .gr-nav-btn, .btn-quiet, .dont-know, .lq-show, .menu-link,
+    .tool-btn, .btn-ghost, .kq-dunno, .cr-peek, .viz-table summary, .inspect-suspended summary,
+    .card-link, .pf-item, .mat-legend li > button, .jl-track-open, button.logo, .toast-action):active:not(:disabled) { transform: none; }
+  .viz-table summary::after, .inspect-suspended summary::after { transition: none; }
 }

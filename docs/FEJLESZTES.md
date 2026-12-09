@@ -107,6 +107,25 @@ meg: `LOCALFORAGE=<localforage.min.js> npm run check:offline`; képek a lépése
 Ha egy `onclick="valami()"` új függvényt hív, tedd ki a `window`-ra a `js/main.js`
 `Object.assign(window, { … })` listájában. A `tests/handlers.test.js` elbukik, ha kimarad.
 
+### Gombok (V13.168)
+
+Ami műveletet indít, az `<button type="button">` (lenyílónál `summary`), nem `onclick`-es `div` / `span` / `p`,
+és nem `href="#"` link; a valódi navigáció (külső hivatkozás) marad `<a>`. Két tudatos kivétel: a Profil alján a
+verziószám (`#pf-version`, 5 koppintásra képernyő-diagnosztika, rejtett fejlesztői mozdulat) és a szólista sötét
+háttere (`#lib-scrim`). A `tests/clickable-buttons.test.js` elbukik, ha új kattintható nem gomb elem kerül a kódba.
+
+A gomb ne nézzen ki sima szövegnek. A másodlagos műveletek közös formája a `style.css` `:root`-jának tokenjeiből:
+`--soft-bg` (a szövegszín 4%-a, sötétben is halvány), `--soft-line` (a `--border`), `--soft-hover` és
+`--soft-hover-line` (zöld árnyalat és zöldebb keret), `--soft-press` (lenyomva). Két alak: soron belüli művelet
+kerek (`border-radius: 999px`, pl. `.goal-back`, `.link-btn`, `.dont-know`, `.tool-btn`), teljes szélességű sor
+14 px-es lekerekítéssel (`.btn-quiet`, `.card-link`, `.pf-item`); legalább 44 px magas (a kvízek `.kq-dunno` és a
+párbeszéd `.cr-peek` gombja 40 px). Az alapforma az osztály saját szabályában van (így a későbbi, specifikusabb
+szabályok, pl. a dolgozatok kiemelt `.exs-go` gombja, továbbra is érvényesek); a hover, a lenyomás (zöld árnyalat,
+`scale(0.97)`, a soroknál `0.985`), a csökkentett mozgás és a `[hidden]` védelme a fájl végi „V13.168: EGYSÉGES
+GOMBÁLLAPOTOK” szakaszban, osztálylistával (`:where(…)`), nem globális `button` szabállyal. A fókuszkeret a meglévő
+`:where(button, [role="button"], a):focus-visible` (3 px zöld); a lenyíló `summary` ugyanezt külön kapja.
+Új szövegszerű művelet ehhez a listához csatlakozzon, ne kapjon saját aláhúzást vagy keret nélküli stílust.
+
 ### Kiadás
 
 Minden kiadásnál együtt emeld a verziót: `index.html` (`?v=` a script / style linkeken),
@@ -334,6 +353,15 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
   azonosítójával a nevében, a részek párhuzamosan futnak. Egy elbukott lépés után az `afterEach` bezárja az olvasót és
   visszavált a japán módra, így a hiba nem húzódik át. A `tests/path-launch.test.js` most azt nézi, hogy a részek együtt
   minden lépést pontosan egyszer, sorrendben lefednek, és a fejezethatárok hézag és átfedés nélkül követik egymást.
+- **`tests/clickable-buttons.test.js`** (V13.168) – a kattintható elemek: a forrásban nincs `onclick`-es nem gomb
+  elem (a verzió-koppintás és a szólista háttere a két kivétel) és nincs `href="#"` link, a külső hivatkozások linkek
+  maradnak; a logó gomb (`type`, `aria-label`, a Kezdőlapra visz); a frissítési értesítő gombja (nem link, a
+  `SKIP_WAITING` üzenetet küldi); a párbeszéd Fordítás gombjai (soronként, `aria-expanded`, a sorra koppintás is
+  vált, a gombon belüli kattintás nem vált duplán, a mód kikapcsolása visszaállít); a stíluslapban a tokenek,
+  osztályonként a keret és a halvány háttér aláhúzás nélkül, a 44 px-es magasság, a közös állapotok csak osztályhoz
+  kötött szelektorokkal, a `summary` fókuszkerete és a Frissítés gomb csak a látható toaston kattintható.
+  A hover, a lenyomás, a billentyűzetes fókusz, a Tab és Enter, az érintés és a 360 / 393 / 768 / 1280 px-es
+  szélességek (kilógás, levágott szöveg) böngészőben ellenőrizve, világos és sötét témában.
 - **`tests/module-cards.test.js`** (V13.154, V13.155) – a Modulok nézet: a mondat, a tíz kártya sorrendje (V13.157: a Mondat-Mester a Nyelvtan után; V13.158: a Hallás & Kiejtés a Dátum és idő után; V13.159: a Nyelvtani minták a Nyelvtan után; V13.160: a Szabad fordítás a Dátum és idő után; V13.161: az Alap igék a Mondat-Mester után; V13.164: a Dolgozatok a Hallás & Kiejtés után, tizenegy kártya), ikonja és csempeszíne, kategóriája és belépője, minden kártyán leírás, haladás és nyíl emoji, gondolatjel és felkiáltójel nélkül; a modulok képernyőin a Gyakorlás pont világít, a vissza gomb „Vissza: Modulok” és a Modulok nézetbe visz; a Statisztikában a Lecke-zárások sor marad.
 - **`tests/home.test.js`** (V13.156, V13.163) – az új Kezdőlap: a szekciók sorrendje (V13.163: az Aktuális lecke után a tanulási út), a fejléc (h1, SVG láng), a Napi cél számai a `todayPlan()`-ból és a ma ismételt kártyákból, az Ismétlés és az Új szavak gombja (osztály, indítás, ikon, nyíl, felirat), a tömör leckekártya, a Továbbiak (alapból zárva, összefoglaló, nyitás, megmaradó állapot fülváltás után, a napi feladatok és az ismétlési sor benne), írásjel-szabály (felkiáltójel, gondolatjel nincs), esedékes nélkül az Új szavak a fő gomb, angol módban leckekártya nélkül a forrással.
 - **`tests/practice-views.test.js`** (V13.155) – a Gyakorlás fül választója: négy alsó menüpont, alapból Szavak, a Szavak nézet sorrendje (lecke, a lecke sorai, indítók, keresés, lista), a lecke gombja (minden lecke, egy lecke a címével, 2. könyv, a megtanult szavak és az akadálymentes felirat; a menü a gomb alá nyílik), az indítók a `todayPlan()` adataival (esedékes kártyával az Ismétlés elöl), a nézetváltás megtartja a leckét, a keresést, a szószámot és a kijelölést, a nézet a munkamenetben megmarad, angol módban nincs választó és lecke gomb.

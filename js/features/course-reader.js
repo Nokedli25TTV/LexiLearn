@@ -52,11 +52,13 @@ function quickFor(lesson, pi, allExamples) {
 
 const romajiLine = r => (r ? `<span class="cr-romaji">${escHtml(r)}</span>` : '');
 const sayBtn = (ref, text) => `<button type="button" class="gr-speak" onclick="courseSay('${ref}')" aria-label="Felolvasás: ${escHtml(plain(text))}">${SPEAKER}</button>`;
-const exRow = (ref, e, extra = '') => `
+const exRow = (ref, e, extra = '', tail = '') => `
   <li class="gr-ex">
     ${sayBtn(ref, e.jp)}
-    <span class="gr-ex-text">${extra}<span class="gr-ja" lang="ja">${ja(e.jp)}</span>${romajiLine(e.romaji)}<span class="gr-hu">${escHtml(e.hu)}</span>${e.note ? `<span class="cr-note">${rich(e.note)}</span>` : ''}</span>
+    <span class="gr-ex-text">${extra}<span class="gr-ja" lang="ja">${ja(e.jp)}</span>${romajiLine(e.romaji)}<span class="gr-hu">${escHtml(e.hu)}</span>${e.note ? `<span class="cr-note">${rich(e.note)}</span>` : ''}${tail}</span>
   </li>`;
+// V13.168: a párbeszéd sorának fordítása "Csak japánul" módban valódi gombbal is előhívható (billentyűzettel is)
+const peekBtn = i => `<button type="button" class="cr-peek" onclick="courseLinePeek(${i})" aria-expanded="false">Fordítás</button>`;
 const tableHtml = t => `
   <figure class="cr-table">
     ${t.caption ? `<figcaption class="cr-table-cap">${rich(t.caption)}</figcaption>` : ''}
@@ -96,8 +98,8 @@ function dialogueHtml(lesson) {
         <button type="button" class="cr-pill cr-dlg-play" id="cr-dlg-play" onclick="courseDialoguePlay()" aria-pressed="false">${PLAY}<span>Lejátszás végig</span></button>
         <button type="button" class="cr-pill cr-dlg-jp" onclick="courseDialogueJp()" aria-pressed="${jpOnly}"><span class="cr-dot" aria-hidden="true"></span>Csak japánul</button>
       </div>
-      <p class="cr-hint" id="cr-dlg-hint">${jpOnly ? 'Koppints egy sorra, ha kell a fordítás.' : ''}</p>
-      <ul class="gr-examples cr-lines">${d.lines.map((l, i) => exRow(`d.${i}`, l, `<span class="cr-who">${escHtml(l.who)}</span>`).replace('<span class="gr-ex-text">', `<span class="gr-ex-text" onclick="courseLinePeek(${i})">`)).join('')}</ul>
+      <p class="cr-hint" id="cr-dlg-hint">${jpOnly ? 'Koppints a Fordítás gombra vagy magára a sorra, ha kell a jelentés.' : ''}</p>
+      <ul class="gr-examples cr-lines">${d.lines.map((l, i) => exRow(`d.${i}`, l, `<span class="cr-who">${escHtml(l.who)}</span>`, peekBtn(i))).join('')}</ul>
     </article>`;
 }
 
@@ -377,14 +379,28 @@ function courseDialogueJp() {
   if (!sec) return;
   sec.classList.toggle('is-jp-only', on);
   sec.querySelectorAll('.is-peek').forEach(li => li.classList.remove('is-peek'));
+  sec.querySelectorAll('.cr-peek').forEach(b => b.setAttribute('aria-expanded', 'false'));
   sec.querySelector('.cr-dlg-jp')?.setAttribute('aria-pressed', String(on));
   const hint = document.getElementById('cr-dlg-hint');
-  if (hint) hint.textContent = on ? 'Koppints egy sorra, ha kell a fordítás.' : '';
+  if (hint) hint.textContent = on ? 'Koppints a Fordítás gombra vagy magára a sorra, ha kell a jelentés.' : '';
 }
 function courseLinePeek(i) {
   const sec = document.getElementById('cr-dialogue');
   if (!sec?.classList.contains('is-jp-only')) return;
-  sec.querySelectorAll('.gr-ex')[Number(i)]?.classList.toggle('is-peek');
+  const li = sec.querySelectorAll('.gr-ex')[Number(i)];
+  if (!li) return;
+  const on = li.classList.toggle('is-peek');
+  li.querySelector('.cr-peek')?.setAttribute('aria-expanded', String(on));
+}
+// A sorra koppintás (Csak japánul módban) továbbra is mutatja a fordítást; billentyűzettel a Fordítás gomb érhető el
+if (typeof document !== 'undefined') {
+  document.addEventListener('click', e => {
+    const text = e.target.closest?.('#cr-dialogue.is-jp-only .cr-lines .gr-ex-text');
+    if (!text || e.target.closest('button, a')) return;
+    const li = text.closest('.gr-ex');
+    const i = [...li.parentElement.children].indexOf(li);
+    if (i >= 0) courseLinePeek(i);
+  });
 }
 
 /* ── Romaji kapcsoló ────────────────────────────────────── */
