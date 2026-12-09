@@ -21,7 +21,31 @@ amiket a böngésző csak szerverről tölt be.
 npm run check      # lint (hiányzó importok, eval tiltás) + összes teszt
 npm test           # csak a tesztek
 npm run test:watch # tesztek figyelő módban fejlesztés közben
+npm run check:offline  # V13.167: offline ellenőrzés valódi böngészőben (tools/offline-check.mjs)
 ```
+
+**Offline ellenőrzés** (`tools/offline-check.mjs`, V13.167). Saját helyi szervert és fej nélküli Chromiumot indít
+tiszta profillal (Playwright kell hozzá: `npm i -D playwright`, `npx playwright install chromium`; a `package.json`
+nem tartalmazza). Négy kör:
+
+1. **Online, telepítés:** a service worker települ és átveszi az oldalt, a `STATIC_ASSETS` minden fájlja (a cdnjs-ről
+   jövő localforage is) a gyorsítótárban van, a tároló IndexedDB-n fut.
+2. **Offline, csak az app héja:** a helyi szerver leáll (a kérés valóban nem ér célba), a böngésző offline módba kerül,
+   újratöltés. Az oldal a service workerből jön; az öt tanulási terület (a fejléc választóival) és mindegyikben a
+   Kezdőlap, a Gyakorlás, a Statisztika és a Profil, japánul a Tanulási út, a Dolgozatok, a Leckék, a Nyelvtan és A hét
+   megjelenik; a tanulókártya hangja nem akasztja meg az appot; egy megtanult szó elmentődik, és újabb offline
+   újratöltés után is megvan; a még le nem töltött lecke helyett az olvasó hibaüzenete jön.
+3. **Újra online, a szokásos használat:** az első megnyitott lecke letölti mind az 57 leckét, a modulok a mondataikat
+   (`mondat/*.json`), az első kandzsi kártya a vonássorrend minden szintjét, a Kana mód a kanákét.
+4. **Offline, a letöltött tartalommal:** a tanulási út lépései (lecke az olvasóban, Mondat-Mester, Nyelvtani minták,
+   Hallás Pro, Szabad fordítás, olvasás köre, Alap igék, N5 próbavizsga lobbija, Hiragana) és a vonássorrend.
+
+Az app saját hibája: kezeletlen kivétel, konzolhiba, a saját címről elbukott kérés vagy HTTP-hiba, egy képernyő, ami
+nem jelent meg, egy hiányzó fájl a gyorsítótárban. A külső szolgáltatások (kiejtés: Google TTS; felhő: Firebase;
+betűk: Google Fonts) offline elérhetetlenségét a jelentés külön sorolja, nem hiba; ahogy az első offline körben a
+háttérben kért, még le nem töltött tartalmat sem (például a Kana mód `kanjivg/kana.json` előtöltése). Kilépési kód 0,
+ha minden saját ellenőrzés rendben van. Zárt hálózatban (a cdnjs nem érhető el) a localforage egy helyi példánya adható
+meg: `LOCALFORAGE=<localforage.min.js> npm run check:offline`; képek a lépésekről: `SHOTS=<mappa>`.
 
 ## Felépítés
 
@@ -76,7 +100,7 @@ npm run test:watch # tesztek figyelő módban fejlesztés közben
 | `js/features/practice-views.js` | V13.155: a Gyakorlás fül két nézete (`#practice-views` választó, `#practice-words`, `#practice-modules`; japán módban). `setPracticeView('words' | 'modules')` vált (csak a nézetet; a szűrők, a keresés és a kijelölés megmarad), `renderPracticeViews()` rajzol (a `renderDashboard` hívja), `practiceView()` a látható nézet. A Szavak nézet teteje `renderPracticePanel()`: a lecke gombja (`#pl-pick`, a lecke-szűrő menüjét a gomb alá nyitja: `toggleFilterMenu('lesson', '#pl-pick')`) és az Ismétlés / Új szavak indító (`todayPlan()` a habit/goal.js-ből, a Kezdőlappal közös); az `applyFilters` is hívja. A modulok vissza gombja és a körből módváltással kilépés `openPracticeModules()` (ui/screens.js); a `NAV_PARENT`-ben a modulok képernyői a `dashboard` alá tartoznak |
 | `js/stats/grammar-stats.js` | V13.146: a japán Statisztika „Nyelvtan és ragozás” kártyája (`#grammar-stats-card`, más módban rejtve). Adatai a `grammarStatsSummary()` (features/grammar-practice.js: gyűjteményenként gyakorolható, begyakorolt, helyes, hibás; a legtöbbet rontott szerkezetek) és a `conjStatsSummary()` (conj/practice.js: begyakorolt alakok, `totals` csoportonként, a legtöbbet rontott ragozások). A „Gyakorlás ezekkel” a `practiceGrammarIds()` / `practiceConjIds()` körét indítja `origin: 'stats'`-szal |
 | `js/features/grammar-screen.js` | V13.134: a Nyelvtan képernyő (`#screen-grammar`, a Gyakorlás alatt): N3 / Dekiru fül (`practiceOptions.grammarTab`), a sorok az olvasót nyitják; az eseményre frissül a lista és a Gyakorlás fül sora |
-| `tools/` | fejlesztői eszközök, az app nem tölti be őket: KanjiVG feldolgozás, demó, a README képei, az azonos kanájú szavak listája (`homographs.mjs`, lásd lent) |
+| `tools/` | fejlesztői eszközök, az app nem tölti be őket: KanjiVG feldolgozás, demó, a README képei, az azonos kanájú szavak listája (`homographs.mjs`, lásd lent), V13.167: az offline ellenőrzés (`offline-check.mjs`, lásd fent) |
 
 ### Új függvény, amit HTML-ből hívsz
 
@@ -88,7 +112,8 @@ Ha egy `onclick="valami()"` új függvényt hív, tedd ki a `window`-ra a `js/ma
 Minden kiadásnál együtt emeld a verziót: `index.html` (`?v=` a script / style linkeken),
 `sw.js` (`CACHE_NAME`), `package.json` és a `js/main.js` fejléce. Új modul fájlnál vedd fel a `sw.js`
 `STATIC_ASSETS` listájába is; a `tests/sw.test.js` elbukik, ha kimarad, vagy ha a lista nem létező fájlt tartalmaz
-(egyetlen hiányzó fájl miatt a service worker nem települ, és az app nem működik offline).
+(egyetlen hiányzó fájl miatt a service worker nem települ, és az app nem működik offline). A kiadás előtt a
+`npm run check` mellett a `npm run check:offline` is fusson (V13.167).
 
 ## Azonos kanájú szavak (homográfok)
 
@@ -274,7 +299,10 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
 - **`tests/unit/writing.test.js`, `tests/writing-practice.test.js`** – a vonásillesztő (pontos, hanyag, fordított,
   rossz sorrendű vonások; összesítés minden kandzsin) és egy teljes írásgyakorló kör az appal.
 - **`tests/unit/week.test.js`** – a heti számítások: hétkezdet, aktív napok, megtanult szavak, bizonytalan szavak, JLPT változás.
-- **`tests/sw.test.js`** – a service worker előtöltési listája: minden fájl létezik, minden modul benne van.
+- **`tests/sw.test.js`** – a service worker előtöltési listája: minden fájl létezik, minden modul benne van. V13.167: a
+  telepítés a külső fájlt (localforage) CORS-kéréssel teszi a cache-be (a no-cors kérés átlátszatlan válaszát a
+  `cache.add()` mindig elutasította), a helyieket `cache: 'reload'`-dal; a zászlók helyiek (`#flag-jp`, `#flag-gb`), a
+  `flagcdn.com` nincs a külső hosztok listáján.
 - **`tests/unit/srs.test.js`, `tests/review.test.js`, `tests/learn-srs.test.js`** – FSRS számítások,
   ütemezés, beosztás; az ismétlés a Kezdőlaptól az összegzésig, és a "Tudom" (kártya nélkül) a teljes appal.
 - **`tests/unit/answer.test.js`, `tests/review-typed.test.js`** – a hibatűrő ellenőrző; gépelős, választós, vegyes és fordított ismétlés a teljes appal, a megtartási arány számolása.
@@ -298,6 +326,14 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
 - **`tests/exam-mock.test.js`, `tests/unit/exam-mock.test.js`, `tests/exam-stats.test.js`** (V13.165) – a próbavizsgák: a terv és a részek (N5 40 + 30, N4 55 + 35 perc), az összeállítás (a részek sorban, hang nélkül hallás és pótlás nélkül), a lista és a lobbi (részenként, a szabályok), a rész-óra, a szünetkártya (az óra áll, nem jár le, Enter nem lép tovább, háttérben is áll), kilépés és folytatás a szünetbe (a szünet mentése előtt bezárt lapnál is) és a 2. részbe (a rész hátralévő idejével), az 1. rész lejárta (csak a rész zárul le), az utolsó rész lejárta, az eredmény, a Hibáim újra szünet nélkül, a gyakorló mód szünete, a statisztika és az út; a Statisztika Dolgozatok füle (üres állapot, mutatók, gyenge leckék, a vonal és a súgó, részenként, kitöltések, a hátralévők, más módban rejtve).
 - **`tests/nav-areas.test.js`** (V13.166) – a kétlépcsős fejléc: a módgombok eltűntek, a két választó az állapotot mutatja (név, zászló, ikon, aria-label); a nyelvi panel (aktív nyelv, fókusz, a háttér inert, előzmény-bejegyzés, ugyanaz a nyelv csak bezár, másik nyelv a kezdőoldalára visz, az alsó menüben a Kezdőlap); a Tanulási területek oldala (a négy japán terület sorrendje, neve, leírása, írásjegye, az aktív jelzése, a nyílak); a vissza (ugyanaz az oldal, ugyanaz a fül, újrarajzolás nélkül), ugyanaz a terület, az Escape, a vissza gomb és a háttér; mind a négy terület megnyitása; nyelvenként az utolsó terület; az angol oldal egy kártyája; a mentés és az újratöltés (`loadState`); az érvénytelen mentett terület; a szavak és a meglévő statisztika érintetlen.
 - **`tests/path.test.js`, `tests/path-launch.test.js`, `tests/unit/path-engine.test.js`** (V13.163) – a tanulási út: az adat (296 lépés 53 fejezetben, minden lépés egyszer és sorrendben, a modulok, a kezdő és a nem kötelező lépések, a tipográfia, a leckék és az olvasmányok, a minták, és hogy minden mondat-lépésből van kör), a motor (kezdőpont nélkül és nulláról 282 lépés, a kanát olvasva 279 és az írás átugorva, a kész kana-lépés mégis számít, a lecke-lépés a lecke köreiből, a következő lépés és a sorszáma, a nem kötelező lépés, a kész út, az alapból nyitott fejezetek, a kör rögzítése 60%-tól, a legjobb eredmény); a teljes appal: a „Honnan indulsz?” kártya, a kezdőpont mentése, a Kezdőlap kártyája és a haladás sora, más módban nincs kártya, az út képernyője japán módba vált, a fejezetek (nyitva a mostani és a következő kettő, nyitás, mind, vissza), a lépések állapota és sorai, a minta-lépés köre (a lépés mintái, a saját beállítások érintetlenek), a kör végi kártya (kész, Következő lépés, Új kör a lépéssel), a rossz kör (a kész lépés kész marad), a Hibásak újra nem számít, a Vissza az útra, a munkamenet vége más képernyőn, a lecke olvasás köre az útról („Vissza az útra”), a magyarázat lépése az olvasót nyitja és az ellenőrző kör a lépésé, az olvasóból indított lecke-kör is számít, a kana-lépés a Kana módban és vissza japánba; és hogy mind a 282 lépés elindítja a körét
+- **`tests/path-launch-1.test.js` … `-4.test.js`, `tests/harness/path-launch.js`** (V13.167) – a tanulási út minden
+  lépése elindítja a körét (a modul köre a saját képernyőjén, a lecke magyarázata az olvasót, a dolgozat-lépés a
+  lobbiját az adott dolgozattal). Korábban egy 296 lépéses teszt volt (a `tests/path-launch.test.js`-ben, 90 mp-es
+  korláttal); most négy rész a könyvek szerint (Előkészítő és Dekiru 1, 1–12.; Dekiru 1, 13–24. és összefoglaló;
+  kiegészítő N5 és Dekiru 2, 25–36.; Dekiru 2, 37–48., kiegészítő N4 és záró), lépésenként külön teszt a lépés
+  azonosítójával a nevében, a részek párhuzamosan futnak. Egy elbukott lépés után az `afterEach` bezárja az olvasót és
+  visszavált a japán módra, így a hiba nem húzódik át. A `tests/path-launch.test.js` most azt nézi, hogy a részek együtt
+  minden lépést pontosan egyszer, sorrendben lefednek, és a fejezethatárok hézag és átfedés nélkül követik egymást.
 - **`tests/module-cards.test.js`** (V13.154, V13.155) – a Modulok nézet: a mondat, a tíz kártya sorrendje (V13.157: a Mondat-Mester a Nyelvtan után; V13.158: a Hallás & Kiejtés a Dátum és idő után; V13.159: a Nyelvtani minták a Nyelvtan után; V13.160: a Szabad fordítás a Dátum és idő után; V13.161: az Alap igék a Mondat-Mester után; V13.164: a Dolgozatok a Hallás & Kiejtés után, tizenegy kártya), ikonja és csempeszíne, kategóriája és belépője, minden kártyán leírás, haladás és nyíl emoji, gondolatjel és felkiáltójel nélkül; a modulok képernyőin a Gyakorlás pont világít, a vissza gomb „Vissza: Modulok” és a Modulok nézetbe visz; a Statisztikában a Lecke-zárások sor marad.
 - **`tests/home.test.js`** (V13.156, V13.163) – az új Kezdőlap: a szekciók sorrendje (V13.163: az Aktuális lecke után a tanulási út), a fejléc (h1, SVG láng), a Napi cél számai a `todayPlan()`-ból és a ma ismételt kártyákból, az Ismétlés és az Új szavak gombja (osztály, indítás, ikon, nyíl, felirat), a tömör leckekártya, a Továbbiak (alapból zárva, összefoglaló, nyitás, megmaradó állapot fülváltás után, a napi feladatok és az ismétlési sor benne), írásjel-szabály (felkiáltójel, gondolatjel nincs), esedékes nélkül az Új szavak a fő gomb, angol módban leckekártya nélkül a forrással.
 - **`tests/practice-views.test.js`** (V13.155) – a Gyakorlás fül választója: négy alsó menüpont, alapból Szavak, a Szavak nézet sorrendje (lecke, a lecke sorai, indítók, keresés, lista), a lecke gombja (minden lecke, egy lecke a címével, 2. könyv, a megtanult szavak és az akadálymentes felirat; a menü a gomb alá nyílik), az indítók a `todayPlan()` adataival (esedékes kártyával az Ismétlés elöl), a nézetváltás megtartja a leckét, a keresést, a szószámot és a kijelölést, a nézet a munkamenetben megmarad, angol módban nincs választó és lecke gomb.

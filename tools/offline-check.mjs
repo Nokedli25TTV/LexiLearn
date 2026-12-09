@@ -1,0 +1,437 @@
+// Offline ellenőrzés valódi böngészőben (V13.167): az app hálózat nélkül is betölt, és a fő részei működnek.
+//
+//   npm run check:offline
+//
+// A menete:
+//   1. Online, tiszta profillal: a service worker települ, átveszi az oldalt, és az előtöltési lista (sw.js,
+//      STATIC_ASSETS) minden fájlja a gyorsítótárban van.
+//   2. Első offline kör, csak az app héjával: a helyi szerver leáll, a böngésző offline módba kerül, újratöltés.
+//      Az öt tanulási terület (Angol, Szókincs, Kandzsi, Radikál, Kana) és a fő képernyők megnyílnak, egy megtanult
+//      kártya offline elmentődik, és egy újabb offline újratöltés után is megvan. A még le nem töltött lecke helyett
+//      hibaüzenet jön, az app nem omlik össze.
+//   3. Újra online: a szokásos használat letölti a menet közben töltődő adatokat (az első megnyitott lecke az összes
+//      leckét, a modulok a mondataikat, az első kandzsi kártya a vonássorrendet, a Kana mód a kanák vonásait).
+//   4. Második offline kör: a lecke, a modulok körei, a dolgozat és a vonássorrend hálózat nélkül is megy.
+//
+// A külső szolgáltatások (kiejtés: Google TTS; felhő: Firebase; betűk: Google Fonts) offline nem érhetők el. Ezeket a
+// jelentés külön sorolja, és nem számítanak hibának. Az app saját hibája: kezeletlen kivétel, konzolhiba, a saját
+// címéről elbukott kérés, egy képernyő, ami nem jelent meg, vagy egy hiányzó fájl a gyorsítótárban. A tárolót adó
+// localforage a cdnjs-ről jön, de az app része: offline a service worker adja.
+//
+// Kell hozzá a Playwright a Chromiummal (npm i -D playwright, npx playwright install chromium). Ha a cdnjs nem
+// érhető el (zárt hálózat), a localforage egy helyi példánya adható meg: LOCALFORAGE=<localforage.min.js útvonala>.
+// Képek a lépésekről: SHOTS=<mappa>. Kilépési kód: 0, ha az app saját offline működése rendben van, különben 1.
+/* global localforage, COURSE_INDEX -- a lapon belül futó kódban (page.evaluate): az app globálisai */
+import http from 'node:http';
+import { mkdirSync, readFile, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const LF_URL = 'https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js';
+const LOCALFORAGE = process.env.LOCALFORAGE ? path.resolve(process.env.LOCALFORAGE) : null;
+const SHOTS = process.env.SHOTS ? path.resolve(process.env.SHOTS) : null;
+
+// A service worker gyorsítótárai és az előtöltési lista, ahogy a sw.js-ben áll
+const SW_SRC = readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+const swConst = name => new RegExp(`const ${name} = '([^']+)'`).exec(SW_SRC)[1];
+const CACHE_NAME = swConst('CACHE_NAME');
+const COURSE_CACHE = swConst('COURSE_CACHE');
+const KANJIVG_CACHE = swConst('KANJIVG_CACHE');
+const ASSETS_BLOCK = SW_SRC.slice(SW_SRC.indexOf('const STATIC_ASSETS'), SW_SRC.indexOf('];', SW_SRC.indexOf('const STATIC_ASSETS')));
+const STATIC_ASSETS = [...ASSETS_BLOCK.matchAll(/'((?:\.\/|https:)[^']+)'/g)].map(m => m[1]);
+
+// A külső szolgáltatások: offline nem érhetők el, ez nem hiba
+const EXTERNAL = [
+  [/translate\.googleapis\.com|texttospeech/, 'Kiejtés (Google TTS)'],
+  [/gstatic\.com\/firebasejs|firestore\.googleapis|identitytoolkit|securetoken|firebaseio|firebaseapp|googleapis\.com\/(?:v1|google\.firestore)/, 'Felhő-szinkron (Firebase)'],
+  [/fonts\.(?:googleapis|gstatic)\.com/, 'Betűtípusok (Google Fonts)']
+];
+const externalOf = url => (EXTERNAL.find(([re]) => re.test(url)) || [null, null])[1];
+
+/* ── Helyi szerver: leállítható, így az offline állapot valódi (a kérés nem ér célba) ── */
+const MIME = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.ico': 'image/x-icon',
+  '.webp': 'image/webp', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.woff2': 'font/woff2'
+};
+function startServer(port = 0) {
+  const sockets = new Set();
+  const server = http.createServer((req, res) => {
+    let rel;
+    try { rel = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); } catch (e) { res.writeHead(400).end(); return; }
+    if (rel.endsWith('/')) rel += 'index.html';
+    const file = path.join(ROOT, rel);
+    if (!file.startsWith(ROOT + path.sep)) { res.writeHead(403).end(); return; }
+    readFile(file, (err, buf) => {
+      if (err) { res.writeHead(404).end(); return; }
+      res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
+      res.end(buf);
+    });
+  });
+  server.on('connection', s => { sockets.add(s); s.on('close', () => sockets.delete(s)); });
+  return new Promise((ok, fail) => {
+    server.once('error', fail);
+    server.listen(port, '127.0.0.1', () => ok({
+      port: server.address().port,
+      stop: () => new Promise(done => { sockets.forEach(s => s.destroy()); server.close(() => done()); })
+    }));
+  });
+}
+
+function loadPlaywright() {
+  for (const from of [path.join(ROOT, 'package.json'), path.join(process.cwd(), 'index.js')]) {
+    try { return createRequire(from)('playwright'); } catch (e) { /* a következő helyen keressük */ }
+  }
+  return null;
+}
+
+/* ── Jelentés ─────────────────────────────────────────── */
+const results = []; // { phase, name, ok, detail }
+const issues = []; // az app saját hibái: { phase, step, kind, text }
+const external = new Map(); // szolgáltatás → elbukott kérések száma
+let phase = '';
+let step = '';
+let expectLocalFail = null; // a szándékosan offline kért, még le nem töltött fájl (a hibaüzenet ellenőrzése)
+// Az első offline körben a menet közben töltődő tartalom (leckék, a modulok mondatai, vonássorrend) még nincs meg: ha
+// az app a háttérben kéri, az nem hiba, csak feljegyezzük
+const ON_DEMAND = /^(?:course|mondat|kanjivg)\//;
+let onDemandMissing = null; // fájl → kérések száma (csak az első offline körben)
+
+function note(kind, text) {
+  issues.push({ phase, step, kind, text: String(text).slice(0, 300) });
+}
+
+async function check(name, fn) {
+  step = name;
+  const before = issues.length;
+  let ok = false;
+  let detail = '';
+  try {
+    const res = await fn();
+    ok = res === true || (res && res.ok === true);
+    if (res && typeof res === 'object' && res.detail) detail = res.detail;
+    else if (!ok && res !== false) detail = JSON.stringify(res);
+  } catch (e) {
+    detail = String(e && e.message || e).split('\n')[0];
+  }
+  const own = issues.slice(before);
+  if (own.length) { ok = false; detail = [detail, ...own.map(i => `${i.kind}: ${i.text}`)].filter(Boolean).join(' | '); }
+  results.push({ phase, name, ok, detail });
+  console.log(`  ${ok ? 'rendben' : 'HIBA   '}  ${name}${detail ? `  (${detail})` : ''}`);
+  return ok;
+}
+
+async function main() {
+  const pw = loadPlaywright();
+  if (!pw) {
+    console.error('Ehhez a Playwright kell: npm i -D playwright, majd npx playwright install chromium');
+    process.exit(2);
+  }
+  let srv = await startServer();
+  const PORT = srv.port;
+  const BASE = `http://127.0.0.1:${PORT}/`;
+  const isLocal = url => url.startsWith(BASE);
+  let online = true;
+
+  const browser = await pw.chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: 393, height: 852 }, serviceWorkers: 'allow' });
+  if (LOCALFORAGE) {
+    await ctx.route(LF_URL, route => (online
+      ? route.fulfill({ path: LOCALFORAGE, contentType: 'text/javascript; charset=utf-8', headers: { 'access-control-allow-origin': '*' } })
+      : route.abort('internetdisconnected')));
+  }
+  const page = await ctx.newPage();
+  let shot = 0;
+  const snap = async name => { if (SHOTS) { mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: path.join(SHOTS, `${String(++shot).padStart(2, '0')}-${name}.png`) }); } };
+
+  page.on('pageerror', e => {
+    const text = String(e && e.message || e);
+    if (externalOf(text)) return;
+    note('kivétel', text);
+  });
+  page.on('console', m => {
+    if (m.type() !== 'error') return;
+    const text = m.text();
+    if (/^Failed to load resource/.test(text)) return; // a kérések sorsát a requestfailed / response figyeli
+    if (externalOf(text) || externalOf(m.location()?.url || '') || /firebase|firestore/i.test(text)) return;
+    note('konzolhiba', text);
+  });
+  page.on('requestfailed', req => {
+    const url = req.url();
+    const svc = externalOf(url);
+    if (svc) { if (!online) external.set(svc, (external.get(svc) || 0) + 1); return; }
+    const local = isLocal(url) ? url.slice(BASE.length) : null;
+    if (local && expectLocalFail && expectLocalFail.test(local)) return;
+    if (local && onDemandMissing && ON_DEMAND.test(local)) { const f = local.split('?')[0]; onDemandMissing.set(f, (onDemandMissing.get(f) || 0) + 1); return; }
+    if (isLocal(url) || url === LF_URL) note('elbukott kérés', `${url.replace(BASE, '/')} (${req.failure()?.errorText})`);
+    else if (!online) external.set('Egyéb külső cím', (external.get('Egyéb külső cím') || 0) + 1);
+  });
+  page.on('response', res => {
+    if (isLocal(res.url()) && res.status() >= 400) note('HTTP ' + res.status(), res.url().replace(BASE, '/'));
+  });
+
+  const P = (fn, arg) => page.evaluate(fn, arg);
+  const wait = ms => page.waitForTimeout(ms);
+  // Vár, amíg a (lapon belül futó, akár aszinkron) feltétel teljesül; a waitForFunction az ígéretet rögtön igaznak venné.
+  // Közben újratöltődhet az oldal (az első átvételkor): az a kör nem számít, a következő újra kérdez.
+  const until = async (fn, arg, ms = 30000) => {
+    for (const end = Date.now() + ms; Date.now() < end; await wait(250)) {
+      if (await P(fn, arg).catch(() => false)) return true;
+    }
+    return false;
+  };
+  const appReady = () => page.waitForFunction(() => typeof window.openAreaPicker === 'function' && typeof window.showScreen === 'function'
+    && window.appData?.japanese?.words?.length > 0 && !!document.body.dataset.screen, null, { timeout: 30000 });
+  // A gyorsítótár tartalma (a cím a lapon belüli útvonallal, a külső cím teljes egészében)
+  const cacheKeys = name => P(async n => (await (await caches.open(n)).keys()).map(r => r.url), name);
+  const rel = url => (isLocal(url) ? './' + url.slice(BASE.length).split('?')[0] : url);
+
+  // Az aktív képernyő és a fejléc
+  const view = () => P(() => {
+    const scr = document.querySelector('.screen.active');
+    return {
+      screen: document.body.dataset.screen,
+      id: scr?.id || null,
+      text: (scr?.innerText || '').replace(/\s+/g, ' ').trim().length,
+      lang: document.querySelector('#lang-pick .nav-pick-label')?.textContent.trim(),
+      area: document.querySelector('#area-pick .nav-pick-label')?.textContent.trim(),
+      kana: document.body.classList.contains('mode-kana')
+    };
+  });
+  const goLang = async lang => {
+    await page.click('#lang-pick');
+    await page.click(`.nav-lang[data-lang="${lang}"]`);
+    await wait(500);
+  };
+  const goArea = async area => {
+    await page.click('#area-pick');
+    await page.click(`.area-card[data-area="${area}"]`);
+    await wait(500);
+  };
+  const goNav = async screen => {
+    await page.click(`.bottom-nav .nav-item[data-screen="${screen}"]`);
+    await wait(400);
+  };
+  const screenOk = (v, screen, minText = 30) => ({ ok: v.screen === screen && !!v.id && v.text >= minText, detail: `${v.screen}, ${v.id}, ${v.text} betű` });
+
+  const goOffline = async () => {
+    online = false;
+    await srv.stop(); // a helyi cím nem válaszol: a kérés valóban nem ér célba
+    await ctx.setOffline(true); // navigator.onLine = false, a külső címek sem érhetők el
+  };
+  const goOnline = async () => {
+    srv = await startServer(PORT);
+    await ctx.setOffline(false);
+    online = true;
+  };
+  const reloadOffline = async () => {
+    const res = await page.reload({ waitUntil: 'load' });
+    await appReady();
+    await wait(800);
+    return { fromSw: !!res && res.fromServiceWorker(), status: res ? res.status() : null };
+  };
+
+  const AREAS = [
+    { lang: 'english', area: 'english', label: 'Angol · Szókincs' },
+    { lang: 'japanese', area: 'japanese', label: 'Japán · Szókincs' },
+    { lang: 'japanese', area: 'kanji', label: 'Japán · Kandzsi' },
+    { lang: 'japanese', area: 'radicals', label: 'Japán · Radikál' },
+    { lang: 'japanese', area: 'kana', label: 'Japán · Kana' }
+  ];
+  const LANG_LABEL = { english: 'Angol', japanese: 'Japán' };
+  const AREA_LABEL = { english: 'Szókincs', japanese: 'Szókincs', kanji: 'Kandzsi', radicals: 'Radikál', kana: 'Kana' };
+  const MAIN = [['home', 'Kezdőlap'], ['dashboard', 'Gyakorlás'], ['stats', 'Statisztika'], ['profile', 'Profil']];
+
+  /* ── 1. Online: telepítés ──────────────────────────── */
+  phase = '1. Online, telepítés';
+  console.log(`\n${phase} (${BASE})`);
+  await page.goto(BASE + 'index.html', { waitUntil: 'load' });
+  await check('az app betölt', async () => { await appReady(); return true; });
+  await check('a service worker aktív és átveszi az oldalt', async () => {
+    await until(async () => !!(await navigator.serviceWorker.ready).active && !!navigator.serviceWorker.controller);
+    await appReady(); // az első átvételkor az app egyszer újratölt (js/app/sw.js, controllerchange)
+    await wait(1500);
+    return P(() => !!navigator.serviceWorker.controller);
+  });
+  await check(`az előtöltési lista mind a ${STATIC_ASSETS.length} fájlja a gyorsítótárban (${CACHE_NAME})`, async () => {
+    const have = new Set((await cacheKeys(CACHE_NAME)).map(rel));
+    const missing = STATIC_ASSETS.filter(a => !have.has(a));
+    return { ok: missing.length === 0, detail: missing.length ? `hiányzik: ${missing.join(', ')}` : '' };
+  });
+  await check('a tároló (localforage, IndexedDB) működik', () => P(async () => typeof localforage !== 'undefined' && localforage.driver() === 'asyncStorage'));
+  await snap('online');
+
+  /* ── 2. Első offline kör: az app héja ──────────────── */
+  phase = '2. Offline, csak az app héja';
+  console.log(`\n${phase}`);
+  onDemandMissing = new Map();
+  await goOffline();
+  await check('újratöltés hálózat nélkül: az oldal a service workerből jön', async () => {
+    const r = await reloadOffline();
+    const onLine = await P(() => navigator.onLine);
+    return { ok: r.fromSw && r.status === 200 && onLine === false, detail: `service worker: ${r.fromSw}, állapot: ${r.status}, navigator.onLine: ${onLine}` };
+  });
+  await check('a tároló offline is működik', () => P(async () => typeof localforage !== 'undefined' && localforage.driver() === 'asyncStorage' && Array.isArray(await localforage.keys())));
+  await snap('offline-start');
+
+  for (const a of AREAS) {
+    await check(`${a.label}: a terület megnyílik`, async () => {
+      if ((await view()).lang !== LANG_LABEL[a.lang]) await goLang(a.lang);
+      if ((await view()).area !== AREA_LABEL[a.area]) await goArea(a.area);
+      const v = await view();
+      return { ok: v.lang === LANG_LABEL[a.lang] && v.area === AREA_LABEL[a.area] && v.kana === (a.area === 'kana') && v.screen === 'home', detail: `${v.lang} · ${v.area}, ${v.screen}` };
+    });
+    for (const [screen, label] of MAIN) {
+      await check(`${a.label}: ${label}`, async () => { await goNav(screen); return screenOk(await view(), screen); });
+    }
+    await snap(`offline-${a.area}`);
+  }
+  await goArea('japanese');
+  await goNav('home');
+  for (const [screen, label] of [['path', 'Tanulási út'], ['exam', 'Dolgozatok'], ['lessons', 'Leckék'], ['grammar', 'Nyelvtan'], ['week', 'A hét']]) {
+    await check(`Japán: ${label}`, async () => { await P(s => window.showScreen(s), screen); await wait(500); return screenOk(await view(), screen); });
+  }
+  await snap('offline-path');
+
+  await check('kiejtés offline: a tanulókártya hangja nem akasztja meg az appot (a hang külső szolgáltatás)', async () => {
+    await P(() => window.showScreen('home'));
+    await P(() => window.startLearnSession());
+    await wait(600);
+    await page.click('#screen-practice [onclick="speakLearnWord()"]');
+    await wait(2500);
+    const v = await view();
+    return { ok: v.screen === 'practice' && (await page.locator('#learn-card').count()) === 1, detail: v.screen };
+  });
+  await check('egy új szó megtanulása offline elmentődik, és újratöltés után is megvan', async () => {
+    const words = () => P(async () => JSON.stringify(await localforage.getItem('lexi_words')));
+    const before = await words();
+    await page.click(`#screen-practice [onclick="learnSwipe('right')"]`);
+    await wait(1500);
+    const saved = await words();
+    await reloadOffline();
+    const reloaded = await words();
+    return { ok: saved !== before && reloaded === saved, detail: `mentve: ${saved !== before}, újratöltés után megvan: ${reloaded === saved}` };
+  });
+
+  await check('a még le nem töltött lecke: hibaüzenet, az app nem omlik össze', async () => {
+    expectLocalFail = /^course\//;
+    await P(() => window.showScreen('path'));
+    await wait(300);
+    const ok = await P(() => window.startPathStep('l1-lesson'));
+    await wait(800);
+    const st = await P(() => ({
+      reader: (document.querySelector('.gr-reader.open')?.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 120),
+      toast: document.getElementById('toast')?.textContent.trim() || ''
+    }));
+    await snap('offline-lesson-missing');
+    await P(() => window.closeGrammar && window.closeGrammar());
+    expectLocalFail = null;
+    const msg = /Nem sikerült|nem érhető el|offline|hálózat|internet/i.test(st.reader + ' ' + st.toast);
+    return { ok: ok === false && msg, detail: `indult: ${ok}, üzenet: ${st.reader || st.toast}` };
+  });
+
+  if (onDemandMissing.size) console.log(`  (még le nem töltött tartalom, a háttérben kérve: ${[...onDemandMissing.keys()].join(', ')})`);
+  const pendingInfo = [...onDemandMissing.keys()];
+  onDemandMissing = null;
+
+  /* ── 3. Újra online: a menet közben töltődő adatok ─── */
+  phase = '3. Újra online, a szokásos használat';
+  console.log(`\n${phase}`);
+  await goOnline();
+  await page.reload({ waitUntil: 'load' });
+  await appReady();
+  await wait(800);
+  await check('az első megnyitott lecke után az összes lecke letöltődik (offline olvasáshoz)', async () => {
+    await P(() => window.showScreen('path'));
+    const opened = await P(() => window.startPathStep('l1-lesson')); // a tanulási út első leckéje az olvasóban
+    const total = await P(() => (typeof COURSE_INDEX !== 'undefined' ? COURSE_INDEX.length : 0));
+    await until(async ([n, want]) => (await (await caches.open(n)).keys()).filter(r => r.url.includes('/course/')).length >= want, [COURSE_CACHE, total], 60000);
+    await P(() => window.closeGrammar());
+    const have = (await cacheKeys(COURSE_CACHE)).filter(u => u.includes('/course/')).length;
+    return { ok: opened === true && total > 0 && have >= total, detail: `${have}/${total} lecke` };
+  });
+  await check('a modulok adatai letöltődnek (Mondat-Mester, Nyelvtani minták, Hallás)', async () => {
+    for (const id of ['first-sentences', 'l1-patterns', 'final-pro']) {
+      await P(() => window.showScreen('path'));
+      await P(s => window.startPathStep(s), id);
+      await wait(600);
+    }
+    await P(() => window.showScreen('home'));
+    const have = (await cacheKeys(COURSE_CACHE)).filter(u => u.includes('/mondat/')).map(u => u.split('/mondat/')[1].split('?')[0]).sort();
+    return { ok: ['listening.json', 'patterns.json', 'sentences.json'].every(f => have.includes(f)), detail: have.join(', ') };
+  });
+  await check('az első kandzsi kártya letölti a vonássorrendet (minden szint), a Kana mód a kanákét', async () => {
+    await goArea('kanji');
+    await P(() => window.startLearnSession());
+    await wait(600);
+    await page.click('#learn-card'); // a megfordított kártyán a vonássorrend: az első betölti a többi szintet is
+    await wait(800);
+    await P(() => window.showScreen('home'));
+    await goArea('kana');
+    const want = ['kana.json', 'n1.json', 'n2.json', 'n3.json', 'n4.json', 'n5.json', 'radicals.json'];
+    await until(async ([n, k]) => (await (await caches.open(n)).keys()).length >= k, [KANJIVG_CACHE, want.length]);
+    const files = (await cacheKeys(KANJIVG_CACHE)).map(u => u.split('/kanjivg/')[1]).sort();
+    await goArea('japanese');
+    return { ok: want.every(f => files.includes(f)), detail: files.join(', ') };
+  });
+
+  /* ── 4. Második offline kör: a letöltött tartalom ──── */
+  phase = '4. Offline, a letöltött tartalommal';
+  console.log(`\n${phase}`);
+  await goOffline();
+  await check('újratöltés hálózat nélkül', async () => { const r = await reloadOffline(); return { ok: r.fromSw && r.status === 200, detail: `service worker: ${r.fromSw}` }; });
+  if (!(await view()).lang?.startsWith('Jap')) await goLang('japanese');
+  if ((await view()).area !== 'Szókincs') await goArea('japanese');
+  const PATH_STEPS = [
+    ['l1-lesson', 'reader', 'lecke magyarázata (olvasó)'],
+    ['first-sentences', 'sentencequiz', 'Mondat-Mester köre'],
+    ['l1-patterns', 'patternsquiz', 'Nyelvtani minták köre'],
+    ['final-pro', 'listeningquiz', 'Hallás (Pro) köre'],
+    ['production', 'productionquiz', 'Szabad fordítás köre'],
+    ['l2-read', 'coursequiz', 'olvasás köre'],
+    ['basic-verbs', 'masuquiz', 'Alap igék köre'],
+    ['l4-lesson', 'reader', 'egy másik lecke (az előtöltésből)'],
+    ['n5', 'exam', 'N5 próbavizsga (lobbi)'],
+    ['kana-hira', 'kanaquiz', 'Hiragana köre']
+  ];
+  for (const [id, want, label] of PATH_STEPS) {
+    await check(`Tanulási út: ${label}`, async () => {
+      await P(() => { if (document.querySelector('.gr-reader.open')) window.closeGrammar(); if (document.body.classList.contains('mode-kana')) window.setMode('japanese'); window.showScreen('path'); });
+      await wait(200);
+      const ok = await P(s => window.startPathStep(s), id);
+      await wait(700);
+      const st = await P(() => ({
+        reader: !!document.querySelector('.gr-reader.open'),
+        readerText: (document.querySelector('.gr-reader.open')?.innerText || '').replace(/\s+/g, ' ').trim().length,
+        screen: document.body.dataset.screen
+      }));
+      const got = st.reader ? 'reader' : st.screen;
+      if (id === 'l1-lesson') await snap('offline-lesson');
+      return { ok: ok === true && got === want && (!st.reader || st.readerText > 200), detail: `${got}${st.reader ? `, ${st.readerText} betű` : ''}` };
+    });
+  }
+  await P(() => { if (document.querySelector('.gr-reader.open')) window.closeGrammar(); if (document.body.classList.contains('mode-kana')) window.setMode('japanese'); window.showScreen('home'); });
+  await check('a vonássorrend offline is megvan (kandzsi és kana)', () => P(async () => {
+    const get = async f => { const r = await fetch(`kanjivg/${f}.json`); return r.ok ? r.json() : null; };
+    const [n5, kana] = [await get('n5'), await get('kana')];
+    return !!n5 && Array.isArray(n5['日']) && !!kana && Array.isArray(kana['あ']);
+  }));
+  await snap('offline-end');
+
+  await browser.close();
+  await srv.stop().catch(() => {});
+
+  /* ── Összesítés ────────────────────────────────────── */
+  const failed = results.filter(r => !r.ok);
+  console.log(`\nAz app saját offline működése: ${results.length - failed.length}/${results.length} ellenőrzés rendben`);
+  failed.forEach(r => console.log(`  HIBA  [${r.phase}] ${r.name}: ${r.detail}`));
+  if (pendingInfo.length) console.log(`\nAz első offline körben még nem volt letöltve (menet közben töltődik, nem hiba): ${pendingInfo.join(', ')}`);
+  console.log('\nKülső szolgáltatások offline (tájékoztató, nem hiba):');
+  if (!external.size) console.log('  offline egyikhez sem ment kérés');
+  for (const [svc, n] of external) console.log(`  ${svc}: nem érhető el (${n} elbukott kérés)`);
+  process.exitCode = failed.length ? 1 : 0;
+}
+
+main().catch(e => { console.error(e); process.exit(1); });

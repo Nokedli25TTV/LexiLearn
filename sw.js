@@ -8,7 +8,7 @@
      Tanulási adatok → SOHA nem kerülnek ide (IndexedDB kezeli)
 ══════════════════════════════════════════════════════ */
 
-const CACHE_NAME = 'lexilearn-v13-166';
+const CACHE_NAME = 'lexilearn-v13-167';
 // A vonássorrend-adat (1,7 MB) igény szerint töltődik le, és az app frissítései túlélik.
 // Ha a tools/build-kanjivg.mjs újragenerálja a fájlokat, ezt a nevet kell léptetni.
 const KANJIVG_CACHE = 'lexilearn-kanjivg-1';
@@ -159,10 +159,13 @@ self.addEventListener('install', event => {
       // V13.22: cache: 'reload' – a böngésző HTTP-gyorsítótárát (GitHub Pages: 10 perc) megkerülve, különben
       // egy friss kiadás után a verziószám nélküli modulok régi példánya kerülhetne az új cache-be,
       // és a következő verzióig ott is maradna (cache-first)
+      // V13.167: a külső fájl (localforage) CORS-kéréssel jön (a cdnjs engedi). A korábbi no-cors kérés átlátszatlan
+      // (0-s állapotú) választ adott, amit a cache.add() mindig elutasít: a tároló így sosem került a cache-be, és
+      // offline csak a böngésző saját gyorsítótárából jöhetett. A CORS-os válasz az oldal sima <script> kérésére is jó.
       return cache.addAll(local.map(u => new Request(u, { cache: 'reload' }))).then(() =>
         Promise.allSettled(
           external.map(url =>
-            cache.add(new Request(url, { mode: 'no-cors' })).catch(() =>
+            cache.add(new Request(url, { mode: 'cors', credentials: 'omit' })).catch(() =>
               console.warn('[SW] Külső CDN cache sikertelen:', url)
             )
           )
@@ -195,9 +198,10 @@ self.addEventListener('message', event => {
   }
 });
 
-/* V13.25: a külső kérések közül csak ezek a hosztok kerülnek a cache-be (localforage, betűk, Firebase SDK,
-   zászlók). Minden mást (a kiejtés hangja, a Firestore) a böngésző kezel, a service worker nem nyúl hozzá. */
-const CACHEABLE_HOSTS = new Set(['cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com', 'flagcdn.com']);
+/* V13.25: a külső kérések közül csak ezek a hosztok kerülnek a cache-be (localforage, betűk, Firebase SDK).
+   Minden mást (a kiejtés hangja, a Firestore) a böngésző kezel, a service worker nem nyúl hozzá.
+   V13.167: a zászlók kiszolgálója (flagcdn.com) kikerült: a V13.166 óta a zászlók az index.html SVG-i. */
+const CACHEABLE_HOSTS = new Set(['cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com']);
 
 /* ── FETCH: kettős stratégia ─────────────────────────── */
 self.addEventListener('fetch', event => {

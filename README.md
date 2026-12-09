@@ -12,7 +12,7 @@
   <br>
   <img alt="Vanilla JS, ES modulok" src="https://img.shields.io/badge/vanilla%20JS-ES%20modulok-de9300?style=for-the-badge&logo=javascript&logoColor=white&labelColor=171c1a">
   <img alt="Firebase felhő szinkron" src="https://img.shields.io/badge/Firebase-felh%C5%91%20szinkron-1a73e8?style=for-the-badge&logo=firebase&logoColor=white&labelColor=171c1a">
-  <img alt="Vitest, 405 teszt" src="https://img.shields.io/badge/Vitest-405%20teszt-52b788?style=for-the-badge&logo=vitest&logoColor=white&labelColor=171c1a">
+  <img alt="Vitest, 709 teszt" src="https://img.shields.io/badge/Vitest-709%20teszt-52b788?style=for-the-badge&logo=vitest&logoColor=white&labelColor=171c1a">
   <img alt="KanjiVG, CC BY-SA 3.0" src="https://img.shields.io/badge/KanjiVG-CC%20BY--SA%203.0-7a837e?style=for-the-badge&labelColor=171c1a">
 </p>
 
@@ -203,7 +203,7 @@ Saját szó felvehető kézzel vagy listából importálva.
 
 ### Offline és felhő
 
-- **PWA:** telepíthető, a service worker minden fájlt eltárol, így internet nélkül is teljes értékű.
+- **PWA:** telepíthető, a service worker az app minden fájlját eltárolja, így internet nélkül is teljes értékű. A leckék, a modulok mondatai és a vonássorrend az első használatkor töltődnek le, utána offline is megvannak. Internet csak a kiejtéshez és a felhő szinkronhoz kell. V13.167 óta a tárolót adó localforage is biztosan a service worker gyorsítótárában van (korábban offline csak a böngésző saját gyorsítótárából jöhetett; ha onnan kikerült, az app offline a mentett haladás nélkül indult, és az offline tanulás nem mentődött).
 - **Google bejelentkezés** és Firestore szinkron több eszköz között; mentéskor csak a megváltozott részek íródnak.
 - **Biztonsági mentés** egy fájlba (statisztika, listák, saját szavak), telefoncserénél egy kattintással visszaállítható.
 
@@ -252,13 +252,15 @@ flowchart LR
 
 - **Build lépés nélkül:** vanilla JavaScript ES modulokkal, a GitHub Pages közvetlenül a `main` ágból szolgálja ki.
 - **FSRS-5** saját megvalósítással (`js/srs/`), **localforage** (IndexedDB), **Firebase** Auth és Firestore.
-- **399 automata teszt** Vitesttel és jsdommal: golden master a teljes app kimenetére, adatellenőrzés (N3 szókincs, kandzsi olvasatok, vonássorrend), a vonásillesztő mind az 1715 kandzsin és a 148 kanán, a felhő szinkron memóriabeli Firestore-ral, a service worker előtöltési listája, és minden gombhoz tartozó kezelő.
+- **709 automata teszt** Vitesttel és jsdommal: golden master a teljes app kimenetére, adatellenőrzés (N3 szókincs, kandzsi olvasatok, vonássorrend), a vonásillesztő mind az 1715 kandzsin és a 148 kanán, a felhő szinkron memóriabeli Firestore-ral, a service worker előtöltési listája, a tanulási út mind a 296 lépése, és minden gombhoz tartozó kezelő.
+- **Offline ellenőrzés valódi böngészőben** (`npm run check:offline`, V13.167): telepítés után a helyi szerver leáll, a böngésző offline módba kerül, és az app újratöltve végigjárja az öt tanulási területet, a fő képernyőket, a mentést, a leckéket és a modulok köreit. A külső szolgáltatásokat (kiejtés, felhő, betűtípusok) külön jelzi, ezek offline elérhetetlensége nem hiba.
 - **Demó** (`tools/demo.html`): az appot memóriabeli tárolóval és kb. 110 napnyi generált előzménnyel tölti be. A fenti képeket ebből készíti a `node tools/readme-shots.mjs`.
 
 ```bash
 npm install        # csak a fejlesztői eszközök (tesztek, lint)
 npm run serve      # http://localhost:5599
 npm run check      # lint + az összes teszt
+npm run check:offline  # offline ellenőrzés valódi böngészőben (Playwright és Chromium kell hozzá)
 ```
 
 > [!NOTE]

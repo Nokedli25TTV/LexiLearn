@@ -52,8 +52,8 @@ function loadCourseLesson(key) {
 }
 const loadedCourseLesson = key => { const meta = courseMeta(key); return (meta && _loaded.get(meta.id)) || null; };
 
-// Offline használathoz: a Nyelvtan képernyő első megnyitása után minden lecke letöltődik a háttérben
-// (a service worker eltárolja), egyszerre csak néhány
+// Offline használathoz: az első lecke megnyitása vagy a Nyelvtan képernyő Leckék füle után minden lecke letöltődik a
+// háttérben (a service worker eltárolja), egyszerre csak néhány; offline nem indul el (V13.167: pontosított leírás)
 let _prefetched = false;
 function prefetchCourse() {
   if (_prefetched || typeof fetch !== 'function' || (typeof navigator !== 'undefined' && navigator.onLine === false)) return;

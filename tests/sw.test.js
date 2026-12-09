@@ -55,3 +55,55 @@ it('a kiejtés hangját és a külső kéréseket a service worker nem veszi át
   expect(handled('https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js')).toBe(true);
   expect(handled('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js')).toBe(true);
 });
+
+// V13.167: a telepítés a külső fájlt (localforage) CORS-kéréssel tölti a cache-be. A korábbi no-cors kérés átlátszatlan
+// (0-s állapotú) választ adott, amit a cache.add() mindig elutasít: a tároló így sosem került a cache-be, és offline csak
+// a böngésző saját gyorsítótára adhatta (a valódi böngészős ellenőrzés: tools/offline-check.mjs).
+it('a telepítés a külső fájlt CORS-kéréssel teszi a cache-be, a helyieket a böngésző gyorsítótárát megkerülve', async () => {
+  const vm = await import('node:vm');
+  const handlers = {};
+  const added = [];
+  const addedAll = [];
+  class FakeRequest {
+    constructor(url, init = {}) { Object.assign(this, { url, mode: init.mode || 'cors', cache: init.cache || 'default', credentials: init.credentials || 'same-origin' }); }
+  }
+  const cache = {
+    addAll: reqs => { addedAll.push(...reqs); return Promise.resolve(); },
+    add: req => { added.push(req); return Promise.resolve(); }
+  };
+  const ctx = {
+    self: { addEventListener: (type, fn) => { handlers[type] = fn; }, skipWaiting: () => {}, location: { origin: 'https://nokedli25ttv.github.io' } },
+    caches: { open: () => Promise.resolve(cache) },
+    fetch: () => Promise.reject(new Error('nincs hálózat')), URL, Request: FakeRequest, Response, Headers, console
+  };
+  vm.runInNewContext(src, ctx);
+  let installing;
+  handlers.install({ waitUntil: p => { installing = p; } });
+  await installing;
+  expect(added.map(r => [r.url, r.mode, r.credentials])).toEqual([['https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js', 'cors', 'omit']]);
+  expect(addedAll.map(r => r.url.slice(2))).toEqual(local);
+  expect(addedAll.every(r => r.cache === 'reload')).toBe(true);
+});
+
+// V13.167: a zászlók a V13.166 óta az index.html SVG-i; a régi kiszolgálójuk (flagcdn.com) kikerült a listáról
+it('a zászlók helyiek: a flagcdn.com kérését a service worker nem veszi át', async () => {
+  const vm = await import('node:vm');
+  const handlers = {};
+  const ctx = {
+    self: { addEventListener: (type, fn) => { handlers[type] = fn; }, location: { origin: 'https://nokedli25ttv.github.io' } },
+    caches: { match: () => Promise.resolve(undefined), open: () => Promise.resolve({ put: () => Promise.resolve() }) },
+    fetch: () => Promise.resolve(new Response('x')), URL, Request, Response, Headers, console
+  };
+  vm.runInNewContext(src, ctx);
+  let taken = false;
+  handlers.fetch({
+    request: { method: 'GET', url: 'https://flagcdn.com/w40/jp.png', mode: 'no-cors', destination: 'image', headers: new Headers() },
+    respondWith: () => { taken = true; }
+  });
+  expect(taken).toBe(false);
+  expect(/const CACHEABLE_HOSTS = new Set\(\[([^\]]*)\]/.exec(src)[1]).not.toMatch(/flagcdn/i);
+  const html = readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  expect(html).toMatch(/<symbol id="flag-jp"/);
+  expect(html).toMatch(/<symbol id="flag-gb"/);
+  expect(html).not.toMatch(/flagcdn/i);
+});

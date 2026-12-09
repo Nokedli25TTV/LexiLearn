@@ -1,7 +1,7 @@
 {
   "name": "lexilearn",
   "private": true,
-  "version": "13.166.0",
+  "version": "13.167.0",
   "description": "LexiLearn – offline, felhőben szinkronizált szótanuló PWA",
   "type": "module",
   "scripts": {
@@ -9,6 +9,7 @@
     "test:watch": "vitest",
     "lint": "eslint js firebase-sync.js",
     "check": "npm run lint && npm test",
+    "check:offline": "node tools/offline-check.mjs",
     "serve": "npx -y serve -l 5599 ."
   },
   "devDependencies": {
