@@ -1,0 +1,40 @@
+# LexiLearn: automatikus ellenőrzés minden pushra és pull requestre (és kézzel az Actions fülről).
+# Ugyanaz fut, mint helyben: npm run check, vagyis a lint (eslint) és az összes Vitest teszt.
+# Az időzónát a vitest.config.js rögzíti (Europe/Budapest), így a GitHub UTC-s gépén is egyezik a golden kimenet.
+# Az offline ellenőrzés (npm run check:offline) itt nem fut: Playwright és Chromium kell hozzá, az kiadás előtt helyben megy.
+name: Ellenőrzés
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# Csak olvasás: a munkafolyamat nem ír a repóba, nem nyit és nem kommentel pull requestet
+permissions:
+  contents: read
+
+# Ugyanarra az ágra érkező újabb push leállítja a még futó korábbi ellenőrzést
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint és tesztek
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Kód letöltése
+        uses: actions/checkout@v5
+
+      - name: Node.js 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Függőségek (a package-lock.json szerint)
+        run: npm ci
+
+      - name: Lint és tesztek
+        run: npm run check

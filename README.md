@@ -12,6 +12,7 @@
   <br>
   <img alt="Vanilla JS, ES modulok" src="https://img.shields.io/badge/vanilla%20JS-ES%20modulok-de9300?style=for-the-badge&logo=javascript&logoColor=white&labelColor=171c1a">
   <img alt="Firebase felhő szinkron" src="https://img.shields.io/badge/Firebase-felh%C5%91%20szinkron-1a73e8?style=for-the-badge&logo=firebase&logoColor=white&labelColor=171c1a">
+  <a href="https://github.com/Nokedli25TTV/LexiLearn/actions/workflows/check.yml"><img alt="Ellenőrzés (GitHub Actions)" src="https://img.shields.io/github/actions/workflow/status/Nokedli25TTV/LexiLearn/check.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=ellen%C5%91rz%C3%A9s&labelColor=171c1a"></a>
   <img alt="Vitest, 746 teszt" src="https://img.shields.io/badge/Vitest-746%20teszt-52b788?style=for-the-badge&logo=vitest&logoColor=white&labelColor=171c1a">
   <img alt="KanjiVG, CC BY-SA 3.0" src="https://img.shields.io/badge/KanjiVG-CC%20BY--SA%203.0-7a837e?style=for-the-badge&labelColor=171c1a">
 </p>
@@ -254,7 +255,7 @@ flowchart LR
 
 - **Build lépés nélkül:** vanilla JavaScript ES modulokkal, a GitHub Pages közvetlenül a `main` ágból szolgálja ki.
 - **FSRS-5** saját megvalósítással (`js/srs/`), **localforage** (IndexedDB), **Firebase** Auth és Firestore.
-- **746 automata teszt** Vitesttel és jsdommal: golden master a teljes app kimenetére, adatellenőrzés (N3 szókincs, kandzsi olvasatok, vonássorrend), a vonásillesztő mind az 1715 kandzsin és a 148 kanán, a felhő szinkron memóriabeli Firestore-ral, a service worker előtöltési listája, a tanulási út mind a 296 lépése, és minden gombhoz tartozó kezelő.
+- **746 automata teszt** Vitesttel és jsdommal (minden pushra a GitHub Actions is lefuttatja): golden master a teljes app kimenetére, adatellenőrzés (N3 szókincs, kandzsi olvasatok, vonássorrend), a vonásillesztő mind az 1715 kandzsin és a 148 kanán, a felhő szinkron memóriabeli Firestore-ral, a service worker előtöltési listája, a tanulási út mind a 296 lépése, és minden gombhoz tartozó kezelő.
 - **Offline ellenőrzés valódi böngészőben** (`npm run check:offline`, V13.167): telepítés után a helyi szerver leáll, a böngésző offline módba kerül, és az app újratöltve végigjárja az öt tanulási területet, a fő képernyőket, a mentést, a leckéket és a modulok köreit. A külső szolgáltatásokat (kiejtés, felhő, betűtípusok) külön jelzi, ezek offline elérhetetlensége nem hiba.
 - **Demó** (`tools/demo.html`): az appot memóriabeli tárolóval és kb. 110 napnyi generált előzménnyel tölti be. A fenti képeket ebből készíti a `node tools/readme-shots.mjs`.
 

@@ -142,6 +142,12 @@ Minden kiadásnál együtt emeld a verziót: `index.html` (`?v=` a script / styl
 (egyetlen hiányzó fájl miatt a service worker nem települ, és az app nem működik offline). A kiadás előtt a
 `npm run check` mellett a `npm run check:offline` is fusson (V13.167).
 
+**GitHub Actions** (`.github/workflows/check.yml`): minden pushra (bármelyik ágra), pull requestre és kézzel az
+Actions fülről lefut a `npm ci` és a `npm run check` (Node 22, Ubuntu, UTC-s gép; az időzónát a `vitest.config.js`
+rögzíti). A commit mellett zöld pipa vagy piros kereszt jelzi az eredményt, a README jelvénye a main állapotát mutatja.
+A munkafolyamat csak olvas (`permissions: contents: read`). Az offline ellenőrzés nem fut itt (Playwright és Chromium
+kell hozzá), az kiadás előtt helyben megy. Ha az Actions piros, a mainre nem kerül a változás.
+
 ## Azonos kanájú szavak (homográfok)
 
 Az app a japán szavakat kana szerint azonosítja (`ja_<kana>`), ezért egy Dekiru-szó és egy azonos kanájú
