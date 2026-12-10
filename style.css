@@ -294,7 +294,8 @@ textarea.import-area { width: 100%; height: 160px; border: 2px solid var(--borde
   .hide-text-mobile { display: none; }
   /* V13: mobilon a fejléc nem ragad (az alsó navigáció már elfoglal egy sávot) */
   /* V13.166: első sor a logó és a fiók, második sor a nyelv és a terület választója */
-  .app-header { position: static; height: auto; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'logo acct' 'pick pick'; padding: calc(12px + var(--safe-t)) 16px 14px; gap: 12px 10px; }
+  /* V13.169: a kezdőképernyős appban a biztonsági sáv (állapotsor) után nincs még 12 px; böngészőben (0 sáv) marad a 12 px */
+  .app-header { position: static; height: auto; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'logo acct' 'pick pick'; padding: max(12px, var(--safe-t)) 16px 14px; gap: 12px 10px; }
   .logo { width: auto; font-size: 18px; grid-area: logo; }
   .account-btn { grid-area: acct; }
   .nav-pickers { grid-area: pick; }

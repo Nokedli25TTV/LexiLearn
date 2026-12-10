@@ -126,6 +126,14 @@ GOMBÁLLAPOTOK” szakaszban, osztálylistával (`:where(…)`), nem globális `
 `:where(button, [role="button"], a):focus-visible` (3 px zöld); a lenyíló `summary` ugyanezt külön kapja.
 Új szövegszerű művelet ehhez a listához csatlakozzon, ne kapjon saját aláhúzást vagy keret nélküli stílust.
 
+### Biztonsági sáv (V13.169)
+
+A `viewport-fit=cover` és a `black-translucent` állapotsor miatt a kezdőképernyős appban a tartalom az állapotsor
+alá is benyúlik; a felső biztonsági sáv a `--safe-t` (`env(safe-area-inset-top)`, böngészőben 0). Mobilon a fejléc
+teteje `max(12px, var(--safe-t))`: az appban pontosan a sáv aljánál kezdődik, böngészőben 12 px. A sávba ne kerüljön
+tartalom (óra, Dynamic Island). Az iOS 26 a sáv alatt saját, elmosódó szegélyt rajzol a tartalomra (enyhe árnyalat,
+a közeli színek, pl. a fiók avatarja, felfelé mosódnak); ez nem az app CSS-e.
+
 ### Kiadás
 
 Minden kiadásnál együtt emeld a verziót: `index.html` (`?v=` a script / style linkeken),
@@ -353,6 +361,7 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
   azonosítójával a nevében, a részek párhuzamosan futnak. Egy elbukott lépés után az `afterEach` bezárja az olvasót és
   visszavált a japán módra, így a hiba nem húzódik át. A `tests/path-launch.test.js` most azt nézi, hogy a részek együtt
   minden lépést pontosan egyszer, sorrendben lefednek, és a fejezethatárok hézag és átfedés nélkül követik egymást.
+- **`tests/header-safe-area.test.js`** (V13.169) – a fejléc teteje: mobilon `max(12px, var(--safe-t))` (a kezdőképernyős appban a biztonsági sáv aljánál, böngészőben 12 px), sehol nincs a sáv fölé tett 12 px, az asztali fejléc változatlan.
 - **`tests/clickable-buttons.test.js`** (V13.168) – a kattintható elemek: a forrásban nincs `onclick`-es nem gomb
   elem (a verzió-koppintás és a szólista háttere a két kivétel) és nincs `href="#"` link, a külső hivatkozások linkek
   maradnak; a logó gomb (`type`, `aria-label`, a Kezdőlapra visz); a frissítési értesítő gombja (nem link, a
