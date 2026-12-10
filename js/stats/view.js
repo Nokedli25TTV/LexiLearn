@@ -537,7 +537,7 @@ function renderStatsDetails() {
       <div class="hist-row">
         <div><span class="hist-date">${escHtml(h.date)}</span>
           <span class="hist-score">${h.correct} helyes · ${h.wrong} hibás</span>${learnedLine(h)}</div>
-        <span class="hist-meta">${h.rounds} kör · ${mins > 0 ? `${mins} p ${secs} mp` : `${secs} mp`}</span>
+        <span class="hist-meta">${h.rounds} kör${h.partial ? ' · félbehagyva' : ''} · ${mins > 0 ? `${mins} p ${secs} mp` : `${secs} mp`}</span>
       </div>`;
   }).join(''));
 

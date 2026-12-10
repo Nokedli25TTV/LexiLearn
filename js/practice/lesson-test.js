@@ -16,6 +16,7 @@ import { closeLibraryOverlays } from '../library/menus.js';
 import { showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
 import { showQuestion } from './engine.js';
+import { closePausedRun } from './resume.js';
 import { grammarRowHtml } from '../features/grammar.js';
 import { grantRestore } from '../features/streak.js';
 import { moduleCardHtml } from '../ui/module-card.js';
@@ -176,6 +177,7 @@ function startLessonTest(lesson, opts = {}) {
   const offset = Math.floor(Math.random() * rotation.length);
   const mix = Object.fromEntries(words.map((w, i) => [w.id, kindFor(w, rotation[(offset + i) % rotation.length])]));
   closeLibraryOverlays();
+  closePausedRun(); // V13.170: új kör indul, a mód félbehagyott köre az előzmények közé kerül
   state.practice = {
     type: 'classic', lessonTest: Number(lesson), mix, origin, listen,
     roundNumber: 1, roundWords: words.map(w => w.id), currentIdx: 0, errorList: [], roundCorrect: 0, roundWrong: 0,

@@ -1,4 +1,4 @@
-// LexiLearn – belépési pont (V13.169)
+// LexiLearn – belépési pont (V13.170)
 // 1) betölti az összes modult, 2) az inline eseménykezelőknek (onclick="…") és a
 // firebase-sync.js-nek a window-ra teszi a szükséges függvényeket, 3) elindítja az appot
 // ugyanabban a sorrendben, ahogy az egykori app.js tette.
@@ -67,6 +67,7 @@ import {
   discardExamRun, examAgain, examDontKnow, examInput, examKey, examMove, examNext, examPick, examPlay, examReload, examRetry, examScreenBack,
   examShowText, examStartPart, examSubmit, examToList, examToPath, openExam, openExamLesson, openExamScreen, quitExamQuiz, resumeExam, startExam, toggleExamSetting
 } from './exam/practice.js';
+import { discardPracticeRun, resumePracticeRun } from './practice/resume.js';
 import './ui/swipe.js';
 import { initV6Features, toggleTheme } from './ui/theme.js';
 import { initViewportFix } from './ui/viewport-fix.js';
@@ -213,6 +214,8 @@ Object.assign(window, {
   toggleProductionRomaji, toggleProductionSource,
   // V13.163: tanulási út
   openPathScreen, pathStepAgain, setPathLevel, startPathStep, togglePathUnit, togglePathUnitsAll,
+  // V13.170: a félbehagyott gyakorlókör
+  discardPracticeRun, resumePracticeRun,
   // V13.164: dolgozatok (V13.165: próbavizsgák, a részek közti szünet)
   discardExamRun, examAgain, examDontKnow, examInput, examKey, examMove, examNext, examPick, examPlay, examReload, examRetry, examScreenBack,
   examShowText, examStartPart, examSubmit, examToList, examToPath, openExam, openExamLesson, openExamScreen, quitExamQuiz, resumeExam, startExam, toggleExamSetting,
@@ -273,7 +276,7 @@ Object.assign(window, {
 /* ══════════════════════════════════════════════════════
    DEBUG ÉS BIZTONSÁGI ELLENŐRZÉS
 ══════════════════════════════════════════════════════ */
-console.log("[LexiLearn] V13.169 indítása...");
+console.log("[LexiLearn] V13.170 indítása...");
 initV6Features();
 initViewportFix(); // V13.20: iOS 26 standalone – a fix sávok ne csússzanak el a billentyűzet után
 initLibraryEvents();

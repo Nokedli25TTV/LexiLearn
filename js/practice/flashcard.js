@@ -76,6 +76,7 @@ function rateFlashcard3D(isCorrect, immediate = false) {
   // tudja törölni ha a felhasználó visszaugrik.
   if (!p.flashcardHistory) p.flashcardHistory = [];
   p.flashcardHistory[p.currentIdx] = { wordId: word.id, isCorrect };
+  p.answeredAt = p.currentIdx; // V13.170: félbehagyáskor a folytatás a következő kártyánál indul
   if (isCorrect) p.roundCorrect++;
   else {
     p.roundWrong++;
@@ -117,6 +118,7 @@ function prevFlashcard3D() {
     p.flashcardHistory[previousIdx] = undefined;
   }
   p.currentIdx = previousIdx;
+  p.answeredAt = -1; // a visszalépett kártya újra értékelhető
   _flashcard3DFlipped = false;
   _flashcard3DRated   = false;
   showQuestion();

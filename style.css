@@ -1196,6 +1196,8 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
    lecke sorai, majd két alacsony indítósor (Ismétlés korallban, Új szavak a haladás halvány zöldjén), utánuk a
    keresés és a szólista. A Modulok nézetben a dokk rejtve (a kijelölés a szólistához tartozik). */
 .practice-views { margin-bottom: 14px; }
+/* V13.170: a félbehagyott gyakorlókör a Gyakorlás tetején (a Dolgozatok félbehagyott sorának formája) */
+.practice-resume .pr-resume { margin: 0 0 14px; }
 .practice-views button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; font-size: 15px; }
 .practice-views button svg { flex: none; }
 .practice-views button.active { color: var(--primary-h); }

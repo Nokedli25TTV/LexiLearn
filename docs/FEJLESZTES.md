@@ -134,6 +134,27 @@ teteje `max(12px, var(--safe-t))`: az appban pontosan a sáv aljánál kezdődik
 tartalom (óra, Dynamic Island). Az iOS 26 a sáv alatt saját, elmosódó szegélyt rajzol a tartalomra (enyhe árnyalat,
 a közeli színek, pl. a fiók avatarja, felfelé mosódnak); ez nem az app CSS-e.
 
+### Félbehagyott gyakorlókör (V13.170)
+
+A `js/practice/resume.js` kezeli. A szavak statisztikáját a `recordAnswer` a memóriában frissíti; korábban csak a
+`finishSession` mentette, így kilépés után elveszett (a napi napló és a küldetések megmaradtak). Most a
+`confirmQuit` és a háttérbe kerülés (`visibilitychange` rejtett állapotra, `pagehide`) a `savePracticeProgress()`-t
+hívja: `saveWords()`, `saveStats()`, és a kör állapota a `localStorage`-ba (`lexi_practice_run_<mód>`, `v: 1`,
+`savedAt`, az eltelt munkamenet- és köridő, a `state.practice` mezői a `RUN_FIELDS` listából). A megválaszolt kérdést
+a `p.answeredAt === p.currentIdx` jelzi (a `recordAnswer`, a mondatépítő, az írás és a 3D kártya értékelése állítja),
+ilyenkor a mentett `currentIdx` a következő kérdés. A kör végi könyvelés (küldetés, `roundEnd`) a
+`p._roundEndLogged` jelzővel egyszer fut, így az összegzésnél mentett és folytatott kör nem számít újra; a
+`startNextRound` mindkét jelzőt visszaállítja. Ugyanez a jelző védi a `checkAnswer`, a `checkSentenceAnswer` és a
+`checkHardcoreAnswer` elejét: a már megválaszolt kérdésre (a válasz után is kattintható Nem tudom) nem könyvelnek újra;
+a `showQuestion()` minden feltett kérdésnél nullázza (`answeredAt = -1`).
+
+A betöltés (`loadPracticeRun`) ellenőriz (verzió, mód, szólista, index), a törölt szavakat kiveszi, és ami 7 napnál
+régebbi, azt lezárja. Lezáráskor (`commitRun`: új kör indítása, Elvetem, lejárat) a tanulási nap mindig, a
+pontozott válaszok (a 3D kártya és a mondatépítő nem) `partial: true` előzmény-bejegyzésként és az összesítésben is
+megjelennek; a `finishSession` csak törli a mentést, mert a teljes kört maga könyveli. Új kör-indító a
+`state.practice` felülírása előtt hívja a `closePausedRun()`-t. A Tanulás és az Ismétlés (`learn`, `review`) nem
+folytatható; a sor a `#practice-resume` helyen, a `renderDashboard()` rajzolja, a dolgozatok `.ex-resume` stílusával.
+
 ### Kiadás
 
 Minden kiadásnál együtt emeld a verziót: `index.html` (`?v=` a script / style linkeken),
@@ -368,6 +389,7 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
   visszavált a japán módra, így a hiba nem húzódik át. A `tests/path-launch.test.js` most azt nézi, hogy a részek együtt
   minden lépést pontosan egyszer, sorrendben lefednek, és a fejezethatárok hézag és átfedés nélkül követik egymást.
 - **`tests/header-safe-area.test.js`** (V13.169) – a fejléc teteje: mobilon `max(12px, var(--safe-t))` (a kezdőképernyős appban a biztonsági sáv aljánál, böngészőben 12 px), sehol nincs a sáv fölé tett 12 px, az asztali fejléc változatlan.
+- **`tests/practice-resume.test.js`** (V13.170) – a félbehagyott gyakorlókör: a Kilépés megerősítés nélkül menti a szavakat és a kört (értesítővel), a Gyakorlás sora (a kör neve, hol tart, mikor mentve: ma, tegnap), a Folytatom ugyanonnan folytat, és a befejezett kör egy teljes előzmény; válasz nélkül nincs mentés; az Elvetem „félbehagyva” előzményt ad és az összesítésbe számít; új kör indítása egyszer zárja le a régit; a háttérbe kerülés (`visibilitychange`, `pagehide`) is ment; a kör végén mentett kör az összegzéshez tér vissza, és a kör vége (időalapú küldetés) nem könyvelődik újra; a Tanulás nem hagy mentést; a Mai szavak és a lecke zárás neve, a törölt szavak, az érvénytelen és a másik módú mentés, a 7 napos lejárat (dátum szerinti helyre kerül), a 3D kártya elvetése nem ad előzményt; egy kérdésre egy válasz: a dupla Nem tudom egy hiba (klasszikus, hardcore, mondat-kiegészítés), a helyes válasz utáni Nem tudom nem számít.
 - **`tests/clickable-buttons.test.js`** (V13.168) – a kattintható elemek: a forrásban nincs `onclick`-es nem gomb
   elem (a verzió-koppintás és a szólista háttere a két kivétel) és nincs `href="#"` link, a külső hivatkozások linkek
   maradnak; a logó gomb (`type`, `aria-label`, a Kezdőlapra visz); a frissítési értesítő gombja (nem link, a

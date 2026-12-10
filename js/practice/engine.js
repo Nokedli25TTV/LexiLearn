@@ -17,6 +17,7 @@ import { logActivity } from '../habit/goal.js';
 import { _currentTTSAudio, setTtsOnEnd, speakWord } from './tts.js';
 import { initWriting, isWritingCorrect, resetWritingOutline, writingHtml } from './writing.js';
 import { buildableSentences, initSentenceBuild, sentenceBuildHtml } from './sentence-build.js';
+import { clearPracticeRun, closePausedRun, savePracticeProgress } from './resume.js';
 import { hasKatakana, romajiToHiragana, toKatakana } from '../core/romaji.js';
 import { checkJapanese, checkMeaning } from '../core/answer.js';
 import { counterTagHtml } from '../core/counters.js';
@@ -70,6 +71,7 @@ function registerPracticeMastery(word, isCorrect) {
 // adatai (egymás utáni találatok, megtanulás, ismétlési beosztás) és a napi feladatok csak sima gyakorlásban.
 // A Lecke-zárás mérés, nem tanulás: közben egyetlen szó sem lesz megtanult, és a hibás sem kerül vissza holnapra.
 function recordAnswer(p, word, isCorrect) {
+  p.answeredAt = p.currentIdx; // V13.170: félbehagyáskor a folytatás a következő kérdésnél indul
   if (isCorrect) { p.roundCorrect++; p.sessionCorrect++; }
   else { p.roundWrong++; p.sessionWrong++; if (!p.errorList.includes(word.id)) p.errorList.push(word.id); }
   if (p.lessonTest) { logActivity({ correct: !!isCorrect }); return; }
@@ -193,6 +195,7 @@ function startPractice() {
   else if (order === 'diff-asc') orderedWords.sort((a,b) => diffOrder(a.diff) - diffOrder(b.diff));
   else if (order === 'diff-desc') orderedWords.sort((a,b) => diffOrder(b.diff) - diffOrder(a.diff));
 
+  closePausedRun(); // V13.170: új kör indul, a mód félbehagyott köre az előzmények közé kerül
   state.practice = {
     roundNumber: 1, roundWords: orderedWords.slice(0, qCount).map(w => w.id),
     currentIdx: 0, errorList: [], roundCorrect: 0, roundWrong: 0,
@@ -272,6 +275,7 @@ function fcMainSizeClass(text) {
 function showQuestion() {
   _learnedHold = false;
   const p = state.practice;
+  p.answeredAt = -1; // V13.170: új kérdés, még nincs rá válasz (egy feltett kérdésre egy válasz számít)
   const word = state.words.find(w => w.id === p.roundWords[p.currentIdx]);
   if (!word) return;
   applyLessonTestKind(p, word); // V13.35: Lecke-zárás – szavanként más kérdésfajta és irány
@@ -575,6 +579,7 @@ function showQuestion() {
 function finishSentenceBuild(word, isCorrect, sObj) {
   const p = state.practice;
   if (!p || p.type !== 'sentenceBuild' || p.roundWords[p.currentIdx] !== word.id) return;
+  p.answeredAt = p.currentIdx;
   if (isCorrect) p.roundCorrect++;
   else { p.roundWrong++; if (!p.errorList.includes(word.id)) p.errorList.push(word.id); }
   logActivity({ known: isCorrect });
@@ -615,6 +620,7 @@ function updateKanaPreview(input, preview, word) {
 function finishWriting(word, result) {
   const p = state.practice;
   if (!p || p.type !== 'writing' || p.roundWords[p.currentIdx] !== word.id) return;
+  p.answeredAt = p.currentIdx;
   checkDailyReset();
   const isCorrect = isWritingCorrect(result);
   if (result === 'traced' || result === 'skipped') {
@@ -670,6 +676,7 @@ function toggleSentenceTranslation(btnElement) {
 
 function checkSentenceAnswer(btn, chosen) {
   const p = state.practice; 
+  if (p.answeredAt === p.currentIdx) return; // V13.170: a már megválaszolt kérdés (dupla Nem tudom) nem könyvelődik újra
   const word = state.words.find(w => w.id === p.roundWords[p.currentIdx]);
   const sObj = p.currentSentenceObj;
   
@@ -739,6 +746,7 @@ function checkSentenceAnswer(btn, chosen) {
 
 function checkHardcoreAnswer(wordId) {
   const p = state.practice;
+  if (p.answeredAt === p.currentIdx) return; // V13.170: a már megválaszolt kérdés (dupla Nem tudom) nem könyvelődik újra
   const word = state.words.find(w => w.id === wordId);
   const inputEl = document.getElementById('hardcore-input');
   const feedbackEl = document.getElementById('hardcore-feedback');
@@ -832,6 +840,7 @@ function toggleEye(wordId) {
 
 function checkAnswer(btn, chosen, correct) {
   const p = state.practice; const word = state.words.find(w => w.id === p.roundWords[p.currentIdx]);
+  if (p.answeredAt === p.currentIdx) return; // V13.170: a már megválaszolt kérdés (dupla Nem tudom) nem könyvelődik újra
   document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
   checkDailyReset();
   const isCorrect = chosen === correct;
@@ -904,20 +913,24 @@ function showRoundEnd() {
 
   // A 3D kártya önértékelés, a mondatépítő szórend-gyakorlás, nem kvízeredmény: aktív tanulási
   // napnak számít, de nem írjuk bele a küldetés- vagy pontossági statisztikába.
-  if (UNSCORED_TYPES.includes(p.type)) {
-    if (!state.globalStats.studyDays) state.globalStats.studyDays = {};
-    state.globalStats.studyDays[todayKey()] = true;
-    saveStats();
-  } else {
-    checkDailyReset();
-    updateQuestProgress('roundEnd', {
-      roundCorrect: p.roundCorrect,
-      roundWrong: p.roundWrong,
-      roundLength: total,
-      elapsed: elapsed
-    });
-    saveStats(); // Csak a statisztikát kell menteni kör végén
-    renderDailyQuests();
+  // V13.170: a kör végi könyvelés egyszer történik (a folytatott, már összegzett kör nem számít újra)
+  if (!p._roundEndLogged) {
+    if (UNSCORED_TYPES.includes(p.type)) {
+      if (!state.globalStats.studyDays) state.globalStats.studyDays = {};
+      state.globalStats.studyDays[todayKey()] = true;
+      saveStats();
+    } else {
+      checkDailyReset();
+      updateQuestProgress('roundEnd', {
+        roundCorrect: p.roundCorrect,
+        roundWrong: p.roundWrong,
+        roundLength: total,
+        elapsed: elapsed
+      });
+      saveStats(); // Csak a statisztikát kell menteni kör végén
+      renderDailyQuests();
+    }
+    p._roundEndLogged = true;
   }
 
   const setEl = (id, val) => { const el = document.getElementById(id); if(el) el.textContent = val; };
@@ -978,13 +991,14 @@ function fmtRoundTime(sec) {
 
 function startNextRound() {
   const p = state.practice;
-  state.practice = { ...p, roundNumber: p.roundNumber + 1, roundWords: shuffle([...p.errorList]), currentIdx: 0, errorList: [], roundCorrect: 0, roundWrong: 0, roundStartTime: Date.now(), flashcardHistory: p.type === 'flashcard3d' ? [] : p.flashcardHistory };
+  state.practice = { ...p, roundNumber: p.roundNumber + 1, roundWords: shuffle([...p.errorList]), currentIdx: 0, errorList: [], roundCorrect: 0, roundWrong: 0, roundStartTime: Date.now(), flashcardHistory: p.type === 'flashcard3d' ? [] : p.flashcardHistory, answeredAt: -1, _roundEndLogged: false };
   showScreen('practice'); showQuestion();
 }
 
 function finishSession() {
   const p = state.practice;
   const duration = Math.round((Date.now() - p.sessionStartTime) / 1000);
+  clearPracticeRun(); // V13.170: a befejezett kör már nem folytatható (teljes körként kerül az előzmények közé)
 
   // A 3D kártya szabad önellenőrzés (és a mondatépítő szórend-gyakorlás): aktív tanulási napnak
   // számít, de nem hoz létre 0/0-s kvízelőzményt és nem módosítja a globális pontosságot.
@@ -1020,10 +1034,14 @@ function finishSession() {
 }
 
 // V13: oda térünk vissza, ahonnan a gyakorlás indult (Kezdőlap vagy Gyakorlás fül)
+// A gyakorló képernyő Kilépés gombja. Tanulás és ismétlés közben minden válasz azonnal mentődik.
+// V13.170: a gyakorlókörből sem vész el semmi: a szavak adatai mentődnek, a kör a Gyakorlásban folytatható
+// (js/practice/resume.js), ezért nincs megerősítő kérdés.
 function confirmQuit() {
   const p = state.practice;
-  // Tanulás közben minden "Tudom" azonnal mentődik, így kilépéskor nincs mit elveszíteni
-  if (p.type === 'learn' || p.type === 'review' || confirm('Biztosan ki szeretnél lépni?')) showScreen(p.origin || 'dashboard');
+  const resumable = p.type !== 'learn' && p.type !== 'review' && savePracticeProgress();
+  showScreen(p.origin || 'dashboard');
+  if (resumable) showToast('Mentve. A kört a Gyakorlásban folytathatod.');
 }
 
 // Irány a gyakorláshoz: a gyors ismétlés mindig forrás → magyar, egyébként a felhasználó beállítása
@@ -1073,4 +1091,4 @@ function getExampleSentence(word) {
   return { html, hu };
 }
 
-export { checkAnswer, checkHardcoreAnswer, checkSentenceAnswer, confirmQuit, eyeState, fcMainSizeClass, finishSession, finishWriting, getExampleSentence, getSmartDistractors, manualNextQuestion, practiceDir, revealHardcoreAnswer, setLearnedRating, showQuestion, showRoundEnd, speakQuestionWord, startNextRound, startPractice, updateKanaPreview, toggleEye, toggleSentenceTranslation, updatePracticeTop };
+export { UNSCORED_TYPES, checkAnswer, checkHardcoreAnswer, checkSentenceAnswer, confirmQuit, eyeState, fcMainSizeClass, finishSession, finishWriting, getExampleSentence, getSmartDistractors, manualNextQuestion, practiceDir, revealHardcoreAnswer, setLearnedRating, showQuestion, showRoundEnd, speakQuestionWord, startNextRound, startPractice, updateKanaPreview, toggleEye, toggleSentenceTranslation, updatePracticeTop };

@@ -16,6 +16,7 @@ import { counterTagHtml } from '../core/counters.js';
 import { infoButtonHtml, isWordInfoOpen, watchLineHtml } from '../features/word-info.js';
 import { renderHome } from './home.js';
 import { getExampleSentence, showQuestion, updatePracticeTop } from '../practice/engine.js';
+import { closePausedRun } from '../practice/resume.js';
 import { speakWord } from '../practice/tts.js';
 import { launchConfetti } from '../ui/confetti.js';
 import { showScreen } from '../ui/screens.js';
@@ -288,6 +289,7 @@ function startTodayReview() {
   const words = getTodayWords();
   if (words.length === 0) { showToast('Ma még nem tanultál új szót.'); return; }
   const ids = shuffle(words).map(w => w.id);
+  closePausedRun(); // V13.170: új kör indul, a mód félbehagyott köre az előzmények közé kerül
   state.practice = {
     type: 'quickQuiz', direction: 'en-hu', origin: 'home',
     roundNumber: 1, roundWords: ids, uniqueCount: ids.length, currentIdx: 0, errorList: [],
