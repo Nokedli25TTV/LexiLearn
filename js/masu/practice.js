@@ -8,6 +8,7 @@
 // egy) és a kör hossza (1, 5, 10 vagy 16 feladat). A Gyorskörnél az időkorlát állítható (5 vagy 10 másodperc, vagy
 // nincs). A haladás a japán globalStats.masu-ban; a válaszok a napi naplóba kerülnek, és a nap tanult nap.
 import { fmtDuration, todayKey } from '../core/dates.js';
+import { clearRound, closeRound, leaveRound, registerRoundModule } from '../core/round-runs.js';
 import { appData, currentMode } from '../core/state.js';
 import { saveSettings, saveStats } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
@@ -338,6 +339,7 @@ function startMasuRound(over = null) {
 // és a Gyorskör időkorlátja)
 function run(mode, items, o = msOpts()) {
   stopTimer();
+  closeRound('masu'); // V13.171: új kör indul, a le nem zárt kör a körök közé kerül
   R = { mode, items, verbs: o.verbs, limit: mode === 'drill' && o.time ? o.time * 1000 : 0, idx: 0, answers: [], saved: false, cur: null, score: 0, streak: 0, best: 0 };
   showScreen('masuquiz');
   $('screen-masu-quiz')?.classList.remove('is-end');
@@ -573,18 +575,24 @@ function masuNext() {
 
 const fmtSecs = ms => { const s = Math.round(ms / 1000); return s < 60 ? `${s} mp` : fmtDuration(s); };
 
+// A kör sora a körök közé (befejezéskor; a le nem zárt kör ugyanilyen sora a mentett állásában)
+const roundEntry = () => ({ date: todayKey(), mode: R.mode, total: R.answers.length, correct: R.answers.filter(a => a.ok).length, score: R.score, ms: Math.round(R.answers.reduce((s, a) => s + a.ms, 0)) });
+function pushRound(entry) {
+  const d = msData();
+  if (entry.mode === 'drill') d.bestScore = Math.max(d.bestScore || 0, entry.score);
+  d.rounds = [...d.rounds, entry].slice(-ROUNDS_KEPT);
+  saveStats();
+}
 function saveRound() {
   if (!R || R.saved || !R.answers.length) return;
   R.saved = true;
-  const d = msData();
-  if (R.mode === 'drill') d.bestScore = Math.max(d.bestScore || 0, R.score);
-  d.rounds = [...d.rounds, { date: todayKey(), mode: R.mode, total: R.answers.length, correct: R.answers.filter(a => a.ok).length, score: R.score, ms: Math.round(R.answers.reduce((s, a) => s + a.ms, 0)) }].slice(-ROUNDS_KEPT);
-  saveStats();
+  pushRound(roundEntry());
 }
 
 function finish() {
   stopTimer();
   saveRound();
+  clearRound('masu'); // V13.171: a kör véget ért
   const total = R.answers.length;
   const correct = R.answers.filter(a => a.ok).length;
   const p = total ? correct / total : 0;
@@ -658,11 +666,21 @@ function masuQuizDone() { stopTimer(); R = null; showScreen(pathActive('masu') ?
 function quitMasuQuiz() {
   stopTimer();
   speakWord('');
-  if (R && !R.saved && R.answers.length && !$('screen-masu-quiz')?.classList.contains('is-end')) saveRound();
+  if (R && !$('screen-masu-quiz')?.classList.contains('is-end')) leaveRound('masu'); // V13.171: félbehagyva a körök közé
   masuQuizDone();
 }
 
 const masuQuizState = () => R;
+
+/* ── V13.171: a le nem zárt kör (core/round-runs.js) ────── */
+// A kör nem folytatható; ha az app a kör közben bezárul, a következő indításkor félbehagyva a körök közé kerül
+// (mint a Kilépés gombra).
+registerRoundModule('masu', {
+  screen: 'masuquiz', commit: pushRound,
+  snapshot: () => (R && !R.saved && R.answers.length && !$('screen-masu-quiz')?.classList.contains('is-end')
+    ? { entry: roundEntry(), where: { done: R.cur?.done ? R.idx + 1 : R.idx, total: R.items.length } }
+    : null)
+});
 
 if (typeof document !== 'undefined') {
   document.addEventListener('keydown', e => {

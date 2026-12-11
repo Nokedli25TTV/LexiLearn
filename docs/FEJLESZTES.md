@@ -64,7 +64,7 @@ meg: `LOCALFORAGE=<localforage.min.js> npm run check:offline`; képek a lépése
 
 **Böngészős ellenőrzés** (`tools/browser-check.mjs`). A jsdom-os tesztek a logikát nézik; ez azt, amit a felhasználó
 lát és megnyom: a valódi `index.html` egy fej nélküli Chromiumban, service workerrel, IndexedDB-vel, újratöltéssel és
-valódi kattintásokkal (kb. 2 perc). Hét csoport:
+valódi kattintásokkal (kb. 2 perc). Hét csoport (a 3. mellett a 3b):
 
 1. **Betöltés:** tiszta profil, a service worker átveszi az oldalt, a gyorsítótár neve a `sw.js` `CACHE_NAME`-je, a
    tároló IndexedDB-n fut.
@@ -75,6 +75,10 @@ valódi kattintásokkal (kb. 2 perc). Hét csoport:
    rejti el a lapot, ezért a rejtett állapotot a lapon állítja be, és az app valódi figyelője fut le), a lap bezárása
    (`pagehide`) a kör végén, az Elvetem és a „félbehagyva” előzmény, a dupla Nem tudom egy hiba, válasz nélkül nincs
    mentés.
+
+   **3b. A modulok köre** (V13.171): a Kana kör Kilépése (értesítő, a Gyakorlás Félbehagyott kör sávja), újratöltés
+   után a három válasz a kana haladásában és a sáv, a Folytatom a 4. kérdéssel (a mentett kérdéssel); a Ragozás sávja
+   és az Elvetem (értesítő, egy `partial` kör); az Alap igék köre a lap bezárása után, új lapon egy `partial` kör.
 4. **Tanulás:** a Kezdőlap gombja, a Tudom mentése újratöltés után, a Kilépés gomb.
 5. **Navigáció és gombok:** a logó, az öt tanulási terület a fejléc választóival és a négy fő képernyő az alsó
    menüből, minden modul vissza gombja, a Profil Új szó ablaka (a Mégse zárja), a Statisztika fülei, a párbeszéd
@@ -98,7 +102,7 @@ ide is kerüljön egy lépés.
 | `data.js`, `japanese_words.js`, `jlpt_n3_words.js`, `dekiru.js`, `dekiru2.js`, `kanji_data.js`, `japanese_sentences.js`, `japanese_sentences2.js`, `japanese_sentences3.js`, `english_sentences2.js` | a szótár adatai, **kézzel szerkeszthető** klasszikus scriptek (a `jlpt_n3_words.js` szavai `kanji` írásmódot is kapnak, ami a kártya hátoldalán jelenik meg; a Dekiru-szavak csak homográfnál, lásd lent; a `japanese_sentences2.js` a Dekiru 2. könyv mondatai, `JAPANESE_SENTENCES_BOOK2`, szavanként egy, a 25–48. lecke minden szavához (V13.94–V13.107): a kana felolvasás és a kitöltős mondat a furiganás alakból készül, a `tests/sentences-book2.test.js` ellenőrzi az egyezést és azt, hogy a 2. könyv minden szavának van mondata; a `japanese_sentences3.js` az N3 szavak mondatai, `JAPANESE_SENTENCES_N3`, ugyanebben a formában, V13.111–V13.131 húsz adagban a `jlpt_n3_words.js` sorrendjében, szavanként egy és csak a még mondat nélküli szavakhoz; ezzel az N3 szólista minden szavának van mondata, amit a `tests/sentences-n3.test.js` ellenőriz) |
 | `data-registry.js` | a fenti adatokat `eval` nélkül gyűjti a `window.LEXI_DATA`-ba (új Dekiru lecke 30-ig magától bekerül) |
 | `js/main.js` | belépési pont: betölti a modulokat, az inline `onclick` kezelőknek a `window`-ra teszi a függvényeket, elindítja az appot |
-| `js/core/` | állapot (`state`), statikus adatok (`data`), mentés / betöltés / migráció (`storage`), dátumok, segédek (V13.144: `optionAttrs` a válaszgombok osztálya és nyelve, a kvízek és az ismétlés közös), hibatűrő válaszellenőrző (`answer`), számlálószó-címkék (`counters`) |
+| `js/core/` | állapot (`state`), statikus adatok (`data`), mentés / betöltés / migráció (`storage`), dátumok, segédek (V13.144: `optionAttrs` a válaszgombok osztálya és nyelve, a kvízek és az ismétlés közös), hibatűrő válaszellenőrző (`answer`), számlálószó-címkék (`counters`), V13.171: a modulok félbehagyott köre (`round-runs`, lásd lent), a mentés ideje szövegesen (`dates.js` `savedWhen`) |
 | `js/library/` | Gyakorlás fül: szűrők, lenyíló menük, szólista, gyakorlás dokk, saját listák |
 | `js/practice/` | gyakorló motor (kvíz, gépelős, mondat), 3D kártya, kandzsi írásgyakorlás (`writing.js`), felolvasás (TTS) |
 | `js/habit/` | napi szokás: napi penzum, új szavak tanulása, esedékes ismétlés (`review.js`), Kezdőlap |
@@ -198,6 +202,36 @@ megjelennek; a `finishSession` csak törli a mentést, mert a teljes kört maga 
 `state.practice` felülírása előtt hívja a `closePausedRun()`-t. A Tanulás és az Ismétlés (`learn`, `review`) nem
 folytatható; a sor a `#practice-resume` helyen, a `renderDashboard()` rajzolja, a dolgozatok `.ex-resume` stílusával.
 
+
+### A modulok félbehagyott köre (V13.171)
+
+A `js/core/round-runs.js` kezeli, a V13.170 mintájára (a Gyakorlás köréé marad a `practice/resume.js`, a dolgozaté az
+`exam/practice.js`). A modulok válaszai (`recordXAnswer` → `logActivity` → `saveStats`) eddig is válaszonként
+mentődtek, kivéve a Kana kört: a `recordKanaAnswer` nem mentett, így a kör közben bezárt app után a jelek haladása
+elveszett. Most a `kana/quiz.js` `answer()` és `finishMatch()` a `saveStats()`-t hívja. Ami eddig elveszett: a kör
+sora (`globalStats.<modul>.rounds`) a bezárt app után, és a folytatás.
+
+A modul a `registerRoundModule(key, def)`-fel jelentkezik: `screen` (a kör képernyője), `snapshot()` (`{ entry, where:
+{ done, total }, title?, resume? }`, vagy `null`, ha nincs megválaszolt kérdés vagy a kör véget ért), `commit(entry)`
+(a sor a körök közé, `saveStats`), `resume(data)` (hamis, ha már nem lehet), `render()` és `place` (az értesítőhöz). A
+mentés a `localStorage`-ban: `lexi_round_<kulcs>` (`v: 1`, `key`, `savedAt`, `entry`, `where`, `title`, `resume`); a
+`readRound` a hibás, sérült vagy más változatú mentést törli. A Kilépés a `leaveRound`-ot hívja (ment, és ha nem
+folytatható, rögtön `closeRound`: `partial: true` sor a körök közé), a `visibilitychange` (rejtett) és a `pagehide` az
+`autoSaveRounds`-ot (csak a `body.dataset.screen` szerinti modul köre). A `run()` az új kör előtt `closeRound`-ot, a
+`finish()` `clearRound`-ot hív. A `pausedRound` csak olvas (a képernyők rajzolásakor is biztonságos); ami nem
+folytatható vagy lejárt (7 nap), azt a `settleRounds()` zárja le, a `main.js`-ben a `loadState()` után (előtte a
+statisztika még nincs betöltve).
+
+Folytatható: Kana (`KANA_ROUND`, a regisztráció a `kana/views.js`-ben, hogy ne legyen import-kör), Ragozás, Számlálók,
+Dátum és idő: a kérdések statikus adatból azonosítóval újraépíthetők (Ragozás: `conjItemsOf(ids)`, Számlálók: `{ cid, n,
+item }`, Dátum és idő: `dtItem(id)`, Kana: `{ ch, dir, board? }`, a párosítás `ch`-ja a tábla jelei egyben, ezért ott a
+`board` számít). A `resume.idx` a következő megválaszolatlan kérdés (`cur.done` esetén `idx + 1`); a válaszok, a
+`mastered` és a modul saját mezői (pl. a Számlálók `pills`-e) visszaállnak, a kör ideje a válaszok idejének összege.
+Ha `idx` a kör végén áll, a folytatás az összegzést mutatja (a `finish()` egyszer könyvel). A sáv a
+`roundResumeHtml(key)` (a modul képernyőjének tetején, `.ex-resume rr-resume`). Nem folytatható: a tanulási útról
+indított kör (`path: pathActive(modul)`, `resume: null`), és a Mondat-Mester, Hallás & Kiejtés, Nyelvtani minták, Szabad
+fordítás, Alap igék, Nyelvtan gyakorlás köre (ezeknél a kérdések betöltött vagy véletlen adatból épülnek; V13.172).
+A `partial` sort csak a Kana Statisztika jelöli („félbehagyva”); a többi modul a köreit nem listázza.
 ### Kiadás
 
 Minden kiadásnál együtt emeld a verziót: `index.html` (`?v=` a script / style linkeken),
@@ -435,6 +469,7 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
   visszavált a japán módra, így a hiba nem húzódik át. A `tests/path-launch.test.js` most azt nézi, hogy a részek együtt
   minden lépést pontosan egyszer, sorrendben lefednek, és a fejezethatárok hézag és átfedés nélkül követik egymást.
 - **`tests/header-safe-area.test.js`** (V13.169) – a fejléc teteje: mobilon `max(12px, var(--safe-t))` (a kezdőképernyős appban a biztonsági sáv aljánál, böngészőben 12 px), sehol nincs a sáv fölé tett 12 px, az asztali fejléc változatlan.
+- **`tests/round-resume.test.js`** (V13.171) – a modulok félbehagyott köre: a Kana válaszai válaszonként a lemezen (a párosítás táblájáé is), a Kilépés értesítője és a Gyakorlás sávja (hol tart, mikor mentve, a sor írásánál a címe), a Folytatom a következő megválaszolatlan kérdésnél ugyanazokkal a kérdésekkel (táblákkal), és a befejezés egy teljes kör; a kör végén mentett kör az összegzéshez tér vissza, és egyszer kerül a körök közé; Elvetem: `partial` kör, a Kana Statisztikában „félbehagyva”; új kör egyszer zárja le a régit; a háttérbe kerülés és a bezárás ment (más képernyőn nem); a 7 napos lejárat és a `settleRounds`; a lejárt, ismeretlen jelű vagy alakú kör nem folytatható (értesítő, `partial` kör); a sérült és más változatú mentés törlődik; a tanulási útról indított kör nem folytatható (Kilépéskor és bezárás után is `partial` kör); a Ragozás, a Számlálók és a Dátum és idő folytatása; az Alap igék (nem folytatható) köre Kilépéskor és bezárás után egyszer `partial`, a befejezett kör nem marad az eszközön.
 - **`tests/practice-resume.test.js`** (V13.170) – a félbehagyott gyakorlókör: a Kilépés megerősítés nélkül menti a szavakat és a kört (értesítővel), a Gyakorlás sora (a kör neve, hol tart, mikor mentve: ma, tegnap), a Folytatom ugyanonnan folytat, és a befejezett kör egy teljes előzmény; válasz nélkül nincs mentés; az Elvetem „félbehagyva” előzményt ad és az összesítésbe számít; új kör indítása egyszer zárja le a régit; a háttérbe kerülés (`visibilitychange`, `pagehide`) is ment; a kör végén mentett kör az összegzéshez tér vissza, és a kör vége (időalapú küldetés) nem könyvelődik újra; a Tanulás nem hagy mentést; a Mai szavak és a lecke zárás neve, a törölt szavak, az érvénytelen és a másik módú mentés, a 7 napos lejárat (dátum szerinti helyre kerül), a 3D kártya elvetése nem ad előzményt; egy kérdésre egy válasz: a dupla Nem tudom egy hiba (klasszikus, hardcore, mondat-kiegészítés), a helyes válasz utáni Nem tudom nem számít.
 - **`tests/clickable-buttons.test.js`** (V13.168) – a kattintható elemek: a forrásban nincs `onclick`-es nem gomb
   elem (a verzió-koppintás és a szólista háttere a két kivétel) és nincs `href="#"` link, a külső hivatkozások linkek

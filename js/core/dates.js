@@ -36,10 +36,22 @@ function fmtDuration(sec) {
 }
 function fmtNum(n) { return Number(n || 0).toLocaleString('hu-HU'); }
 
+// V13.170: mikor mentődött (a félbehagyott köröknél): „ma 15:40”, „tegnap 9:05”, „dec. 3. 18:20”
+// (V13.171: a practice/resume.js-ből ide, mert a modulok félbehagyott köre is használja)
+function savedWhen(ts) {
+  const d = new Date(ts);
+  const key = dateKey(d), today = new Date();
+  const yesterday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
+  const time = `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`;
+  if (key === dateKey(today)) return `ma ${time}`;
+  if (key === dateKey(yesterday)) return `tegnap ${time}`;
+  return `${fmtDay(key)} ${time}`;
+}
+
 // "2026. 09. 29. 10:15:22" (toLocaleString hu-HU) → "2026-09-29"
 function parseHuDateKey(str) {
   const m = /^(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})\./.exec(String(str || ''));
   return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : null;
 }
 
-export { HU_MONTHS, HU_WEEKDAYS, addDays, dateKey, fmtDay, fmtDayLong, fmtDuration, fmtNum, keyToDate, lastNDays, parseHuDateKey, startOfWeek, todayKey };
+export { HU_MONTHS, HU_WEEKDAYS, addDays, dateKey, fmtDay, fmtDayLong, fmtDuration, fmtNum, keyToDate, lastNDays, parseHuDateKey, savedWhen, startOfWeek, todayKey };

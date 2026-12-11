@@ -10,6 +10,9 @@
 //   3. Kilépés és folytatás (V13.170): a Kilépés megerősítés nélkül ment, értesítő, a Gyakorlás „Félbehagyott kör” sora,
 //      újratöltés, Folytatom ugyanonnan, háttérbe kerülés, a lap bezárása a kör végén, Elvetem és az előzmény, a dupla
 //      Nem tudom egy hiba, válasz nélkül nincs mentés, a Tanulás nem hagy mentést.
+//   3b. A modulok köre (V13.171): a Kana kör Kilépése értesítővel, a Gyakorlás „Félbehagyott kör” sávja, újratöltés után
+//      a válaszok és a sáv, Folytatom ugyanonnan; a Ragozás sávja és az Elvetem; az Alap igék nem folytatható köre a lap
+//      bezárása után félbehagyva a körök közé kerül.
 //   4. Tanulás: a Kezdőlap gombja, Tudom, a mentés újratöltés után, a Kilépés gomb.
 //   5. Navigáció és gombok (V13.166, V13.168): a logó, az öt tanulási terület és a négy fő képernyő a fejléc és az alsó
 //      menü valódi kattintásával, a modulok vissza gombja, a Profil Új szó ablaka, a Statisztika fülei, a párbeszéd
@@ -23,7 +26,7 @@
 // része); zárt hálózaton egy helyi példány adható meg: LOCALFORAGE=<localforage.min.js útvonala>. Hiba: kezeletlen
 // kivétel, konzolhiba, a saját címről elbukott kérés, váratlan megerősítő ablak, vagy egy ellenőrzés, ami nem teljesül.
 //
-// Csak néhány csoport: ONLY=practice,resume (betoltes, practice, resume, learn, nav, exam, layout). Képek az elrendezésről
+// Csak néhány csoport: ONLY=practice,resume (betoltes, practice, resume, rounds, learn, nav, exam, layout). Képek az elrendezésről
 // és a fő lépésekről: SHOTS=<mappa>. Kell hozzá a Playwright és a Chromium (npm ci, majd npx playwright install chromium).
 // Kilépési kód: 0, ha minden rendben, 1, ha valami nem, 2, ha nincs Playwright.
 import { mkdirSync, readFileSync } from 'node:fs';
@@ -323,6 +326,94 @@ async function main() {
       await click(t, '.dock-start', 600);
       await click(t, '#screen-practice .practice-top .btn-ghost', 400);
       return { ok: (await run(t)) === null && (await resumeRow(t)) === '', detail: await resumeRow(t) };
+    });
+  }
+
+  /* ── 3b. A modulok köre (V13.171) ───────────────────── */
+  if (section('rounds', '3b. A modulok köre: Kilépés, folytatás, Elvetem, bezárás (V13.171)')) {
+    const t = await mainTab();
+    const bar = (t, host) => t.P(h => document.querySelector(`${h} .rr-resume`)?.textContent.replace(/\s+/g, ' ').trim() || '', host);
+    const saved = (t, key) => t.P(k => JSON.parse(localStorage.getItem(`lexi_round_${k}`) || 'null'), key);
+    const modRounds = (t, data) => t.P(d => window.appData.japanese.globalStats[d]?.rounds || [], data);
+    const kanaAnswers = t => t.P(() => Object.values(window.appData.japanese.globalStats.kana?.totals || {}).reduce((n, x) => n + x.c + x.w, 0));
+    // Nem tudom, majd Tovább a modul kör-képernyőjén
+    const modDontKnow = async (t, quiz) => {
+      await click(t, `#${quiz} .kq-dunno:has-text("Nem tudom")`, 0); // a Ragozás Súgó gombja is kq-dunno
+      await click(t, `#${quiz} .next-btn`, 300);
+    };
+    let k0 = 0;
+    await check('Kana kör: 3 válasz, Kilépés: a Gyakorlásra visz, értesítő, a Félbehagyott kör sáv', async () => {
+      await t.P(() => { window.setMode('kana'); window.showScreen('dashboard'); });
+      await t.wait(300);
+      k0 = await kanaAnswers(t);
+      await click(t, '#kana-practice .cta-learn', 500);
+      for (let i = 0; i < 3; i++) await modDontKnow(t, 'screen-kana-quiz');
+      await click(t, '#screen-kana-quiz .kq-close', 500);
+      const toast = await t.toast();
+      const row = await bar(t, '#kana-practice');
+      return {
+        ok: (await t.screen()) === 'dashboard' && toast === 'Mentve. A kört a Gyakorlásban folytathatod.' && /^Félbehagyott kör 3 \/ \d+ kérdés · mentve ma \d{1,2}:\d{2} Folytatom Elvetem$/.test(row),
+        detail: `${toast} | ${row}`
+      };
+    });
+    await t.shot('03b-kana-felbehagyott-kor');
+    await check('újratöltés után a 3 kana válasz megvan, a sáv is', async () => {
+      await t.wait(1200);
+      await t.reload();
+      await t.P(() => { window.setMode('kana'); window.showScreen('dashboard'); });
+      await t.wait(300);
+      const n = await kanaAnswers(t);
+      const row = await bar(t, '#kana-practice');
+      return { ok: n === k0 + 3 && /3 \/ \d+ kérdés/.test(row), detail: `kana válaszok: ${k0} -> ${n}, ${row}` };
+    });
+    await check('Folytatom: a 4. kérdéssel folytatódik, a mentett kérdéssel', async () => {
+      const next = (await saved(t, 'kana'))?.resume?.items?.[3];
+      await click(t, '#kana-practice .rr-resume .ex-resume-go', 600);
+      const q = await t.P(() => ({
+        count: document.getElementById('kq-count')?.textContent.trim(),
+        kind: document.querySelector('#kq-body .kq-kind')?.textContent.trim() || '',
+        prompt: document.querySelector('#kq-body .kq-prompt')?.textContent.trim() || ''
+      }));
+      const DIR = { read: 'olvasás', rec: 'felismerés', write: 'írás', match: 'párosítás' };
+      const same = !!next && q.kind.endsWith(DIR[next.dir]) && (next.dir !== 'read' || q.prompt === next.ch);
+      return { ok: (await t.screen()) === 'kanaquiz' && /^4 \//.test(q.count) && same, detail: `${q.count}, ${q.kind}, ${q.prompt}` };
+    });
+    await check('Ragozás: Kilépés után a sáv a képernyő tetején; Elvetem: értesítő, félbehagyott kör, a sáv eltűnik', async () => {
+      await click(t, '#screen-kana-quiz .kq-close', 400);
+      await t.P(() => { window.discardRound('kana'); window.setMode('japanese'); window.showScreen('conj'); window.setConjScope('all'); });
+      await t.wait(300);
+      const r0 = (await modRounds(t, 'conjugation')).length;
+      await click(t, '#cj-body .cta-learn', 500);
+      await modDontKnow(t, 'screen-conj-quiz');
+      await modDontKnow(t, 'screen-conj-quiz');
+      await click(t, '#screen-conj-quiz .kq-close', 500);
+      const toast1 = await t.toast();
+      const row = await bar(t, '#cj-body');
+      await click(t, '#cj-body .rr-resume .ex-resume-actions .btn-quiet:not(.ex-resume-go)', 500);
+      const toast2 = await t.toast();
+      const rounds = await modRounds(t, 'conjugation');
+      return {
+        ok: toast1 === 'Mentve. A kört a Ragozás oldalán folytathatod.' && /^Félbehagyott kör 2 \/ \d+ kérdés/.test(row)
+          && toast2 === 'A kört elvetetted. Az eddigi válaszaid mentve maradnak.' && (await bar(t, '#cj-body')) === ''
+          && rounds.length === r0 + 1 && rounds.at(-1).partial === true && rounds.at(-1).total === 2 && (await saved(t, 'conj')) === null,
+        detail: `${row} | ${toast2} | körök ${r0} -> ${rounds.length}`
+      };
+    });
+    await check('Alap igék: a lap bezárásakor a kör az eszközre kerül, új lapon félbehagyva a körök közé', async () => {
+      await t.P(() => { window.showScreen('masu'); window.setMasuMode('drill'); });
+      await t.wait(300);
+      const r0 = (await modRounds(t, 'masu')).length;
+      await click(t, '#screen-masu .cta-learn', 500);
+      await click(t, '#screen-masu-quiz .md-opt', 400);
+      await t.wait(1000);
+      await t.page.close({ runBeforeUnload: true });
+      t.attach(await t.ctx.newPage());
+      await t.goto();
+      const rounds = await modRounds(t, 'masu');
+      return {
+        ok: rounds.length === r0 + 1 && rounds.at(-1).partial === true && rounds.at(-1).total === 1 && (await saved(t, 'masu')) === null,
+        detail: `körök ${r0} -> ${rounds.length}, utolsó: ${JSON.stringify(rounds.at(-1) || null)}`
+      };
     });
   }
 

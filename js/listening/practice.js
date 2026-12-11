@@ -13,6 +13,7 @@
 // NihonCore profilja: válaszok, leghosszabb sorozat, lejátszások, hangcsapda-hibák is); egy kártya 3 egymás utáni
 // helyes válasz után begyakorolt; a válaszok a napi naplóba kerülnek, és a nap tanult nap.
 import { fmtDuration, todayKey } from '../core/dates.js';
+import { clearRound, closeRound, leaveRound, registerRoundModule } from '../core/round-runs.js';
 import { appData, currentMode } from '../core/state.js';
 import { saveSettings, saveStats } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
@@ -242,6 +243,7 @@ function startListeningRound(over = null) {
 }
 
 function run(cards, o = lsOpts()) {
+  closeRound('listening'); // V13.171: új kör indul, a le nem zárt kör a körök közé kerül
   R = { cards, mode: o.mode, tier: o.tier, adaptive: o.adaptive, idx: 0, answers: [], mastered: [], saved: false, cur: null, score: 0, streak: 0, best: 0, penalty: 0 };
   showScreen('listeningquiz');
   $('screen-listening-quiz')?.classList.remove('is-end');
@@ -435,12 +437,17 @@ function listeningNext() {
 
 const fmtSecs = ms => { const s = Math.round(ms / 1000); return s < 60 ? `${s} mp` : fmtDuration(s); };
 
+// A kör sora a körök közé (befejezéskor; a le nem zárt kör ugyanilyen sora a mentett állásában)
+const roundEntry = () => ({ date: todayKey(), mode: R.mode, total: R.answers.length, correct: R.answers.filter(a => a.ok).length, score: R.score, ms: Math.round(R.answers.reduce((s, a) => s + a.ms, 0)) });
+function pushRound(entry) {
+  const d = lsData();
+  d.rounds = [...d.rounds, entry].slice(-ROUNDS_KEPT);
+  saveStats();
+}
 function saveRound() {
   if (!R || R.saved || !R.answers.length) return;
   R.saved = true;
-  const d = lsData();
-  d.rounds = [...d.rounds, { date: todayKey(), mode: R.mode, total: R.answers.length, correct: R.answers.filter(a => a.ok).length, score: R.score, ms: Math.round(R.answers.reduce((s, a) => s + a.ms, 0)) }].slice(-ROUNDS_KEPT);
-  saveStats();
+  pushRound(roundEntry());
 }
 
 // Kategóriánként (mondatnál szintenként), mint a NihonCore összesítője
@@ -470,6 +477,7 @@ function breakdownHtml(answers) {
 
 function finish() {
   saveRound();
+  clearRound('listening'); // V13.171: a kör véget ért
   speakWord('');
   const total = R.answers.length;
   const correct = R.answers.filter(a => a.ok).length;
@@ -536,11 +544,21 @@ function listeningRetryWrong() {
 function listeningQuizDone() { R = null; showScreen(pathActive('listening') ? 'path' : 'listening'); }
 function quitListeningQuiz() {
   speakWord('');
-  if (R && !R.saved && R.answers.length && !$('screen-listening-quiz')?.classList.contains('is-end')) saveRound();
+  if (R && !$('screen-listening-quiz')?.classList.contains('is-end')) leaveRound('listening'); // V13.171: félbehagyva a körök közé
   listeningQuizDone();
 }
 
 const listeningQuizState = () => R;
+
+/* ── V13.171: a le nem zárt kör (core/round-runs.js) ────── */
+// A kör nem folytatható; ha az app a kör közben bezárul, a következő indításkor félbehagyva a körök közé kerül
+// (mint a Kilépés gombra).
+registerRoundModule('listening', {
+  screen: 'listeningquiz', commit: pushRound,
+  snapshot: () => (R && !R.saved && R.answers.length && !$('screen-listening-quiz')?.classList.contains('is-end')
+    ? { entry: roundEntry(), where: { done: R.cur?.done ? R.idx + 1 : R.idx, total: R.cards.length } }
+    : null)
+});
 
 if (typeof document !== 'undefined') {
   document.addEventListener('keydown', e => {

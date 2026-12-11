@@ -14,6 +14,7 @@
 // mintánként és módonként a japán globalStats.patterns-ben (a hibák típusonként, az ismétlés-ütemező állapota is);
 // egy minta 3 egymás utáni helyes válasz után begyakorolt; a válaszok a napi naplóba kerülnek, és a nap tanult nap.
 import { fmtDuration, todayKey } from '../core/dates.js';
+import { clearRound, closeRound, leaveRound, registerRoundModule } from '../core/round-runs.js';
 import { appData, currentMode } from '../core/state.js';
 import { saveSettings, saveStats } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
@@ -340,6 +341,7 @@ function startPatternsRound(over = null) {
 }
 
 function run(cards, o = ptOpts()) {
+  closeRound('patterns'); // V13.171: új kör indul, a le nem zárt kör a körök közé kerül
   R = { cards, mode: o.mode, romaji: o.romaji, hu: o.hu, idx: 0, answers: [], mastered: [], saved: false, cur: null, score: 0, streak: 0, best: 0 };
   showScreen('patternsquiz');
   $('screen-patterns-quiz')?.classList.remove('is-end');
@@ -687,12 +689,17 @@ function patternsNext() {
 
 const fmtSecs = ms => { const s = Math.round(ms / 1000); return s < 60 ? `${s} mp` : fmtDuration(s); };
 
+// A kör sora a körök közé (befejezéskor; a le nem zárt kör ugyanilyen sora a mentett állásában)
+const roundEntry = () => ({ date: todayKey(), mode: R.mode, total: R.answers.length, correct: R.answers.filter(a => a.ok).length, score: R.score, ms: Math.round(R.answers.reduce((s, a) => s + a.ms, 0)) });
+function pushRound(entry) {
+  const d = ptData();
+  d.rounds = [...d.rounds, entry].slice(-ROUNDS_KEPT);
+  saveStats();
+}
 function saveRound() {
   if (!R || R.saved || !R.answers.length) return;
   R.saved = true;
-  const d = ptData();
-  d.rounds = [...d.rounds, { date: todayKey(), mode: R.mode, total: R.answers.length, correct: R.answers.filter(a => a.ok).length, score: R.score, ms: Math.round(R.answers.reduce((s, a) => s + a.ms, 0)) }].slice(-ROUNDS_KEPT);
-  saveStats();
+  pushRound(roundEntry());
 }
 
 // Mintánként, mint a NihonCore összesítője (a gyengébbek elöl)
@@ -719,6 +726,7 @@ function breakdownHtml(answers) {
 
 function finish() {
   saveRound();
+  clearRound('patterns'); // V13.171: a kör véget ért
   speakWord('');
   const total = R.answers.length;
   const correct = R.answers.filter(a => a.ok).length;
@@ -792,11 +800,21 @@ function patternsRetryWrong() {
 function patternsQuizDone() { R = null; showScreen(pathActive('patterns') ? 'path' : 'patterns'); }
 function quitPatternsQuiz() {
   speakWord('');
-  if (R && !R.saved && R.answers.length && !$('screen-patterns-quiz')?.classList.contains('is-end')) saveRound();
+  if (R && !$('screen-patterns-quiz')?.classList.contains('is-end')) leaveRound('patterns'); // V13.171: félbehagyva a körök közé
   patternsQuizDone();
 }
 
 const patternsQuizState = () => R;
+
+/* ── V13.171: a le nem zárt kör (core/round-runs.js) ────── */
+// A kör nem folytatható; ha az app a kör közben bezárul, a következő indításkor félbehagyva a körök közé kerül
+// (mint a Kilépés gombra).
+registerRoundModule('patterns', {
+  screen: 'patternsquiz', commit: pushRound,
+  snapshot: () => (R && !R.saved && R.answers.length && !$('screen-patterns-quiz')?.classList.contains('is-end')
+    ? { entry: roundEntry(), where: { done: R.cur?.done ? R.idx + 1 : R.idx, total: R.cards.length } }
+    : null)
+});
 
 if (typeof document !== 'undefined') {
   document.addEventListener('keydown', e => {

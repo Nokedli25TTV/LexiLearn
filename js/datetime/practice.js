@@ -11,9 +11,12 @@
 // egy kifejezés 3 egymás utáni helyes válasz után begyakorolt; a válaszok a napi naplóba kerülnek, és a nap tanult
 // nap. Gépelésnél a súgó előbb azt mutatja, rendhagyó-e az olvasat, aztán az első két kanát; a súgós helyes
 // válasz nem visz közelebb a begyakoroláshoz.
+// V13.171: a félbehagyott kör folytatható (core/round-runs.js): a Kilépés gombra és háttérbe tételkor az állása az
+// eszközre kerül, a képernyő tetején Folytatom / Elvetem. A tanulási útról indított kör nem folytatható.
 import { charDiff } from '../conj/engine.js';
 import { toKanaInput } from '../conj/practice.js';
 import { fmtDuration, todayKey } from '../core/dates.js';
+import { clearRound, closeRound, leaveRound, registerRoundModule, roundResumeHtml } from '../core/round-runs.js';
 import { appData, currentMode } from '../core/state.js';
 import { saveSettings, saveStats } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
@@ -203,7 +206,7 @@ function renderDatetimeScreen() {
     build: 'Előbb a számrészt, aztán az egységet választod (し + がつ). Az évek, a relatív kifejezések és az egy szóból álló alakok (ついたち, はたち) választósak.',
     type: 'Romajival gépelsz, alatta élőben látszik a kana (shigatsu → しがつ); kanával is beírhatod. A súgó előbb azt mutatja, rendhagyó-e, aztán az első két kanát.'
   }[o.input];
-  body.innerHTML = `
+  body.innerHTML = `${roundResumeHtml('datetime')}
     <section class="pf-section" aria-labelledby="dt-cats">
       <h2 class="pf-title" id="dt-cats">Kategóriák</h2>
       <p class="pf-text cj-note">A dátumok és az idő kifejezései sok rendhagyó olvasattal: 4月 しがつ, 1日 ついたち, 4時 よじ, 1分 いっぷん.</p>
@@ -254,7 +257,8 @@ function startDatetimeRound(over = null) {
 
 function run(items, input) {
   clearTimeout(_timer);
-  D = { items, input, idx: 0, answers: [], mastered: [], saved: false, cur: null };
+  closeRound('datetime'); // V13.171: új kör indul, a félbehagyott a körök közé kerül
+  D = { items, input, idx: 0, answers: [], mastered: [], saved: false, cur: null, path: pathActive('datetime') };
   showScreen('datetimequiz');
   $('screen-datetime-quiz')?.classList.remove('is-end');
   renderQuestion();
@@ -477,12 +481,17 @@ function datetimeNext() {
 
 const fmtSecs = ms => { const s = Math.round(ms / 1000); return s < 60 ? `${s} mp` : fmtDuration(s); };
 
+// A kör sora a körök közé (befejezéskor; a félbehagyott kör ugyanilyen sora a mentett állásában)
+const roundEntry = () => ({ date: todayKey(), total: D.answers.length, correct: D.answers.filter(a => a.ok).length, ms: Math.round(D.answers.reduce((s, a) => s + a.ms, 0)) });
+function pushRound(entry) {
+  const d = dtData();
+  d.rounds = [...(d.rounds || []), entry].slice(-ROUNDS_KEPT);
+  saveStats();
+}
 function saveRound() {
   if (!D || D.saved || !D.answers.length) return;
   D.saved = true;
-  const d = dtData();
-  d.rounds = [...(d.rounds || []), { date: todayKey(), total: D.answers.length, correct: D.answers.filter(a => a.ok).length, ms: Math.round(D.answers.reduce((s, a) => s + a.ms, 0)) }].slice(-ROUNDS_KEPT);
-  saveStats();
+  pushRound(roundEntry());
 }
 
 // Kategóriánként (ha a körben több kategória volt)
@@ -511,6 +520,7 @@ function breakdownHtml(answers) {
 
 function finish() {
   saveRound();
+  clearRound('datetime'); // V13.171: a kör véget ért, nincs mit folytatni
   const total = D.answers.length;
   const correct = D.answers.filter(a => a.ok).length;
   const wrong = total - correct;
@@ -567,11 +577,54 @@ function datetimeRetryWrong() {
   run(shuffle(D.misses), D.input);
 }
 function datetimeQuizDone() { D = null; showScreen(pathActive('datetime') ? 'path' : 'datetime'); }
+// Kilépés a kör közben: a válaszok már mentve vannak; V13.171: a kör állása az eszközre kerül, és a képernyő tetejéről
+// folytatható (a tanulási útról indított kör nem: az a körök közé kerül félbehagyva)
 function quitDatetimeQuiz() {
   clearTimeout(_timer);
-  if (D && !D.saved && D.answers.length && !$('screen-datetime-quiz')?.classList.contains('is-end')) saveRound();
+  if (D && !$('screen-datetime-quiz')?.classList.contains('is-end')) {
+    leaveRound('datetime');
+  }
   datetimeQuizDone();
 }
+
+/* ── V13.171: a félbehagyott kör (core/round-runs.js) ────── */
+
+// Egy kérdés az azonosítójából (ha a kifejezés már nincs meg, null)
+const qOf = id => { const item = dtItem(id); return item ? { id: item.id, item } : null; };
+
+function datetimeSnapshot() {
+  if (!D || D.saved || !D.answers.length || $('screen-datetime-quiz')?.classList.contains('is-end')) return null;
+  const next = D.cur?.done ? D.idx + 1 : D.idx; // a megválaszolt (a Továbbra váró) kérdés után
+  return {
+    entry: roundEntry(),
+    where: { done: next, total: D.items.length },
+    resume: D.path ? null : {
+      ids: D.items.map(q => q.id), input: D.input, idx: next,
+      answers: D.answers.map(a => ({ id: a.q.id, ok: !!a.ok, ms: Math.round(a.ms || 0), given: a.given ?? null, right: a.right, hinted: !!a.hinted })),
+      mastered: D.mastered.map(q => q.id)
+    }
+  };
+}
+
+function resumeDatetimeRound(d) {
+  if (!isJa() || !d || !Array.isArray(d.ids) || !d.ids.length || !Number.isInteger(d.idx) || d.idx < 0 || d.idx > d.ids.length) return false;
+  const items = d.ids.map(qOf);
+  const answered = Array.isArray(d.answers) ? d.answers : [];
+  const answers = answered.map(a => { const q = qOf(a?.id); return q ? { q, ok: !!a.ok, ms: Number(a.ms) || 0, given: a.given ?? null, right: a.right, hinted: !!a.hinted } : null; });
+  const mastered = (d.mastered || []).map(qOf);
+  if (!items.every(Boolean) || !answers.every(Boolean) || !mastered.every(Boolean)) return false;
+  clearTimeout(_timer);
+  D = { items, input: INPUTS[d.input] ? d.input : 'choice', idx: d.idx, answers, mastered, saved: false, cur: null, path: false };
+  showScreen('datetimequiz');
+  $('screen-datetime-quiz')?.classList.remove('is-end');
+  if (D.idx >= D.items.length) finish(); else renderQuestion();
+  return true;
+}
+
+registerRoundModule('datetime', {
+  screen: 'datetimequiz', place: 'a Dátum és idő oldalán', snapshot: datetimeSnapshot, commit: pushRound, resume: resumeDatetimeRound,
+  render: () => { if (document.body?.dataset.screen === 'datetime') renderDatetimeScreen(); }
+});
 
 const datetimeQuizState = () => D;
 

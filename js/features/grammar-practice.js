@@ -9,6 +9,7 @@
 // A válaszok a japán mód napi naplójába kerülnek, és a nap tanult napnak számít (a felhasználó döntése);
 // a haladás a japán globalStats.grammarPractice-ben szinkronizál, a szavak adatait nem érinti.
 import { fmtDuration, todayKey } from '../core/dates.js';
+import { clearRound, closeRound, leaveRound, registerRoundModule } from '../core/round-runs.js';
 import { currentMode, state } from '../core/state.js';
 import { saveSettings, saveStats } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
@@ -196,6 +197,7 @@ function practiceGrammarUnit(key) {
 
 function run(items, meta) {
   clearTimeout(_timer);
+  closeRound('grammar'); // V13.171: új kör indul, a le nem zárt kör a körök közé kerül
   G = { items, idx: 0, answers: [], mastered: [], meta, saved: false, cur: null, startedAt: now() };
   showScreen('grammarquiz');
   $('screen-grammar-quiz')?.classList.remove('is-end');
@@ -299,17 +301,25 @@ function grammarQuizNext() {
 
 const fmtSecs = ms => { const s = Math.round(ms / 1000); return s < 60 ? `${s} mp` : fmtDuration(s); };
 
+// A kör sora a körök közé (befejezéskor; a le nem zárt kör ugyanilyen sora a mentett állásában)
+function roundEntry() {
+  const correct = G.answers.filter(a => a.ok).length;
+  return { date: todayKey(), total: G.answers.length, correct, ms: Math.round(G.answers.reduce((s, a) => s + a.ms, 0)), unit: G.meta.unit ?? null };
+}
+function pushRound(entry) {
+  const d = gpData();
+  d.rounds = [...(d.rounds || []), entry].slice(-ROUNDS_KEPT);
+  saveStats();
+}
 function saveRound() {
   if (!G || G.saved || !G.answers.length) return;
   G.saved = true;
-  const d = gpData();
-  const correct = G.answers.filter(a => a.ok).length;
-  d.rounds = [...(d.rounds || []), { date: todayKey(), total: G.answers.length, correct, ms: Math.round(G.answers.reduce((s, a) => s + a.ms, 0)), unit: G.meta.unit ?? null }].slice(-ROUNDS_KEPT);
-  saveStats();
+  pushRound(roundEntry());
 }
 
 function finish() {
   saveRound();
+  clearRound('grammar'); // V13.171: a kör véget ért
   const total = G.answers.length;
   const correct = G.answers.filter(a => a.ok).length;
   const wrong = total - correct;
@@ -384,7 +394,7 @@ function grammarQuizDone() {
 }
 function quitGrammarQuiz() {
   clearTimeout(_timer);
-  if (G && !G.saved && G.answers.length && !$('screen-grammar-quiz')?.classList.contains('is-end')) saveRound();
+  if (G && !$('screen-grammar-quiz')?.classList.contains('is-end')) leaveRound('grammar'); // V13.171: félbehagyva a körök közé
   grammarQuizDone();
 }
 
@@ -455,6 +465,16 @@ function practiceGrammarIds(ids) {
 }
 
 const grammarQuizState = () => G;
+
+/* ── V13.171: a le nem zárt kör (core/round-runs.js) ────── */
+// A kör nem folytatható; ha az app a kör közben bezárul, a következő indításkor félbehagyva a körök közé kerül
+// (mint a Kilépés gombra).
+registerRoundModule('grammar', {
+  screen: 'grammarquiz', commit: pushRound,
+  snapshot: () => (G && !G.saved && G.answers.length && !$('screen-grammar-quiz')?.classList.contains('is-end')
+    ? { entry: roundEntry(), where: { done: G.cur?.done ? G.idx + 1 : G.idx, total: G.items.length } }
+    : null)
+});
 
 if (typeof document !== 'undefined') {
   document.addEventListener('keydown', e => {

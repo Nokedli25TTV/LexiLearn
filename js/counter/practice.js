@@ -12,9 +12,12 @@
 // válasz után begyakorolt; a válaszok a napi naplóba kerülnek, és a nap tanult nap. Gépelésnél a súgó a
 // számlálót mutatja; a súgós helyes válasz nem visz közelebb a begyakoroláshoz. A haladás és a visszajelzés a
 // használt számlálóé (a ペン つ-val: tsu|3 és みっつ, a つ szabályával), lásd interpretAnswer (engine.js).
+// V13.171: a félbehagyott kör folytatható (core/round-runs.js): a Kilépés gombra és háttérbe tételkor az állása az
+// eszközre kerül, a képernyő tetején Folytatom / Elvetem. A tanulási útról indított kör nem folytatható.
 import { charDiff } from '../conj/engine.js';
 import { toKanaInput } from '../conj/practice.js';
 import { fmtDuration, todayKey } from '../core/dates.js';
+import { clearRound, closeRound, leaveRound, registerRoundModule, roundResumeHtml } from '../core/round-runs.js';
 import { appData, currentMode } from '../core/state.js';
 import { saveSettings, saveStats } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
@@ -210,7 +213,7 @@ function renderCounterScreen() {
     two: 'Előbb kiválasztod a tárgy számlálóját, aztán beírod az olvasatot (romajival vagy kanával).',
     type: 'Romajival gépelsz, alatta élőben látszik a kana (ippon → いっぽん); kanával is beírhatod. A súgó a számlálót mutatja.'
   }[o.input];
-  body.innerHTML = `
+  body.innerHTML = `${roundResumeHtml('counter')}
     <section class="pf-section" aria-labelledby="cn-counters">
       <h2 class="pf-title" id="cn-counters">Számlálók</h2>
       <p class="pf-text cj-note">A japánban a tárgy fajtája szerint más a számlálószó: a lapos tárgyaké 枚, a hosszúké 本, az embereké 人.</p>
@@ -262,7 +265,8 @@ function startCounterRound(over = null) {
 
 function run(items, input, pills) {
   clearTimeout(_timer);
-  C = { items, input, pills, idx: 0, answers: [], mastered: [], saved: false, cur: null };
+  closeRound('counter'); // V13.171: új kör indul, a félbehagyott a körök közé kerül
+  C = { items, input, pills, idx: 0, answers: [], mastered: [], saved: false, cur: null, path: pathActive('counter') };
   showScreen('counterquiz');
   $('screen-counter-quiz')?.classList.remove('is-end');
   renderQuestion();
@@ -465,12 +469,17 @@ function counterNext() {
 
 const fmtSecs = ms => { const s = Math.round(ms / 1000); return s < 60 ? `${s} mp` : fmtDuration(s); };
 
+// A kör sora a körök közé (befejezéskor; a félbehagyott kör ugyanilyen sora a mentett állásában)
+const roundEntry = () => ({ date: todayKey(), total: C.answers.length, correct: C.answers.filter(a => a.ok).length, ms: Math.round(C.answers.reduce((s, a) => s + a.ms, 0)) });
+function pushRound(entry) {
+  const d = cnData();
+  d.rounds = [...(d.rounds || []), entry].slice(-ROUNDS_KEPT);
+  saveStats();
+}
 function saveRound() {
   if (!C || C.saved || !C.answers.length) return;
   C.saved = true;
-  const d = cnData();
-  d.rounds = [...(d.rounds || []), { date: todayKey(), total: C.answers.length, correct: C.answers.filter(a => a.ok).length, ms: Math.round(C.answers.reduce((s, a) => s + a.ms, 0)) }].slice(-ROUNDS_KEPT);
-  saveStats();
+  pushRound(roundEntry());
 }
 
 // Számlálónként (ha a körben több számláló volt)
@@ -499,6 +508,7 @@ function breakdownHtml(answers) {
 
 function finish() {
   saveRound();
+  clearRound('counter'); // V13.171: a kör véget ért, nincs mit folytatni
   const total = C.answers.length;
   const correct = C.answers.filter(a => a.ok).length;
   const wrong = total - correct;
@@ -556,11 +566,65 @@ function counterRetryWrong() {
   run(shuffle(C.misses), C.input, C.pills);
 }
 function counterQuizDone() { C = null; showScreen(pathActive('counter') ? 'path' : 'counter'); }
+// Kilépés a kör közben: a válaszok már mentve vannak; V13.171: a kör állása az eszközre kerül, és a képernyő tetejéről
+// folytatható (a tanulási útról indított kör nem: az a körök közé kerül félbehagyva)
 function quitCounterQuiz() {
   clearTimeout(_timer);
-  if (C && !C.saved && C.answers.length && !$('screen-counter-quiz')?.classList.contains('is-end')) saveRound();
+  if (C && !$('screen-counter-quiz')?.classList.contains('is-end')) {
+    leaveRound('counter');
+  }
   counterQuizDone();
 }
+
+/* ── V13.171: a félbehagyott kör (core/round-runs.js) ────── */
+
+// Egy kérdés sima adatként (a tárgy az azonosítójával) és vissza; a mesterré vált olvasatnál a használt számláló is
+const qData = q => ({ cid: q.cid, n: q.n, item: q.item.id });
+function qOf(d) {
+  const item = d && COUNTER_IDS.includes(d.cid) && NUMS.includes(d.n) ? itemsOf(d.cid).find(i => i.id === d.item) : null;
+  return item ? { cid: d.cid, n: d.n, id: itemId(d.cid, d.n), item } : null;
+}
+
+function counterSnapshot() {
+  if (!C || C.saved || !C.answers.length || $('screen-counter-quiz')?.classList.contains('is-end')) return null;
+  const next = C.cur?.done ? C.idx + 1 : C.idx; // a megválaszolt (a Továbbra váró) kérdés után
+  return {
+    entry: roundEntry(),
+    where: { done: next, total: C.items.length },
+    resume: C.path ? null : {
+      items: C.items.map(qData), input: C.input, pills: C.pills, idx: next,
+      answers: C.answers.map(a => ({ q: qData(a.q), cid: a.cid, ok: !!a.ok, ms: Math.round(a.ms || 0), given: a.given ?? null, right: a.right, hinted: !!a.hinted })),
+      mastered: C.mastered.map(q => ({ ...qData(q), used: q.cid }))
+    }
+  };
+}
+
+function resumeCounterRound(d) {
+  if (!isJa() || !d || !Array.isArray(d.items) || !d.items.length || !Number.isInteger(d.idx) || d.idx < 0 || d.idx > d.items.length) return false;
+  const items = d.items.map(qOf);
+  const answered = Array.isArray(d.answers) ? d.answers : [];
+  const answers = answered.map(a => {
+    const q = qOf(a?.q);
+    return q && COUNTER_IDS.includes(a.cid) ? { q, cid: a.cid, ok: !!a.ok, ms: Number(a.ms) || 0, given: a.given ?? null, right: a.right, hinted: !!a.hinted } : null;
+  });
+  // a mesterré vált olvasat a használt számlálóval (a ペン つ-val: tsu)
+  const mastered = (d.mastered || []).map(m => { const q = qOf(m); return q && COUNTER_IDS.includes(m.used) ? { ...q, cid: m.used } : null; });
+  if (!items.every(Boolean) || !answers.every(Boolean) || !mastered.every(Boolean)) return false;
+  clearTimeout(_timer);
+  C = {
+    items, input: INPUTS[d.input] ? d.input : 'choice', pills: Array.isArray(d.pills) ? d.pills.filter(id => COUNTER_IDS.includes(id)) : [],
+    idx: d.idx, answers, mastered, saved: false, cur: null, path: false
+  };
+  showScreen('counterquiz');
+  $('screen-counter-quiz')?.classList.remove('is-end');
+  if (C.idx >= C.items.length) finish(); else renderQuestion();
+  return true;
+}
+
+registerRoundModule('counter', {
+  screen: 'counterquiz', place: 'a Számlálók oldalán', snapshot: counterSnapshot, commit: pushRound, resume: resumeCounterRound,
+  render: () => { if (document.body?.dataset.screen === 'counter') renderCounterScreen(); }
+});
 
 const counterQuizState = () => C;
 

@@ -10,6 +10,7 @@
 //  - Statisztika: megtanultak, pontosság, állapot írásonként, kérdésfajtánként, a legtöbbet hibázott
 //    kanák és a legutóbbi körök.
 import { fmtDay, fmtDuration, fmtNum } from '../core/dates.js';
+import { registerRoundModule, roundResumeHtml } from '../core/round-runs.js';
 import { currentMode } from '../core/state.js';
 import { escHtml } from '../core/util.js';
 import { mountStrokes, playStrokes, strokeFigureHtml, warmKanaStrokes } from '../features/strokes.js';
@@ -17,7 +18,7 @@ import { speakWord } from '../practice/tts.js';
 import { showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
 import { GROUPS, KANA, SCRIPTS, isWritable, kanaIn, kanaOf, rowOf } from './data.js';
-import { startKanaWriteRow } from './quiz.js';
+import { KANA_ROUND, startKanaWriteRow } from './quiz.js';
 import {
   COUNT_MAX, COUNT_MIN, DIRS, LEVELS, MASTER_STREAK, groupState, hardestKana, itemStats, kanaData, kanaOpts, levelCounts, levelOf,
   questionPool, selectedSet, setKanaOpts, setSelection, toggleChars
@@ -259,6 +260,7 @@ function renderKanaPractice() {
         <h1 class="page-title">Gyakorlás</h1>
         <p class="kana-sub">Kana kör</p>
       </header>
+      ${roundResumeHtml('kana')}
       <section class="pf-section" aria-labelledby="kp-scope">
         <h2 class="pf-title" id="kp-scope">Mit gyakorolsz</h2>
         ${matrixHtml(sel)}
@@ -305,6 +307,9 @@ function renderKanaPractice() {
 }
 
 function rerenderPractice() { if (isKana()) renderKanaPractice(); }
+
+// V13.171: a félbehagyott kana kör (Elvetem után a Gyakorlás újrarajzolódik)
+registerRoundModule('kana', { ...KANA_ROUND, render: rerenderPractice });
 
 function toggleKanaGroup(script, group) {
   toggleChars(kanaIn(script, group).map(k => k.char));
@@ -435,7 +440,7 @@ function renderKanaStats() {
         <h2 class="viz-title" id="ks-rounds">Legutóbbi körök</h2>
         ${rounds.map(r => `
           <div class="perf-row">
-            <span class="perf-name">${escHtml(fmtDay(r.date))}<small>${r.total} kérdés · ${secs(r.ms)}</small></span>
+            <span class="perf-name">${escHtml(fmtDay(r.date))}<small>${r.total} kérdés${r.partial ? ' · félbehagyva' : ''} · ${secs(r.ms)}</small></span>
             <span class="perf-track"><span class="perf-fill" style="transform: scaleX(${r.total ? r.correct / r.total : 0})"></span></span>
             <span class="perf-pct">${pct(r.correct, r.total)}%</span>
           </div>`).join('')}

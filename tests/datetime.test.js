@@ -99,7 +99,9 @@ it('Dátum és idő: belépő sor, képernyő, választós, Építés és gépel
   expect(st().answers).toHaveLength(1);
   doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Escape' }));
   expect(doc.body.dataset.screen).toBe('datetime');
-  expect(ja.globalStats.datetime.rounds).toHaveLength(2);
+  // V13.171: a félbehagyott kör folytatható, ezért még nincs a körök között (az új kör indulásakor kerül oda)
+  expect(ja.globalStats.datetime.rounds).toHaveLength(1);
+  expect(text(doc.querySelector('#dt-body .rr-resume'))).toContain('a kör vége, az összegzés vár');
   expect(text(doc.getElementById('dt-body'))).toContain('Haladás kategóriánként');
   expect(text(doc.getElementById('dt-body'))).toMatch(/Hónapok ?11 válasz/);
 
@@ -108,6 +110,8 @@ it('Dátum és idő: belépő sor, képernyő, választós, Építés és gépel
   expect(ja.practiceOptions.datetime.input).toBe('build');
   expect(text(doc.getElementById('dt-body'))).toContain('Előbb a számrészt, aztán az egységet választod');
   api.runDatetimeItems([q('m4'), q('d1'), q('min3')], 'build');
+  expect(ja.globalStats.datetime.rounds).toHaveLength(2);
+  expect(ja.globalStats.datetime.rounds.at(-1)).toMatchObject({ total: 1, partial: true });
   expect(st().cur.mode).toBe('build');
   const parts = () => [...doc.querySelectorAll('#dtq-body .dt-part')];
   const units = () => [...doc.querySelectorAll('#dtq-body .dt-unit')];

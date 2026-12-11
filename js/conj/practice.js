@@ -16,9 +16,12 @@
 // témaként, conj/adjectives.js), a melléknevek udvarias alakjai és a típuskérdés (i vagy na? két gomb, a
 // válaszadás módjától függetlenül), az Építés a melléknevekre is (az いい-nél a tő is kérdés: い vagy よ), és ha
 // a válasz egy elfogadott változat (じゃありません, くありません), a visszajelzés ezt is kiírja.
+// V13.171: a félbehagyott kör folytatható (core/round-runs.js): a Kilépés gombra és háttérbe tételkor az állása az
+// eszközre kerül, a képernyő tetején Folytatom / Elvetem. A tanulási útról indított kör nem folytatható.
 import { WORD_NOTES } from '../core/data.js';
 import { fmtDuration, todayKey } from '../core/dates.js';
 import { romajiToHiragana } from '../core/romaji.js';
+import { clearRound, closeRound, leaveRound, registerRoundModule, roundResumeHtml } from '../core/round-runs.js';
 import { appData, currentMode } from '../core/state.js';
 import { saveSettings, saveStats } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
@@ -298,7 +301,7 @@ function renderConjScreen() {
     choice: 'Négy alak közül választasz; a rossz lehetőségek a másik csoport szabályával vagy rossz hangváltozással készülnek.',
     build: 'Előbb a tövet választod (az u-igéknél az a, i, u, e, o sor közül), aztán a toldalékot. A て- és た-alak, a parancsoló, a műveltető-szenvedő és a rendhagyó igék itt nem szerepelnek.'
   }[o.input];
-  body.innerHTML = `
+  body.innerHTML = `${roundResumeHtml('conj')}
     <section class="pf-section" aria-labelledby="cj-forms">
       <h2 class="pf-title" id="cj-forms">Alakok</h2>
       <div class="cj-groups">${GROUPS.map(chip).join('')}</div>
@@ -351,7 +354,8 @@ function startConjRound(over = null) {
 
 function run(items, input, origin = 'conj') {
   clearTimeout(_timer);
-  C = { items, input, origin, idx: 0, answers: [], mastered: [], saved: false, cur: null };
+  closeRound('conj'); // V13.171: új kör indul, a félbehagyott a körök közé kerül
+  C = { items, input, origin, idx: 0, answers: [], mastered: [], saved: false, cur: null, path: pathActive('conj') };
   showScreen('conjquiz');
   $('screen-conj-quiz')?.classList.remove('is-end');
   renderQuestion();
@@ -615,16 +619,22 @@ function conjNext() {
 
 const fmtSecs = ms => { const s = Math.round(ms / 1000); return s < 60 ? `${s} mp` : fmtDuration(s); };
 
+// A kör sora a körök közé (befejezéskor; a félbehagyott kör ugyanilyen sora a mentett állásában)
+const roundEntry = () => ({ date: todayKey(), total: C.answers.length, correct: C.answers.filter(a => a.ok).length, ms: Math.round(C.answers.reduce((s, a) => s + a.ms, 0)) });
+function pushRound(entry) {
+  const d = cjData();
+  d.rounds = [...(d.rounds || []), entry].slice(-ROUNDS_KEPT);
+  saveStats();
+}
 function saveRound() {
   if (!C || C.saved || !C.answers.length) return;
   C.saved = true;
-  const d = cjData();
-  d.rounds = [...(d.rounds || []), { date: todayKey(), total: C.answers.length, correct: C.answers.filter(a => a.ok).length, ms: Math.round(C.answers.reduce((s, a) => s + a.ms, 0)) }].slice(-ROUNDS_KEPT);
-  saveStats();
+  pushRound(roundEntry());
 }
 
 function finish() {
   saveRound();
+  clearRound('conj'); // V13.171: a kör véget ért, nincs mit folytatni
   const total = C.answers.length;
   const correct = C.answers.filter(a => a.ok).length;
   const wrong = total - correct;
@@ -705,11 +715,67 @@ function conjRetryWrong() {
   run(shuffle(C.misses), C.input, C.origin);
 }
 function conjQuizDone() { const origin = C?.origin || 'conj'; C = null; showScreen(pathActive('conj') ? 'path' : origin); }
+// Kilépés a kör közben: a válaszok már mentve vannak; V13.171: a kör állása az eszközre kerül, és a képernyő tetejéről
+// folytatható (a tanulási útról indított kör nem: az a körök közé kerül félbehagyva)
 function quitConjQuiz() {
   clearTimeout(_timer);
-  if (C && !C.saved && C.answers.length && !$('screen-conj-quiz')?.classList.contains('is-end')) saveRound();
+  if (C && !$('screen-conj-quiz')?.classList.contains('is-end')) {
+    leaveRound('conj');
+  }
   conjQuizDone();
 }
+
+/* ── V13.171: a félbehagyott kör (core/round-runs.js) ────── */
+
+function conjSnapshot() {
+  if (!C || C.saved || !C.answers.length || $('screen-conj-quiz')?.classList.contains('is-end')) return null;
+  const next = C.cur?.done ? C.idx + 1 : C.idx; // a megválaszolt (a Továbbra váró) kérdés után
+  return {
+    entry: roundEntry(),
+    where: { done: next, total: C.items.length },
+    resume: C.path ? null : {
+      ids: C.items.map(q => q.id), input: C.input, origin: C.origin, idx: next,
+      answers: C.answers.map(a => ({ id: a.q.id, ok: !!a.ok, ms: Math.round(a.ms || 0), given: a.given ?? null, right: a.right, hinted: !!a.hinted })),
+      mastered: C.mastered.map(q => q.id)
+    }
+  };
+}
+
+// A kérdések az azonosítójukból (mint a Statisztika „Gyakorlás ezekkel” köre); ha egy már nincs meg, a kör nem folytatható
+function conjItemsOf(ids, byEn = wordsByKey()) {
+  const items = ids.map(id => {
+    const [en, form] = String(id).split('|');
+    const x = byEn.get(en);
+    const f = x && formsFor(x.cls)[form];
+    return f ? { w: x.w, cls: x.cls, base: x.base, form, group: f.group, id, core: !!x.core, pseudo: !!x.pseudo } : null;
+  });
+  return items.every(Boolean) ? items : null;
+}
+
+function resumeConjRound(d) {
+  if (!isJa() || !d || !Array.isArray(d.ids) || !d.ids.length || !Number.isInteger(d.idx) || d.idx < 0 || d.idx > d.ids.length) return false;
+  const byEn = wordsByKey();
+  const items = conjItemsOf(d.ids, byEn);
+  const answered = Array.isArray(d.answers) ? d.answers : [];
+  const qs = conjItemsOf(answered.map(a => a?.id), byEn);
+  const mastered = conjItemsOf(d.mastered || [], byEn);
+  if (!items || !qs || !mastered) return false;
+  clearTimeout(_timer);
+  C = {
+    items, input: INPUTS[d.input] ? d.input : 'choice', origin: typeof d.origin === 'string' ? d.origin : 'conj', idx: d.idx,
+    answers: answered.map((a, i) => ({ q: qs[i], ok: !!a.ok, ms: Number(a.ms) || 0, given: a.given ?? null, right: a.right, hinted: !!a.hinted })),
+    mastered, saved: false, cur: null, path: false
+  };
+  showScreen('conjquiz');
+  $('screen-conj-quiz')?.classList.remove('is-end');
+  if (C.idx >= C.items.length) finish(); else renderQuestion();
+  return true;
+}
+
+registerRoundModule('conj', {
+  screen: 'conjquiz', place: 'a Ragozás oldalán', snapshot: conjSnapshot, commit: pushRound, resume: resumeConjRound,
+  render: () => { if (document.body?.dataset.screen === 'conj') renderConjScreen(); }
+});
 
 /* ── A Statisztika kártyája (V13.146) ─────────────────────── */
 

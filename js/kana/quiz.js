@@ -12,7 +12,12 @@
 // egyik oldalon koppintasz, aztán a párján; a hibás pár a jelnél számít, a Nem tudom a maradék párokat mutatja
 // meg), a számláló a táblát annyi kérdésnek veszi, ahány jel van rajta (6–10 / 20); rossz válasznál a
 // visszajelzés azt is megmondja, mi volt, amit választottál vagy beírtál (A tsu a ツ olvasata.).
-import { fmtDuration } from '../core/dates.js';
+// V13.171: minden válasz azonnal mentődik (korábban csak a kör végén vagy a Kilépés gombra, így az app bezárásakor a
+// kör válaszai elvesztek). A félbehagyott kör folytatható (core/round-runs.js): a Kilépés gombra és háttérbe tételkor
+// az állása az eszközre kerül, a Gyakorlás tetején Folytatom / Elvetem. A tanulási útról indított kör nem folytatható.
+import { fmtDuration, todayKey } from '../core/dates.js';
+import { clearRound, closeRound, leaveRound } from '../core/round-runs.js';
+import { saveStats } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
 import { setMode, showScreen } from '../ui/screens.js';
 import { pathActive, pathRoundEnd } from '../path/session.js';
@@ -50,14 +55,15 @@ function startKanaWriteRow(ch) {
   const row = rowOf(ch).filter(k => isWritable(k.char));
   if (!row.length) return false;
   const items = shuffleWith(row.map(k => ({ ch: k.char, dir: 'write' })), Math.random);
-  return runRound(items, 'choice', { again: () => startKanaWriteRow(ch), back: 'home' });
+  return runRound(items, 'choice', { again: () => startKanaWriteRow(ch), back: 'home', row: ch });
 }
 
-// again: az Új kör (alapból a Gyakorlás fül beállításaival); back: ahova a kör végén a Vissza visz
-function runRound(items, input, { again = null, back = 'dashboard' } = {}) {
+// again: az Új kör (alapból a Gyakorlás fül beállításaival); back: ahova a kör végén a Vissza visz; row: a sor írása
+function runRound(items, input, { again = null, back = 'dashboard', row = null } = {}) {
   clearTimeout(_timer);
   resetWritingOutline(); // minden kör emlékezetből indul; a körvonal menet közben kapcsolható be
-  Q = { items, input, again, back, idx: 0, answers: [], mastered: [], traced: [], startedAt: now(), cur: null, saved: false };
+  closeRound('kana'); // V13.171: új kör indul, a félbehagyott a körök közé kerül
+  Q = { items, input, again, back, row, idx: 0, answers: [], mastered: [], traced: [], startedAt: now(), cur: null, saved: false, path: pathActive('kana') };
   showScreen('kanaquiz');
   $('screen-kana-quiz')?.classList.remove('is-end');
   renderQuestion();
@@ -250,6 +256,7 @@ function finishMatch() {
     if (res?.justMastered && !Q.mastered.includes(k.char)) Q.mastered.push(k.char);
     Q.answers.push({ ch: k.char, dir: 'match', ok, ms, given: c.missed.get(k.char) || null });
   });
+  saveStats(); // V13.171: a tábla válaszai azonnal
   paintMatch();
   $('kq-dunno')?.setAttribute('disabled', '');
   const misses = c.left.filter(k => c.missed.has(k.char));
@@ -308,6 +315,7 @@ function answer(ok, given) {
   const res = recordKanaAnswer(c.k.char, c.q.dir, ok, ms);
   if (res?.justMastered && !Q.mastered.includes(c.k.char)) Q.mastered.push(c.k.char);
   Q.answers.push({ ch: c.k.char, dir: c.q.dir, ok, ms, given });
+  saveStats(); // V13.171: a válasz azonnal (az app bezárásakor sem vész el)
   // a lehetőségek: a helyes zöld, a rosszul választott piros, a többi elhalványul
   document.querySelectorAll('#kq-body .kq-opt').forEach(b => {
     const o = c.options[Number(b.dataset.i)];
@@ -362,18 +370,23 @@ function kanaNext() {
 
 /* ── Vége ────────────────────────────────────────────────── */
 
+// A kör sora a körök közé (befejezéskor; a félbehagyott kör ugyanilyen sora a mentett állásában)
+function roundEntry() {
+  const correct = Q.answers.filter(a => a.ok).length;
+  const ms = Q.answers.reduce((s, a) => s + a.ms, 0);
+  return { date: todayKey(), total: Q.answers.length, correct, ms: Math.round(ms), dirs: [...new Set(Q.answers.map(a => a.dir))], input: Q.input };
+}
 function saveRound() {
   if (!Q || Q.saved || !Q.answers.length) return;
   Q.saved = true;
-  const correct = Q.answers.filter(a => a.ok).length;
-  const ms = Q.answers.reduce((s, a) => s + a.ms, 0);
-  saveKanaRound({ total: Q.answers.length, correct, ms: Math.round(ms), dirs: [...new Set(Q.answers.map(a => a.dir))], input: Q.input });
+  saveKanaRound(roundEntry());
 }
 
 const fmtSecs = ms => { const s = Math.round(ms / 1000); return s < 60 ? `${s} mp` : fmtDuration(s); };
 
 function finishRound() {
   saveRound();
+  clearRound('kana'); // V13.171: a kör véget ért, nincs mit folytatni
   const total = Q.answers.length;
   const correct = Q.answers.filter(a => a.ok).length;
   const wrong = total - correct;
@@ -446,12 +459,65 @@ function leaveKanaQuiz(back) {
 }
 function kanaQuizDone() { leaveKanaQuiz(Q?.back || 'dashboard'); }
 
-// Kilépés a kör közben: az eddigi válaszok megmaradnak
+// Kilépés a kör közben: az eddigi válaszok megmaradnak (V13.171: válaszonként mentve), a kör állása az eszközre kerül,
+// és a Gyakorlásból folytatható. A tanulási útról indított kör nem folytatható: az a körök közé kerül félbehagyva.
 function quitKanaQuiz() {
   clearTimeout(_timer);
-  if (Q && !Q.saved && Q.answers.length && !$('screen-kana-quiz')?.classList.contains('is-end')) saveRound();
+  if (Q && !$('screen-kana-quiz')?.classList.contains('is-end')) {
+    leaveRound('kana');
+  }
   leaveKanaQuiz(Q?.back || 'dashboard');
 }
+
+/* ── V13.171: a félbehagyott kör (core/round-runs.js) ────── */
+
+const isEnded = () => !!$('screen-kana-quiz')?.classList.contains('is-end');
+// a választott lehetőség felirata (a kör végén ez látszik): felismerésnél a jel, különben az olvasat
+const givenText = a => (a.given == null || typeof a.given === 'string' ? a.given ?? null : a.dir === 'rec' ? a.given.char : a.given.romaji);
+
+function kanaSnapshot() {
+  if (!Q || Q.saved || !Q.answers.length || isEnded()) return null;
+  const next = Q.cur?.done ? Q.idx + 1 : Q.idx; // a megválaszolt (a Továbbra váró) kérdés után
+  const weight = list => list.reduce((n, q) => n + kanaQuestionWeight(q), 0);
+  return {
+    entry: roundEntry(),
+    where: { done: weight(Q.items.slice(0, next)), total: weight(Q.items) },
+    title: Q.row ? `A ${Q.row} sor írása` : '',
+    resume: Q.path ? null : {
+      items: Q.items.map(q => ({ ch: q.ch, dir: q.dir, ...(q.board ? { board: [...q.board] } : {}) })),
+      input: Q.input, back: Q.back, row: Q.row || null, idx: next,
+      answers: Q.answers.map(a => ({ ch: a.ch, dir: a.dir, ok: !!a.ok, ms: Math.round(a.ms || 0), given: givenText(a) })),
+      mastered: [...Q.mastered], traced: [...Q.traced]
+    }
+  };
+}
+
+function resumeKanaRound(d) {
+  // a párosítás táblájának jelölése a tábla jelei egyben (あいうえお): ott a tábla jeleit nézi
+  const okItem = q => q && DIRS[q.dir] && (q.dir === 'match'
+    ? Array.isArray(q.board) && q.board.length > 0 && q.board.every(ch => kanaOf(ch))
+    : !!kanaOf(q.ch));
+  if (!d || !Array.isArray(d.items) || !d.items.length || !d.items.every(okItem) || !Number.isInteger(d.idx) || d.idx < 0 || d.idx > d.items.length) return false;
+  const items = d.items.map(q => (q.dir === 'match' ? { ch: q.board.join(''), dir: 'match', board: [...q.board] } : { ch: q.ch, dir: q.dir }));
+  clearTimeout(_timer);
+  resetWritingOutline();
+  const answers = (Array.isArray(d.answers) ? d.answers : []).filter(a => a && kanaOf(a.ch) && DIRS[a.dir])
+    .map(a => ({ ch: a.ch, dir: a.dir, ok: !!a.ok, ms: Number(a.ms) || 0, given: typeof a.given === 'string' ? a.given : null }));
+  const row = typeof d.row === 'string' && kanaOf(d.row) ? d.row : null;
+  Q = {
+    items, input: d.input === 'type' ? 'type' : 'choice', again: row ? () => startKanaWriteRow(row) : null,
+    back: typeof d.back === 'string' ? d.back : 'dashboard', row, idx: d.idx, answers,
+    mastered: (d.mastered || []).filter(ch => kanaOf(ch)), traced: (d.traced || []).filter(ch => kanaOf(ch)),
+    startedAt: now(), cur: null, saved: false, path: false
+  };
+  showScreen('kanaquiz');
+  $('screen-kana-quiz')?.classList.remove('is-end');
+  if (Q.idx >= Q.items.length) finishRound(); else renderQuestion();
+  return true;
+}
+
+// A kana kör a közös félbehagyott-kör kezelőnek (a Gyakorlás újrarajzolását a views.js teszi hozzá)
+const KANA_ROUND = { screen: 'kanaquiz', place: 'a Gyakorlásban', snapshot: kanaSnapshot, commit: entry => saveKanaRound(entry), resume: resumeKanaRound };
 
 const kanaQuizState = () => Q;
 
@@ -467,6 +533,6 @@ if (typeof document !== 'undefined') {
 }
 
 export {
-  kanaDontKnow, kanaMatchPick, kanaNewRound, kanaNext, kanaPick, kanaQuizDone, kanaQuizState, kanaRetryWrong, kanaSubmitTyped, quitKanaQuiz,
+  KANA_ROUND, kanaDontKnow, kanaMatchPick, kanaNewRound, kanaNext, kanaPick, kanaQuizDone, kanaQuizState, kanaRetryWrong, kanaSubmitTyped, quitKanaQuiz,
   startKanaRound, startKanaWriteRow
 };

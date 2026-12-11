@@ -8,7 +8,7 @@
 // - A kör egyszer kerül az előzmények közé: befejezéskor teljes körként, vagy ha végleg félbemarad (Elvetem,
 //   új kör indul ugyanabban a módban, 7 nap után lejár) „félbehagyva” jelöléssel, az addigi eredménnyel.
 // A Tanulás és az Ismétlés minden választ azonnal ment, ezekre nem vonatkozik.
-import { dateKey, fmtDay } from '../core/dates.js';
+import { dateKey, savedWhen } from '../core/dates.js';
 import { currentMode, state, unitOf } from '../core/state.js';
 import { saveStats, saveWords } from '../core/storage.js';
 import { PRACTICE_TYPES } from '../library/dock.js';
@@ -151,17 +151,6 @@ function discardPracticeRun() {
   clearPracticeRun();
   renderPracticeResume();
   showToast('A kört elvetetted. Az eddigi válaszaid mentve maradnak.');
-}
-
-const pad2 = n => String(n).padStart(2, '0');
-function savedWhen(ts) {
-  const d = new Date(ts);
-  const key = dateKey(d), today = new Date();
-  const yesterday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
-  const time = `${d.getHours()}:${pad2(d.getMinutes())}`;
-  if (key === dateKey(today)) return `ma ${time}`;
-  if (key === dateKey(yesterday)) return `tegnap ${time}`;
-  return `${fmtDay(key)} ${time}`;
 }
 
 function runName(p) {
