@@ -4,3 +4,6 @@ coverage/
 # Helyi forrásanyagok és az importálás köztes OCR-fájljai
 Japan_anyagok/
 tmp/
+
+# A böngészős ellenőrzés képei (SHOTS=shots/browser, a GitHub Actionsben)
+shots/

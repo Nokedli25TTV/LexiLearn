@@ -256,15 +256,18 @@ flowchart LR
 
 - **Build lépés nélkül:** vanilla JavaScript ES modulokkal, a GitHub Pages közvetlenül a `main` ágból szolgálja ki.
 - **FSRS-5** saját megvalósítással (`js/srs/`), **localforage** (IndexedDB), **Firebase** Auth és Firestore.
-- **762 automata teszt** Vitesttel és jsdommal (minden pushra a GitHub Actions is lefuttatja): golden master a teljes app kimenetére, adatellenőrzés (N3 szókincs, kandzsi olvasatok, vonássorrend), a vonásillesztő mind az 1715 kandzsin és a 148 kanán, a felhő szinkron memóriabeli Firestore-ral, a service worker előtöltési listája, a tanulási út mind a 296 lépése, és minden gombhoz tartozó kezelő.
+- **762 automata teszt** Vitesttel és jsdommal (minden pushra a GitHub Actions is lefuttatja, a két böngészős ellenőrzéssel együtt): golden master a teljes app kimenetére, adatellenőrzés (N3 szókincs, kandzsi olvasatok, vonássorrend), a vonásillesztő mind az 1715 kandzsin és a 148 kanán, a felhő szinkron memóriabeli Firestore-ral, a service worker előtöltési listája, a tanulási út mind a 296 lépése, és minden gombhoz tartozó kezelő.
 - **Offline ellenőrzés valódi böngészőben** (`npm run check:offline`, V13.167): telepítés után a helyi szerver leáll, a böngésző offline módba kerül, és az app újratöltve végigjárja az öt tanulási területet, a fő képernyőket, a mentést, a leckéket és a modulok köreit. A külső szolgáltatásokat (kiejtés, felhő, betűtípusok) külön jelzi, ezek offline elérhetetlensége nem hiba.
+- **Böngészős ellenőrzés a valódi appon** (`npm run check:browser`): egy Chromiumban, valódi kattintásokkal megy végig azon, amit a felhasználó csinál: gyakorlókör a mentéssel és az újratöltéssel, a Kilépés és a félbehagyott kör folytatása, a Tanulás, az öt tanulási terület és a fő képernyők, a modulok vissza gombja, a dolgozat folytatása, és az elrendezés 360, 393, 768 és 1280 px szélesen, világos és sötét témában. Az offline ellenőrzéssel együtt minden pushra a GitHub Actions is lefuttatja.
 - **Demó** (`tools/demo.html`): az appot memóriabeli tárolóval és kb. 110 napnyi generált előzménnyel tölti be. A fenti képeket ebből készíti a `node tools/readme-shots.mjs`.
 
 ```bash
-npm install        # csak a fejlesztői eszközök (tesztek, lint)
+npm install        # csak a fejlesztői eszközök (tesztek, lint, Playwright)
 npm run serve      # http://localhost:5599
 npm run check      # lint + az összes teszt
-npm run check:offline  # offline ellenőrzés valódi böngészőben (Playwright és Chromium kell hozzá)
+npx playwright install chromium  # egyszer: a böngésző a két böngészős ellenőrzéshez
+npm run check:browser  # a fő folyamatok valódi böngészőben
+npm run check:offline  # offline ellenőrzés valódi böngészőben
 ```
 
 > [!NOTE]

@@ -1,7 +1,10 @@
 # LexiLearn: automatikus ellenőrzés minden pushra és pull requestre (és kézzel az Actions fülről).
-# Ugyanaz fut, mint helyben: npm run check, vagyis a lint (eslint) és az összes Vitest teszt.
-# Az időzónát a vitest.config.js rögzíti (Europe/Budapest), így a GitHub UTC-s gépén is egyezik a golden kimenet.
-# Az offline ellenőrzés (npm run check:offline) itt nem fut: Playwright és Chromium kell hozzá, az kiadás előtt helyben megy.
+# Két feladat fut párhuzamosan, ugyanaz, mint helyben:
+#   - Lint és tesztek: npm run check, vagyis a lint (eslint) és az összes Vitest teszt (jsdom). Az időzónát a
+#     vitest.config.js rögzíti (Europe/Budapest), így a GitHub UTC-s gépén is egyezik a golden kimenet.
+#   - Böngészős és offline próba: a valódi app egy Chromiumban (npm run check:browser, npm run check:offline). A
+#     Playwright a package.json fejlesztői függősége, a Chromiumot a hozzá illő változatban telepíti. Ha a böngészős próba
+#     elbukik, a képek a futás oldalán letölthetők (bongeszos-kepek).
 name: Ellenőrzés
 
 on:
@@ -38,3 +41,42 @@ jobs:
 
       - name: Lint és tesztek
         run: npm run check
+
+  browser:
+    name: Böngészős és offline próba
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Kód letöltése
+        uses: actions/checkout@v5
+
+      - name: Node.js 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Függőségek (a package-lock.json szerint)
+        run: npm ci
+
+      - name: Chromium a Playwrighthoz (a rendszerkönyvtárakkal)
+        run: npx playwright install --with-deps chromium
+
+      - name: Böngészős ellenőrzés
+        run: npm run check:browser
+        env:
+          SHOTS: shots/browser
+
+      # akkor is lefut, ha a böngészős ellenőrzés elbukott, így mindkét eredmény látszik
+      - name: Offline ellenőrzés
+        if: ${{ !cancelled() }}
+        run: npm run check:offline
+
+      - name: Képek a böngészős ellenőrzésről (csak hibánál)
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: bongeszos-kepek
+          path: shots/browser
+          retention-days: 7
+          if-no-files-found: ignore

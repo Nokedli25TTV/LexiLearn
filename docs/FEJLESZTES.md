@@ -22,11 +22,15 @@ npm run check      # lint (hiányzó importok, eval tiltás) + összes teszt
 npm test           # csak a tesztek
 npm run test:watch # tesztek figyelő módban fejlesztés közben
 npm run check:offline  # V13.167: offline ellenőrzés valódi böngészőben (tools/offline-check.mjs)
+npm run check:browser  # a fő folyamatok valódi böngészőben, valódi kattintásokkal (tools/browser-check.mjs)
 ```
 
+A két böngészős ellenőrzéshez a Playwright a `package.json` fejlesztői függősége (pontos változat, `npm ci` telepíti),
+a Chromiumot egyszer kell letölteni: `npx playwright install chromium` (a GitHub Actionsben `--with-deps`-szel). A
+közös rész (helyi szerver, a Playwright betöltése, a külső szolgáltatások listája) a `tools/browser-lib.mjs`.
+
 **Offline ellenőrzés** (`tools/offline-check.mjs`, V13.167). Saját helyi szervert és fej nélküli Chromiumot indít
-tiszta profillal (Playwright kell hozzá: `npm i -D playwright`, `npx playwright install chromium`; a `package.json`
-nem tartalmazza). Négy kör:
+tiszta profillal. Négy kör:
 
 1. **Online, telepítés:** a service worker települ és átveszi az oldalt, a `STATIC_ASSETS` minden fájlja (a cdnjs-ről
    jövő localforage is) a gyorsítótárban van, a tároló IndexedDB-n fut.
@@ -46,6 +50,34 @@ betűk: Google Fonts) offline elérhetetlenségét a jelentés külön sorolja, 
 háttérben kért, még le nem töltött tartalmat sem (például a Kana mód `kanjivg/kana.json` előtöltése). Kilépési kód 0,
 ha minden saját ellenőrzés rendben van. Zárt hálózatban (a cdnjs nem érhető el) a localforage egy helyi példánya adható
 meg: `LOCALFORAGE=<localforage.min.js> npm run check:offline`; képek a lépésekről: `SHOTS=<mappa>`.
+
+**Böngészős ellenőrzés** (`tools/browser-check.mjs`). A jsdom-os tesztek a logikát nézik; ez azt, amit a felhasználó
+lát és megnyom: a valódi `index.html` egy fej nélküli Chromiumban, service workerrel, IndexedDB-vel, újratöltéssel és
+valódi kattintásokkal (kb. 2 perc). Hét csoport:
+
+1. **Betöltés:** tiszta profil, a service worker átveszi az oldalt, a gyorsítótár neve a `sw.js` `CACHE_NAME`-je, a
+   tároló IndexedDB-n fut.
+2. **Gyakorlókör:** szavak kijelölése a listában, Indítás, Nem tudom és Tovább, a kör vége, a Befejezés gomb (keretes,
+   legalább 44 px), az értesítő és az előzmény, újratöltés után az eredmény.
+3. **Kilépés és folytatás** (V13.170): a Kilépés megerősítés nélkül ment, az értesítő, a Félbehagyott kör sora,
+   újratöltés, a Folytatom ugyanannál a szónál, a háttérbe kerülés (`visibilitychange`: a fej nélküli Chromium nem
+   rejti el a lapot, ezért a rejtett állapotot a lapon állítja be, és az app valódi figyelője fut le), a lap bezárása
+   (`pagehide`) a kör végén, az Elvetem és a „félbehagyva” előzmény, a dupla Nem tudom egy hiba, válasz nélkül nincs
+   mentés.
+4. **Tanulás:** a Kezdőlap gombja, a Tudom mentése újratöltés után, a Kilépés gomb.
+5. **Navigáció és gombok:** a logó, az öt tanulási terület a fejléc választóival és a négy fő képernyő az alsó
+   menüből, minden modul vissza gombja, a Profil Új szó ablaka (a Mégse zárja), a Statisztika fülei, a párbeszéd
+   Fordítás gombja és a Csak japánul újratöltés után, a tanulási út, a csökkentett mozgás.
+6. **Dolgozat:** indítás a listából, egy válasz, kilépés, újratöltés, a Folytatom a 2. kérdésnél, az Eldobom.
+7. **Elrendezés:** 360, 393, 768 és 1280 px, világos (a Profil kapcsolójával) és sötét téma: a Kezdőlap, a
+   Gyakorlás, a Statisztika, a Profil, a Tanulási út és a Dolgozatok nem lóg ki oldalra.
+
+A külső szolgáltatásokat (Google TTS, Firebase, Google Fonts) a próba letiltja, így helyben és a GitHub Actionsben
+ugyanaz fut. Hiba: kezeletlen kivétel, konzolhiba, a saját címről elbukott kérés, váratlan megerősítő ablak (`confirm`),
+vagy egy ellenőrzés, ami nem teljesül. Csak néhány csoport: `ONLY=resume,layout npm run check:browser` (a nevek:
+`betoltes`, `practice`, `resume`, `learn`, `nav`, `exam`, `layout`); képek az elrendezésről és a fő lépésekről:
+`SHOTS=<mappa>`; zárt hálózatban `LOCALFORAGE=<localforage.min.js>`. Új funkciónál, ami a felhasználó útját érinti,
+ide is kerüljön egy lépés.
 
 ## Felépítés
 
@@ -161,13 +193,16 @@ Minden kiadásnál együtt emeld a verziót: `index.html` (`?v=` a script / styl
 `sw.js` (`CACHE_NAME`), `package.json` és a `js/main.js` fejléce. Új modul fájlnál vedd fel a `sw.js`
 `STATIC_ASSETS` listájába is; a `tests/sw.test.js` elbukik, ha kimarad, vagy ha a lista nem létező fájlt tartalmaz
 (egyetlen hiányzó fájl miatt a service worker nem települ, és az app nem működik offline). A kiadás előtt a
-`npm run check` mellett a `npm run check:offline` is fusson (V13.167).
+`npm run check` mellett a `npm run check:browser` és a `npm run check:offline` is fusson.
 
 **GitHub Actions** (`.github/workflows/check.yml`): minden pushra (bármelyik ágra), pull requestre és kézzel az
-Actions fülről lefut a `npm ci` és a `npm run check` (Node 22, Ubuntu, UTC-s gép; az időzónát a `vitest.config.js`
-rögzíti). A commit mellett zöld pipa vagy piros kereszt jelzi az eredményt, a README jelvénye a main állapotát mutatja.
-A munkafolyamat csak olvas (`permissions: contents: read`). Az offline ellenőrzés nem fut itt (Playwright és Chromium
-kell hozzá), az kiadás előtt helyben megy. Ha az Actions piros, a mainre nem kerül a változás.
+Actions fülről két feladat fut párhuzamosan (Node 22, Ubuntu, UTC-s gép): a **Lint és tesztek** (`npm ci`,
+`npm run check`; az időzónát a `vitest.config.js` rögzíti), és a **Böngészős és offline próba** (`npm ci`,
+`npx playwright install --with-deps chromium`, `npm run check:browser`, majd akkor is, ha az elbukott,
+`npm run check:offline`). Ha a böngészős próba elbukik, a képei (`SHOTS=shots/browser`) a futás oldalán 7 napig
+letölthetők (`bongeszos-kepek`). A commit mellett zöld pipa vagy piros kereszt jelzi az eredményt, a README jelvénye a
+main állapotát mutatja. A munkafolyamat csak olvas (`permissions: contents: read`). Ha az Actions piros, a mainre nem
+kerül a változás.
 
 ## Azonos kanájú szavak (homográfok)
 

@@ -18,18 +18,14 @@
 // címéről elbukott kérés, egy képernyő, ami nem jelent meg, vagy egy hiányzó fájl a gyorsítótárban. A tárolót adó
 // localforage a cdnjs-ről jön, de az app része: offline a service worker adja.
 //
-// Kell hozzá a Playwright a Chromiummal (npm i -D playwright, npx playwright install chromium). Ha a cdnjs nem
+// Kell hozzá a Playwright (fejlesztői függőség: npm ci) és a Chromium (npx playwright install chromium). Ha a cdnjs nem
 // érhető el (zárt hálózat), a localforage egy helyi példánya adható meg: LOCALFORAGE=<localforage.min.js útvonala>.
 // Képek a lépésekről: SHOTS=<mappa>. Kilépési kód: 0, ha az app saját offline működése rendben van, különben 1.
 /* global localforage, COURSE_INDEX -- a lapon belül futó kódban (page.evaluate): az app globálisai */
-import http from 'node:http';
-import { mkdirSync, readFile, readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
+import { mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { LF_URL, ROOT, externalOf, loadPlaywright, startServer } from './browser-lib.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const LF_URL = 'https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js';
 const LOCALFORAGE = process.env.LOCALFORAGE ? path.resolve(process.env.LOCALFORAGE) : null;
 const SHOTS = process.env.SHOTS ? path.resolve(process.env.SHOTS) : null;
 
@@ -42,50 +38,8 @@ const KANJIVG_CACHE = swConst('KANJIVG_CACHE');
 const ASSETS_BLOCK = SW_SRC.slice(SW_SRC.indexOf('const STATIC_ASSETS'), SW_SRC.indexOf('];', SW_SRC.indexOf('const STATIC_ASSETS')));
 const STATIC_ASSETS = [...ASSETS_BLOCK.matchAll(/'((?:\.\/|https:)[^']+)'/g)].map(m => m[1]);
 
-// A külső szolgáltatások: offline nem érhetők el, ez nem hiba
-const EXTERNAL = [
-  [/translate\.googleapis\.com|texttospeech/, 'Kiejtés (Google TTS)'],
-  [/gstatic\.com\/firebasejs|firestore\.googleapis|identitytoolkit|securetoken|firebaseio|firebaseapp|googleapis\.com\/(?:v1|google\.firestore)/, 'Felhő-szinkron (Firebase)'],
-  [/fonts\.(?:googleapis|gstatic)\.com/, 'Betűtípusok (Google Fonts)']
-];
-const externalOf = url => (EXTERNAL.find(([re]) => re.test(url)) || [null, null])[1];
-
-/* ── Helyi szerver: leállítható, így az offline állapot valódi (a kérés nem ér célba) ── */
-const MIME = {
-  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
-  '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.ico': 'image/x-icon',
-  '.webp': 'image/webp', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.woff2': 'font/woff2'
-};
-function startServer(port = 0) {
-  const sockets = new Set();
-  const server = http.createServer((req, res) => {
-    let rel;
-    try { rel = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); } catch (e) { res.writeHead(400).end(); return; }
-    if (rel.endsWith('/')) rel += 'index.html';
-    const file = path.join(ROOT, rel);
-    if (!file.startsWith(ROOT + path.sep)) { res.writeHead(403).end(); return; }
-    readFile(file, (err, buf) => {
-      if (err) { res.writeHead(404).end(); return; }
-      res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
-      res.end(buf);
-    });
-  });
-  server.on('connection', s => { sockets.add(s); s.on('close', () => sockets.delete(s)); });
-  return new Promise((ok, fail) => {
-    server.once('error', fail);
-    server.listen(port, '127.0.0.1', () => ok({
-      port: server.address().port,
-      stop: () => new Promise(done => { sockets.forEach(s => s.destroy()); server.close(() => done()); })
-    }));
-  });
-}
-
-function loadPlaywright() {
-  for (const from of [path.join(ROOT, 'package.json'), path.join(process.cwd(), 'index.js')]) {
-    try { return createRequire(from)('playwright'); } catch (e) { /* a következő helyen keressük */ }
-  }
-  return null;
-}
+// A külső szolgáltatások (Kiejtés, Felhő-szinkron, Betűtípusok), a helyi szerver és a Playwright betöltése:
+// tools/browser-lib.mjs. Offline a külső szolgáltatás elérhetetlensége nem hiba.
 
 /* ── Jelentés ─────────────────────────────────────────── */
 const results = []; // { phase, name, ok, detail }
