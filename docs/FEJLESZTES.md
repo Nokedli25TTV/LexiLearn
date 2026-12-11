@@ -29,6 +29,17 @@ A két böngészős ellenőrzéshez a Playwright a `package.json` fejlesztői f�
 a Chromiumot egyszer kell letölteni: `npx playwright install chromium` (a GitHub Actionsben `--with-deps`-szel). A
 közös rész (helyi szerver, a Playwright betöltése, a külső szolgáltatások listája) a `tools/browser-lib.mjs`.
 
+**Fejlesztői csomagok** (`devDependencies`: Vitest 5, jsdom 31, ESLint 10, globals, Playwright). Egyik sem kerül a
+felhasználókhoz, az app maga függőség nélküli. Node 22.22.2 vagy újabb 22-es kell (a jsdom 31 és a Vitest 5 igénye; a
+GitHub Actions a legújabb 22-est telepíti). Frissítéskor:
+
+- csak legalább két hete megjelent változat kerüljön be: `npx -y npm@11 install --before=<két héttel korábbi dátum> -D …`
+  (egy frissen kiadott, esetleg hibás vagy feltört csomag így nem jön be azonnal);
+- a lockfile-t npm 11-gyel kell írni, mert az npm 10 kihagyja belőle a natív csomagok `libc` mezőit;
+- utána `rm -rf node_modules && npm ci`, a három ellenőrzés, és a tesztlista összevetése a frissítés előttivel:
+  `npx vitest list --staticParse=false --json`. A kapcsoló kell, mert a Vitest 5 alapból elemzéssel listáz, és a
+  segédfüggvényből létrehozott teszteket (a tanulási út négy része) nem látja; a futtatást ez nem érinti.
+
 **Offline ellenőrzés** (`tools/offline-check.mjs`, V13.167). Saját helyi szervert és fej nélküli Chromiumot indít
 tiszta profillal. Négy kör:
 
