@@ -288,7 +288,12 @@ it('Hallás & Kiejtés: kártya, beállítások, lejátszás, felismerés, dikt�
   expect(text(doc.getElementById('lsq-count'))).toBe('2 / 2');
   doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Escape' }));
   expect(doc.body.dataset.screen).toBe('listening');
+  // V13.172: a kör folytatható (Félbehagyott kör a képernyő tetején); Elvetem után félbehagyva a körök közé
+  expect(ls.rounds).toHaveLength(rounds0);
+  expect(doc.querySelector('#screen-listening .rr-resume')).not.toBeNull();
+  api.discardRound('listening');
   expect(ls.rounds).toHaveLength(rounds0 + 1);
+  expect(ls.rounds.at(-1)).toMatchObject({ total: 1, correct: 1, partial: true });
 
   // Angol módban nincs kártya, a képernyő a japán módra küld
   api.setMode('english');

@@ -277,6 +277,10 @@ it('Szabad fordítás: kártya, betöltés, beállítások, beírás, ítéletek
   expect(fb().querySelector('.pd-model-ro')).toBeNull(); // romaji nélkül
   win.document.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
   expect(doc.body.dataset.screen).toBe('production');
+  // V13.172: a kör folytatható (Félbehagyott kör a képernyő tetején); Elvetem után félbehagyva a körök közé
+  expect(pd.rounds).toHaveLength(rounds0);
+  expect(doc.querySelector('#screen-production .rr-resume')).not.toBeNull();
+  api.discardRound('production');
   expect(pd.rounds).toHaveLength(rounds0 + 1);
   expect(pd.rounds.at(-1)).toMatchObject({ total: 1, correct: 1, score: 16 });
 

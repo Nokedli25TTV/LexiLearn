@@ -14,7 +14,7 @@
 // mintánként és módonként a japán globalStats.patterns-ben (a hibák típusonként, az ismétlés-ütemező állapota is);
 // egy minta 3 egymás utáni helyes válasz után begyakorolt; a válaszok a napi naplóba kerülnek, és a nap tanult nap.
 import { fmtDuration, todayKey } from '../core/dates.js';
-import { clearRound, closeRound, leaveRound, registerRoundModule } from '../core/round-runs.js';
+import { clearRound, closeRound, intIn, leaveRound, registerRoundModule, roundResumeHtml, storeRound, streakOf } from '../core/round-runs.js';
 import { appData, currentMode } from '../core/state.js';
 import { saveSettings, saveStats } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
@@ -280,7 +280,7 @@ function renderPatternsScreen() {
   } else {
     cta = `<button class="cta-learn cta-compact" onclick="startPatternsRound()" ${n ? '' : 'disabled'}><span class="cta-main">${n ? `Kör indítása · ${n} kártya` : 'Nincs kiválasztott minta'}</span></button>`;
   }
-  body.innerHTML = `
+  body.innerHTML = `${roundResumeHtml('patterns')}
     <section class="pf-section" aria-labelledby="pt-level">
       <h2 class="pf-title" id="pt-level">Szint</h2>
       <div class="chip-grid mm-chips">${PATTERN_LEVEL_ORDER.map(l => chip(!!o.jlpt[l], `togglePatternsLevel('${l}')`, l, PATTERN_LEVELS[l] || 0)).join('')}</div>
@@ -614,6 +614,7 @@ function answer({ choice = null, raw = null, build = null } = {}) {
   const res = recordPatternAnswer(mode, pattern, ok, { code: ok ? null : diag.code, hint: c.hint, srsId: card.srsId, streak: R.streak });
   if (res.justMastered) R.mastered.push(pattern);
   R.answers.push({ pattern, example, ok, code: ok ? null : diag.code, hint: c.hint, points, ms: now() - c.t0 });
+  storeRound('patterns'); // V13.172: a kör állása válaszonként
   // a választerület lezárása
   document.querySelectorAll('#ptq-body .pt-opt').forEach(b => {
     const op = card.options[Number(b.dataset.i)];
@@ -800,20 +801,92 @@ function patternsRetryWrong() {
 function patternsQuizDone() { R = null; showScreen(pathActive('patterns') ? 'path' : 'patterns'); }
 function quitPatternsQuiz() {
   speakWord('');
-  if (R && !$('screen-patterns-quiz')?.classList.contains('is-end')) leaveRound('patterns'); // V13.171: félbehagyva a körök közé
+  if (R && !$('screen-patterns-quiz')?.classList.contains('is-end')) leaveRound('patterns'); // V13.172: a kör állása az eszközre, a modul képernyőjéről folytatható
   patternsQuizDone();
 }
 
 const patternsQuizState = () => R;
 
-/* ── V13.171: a le nem zárt kör (core/round-runs.js) ────── */
-// A kör nem folytatható; ha az app a kör közben bezárul, a következő indításkor félbehagyva a körök közé kerül
-// (mint a Kilépés gombra).
+/* ── V13.171, V13.172: a félbehagyott kör (core/round-runs.js) ── */
+// A mentés kártyánként a mintát és a példamondatát, Felismerésnél a négy lehetőség sorrendjét, Fordításnál a tálca
+// csapdáit őrzi; a válaszoknál a hibát, a súgót, a pontot és az időt. A sorozat a válaszokból számolódik újra. A
+// folytatás előtt a minták betöltődnek; ha egy minta vagy példa már nincs meg, a kör nem folytatható.
+const isEnded = () => !!$('screen-patterns-quiz')?.classList.contains('is-end');
+
+function patternsSnapshot() {
+  if (!R || R.saved || !R.answers.length || isEnded()) return null;
+  const next = R.cur?.done ? R.idx + 1 : R.idx; // a megválaszolt (a Továbbra váró) kártya után
+  return {
+    entry: roundEntry(),
+    where: { done: next, total: R.cards.length },
+    title: PATTERN_MODES[R.mode] || '',
+    resume: {
+      mode: R.mode, romaji: !!R.romaji, hu: !!R.hu, idx: next,
+      cards: R.cards.map(c => ({
+        p: c.pattern.id, ex: c.ex,
+        ...(c.options ? { opts: c.options.map(o => o.pattern.id) } : {}),
+        ...(c.tray ? { traps: c.tray.traps.slice() } : {})
+      })),
+      answers: R.answers.map(a => ({ ok: !!a.ok, code: a.code ?? null, hint: a.hint || 0, points: a.points || 0, ms: Math.round(a.ms || 0) })),
+      mastered: R.mastered.map(x => x.id)
+    }
+  };
+}
+
+function patternsCardOf(c, mode, byId) {
+  const pattern = c && byId.get(c.p);
+  const example = pattern && Number.isInteger(c.ex) ? pattern.examples?.[c.ex] : null;
+  if (!example) return null;
+  const card = { pattern, ex: c.ex, example, srsId: mode === 'cloze' ? exampleItemId(pattern, c.ex) : patternItemId(pattern) };
+  if (mode === 'recognition') {
+    const opts = Array.isArray(c.opts) && c.opts.length >= 2 && c.opts.length <= 4 ? c.opts.map(id => byId.get(id)) : null;
+    if (!opts || !opts.every(Boolean) || new Set(c.opts).size !== c.opts.length || !c.opts.includes(pattern.id)) return null;
+    card.options = opts.map(o => ({ pattern: o, correct: o.id === pattern.id }));
+  }
+  if (mode === 'translate') {
+    const traps = Array.isArray(c.traps) && c.traps.length <= 4 && c.traps.every(t => typeof t === 'string' && t && t.length <= 24) ? c.traps.slice() : null;
+    if (!traps || !Array.isArray(example.tokens) || !example.tokens.length) return null;
+    const correct = example.tokens.slice();
+    card.tray = { correct, traps, items: [...correct.map(k => ({ kana: k, trap: false })), ...traps.map(k => ({ kana: k, trap: true }))] };
+  }
+  return card;
+}
+
+function resumePatternsRound(d) {
+  if (!isJa() || !_patterns || !d || !PATTERN_MODES[d.mode] || !Array.isArray(d.cards) || !d.cards.length || d.cards.length > 60 || !Array.isArray(d.answers)) return false;
+  if (!Number.isInteger(d.idx) || d.idx < 0 || d.idx > d.cards.length || d.answers.length !== d.idx) return false;
+  const byId = new Map(_patterns.map(x => [x.id, x]));
+  const cards = d.cards.map(c => patternsCardOf(c, d.mode, byId));
+  if (!cards.every(Boolean)) return false;
+  const answers = d.answers.map((a, n) => {
+    const points = a ? intIn(a.points, 0, 100) : null;
+    const hint = a ? intIn(a.hint, 0, 9) : null;
+    const ms = Number(a?.ms);
+    if (!a || points === null || hint === null || !Number.isFinite(ms) || ms < 0 || (a.code !== null && (typeof a.code !== 'string' || a.code.length > 40))) return null;
+    const ok = !!a.ok;
+    // rossz válasznál csak a Fordítás ad részpontot (legfeljebb 6)
+    return { pattern: cards[n].pattern, example: cards[n].example, ok, code: ok ? null : a.code, hint, points: ok || (d.mode === 'translate' && points <= 6) ? points : 0, ms };
+  });
+  if (!answers.every(Boolean)) return false;
+  const ids = new Set(cards.slice(0, d.idx).map(c => c.pattern.id));
+  const { streak, best } = streakOf(answers.map(a => a.ok));
+  speakWord('');
+  R = {
+    cards, mode: d.mode, romaji: d.romaji === true, hu: d.hu === true, idx: d.idx, answers, saved: false, cur: null,
+    mastered: [...new Set((Array.isArray(d.mastered) ? d.mastered : []).filter(id => ids.has(id)))].map(id => byId.get(id)),
+    score: answers.reduce((n, a) => n + a.points, 0), streak, best
+  };
+  showScreen('patternsquiz');
+  $('screen-patterns-quiz')?.classList.remove('is-end');
+  if (R.idx >= R.cards.length) finish(); else renderCard();
+  return true;
+}
+
 registerRoundModule('patterns', {
-  screen: 'patternsquiz', commit: pushRound,
-  snapshot: () => (R && !R.saved && R.answers.length && !$('screen-patterns-quiz')?.classList.contains('is-end')
-    ? { entry: roundEntry(), where: { done: R.cur?.done ? R.idx + 1 : R.idx, total: R.cards.length } }
-    : null)
+  screen: 'patternsquiz', place: 'a Nyelvtani minták oldalán', snapshot: patternsSnapshot, commit: pushRound, resume: resumePatternsRound,
+  load: () => loadPatterns(),
+  current: () => R?.cur,
+  render: () => { if (document.body?.dataset.screen === 'patterns') renderPatternsScreen(); }
 });
 
 if (typeof document !== 'undefined') {

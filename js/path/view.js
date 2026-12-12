@@ -1,4 +1,4 @@
-// LexiLearn – path/view.js (V13.163)
+// LexiLearn – path/view.js (V13.163, V13.172)
 // A tanulási út felülete (a NihonCore kezdőlapjának útja, a LexiLearn zöldjével):
 //   · a Kezdőlap kártyája (japán módban, az Aktuális lecke alatt): első alkalommal a „Honnan indulsz?” kérdés (nulláról
 //     vagy a kanát már olvasva), utána a következő lépés egy koppintással indul, alatta a haladás és az út képernyője;
@@ -10,6 +10,9 @@
 //     lecke köre (olvasás, hallás utáni kör); a többinél a modul köre a lépés beállításaival, a saját beállításaid
 //     átírása nélkül. A kör végén a lépés eredménye (path/session.js). V13.164: a dolgozat-lépés a dolgozat lobbiját
 //     nyitja (exam/practice.js); az eredménye akárhonnan indult, a lépéshez számít.
+//   · V13.172: az útról indított félbehagyott körök az út képernyőjének tetején (Félbehagyott kör · Tanulási út · a
+//     lépés címe, Folytatom / Elvetem; core/round-runs.js). A folytatás a lépés munkamenetében fut tovább.
+import { pausedRounds, roundResumeHtml } from '../core/round-runs.js';
 import { currentMode } from '../core/state.js';
 import { saveStats } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
@@ -121,6 +124,14 @@ function renderPathHome() {
 
 /* ── Az út képernyője ──────────────────────────────────────── */
 
+// V13.172: az útról indított, folytatható körök (a lépés még megvan, és ugyanahhoz a modulhoz tartozik)
+function pathResumesHtml() {
+  return pausedRounds().filter(run => {
+    const step = run.path && pathStepById(run.path.stepId);
+    return step && step.module === run.key;
+  }).map(run => roundResumeHtml(run.key, { idSuffix: '-path' })).join('');
+}
+
 let _unitsOpen = null; // a kézzel nyitott / csukott fejezetek (Set); null: az alapállás
 
 function stepRowHtml(r, v) {
@@ -168,12 +179,13 @@ function renderPathScreen() {
   const v = currentPathView();
   const sub = document.getElementById('path-sub');
   if (sub) sub.textContent = v.level ? `${v.doneCount} / ${v.total} lépés kész` : 'A Dekiru leckéi sorrendjében, JLPT N5–N4';
-  if (!v.level) { body.innerHTML = continueHtml(v); return; }
+  if (!v.level) { body.innerHTML = pathResumesHtml() + continueHtml(v); return; }
   const open = _unitsOpen || pathOpenUnits(v);
   const allOpen = v.units.every(u => open.has(u.unit.id));
   const other = v.level === 'zero' ? 'kana' : 'zero';
   body.innerHTML = `
     <div class="path-progress" aria-hidden="true"><span class="lesson-progress" style="--p:${v.total ? v.doneCount / v.total : 0}"><i></i></span></div>
+    ${pathResumesHtml()}
     ${continueHtml(v)}
     <div class="path-units">${v.units.map(u => unitHtml(u, v, open.has(u.unit.id))).join('')}
     </div>
@@ -270,6 +282,11 @@ function startPathStep(id) {
 function pathStepAgain() {
   const id = pathLastStepId();
   return id ? startPathStep(id) : false;
+}
+
+// V13.172: Elvetem vagy a nem folytatható kör után az út képernyője újrarajzolódik
+if (typeof document !== 'undefined') {
+  document.addEventListener('lexi:rounds', () => { if (document.body?.dataset.screen === 'path') renderPathScreen(); });
 }
 
 export { openPathScreen, pathStepAgain, renderPathAll, renderPathHome, renderPathScreen, setPathLevel, startPathStep, togglePathUnit, togglePathUnitsAll };

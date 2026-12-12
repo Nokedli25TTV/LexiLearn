@@ -1,4 +1,4 @@
-// LexiLearn – path/session.js (V13.163)
+// LexiLearn – path/session.js (V13.163, V13.172)
 // A tanulási út tára és a lépés munkamenete. A tár a japán globalStats.path-ban (a statisztikával szinkronizál):
 //   { level: null | 'zero' | 'kana', steps: { lépés-azonosító: { best (0–1), done, t (az utolsó kör napja) } } }
 // A lecke-lépések állapota nem ide kerül: az a lecke köreinek eredményéből jön (globalStats.courseRounds).
@@ -6,7 +6,11 @@
 // és a további körök nem); amíg a kör képernyőjén vagy, a munkamenet él, és a kör vége a lépés eredményét mutatja, a
 // Vissza az útra visz, az Új kör ugyanazt a lépést indítja újra. Más képernyőre lépve a munkamenet véget ér (showScreen
 // szól: pathOnScreen). A modulok a kör végén a pathRoundEnd-et hívják.
+// V13.172: a félbehagyott kör (core/round-runs.js) a mentésben őrzi a lépést és azt, hogy a munkamenet köre beszámított-e
+// már (used); a folytatás előtt a munkamenet visszaáll (resumePathSession), új munkamenet nem indul, így a kör vége
+// egyszer számít a lépéshez, a Hibásak újra köre nem.
 import { todayKey } from '../core/dates.js';
+import { registerRoundPath } from '../core/round-runs.js';
 import { appData } from '../core/state.js';
 import { saveStats } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
@@ -29,6 +33,15 @@ function beginPathSession(step) {
   _last = step.id;
 }
 function endPathSession() { _session = null; }
+// V13.172: a félbehagyott kör folytatása: a lépés munkamenete a mentésből (ha a lépés még megvan, és ehhez a modulhoz
+// tartozik); a lecke-lépésnél a lépést a kör végén a lecke és a kör fajtája adja
+function resumePathSession(path, module) {
+  const step = path && typeof path.stepId === 'string' ? pathStepById(path.stepId) : null;
+  if (!step || step.module !== module) return false;
+  _session = { stepId: step.id, module, used: path.used === true };
+  _last = step.id;
+  return true;
+}
 const pathSession = () => _session;
 const pathLastStepId = () => _last;
 // fut-e lépés-munkamenet ennél a modulnál
@@ -37,6 +50,15 @@ const pathActive = module => !!_session && _session.module === module;
 function pathOnScreen(key) {
   if (_session && key !== PATH_QUIZ_SCREEN[_session.module]) _session = null;
 }
+
+// a félbehagyott kör mentésébe: a lépés és a beszámítás (csak ha a kör ennek a modulnak a munkamenetében fut)
+const pathSnapshot = module => (pathActive(module) ? { stepId: _session.stepId, used: !!_session.used } : null);
+registerRoundPath({
+  snapshot: pathSnapshot,
+  restore: resumePathSession,
+  end: endPathSession,
+  label: (path, module) => { const step = pathStepById(path.stepId); return step && step.module === module ? step.title : null; }
+});
 
 const pct100 = p => Math.round(p * 100);
 
@@ -81,5 +103,6 @@ function pathEndHtml(step, pct, wasDone, view) {
 }
 
 export {
-  beginPathSession, currentPathView, endPathSession, pathActive, pathCourseRounds, pathEndHtml, pathLastStepId, pathOnScreen, pathRoundEnd, pathSession, pathStore
+  beginPathSession, currentPathView, endPathSession, pathActive, pathCourseRounds, pathEndHtml, pathLastStepId, pathOnScreen, pathRoundEnd, pathSession, pathSnapshot,
+  pathStore, resumePathSession
 };

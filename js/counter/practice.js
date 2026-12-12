@@ -13,11 +13,11 @@
 // számlálót mutatja; a súgós helyes válasz nem visz közelebb a begyakoroláshoz. A haladás és a visszajelzés a
 // használt számlálóé (a ペン つ-val: tsu|3 és みっつ, a つ szabályával), lásd interpretAnswer (engine.js).
 // V13.171: a félbehagyott kör folytatható (core/round-runs.js): a Kilépés gombra és háttérbe tételkor az állása az
-// eszközre kerül, a képernyő tetején Folytatom / Elvetem. A tanulási útról indított kör nem folytatható.
+// eszközre kerül, a képernyő tetején Folytatom / Elvetem. V13.172: a tanulási útról indított kör is (a Tanulási útról is).
 import { charDiff } from '../conj/engine.js';
 import { toKanaInput } from '../conj/practice.js';
 import { fmtDuration, todayKey } from '../core/dates.js';
-import { clearRound, closeRound, leaveRound, registerRoundModule, roundResumeHtml } from '../core/round-runs.js';
+import { clearRound, closeRound, leaveRound, registerRoundModule, roundResumeHtml, storeRound } from '../core/round-runs.js';
 import { appData, currentMode } from '../core/state.js';
 import { saveSettings, saveStats } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
@@ -266,7 +266,7 @@ function startCounterRound(over = null) {
 function run(items, input, pills) {
   clearTimeout(_timer);
   closeRound('counter'); // V13.171: új kör indul, a félbehagyott a körök közé kerül
-  C = { items, input, pills, idx: 0, answers: [], mastered: [], saved: false, cur: null, path: pathActive('counter') };
+  C = { items, input, pills, idx: 0, answers: [], mastered: [], saved: false, cur: null };
   showScreen('counterquiz');
   $('screen-counter-quiz')?.classList.remove('is-end');
   renderQuestion();
@@ -392,6 +392,7 @@ function answer(given, { chosen = null, among = null } = {}) {
   if (res.justMastered) C.mastered.push({ ...q, cid: usedCid });
   c.shown = right;
   C.answers.push({ q, cid: usedCid, ok, ms: now() - c.t0, given, right, hinted });
+  storeRound('counter'); // V13.172: a kör állása válaszonként
   document.querySelectorAll('#cnq-body .cq-opt').forEach(b => {
     const o = c.options[Number(b.dataset.i)];
     b.disabled = true;
@@ -591,7 +592,7 @@ function counterSnapshot() {
   return {
     entry: roundEntry(),
     where: { done: next, total: C.items.length },
-    resume: C.path ? null : {
+    resume: {
       items: C.items.map(qData), input: C.input, pills: C.pills, idx: next,
       answers: C.answers.map(a => ({ q: qData(a.q), cid: a.cid, ok: !!a.ok, ms: Math.round(a.ms || 0), given: a.given ?? null, right: a.right, hinted: !!a.hinted })),
       mastered: C.mastered.map(q => ({ ...qData(q), used: q.cid }))
@@ -613,7 +614,7 @@ function resumeCounterRound(d) {
   clearTimeout(_timer);
   C = {
     items, input: INPUTS[d.input] ? d.input : 'choice', pills: Array.isArray(d.pills) ? d.pills.filter(id => COUNTER_IDS.includes(id)) : [],
-    idx: d.idx, answers, mastered, saved: false, cur: null, path: false
+    idx: d.idx, answers, mastered, saved: false, cur: null
   };
   showScreen('counterquiz');
   $('screen-counter-quiz')?.classList.remove('is-end');
@@ -622,7 +623,7 @@ function resumeCounterRound(d) {
 }
 
 registerRoundModule('counter', {
-  screen: 'counterquiz', place: 'a Számlálók oldalán', snapshot: counterSnapshot, commit: pushRound, resume: resumeCounterRound,
+  screen: 'counterquiz', place: 'a Számlálók oldalán', snapshot: counterSnapshot, commit: pushRound, resume: resumeCounterRound, current: () => C?.cur,
   render: () => { if (document.body?.dataset.screen === 'counter') renderCounterScreen(); }
 });
 

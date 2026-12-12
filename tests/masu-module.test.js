@@ -357,6 +357,10 @@ it('Alap igék: kártya, magyarázat, bemutató, beállítások, Összerakó, Gy
   const rounds1 = ms.rounds.length;
   key('Escape');
   expect(doc.body.dataset.screen).toBe('masu');
+  // V13.172: a kör folytatható (Félbehagyott kör a képernyő tetején); Elvetem után félbehagyva a körök közé
+  expect(ms.rounds).toHaveLength(rounds1);
+  expect(doc.querySelector('#screen-masu .rr-resume')).not.toBeNull();
+  api.discardRound('masu');
   expect(ms.rounds).toHaveLength(rounds1 + 1);
   expect(ms.rounds.at(-1)).toMatchObject({ mode: 'drill', total: 1, correct: 0, score: 0 });
   expect(ms.best.drill).toBe(1);

@@ -12,7 +12,7 @@
 // megnyitásakor töltődnek be (a két modullal közösen). A haladás a japán globalStats.production-ben; a válaszok a
 // napi naplóba kerülnek, és a nap tanult nap.
 import { fmtDuration, todayKey } from '../core/dates.js';
-import { clearRound, closeRound, leaveRound, registerRoundModule } from '../core/round-runs.js';
+import { clearRound, closeRound, leaveRound, registerRoundModule, roundResumeHtml, storeRound } from '../core/round-runs.js';
 import { appData, currentMode } from '../core/state.js';
 import { saveSettings, saveStats } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
@@ -199,7 +199,7 @@ function renderProductionScreen() {
   } else {
     cta = `<button class="cta-learn cta-compact" onclick="startProductionRound()" ${n ? '' : 'disabled'}><span class="cta-main">${n ? `Kör indítása · ${o.count} mondat` : 'Nincs mondat ezen a szinten'}</span></button>`;
   }
-  body.innerHTML = `
+  body.innerHTML = `${roundResumeHtml('production')}
     <p class="pf-text pd-intro">A legnehezebb mód: a magyar mondatot teljes japán mondatra fordítod, kanával vagy romajival. A visszajelzés megmutatja, mennyire jártál közel, és szavanként, hol tér el a válaszod.</p>
     <section class="pf-section" aria-labelledby="pd-level">
       <h2 class="pf-title" id="pd-level">Szint</h2>
@@ -365,6 +365,7 @@ function answer(raw) {
   R.best = Math.max(R.best, R.streak);
   recordProductionAnswer(diag.verdict, R.streak);
   R.answers.push({ card, verdict: diag.verdict, ok, points, accepted: false, dontKnow, ms: now() - c.t0 });
+  storeRound('production'); // V13.172: a kör állása válaszonként
   const input = $('pdq-input');
   if (input) { input.disabled = true; if (!dontKnow) input.classList.add(ok ? 'is-correct' : 'is-wrong'); }
   ['pdq-dunno', 'pdq-check'].forEach(id => $(id)?.setAttribute('disabled', ''));
@@ -414,6 +415,7 @@ function productionAccept() {
   R.streak++;
   R.best = Math.max(R.best, R.streak);
   recordProductionAccept(R.streak);
+  storeRound('production'); // V13.172: az elfogadás is a kör állásába
   const fb = $('pdq-feedback');
   if (!fb) return;
   const line = fb.querySelector('.gq-fb-line');
@@ -531,20 +533,68 @@ function productionRetryWrong() {
 function productionQuizDone() { R = null; showScreen(pathActive('production') ? 'path' : 'production'); }
 function quitProductionQuiz() {
   speakWord('');
-  if (R && !$('screen-production-quiz')?.classList.contains('is-end')) leaveRound('production'); // V13.171: félbehagyva a körök közé
+  if (R && !$('screen-production-quiz')?.classList.contains('is-end')) leaveRound('production'); // V13.172: a kör állása az eszközre, a modul képernyőjéről folytatható
   productionQuizDone();
 }
 
 const productionQuizState = () => R;
 
-/* ── V13.171: a le nem zárt kör (core/round-runs.js) ────── */
-// A kör nem folytatható; ha az app a kör közben bezárul, a következő indításkor félbehagyva a körök közé kerül
-// (mint a Kilépés gombra).
+/* ── V13.171, V13.172: a félbehagyott kör (core/round-runs.js) ── */
+// A mentés a mondatok azonosítóját sorrendben (a nyelvtani példák és a Mondat-Mester mondatai), a romaji segítséget és
+// a válaszokat (ítélet, elfogadva, Nem tudom, idő) őrzi; a pont és a sorozat ezekből számolódik újra. A folytatás előtt
+// a mondatok betöltődnek. A beírt, még nem ellenőrzött szöveg nem marad meg, és „Az én válaszom is helyes” csak a
+// Kilépés előtt választható.
+const isEnded = () => !!$('screen-production-quiz')?.classList.contains('is-end');
+const ALL_SOURCES = { jlpt: { N5: true, N4: true, N3: true }, sources: { grammar: true, sentences: true } };
+
+function productionSnapshot() {
+  if (!R || R.saved || !R.answers.length || isEnded()) return null;
+  const next = R.cur?.done ? R.idx + 1 : R.idx; // a megválaszolt (a Továbbra váró) mondat után
+  return {
+    entry: roundEntry(),
+    where: { done: next, total: R.cards.length },
+    resume: {
+      romaji: !!R.romaji, idx: next,
+      ids: R.cards.map(c => c.id),
+      answers: R.answers.map(a => ({ verdict: a.verdict, accepted: !!a.accepted, dontKnow: !!a.dontKnow, ms: Math.round(a.ms || 0) }))
+    }
+  };
+}
+
+function resumeProductionRound(d) {
+  if (!isJa() || !loaded() || !d || !Array.isArray(d.ids) || !d.ids.length || d.ids.length > 40 || !Array.isArray(d.answers)) return false;
+  if (!Number.isInteger(d.idx) || d.idx < 0 || d.idx > d.ids.length || d.answers.length !== d.idx) return false;
+  const byId = new Map(prodPool(loadedPatterns(), loadedSentences(), ALL_SOURCES).map(c => [c.id, c]));
+  const cards = d.ids.map(id => byId.get(id));
+  if (!cards.every(Boolean)) return false;
+  let streak = 0;
+  let best = 0;
+  const answers = d.answers.map((a, n) => {
+    const ms = Number(a?.ms);
+    if (!a || !(a.verdict in PROD_PTS) || !Number.isFinite(ms) || ms < 0) return null;
+    const right = prodIsCorrect(a.verdict);
+    const dontKnow = a.dontKnow === true && a.verdict === 'wrong';
+    const accepted = a.accepted === true && !right && !dontKnow;
+    const base = PROD_PTS[a.verdict];
+    streak = right ? streak + 1 : 0;
+    if (accepted) streak++;
+    best = Math.max(best, streak);
+    return { card: cards[n], verdict: a.verdict, ok: right || accepted, points: base + (accepted ? prodAcceptGain(base) : 0), accepted, dontKnow, ms };
+  });
+  if (!answers.every(Boolean)) return false;
+  speakWord('');
+  R = { cards, romaji: d.romaji === true, idx: d.idx, answers, saved: false, cur: null, score: answers.reduce((n, a) => n + a.points, 0), streak, best };
+  showScreen('productionquiz');
+  $('screen-production-quiz')?.classList.remove('is-end');
+  if (R.idx >= R.cards.length) finish(); else renderCard();
+  return true;
+}
+
 registerRoundModule('production', {
-  screen: 'productionquiz', commit: pushRound,
-  snapshot: () => (R && !R.saved && R.answers.length && !$('screen-production-quiz')?.classList.contains('is-end')
-    ? { entry: roundEntry(), where: { done: R.cur?.done ? R.idx + 1 : R.idx, total: R.cards.length } }
-    : null)
+  screen: 'productionquiz', place: 'a Szabad fordítás oldalán', snapshot: productionSnapshot, commit: pushRound, resume: resumeProductionRound,
+  load: () => loadProduction(),
+  current: () => R?.cur,
+  render: () => { if (document.body?.dataset.screen === 'production') renderProductionScreen(); }
 });
 
 if (typeof document !== 'undefined') {

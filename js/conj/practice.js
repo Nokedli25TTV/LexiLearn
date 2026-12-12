@@ -17,11 +17,11 @@
 // válaszadás módjától függetlenül), az Építés a melléknevekre is (az いい-nél a tő is kérdés: い vagy よ), és ha
 // a válasz egy elfogadott változat (じゃありません, くありません), a visszajelzés ezt is kiírja.
 // V13.171: a félbehagyott kör folytatható (core/round-runs.js): a Kilépés gombra és háttérbe tételkor az állása az
-// eszközre kerül, a képernyő tetején Folytatom / Elvetem. A tanulási útról indított kör nem folytatható.
+// eszközre kerül, a képernyő tetején Folytatom / Elvetem. V13.172: a tanulási útról indított kör is (a Tanulási útról is).
 import { WORD_NOTES } from '../core/data.js';
 import { fmtDuration, todayKey } from '../core/dates.js';
 import { romajiToHiragana } from '../core/romaji.js';
-import { clearRound, closeRound, leaveRound, registerRoundModule, roundResumeHtml } from '../core/round-runs.js';
+import { clearRound, closeRound, leaveRound, registerRoundModule, roundResumeHtml, storeRound } from '../core/round-runs.js';
 import { appData, currentMode } from '../core/state.js';
 import { saveSettings, saveStats } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
@@ -355,7 +355,7 @@ function startConjRound(over = null) {
 function run(items, input, origin = 'conj') {
   clearTimeout(_timer);
   closeRound('conj'); // V13.171: új kör indul, a félbehagyott a körök közé kerül
-  C = { items, input, origin, idx: 0, answers: [], mastered: [], saved: false, cur: null, path: pathActive('conj') };
+  C = { items, input, origin, idx: 0, answers: [], mastered: [], saved: false, cur: null };
   showScreen('conjquiz');
   $('screen-conj-quiz')?.classList.remove('is-end');
   renderQuestion();
@@ -530,6 +530,7 @@ function answer(ok, given) {
   const res = recordConjAnswer(q.w.en, q.form, q.group, ok, hinted);
   if (res.justMastered) C.mastered.push(q);
   C.answers.push({ q, ok, ms: now() - c.t0, given, right, hinted });
+  storeRound('conj'); // V13.172: a kör állása válaszonként
   document.querySelectorAll('#cq-body .cq-opt').forEach(b => {
     const o = c.options[Number(b.dataset.i)];
     b.disabled = true;
@@ -733,7 +734,7 @@ function conjSnapshot() {
   return {
     entry: roundEntry(),
     where: { done: next, total: C.items.length },
-    resume: C.path ? null : {
+    resume: {
       ids: C.items.map(q => q.id), input: C.input, origin: C.origin, idx: next,
       answers: C.answers.map(a => ({ id: a.q.id, ok: !!a.ok, ms: Math.round(a.ms || 0), given: a.given ?? null, right: a.right, hinted: !!a.hinted })),
       mastered: C.mastered.map(q => q.id)
@@ -764,7 +765,7 @@ function resumeConjRound(d) {
   C = {
     items, input: INPUTS[d.input] ? d.input : 'choice', origin: typeof d.origin === 'string' ? d.origin : 'conj', idx: d.idx,
     answers: answered.map((a, i) => ({ q: qs[i], ok: !!a.ok, ms: Number(a.ms) || 0, given: a.given ?? null, right: a.right, hinted: !!a.hinted })),
-    mastered, saved: false, cur: null, path: false
+    mastered, saved: false, cur: null
   };
   showScreen('conjquiz');
   $('screen-conj-quiz')?.classList.remove('is-end');
@@ -773,7 +774,7 @@ function resumeConjRound(d) {
 }
 
 registerRoundModule('conj', {
-  screen: 'conjquiz', place: 'a Ragozás oldalán', snapshot: conjSnapshot, commit: pushRound, resume: resumeConjRound,
+  screen: 'conjquiz', place: 'a Ragozás oldalán', snapshot: conjSnapshot, commit: pushRound, resume: resumeConjRound, current: () => C?.cur,
   render: () => { if (document.body?.dataset.screen === 'conj') renderConjScreen(); }
 });
 

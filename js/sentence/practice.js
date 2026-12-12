@@ -12,7 +12,7 @@
 // mondatonként és módonként a japán globalStats.sentences-ben; egy mondat 3 egymás utáni helyes után begyakorolt;
 // a gyengébb és az új mondatok jönnek előbb; a válaszok a napi naplóba kerülnek, és a nap tanult nap.
 import { fmtDuration, todayKey } from '../core/dates.js';
-import { clearRound, closeRound, leaveRound, registerRoundModule } from '../core/round-runs.js';
+import { clearRound, closeRound, leaveRound, registerRoundModule, roundResumeHtml, storeRound } from '../core/round-runs.js';
 import { appData, currentMode } from '../core/state.js';
 import { saveSettings, saveStats } from '../core/storage.js';
 import { escHtml, shuffle } from '../core/util.js';
@@ -207,7 +207,7 @@ function renderSentenceScreen() {
         return `<button type="button" class="chip${on ? ' is-selected' : ''}" aria-pressed="${on}" onclick="toggleSentenceFocus('${dim}', '${val}')">${name} <span class="chip-count">${cnt}</span></button>`;
       }).join('')}</div>`).join('');
   const helper = (key, name) => `<button type="button" class="chip${o[key] ? ' is-selected' : ''}" aria-pressed="${o[key]}" onclick="toggleSentenceHelper('${key}')">${name}</button>`;
-  body.innerHTML = `
+  body.innerHTML = `${roundResumeHtml('sentence')}
     <section class="pf-section" aria-labelledby="mm-level">
       <h2 class="pf-title" id="mm-level">Szint</h2>
       ${seg('JLPT szint', LEVELS.map(l => [l, l]), o.level, 'setSentenceLevel')}
@@ -478,6 +478,7 @@ function finishAnswer(ok, html) {
   const res = recordSentenceAnswer(R.mode, c.s.id, ok);
   if (res.justMastered) R.mastered.push(c.s);
   R.answers.push({ s: c.s, ok, ms: now() - c.t0 });
+  storeRound('sentence'); // V13.172: a kör állása válaszonként
   const fb = $('mmq-feedback');
   if (fb) {
     fb.innerHTML = `
@@ -628,20 +629,59 @@ function sentenceRetryWrong() {
 }
 function sentenceQuizDone() { R = null; showScreen(pathActive('sentence') ? 'path' : 'sentence'); }
 function quitSentenceQuiz() {
-  if (R && !$('screen-sentence-quiz')?.classList.contains('is-end')) leaveRound('sentence'); // V13.171: félbehagyva a körök közé
+  if (R && !$('screen-sentence-quiz')?.classList.contains('is-end')) leaveRound('sentence'); // V13.172: a kör állása az eszközre, a modul képernyőjéről folytatható
   sentenceQuizDone();
 }
 
 const sentenceQuizState = () => R;
 
-/* ── V13.171: a le nem zárt kör (core/round-runs.js) ────── */
-// A kör nem folytatható; ha az app a kör közben bezárul, a következő indításkor félbehagyva a körök közé kerül
-// (mint a Kilépés gombra).
+/* ── V13.171, V13.172: a félbehagyott kör (core/round-runs.js) ── */
+// A mentés a mondatok azonosítóját sorrendben, a módot, a segítőket (romaji, magyar) és a válaszokat őrzi. A folytatás
+// előtt a mondatok betöltődnek; ha egy mondat már nincs meg, a kör nem folytatható. A megválaszolatlan mondat elölről
+// indul (a puzzle elemei újra keverve, a félig kitöltött partikulák nélkül).
+const isEnded = () => !!$('screen-sentence-quiz')?.classList.contains('is-end');
+
+function sentenceSnapshot() {
+  if (!R || R.saved || !R.answers.length || isEnded()) return null;
+  const next = R.cur?.done ? R.idx + 1 : R.idx; // a megválaszolt (a Továbbra váró) mondat után
+  return {
+    entry: roundEntry(),
+    where: { done: next, total: R.items.length },
+    title: MODES[R.mode] || '',
+    resume: {
+      mode: R.mode, romaji: !!R.romaji, hu: !!R.hu, idx: next,
+      ids: R.items.map(x => x.id),
+      answers: R.answers.map(a => ({ ok: !!a.ok, ms: Math.round(a.ms || 0) })),
+      mastered: R.mastered.map(x => x.id)
+    }
+  };
+}
+
+function resumeSentenceRound(d) {
+  if (!isJa() || !_sentences || !d || !MODES[d.mode] || !Array.isArray(d.ids) || !d.ids.length || d.ids.length > 60 || !Array.isArray(d.answers)) return false;
+  if (!Number.isInteger(d.idx) || d.idx < 0 || d.idx > d.ids.length || d.answers.length !== d.idx) return false;
+  const byId = new Map(_sentences.map(x => [x.id, x]));
+  const items = d.ids.map(id => byId.get(id));
+  if (!items.every(x => x && Array.isArray(x.tokens) && x.tokens.length)) return false;
+  if (d.mode === 'particle' && !items.every(x => slotIndices(x).length)) return false;
+  if (!d.answers.every(a => a && Number.isFinite(Number(a.ms)) && Number(a.ms) >= 0)) return false;
+  const ids = new Set(d.ids.slice(0, d.idx));
+  R = {
+    items, mode: d.mode, idx: d.idx, saved: false, cur: null, romaji: d.romaji === true, hu: d.hu === true,
+    answers: d.answers.map((a, n) => ({ s: items[n], ok: !!a.ok, ms: Number(a.ms) })),
+    mastered: [...new Set((Array.isArray(d.mastered) ? d.mastered : []).filter(id => ids.has(id)))].map(id => byId.get(id))
+  };
+  showScreen('sentencequiz');
+  $('screen-sentence-quiz')?.classList.remove('is-end');
+  if (R.idx >= R.items.length) finish(); else renderQuestion();
+  return true;
+}
+
 registerRoundModule('sentence', {
-  screen: 'sentencequiz', commit: pushRound,
-  snapshot: () => (R && !R.saved && R.answers.length && !$('screen-sentence-quiz')?.classList.contains('is-end')
-    ? { entry: roundEntry(), where: { done: R.cur?.done ? R.idx + 1 : R.idx, total: R.items.length } }
-    : null)
+  screen: 'sentencequiz', place: 'a Mondat-Mester oldalán', snapshot: sentenceSnapshot, commit: pushRound, resume: resumeSentenceRound,
+  load: () => loadSentences(),
+  current: () => R?.cur,
+  render: () => { if (document.body?.dataset.screen === 'sentence') renderSentenceScreen(); }
 });
 
 if (typeof document !== 'undefined') {

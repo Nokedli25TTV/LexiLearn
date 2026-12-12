@@ -13,7 +13,7 @@
 // NihonCore profilja: válaszok, leghosszabb sorozat, lejátszások, hangcsapda-hibák is); egy kártya 3 egymás utáni
 // helyes válasz után begyakorolt; a válaszok a napi naplóba kerülnek, és a nap tanult nap.
 import { fmtDuration, todayKey } from '../core/dates.js';
-import { clearRound, closeRound, leaveRound, registerRoundModule } from '../core/round-runs.js';
+import { clearRound, closeRound, intIn, leaveRound, registerRoundModule, roundResumeHtml, storeRound, streakOf } from '../core/round-runs.js';
 import { appData, currentMode } from '../core/state.js';
 import { saveSettings, saveStats } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
@@ -187,7 +187,7 @@ function renderListeningScreen() {
   } else {
     cta = `<button class="cta-learn cta-compact" onclick="startListeningRound()"><span class="cta-main">Kör indítása · ${o.count} ${unit}</span></button>`;
   }
-  body.innerHTML = `
+  body.innerHTML = `${roundResumeHtml('listening')}
     <section class="pf-section" aria-labelledby="ls-mode">
       <h2 class="pf-title" id="ls-mode">Mód</h2>
       ${seg('Mód', Object.entries(LISTENING_MODES), o.mode, 'setListeningMode')}
@@ -387,6 +387,7 @@ function answer({ choice = null, raw = null } = {}) {
     R.penalty = nextPenalty(R.penalty, ok);
     if (!ok && !card.again) R.cards.splice(Math.min(R.idx + 3, R.cards.length), 0, { ...card, again: true });
   }
+  storeRound('listening'); // V13.172: a kör állása válaszonként (az adaptív ismétlés kártyájával)
   document.querySelectorAll('#lsq-body .ls-opt').forEach(b => {
     const o = card.options[Number(b.dataset.i)];
     b.disabled = true;
@@ -544,20 +545,86 @@ function listeningRetryWrong() {
 function listeningQuizDone() { R = null; showScreen(pathActive('listening') ? 'path' : 'listening'); }
 function quitListeningQuiz() {
   speakWord('');
-  if (R && !$('screen-listening-quiz')?.classList.contains('is-end')) leaveRound('listening'); // V13.171: félbehagyva a körök közé
+  if (R && !$('screen-listening-quiz')?.classList.contains('is-end')) leaveRound('listening'); // V13.172: a kör állása az eszközre, a modul képernyőjéről folytatható
   listeningQuizDone();
 }
 
 const listeningQuizState = () => R;
 
-/* ── V13.171: a le nem zárt kör (core/round-runs.js) ────── */
-// A kör nem folytatható; ha az app a kör közben bezárul, a következő indításkor félbehagyva a körök közé kerül
-// (mint a Kilépés gombra).
+/* ── V13.171, V13.172: a félbehagyott kör (core/round-runs.js) ── */
+// A mentés kártyánként a hanganyag (a Mondatok módban a mondat) azonosítóját, Felismerésnél a négy lehetőség
+// sorrendjét, és az adaptív ismétlés beszúrt kártyáit őrzi; a válaszoknál a hibát, a választottat, a lejátszások
+// számát és az időt. A pont, a sorozat és az adaptív tempó a válaszokból számolódik újra. A megválaszolatlan kártya
+// lejátszásszáma nullázódik. A Mondatok mód mondatai a folytatás előtt töltődnek be.
+const isEnded = () => !!$('screen-listening-quiz')?.classList.contains('is-end');
+const shortText = (v, max) => (typeof v === 'string' && v.length <= max ? v : null);
+
+function listeningSnapshot() {
+  if (!R || R.saved || !R.answers.length || isEnded()) return null;
+  const next = R.cur?.done ? R.idx + 1 : R.idx; // a megválaszolt (a Továbbra váró) kártya után
+  return {
+    entry: roundEntry(),
+    where: { done: next, total: R.cards.length },
+    title: LISTENING_MODES[R.mode],
+    resume: {
+      mode: R.mode, tier: R.tier, adaptive: !!R.adaptive, idx: next,
+      cards: R.cards.map(c => ({ id: c.item.id, ...(c.options ? { opts: c.options.map(o => o.lesson.id) } : {}), ...(c.again ? { again: true } : {}) })),
+      answers: R.answers.map(a => ({ ok: !!a.ok, code: a.code ?? null, chosen: a.chosen || '', replays: a.replays || 0, ms: Math.round(a.ms || 0) })),
+      mastered: R.mastered.map(i => i.id)
+    }
+  };
+}
+
+function resumeListeningRound(d) {
+  if (!isJa() || !d || !LISTENING_MODES[d.mode] || !Array.isArray(d.cards) || !d.cards.length || d.cards.length > 70 || !Array.isArray(d.answers)) return false;
+  if (!Number.isInteger(d.idx) || d.idx < 0 || d.idx > d.cards.length || d.answers.length !== d.idx) return false;
+  const pro = d.mode === 'pro';
+  if (pro && !_pro) return false;
+  const pool = new Map((pro ? _pro : AUDIO_LESSONS).map(i => [i.id, i]));
+  const lessons = new Map(AUDIO_LESSONS.map(l => [l.id, l]));
+  const cards = d.cards.map(c => {
+    const item = c && pool.get(c.id);
+    if (!item) return null;
+    const card = { item };
+    if (d.mode === 'recognition') {
+      const opts = Array.isArray(c.opts) && c.opts.length === 4 ? c.opts.map(id => lessons.get(id)) : null;
+      if (!opts || !opts.every(Boolean) || new Set(c.opts).size !== 4 || !c.opts.includes(item.id)) return null;
+      card.options = opts.map(l => ({ lesson: l, correct: l.id === item.id }));
+    }
+    if (c.again === true) card.again = true;
+    return card;
+  });
+  if (!cards.every(Boolean)) return false;
+  const answers = d.answers.map((a, n) => {
+    const replays = a ? intIn(a.replays, 0, 999) : null;
+    const ms = Number(a?.ms);
+    const chosen = a ? shortText(a.chosen, 400) : null;
+    if (!a || replays === null || !Number.isFinite(ms) || ms < 0 || chosen === null || (a.code !== null && !shortText(a.code, 40))) return null;
+    const ok = !!a.ok;
+    return { item: cards[n].item, ok, code: a.code, chosen, replays, points: ok ? pointsFor(d.mode, replays) : 0, ms };
+  });
+  if (!answers.every(Boolean)) return false;
+  const adaptive = d.adaptive === true;
+  const ids = new Set(cards.map(c => c.item.id));
+  const { streak, best } = streakOf(answers.map(a => a.ok));
+  speakWord('');
+  R = {
+    cards, mode: d.mode, tier: AUDIO_TIERS.some(t => t.id === d.tier) ? d.tier : AUDIO_TIERS[0].id, adaptive, idx: d.idx, answers,
+    mastered: [...new Set((Array.isArray(d.mastered) ? d.mastered : []).filter(id => ids.has(id)))].map(id => pool.get(id)),
+    saved: false, cur: null, score: answers.reduce((n, a) => n + a.points, 0), streak, best,
+    penalty: adaptive ? answers.reduce((p, a) => nextPenalty(p, a.ok), 0) : 0
+  };
+  showScreen('listeningquiz');
+  $('screen-listening-quiz')?.classList.remove('is-end');
+  if (R.idx >= R.cards.length) finish(); else renderCard();
+  return true;
+}
+
 registerRoundModule('listening', {
-  screen: 'listeningquiz', commit: pushRound,
-  snapshot: () => (R && !R.saved && R.answers.length && !$('screen-listening-quiz')?.classList.contains('is-end')
-    ? { entry: roundEntry(), where: { done: R.cur?.done ? R.idx + 1 : R.idx, total: R.cards.length } }
-    : null)
+  screen: 'listeningquiz', place: 'a Hallás & Kiejtés oldalán', snapshot: listeningSnapshot, commit: pushRound, resume: resumeListeningRound,
+  load: d => (d?.mode === 'pro' ? loadProSentences() : null),
+  current: () => R?.cur,
+  render: () => { if (document.body?.dataset.screen === 'listening') renderListeningScreen(); }
 });
 
 if (typeof document !== 'undefined') {

@@ -14,9 +14,10 @@
 // visszajelzés azt is megmondja, mi volt, amit választottál vagy beírtál (A tsu a ツ olvasata.).
 // V13.171: minden válasz azonnal mentődik (korábban csak a kör végén vagy a Kilépés gombra, így az app bezárásakor a
 // kör válaszai elvesztek). A félbehagyott kör folytatható (core/round-runs.js): a Kilépés gombra és háttérbe tételkor
-// az állása az eszközre kerül, a Gyakorlás tetején Folytatom / Elvetem. A tanulási útról indított kör nem folytatható.
+// az állása az eszközre kerül, a Gyakorlás tetején Folytatom / Elvetem. V13.172: a tanulási útról indított kör is (a Tanulási útról is).
 import { fmtDuration, todayKey } from '../core/dates.js';
-import { clearRound, closeRound, leaveRound } from '../core/round-runs.js';
+import { clearRound, closeRound, leaveRound, storeRound } from '../core/round-runs.js';
+import { currentMode } from '../core/state.js';
 import { saveStats } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
 import { setMode, showScreen } from '../ui/screens.js';
@@ -63,7 +64,7 @@ function runRound(items, input, { again = null, back = 'dashboard', row = null }
   clearTimeout(_timer);
   resetWritingOutline(); // minden kör emlékezetből indul; a körvonal menet közben kapcsolható be
   closeRound('kana'); // V13.171: új kör indul, a félbehagyott a körök közé kerül
-  Q = { items, input, again, back, row, idx: 0, answers: [], mastered: [], traced: [], startedAt: now(), cur: null, saved: false, path: pathActive('kana') };
+  Q = { items, input, again, back, row, idx: 0, answers: [], mastered: [], traced: [], startedAt: now(), cur: null, saved: false };
   showScreen('kanaquiz');
   $('screen-kana-quiz')?.classList.remove('is-end');
   renderQuestion();
@@ -257,6 +258,7 @@ function finishMatch() {
     Q.answers.push({ ch: k.char, dir: 'match', ok, ms, given: c.missed.get(k.char) || null });
   });
   saveStats(); // V13.171: a tábla válaszai azonnal
+  storeRound('kana'); // V13.172: a kör állása is, válaszonként
   paintMatch();
   $('kq-dunno')?.setAttribute('disabled', '');
   const misses = c.left.filter(k => c.missed.has(k.char));
@@ -316,6 +318,7 @@ function answer(ok, given) {
   if (res?.justMastered && !Q.mastered.includes(c.k.char)) Q.mastered.push(c.k.char);
   Q.answers.push({ ch: c.k.char, dir: c.q.dir, ok, ms, given });
   saveStats(); // V13.171: a válasz azonnal (az app bezárásakor sem vész el)
+  storeRound('kana'); // V13.172: a kör állása is, válaszonként
   // a lehetőségek: a helyes zöld, a rosszul választott piros, a többi elhalványul
   document.querySelectorAll('#kq-body .kq-opt').forEach(b => {
     const o = c.options[Number(b.dataset.i)];
@@ -460,7 +463,7 @@ function leaveKanaQuiz(back) {
 function kanaQuizDone() { leaveKanaQuiz(Q?.back || 'dashboard'); }
 
 // Kilépés a kör közben: az eddigi válaszok megmaradnak (V13.171: válaszonként mentve), a kör állása az eszközre kerül,
-// és a Gyakorlásból folytatható. A tanulási útról indított kör nem folytatható: az a körök közé kerül félbehagyva.
+// és a Gyakorlásból folytatható; V13.172: a tanulási útról indított a Tanulási útról is.
 function quitKanaQuiz() {
   clearTimeout(_timer);
   if (Q && !$('screen-kana-quiz')?.classList.contains('is-end')) {
@@ -483,7 +486,7 @@ function kanaSnapshot() {
     entry: roundEntry(),
     where: { done: weight(Q.items.slice(0, next)), total: weight(Q.items) },
     title: Q.row ? `A ${Q.row} sor írása` : '',
-    resume: Q.path ? null : {
+    resume: {
       items: Q.items.map(q => ({ ch: q.ch, dir: q.dir, ...(q.board ? { board: [...q.board] } : {}) })),
       input: Q.input, back: Q.back, row: Q.row || null, idx: next,
       answers: Q.answers.map(a => ({ ch: a.ch, dir: a.dir, ok: !!a.ok, ms: Math.round(a.ms || 0), given: givenText(a) })),
@@ -508,7 +511,7 @@ function resumeKanaRound(d) {
     items, input: d.input === 'type' ? 'type' : 'choice', again: row ? () => startKanaWriteRow(row) : null,
     back: typeof d.back === 'string' ? d.back : 'dashboard', row, idx: d.idx, answers,
     mastered: (d.mastered || []).filter(ch => kanaOf(ch)), traced: (d.traced || []).filter(ch => kanaOf(ch)),
-    startedAt: now(), cur: null, saved: false, path: false
+    startedAt: now(), cur: null, saved: false
   };
   showScreen('kanaquiz');
   $('screen-kana-quiz')?.classList.remove('is-end');
@@ -517,7 +520,9 @@ function resumeKanaRound(d) {
 }
 
 // A kana kör a közös félbehagyott-kör kezelőnek (a Gyakorlás újrarajzolását a views.js teszi hozzá)
-const KANA_ROUND = { screen: 'kanaquiz', place: 'a Gyakorlásban', snapshot: kanaSnapshot, commit: entry => saveKanaRound(entry), resume: resumeKanaRound };
+const KANA_ROUND = { screen: 'kanaquiz', place: 'a Gyakorlásban', snapshot: kanaSnapshot, commit: entry => saveKanaRound(entry), resume: resumeKanaRound, current: () => Q?.cur,
+  // V13.172: a tanulási útról (japán módból) folytatott kör kana módban fut; a módváltás a munkamenet visszaállítása előtt
+  prepare: () => { if (currentMode !== 'kana') setMode('kana'); } };
 
 const kanaQuizState = () => Q;
 

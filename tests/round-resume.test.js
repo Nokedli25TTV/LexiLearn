@@ -5,8 +5,8 @@
 //   kérdésnél; a befejezés egy teljes kör.
 // - A kör egyszer kerül a körök közé: befejezéskor teljesként; Elvetem, új kör ugyanabban a modulban, 7 nap után, vagy
 //   ha nem folytatható és az app újraindult: „félbehagyva” (partial: true).
-// - A tanulási útról indított kör és a többi modul (pl. Alap igék) köre nem folytatható: Kilépéskor rögtön félbehagyva a
-//   körök közé kerül; ha az app a kör közben bezárul, az állása az eszközre kerül, és a következő induláskor kerül oda.
+// - V13.172: a tanulási útról indított kör és a többi modul köre is folytatható (a részletek: round-resume-v172.test.js
+//   és path-resume.test.js); a nem folytatható kör (resume nélküli mentés) a közös kezelő tesztjében.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { bootApp } from './harness/boot.js';
 
@@ -290,7 +290,7 @@ describe('Kana kör', () => {
     expect(rounds().at(-1)).toMatchObject({ total: 1, correct: 1, dirs: ['write'], partial: true });
   });
 
-  it('a tanulási útról indított kör nem folytatható: Kilépéskor félbehagyva a körök közé', async () => {
+  it('V13.172: a tanulási útról indított kör is folytatható: Kilépéskor a Tanulási útról, Elvetem után félbehagyva', async () => {
     const r0 = rounds().length;
     expect(await api.startPathStep('kana-hira')).toBe(true);
     expect(screen()).toBe('kanaquiz');
@@ -299,20 +299,28 @@ describe('Kana kör', () => {
     doc.getElementById('toast').textContent = '';
     api.quitKanaQuiz();
     expect(screen()).toBe('path');
-    expect(toast()).not.toContain('Mentve. A kört');
+    expect(toast()).toBe('Mentve. A kört a Tanulási úton folytathatod.');
+    expect(rounds()).toHaveLength(r0);
+    expect(stored('kana')).toMatchObject({ entry: { total: 2, correct: 1 }, path: { stepId: 'kana-hira', used: false } });
+    expect(stored('kana').resume).not.toBeNull();
+    expect(text(bar('path-body'))).toContain('Tanulási út · ');
+    api.discardRound('kana');
+    expect(bar('path-body')).toBeNull();
     expect(rounds()).toHaveLength(r0 + 1);
     expect(rounds().at(-1)).toMatchObject({ total: 2, correct: 1, partial: true });
     expect(stored('kana')).toBeNull();
-    // bezáráskor: az állás az eszközre kerül, folytatás nélkül; a következő induláskor félbehagyva a körök közé
+    // bezáráskor: az állás (a lépéssel) az eszközre kerül, és újraindulás után is folytatható
     expect(await api.startPathStep('kana-hira')).toBe(true);
     pick(true);
     win.dispatchEvent(new win.Event('pagehide'));
-    expect(stored('kana')).toMatchObject({ entry: { total: 1 }, resume: null });
-    api.showScreen('dashboard');
-    expect(bar('kana-practice')).toBeNull();
+    expect(stored('kana')).toMatchObject({ entry: { total: 1 }, path: { stepId: 'kana-hira', used: false } });
+    api.setMode('japanese');
+    api.showScreen('path');
     api.settleRounds();
+    expect(rounds()).toHaveLength(r0 + 1);
+    expect(bar('path-body')).not.toBeNull();
+    api.discardRound('kana');
     expect(rounds()).toHaveLength(r0 + 2);
-    expect(rounds().at(-1)).toMatchObject({ total: 1, partial: true });
     expect(stored('kana')).toBeNull();
   });
 });
@@ -450,19 +458,25 @@ describe('Ragozás, Számlálók, Dátum és idő', () => {
   });
 });
 
-describe('nem folytatható modul (Alap igék)', () => {
+describe('Alap igék (V13.172: folytatható)', () => {
   const ms = () => ja.globalStats.masu || { rounds: [] };
   const right = () => api.masuQuizState().cur.options.findIndex(o => o.correct);
   const drill = () => api.runMasuItems('drill', api.MASU_DRILL_CARDS.slice(0, 4), { verbs: {}, time: 0 });
 
-  it('Kilépéskor félbehagyva a körök közé, Folytatom nélkül', () => {
+  it('Kilépéskor folytatható (Félbehagyott kör a képernyő tetején); Elvetem után félbehagyva a körök közé', () => {
     api.setMode('japanese');
     api.showScreen('masu');
     drill();
     const r0 = ms().rounds.length;
     api.masuDrillPick(right());
+    doc.getElementById('toast').textContent = '';
     api.quitMasuQuiz();
     expect(screen()).toBe('masu');
+    expect(toast()).toBe('Mentve. A kört az Alap igék oldalán folytathatod.');
+    expect(ms().rounds).toHaveLength(r0);
+    expect(stored('masu')).toMatchObject({ entry: { mode: 'drill', total: 1, correct: 1 }, where: { done: 1, total: 4 } });
+    expect(text(doc.querySelector('#screen-masu .rr-resume'))).toContain('Gyorskör · 1 / 4 kérdés');
+    api.discardRound('masu');
     expect(ms().rounds).toHaveLength(r0 + 1);
     expect(ms().rounds.at(-1)).toMatchObject({ mode: 'drill', total: 1, correct: 1, partial: true });
     expect(disk().masu.rounds.at(-1)).toMatchObject({ total: 1, partial: true });
@@ -470,21 +484,22 @@ describe('nem folytatható modul (Alap igék)', () => {
     expect(doc.querySelector('#screen-masu .rr-resume')).toBeNull();
   });
 
-  it('bezáráskor az állása az eszközre kerül, és a következő induláskor egyszer a körök közé', () => {
+  it('bezáráskor az állása az eszközre kerül; újraindulás után folytatható, nem kerül a körök közé', () => {
     drill();
     const r0 = ms().rounds.length;
     api.masuDrillPick(right()); api.masuNext();
     api.masuDrillPick((right() + 1) % 4);
     win.dispatchEvent(new win.Event('pagehide'));
-    expect(stored('masu')).toMatchObject({ entry: { mode: 'drill', total: 2, correct: 1 }, where: { done: 2, total: 4 }, resume: null });
+    expect(stored('masu')).toMatchObject({ entry: { mode: 'drill', total: 2, correct: 1 }, where: { done: 2, total: 4 } });
     expect(ms().rounds).toHaveLength(r0);
     api.showScreen('masu'); // „újraindulás”
     api.settleRounds();
+    expect(ms().rounds).toHaveLength(r0);
+    expect(doc.querySelector('#screen-masu .rr-resume')).not.toBeNull();
+    api.discardRound('masu');
     expect(ms().rounds).toHaveLength(r0 + 1);
     expect(ms().rounds.at(-1)).toMatchObject({ mode: 'drill', total: 2, correct: 1, partial: true });
     expect(stored('masu')).toBeNull();
-    api.settleRounds();
-    expect(ms().rounds).toHaveLength(r0 + 1);
   });
 
   it('a befejezett kör nem marad az eszközön', () => {

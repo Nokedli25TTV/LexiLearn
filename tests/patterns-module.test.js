@@ -234,6 +234,10 @@ it('Nyelvtani minták: kártya, betöltés, beállítások, felismerés, kiegés
   const rounds0 = pt.rounds.length;
   api.quitPatternsQuiz();
   expect(doc.body.dataset.screen).toBe('patterns');
+  // V13.172: a kör folytatható (Félbehagyott kör a képernyő tetején); Elvetem után félbehagyva a körök közé
+  expect(pt.rounds).toHaveLength(rounds0);
+  expect(doc.querySelector('#screen-patterns .rr-resume')).not.toBeNull();
+  api.discardRound('patterns');
   expect(pt.rounds).toHaveLength(rounds0 + 1);
   expect(pt.rounds.at(-1)).toMatchObject({ mode: 'recognition', total: 1, correct: 1 });
 
@@ -289,7 +293,9 @@ it('Nyelvtani minták: kártya, betöltés, beállítások, felismerés, kiegés
   api.patternsNext();
   win.document.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
   expect(doc.body.dataset.screen).toBe('patterns');
-  expect(pt.rounds.at(-1)).toMatchObject({ mode: 'cloze', total: 4, correct: 1 });
+  expect(doc.querySelector('#screen-patterns .rr-resume')).not.toBeNull(); // V13.172: folytatható; Elvetem után a körök közé
+  api.discardRound('patterns');
+  expect(pt.rounds.at(-1)).toMatchObject({ mode: 'cloze', total: 4, correct: 1, partial: true });
 
   // Fordítás: a magyar mondat, a tálca a mondat elemeivel és csapdákkal; koppintással és húzással
   api.setPatternsMode('translate');

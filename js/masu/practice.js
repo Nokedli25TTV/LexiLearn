@@ -8,7 +8,7 @@
 // egy) és a kör hossza (1, 5, 10 vagy 16 feladat). A Gyorskörnél az időkorlát állítható (5 vagy 10 másodperc, vagy
 // nincs). A haladás a japán globalStats.masu-ban; a válaszok a napi naplóba kerülnek, és a nap tanult nap.
 import { fmtDuration, todayKey } from '../core/dates.js';
-import { clearRound, closeRound, leaveRound, registerRoundModule } from '../core/round-runs.js';
+import { clearRound, closeRound, intIn, leaveRound, registerRoundModule, roundResumeHtml, storeRound, streakOf } from '../core/round-runs.js';
 import { appData, currentMode } from '../core/state.js';
 import { saveSettings, saveStats } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
@@ -22,8 +22,8 @@ import {
   MASU_SUFFIXES, MASU_TENSE_LABELS, MASU_TENSES, MASU_VERB_ORDER, MASU_VERBS
 } from './data.js';
 import {
-  MASU_COMBO_TOTAL, MASU_MATRIX_PTS, masuCategoryOn, masuCheck, masuDefaultFilters, masuDictForm, masuDrillOptions, masuDrillPoints,
-  masuExample, masuForm, masuMatrixTasks, masuPool, masuShuffle
+  MASU_COMBO_TOTAL, MASU_DRILL_FAST_BONUS, MASU_DRILL_PTS, MASU_MATRIX_PTS, masuCategoryOn, masuCheck, masuContext, masuDefaultFilters, masuDictForm,
+  masuDrillOptions, masuDrillPoints, masuExample, masuForm, masuMatrixTasks, masuPool, masuPrompt, masuShuffle
 } from './engine.js';
 import { pathActive, pathRoundEnd } from '../path/session.js';
 
@@ -286,7 +286,7 @@ function renderMasuScreen() {
   const cta = o.mode === 'matrix'
     ? `<button class="cta-learn cta-compact" onclick="startMasuRound()" ${combos ? '' : 'disabled'}><span class="cta-main">Kör indítása · ${o.count} feladat</span></button>`
     : `<button class="cta-learn cta-compact" onclick="startMasuRound()"><span class="cta-main">Gyorskör indítása · ${MASU_DRILL_CARDS.length} kártya</span></button>`;
-  body.innerHTML = `
+  body.innerHTML = `${roundResumeHtml('masu')}
     <section class="pf-section mv-explain" aria-labelledby="mv-exp">
       <h2 class="pf-title" id="mv-exp">Magyarázat</h2>
       <p class="pf-text">${marked(MASU_EXPLANATION.hu)}</p>
@@ -436,6 +436,7 @@ function masuCheckTask() {
   R.best = Math.max(R.best, R.streak);
   recordMasuAnswer('matrix', exp.verb, ok, { fields, streak: R.streak });
   R.answers.push({ task: c.task, attempt, fields, ok, points, ms: now() - c.t0 });
+  storeRound('masu'); // V13.172: a kör állása válaszonként
   // a választás lezárása: a helyes zöld, a hibás választás piros
   document.querySelectorAll('#msq-body .mv-verb').forEach(b => {
     b.disabled = true;
@@ -524,6 +525,7 @@ function drillAnswer(choice, timedOut) {
   R.best = Math.max(R.best, R.streak);
   recordMasuAnswer('drill', c.card.verb, ok, { streak: R.streak });
   R.answers.push({ card: c.card, ok, timedOut, points, ms });
+  storeRound('masu'); // V13.172: a kör állása válaszonként (a háttérben lejárt kártya is)
   document.querySelectorAll('#msq-body .md-opt').forEach(b => {
     const op = c.options[Number(b.dataset.i)];
     b.disabled = true;
@@ -666,20 +668,89 @@ function masuQuizDone() { stopTimer(); R = null; showScreen(pathActive('masu') ?
 function quitMasuQuiz() {
   stopTimer();
   speakWord('');
-  if (R && !$('screen-masu-quiz')?.classList.contains('is-end')) leaveRound('masu'); // V13.171: félbehagyva a körök közé
+  if (R && !$('screen-masu-quiz')?.classList.contains('is-end')) leaveRound('masu'); // V13.172: a kör állása az eszközre, a modul képernyőjéről folytatható
   masuQuizDone();
 }
 
 const masuQuizState = () => R;
 
-/* ── V13.171: a le nem zárt kör (core/round-runs.js) ────── */
-// A kör nem folytatható; ha az app a kör közben bezárul, a következő indításkor félbehagyva a körök közé kerül
-// (mint a Kilépés gombra).
+/* ── V13.171, V13.172: a félbehagyott kör (core/round-runs.js) ── */
+// A mentés az Összerakónál feladatonként a várt alakot (ige, idő, polaritás, kérdő) és az alany sorszámát (a magyar
+// mondat ebből újraépül), a Gyorskörnél a kártyák sorrendjét őrzi; a válaszoknál a próbálkozást, a pontot és az időt.
+// A pontszám és a sorozat a válaszokból számolódik újra. A Gyorskör megválaszolatlan kártyája teljes idővel indul újra.
+const isEnded = () => !!$('screen-masu-quiz')?.classList.contains('is-end');
+const LIMITS = new Set(TIMES.map(t => t * 1000));
+const stateArr = s => [s.verb, s.tense, s.polarity, !!s.question];
+const stateOf = a => (Array.isArray(a) && a.length === 4 && MASU_VERBS[a[0]] && MASU_TENSES.includes(a[1]) && MASU_POLARITIES.includes(a[2]) && typeof a[3] === 'boolean'
+  ? { verb: a[0], tense: a[1], polarity: a[2], question: a[3] } : null);
+
+function masuSnapshot() {
+  if (!R || R.saved || !R.answers.length || isEnded()) return null;
+  const next = R.cur?.done ? R.idx + 1 : R.idx; // a megválaszolt (a Továbbra váró) feladat után
+  const matrix = R.mode === 'matrix';
+  return {
+    entry: roundEntry(),
+    where: { done: next, total: R.items.length },
+    title: MODES[R.mode],
+    resume: {
+      mode: R.mode, limit: R.limit, idx: next,
+      verbs: MASU_VERB_ORDER.filter(v => R.verbs?.[v]),
+      items: matrix ? R.items.map(t => [...stateArr(t.expected), t.subjectIdx]) : R.items.map(c => MASU_DRILL_CARDS.indexOf(c)),
+      answers: R.answers.map(a => (matrix
+        ? { attempt: stateArr(a.attempt), ok: !!a.ok, points: a.points, ms: Math.round(a.ms || 0) }
+        : { ok: !!a.ok, timedOut: !!a.timedOut, points: a.points, ms: Math.round(a.ms || 0) }))
+    }
+  };
+}
+
+function resumeMasuRound(d) {
+  if (!isJa() || !d || !MODES[d.mode] || !Array.isArray(d.items) || !d.items.length || d.items.length > 40 || !Array.isArray(d.answers)) return false;
+  if (!Number.isInteger(d.idx) || d.idx < 0 || d.idx > d.items.length || d.answers.length !== d.idx) return false;
+  const matrix = d.mode === 'matrix';
+  if (!matrix && !LIMITS.has(d.limit)) return false; // a gyorskör időkorlátja csak a választható értékek egyike lehet
+  let items;
+  if (matrix) {
+    items = d.items.map(t => {
+      const expected = Array.isArray(t) && t.length === 5 ? stateOf(t.slice(0, 4)) : null;
+      const subjectIdx = Array.isArray(t) ? intIn(t[4], 0, 50) : null;
+      return expected && subjectIdx !== null ? { expected, subjectIdx, prompt: masuPrompt(expected, subjectIdx), context: masuContext(expected) } : null;
+    });
+  } else {
+    items = d.items.map(n => (Number.isInteger(n) ? MASU_DRILL_CARDS[n] : null));
+  }
+  if (!items.every(Boolean)) return false;
+  const answers = d.answers.map((a, n) => {
+    const ms = Number(a?.ms);
+    if (!a || !Number.isFinite(ms) || ms < 0) return null;
+    if (matrix) {
+      const attempt = stateOf(a.attempt);
+      if (!attempt) return null;
+      const { fields, ok } = masuCheck(items[n].expected, attempt);
+      return ok === !!a.ok ? { task: items[n], attempt, fields, ok, points: ok ? MASU_MATRIX_PTS : 0, ms } : null;
+    }
+    const ok = !!a.ok;
+    const points = ok ? (a.points === MASU_DRILL_PTS + MASU_DRILL_FAST_BONUS ? a.points : MASU_DRILL_PTS) : 0;
+    return { card: items[n], ok, timedOut: !ok && !!a.timedOut, points, ms };
+  });
+  if (!answers.every(Boolean)) return false;
+  const verbs = Object.fromEntries(MASU_VERB_ORDER.map(v => [v, Array.isArray(d.verbs) && d.verbs.includes(v)]));
+  if (matrix && !items.every(t => verbs[t.expected.verb])) return false; // az igék gombjai a mentett szűrőből
+  stopTimer();
+  const { streak, best } = streakOf(answers.map(a => a.ok));
+  R = {
+    mode: d.mode, items, verbs, limit: matrix ? 0 : d.limit, idx: d.idx, answers, saved: false, cur: null,
+    score: answers.reduce((n, a) => n + a.points, 0), streak, best
+  };
+  showScreen('masuquiz');
+  $('screen-masu-quiz')?.classList.remove('is-end');
+  if (R.idx >= R.items.length) finish(); else renderItem();
+  return true;
+}
+
 registerRoundModule('masu', {
-  screen: 'masuquiz', commit: pushRound,
-  snapshot: () => (R && !R.saved && R.answers.length && !$('screen-masu-quiz')?.classList.contains('is-end')
-    ? { entry: roundEntry(), where: { done: R.cur?.done ? R.idx + 1 : R.idx, total: R.items.length } }
-    : null)
+  screen: 'masuquiz', place: 'az Alap igék oldalán', snapshot: masuSnapshot, commit: pushRound, resume: resumeMasuRound,
+  current: () => R?.cur,
+  render: () => { if (document.body?.dataset.screen === 'masu') renderMasuScreen(); }
 });
 
 if (typeof document !== 'undefined') {
