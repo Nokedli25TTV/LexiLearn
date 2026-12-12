@@ -116,7 +116,9 @@ describe('a lecke állapota', () => {
     putSeen({ l4: { h: h4, n: 31, s: ['overview', 'dialogue', 'rule:0'] } });
     expect(api.lessonStatus(4).content).toEqual({ done: false, date: null, seen: 3, total: 31 });
     expect(api.lessonNextStep(api.lessonStatus(4)).label).toBe('Tananyag folytatása · 3 / 31 lap');
-    const full = Array.from({ length: 31 }, (_, i) => `rule:${i}`);
+    // a lecke valódi lapjai (az index laps mezője; V13.173 javítás: más kulcs nem érvényes, ld. lesson-seen-validation)
+    const full = api.courseMeta(4).laps;
+    expect(full).toHaveLength(31);
     putSeen({ l4: { h: h4, n: 31, s: full, d: '2026-09-21' } });
     expect(api.lessonStatus(4).content).toEqual({ done: true, date: '2026-09-21', seen: 31, total: 31 });
     expect(api.lessonStatus(4).mastered).toBe(true);
@@ -161,36 +163,41 @@ describe('a lecke állapota', () => {
 
   it('lapkövetés: érvényes hívás, teljesítés egyszer, a többi lecke hibás bejegyzésének takarítása', () => {
     const { api } = app;
-    const req = ['overview', 'dialogue', 'rule:0', 'examples:0', 'quick:0', 'glance'];
+    // V13.173 javítás: a lecke valódi lapjai (az index laps mezője); kitalált lapsor nem fogadható el
+    const req = api.courseMeta(4).laps;
+    const n = req.length;
 
     // Érvénytelen hívás: nem ír semmit
-    expect(api.noteLapSeen(4, 'words', req)).toBeNull(); // nem a lecke tartalmi lapja
+    expect(api.noteLapSeen(4, 'rule:99', req)).toBeNull(); // nem a lecke tartalmi lapja
     expect(api.noteLapSeen(4, 'rounds', req)).toBeNull();
     expect(api.noteLapSeen('l99', 'overview', req)).toBeNull();
     expect(api.noteLapSeen(4, 'overview', [])).toBeNull();
+    expect(api.noteLapSeen(4, 'overview', ['overview', 'dialogue', 'rule:0', 'examples:0', 'quick:0', 'glance'])).toBeNull(); // nem a lecke lapjai
     expect(api.noteLapSeen(4, '<b>', ['<b>'])).toBeNull();
     expect(localStorage.getItem(SEEN)).toBeNull();
 
     // Részleges haladás, majd teljesítés (now egyszer)
-    expect(api.noteLapSeen(4, 'overview', req)).toEqual({ seen: 1, total: 6, done: false, date: null, now: false });
+    expect(api.noteLapSeen(4, 'overview', req)).toEqual({ seen: 1, total: n, done: false, date: null, now: false });
     expect(api.noteLapSeen(4, 'overview', req).seen).toBe(1); // ugyanaz a lap kétszer egynek számít
     req.slice(1, -1).forEach(id => api.noteLapSeen(4, id, req));
     expect(api.firstUnseenLap(4, req)).toBe('glance');
     const done = api.noteLapSeen(4, 'glance', req);
-    expect(done).toEqual({ seen: 6, total: 6, done: true, date: api.todayKey(), now: true });
+    expect(done).toEqual({ seen: n, total: n, done: true, date: api.todayKey(), now: true });
     expect(api.noteLapSeen(4, 'overview', req)).toMatchObject({ done: true, now: false });
     expect(api.firstUnseenLap(4, req)).toBeNull();
-    expect(seenRaw().l4).toEqual({ h: api.courseMeta(4).h, n: 6, s: req, d: api.todayKey() });
+    expect(seenRaw().l4).toEqual({ h: api.courseMeta(4).h, n, s: req, d: api.todayKey() });
 
     // A tár takarítása: a többi lecke hibás bejegyzése az írásnál kimarad, az érvényes megmarad
+    const n6 = api.courseMeta(6).laps.length;
     const raw = seenRaw();
-    raw.l5 = { h: 'regi', n: 3, s: ['overview'] };
-    raw.l6 = { h: api.courseMeta(6).h, n: 3, s: ['overview'] };
+    raw.l5 = { h: 'regi', n: api.courseMeta(5).laps.length, s: ['overview'] };
+    raw.l6 = { h: api.courseMeta(6).h, n: n6, s: ['overview'] };
+    raw.l7 = { h: api.courseMeta(7).h, n: api.courseMeta(7).laps.length, s: ['madeup'] }; // nem létező lapkulcs
     raw.zzz = { h: null, n: 1, s: ['overview'] };
     putSeen(raw);
-    api.noteLapSeen(1, 'overview', req);
+    api.noteLapSeen(1, 'overview', api.courseMeta(1).laps);
     expect(Object.keys(seenRaw()).sort()).toEqual(['l1', 'l4', 'l6']);
-    expect(seenRaw().l6).toEqual({ h: api.courseMeta(6).h, n: 3, s: ['overview'] });
+    expect(seenRaw().l6).toEqual({ h: api.courseMeta(6).h, n: n6, s: ['overview'] });
   });
 
   it('az ellenőrző kör mentése: az elsajátító kör napja csak későbbi napon, legalább 80%-kal, teljes körből', async () => {

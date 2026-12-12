@@ -17,11 +17,14 @@
 // kicker, label, title, lead), a kivonat (h), own (csak a saját kérdései: az előkészítő lecke), és a
 // nyelvtani pontok a gyakorláshoz: pattern (a pont címe), name (mit jelent), ex ([[japán, magyar], …]),
 // watch (a „Figyelj”, ha van). A teljes leckét az olvasó a course/<id>.json-ból tölti be.
+// V13.173: laps, a lecke tartalmi lapjainak kulcsai az olvasó sorrendjében (js/features/course-laps.js); ezzel ellenőrzi az
+// app a visszaolvasott lapkövetést (csak a lecke mostani lapjai érvényesek), a lecke betöltése nélkül is.
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { courseLapIds } from '../js/features/course-laps.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = path.join(ROOT, 'course');
@@ -45,6 +48,7 @@ export function indexEntry(lesson, text) {
   for (const k of ['badge', 'kicker', 'label']) if (lesson[k] !== undefined) e[k] = lesson[k];
   Object.assign(e, { title: lesson.title, lead: lesson.lead, h: hashOf(text) });
   if (lesson.ownOnly) e.own = true;
+  e.laps = courseLapIds(lesson);
   e.points = lesson.points.map(p => {
     const out = { pattern: p.title, name: p.sub, ex: (p.examples || []).map(x => [x.jp, x.hu]) };
     if (p.tip) out.watch = plain(p.tip);
@@ -65,7 +69,7 @@ export function indexSource(lessons) {
    Előállítja: node tools/build-course.mjs (a course/*.json leckékből). A teljes lecke az olvasóban
    töltődik be a course/<id>.json-ból; itt a listákhoz és a nyelvtan gyakorláshoz kellő rész van:
    { id, no, book, badge?, kicker?, label?, title, lead, h (a lecke kivonata), own? (csak saját kérdés),
-     points: [{ pattern, name, ex: [[japán, magyar], …], watch? }] } */
+     laps (V13.173: a tartalmi lapok kulcsai), points: [{ pattern, name, ex: [[japán, magyar], …], watch? }] } */
 const COURSE_INDEX = [
 ${rows.join(',\n')}
 ];
