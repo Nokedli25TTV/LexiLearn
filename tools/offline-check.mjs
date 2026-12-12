@@ -11,7 +11,8 @@
 //      hibaüzenet jön, az app nem omlik össze.
 //   3. Újra online: a szokásos használat letölti a menet közben töltődő adatokat (az első megnyitott lecke az összes
 //      leckét, a modulok a mondataikat, az első kandzsi kártya a vonássorrendet, a Kana mód a kanák vonásait).
-//   4. Második offline kör: a lecke, a modulok körei, a dolgozat és a vonássorrend hálózat nélkül is megy.
+//   4. Második offline kör: a lecke, a modulok körei, a dolgozat és a vonássorrend hálózat nélkül is megy; V13.172: a
+//      félbehagyott kör (a Mondat-Mester és a lecke köre) offline újratöltés után is folytatható.
 //
 // A külső szolgáltatások (kiejtés: Google TTS; felhő: Firebase; betűk: Google Fonts) offline nem érhetők el. Ezeket a
 // jelentés külön sorolja, és nem számítanak hibának. Az app saját hibája: kezeletlen kivétel, konzolhiba, a saját
@@ -366,6 +367,51 @@ async function main() {
       return { ok: ok === true && got === want && (!st.reader || st.readerText > 200), detail: `${got}${st.reader ? `, ${st.readerText} betű` : ''}` };
     });
   }
+  // V13.172: a félbehagyott kör offline újratöltés után is folytatható (a modul adata és a lecke a gyorsítótárból)
+  const reset = () => P(() => { if (document.querySelector('.gr-reader.open')) window.closeGrammar(); if (document.body.classList.contains('mode-kana')) window.setMode('japanese'); });
+  // a kör azonossága a mentésből: a folytatás után a következő válasz ugyanazokat a kérdéseket menti
+  const saved = key => P(k => JSON.parse(localStorage.getItem(`lexi_round_${k}`) || 'null'), key);
+  await check('félbehagyott kör offline: Mondat-Mester, Kilépés, újratöltés, Folytatom ugyanazokkal a mondatokkal', async () => {
+    await reset();
+    await P(() => window.openSentenceScreen());
+    await page.waitForFunction(() => !!document.querySelector('#screen-sentence .cta-learn'), null, { timeout: 20000 });
+    await P(() => window.startSentenceRound());
+    await wait(300);
+    await P(() => window.sentenceDontKnow());
+    const ids = JSON.stringify((await saved('sentence'))?.resume?.ids);
+    await P(() => window.quitSentenceQuiz());
+    await wait(500);
+    const r = await reloadOffline();
+    await P(() => window.openSentenceScreen());
+    await page.waitForFunction(() => !!document.querySelector('#screen-sentence .rr-resume'), null, { timeout: 20000 });
+    const ok = await P(() => window.resumeRound('sentence'));
+    await wait(300);
+    const screen = await P(() => document.body.dataset.screen);
+    await P(() => window.sentenceDontKnow());
+    const after = await saved('sentence');
+    await P(() => { window.quitSentenceQuiz(); window.discardRound('sentence'); });
+    return { ok: r.fromSw && ok === true && screen === 'sentencequiz' && JSON.stringify(after?.resume?.ids) === ids && after?.where?.done === 2, detail: `${screen}, ${after?.where?.done} válasz` };
+  });
+  await check('félbehagyott kör offline: a lecke ellenőrző köre, Kilépés, újratöltés, Folytatom ugyanazokkal a kérdésekkel', async () => {
+    await reset();
+    await P(() => window.showScreen('grammar'));
+    await P(() => window.openGrammar(4, 'rounds'));
+    await wait(500);
+    await P(() => { window.startCourseRound(4, 'check'); window.courseQuizPick(0); });
+    const cards = JSON.stringify((await saved('lesson'))?.resume?.cards);
+    await P(() => window.quitCourseQuiz());
+    await wait(500);
+    const r = await reloadOffline();
+    await P(() => window.showScreen('grammar'));
+    const ok = await P(() => window.resumeRound('lesson'));
+    await wait(300);
+    const screen = await P(() => document.body.dataset.screen);
+    await P(() => window.courseQuizPick(0));
+    const after = await saved('lesson');
+    await P(() => { window.quitCourseQuiz(); window.discardRound('lesson'); });
+    await wait(300);
+    return { ok: r.fromSw && ok === true && screen === 'coursequiz' && JSON.stringify(after?.resume?.cards) === cards && after?.resume?.idx === 2, detail: `${screen}, ${after?.resume?.idx} válasz` };
+  });
   await P(() => { if (document.querySelector('.gr-reader.open')) window.closeGrammar(); if (document.body.classList.contains('mode-kana')) window.setMode('japanese'); window.showScreen('home'); });
   await check('a vonássorrend offline is megvan (kandzsi és kana)', () => P(async () => {
     const get = async f => { const r = await fetch(`kanjivg/${f}.json`); return r.ok ? r.json() : null; };

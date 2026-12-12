@@ -53,7 +53,10 @@ tiszta profillal. Négy kör:
 3. **Újra online, a szokásos használat:** az első megnyitott lecke letölti mind az 57 leckét, a modulok a mondataikat
    (`mondat/*.json`), az első kandzsi kártya a vonássorrend minden szintjét, a Kana mód a kanákét.
 4. **Offline, a letöltött tartalommal:** a tanulási út lépései (lecke az olvasóban, Mondat-Mester, Nyelvtani minták,
-   Hallás Pro, Szabad fordítás, olvasás köre, Alap igék, N5 próbavizsga lobbija, Hiragana) és a vonássorrend.
+   Hallás Pro, Szabad fordítás, olvasás köre, Alap igék, N5 próbavizsga lobbija, Hiragana) és a vonássorrend; V13.172:
+   a félbehagyott kör offline újratöltés után is folytatható (a Mondat-Mester köre a gyorsítótárból betöltött
+   mondatokkal, a lecke ellenőrző köre a gyorsítótárból betöltött leckével; a folytatás után a következő válasz
+   ugyanazokat a kérdéseket menti).
 
 Az app saját hibája: kezeletlen kivétel, konzolhiba, a saját címről elbukott kérés vagy HTTP-hiba, egy képernyő, ami
 nem jelent meg, egy hiányzó fájl a gyorsítótárban. A külső szolgáltatások (kiejtés: Google TTS; felhő: Firebase;
@@ -76,9 +79,15 @@ valódi kattintásokkal (kb. 2 perc). Hét csoport (a 3. mellett a 3b):
    (`pagehide`) a kör végén, az Elvetem és a „félbehagyva” előzmény, a dupla Nem tudom egy hiba, válasz nélkül nincs
    mentés.
 
-   **3b. A modulok köre** (V13.171): a Kana kör Kilépése (értesítő, a Gyakorlás Félbehagyott kör sávja), újratöltés
-   után a három válasz a kana haladásában és a sáv, a Folytatom a 4. kérdéssel (a mentett kérdéssel); a Ragozás sávja
-   és az Elvetem (értesítő, egy `partial` kör); az Alap igék köre a lap bezárása után, új lapon egy `partial` kör.
+   **3b. A modulok köre** (V13.171, V13.172): a Kana kör Kilépése (értesítő, a Gyakorlás Félbehagyott kör sávja),
+   újratöltés után a három válasz a kana haladásában és a sáv, a Folytatom a 4. kérdéssel (a mentett kérdéssel); a
+   Ragozás sávja és az Elvetem (értesítő, egy `partial` kör); az Alap igék köre a lap bezárása után, új lapon a sáv és
+   a Folytatom a 2. kártyával, majd Elvetem (egy `partial` kör); a Mondat-Mester (betöltendő mondatok) újratöltés után
+   ugyanazokkal a mondatokkal a 3. kérdésnél, és a befejezés egy teljes kör; a tanulási útról indított Ragozás kör a
+   Tanulási út sávjáról, újratöltés után is, a lépés egyszer kap eredményt, a Vissza az útra visz; a lecke ellenőrző
+   köre: a sáv az olvasóban, újratöltés után a Nyelvtan Leckék fülén, Folytatom a 3. kérdésnél, Elvetem az olvasóból
+   (a `courseRounds` nem változik); asztali szélességen (1280 px) a Nyelvtani minták köre; 360 px-en a sáv nem lóg ki.
+   Az ellenőrzés a kör azonosságát a mentésből nézi: a folytatás után a következő válasz ugyanazokat a kérdéseket menti.
 4. **Tanulás:** a Kezdőlap gombja, a Tudom mentése újratöltés után, a Kilépés gomb.
 5. **Navigáció és gombok:** a logó, az öt tanulási terület a fejléc választóival és a négy fő képernyő az alsó
    menüből, minden modul vissza gombja, a Profil Új szó ablaka (a Mégse zárja), a Statisztika fülei, a párbeszéd
@@ -228,10 +237,84 @@ item }`, Dátum és idő: `dtItem(id)`, Kana: `{ ch, dir, board? }`, a párosít
 `board` számít). A `resume.idx` a következő megválaszolatlan kérdés (`cur.done` esetén `idx + 1`); a válaszok, a
 `mastered` és a modul saját mezői (pl. a Számlálók `pills`-e) visszaállnak, a kör ideje a válaszok idejének összege.
 Ha `idx` a kör végén áll, a folytatás az összegzést mutatja (a `finish()` egyszer könyvel). A sáv a
-`roundResumeHtml(key)` (a modul képernyőjének tetején, `.ex-resume rr-resume`). Nem folytatható: a tanulási útról
-indított kör (`path: pathActive(modul)`, `resume: null`), és a Mondat-Mester, Hallás & Kiejtés, Nyelvtani minták, Szabad
-fordítás, Alap igék, Nyelvtan gyakorlás köre (ezeknél a kérdések betöltött vagy véletlen adatból épülnek; V13.172).
+`roundResumeHtml(key)` (a modul képernyőjének tetején, `.ex-resume rr-resume`).
 A `partial` sort csak a Kana Statisztika jelöli („félbehagyva”); a többi modul a köreit nem listázza.
+
+### Teljes körű folytatás (V13.172)
+
+V13.172 óta **minden** gyakorlókör folytatható: a modulok, a leckék körei és a tanulási útról indított kör. Egy közös
+rendszer (`core/round-runs.js`); a modul csak a saját állását menti és állítja vissza.
+
+| Modul (kulcs) | Hol látszik a sáv | A mentés (`resume`) | A folytatás ellenőrzése |
+|---|---|---|---|
+| Kana (`kana`) | Gyakorlás (Kana mód), a sor írásánál a Kezdőlap | `items: [{ ch, dir, board? }]`, `answers`, `input`, `back`, `row` | a jel és az irány létezik; a kör Kana módban fut (`prepare`) |
+| Ragozás (`conj`) | Ragozás | `ids`, `answers`, `input` | `conjItemsOf(ids)` mind megvan |
+| Számlálók (`counter`) | Számlálók | `{ cid, n, item }`, `answers`, `pills` | a számláló és a szám érvényes |
+| Dátum és idő (`datetime`) | Dátum és idő | `ids`, `answers` | `dtItem(id)` mind megvan |
+| Mondat-Mester (`sentence`) | Mondat-Mester | `mode`, `romaji`, `hu`, `ids`, `answers: [{ ok, ms }]`, `mastered` | a mondatok betöltődnek (`load`), mind megvan; a partikula-mód kérdése kitölthető |
+| Hallás & Kiejtés (`listening`) | Hallás & Kiejtés | `mode`, `tier`, `adaptive`, `cards: [{ id, opts?, again? }]`, `answers: [{ ok, code, chosen, replays, ms }]`, `mastered` | a Pro mondatok betöltődnek (`load`); a felismerés négy különböző lehetősége a kártyával együtt; a pont a lejátszásszámból, a tempó-büntetés a válaszokból |
+| Nyelvtani minták (`patterns`) | Nyelvtani minták | `cards: [{ p, ex, opts?, traps? }]`, `answers: [{ ok, code, hint, points, ms }]` | a minták betöltődnek (`load`); a tálca a példamondat elemeiből és a mentett csapdákból; a pont legfeljebb 100, rossz válaszért csak fordításban (legfeljebb 6) |
+| Szabad fordítás (`production`) | Szabad fordítás | `romaji`, `ids`, `answers: [{ verdict, accepted, dontKnow, ms }]` | a mondatok betöltődnek (`load`); a pont és a sorozat az ítéletekből (az elfogadással) |
+| Alap igék (`masu`) | Alap igék | összerakó: `[ige, idő, polaritás, kérdő, alany]` feladatok és `attempt`; gyorskör: a `MASU_DRILL_CARDS` sorszámai, `timedOut`; `verbs`, `limit` | a válasz helyessége a `masuCheck`-kel újraszámolva egyezik; a korlát csak 5000, 10000 vagy 0 ms; a pont és a sorozat a válaszokból |
+| Nyelvtan gyakorlás (`grammar`) | Nyelvtan (mindkét fül) | `items: [{ key, i, ex, type, opts }]`, `answers: [{ ok, ms, pick }]`, `mastered`, `meta: { title, origin, unit }` | japán mód; pontosan egy helyes lehetőség (2–4); a választás és a mentett `ok` egyezik |
+| Leckék (`lesson`) | a lecke olvasójának Ellenőrizd magad lapja (csak a lecke saját köre), a Nyelvtan Leckék füle | `lesson`, `h`, `kind`, `retry`, `base`, `origin`, `idx`, `cards`, `answers: [{ ok, ms, pick }]` | lásd lent |
+
+Közös szabályok:
+
+- **Mentés minden válasz után** (a modul az `answers.push` után `storeRound(key)`-t hív), Kilépéskor (`leaveRound`),
+  háttérbe tételkor és bezáráskor (`autoSaveRounds`, csak a kör képernyőjén). A háttérmentés nem töröl: ha éppen nem
+  fut kör, a mentett állás marad (`storeRound(key, true)`). A befejezett kör mentését a modul `finish()`-e törli.
+- **Egy mentett kör modulonként**, a leckéknek összesen egy (`lesson`): új kör indítása ugyanabban a modulban (a lecke
+  bármelyik körfajtájában és bármelyik leckében) lezárja a félbehagyottat.
+- **A válaszok egyszer számítanak.** A napló, a haladás és a sorozat a válaszkor kerül a statisztikába; a folytatás
+  ezeket nem írja újra. A kör sora (`rounds`) egyszer kerül a körök közé: befejezéskor teljesként, különben `partial`.
+  A pontszám és a sorozat a mentett válaszokból számolódik újra (`streakOf`), a mentett számokat nem vesszük át.
+- **Nem bízunk a mentésben.** A `readRound` a kulcsot, a változatot (`v: 1`), a dátumot, az `entry` számait (`total`
+  pozitív egész, `correct` 0 és `total` közötti egész) és a `resume` alakját nézi; a hibás mentés törlődik. A modul
+  `resume`-ja a saját adatát ellenőrzi: az index egész, és a válaszok száma pontosan ennyi; minden azonosító a mostani
+  adatban van; a mentett `ok` a mentett választásból újraszámolva ugyanaz; az idő nem negatív. Ha valami nem egyezik,
+  a kör nem folytatható („Ez a kör már nem folytatható.”), a részeredmény `partial` sorként a körök közé kerül.
+- **Betöltendő adat** (`load(data)`: Promise): a Mondat-Mester, a Hallás Pro, a Nyelvtani minták, a Szabad fordítás és a
+  lecke. Hiba esetén a mentés marad („A kör adatai most nem töltődtek be. Próbáld újra később.”); a betöltés alatt a
+  második Folytatom nem indít újat (`_busy`); ha közben máshová lépett a felhasználó, a kör nem indul el.
+- **A tár hibája** (megtelt, tiltott): az állás a memóriában marad (`_mem`), a gyakorlás nem törik el; az újraindítást
+  nem éli túl.
+- **Háttérben töltött idő:** a `visibilitychange` a modulok órájával (`performance.now`) méri, és a futó kérdés
+  kezdetét (`current().t0`) ennyivel későbbre teszi, legfeljebb a mostig (a válaszidő nem lehet negatív).
+- **7 napos lejárat:** a lejárt kör nem látszik; induláskor (`settleRounds`) `partial` sorként a körök közé kerül.
+
+**Tanulási út.** A `path/session.js` a `registerRoundPath({ snapshot, restore, end, label })`-dal kapcsolódik. A mentés
+`path: { stepId, used }` mezője a lépés és az, hogy a munkamenet köre beszámított-e már. Folytatáskor a
+`resumePathSession` visszaállítja a munkamenetet (új munkamenet és új kör nem indul), ha a lépés még megvan és ugyanannak
+a modulnak a lépése; különben a kör sima modulkörként folytatódik, és a lépéshez nem nyúl. A kör végén a
+`pathRoundEnd` egyszer írja a lépés eredményét (`used`); a Hibásak újra köre (beszámított munkamenet) nem számít; a kész
+lépés a `pathRecordInto` szerint kész marad, a legjobb eredménye nem csökken. A lecke-lépés eredménye a lecke köréből
+jön (`courseRounds`), így ott sincs kettős könyvelés. A sáv a Tanulási út képernyőjén is látszik
+(`pausedRounds()`, „Tanulási út · <a lépés címe>”), és az értesítő ilyenkor: „Mentve. A kört a Tanulási úton
+folytathatod.” A Kana lépés a Kana módban fut: a `prepare` a munkamenet visszaállítása előtt vált módot.
+
+**Leckék köre** (`features/course-quiz.js`). A mentés nem a kérdések szövegét tárolja, hanem sorszámokat a lecke
+anyagába, és a folytatás ugyanazokkal az építőkkel (`genQ`, `listenQ`, `readQ`) állítja vissza a kártyákat, mint a kör
+indítása. Kártyánként:
+
+- saját kérdés: `{ t: 'own', i }` (a `lesson.quiz` sorszáma);
+- a példamondatokból: `{ t: 'gen', d: 'hu' | 'jp', e, w }` (a példa és a rossz válaszok példáinak sorszáma az
+  `examplesOf(lesson)`-ban; a példa az, amelyből pontosan ugyanez a kérdés épül);
+- hallás után: `{ t: 'listen', e, w }` (a lejátszás adata a lecke saját példamondata);
+- olvasás: `{ t: 'read', no }` (a szöveg kérdésének sorszáma; a szöveg a leckéből);
+- mindegyiknél `opts`: a lehetőségek sorrendje az `[a, ...wrong]` permutációjaként.
+
+A lecke azonosítója (`lesson`), a lecke adatának kivonata (`h`, a `course_index.js`-ből) és a kör fajtája (`kind`)
+együtt azonosítja a mentést: más lecke, más fajta, vagy közben frissült lecke mentése nem tölthető be (a `kind` a
+`roundKinds(lesson)` egyike; minden sorszám a lecke anyagán belül; a válaszlista hossza az index). A `retry` (Hibáim
+újra) a saját mentése: a folytatott javító kör sem számít eredménynek, és nem keveredik az eredeti körrel. A
+`courseRounds` a kör végén egyszer frissül; a félbehagyott lecke-kör (Elvetem, új kör, lejárat) nem számít
+eredménynek (`commit` üres), a válaszai a napi naplóban maradnak. A tanulási út 131 lecke-lépése (57 ellenőrző, 56
+olvasás, 18 hallás) mind külön lecke és fajta pár; a `tests/lesson-resume.test.js` mindegyiket elmenti és folytatja.
+
+**Ismert korlátok.** A mentés eszközönként van (`localStorage`), a felhővel nem szinkronizál. A leckéknek egyszerre
+egy félbehagyott köre lehet. Ha a lecke adata frissül, a mentett köre nem folytatható. A Hallás Pro köre offline csak
+akkor folytatható, ha a Pro mondatok már letöltődtek. A dolgozat a saját mentését használja (V13.164), ez nem változott.
 ### Kiadás
 
 Minden kiadásnál együtt emeld a verziót: `index.html` (`?v=` a script / style linkeken),
@@ -469,7 +552,10 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
   visszavált a japán módra, így a hiba nem húzódik át. A `tests/path-launch.test.js` most azt nézi, hogy a részek együtt
   minden lépést pontosan egyszer, sorrendben lefednek, és a fejezethatárok hézag és átfedés nélkül követik egymást.
 - **`tests/header-safe-area.test.js`** (V13.169) – a fejléc teteje: mobilon `max(12px, var(--safe-t))` (a kezdőképernyős appban a biztonsági sáv aljánál, böngészőben 12 px), sehol nincs a sáv fölé tett 12 px, az asztali fejléc változatlan.
-- **`tests/round-resume.test.js`** (V13.171) – a modulok félbehagyott köre: a Kana válaszai válaszonként a lemezen (a párosítás táblájáé is), a Kilépés értesítője és a Gyakorlás sávja (hol tart, mikor mentve, a sor írásánál a címe), a Folytatom a következő megválaszolatlan kérdésnél ugyanazokkal a kérdésekkel (táblákkal), és a befejezés egy teljes kör; a kör végén mentett kör az összegzéshez tér vissza, és egyszer kerül a körök közé; Elvetem: `partial` kör, a Kana Statisztikában „félbehagyva”; új kör egyszer zárja le a régit; a háttérbe kerülés és a bezárás ment (más képernyőn nem); a 7 napos lejárat és a `settleRounds`; a lejárt, ismeretlen jelű vagy alakú kör nem folytatható (értesítő, `partial` kör); a sérült és más változatú mentés törlődik; a tanulási útról indított kör nem folytatható (Kilépéskor és bezárás után is `partial` kör); a Ragozás, a Számlálók és a Dátum és idő folytatása; az Alap igék (nem folytatható) köre Kilépéskor és bezárás után egyszer `partial`, a befejezett kör nem marad az eszközön.
+- **`tests/round-resume.test.js`** (V13.171) – a modulok félbehagyott köre: a Kana válaszai válaszonként a lemezen (a párosítás táblájáé is), a Kilépés értesítője és a Gyakorlás sávja (hol tart, mikor mentve, a sor írásánál a címe), a Folytatom a következő megválaszolatlan kérdésnél ugyanazokkal a kérdésekkel (táblákkal), és a befejezés egy teljes kör; a kör végén mentett kör az összegzéshez tér vissza, és egyszer kerül a körök közé; Elvetem: `partial` kör, a Kana Statisztikában „félbehagyva”; új kör egyszer zárja le a régit; a háttérbe kerülés és a bezárás ment (más képernyőn nem); a 7 napos lejárat és a `settleRounds`; a lejárt, ismeretlen jelű vagy alakú kör nem folytatható (értesítő, `partial` kör); a sérült és más változatú mentés törlődik; V13.172: a tanulási útról indított Kana kör is folytatható (a Tanulási út sávja, Elvetem után `partial`, bezárás után is megmarad); a Ragozás, a Számlálók és a Dátum és idő folytatása; az Alap igék köre (V13.172 óta folytatható) Kilépéskor a sávval, Elvetem után egyszer `partial`; a befejezett kör nem marad az eszközön.
+- **`tests/round-resume-v172.test.js`** (V13.172) – a hat új modul (Mondat-Mester, Hallás & Kiejtés, Nyelvtani minták, Szabad fordítás, Alap igék összerakó, Nyelvtan gyakorlás) ugyanazzal a forgatókönyvvel (`describe.each`): mentés minden válasz után, Kilépés értesítője és a sáv; Folytatom ugyanazokkal a kérdésekkel a következő megválaszolatlannál, a napló nem nő, a befejezés egy teljes kör; Hibásak újra (a javító kör is folytatható, az eredeti kör sora változatlan); Elvetem és új kör (egy `partial`), válasz nélkül nincs mentés; háttér, bezárás, induláskor megmarad, a kezdőlapon a háttérmentés nem töröl; lejárt, sérült, más változatú és hamisított (index, válaszlista, azonosítók) mentés. Az Alap igék gyorsköre: a lejárt kártya, a korlát a mentésből, a hamis korlát és pont. A közös kezelő egy próbamodullal: betöltés (hiba, dupla kattintás, közben máshová lépés, siker), a tár írási hibája (memóriabeli mentés), a modul hibája mentés közben, nem folytatható modul, a háttérben töltött idő (`shiftRounds`), a mentés mezőinek ellenőrzése.
+- **`tests/path-resume.test.js`** (V13.172) – a tanulási útról indított kör: a Ragozás lépés (mentés a lépéssel, a sáv a Tanulási úton és a Ragozás oldalán, Folytatom a munkamenettel, a lépés és a modul egyszer kap eredményt; a Hibásak újra nem számít a lépéshez; a kész lépés nem romlik; új kör lezárja a félbehagyottat; hiányzó, más modulé vagy hibás lépés: sima modulkör), a Mondat-Mester lépés (betöltendő adat), a lecke olvasás lépése (Vissza az útra).
+- **`tests/lesson-resume.test.js`** (V13.172) – a leckék köre: az ellenőrző kör (a mentés sorszámokat tárol, a sáv az olvasóban csak a lecke saját köre, a Nyelvtan Leckék fülén is, Folytatom ugyanazokkal a kérdésekkel és lehetőségekkel, a `courseRounds` egyszer), a Hibáim újra, a hallás utáni kör (a lejátszás adata a lecke példamondata), az olvasás (a szöveg és a kérdés); 17 hamisított mentés (más lecke, más fajta, frissült lecke, ismeretlen lecke, index, válasz, sorszámok, lehetőségek); Elvetem, új kör, háttér, bezárás; a tanulási út 131 lecke-lépése: mindegyik lecke és fajta létezik, a párok különbözők, és mindegyik köre mentés után ugyanígy folytatható, más lecke alatt nem.
 - **`tests/practice-resume.test.js`** (V13.170) – a félbehagyott gyakorlókör: a Kilépés megerősítés nélkül menti a szavakat és a kört (értesítővel), a Gyakorlás sora (a kör neve, hol tart, mikor mentve: ma, tegnap), a Folytatom ugyanonnan folytat, és a befejezett kör egy teljes előzmény; válasz nélkül nincs mentés; az Elvetem „félbehagyva” előzményt ad és az összesítésbe számít; új kör indítása egyszer zárja le a régit; a háttérbe kerülés (`visibilitychange`, `pagehide`) is ment; a kör végén mentett kör az összegzéshez tér vissza, és a kör vége (időalapú küldetés) nem könyvelődik újra; a Tanulás nem hagy mentést; a Mai szavak és a lecke zárás neve, a törölt szavak, az érvénytelen és a másik módú mentés, a 7 napos lejárat (dátum szerinti helyre kerül), a 3D kártya elvetése nem ad előzményt; egy kérdésre egy válasz: a dupla Nem tudom egy hiba (klasszikus, hardcore, mondat-kiegészítés), a helyes válasz utáni Nem tudom nem számít.
 - **`tests/clickable-buttons.test.js`** (V13.168) – a kattintható elemek: a forrásban nincs `onclick`-es nem gomb
   elem (a verzió-koppintás és a szólista háttere a két kivétel) és nincs `href="#"` link, a külső hivatkozások linkek

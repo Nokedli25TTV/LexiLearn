@@ -10,9 +10,12 @@
 //   3. Kilépés és folytatás (V13.170): a Kilépés megerősítés nélkül ment, értesítő, a Gyakorlás „Félbehagyott kör” sora,
 //      újratöltés, Folytatom ugyanonnan, háttérbe kerülés, a lap bezárása a kör végén, Elvetem és az előzmény, a dupla
 //      Nem tudom egy hiba, válasz nélkül nincs mentés, a Tanulás nem hagy mentést.
-//   3b. A modulok köre (V13.171): a Kana kör Kilépése értesítővel, a Gyakorlás „Félbehagyott kör” sávja, újratöltés után
-//      a válaszok és a sáv, Folytatom ugyanonnan; a Ragozás sávja és az Elvetem; az Alap igék nem folytatható köre a lap
-//      bezárása után félbehagyva a körök közé kerül.
+//   3b. A modulok köre (V13.171, V13.172): a Kana kör Kilépése értesítővel, a Gyakorlás „Félbehagyott kör” sávja,
+//      újratöltés után a válaszok és a sáv, Folytatom ugyanonnan; a Ragozás sávja és az Elvetem; az Alap igék köre a lap
+//      bezárása után új lapon folytatható; a Mondat-Mester köre (betöltendő mondatok) újratöltés után ugyanazokkal a
+//      mondatokkal folytatódik; a tanulási útról indított kör a Tanulási úton folytatható, és a lépés egyszer kap
+//      eredményt; a lecke köre az olvasóból és a Nyelvtan oldaláról folytatható; asztali szélességen (1280 px) is, és a
+//      sáv 360 és 1280 px-en sem lóg ki.
 //   4. Tanulás: a Kezdőlap gombja, Tudom, a mentés újratöltés után, a Kilépés gomb.
 //   5. Navigáció és gombok (V13.166, V13.168): a logó, az öt tanulási terület és a négy fő képernyő a fejléc és az alsó
 //      menü valódi kattintásával, a modulok vissza gombja, a Profil Új szó ablaka, a Statisztika fülei, a párbeszéd
@@ -329,8 +332,8 @@ async function main() {
     });
   }
 
-  /* ── 3b. A modulok köre (V13.171) ───────────────────── */
-  if (section('rounds', '3b. A modulok köre: Kilépés, folytatás, Elvetem, bezárás (V13.171)')) {
+  /* ── 3b. A modulok köre (V13.171, V13.172) ──────────── */
+  if (section('rounds', '3b. A modulok köre: Kilépés, folytatás, Elvetem, bezárás (V13.171, V13.172)')) {
     const t = await mainTab();
     const bar = (t, host) => t.P(h => document.querySelector(`${h} .rr-resume`)?.textContent.replace(/\s+/g, ' ').trim() || '', host);
     const saved = (t, key) => t.P(k => JSON.parse(localStorage.getItem(`lexi_round_${k}`) || 'null'), key);
@@ -399,21 +402,202 @@ async function main() {
         detail: `${row} | ${toast2} | körök ${r0} -> ${rounds.length}`
       };
     });
-    await check('Alap igék: a lap bezárásakor a kör az eszközre kerül, új lapon félbehagyva a körök közé', async () => {
-      await t.P(() => { window.showScreen('masu'); window.setMasuMode('drill'); });
+    await check('Alap igék (V13.172): a lap bezárásakor a kör az eszközre kerül, új lapon a sáv, Folytatom a 2. kártyával', async () => {
+      await t.P(() => { window.showScreen('masu'); window.setMasuMode('drill'); window.setMasuTime('0'); });
       await t.wait(300);
       const r0 = (await modRounds(t, 'masu')).length;
       await click(t, '#screen-masu .cta-learn', 500);
       await click(t, '#screen-masu-quiz .md-opt', 400);
+      const items = JSON.stringify((await saved(t, 'masu'))?.resume?.items);
       await t.wait(1000);
       await t.page.close({ runBeforeUnload: true });
       t.attach(await t.ctx.newPage());
       await t.goto();
       const rounds = await modRounds(t, 'masu');
+      await t.P(() => window.showScreen('masu'));
+      await t.wait(300);
+      const row = await bar(t, '#screen-masu');
+      const kept = (await saved(t, 'masu'))?.where?.done === 1;
+      await click(t, '#screen-masu .rr-resume .ex-resume-go', 600);
+      const count = await t.P(() => document.getElementById('msq-count')?.textContent.trim());
+      // a következő válasz ugyanannak a körnek az állását menti (ugyanazok a kártyák, 2 válasz)
+      await click(t, '#screen-masu-quiz .md-opt', 400);
+      const after = await saved(t, 'masu');
+      const now = { items: JSON.stringify(after?.resume?.items), count };
       return {
-        ok: rounds.length === r0 + 1 && rounds.at(-1).partial === true && rounds.at(-1).total === 1 && (await saved(t, 'masu')) === null,
-        detail: `körök ${r0} -> ${rounds.length}, utolsó: ${JSON.stringify(rounds.at(-1) || null)}`
+        ok: rounds.length === r0 && kept && /^Félbehagyott kör Gyorskör · 1 \/ \d+ kérdés/.test(row)
+          && /^2 \//.test(now.count) && now.items === items && after?.where?.done === 2,
+        detail: `körök ${r0} -> ${rounds.length} | ${row} | ${now.count}`
       };
+    });
+    await check('Alap igék: Kilépés és Elvetem után egyszer, félbehagyva a körök közé', async () => {
+      const r0 = (await modRounds(t, 'masu')).length;
+      await click(t, '#screen-masu-quiz .kq-close', 500);
+      const toast = await t.toast();
+      await click(t, '#screen-masu .rr-resume .ex-resume-actions .btn-quiet:not(.ex-resume-go)', 500);
+      const rounds = await modRounds(t, 'masu');
+      return {
+        ok: toast === 'Mentve. A kört az Alap igék oldalán folytathatod.' && rounds.length === r0 + 1 && rounds.at(-1).partial === true && rounds.at(-1).total === 2 && (await saved(t, 'masu')) === null,
+        detail: `${toast} | körök ${r0} -> ${rounds.length}`
+      };
+    });
+    let sentIds = '';
+    await check('Mondat-Mester (V13.172): 2 válasz, Kilépés, újratöltés, Folytatom ugyanazokkal a mondatokkal a 3. kérdésnél', async () => {
+      await t.P(() => { window.setMode('japanese'); window.openSentenceScreen(); });
+      await visible(t, '#screen-sentence .cta-learn').waitFor({ timeout: 20000 });
+      await click(t, '#screen-sentence .cta-learn', 500);
+      await modDontKnow(t, 'screen-sentence-quiz');
+      await click(t, '#screen-sentence-quiz .kq-dunno', 300);
+      sentIds = JSON.stringify((await saved(t, 'sentence'))?.resume?.ids);
+      await click(t, '#screen-sentence-quiz .kq-close', 500);
+      const toast = await t.toast();
+      await t.wait(800);
+      await t.reload();
+      await t.P(() => window.openSentenceScreen());
+      await visible(t, '#screen-sentence .rr-resume .ex-resume-go').waitFor({ timeout: 20000 });
+      const row = await bar(t, '#screen-sentence');
+      await click(t, '#screen-sentence .rr-resume .ex-resume-go', 0);
+      await t.until(() => document.body.dataset.screen === 'sentencequiz');
+      await t.wait(300);
+      const count = await t.P(() => document.getElementById('mmq-count')?.textContent.trim());
+      await click(t, '#screen-sentence-quiz .kq-dunno', 300);
+      const after = await saved(t, 'sentence');
+      const now = { ids: JSON.stringify(after?.resume?.ids), count };
+      return {
+        ok: toast === 'Mentve. A kört a Mondat-Mester oldalán folytathatod.' && /2 \/ \d+ kérdés/.test(row) && now.ids === sentIds && /^3 \//.test(now.count) && after?.where?.done === 3,
+        detail: `${toast} | ${row} | ${now.count}`
+      };
+    });
+    await t.shot('03b-mondat-mester-folytatas');
+    await check('Mondat-Mester: a kör végén egy teljes kör a körök közé, a mentés törlődik', async () => {
+      const r0 = (await modRounds(t, 'sentences')).length;
+      await click(t, '#screen-sentence-quiz .next-btn', 300); // a 3. kérdés már megválaszolva
+      for (let i = 0; i < 30 && (await t.screen()) === 'sentencequiz' && !(await t.P(() => document.getElementById('screen-sentence-quiz').classList.contains('is-end'))); i++) {
+        await modDontKnow(t, 'screen-sentence-quiz');
+      }
+      const rounds = await modRounds(t, 'sentences');
+      return { ok: rounds.length === r0 + 1 && !rounds.at(-1).partial && (await saved(t, 'sentence')) === null, detail: `körök ${r0} -> ${rounds.length}` };
+    });
+    await check('Tanulási út (V13.172): a lépés köre a Tanulási úton folytatható, a lépés egyszer kap eredményt', async () => {
+      await t.P(() => {
+        window.sentenceQuizDone();
+        const gs = window.appData.japanese.globalStats;
+        gs.path = { ...(gs.path || {}), level: gs.path?.level || 'kana', steps: { ...(gs.path?.steps || {}) } };
+        delete gs.path.steps['l5-masu'];
+        window.showScreen('path');
+      });
+      await t.wait(300);
+      await t.P(() => window.startPathStep('l5-masu'));
+      await t.until(() => document.body.dataset.screen === 'conjquiz');
+      await modDontKnow(t, 'screen-conj-quiz');
+      await click(t, '#screen-conj-quiz .kq-close', 500);
+      const toast = await t.toast();
+      const onPath = (await t.screen()) === 'path';
+      const row = await bar(t, '#path-body');
+      await t.wait(800);
+      await t.reload();
+      await t.P(() => window.showScreen('path'));
+      await t.wait(300);
+      const row2 = await bar(t, '#path-body');
+      await t.P(() => document.querySelector('#path-body .rr-resume')?.scrollIntoView({ block: 'center' }));
+      await t.shot('03b-tanulasi-ut-felbehagyott');
+      await click(t, '#path-body .rr-resume .ex-resume-go', 600);
+      const resumed = (await t.screen()) === 'conjquiz' && /^2 \//.test(await t.P(() => document.getElementById('cq-count')?.textContent.trim()));
+      for (let i = 0; i < 40 && !(await t.P(() => !!document.querySelector('#cq-body .gq-end'))); i++) await modDontKnow(t, 'screen-conj-quiz');
+      const end = await t.P(() => document.querySelector('#cq-body .path-end-title')?.textContent.trim() || '');
+      const step = await t.P(() => window.appData.japanese.globalStats.path.steps['l5-masu'] || null);
+      await click(t, '#cq-body button[onclick="conjQuizDone()"]', 500);
+      return {
+        ok: toast === 'Mentve. A kört a Tanulási úton folytathatod.' && onPath && /Tanulási út · A ます-alak négy formája · 1 \/ \d+ kérdés/.test(row) && /Tanulási út · A ます-alak négy formája · 1 \/ \d+ kérdés/.test(row2)
+          && resumed && end === 'A ます-alak négy formája' && step && step.best === 0 && (await t.screen()) === 'path' && (await saved(t, 'conj')) === null,
+        detail: `${toast} | ${row2} | lépés: ${JSON.stringify(step)}`
+      };
+    });
+    await check('Lecke (V13.172): az ellenőrző kör 2 válasz után; a sáv az olvasóban, újratöltés után a Nyelvtan oldalán; Folytatom a 3. kérdésnél', async () => {
+      await t.P(() => { window.setMode('japanese'); window.showScreen('grammar'); });
+      await t.wait(300);
+      await t.P(() => window.openGrammar(4, 'rounds'));
+      await visible(t, '#gr-slot .cr-round').waitFor({ timeout: 20000 });
+      await click(t, '#gr-slot .cr-round', 500);
+      await click(t, '#lq-body .gq-opt', 200);
+      await click(t, '#lq-next .next-btn', 300);
+      await click(t, '#lq-body .gq-opt', 200);
+      const cards = JSON.stringify((await saved(t, 'lesson'))?.resume?.cards);
+      await click(t, '#screen-course-quiz .kq-close', 0);
+      await visible(t, '#gr-slot .rr-resume').waitFor({ timeout: 20000 });
+      const toast = await t.toast();
+      const inReader = await bar(t, '#gr-slot');
+      await t.wait(900); // az olvasó nyitó animációja
+      await t.P(() => document.querySelector('#gr-slot .rr-resume')?.scrollIntoView({ block: 'center' }));
+      await t.shot('03b-lecke-olvaso-felbehagyott');
+      await t.wait(800);
+      await t.reload();
+      await t.P(() => { window.setMode('japanese'); window.showScreen('grammar'); });
+      await t.wait(300);
+      if (!(await bar(t, '#gs-body'))) await t.P(() => window.setGrammarTab?.('dekiru'));
+      await t.wait(200);
+      const onScreen = await bar(t, '#gs-body');
+      await t.shot('03b-nyelvtan-lecke-felbehagyott');
+      await click(t, '#gs-body .rr-resume .ex-resume-go', 0);
+      await t.until(() => document.body.dataset.screen === 'coursequiz');
+      await t.wait(300);
+      const count = await t.P(() => document.getElementById('lq-count')?.textContent.trim());
+      await click(t, '#lq-body .gq-opt', 200);
+      const after = await saved(t, 'lesson');
+      const now = { cards: JSON.stringify(after?.resume?.cards), count };
+      return {
+        ok: toast === 'Mentve. A kört a lecke Ellenőrizd magad lapján és a Nyelvtan oldalán folytathatod.' && /4\. lecke · Ellenőrzés · 2 \/ 10 kérdés/.test(inReader)
+          && /4\. lecke · Ellenőrzés · 2 \/ 10 kérdés/.test(onScreen) && now.cards === cards && now.count === '3 / 10' && after?.resume?.idx === 3,
+        detail: `${toast} | ${onScreen} | ${now.count}`
+      };
+    });
+    await check('Lecke: Kilépés, Elvetem az olvasóból; a courseRounds nem változik', async () => {
+      const before = await t.P(() => JSON.stringify(window.appData.japanese.globalStats.courseRounds?.l4 || null));
+      await click(t, '#screen-course-quiz .kq-close', 0);
+      await visible(t, '#gr-slot .rr-resume').waitFor({ timeout: 20000 });
+      await click(t, '#gr-slot .rr-resume .ex-resume-actions .btn-quiet:not(.ex-resume-go)', 500);
+      const after = await t.P(() => JSON.stringify(window.appData.japanese.globalStats.courseRounds?.l4 || null));
+      const left = await bar(t, '#gr-slot');
+      await t.P(() => window.closeGrammar());
+      return { ok: before === after && left === '' && (await saved(t, 'lesson')) === null, detail: `${before} -> ${after}` };
+    });
+    // asztali szélesség: egy másik profil 1280 × 800-as ablakkal
+    const d = await open({ width: 1280, height: 800, serviceWorkers: 'block' });
+    await d.goto();
+    await check('asztali (1280 px): Nyelvtani minták kör, Kilépés, Folytatom a 3. kártyánál; a sáv nem lóg ki', async () => {
+      await d.P(() => { window.setMode('japanese'); window.openPatternsScreen(); });
+      await visible(d, '#screen-patterns .cta-learn').waitFor({ timeout: 20000 });
+      await click(d, '#screen-patterns .cta-learn', 500);
+      await click(d, '#ptq-dunno', 200);
+      await click(d, '#ptq-next .next-btn', 300);
+      await click(d, '#ptq-dunno', 200);
+      const ids = await d.P(() => JSON.stringify(JSON.parse(localStorage.getItem('lexi_round_patterns') || 'null')?.resume?.cards));
+      await click(d, '#screen-patterns-quiz .kq-close', 500);
+      const fit = await d.P(() => { const el = document.querySelector('#screen-patterns .rr-resume'); const r = el?.getBoundingClientRect(); return !!r && r.right <= window.innerWidth && document.documentElement.scrollWidth <= window.innerWidth; });
+      await d.shot('03b-asztali-felbehagyott-kor');
+      await click(d, '#screen-patterns .rr-resume .ex-resume-go', 600);
+      const count = await d.P(() => document.getElementById('ptq-count')?.textContent.trim());
+      await click(d, '#ptq-dunno', 200);
+      const after = await d.P(() => JSON.parse(localStorage.getItem('lexi_round_patterns') || 'null'));
+      return { ok: fit && (await d.screen()) === 'patternsquiz' && JSON.stringify(after?.resume?.cards) === ids && after?.where?.done === 3 && /^3 \//.test(count), detail: `kifér: ${fit}, ${count}` };
+    });
+    await d.ctx.close();
+    await check('telefon (360 px): a Félbehagyott kör sáv nem lóg ki, a gombjai láthatók', async () => {
+      const m = await open({ width: 360, height: 780, serviceWorkers: 'block' });
+      await m.goto();
+      await m.P(() => { window.setMode('japanese'); window.showScreen('conj'); window.setConjScope?.('all'); });
+      await m.wait(300);
+      await click(m, '#cj-body .cta-learn', 500);
+      await modDontKnow(m, 'screen-conj-quiz');
+      await click(m, '#screen-conj-quiz .kq-close', 500);
+      const fit = await m.P(() => {
+        const el = document.querySelector('#cj-body .rr-resume');
+        const btns = [...el.querySelectorAll('button')].map(b => b.getBoundingClientRect());
+        return document.documentElement.scrollWidth <= window.innerWidth && btns.length === 2 && btns.every(r => r.width > 0 && r.left >= 0 && r.right <= window.innerWidth);
+      });
+      await m.shot('03b-telefon-felbehagyott-kor');
+      await m.ctx.close();
+      return { ok: fit, detail: `kifér: ${fit}` };
     });
   }
 
