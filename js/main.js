@@ -19,7 +19,7 @@ import { closeWordInfo, openWordInfo, wordInfoBack } from './features/word-info.
 import { closeGrammar, discardLessonRound, grammarGo, grammarStep, openGrammar, resumeLessonRound, speakGrammar, startCourseRound, toggleGrammarToc } from './features/grammar.js';
 import { courseDialogueJp, courseDialoguePlay, courseLinePeek, courseQuickPick, courseSay } from './features/course-reader.js';
 import { toggleCourseRomaji } from './features/course-text.js';
-import { courseQuizAgain, courseQuizBack, courseQuizGo, courseQuizNext, courseQuizPick, courseQuizPlay, courseQuizRetry, courseQuizShowText, courseQuizSpeak, quitCourseQuiz } from './features/course-quiz.js';
+import { courseQuizAgain, courseQuizBack, courseQuizContent, courseQuizGo, courseQuizNext, courseQuizNextLesson, courseQuizPick, courseQuizPlay, courseQuizRetry, courseQuizShowText, courseQuizSpeak, quitCourseQuiz } from './features/course-quiz.js';
 import { grammarScreenBack, openGrammarScreen, setGrammarTab } from './features/grammar-screen.js';
 import { setPracticeView } from './features/practice-views.js';
 import { practiceHardestConj, practiceHardestGrammar } from './stats/grammar-stats.js';
@@ -183,6 +183,7 @@ Object.assign(window, {
   speakGrammar,
   courseDialogueJp, courseDialoguePlay, courseLinePeek, courseQuickPick, courseSay, toggleCourseRomaji, // V13.148: a lecke-olvasó
   startCourseRound, courseQuizAgain, courseQuizBack, courseQuizGo, courseQuizNext, courseQuizPick, courseQuizPlay, courseQuizRetry, courseQuizShowText, courseQuizSpeak, quitCourseQuiz, // V13.149: a lecke körei
+  courseQuizContent, courseQuizNextLesson, // V13.173: a kör végén a következő lépés
   openGrammarScreen,
   openPracticeModules,
   setPracticeView,

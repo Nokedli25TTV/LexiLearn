@@ -3,6 +3,8 @@
 // furiganája, a témakörök közti lépés, és a Befejezés után az elolvasott jelölés (a japán statisztikában,
 // a képernyő és a belépő sor is frissül). A lecke Befejezése szintén elolvasottnak jelöl. V13.148: a Leckék
 // fülön az előkészítő lecke, a Dekiru két könyve és a kiegészítő leckék (a NihonCore tananyaga).
+// V13.173: a leckéknél a lecke állapota számít: a belépő kártyán és a fejlécben az elsajátított leckék száma, a sorban a
+// legfontosabb állapot (a végiglapozott lecke „Tananyag megvan”, pipát csak az elsajátított kap).
 import { expect, it } from 'vitest';
 import { bootApp } from './harness/boot.js';
 import { courseReady, finishReader } from './harness/course.js';
@@ -21,7 +23,7 @@ it('Nyelvtan képernyő: N3 témakörök és leckék, furiganás olvasó, elolva
   expect(entry.parentElement.firstElementChild).toBe(entry);
   expect(entry).not.toBeNull();
   expect(entry.getAttribute('onclick')).toBe('openGrammarScreen()');
-  expect(entry.textContent.replace(/\s+/g, ' ')).toContain('Elolvasva · N3: 0 / 17 · Leckék: 0 / 57');
+  expect(entry.textContent.replace(/\s+/g, ' ')).toContain('N3: 0 / 17 elolvasva · Leckék: 0 / 57 elsajátítva');
   // utána a Nyelvtani minták (V13.159), a Mondat-Mester (V13.157), az Alap igék (V13.161), a Ragozás (V13.145), a Számlálók (V13.152), a Dátum és idő (V13.153), a Szabad fordítás (V13.160), a Hallás & Kiejtés (V13.158), a Lecke-zárások
   const after = [];
   for (let el = entry.nextElementSibling; el; el = el.nextElementSibling) after.push(el.querySelector('.module-title').textContent);
@@ -75,7 +77,7 @@ it('Nyelvtan képernyő: N3 témakörök és leckék, furiganás olvasó, elolva
   expect(rows()[1].classList.contains('is-read')).toBe(false);
   expect(doc.getElementById('gs-sub').textContent.replace(/\s+/g, ' ')).toContain('1 / 17 témakör elolvasva');
   api.renderPracticeViews(); // a Modulok nézet a Gyakorlás megnyitásakor rajzol újra
-  expect(modBody.querySelector('.grammar-entry-btn').textContent).toContain('Elolvasva · N3: 1 / 17 · Leckék: 0 / 57');
+  expect(modBody.querySelector('.grammar-entry-btn').textContent).toContain('N3: 1 / 17 elolvasva · Leckék: 0 / 57 elsajátítva');
 
   // A középső témakörnél előző és következő is van
   api.openGrammar('n3-valtozas');
@@ -97,13 +99,20 @@ it('Nyelvtan képernyő: N3 témakörök és leckék, furiganás olvasó, elolva
   expect(rows()[49].getAttribute('onclick')).toBe("openGrammar('k1')");
   expect(rows()[49].querySelector('.lt-num').textContent).toBe('K1');
 
-  // A lecke Befejezése is elolvasottnak jelöl
+  const subParts = () => [...doc.querySelectorAll('#gs-sub > span')].map(x => x.textContent);
+  // A lecke végiglapozása (minden lap, minden gyors kérdés) teljesíti a tananyagot, és elolvasottnak is jelöl.
+  // V13.173: a sorban „Tananyag megvan”, pipa nélkül; a fejlécben az elsajátított és az ellenőrzött leckék
+  expect(subParts()).toEqual(['0 / 57 lecke elsajátítva', '0 ellenőrizve', '402 szerkezet']);
   api.openGrammar(4);
   expect((await courseReady(api)).state).toBe('ready');
   expect(finishReader(api)).toBe(true);
   expect(win.appData.japanese.globalStats.grammarRead['4']).toBe(today);
-  expect(rows()[4].classList.contains('is-read')).toBe(true);
-  expect(doc.getElementById('gs-sub').textContent.replace(/\s+/g, ' ')).toContain('1 / 57 lecke elolvasva');
+  expect(win.appData.japanese.globalStats.courseContent.l4).toBe(today);
+  expect(rows()[4].classList.contains('is-read')).toBe(false);
+  expect(rows()[4].classList.contains('is-mastered')).toBe(false);
+  expect(rows()[4].textContent).toContain('Tananyag megvan · jöhet az ellenőrző kör');
+  expect(rows()[4].querySelector('.lt-num').textContent).toBe('4');
+  expect(subParts()).toEqual(['0 / 57 lecke elsajátítva', '0 ellenőrizve', '402 szerkezet']);
 
   // Ismeretlen témakör nem nyílik meg
   api.openGrammar('n3-nincs');

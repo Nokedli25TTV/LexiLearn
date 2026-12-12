@@ -15,6 +15,9 @@
 // építi vissza a kártyákat, mint a kör indítása: új kérdés nem keletkezik, és más lecke vagy más fajta mentése nem
 // tölthető be (ha a lecke közben frissült, a kör nem folytatható). A courseRounds a kör végén egyszer frissül; a
 // félbehagyott kör (Elvetem, új kör) a mostani szabály szerint nem számít eredménynek, a válaszai a naplóban maradnak.
+// V13.173: a kör vége a lecke állapotát is mutatja (lesson-status.js: Tananyag, Ellenőrzés, Elsajátítva, a kiegészítő
+// körök és a Lecke-zárás sora), és a fő gomb a következő lépés: a hallás utáni kör és az olvasás kiegészítő gyakorlás,
+// ezért nem ezeket kínálja tovább. Az ellenőrző körnél a mentés az elsajátító kör napját is őrzi (check.m).
 // V13.172.1: Romaji gomb a kártyán (ugyanaz a kapcsoló és beállítás, mint az olvasóban: course-text.js), ahol a lecke
 // saját romajija megvan: a példamondatból készült kérdés japán mondata, a japán lehetőségek (ha mindnek van) és a
 // hallott mondat leírva. Gépi átírás nincs: a lecke saját kérdéseinél és az olvasmánynál nincs romaji (ott furigana van).
@@ -29,7 +32,7 @@ import { showScreen } from '../ui/screens.js';
 import { pathActive, pathRoundEnd } from '../path/session.js';
 import { courseKey, courseLabel, courseMeta, loadCourseLesson, loadedCourseLesson } from './course.js';
 import { hasJa, ja, rich, romajiOn, romajiToggleHtml, say, shuffle } from './course-text.js';
-import { COURSE_MASTER, COURSE_PASS } from './lesson-status.js';
+import { COURSE_MASTER, COURSE_PASS, lessonNextStep, lessonStatus, lessonStatusHtml } from './lesson-status.js';
 
 const ROUND = 10;
 const OWN_PER_ROUND = 6;
@@ -153,7 +156,7 @@ function recordRound(lessonId, kind, pct) {
 /* ── A kör ──────────────────────────────────────────────── */
 
 let R = null; // { lesson, key, kind, cards, idx, answers: [{ ok, ms }], retry, origin, cur: { done, t0 }, base }
-let _resume = null; // a visszatérés az olvasóba (grammar.js adja: a lecke „Ellenőrizd magad” lapja)
+let _resume = null; // a visszatérés az olvasóba (grammar.js adja): (kulcs, lap) → az olvasó; alapból az „Ellenőrizd magad” lap
 const $ = id => document.getElementById(id);
 const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 const unitTitle = () => `${courseLabel(R.key)} · ${KIND_TAG[R.kind]}`;
@@ -299,12 +302,31 @@ function courseQuizNext() {
 
 const fmtSecs = ms => { const s = Math.round(ms / 1000); return s < 60 ? `${s} mp` : `${Math.floor(s / 60)} p ${s % 60} mp`; };
 
+// A kör végének megjegyzése hiba nélkül (V13.173: a lecke állapotából; a hallás és az olvasás kiegészítő gyakorlás)
+function stepNote(st, kind, masteredNow) {
+  if (kind !== 'check') return 'Ez kiegészítő gyakorlás, a lecke állapotához nem kötelező.';
+  if (!st) return '';
+  if (st.mastered) return masteredNow ? 'A tananyag, az ellenőrzés és egy későbbi napon írt kör is megvan.' : 'A lecke elsajátítva.';
+  if (!st.content.done) return 'Az elsajátításhoz a tananyag minden lapja is kell.';
+  return st.masterToday ? `Az elsajátításhoz egy legalább ${COURSE_MASTER}%-os ellenőrző kör kell.`
+    : `Holnaptól jöhet egy legalább ${COURSE_MASTER}%-os ellenőrző kör az elsajátításhoz.`;
+}
+// A következő lépés gombja: [onclick, felirat], vagy null (az utolsó lecke is elsajátítva)
+function stepAction(next) {
+  if (!next) return null;
+  if (next.kind === 'content') return ['courseQuizContent()', next.label];
+  if (next.kind === 'check' || next.kind === 'master') return ["courseQuizGo('check')", next.label];
+  if (next.kind === 'next') return ['courseQuizNextLesson()', next.label];
+  return null;
+}
+
 function finish() {
   clearRound('lesson'); // V13.172: a kör véget ért (a courseRounds itt, egyszer frissül)
   const total = R.answers.length;
   const correct = R.answers.filter(a => a.ok).length;
   const pct = total ? Math.round((correct / total) * 100) : 0;
   const wasPassed = !!roundStat(R.lesson.id, R.kind)?.passed; // V13.163: a tanulási út lépéséhez (kész volt-e előtte)
+  const wasMastered = !!lessonStatus(R.lesson.id)?.mastered; // V13.173: most lett-e elsajátított
   if (!R.retry) {
     R.base = { passed: pct >= PASS };
     recordRound(R.lesson.id, R.kind, pct);
@@ -314,19 +336,23 @@ function finish() {
   R.missed = missed;
   R.cur = null;
   const kinds = roundKinds(R.lesson);
-  const nextKind = kinds.find(k => k !== R.kind && !roundStat(R.lesson.id, k)?.passed) || null;
-  R.nextKind = nextKind;
+  const st = lessonStatus(R.lesson.id);
+  const next = lessonNextStep(st);
+  R.next = next;
+  const masteredNow = !!st?.mastered && !wasMastered;
   const fill = $('lq-fill');
   if (fill) fill.style.transform = 'scaleX(1)';
   $('screen-course-quiz')?.classList.add('is-end');
 
   const title = R.retry
     ? (missed.length ? `Még ${missed.length} kérdés nem megy` : 'Kijavítottad a hibáidat')
-    : !passed ? 'Még egy kör, és megvan' : R.kind === 'listen' ? 'Megvan a hallás utáni kör' : R.kind === 'read' ? 'Megvan az olvasás' : 'Megvan a lecke';
+    : !passed ? 'Még egy kör, és megvan'
+      : R.kind === 'listen' ? 'Megvan a hallás utáni kör' : R.kind === 'read' ? 'Megvan az olvasás'
+        : masteredNow ? 'Lecke elsajátítva' : 'Ellenőrzés teljesítve';
   const note = missed.length
     ? (passed ? 'Amit elrontottál, most rögtön átveheted újra, vagy mehetsz tovább.' : `Előbb vedd át újra, amit elrontottál, aztán jöhet egy új kör: ${PASS}% kell.`)
     : R.retry ? (passed ? 'Minden kérdés megvan.' : `Minden kérdés megvan. Most jöhet egy új, teljes kör: ${PASS}% kell.`)
-    : nextKind ? `Jöhet a következő: ${KIND_NAME[nextKind].toLowerCase()}.` : 'A lecke minden köre megvan.';
+      : stepNote(st, R.kind, masteredNow);
   const row = c => {
     const q = c.q;
     const ask = q.listen ? q.ex.jp : q.jp || q.q;
@@ -335,15 +361,23 @@ function finish() {
   // V13.163: a tanulási út lépéséről indított kör: a lépés eredménye, és a Vissza az útra visz
   const path = pathRoundEnd('lesson', correct, total, { retry: R.retry, lesson: R.lesson.id, round: R.kind, wasDone: wasPassed });
   const backLabel = path.active ? 'Vissza az útra' : 'Vissza a leckéhez';
-  const primary = missed.length ? ['courseQuizRetry()', `Hibáim újra · ${missed.length} kérdés`]
-    : !passed ? ['courseQuizAgain()', 'Új kör']
-    : nextKind ? [`courseQuizGo('${nextKind}')`, KIND_NAME[nextKind]]
-    : ['courseQuizBack()', backLabel];
+  // V13.173: a következő lépés (az úton az út Következő lépés gombja az egyetlen továbbvivő)
+  const step = path.active ? null : stepAction(next);
+  const retryBtn = ['courseQuizRetry()', `Hibáim újra · ${missed.length} kérdés`];
+  const againBtn = ['courseQuizAgain()', 'Új kör'];
+  const backBtn = ['courseQuizBack()', backLabel];
+  const primary = missed.length ? retryBtn : !passed ? againBtn : step || backBtn;
+  // az ellenőrző körnél a következő lépés ellenőrző köre ugyanaz, mint az Új kör
+  const sameAsAgain = b => b && b[0] === "courseQuizGo('check')" && R.kind === 'check';
   const quiet = [
-    primary[0] !== 'courseQuizAgain()' ? ['courseQuizAgain()', 'Új kör'] : null,
-    missed.length && passed && nextKind ? [`courseQuizGo('${nextKind}')`, KIND_NAME[nextKind]] : null,
-    primary[0] !== 'courseQuizBack()' ? ['courseQuizBack()', backLabel] : null
+    passed && step && step !== primary ? step : null,
+    primary !== againBtn && !sameAsAgain(primary) && !(passed && sameAsAgain(step)) ? againBtn : null,
+    primary !== backBtn ? backBtn : null
   ].filter(Boolean);
+  // a kiegészítő körök a blokkban (az úton nem: ott az út Következő lépése az egyetlen továbbvivő)
+  const extra = kinds.filter(k => k !== 'check').map(k => ({
+    name: KIND_NAME[k], onclick: `courseQuizGo('${k}')`, best: st?.extra[k]?.best ?? null, done: !!st?.extra[k]?.done
+  }));
   const set = R.kind === 'read' ? readingOf(R.lesson) : null;
   $('lq-body').innerHTML = `
     <div class="round-end gq-end lq-end">
@@ -357,6 +391,7 @@ function finish() {
         <div class="goal-bar" style="--p:${total ? correct / total : 0}"><div class="goal-bar-fill"></div></div>
       </section>
       <p class="lq-end-note">${escHtml(note)}</p>
+      ${lessonStatusHtml(st, path.active ? { words: false } : { extra })}
       <dl class="kpi-strip re-kpis">
         <div class="kpi"><dt class="kpi-label">Helyes</dt><dd class="kpi-value">${correct}</dd></div>
         <div class="kpi"><dt class="kpi-label">Hibás</dt><dd class="kpi-value">${total - correct}</dd></div>
@@ -374,8 +409,8 @@ function finish() {
         <ol class="lq-trans-list">${set.text.map(s => `<li><span class="lq-trans-ja" lang="ja">${ja(s.jp)}</span><span class="lq-trans-hu">${escHtml(s.hu)}</span></li>`).join('')}</ol>
       </section>` : ''}
       <div class="re-actions">
-        <button class="cta-learn cta-compact" onclick="${primary[0]}"><span class="cta-main">${primary[1]}</span></button>
-        ${quiet.map(([fn, label]) => `<button class="btn-quiet" onclick="${fn}">${label}</button>`).join('')}
+        <button class="cta-learn cta-compact" onclick="${primary[0]}"><span class="cta-main">${escHtml(primary[1])}</span></button>
+        ${quiet.map(([fn, label]) => `<button class="btn-quiet" onclick="${fn}">${escHtml(label)}</button>`).join('')}
       </div>
     </div>`;
   if (typeof window !== 'undefined') window.scrollTo(0, 0);
@@ -392,6 +427,23 @@ function courseQuizBack() {
   if (pathActive('lesson')) { showScreen('path'); return; } // V13.163: a tanulási útról indult
   showScreen(origin);
   if (_resume) _resume(key);
+}
+// V13.173: a következő lépés a kör végéről: a tananyag folytatása (az olvasó az első meg nem nyitott lapon), vagy a
+// következő lecke (az olvasó a legutóbbi lapján)
+function courseQuizContent() {
+  if (!R) return;
+  const { key, origin } = R;
+  R = null;
+  showScreen(origin);
+  if (_resume) _resume(key, 'unseen');
+}
+function courseQuizNextLesson() {
+  const key = R?.next?.kind === 'next' ? R.next.key : null;
+  if (key === null) return;
+  const { origin } = R;
+  R = null;
+  showScreen(origin);
+  if (_resume) _resume(key, null);
 }
 // Kilépés a kör közepén: a válaszok már a naplóban vannak; V13.172: a kör állása az eszközre kerül (folytatható)
 function quitCourseQuiz() {
@@ -534,6 +586,6 @@ if (typeof document !== 'undefined') {
 }
 
 export {
-  KIND_NAME as COURSE_ROUND_NAMES, ROUND_KINDS, canListen, courseQuizAgain, courseQuizBack, courseQuizGo, courseQuizNext, courseQuizPick, courseQuizPlay,
+  KIND_NAME as COURSE_ROUND_NAMES, ROUND_KINDS, canListen, courseQuizAgain, courseQuizBack, courseQuizContent, courseQuizGo, courseQuizNext, courseQuizNextLesson, courseQuizPick, courseQuizPlay,
   courseQuizRetry, courseQuizShowText, courseQuizSpeak, courseQuizState, quitCourseQuiz, readingOf, roundKinds, roundStat, runCourseRound, setCourseQuizResume
 };

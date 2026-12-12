@@ -3677,7 +3677,7 @@ button.dq-item:focus-visible { outline: 3px solid var(--primary-h); outline-offs
 @media (hover: hover) { .grammar-entry-btn:hover { border-color: var(--text-3); } }
 .gs-tabs button { min-height: 42px; font-size: 15px; }
 .gs-row { grid-template-columns: 28px minmax(0, 1fr) 16px; }
-.gs-row.is-read .lt-num { background: var(--primary-dim); color: var(--primary-h); }
+.gs-row.is-read .lt-num, .gs-row.is-mastered .lt-num { background: var(--primary-dim); color: var(--primary-h); }
 .gr-step.has-ruby .gr-pattern { line-height: 1.55; }
 .gr-step.has-ruby .gr-ja { line-height: 2.05; }
 .gr-pattern rt, .gr-ja rt, .gr-toc-pattern rt { color: var(--text-2); font-weight: 700; }
@@ -4170,6 +4170,57 @@ body.mode-kana[data-screen="dashboard"]:not([data-screen="practice"]):not([data-
   color: var(--text-2); font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums;
 }
 .cr-round-state.is-done { background: var(--success-bg); color: var(--success); }
+/* V13.173: a körök két csoportban az Ellenőrizd magad lapon */
+.cr-round-group { margin: 20px 0 0; font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
+.cr-round-group + .cr-round-list { margin-top: 8px; }
+
+/* V13.173: A lecke állapota (a kör végén, az Ellenőrizd magad lapon): tananyag, ellenőrzés, elsajátítva */
+.ls-block {
+  display: grid; gap: 10px; margin: 0; padding: 14px 16px 16px; border: 1px solid var(--border); border-radius: 18px;
+  background: var(--surface); text-align: left;
+}
+.cr-rounds .ls-block { margin-top: 12px; }
+.ls-block.is-mastered { border-color: color-mix(in oklab, var(--success) 45%, var(--border)); background: color-mix(in oklab, var(--success-bg) 55%, var(--surface)); }
+.ls-title { margin: 0; font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
+.ls-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ls-row { display: grid; grid-template-columns: 26px minmax(0, 1fr); align-items: start; gap: 10px; }
+.ls-mark {
+  width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--border);
+  background: var(--surface); color: var(--success);
+}
+.ls-row.is-done .ls-mark { border-color: transparent; background: var(--success-bg); }
+.ls-text { min-width: 0; display: grid; gap: 1px; padding-top: 2px; }
+.ls-text b { font-size: 15px; font-weight: 800; line-height: 1.3; color: var(--text); }
+.ls-text span { font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--text-2); overflow-wrap: anywhere; }
+.ls-row.is-done .ls-text span { color: var(--success); font-weight: 700; }
+.ls-go, .ls-words {
+  width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 14px;
+  border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--primary-h);
+  font: 800 15px 'Nunito', sans-serif; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: border-color 160ms var(--ease-out), transform 140ms var(--ease-out);
+}
+.ls-go svg, .ls-words svg { flex: none; }
+.ls-words { min-height: 44px; color: var(--text-2); font-size: 13px; font-weight: 700; }
+.ls-words svg { color: var(--text-3); }
+.ls-go:active, .ls-words:active, .ls-extra-btn:active { transform: scale(0.985); }
+.ls-extra { display: grid; gap: 6px; padding-top: 10px; border-top: 1px solid var(--border); }
+.ls-extra-label { margin: 0; font-size: 12px; font-weight: 800; color: var(--text-3); }
+.ls-extra-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.ls-extra-btn {
+  min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--border);
+  border-radius: 999px; background: var(--surface); color: var(--text); font: 800 14px 'Nunito', sans-serif; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; transition: border-color 160ms var(--ease-out), transform 140ms var(--ease-out);
+}
+.ls-extra-btn span {
+  display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 999px; background: var(--surface-2);
+  color: var(--text-2); font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums;
+}
+.ls-extra-btn.is-done span { background: var(--success-bg); color: var(--success); }
+@media (hover: hover) { .ls-go:hover, .ls-words:hover, .ls-extra-btn:hover { border-color: var(--primary-h); } }
+@media (prefers-reduced-motion: reduce) {
+  .ls-go, .ls-words, .ls-extra-btn { transition: none; }
+  .ls-go:active, .ls-words:active, .ls-extra-btn:active { transform: none; }
+}
 
 /* V13.149: a lecke körei (a nyelvtani kör keretén): kérdés, hallás, olvasmány, összesítő a fordítással */
 #screen-course-quiz .kq-wrap {

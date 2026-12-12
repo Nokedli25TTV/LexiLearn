@@ -18,6 +18,7 @@ import { showToast } from '../ui/toast.js';
 import { showQuestion } from './engine.js';
 import { closePausedRun } from './resume.js';
 import { grammarRowHtml } from '../features/grammar.js';
+import { registerLessonWordsLine } from '../features/lesson-status.js';
 import { grantRestore } from '../features/streak.js';
 import { moduleCardHtml } from '../ui/module-card.js';
 
@@ -96,6 +97,18 @@ function lessonStateLine(lesson) {
   if (r) return `Legutóbb ${r.pct}%, ${fmtDay(r.date)} · ${PASS_PCT}% kell a záráshoz`;
   return `Zárható · ${rd.total} ${unit} egyszer, vegyes kérdésekkel`;
 }
+
+// V13.173: a lecke állapota blokkban egy tájékoztató sor (a Lecke-zárás külön funkció marad, a lecke állapotához nem
+// kell): csak japán módban, a Dekiru-leckéknél, ha a leckének vannak szavai
+function lessonWordsLine(key) {
+  if (!hasLessonTest() || !Number.isInteger(key) || key < 1) return null;
+  const rd = lessonReadiness(key);
+  if (!rd.total) return null;
+  const r = lessonTestResult(key);
+  const close = isLessonClosed(key) ? `lezárva, ${r.best}%` : rd.ready ? 'zárható' : 'még nem zárható';
+  return { text: `A lecke szavai: ${rd.learned} / ${rd.total} megtanult · Lecke-zárás: ${close}`, lesson: key };
+}
+registerLessonWordsLine(lessonWordsLine);
 
 function testRowHtml(lesson) {
   if (lessonTestWords(lesson).length === 0) return '';

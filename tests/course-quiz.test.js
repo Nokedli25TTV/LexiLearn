@@ -75,23 +75,25 @@ it('a lecke körei: ellenőrző, hibák újra, hallás, olvasás, eredmény, el�
   key(win, 'Enter');
   for (let i = 2; i < 10; i++) { key(win, String(right() + 1)); key(win, 'Enter'); }
 
-  // Összesítő: 8 / 10, megvan; a két hiba a listában; Hibáim újra az első gomb; az eredmény a statisztikában
+  // Összesítő: 8 / 10, megvan; a két hiba a listában; Hibáim újra az első gomb; az eredmény a statisztikában.
+  // V13.173: a cím „Ellenőrzés teljesítve”; a csendes gombok közt a következő lépés (a tananyag még hiányzik), a
+  // hallás utáni kör a lecke állapota blokk kiegészítő gyakorlásában (tests/lesson-result.test.js)
   expect(doc.getElementById('screen-course-quiz').classList.contains('is-end')).toBe(true);
-  expect(body().querySelector('.re-title').textContent).toBe('Megvan a lecke');
+  expect(body().querySelector('.re-title').textContent).toBe('Ellenőrzés teljesítve');
   expect(body().querySelector('.goal-count').textContent).toBe('8 / 10 · 80%');
   expect(body().querySelectorAll('.lq-end-row')).toHaveLength(2);
   expect(body().querySelector('.re-actions .cta-learn').textContent).toBe('Hibáim újra · 2 kérdés');
-  expect([...body().querySelectorAll('.re-actions .btn-quiet')].map(b => b.textContent)).toEqual(['Új kör', 'Hallás utáni kör', 'Vissza a leckéhez']);
+  expect([...body().querySelectorAll('.re-actions .btn-quiet')].map(b => b.textContent)).toEqual(['A tananyag elolvasása', 'Új kör', 'Vissza a leckéhez']);
   expect(ja.globalStats.courseRounds.l4.check).toEqual({ best: 80, last: 80, n: 1, t: today, passed: today });
 
-  // Hibáim újra: a két kérdés; nem számít eredménynek; utána a következő kör a fő gomb
+  // Hibáim újra: a két kérdés; nem számít eredménynek; utána a következő lépés a fő gomb (V13.173: a tananyag)
   api.courseQuizRetry();
   expect(R().cards).toHaveLength(2);
   expect(body().querySelector('.kq-kind').textContent).toBe('4. lecke · Ellenőrzés · Hibáim újra');
   for (let i = 0; i < 2; i++) { api.courseQuizPick(right()); api.courseQuizNext(); }
   expect(body().querySelector('.re-title').textContent).toBe('Kijavítottad a hibáidat');
   expect(ja.globalStats.courseRounds.l4.check.n).toBe(1);
-  expect(body().querySelector('.re-actions .cta-learn').getAttribute('onclick')).toBe("courseQuizGo('listen')");
+  expect(body().querySelector('.re-actions .cta-learn').getAttribute('onclick')).toBe('courseQuizContent()');
 
   // Hallás utáni kör: lejátszás gomb, leírva csak kérésre; a válasz után az „Ezt hallottad”
   api.courseQuizGo('listen');
@@ -137,7 +139,8 @@ it('a lecke körei: ellenőrző, hibák újra, hallás, olvasás, eredmény, el�
   }
   expect(body().querySelector('.re-title').textContent).toBe('Megvan az olvasás');
   expect(body().querySelectorAll('.lq-trans-list li')).toHaveLength(l4.reading.text.length);
-  expect(body().querySelector('.re-actions .cta-learn').getAttribute('onclick')).toBe("courseQuizGo('listen')"); // a hallás még nincs meg
+  // V13.173: a fő gomb a lecke következő lépése (a tananyag még hiányzik); a hallás utáni kör kiegészítő gyakorlás
+  expect(body().querySelector('.re-actions .cta-learn').getAttribute('onclick')).toBe('courseQuizContent()');
 
   // Kilépés a kör közepén (Escape): vissza a leckéhez, a félbehagyott kör nem eredmény
   api.courseQuizAgain();

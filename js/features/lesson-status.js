@@ -14,8 +14,9 @@
 // gyakorlás: az eredményük látszik, de egyik állapothoz sem kell.
 // A visszaolvasott adatot mindig ellenőrizzük: a lecke azonosítója az indexben, a lecke kivonata (h) egyezik, a lapkulcsok
 // formája, a dátumok formája, a százalékok 0 és 100 között. Ami hibás, hiányzónak számít.
-import { todayKey } from '../core/dates.js';
+import { fmtDay, todayKey } from '../core/dates.js';
 import { appData } from '../core/state.js';
+import { escHtml } from '../core/util.js';
 import { courseId, courseKey, courseKeys, courseLabel, courseMeta } from './course.js';
 
 const COURSE_PASS = 60;   // a lecke köre ennyitől megvan
@@ -183,7 +184,72 @@ function lessonNextStep(st) {
   return next === null ? { kind: 'done', label: '' } : { kind: 'next', key: next, label: `Következő lecke: ${courseLabel(next)}` };
 }
 
+/* ── A lecke állapota: a közös blokk és a lista sora ───── */
+
+// A Lecke-zárás (a lecke szavainak zárása) tájékoztató sora: a lesson-test.js adja (így ez a modul nem függ tőle);
+// a függvény a lecke kulcsából { text, lesson } vagy null
+let _wordsLine = null;
+function registerLessonWordsLine(fn) { _wordsLine = typeof fn === 'function' ? fn : null; }
+
+const CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+const CHEVRON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>';
+
+// A három állapot sorai: { name, done, sub }
+function statusRows(st) {
+  const c = st.content;
+  const content = c.done ? `Végigolvastad · ${fmtDay(c.date)}`
+    : c.seen ? `${c.seen} / ${c.total} lap · minden lap és minden gyors kérdés kell`
+      : 'Minden lap és minden gyors kérdés kell';
+  const k = st.check;
+  const check = k.done ? `Megvan · legjobb köröd ${k.best}%`
+    : k.n ? `Legjobb köröd ${k.best ?? 0}% · ${COURSE_PASS}% kell`
+      : `Egy teljes ellenőrző kör, ${COURSE_PASS}%-tól megvan`;
+  const master = st.mastered ? `Megvan · ${fmtDay(st.masteredOn)}`
+    : st.masteryRound ? 'Az elsajátító kör megvan, már csak a tananyag hiányzik'
+      : k.done ? `${st.masterToday ? 'Ma' : 'Holnaptól'} jöhet egy legalább ${COURSE_MASTER}%-os ellenőrző kör`
+        : `Az ellenőrzés után egy későbbi napon egy legalább ${COURSE_MASTER}%-os kör`;
+  return [
+    { name: 'Tananyag', done: c.done, sub: content },
+    { name: 'Ellenőrzés', done: k.done, sub: check },
+    { name: 'Elsajátítva', done: st.mastered, sub: master }
+  ];
+}
+
+// A blokk. opts.heading: a cím eleme ('h2' a kör végén, 'h4' az olvasóban); opts.go: { onclick, label } a blokk saját
+// gombja (az olvasóban a Tananyag folytatása); opts.extra: a kiegészítő körök [{ name, onclick, best, done }];
+// opts.words: false, ha a Lecke-zárás sora nem kell (a tanulási út köre után)
+function lessonStatusHtml(st, opts = {}) {
+  if (!st) return '';
+  const h = opts.heading === 'h4' ? 'h4' : 'h2';
+  const rows = statusRows(st).map(r => `
+      <li class="ls-row${r.done ? ' is-done' : ''}">
+        <span class="ls-mark" aria-hidden="true">${r.done ? CHECK : ''}</span>
+        <span class="ls-text"><b>${r.name}</b><span>${escHtml(r.sub)}</span></span>
+      </li>`).join('');
+  const extra = (opts.extra || []).map(x => `<button type="button" class="ls-extra-btn${x.done ? ' is-done' : ''}" onclick="${x.onclick}">${escHtml(x.name)} <span>${x.best === null || x.best === undefined ? 'még nincs' : `${x.done ? CHECK : ''}${x.best}%`}</span></button>`).join('');
+  const words = opts.words !== false && _wordsLine ? _wordsLine(st.key) : null;
+  return `
+    <section class="ls-block${st.mastered ? ' is-mastered' : ''}" aria-label="A lecke állapota">
+      <${h} class="ls-title">A lecke állapota</${h}>
+      <ul class="ls-list">${rows}
+      </ul>
+      ${opts.go ? `<button type="button" class="ls-go" onclick="${opts.go.onclick}">${escHtml(opts.go.label)}${CHEVRON}</button>` : ''}
+      ${extra ? `<div class="ls-extra"><p class="ls-extra-label">Kiegészítő gyakorlás · nem kötelező</p><div class="ls-extra-row">${extra}</div></div>` : ''}
+      ${words ? `<button type="button" class="ls-words" onclick="closeGrammar();openLessonTests(${Number(words.lesson)})"><span>${escHtml(words.text)}</span>${CHEVRON}</button>` : ''}
+    </section>`;
+}
+
+// Egy sor a leckék listájához (a legfontosabb állapot); null, ha még semmi nincs
+function lessonStatusLine(st) {
+  if (!st) return null;
+  if (st.mastered) return `Elsajátítva · ${fmtDay(st.masteredOn)}`;
+  if (st.check.done) return st.content.done ? `Ellenőrizve · az elsajátításhoz még egy ${COURSE_MASTER}%-os kör` : 'Ellenőrizve · a tananyag még hiányzik';
+  if (st.content.done) return 'Tananyag megvan · jöhet az ellenőrző kör';
+  if (st.content.seen) return `${st.content.seen} / ${st.content.total} lap`;
+  return null;
+}
+
 export {
-  COURSE_MASTER, COURSE_PASS, SEEN_KEY as COURSE_SEEN_KEY, courseContentDay, firstUnseenLap, lessonId as courseLessonId, lessonNextStep, lessonStatus, lessonStatuses,
-  nextLessonKey, noteLapSeen, readSeenAll as readCourseSeen, seenEntry as courseSeenEntry
+  COURSE_MASTER, COURSE_PASS, SEEN_KEY as COURSE_SEEN_KEY, courseContentDay, firstUnseenLap, lessonId as courseLessonId, lessonNextStep, lessonStatus, lessonStatusHtml,
+  lessonStatusLine, lessonStatuses, nextLessonKey, noteLapSeen, readSeenAll as readCourseSeen, registerLessonWordsLine, seenEntry as courseSeenEntry
 };

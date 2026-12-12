@@ -3,6 +3,9 @@
 // nem szereplő N3 szerkezetek témakörönként) és Leckék (V13.148: a NihonCore tananyaga: előkészítő lecke, a
 // Dekiru 48 leckéje könyvenként, 8 kiegészítő lecke). Minden sor egy egységet nyit a lapozó olvasóban
 // (grammar.js); a Befejezés után a sor elolvasottként látszik a dátummal.
+// V13.173: a leckék sorában a lecke állapota (lesson-status.js): az elsajátított lecke zöld pipát kap, a többinél a
+// legfontosabb állapot egy sorban (Ellenőrizve, Tananyag megvan, X / Y lap). A régi elolvasva dátum a leckéknél nem
+// számít teljesítésnek. A fejlécben az elsajátított és az ellenőrzött leckék száma.
 // A választott fül módonként a gyakorlás beállításai közt mentődik (a Leckék fül kulcsa a régi 'dekiru').
 import { fmtDay } from '../core/dates.js';
 import { currentMode, state } from '../core/state.js';
@@ -13,6 +16,7 @@ import { renderLessonTools } from '../practice/lesson-test.js';
 import { openPracticeModules, showScreen } from '../ui/screens.js';
 import { prefetchCourse } from './course.js';
 import { grammarLessons, grammarN3Topics, grammarOf, grammarReadOn, grammarSummary, plainText } from './grammar.js';
+import { lessonStatusLine, lessonStatuses } from './lesson-status.js';
 import { practicePanelHtml, unitPracticeLine } from './grammar-practice.js';
 
 const TABS = ['n3', 'dekiru'];
@@ -41,23 +45,28 @@ function setGrammarTab(tab) {
   document.getElementById(`gs-tab-${tab}`)?.focus({ preventScroll: true });
 }
 
-// Egy egység sora: bal oldalt a sorszám (elolvasva zöld pipa), középen a cím és az állapot, a végén chevron
-function rowHtml(key, num) {
+// Egy egység sora: bal oldalt a sorszám (elolvasva, a leckénél elsajátítva zöld pipa), középen a cím és az állapot, a
+// végén chevron. st: a lecke állapota (V13.173; az N3 témakörnél nincs)
+function rowHtml(key, num, st = null) {
   const g = grammarOf(key);
-  const read = grammarReadOn(key);
+  const line = st ? lessonStatusLine(st) : null;
+  const read = st ? null : grammarReadOn(key);
+  const done = st ? st.mastered : !!read;
   const n = `${g.points.length} szerkezet`;
   const arg = typeof key === 'string' ? `'${key}'` : key;
   const prac = unitPracticeLine(key); // V13.141: „3 / 7 begyakorolva”
   // a japán minták a cím alatt; ahol nincs japán minta (az előkészítő lecke), a lecke célja
   const patterns = g.points.map(p => plainText(p.pattern)).filter(p => JA.test(p));
-  const sub = read
-    ? `<span>Elolvasva · ${escHtml(fmtDay(read))} · ${prac || n}</span>`
-    : patterns.length
-      ? `<span>${n} · <span lang="ja">${escHtml(patterns.join('　'))}</span></span>`
-      : `<span>${n} · ${escHtml(g.lead || '')}</span>`;
+  const sub = line
+    ? `<span>${escHtml(line)} · ${prac || n}</span>`
+    : read
+      ? `<span>Elolvasva · ${escHtml(fmtDay(read))} · ${prac || n}</span>`
+      : patterns.length
+        ? `<span>${n} · <span lang="ja">${escHtml(patterns.join('　'))}</span></span>`
+        : `<span>${n} · ${escHtml(g.lead || '')}</span>`;
   return `
-    <li><button class="lt-row gs-row${read ? ' is-read' : ''}" onclick="openGrammar(${arg})">
-      <span class="lt-num${!read && JA.test(num) ? ' is-ja" lang="ja' : ''}">${read ? CHECK : escHtml(String(num))}</span>
+    <li><button class="lt-row gs-row${read ? ' is-read' : ''}${st?.mastered ? ' is-mastered' : ''}" onclick="openGrammar(${arg})">
+      <span class="lt-num${!done && JA.test(num) ? ' is-ja" lang="ja' : ''}">${done ? CHECK : escHtml(String(num))}</span>
       <span class="lt-main"><b>${escHtml(g.title)}</b>${sub}</span>
       ${CHEVRON}
     </button></li>`;
@@ -90,11 +99,13 @@ function renderGrammarScreen() {
   }
   const lessons = grammarLessons();
   const groups = BOOKS.map(b => ({ ...b, lessons: lessons.filter(k => grammarOf(k).book === b.book) })).filter(b => b.lessons.length);
-  setHtml('gs-sub', `<span><b>${s.dekiru.read}</b> / ${s.dekiru.units} lecke elolvasva</span><span>${s.dekiru.points} szerkezet</span>`);
+  setHtml('gs-sub', `<span><b>${s.dekiru.mastered}</b> / ${s.dekiru.units} lecke elsajátítva</span><span>${s.dekiru.checked} ellenőrizve</span><span>${s.dekiru.points} szerkezet</span>`);
+  // V13.173: a leckék állapota egyszerre (a lapkövetés egyszer olvasódik be)
+  const sts = new Map(lessonStatuses(lessons).map((st, i) => [lessons[i], st]));
   // V13.172: a lecke félbehagyott köre (bármelyik leckéé) a Leckék fül tetején
   setHtml('gs-body', roundResumeHtml('lesson') + practicePanelHtml('dekiru') + groups.map(g => `
     <h2 class="detail-title">${g.name}</h2>
-    <ul class="lt-list">${g.lessons.map(k => rowHtml(k, grammarOf(k).badge || k)).join('')}</ul>`).join(''));
+    <ul class="lt-list">${g.lessons.map(k => rowHtml(k, grammarOf(k).badge || k, sts.get(k) || null)).join('')}</ul>`).join(''));
   // a leckék a háttérben letöltődnek (offline olvasáshoz)
   prefetchCourse();
 }

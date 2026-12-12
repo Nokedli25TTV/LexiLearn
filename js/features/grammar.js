@@ -27,7 +27,7 @@ import { romajiOn, romajiToggleHtml } from './course-text.js';
 import { runCourseRound, setCourseQuizResume } from './course-quiz.js';
 import { moduleCardHtml } from '../ui/module-card.js';
 import { showToast } from '../ui/toast.js';
-import { courseContentDay, firstUnseenLap, noteLapSeen } from './lesson-status.js';
+import { courseContentDay, firstUnseenLap, lessonStatuses, noteLapSeen } from './lesson-status.js';
 
 const CHEVRON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>';
 const BACK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>';
@@ -134,14 +134,19 @@ function practicableInUnit(key) {
 }
 
 // Összesítés a belépő sorhoz és a Nyelvtan képernyő fejlécéhez (dekiru: a leckék gyűjteménye)
+// V13.173: a leckéknél a lecke állapota számít (lesson-status.js): elsajátítva, ellenőrizve, tananyag teljesítve; a régi
+// elolvasva dátum (grammarRead) a leckéknél nem számít teljesítésnek. Az N3 témaköröknél marad az elolvasva.
 function grammarSummary() {
   const n3 = grammarN3Topics();
   const dekiru = grammarLessons();
-  const count = keys => keys.filter(k => grammarReadOn(k)).length;
   const points = keys => keys.reduce((n, k) => n + grammarOf(k).points.length, 0);
+  const st = lessonStatuses(dekiru).filter(Boolean);
   return {
-    n3: { units: n3.length, read: count(n3), points: points(n3) },
-    dekiru: { units: dekiru.length, read: count(dekiru), points: points(dekiru) }
+    n3: { units: n3.length, read: n3.filter(k => grammarReadOn(k)).length, points: points(n3) },
+    dekiru: {
+      units: dekiru.length, points: points(dekiru),
+      mastered: st.filter(x => x.mastered).length, checked: st.filter(x => x.check.done).length, content: st.filter(x => x.content.done).length
+    }
   };
 }
 
@@ -162,8 +167,8 @@ function grammarRowHtml(lesson) {
 function grammarEntryHtml() {
   if (currentMode !== 'japanese') return '';
   const s = grammarSummary();
-  const part = (name, x) => `${name}: ${x.read} / ${x.units}`;
-  const sub = `Elolvasva · ${s.n3.units ? `${part('N3', s.n3)} · ` : ''}${part('Leckék', s.dekiru)}`;
+  // V13.173: „N3: 1 / 17 elolvasva · Leckék: 2 / 57 elsajátítva”
+  const sub = `${s.n3.units ? `N3: ${s.n3.read} / ${s.n3.units} elolvasva · ` : ''}Leckék: ${s.dekiru.mastered} / ${s.dekiru.units} elsajátítva`;
   // V13.154: modulkártya (a NihonCore Modulok oldalának mintájára)
   return moduleCardHtml({
     cls: 'grammar-entry-btn', onclick: 'openGrammarScreen()', icon: '文', tone: 'green', phase: 'Mondatszintű nyelvtan', title: 'Nyelvtan',
@@ -500,7 +505,7 @@ function startCourseRound(key, kind) {
   if (isGrammarOpen()) closeGrammar();
   return runCourseRound(lesson, kind, origin);
 }
-setCourseQuizResume(key => openGrammar(key, 'rounds'));
+setCourseQuizResume((key, step = 'rounds') => openGrammar(key, step)); // V13.173: a lap is megadható ('unseen', null)
 
 // V13.172: a lecke félbehagyott köre az olvasó Ellenőrizd magad lapjáról: Folytatom (az olvasó bezárul, a kör ott
 // folytatódik, ahol abbamaradt) és Elvetem (a lap újrarajzolódik)

@@ -36,7 +36,7 @@ it('Modulok nézet: kártyák, színek, sorrend, visszaút a Modulok nézetbe', 
     expect(text(c)).not.toMatch(/—|!/);
   });
   expect(text(mods)).not.toMatch(/—|!/);
-  expect(text(cards[0].querySelector('.module-meta'))).toBe('Elolvasva · N3: 0 / 17 · Leckék: 0 / 57');
+  expect(text(cards[0].querySelector('.module-meta'))).toBe('N3: 0 / 17 elolvasva · Leckék: 0 / 57 elsajátítva'); // V13.173
   expect(text(cards[1].querySelector('.module-meta'))).toBe('JLPT N5–N3 · 283 minta');
   expect(text(cards[3].querySelector('.module-meta'))).toBe('JLPT N5 · 8 ige');
   expect(text(cards[7].querySelector('.module-meta'))).toBe('JLPT N5–N3 · 1692 mondat');

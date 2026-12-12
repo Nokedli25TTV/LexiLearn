@@ -12,6 +12,9 @@
 //     nyitja (exam/practice.js); az eredménye akárhonnan indult, a lépéshez számít.
 //   · V13.172: az útról indított félbehagyott körök az út képernyőjének tetején (Félbehagyott kör · Tanulási út · a
 //     lépés címe, Folytatom / Elvetem; core/round-runs.js). A folytatás a lépés munkamenetében fut tovább.
+//   · V13.173: a lecke ellenőrző lépésének sorában a lecke állapota is (Elsajátítva, illetve Tananyag megvan); ha a
+//     tananyag megvan, de az ellenőrzés még nem, a lépés az olvasó Ellenőrizd magad lapján nyílik. A lépés kész-szabálya
+//     nem változik (az ellenőrző kör 60%-tól).
 import { pausedRounds, roundResumeHtml } from '../core/round-runs.js';
 import { currentMode } from '../core/state.js';
 import { saveStats } from '../core/storage.js';
@@ -19,6 +22,7 @@ import { escHtml } from '../core/util.js';
 import { courseKey, loadCourseLesson } from '../features/course.js';
 import { runCourseRound } from '../features/course-quiz.js';
 import { openGrammar } from '../features/grammar.js';
+import { lessonStatus } from '../features/lesson-status.js';
 import { loadPatterns, startPatternsRound } from '../patterns/practice.js';
 import { loadSentences, startSentenceRound } from '../sentence/practice.js';
 import { startConjRound } from '../conj/practice.js';
@@ -143,6 +147,10 @@ function stepRowHtml(r, v) {
   else if (isNext) meta.push('Következő lépés');
   else if (r.skipped) meta.push('Átugorva: már olvasod a kanát');
   else if (r.optional) meta.push('Nem kötelező');
+  // V13.173: a lecke állapota az ellenőrző lépésnél
+  const st = s.module === 'lesson' && s.round === 'check' ? lessonStatus(s.lesson) : null;
+  if (st?.mastered) meta.push('Elsajátítva');
+  else if (st && !r.done && st.content.done) meta.push('Tananyag megvan');
   if (!r.done && r.best !== null) meta.push(`legjobb köröd ${pct(r.best)}`);
   else if (!r.done && !r.skipped && !r.optional) meta.push(`${Math.round(PATH_PASS * 100)}% kell`);
   return `
@@ -229,7 +237,11 @@ const LAUNCH = {
   lesson(step) {
     const key = courseKey(step.lesson);
     if (key === null) return false;
-    if (step.round === 'check') return openGrammar(key);
+    if (step.round === 'check') {
+      // V13.173: ha a tananyag megvan, de az ellenőrzés még nem, egyből az Ellenőrizd magad lapra
+      const st = lessonStatus(key);
+      return openGrammar(key, st && st.content.done && !st.check.done ? 'rounds' : undefined);
+    }
     return loadCourseLesson(key).then(lesson => runCourseRound(lesson, step.round, 'path'), () => { loadFail(); return false; });
   },
   kana(step) {

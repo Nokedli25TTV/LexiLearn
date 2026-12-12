@@ -5,6 +5,8 @@
 // (a szabály: minta, magyarázat, táblák, „Jó tudni”; a példák: példamondatok, „Gyakori hiba”, „Figyelj”) és egy
 // gyors kérdés, végül Hasznos kifejezések, Szavak a leckéhez, Jó tudni Japánról és A lecke egy pillantásra.
 // V13.149: az utolsó lap az „Ellenőrizd magad”: a lecke körei (course-quiz.js) és a szerkezetek gyakorlása.
+// V13.173: a lap tetején a lecke állapota (lesson-status.js); a körök két csoportban: a lecke ellenőrzése (az ellenőrző
+// kör) és a kiegészítő gyakorlás (hallás utáni kör, olvasás, szerkezetek gyakorlása), ami egyik állapothoz sem kötelező.
 // A gyors kérdésre válaszolni kell a továbblépéshez; a válasz a japán napi naplóba kerül. A romaji a
 // példák, a párbeszéd és a szavak alatt egy kapcsolóval jelenik meg (alapból rejtve, mint az ismétlésben).
 import { todayKey } from '../core/dates.js';
@@ -17,6 +19,7 @@ import { setTtsOnEnd, speakWord } from '../practice/tts.js';
 import { courseKey, courseLabel, courseMeta } from './course.js';
 import { COURSE_ROUND_NAMES, readingOf, roundKinds, roundStat } from './course-quiz.js';
 import { hasJa, ja, plain, rich, say, shuffle } from './course-text.js';
+import { firstUnseenLap, lessonStatus, lessonStatusHtml } from './lesson-status.js';
 
 const SPEAKER = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
 const PLAY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L8.5 4.64A1 1 0 0 0 7 5.5z"/></svg>';
@@ -223,7 +226,8 @@ const ROUND_ICON = {
 };
 
 // V13.149: Ellenőrizd magad: a lecke körei (ellenőrző, hallás utáni, olvasás) az eddigi legjobb eredménnyel,
-// és a szerkezetek gyakorlása (a nyelvtan gyakorlás köre a lecke szerkezeteiből)
+// és a szerkezetek gyakorlása (a nyelvtan gyakorlás köre a lecke szerkezeteiből). V13.173: fölöttük a lecke állapota;
+// ha a tananyag hiányzik, egy gomb az első meg nem nyitott lapra visz
 function roundsHtml(lesson, practice) {
   const key = courseKey(lesson.id);
   const arg = typeof key === 'number' ? key : `'${key}'`;
@@ -244,15 +248,29 @@ function roundsHtml(lesson, practice) {
       <span class="cr-round-text"><b>${name}</b><span>${sub}</span></span>
       ${end}
     </button></li>`;
+  const st = lessonStatus(lesson.id);
+  const laps = _ctx?.laps || [];
+  const unseen = st && !st.content.done ? firstUnseenLap(lesson.id, laps.filter(l => l.kind !== 'rounds').map(l => l.id)) : null;
+  const at = unseen ? laps.findIndex(l => l.id === unseen) : -1;
+  const go = at >= 0 ? { onclick: `grammarGo(${at})`, label: st.content.seen ? `Tananyag folytatása · ${st.content.seen} / ${st.content.total} lap` : 'A tananyag elolvasása' } : null;
+  const extra = [
+    ...roundKinds(lesson).filter(k => k !== 'check').map(k => row(`startCourseRound(${arg}, '${k}')`, ROUND_ICON[k], COURSE_ROUND_NAMES[k], subs[k], stateOf(k))),
+    practice ? row(`practiceGrammarUnit(${arg})`, ROUND_ICON.practice, 'Szerkezetek gyakorlása', `${practice} szerkezet a példamondatokban: jelentés és kiegészítés`, CHEVRON) : ''
+  ].join('');
   return `
     <article class="gr-step cr-lap cr-rounds has-ruby">
       <h3 class="cr-h">Ellenőrizd magad</h3>
+      ${lessonStatusHtml(st, { heading: 'h4', go })}
       <p class="cr-scene">Minden kör más kérdéseket hoz; 60%-tól megvan. A válaszok a napi naplóba kerülnek.</p>
       ${roundResumeHtml('lesson', { only: run => run.resume?.lesson === lesson.id, go: 'resumeLessonRound()', drop: 'discardLessonRound()', idSuffix: '-reader' })}
+      <h4 class="cr-round-group">A lecke ellenőrzése</h4>
       <ul class="cr-round-list">
-        ${roundKinds(lesson).map(k => row(`startCourseRound(${arg}, '${k}')`, ROUND_ICON[k], COURSE_ROUND_NAMES[k], subs[k], stateOf(k))).join('')}
-        ${practice ? row(`practiceGrammarUnit(${arg})`, ROUND_ICON.practice, 'Szerkezetek gyakorlása', `${practice} szerkezet a példamondatokban: jelentés és kiegészítés`, CHEVRON) : ''}
+        ${row(`startCourseRound(${arg}, 'check')`, ROUND_ICON.check, COURSE_ROUND_NAMES.check, subs.check, stateOf('check'))}
       </ul>
+      ${extra ? `
+      <h4 class="cr-round-group">Kiegészítő gyakorlás · nem kötelező</h4>
+      <ul class="cr-round-list">${extra}
+      </ul>` : ''}
     </article>`;
 }
 
