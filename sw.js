@@ -39,6 +39,7 @@ const STATIC_ASSETS = [
   './js/features/course-reader.js', // V13.148
   './js/features/course-quiz.js', // V13.149
   './js/features/course-text.js', // V13.149
+  './js/features/lesson-status.js', // V13.173
   './js/features/bookmarks.js',
   './js/goal/jlpt.js',
   './js/goal/radical-path.js',

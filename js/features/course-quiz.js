@@ -29,10 +29,11 @@ import { showScreen } from '../ui/screens.js';
 import { pathActive, pathRoundEnd } from '../path/session.js';
 import { courseKey, courseLabel, courseMeta, loadCourseLesson, loadedCourseLesson } from './course.js';
 import { hasJa, ja, rich, romajiOn, romajiToggleHtml, say, shuffle } from './course-text.js';
+import { COURSE_MASTER, COURSE_PASS } from './lesson-status.js';
 
 const ROUND = 10;
 const OWN_PER_ROUND = 6;
-const PASS = 60;
+const PASS = COURSE_PASS; // V13.173: a közös érték (lesson-status.js)
 const ROUND_KINDS = ['check', 'listen', 'read'];
 const KIND_NAME = { check: 'Ellenőrző kör', listen: 'Hallás utáni kör', read: 'Olvasás' };
 const KIND_TAG = { check: 'Ellenőrzés', listen: 'Hallás', read: 'Olvasás' };
@@ -126,12 +127,24 @@ const roundKinds = lesson => ROUND_KINDS.filter(k => (k === 'listen' ? canListen
 /* ── Eredmények (japán statisztika) ─────────────────────── */
 
 const roundStat = (lessonId, kind) => (currentMode === 'japanese' && state.globalStats?.courseRounds?.[lessonId]?.[kind]) || null;
+// V13.173: az ellenőrző körnél m: az elsajátító kör napja (legalább 80%, az első sikeres körnél későbbi napon); egyszer
+// íródik, és megmarad. A régi bejegyzésnél a legutóbbi kör is igazolhatja (ugyanez a feltétel), ezt is megőrzi.
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+function masteryOf(prev, pct, today) {
+  const passed = DAY.test(prev.passed || '') ? prev.passed : null;
+  if (!passed) return null;
+  if (DAY.test(prev.m || '') && prev.m > passed) return prev.m;
+  if (typeof prev.last === 'number' && prev.last >= COURSE_MASTER && DAY.test(prev.t || '') && prev.t > passed) return prev.t;
+  return pct >= COURSE_MASTER && today > passed ? today : null;
+}
 function recordRound(lessonId, kind, pct) {
   if (currentMode !== 'japanese' || !state.globalStats) return;
   const all = { ...(state.globalStats.courseRounds || {}) };
   const mine = { ...(all[lessonId] || {}) };
   const prev = mine[kind] || {};
-  mine[kind] = { best: Math.max(prev.best || 0, pct), last: pct, n: (prev.n || 0) + 1, t: todayKey(), passed: prev.passed || (pct >= PASS ? todayKey() : null) };
+  const today = todayKey();
+  const m = kind === 'check' ? masteryOf(prev, pct, today) : null;
+  mine[kind] = { best: Math.max(prev.best || 0, pct), last: pct, n: (prev.n || 0) + 1, t: today, passed: prev.passed || (pct >= PASS ? today : null), ...(m ? { m } : {}) };
   all[lessonId] = mine;
   state.globalStats.courseRounds = all;
   saveStats();

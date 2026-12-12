@@ -31,11 +31,13 @@ it('a lecke körei: ellenőrző, hibák újra, hallás, olvasás, eredmény, el�
   expect(api.grammarReaderState().laps[api.grammarStepIndex()].kind).toBe('rounds');
   expect(api.grammarReadOn(4)).toBeNull();
 
-  // Ellenőrző kör: az olvasó bezárul, a lecke elolvasott; 10 kérdés, 6 saját, 4 a példákból
+  // Ellenőrző kör: az olvasó bezárul; 10 kérdés, 6 saját, 4 a példákból. V13.173: a kör indítása már nem jelöli
+  // elolvasottnak a leckét, és a tananyag sem lesz teljesített (azt csak a lapkövetés igazolja)
   expect(api.startCourseRound(4, 'check')).toBe(true);
   expect(doc.body.dataset.screen).toBe('coursequiz');
   expect(api.isGrammarOpen()).toBe(false);
-  expect(api.grammarReadOn(4)).toBe(today);
+  expect(api.grammarReadOn(4)).toBeNull();
+  expect(api.lessonStatus(4).content.done).toBe(false);
   expect(R().cards).toHaveLength(10);
   const own = R().cards.filter(c => !c.q.gen);
   expect(own).toHaveLength(6);

@@ -183,12 +183,16 @@ it('lecke sor a Gyakorlás fülön, betöltés, lapok, gyors kérdés, tartalom,
   expect(doc.getElementById('gr-toc').hidden).toBe(true);
   expect(modal.classList.contains('open')).toBe(true);
 
-  // Befejezés: bezárja az olvasót, a lecke elolvasott
+  // Befejezés: bezárja az olvasót. V13.173: a lecke tananyaga nem teljesített, mert a Tartalomból ugrottunk ide (több lap
+  // és gyors kérdés kimaradt); a régi elolvasva jelölés sem íródik (a teljesítés: tests/lesson-content-done.test.js)
   expect(api.grammarReadOn(4)).toBeNull();
   api.grammarStep(1);
   expect(modal.classList.contains('open')).toBe(false);
   expect(doc.documentElement.classList.contains('gr-lock')).toBe(false);
-  expect(api.grammarReadOn(4)).toBe(api.todayKey());
+  expect(api.grammarReadOn(4)).toBeNull();
+  expect(api.lessonStatus(4).content.done).toBe(false);
+  expect(api.lessonStatus(4).content.seen).toBeGreaterThan(0);
+  expect(api.lessonStatus(4).content.seen).toBeLessThan(api.lessonStatus(4).content.total);
 
   // Folytatás: a lecke a legutóbbi lapján nyílik; a befejezett lecke elölről; a szerkezet a szabály lapján
   await api.openGrammar(1);

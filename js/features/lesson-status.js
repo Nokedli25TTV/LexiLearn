@@ -1,0 +1,189 @@
+// LexiLearn – features/lesson-status.js (V13.173)
+// A lecke állapota: három külön állapot, mindegyik a saját adatából.
+//   · Tananyag teljesítve: a lecke minden tartalmi lapját legalább egyszer megnyitottad (bármilyen sorrendben), és minden
+//     gyors kérdésre válaszoltál; az „Ellenőrizd magad” lap nem számít bele. Ezt csak a lapkövetés igazolja: a megnyitott
+//     lapok kulcsai az eszközön (lexi_course_seen_v1), és amikor az utolsó hiányzó lap is megvan, a teljesítés napja a
+//     japán statisztikába kerül (globalStats.courseContent[leckeId], szinkronizál). Ezt a mezőt csak a lapkövetés írja.
+//     A régi globalStats.grammarRead dátumok megmaradnak, de nem számítanak tananyag-teljesítésnek (a régi kódban a kör
+//     indítása is elolvasottnak jelölhetett).
+//   · Ellenőrzés teljesítve: egy teljes ellenőrző kör legalább 60%-kal (courseRounds[leckeId].check.passed).
+//   · Lecke elsajátítva: tananyag és ellenőrzés teljesítve, és az első sikeres ellenőrzésnél későbbi napon egy legalább
+//     80%-os teljes ellenőrző kör (courseRounds[leckeId].check.m, a kör napja). A régebbi eredményeknél a legutóbbi kör is
+//     igazolhatja: ha legalább 80%-os volt, és későbbi napon, mint az első sikeres.
+// Egyik állapot sem vész el egy gyengébb kör után. A hallás utáni kör, az olvasás és a szerkezetek gyakorlása kiegészítő
+// gyakorlás: az eredményük látszik, de egyik állapothoz sem kell.
+// A visszaolvasott adatot mindig ellenőrizzük: a lecke azonosítója az indexben, a lecke kivonata (h) egyezik, a lapkulcsok
+// formája, a dátumok formája, a százalékok 0 és 100 között. Ami hibás, hiányzónak számít.
+import { todayKey } from '../core/dates.js';
+import { appData } from '../core/state.js';
+import { courseId, courseKey, courseKeys, courseLabel, courseMeta } from './course.js';
+
+const COURSE_PASS = 60;   // a lecke köre ennyitől megvan
+const COURSE_MASTER = 80; // az elsajátító kör
+const SEEN_KEY = 'lexi_course_seen_v1';
+const MAX_LAPS = 200;
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const LAP_ID = /^[a-z]+(?:-[a-z]+)?(?::\d{1,2})?$/;
+
+const own = (o, k) => !!o && typeof o === 'object' && Object.prototype.hasOwnProperty.call(o, k);
+const dateOf = v => (typeof v === 'string' && DATE.test(v) ? v : null);
+const pctOf = v => (typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 100 ? v : null);
+const isPlain = o => !!o && typeof o === 'object' && !Array.isArray(o);
+
+// A lecke azonosítója ('l4', 'l0', 'k1'): csak az index leckéi; a kulcs (4, 'k1') is elfogadott
+function lessonId(key) {
+  const k = courseKey(key);
+  return k === null ? null : courseId(k);
+}
+const validId = id => typeof id === 'string' && lessonId(id) === id;
+
+/* ── Lapkövetés (az eszközön) ───────────────────────────── */
+
+function readSeenAll() {
+  try {
+    const o = JSON.parse(localStorage.getItem(SEEN_KEY) || '{}');
+    return isPlain(o) ? o : {};
+  } catch (e) { return {}; }
+}
+
+// Egy lecke bejegyzése ellenőrizve: { n, s, d } (n: a tartalmi lapok száma a mentéskor, s: a megnyitott lapok kulcsai,
+// d: a teljesítés napja). null, ha nincs, vagy ha bármi nem stimmel (más lecke, közben frissült lecke, hibás forma).
+function seenEntry(id, all = readSeenAll()) {
+  const meta = validId(id) ? courseMeta(id) : null;
+  if (!meta || !own(all, id)) return null;
+  const e = all[id];
+  if (!isPlain(e) || (e.h ?? null) !== (meta.h ?? null)) return null;
+  if (!Number.isInteger(e.n) || e.n < 1 || e.n > MAX_LAPS || !Array.isArray(e.s) || e.s.length > MAX_LAPS) return null;
+  if (!e.s.every(x => typeof x === 'string' && LAP_ID.test(x))) return null;
+  const s = [...new Set(e.s)];
+  if (s.length > e.n) return null;
+  const d = dateOf(e.d);
+  return { n: e.n, s, d: d && s.length === e.n ? d : null };
+}
+
+function writeSeenAll(all, id, entry) {
+  const out = {};
+  Object.keys(all).forEach(k => {
+    if (k === id) return;
+    const e = seenEntry(k, all);
+    if (e) out[k] = { h: courseMeta(k).h ?? null, n: e.n, s: e.s, ...(e.d ? { d: e.d } : {}) };
+  });
+  out[id] = entry;
+  try { localStorage.setItem(SEEN_KEY, JSON.stringify(out)); } catch (e) { /* privát mód: a haladás most nem marad meg */ }
+}
+
+// Az olvasó hívja minden megjelenített tartalmi lapnál (a gyors kérdésnél csak a válasz után). required: a lecke
+// tartalmi lapjainak kulcsai (az Ellenőrizd magad nélkül). Vissza: { seen, total, done, date, now } (now: most lett
+// teljes), vagy null, ha a hívás nem érvényes.
+function noteLapSeen(key, lapId, required) {
+  const id = lessonId(key);
+  const meta = id ? courseMeta(id) : null;
+  if (!meta || typeof lapId !== 'string' || !LAP_ID.test(lapId) || !Array.isArray(required)) return null;
+  const req = [...new Set(required.filter(x => typeof x === 'string' && LAP_ID.test(x)))];
+  if (!req.length || req.length > MAX_LAPS || !req.includes(lapId)) return null;
+  const all = readSeenAll();
+  const prev = seenEntry(id, all);
+  // a teljesített lecke teljesített marad (amíg a lecke kivonata ugyanaz)
+  if (prev?.d) return { seen: prev.n, total: prev.n, done: true, date: prev.d, now: false };
+  const s = prev ? prev.s.filter(x => req.includes(x)) : [];
+  if (!s.includes(lapId)) s.push(lapId);
+  const date = req.every(x => s.includes(x)) ? todayKey() : null;
+  writeSeenAll(all, id, { h: meta.h ?? null, n: req.length, s, ...(date ? { d: date } : {}) });
+  return { seen: s.length, total: req.length, done: !!date, date, now: !!date };
+}
+
+// Az első még meg nem nyitott tartalmi lap kulcsa (a „Tananyag folytatása” ide visz); null, ha mind megvan
+function firstUnseenLap(key, required) {
+  const e = seenEntry(lessonId(key));
+  if (e?.d) return null;
+  const seen = new Set(e ? e.s : []);
+  return (Array.isArray(required) ? required : []).find(x => !seen.has(x)) ?? null;
+}
+
+/* ── Az állapot ─────────────────────────────────────────── */
+
+const jaStats = () => appData.japanese?.globalStats || null;
+
+// Egy kör eredménye ellenőrizve (a courseRounds bejegyzése); null, ha nincs vagy hibás
+function roundOf(gs, id, kind) {
+  const all = gs && isPlain(gs.courseRounds) && own(gs.courseRounds, id) ? gs.courseRounds[id] : null;
+  const r = isPlain(all) && own(all, kind) ? all[kind] : null;
+  if (!isPlain(r)) return null;
+  return { best: pctOf(r.best), last: pctOf(r.last), t: dateOf(r.t), passed: dateOf(r.passed), m: dateOf(r.m), n: Number.isInteger(r.n) && r.n > 0 ? r.n : 0 };
+}
+
+// Az elsajátító kör napja: a mentett (ha későbbi, mint az első sikeres), vagy a legutóbbi körből igazolt
+function masteryDay(r) {
+  if (!r || !r.passed) return null;
+  if (r.m && r.m > r.passed) return r.m;
+  return r.t && r.last !== null && r.last >= COURSE_MASTER && r.t > r.passed ? r.t : null;
+}
+
+// A tananyag teljesítésének napja a japán statisztikában (csak a lapkövetés írja); null, ha nincs vagy hibás
+function courseContentDay(key, gs = jaStats()) {
+  const id = lessonId(key);
+  return id && gs && isPlain(gs.courseContent) && own(gs.courseContent, id) ? dateOf(gs.courseContent[id]) : null;
+}
+
+// A lecke állapota. opts.gs: a japán statisztika (alapból az appé); opts.seenAll: a lapkövetés egyszer beolvasva (listákhoz)
+function lessonStatus(key, opts = {}) {
+  const id = lessonId(key);
+  if (!id) return null;
+  const gs = opts.gs !== undefined ? opts.gs : jaStats();
+  const seen = seenEntry(id, opts.seenAll || readSeenAll());
+  const contentDate = courseContentDay(id, gs) || seen?.d || null;
+  const check = roundOf(gs, id, 'check');
+  const m = masteryDay(check);
+  const content = {
+    done: !!contentDate, date: contentDate,
+    seen: contentDate ? (seen ? seen.n : null) : (seen ? seen.s.length : null),
+    total: seen ? seen.n : null
+  };
+  const checkDone = !!check?.passed;
+  const mastered = content.done && checkDone && !!m;
+  const today = todayKey();
+  const extra = kind => { const r = roundOf(gs, id, kind); return r ? { best: r.best, done: !!r.passed } : null; };
+  return {
+    id, key: courseKey(id),
+    content,
+    check: { done: checkDone, date: check?.passed || null, best: check?.best ?? null, last: check?.last ?? null, n: check?.n || 0 },
+    masteryRound: m,
+    mastered,
+    masteredOn: mastered ? [contentDate, m].sort().pop() : null,
+    // ma írható-e az elsajátító kör (az első sikeres ellenőrzésnél későbbi nap)
+    masterToday: checkDone && !m && today > check.passed,
+    extra: { listen: extra('listen'), read: extra('read') }
+  };
+}
+
+// Sok lecke állapota egyszerre (a lapkövetés egyszer olvasódik be)
+function lessonStatuses(keys, opts = {}) {
+  const seenAll = readSeenAll();
+  return keys.map(k => lessonStatus(k, { ...opts, seenAll }));
+}
+
+// A következő lecke a könyv sorrendjében (előkészítő, Dekiru 1–48, kiegészítők); null az utolsó után
+function nextLessonKey(key) {
+  const keys = courseKeys();
+  const i = keys.indexOf(courseKey(key));
+  return i >= 0 && i < keys.length - 1 ? keys[i + 1] : null;
+}
+
+// A következő lépés (mindenhol ugyanaz a szabály):
+//   content: a tananyag hiányzik · check: az ellenőrzés hiányzik · master: ma jöhet az elsajátító kör ·
+//   next: a következő lecke (elsajátítva, vagy az elsajátító kör csak holnaptól jöhet) · done: az utolsó lecke is megvan
+function lessonNextStep(st) {
+  if (!st) return null;
+  if (!st.content.done) {
+    return { kind: 'content', label: st.content.total ? `Tananyag folytatása · ${st.content.seen} / ${st.content.total} lap` : 'A tananyag elolvasása' };
+  }
+  if (!st.check.done) return { kind: 'check', label: 'Ellenőrző kör' };
+  if (!st.mastered && st.masterToday) return { kind: 'master', label: 'Ellenőrző kör az elsajátításhoz' };
+  const next = nextLessonKey(st.key);
+  return next === null ? { kind: 'done', label: '' } : { kind: 'next', key: next, label: `Következő lecke: ${courseLabel(next)}` };
+}
+
+export {
+  COURSE_MASTER, COURSE_PASS, SEEN_KEY as COURSE_SEEN_KEY, courseContentDay, firstUnseenLap, lessonId as courseLessonId, lessonNextStep, lessonStatus, lessonStatuses,
+  nextLessonKey, noteLapSeen, readSeenAll as readCourseSeen, seenEntry as courseSeenEntry
+};

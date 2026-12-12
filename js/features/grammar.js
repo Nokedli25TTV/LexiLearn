@@ -9,6 +9,9 @@
 // példák felolvasással, buktató); a leckénél a lapokat a course-reader.js adja (áttekintés, párbeszéd,
 // szabály, példák, gyors kérdés …), a lecke a megnyitáskor töltődik be, és a legutóbbi lapján folytatódik.
 // V13.134: a Befejezés elolvasottnak jelöli az egységet (japán globalStats.grammarRead: kulcs → nap).
+// V13.173: ez csak az N3 témakörökre áll. A leckénél a tananyag teljesítését a lapkövetés igazolja (lesson-status.js):
+// minden tartalmi lap legalább egyszer, és minden gyors kérdésre válasz; a Befejezés és a kör indítása már nem jelöl.
+// A régi grammarRead dátumok megmaradnak (a gyakorlás „elolvasottak” köre használja), de nem számítanak teljesítésnek.
 import { GRAMMAR_N3 } from '../core/data.js';
 import { todayKey } from '../core/dates.js';
 import { currentMode, state } from '../core/state.js';
@@ -23,6 +26,8 @@ import { buildCourseLaps, courseQuickPick, lapBlocked, setCourseContext, stopDia
 import { romajiOn, romajiToggleHtml } from './course-text.js';
 import { runCourseRound, setCourseQuizResume } from './course-quiz.js';
 import { moduleCardHtml } from '../ui/module-card.js';
+import { showToast } from '../ui/toast.js';
+import { courseContentDay, firstUnseenLap, noteLapSeen } from './lesson-status.js';
 
 const CHEVRON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>';
 const BACK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>';
@@ -80,11 +85,39 @@ function markGrammarRead(key) {
   if (typeof document !== 'undefined') document.dispatchEvent(new CustomEvent('lexi:grammar-read', { detail: { key } }));
 }
 
-// Egy egység befejezése: Dekiru-leckénél a napi feladat (a lecke nyelvtana), és elolvasottnak jelölés
+// Egy egység befejezése: az N3 témakör elolvasott lesz. V13.173: a leckénél semmit nem jelöl (a tananyagot a
+// lapkövetés igazolja: courseContentDone)
 function completeGrammarUnit(key) {
   key = normKey(key);
-  if (!isN3(key)) updateQuestProgress('grammarDone', { lesson: key });
-  markGrammarRead(key);
+  if (isN3(key)) markGrammarRead(key);
+}
+
+// V13.173: a lecke tananyaga teljesítve (a lapkövetés szerint). A nap a japán statisztikába kerül (courseContent, ezt
+// csak a lapkövetés írja); a régi elolvasva dátum csak akkor íródik, ha még nincs (a meglévőt nem írja felül). now: most
+// lett teljes (a napi feladat és a visszajelzés csak ekkor); különben csak pótlás (pl. a felhőből jött régebbi statisztika
+// után az eszközön megmaradt teljesítés).
+function courseContentDone(key, date, now) {
+  if (currentMode !== 'japanese' || !state.globalStats || !courseMeta(key)) return;
+  const gs = state.globalStats;
+  const plain = o => (o && typeof o === 'object' && !Array.isArray(o) ? o : {});
+  if (!courseContentDay(key, gs)) {
+    gs.courseContent = { ...plain(gs.courseContent), [courseId(key)]: date };
+    if (!grammarReadOn(key)) gs.grammarRead = { ...plain(gs.grammarRead), [String(key)]: date };
+    saveStats();
+    if (typeof document !== 'undefined') document.dispatchEvent(new CustomEvent('lexi:grammar-read', { detail: { key } }));
+  }
+  if (now) {
+    updateQuestProgress('grammarDone', { lesson: key });
+    showToast(`Tananyag teljesítve: ${unitLabel(key)}`);
+  }
+}
+
+// V13.173: a megjelenített lap a lapkövetésbe (az Ellenőrizd magad nem tartozik a tananyaghoz; a gyors kérdés csak a
+// válasz után számít)
+function noteCourseLap(lap) {
+  if (!lap || isN3(_unit) || lap.kind === 'rounds' || (lap.kind === 'quick' && lap.quick.pick === null)) return;
+  const res = noteLapSeen(_unit, lap.id, _required);
+  if (res?.done) courseContentDone(_unit, res.date, res.now);
 }
 
 
@@ -145,6 +178,7 @@ let _unit = null;
 let _step = 0;     // a lap sorszáma (az N3-nál a szerkezeté)
 let _laps = [];    // [{ kind, main, no, glyph, name, sub, kicker?, romaji?, point?, html() }]
 let _mains = 0;    // a fő lapok száma (a számlálóhoz: „3 / 12”)
+let _required = []; // V13.173: a lecke tartalmi lapjainak kulcsai (a lapkövetéshez)
 let _state = 'ready'; // 'loading' | 'error' | 'ready' (a lecke betöltése)
 let _openToken = 0;
 let _tocOpen = false;
@@ -277,6 +311,7 @@ function renderStep(dir = 0) {
     const tool = document.getElementById('gr-kicker-tool');
     if (tool) tool.innerHTML = lap.romaji ? romajiToggleHtml() : '';
     savePos(_unit, _step);
+    noteCourseLap(lap);
   }
   // Az utolsó lap alatt egy csendes továbblépés a következő egységre
   // V13.141: és a lecke / témakör gyakorlása (a szerkezetek példamondataiból)
@@ -311,9 +346,16 @@ function showCourse(key, lesson, point) {
   const built = buildCourseLaps(lesson, { practice: practicableInUnit(key) });
   _laps = built.laps;
   _mains = built.mains;
+  _required = built.required;
   _state = 'ready';
+  const unseen = point === 'unseen' ? firstUnseenLap(key, _required) : null;
   if (point === 'rounds') {
     _step = Math.max(0, _laps.findIndex(l => l.kind === 'rounds'));
+  } else if (unseen) {
+    _step = Math.max(0, _laps.findIndex(l => l.id === unseen)); // V13.173: a Tananyag folytatása
+  } else if (point === 'unseen') {
+    const saved = Number(readPos()[courseId(key)]) || 0;
+    _step = saved > 0 && saved < _laps.length - 1 ? saved : 0;
   } else if (point !== undefined && point !== null) {
     const at = _laps.findIndex(l => l.kind === 'rule' && l.point === Number(point));
     _step = Math.max(0, at);
@@ -327,7 +369,7 @@ function showCourse(key, lesson, point) {
 }
 
 // Megnyitás: N3-nál a step a szerkezet sorszáma; leckénél a szerkezeté (a szabály lapja), 'rounds' az „Ellenőrizd
-// magad” lap (V13.149), vagy ha nincs megadva, a legutóbbi lap. A lecke betöltése aszinkron: a visszatérési érték
+// magad” lap (V13.149), 'unseen' az első még meg nem nyitott tartalmi lap (V13.173), vagy ha nincs megadva, a legutóbbi lap. A lecke betöltése aszinkron: a visszatérési érték
 // egy Promise, ami a kirajzolás után teljesül.
 function openGrammar(key, step) {
   key = normKey(key);
@@ -402,8 +444,8 @@ function closeGrammar() {
   _returnFocus = null;
 }
 
-// Lapozás: az utolsó lap után a Befejezés elolvasottnak jelöli az egységet és bezárja az olvasót;
-// a megválaszolatlan gyors kérdésről nem lehet továbblépni
+// Lapozás: az utolsó lap után a Befejezés bezárja az olvasót (az N3 témakört elolvasottnak jelöli; a leckénél a tananyagot
+// a lapkövetés igazolja, V13.173); a megválaszolatlan gyors kérdésről nem lehet továbblépni
 function grammarStep(delta) {
   if (!isGrammarOpen() || _state !== 'ready' || !_laps.length) return;
   if (delta > 0 && lapBlocked(_laps[_step])) return;
@@ -448,14 +490,14 @@ function speakGrammar(key, i, j) {
   if (ex) speakWord(kanaText(ex[0]).replace(/[→・]/g, '、').replace(/…/g, ''), false);
 }
 
-// V13.149: a lecke egy köre az „Ellenőrizd magad” lapról: az olvasó bezárul, a lecke elolvasott (mint a
-// szerkezetek gyakorlásánál); a kör végén a „Vissza a leckéhez” ugyanide hoz vissza
+// V13.149: a lecke egy köre az „Ellenőrizd magad” lapról: az olvasó bezárul; a kör végén a „Vissza a leckéhez” ugyanide
+// hoz vissza. V13.173: a kör indítása már nem jelöli elolvasottnak a leckét (a tananyagot a lapkövetés igazolja)
 function startCourseRound(key, kind) {
   key = normKey(key);
   const lesson = key !== null && !isN3(key) ? loadedCourseLesson(key) : null;
   if (!lesson) return false;
   const origin = document.body?.dataset.screen || 'grammar';
-  if (isGrammarOpen()) { closeGrammar(); completeGrammarUnit(key); }
+  if (isGrammarOpen()) closeGrammar();
   return runCourseRound(lesson, kind, origin);
 }
 setCourseQuizResume(key => openGrammar(key, 'rounds'));

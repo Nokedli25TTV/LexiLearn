@@ -256,8 +256,10 @@ function roundsHtml(lesson, practice) {
     </article>`;
 }
 
-// A lecke lapjai. Minden lap: { kind, main (a Tartalomban külön sor), no (a fő lap sorszáma), glyph, name, sub,
+// A lecke lapjai. Minden lap: { kind, id, main (a Tartalomban külön sor), no (a fő lap sorszáma), glyph, name, sub,
 // kicker, romaji (van-e rajta romaji), point?, quick?, html() }
+// V13.173: az id a lap állandó kulcsa a lapkövetéshez ('overview', 'dialogue', 'rule:2', 'examples:2', 'quick:2' …):
+// nem a lap sorszáma, így egy új lap a leckében nem tolja el a többit
 // opts.practice: a lecke gyakorolható szerkezeteinek száma (a grammar.js számolja)
 function buildCourseLaps(lesson, opts = {}) {
   const laps = [];
@@ -266,28 +268,29 @@ function buildCourseLaps(lesson, opts = {}) {
     if (main) no++;
     laps.push({ main, no, ...lap });
   };
-  add({ kind: 'overview', glyph: '概', name: 'Áttekintés', sub: 'miről szól a lecke', kicker: 'Áttekintés', html: () => overviewHtml(lesson) }, true);
+  add({ kind: 'overview', id: 'overview', glyph: '概', name: 'Áttekintés', sub: 'miről szól a lecke', kicker: 'Áttekintés', html: () => overviewHtml(lesson) }, true);
   if (lesson.dialogue?.lines?.length) {
-    add({ kind: 'dialogue', glyph: '話', name: 'Párbeszéd', sub: escHtml(lesson.dialogue.title || ''), kicker: 'Párbeszéd', romaji: true, html: () => dialogueHtml(lesson) }, true);
-    if (lesson.dialogue.notes?.length) add({ kind: 'dialogue-notes', kicker: 'Párbeszéd · megjegyzések', html: () => dialogueNotesHtml(lesson) }, false);
+    add({ kind: 'dialogue', id: 'dialogue', glyph: '話', name: 'Párbeszéd', sub: escHtml(lesson.dialogue.title || ''), kicker: 'Párbeszéd', romaji: true, html: () => dialogueHtml(lesson) }, true);
+    if (lesson.dialogue.notes?.length) add({ kind: 'dialogue-notes', id: 'dialogue-notes', kicker: 'Párbeszéd · megjegyzések', html: () => dialogueNotesHtml(lesson) }, false);
   }
   const allExamples = lesson.points.flatMap((p, pi) => p.examples.map(ex => ({ ex, pi })));
   lesson.points.forEach((p, i) => {
-    add({ kind: 'rule', point: i, glyph: String(i + 1), name: `<span lang="ja">${ja(p.title)}</span>`, sub: ja(p.sub), kicker: `${i + 1}. szerkezet · Szabály`, html: () => ruleHtml(p, i) }, true);
-    add({ kind: 'examples', point: i, kicker: `${i + 1}. szerkezet · Példák`, romaji: true, html: () => examplesHtml(p, i) }, false);
+    add({ kind: 'rule', id: `rule:${i}`, point: i, glyph: String(i + 1), name: `<span lang="ja">${ja(p.title)}</span>`, sub: ja(p.sub), kicker: `${i + 1}. szerkezet · Szabály`, html: () => ruleHtml(p, i) }, true);
+    add({ kind: 'examples', id: `examples:${i}`, point: i, kicker: `${i + 1}. szerkezet · Példák`, romaji: true, html: () => examplesHtml(p, i) }, false);
     const q = quickFor(lesson, i, allExamples);
     if (q) {
-      const lap = { kind: 'quick', point: i, kicker: 'Gyors kérdés', quick: { q, options: shuffle([q.a, ...q.wrong]), pick: null } };
+      const lap = { kind: 'quick', id: `quick:${i}`, point: i, kicker: 'Gyors kérdés', quick: { q, options: shuffle([q.a, ...q.wrong]), pick: null } };
       lap.html = () => quickHtml(lap, lesson);
       add(lap, false);
     }
   });
-  if (lesson.phrases?.length) add({ kind: 'phrases', glyph: '句', name: 'Hasznos kifejezések', sub: `${lesson.phrases.length} fordulat`, kicker: 'Kifejezések', romaji: true, html: () => phrasesHtml(lesson) }, true);
-  if (lesson.words?.length) add({ kind: 'words', glyph: '語', name: 'Szavak a leckéhez', sub: `${lesson.words.reduce((n, g) => n + g.items.length, 0)} szó`, kicker: 'Szavak', romaji: true, html: () => wordsHtml(lesson) }, true);
-  if (lesson.culture?.length) add({ kind: 'culture', glyph: '文', name: 'Jó tudni Japánról', sub: `${lesson.culture.length} tudnivaló`, kicker: 'Kultúra', html: () => cultureHtml(lesson) }, true);
-  add({ kind: 'glance', glyph: '要', name: 'A lecke egy pillantásra', sub: 'összefoglaló', kicker: 'Összefoglaló', html: () => glanceHtml(lesson, laps) }, true);
-  add({ kind: 'rounds', glyph: '試', name: 'Ellenőrizd magad', sub: roundKinds(lesson).map(k => COURSE_ROUND_NAMES[k].toLowerCase()).join(', '), kicker: 'Ellenőrzés', html: () => roundsHtml(lesson, opts.practice || 0) }, true);
-  return { laps, mains: no };
+  if (lesson.phrases?.length) add({ kind: 'phrases', id: 'phrases', glyph: '句', name: 'Hasznos kifejezések', sub: `${lesson.phrases.length} fordulat`, kicker: 'Kifejezések', romaji: true, html: () => phrasesHtml(lesson) }, true);
+  if (lesson.words?.length) add({ kind: 'words', id: 'words', glyph: '語', name: 'Szavak a leckéhez', sub: `${lesson.words.reduce((n, g) => n + g.items.length, 0)} szó`, kicker: 'Szavak', romaji: true, html: () => wordsHtml(lesson) }, true);
+  if (lesson.culture?.length) add({ kind: 'culture', id: 'culture', glyph: '文', name: 'Jó tudni Japánról', sub: `${lesson.culture.length} tudnivaló`, kicker: 'Kultúra', html: () => cultureHtml(lesson) }, true);
+  add({ kind: 'glance', id: 'glance', glyph: '要', name: 'A lecke egy pillantásra', sub: 'összefoglaló', kicker: 'Összefoglaló', html: () => glanceHtml(lesson, laps) }, true);
+  add({ kind: 'rounds', id: 'rounds', glyph: '試', name: 'Ellenőrizd magad', sub: roundKinds(lesson).map(k => COURSE_ROUND_NAMES[k].toLowerCase()).join(', '), kicker: 'Ellenőrzés', html: () => roundsHtml(lesson, opts.practice || 0) }, true);
+  // V13.173: a tananyag lapjai (a lapkövetéshez): minden lap az Ellenőrizd magad nélkül
+  return { laps, mains: no, required: laps.filter(l => l.kind !== 'rounds').map(l => l.id) };
 }
 
 /* ── A futó olvasó állapota (grammar.js állítja be) ──────── */
