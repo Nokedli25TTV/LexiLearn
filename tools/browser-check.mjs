@@ -19,6 +19,10 @@
 //   3c. Zászló és romaji (V13.172.1): az ismétlő kártya zászlója helyes válasz után is látszik és jelöl, a fókusz a Jó
 //      gombon marad (az Enter értékel), az ütemezés nem változik; a lecke körének Romaji gombja alapból rejtve, bekapcsolva
 //      a romaji látszik, és újratöltés után is bekapcsolva marad; 360 és 1280 px-en a kártya nem lóg ki.
+//   3d. A lecke állapota (V13.173): az 1. lecke végiglapozása valódi kattintással (minden lap, minden gyors kérdés)
+//      teljesíti a tananyagot; az Ellenőrizd magad lapon a blokk és a körök két csoportja; újratöltés után a Leckék
+//      listájában is megvan; az ellenőrző kör eredményoldala (cím, egy fő gomb, a blokk) és a Következő lecke gomb;
+//      360 és 1280 px-en az olvasó lapja és az eredményoldal nem lóg ki.
 //   4. Tanulás: a Kezdőlap gombja, Tudom, a mentés újratöltés után, a Kilépés gomb.
 //   5. Navigáció és gombok (V13.166, V13.168): a logó, az öt tanulási terület és a négy fő képernyő a fejléc és az alsó
 //      menü valódi kattintásával, a modulok vissza gombja, a Profil Új szó ablaka, a Statisztika fülei, a párbeszéd
@@ -32,7 +36,7 @@
 // része); zárt hálózaton egy helyi példány adható meg: LOCALFORAGE=<localforage.min.js útvonala>. Hiba: kezeletlen
 // kivétel, konzolhiba, a saját címről elbukott kérés, váratlan megerősítő ablak, vagy egy ellenőrzés, ami nem teljesül.
 //
-// Csak néhány csoport: ONLY=practice,resume (betoltes, practice, resume, rounds, focus, learn, nav, exam, layout). Képek az elrendezésről
+// Csak néhány csoport: ONLY=practice,resume (betoltes, practice, resume, rounds, focus, status, learn, nav, exam, layout). Képek az elrendezésről
 // és a fő lépésekről: SHOTS=<mappa>. Kell hozzá a Playwright és a Chromium (npm ci, majd npx playwright install chromium).
 // Kilépési kód: 0, ha minden rendben, 1, ha valami nem, 2, ha nincs Playwright.
 import { mkdirSync, readFileSync } from 'node:fs';
@@ -700,6 +704,132 @@ async function main() {
         await t.shot(`03c-lecke-kor-romaji-${w}`);
         await t.ctx.close();
         return { ok: fit, detail: `kifér: ${fit}` };
+      });
+    }
+  }
+
+  /* ── 3d. A lecke állapota ──────────────────────────── */
+  if (section('status', '3d. A lecke állapota: tananyag, ellenőrzés, eredményoldal (V13.173)')) {
+    const lsRows = t => t.P(sel => [...document.querySelectorAll(`${sel} .ls-block .ls-row`)].map(r => r.classList.contains('is-done')), '#gr-slot');
+    const endRows = t => t.P(() => [...document.querySelectorAll('#lq-body .ls-block .ls-row')].map(r => r.classList.contains('is-done')));
+    // a lecke köre: a jó válasz a kör állapotából (ugyanaz a modulpéldány, amit az app használ), kattintás a gombra
+    const answerRound = async (t, wrong = 0) => {
+      for (let i = 0; i < 40; i++) {
+        const at = await t.P(async () => {
+          const m = await import('./js/features/course-quiz.js');
+          const R = m.courseQuizState();
+          if (!R || R.idx >= R.cards.length || document.querySelector('#lq-body .round-end')) return null;
+          const c = R.cards[R.idx];
+          return { ok: c.options.indexOf(c.q.a), n: c.options.length };
+        });
+        if (!at) break;
+        await click(t, `#lq-body .gq-opt[data-i="${i < wrong ? (at.ok + 1) % at.n : at.ok}"]`, 150);
+        await click(t, '#lq-next .next-btn', 250);
+      }
+      return t.P(() => !!document.querySelector('#lq-body .round-end'));
+    };
+    const fits = t => t.P(() => {
+      const w = window.innerWidth;
+      const out = [...document.querySelectorAll('.ls-block, .ls-block button, .re-actions button')].filter(e => e.offsetHeight > 0 && e.getBoundingClientRect().right > w + 1);
+      return document.documentElement.scrollWidth <= w && out.length === 0;
+    });
+
+    await check('Az 1. lecke végiglapozása valódi kattintással: minden lap és gyors kérdés, a teljesítés értesítője, az Ellenőrizd magad lapon a blokk; újratöltés után a listában is', async () => {
+      const t = await open({ serviceWorkers: 'block' });
+      await t.goto();
+      await t.P(() => { window.setMode('japanese'); window.showScreen('grammar'); window.openGrammar(1); }); // az első lapon (tiszta profil)
+      await visible(t, '#gr-next').waitFor({ timeout: 20000 });
+      let quick = 0;
+      let toast = '';
+      for (let i = 0; i < 80 && !(await t.P(() => !!document.querySelector('#gr-slot .cr-rounds'))); i++) {
+        if (await t.P(() => !!document.querySelector('#gr-slot .gq-opt:not(:disabled)'))) { await click(t, '#gr-slot .gq-opt', 150); quick++; }
+        await click(t, '#gr-next', 150);
+        const tx = await t.toast();
+        if (/^Tananyag teljesítve/.test(tx)) toast = tx;
+      }
+      const block = await t.P(() => {
+        const b = document.querySelector('#gr-slot .ls-block');
+        return {
+          title: b?.querySelector('h4.ls-title')?.textContent || '',
+          go: !!b?.querySelector('.ls-go'),
+          groups: [...document.querySelectorAll('#gr-slot .cr-round-group')].map(h => h.textContent),
+          content: window.appData.japanese.globalStats.courseContent?.l1 || null
+        };
+      });
+      const rows = await lsRows(t);
+      await t.wait(500); // az olvasó lapváltása
+      await t.shot('03d-olvaso-ellenorizd-magad');
+      await t.until(async () => JSON.stringify(await window.localforage.getItem('lexi_stats') || {}).includes('"courseContent"'), null, 5000);
+      await t.reload();
+      await t.P(() => { window.setMode('japanese'); window.showScreen('grammar'); window.setGrammarTab('dekiru'); });
+      await t.wait(300);
+      const row = await t.P(() => document.querySelectorAll('#gs-body .gs-row')[1]?.textContent.replace(/\s+/g, ' ').trim() || '');
+      const seen = await t.P(() => !!JSON.parse(localStorage.getItem('lexi_course_seen_v1') || '{}').l1?.d);
+      await t.ctx.close();
+      return {
+        ok: quick > 0 && toast === 'Tananyag teljesítve: 1. lecke' && block.title === 'A lecke állapota' && !block.go && !!block.content
+          && rows.join() === 'true,false,false' && block.groups.length === 2 && row.includes('Tananyag megvan · jöhet az ellenőrző kör') && seen,
+        detail: `gyors kérdés: ${quick}, értesítő: ${toast || 'nincs'}, sorok: ${rows.join('/')}, csoportok: ${block.groups.length}, a listában: ${row.slice(0, 60)}`
+      };
+    });
+
+    await check('Ellenőrző kör valódi kattintással: „Ellenőrzés teljesítve”, egy fő gomb (Következő lecke), a lecke állapota blokk; a gomb a 2. leckét nyitja', async () => {
+      const t = await open({ serviceWorkers: 'block' });
+      await t.goto();
+      await t.P(() => {
+        const d = new Date();
+        const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        window.setMode('japanese');
+        window.appData.japanese.globalStats.courseContent = { l1: today };
+        window.showScreen('grammar');
+        window.openGrammar(1, 'rounds');
+      });
+      await visible(t, '#gr-slot .ls-block').waitFor({ timeout: 20000 });
+      await click(t, '#gr-slot .cr-round', 500);
+      const ended = await answerRound(t, 0);
+      const end = await t.P(() => ({
+        title: document.querySelector('#lq-body .re-title')?.textContent || '',
+        cta: [...document.querySelectorAll('#lq-body .re-actions .cta-learn')].map(b => b.textContent.trim()),
+        quiet: [...document.querySelectorAll('#lq-body .re-actions .btn-quiet')].map(b => b.textContent.trim()),
+        extra: document.querySelectorAll('#lq-body .ls-extra-btn').length
+      }));
+      const rows = await endRows(t);
+      await t.shot('03d-eredmeny-ellenorzes');
+      await click(t, '#lq-body .re-actions .cta-learn', 600);
+      await t.until(() => window.isGrammarOpen?.() !== false && !!document.querySelector('#grammar-modal.open #gr-next'), null, 15000);
+      const opened = await t.P(async () => ({ screen: document.body.dataset.screen, unit: (await import('./js/features/grammar.js')).grammarReaderState().unit }));
+      await t.ctx.close();
+      return {
+        ok: ended && end.title === 'Ellenőrzés teljesítve' && end.cta.length === 1 && end.cta[0] === 'Következő lecke: 2. lecke'
+          && end.quiet.join('|') === 'Új kör|Vissza a leckéhez' && rows.join() === 'true,true,false' && end.extra >= 1
+          && opened.screen === 'grammar' && opened.unit === 2,
+        detail: `${end.title}; fő gomb: ${end.cta.join('/')}; csendes: ${end.quiet.join('/')}; sorok: ${rows.join('/')}; utána az olvasóban: ${opened.unit}`
+      };
+    });
+
+    for (const [w, h, name] of [[360, 780, 'telefon (360 px)'], [1280, 800, 'asztali (1280 px)']]) {
+      await check(`${name}: az Ellenőrizd magad lap és az eredményoldal (a blokk, a gombok) nem lóg ki`, async () => {
+        const t = await open({ width: w, height: h, serviceWorkers: 'block' });
+        await t.goto();
+        await t.P(() => { window.setMode('japanese'); window.showScreen('grammar'); window.openGrammar(4, 'rounds'); });
+        await visible(t, '#gr-slot .ls-block').waitFor({ timeout: 20000 });
+        const reader = await fits(t);
+        const go = await t.P(() => document.querySelector('#gr-slot .ls-go')?.textContent.trim() || '');
+        await t.wait(700); // az olvasó nyitó áttűnése
+        await t.shot(`03d-olvaso-${w}`);
+        await click(t, '#gr-slot .cr-round', 500);
+        const ended = await answerRound(t, 2);
+        await t.P(() => window.scrollTo(0, 0));
+        const result = await fits(t);
+        const cta = await t.P(() => [...document.querySelectorAll('#lq-body .re-actions .cta-learn')].map(b => b.textContent.trim()));
+        await t.shot(`03d-eredmeny-${w}`);
+        await t.page.evaluate(() => document.querySelector('#lq-body .ls-block')?.scrollIntoView({ block: 'center' }));
+        await t.shot(`03d-eredmeny-blokk-${w}`);
+        await t.ctx.close();
+        return {
+          ok: reader && go === 'A tananyag elolvasása' && ended && result && cta.length === 1 && cta[0] === 'Hibáim újra · 2 kérdés',
+          detail: `olvasó kifér: ${reader}, eredményoldal kifér: ${result}, fő gomb: ${cta.join('/')}`
+        };
       });
     }
   }

@@ -235,7 +235,7 @@ function lessonStatusHtml(st, opts = {}) {
       </ul>
       ${opts.go ? `<button type="button" class="ls-go" onclick="${opts.go.onclick}">${escHtml(opts.go.label)}${CHEVRON}</button>` : ''}
       ${extra ? `<div class="ls-extra"><p class="ls-extra-label">Kiegészítő gyakorlás · nem kötelező</p><div class="ls-extra-row">${extra}</div></div>` : ''}
-      ${words ? `<button type="button" class="ls-words" onclick="closeGrammar();openLessonTests(${Number(words.lesson)})"><span>${escHtml(words.text)}</span>${CHEVRON}</button>` : ''}
+      ${words ? `<button type="button" class="ls-words" onclick="closeGrammar();openLessonTests(${Number(words.lesson)})"><span>${String(words.text).split(' · ').map(x => `<span>${escHtml(x)}</span>`).join('<span class="sr-only"> · </span>')}</span>${CHEVRON}</button>` : ''}
     </section>`;
 }
 

@@ -4202,6 +4202,7 @@ body.mode-kana[data-screen="dashboard"]:not([data-screen="practice"]):not([data-
 .ls-go svg, .ls-words svg { flex: none; }
 .ls-words { min-height: 44px; color: var(--text-2); font-size: 13px; font-weight: 700; }
 .ls-words svg { color: var(--text-3); }
+.ls-words > span > span:not(.sr-only) { display: block; } /* a szavak és a zárás két sorban (az elválasztó csak felolvasva) */
 .ls-go:active, .ls-words:active, .ls-extra-btn:active { transform: scale(0.985); }
 .ls-extra { display: grid; gap: 6px; padding-top: 10px; border-top: 1px solid var(--border); }
 .ls-extra-label { margin: 0; font-size: 12px; font-weight: 800; color: var(--text-3); }
