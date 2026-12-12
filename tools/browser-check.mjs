@@ -16,6 +16,9 @@
 //      mondatokkal folytatódik; a tanulási útról indított kör a Tanulási úton folytatható, és a lépés egyszer kap
 //      eredményt; a lecke köre az olvasóból és a Nyelvtan oldaláról folytatható; asztali szélességen (1280 px) is, és a
 //      sáv 360 és 1280 px-en sem lóg ki.
+//   3c. Zászló és romaji (V13.172.1): az ismétlő kártya zászlója helyes válasz után is látszik és jelöl, a fókusz a Jó
+//      gombon marad (az Enter értékel), az ütemezés nem változik; a lecke körének Romaji gombja alapból rejtve, bekapcsolva
+//      a romaji látszik, és újratöltés után is bekapcsolva marad; 360 és 1280 px-en a kártya nem lóg ki.
 //   4. Tanulás: a Kezdőlap gombja, Tudom, a mentés újratöltés után, a Kilépés gomb.
 //   5. Navigáció és gombok (V13.166, V13.168): a logó, az öt tanulási terület és a négy fő képernyő a fejléc és az alsó
 //      menü valódi kattintásával, a modulok vissza gombja, a Profil Új szó ablaka, a Statisztika fülei, a párbeszéd
@@ -29,7 +32,7 @@
 // része); zárt hálózaton egy helyi példány adható meg: LOCALFORAGE=<localforage.min.js útvonala>. Hiba: kezeletlen
 // kivétel, konzolhiba, a saját címről elbukott kérés, váratlan megerősítő ablak, vagy egy ellenőrzés, ami nem teljesül.
 //
-// Csak néhány csoport: ONLY=practice,resume (betoltes, practice, resume, rounds, learn, nav, exam, layout). Képek az elrendezésről
+// Csak néhány csoport: ONLY=practice,resume (betoltes, practice, resume, rounds, focus, learn, nav, exam, layout). Képek az elrendezésről
 // és a fő lépésekről: SHOTS=<mappa>. Kell hozzá a Playwright és a Chromium (npm ci, majd npx playwright install chromium).
 // Kilépési kód: 0, ha minden rendben, 1, ha valami nem, 2, ha nincs Playwright.
 import { mkdirSync, readFileSync } from 'node:fs';
@@ -599,6 +602,106 @@ async function main() {
       await m.ctx.close();
       return { ok: fit, detail: `kifér: ${fit}` };
     });
+  }
+
+  /* ── 3c. Zászló és romaji (V13.172.1) ───────────────── */
+  if (section('focus', '3c. Zászló az ismétlésben, romaji a lecke köreiben (V13.172.1)')) {
+    await check('Ismétlés: helyes válasz után a zászló látszik és jelöl; a fókusz a Jó gombon marad, az Enter értékel', async () => {
+      const t = await open({ serviceWorkers: 'block' });
+      await t.goto();
+      const id = await t.P(() => {
+        window.setMode('japanese');
+        window.setReviewStyle('type');
+        const ja = window.appData.japanese;
+        const d = new Date();
+        const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        ja.globalStats.reverseSeeded = { day: today, n: 99 };
+        ja.words.forEach(w => { if (w.stats.srs) w.stats.srs.due = '2099-01-01'; });
+        const w = ja.words.find(x => x.romaji && x.lesson && !x.lessonFocus && !/[,;/(]/.test(x.hu) && x.hu.length > 3);
+        w.stats.learnedAt = '2026-01-01';
+        w.stats.srs = { due: today, s: 3, d: 5, last: '2026-01-01', reps: 4, lapses: 0 };
+        window.startReviewSession();
+        document.getElementById('review-input').value = w.hu;
+        return w.id;
+      });
+      const hiddenBefore = await t.P(() => getComputedStyle(document.querySelector('#review-card .focus-flag-btn')).visibility);
+      await t.page.press('#review-input', 'Enter');
+      await t.wait(700); // a kártya megfordul
+      const shown = await t.P(() => getComputedStyle(document.querySelector('#review-card .focus-flag-btn')).visibility);
+      const srs = await t.P(w => JSON.stringify(window.appData.japanese.words.find(x => x.id === w).stats), id);
+      await click(t, '#review-card .focus-flag-btn', 300);
+      const after = await t.P(w => ({
+        on: window.appData.japanese.words.find(x => x.id === w).lessonFocus === true,
+        same: JSON.stringify(window.appData.japanese.words.find(x => x.id === w).stats),
+        pressed: document.querySelector('#review-card .focus-flag-btn').getAttribute('aria-pressed'),
+        focusJo: document.activeElement?.classList.contains('rate-3')
+      }), id);
+      await t.shot('03c-ismetles-zaszlo-helyes-valasz');
+      await t.page.keyboard.press('Enter');
+      await t.wait(700);
+      const rated = await t.P(w => !window.appData.japanese.practice?.queue?.includes(w), id);
+      await t.ctx.close();
+      return {
+        ok: hiddenBefore === 'hidden' && shown === 'visible' && after.on && after.pressed === 'true' && after.same === srs && after.focusJo && rated,
+        detail: `előtte ${hiddenBefore}, utána ${shown}, jelölve: ${after.on}, fókusz a Jó gombon: ${after.focusJo}, értékelve: ${rated}`
+      };
+    });
+
+    // a lecke köre: a romajis kártyáig „Nem tudom” és Tovább
+    const toRomajiCard = async t => {
+      for (let i = 0; i < 10 && !(await t.P(() => !!document.querySelector('#lq-body .lq-head .cr-romaji-btn'))); i++) {
+        await click(t, '#lq-dunno', 200);
+        await click(t, '#lq-next .next-btn', 300);
+      }
+      return t.P(() => !!document.querySelector('#lq-body .lq-head .cr-romaji-btn'));
+    };
+    const romajiShown = t => t.P(() => [...document.querySelectorAll('#lq-body .lq-romaji')].filter(e => e.offsetHeight > 0).map(e => e.textContent.trim()));
+    const startCheck = async t => {
+      await t.P(() => { window.setMode('japanese'); window.showScreen('grammar'); });
+      await t.wait(300);
+      await t.P(() => window.openGrammar(4, 'rounds'));
+      await visible(t, '#gr-slot .cr-round').waitFor({ timeout: 20000 });
+      await click(t, '#gr-slot .cr-round', 500);
+    };
+    await check('Lecke köre: Romaji gomb a kártyán, alapból rejtve; bekapcsolva látszik, és újratöltés után is bekapcsolva marad', async () => {
+      const t = await open({ serviceWorkers: 'block' });
+      await t.goto();
+      await startCheck(t);
+      const found = await toRomajiCard(t);
+      const off = await romajiShown(t);
+      await click(t, '#lq-body .lq-head .cr-romaji-btn', 300);
+      const on = await romajiShown(t);
+      const pressed = await t.P(() => document.querySelector('#lq-body .cr-romaji-btn').getAttribute('aria-pressed'));
+      await t.shot('03c-lecke-kor-romaji');
+      await t.until(async () => (await window.localforage.getItem('lexi_settings'))?.japanese?.practiceOptions?.courseRomaji === true, null, 5000);
+      await t.reload();
+      await startCheck(t);
+      const again = await toRomajiCard(t);
+      const kept = await romajiShown(t);
+      const pressed2 = await t.P(() => document.querySelector('#lq-body .cr-romaji-btn')?.getAttribute('aria-pressed'));
+      await t.ctx.close();
+      return {
+        ok: found && off.length === 0 && on.length > 0 && on.every(Boolean) && pressed === 'true' && again && kept.length > 0 && pressed2 === 'true',
+        detail: `rejtve: ${off.length}, bekapcsolva: ${on.length} sor (${on[0] || ''}), újratöltés után: ${kept.length} sor`
+      };
+    });
+    for (const [w, h, name] of [[360, 780, 'telefon (360 px)'], [1280, 800, 'asztali (1280 px)']]) {
+      await check(`${name}: a romajis kártya nem lóg ki, a Romaji gomb a fejléc sorában`, async () => {
+        const t = await open({ width: w, height: h, serviceWorkers: 'block' });
+        await t.goto();
+        await startCheck(t);
+        await toRomajiCard(t);
+        await click(t, '#lq-body .lq-head .cr-romaji-btn', 300);
+        const fit = await t.P(() => {
+          const b = document.querySelector('#lq-body .lq-head .cr-romaji-btn').getBoundingClientRect();
+          const k = document.querySelector('#lq-body .lq-head .kq-kind').getBoundingClientRect();
+          return document.documentElement.scrollWidth <= window.innerWidth && b.right <= window.innerWidth && b.left >= k.right - 1 && Math.abs((b.top + b.bottom) - (k.top + k.bottom)) < 30;
+        });
+        await t.shot(`03c-lecke-kor-romaji-${w}`);
+        await t.ctx.close();
+        return { ok: fit, detail: `kifér: ${fit}` };
+      });
+    }
   }
 
   /* ── 4. Tanulás ────────────────────────────────────── */
