@@ -72,7 +72,8 @@ function lessonFocusTitle(w) {
 }
 
 // V13.61: ugyanez a zászló az ismétlő kártya hátoldalán, a bal felső sarokban (az "i" gombbal szemben).
-// Csak hibás válasz után (önértékelésnél a jelentés megnézése után) látszik; a többit a CSS rejti.
+// V13.172.1: a válasz után mindig látszik, a helyesnél is (önértékelésnél a jelentés megnézése után); előtte a CSS
+// rejti. A jelölés csak a lecke fókusz listáját változtatja: a választ, az értékelést és a statisztikát nem.
 function focusFlagHtml(word) {
   if (!word || !hasLessonFocus()) return '';
   const title = escHtml(lessonFocusTitle(word));

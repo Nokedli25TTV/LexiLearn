@@ -238,6 +238,8 @@ function showReviewCard() {
   const card = document.getElementById('review-card');
   if (!rev && strokes) mountStrokes(card);
   mountRomajiPeek(card); // V13.142: a romaji a szem gomb mögött
+  // V13.172.1: a zászlóra kattintva a fókusz marad, ahol volt (a Jó gombon: utána az Enter továbbra is a Jó)
+  card.querySelectorAll('.focus-flag-btn').forEach(b => b.addEventListener('mousedown', e => e.preventDefault()));
   attachSwipe(card, {
     onTap: flipReviewCard,
     // Értékelni csak a jelentés megnézése után lehet; előtte a húzás visszaugrik. Gépelésnél és választásnál
@@ -300,9 +302,10 @@ function showAnswer(result, verdict, picked = null) {
   controls.classList.toggle('is-revealed', result === 'pass');
   const v = document.getElementById('review-verdict');
   if (v) { v.textContent = verdict; v.classList.toggle('is-pass', result === 'pass'); }
+  // V13.61: a szó egy koppintással a lecke fókusz listájába; V13.172.1: a válasz után mindig, a helyesnél is
+  card.classList.add('show-flag');
   if (result === 'miss') {
     fillMissNote('review-miss-note', currentCard().word, picked); // V13.33: mit választottál, mire figyelj
-    card.classList.add('show-flag'); // V13.61: a hibás szó egy koppintással a lecke fókusz listájába
     pulse(controls.querySelector('.review-ask'), 'nudge'); // V13.65: halk rezdülés, piros nélkül
   }
   controls.querySelectorAll('.review-ask input, .review-ask button').forEach(el => { el.disabled = true; });
