@@ -1,4 +1,4 @@
-// LexiLearn – features/course-quiz.js (V13.149)
+// LexiLearn – features/course-quiz.js (V13.149, V13.172)
 // A lecke körei (a NihonCore lecke-ellenőrzése), az olvasó „Ellenőrizd magad” lapjáról:
 //   · Ellenőrző kör: 10 kérdés, 6 a lecke saját kérdéseiből, a többi a példamondatokból (japán → magyar és
 //     magyar → japán); az előkészítő leckénél csak a saját kérdései (ott még nem olvasol kanát).
@@ -8,7 +8,15 @@
 // Minden válasz a japán napi naplóba megy (logActivity, studyDays). Az eredmény a japán statisztikában:
 // globalStats.courseRounds[leckeId][fajta] = { best, last, n, t, passed } (százalék, körök száma, utolsó nap,
 // az első sikeres kör napja). A kör keretét a nyelvtani kör adja (#screen-course-quiz, kq-* / gq-* stílusok).
+// V13.172: a félbehagyott kör folytatható (core/round-runs.js, 'lesson'): mindhárom fajta, a tanulási útról indított is.
+// A mentés a lecke azonosítóját, a lecke adatának változatát (hash), a kör fajtáját, a Hibáim újra jelzőt és a
+// kártyákat őrzi; a kártyák nem szövegként, hanem a lecke anyagára mutató sorszámokként (saját kérdés, példamondat, a
+// rossz válaszok példái, az olvasás kérdése) és a lehetőségek sorrendjével. A folytatás ugyanazokkal a függvényekkel
+// építi vissza a kártyákat, mint a kör indítása: új kérdés nem keletkezik, és más lecke vagy más fajta mentése nem
+// tölthető be (ha a lecke közben frissült, a kör nem folytatható). A courseRounds a kör végén egyszer frissül; a
+// félbehagyott kör (Elvetem, új kör) a mostani szabály szerint nem számít eredménynek, a válaszai a naplóban maradnak.
 import { todayKey } from '../core/dates.js';
+import { clearRound, closeRound, intIn, leaveRound, registerRoundModule, storeRound } from '../core/round-runs.js';
 import { currentMode, state } from '../core/state.js';
 import { saveStats } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
@@ -16,7 +24,7 @@ import { logActivity } from '../habit/goal.js';
 import { speakWord } from '../practice/tts.js';
 import { showScreen } from '../ui/screens.js';
 import { pathActive, pathRoundEnd } from '../path/session.js';
-import { courseKey, courseLabel } from './course.js';
+import { courseKey, courseLabel, courseMeta, loadCourseLesson, loadedCourseLesson } from './course.js';
 import { hasJa, ja, rich, say, shuffle } from './course-text.js';
 
 const ROUND = 10;
@@ -44,6 +52,14 @@ function pickOthers(all, item, field) {
   });
   return out;
 }
+// A kártyák kérdései (a kör és a folytatás közösen): a példamondatból „mit jelent?” vagy „melyik a japán?”, és hallás
+// után „mit hallasz?”
+const genQ = (item, toHu, wrong) => (toHu
+  ? { q: 'Mit jelent ez a mondat?', jp: item.ex.jp, a: item.ex.hu, wrong, why: `Így olvasod: ${item.ex.romaji}`, gen: true }
+  : { q: `„${item.ex.hu}” Melyik a japán mondat?`, a: item.ex.jp, wrong, why: `Így olvasod: ${item.ex.romaji}`, gen: true });
+const listenQ = (item, wrong) => ({ listen: true, q: 'Mit hallasz?', ex: item.ex, a: item.ex.hu, wrong, why: `Így olvasod: ${item.ex.romaji}` });
+const readQ = (set, no) => ({ ...set.questions[no], read: true, no });
+
 // A példamondatokból: felváltva „mit jelent?” (japán → magyar) és „melyik a japán mondat?” (magyar → japán)
 function generated(lesson, n) {
   const all = examplesOf(lesson);
@@ -53,9 +69,7 @@ function generated(lesson, n) {
     const toHu = out.length % 2 === 0;
     const wrong = pickOthers(all, item, toHu ? 'hu' : 'jp');
     if (wrong.length < 3) return;
-    out.push(toHu
-      ? { q: 'Mit jelent ez a mondat?', jp: item.ex.jp, a: item.ex.hu, wrong, why: `Így olvasod: ${item.ex.romaji}`, gen: true }
-      : { q: `„${item.ex.hu}” Melyik a japán mondat?`, a: item.ex.jp, wrong, why: `Így olvasod: ${item.ex.romaji}`, gen: true });
+    out.push(genQ(item, toHu, wrong));
   });
   return out;
 }
@@ -72,12 +86,12 @@ function buildListen(lesson) {
   const all = examplesOf(lesson);
   return shuffle(all).slice(0, ROUND).map(item => {
     const wrong = pickOthers(all, item, 'hu');
-    return card({ listen: true, q: 'Mit hallasz?', ex: item.ex, a: item.ex.hu, wrong, why: `Így olvasod: ${item.ex.romaji}` });
+    return card(listenQ(item, wrong));
   }).filter(c => c.options.length === 4);
 }
 const readingOf = lesson => (lesson.reading?.text?.length && lesson.reading.questions?.length >= 3 ? lesson.reading : null);
 // Az olvasás kérdései a szöveg sorrendjében
-const buildRead = lesson => (readingOf(lesson)?.questions || []).map((q, i) => card({ ...q, read: true, no: i }));
+const buildRead = lesson => (readingOf(lesson)?.questions || []).map((q, i) => card(readQ(readingOf(lesson), i)));
 const roundKinds = lesson => ROUND_KINDS.filter(k => (k === 'listen' ? canListen(lesson) : k === 'read' ? !!readingOf(lesson) : true));
 
 /* ── Eredmények (japán statisztika) ─────────────────────── */
@@ -111,6 +125,7 @@ function runCourseRound(lesson, kind, origin = 'grammar', retryCards = null) {
   const cards = retry ? shuffle(retryCards).map(c => ({ q: c.q, options: shuffle(c.options) }))
     : kind === 'listen' ? buildListen(lesson) : kind === 'read' ? buildRead(lesson) : buildCheck(lesson);
   if (!cards.length) return false;
+  closeRound('lesson'); // V13.172: új kör indul, a félbehagyott (bármelyik leckéé) lezárul
   R = { lesson, key: courseKey(lesson.id), kind, cards, idx: 0, answers: [], retry, origin, cur: null, base: retry ? R?.base : null };
   showScreen('coursequiz');
   $('screen-course-quiz')?.classList.remove('is-end');
@@ -202,6 +217,7 @@ function courseQuizPick(i) {
   if (!state.globalStats.studyDays) state.globalStats.studyDays = {};
   state.globalStats.studyDays[todayKey()] = true;
   logActivity({ correct: ok }); // a japán napi napló (ez menti is a statisztikát)
+  storeRound('lesson'); // V13.172: a kör állása válaszonként
   document.querySelectorAll('#lq-body .gq-opt').forEach(b => {
     const k = Number(b.dataset.i);
     b.disabled = true;
@@ -239,6 +255,7 @@ function courseQuizNext() {
 const fmtSecs = ms => { const s = Math.round(ms / 1000); return s < 60 ? `${s} mp` : `${Math.floor(s / 60)} p ${s % 60} mp`; };
 
 function finish() {
+  clearRound('lesson'); // V13.172: a kör véget ért (a courseRounds itt, egyszer frissül)
   const total = R.answers.length;
   const correct = R.answers.filter(a => a.ok).length;
   const pct = total ? Math.round((correct / total) * 100) : 0;
@@ -331,10 +348,134 @@ function courseQuizBack() {
   showScreen(origin);
   if (_resume) _resume(key);
 }
-// Kilépés a kör közepén: a válaszok már a naplóban vannak, a kör nem számít eredménynek
-const quitCourseQuiz = courseQuizBack;
+// Kilépés a kör közepén: a válaszok már a naplóban vannak; V13.172: a kör állása az eszközre kerül (folytatható)
+function quitCourseQuiz() {
+  if (R && !isEnded()) leaveRound('lesson');
+  courseQuizBack();
+}
 
 const courseQuizState = () => R;
+
+/* ── V13.172: a félbehagyott kör (core/round-runs.js) ────── */
+
+const isEnded = () => !!$('screen-course-quiz')?.classList.contains('is-end');
+const ORIGINS = new Set(['grammar', 'dashboard', 'home', 'path', 'stats']);
+const isPerm = (a, n) => Array.isArray(a) && a.length === n && a.every(k => Number.isInteger(k) && k >= 0 && k < n) && new Set(a).size === n;
+
+// A kártya mentése: sorszámok a lecke anyagába (null, ha valami nem a leckéből jön)
+function encodeCard(lesson, all, c) {
+  const q = c.q;
+  const base = [q.a, ...(q.wrong || [])];
+  const opts = c.options.map(o => base.indexOf(o));
+  if (!isPerm(opts, base.length)) return null;
+  const at = (field, v) => all.findIndex(x => x.ex[field] === v);
+  const many = (field, list) => { const w = (list || []).map(v => at(field, v)); return w.every(k => k >= 0) ? w : null; };
+  let enc = null;
+  if (q.read) enc = Number.isInteger(q.no) ? { t: 'read', no: q.no } : null;
+  else if (q.listen) { const e = all.findIndex(x => x.ex === q.ex); const w = many('hu', q.wrong); enc = e >= 0 && w ? { t: 'listen', e, w } : null; }
+  else if (q.gen) {
+    const toHu = !!q.jp;
+    // az a példamondat, amelyből a folytatás pontosan ugyanezt a kérdést építi (azonos japán, magyar és olvasat)
+    const e = all.findIndex(x => { const g = genQ(x, toHu, q.wrong); return g.q === q.q && g.a === q.a && g.jp === q.jp && g.why === q.why; });
+    const w = many(toHu ? 'hu' : 'jp', q.wrong);
+    enc = e >= 0 && w ? { t: 'gen', d: toHu ? 'hu' : 'jp', e, w } : null;
+  } else { const i = lesson.quiz.indexOf(q); enc = i >= 0 ? { t: 'own', i } : null; }
+  return enc && { ...enc, opts };
+}
+
+// A kártya a mentéséből, ugyanazokkal az építőkkel, mint a körben; null, ha a sorszámok nem a leckére mutatnak
+function decodeCard(lesson, all, kind, d) {
+  if (!d || typeof d !== 'object') return null;
+  const ex = k => (Number.isInteger(k) ? all[k] : null);
+  const exs = list => (Array.isArray(list) && list.length >= 1 && list.length <= 5 && list.every(k => ex(k)) ? list.map(ex) : null);
+  let q = null;
+  if (kind === 'read') {
+    const set = readingOf(lesson);
+    q = d.t === 'read' && set && Number.isInteger(d.no) && set.questions[d.no] ? readQ(set, d.no) : null;
+  } else if (kind === 'listen') {
+    const item = ex(d.e);
+    const wrong = exs(d.w);
+    q = d.t === 'listen' && item && wrong ? listenQ(item, wrong.map(x => x.ex.hu)) : null;
+  } else if (d.t === 'own') {
+    q = Number.isInteger(d.i) ? lesson.quiz[d.i] || null : null;
+  } else if (d.t === 'gen' && !lesson.ownOnly) {
+    const item = ex(d.e);
+    const wrong = exs(d.w);
+    const toHu = d.d === 'hu';
+    q = item && wrong && (toHu || d.d === 'jp') ? genQ(item, toHu, wrong.map(x => (toHu ? x.ex.hu : x.ex.jp))) : null;
+  }
+  if (!q || typeof q.a !== 'string') return null;
+  const base = [q.a, ...(q.wrong || [])];
+  return isPerm(d.opts, base.length) ? { q, options: d.opts.map(k => base[k]) } : null;
+}
+
+function lessonSnapshot() {
+  if (!R || !R.answers.length || isEnded()) return null;
+  const next = R.cur?.done ? R.idx + 1 : R.idx; // a megválaszolt (a Továbbra váró) kérdés után
+  const total = R.answers.length;
+  const correct = R.answers.filter(a => a.ok).length;
+  const all = examplesOf(R.lesson);
+  const cards = R.cards.map(c => encodeCard(R.lesson, all, c));
+  const meta = courseMeta(R.key);
+  return {
+    entry: { date: todayKey(), lesson: R.lesson.id, kind: R.kind, total, correct, ms: Math.round(R.answers.reduce((n, a) => n + a.ms, 0)) },
+    where: { done: next, total: R.cards.length },
+    title: `${unitTitle()}${R.retry ? ' · Hibáim újra' : ''}`,
+    // ha egy kártya nem a lecke anyagából jönne, a kör nem folytatható (a válaszai így is a naplóban vannak)
+    resume: meta && cards.every(Boolean) ? {
+      lesson: R.lesson.id, h: meta.h ?? null, kind: R.kind, retry: !!R.retry, base: R.base ? { passed: !!R.base.passed } : null,
+      origin: R.origin, idx: next, cards,
+      answers: R.answers.map(a => ({ ok: !!a.ok, ms: Math.round(a.ms || 0), pick: a.pick }))
+    } : null
+  };
+}
+
+// a folytatáshoz a lecke (a lecke azonosítója a mentésből; a betöltés a leckék tárából). Ismeretlen lecke: nincs mit
+// betölteni, a folytatás ellenőrzése elutasítja (a kör nem folytatható)
+function lessonLoad(d) {
+  const key = d && typeof d.lesson === 'string' ? courseKey(d.lesson) : null;
+  return key === null || key === undefined ? null : loadCourseLesson(key);
+}
+
+function restoreLessonRound(d) {
+  if (currentMode !== 'japanese' || !d || typeof d.lesson !== 'string' || !ROUND_KINDS.includes(d.kind)) return false;
+  const key = courseKey(d.lesson);
+  const meta = key === null || key === undefined ? null : courseMeta(key);
+  const lesson = meta ? loadedCourseLesson(key) : null;
+  // a lecke és a fajta együtt: más lecke, más fajta, vagy közben frissült lecke mentése nem tölthető be
+  if (!lesson || lesson.id !== d.lesson || meta.id !== d.lesson || (meta.h ?? null) !== d.h || !roundKinds(lesson).includes(d.kind)) return false;
+  if (!Array.isArray(d.cards) || !d.cards.length || d.cards.length > 20 || !Array.isArray(d.answers)) return false;
+  if (!Number.isInteger(d.idx) || d.idx < 0 || d.idx > d.cards.length || d.answers.length !== d.idx) return false;
+  const all = examplesOf(lesson);
+  const cards = d.cards.map(c => decodeCard(lesson, all, d.kind, c));
+  if (!cards.every(Boolean)) return false;
+  const answers = d.answers.map((a, n) => {
+    const pick = a ? intIn(a.pick, -1, cards[n].options.length - 1) : null;
+    const ms = Number(a?.ms);
+    if (pick === null || !Number.isFinite(ms) || ms < 0) return null;
+    const ok = pick === cards[n].options.indexOf(cards[n].q.a);
+    return ok === !!a.ok ? { ok, ms, pick } : null;
+  });
+  if (!answers.every(Boolean)) return false;
+  const retry = d.retry === true;
+  R = {
+    lesson, key, kind: d.kind, cards, idx: d.idx, answers, retry, cur: null,
+    origin: ORIGINS.has(d.origin) ? d.origin : 'grammar',
+    base: retry && d.base && typeof d.base === 'object' ? { passed: d.base.passed === true } : null
+  };
+  speakWord('');
+  showScreen('coursequiz');
+  $('screen-course-quiz')?.classList.remove('is-end');
+  if (R.idx >= R.cards.length) finish(); else renderCard();
+  return true;
+}
+
+registerRoundModule('lesson', {
+  screen: 'coursequiz', place: 'a lecke Ellenőrizd magad lapján és a Nyelvtan oldalán', snapshot: lessonSnapshot, resume: restoreLessonRound, load: lessonLoad,
+  commit: () => {}, // a félbehagyott lecke-kör nem számít eredménynek (a válaszai már a naplóban vannak)
+  current: () => R?.cur,
+  render: () => document.dispatchEvent(new CustomEvent('lexi:grammar-practice'))
+});
 
 if (typeof document !== 'undefined') {
   document.addEventListener('keydown', e => {

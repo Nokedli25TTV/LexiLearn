@@ -16,7 +16,7 @@ import { setDailyGoal, setReviewBatch, setReviewStyle, tapVersion, toggleMixAudi
 import { downloadReminder, setReminderTime } from './features/reminder.js';
 import { replayStrokes } from './features/strokes.js';
 import { closeWordInfo, openWordInfo, wordInfoBack } from './features/word-info.js';
-import { closeGrammar, grammarGo, grammarStep, openGrammar, speakGrammar, startCourseRound, toggleGrammarToc } from './features/grammar.js';
+import { closeGrammar, discardLessonRound, grammarGo, grammarStep, openGrammar, resumeLessonRound, speakGrammar, startCourseRound, toggleGrammarToc } from './features/grammar.js';
 import { courseDialogueJp, courseDialoguePlay, courseLinePeek, courseQuickPick, courseSay, toggleCourseRomaji } from './features/course-reader.js';
 import { courseQuizAgain, courseQuizBack, courseQuizGo, courseQuizNext, courseQuizPick, courseQuizPlay, courseQuizRetry, courseQuizShowText, courseQuizSpeak, quitCourseQuiz } from './features/course-quiz.js';
 import { grammarScreenBack, openGrammarScreen, setGrammarTab } from './features/grammar-screen.js';
@@ -218,6 +218,7 @@ Object.assign(window, {
   // V13.170: a félbehagyott gyakorlókör
   discardPracticeRun, resumePracticeRun,
   discardRound, resumeRound, // V13.171: a modulok félbehagyott köre
+  discardLessonRound, resumeLessonRound, // V13.172: a lecke köre az olvasóból
   // V13.164: dolgozatok (V13.165: próbavizsgák, a részek közti szünet)
   discardExamRun, examAgain, examDontKnow, examInput, examKey, examMove, examNext, examPick, examPlay, examReload, examRetry, examScreenBack,
   examShowText, examStartPart, examSubmit, examToList, examToPath, openExam, openExamLesson, openExamScreen, quitExamQuiz, resumeExam, startExam, toggleExamSetting,

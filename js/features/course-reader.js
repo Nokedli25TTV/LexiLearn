@@ -8,6 +8,7 @@
 // A gyors kérdésre válaszolni kell a továbblépéshez; a válasz a japán napi naplóba kerül. A romaji a
 // példák, a párbeszéd és a szavak alatt egy kapcsolóval jelenik meg (alapból rejtve, mint az ismétlésben).
 import { todayKey } from '../core/dates.js';
+import { roundResumeHtml } from '../core/round-runs.js';
 import { state } from '../core/state.js';
 import { saveSettings } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
@@ -249,6 +250,7 @@ function roundsHtml(lesson, practice) {
     <article class="gr-step cr-lap cr-rounds has-ruby">
       <h3 class="cr-h">Ellenőrizd magad</h3>
       <p class="cr-scene">Minden kör más kérdéseket hoz; 60%-tól megvan. A válaszok a napi naplóba kerülnek.</p>
+      ${roundResumeHtml('lesson', { only: run => run.resume?.lesson === lesson.id, go: 'resumeLessonRound()', drop: 'discardLessonRound()', idSuffix: '-reader' })}
       <ul class="cr-round-list">
         ${roundKinds(lesson).map(k => row(`startCourseRound(${arg}, '${k}')`, ROUND_ICON[k], COURSE_ROUND_NAMES[k], subs[k], stateOf(k))).join('')}
         ${practice ? row(`practiceGrammarUnit(${arg})`, ROUND_ICON.practice, 'Szerkezetek gyakorlása', `${practice} szerkezet a példamondatokban: jelentés és kiegészítés`, CHEVRON) : ''}

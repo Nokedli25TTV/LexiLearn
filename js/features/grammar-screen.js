@@ -8,6 +8,7 @@ import { fmtDay } from '../core/dates.js';
 import { currentMode, state } from '../core/state.js';
 import { saveSettings } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
+import { roundResumeHtml } from '../core/round-runs.js';
 import { renderLessonTools } from '../practice/lesson-test.js';
 import { openPracticeModules, showScreen } from '../ui/screens.js';
 import { prefetchCourse } from './course.js';
@@ -90,7 +91,8 @@ function renderGrammarScreen() {
   const lessons = grammarLessons();
   const groups = BOOKS.map(b => ({ ...b, lessons: lessons.filter(k => grammarOf(k).book === b.book) })).filter(b => b.lessons.length);
   setHtml('gs-sub', `<span><b>${s.dekiru.read}</b> / ${s.dekiru.units} lecke elolvasva</span><span>${s.dekiru.points} szerkezet</span>`);
-  setHtml('gs-body', practicePanelHtml('dekiru') + groups.map(g => `
+  // V13.172: a lecke félbehagyott köre (bármelyik leckéé) a Leckék fül tetején
+  setHtml('gs-body', roundResumeHtml('lesson') + practicePanelHtml('dekiru') + groups.map(g => `
     <h2 class="detail-title">${g.name}</h2>
     <ul class="lt-list">${g.lessons.map(k => rowHtml(k, grammarOf(k).badge || k)).join('')}</ul>`).join(''));
   // a leckék a háttérben letöltődnek (offline olvasáshoz)

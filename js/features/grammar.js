@@ -14,6 +14,7 @@ import { todayKey } from '../core/dates.js';
 import { currentMode, state } from '../core/state.js';
 import { saveStats } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
+import { discardRound, resumeRound } from '../core/round-runs.js';
 import { updateQuestProgress } from './quests.js';
 import { speakWord } from '../practice/tts.js';
 import { findPattern, patternForms } from './grammar-match.js';
@@ -458,6 +459,17 @@ function startCourseRound(key, kind) {
 }
 setCourseQuizResume(key => openGrammar(key, 'rounds'));
 
+// V13.172: a lecke félbehagyott köre az olvasó Ellenőrizd magad lapjáról: Folytatom (az olvasó bezárul, a kör ott
+// folytatódik, ahol abbamaradt) és Elvetem (a lap újrarajzolódik)
+function resumeLessonRound() {
+  if (isGrammarOpen()) closeGrammar();
+  return resumeRound('lesson');
+}
+function discardLessonRound() {
+  discardRound('lesson');
+  if (isGrammarOpen()) renderStep();
+}
+
 const isGrammarOpen = () => !!modal()?.classList.contains('open');
 const openGrammarLesson = () => _unit;
 const grammarStepIndex = () => _step;
@@ -505,7 +517,7 @@ if (typeof document !== 'undefined') {
 }
 
 export {
-  N3_PREFIX, closeGrammar, completeGrammarUnit, grammarEntryHtml, grammarGo, grammarLessons, grammarN3Topics, grammarOf, grammarReadOn, grammarReaderState, grammarRowHtml,
+  N3_PREFIX, closeGrammar, completeGrammarUnit, discardLessonRound, grammarEntryHtml, grammarGo, grammarLessons, grammarN3Topics, grammarOf, grammarReadOn, grammarReaderState, grammarRowHtml,
   grammarStep, grammarStepIndex, grammarSummary, hasGrammar, isGrammarOpen, markGrammarRead, normKey as grammarKey, openGrammar, openGrammarLesson, jaPattern as patternHtml,
-  plainText, practicableInUnit, rubyHtml as grammarTextHtml, speakGrammar, startCourseRound, toggleGrammarToc, unitLabel as grammarUnitLabel
+  plainText, practicableInUnit, resumeLessonRound, rubyHtml as grammarTextHtml, speakGrammar, startCourseRound, toggleGrammarToc, unitLabel as grammarUnitLabel
 };
