@@ -4010,7 +4010,13 @@ body.mode-kana[data-screen="dashboard"]:not([data-screen="practice"]):not([data-
 .cr-romaji-btn[aria-pressed="true"] { border-color: transparent; background: var(--primary-dim); color: var(--primary-h); }
 .cr-romaji-btn:active { transform: scale(0.96); }
 .cr-romaji { display: none; font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--text-3); }
-#grammar-modal.show-romaji .cr-romaji { display: block; }
+#grammar-modal.show-romaji .cr-romaji, #screen-course-quiz.show-romaji .cr-romaji { display: block; }
+/* V13.172.1: a lecke köreinek kártyáján is (a fejléc sorában a Romaji gomb; a romaji a japán mondat és a lehetőségek alatt) */
+.lq-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; }
+.lq-head .kq-kind { min-width: 0; }
+.lq-romaji { margin-top: 2px; }
+.gq-opt .lq-romaji { margin-top: 0; font-weight: 700; }
+.gq-opt.is-correct .lq-romaji, .gq-opt.is-wrong .lq-romaji { color: var(--on-strong); }
 
 .cr-lap rt { color: var(--text-2); font-weight: 700; }
 .cr-lap b { font-weight: 800; color: var(--text); }

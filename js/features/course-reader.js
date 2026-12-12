@@ -21,11 +21,9 @@ import { hasJa, ja, plain, rich, say, shuffle } from './course-text.js';
 const SPEAKER = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
 const PLAY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L8.5 4.64A1 1 0 0 0 7 5.5z"/></svg>';
 const STOP = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>';
-const EYE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 
-/* ── Beállítások: romaji, „csak japánul” (a japán gyakorlás beállításai közt, szinkronizál) ── */
+/* ── Beállítások: „csak japánul” (a japán gyakorlás beállításai közt, az eszközön; a romaji: course-text.js) ── */
 
-const romajiOn = () => !!state.practiceOptions?.courseRomaji;
 const dialogueJpOnly = () => !!state.practiceOptions?.courseDlgJp;
 function setOpt(patch) {
   state.practiceOptions = { ...(state.practiceOptions || {}), ...patch };
@@ -405,17 +403,6 @@ if (typeof document !== 'undefined') {
   });
 }
 
-/* ── Romaji kapcsoló ────────────────────────────────────── */
-
-const romajiToggleHtml = () => `<button type="button" class="cr-romaji-btn" onclick="toggleCourseRomaji()" aria-pressed="${romajiOn()}">${EYE}<span>Romaji</span></button>`;
-function toggleCourseRomaji() {
-  const on = !romajiOn();
-  setOpt({ courseRomaji: on });
-  document.getElementById('grammar-modal')?.classList.toggle('show-romaji', on);
-  document.querySelectorAll('.cr-romaji-btn').forEach(b => b.setAttribute('aria-pressed', String(on)));
-}
-
 export {
-  buildCourseLaps, courseDialogueJp, courseDialoguePlay, courseLinePeek, courseQuickPick, courseSay, courseText, lapBlocked, romajiOn, romajiToggleHtml,
-  setCourseContext, stopDialogue, toggleCourseRomaji
+  buildCourseLaps, courseDialogueJp, courseDialoguePlay, courseLinePeek, courseQuickPick, courseSay, courseText, lapBlocked, setCourseContext, stopDialogue
 };

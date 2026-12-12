@@ -19,7 +19,8 @@ import { updateQuestProgress } from './quests.js';
 import { speakWord } from '../practice/tts.js';
 import { findPattern, patternForms } from './grammar-match.js';
 import { courseId, courseKey, courseKeys, courseLabel, courseMeta, loadCourseLesson, loadedCourseLesson, prefetchCourse } from './course.js';
-import { buildCourseLaps, courseQuickPick, lapBlocked, romajiOn, romajiToggleHtml, setCourseContext, stopDialogue } from './course-reader.js';
+import { buildCourseLaps, courseQuickPick, lapBlocked, setCourseContext, stopDialogue } from './course-reader.js';
+import { romajiOn, romajiToggleHtml } from './course-text.js';
 import { runCourseRound, setCourseQuizResume } from './course-quiz.js';
 import { moduleCardHtml } from '../ui/module-card.js';
 

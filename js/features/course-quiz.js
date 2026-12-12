@@ -1,4 +1,4 @@
-// LexiLearn – features/course-quiz.js (V13.149, V13.172)
+// LexiLearn – features/course-quiz.js (V13.149, V13.172, V13.172.1)
 // A lecke körei (a NihonCore lecke-ellenőrzése), az olvasó „Ellenőrizd magad” lapjáról:
 //   · Ellenőrző kör: 10 kérdés, 6 a lecke saját kérdéseiből, a többi a példamondatokból (japán → magyar és
 //     magyar → japán); az előkészítő leckénél csak a saját kérdései (ott még nem olvasol kanát).
@@ -15,6 +15,9 @@
 // építi vissza a kártyákat, mint a kör indítása: új kérdés nem keletkezik, és más lecke vagy más fajta mentése nem
 // tölthető be (ha a lecke közben frissült, a kör nem folytatható). A courseRounds a kör végén egyszer frissül; a
 // félbehagyott kör (Elvetem, új kör) a mostani szabály szerint nem számít eredménynek, a válaszai a naplóban maradnak.
+// V13.172.1: Romaji gomb a kártyán (ugyanaz a kapcsoló és beállítás, mint az olvasóban: course-text.js), ahol a lecke
+// saját romajija megvan: a példamondatból készült kérdés japán mondata, a japán lehetőségek (ha mindnek van) és a
+// hallott mondat leírva. Gépi átírás nincs: a lecke saját kérdéseinél és az olvasmánynál nincs romaji (ott furigana van).
 import { todayKey } from '../core/dates.js';
 import { clearRound, closeRound, intIn, leaveRound, registerRoundModule, storeRound } from '../core/round-runs.js';
 import { currentMode, state } from '../core/state.js';
@@ -25,7 +28,7 @@ import { speakWord } from '../practice/tts.js';
 import { showScreen } from '../ui/screens.js';
 import { pathActive, pathRoundEnd } from '../path/session.js';
 import { courseKey, courseLabel, courseMeta, loadCourseLesson, loadedCourseLesson } from './course.js';
-import { hasJa, ja, rich, say, shuffle } from './course-text.js';
+import { hasJa, ja, rich, romajiOn, romajiToggleHtml, say, shuffle } from './course-text.js';
 
 const ROUND = 10;
 const OWN_PER_ROUND = 6;
@@ -74,6 +77,32 @@ function generated(lesson, n) {
   return out;
 }
 const card = q => ({ q, options: shuffle([q.a, ...q.wrong]) });
+
+// V13.172.1: a lecke saját romajija a japán szöveg szerint (példamondatok, kifejezések, párbeszéd, szavak)
+const _romaji = new WeakMap();
+function romajiMap(lesson) {
+  let m = _romaji.get(lesson);
+  if (!m) {
+    m = new Map();
+    const add = x => { if (x && typeof x.jp === 'string' && typeof x.romaji === 'string' && x.romaji && !m.has(x.jp)) m.set(x.jp, x.romaji); };
+    examplesOf(lesson).forEach(({ ex }) => add(ex));
+    (lesson.dialogue?.lines || []).forEach(add);
+    (lesson.words || []).forEach(g => (g.items || []).forEach(add));
+    _romaji.set(lesson, m);
+  }
+  return m;
+}
+// A kártya romajija: a kérdés japán mondatáé, a hallott mondaté, és a lehetőségeké (csak ha minden japán lehetőségnek
+// van, különben egyiké sem)
+function cardRomaji(lesson, c) {
+  const m = romajiMap(lesson);
+  const jp = c.q.jp ? m.get(c.q.jp) || '' : '';
+  const heard = c.q.listen && typeof c.q.ex?.romaji === 'string' ? c.q.ex.romaji : '';
+  const jaOpts = c.options.filter(hasJa);
+  const opts = jaOpts.length && jaOpts.every(o => m.has(o)) ? c.options.map(o => (hasJa(o) ? m.get(o) : '')) : null;
+  return { jp, heard, opts, any: !!(jp || heard || opts) };
+}
+const roLine = r => (r ? `<span class="cr-romaji lq-romaji" lang="ja-Latn">${escHtml(r)}</span>` : '');
 
 function buildCheck(lesson) {
   const own = shuffle(lesson.quiz).slice(0, lesson.ownOnly ? ROUND : OWN_PER_ROUND);
@@ -162,22 +191,25 @@ function renderCard() {
   if (fill) fill.style.transform = `scaleX(${R.idx / n})`;
   const count = $('lq-count');
   if (count) count.textContent = `${R.idx + 1} / ${n}`;
+  const ro = cardRomaji(R.lesson, c);
+  $('screen-course-quiz')?.classList.toggle('show-romaji', romajiOn());
+  const kind = `<p class="kq-kind">${escHtml(unitTitle())}${R.retry ? ' · Hibáim újra' : ''}</p>`;
   $('lq-body').innerHTML = `
     <div class="kq-card gq-card lq-card${q.read ? ' is-read' : ''}">
-      <p class="kq-kind">${escHtml(unitTitle())}${R.retry ? ' · Hibáim újra' : ''}</p>
+      ${ro.any ? `<div class="lq-head">${kind}${romajiToggleHtml()}</div>` : kind}
       ${q.read ? passageHtml(readingOf(R.lesson)) : ''}
       <p class="lq-ask" id="lq-ask">${ja(q.q)}</p>
-      ${q.jp ? `<p class="gq-ja lq-ja" lang="ja">${ja(q.jp)}</p>` : ''}
+      ${q.jp ? `<p class="gq-ja lq-ja" lang="ja">${ja(q.jp)}${roLine(ro.jp)}</p>` : ''}
       ${q.listen ? `
       <div class="lq-listen">
         <button type="button" class="lq-play" onclick="courseQuizPlay()" aria-label="Lejátszás">${PLAY}</button>
         <button type="button" class="lq-show" id="lq-show" onclick="courseQuizShowText()">Nem szól? Mutasd leírva</button>
       </div>
-      <p class="gq-ja lq-ja lq-listen-text" id="lq-listen-text" lang="ja" hidden>${ja(q.ex.jp)}</p>` : ''}
+      <p class="gq-ja lq-ja lq-listen-text" id="lq-listen-text" lang="ja" hidden>${ja(q.ex.jp)}${roLine(ro.heard)}</p>` : ''}
       <div class="gq-feedback" id="lq-feedback" aria-live="polite"></div>
     </div>
     <div class="gq-options" role="group" aria-label="Lehetőségek">
-      ${c.options.map((o, i) => `<button type="button" class="gq-opt${hasJa(o) ? ' is-ja' : ''}"${hasJa(o) ? ' lang="ja"' : ''} data-i="${i}" onclick="courseQuizPick(${i})">${ja(o)}</button>`).join('')}
+      ${c.options.map((o, i) => `<button type="button" class="gq-opt${hasJa(o) ? ' is-ja' : ''}"${hasJa(o) ? ' lang="ja"' : ''} data-i="${i}" onclick="courseQuizPick(${i})">${ja(o)}${roLine(ro.opts?.[i])}</button>`).join('')}
     </div>
     <button type="button" class="kq-dunno lq-dunno" id="lq-dunno" onclick="courseQuizPick(-1)">Nem tudom</button>
     <div class="next-bar" id="lq-next" hidden><button class="next-btn" onclick="courseQuizNext()">${R.idx + 1 >= n ? 'Eredmény' : 'Tovább'} ${ARROW}</button></div>`;
