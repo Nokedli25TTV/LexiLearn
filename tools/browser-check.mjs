@@ -988,6 +988,78 @@ async function main() {
     });
   }
 
+  /* ── 5b. Modulok képernyő és fiókgomb (V13.174) ───── */
+  if (section('nav2', '5b. Modulok képernyő, fiókgomb és Profil csoportok (V13.174)')) {
+    const t = await mainTab();
+    const pick = async (area) => {
+      await click(t, '#area-pick', 300);
+      await click(t, `.area-card[data-area="${area}"]`, 500);
+    };
+    await check('a Modulok képernyő: négy csoport, 11 modul, a menüpont aktív', async () => {
+      await t.P(() => { window.setMode('japanese'); window.showScreen('home'); });
+      await click(t, '.bottom-nav .nav-item[data-screen="modules"]', 400);
+      const st = await t.P(() => ({
+        screen: document.body.dataset.screen,
+        groups: [...document.querySelectorAll('#modules-body .mods-group')].map(g => `${g.querySelector('h2')?.textContent.trim()}:${g.querySelectorAll('.module-card').length}`).join(', '),
+        active: document.querySelector('.bottom-nav .nav-item.active')?.dataset.screen,
+        current: document.querySelector('.bottom-nav [aria-current="page"]')?.dataset.screen
+      }));
+      const want = 'Nyelvtan és mondatok:4, Szavak és alakok:4, Hallás:1, Számonkérés:2';
+      return { ok: st.screen === 'modules' && st.groups === want && st.active === 'modules' && st.current === 'modules', detail: `${st.screen}; ${st.groups}; aktív: ${st.active}` };
+    });
+    await check('területváltás a Modulokról: a Kezdőlap nyílik, a Modulok menüpont eltűnik, majd visszajön', async () => {
+      await t.P(() => { window.setMode('japanese'); window.openModules(); });
+      await t.wait(300);
+      await pick('kanji');
+      const a = await t.P(() => ({ screen: document.body.dataset.screen, hidden: document.querySelector('.bottom-nav [data-screen="modules"]').hidden, n: getComputedStyle(document.getElementById('bottom-nav')).getPropertyValue('--nav-n').trim() }));
+      await pick('japanese');
+      const b = await t.P(() => ({ hidden: document.querySelector('.bottom-nav [data-screen="modules"]').hidden, n: getComputedStyle(document.getElementById('bottom-nav')).getPropertyValue('--nav-n').trim() }));
+      return { ok: a.screen === 'home' && a.hidden && a.n === '3' && !b.hidden && b.n === '4', detail: `kandzsi: ${a.screen}, rejtve: ${a.hidden}, ${a.n} elem; japán: rejtve: ${b.hidden}, ${b.n} elem` };
+    });
+    await check('fiókgomb: a látható kör 38 px, a kör szélén kívül 2 px-re kattintva is a Profil nyílik', async () => {
+      await t.P(() => window.showScreen('home'));
+      await t.wait(300);
+      const box = await t.page.locator('#account-btn').boundingBox();
+      const hit = await t.P(() => {
+        const a = document.getElementById('account-btn');
+        const r = a.getBoundingClientRect();
+        const af = getComputedStyle(a, '::after');
+        const x = r.left - 2;
+        const y = r.top + r.height / 2;
+        const el = document.elementFromPoint(x, y);
+        return { size: `${Math.round(r.width)}x${Math.round(r.height)}`, after: `${af.width}x${af.height}`, inside: !!el && a.contains(el) };
+      });
+      await t.page.mouse.click(box.x - 2, box.y + box.height / 2);
+      await t.wait(400);
+      const st = await t.P(() => {
+        const a = document.getElementById('account-btn');
+        return { screen: document.body.dataset.screen, current: a.getAttribute('aria-current'), active: a.classList.contains('is-active'), navActive: document.querySelectorAll('.bottom-nav .nav-item.active').length };
+      });
+      return { ok: hit.size === '38x38' && hit.after === '44pxx44px' && hit.inside && st.screen === 'profile' && st.current === 'page' && st.active && st.navActive === 0,
+        detail: `kör: ${hit.size}, érintési felület: ${hit.after}, a széle a gombé: ${hit.inside}, ${st.screen}, aria-current: ${st.current}` };
+    });
+    await check('fiókgomb: a felirata a fiókot mondja ki, a Profilról elmenve a kiemelés eltűnik', async () => {
+      await t.P(() => window.showScreen('profile'));
+      const label = await t.P(() => document.getElementById('account-btn').getAttribute('aria-label') || '');
+      await click(t, '.bottom-nav .nav-item[data-screen="stats"]', 350);
+      const st = await t.P(() => { const a = document.getElementById('account-btn'); return { current: a.hasAttribute('aria-current'), active: a.classList.contains('is-active') }; });
+      return { ok: label.startsWith('Profil és beállítások') && !st.current && !st.active, detail: `${label}; aria-current: ${st.current}` };
+    });
+    await check('Profil: Fiók és szinkron, alatta a Beállítások öt csoportja; Kana módban a Tanulás rejtve', async () => {
+      await t.P(() => { window.setMode('japanese'); window.showScreen('profile'); });
+      await t.wait(300);
+      const titles = () => t.P(() => [...document.querySelectorAll('#screen-profile .pf-group')].filter(g => g.offsetHeight > 0).map(g => g.querySelector('h2, h3').textContent.trim()).join(', '));
+      const ja = await titles();
+      await pick('kana');
+      await t.P(() => window.showScreen('profile'));
+      await t.wait(300);
+      const kana = await titles();
+      await pick('japanese');
+      await t.P(() => window.showScreen('home'));
+      return { ok: ja === 'Fiók és szinkron, Tanulás, Megjelenés és hang, Emlékeztető, Adatok, Névjegy' && kana === 'Fiók és szinkron, Megjelenés és hang, Emlékeztető, Adatok, Névjegy', detail: `japán: ${ja} | kana: ${kana}` };
+    });
+  }
+
   /* ── 6. Dolgozat ───────────────────────────────────── */
   if (section('exam', '6. Dolgozat (indítás, kilépés, újratöltés, folytatás)')) {
     const t = await mainTab();
