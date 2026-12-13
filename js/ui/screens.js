@@ -137,9 +137,16 @@ const MODULE_SCREENS = new Set(['modules', ...Object.keys(NAV_PARENT).filter(k =
 // Ha a képernyőnek nincs menüpontja (Profil), a lencse eltűnik.
 function renderNavBar(screen) {
   if (typeof document === 'undefined') return;
+  const key = screen || document.body.dataset.screen || 'home';
+  // V13.174: a Profil a fejléc fiókgombjáról nyílik, a Profil képernyőn a gomb jelzi az aktív helyet
+  const acct = document.getElementById('account-btn');
+  if (acct) {
+    const onProfile = key === 'profile';
+    acct.classList.toggle('is-active', onProfile);
+    if (onProfile) acct.setAttribute('aria-current', 'page'); else acct.removeAttribute('aria-current');
+  }
   const nav = document.getElementById('bottom-nav');
   if (!nav) return;
-  const key = screen || document.body.dataset.screen || 'home';
   const mods = nav.querySelector('[data-screen="modules"]');
   if (mods) mods.hidden = currentMode !== 'japanese';
   const items = [...nav.querySelectorAll('.nav-item[data-screen]')];

@@ -2,6 +2,30 @@
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
 import { showToast } from '../ui/toast.js';
 
+/* V13.174: a fejléc fiókgombjának felirata (képernyőolvasónak) a bejelentkezést és a
+   szinkron állapotát is kimondja. Az állapot csak az ismert értékek egyike lehet. */
+const ACCOUNT_BASE = 'Profil és beállítások';
+const SYNC_LABELS = {
+  pending: 'mentésre vár',
+  syncing: 'szinkronizál',
+  synced:  'szinkronizálva',
+  error:   'hiba a szinkronizálás során'
+};
+let _signedIn = null; // null: még nem tudjuk (a Firebase nem jelzett), true/false: a jelzett állapot
+let _syncStatus = '';
+
+function accountLabel(signedIn, status) {
+  if (signedIn === null || signedIn === undefined) return ACCOUNT_BASE;
+  if (!signedIn) return ACCOUNT_BASE + ', nincs bejelentkezve';
+  const sync = Object.prototype.hasOwnProperty.call(SYNC_LABELS, status) ? SYNC_LABELS[status] : '';
+  return ACCOUNT_BASE + ', bejelentkezve' + (sync ? ', ' + sync : '');
+}
+
+function updateAccountLabel() {
+  const btn = document.getElementById('account-btn');
+  if (btn) btn.setAttribute('aria-label', accountLabel(_signedIn, _syncStatus));
+}
+
 /* ══════════════════════════════════════════════════════
    V12: FIREBASE AUTH UI VEZÉRLŐ
 ══════════════════════════════════════════════════════ */
@@ -59,6 +83,11 @@ window.addEventListener('lexi:authChanged', (e) => {
   const syncDot        = document.getElementById('sync-status');
   const hasPhoto       = !!(user && user.photoURL);
 
+  // Új bejelentkezési állapot: a korábbi szinkron állapot nem érvényes (a szinkron ezután jelez újra)
+  _signedIn = !!user;
+  _syncStatus = '';
+  updateAccountLabel();
+
   if (loginBlock) loginBlock.style.display = user ? 'none' : '';
   if (userBlock)  userBlock.style.display  = user ? '' : 'none';
   if (syncDot)    syncDot.style.display    = user ? '' : 'none';
@@ -83,7 +112,10 @@ window.addEventListener('lexi:authChanged', (e) => {
 
 // Sync státusz indikátor (V13: kis színes pötty a fejléc avatarján)
 window.addEventListener('lexi:syncStatus', (e) => {
-  const status = e.detail.status;
+  const status = e.detail && e.detail.status;
+  // Csak bejelentkezve számít, és csak ismert állapot kerülhet a feliratba
+  _syncStatus = _signedIn === true && Object.prototype.hasOwnProperty.call(SYNC_LABELS, status) ? status : '';
+  updateAccountLabel();
   const el = document.getElementById('sync-status');
   if (!el) return;
   const CLASSES = { pending: 'sync-pending', syncing: 'sync-syncing', synced: 'sync-synced', error: 'sync-error' };
@@ -102,4 +134,4 @@ window.addEventListener('lexi:syncStatus', (e) => {
   }
 });
 
-export { googleSignIn, manualCloudSync, signOutCloud };
+export { accountLabel, googleSignIn, manualCloudSync, signOutCloud };

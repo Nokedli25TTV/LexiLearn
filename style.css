@@ -930,6 +930,9 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
 }
 .account-btn:hover { border-color: var(--primary-h); }
 .account-btn:active { transform: scale(0.94); }
+/* V13.174: 44 px-es érintési felület (a látható kör marad 38 px), a Profil képernyőn kiemelt keret */
+.account-btn::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; }
+.account-btn.is-active { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-dim); color: var(--primary-h); }
 .account-btn .user-avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .account-btn .sync-status {
   position: absolute;
@@ -2038,6 +2041,14 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
 .page-title { margin-bottom: 18px; font-size: 28px; font-weight: 900; color: var(--text); }
 .pf-section { padding: 20px 0; border-top: 1px solid var(--border); }
 .pf-section:first-of-type { padding-top: 0; border-top: none; }
+/* V13.174: a Profil csoportjai kártyákon: felül a Fiók és szinkron, alatta a Beállítások csoportjai */
+.pf-group { margin-bottom: 14px; padding: 18px 16px 6px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); box-shadow: var(--card-shadow); }
+.pf-group[hidden] { display: none; }
+.pf-group-title { margin-bottom: 14px; font-size: 17px; font-weight: 900; color: var(--text); }
+.pf-group > .pf-section { padding: 16px 0; }
+.pf-group > .pf-section:first-of-type { padding-top: 0; border-top: none; }
+.pf-group > .pf-section:last-of-type { padding-bottom: 10px; }
+.pf-settings-title { margin: 28px 2px 12px; font-size: 20px; font-weight: 900; color: var(--text); }
 .pf-version { padding: 16px 0 8px; text-align: center; font-size: 12px; font-weight: 700; color: var(--text-3); user-select: none; -webkit-user-select: none; } /* V13.22 */
 .vv-debug {
   position: fixed; top: calc(var(--safe-t) + 4px); left: 8px; right: 8px; z-index: 900; margin: 0; padding: 8px 10px;

@@ -50,8 +50,9 @@
       </button>
     </div>
 
-    <!-- Fiók gomb: avatar + szinkron pötty, a Profil képernyőre visz -->
-    <button class="account-btn" id="account-btn" onclick="showScreen('profile')" aria-label="Profil és felhő szinkron">
+    <!-- Fiók gomb: avatar + szinkron pötty, a Profil képernyőre visz (V13.174: az egyetlen út a Profilhoz,
+         a felirat a bejelentkezést és a szinkron állapotát is kimondja, js/app/auth-ui.js) -->
+    <button class="account-btn" id="account-btn" onclick="showScreen('profile')" aria-label="Profil és beállítások">
       <img class="user-avatar" id="user-avatar" src="" alt="" style="display:none">
       <svg class="user-avatar-fallback" id="user-avatar-fallback" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       <span class="sync-status" id="sync-status" style="display:none"></span>
@@ -843,8 +844,9 @@
   <div class="profile">
     <h1 class="page-title">Profil</h1>
 
-    <section class="pf-section" aria-labelledby="pf-account-title">
-      <h2 class="pf-title" id="pf-account-title">Fiók és szinkron</h2>
+    <!-- V13.174: felül a fiók, alatta a Beállítások témák szerinti csoportokban (a tartalom változatlan) -->
+    <section class="pf-group" aria-labelledby="pf-account-title">
+      <h2 class="pf-group-title" id="pf-account-title">Fiók és szinkron</h2>
       <div id="auth-login-block">
         <p class="pf-text">Jelentkezz be, és a sorozatod, a statisztikáid és a saját listáid minden eszközödön megmaradnak.</p>
         <button class="google-signin-btn" id="auth-login-btn" onclick="googleSignIn()">
@@ -880,101 +882,118 @@
       </div>
     </section>
 
-    <section class="pf-section" aria-labelledby="pf-goal-title" data-word-setting>
-      <h2 class="pf-title" id="pf-goal-title">Napi cél · <span id="pf-goal-mode">Angol</span></h2>
-      <p class="pf-text">Ennyi új szó után mára lezárjuk a tanulást. A kis, rendszeres adag tartósabb, mint a hétvégi hajrá.</p>
-      <div class="segmented" id="goal-segmented" role="radiogroup" aria-labelledby="pf-goal-title">
-        <button role="radio" data-goal="3" onclick="setDailyGoal(3)">3</button>
-        <button role="radio" data-goal="5" onclick="setDailyGoal(5)">5</button>
-        <button role="radio" data-goal="10" onclick="setDailyGoal(10)">10</button>
-        <button role="radio" data-goal="15" onclick="setDailyGoal(15)">15</button>
-        <button role="radio" data-goal="20" onclick="setDailyGoal(20)">20</button>
-      </div>
-    </section>
+    <section class="pf-settings" aria-labelledby="pf-settings-title">
+      <h2 class="pf-settings-title" id="pf-settings-title">Beállítások</h2>
 
-    <section class="pf-section" aria-labelledby="pf-review-title" data-word-setting>
-      <h2 class="pf-title" id="pf-review-title">Ismétlés egy alkalommal · <span id="pf-review-mode">Angol</span></h2>
-      <p class="pf-text">Ennyi kártyát veszünk egyszerre. Egy fáradtabb estén elég kevesebb is: ami esedékes marad, egy újabb alkalommal folytatható, vagy holnap jön.</p>
-      <div class="segmented" id="review-segmented" role="radiogroup" aria-labelledby="pf-review-title">
-        <button role="radio" data-batch="10" onclick="setReviewBatch(10)">10</button>
-        <button role="radio" data-batch="20" onclick="setReviewBatch(20)">20</button>
-        <button role="radio" data-batch="30" onclick="setReviewBatch(30)">30</button>
-        <button role="radio" data-batch="50" onclick="setReviewBatch(50)">50</button>
-      </div>
-    </section>
+      <!-- A szavas módok beállításai (Kana módban az egész csoport rejtve, js/features/profile.js) -->
+      <section class="pf-group" aria-labelledby="pf-g-learn" data-word-setting>
+        <h3 class="pf-group-title" id="pf-g-learn">Tanulás</h3>
+        <section class="pf-section" aria-labelledby="pf-goal-title">
+          <h4 class="pf-title" id="pf-goal-title">Napi cél · <span id="pf-goal-mode">Angol</span></h4>
+          <p class="pf-text">Ennyi új szó után mára lezárjuk a tanulást. A kis, rendszeres adag tartósabb, mint a hétvégi hajrá.</p>
+          <div class="segmented" id="goal-segmented" role="radiogroup" aria-labelledby="pf-goal-title">
+            <button role="radio" data-goal="3" onclick="setDailyGoal(3)">3</button>
+            <button role="radio" data-goal="5" onclick="setDailyGoal(5)">5</button>
+            <button role="radio" data-goal="10" onclick="setDailyGoal(10)">10</button>
+            <button role="radio" data-goal="15" onclick="setDailyGoal(15)">15</button>
+            <button role="radio" data-goal="20" onclick="setDailyGoal(20)">20</button>
+          </div>
+        </section>
 
-    <!-- V13.31: az ismétlés módja -->
-    <section class="pf-section" aria-labelledby="pf-rstyle-title" data-word-setting>
-      <h2 class="pf-title" id="pf-rstyle-title">Ismétlés módja · <span id="pf-rstyle-mode">Angol</span></h2>
-      <p class="pf-text" id="pf-rstyle-text"></p>
-      <div class="segmented segmented-wrap" id="review-style-segmented" role="radiogroup" aria-labelledby="pf-rstyle-title">
-        <button role="radio" data-style="type" onclick="setReviewStyle('type')">Gépelés</button>
-        <button role="radio" data-style="choice" onclick="setReviewStyle('choice')">Választós</button>
-        <button role="radio" data-style="self" onclick="setReviewStyle('self')">Önértékelés</button>
-        <button role="radio" data-style="mixed" onclick="setReviewStyle('mixed')">Vegyes</button>
-      </div>
-    </section>
+        <section class="pf-section" aria-labelledby="pf-review-title">
+          <h4 class="pf-title" id="pf-review-title">Ismétlés egy alkalommal · <span id="pf-review-mode">Angol</span></h4>
+          <p class="pf-text">Ennyi kártyát veszünk egyszerre. Egy fáradtabb estén elég kevesebb is: ami esedékes marad, egy újabb alkalommal folytatható, vagy holnap jön.</p>
+          <div class="segmented" id="review-segmented" role="radiogroup" aria-labelledby="pf-review-title">
+            <button role="radio" data-batch="10" onclick="setReviewBatch(10)">10</button>
+            <button role="radio" data-batch="20" onclick="setReviewBatch(20)">20</button>
+            <button role="radio" data-batch="30" onclick="setReviewBatch(30)">30</button>
+            <button role="radio" data-batch="50" onclick="setReviewBatch(50)">50</button>
+          </div>
+        </section>
 
-    <section class="pf-section" aria-labelledby="pf-look-title">
-      <h2 class="pf-title" id="pf-look-title">Megjelenés</h2>
-      <button class="pf-toggle" id="theme-switch" role="switch" aria-checked="true" onclick="toggleTheme()">
-        <span>Sötét mód</span>
-        <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
-      </button>
-    </section>
+        <!-- V13.31: az ismétlés módja -->
+        <section class="pf-section" aria-labelledby="pf-rstyle-title">
+          <h4 class="pf-title" id="pf-rstyle-title">Ismétlés módja · <span id="pf-rstyle-mode">Angol</span></h4>
+          <p class="pf-text" id="pf-rstyle-text"></p>
+          <div class="segmented segmented-wrap" id="review-style-segmented" role="radiogroup" aria-labelledby="pf-rstyle-title">
+            <button role="radio" data-style="type" onclick="setReviewStyle('type')">Gépelés</button>
+            <button role="radio" data-style="choice" onclick="setReviewStyle('choice')">Választós</button>
+            <button role="radio" data-style="self" onclick="setReviewStyle('self')">Önértékelés</button>
+            <button role="radio" data-style="mixed" onclick="setReviewStyle('mixed')">Vegyes</button>
+          </div>
+        </section>
+      </section>
 
-    <section class="pf-section" aria-labelledby="pf-reminder-title">
-      <h2 class="pf-title" id="pf-reminder-title">Napi emlékeztető</h2>
-      <p class="pf-text">Egy naponta ismétlődő naptáresemény riasztással, amit a telefonod naptára akkor is jelez, ha az app zárva van. Válassz időpontot, töltsd le, és nyisd meg a hozzáadáshoz. Később a naptáradban módosíthatod vagy törölheted.</p>
-      <div class="pf-row-btns pf-reminder">
-        <label class="pf-time"><span>Időpont</span><input type="time" id="reminder-time" value="20:00" onchange="setReminderTime(this.value)"></label>
-        <button class="btn btn-outline" onclick="downloadReminder()">Hozzáadás a naptárhoz</button>
-      </div>
-    </section>
+      <section class="pf-group" aria-labelledby="pf-g-look">
+        <h3 class="pf-group-title" id="pf-g-look">Megjelenés és hang</h3>
+        <section class="pf-section" aria-labelledby="pf-look-title">
+          <h4 class="pf-title" id="pf-look-title">Megjelenés</h4>
+          <button class="pf-toggle" id="theme-switch" role="switch" aria-checked="true" onclick="toggleTheme()">
+            <span>Sötét mód</span>
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          </button>
+        </section>
 
-    <section class="pf-section" aria-labelledby="pf-sound-title">
-      <h2 class="pf-title" id="pf-sound-title">Hang</h2>
-      <button class="pf-toggle" id="mix-audio-switch" role="switch" aria-checked="false" aria-describedby="mix-audio-text" onclick="toggleMixAudio()">
-        <span>Kiejtés a zene mellett</span>
-        <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
-      </button>
-      <p class="pf-text" id="mix-audio-text">Bekapcsolva a kiejtés nem állítja meg a háttérben szóló zenét (például Spotify), hanem ráhangzik. iPhone-on ilyenkor a némító kapcsoló a kiejtést is elnémítja.</p>
-      <p class="pf-text" id="mix-audio-unsupported" hidden>Ezen a böngészőn nem állítható. iPhone-on az iOS 16.4-es vagy újabb Safari, illetve a kezdőképernyőről indított app ismeri.</p>
-    </section>
+        <section class="pf-section" aria-labelledby="pf-sound-title">
+          <h4 class="pf-title" id="pf-sound-title">Hang</h4>
+          <button class="pf-toggle" id="mix-audio-switch" role="switch" aria-checked="false" aria-describedby="mix-audio-text" onclick="toggleMixAudio()">
+            <span>Kiejtés a zene mellett</span>
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          </button>
+          <p class="pf-text" id="mix-audio-text">Bekapcsolva a kiejtés nem állítja meg a háttérben szóló zenét (például Spotify), hanem ráhangzik. iPhone-on ilyenkor a némító kapcsoló a kiejtést is elnémítja.</p>
+          <p class="pf-text" id="mix-audio-unsupported" hidden>Ezen a böngészőn nem állítható. iPhone-on az iOS 16.4-es vagy újabb Safari, illetve a kezdőképernyőről indított app ismeri.</p>
+        </section>
+      </section>
 
-    <section class="pf-section" aria-labelledby="pf-words-title">
-      <h2 class="pf-title" id="pf-words-title">Szótár</h2>
-      <div class="pf-list">
-        <button class="pf-item" onclick="openAddModal()">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-          Új szó hozzáadása
-        </button>
-        <button class="pf-item" onclick="openImportModal()">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          Szavak importálása listából
-        </button>
-      </div>
-    </section>
+      <section class="pf-group" aria-labelledby="pf-reminder-title">
+        <h3 class="pf-group-title" id="pf-reminder-title">Emlékeztető</h3>
+        <p class="pf-text">Egy naponta ismétlődő naptáresemény riasztással, amit a telefonod naptára akkor is jelez, ha az app zárva van. Válassz időpontot, töltsd le, és nyisd meg a hozzáadáshoz. Később a naptáradban módosíthatod vagy törölheted.</p>
+        <div class="pf-row-btns pf-reminder">
+          <label class="pf-time"><span>Időpont</span><input type="time" id="reminder-time" value="20:00" onchange="setReminderTime(this.value)"></label>
+          <button class="btn btn-outline" onclick="downloadReminder()">Hozzáadás a naptárhoz</button>
+        </div>
+      </section>
 
-    <section class="pf-section" aria-labelledby="pf-backup-title">
-      <h2 class="pf-title" id="pf-backup-title">Biztonsági mentés</h2>
-      <p class="pf-text">Egy fájlba mentheted a statisztikáidat, a listáidat és a felvett szavaidat. Telefoncserénél egy kattintással visszaállítható.</p>
-      <div class="pf-row-btns">
-        <button class="btn btn-outline" onclick="exportData()">Mentés letöltése</button>
-        <button class="btn btn-outline" onclick="document.getElementById('file-import').click()">Visszaállítás fájlból</button>
-        <input type="file" id="file-import" style="display:none" accept=".json" onchange="importData(event)">
-      </div>
-      <div id="storage-info"></div>
-    </section>
+      <section class="pf-group" aria-labelledby="pf-g-data">
+        <h3 class="pf-group-title" id="pf-g-data">Adatok</h3>
+        <section class="pf-section" aria-labelledby="pf-words-title">
+          <h4 class="pf-title" id="pf-words-title">Szótár</h4>
+          <div class="pf-list">
+            <button class="pf-item" onclick="openAddModal()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              Új szó hozzáadása
+            </button>
+            <button class="pf-item" onclick="openImportModal()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Szavak importálása listából
+            </button>
+          </div>
+        </section>
 
-    <!-- V13.9: forrásmegjelölés (a KanjiVG licence megköveteli) -->
-    <section class="pf-section" aria-labelledby="pf-sources-title">
-      <h2 class="pf-title" id="pf-sources-title">Források</h2>
-      <p class="pf-text">A kandzsik vonássorrendje a <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a> projektből származik (© Ulrich Apel, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.hu" target="_blank" rel="noopener">CC BY-SA 3.0</a>). A vonássorrend-adatok ugyanezen licenc alatt használhatók tovább.</p>
-      <p class="pf-text">A radikálok listája a saját KanjiRadical projektből jön; olvasatuk és JLPT-szintjük a <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project" target="_blank" rel="noopener">KANJIDIC</a> szótárból (© EDRDG, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.hu" target="_blank" rel="noopener">CC BY-SA 4.0</a>), a kandzsik radikálokra bontása a KanjiVG elemfájából.</p>
-      <p class="pf-text">A Radikál-útvonal sorrendje és a szöveg-lefedettség a kandzsik gyakoriságán alapul, a japán Wikinews és Wikipédia szövegeiből (<a href="https://github.com/scriptin/kanji-frequency" target="_blank" rel="noopener">scriptin/kanji-frequency</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.hu" target="_blank" rel="noopener">CC BY 4.0</a>).</p>
+        <section class="pf-section" aria-labelledby="pf-backup-title">
+          <h4 class="pf-title" id="pf-backup-title">Biztonsági mentés</h4>
+          <p class="pf-text">Egy fájlba mentheted a statisztikáidat, a listáidat és a felvett szavaidat. Telefoncserénél egy kattintással visszaállítható.</p>
+          <div class="pf-row-btns">
+            <button class="btn btn-outline" onclick="exportData()">Mentés letöltése</button>
+            <button class="btn btn-outline" onclick="document.getElementById('file-import').click()">Visszaállítás fájlból</button>
+            <input type="file" id="file-import" style="display:none" accept=".json" onchange="importData(event)">
+          </div>
+          <div id="storage-info"></div>
+        </section>
+      </section>
+
+      <section class="pf-group" aria-labelledby="pf-g-about">
+        <h3 class="pf-group-title" id="pf-g-about">Névjegy</h3>
+        <!-- V13.9: forrásmegjelölés (a KanjiVG licence megköveteli) -->
+        <section class="pf-section" aria-labelledby="pf-sources-title">
+          <h4 class="pf-title" id="pf-sources-title">Források</h4>
+          <p class="pf-text">A kandzsik vonássorrendje a <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a> projektből származik (© Ulrich Apel, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.hu" target="_blank" rel="noopener">CC BY-SA 3.0</a>). A vonássorrend-adatok ugyanezen licenc alatt használhatók tovább.</p>
+          <p class="pf-text">A radikálok listája a saját KanjiRadical projektből jön; olvasatuk és JLPT-szintjük a <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project" target="_blank" rel="noopener">KANJIDIC</a> szótárból (© EDRDG, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.hu" target="_blank" rel="noopener">CC BY-SA 4.0</a>), a kandzsik radikálokra bontása a KanjiVG elemfájából.</p>
+          <p class="pf-text">A Radikál-útvonal sorrendje és a szöveg-lefedettség a kandzsik gyakoriságán alapul, a japán Wikinews és Wikipédia szövegeiből (<a href="https://github.com/scriptin/kanji-frequency" target="_blank" rel="noopener">scriptin/kanji-frequency</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.hu" target="_blank" rel="noopener">CC BY 4.0</a>).</p>
+        </section>
+        <p class="pf-version" id="pf-version" onclick="tapVersion()">LexiLearn</p>
+      </section>
     </section>
-    <p class="pf-version" id="pf-version" onclick="tapVersion()">LexiLearn</p>
   </div>
 </main>
 
