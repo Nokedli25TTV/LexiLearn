@@ -73,6 +73,7 @@ const STATIC_ASSETS = [
   './js/practice/tts.js',
   './js/practice/writing.js',
   './js/practice/lesson-test.js', // V13.35
+  './js/practice/lesson-test-run.js', // V13.175
   './js/practice/lesson-tests-screen.js', // V13.124
   './js/features/grammar-screen.js', // V13.134
   './js/features/grammar-match.js', // V13.141
