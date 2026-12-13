@@ -234,6 +234,8 @@ describe('a zárás a gyakorlásban', () => {
     expect(text(doc.querySelector('.lt-run-title'))).toBe('Folyamatban · 1 / 8 részkör kész');
     expect(text(doc.querySelector('#lt-body .lt-run .cta-learn'))).toBe('Folytatás · 2. részkör');
     expect(legend()).toEqual(['12 helyes', '1 javítandó', '60 még hátra', '66 kell (90%)']);
+    // a folyamat saját beállítása (hallással) és a kérdezett szavakhoz mért eredmény, nem a teljes leckéhez
+    expect(text(doc.querySelector('.lt-run .lt-note'))).toBe('Hallásos kérdésekkel, a 2. részkörnél folytatod. Eddig 13 kérdésből 12 helyes. A hibásakat a felmérés végén javíthatod.');
     api.startLessonTestFromScreen();
     expect(P()).toMatchObject({ chunk: 2, currentIdx: 3, runId: run.id, listen: true, phase: 'assess' });
     expect(P().roundWords).toEqual(run.ids.slice(10, 20));

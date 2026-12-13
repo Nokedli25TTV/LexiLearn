@@ -169,7 +169,7 @@ function runCardHtml(lesson, st) {
   ].join('');
   const listen = prog.listen ? 'Hallásos kérdésekkel' : 'Hallás nélkül';
   const note = assess
-    ? `${listen}, a ${prog.chunk}. részkörnél folytatod. Eddig ${prog.right} helyes (${prog.pct}%). A hibásakat a felmérés végén javíthatod.`
+    ? `${listen}, a ${prog.chunk}. részkörnél folytatod. Eddig ${prog.asked} kérdésből ${prog.right} helyes. A hibásakat a felmérés végén javíthatod.`
     : `Az első felmérés kész. A ${PASS_PCT}%-os lezáráshoz még ${prog.missing} helyes válasz kell. Csak a hibás szavak jönnek vissza, legfeljebb 10-esével.`;
   const label = assess ? `Folytatás · ${prog.chunk}. részkör` : `Hibás szavak javítása · ${Math.min(10, prog.wrong)} ${unit}`;
   const restart = !rd.ready ? '' : _confirmRestart ? `
