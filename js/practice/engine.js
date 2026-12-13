@@ -22,7 +22,7 @@ import { hasKatakana, romajiToHiragana, toKatakana } from '../core/romaji.js';
 import { checkJapanese, checkMeaning } from '../core/answer.js';
 import { counterTagHtml } from '../core/counters.js';
 import { fillMissNote, infoButtonHtml } from '../features/word-info.js';
-import { applyLessonTestKind, finishLessonTestRound, lessonTestBadge } from './lesson-test.js';
+import { applyLessonTestKind, finishLessonTestRound, lessonTestBadge, lessonTestSavedText, recordLessonTestAnswer } from './lesson-test.js';
 import { wordWriting } from '../features/kanji-links.js';
 import { showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
@@ -70,11 +70,12 @@ function registerPracticeMastery(word, isCorrect) {
 // V13.124: egy pontozott válasz könyvelése. A kör számlálói és a napi napló mindig változnak; a szó tanulási
 // adatai (egymás utáni találatok, megtanulás, ismétlési beosztás) és a napi feladatok csak sima gyakorlásban.
 // A Lecke-zárás mérés, nem tanulás: közben egyetlen szó sem lesz megtanult, és a hibás sem kerül vissza holnapra.
+// V13.175: a zárás válasza a mentés (logActivity) előtt a lecke tartós folyamatába kerül.
 function recordAnswer(p, word, isCorrect) {
   p.answeredAt = p.currentIdx; // V13.170: félbehagyáskor a folytatás a következő kérdésnél indul
   if (isCorrect) { p.roundCorrect++; p.sessionCorrect++; }
   else { p.roundWrong++; p.sessionWrong++; if (!p.errorList.includes(word.id)) p.errorList.push(word.id); }
-  if (p.lessonTest) { logActivity({ correct: !!isCorrect }); return; }
+  if (p.lessonTest) { recordLessonTestAnswer(p, word, isCorrect); logActivity({ correct: !!isCorrect }); return; }
   if (isCorrect) { word.stats.streak++; word.stats.totalCorrect++; }
   else { word.stats.streak = 0; word.stats.totalWrong++; }
   word.stats.lastAttempt = Date.now();
@@ -799,6 +800,7 @@ function checkHardcoreAnswer(wordId) {
       if (hasAdvanced) return;
       hasAdvanced = true;
       setTtsOnEnd(null);
+      if (state.practice !== p || p.roundWords[p.currentIdx] !== word.id) return; // V13.175: közben kiléptek vagy továbbléptek
       p.currentIdx++;
       if (p.currentIdx >= p.roundWords.length) showRoundEnd(); else showQuestion();
     };
@@ -885,6 +887,7 @@ function checkAnswer(btn, chosen, correct) {
       if (hasAdvanced) return;
       hasAdvanced = true;
       setTtsOnEnd(null);
+      if (state.practice !== p || (word && p.roundWords[p.currentIdx] !== word.id)) return; // V13.175: közben kiléptek vagy továbbléptek
       p.currentIdx++;
       if (p.currentIdx >= p.roundWords.length) showRoundEnd(); else showQuestion();
     };
@@ -942,7 +945,10 @@ function showRoundEnd() {
   setEl('re-subtitle', pct >= 80 ? 'Stabil tudás.' : pct >= 50 ? 'Fejlődik. A hibásakat érdemes még egyszer átvenni.' : 'Ezt a kört érdemes megismételni.');
   setEl('re-correct', p.roundCorrect);
   setEl('re-wrong', p.roundWrong);
-  setEl('re-pct', pct + '%');
+  // V13.175: a Lecke-zárás a sávon a lecke haladását mutatja; a többi kör a pontosságot
+  setEl('re-score-label', 'Pontosság');
+  const countEl = document.getElementById('re-count');
+  if (countEl) countEl.innerHTML = `<strong id="re-pct">${pct}%</strong> helyes`;
   const timeEl = document.getElementById('re-time');
   if (timeEl) timeEl.innerHTML = fmtRoundTime(elapsed);
 
@@ -977,7 +983,7 @@ function showRoundEnd() {
   }
   // V13.35: Lecke-zárás – eredmény mentése; a "Még nem ül" lista a megtanultak elé kerül
   document.querySelector('#screen-round-end .round-end')?.classList.toggle('is-lesson-test', !!p.lessonTest);
-  if (p.lessonTest) finishLessonTestRound(p, pct);
+  if (p.lessonTest) finishLessonTestRound(p);
 
   showScreen('roundend');
 }
@@ -1029,7 +1035,7 @@ function finishSession() {
 
   const learnedCount = (p.learnedNow || []).length;
   saveStats(); saveWords(); showScreen(p.origin || 'dashboard'); // Statisztika + szó streak mentése
-  const saved = p.lessonTest ? `${p.lessonTest}. lecke zárása mentve` : 'Gyakorlás mentve';
+  const saved = p.lessonTest ? lessonTestSavedText(p) : 'Gyakorlás mentve';
   showToast(learnedCount ? `${saved} · ${learnedCount} új megtanult ${unitOf()}` : saved);
 }
 

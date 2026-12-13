@@ -50,8 +50,11 @@ import { applyFilters, initLibraryEvents, renderDashboard, selectNone, switchVie
 import { clearDiff, clearLessons, closeFilterMenu, closeLibraryOverlays, onTagSearch, setDayFilter, setLessonFilter, setListFilter, setSort, setStatusFilter, setTags, toggleDiff, toggleFilterMenu, toggleLesson, toggleTag } from './library/menus.js';
 import { deletePlaylist, expandPlaylist, savePlaylist } from './library/playlists.js';
 import { checkAnswer, checkHardcoreAnswer, checkSentenceAnswer, confirmQuit, finishSession, manualNextQuestion, revealHardcoreAnswer, setLearnedRating, speakQuestionWord, startNextRound, startPractice, toggleEye, toggleSentenceTranslation } from './practice/engine.js';
-import { startLessonTest } from './practice/lesson-test.js';
-import { lessonTestsBack, openLessonTests, practiceLessonMissing, startLessonTestFromScreen, toggleLessonTestListen } from './practice/lesson-tests-screen.js';
+import { nextLessonTestRound, practiceLessonTestMissed, startLessonTest } from './practice/lesson-test.js';
+import {
+  askRestartLessonTest, cancelRestartLessonTest, lessonTestsBack, openLessonTests, practiceLessonMissing, practiceLessonTestMissedWords,
+  restartLessonTestFromScreen, startLessonTestFromScreen, toggleLessonTestListen
+} from './practice/lesson-tests-screen.js';
 import { sbGiveUp, sbPick, sbUnpick } from './practice/sentence-build.js';
 import { prevFlashcard3D, rateFlashcard3D, speakFlashcard3D } from './practice/flashcard.js';
 import './practice/tts.js';
@@ -179,6 +182,8 @@ Object.assign(window, {
   openLessonTests,
   practiceLessonMissing,
   toggleLessonTestListen,
+  nextLessonTestRound, practiceLessonTestMissed, askRestartLessonTest, cancelRestartLessonTest, restartLessonTestFromScreen,
+  practiceLessonTestMissedWords, // V13.175: a Lecke-zárás részkörei, javítás, újrakezdés
   speakGrammar,
   courseDialogueJp, courseDialoguePlay, courseLinePeek, courseQuickPick, courseSay, toggleCourseRomaji, // V13.148: a lecke-olvasó
   startCourseRound, courseQuizAgain, courseQuizBack, courseQuizGo, courseQuizNext, courseQuizPick, courseQuizPlay, courseQuizRetry, courseQuizShowText, courseQuizSpeak, quitCourseQuiz, // V13.149: a lecke körei

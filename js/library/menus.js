@@ -8,7 +8,7 @@ import { PRACTICE_LEARNED_CORRECT } from '../goal/jlpt.js';
 import { _dockOpen, toggleDockSettings } from './dock.js';
 import { SORT_OPTIONS, STATUS_OPTIONS, getDayOptions, getLessonFocusGroups, getLessonOptions, getStatusCounts, hasActiveFilters, lessonLabel, lessonsLabel, listLabel, selectedLessons, statusFilter, validateDayFilter, wordMatchesFilters } from './filters.js';
 import { applyFilters } from './list.js';
-import { isLessonClosed } from '../practice/lesson-test.js';
+import { isLessonClosed, openLessonTestRun } from '../practice/lesson-test.js';
 
 /* ── Ikonok és segédek a menükhöz ── */
 const UI_ICONS = {
@@ -149,6 +149,9 @@ function menuIconBtn(action, label, icon, disabled = false) {
 }
 
 // Több lecke is kijelölhető (mint a témaköröknél): a sorok kapcsolók, a menü a Kész gombig nyitva marad
+// A lecke zárása a menüben: lezárva, vagy V13.175 óta a folyamatban lévő zárás
+const closeNote = lesson => (isLessonClosed(lesson) ? ' · lezárva' : openLessonTestRun(Number(lesson)) ? ' · zárás folyamatban' : '');
+
 function lessonMenuHtml() {
   const selected = selectedLessons();
   const unit = unitOf();
@@ -162,7 +165,7 @@ function lessonMenuHtml() {
     return divider + menuOption({
       selected: selected.includes(o.value),
       label: escHtml(lessonLabel(o.value)),
-      meta: o.fresh > 0 ? `${o.total} ${unit} · <b>${o.fresh} új</b>` : `${o.total} ${unit}${currentMode === 'japanese' && isLessonClosed(o.value) ? ' · lezárva' : ''}`,
+      meta: o.fresh > 0 ? `${o.total} ${unit} · <b>${o.fresh} új</b>` : `${o.total} ${unit}${currentMode === 'japanese' ? closeNote(o.value) : ''}`,
       action: `toggleLesson(${jsArg(o.value)})`,
       attrs: `data-lesson="${escHtml(o.value)}"`
     });

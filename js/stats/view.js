@@ -12,7 +12,7 @@ import { RETENTION_TARGET, accuracyOf, activityLevel, buildDailyIndex, computeMa
 import { renderJlptCard } from '../goal/view.js';
 import { renderWeekLink } from './week.js';
 import { renderInsights } from './insights.js';
-import { PASS_PCT, lessonTestsEntryHtml } from '../practice/lesson-test.js';
+import { PASS_PCT, lessonTestNote, lessonTestsEntryHtml } from '../practice/lesson-test.js';
 import { renderExamStats } from '../exam/stats.js';
 
 const HEAT_LEVEL_LABELS = ['Nem tanultál', 'Aktív nap', 'Napi penzum', 'Penzum + ismétlés', 'Intenzív nap'];
@@ -579,8 +579,13 @@ function renderDekiruLessonStats() {
   else                             lessons.sort((a, b) => a.lesson - b.lesson);
 
   // V13.35: a lecke zárásának eredménye (PASS_PCT-től lezárt)
+  // V13.175: japán módban a folyamatban lévő zárás is (lessonTestNote); más módból nézve a mentett eredmény
   const tests = appData.japanese.globalStats?.lessonTests || {};
-  const testNote = n => { const r = tests[String(n)]; return r ? (r.best >= PASS_PCT ? ` · lezárva ${r.best}%` : ` · zárás ${r.pct}%`) : ''; };
+  const testNote = n => {
+    if (currentMode === 'japanese') return lessonTestNote(n);
+    const r = tests[String(n)];
+    return r ? (r.best >= PASS_PCT ? ` · lezárva ${r.best}%` : ` · zárás ${r.pct}%`) : '';
+  };
   container.innerHTML = perfRowsHtml(lessons.map(l => ({
     name: `${l.lesson}. lecke`,
     sub: `${l.count} szó · ${l.learned} megy · ${fmtNum(l.t)} válasz${testNote(l.lesson)}`,

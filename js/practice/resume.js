@@ -8,6 +8,8 @@
 // - A kör egyszer kerül az előzmények közé: befejezéskor teljes körként, vagy ha végleg félbemarad (Elvetem,
 //   új kör indul ugyanabban a módban, 7 nap után lejár) „félbehagyva” jelöléssel, az addigi eredménnyel.
 // A Tanulás és az Ismétlés minden választ azonnal ment, ezekre nem vonatkozik.
+// V13.175: a Lecke-zárás haladása válaszonként a lecke tartós folyamatában van (practice/lesson-test.js); itt csak a
+// részkörön belüli hely. Folytatáskor a helyi mentést a folyamattal egyeztetjük (lessonTestRunCheck).
 import { dateKey, savedWhen } from '../core/dates.js';
 import { currentMode, state, unitOf } from '../core/state.js';
 import { saveStats, saveWords } from '../core/storage.js';
@@ -26,13 +28,18 @@ const RUN_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 // az időket pedig eltelt időként mentjük, hogy a folytatás után se számoljon bele a szünet.
 const RUN_FIELDS = ['type', 'origin', 'direction', 'roundNumber', 'roundWords', 'uniqueCount', 'currentIdx', 'errorList',
   'roundCorrect', 'roundWrong', 'sessionCorrect', 'sessionWrong', 'learnedNow', 'ratableIds', 'learnedRatings',
-  'lessonTest', 'mix', 'listen', 'resultSaved', 'flashcardHistory', '_combo', '_roundEndLogged'];
+  'lessonTest', 'mix', 'listen', 'runId', 'phase', 'chunk', 'chunks', 'fixNo', 'closedRun', 'flashcardHistory', '_combo',
+  '_roundEndLogged'];
 
 const runKey = mode => RUN_PREFIX + mode;
 const isResumable = p => !!p && Array.isArray(p.roundWords) && p.type !== 'learn' && p.type !== 'review';
 // Megválaszolt, de még nem továbblépett kérdés (a hibás válasz után a Tovább gombra vár, a helyes még látszik)
 const answeredHere = p => p.answeredAt === p.currentIdx;
 const hasProgress = p => p.roundNumber > 1 || p.currentIdx > 0 || answeredHere(p);
+
+// V13.175: a Lecke-zárás köre csak a lecke folyamatával egyeztetve folytatható (lesson-test.js adja meg)
+let _lessonTestRunCheck = null;
+function setLessonTestRunCheck(fn) { _lessonTestRunCheck = typeof fn === 'function' ? fn : null; }
 
 function readRun(mode) {
   try { return JSON.parse(localStorage.getItem(runKey(mode)) || 'null'); } catch (e) { return null; }
@@ -131,18 +138,31 @@ function resumePracticeRun() {
   if (!run) {
     renderPracticeResume();
     showToast('Ez a kör már nem folytatható.');
-    return;
+    return false;
   }
+  let p = run.p;
+  if (p.lessonTest) {
+    p = _lessonTestRunCheck ? _lessonTestRunCheck(p) : null;
+    if (!p) {
+      commitRun(run);
+      clearPracticeRun();
+      renderPracticeResume();
+      showToast('Ez a zárás itt már nem folytatható. A lecke oldalán látod, hol tart.');
+      return false;
+    }
+  }
+  const { roundMsReset, ...rest } = p;
   const now = Date.now();
   closeLibraryOverlays();
-  if (run.p.type === 'writing') resetWritingOutline();
+  if (rest.type === 'writing') resetWritingOutline();
   state.practice = {
-    ...run.p, currentSentenceObj: null, answeredAt: -1,
-    sessionStartTime: now - (run.sessionMs || 0), roundStartTime: now - (run.roundMs || 0)
+    ...rest, currentSentenceObj: null, answeredAt: -1,
+    sessionStartTime: now - (run.sessionMs || 0), roundStartTime: roundMsReset ? now : now - (run.roundMs || 0)
   };
   showScreen('practice');
   if (state.practice.currentIdx >= state.practice.roundWords.length) showRoundEnd();
   else showQuestion();
+  return true;
 }
 
 function discardPracticeRun() {
@@ -166,9 +186,13 @@ function practiceResumeHtml() {
   const quick = p.type === 'quickQuiz';
   const total = quick ? (p.uniqueCount || p.roundWords.length) : p.roundWords.length;
   const done = quick ? Math.min(p.roundCorrect || 0, total) : Math.min(p.currentIdx, total);
+  // V13.175: a Lecke-zárás részkörei és javítókörei a saját nevükön
+  const part = p.lessonTest && p.phase === 'fix' && Number.isInteger(p.fixNo) ? `${p.fixNo}. javítókör`
+    : p.lessonTest && Number.isInteger(p.chunk) ? `${p.chunk}. részkör` : `${p.roundNumber}. kör`;
+  const lessonPart = p.lessonTest && part !== `${p.roundNumber}. kör`;
   const where = p.currentIdx >= p.roundWords.length
-    ? `${p.roundNumber}. kör vége, az összegzés vár`
-    : `${done} / ${total} ${unitOf()}${quick ? '' : ` · ${p.roundNumber}. kör`}`;
+    ? `${part} vége, az összegzés vár`
+    : lessonPart ? `${part} · ${done} / ${total} ${unitOf()}` : `${done} / ${total} ${unitOf()}${quick ? '' : ` · ${part}`}`;
   return `
     <section class="ex-resume pr-resume" aria-labelledby="pr-resume-title">
       <div class="ex-resume-text">
@@ -200,5 +224,5 @@ if (typeof document !== 'undefined') {
 
 export {
   autoSavePractice, clearPracticeRun, closePausedRun, discardPracticeRun, loadPracticeRun, parseHuDateTime,
-  practiceResumeHtml, renderPracticeResume, resumePracticeRun, savePracticeProgress, savePracticeRun
+  practiceResumeHtml, renderPracticeResume, resumePracticeRun, savePracticeProgress, savePracticeRun, setLessonTestRunCheck
 };

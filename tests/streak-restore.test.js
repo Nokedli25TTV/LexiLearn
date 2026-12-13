@@ -78,18 +78,54 @@ it('Dekiru-lecke első lezárásáért egy visszaállítás jár, újrazárásé
   api.setMode('japanese');
   const ja = win.appData.japanese;
   ja.globalStats.streakRestores = 0;
-  ja.globalStats.lessonTests = { 4: { date: '2026-09-20', pct: 80, total: 30, best: 80 } };
-  const round = (lesson, errors = []) => ({ lessonTest: lesson, roundNumber: 1, roundWords: [], errorList: errors, mix: {} });
+  ja.globalStats.lessonTests = { 4: { date: '2026-09-20', pct: 80, total: 62, best: 80 } };
+  // V13.175: valódi zárások részkörökben; a 3. és a 4. lecke minden szava megtanult
+  const inLesson = n => w => (Array.isArray(w.lesson) ? w.lesson : [w.lesson]).map(String).includes(String(n));
+  ja.words.filter(w => inLesson(3)(w) || inLesson(4)(w)).forEach(w => Object.assign(w.stats, { introducedAt: '2026-09-01', practiceLearnedAt: '2026-09-02' }));
+  const answerOne = ok => {
+    const p = ja.practice;
+    const word = ja.words.find(w => w.id === p.roundWords[p.currentIdx]);
+    if (p.type === 'hardcore') {
+      if (ok) { doc.getElementById('hardcore-input').value = word.en; api.checkHardcoreAnswer(word.id); } else api.revealHardcoreAnswer(word.id);
+    } else {
+      const correct = p.direction === 'hu-en' ? word.en : word.hu;
+      api.checkAnswer(null, ok ? correct : null, correct);
+    }
+    p.currentIdx++;
+    if (p.currentIdx >= p.roundWords.length) api.showRoundEnd(); else api.showQuestion();
+  };
+  const play = oks => oks.forEach(ok => { if (doc.body.dataset.screen === 'roundend') api.nextLessonTestRound(); answerOne(ok); });
+  const results = (wrong, total) => [...Array(wrong).fill(false), ...Array(total - wrong).fill(true)];
 
-  api.finishLessonTestRound(round(3), 95); // első lezárás
+  // 3. lecke (55 szó, 50 kell): 2 hibával 96%, első lezárás
+  api.startLessonTest(3, { listen: false });
+  play(results(2, 55));
+  expect(doc.getElementById('re-title').textContent).toBe('3. lecke lezárva');
   expect(api.restoresLeft()).toBe(1);
   expect(doc.getElementById('re-subtitle').textContent).toContain('A lezárásért kaptál egy konzisztencia-visszaállítást (most 1 van).');
-  api.finishLessonTestRound(round(3), 100); // már lezárt lecke: nem jár újabb
+  // a kör végét újra megjelenítve sem jár újabb
+  api.showRoundEnd();
+  expect(api.restoresLeft()).toBe(1);
+  api.finishSession();
+  // már lezárt lecke: hibátlan újrazárásért nem jár újabb
+  api.startLessonTest(3, { listen: false });
+  play(results(0, 55));
+  expect(doc.getElementById('re-title').textContent).toBe('3. lecke lezárva');
   expect(api.restoresLeft()).toBe(1);
   expect(doc.getElementById('re-subtitle').textContent).not.toContain('visszaállítás');
-  api.finishLessonTestRound(round(4), 88); // nem lezárás
+  api.finishSession();
+
+  // 4. lecke (62 szó, 56 kell), korábban 80%: 7 hibával 88%, nem lezárás
+  api.startLessonTest(4, { listen: false });
+  play(results(7, 62));
+  expect(doc.getElementById('re-title').textContent).toBe('Első felmérés kész');
   expect(api.restoresLeft()).toBe(1);
-  api.finishLessonTestRound(round(4), 92); // korábban 80%, most először lezárva
+  expect(ja.globalStats.lessonTests['4']).toMatchObject({ pct: 88, best: 88, attempts: 2 });
+  // javítás: az első kijavított szóval 56 / 62 = 90%, most először lezárva
+  api.nextLessonTestRound();
+  play([true]);
+  expect(doc.getElementById('re-title').textContent).toBe('4. lecke lezárva');
   expect(api.restoresLeft()).toBe(2);
-  expect(ja.globalStats.lessonTests['4'].best).toBe(92);
+  expect(ja.globalStats.lessonTests['4']).toMatchObject({ pct: 90, best: 90, attempts: 2 });
+  api.finishSession();
 });

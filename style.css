@@ -3618,11 +3618,11 @@ button.dq-item:focus-visible { outline: 3px solid var(--primary-h); outline-offs
   color: var(--text-2); font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums;
 }
 .lt-row.is-closed .lt-num { background: var(--primary-dim); color: var(--primary-h); }
-.lt-row.is-ready .lt-num { background: none; box-shadow: inset 0 0 0 2px var(--primary-h); color: var(--primary-h); }
+.lt-row.is-ready .lt-num, .lt-row.is-progress .lt-num, .lt-row.is-fix .lt-num { background: none; box-shadow: inset 0 0 0 2px var(--primary-h); color: var(--primary-h); }
 .lt-main { min-width: 0; display: grid; gap: 1px; }
 .lt-main b { font-size: 16px; font-weight: 800; color: var(--text); }
 .lt-main span { overflow: hidden; font-size: 13px; font-weight: 650; color: var(--text-2); text-overflow: ellipsis; white-space: nowrap; }
-.lt-row.is-ready .lt-main span { color: var(--primary-h); }
+.lt-row.is-ready .lt-main span, .lt-row.is-progress .lt-main span, .lt-row.is-fix .lt-main span { color: var(--primary-h); }
 .lt-side { display: flex; align-items: center; gap: 8px; }
 .lt-score { font-size: 15px; font-weight: 800; color: var(--primary-h); font-variant-numeric: tabular-nums; }
 .lt-score.is-muted { color: var(--text-2); }
@@ -3638,6 +3638,25 @@ button.dq-item:focus-visible { outline: 3px solid var(--primary-h); outline-offs
 }
 .lt-again:active { transform: scale(0.98); }
 @media (hover: hover) { .lt-again:hover { border-color: var(--primary-h); } }
+/* V13.175: a folyamatban lévő zárás kártyája. A sáv: helyes (zöld), javítandó (szürke), hátra (üres sín);
+   a függőleges jel a 90%-os határ. A legenda szöveggel is elmondja, a sáv képként a teljes mondatot. */
+.lt-run { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px 18px; border: 1px solid var(--border); border-radius: 22px; background: var(--surface); }
+.lt-run-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.lt-run-title { margin: 0; font-size: 16px; font-weight: 900; color: var(--text); }
+.lt-run-title span { font-weight: 700; color: var(--text-2); }
+.lt-run-count { font-size: 14px; font-weight: 700; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.lt-run-bar { position: relative; display: flex; gap: 2px; height: 10px; margin: 6px 0 2px; border-radius: 999px; background: var(--surface-2); }
+.lt-run-bar > span:not(.lt-run-tick) { display: block; height: 100%; border-radius: 999px; }
+.lt-run-ok { background: var(--primary-h); }
+.lt-run-bad { background: var(--text-3); }
+.lt-run-tick { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; border-radius: 2px; background: var(--text); }
+.lt-run-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 0; list-style: none; font-size: 13px; font-weight: 700; color: var(--text-2); }
+.lt-run-legend b { color: var(--text); font-variant-numeric: tabular-nums; }
+.lt-run-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.lt-run-actions .btn-quiet, .lt-confirm-actions .btn-quiet { width: 100%; }
+.lt-confirm { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface-2); }
+.lt-confirm-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.lt-changed { color: var(--text); }
 .lt-more { margin: -8px 0 0; font-size: 13px; font-weight: 700; color: var(--text-3); }
 .lt-missing .hw-side { text-align: right; }
 .lt-body .hw-practice { margin-top: 0; }
