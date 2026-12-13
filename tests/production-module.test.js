@@ -26,13 +26,15 @@ it('Szabad fordítás: kártya, betöltés, beállítások, beírás, ítéletek
   const ja = win.appData.japanese;
   const today = api.todayKey();
   api.setMode('japanese');
-  api.showScreen('dashboard'); api.setPracticeView('modules');
+  api.showScreen('modules');
 
   // A kártya a Modulok nézetben, a Dátum és idő után, a Hallás & Kiejtés előtt
-  const entry = () => doc.querySelector('#practice-modules .production-entry-btn');
+  const entry = () => doc.querySelector('#modules-body .production-entry-btn');
   expect(entry().getAttribute('onclick')).toBe('openProductionScreen()');
-  expect(entry().previousElementSibling.classList.contains('datetime-entry-btn')).toBe(true);
-  expect(entry().nextElementSibling.classList.contains('listening-entry-btn')).toBe(true);
+  // V13.174: a Nyelvtan és mondatok csoport utolsó kártyája, a Mondat-Mester után
+  expect(entry().closest('.mods-group').getAttribute('aria-labelledby')).toBe('mods-grammar');
+  expect(entry().previousElementSibling.classList.contains('sentence-entry-btn')).toBe(true);
+  expect(entry().nextElementSibling).toBeNull();
   expect(text(entry().querySelector('.module-icon'))).toBe('作');
   expect(entry().querySelector('.module-icon').className).toBe('module-icon is-slate');
   expect(text(entry().querySelector('.module-phase'))).toBe('Magyarról japánra');
@@ -46,7 +48,7 @@ it('Szabad fordítás: kártya, betöltés, beállítások, beírás, ítéletek
   globalThis.fetch = async () => { calls++; throw new Error('offline'); };
   api.openProductionScreen();
   expect(doc.body.dataset.screen).toBe('production');
-  expect(doc.querySelector('.bottom-nav [data-screen="dashboard"]').classList.contains('active')).toBe(true);
+  expect(doc.querySelector('.bottom-nav [data-screen="modules"]').classList.contains('active')).toBe(true); // V13.174: a Modulok alatt
   const body = doc.getElementById('pd-body');
   const cta = () => body.querySelector('.kana-start .cta-learn');
   expect(text(cta())).toBe('Mondatok betöltése');
@@ -288,7 +290,7 @@ it('Szabad fordítás: kártya, betöltés, beállítások, beírás, ítéletek
   expect(text(body.querySelector('#pd-prog'))).toBe('Haladás');
   expect(text(body.querySelector('[aria-labelledby="pd-prog"] .pf-text'))).toBe('6 fordítás, 83% helyes (Tökéletes, Majdnem és elfogadva). Leghosszabb sorozat: 1. 2 válaszodat jelölted helyesnek.');
   expect([...body.querySelectorAll('[aria-labelledby="pd-prog"] .perf-row')].map(perfRow)).toEqual([['Tökéletes', '16 pont', '2'], ['Majdnem', '12 pont', '1'], ['Közel jó', '8 pont', '1'], ['Nézzük meg együtt', '0 pont', '2']]);
-  api.showScreen('dashboard'); api.setPracticeView('modules');
+  api.showScreen('modules');
   expect(text(entry().querySelector('.module-meta'))).toBe('6 fordítás · 83% helyes');
 
   // Angol módban nincs kártya, a képernyő japán módra küld

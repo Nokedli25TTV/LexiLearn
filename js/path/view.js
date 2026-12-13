@@ -93,7 +93,7 @@ function continueHtml(v, { home = false } = {}) {
   if (!v.next) {
     return `
     <section class="path-home is-finished" aria-label="Tanulási út">
-      <button type="button" class="path-card" onclick="openPracticeModules()">
+      <button type="button" class="path-card" onclick="openModules()">
         <span class="path-glyph is-lg" lang="ja" aria-hidden="true">祝</span>
         <span class="path-card-kicker">Tanulási út</span>
         <span class="path-card-title">Végigértél az úton</span>

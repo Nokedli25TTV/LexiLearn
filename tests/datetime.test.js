@@ -17,10 +17,10 @@ it('Dátum és idő: belépő sor, képernyő, választós, Építés és gépel
   const ja = win.appData.japanese;
   const today = api.todayKey();
   api.setMode('japanese');
-  api.showScreen('dashboard'); api.setPracticeView('modules');
+  api.showScreen('modules');
 
   // A belépő kártya a Gyakorlás Modulok nézetében, a Számlálók után
-  const entry = doc.querySelector('#practice-modules .datetime-entry-btn');
+  const entry = doc.querySelector('#modules-body .datetime-entry-btn');
   expect(entry.getAttribute('onclick')).toBe('openDatetimeScreen()');
   expect(entry.previousElementSibling.classList.contains('counter-entry-btn')).toBe(true);
   expect(text(entry)).toContain('Dátum és idő');
@@ -30,7 +30,7 @@ it('Dátum és idő: belépő sor, képernyő, választós, Építés és gépel
   // A képernyő: tíz kategória, alapból négy bekapcsolva
   api.openDatetimeScreen();
   expect(doc.body.dataset.screen).toBe('datetime');
-  expect(doc.querySelector('.bottom-nav [data-screen="dashboard"]').classList.contains('active')).toBe(true);
+  expect(doc.querySelector('.bottom-nav [data-screen="modules"]').classList.contains('active')).toBe(true); // V13.174: a Modulok alatt
   expect(doc.querySelectorAll('#dt-body .dt-chip')).toHaveLength(10);
   const on = () => [...doc.querySelectorAll('#dt-body .dt-chip.is-on')].map(b => text(b.querySelector('b')));
   expect(on()).toEqual(['Hónapok', 'Napok', 'Hét napjai', 'Időpontok']);
@@ -202,12 +202,14 @@ it('Dátum és idő: belépő sor, képernyő, választós, Építés és gépel
   ja.globalStats.datetime.items.m5 = { s: 2, c: 2, w: 0 };
   expect(api.recordDatetimeAnswer('m5', true).justMastered).toBe(true);
   expect(api.datetimeLevel('m5')).toBe('mastered');
-  api.showScreen('dashboard'); api.setPracticeView('modules');
-  expect(text(doc.querySelector('#practice-modules .datetime-entry-btn'))).toContain('1 kifejezés begyakorolva · 289 kifejezés');
+  api.showScreen('modules');
+  expect(text(doc.querySelector('#modules-body .datetime-entry-btn'))).toContain('1 kifejezés begyakorolva · 289 kifejezés');
 
-  // Angol módban nincs belépő, a képernyő figyelmeztet
+  // Angol módban nincs belépő; a képernyő helyett a Kezdőlap nyílik (V13.174), a képernyő maga figyelmeztet
   api.setMode('english');
-  expect(doc.querySelector('#practice-modules .datetime-entry-btn')).toBeNull();
+  expect(doc.querySelector('#modules-body .datetime-entry-btn')).toBeNull();
   api.openDatetimeScreen();
+  expect(doc.body.dataset.screen).toBe('home');
+  api.renderDatetimeScreen();
   expect(text(doc.getElementById('dt-body'))).toContain('A dátum és idő gyakorló a japán módhoz tartozik.');
 });

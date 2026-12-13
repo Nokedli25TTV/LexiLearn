@@ -1,5 +1,5 @@
 // LexiLearn – patterns/practice.js (V13.159)
-// Nyelvtani minták japán módban, a NihonCore Nyelvtani minták moduljából: a Gyakorlás Modulok nézetének
+// Nyelvtani minták japán módban, a NihonCore Nyelvtani minták moduljából: a Modulok képernyő (V13.174)
 // alképernyője (#screen-patterns) és a kör (#screen-patterns-quiz). A képernyőn a NihonCore lobbija: szint (N5, N4,
 // N3; több is), kategóriák (32, chipekkel; Mind vagy Egyik sem), mód (Felismerés: a mondat kiemelt része melyik
 // minta, négy lehetőség; Kiegészítés: a hiányzó részt beírod kanával vagy romajival; Fordítás: a magyar mondatot a
@@ -23,7 +23,7 @@ import { logActivity } from '../habit/goal.js';
 import { romajiToKana } from '../listening/engine.js';
 import { speakWord } from '../practice/tts.js';
 import { moduleCardHtml } from '../ui/module-card.js';
-import { openPracticeModules, showScreen } from '../ui/screens.js';
+import { openModules, showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
 import { EXAMPLE_COUNT, PATTERN_CATEGORIES, PATTERN_COUNT, PATTERN_INDEX, PATTERN_LEVELS, PATTERNS_HASH, PATTERNS_URL } from './data.js';
 import {
@@ -141,7 +141,7 @@ function buildPatternRound(o = ptOpts(), all = _patterns) {
 /* ── A Nyelvtani minták képernyő ─────────────────────────── */
 
 function openPatternsScreen() { _loadFailed = false; showScreen('patterns'); }
-function patternsScreenBack() { openPracticeModules(); }
+function patternsScreenBack() { openModules(); }
 function setPatternsMode(v) { if (PATTERN_MODES[v]) { setPtOpts({ mode: v }); renderPatternsScreen(); } }
 function setPatternsCount(v) { const n = Number(v); if (COUNTS.includes(n)) { setPtOpts({ count: n }); renderPatternsScreen(); } }
 function togglePatternsLevel(l) {
@@ -317,7 +317,7 @@ function renderPatternsScreen() {
     <div class="kana-start">${cta}</div>`;
 }
 
-// A Modulok nézet kártyája (japán módban mindig)
+// A Modulok képernyő kártyája (japán módban mindig)
 function patternsEntryHtml() {
   if (!isJa()) return '';
   const mastered = masteredCount(appData.japanese.globalStats.patterns);

@@ -22,12 +22,14 @@ it('Alap igék: kártya, magyarázat, bemutató, beállítások, Összerakó, Gy
   const today = api.todayKey();
   const key = k => doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: k, bubbles: true }));
   api.setMode('japanese');
-  api.showScreen('dashboard'); api.setPracticeView('modules');
+  api.showScreen('modules');
 
   // A kártya a Modulok nézetben, a Mondat-Mester után, a Ragozás előtt
-  const entry = () => doc.querySelector('#practice-modules .masu-entry-btn');
+  const entry = () => doc.querySelector('#modules-body .masu-entry-btn');
   expect(entry().getAttribute('onclick')).toBe('openMasuScreen()');
-  expect(entry().previousElementSibling.classList.contains('sentence-entry-btn')).toBe(true);
+  // V13.174: a Szavak és alakok csoport első kártyája, utána a Ragozás
+  expect(entry().closest('.mods-group').getAttribute('aria-labelledby')).toBe('mods-forms');
+  expect(entry().previousElementSibling).toBeNull();
   expect(entry().nextElementSibling.classList.contains('conj-entry-btn')).toBe(true);
   expect(text(entry().querySelector('.module-icon'))).toBe('動');
   expect(entry().querySelector('.module-icon').className).toBe('module-icon is-brown');
@@ -39,7 +41,7 @@ it('Alap igék: kártya, magyarázat, bemutató, beállítások, Összerakó, Gy
   // A képernyő: magyarázat, bemutató, mód, szűrők, kör hossza; haladás még nincs
   api.openMasuScreen();
   expect(doc.body.dataset.screen).toBe('masu');
-  expect(doc.querySelector('.bottom-nav [data-screen="dashboard"]').classList.contains('active')).toBe(true);
+  expect(doc.querySelector('.bottom-nav [data-screen="modules"]').classList.contains('active')).toBe(true); // V13.174: a Modulok alatt
   const body = doc.getElementById('mv-body');
   const sub = () => [...doc.getElementById('mv-sub').children].map(text).join(' ');
   const titles = () => [...body.querySelectorAll('.pf-title')].map(text);
@@ -372,7 +374,7 @@ it('Alap igék: kártya, magyarázat, bemutató, beállítások, Összerakó, Gy
   const rows = [...body.querySelectorAll('[aria-labelledby="mv-prog"] .perf-row')].map(perfRow);
   expect(rows[0]).toEqual(['あります', 'élettelen · 2 válasz', '0%']);
   expect(rows.find(r => r[0] === '食べます')).toEqual(['食べます', 'eszik · 2 válasz', '100%']);
-  api.showScreen('dashboard'); api.setPracticeView('modules');
+  api.showScreen('modules');
   expect(text(entry().querySelector('.module-meta'))).toBe('6 válasz · 50% helyes');
 
   // Angol módban nincs kártya, a képernyő japán módra küld

@@ -14,25 +14,25 @@ it('Nyelvtan képernyő: N3 témakörök és leckék, furiganás olvasó, elolva
   const doc = win.document;
   const today = api.todayKey();
   api.setMode('japanese');
-  api.showScreen('dashboard');
-  api.setPracticeView('modules');
+  api.showScreen('modules');
 
-  // A belépő kártya a Gyakorlás Modulok nézetében (V13.155), az első, a Lecke-zárások előtt
-  const modBody = doc.getElementById('practice-modules');
+  // A belépő kártya a Modulok képernyőn (V13.174), az első csoport (Nyelvtan és mondatok) első kártyája
+  const modBody = doc.getElementById('modules-body');
   const entry = modBody.querySelector('.grammar-entry-btn');
   expect(entry.parentElement.firstElementChild).toBe(entry);
   expect(entry).not.toBeNull();
   expect(entry.getAttribute('onclick')).toBe('openGrammarScreen()');
   expect(entry.textContent.replace(/\s+/g, ' ')).toContain('N3: 0 / 17 elolvasva · Leckék: 0 / 57 elsajátítva');
-  // utána a Nyelvtani minták (V13.159), a Mondat-Mester (V13.157), az Alap igék (V13.161), a Ragozás (V13.145), a Számlálók (V13.152), a Dátum és idő (V13.153), a Szabad fordítás (V13.160), a Hallás & Kiejtés (V13.158), a Lecke-zárások
+  expect(modBody.querySelector('.mods-group').contains(entry)).toBe(true);
+  // a csoportban utána a Nyelvtani minták (V13.159), a Mondat-Mester (V13.157) és a Szabad fordítás (V13.160)
   const after = [];
   for (let el = entry.nextElementSibling; el; el = el.nextElementSibling) after.push(el.querySelector('.module-title').textContent);
-  expect(after).toEqual(['Nyelvtani minták', 'Mondat-Mester', 'Alap igék', 'Ragozás', 'Számlálók', 'Dátum és idő', 'Szabad fordítás', 'Hallás & Kiejtés', 'Dolgozatok', 'Lecke-zárások']);
+  expect(after).toEqual(['Nyelvtani minták', 'Mondat-Mester', 'Szabad fordítás']);
 
   // A képernyő: alapból az N3 fül, a témakörök sorai a szerkezetek számával
   api.openGrammarScreen();
   expect(doc.body.dataset.screen).toBe('grammar');
-  expect(doc.querySelector('.bottom-nav [data-screen="dashboard"]').classList.contains('active')).toBe(true);
+  expect(doc.querySelector('.bottom-nav [data-screen="modules"]').classList.contains('active')).toBe(true); // V13.174: a Modulok alatt
   const tabs = () => [...doc.querySelectorAll('#gs-tabs [role="tab"]')].map(b => [b.textContent, b.getAttribute('aria-selected')]);
   expect(tabs()).toEqual([['N3', 'true'], ['Leckék', 'false']]);
   expect(doc.getElementById('gs-sub').textContent.replace(/\s+/g, ' ')).toContain('0 / 17 témakör elolvasva');
@@ -76,7 +76,7 @@ it('Nyelvtan képernyő: N3 témakörök és leckék, furiganás olvasó, elolva
   expect(rows()[0].textContent).toContain('Elolvasva');
   expect(rows()[1].classList.contains('is-read')).toBe(false);
   expect(doc.getElementById('gs-sub').textContent.replace(/\s+/g, ' ')).toContain('1 / 17 témakör elolvasva');
-  api.renderPracticeViews(); // a Modulok nézet a Gyakorlás megnyitásakor rajzol újra
+  api.renderModulesScreen(); // a Modulok képernyő megnyitáskor rajzol újra
   expect(modBody.querySelector('.grammar-entry-btn').textContent).toContain('N3: 1 / 17 elolvasva · Leckék: 0 / 57 elsajátítva');
 
   // A középső témakörnél előző és következő is van
@@ -118,13 +118,16 @@ it('Nyelvtan képernyő: N3 témakörök és leckék, furiganás olvasó, elolva
   api.openGrammar('n3-nincs');
   expect(modal.classList.contains('open')).toBe(false);
 
-  // Angol módban nincs nyelvtan: a képernyő egy mondatot mutat, a Gyakorlás fülön nincs Modulok nézet
+  // Angol módban nincs nyelvtan (V13.174): a Nyelvtan képernyőről a Kezdőlap nyílik, az alsó sávban nincs Modulok, a
+  // képernyő maga egy mondatot mutat, a vissza gomb is a Kezdőlapra visz
+  api.showScreen('grammar');
   api.setMode('english');
+  expect(doc.body.dataset.screen).toBe('home');
+  expect(doc.querySelector('.bottom-nav [data-screen="modules"]').hidden).toBe(true);
+  api.renderGrammarScreen();
   expect(doc.getElementById('gs-tabs').hidden).toBe(true);
   expect(doc.getElementById('gs-body').textContent).toContain('a japán módhoz tartozik');
   api.grammarScreenBack();
-  expect(doc.body.dataset.screen).toBe('dashboard');
+  expect(doc.body.dataset.screen).toBe('home');
   expect(modBody.querySelector('.grammar-entry-btn')).toBeNull();
-  expect(doc.getElementById('practice-views').hidden).toBe(true);
-  expect(doc.getElementById('practice-words').hidden).toBe(false);
 });

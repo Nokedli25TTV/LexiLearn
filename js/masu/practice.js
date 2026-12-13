@@ -1,5 +1,5 @@
 // LexiLearn – masu/practice.js (V13.161)
-// Alap igék japán módban, a NihonCore „Alap igék (Masu forma)” moduljából: a Gyakorlás Modulok nézetének alképernyője
+// Alap igék japán módban, a NihonCore „Alap igék (Masu forma)” moduljából: a Modulok képernyő alképernyője (V13.174)
 // (#screen-masu) és a kör (#screen-masu-quiz). A NihonCore három fázisa: a Megértés (magyarázat és bemutató: igét,
 // időt, polaritást és kérdő alakot választasz, és élőben látod az alakot és a példamondatot) itt a képernyő tetején
 // van; az Alkalmazás (Összerakó: a magyar mondathoz kiválasztod az igét, az idő és a polaritás celláját és a kérdő
@@ -15,7 +15,7 @@ import { escHtml } from '../core/util.js';
 import { logActivity } from '../habit/goal.js';
 import { speakWord } from '../practice/tts.js';
 import { moduleCardHtml } from '../ui/module-card.js';
-import { openPracticeModules, showScreen } from '../ui/screens.js';
+import { openModules, showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
 import {
   MASU_CATEGORIES, MASU_DRILL_CARDS, MASU_DRILL_LIMIT_MS, MASU_EXPLANATION, MASU_POLARITIES, MASU_POLARITY_LABELS,
@@ -170,7 +170,7 @@ const masuDemoState = () => ({ ...demo });
 /* ── Az Alap igék képernyő ───────────────────────────────── */
 
 function openMasuScreen() { showScreen('masu'); }
-function masuScreenBack() { openPracticeModules(); }
+function masuScreenBack() { openModules(); }
 function setMasuMode(m) { if (MODES[m]) { setMsOpts({ mode: m }); renderMasuScreen(); } }
 function setMasuCount(v) { const n = Number(v); if (COUNTS.includes(n)) { setMsOpts({ count: n }); renderMasuScreen(); } }
 function setMasuTime(v) { const n = Number(v); if (TIMES.includes(n)) { setMsOpts({ time: n }); renderMasuScreen(); } }
@@ -307,7 +307,7 @@ function renderMasuScreen() {
     <div class="kana-start">${cta}</div>`;
 }
 
-// A Modulok nézet kártyája (japán módban mindig)
+// A Modulok képernyő kártyája (japán módban mindig)
 function masuEntryHtml() {
   if (!isJa()) return '';
   const d = appData.japanese.globalStats.masu;

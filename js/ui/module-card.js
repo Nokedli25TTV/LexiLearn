@@ -1,7 +1,7 @@
-// LexiLearn – ui/module-card.js (V13.154, V13.155)
+// LexiLearn – ui/module-card.js (V13.154, V13.155, V13.174)
 // A modulok kártyája a NihonCore Modulok oldalának mintájára: balra a modul kandzsija színes
 // csempén (emoji nélkül), jobbra a kategória kis nagybetűkkel, a cím, két sorban a leírás, alatta a haladás, a
-// szélén nyíl. V13.155: a kártyák a Gyakorlás fül Modulok nézetében állnak (features/practice-views.js); modulonként
+// szélén nyíl. V13.174: a kártyák a Modulok képernyőn állnak, témacsoportokban (features/modules-screen.js); modulonként
 // saját csempeszín, hogy sok modul mellett is megkülönböztethetők legyenek.
 import { escHtml } from '../core/util.js';
 

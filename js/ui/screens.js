@@ -21,7 +21,7 @@ import { renderListeningScreen } from '../listening/practice.js';
 import { renderPatternsScreen } from '../patterns/practice.js';
 import { renderProductionScreen } from '../production/practice.js';
 import { renderMasuScreen } from '../masu/practice.js';
-import { setPracticeViewValue } from '../features/practice-views.js';
+import { renderModulesScreen } from '../features/modules-screen.js';
 import { pathOnScreen } from '../path/session.js';
 import { renderPathScreen } from '../path/view.js';
 import { examOnScreen, renderExamScreen } from '../exam/practice.js';
@@ -34,6 +34,7 @@ import { renderNavPickers } from './nav.js';
 function applyMode(mode) {
   setCurrentMode(mode);
   renderNavPickers();
+  renderNavBar(); // V13.174: a Modulok menüpont csak japán szókincs módban
   // V13.139: Kana módban a Kezdőlap, a Gyakorlás és a Statisztika a saját kana nézetét mutatja
   document.body.classList.toggle('mode-kana', mode === 'kana');
 
@@ -51,8 +52,12 @@ function setMode(mode, isInit = false) {
   if (!isInit) {
     saveSettings(); // Módváltás csak beállítást érint
     renderDashboard();
+    renderModulesScreen(); // V13.174: más területen a kártyák helyett egy mondat (régi kártya nem marad a képernyőn)
     // V13: a módváltó a globális fejlécben van → az éppen látható képernyőt is frissítjük
     const active = document.body.dataset.screen;
+    // V13.174: a modulok csak japán szókincs módban vannak: más területen a Modulok képernyőről és a modulok
+    // képernyőiről a Kezdőlap nyílik (az alsó sávban sincs Modulok)
+    if (mode !== 'japanese' && MODULE_SCREENS.has(active)) { showScreen('home'); return; }
     if (active === 'home')    renderHome();
     if (active === 'stats')   renderStats();
     if (active === 'profile') renderProfile();
@@ -65,24 +70,24 @@ function setMode(mode, isInit = false) {
     if (active === 'grammarquiz') showScreen('dashboard');
     if (active === 'coursequiz') showScreen('dashboard'); // V13.149
     if (active === 'conj') renderConjScreen();
-    if (active === 'conjquiz') openPracticeModules();
+    if (active === 'conjquiz') openModules();
     if (active === 'counter') renderCounterScreen(); // V13.152
-    if (active === 'counterquiz') openPracticeModules();
+    if (active === 'counterquiz') openModules();
     if (active === 'datetime') renderDatetimeScreen(); // V13.153
-    if (active === 'datetimequiz') openPracticeModules();
+    if (active === 'datetimequiz') openModules();
     if (active === 'sentence') renderSentenceScreen(); // V13.157
-    if (active === 'sentencequiz') openPracticeModules();
+    if (active === 'sentencequiz') openModules();
     if (active === 'listening') renderListeningScreen(); // V13.158
-    if (active === 'listeningquiz') openPracticeModules();
+    if (active === 'listeningquiz') openModules();
     if (active === 'patterns') renderPatternsScreen(); // V13.159
-    if (active === 'patternsquiz') openPracticeModules();
+    if (active === 'patternsquiz') openModules();
     if (active === 'production') renderProductionScreen(); // V13.160
-    if (active === 'productionquiz') openPracticeModules();
+    if (active === 'productionquiz') openModules();
     if (active === 'masu') renderMasuScreen(); // V13.161
-    if (active === 'masuquiz') openPracticeModules();
+    if (active === 'masuquiz') openModules();
     if (active === 'path') { if (mode === 'japanese') renderPathScreen(); else showScreen('home'); } // V13.163: az út csak japán módban
     if (active === 'exam') renderExamScreen(); // V13.164
-    if (active === 'examquiz') openPracticeModules();
+    if (active === 'examquiz') openModules();
   }
 }
 
@@ -91,6 +96,7 @@ function setMode(mode, isInit = false) {
 ══════════════════════════════════════════════════════ */
 const SCREENS = {
   home: 'screen-home', dashboard: 'screen-dashboard', practice: 'screen-practice',
+  modules: 'screen-modules', // V13.174: Modulok (az alsó sáv saját menüpontja, csak japán szókincs módban)
   roundend: 'screen-round-end', stats: 'screen-stats', profile: 'screen-profile',
   goal: 'screen-goal', // V13.6: a Statisztika alképernyője (a navigációban a Statisztika marad kiemelve)
   week: 'screen-week', // V13.13: heti összefoglaló, szintén a Statisztika alatt
@@ -120,11 +126,39 @@ const SCREENS = {
   exam: 'screen-exam', // V13.164: Dolgozatok (a Gyakorlás alatt)
   examquiz: 'screen-exam-quiz' // V13.164: a dolgozat köre (fejléc és alsó menü nélkül)
 };
-// A modulok alképernyői a Gyakorlás alatt (V13.155: a Modulok nézetből nyílnak, és oda térnek vissza)
-const NAV_PARENT = { goal: 'stats', week: 'stats', lessons: 'dashboard', grammar: 'dashboard', kanasel: 'dashboard', conj: 'dashboard', counter: 'dashboard', datetime: 'dashboard', sentence: 'dashboard', listening: 'dashboard', patterns: 'dashboard', production: 'dashboard', masu: 'dashboard', path: 'home', exam: 'dashboard' };
+// Az alképernyők szülője az alsó sávban (az ő menüpontja kiemelt). V13.174: a modulok képernyői a Modulok alatt
+// (onnan nyílnak, és oda térnek vissza); a kanák kiválasztása a Gyakorlás alatt marad
+const NAV_PARENT = { goal: 'stats', week: 'stats', lessons: 'modules', grammar: 'modules', kanasel: 'dashboard', conj: 'modules', counter: 'modules', datetime: 'modules', sentence: 'modules', listening: 'modules', patterns: 'modules', production: 'modules', masu: 'modules', path: 'home', exam: 'modules' };
+// A Modulok képernyő és a modulok képernyői (ezek csak japán szókincs módban nyílnak)
+const MODULE_SCREENS = new Set(['modules', ...Object.keys(NAV_PARENT).filter(k => NAV_PARENT[k] === 'modules')]);
+
+// V13.174: az alsó sáv: Kezdőlap, Gyakorlás, Modulok (csak japán szókincs módban), Statisztika. Az aktív menüpont
+// (vagy az alképernyő szülője) kiemelt, mögötte az üveg lencse a látható menüpontok közt csúszik (--nav-i, --nav-n).
+// Ha a képernyőnek nincs menüpontja (Profil), a lencse eltűnik.
+function renderNavBar(screen) {
+  if (typeof document === 'undefined') return;
+  const nav = document.getElementById('bottom-nav');
+  if (!nav) return;
+  const key = screen || document.body.dataset.screen || 'home';
+  const mods = nav.querySelector('[data-screen="modules"]');
+  if (mods) mods.hidden = currentMode !== 'japanese';
+  const items = [...nav.querySelectorAll('.nav-item[data-screen]')];
+  const navKey = NAV_PARENT[key] || key;
+  items.forEach(btn => {
+    const isActive = !btn.hidden && btn.dataset.screen === navKey;
+    btn.classList.toggle('active', isActive);
+    if (isActive) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
+  });
+  const shown = items.filter(btn => !btn.hidden);
+  const navIndex = shown.findIndex(btn => btn.dataset.screen === navKey);
+  nav.style.setProperty('--nav-n', shown.length);
+  if (navIndex >= 0) nav.style.setProperty('--nav-i', navIndex);
+  nav.classList.toggle('no-lens', navIndex < 0);
+}
 
 function showScreen(name) {
-  const key = SCREENS[name] ? name : 'home';
+  let key = SCREENS[name] ? name : 'home';
+  if (MODULE_SCREENS.has(key) && currentMode !== 'japanese') key = 'home'; // V13.174: a modulok csak japán szókincs módban
   pathOnScreen(key); // V13.163: a tanulási út lépésének munkamenete a kör képernyőjén kívül véget ér
   examOnScreen(key); // V13.164: a futó dolgozat a kör képernyőjén kívül elmentődik és megáll
   closeLibraryOverlays();
@@ -134,21 +168,12 @@ function showScreen(name) {
 
   // A body data-screen attribútuma vezérli a fejléc / alsó navigáció láthatóságát (CSS)
   document.body.dataset.screen = key;
-  const navItems = [...document.querySelectorAll('.bottom-nav [data-screen]')];
-  const navKey = NAV_PARENT[key] || key;
-  navItems.forEach(btn => {
-    const isActive = btn.dataset.screen === navKey;
-    btn.classList.toggle('active', isActive);
-    if (isActive) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
-  });
-  // A navigáció üveg "lencséje" az aktív elem mögé csúszik
-  const navIndex = navItems.findIndex(btn => btn.dataset.screen === navKey);
-  const nav = document.getElementById('bottom-nav');
-  if (nav && navIndex >= 0) nav.style.setProperty('--nav-i', navIndex);
+  renderNavBar(key);
   window.scrollTo(0, 0);
 
   if (key === 'home') renderHome();
   if (key === 'dashboard') renderDashboard();
+  if (key === 'modules') renderModulesScreen();
   if (key === 'stats') renderStats();
   if (key === 'profile') renderProfile();
   if (key === 'goal') renderGoalScreen();
@@ -179,10 +204,9 @@ function openArea(mode) {
   showScreen('home');
 }
 
-// V13.155: a Gyakorlás fül Modulok nézete (a modulok vissza gombja és a körből kilépés ide visz)
-function openPracticeModules() {
-  setPracticeViewValue('modules');
-  showScreen('dashboard');
+// V13.174: a Modulok képernyő (a modulok vissza gombja és a körből kilépés ide visz; más területen a Kezdőlap)
+function openModules() {
+  showScreen('modules');
 }
 
-export { SCREENS, openArea, openPracticeModules, setMode, showScreen };
+export { MODULE_SCREENS, NAV_PARENT, SCREENS, openArea, openModules, renderNavBar, setMode, showScreen };

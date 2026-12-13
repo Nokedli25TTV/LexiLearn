@@ -1,5 +1,5 @@
 // LexiLearn – sentence/practice.js (V13.157)
-// Mondat-Mester japán módban, a NihonCore Mondat-Mester moduljából: a Gyakorlás Modulok nézetének alképernyője
+// Mondat-Mester japán módban, a NihonCore Mondat-Mester moduljából: a Modulok képernyő alképernyője (V13.174)
 // (#screen-sentence) és a kör (#screen-sentence-quiz). A képernyőn a NihonCore lobbija: szint (N5, N4, N3), mód
 // (Partikula-kitöltő vagy Mondat-puzzle), fókusz (funkció, idő, stílus; soronként legalább egy marad), a segítség
 // (romaji, magyar szójelentés: a NihonCore Segítők kapcsolója) és a kör hossza (3, 5, 10 vagy 20 mondat; alapból
@@ -19,7 +19,7 @@ import { escHtml, shuffle } from '../core/util.js';
 import { logActivity } from '../habit/goal.js';
 import { speakWord } from '../practice/tts.js';
 import { moduleCardHtml } from '../ui/module-card.js';
-import { openPracticeModules, showScreen } from '../ui/screens.js';
+import { openModules, showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
 import { PARTICLES, SENTENCE_COUNT, SENTENCE_LEVELS, SENTENCES_HASH, SENTENCES_URL } from './data.js';
 import { DIMS, LEVELS, LEVEL_NAMES, MODES, PUZZLE_TITLES, analyseSlot, checkParticles, filterSentences, metaLabel, particleById, sentenceFunction, sentenceJp, slotIndices, validatePuzzle } from './engine.js';
@@ -127,7 +127,7 @@ function buildRound(opts = mmOpts(), list = _sentences) {
 
 // A képernyő megnyitása (a betöltési hiba után az Újra is ez: újra megpróbálja)
 function openSentenceScreen() { _loadFailed = false; showScreen('sentence'); }
-function sentenceScreenBack() { openPracticeModules(); }
+function sentenceScreenBack() { openModules(); }
 
 function setSentenceLevel(l) { if (LEVELS.includes(l)) { setMmOpts({ level: l }); renderSentenceScreen(); } }
 function setSentenceMode(m) { if (MODES[m]) { setMmOpts({ mode: m }); renderSentenceScreen(); } }
@@ -241,7 +241,7 @@ function renderSentenceScreen() {
     </div>`;
 }
 
-// A Modulok nézet kártyája (japán módban mindig)
+// A Modulok képernyő kártyája (japán módban mindig)
 function sentenceEntryHtml() {
   if (!isJa()) return '';
   const mastered = appData.japanese.globalStats.sentences ? masteredIds().size : 0;

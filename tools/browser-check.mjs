@@ -151,9 +151,9 @@ async function main() {
     await el.click();
     await t.wait(after);
   };
-  // A Gyakorlás Szavak nézete, japán szókincs, a lista első n szava kijelölve (valódi kattintással)
+  // A Gyakorlás, japán szókincs, a lista első n szava kijelölve (valódi kattintással)
   const selectWords = async (t, n) => {
-    await t.P(() => { window.setMode('japanese'); window.showScreen('dashboard'); window.setPracticeView?.('words'); window.selectNone?.(); });
+    await t.P(() => { window.setMode('japanese'); window.showScreen('dashboard'); window.selectNone?.(); });
     await t.wait(300);
     for (let i = 0; i < n; i++) {
       const row = t.page.locator('#word-list .word-row .word-toggle').nth(i);
@@ -880,29 +880,36 @@ async function main() {
     });
     const AREAS = [['english', 'english', 'Angol', 'Szókincs'], ['japanese', 'japanese', 'Japán', 'Szókincs'], ['japanese', 'kanji', 'Japán', 'Kandzsi'], ['japanese', 'radicals', 'Japán', 'Radikál'], ['japanese', 'kana', 'Japán', 'Kana']];
     for (const [lang, area, langLabel, areaLabel] of AREAS) {
-      await check(`${langLabel} · ${areaLabel}: a fejléccel megnyílik, a négy fő képernyő az alsó menüből`, async () => {
+      // V13.174: az alsó menü a fő képernyők (japán szókincsnél a Modulok is), a Profil a fejléc fiókgombjáról
+      const screens = area === 'japanese' ? ['home', 'dashboard', 'modules', 'stats'] : ['home', 'dashboard', 'stats'];
+      await check(`${langLabel} · ${areaLabel}: a fejléccel megnyílik, ${screens.length} fő képernyő az alsó menüből, a Profil a fejlécből`, async () => {
         if ((await v()).lang !== langLabel) { await click(t, '#lang-pick', 300); await click(t, `.nav-lang[data-lang="${lang}"]`, 500); }
         if ((await v()).area !== areaLabel) { await click(t, '#area-pick', 300); await click(t, `.area-card[data-area="${area}"]`, 500); }
         const head = await v();
         const bad = [];
-        for (const scr of ['home', 'dashboard', 'stats', 'profile']) {
+        const shown = await t.P(() => [...document.querySelectorAll('.bottom-nav .nav-item')].filter(b => !b.hidden && b.offsetWidth > 0).map(b => b.dataset.screen).join(','));
+        if (shown !== screens.join(',')) bad.push(`menü: ${shown}`);
+        for (const scr of screens) {
           await click(t, `.bottom-nav .nav-item[data-screen="${scr}"]`, 350);
           const s = await v();
           if (s.screen !== scr || s.text < 30) bad.push(`${scr}: ${s.screen}, ${s.text} betű`);
         }
+        await click(t, '#account-btn', 350);
+        const p = await v();
+        if (p.screen !== 'profile' || p.text < 30) bad.push(`profil: ${p.screen}, ${p.text} betű`);
         return { ok: head.lang === langLabel && head.area === areaLabel && !bad.length, detail: bad.join('; ') || `${head.lang} · ${head.area}` };
       });
     }
     await t.P(() => window.setMode('japanese'));
     await t.wait(300);
-    await check('a modulok képernyőjéről a vissza gomb a Modulok nézetbe visz (mindegyik modul)', async () => {
-      const n = await t.P(() => { window.showScreen('dashboard'); window.openPracticeModules(); return document.querySelectorAll('#practice-modules .module-card').length; });
+    await check('a modulok képernyőjéről a vissza gomb a Modulok képernyőre visz (mindegyik modul)', async () => {
+      const n = await t.P(() => { window.openModules(); return document.querySelectorAll('#modules-body .module-card').length; });
       let tried = 0;
       const bad = [];
       for (let i = 0; i < n; i++) {
-        await t.P(() => { window.showScreen('dashboard'); window.openPracticeModules(); });
+        await t.P(() => { window.openModules(); });
         await t.wait(250);
-        const card = t.page.locator('#practice-modules .module-card').nth(i);
+        const card = t.page.locator('#modules-body .module-card').nth(i);
         const title = (await card.innerText()).split('\n').filter(Boolean)[1] || String(i + 1);
         await card.evaluate(el => el.scrollIntoView({ block: 'center' }));
         await card.click();
@@ -913,7 +920,7 @@ async function main() {
         tried++;
         await back.click();
         await t.wait(350);
-        if ((await t.screen()) !== 'dashboard') bad.push(`${title}: ${await t.screen()}`);
+        if ((await t.screen()) !== 'modules') bad.push(`${title}: ${await t.screen()}`);
       }
       return { ok: tried >= 8 && !bad.length, detail: bad.join('; ') || `${tried}/${n} modul` };
     });
@@ -1026,7 +1033,7 @@ async function main() {
 
   /* ── 7. Elrendezés ─────────────────────────────────── */
   if (section('layout', '7. Elrendezés (360, 393, 768, 1280 px; világos és sötét)')) {
-    const SCREENS = [['home', 'Kezdőlap'], ['dashboard', 'Gyakorlás'], ['stats', 'Statisztika'], ['profile', 'Profil'], ['path', 'Tanulási út'], ['exam', 'Dolgozatok']];
+    const SCREENS = [['home', 'Kezdőlap'], ['dashboard', 'Gyakorlás'], ['modules', 'Modulok'], ['stats', 'Statisztika'], ['profile', 'Profil'], ['path', 'Tanulási út'], ['exam', 'Dolgozatok']];
     for (const theme of ['light', 'dark']) {
       for (const width of [360, 393, 768, 1280]) {
         await check(`${width} px, ${theme === 'light' ? 'világos' : 'sötét'}: a fő képernyők nem lógnak ki, a téma a választott`, async () => {

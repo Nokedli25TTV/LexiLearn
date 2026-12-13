@@ -13,7 +13,7 @@ import { saveSettings } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
 import { roundResumeHtml } from '../core/round-runs.js';
 import { renderLessonTools } from '../practice/lesson-test.js';
-import { openPracticeModules, showScreen } from '../ui/screens.js';
+import { openModules, showScreen } from '../ui/screens.js';
 import { prefetchCourse } from './course.js';
 import { grammarLessons, grammarN3Topics, grammarOf, grammarReadOn, grammarSummary, plainText } from './grammar.js';
 import { lessonStatusLine, lessonStatuses } from './lesson-status.js';
@@ -35,7 +35,7 @@ const setHtml = (id, html) => { const el = document.getElementById(id); if (el) 
 const grammarTab = () => (TABS.includes(state.practiceOptions?.grammarTab) ? state.practiceOptions.grammarTab : 'n3');
 
 function openGrammarScreen() { showScreen('grammar'); }
-function grammarScreenBack() { openPracticeModules(); } // V13.155: a Gyakorlás Modulok nézetébe
+function grammarScreenBack() { openModules(); } // V13.174: a Modulok képernyőre
 
 function setGrammarTab(tab) {
   if (!TABS.includes(tab)) return;

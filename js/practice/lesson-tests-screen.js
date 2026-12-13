@@ -7,7 +7,7 @@ import { fmtDay } from '../core/dates.js';
 import { currentMode, state, unitOf } from '../core/state.js';
 import { escHtml } from '../core/util.js';
 import { PRACTICE_LEARNED_CORRECT, isStartedWord } from '../goal/jlpt.js';
-import { openPracticeModules, showScreen } from '../ui/screens.js';
+import { openModules, showScreen } from '../ui/screens.js';
 import {
   LESSON_TEST_KINDS, PASS_PCT, isLessonClosed, lessonNumbers, lessonReadiness, lessonStateLine, lessonTestListen,
   lessonTestResult, lessonTestSummary, setLessonTestListen, startLessonTest
@@ -34,7 +34,7 @@ function openLessonTests(lesson) {
 
 function lessonTestsBack() {
   if (_lesson !== null) { _lesson = null; renderLessonsScreen(); window.scrollTo(0, 0); return; }
-  openPracticeModules(); // V13.155: a Gyakorlás Modulok nézetébe
+  openModules(); // V13.174: a Modulok képernyőre
 }
 
 function renderLessonsScreen() {

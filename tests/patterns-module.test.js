@@ -27,10 +27,10 @@ it('Nyelvtani minták: kártya, betöltés, beállítások, felismerés, kiegés
   const ja = win.appData.japanese;
   const today = api.todayKey();
   api.setMode('japanese');
-  api.showScreen('dashboard'); api.setPracticeView('modules');
+  api.showScreen('modules');
 
   // A kártya a Modulok nézetben, a Nyelvtan után, a Mondat-Mester előtt
-  const entry = () => doc.querySelector('#practice-modules .patterns-entry-btn');
+  const entry = () => doc.querySelector('#modules-body .patterns-entry-btn');
   expect(entry().getAttribute('onclick')).toBe('openPatternsScreen()');
   expect(entry().previousElementSibling.classList.contains('grammar-entry-btn')).toBe(true);
   expect(entry().nextElementSibling.classList.contains('sentence-entry-btn')).toBe(true);
@@ -47,7 +47,7 @@ it('Nyelvtani minták: kártya, betöltés, beállítások, felismerés, kiegés
   globalThis.fetch = async () => { calls++; throw new Error('offline'); };
   api.openPatternsScreen();
   expect(doc.body.dataset.screen).toBe('patterns');
-  expect(doc.querySelector('.bottom-nav [data-screen="dashboard"]').classList.contains('active')).toBe(true);
+  expect(doc.querySelector('.bottom-nav [data-screen="modules"]').classList.contains('active')).toBe(true); // V13.174: a Modulok alatt
   const body = doc.getElementById('pt-body');
   const cta = () => body.querySelector('.kana-start .cta-learn');
   expect(text(cta())).toBe('Minták betöltése');
@@ -376,7 +376,7 @@ it('Nyelvtani minták: kártya, betöltés, beállítások, felismerés, kiegés
   api.resetPatternsSchedule();
   expect(pt.srs).toEqual({});
   expect(prog().querySelector('.pt-boxes')).toBeNull();
-  api.showScreen('dashboard'); api.setPracticeView('modules');
+  api.showScreen('modules');
   expect(text(entry().querySelector('.module-meta'))).toBe('1 minta begyakorolva · 283 minta');
 
   // Angol módban nincs kártya, a képernyő japán módra küld

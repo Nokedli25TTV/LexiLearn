@@ -22,7 +22,7 @@ import { saveSettings, saveStats } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
 import { logActivity } from '../habit/goal.js';
 import { speakWord } from '../practice/tts.js';
-import { openPracticeModules, showScreen } from '../ui/screens.js';
+import { openModules, showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
 import { DT_CATEGORIES, DT_ITEMS } from './data.js';
 import { dtAccepted, dtBuildOptions, dtBuildable, dtCategory, dtDiagnose, dtExplain, dtItem, dtItemsIn, dtMatch, dtOptions } from './engine.js';
@@ -126,7 +126,7 @@ function buildQuestions(opts = dtOpts(), count = ROUND_SIZE) {
 /* ── A Dátum és idő képernyő ─────────────────────────────── */
 
 function openDatetimeScreen() { showScreen('datetime'); }
-function datetimeScreenBack() { openPracticeModules(); } // V13.155: a Gyakorlás Modulok nézetébe
+function datetimeScreenBack() { openModules(); } // V13.174: a Modulok képernyőre
 
 function toggleDtCategory(cat) {
   if (!CAT_IDS.includes(cat)) return;

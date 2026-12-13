@@ -18,20 +18,23 @@ it('Dolgozatok: lista, lobbi, beállítások, gyakorló és vizsga-mód, folytat
   const ja = win.appData.japanese;
   const today = api.todayKey();
   api.setMode('japanese');
-  api.showScreen('dashboard'); api.setPracticeView('modules');
+  api.showScreen('modules');
   const screen = () => doc.body.dataset.screen;
   const body = doc.getElementById('ex-body');
 
   // A kártya a Modulok nézetben, a Hallás & Kiejtés után
-  const entry = () => doc.querySelector('#practice-modules .exam-entry-btn');
+  const entry = () => doc.querySelector('#modules-body .exam-entry-btn');
   expect(entry().getAttribute('onclick')).toBe('openExamScreen()');
-  expect(entry().previousElementSibling.classList.contains('listening-entry-btn')).toBe(true);
+  // V13.174: a Számonkérés csoport első kártyája, utána a Lecke-zárások
+  expect(entry().closest('.mods-group').getAttribute('aria-labelledby')).toBe('mods-check');
+  expect(entry().previousElementSibling).toBeNull();
+  expect(entry().nextElementSibling.classList.contains('lesson-tests-card')).toBe(true);
   expect(text(entry().querySelector('.module-meta'))).toBe('14 dolgozat · 30–90 perc');
 
   // A lista: 14 dolgozat (a V13.165-től a két próbavizsgával), még egyik sincs megírva
   api.openExamScreen();
   expect(screen()).toBe('exam');
-  expect(doc.querySelector('.bottom-nav [data-screen="dashboard"]').classList.contains('active')).toBe(true);
+  expect(doc.querySelector('.bottom-nav [data-screen="modules"]').classList.contains('active')).toBe(true); // V13.174: a Modulok alatt
   expect(text(doc.getElementById('ex-title'))).toBe('Dolgozatok');
   expect(text(doc.getElementById('ex-back-label'))).toBe('Modulok');
   expect([...doc.querySelectorAll('#ex-sub > span')].map(text)).toEqual(['14 dolgozat', 'JLPT N5–N4', 'Nem kötelező']);
@@ -268,7 +271,7 @@ it('Dolgozatok: lista, lobbi, beállítások, gyakorló és vizsga-mód, folytat
   expect(body.querySelector('.ex-row .ex-row-score').getAttribute('aria-label')).toBe('Legjobb: 93%');
   expect(body.querySelector('.ex-row').classList.contains('is-passed')).toBe(true);
   api.examScreenBack();
-  expect(screen()).toBe('dashboard');
+  expect(screen()).toBe('modules'); // V13.174: a Modulok képernyő
   expect(text(entry().querySelector('.module-meta'))).toBe('2 kitöltés · legjobb 93%');
 
   // A tanulási útról: vissza az útra, az eredmény alatt az út kártyája
@@ -293,9 +296,11 @@ it('Dolgozatok: lista, lobbi, beállítások, gyakorló és vizsga-mód, folytat
   api.examScreenBack();
   expect(screen()).toBe('path');
 
-  // Angol módban nincs dolgozat
+  // Angol módban nincs dolgozat; a képernyő helyett a Kezdőlap nyílik (V13.174), a képernyő maga figyelmeztet
   api.setMode('english');
   expect(api.openExam('t04')).toBe(false);
   api.openExamScreen();
+  expect(screen()).toBe('home');
+  api.renderExamScreen();
   expect(text(body)).toBe('A dolgozatok a japán módhoz tartoznak. Válts japán módra a fejlécben.');
 });

@@ -1,75 +1,15 @@
-// LexiLearn – features/practice-views.js (V13.155)
-// A Gyakorlás fül két nézete egy helyen (a felhasználó terve szerint, új alsó menüpont nélkül):
-// - Szavak (alapból): felül a lecke kártyája (választó gomb a lecke-szűrő menüjével, alatta a megtanult szavak
-//   sávja; egyetlen alacsony gomb), a kiválasztott lecke sorai (nyelvtan, zárás), az Ismétlés és az Új szavak
-//   indítója egymás mellett, utánuk a keresés, a szűrők és a szólista. Mind alacsony, hogy a lista közel maradjon.
-// - Modulok (csak japán módban): a modulok kártyái (Nyelvtan, Mondat-Mester, Ragozás, Számlálók, Dátum és idő,
-//   V13.158: Hallás & Kiejtés, V13.159: Nyelvtani minták a Nyelvtan után, V13.160: Szabad fordítás a Dátum és idő
-//   után, V13.161: Alap igék a Mondat-Mester után, a Ragozás előtt, V13.164: Dolgozatok a Hallás & Kiejtés után,
-//   Lecke-zárások; később a többi NihonCore-modul is ide kerül).
-// A váltás csak a nézetet cseréli: a lecke, a szűrők, a keresés és a kijelölés megmarad, és semmi nem indul el.
-// A nézet a munkamenetben megmarad (a modulok képernyői ide térnek vissza), indításkor mindig Szavak.
-import { conjEntryHtml } from '../conj/practice.js';
+// LexiLearn – features/practice-views.js (V13.155, V13.174)
+// A Gyakorlás fül teteje: a lecke kártyája (választó gomb a lecke-szűrő menüjével, alatta a megtanult szavak sávja;
+// egyetlen alacsony gomb), a kiválasztott lecke sorai (nyelvtan, zárás), az Ismétlés és az Új szavak indítója egymás
+// mellett, utánuk a keresés, a szűrők és a szólista. Mind alacsony, hogy a lista közel maradjon.
+// V13.155–V13.173 között a fülnek két nézete volt (Szavak, Modulok); V13.174 óta a modulok az alsó sáv saját
+// képernyőjén vannak (features/modules-screen.js), a Gyakorlás csak a szavaké.
 import { COURSE_INDEX } from '../core/data.js';
 import { currentMode, NEW_ITEMS, state, unitOf } from '../core/state.js';
 import { escHtml } from '../core/util.js';
-import { counterEntryHtml } from '../counter/practice.js';
-import { datetimeEntryHtml } from '../datetime/practice.js';
-import { sentenceEntryHtml } from '../sentence/practice.js';
-import { listeningEntryHtml } from '../listening/practice.js';
-import { patternsEntryHtml } from '../patterns/practice.js';
-import { productionEntryHtml } from '../production/practice.js';
-import { masuEntryHtml } from '../masu/practice.js';
-import { examEntryHtml } from '../exam/practice.js';
 import { isLearnedWord } from '../goal/jlpt.js';
 import { todayPlan } from '../habit/goal.js';
 import { getLessonOptions, lessonsLabel, selectedLessons, wordLessons } from '../library/filters.js';
-import { lessonTestsCardHtml } from '../practice/lesson-test.js';
-import { moduleListHtml } from '../ui/module-card.js';
-import { grammarEntryHtml } from './grammar.js';
-
-let _view = 'words';
-const hasModules = () => currentMode === 'japanese';
-const practiceView = () => (hasModules() ? _view : 'words');
-
-// csak az állapot (a képernyők közti átlépéshez: a vissza gomb a Modulok nézetbe visz)
-function setPracticeViewValue(v) { _view = v === 'modules' ? 'modules' : 'words'; }
-
-function setPracticeView(v) {
-  setPracticeViewValue(v);
-  renderPracticeViews();
-}
-
-function modulesCards() {
-  return [grammarEntryHtml(), patternsEntryHtml(), sentenceEntryHtml(), masuEntryHtml(), conjEntryHtml(), counterEntryHtml(), datetimeEntryHtml(), productionEntryHtml(), listeningEntryHtml(), examEntryHtml(), lessonTestsCardHtml()].filter(Boolean);
-}
-
-function renderPracticeViews() {
-  const seg = document.getElementById('practice-views');
-  const words = document.getElementById('practice-words');
-  const mods = document.getElementById('practice-modules');
-  if (!seg || !words || !mods) return;
-  const view = practiceView();
-  seg.hidden = !hasModules();
-  [['pv-words', 'words'], ['pv-modules', 'modules']].forEach(([id, v]) => {
-    const b = document.getElementById(id);
-    if (!b) return;
-    b.classList.toggle('active', view === v);
-    b.setAttribute('aria-selected', view === v ? 'true' : 'false');
-  });
-  words.hidden = view === 'modules';
-  mods.hidden = view !== 'modules';
-  document.getElementById('screen-dashboard')?.classList.toggle('is-modules', view === 'modules');
-  if (view === 'modules') {
-    const cards = modulesCards();
-    mods.innerHTML = `
-      <p class="pv-intro">${cards.length} modul. Mindegyik külön is megnyitható: te választod a módot, a szűrőket és a kör hosszát.</p>
-      ${moduleListHtml(cards)}`;
-  } else {
-    mods.innerHTML = '';
-    renderPracticePanel();
-  }
-}
 
 const CHEV_DOWN = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
 const ICON_REVIEW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>';
@@ -135,4 +75,4 @@ function renderPracticePanel() {
   if (actions) actions.innerHTML = practiceActionsHtml();
 }
 
-export { practiceView, renderPracticePanel, renderPracticeViews, setPracticeView, setPracticeViewValue };
+export { renderPracticePanel };

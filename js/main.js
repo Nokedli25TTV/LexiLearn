@@ -21,7 +21,6 @@ import { courseDialogueJp, courseDialoguePlay, courseLinePeek, courseQuickPick, 
 import { toggleCourseRomaji } from './features/course-text.js';
 import { courseQuizAgain, courseQuizBack, courseQuizContent, courseQuizGo, courseQuizNext, courseQuizNextLesson, courseQuizPick, courseQuizPlay, courseQuizRetry, courseQuizShowText, courseQuizSpeak, quitCourseQuiz } from './features/course-quiz.js';
 import { grammarScreenBack, openGrammarScreen, setGrammarTab } from './features/grammar-screen.js';
-import { setPracticeView } from './features/practice-views.js';
 import { practiceHardestConj, practiceHardestGrammar } from './stats/grammar-stats.js';
 import { conjBuildCheck, conjBuildStem, conjBuildSuffix, conjDontKnow, conjHint, conjNext, conjPick, conjPreview, conjQuizDone, conjRetryWrong, conjScreenBack, conjSubmitTyped, openConjScreen, quitConjQuiz, setConjInput, setConjScope, speakConj, startConjRound, toggleConjGroup, toggleConjTheme } from './conj/practice.js';
 import { counterChoose, counterDontKnow, counterHint, counterNext, counterPick, counterPreview, counterQuizDone, counterRetryWrong, counterScreenBack, counterSubmitTyped, openCounterScreen, quitCounterQuiz, setCounterInput, speakCounter, startCounterRound, toggleCounter } from './counter/practice.js';
@@ -61,7 +60,7 @@ import './stats/model.js';
 import { renderDekiruLessonStats, renderStats, switchStatsTab } from './stats/view.js';
 import { practiceWeekWords, shiftWeek, showWeekScreen } from './stats/week.js';
 import './ui/confetti.js';
-import { openPracticeModules, setMode, showScreen } from './ui/screens.js';
+import { openModules, setMode, showScreen } from './ui/screens.js';
 import { chooseArea, chooseLang, closeAreaPicker, closeLangSheet, openAreaPicker, openLangSheet } from './ui/nav.js';
 import { openPathScreen, pathStepAgain, setPathLevel, startPathStep, togglePathUnit, togglePathUnitsAll } from './path/view.js';
 import {
@@ -185,8 +184,7 @@ Object.assign(window, {
   startCourseRound, courseQuizAgain, courseQuizBack, courseQuizGo, courseQuizNext, courseQuizPick, courseQuizPlay, courseQuizRetry, courseQuizShowText, courseQuizSpeak, quitCourseQuiz, // V13.149: a lecke körei
   courseQuizContent, courseQuizNextLesson, // V13.173: a kör végén a következő lépés
   openGrammarScreen,
-  openPracticeModules,
-  setPracticeView,
+  openModules,
   grammarScreenBack,
   setGrammarTab,
   practiceHardestConj, practiceHardestGrammar, // V13.146

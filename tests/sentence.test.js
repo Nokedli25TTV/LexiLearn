@@ -20,10 +20,10 @@ it('Mondat-Mester: kártya, betöltés, beállítások, partikula-kitöltő, puz
   const ja = win.appData.japanese;
   const today = api.todayKey();
   api.setMode('japanese');
-  api.showScreen('dashboard'); api.setPracticeView('modules');
+  api.showScreen('modules');
 
   // A kártya a Modulok nézetben, a Nyelvtan után
-  const entry = () => doc.querySelector('#practice-modules .sentence-entry-btn');
+  const entry = () => doc.querySelector('#modules-body .sentence-entry-btn');
   expect(entry().getAttribute('onclick')).toBe('openSentenceScreen()');
   expect(entry().previousElementSibling.classList.contains('patterns-entry-btn')).toBe(true); // V13.159: a Nyelvtani minták után
   expect(text(entry().querySelector('.module-icon'))).toBe('句');
@@ -38,7 +38,7 @@ it('Mondat-Mester: kártya, betöltés, beállítások, partikula-kitöltő, puz
   globalThis.fetch = async () => { calls++; throw new Error('offline'); };
   api.openSentenceScreen();
   expect(doc.body.dataset.screen).toBe('sentence');
-  expect(doc.querySelector('.bottom-nav [data-screen="dashboard"]').classList.contains('active')).toBe(true);
+  expect(doc.querySelector('.bottom-nav [data-screen="modules"]').classList.contains('active')).toBe(true); // V13.174: a Modulok alatt
   expect(text(doc.getElementById('mm-body'))).toBe('Mondatok betöltése');
   await tick(); await tick();
   expect(text(doc.querySelector('#mm-body .lt-note'))).toBe('A mondatok most nem töltődtek be. Ellenőrizd az internetkapcsolatot, és próbáld újra.');
@@ -239,15 +239,18 @@ it('Mondat-Mester: kártya, betöltés, beállítások, partikula-kitöltő, puz
 
   // A kártyán a begyakorolt mondatok: a Nem tudom után a sorozat újraindul, így most egy sincs
   expect(ja.globalStats.sentences.items['particles|s_n5_001'].s).toBe(0);
-  api.showScreen('dashboard'); api.setPracticeView('modules');
+  api.showScreen('modules');
   expect(text(entry().querySelector('.module-meta'))).toBe('JLPT N5–N3 · 627 mondat');
 
-  // Angol módban a képernyő japán módra küld; a módváltás a körből a Modulok nézetbe visz
+  // Angol módban a képernyő japán módra küld; a módváltás a körből (V13.174) a Kezdőlapra visz, mert más területen
+  // nincs Modulok, és a Mondat-Mester képernyője sem nyílik meg
   api.openSentenceScreen();
   api.startSentenceRound();
   api.setMode('english');
-  expect(doc.body.dataset.screen).toBe('dashboard');
+  expect(doc.body.dataset.screen).toBe('home');
   api.showScreen('sentence');
+  expect(doc.body.dataset.screen).toBe('home');
+  api.renderSentenceScreen();
   expect(text(doc.getElementById('mm-body'))).toBe('A Mondat-Mester a japán módhoz tartozik. Válts japán módra a fejlécben.');
   expect(api.startSentenceRound()).toBe(false);
 });

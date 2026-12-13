@@ -1,5 +1,5 @@
 // LexiLearn – production/practice.js (V13.160)
-// Szabad fordítás japán módban, a NihonCore Szabad fordítás moduljából: a Gyakorlás Modulok nézetének alképernyője
+// Szabad fordítás japán módban, a NihonCore Szabad fordítás moduljából: a Modulok képernyő alképernyője (V13.174)
 // (#screen-production) és a kör (#screen-production-quiz). A képernyőn a NihonCore lobbija: szint (N5, N4, N3; több
 // is, alapból N5), forrás (a Nyelvtani minták példamondatai és a Mondat-Mester mondatai; legalább egy), a segítség
 // (romaji a visszajelzésben: a NihonCore Segítők kapcsolója) és a kör hossza (3, 6, 10 vagy 20 mondat; alapból 6).
@@ -24,7 +24,7 @@ import { speakWord } from '../practice/tts.js';
 import { loadSentences, loadedSentences } from '../sentence/practice.js';
 import { SENTENCE_LEVELS } from '../sentence/data.js';
 import { moduleCardHtml } from '../ui/module-card.js';
-import { openPracticeModules, showScreen } from '../ui/screens.js';
+import { openModules, showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
 import {
   PROD_LEVEL_ORDER, PROD_PTS, PROD_SOURCES, PROD_VERDICT_ORDER, PROD_VERDICTS, prodAcceptGain, prodCountFor, prodDiagnose, prodDontKnowDiag,
@@ -128,7 +128,7 @@ function buildProductionRound(o = pdOpts()) {
 /* ── A Szabad fordítás képernyő ──────────────────────────── */
 
 function openProductionScreen() { _loadFailed = false; showScreen('production'); }
-function productionScreenBack() { openPracticeModules(); }
+function productionScreenBack() { openModules(); }
 function setProductionCount(v) { const n = Number(v); if (COUNTS.includes(n)) { setPdOpts({ count: n }); renderProductionScreen(); } }
 function toggleProductionLevel(l) {
   if (!PROD_LEVEL_ORDER.includes(l)) return;
@@ -225,7 +225,7 @@ function renderProductionScreen() {
     <div class="kana-start">${cta}</div>`;
 }
 
-// A Modulok nézet kártyája (japán módban mindig)
+// A Modulok képernyő kártyája (japán módban mindig)
 function productionEntryHtml() {
   if (!isJa()) return '';
   const d = appData.japanese.globalStats.production;

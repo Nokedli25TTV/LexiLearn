@@ -1,34 +1,32 @@
-// V13.155: a Gyakorlás fül két nézete (a felhasználó terve szerint, új alsó menüpont nélkül). Japán módban felül a
-// Szavak | Modulok választó, alapból Szavak. A Szavak nézet sorrendje: a lecke kártyája (választó gomb a lecke-szűrő
-// menüjével, a megtanult szavak sávja), a kiválasztott lecke sorai, az Ismétlés és az Új szavak indítósora (a
-// Kezdőlap adataiból), majd a keresés, a szűrők és a szólista; modulkártya nincs előtte. A nézetváltás nem
-// veszíti el a leckét, a keresést és a kijelölést, és nem indít semmit. Angol módban nincs választó és lecke kártya.
+// V13.155: a Gyakorlás fül teteje. V13.174: a modulok az alsó sáv saját képernyőjén (Modulok), a Gyakorlás csak a
+// szavaké, nézetválasztó nélkül. A sorrend: a lecke kártyája (választó gomb a lecke-szűrő menüjével, a megtanult szavak
+// sávja), a kiválasztott lecke sorai, az Ismétlés és az Új szavak indítósora (a Kezdőlap adataiból), majd a keresés, a
+// szűrők és a szólista; modulkártya nincs a Gyakorlásban. A Modulok képernyőre és vissza lépés nem veszíti el a
+// leckét, a keresést és a kijelölést, és nem indít semmit. Angol módban nincs lecke kártya és Modulok menüpont.
 import { expect, it } from 'vitest';
 import { bootApp } from './harness/boot.js';
 
 const text = el => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
 
-it('Gyakorlás: Szavak | Modulok választó, lecke kártya, indítósorok, állapotmegőrzés', async () => {
+it('Gyakorlás: csak a szavak, lecke kártya, indítósorok, állapotmegőrzés a Modulok képernyő mellett', async () => {
   const { api, win } = await bootApp();
   const doc = win.document;
   const ja = win.appData.japanese;
   api.setMode('japanese');
   api.showScreen('dashboard');
-  const seg = doc.getElementById('practice-views');
-  const words = doc.getElementById('practice-words');
-  const mods = doc.getElementById('practice-modules');
-  const tabs = () => [...seg.querySelectorAll('[role="tab"]')].map(b => [text(b), b.getAttribute('aria-selected'), b.classList.contains('active')]);
+  const visibleNav = () => [...doc.querySelectorAll('.bottom-nav .nav-item')].filter(b => !b.hidden).map(b => b.dataset.screen);
 
-  // Az alsó menü a négy fő fül; alapból a Szavak nézet, modulkártya nélkül
-  expect([...doc.querySelectorAll('.bottom-nav .nav-item')].map(b => b.dataset.screen)).toEqual(['home', 'dashboard', 'stats', 'profile']);
-  expect(seg.hidden).toBe(false);
-  expect(tabs()).toEqual([['Szavak', 'true', true], ['Modulok', 'false', false]]);
-  expect([words.hidden, mods.hidden]).toEqual([false, true]);
+  // Az alsó menü (V13.174): Kezdőlap, Gyakorlás, Modulok, Statisztika; a Gyakorlásban nincs nézetválasztó és modulkártya
+  expect([...doc.querySelectorAll('.bottom-nav .nav-item')].map(b => b.dataset.screen)).toEqual(['home', 'dashboard', 'modules', 'stats']);
+  expect(visibleNav()).toEqual(['home', 'dashboard', 'modules', 'stats']);
+  expect(doc.getElementById('practice-views')).toBeNull();
+  expect(doc.getElementById('practice-modules')).toBeNull();
+  expect(doc.querySelector('#screen-dashboard [role="tablist"][aria-label="Gyakorlás nézete"]')).toBeNull();
   expect(doc.querySelector('#screen-dashboard .module-card')).toBeNull();
 
-  // A Szavak nézet sorrendje: lecke, a lecke sorai, indítósorok, keresés és szűrők, a lista eszközsorai, a lista
-  expect([...words.children].map(c => c.id || c.className).slice(0, 6))
-    .toEqual(['practice-lesson', 'lesson-tools-slot', 'practice-actions', 'lib-filters', 'list-toolbar', 'list-toolbar list-toolbar-2']);
+  // A sorrend: cím, félbehagyott kör, lecke, a lecke sorai, indítósorok, keresés és szűrők, a lista eszközsorai
+  expect([...doc.getElementById('lib-main').children].map(c => c.id || c.className).slice(0, 8))
+    .toEqual(['lib-head', 'practice-resume', 'practice-lesson', 'lesson-tools-slot', 'practice-actions', 'lib-filters', 'list-toolbar', 'list-toolbar list-toolbar-2']);
 
   // Lecke kártya: lecke nélkül minden lecke, a választó a lecke-szűrő menüjét a gomb alá nyitja
   const pickBtn = () => doc.getElementById('pl-pick');
@@ -82,7 +80,7 @@ it('Gyakorlás: Szavak | Modulok választó, lecke kártya, indítósorok, álla
   dueWord.stats.srs = srsBefore;
   api.renderPracticePanel();
 
-  // Nézetváltás: a lecke, a keresés és a kijelölés megmarad, semmi nem indul el
+  // A Modulok képernyőre és vissza: a lecke, a keresés és a kijelölés megmarad, semmi nem indul el
   api.setLessonFilter('15');
   const search = doc.getElementById('search-input');
   search.value = 'a';
@@ -90,35 +88,29 @@ it('Gyakorlás: Szavak | Modulok választó, lecke kártya, indítósorok, álla
   const listCount = text(doc.getElementById('word-count-label'));
   ja.selectedIds.clear();
   ja.selectedIds.add(l15[0].id);
-  const screenBefore = doc.body.dataset.screen;
-  api.setPracticeView('modules');
-  expect(tabs()).toEqual([['Szavak', 'false', false], ['Modulok', 'true', true]]);
-  expect([words.hidden, mods.hidden]).toEqual([true, false]);
-  expect(doc.getElementById('screen-dashboard').classList.contains('is-modules')).toBe(true);
-  expect(mods.querySelectorAll('.module-card')).toHaveLength(11); // V13.158: + Hallás & Kiejtés; V13.159: + Nyelvtani minták; V13.160: + Szabad fordítás; V13.161: + Alap igék; V13.164: + Dolgozatok
-  expect(doc.body.dataset.screen).toBe(screenBefore);
-  api.setPracticeView('words');
-  expect([words.hidden, mods.hidden]).toEqual([false, true]);
-  expect(doc.getElementById('screen-dashboard').classList.contains('is-modules')).toBe(false);
+  api.openModules();
+  expect(doc.body.dataset.screen).toBe('modules');
+  expect(doc.querySelectorAll('#modules-body .module-card')).toHaveLength(11);
+  expect(doc.querySelector('#screen-dashboard .module-card')).toBeNull();
+  api.showScreen('dashboard');
+  expect(doc.body.dataset.screen).toBe('dashboard');
+  expect(doc.querySelector('.bottom-nav [data-screen="dashboard"]').classList.contains('active')).toBe(true);
   expect(api.selectedLessons()).toEqual(['15']);
   expect(search.value).toBe('a');
   expect(text(doc.getElementById('word-count-label'))).toBe(listCount);
   expect([...ja.selectedIds]).toEqual([l15[0].id]);
-  expect(mods.innerHTML).toBe('');
+  expect(doc.querySelector('#screen-dashboard .module-card')).toBeNull();
 
-  // A nézet a munkamenetben megmarad: a Kezdőlapról visszajövet is ugyanaz
-  api.setPracticeView('modules');
-  api.showScreen('home');
-  api.showScreen('dashboard');
-  expect(mods.hidden).toBe(false);
-
-  // Angol módban nincs választó és lecke kártya, csak a Szavak nézet (az indítósorok maradnak)
+  // Angol módban nincs lecke kártya és Modulok menüpont (az indítósorok maradnak); a lencse három menüpontra igazodik
+  const nav = doc.getElementById('bottom-nav');
   api.setMode('english');
-  expect(seg.hidden).toBe(true);
-  expect([words.hidden, mods.hidden]).toEqual([false, true]);
+  expect(visibleNav()).toEqual(['home', 'dashboard', 'stats']);
+  expect(nav.style.getPropertyValue('--nav-n')).toBe('3');
+  expect(nav.style.getPropertyValue('--nav-i')).toBe('1');
   expect(doc.getElementById('practice-lesson').innerHTML).toBe('');
   expect(doc.querySelector('#screen-dashboard .module-card')).toBeNull();
   api.setMode('japanese');
-  expect(seg.hidden).toBe(false);
-  expect(mods.hidden).toBe(false);
+  expect(visibleNav()).toEqual(['home', 'dashboard', 'modules', 'stats']);
+  expect(nav.style.getPropertyValue('--nav-n')).toBe('4');
+  expect(nav.style.getPropertyValue('--nav-i')).toBe('1');
 });

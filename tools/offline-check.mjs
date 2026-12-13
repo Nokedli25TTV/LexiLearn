@@ -165,8 +165,9 @@ async function main() {
     await page.click(`.area-card[data-area="${area}"]`);
     await wait(500);
   };
+  // V13.174: a Profil a fejléc fiókgombjáról nyílik, a többi fő képernyő az alsó menüből
   const goNav = async screen => {
-    await page.click(`.bottom-nav .nav-item[data-screen="${screen}"]`);
+    await page.click(screen === 'profile' ? '#account-btn' : `.bottom-nav .nav-item[data-screen="${screen}"]`);
     await wait(400);
   };
   const screenOk = (v, screen, minText = 30) => ({ ok: v.screen === screen && !!v.id && v.text >= minText, detail: `${v.screen}, ${v.id}, ${v.text} betű` });
@@ -198,6 +199,8 @@ async function main() {
   const LANG_LABEL = { english: 'Angol', japanese: 'Japán' };
   const AREA_LABEL = { english: 'Szókincs', japanese: 'Szókincs', kanji: 'Kandzsi', radicals: 'Radikál', kana: 'Kana' };
   const MAIN = [['home', 'Kezdőlap'], ['dashboard', 'Gyakorlás'], ['stats', 'Statisztika'], ['profile', 'Profil']];
+  // V13.174: japán szókincsnél a Modulok is az alsó menüben
+  const mainOf = area => (area === 'japanese' ? [MAIN[0], MAIN[1], ['modules', 'Modulok'], ...MAIN.slice(2)] : MAIN);
 
   /* ── 1. Online: telepítés ──────────────────────────── */
   phase = '1. Online, telepítés';
@@ -238,7 +241,7 @@ async function main() {
       const v = await view();
       return { ok: v.lang === LANG_LABEL[a.lang] && v.area === AREA_LABEL[a.area] && v.kana === (a.area === 'kana') && v.screen === 'home', detail: `${v.lang} · ${v.area}, ${v.screen}` };
     });
-    for (const [screen, label] of MAIN) {
+    for (const [screen, label] of mainOf(a.area)) {
       await check(`${a.label}: ${label}`, async () => { await goNav(screen); return screenOk(await view(), screen); });
     }
     await snap(`offline-${a.area}`);

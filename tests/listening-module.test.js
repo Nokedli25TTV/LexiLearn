@@ -19,13 +19,15 @@ it('Hallás & Kiejtés: kártya, beállítások, lejátszás, felismerés, dikt�
   const ja = win.appData.japanese;
   const today = api.todayKey();
   api.setMode('japanese');
-  api.showScreen('dashboard'); api.setPracticeView('modules');
+  api.showScreen('modules');
 
   // A kártya a Modulok nézetben, a Dátum és idő után (V13.160: köztük a Szabad fordítás)
-  const entry = () => doc.querySelector('#practice-modules .listening-entry-btn');
+  const entry = () => doc.querySelector('#modules-body .listening-entry-btn');
   expect(entry().getAttribute('onclick')).toBe('openListeningScreen()');
-  expect(entry().previousElementSibling.classList.contains('production-entry-btn')).toBe(true);
-  expect(entry().previousElementSibling.previousElementSibling.classList.contains('datetime-entry-btn')).toBe(true);
+  // V13.174: a Modulok képernyőn a Hallás csoport egyetlen kártyája
+  expect(entry().closest('.mods-group').getAttribute('aria-labelledby')).toBe('mods-listening');
+  expect(entry().previousElementSibling).toBeNull();
+  expect(entry().nextElementSibling).toBeNull();
   expect(text(entry().querySelector('.module-icon'))).toBe('聴');
   expect(entry().querySelector('.module-icon').className).toBe('module-icon is-rose');
   expect(text(entry().querySelector('.module-phase'))).toBe('Hallás');
@@ -36,7 +38,7 @@ it('Hallás & Kiejtés: kártya, beállítások, lejátszás, felismerés, dikt�
   // A képernyő: alapból Felismerés, Kezdő, 8 kártya, adaptív ki
   api.openListeningScreen();
   expect(doc.body.dataset.screen).toBe('listening');
-  expect(doc.querySelector('.bottom-nav [data-screen="dashboard"]').classList.contains('active')).toBe(true);
+  expect(doc.querySelector('.bottom-nav [data-screen="modules"]').classList.contains('active')).toBe(true); // V13.174: a Modulok alatt
   expect([...doc.querySelectorAll('#ls-sub > span')].map(text)).toEqual(['134 hanganyag', '1065 mondat']);
   const body = doc.getElementById('ls-body');
   expect([...body.querySelectorAll('.pf-title')].map(text)).toEqual(['Mód', 'Lejátszási tempó', 'Kör hossza', 'Adaptív gyakorlás']);
@@ -233,7 +235,7 @@ it('Hallás & Kiejtés: kártya, beállítások, lejátszás, felismerés, dikt�
   expect(text(body.querySelector('#ls-prog + .pf-text'))).toMatch(/^\d+ válasz, \d+% helyes\. Leghosszabb sorozat: \d+\. 1 kártya begyakorolt \(3 egymás után helyes\)\.$/);
   expect([...body.querySelectorAll('.ls-traps li')].map(text)).toEqual(['Hosszú magánhangzó 2', 'Kis っ 1', 'Mora 0']);
   expect([...body.querySelectorAll('#ls-prog ~ .perf-row .perf-name > span')].map(text)).toEqual(['Felismerés', 'Diktálás']);
-  api.showScreen('dashboard'); api.setPracticeView('modules');
+  api.showScreen('modules');
   expect(text(entry().querySelector('.module-meta'))).toBe('1 kártya begyakorolva · 134 hanganyag');
 
   // Mondatok: betöltési hiba (magától nem próbálkozik újra), Újra; a tempó itt mindig természetes

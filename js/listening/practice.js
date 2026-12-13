@@ -1,5 +1,5 @@
 // LexiLearn – listening/practice.js (V13.158)
-// Hallás & Kiejtés japán módban, a NihonCore Hallás & Kiejtés moduljából: a Gyakorlás Modulok nézetének
+// Hallás & Kiejtés japán módban, a NihonCore Hallás & Kiejtés moduljából: a Modulok képernyő (V13.174)
 // alképernyője (#screen-listening) és a kör (#screen-listening-quiz). A képernyőn a NihonCore lobbija: mód
 // (Felismerés: meghallgatod, és négyből választasz; Diktálás: leírod romajival; Mondatok: egész mondat természetes
 // tempóban), lejátszási tempó (Kezdő 0,75×, Haladó 0,9×, Profi 1,0×; a tempó csak a lejátszás sebessége, a készlet
@@ -20,7 +20,7 @@ import { escHtml } from '../core/util.js';
 import { logActivity } from '../habit/goal.js';
 import { speakWord } from '../practice/tts.js';
 import { moduleCardHtml } from '../ui/module-card.js';
-import { openPracticeModules, showScreen } from '../ui/screens.js';
+import { openModules, showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
 import { AUDIO_CATEGORIES, AUDIO_LESSONS, PRO_COUNT, PRO_HASH, PRO_LEVELS, PRO_URL, AUDIO_TIERS } from './data.js';
 import { ADAPTIVE_MIN, LISTENING_MODES, AUDIO_TRAPS, categoryName, choiceOptions, classifyDictation, diagnoseChoice, errorOf, lessonWeight, nextPenalty, pickQueue, playSpeed, pointsFor, romajiToKana, tierOf } from './engine.js';
@@ -121,7 +121,7 @@ function buildListeningRound(o = lsOpts(), pro = _pro) {
 /* ── A Hallás & Kiejtés képernyő ─────────────────────────── */
 
 function openListeningScreen() { _loadFailed = false; showScreen('listening'); }
-function listeningScreenBack() { openPracticeModules(); }
+function listeningScreenBack() { openModules(); }
 function setListeningMode(v) { if (LISTENING_MODES[v]) { setLsOpts({ mode: v }); renderListeningScreen(); } }
 function setListeningTier(v) { if (AUDIO_TIERS.some(t => t.id === v)) { setLsOpts({ tier: v }); renderListeningScreen(); } }
 function setListeningCount(v) { const n = Number(v); if (COUNTS.includes(n)) { setLsOpts({ count: n }); renderListeningScreen(); } }
@@ -218,7 +218,7 @@ function renderListeningScreen() {
     <div class="kana-start">${cta}</div>`;
 }
 
-// A Modulok nézet kártyája (japán módban mindig)
+// A Modulok képernyő kártyája (japán módban mindig)
 function listeningEntryHtml() {
   if (!isJa()) return '';
   const mastered = masteredCount(appData.japanese.globalStats.listening);

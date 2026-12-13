@@ -1,5 +1,5 @@
 // LexiLearn – exam/practice.js (V13.165)
-// A dolgozatok japán módban, a NihonCore Dolgozatok oldalából: a Gyakorlás Modulok nézetének alképernyője
+// A dolgozatok japán módban, a NihonCore Dolgozatok oldalából: a Modulok képernyő alképernyője (V13.174)
 // (#screen-exam: a dolgozatok listája és egy dolgozat lobbija) és a kör (#screen-exam-quiz, fejléc és alsó menü nélkül).
 //   · Lista: a dolgozatok (kis teszt, nagy dolgozat, a két könyv végén próbavizsga) a fajtájukkal, idejükkel,
 //     kérdésszámukkal, a legjobb eredménnyel, a kitöltések számával és az utolsó nappal.
@@ -35,7 +35,7 @@ import { loadPatterns, loadedPatterns } from '../patterns/practice.js';
 import { speakWord } from '../practice/tts.js';
 import { loadSentences, loadedSentences } from '../sentence/practice.js';
 import { moduleCardHtml } from '../ui/module-card.js';
-import { openPracticeModules, showScreen } from '../ui/screens.js';
+import { openModules, showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
 import { pathRecordInto, pathStepById } from '../path/engine.js';
 import { currentPathView, pathEndHtml, pathStore } from '../path/session.js';
@@ -147,7 +147,7 @@ function openExam(id, origin = 'modules') {
 function examScreenBack() {
   if (_view.exam && _view.origin === 'path') { showScreen('path'); return; }
   if (_view.exam) { _view = { exam: null, origin: 'modules' }; renderExamScreen(); window.scrollTo?.(0, 0); return; }
-  openPracticeModules();
+  openModules();
 }
 function toggleExamSetting(key) {
   if (!['examMode', 'romaji', 'hu', 'audio'].includes(key)) return;
@@ -306,7 +306,7 @@ function examReload() {
   renderExamScreen();
 }
 
-// A Modulok nézet kártyája (japán módban mindig)
+// A Modulok képernyő kártyája (japán módban mindig)
 function examEntryHtml() {
   if (!isJa()) return '';
   const atts = examAttempts();
