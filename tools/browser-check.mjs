@@ -23,6 +23,11 @@
 //      teljesíti a tananyagot; az Ellenőrizd magad lapon a blokk és a körök két csoportja; újratöltés után a Leckék
 //      listájában is megvan; az ellenőrző kör eredményoldala (cím, egy fő gomb, a blokk) és a Következő lecke gomb;
 //      360 és 1280 px-en az olvasó lapja és az eredményoldal nem lóg ki.
+//   3e. Lecke-zárás részkörökben (V13.175): a 41. lecke (31 szó) zárása telefonon (360 px), a 46. leckéé (29 szó) asztali
+//      szélességen (1280 px), valódi kattintásokkal a Modulok, Lecke-zárások útján: 10 szavas részkörök, Kilépés a részkör
+//      közben és Később folytatom a részkör végén, újratöltés, Folytatás a lecke oldaláról ugyanannál a kérdésnél, az első
+//      felmérés 90% alatt, a hibás szavak javítókörben, a lezárás a 90% elérésekor azonnal, a jutalom egyszer; a lista
+//      állapotai (Zárható, Folyamatban, Javításra vár, Lezárva), a szavak válaszszáma nem változik, semmi nem lóg ki.
 //   4. Tanulás: a Kezdőlap gombja, Tudom, a mentés újratöltés után, a Kilépés gomb.
 //   5. Navigáció és gombok (V13.166, V13.168): a logó, az öt tanulási terület és a négy fő képernyő a fejléc és az alsó
 //      menü valódi kattintásával, a modulok vissza gombja, a Profil Új szó ablaka, a Statisztika fülei, a párbeszéd
@@ -36,8 +41,9 @@
 // része); zárt hálózaton egy helyi példány adható meg: LOCALFORAGE=<localforage.min.js útvonala>. Hiba: kezeletlen
 // kivétel, konzolhiba, a saját címről elbukott kérés, váratlan megerősítő ablak, vagy egy ellenőrzés, ami nem teljesül.
 //
-// Csak néhány csoport: ONLY=practice,resume (betoltes, practice, resume, rounds, focus, status, learn, nav, exam, layout). Képek az elrendezésről
-// és a fő lépésekről: SHOTS=<mappa>. Kell hozzá a Playwright és a Chromium (npm ci, majd npx playwright install chromium).
+// Csak néhány csoport: ONLY=practice,resume (betoltes, practice, resume, rounds, focus, status, lessontest, learn, nav,
+// nav2, exam, layout). Képek az elrendezésről és a fő lépésekről: SHOTS=<mappa>. Kell hozzá a Playwright és a Chromium
+// (npm ci, majd npx playwright install chromium).
 // Kilépési kód: 0, ha minden rendben, 1, ha valami nem, 2, ha nincs Playwright.
 import { mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -829,6 +835,345 @@ async function main() {
         return {
           ok: reader && go === 'A tananyag elolvasása' && ended && result && cta.length === 1 && cta[0] === 'Hibáim újra · 2 kérdés',
           detail: `olvasó kifér: ${reader}, eredményoldal kifér: ${result}, fő gomb: ${cta.join('/')}`
+        };
+      });
+    }
+  }
+
+  /* ── 3e. Lecke-zárás részkörökben ──────────────────── */
+  if (section('lessontest', '3e. Lecke-zárás részkörökben: kilépés, újratöltés, folytatás, javítás, lezárás (V13.175)')) {
+    // A lecke szavai megtanultként (a zárás csak ekkor indul), a lemezre is kiírva; a szavak válaszszámai a méréshez
+    const seedLearned = (t, lesson) => t.P(async n => {
+      const m = await import('./js/practice/lesson-test.js');
+      window.setMode('japanese');
+      const d = new Date();
+      const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      const words = m.lessonTestWords(n);
+      words.forEach(w => { w.stats = { ...(w.stats || {}), practiceLearnedAt: today }; });
+      await window.saveWords();
+      return words.length;
+    }, lesson);
+    const answered = (t, lesson) => t.P(async n => (await import('./js/practice/lesson-test.js')).lessonTestWords(n)
+      .reduce((s, w) => s + (w.stats?.totalCorrect || 0) + (w.stats?.totalWrong || 0), 0), lesson);
+    const restores = t => t.P(async () => (await import('./js/features/streak.js')).restoresLeft());
+    const durable = (t, lesson) => t.P(n => {
+      const g = window.appData.japanese.globalStats;
+      const r = (g.lessonTests || {})[n] || null;
+      const run = (g.lessonTestRuns || {})[n] || null;
+      return { best: r?.best ?? null, pct: r?.pct ?? null, first: r?.history?.slice(-1)[0]?.first ?? null, attempts: r?.attempts ?? 0,
+        run: run ? { right: run.right.length, wrong: run.wrong.length, first: run.firstRight } : null };
+    }, String(lesson));
+    const ltNow = t => t.P(() => {
+      const p = window.appData.japanese.practice || {};
+      return { lesson: p.lessonTest, runId: p.runId, phase: p.phase, chunk: p.chunk, fixNo: p.fixNo, idx: p.currentIdx, total: p.roundWords?.length,
+        type: p.type, id: p.roundWords?.[p.currentIdx], badge: document.getElementById('round-badge')?.textContent.trim() || '' };
+    });
+    // Egy kérdés megválaszolása valódi kattintással: helyesen (a jó gomb, vagy begépelve és Enter), vagy Nem tudom, majd Tovább
+    const types = new Set();
+    const answer = async (t, ok) => {
+      const q = await t.P(() => {
+        const p = window.appData.japanese.practice;
+        const w = window.appData.japanese.words.find(x => x.id === p.roundWords[p.currentIdx]);
+        const input = document.getElementById('hardcore-input');
+        return { idx: p.currentIdx, type: p.type, typedHu: !!input && /magyarul/.test(input.placeholder), hu: w.hu, en: w.en };
+      });
+      types.add(q.type);
+      if (!ok) await dontKnow(t);
+      else if (q.type === 'hardcore') {
+        const input = visible(t, '#hardcore-input');
+        await input.waitFor({ timeout: 10000 });
+        await t.until(() => document.activeElement?.id === 'hardcore-input', null, 3000);
+        await input.fill(q.typedHu ? q.hu : q.en);
+        await input.press('Enter');
+      } else {
+        const opts = await t.P(() => [...document.querySelectorAll('#question-area .opt-btn')].map(b => b.textContent));
+        const i = opts.findIndex(x => x === q.hu || x === q.en);
+        if (i < 0) throw new Error(`nincs jó válasz a gombok közt: ${q.hu} / ${q.en}`);
+        await click(t, `#question-area .opt-btn >> nth=${i}`, 0);
+      }
+      const moved = await t.until(i => document.body.dataset.screen === 'roundend' || window.appData.japanese.practice?.currentIdx !== i, q.idx, 12000);
+      if (!moved) throw new Error(`a ${q.idx + 1}. kérdés után nem lépett tovább (${q.type})`);
+      await t.wait(150);
+    };
+    // n kérdés, a wrong-ban megadott sorszámúaknál (0-tól) Nem tudom
+    const answerMany = async (t, n, wrong = []) => { for (let i = 0; i < n; i++) await answer(t, !wrong.includes(i)); };
+    const roundEnd = t => t.P(() => ({
+      screen: document.body.dataset.screen,
+      title: document.getElementById('re-title')?.textContent.trim() || '',
+      sub: document.getElementById('re-subtitle')?.textContent.replace(/\s+/g, ' ').trim() || '',
+      count: document.getElementById('re-count')?.textContent.replace(/\s+/g, ' ').trim() || '',
+      errs: document.getElementById('err-title')?.textContent.trim() || '',
+      buttons: [...document.querySelectorAll('#re-actions button')].map(b => b.textContent.replace(/\s+/g, ' ').trim())
+    }));
+    const reButton = (t, label) => click(t, `#re-actions button:has-text("${label}")`, 600);
+    // A lecke oldala valódi kattintással: alsó menü Modulok, Lecke-zárások kártya, a lecke sora
+    const openLesson = async (t, n) => {
+      await t.P(() => { window.setMode('japanese'); window.showScreen('home'); window.scrollTo(0, 0); });
+      await t.wait(300);
+      await click(t, '.bottom-nav .nav-item[data-screen="modules"]', 400);
+      await click(t, '#modules-body .lesson-tests-card', 500);
+      const row = await t.P(m => {
+        const b = document.querySelector(`#screen-lessons .lt-row[onclick="openLessonTests(${m})"]`);
+        return b ? { cls: [...b.classList].filter(c => c.startsWith('is-')).join(' '), sub: b.querySelector('.lt-main span')?.textContent.trim() || '', side: b.querySelector('.lt-side')?.textContent.replace(/\s+/g, ' ').trim() || '' } : null;
+      }, n);
+      await click(t, `#screen-lessons .lt-row[onclick="openLessonTests(${n})"]`, 500);
+      return row;
+    };
+    const runCard = t => t.P(() => {
+      const c = document.querySelector('#screen-lessons .lt-run');
+      return c ? {
+        title: c.querySelector('.lt-run-title')?.textContent.replace(/\s+/g, ' ').trim() || '',
+        count: c.querySelector('.lt-run-count')?.textContent.replace(/\s+/g, ' ').trim() || '',
+        legend: [...c.querySelectorAll('.lt-run-legend li')].map(li => li.textContent.replace(/\s+/g, ' ').trim()).join(', '),
+        note: c.querySelector('.lt-note')?.textContent.replace(/\s+/g, ' ').trim() || '',
+        cta: c.querySelector('.cta-learn')?.textContent.replace(/\s+/g, ' ').trim() || '',
+        restart: !!c.querySelector('.lt-restart')
+      } : null;
+    });
+    // Semmi sem lóg ki oldalra: a lista, a lecke kártyája, a kérdés, a kör vége és a gombjai
+    const fits = t => t.P(() => {
+      const w = window.innerWidth;
+      const out = [...document.querySelectorAll('.lt-row, .lt-run, .lt-run button, .lt-start button, .q-card, .opt-btn, #hardcore-input, #re-actions button, .re-err-list, .goal-count')]
+        .filter(e => e.offsetHeight > 0 && e.getBoundingClientRect().right > w + 1);
+      return document.documentElement.scrollWidth <= w && out.length === 0;
+    });
+
+    // ── Telefon (360 px), 41. lecke: 31 szó, részkörök 10, 10, 11; a zárás 28 helyes válasznál (90%)
+    {
+      const t = await open({ width: 360, height: 780, serviceWorkers: 'block' });
+      await t.goto();
+      let before = 0;
+      let saved = null;
+      await check('telefon (360 px): a 41. lecke szavai megtanultak, a listában „Zárható · 31 szó”, a lecke oldalán az indító (28 helyes kell)', async () => {
+        const n = await seedLearned(t, 41);
+        await t.reload();
+        before = await restores(t);
+        const row = await openLesson(t, 41);
+        const st = await t.P(() => ({
+          cta: document.querySelector('#screen-lessons .lt-start .cta-learn')?.textContent.replace(/\s+/g, ' ').trim() || '',
+          note: document.getElementById('lt-listen-text')?.textContent || '',
+          listen: document.getElementById('lt-listen-switch')?.getAttribute('aria-checked')
+        }));
+        await t.shot('03e-360-indito');
+        return {
+          ok: n === 31 && row?.cls === 'is-ready' && row.sub === 'Zárható · 31 szó' && st.cta === 'Lecke-zárás indítása · 31 szó'
+            && st.note.includes('A lezáráshoz 28 helyes válasz kell (90%)') && st.listen === 'true' && await fits(t),
+          detail: `${n} szó; sor: ${row?.cls} ${row?.sub}; gomb: ${st.cta}; hallás: ${st.listen}`
+        };
+      });
+      await check('1. részkör valódi kattintással (2 hiba): „1. részkör kész”, 10 / 31 szó, Következő részkör · 2 / 3; a szavak válaszszáma nem változik', async () => {
+        await click(t, '#screen-lessons .lt-start .cta-learn', 600);
+        const first = await ltNow(t);
+        await answerMany(t, 10, [2, 7]);
+        const end = await roundEnd(t);
+        await t.shot('03e-360-reszkor-vege');
+        const fit = await fits(t);
+        return {
+          ok: first.lesson === 41 && first.phase === 'assess' && first.chunk === 1 && first.total === 10 && first.badge === '1 / 3 részkör'
+            && end.screen === 'roundend' && end.title === '1. részkör kész' && end.sub === '8 / 10 helyes. A lecke 10 / 31 szava ellenőrizve, ez még nem a végeredmény.'
+            && end.count === '10 / 31 szó' && end.errs === 'Javításra félretéve · 2' && end.buttons.join('|') === 'Következő részkör · 2 / 3|Később folytatom'
+            && await answered(t, 41) === 0 && fit,
+          detail: `${first.badge}; ${end.title}; ${end.sub}; ${end.count}; ${end.buttons.join(' / ')}; kifér: ${fit}`
+        };
+      });
+      await check('2. részkör: 4 válasz (1 hiba) után Kilépés; értesítő, vissza a lecke oldalára; a Gyakorlás sávja: „41. lecke zárása · 2. részkör · 4 / 10 szó”', async () => {
+        await reButton(t, 'Következő részkör');
+        const second = await ltNow(t);
+        await answerMany(t, 4, [1]);
+        saved = await ltNow(t);
+        await click(t, '#screen-practice .practice-top .btn-ghost', 500);
+        const toast = await t.toast();
+        const screen = await t.screen();
+        const card = await runCard(t);
+        await t.P(() => window.showScreen('dashboard'));
+        await t.wait(300);
+        const row = await resumeRow(t);
+        return {
+          ok: second.chunk === 2 && second.badge === '2 / 3 részkör' && saved.idx === 4 && toast === 'Mentve. A kört a Gyakorlásban folytathatod.'
+            && screen === 'lessons' && card?.cta === 'Folytatás · 2. részkör' && row.includes('41. lecke zárása · 2. részkör · 4 / 10 szó'),
+          detail: `${second.badge}; ${toast}; ${screen}; kártya: ${card?.cta}; sáv: ${row}`
+        };
+      });
+      await check('újratöltés után: a listában „Folyamatban · 1 / 3 részkör” (14 / 31), a lecke kártyája 14 / 31 szó ellenőrizve, Folytatás · 2. részkör; kifér', async () => {
+        await t.wait(800);
+        await t.reload();
+        const row = await openLesson(t, 41);
+        const card = await runCard(t);
+        await t.P(() => document.querySelector('#screen-lessons .lt-run')?.scrollIntoView({ block: 'center' }));
+        await t.shot('03e-360-folyamatban');
+        const fit = await fits(t);
+        const d = await durable(t, 41);
+        return {
+          ok: row?.cls === 'is-progress' && row.sub === 'Folyamatban · 1 / 3 részkör' && row.side === '14 / 31'
+            && card?.title === 'Folyamatban · 1 / 3 részkör kész' && card.count === '14 / 31 szó ellenőrizve'
+            && card.legend === '11 helyes, 3 javítandó, 17 még hátra, 28 kell (90%)' && card.cta === 'Folytatás · 2. részkör' && card.restart
+            && card.note.includes('Eddig 14 kérdésből 11 helyes.')
+            && d.run?.right === 11 && d.run.wrong === 3 && d.best === null && fit,
+          detail: `sor: ${row?.cls} ${row?.sub} ${row?.side}; kártya: ${card?.title} | ${card?.count} | ${card?.legend}; tartós: ${JSON.stringify(d.run)}; kifér: ${fit}`
+        };
+      });
+      await check('Folytatás: ugyanannál a kérdésnél (5. kérdés, ugyanaz a szó, ugyanaz a kérdésfajta), a részkör vége: Következő részkör · 3 / 3', async () => {
+        await click(t, '#screen-lessons .lt-run .cta-learn', 700);
+        const now = await ltNow(t);
+        await answerMany(t, 6, [3]);
+        const end = await roundEnd(t);
+        return {
+          ok: now.runId === saved.runId && now.idx === 4 && now.id === saved.id && now.type === saved.type && now.chunk === 2
+            && end.title === '2. részkör kész' && end.count === '20 / 31 szó' && end.buttons[0] === 'Következő részkör · 3 / 3',
+          detail: `a ${now.idx + 1}. kérdés, ugyanaz a szó: ${now.id === saved.id}, fajta: ${now.type}; ${end.title}; ${end.count}`
+        };
+      });
+      await check('3. részkör (11 szó, 1 hiba): „Első felmérés kész”, 26 / 31 helyes, elsőre 83%, még 2 helyes kell; Hibás szavak javítása · 5 szó', async () => {
+        await reButton(t, 'Következő részkör');
+        const third = await ltNow(t);
+        await answerMany(t, 11, [5]);
+        const end = await roundEnd(t);
+        await t.shot('03e-360-elso-felmeres');
+        const fit = await fits(t);
+        const d = await durable(t, 41);
+        return {
+          ok: third.chunk === 3 && third.total === 11 && end.title === 'Első felmérés kész'
+            && end.sub === '26 / 31 helyes, elsőre 83%. A 90%-os lezáráshoz még 2 helyes válasz kell.' && end.count === '26 / 28 helyes kell'
+            && end.errs === 'Javítandó · 5' && end.buttons.join('|') === 'Hibás szavak javítása · 5 szó|Később folytatom'
+            && d.pct === 83 && d.best === 83 && d.run?.first === 26 && fit,
+          detail: `${third.total} kérdés; ${end.title}; ${end.sub}; ${end.count}; tartós: ${d.pct}% ${JSON.stringify(d.run)}; kifér: ${fit}`
+        };
+      });
+      await check('javítókör: egy újra hibás, két helyes után azonnal lezárul (28 / 31, 90%), a jutalom egyszer jár; kifér', async () => {
+        await reButton(t, 'Hibás szavak javítása');
+        const fix = await ltNow(t);
+        await answerMany(t, 3, [0]);
+        const end = await roundEnd(t);
+        await t.P(() => window.scrollTo(0, 0));
+        await t.shot('03e-360-lezarva');
+        const fit = await fits(t);
+        const d = await durable(t, 41);
+        const after = await restores(t);
+        return {
+          ok: fix.phase === 'fix' && fix.fixNo === 1 && fix.total === 5 && fix.badge === '1. javítókör' && end.title === '41. lecke lezárva'
+            && end.sub === `28 / 31 helyes, 90%. Elsőre 83%, a javítással 2 szó jött rendbe. A lezárásért kaptál egy konzisztencia-visszaállítást (most ${before + 1} van).`
+            && end.count === '90% · 28 / 31' && end.errs === 'Még nem ült · 3' && end.buttons.join('|') === 'Befejezés|Gyakorlás ezekkel · 3 szó'
+            && d.best === 90 && d.pct === 90 && d.first === 83 && d.run === null && after === before + 1 && await answered(t, 41) === 0 && fit,
+          detail: `${fix.badge}, ${fix.total} szó; ${end.title}; ${end.sub}; ${end.count}; jutalom: ${before} → ${after}; kifér: ${fit}`
+        };
+      });
+      await check('Befejezés és újratöltés után: a listában Lezárva (90%), a lecke oldalán nincs folyamatban lévő zárás, a jutalom nem jár újra', async () => {
+        await reButton(t, 'Befejezés');
+        const toast = await t.toast();
+        await t.wait(800);
+        await t.reload();
+        const row = await openLesson(t, 41);
+        const st = await t.P(() => ({ run: !!document.querySelector('#screen-lessons .lt-run'), again: document.querySelector('#screen-lessons .lt-again')?.textContent.trim() || '' }));
+        const d = await durable(t, 41);
+        const after = await restores(t);
+        const local = await run(t);
+        await t.ctx.close();
+        return {
+          ok: toast === '41. lecke lezárva' && row?.cls === 'is-closed' && row.side === '90%' && /^Lezárva · /.test(row.sub) && !st.run && st.again === 'Zárás újra · 31 szó'
+            && d.best === 90 && d.attempts === 1 && d.run === null && after === before + 1 && !local,
+          detail: `${toast}; sor: ${row?.cls} ${row?.sub} ${row?.side}; ${st.again}; jutalom: ${after}; helyi mentés: ${!!local}`
+        };
+      });
+      await check('telefon: a kérdések vegyesek voltak, a hallásos is köztük (bekapcsolt hallással)', async () => ({
+        ok: types.has('classic') && types.has('hardcore') && types.has('listening'), detail: [...types].join(', ')
+      }));
+    }
+
+    // ── Asztali (1280 px), 46. lecke: 29 szó, részkörök 10, 10, 9; a zárás 27 helyes válasznál; hallás nélkül
+    {
+      types.clear();
+      const t = await open({ width: 1280, height: 800, serviceWorkers: 'block' });
+      await t.goto();
+      let before = 0;
+      await check('asztali (1280 px): a hallásos kérdések kikapcsolva, a 46. lecke zárása indul (27 helyes kell), az 1. részkör (2 hiba)', async () => {
+        await seedLearned(t, 46);
+        await t.reload();
+        before = await restores(t);
+        await openLesson(t, 46);
+        await click(t, '#lt-listen-switch', 300);
+        const st = await t.P(() => ({ listen: document.getElementById('lt-listen-switch')?.getAttribute('aria-checked'), note: document.getElementById('lt-listen-text')?.textContent || '' }));
+        await t.shot('03e-1280-indito');
+        const fit0 = await fits(t);
+        await click(t, '#screen-lessons .lt-start .cta-learn', 600);
+        const first = await ltNow(t);
+        await t.shot('03e-1280-kerdes');
+        const fit1 = await fits(t);
+        await answerMany(t, 10, [0, 9]);
+        const end = await roundEnd(t);
+        await t.shot('03e-1280-reszkor-vege');
+        const fit2 = await fits(t);
+        return {
+          ok: st.listen === 'false' && st.note.includes('A lezáráshoz 27 helyes válasz kell (90%)') && first.badge === '1 / 3 részkör'
+            && end.title === '1. részkör kész' && end.count === '10 / 29 szó' && end.buttons[0] === 'Következő részkör · 2 / 3' && fit0 && fit1 && fit2,
+          detail: `hallás: ${st.listen}; ${first.badge}; ${end.title}; ${end.count}; kifér: ${fit0}/${fit1}/${fit2}`
+        };
+      });
+      await check('Később folytatom a részkör végén: értesítő; újratöltés után a lecke oldalán Folytatás · 2. részkör, új részkör 10 szóval', async () => {
+        await reButton(t, 'Később folytatom');
+        const toast = await t.toast();
+        await t.wait(800);
+        await t.reload();
+        const row = await openLesson(t, 46);
+        const card = await runCard(t);
+        await click(t, '#screen-lessons .lt-run .cta-learn', 700);
+        const now = await ltNow(t);
+        return {
+          ok: toast === 'Mentve · 10 / 29 szó ellenőrizve' && row?.sub === 'Folyamatban · 1 / 3 részkör' && card?.cta === 'Folytatás · 2. részkör'
+            && now.chunk === 2 && now.idx === 0 && now.total === 10 && now.badge === '2 / 3 részkör',
+          detail: `${toast}; sor: ${row?.sub}; kártya: ${card?.cta}; most: ${now.badge}, ${now.idx + 1}. kérdés`
+        };
+      });
+      await check('2. és 3. részkör (1 hiba): „Első felmérés kész”, 26 / 29, elsőre 89%, még 1 helyes kell; hallás nélküli kérdések', async () => {
+        await answerMany(t, 10);
+        await reButton(t, 'Következő részkör');
+        const third = await ltNow(t);
+        await answerMany(t, 9, [4]);
+        const end = await roundEnd(t);
+        return {
+          ok: third.chunk === 3 && third.total === 9 && end.title === 'Első felmérés kész'
+            && end.sub === '26 / 29 helyes, elsőre 89%. A 90%-os lezáráshoz még 1 helyes válasz kell.' && end.buttons[0] === 'Hibás szavak javítása · 3 szó'
+            && !types.has('listening'),
+          detail: `${third.total} kérdés; ${end.title}; ${end.sub}; fajták: ${[...types].join(', ')}`
+        };
+      });
+      await check('javítókör: egy hiba után Kilépés, újratöltés; a listában „Javításra vár · 3 szó”, a kártyán elsőre 89%; Folytatás ugyanott', async () => {
+        await reButton(t, 'Hibás szavak javítása');
+        await answerMany(t, 1, [0]);
+        const saved = await ltNow(t);
+        await click(t, '#screen-practice .practice-top .btn-ghost', 500);
+        await t.wait(800);
+        await t.reload();
+        const row = await openLesson(t, 46);
+        const card = await runCard(t);
+        await t.shot('03e-1280-javitasra-var');
+        const fit = await fits(t);
+        await click(t, '#screen-lessons .lt-run .cta-learn', 700);
+        const now = await ltNow(t);
+        return {
+          ok: saved.phase === 'fix' && saved.idx === 1 && row?.cls === 'is-fix' && row.sub === 'Javításra vár · 3 szó' && row.side === '89%'
+            && card?.title === 'Javításra vár · elsőre 89%' && card.count === '26 / 29 helyes · 89%' && card.cta === 'Hibás szavak javítása · 3 szó'
+            && now.runId === saved.runId && now.phase === 'fix' && now.idx === 1 && now.id === saved.id && now.badge === '1. javítókör' && fit,
+          detail: `sor: ${row?.cls} ${row?.sub} ${row?.side}; kártya: ${card?.title} | ${card?.count} | ${card?.cta}; most: ${now.badge}, ${now.idx + 1}. kérdés; kifér: ${fit}`
+        };
+      });
+      await check('a következő helyes válasz lezárja (27 / 29, 93%), a jutalom egyszer jár; újratöltés után Lezárva; kifér', async () => {
+        await answerMany(t, 1);
+        const end = await roundEnd(t);
+        await t.shot('03e-1280-lezarva');
+        const fit = await fits(t);
+        const after = await restores(t);
+        await reButton(t, 'Befejezés');
+        await t.wait(800);
+        await t.reload();
+        const row = await openLesson(t, 46);
+        const d = await durable(t, 46);
+        const again = await restores(t);
+        await t.ctx.close();
+        return {
+          ok: end.title === '46. lecke lezárva' && end.sub.startsWith('27 / 29 helyes, 93%. Elsőre 89%, a javítással 1 szó jött rendbe.')
+            && end.count === '93% · 27 / 29' && after === before + 1 && again === before + 1 && row?.cls === 'is-closed' && row.side === '93%'
+            && d.best === 93 && d.first === 89 && d.run === null && fit,
+          detail: `${end.title}; ${end.sub}; jutalom: ${before} → ${after} → ${again}; sor: ${row?.cls} ${row?.side}; kifér: ${fit}`
         };
       });
     }

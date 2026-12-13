@@ -12,7 +12,8 @@
 //   3. Újra online: a szokásos használat letölti a menet közben töltődő adatokat (az első megnyitott lecke az összes
 //      leckét, a modulok a mondataikat, az első kandzsi kártya a vonássorrendet, a Kana mód a kanák vonásait).
 //   4. Második offline kör: a lecke, a modulok körei, a dolgozat és a vonássorrend hálózat nélkül is megy; V13.172: a
-//      félbehagyott kör (a Mondat-Mester és a lecke köre) offline újratöltés után is folytatható.
+//      félbehagyott kör (a Mondat-Mester és a lecke köre) offline újratöltés után is folytatható; V13.175: a félbehagyott
+//      Lecke-zárás is, a lecke oldaláról, ugyanannál a kérdésnél.
 //
 // A külső szolgáltatások (kiejtés: Google TTS; felhő: Firebase; betűk: Google Fonts) offline nem érhetők el. Ezeket a
 // jelentés külön sorolja, és nem számítanak hibának. Az app saját hibája: kezeletlen kivétel, konzolhiba, a saját
@@ -414,6 +415,46 @@ async function main() {
     await P(() => { window.quitCourseQuiz(); window.discardRound('lesson'); });
     await wait(300);
     return { ok: r.fromSw && ok === true && screen === 'coursequiz' && JSON.stringify(after?.resume?.cards) === cards && after?.resume?.idx === 2, detail: `${screen}, ${after?.resume?.idx} válasz` };
+  });
+  // V13.175: a félbehagyott Lecke-zárás (a lecke szavai megtanultak) offline újratöltés után a lecke oldaláról folytatható
+  await check('félbehagyott Lecke-zárás offline: 3 válasz, Kilépés, újratöltés, a lecke oldalán „Folyamatban”, Folytatás ugyanannál a kérdésnél', async () => {
+    await reset();
+    await P(async () => {
+      const m = await import('./js/practice/lesson-test.js');
+      window.setMode('japanese');
+      m.lessonTestWords(41).forEach(w => { w.stats = { ...(w.stats || {}), practiceLearnedAt: '2026-01-01' }; });
+      await window.saveWords();
+      window.openLessonTests(41);
+      window.startLessonTestFromScreen();
+    });
+    await wait(300);
+    for (let i = 0; i < 3; i++) {
+      await P(() => document.querySelector('#screen-practice .dont-know')?.click());
+      await wait(150);
+      await P(() => window.manualNextQuestion());
+      await wait(150);
+    }
+    const now = () => P(() => { const p = window.appData.japanese.practice || {}; return { runId: p.runId, idx: p.currentIdx, id: p.roundWords?.[p.currentIdx], screen: document.body.dataset.screen }; });
+    const before = await now();
+    await P(() => window.confirmQuit());
+    await wait(800);
+    const r = await reloadOffline();
+    await P(() => window.openLessonTests(41));
+    await wait(300);
+    const card = await P(() => ({
+      title: document.querySelector('#screen-lessons .lt-run-title')?.textContent.replace(/\s+/g, ' ').trim() || '',
+      cta: document.querySelector('#screen-lessons .lt-run .cta-learn')?.textContent.replace(/\s+/g, ' ').trim() || ''
+    }));
+    await P(() => window.startLessonTestFromScreen());
+    await wait(300);
+    const after = await now();
+    await P(() => { window.confirmQuit(); window.discardPracticeRun(); window.showScreen('home'); });
+    await wait(300);
+    return {
+      ok: r.fromSw && before.idx === 3 && card.title === 'Folyamatban · 0 / 3 részkör kész' && card.cta === 'Folytatás · 1. részkör'
+        && after.screen === 'practice' && after.runId === before.runId && after.idx === 3 && after.id === before.id,
+      detail: `${card.title}; ${card.cta}; ${after.screen}, a ${after.idx + 1}. kérdés, ugyanaz a szó: ${after.id === before.id}`
+    };
   });
   await P(() => { if (document.querySelector('.gr-reader.open')) window.closeGrammar(); if (document.body.classList.contains('mode-kana')) window.setMode('japanese'); window.showScreen('home'); });
   await check('a vonássorrend offline is megvan (kandzsi és kana)', () => P(async () => {

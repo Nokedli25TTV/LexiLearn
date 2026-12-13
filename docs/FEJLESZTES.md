@@ -57,7 +57,8 @@ tiszta profillal. Négy kör:
    Hallás Pro, Szabad fordítás, olvasás köre, Alap igék, N5 próbavizsga lobbija, Hiragana) és a vonássorrend; V13.172:
    a félbehagyott kör offline újratöltés után is folytatható (a Mondat-Mester köre a gyorsítótárból betöltött
    mondatokkal, a lecke ellenőrző köre a gyorsítótárból betöltött leckével; a folytatás után a következő válasz
-   ugyanazokat a kérdéseket menti).
+   ugyanazokat a kérdéseket menti); V13.175: a félbehagyott Lecke-zárás is (3 válasz, Kilépés, offline újratöltés, a
+   lecke oldalán „Folyamatban · 0 / 3 részkör kész”, a Folytatás ugyanannál a kérdésnél, ugyanazzal a szóval).
 
 Az app saját hibája: kezeletlen kivétel, konzolhiba, a saját címről elbukott kérés vagy HTTP-hiba, egy képernyő, ami
 nem jelent meg, egy hiányzó fájl a gyorsítótárban. A külső szolgáltatások (kiejtés: Google TTS; felhő: Firebase;
@@ -68,7 +69,7 @@ meg: `LOCALFORAGE=<localforage.min.js> npm run check:offline`; képek a lépése
 
 **Böngészős ellenőrzés** (`tools/browser-check.mjs`). A jsdom-os tesztek a logikát nézik; ez azt, amit a felhasználó
 lát és megnyom: a valódi `index.html` egy fej nélküli Chromiumban, service workerrel, IndexedDB-vel, újratöltéssel és
-valódi kattintásokkal (kb. 2 perc). Hét csoport (a 3. mellett a 3b, a 3c és a 3d, az 5. mellett az 5b):
+valódi kattintásokkal (kb. 2 perc). Hét csoport (a 3. mellett a 3b, a 3c, a 3d és a 3e, az 5. mellett az 5b):
 
 1. **Betöltés:** tiszta profil, a service worker átveszi az oldalt, a gyorsítótár neve a `sw.js` `CACHE_NAME`-je, a
    tároló IndexedDB-n fut.
@@ -102,6 +103,23 @@ valódi kattintásokkal (kb. 2 perc). Hét csoport (a 3. mellett a 3b, a 3c és 
    válasz a kör állapotából, ugyanabból a modulpéldányból): „Ellenőrzés teljesítve”, egy fő gomb („Következő lecke:
    2. lecke”), csendes gombok (Új kör, Vissza a leckéhez), a blokk; a fő gomb a 2. leckét nyitja. 360 és 1280 px-en az
    olvasó lapja és a 80%-os kör eredményoldala (a blokk és a gombok) nem lóg ki.
+
+   **3e. Lecke-zárás részkörökben** (V13.175): két teljes zárás valódi kattintásokkal, a lecke szavai előtte
+   megtanultként (a lap a saját modulján át állítja és menti). Telefonon (360 px) a 41. lecke (31 szó, részkörök 10,
+   10, 11, a zárás 28 helyes válasznál): az alsó menü Modulok, a Lecke-zárások kártya, a lecke sora („Zárható · 31
+   szó”), az indító; az 1. részkör 2 hibával („1. részkör kész”, 10 / 31 szó, Következő részkör · 2 / 3); a 2.
+   részkörben 4 válasz után Kilépés (értesítő, a lecke oldala, a Gyakorlás sávja „41. lecke zárása · 2. részkör · 4 /
+   10 szó”); újratöltés után a lista („Folyamatban · 1 / 3 részkör”, 14 / 31) és a lecke kártyája (a sáv
+   jelmagyarázata, „Eddig 14 kérdésből 11 helyes.”, Folytatás · 2. részkör, Újrakezdés), a Folytatás ugyanannál a
+   kérdésnél, ugyanazzal a szóval és kérdésfajtával; a 3. részkör (11 szó) után „Első felmérés kész” (26 / 31, elsőre
+   83%, még 2 helyes kell, Hibás szavak javítása · 5 szó); a javítókörben egy újra hibás, két helyes után azonnal
+   „41. lecke lezárva” (28 / 31, 90%, elsőre 83%, a jutalom egyszer), Befejezés, újratöltés után Lezárva a listában
+   és nincs folyamatban lévő zárás; a kérdések között a választós, a gépelős és a hallásos is. Asztali szélességen
+   (1280 px) a 46. lecke (29 szó, 27 helyes kell) a hallásos kérdések kikapcsolásával: Később folytatom a részkör
+   végén, újratöltés után új részkör a lecke oldaláról; az első felmérés 89%; a javítókörben egy hiba után Kilépés,
+   újratöltés, a listában „Javításra vár · 3 szó”, a kártyán „elsőre 89%”, a Folytatás ugyanott, a következő helyes
+   válasz lezárja (27 / 29, 93%); hallásos kérdés nincs. Közben a szavak válaszszáma nem változik, és semmi (lista,
+   kártya, kérdés, kör vége, gombok) nem lóg ki.
 4. **Tanulás:** a Kezdőlap gombja, a Tudom mentése újratöltés után, a Kilépés gomb.
 5. **Navigáció és gombok:** a logó, az öt tanulási terület a fejléc választóival, a fő képernyők az alsó menüből
    (japán szókincsnél négy, máshol három; V13.174) és a Profil a fejléc fiókgombjáról, minden modul vissza gombja (a
@@ -121,7 +139,7 @@ valódi kattintásokkal (kb. 2 perc). Hét csoport (a 3. mellett a 3b, a 3c és 
 A külső szolgáltatásokat (Google TTS, Firebase, Google Fonts) a próba letiltja, így helyben és a GitHub Actionsben
 ugyanaz fut. Hiba: kezeletlen kivétel, konzolhiba, a saját címről elbukott kérés, váratlan megerősítő ablak (`confirm`),
 vagy egy ellenőrzés, ami nem teljesül. Csak néhány csoport: `ONLY=resume,layout npm run check:browser` (a nevek:
-`betoltes`, `practice`, `resume`, `rounds`, `focus`, `status`, `learn`, `nav`, `nav2`, `exam`, `layout`); képek az elrendezésről és a fő lépésekről:
+`betoltes`, `practice`, `resume`, `rounds`, `focus`, `status`, `lessontest`, `learn`, `nav`, `nav2`, `exam`, `layout`); képek az elrendezésről és a fő lépésekről:
 `SHOTS=<mappa>`; zárt hálózatban `LOCALFORAGE=<localforage.min.js>`. Új funkciónál, ami a felhasználó útját érinti,
 ide is kerüljön egy lépés.
 
@@ -149,8 +167,9 @@ ide is kerüljön egy lépés.
 | `js/features/strokes.js` | vonássorrend a tanuló / ismétlő kártya hátoldalán (lusta betöltés, rajzolás, újrajátszás) |
 | `word_notes.js` | a japán szavak kézzel írt tudnivalói (`WORD_NOTES`, kana szerint: `pos`, `use`, `watch`, `rel`), klasszikus script, mind a 48 Dekiru-leckéhez (1. könyv: 1–24., 2. könyv: 25–48., tíz adagban) és az alapszótár szavaihoz, az N3 szókincshez témakörönként (1–2. adag: az összes ige, 3. adag: a melléknevek, 4. adag: a határozószók és kötőszók, 5. adag: a jövevényszavak, 6. adag: munka és gondolkodás, 7. adag: tárgyak és iskola, 8. adag: társadalom, gazdaság, kommunikáció, 9. adag: természet, időjárás, állatok, idő, 10. adag: ételek, egészség, testrészek, 11. adag: érzelmek, kapcsolatok, emberek, kultúra, 12. adag: helyek, közlekedés, utazás, irányok, 13. adag: mindennapi élet, bolt, szórakozás, sport, udvariasság, színek és a maradék; ezzel az N3 szókincs teljes); a `tests/word-notes.test.js` ellenőrzi |
 | `js/features/word-info.js` | szómagyarázat: „i” gomb a kártyák hátoldalán, a Figyelj sor, a hibás válasz utáni magyarázat és az alulról nyíló lap (`openWordInfo`) |
-| `js/practice/lesson-test.js` | Lecke-zárás (japán): egy lecke szavai egyszer, vegyes kérdésfajtával (`mix`: szavanként `meaning` / `reverse` / `typed` / `listen`, a motor `applyLessonTestKind()`-dal állítja be a típust és az irányt). V13.124: csak akkor indul, ha a lecke minden szava megtanult (`lessonReadiness()`: `total`, `learned`, `missing`, `ready`); a hallás kihagyható (`startLessonTest(lecke, { listen })`, a beállítás `practiceOptions.lessonTestListen`). Az első kör eredménye `globalStats.lessonTests[lecke] = { date, pct, total, best, attempts, history: [{ date, pct, total, listen }] (legfeljebb 12), missed: [{ id, kind }] }`; a V13.124 előtti bejegyzésnek nincs `history`-ja, az egyetlen ismert próbálkozás lesz az első eleme. 90%-tól lezárt; az első lezárásért egy konzisztencia-visszaállítás jár (`grantRestore()`) |
-| `js/practice/lesson-tests-screen.js` | V13.124: a Lecke-zárások képernyő (`#screen-lessons`, a Gyakorlás alatt): lista könyvenként, egy lecke részletei (hiányzó szavak, hallás kapcsoló, indítás, eredmények). Belépés: `openLessonTests(lecke?)`, a belépő sor (`lessonTestsEntryHtml()`) a Gyakorlás fülön mindig, a Statisztika Dekiru-fülén a leckelista fölött; a zárás innen `origin: 'lessons'`-szel indul, a végén ide tér vissza |
+| `js/practice/lesson-test.js` | Lecke-zárás (japán): egy lecke szavai egyszer, vegyes kérdésfajtával (`mix`: szavanként `meaning` / `reverse` / `typed` / `listen`, a motor `applyLessonTestKind()`-dal állítja be a típust és az irányt). V13.124: csak akkor indul, ha a lecke minden szava megtanult (`lessonReadiness()`: `total`, `learned`, `missing`, `ready`); a hallás kihagyható (`startLessonTest(lecke, { listen })`, a beállítás `practiceOptions.lessonTestListen`). Az első kör eredménye `globalStats.lessonTests[lecke] = { date, pct, total, best, attempts, history: [{ date, pct, total, listen }] (legfeljebb 12), missed: [{ id, kind }] }`; a V13.124 előtti bejegyzésnek nincs `history`-ja, az egyetlen ismert próbálkozás lesz az első eleme. 90%-tól lezárt; az első lezárásért egy konzisztencia-visszaállítás jár (`grantRestore()`). V13.175: a zárás részkörökben halad, a folyamat a `globalStats.lessonTestRuns[lecke]`-ben (lásd: Lecke-zárás részkörökben); `lessonTestState(lecke)` (`waiting`, `ready`, `progress`, `fix`, `changed`, `closed`), `startLessonTest` (a meglévő folyamatot folytatja, `restart: true` újat kezd), `recordLessonTestAnswer` (a motor `recordAnswer`-e hívja), `finishLessonTestRound` (a kör vége), `checkLessonTestRun` (a helyi mentés ellenőrzése a tartós folyamattal szemben) |
+| `js/practice/lesson-test-run.js` | V13.175: a zárás folyamatának tiszta magja, DOM és állapot nélkül: `chunkSizes` / `chunksOf` (10-esével, az 1–2 szavas maradék az előző részkörbe), `lessonTestNeed(összes)` (a 90% egész számokkal, felfelé kerekítve), `createRun`, `checkRun` (a tárolt folyamat ellenőrzése: `ok`, `changed`, vagy hibás), `runProgress`, `nextRoundIds`, `answerRun`, `recordAssessment` és `updateAttempt` (az eredmény), `KINDS` és `kindFor` (a kérdésfajták) |
+| `js/practice/lesson-tests-screen.js` | V13.124: a Lecke-zárások képernyő (`#screen-lessons`, a Gyakorlás alatt): lista könyvenként, egy lecke részletei (hiányzó szavak, hallás kapcsoló, indítás, eredmények). Belépés: `openLessonTests(lecke?)`, a belépő sor (`lessonTestsEntryHtml()`) a Gyakorlás fülön mindig, a Statisztika Dekiru-fülén a leckelista fölött; a zárás innen `origin: 'lessons'`-szel indul, a végén ide tér vissza. V13.175: a folyamatban lévő zárás kártyája (`.lt-run`: a haladás, a sáv a 90%-os jellel, a jelmagyarázat, Folytatás vagy Hibás szavak javítása, Újrakezdés helyben megerősítve), a lista állapotai (`is-closed`, `is-progress`, `is-fix`, `is-ready`, `is-waiting`), a megváltozott szólista jelzése |
 | `js/features/streak.js` | konzisztencia (`calcStreak`), heti pöttysor; V13.101: visszaállítás. `keptOn()`: a nap a `studyDays` vagy a `restoredDays` (módonként a `globalStats`-ban) alapján megvan; `restoreWindow()`: csak ha tegnap kimaradt és tegnapelőtt megvolt; `applyRestore()`: minden módban, ahol ugyanez a nap szakította meg, `restoredDays[nap] = true`, és egy alkalom fogy. A keret közös: `appData.japanese.globalStats.streakRestores` (hiányában 1, a kezdő ajándék). A visszaállított nap a statisztikába nem kerül (`studyDays` érintetlen). A Kezdőlap sora a `habit/home.js`-ben (`streakRestoreHtml`, `restoreStreak`), teszt: `tests/streak-restore.test.js` |
 | `course/<id>.json`, `course_index.js` | V13.148: a leckék, a NihonCore tananyaga 1:1-ben (`l0` előkészítő, `l1`–`l48` a Dekiru leckéi, `k1`–`k8` kiegészítő). Egy fájl egy lecke, kézzel szerkeszthető: `{ id, no, book, badge?, kicker?, label?, title, lead, cando, intro, dialogue: { title, scene, lines: [{ who, jp, romaji, hu }], notes }, points: [{ title, sub, pattern, body, more?, tables?, notes?, examples: [{ jp, romaji, hu, note? }], mistakes?, tip? }], phrases, words, culture, reading, quiz: [{ point?, q, jp?, a, wrong, why }], ownOnly? }`. Furigana `漢字[かな]`, hullámvonal `～`, a szövegben csak `<b>` és `<i>`. A `course_index.js` (`COURSE_INDEX`, klasszikus script, indításkor töltődik) GENERÁLT: `node tools/build-course.mjs` írja a leckékből (leckénként a fejléc, a tartalom kivonata `h`, V13.173 óta a tartalmi lapok kulcsai `laps` (a lapkövetés mércéje, a `features/course-laps.js` számolja), és a pontok a gyakorláshoz: `pattern` = a pont címe, `name`, `ex`, `watch`); lecke módosítása után újra kell futtatni (a `tests/course-data.test.js` ellenőrzi). Az átvétel: `node tools/build-course.mjs --import <NihonCore js/data/course.js>`. A régi `grammar_notes.js` V13.148-ban kivezetve |
 | `grammar_n3.js` | V13.134: N3 nyelvtan témakörönként (`GRAMMAR_N3`, `[{ id, title, points }]`, a pontok formája mint fent), klasszikus script; csak a Dekiruban nem szereplő szerkezetek (a teszt tiltja a leckék mintáinak ismétlését, kivéve a másik jelentést tanító ～ため(に) és ～によって alakot, és V13.148 óta azt az öt szerkezetet, amelyet a NihonCore leckéi is tanítanak: `ALSO_IN_LESSONS`). Furigana csak a mintában és a példában: `漢字[かんじ]`, minden kandzsin; a magyar szövegben a japán rész kanával áll. Öt adagban készült (V13.134–V13.138): 17 témakör, 147 szerkezet |
@@ -407,6 +426,46 @@ Emlékeztető, Adatok, Névjegy), a csoportokon belül a régi szakaszok (`secti
 azonosítók és a vezérlők nem változtak. A szavas módok beállításai egy csoportban vannak: a `data-word-setting` a
 Tanulás csoporton, Kana módban az egész csoport rejtve (features/profile.js).
 
+### Lecke-zárás részkörökben (V13.175)
+
+A zárás egy folyamat, ami több alkalomra is eloszolhat. Csak akkor indul, ha a lecke minden szava megtanult (ezt csak
+induláskor nézi). Az első felmérés minden szót pontosan egyszer kérdez, rögzített sorrendben, 10 szavas részkörökben
+(`chunkSizes`: 31 szó 10, 10, 11; 29 szó 10, 10, 9; az 1–2 szavas maradék az előzőbe kerül, így egy részkör legfeljebb
+12 szó). A kérdésfajtát szavanként induláskor sorsolja (`kinds`), a hallás kapcsolója a folyamatra rögzül (`listen`).
+A küszöb a teljes leckére: `lessonTestNeed(n) = ceil(n × 0,9)`, egész számokkal (60 → 54, 70 → 63, 75 → 68, 80 → 72).
+A felmérés után csak a hibás szavak jönnek vissza, legfeljebb 10-es javítókörökben; a helyesen megválaszolt szót a
+zárás nem kérdezi újra, a javított szó egyszer számít, az újra hibás a sor végére kerül. Amint a helyes válaszok
+elérik a küszöböt, a lecke azonnal lezárul, akár javítókör közben is (a kör itt véget ér). A zárás csak mér: a szavak
+adatai és az ismétlések nem változnak.
+
+**Tárolás.** A folyamat a szinkronizált `globalStats.lessonTestRuns[lecke]`-ben: `{ v: 1, id, lesson, ids, kinds,
+listen, right, wrong, firstRight, firstAt, fixRounds, started, updated }`. Minden válasz után mentődik (a
+`logActivity`, majd a `saveStats` útján), így a felhőben is. Betöltéskor a `checkRun` ellenőriz: verzió, lecke, az
+azonosító hossza, a szólista (nem üres, egyedi szöveg), a helyes és a hibás szavak (a lista részhalmazai, nem fedik
+egymást), a kérdésfajták (minden szóhoz egy létező fajta, hallás nélkül hallásos nincs), az első eredmény (felmérés
+közben `null`, utána egész szám), a dátumok és a számlálók; a hibás folyamatot figyelmen kívül hagyja. Ha a lecke
+szólistája azóta megváltozott (`changed`), a zárás nem folytatható, csak újraindítható; a régi eredmények
+megmaradnak. A részkörön belüli helyet a gyakorlókör helyi mentése (`lexi_practice_run_japanese`, V13.170) tartja
+(`runId`, `phase`, `chunk`, `chunks`, `fixNo`, `closedRun`). Folytatáskor a `checkLessonTestRun` a helyi mentést a
+tartós folyamathoz igazítja: más `runId` vagy hiányzó folyamat esetén a helyi kör lezárul („Ez a zárás itt már nem
+folytatható…”), a már megválaszolt szavak maradnak, a többi közül csak a még nyitottak, a hiányzó nyitottak a végére
+kerülnek; más részkörnél új kör indul a tartós folyamatból. Egy másik gyakorlás indításakor a félbehagyott zárás köre
+a szokásos módon az előzményekbe kerül (`closePausedRun`), a folyamat megmarad.
+
+**Eredmény.** Az első felmérés végén a `recordAssessment` új próbálkozást ír a `lessonTests[lecke]`-be (a
+`history` új eleme `first`-tel, a `best` nem csökken, a régi, előzmény nélküli bejegyzés az első elem marad); a
+javítás ugyanezt a próbálkozást frissíti (`updateAttempt`, csak ha a `run` azonosító egyezik). Részeredmény (félbehagyott
+felmérés) nem írja felül a korábbi eredményt. Lezáráskor a folyamat törlődik; a konzisztencia-visszaállítás csak akkor
+jár, ha a lecke korábbi legjobbja 90% alatt volt (`grantRestore()`), és a kör végének újrarajzolása vagy egy újrazárás
+sem ad újat. Az újrakezdés a lecke oldalán, helyben megerősítve (nincs `confirm()`): a folyamat új azonosítóval indul,
+a korábbi eredmények maradnak.
+
+**Felület.** Állapotok a listában és a lecke oldalán: Még nem zárható, Zárható, Folyamatban („d / c részkör”), Javításra
+vár („W szó”), Lezárva. A kör vége a részkör, az első felmérés, a javítókör és a lezárás szerint más (cím, alcím, a
+mérő `#re-count`, a hibák címe, a gombok). A Kezdőlap, a Modulok kártyája, a Statisztika, a lecke menüje és a lecke
+állapota blokk a folyamatban lévő zárást is jelzi. Teszt: `tests/lesson-test-run.test.js`, `tests/lesson-test.test.js`,
+`tests/streak-restore.test.js`; böngészőben a 3e csoport, offline a 4. kör.
+
 ### Kiadás
 
 **Verziószabály** (V13.172.1). A verzió három szám: fő.mellék.javítás (a `package.json`-ben mindig mind a három).
@@ -629,7 +688,8 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
 - **`tests/unit/option-attrs.test.js`** (V13.144) – a válaszgomb attribútumai: a magyar / angol lehetőség sima gomb, a japán `lang="ja"`, az egyetlen írásjegy `opt-char` is; a szöveg nem kerül az attribútumba.
 - **`tests/review-romaji.test.js`** (V13.142, V13.143) – az ismétlő és a tanuló kártya elején a romaji rejtve, a szem gomb (`toggleRomajiPeek`) felfedi és elrejti, a gombon kezdődő koppintás nem fordít, a következő kártya rejtve indul; gépelésnél nem válaszol és a mezőhöz nem nyúl; a hátoldalon és a fordított kártya válaszában a romaji ott van; a választós ismétlés rácsának osztályai. Az egy képernyőre férést (V13.143) a jsdom nem méri: böngészőben ellenőrizve négy telefonméreten (393×852 és 375×667 kezdőképernyőről, 393×659 Safariban, 412×780 Androidon) minden ismétlési módban, helyes és hibás válasz után is.
 - **`tests/word-notes.test.js`, `tests/word-info.test.js`** – a jegyzetek létező szóhoz és létező kapcsolódó szóhoz tartoznak, rövidek; az „i” gomb, a Figyelj sor, a lap (lapozás, vissza, Escape) és a hibás válasz utáni magyarázat a gyakorlásban és az ismétlésben.
-- **`tests/lesson-test.test.js`** – a Lecke-zárás: csak teljesen megtanult lecke zárható, melyik leckét ajánlja a Kezdőlap, a Lecke-zárások lista és részletek (hiányzó szavak, gyakorlás velük, hallás kapcsoló), minden szó egyszer, hallás nélkül három kérdésfajta, a toldalékos szó nem gépelős, a válaszok nem változtatják a szavak adatait, a kör vége (Még nem ül a kérdésfajtával, mentett eredmény előzménnyel, a második kör nem írja felül), a régi, előzmény nélküli eredmény folytatása, a Gyakorlás fül sorai, a lezárt lecke a menüben és a Statisztikában, sima gyakorlásban a válasz továbbra is tanít.
+- **`tests/lesson-test.test.js`** – a Lecke-zárás: csak teljesen megtanult lecke zárható, melyik leckét ajánlja a Kezdőlap, a Lecke-zárások lista és részletek (hiányzó szavak, gyakorlás velük, hallás kapcsoló), minden szó egyszer, hallás nélkül három kérdésfajta, a toldalékos szó nem gépelős, a válaszok nem változtatják a szavak adatait, a kör vége (Még nem ül a kérdésfajtával, mentett eredmény előzménnyel, a második kör nem írja felül), a régi, előzmény nélküli eredmény folytatása, a Gyakorlás fül sorai, a lezárt lecke a menüben és a Statisztikában, sima gyakorlásban a válasz továbbra is tanít. V13.175 óta részkörökben: a 2. lecke 7 részköre, a részkör vége, az első felmérés 87%-kal, a javítókör (egy újra hibás a sor végére, a lezárás 90%-nál), a lezárt lecke oldala (újrazárás, „elsőre 87%”, Gyakorlás ezekkel); az 1. lecke régi 95%-os eredménye mellett a 79%-os próbálkozás (a legjobb marad), az újrakezdés megerősítése és a Mégse.
+- **`tests/lesson-test-run.test.js`** (V13.175) – a zárás folyamata. DOM nélkül: a részkörök (az 1–2 szavas maradék), a küszöb egész számokkal, minden szó pontosan egyszer, a pontosan 90%-os lezárás és a javítókörök, a tárolt folyamat ellenőrzése (hibás adatok, megváltozott szólista), az eredmények (a régi bejegyzés és a legjobb megmarad). A teljes appal: kilépés, újratöltés, szünet a részkörök között (a fajták és a hallás megmaradnak, a szavak adatai nem változnak, a tartós tárolás), egy másik gyakorlás indítása, a nem megbízható helyi mentés (módosított, idegen `runId`, másik eszközön továbbhaladt folyamat), a lista, a Kezdőlap, a Modulok, a Statisztika, a lecke menüje és állapotsora, a 6. lecke javítása és lezárása (a jutalom egyszer, a kör végén mentett folyamat), a régi eredmények és a megváltozott szólista.
 - **`tests/course-data.test.js`, `tests/grammar.test.js`** (V13.148) – a leckék adatai (57 lecke sorban, kötelező részek, kérdések négy különböző lehetőséggel, olvasmány, jelölés: furigana, hullámvonal, csak `<b>` / `<i>`) és az index frissessége; a Gyakorlás fül sora, a betöltés és a hiba, a lapok (áttekintés, párbeszéd romajival és csak japánul, szabály táblázattal, példák, gyors kérdés tiltással és billentyűvel, Tartalom, összefoglaló, Befejezés), a folytatás a legutóbbi lapon, az előkészítő és a kiegészítő leckék, több lecke és angol mód esetén nincs nyelvtan. A `tests/harness/boot.js` a `course/` (V13.157 óta a `mondat/`) kéréseket a lemezről szolgálja ki; a `tests/harness/course.js` megvárja a betöltést (`courseReady`) és végiglapoz (`finishReader`).
 - **`tests/course-quiz.test.js`** (V13.149) – a lecke körei: az olvasó „Ellenőrizd magad” lapja, az ellenőrző kör (6 saját + 4 generált kérdés, négy különböző lehetőség), rossz válasz és Nem tudom, billentyűk (1–4, Enter, Escape), az összesítő (8 / 10, a hibák listája, a gombok), az eredmény a `courseRounds`-ban, Hibáim újra (nem eredmény), hallás utáni kör (lejátszás, leírva kérésre), vissza az olvasóba (a sorok állapota), olvasás (a szöveg minden kérdés fölött, a fordítás az összesítőben), az előkészítő lecke (csak a saját kérdései), N3 és betöltetlen lecke. **`tests/unit/html-ids.test.js`** (V13.149) – az `index.html` azonosítói egyediek (a jsdom a duplikált id-t nem jelzi).
 - **`tests/conj-core.test.js`, `tests/unit/conj-engine.test.js`** (V13.150) – a Ragozó átvétele: az Alapigék témái (alapból kettő, az utolsó nem kapcsolható ki), a műveltető-szenvedő csoport, az Építés (csak építhető alakok, a gombok, a letiltott Ellenőrzés, rossz tő, Enter), a súgó (tő, toldalék, a súgós helyes válasz nem növeli a sorozatot), a hiba felismerése a felületen (ál-ru-ige, hiányzó zöngésítés, a jelek kiemelése, a példamondat), alakonként a kör végén, a Statisztika az alapigék kulcsával; a motorban a műveltető-szenvedő alak és a rövid alakja, a tő + toldalék, az Építés lehetőségei, minden hibafajta, a jelenkénti eltérés, és mind a 168 alapige minden alakja.
