@@ -1,0 +1,29 @@
+@id n4-densha-no-tegami
+@type story
+@jlpt N4
+@title 電車[でんしゃ]の中[なか]の手紙[てがみ]
+@titleHu Levél a vonaton
+@lead Hiroto a reggeli vonaton egy ottfelejtett levelet talál. Még aznap kiderül, kié.
+@gloss ひろと = Hiroto (férfinév)
+@gloss 山本 = Jamamoto (családnév)
+@gloss はじめまして = Örvendek (bemutatkozáskor)
+@gloss よろしくおねがいします = Kérem, fogadjanak szívesen (bemutatkozáskor)
+# c1
+p1: 月曜日[げつようび] の 朝[あさ] 、 ひろと さん は いつも の 電車[でんしゃ] に のりました{のる} 。 電車[でんしゃ] は とても こんでいました{こむ} 。
+= Hétfő reggel Hiroto felszállt a szokásos vonatára. A vonat nagyon zsúfolt volt.
+p2: つぎ の 駅[えき] で 、 たくさん の 人[ひと] が おりました{おりる} 。 その 時[とき] 、 ひろと さん は いす の 上[うえ] に 手紙[てがみ] が ある の を 見[み]つけました{みつける} 。
+= A következő állomáson sokan leszálltak. Ekkor Hiroto észrevette, hogy az egyik ülésen egy levél fekszik.
+p3: 手紙[てがみ] に は 、 もう 切手[きって] が はってありました{はる} 。 うら に は 、 出[だ]した{だす} 人[ひと] の 名前[なまえ] が 書[か]いてありました{かく} 。 「 山本[やまもと] 」 。
+= A levélen már bélyeg volt. A hátoldalán a feladó neve állt: „Jamamoto”.
+p4: 「 だれ か が わすれた{わすれる} の かな 。 」 ひろと さん は 手紙[てがみ] を かばん に 入[い]れて{いれる} 、 電車[でんしゃ] を おりました{おりる} 。 会社[かいしゃ] の ちかく の ポスト に 入[い]れる つもり でした 。
+= „Vajon valaki itt felejtette?” Hiroto a táskájába tette a levelet, és leszállt. Úgy tervezte, hogy bedobja a munkahelye melletti postaládába.
+p5: でも 、 会社[かいしゃ] に つく と 、 ぶちょう が 「 今日[きょう] から 、 新[あたら]しい 人[ひと] が 来[き]ます{くる} 。 」 と 言[い]いました{いう} 。
+= Amikor azonban beért a munkahelyére, a főnöke bejelentette: „Mától új kolléga érkezik.”
+p6: 「 はじめまして 。 山本[やまもと] です 。 どうぞ よろしくおねがいします 。 」
+= „Örvendek. Jamamoto vagyok. Kérem, fogadjanak szívesen.”
+p7: ひろと さん は びっくりして{びっくりする} 、 かばん から 手紙[てがみ] を 出[だ]しました{だす} 。 「 これ 、 電車[でんしゃ] の 中[なか] に ありました{ある} よ 。 」
+= Hiroto meglepődött, és elővette a táskájából a levelet. „Ezt a vonaton találtam.”
+p8: 山本[やまもと] さん の かお が 明[あか]るく{あかるい} なりました{なる} 。 「 あ 、 そぼ へ の 手紙[てがみ] です 。 けさ 、 なくした{なくす} と 思[おも]っていました{おもう} 。 ほんとう に ありがとうございます{ありがとう} 。 」
+= Jamamoto arca felderült. „Ó, ezt a nagymamámnak írtam. Azt hittem, ma reggel elvesztettem. Nagyon köszönöm.”
+p9: その 日[ひ] の 帰[かえ]り 、 二人[ふたり] は いっしょに 駅[えき] の ポスト へ 行[い]って{いく} 、 手紙[てがみ] を 出[だ]しました{だす} 。
+= Aznap hazafelé ketten együtt mentek el az állomásnál lévő postaládához, és feladták a levelet.

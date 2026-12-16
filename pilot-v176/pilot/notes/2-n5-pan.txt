@@ -1,0 +1,21 @@
+@id n5-pan-no-mise
+@type news
+@jlpt N5
+@title えきの前[まえ]に、あたらしいパンのみせ
+@titleHu Új pékség az állomás előtt
+@lead Holnap új pékség nyílik az állomás előtt. Kiderül, mikor van nyitva, mennyibe kerül a kenyér, és mit kapnak ajándékba az első napon érkezők.
+@gloss こむぎ = Komugi (a bolt neve; jelentése: búza)
+@gloss 中山 = Nakajama (családnév)
+# c1
+p1: あした 、 えき の 前[まえ] に 、 あたらしい パン の みせ が できます{できる} 。 みせ の 名前[なまえ] は 「 こむぎ 」 です 。
+= Holnap új pékség nyílik az állomás előtt. A bolt neve „Komugi”.
+p2: みせ は あさ 七時[しちじ]{#} から よる 七時[しちじ]{#} まで です 。 休[やす]み は 水[すい]よう日[び]{すいようび} です 。
+= A bolt reggel héttől este hétig van nyitva. Szerdánként zárva tart.
+p3: パン は 一[ひと]つ{#} 百円[ひゃくえん]{#} から 三百円[さんびゃくえん]{#} ぐらい です 。
+= Egy péksütemény száz és háromszáz jen között van.
+p4: 中山[なかやま] さん は 毎日[まいにち] 、 あさ 四時[よじ]{#} から パン を つくります{つくる} 。 中山[なかやま] さん は 「 この みせ の パン は 、 ぜんぶ おいしい です よ 。 」 と いっています{いう} 。
+= Nakajama úr minden nap hajnali négytől süti a kenyeret. Azt mondja: „Nálunk minden kenyér finom.”
+p5: あした は 、 みせ に 来[き]た{くる} 人[ひと] に 、 小[ちい]さい パン を 一[ひと]つ{#} あげます{あげる} 。
+= Holnap minden betérő kap ajándékba egy kis kenyeret.
+p6: 中山[なかやま] さん は 「 どうぞ 、 来[き]てください{くる} 。 」 と 話[はな]しています{はなす} 。
+= „Szeretettel várunk mindenkit” mondta Nakajama úr.
