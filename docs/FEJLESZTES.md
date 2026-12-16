@@ -34,7 +34,9 @@ felhasználókhoz, az app maga függőség nélküli. Node 22.22.2 vagy újabb 2
 GitHub Actions a legújabb 22-est telepíti). Frissítéskor:
 
 - csak legalább két hete megjelent változat kerüljön be: `npx -y npm@11 install --before=<két héttel korábbi dátum> -D …`
-  (egy frissen kiadott, esetleg hibás vagy feltört csomag így nem jön be azonnal);
+  (egy frissen kiadott, esetleg hibás vagy feltört csomag így nem jön be azonnal); egy közvetett csomagot (amit csak
+  egy fejlesztői csomag használ) a `npx -y npm@11 update <csomag> --before=<dátum>` frissít, a `package.json` nélkül
+  (V13.175.1: cross-spawn 7.1.2 és minimatch 11.0.10, utána az `npm audit` 0 jelzés);
 - a lockfile-t npm 11-gyel kell írni, mert az npm 10 kihagyja belőle a natív csomagok `libc` mezőit;
 - utána `rm -rf node_modules && npm ci`, a három ellenőrzés, és a tesztlista összevetése a frissítés előttivel:
   `npx vitest list --staticParse=false --json`. A kapcsoló kell, mert a Vitest 5 alapból elemzéssel listáz, és a
