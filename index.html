@@ -28,7 +28,7 @@
 <!-- IndexedDB könyvtár (localForage) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js"></script>
 
-<link rel="stylesheet" href="style.css?v=13.175.1">
+<link rel="stylesheet" href="style.css?v=13.176">
 </head>
 <body data-screen="home">
 
@@ -65,6 +65,8 @@
 <main id="screen-home" class="screen active">
   <!-- V13.139: Kana módban ez látszik a szavas Kezdőlap helyett -->
   <div class="kana-view" id="kana-home"></div>
+  <!-- V13.176: Olvasmányok módban a könyvtár -->
+  <div class="reading-view" id="reading-home"></div>
   <!-- V13.156: 1. üdvözlés és konzisztencia, 2. a hét, 3. Napi cél, 4–5. Ismétlés és Új szavak, 6. Aktuális lecke (V13.163: alatta a tanulási út), 7. Továbbiak -->
   <div class="home">
     <section class="home-hello">
@@ -656,6 +658,13 @@
 </div>
 
 <!-- ══════════════════════════════════════════════════════
+     V13.176: OLVASÓ (az Olvasmányok könyvtára alatt; a tartalmat a reading/views.js rajzolja)
+══════════════════════════════════════════════════════ -->
+<div id="screen-reader" class="screen">
+  <div class="rd-screen" id="reader-root"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
      V13.13: HETI ÖSSZEFOGLALÓ (a Statisztika alképernyője, hetenként lapozható)
 ══════════════════════════════════════════════════════ -->
 <div id="screen-week" class="screen">
@@ -676,6 +685,8 @@
 ══════════════════════════════════════════════════════ -->
 <div id="screen-stats" class="screen">
   <div class="kana-view" id="kana-stats"></div>
+  <!-- V13.176: Olvasmányok módban az olvasás haladása -->
+  <div class="reading-view" id="reading-stats"></div>
   <div class="stats">
     <header class="stats-head">
       <h1 class="page-title">Statisztika</h1>
@@ -1141,23 +1152,24 @@
 <div class="toast" id="toast"></div>
 
 <!-- Statikus szótár-adatok (klasszikus scriptek, kézzel szerkeszthetők) -->
-<script src="data.js?v=13.175.1"></script>
-<script src="japanese_words.js?v=13.175.1"></script>
-<script src="jlpt_n3_words.js?v=13.175.1"></script>
-<script src="dekiru.js?v=13.175.1"></script>
-<script src="dekiru2.js?v=13.175.1"></script>
-<script src="kanji_data.js?v=13.175.1"></script>
-<script src="radicals_data.js?v=13.175.1"></script>
-<script src="japanese_sentences.js?v=13.175.1"></script>
-<script src="japanese_sentences2.js?v=13.175.1"></script>
-<script src="japanese_sentences3.js?v=13.175.1"></script>
-<script src="english_sentences2.js?v=13.175.1"></script>
-<script src="word_notes.js?v=13.175.1"></script>
-<script src="course_index.js?v=13.175.1"></script>
-<script src="grammar_n3.js?v=13.175.1"></script>
-<script src="kanji_notes.js?v=13.175.1"></script>
+<script src="data.js?v=13.176"></script>
+<script src="japanese_words.js?v=13.176"></script>
+<script src="jlpt_n3_words.js?v=13.176"></script>
+<script src="dekiru.js?v=13.176"></script>
+<script src="dekiru2.js?v=13.176"></script>
+<script src="kanji_data.js?v=13.176"></script>
+<script src="radicals_data.js?v=13.176"></script>
+<script src="japanese_sentences.js?v=13.176"></script>
+<script src="japanese_sentences2.js?v=13.176"></script>
+<script src="japanese_sentences3.js?v=13.176"></script>
+<script src="english_sentences2.js?v=13.176"></script>
+<script src="word_notes.js?v=13.176"></script>
+<script src="course_index.js?v=13.176"></script>
+<script src="reading_index.js?v=13.176"></script>
+<script src="grammar_n3.js?v=13.176"></script>
+<script src="kanji_notes.js?v=13.176"></script>
 <!-- V13.3: a fenti adatokat eval nélkül gyűjti a window.LEXI_DATA-ba -->
-<script src="data-registry.js?v=13.175.1"></script>
+<script src="data-registry.js?v=13.176"></script>
 
 <!-- V13.3: ES modulok nem futnak file:// alól (duplakattintással megnyitott index.html) -->
 <script>
@@ -1173,8 +1185,8 @@
 
 <!-- V13.3: az alkalmazás ES modulokként (js/). A main.js a firebase-sync előtt fut,
      hogy az auth / szinkron események hallgatói már feliratkozva legyenek. -->
-<script type="module" src="js/main.js?v=13.175.1"></script>
-<script type="module" src="firebase-sync.js?v=13.175.1"></script>
+<script type="module" src="js/main.js?v=13.176"></script>
+<script type="module" src="firebase-sync.js?v=13.176"></script>
 
 </body>
 </html>

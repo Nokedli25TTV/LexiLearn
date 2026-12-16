@@ -26,6 +26,7 @@ import { pathOnScreen } from '../path/session.js';
 import { renderPathScreen } from '../path/view.js';
 import { examOnScreen, renderExamScreen } from '../exam/practice.js';
 import { renderNavPickers } from './nav.js';
+import { readingOnScreen } from '../reading/views.js';
 
 /* ══════════════════════════════════════════════════════
    MÓD VÁLTÁSA ÉS ZÁSZLÓK CSERÉJE
@@ -37,6 +38,8 @@ function applyMode(mode) {
   renderNavBar(); // V13.174: a Modulok menüpont csak japán szókincs módban
   // V13.139: Kana módban a Kezdőlap, a Gyakorlás és a Statisztika a saját kana nézetét mutatja
   document.body.classList.toggle('mode-kana', mode === 'kana');
+  // V13.176: Olvasmányok módban a Kezdőlap a könyvtár, a Statisztika az olvasás haladása
+  document.body.classList.toggle('mode-reading', mode === 'reading');
 
   // V13.1: a szűrők állapota a state-ben él (a pillák és menük abból renderelnek);
   // itt csak a keresőmezőt és a nyitott menüket / dokkot igazítjuk az új módhoz
@@ -58,6 +61,8 @@ function setMode(mode, isInit = false) {
     // V13.174: a modulok csak japán szókincs módban vannak: más területen a Modulok képernyőről és a modulok
     // képernyőiről a Kezdőlap nyílik (az alsó sávban sincs Modulok)
     if (mode !== 'japanese' && MODULE_SCREENS.has(active)) { showScreen('home'); return; }
+    // V13.176: az olvasó csak az Olvasmányok területen, a Gyakorlás ott nincs: mindkettőről a Kezdőlap nyílik
+    if ((active === 'reader' && mode !== 'reading') || (mode === 'reading' && READING_HIDDEN.has(active))) { showScreen('home'); return; }
     if (active === 'home')    renderHome();
     if (active === 'stats')   renderStats();
     if (active === 'profile') renderProfile();
@@ -124,13 +129,16 @@ const SCREENS = {
   masuquiz: 'screen-masu-quiz', // V13.161: az Alap igék köre (fejléc és alsó menü nélkül)
   path: 'screen-path', // V13.163: a tanulási út (a Kezdőlap alatt)
   exam: 'screen-exam', // V13.164: Dolgozatok (a Gyakorlás alatt)
-  examquiz: 'screen-exam-quiz' // V13.164: a dolgozat köre (fejléc és alsó menü nélkül)
+  examquiz: 'screen-exam-quiz', // V13.164: a dolgozat köre (fejléc és alsó menü nélkül)
+  reader: 'screen-reader' // V13.176: az olvasmány olvasója (a Kezdőlap, azaz a könyvtár alatt)
 };
 // Az alképernyők szülője az alsó sávban (az ő menüpontja kiemelt). V13.174: a modulok képernyői a Modulok alatt
 // (onnan nyílnak, és oda térnek vissza); a kanák kiválasztása a Gyakorlás alatt marad
-const NAV_PARENT = { goal: 'stats', week: 'stats', lessons: 'modules', grammar: 'modules', kanasel: 'dashboard', conj: 'modules', counter: 'modules', datetime: 'modules', sentence: 'modules', listening: 'modules', patterns: 'modules', production: 'modules', masu: 'modules', path: 'home', exam: 'modules' };
+const NAV_PARENT = { goal: 'stats', week: 'stats', lessons: 'modules', grammar: 'modules', kanasel: 'dashboard', conj: 'modules', counter: 'modules', datetime: 'modules', sentence: 'modules', listening: 'modules', patterns: 'modules', production: 'modules', masu: 'modules', path: 'home', exam: 'modules', reader: 'home' };
 // A Modulok képernyő és a modulok képernyői (ezek csak japán szókincs módban nyílnak)
 const MODULE_SCREENS = new Set(['modules', ...Object.keys(NAV_PARENT).filter(k => NAV_PARENT[k] === 'modules')]);
+// V13.176: az Olvasmányok területen nincs Gyakorlás (és a hozzá tartozó kör-képernyők)
+const READING_HIDDEN = new Set(['dashboard', 'practice', 'roundend', 'kanasel', 'kanaquiz', 'grammarquiz', 'coursequiz']);
 
 // V13.174: az alsó sáv: Kezdőlap, Gyakorlás, Modulok (csak japán szókincs módban), Statisztika. Az aktív menüpont
 // (vagy az alképernyő szülője) kiemelt, mögötte az üveg lencse a látható menüpontok közt csúszik (--nav-i, --nav-n).
@@ -149,6 +157,8 @@ function renderNavBar(screen) {
   if (!nav) return;
   const mods = nav.querySelector('[data-screen="modules"]');
   if (mods) mods.hidden = currentMode !== 'japanese';
+  const dash = nav.querySelector('[data-screen="dashboard"]');
+  if (dash) dash.hidden = currentMode === 'reading'; // V13.176: olvasásnál csak a Kezdőlap és a Statisztika
   const items = [...nav.querySelectorAll('.nav-item[data-screen]')];
   const navKey = NAV_PARENT[key] || key;
   items.forEach(btn => {
@@ -166,6 +176,8 @@ function renderNavBar(screen) {
 function showScreen(name) {
   let key = SCREENS[name] ? name : 'home';
   if (MODULE_SCREENS.has(key) && currentMode !== 'japanese') key = 'home'; // V13.174: a modulok csak japán szókincs módban
+  if ((key === 'reader' && currentMode !== 'reading') || (currentMode === 'reading' && READING_HIDDEN.has(key))) key = 'home'; // V13.176
+  readingOnScreen(key); // V13.176: az olvasóból elmenve a pozíció mentődik
   pathOnScreen(key); // V13.163: a tanulási út lépésének munkamenete a kör képernyőjén kívül véget ér
   examOnScreen(key); // V13.164: a futó dolgozat a kör képernyőjén kívül elmentődik és megáll
   closeLibraryOverlays();

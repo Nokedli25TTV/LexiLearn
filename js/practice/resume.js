@@ -209,7 +209,7 @@ function practiceResumeHtml() {
 function renderPracticeResume() {
   const slot = document.getElementById('practice-resume');
   if (!slot) return;
-  slot.innerHTML = currentMode === 'kana' ? '' : practiceResumeHtml();
+  slot.innerHTML = currentMode === 'kana' || currentMode === 'reading' ? '' : practiceResumeHtml(); // V13.176: olvasásnál sincs
 }
 
 // Háttérbe tételkor és bezáráskor (a kör közben vagy a kör végén) automatikus mentés

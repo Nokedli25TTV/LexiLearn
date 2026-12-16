@@ -17,7 +17,9 @@ const NAV_AREAS = {
   japanese: { name: 'Szókincs', desc: 'Szavak, ismétlés, FSRS', glyph: 'あ', ja: true },
   kanji: { name: 'Kandzsi', desc: 'Írásjegyek és olvasatok', glyph: '漢', ja: true },
   radicals: { name: 'Radikál', desc: 'Írásjegyek alkotóelemei', glyph: '部', ja: true },
-  kana: { name: 'Kana', desc: 'Hiragana és katakana', glyph: 'かな', ja: true }
+  kana: { name: 'Kana', desc: 'Hiragana és katakana', glyph: 'かな', ja: true },
+  // V13.176: a fejlécben a rövid név (360 px-en az „Olvasmányok” nem fér el)
+  reading: { name: 'Olvasmányok', short: 'Olvasás', desc: 'Történetek és hírek', glyph: '本', ja: true }
 };
 
 const svg = (inner, size = 18, w = 2.4) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
@@ -54,7 +56,7 @@ function renderNavPickers() {
   if (ab) {
     ab.dataset.area = currentMode;
     ab.querySelector('.nav-pick-ico').innerHTML = areaIcon(currentMode);
-    ab.querySelector('.nav-pick-label').textContent = A.name;
+    ab.querySelector('.nav-pick-label').textContent = A.short || A.name;
     ab.setAttribute('aria-label', `Tanulási terület: ${A.name}. Terület választása`);
   }
   if (_open === 'lang') renderLangSheet();

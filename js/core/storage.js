@@ -1,7 +1,7 @@
 // LexiLearn – core/storage.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
 import { DEKIRU_LESSONS, JAPANESE_WORDS, KANJI_DATA, MY_CUSTOM_LISTS, RADICALS_DATA, SAMPLE_WORDS } from './data.js';
-import { MODES, appData, createEmptyState, currentMode, lastArea, setLastArea } from './state.js';
+import { LANG_AREAS, MODES, appData, createEmptyState, currentMode, lastArea, setLastArea } from './state.js';
 import { renderHome } from '../habit/home.js';
 import { renderDashboard } from '../library/list.js';
 import { setMode } from '../ui/screens.js';
@@ -390,6 +390,8 @@ async function loadState() {
   cleanTags();
   seedSrsAll();
   applyTheme(savedTheme);
+  // V13.176: a mentett módot ellenőrizzük (csak ismert mód; egy ismeretlen vagy sérült érték miatt ne álljon le az app)
+  if (!MODES.includes(savedMode) && !LANG_AREAS.japanese.includes(savedMode)) savedMode = 'english';
   setMode(savedMode, true);
   renderDashboard();
   renderHome();

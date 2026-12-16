@@ -3,6 +3,7 @@
 import { HU_MONTHS, addDays, dateKey, fmtDay, fmtDayLong, fmtDuration, fmtNum, lastNDays, startOfWeek } from '../core/dates.js';
 import { appData, currentMode, MODE_LABELS, state, unitOf } from '../core/state.js';
 import { renderKanaStats } from '../kana/views.js';
+import { renderReadingStats } from '../reading/views.js';
 import { renderGrammarStatsCard } from './grammar-stats.js';
 import { escHtml } from '../core/util.js';
 import { calcStreak } from '../features/streak.js';
@@ -49,6 +50,7 @@ function setText(id, text) { const el = document.getElementById(id); if (el) el.
 /* ── Fő belépési pont ── */
 function renderStats() {
   if (currentMode === 'kana') { renderKanaStats(); return; } // V13.139: a kana statisztika
+  if (currentMode === 'reading') { renderReadingStats(); return; } // V13.176: az olvasás haladása
   const idx = buildDailyIndex();
   const goal = getDailyGoal();
   setText('stats-scope', `${MODE_LABELS[currentMode]} mód`);

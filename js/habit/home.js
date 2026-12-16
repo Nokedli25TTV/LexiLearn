@@ -16,6 +16,7 @@ import { weekHomeRowHtml } from '../stats/week.js';
 import { leechHomeRowHtml, lessonHardWords } from '../features/leeches.js';
 import { lessonTestHomeRowHtml } from '../practice/lesson-test.js';
 import { renderKanaHome } from '../kana/views.js';
+import { renderReadingHome } from '../reading/views.js';
 import { renderPathHome } from '../path/view.js';
 
 /* ── KEZDŐLAP ─────────────────────────────────────────── */
@@ -46,6 +47,7 @@ function reviewedToday(today = todayKey()) {
 function renderHome() {
   if (!document.getElementById('screen-home')) return;
   if (currentMode === 'kana') { renderKanaHome(); return; } // V13.139
+  if (currentMode === 'reading') { renderReadingHome(); return; } // V13.176: az olvasmányok könyvtára
   checkDailyReset();
 
   const today = todayKey();

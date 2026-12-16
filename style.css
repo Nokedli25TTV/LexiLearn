@@ -5434,3 +5434,76 @@ body.nav-locked { overflow: hidden; }
     .card-link, .pf-item, .mat-legend li > button, .jl-track-open, button.logo, .toast-action):active:not(:disabled) { transform: none; }
   .viz-table summary::after, .inspect-suspended summary::after { transition: none; }
 }
+
+/* ══════════════════════════════════════════════════════
+   V13.176: OLVASMÁNYOK
+   A japán nyelv hatodik területe (a fejlécben „Olvasás”). Olvasmányok módban (body.mode-reading) a Kezdőlap a
+   könyvtár, a Statisztika az olvasás haladása; a Gyakorlás és a Modulok nem látszik. A könyvtár a Lecke-zárások
+   listájának mintája (egy felület, hajszálvékony elválasztók), a képernyő egyetlen korall eleme a Folytatás.
+   Az olvasó a szövegé: nagy japán betű, tágas sortáv, a fordítás bekezdésenként rejtve, a magyarázott szavak
+   pontozott aláhúzással. A kana nézet csak szóköznél és írásjel után törik (keep-all + <wbr>); egy sornál
+   szélesebb tag a sor szélén belül törik, vízszintes kilógás nincs.
+══════════════════════════════════════════════════════ */
+.reading-view { display: none; }
+body.mode-reading .reading-view { display: block; }
+body.mode-reading #screen-home > .home,
+body.mode-reading #screen-stats > .stats { display: none; }
+
+.rd-page { max-width: 640px; margin: 0 auto; padding: 24px 16px 8px; display: flex; flex-direction: column; gap: 16px; }
+.rd-levels { align-self: flex-start; }
+.rd-list .rd-row {
+  width: 100%; min-height: 68px; display: grid; grid-template-columns: minmax(0, 1fr) auto 16px; align-items: center; gap: 12px;
+  padding: 12px 14px; border: none; background: none; color: var(--text); font-family: 'Nunito', sans-serif; text-align: left; cursor: pointer;
+  transition: background-color 0.18s;
+}
+@media (hover: hover) { .rd-list .rd-row:hover { background: var(--surface-2); } }
+.rd-row:focus-visible { outline: 2px solid var(--primary-h); outline-offset: -2px; }
+.rd-row > svg { color: var(--text-3); }
+.rd-row.is-compact { min-height: 58px; }
+.rd-main { min-width: 0; display: grid; gap: 2px; }
+.rd-main b { font-size: 17px; font-weight: 800; line-height: 1.35; color: var(--text); overflow-wrap: anywhere; }
+.rd-main b[lang="ja"] { font-size: 18px; font-weight: 700; letter-spacing: 0.02em; }
+.rd-main .rd-hu { font-size: 14px; font-weight: 700; color: var(--text); }
+.rd-main small { font-size: 12.5px; font-weight: 650; color: var(--text-2); }
+.rd-status { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 800; color: var(--text-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rd-status.is-progress, .rd-status.is-done { color: var(--primary-h); }
+.rd-when { font-size: 13px; font-weight: 700; color: var(--text-2); white-space: nowrap; }
+
+.rd-screen { max-width: 680px; margin: 0 auto; padding: 20px 16px 24px; }
+.rd-head { gap: 8px; }
+.rd-title { margin: 6px 0 0; font-size: 26px; font-weight: 700; line-height: 1.4; letter-spacing: 0.02em; color: var(--text); overflow-wrap: anywhere; }
+.rd-title-hu { margin: 0; font-size: 15px; font-weight: 800; color: var(--text); }
+.rd-title-hu span { font-weight: 650; color: var(--text-2); }
+.rd-lead { margin: 0; max-width: 62ch; font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--text-2); }
+.rd-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 18px 0 6px; }
+.rd-tools .segmented button span[lang="ja"] { margin-right: 2px; }
+.rd-tr-all { width: auto; gap: 12px; font-size: 15px; }
+.rd-chapter { display: grid; gap: 2px; margin: 18px 0 4px; padding-top: 16px; border-top: 1px solid var(--border); }
+.rd-kicker { font-size: 13px; font-weight: 800; color: var(--primary-h); font-variant-numeric: tabular-nums; }
+.rd-chapter h2 { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.4; letter-spacing: 0.02em; color: var(--text); }
+.rd-chapter p { margin: 0; font-size: 14px; font-weight: 700; color: var(--text-2); }
+.rd-body { display: flex; flex-direction: column; gap: 18px; margin-top: 16px; }
+.rd-para { scroll-margin-top: calc(76px + var(--safe-t)); }
+.rd-ja { margin: 0; font-size: 21px; font-weight: 500; line-height: 1.9; letter-spacing: 0.02em; color: var(--text); overflow-wrap: anywhere; }
+.rd-ja.is-kana { word-break: keep-all; }
+.rd-gl { text-decoration: underline dotted var(--primary-h); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+.rd-tr { margin: 6px 0 0; max-width: 62ch; font-size: 15px; font-weight: 600; line-height: 1.55; color: var(--text-2); }
+.rd-tr[hidden] { display: none; }
+.rd-tr-btn {
+  min-height: 44px; display: inline-flex; align-items: center; padding: 0 2px; border: none; background: none;
+  color: var(--primary-h); font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 800; cursor: pointer;
+}
+.rd-tr-btn:focus-visible { outline: 2px solid var(--primary-h); outline-offset: 2px; border-radius: 6px; }
+.rd-gloss { margin-top: 26px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.rd-gloss-title { margin: 0 0 8px; font-size: 13px; font-weight: 800; color: var(--text-2); }
+.rd-gloss dl { display: grid; gap: 8px; margin: 0; }
+/* a szó és a magyarázata egy sorban; ha nem fér el (hosszú kifejezés keskeny kijelzőn), a magyarázat alá törik */
+.rd-gloss dl > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.rd-gloss dt { flex: 0 1 auto; min-width: 0; font-size: 17px; font-weight: 700; color: var(--text); overflow-wrap: anywhere; }
+.rd-gloss dd { flex: 1 1 14em; min-width: 0; margin: 0; font-size: 15px; font-weight: 600; color: var(--text-2); overflow-wrap: break-word; }
+.rd-nav { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; }
+.rd-nav .rd-prev { align-self: flex-start; }
+.rd-error { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 24px; }
+.rd-loading { margin-top: 24px; }
+.kpi-strip.rd-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rd-stat-block { display: flex; flex-direction: column; gap: 10px; }

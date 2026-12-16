@@ -26,7 +26,9 @@ let appData = {
   radicals: createEmptyState(),
   // V13.139: a Kana mód nem szavas mód (nincs a MODES-ban, nem mentődik és nem szinkronizál): a haladása a japán
   // mód statisztikájában él (globalStats.kana), ez csak a mód közös állapota, hogy a módváltás egységes maradjon
-  kana: createEmptyState()
+  kana: createEmptyState(),
+  // V13.176: az Olvasmányok terület sem szavas mód (a haladása a japán globalStats.reading-ben, lásd reading/store.js)
+  reading: createEmptyState()
 };
 // V12: a firebase-sync.js (type=module) ezen keresztül éri el az adatokat
 window.appData = appData;
@@ -38,7 +40,7 @@ function diffOrder(d) {
   const map = {B1:1, B2:2, C1:3, C2:4, N5:1, N4:2, N3:3, N2:4, N1:5, '–':6}; // '–': JLPT-n kívüli radikál
   return map[d] ?? 0;
 }
-const MODE_LABELS = { english: 'Angol', japanese: 'Japán', kanji: 'Kandzsi', radicals: 'Radikálok', kana: 'Kana' };
+const MODE_LABELS = { english: 'Angol', japanese: 'Japán', kanji: 'Kandzsi', radicals: 'Radikálok', kana: 'Kana', reading: 'Olvasmányok' };
 
 // V13.23: az egy karakteres módok (kandzsi, radikál) közös megjelenése: nagy írásjegy, on/kun olvasat
 const isCharMode = (mode = currentMode) => mode === 'kanji' || mode === 'radicals';
@@ -48,8 +50,8 @@ const unitOf = (mode = currentMode) => (mode === 'kanji' ? 'kanji' : mode === 'r
 const NEW_ITEMS = { kanji: 'kandzsik', radicals: 'radikálok' };
 
 // V13.166: kétlépcsős navigáció: előbb a nyelv (angol, japán), azon belül a tanulási terület (ez a mód).
-// A japán nyelv területei: Szókincs (japanese), Kandzsi, Radikál, Kana; az angolé csak a Szókincs.
-const LANG_AREAS = { english: ['english'], japanese: ['japanese', 'kanji', 'radicals', 'kana'] };
+// A japán nyelv területei: Szókincs (japanese), Kandzsi, Radikál, Kana, V13.176-tól Olvasmányok; az angolé csak a Szókincs.
+const LANG_AREAS = { english: ['english'], japanese: ['japanese', 'kanji', 'radicals', 'kana', 'reading'] };
 const langOf = (mode = currentMode) => (mode === 'english' ? 'english' : 'japanese');
 // Nyelvenként az utoljára használt terület (a lexi_settings-ben mentődik, a tanulási adatokhoz nem nyúl)
 const lastArea = { english: 'english', japanese: 'japanese' };

@@ -26,6 +26,7 @@ import { renderPracticeResume } from '../practice/resume.js';
 function renderDashboard() {
   renderPracticeResume(); // V13.170: a félbehagyott kör (kana módban nincs)
   if (currentMode === 'kana') { renderKanaPractice(); return; } // V13.139: a kana kör beállításai
+  if (currentMode === 'reading') return; // V13.176: az Olvasmányok területen nincs Gyakorlás
   renderFilterBar();
   applyFilters();
   renderPracticeDock();
