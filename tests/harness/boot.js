@@ -11,7 +11,7 @@ import { ENV_SETUP_CODE, FIXED_NOW, makeRandom, bodyWithoutScripts } from './env
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const abs = f => path.join(ROOT, f);
 const read = f => readFileSync(abs(f), 'utf8');
-export const DATA_FILES = ['data.js', 'japanese_words.js', 'jlpt_n3_words.js', 'dekiru.js', 'dekiru2.js', 'kanji_data.js', 'radicals_data.js', 'japanese_sentences.js', 'japanese_sentences2.js', 'japanese_sentences3.js', 'english_sentences2.js', 'word_notes.js', 'course_index.js', 'grammar_n3.js', 'kanji_notes.js', 'data-registry.js'];
+export const DATA_FILES = ['data.js', 'japanese_words.js', 'jlpt_n3_words.js', 'dekiru.js', 'dekiru2.js', 'kanji_data.js', 'radicals_data.js', 'japanese_sentences.js', 'japanese_sentences2.js', 'japanese_sentences3.js', 'english_sentences2.js', 'word_notes.js', 'course_index.js', 'reading_index.js', 'grammar_n3.js', 'kanji_notes.js', 'data-registry.js'];
 
 function listModules(dir) {
   return readdirSync(abs(dir)).flatMap(name => {
@@ -51,11 +51,11 @@ export async function bootApp({ seed = 1 } = {}) {
   if (typeof globalThis.requestAnimationFrame !== 'function') globalThis.requestAnimationFrame = cb => setTimeout(cb, 16);
   for (const f of DATA_FILES) vm.runInThisContext(read(f), { filename: f });
   // V13.148: a leckék (course/<id>.json?v=…) a lemezről jönnek; V13.157: a Mondat-Mester mondatai
-  // (mondat/sentences.json?v=…) is; minden más kérés a valódi fetch-hez megy
+  // (mondat/sentences.json?v=…) is; V13.176: az olvasmányok (reading/<id>.json?v=…) is; minden más a valódi fetch-hez megy
   const realFetch = globalThis.fetch;
   globalThis.fetch = async (url, ...rest) => {
     const u = String(url);
-    if (u.startsWith('course/') || u.startsWith('mondat/')) {
+    if (u.startsWith('course/') || u.startsWith('mondat/') || u.startsWith('reading/')) {
       const text = read(u.split('?')[0]);
       return { ok: true, status: 200, json: async () => JSON.parse(text), text: async () => text };
     }

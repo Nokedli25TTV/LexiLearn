@@ -1,5 +1,5 @@
 // V13.166: kétlépcsős navigáció a fejlécben (az öt módgomb helyett). Balra a nyelv (alsó panel: Angol, Japán),
-// jobbra a tanulási terület (külön oldal: japánul Szókincs, Kandzsi, Radikál, Kana; angolul csak Szókincs).
+// jobbra a tanulási terület (külön oldal: japánul Szókincs, Kandzsi, Radikál, Kana, V13.176-tól Olvasmányok; angolul csak Szókincs).
 // A választás a terület kezdőoldalát nyitja (alsó menüben a Kezdőlap); ugyanaz a terület vagy nyelv csak bezár.
 // A vissza gomb, az Escape és a háttér is bezár, az alatta lévő oldal érintetlen marad. Nyelvenként az utolsó
 // terület megmarad (lexi_settings.lastArea), újratöltés után is; a tanulási adatokhoz a váltás nem nyúl.
@@ -88,10 +88,10 @@ it('nyelv és tanulási terület: fejléc, panel, oldal, váltás, visszalépés
   expect(text($('area-page-title'))).toBe('Tanulási területek');
   expect(text(doc.querySelector('.area-lead'))).toBe('Válaszd ki, mivel szeretnél foglalkozni.');
   let cards = [...doc.querySelectorAll('#area-list .area-card')];
-  expect(cards.map(c => c.dataset.area)).toEqual(['japanese', 'kanji', 'radicals', 'kana']);
-  expect(cards.map(c => text(c.querySelector('.area-name')))).toEqual(['Szókincs', 'Kandzsi', 'Radikál', 'Kana']);
-  expect(cards.map(c => text(c.querySelector('.area-desc')))).toEqual(['Szavak, ismétlés, FSRS', 'Írásjegyek és olvasatok', 'Írásjegyek alkotóelemei', 'Hiragana és katakana']);
-  expect(cards.map(c => text(c.querySelector('.area-glyph')))).toEqual(['あ', '漢', '部', 'かな']);
+  expect(cards.map(c => c.dataset.area)).toEqual(['japanese', 'kanji', 'radicals', 'kana', 'reading']);
+  expect(cards.map(c => text(c.querySelector('.area-name')))).toEqual(['Szókincs', 'Kandzsi', 'Radikál', 'Kana', 'Olvasmányok']);
+  expect(cards.map(c => text(c.querySelector('.area-desc')))).toEqual(['Szavak, ismétlés, FSRS', 'Írásjegyek és olvasatok', 'Írásjegyek alkotóelemei', 'Hiragana és katakana', 'Történetek és hírek']);
+  expect(cards.map(c => text(c.querySelector('.area-glyph')))).toEqual(['あ', '漢', '部', 'かな', '本']);
   expect(cards[0].classList.contains('is-active')).toBe(true);
   expect(cards[0].getAttribute('aria-current')).toBe('true');
   expect(text(cards[0].querySelector('.area-badge'))).toBe('Aktív');
@@ -134,8 +134,8 @@ it('nyelv és tanulási terület: fejléc, panel, oldal, váltás, visszalépés
   expect(api.navOverlay()).toBe(null);
   await wait(30);
 
-  // Mind a négy terület megnyitható: a kezdőoldala, a fejlécben a neve, az alsó menüben a Kezdőlap
-  for (const [area, name, glyph] of [['kanji', 'Kandzsi', '漢'], ['radicals', 'Radikál', '部'], ['kana', 'Kana', 'かな'], ['japanese', 'Szókincs', null]]) {
+  // Mind az öt terület megnyitható: a kezdőoldala, a fejlécben a neve (V13.176: az Olvasmányoké rövid), az alsó menüben a Kezdőlap
+  for (const [area, name, glyph] of [['kanji', 'Kandzsi', '漢'], ['radicals', 'Radikál', '部'], ['kana', 'Kana', 'かな'], ['reading', 'Olvasás', '本'], ['japanese', 'Szókincs', null]]) {
     api.showScreen('dashboard');
     api.openAreaPicker();
     api.chooseArea(area);
@@ -148,6 +148,7 @@ it('nyelv és tanulási terület: fejléc, panel, oldal, váltás, visszalépés
     if (glyph) expect(text($('area-pick').querySelector('.nav-pick-glyph'))).toBe(glyph);
     else expect($('area-pick').querySelector('.nav-pick-ico svg')).not.toBeNull();
     expect(doc.body.classList.contains('mode-kana')).toBe(area === 'kana');
+    expect(doc.body.classList.contains('mode-reading')).toBe(area === 'reading');
     expect(api.lastArea.japanese).toBe(area);
     expect(label('lang-pick')).toBe('Japán');
   }

@@ -28,8 +28,13 @@
 //      közben és Később folytatom a részkör végén, újratöltés, Folytatás a lecke oldaláról ugyanannál a kérdésnél, az első
 //      felmérés 90% alatt, a hibás szavak javítókörben, a lezárás a 90% elérésekor azonnal, a jutalom egyszer; a lista
 //      állapotai (Zárható, Folyamatban, Javításra vár, Lezárva), a szavak válaszszáma nem változik, semmi nem lóg ki.
+//   3f. Olvasmányok (V13.176): telefonon (360 px) a fejléc valódi kattintásával a japán Olvasmányok terület (alul csak a
+//      Kezdőlap és a Statisztika), a könyvtár CTA-ja, Kandzsi és Kana nézet, a bekezdés Fordítás gombja, vissza és
+//      Folytatás, a folytatásos szöveg fejezetei, a görgetés utáni pozíció újratöltés után ugyanott, az Elolvastam
+//      értesítője és a Statisztika; 360, 393, 768 és 1280 px-en, sötét és világos témában a könyvtár, mind a hat szöveg
+//      minden fejezete mindkét nézetben és a Statisztika nem lóg ki.
 //   4. Tanulás: a Kezdőlap gombja, Tudom, a mentés újratöltés után, a Kilépés gomb.
-//   5. Navigáció és gombok (V13.166, V13.168): a logó, az öt tanulási terület és a négy fő képernyő a fejléc és az alsó
+//   5. Navigáció és gombok (V13.166, V13.168): a logó, a hat tanulási terület (V13.176-tól az Olvasmányok is) és a négy fő képernyő a fejléc és az alsó
 //      menü valódi kattintásával, a modulok vissza gombja, a Profil Új szó ablaka, a Statisztika fülei, a párbeszéd
 //      Fordítás gombja és a Csak japánul beállítás újratöltés után, a tanulási út, a csökkentett mozgás.
 //   6. Dolgozat: indítás a listából, egy válasz, kilépés, újratöltés, Folytatom ugyanannál a kérdésnél, Eldobom.
@@ -41,7 +46,7 @@
 // része); zárt hálózaton egy helyi példány adható meg: LOCALFORAGE=<localforage.min.js útvonala>. Hiba: kezeletlen
 // kivétel, konzolhiba, a saját címről elbukott kérés, váratlan megerősítő ablak, vagy egy ellenőrzés, ami nem teljesül.
 //
-// Csak néhány csoport: ONLY=practice,resume (betoltes, practice, resume, rounds, focus, status, lessontest, learn, nav,
+// Csak néhány csoport: ONLY=practice,resume (betoltes, practice, resume, rounds, focus, status, lessontest, reading, learn, nav,
 // nav2, exam, layout). Képek az elrendezésről és a fő lépésekről: SHOTS=<mappa>. Kell hozzá a Playwright és a Chromium
 // (npm ci, majd npx playwright install chromium).
 // Kilépési kód: 0, ha minden rendben, 1, ha valami nem, 2, ha nincs Playwright.
@@ -1179,6 +1184,132 @@ async function main() {
     }
   }
 
+  /* ── 3f. Olvasmányok ───────────────────────────────── */
+  if (section('reading', '3f. Olvasmányok: könyvtár, olvasó, nézetek, fordítás, fejezetek, mentés, Elolvastam (V13.176)')) {
+    const t = await open({ width: 360, height: 780 });
+    await t.goto();
+    const rd = () => t.P(() => ({
+      screen: document.body.dataset.screen,
+      area: document.querySelector('#area-pick .nav-pick-label')?.textContent.trim(),
+      nav: [...document.querySelectorAll('.bottom-nav .nav-item')].filter(b => !b.hidden && b.offsetWidth > 0).map(b => b.dataset.screen).join(','),
+      rows: document.querySelectorAll('#reading-home .rd-row').length,
+      cta: document.querySelector('#reading-home .rd-cta')?.textContent.replace(/\s+/g, ' ').trim() || '',
+      title: document.querySelector('#reader-root .rd-title')?.textContent.trim() || '',
+      chapter: document.querySelector('#reader-root .rd-kicker')?.textContent.trim() || '',
+      over: document.documentElement.scrollWidth - innerWidth
+    }));
+    const store = id => t.P(i => window.appData.japanese.globalStats.reading?.texts?.[i] || null, id);
+    await check('a fejléccel megnyílik (Japán, Olvasás): a könyvtár hat szövege, alul a Kezdőlap és a Statisztika', async () => {
+      await click(t, '#lang-pick', 300); await click(t, '.nav-lang[data-lang="japanese"]', 500);
+      await click(t, '#area-pick', 300); await click(t, '.area-card[data-area="reading"]', 600);
+      const s = await rd();
+      await t.shot('03f-olvasmanyok-konyvtar');
+      return { ok: s.screen === 'home' && s.area === 'Olvasás' && s.nav === 'home,stats' && s.rows === 6 && /^Olvasás Esős nap/.test(s.cta) && s.over <= 1,
+        detail: `${s.area}, menü: ${s.nav}, ${s.rows} sor, ${s.cta}, kilóg: ${s.over}` };
+    });
+    await check('a CTA az első szöveget nyitja Kandzsi nézetben; a fordítás rejtve, a Fordítás gomb megmutatja', async () => {
+      await click(t, '#reading-home .rd-cta', 600);
+      const s = await rd();
+      const before = await t.P(() => document.querySelector('#rd-tr-c1-p1').hidden);
+      await click(t, '#rd-c1-p1 .rd-tr-btn', 200);
+      const after = await t.P(() => ({ hidden: document.querySelector('#rd-tr-c1-p1').hidden, label: document.querySelector('#rd-c1-p1 .rd-tr-btn').textContent.trim(), exp: document.querySelector('#rd-c1-p1 .rd-tr-btn').getAttribute('aria-expanded') }));
+      const kanji = await t.P(() => document.querySelector('#rd-c1-p1 .rd-ja').textContent);
+      await t.shot('03f-olvaso-kandzsi');
+      return { ok: s.screen === 'reader' && s.title === '雨の日' && before && !after.hidden && after.label === 'Fordítás elrejtése' && after.exp === 'true' && /今日/.test(kanji) && !/\s/.test(kanji) && s.over <= 1,
+        detail: `${s.title}; rejtve: ${before} → ${after.hidden}; ${after.label}` };
+    });
+    await check('Kana nézet: tagolt kana szöveg, a beállítás megmarad, semmi nem lóg ki', async () => {
+      await click(t, '#reader-root .rd-tools .segmented button:nth-child(2)', 300);
+      const kana = await t.P(() => document.querySelector('#rd-c1-p1 .rd-ja').textContent);
+      const s = await rd();
+      await t.shot('03f-olvaso-kana');
+      return { ok: kana.startsWith('きょうは あさから あめです。') && s.title === 'あめのひ' && (await t.P(() => window.appData.japanese.practiceOptions.reading.script)) === 'kana' && s.over <= 1,
+        detail: `${kana.slice(0, 40)}; ${s.title}; kilóg: ${s.over}` };
+    });
+    await check('vissza a könyvtárba: Folytatás az Esős napra, az állapota Folyamatban', async () => {
+      await click(t, '#reader-root .goal-back', 400);
+      const s = await rd();
+      const status = await t.P(() => document.querySelector('[data-text="n5-ame-no-hi"] .rd-status')?.textContent.trim());
+      return { ok: s.screen === 'home' && /^Folytatás Esős nap/.test(s.cta) && status === 'Folyamatban', detail: `${s.cta}; ${status}` };
+    });
+    let saved = null;
+    await check('folytatásos szöveg: a Következő fejezet gomb lapoz, görgetés után a pozíció mentődik', async () => {
+      await click(t, '[data-text="n4-yama-no-ue-no-mise"]', 600);
+      await click(t, '#reader-root .rd-next', 400);
+      await click(t, '#reader-root .rd-next', 400);
+      const s = await rd();
+      await t.P(() => { const el = document.querySelector('#reader-root .rd-para:nth-child(4)'); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 90); });
+      await t.wait(1600);
+      saved = await store('n4-yama-no-ue-no-mise');
+      return { ok: s.chapter === '3. fejezet / 3' && saved?.c === 'c3' && saved.p !== 'p1' && saved.s === 'progress', detail: `${s.chapter}; mentve: ${JSON.stringify(saved)}` };
+    });
+    await check('újratöltés után a könyvtárban „3 / 3 fejezet”, a Folytatás ugyanoda (fejezet és bekezdés) nyit', async () => {
+      await t.reload();
+      const s0 = await rd();
+      const status = await t.P(() => document.querySelector('[data-text="n4-yama-no-ue-no-mise"] .rd-status')?.textContent.trim());
+      await click(t, '#reading-home .rd-cta', 800);
+      const s = await rd();
+      const top = await t.P(p => { const el = document.querySelector(`#rd-c3-${p}`); return el ? Math.round(el.getBoundingClientRect().top) : null; }, saved?.p);
+      return { ok: s0.area === 'Olvasás' && status === '3 / 3 fejezet' && s.chapter === '3. fejezet / 3' && top !== null && top >= 0 && top < 260,
+        detail: `${s0.area}; ${status}; ${s.chapter}; a ${saved?.p} teteje: ${top}` };
+    });
+    await check('Elolvastam: értesítő, a könyvtárban Elolvasva, a Statisztikán 1 / 6 és szintenként', async () => {
+      await click(t, '#reader-root .rd-done', 500);
+      const toast = await t.toast();
+      const status = await t.P(() => document.querySelector('[data-text="n4-yama-no-ue-no-mise"] .rd-status')?.textContent.trim());
+      const st = await store('n4-yama-no-ue-no-mise');
+      await click(t, '.bottom-nav .nav-item[data-screen="stats"]', 400);
+      const kpi = await t.P(() => [...document.querySelectorAll('#reading-stats .kpi')].map(k => k.querySelector('.kpi-value').textContent.replace(/\s+/g, ' ').trim()).join(' | '));
+      const s = await rd();
+      await t.shot('03f-olvasmanyok-statisztika');
+      return { ok: toast === 'Elolvasva: Kis bolt a hegy tetején' && status === 'Elolvasva' && st?.s === 'done' && st.n === 1 && kpi === '1/ 6 | 1 | 334' && s.over <= 1,
+        detail: `${toast}; ${status}; ${kpi}` };
+    });
+    await t.ctx.close();
+
+    for (const width of [360, 393, 768, 1280]) {
+      await check(`${width} px, sötét és világos: a könyvtár, mind a hat szöveg minden fejezete (Kandzsi és Kana) és a Statisztika nem lóg ki`, async () => {
+        const w = await open({ width, height: width >= 768 ? 900 : 852, serviceWorkers: 'block' });
+        try {
+          await w.goto();
+          const bad = [];
+          for (const theme of ['dark', 'light']) {
+            if ((await w.P(() => document.documentElement.getAttribute('data-theme'))) !== theme) {
+              await w.P(() => window.showScreen('profile'));
+              await click(w, '#theme-switch', 400);
+            }
+            await w.P(() => { window.setMode('reading'); window.showScreen('home'); window.scrollTo(0, 0); });
+            await w.wait(300);
+            const over = () => w.P(() => document.documentElement.scrollWidth - innerWidth);
+            if ((await over()) > 1) bad.push(`${theme} könyvtár`);
+            await w.shot(`layout-${theme}-${width}-reading`);
+            const ids = await w.P(() => [...document.querySelectorAll('#reading-home .rd-row')].map(r => r.dataset.text));
+            for (const script of ['kanji', 'kana']) {
+              for (const id of ids) {
+                await w.P(async ([i, s]) => { await window.openReading(i); window.setReadingScript(s); }, [id, script]);
+                for (let c = 0; c < 3; c++) {
+                  await w.wait(60);
+                  const o = await over();
+                  if (o > 1) bad.push(`${theme} ${script} ${id} ${c + 1}. fejezet: ${o} px`);
+                  const hasNext = await w.P(() => !!document.querySelector('#reader-root .rd-next'));
+                  if (!hasNext) break;
+                  await w.P(() => window.readingChapter(1));
+                }
+              }
+            }
+            await w.shot(`layout-${theme}-${width}-reader`);
+            await w.P(() => { window.setReadingScript('kanji'); window.readingBack(); window.showScreen('stats'); });
+            await w.wait(300);
+            if ((await over()) > 1) bad.push(`${theme} statisztika`);
+          }
+          return { ok: !bad.length, detail: bad.join('; ') };
+        } finally {
+          await w.ctx.close();
+        }
+      });
+    }
+  }
+
   /* ── 4. Tanulás ────────────────────────────────────── */
   if (section('learn', '4. Tanulás (Kezdőlap, Tudom, mentés, Kilépés)')) {
     const t = await mainTab();
@@ -1223,10 +1354,11 @@ async function main() {
       await click(t, '.app-header .logo', 300);
       return { ok: (await t.screen()) === 'home', detail: await t.screen() };
     });
-    const AREAS = [['english', 'english', 'Angol', 'Szókincs'], ['japanese', 'japanese', 'Japán', 'Szókincs'], ['japanese', 'kanji', 'Japán', 'Kandzsi'], ['japanese', 'radicals', 'Japán', 'Radikál'], ['japanese', 'kana', 'Japán', 'Kana']];
+    const AREAS = [['english', 'english', 'Angol', 'Szókincs'], ['japanese', 'japanese', 'Japán', 'Szókincs'], ['japanese', 'kanji', 'Japán', 'Kandzsi'], ['japanese', 'radicals', 'Japán', 'Radikál'], ['japanese', 'kana', 'Japán', 'Kana'], ['japanese', 'reading', 'Japán', 'Olvasás']];
     for (const [lang, area, langLabel, areaLabel] of AREAS) {
       // V13.174: az alsó menü a fő képernyők (japán szókincsnél a Modulok is), a Profil a fejléc fiókgombjáról
-      const screens = area === 'japanese' ? ['home', 'dashboard', 'modules', 'stats'] : ['home', 'dashboard', 'stats'];
+      // V13.176: az Olvasmányok területen nincs Gyakorlás
+      const screens = area === 'japanese' ? ['home', 'dashboard', 'modules', 'stats'] : area === 'reading' ? ['home', 'stats'] : ['home', 'dashboard', 'stats'];
       await check(`${langLabel} · ${areaLabel}: a fejléccel megnyílik, ${screens.length} fő képernyő az alsó menüből, a Profil a fejlécből`, async () => {
         if ((await v()).lang !== langLabel) { await click(t, '#lang-pick', 300); await click(t, `.nav-lang[data-lang="${lang}"]`, 500); }
         if ((await v()).area !== areaLabel) { await click(t, '#area-pick', 300); await click(t, `.area-card[data-area="${area}"]`, 500); }

@@ -107,3 +107,29 @@ it('a zászlók helyiek: a flagcdn.com kérését a service worker nem veszi át
   expect(html).toMatch(/<symbol id="flag-gb"/);
   expect(html).not.toMatch(/flagcdn/i);
 });
+
+// V13.176: az olvasmányok indexe és modulja az előtöltésben; a szövegek (reading/<id>.json?v=…) a leckékkel
+// közös, cache-first tárba kerülnek (offline olvasható, ami egyszer letöltődött), a js/reading/ modulok nem.
+it('az olvasmányok: az index előtöltve, a szöveg a leckék tárába kerül, a modul a statikus tárba', async () => {
+  expect(local).toEqual(expect.arrayContaining(['reading_index.js', 'js/reading/text.js', 'js/reading/store.js', 'js/reading/views.js']));
+  const vm = await import('node:vm');
+  const handlers = {};
+  const opened = [];
+  const ctx = {
+    self: { addEventListener: (type, fn) => { handlers[type] = fn; }, location: { origin: 'https://nokedli25ttv.github.io' } },
+    caches: { match: () => Promise.resolve(undefined), open: name => { opened.push(name); return Promise.resolve({ match: () => Promise.resolve(undefined), put: () => Promise.resolve(), keys: () => Promise.resolve([]), delete: () => Promise.resolve() }); } },
+    fetch: () => Promise.resolve(new Response('{}')), URL, Request, Response, Headers, console
+  };
+  vm.runInNewContext(src, ctx);
+  const courseCache = /const COURSE_CACHE = '([^']+)'/.exec(src)?.[1];
+  const run = async url => {
+    opened.length = 0;
+    let p = null;
+    handlers.fetch({ request: { method: 'GET', url, mode: 'cors', destination: '', headers: new Headers() }, respondWith: r => { p = r; } });
+    await p;
+    return [...opened];
+  };
+  const app = 'https://nokedli25ttv.github.io/LexiLearn/';
+  expect(await run(`${app}reading/n5-ame-no-hi.json?v=abc`)).toEqual([courseCache]);
+  expect(await run(`${app}js/reading/views.js?v=13.176`)).not.toContain(courseCache);
+});

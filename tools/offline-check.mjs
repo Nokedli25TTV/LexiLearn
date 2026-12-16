@@ -6,14 +6,16 @@
 //   1. Online, tiszta profillal: a service worker települ, átveszi az oldalt, és az előtöltési lista (sw.js,
 //      STATIC_ASSETS) minden fájlja a gyorsítótárban van.
 //   2. Első offline kör, csak az app héjával: a helyi szerver leáll, a böngésző offline módba kerül, újratöltés.
-//      Az öt tanulási terület (Angol, Szókincs, Kandzsi, Radikál, Kana) és a fő képernyők megnyílnak, egy megtanult
-//      kártya offline elmentődik, és egy újabb offline újratöltés után is megvan. A még le nem töltött lecke helyett
-//      hibaüzenet jön, az app nem omlik össze.
+//      A hat tanulási terület (Angol, Szókincs, Kandzsi, Radikál, Kana, V13.176-tól Olvasmányok) és a fő képernyők
+//      megnyílnak, egy megtanult kártya offline elmentődik, és egy újabb offline újratöltés után is megvan. A még le nem
+//      töltött lecke és olvasmány helyett hibaüzenet jön, az app nem omlik össze.
 //   3. Újra online: a szokásos használat letölti a menet közben töltődő adatokat (az első megnyitott lecke az összes
-//      leckét, a modulok a mondataikat, az első kandzsi kártya a vonássorrendet, a Kana mód a kanák vonásait).
+//      leckét, a modulok a mondataikat, az első kandzsi kártya a vonássorrendet, a Kana mód a kanák vonásait, az
+//      Olvasmányok könyvtára mind a hat szöveget).
 //   4. Második offline kör: a lecke, a modulok körei, a dolgozat és a vonássorrend hálózat nélkül is megy; V13.172: a
 //      félbehagyott kör (a Mondat-Mester és a lecke köre) offline újratöltés után is folytatható; V13.175: a félbehagyott
-//      Lecke-zárás is, a lecke oldaláról, ugyanannál a kérdésnél.
+//      Lecke-zárás is, a lecke oldaláról, ugyanannál a kérdésnél; V13.176: egy olvasmány offline végigolvasható (Kana
+//      nézet, fejezetek, Elolvastam), és az eredmény offline újratöltés után is megvan.
 //
 // A külső szolgáltatások (kiejtés: Google TTS; felhő: Firebase; betűk: Google Fonts) offline nem érhetők el. Ezeket a
 // jelentés külön sorolja, és nem számítanak hibának. Az app saját hibája: kezeletlen kivétel, konzolhiba, a saját
@@ -52,7 +54,7 @@ let step = '';
 let expectLocalFail = null; // a szándékosan offline kért, még le nem töltött fájl (a hibaüzenet ellenőrzése)
 // Az első offline körben a menet közben töltődő tartalom (leckék, a modulok mondatai, vonássorrend) még nincs meg: ha
 // az app a háttérben kéri, az nem hiba, csak feljegyezzük
-const ON_DEMAND = /^(?:course|mondat|kanjivg)\//;
+const ON_DEMAND = /^(?:course|mondat|kanjivg|reading)\//;
 let onDemandMissing = null; // fájl → kérések száma (csak az első offline körben)
 
 function note(kind, text) {
@@ -195,13 +197,16 @@ async function main() {
     { lang: 'japanese', area: 'japanese', label: 'Japán · Szókincs' },
     { lang: 'japanese', area: 'kanji', label: 'Japán · Kandzsi' },
     { lang: 'japanese', area: 'radicals', label: 'Japán · Radikál' },
-    { lang: 'japanese', area: 'kana', label: 'Japán · Kana' }
+    { lang: 'japanese', area: 'kana', label: 'Japán · Kana' },
+    { lang: 'japanese', area: 'reading', label: 'Japán · Olvasás' }
   ];
   const LANG_LABEL = { english: 'Angol', japanese: 'Japán' };
-  const AREA_LABEL = { english: 'Szókincs', japanese: 'Szókincs', kanji: 'Kandzsi', radicals: 'Radikál', kana: 'Kana' };
+  const AREA_LABEL = { english: 'Szókincs', japanese: 'Szókincs', kanji: 'Kandzsi', radicals: 'Radikál', kana: 'Kana', reading: 'Olvasás' };
   const MAIN = [['home', 'Kezdőlap'], ['dashboard', 'Gyakorlás'], ['stats', 'Statisztika'], ['profile', 'Profil']];
   // V13.174: japán szókincsnél a Modulok is az alsó menüben
-  const mainOf = area => (area === 'japanese' ? [MAIN[0], MAIN[1], ['modules', 'Modulok'], ...MAIN.slice(2)] : MAIN);
+  // V13.176: az Olvasmányok területen nincs Gyakorlás
+  const mainOf = area => (area === 'japanese' ? [MAIN[0], MAIN[1], ['modules', 'Modulok'], ...MAIN.slice(2)] : area === 'reading' ? MAIN.filter(([s]) => s !== 'dashboard') : MAIN);
+  const rdState = id => P(i => window.appData.japanese.globalStats.reading?.texts?.[i] || null, id);
 
   /* ── 1. Online: telepítés ──────────────────────────── */
   phase = '1. Online, telepítés';
@@ -291,6 +296,21 @@ async function main() {
     return { ok: ok === false && msg, detail: `indult: ${ok}, üzenet: ${st.reader || st.toast}` };
   });
 
+  await check('a még le nem töltött olvasmány: üzenet és vissza gomb, az app nem omlik össze', async () => {
+    expectLocalFail = /^reading\//;
+    await goArea('reading');
+    await page.click('[data-text="n5-ame-no-hi"]');
+    await wait(800);
+    const st = await P(() => ({ screen: document.body.dataset.screen, msg: document.querySelector('#reader-root .rd-error')?.innerText.replace(/\s+/g, ' ').trim() || '' }));
+    await snap('offline-reading-missing');
+    await page.click('#reader-root .rd-error .btn-quiet');
+    await wait(400);
+    const back = await P(() => document.body.dataset.screen);
+    await goArea('japanese');
+    expectLocalFail = null;
+    return { ok: st.screen === 'reader' && /még nincs letöltve/.test(st.msg) && back === 'home', detail: `${st.screen}: ${st.msg}; vissza: ${back}` };
+  });
+
   if (onDemandMissing.size) console.log(`  (még le nem töltött tartalom, a háttérben kérve: ${[...onDemandMissing.keys()].join(', ')})`);
   const pendingInfo = [...onDemandMissing.keys()];
   onDemandMissing = null;
@@ -334,6 +354,15 @@ async function main() {
     const files = (await cacheKeys(KANJIVG_CACHE)).map(u => u.split('/kanjivg/')[1]).sort();
     await goArea('japanese');
     return { ok: want.every(f => files.includes(f)), detail: files.join(', ') };
+  });
+
+  await check('az Olvasmányok könyvtára online letölti mind a hat szöveget (offline olvasáshoz)', async () => {
+    await goArea('reading');
+    const total = await P(() => document.querySelectorAll('#reading-home .rd-row').length);
+    await until(async ([n, want]) => (await (await caches.open(n)).keys()).filter(r => /\/reading\/[\w-]+\.json/.test(r.url)).length >= want, [COURSE_CACHE, total], 60000);
+    const have = (await cacheKeys(COURSE_CACHE)).filter(u => /\/reading\/[\w-]+\.json/.test(u)).length;
+    await goArea('japanese');
+    return { ok: total === 6 && have === total, detail: `${have}/${total} olvasmány` };
   });
 
   /* ── 4. Második offline kör: a letöltött tartalom ──── */
@@ -457,6 +486,24 @@ async function main() {
     };
   });
   await P(() => { if (document.querySelector('.gr-reader.open')) window.closeGrammar(); if (document.body.classList.contains('mode-kana')) window.setMode('japanese'); window.showScreen('home'); });
+  await check('olvasmány offline: Kana nézet, három fejezet, Elolvastam; offline újratöltés után Elolvasva', async () => {
+    await goArea('reading');
+    await page.click('[data-text="n4-yama-no-ue-no-mise"]');
+    await wait(600);
+    await page.click('#reader-root .rd-tools .segmented button:nth-child(2)');
+    await wait(200);
+    const kana = await P(() => document.querySelector('#rd-c1-p1 .rd-ja')?.textContent || '');
+    for (let i = 0; i < 2; i++) { await page.click('#reader-root .rd-next'); await wait(300); }
+    await page.click('#reader-root .rd-done');
+    await wait(1200);
+    await reloadOffline();
+    const st = await rdState('n4-yama-no-ue-no-mise');
+    const status = await P(() => document.querySelector('[data-text="n4-yama-no-ue-no-mise"] .rd-status')?.textContent.trim() || '');
+    await snap('offline-reading-done');
+    await P(() => window.setReadingScript('kanji'));
+    await goArea('japanese');
+    return { ok: kana.startsWith('なつやすみに、') && st?.s === 'done' && st.n === 1 && status === 'Elolvasva', detail: `${kana.slice(0, 20)}; ${JSON.stringify(st)}; ${status}` };
+  });
   await check('a vonássorrend offline is megvan (kandzsi és kana)', () => P(async () => {
     const get = async f => { const r = await fetch(`kanjivg/${f}.json`); return r.ok ? r.json() : null; };
     const [n5, kana] = [await get('n5'), await get('kana')];
