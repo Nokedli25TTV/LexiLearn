@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { checkText } from './lib.mjs';
 const base = JSON.parse(readFileSync(new URL('reading/n5-ame-no-hi.json', import.meta.url), 'utf8'));
 const clone = () => JSON.parse(JSON.stringify(base));
+const yama = () => JSON.parse(readFileSync(new URL('reading/n4-yama-no-ue-no-mise.json', import.meta.url), 'utf8'));
 const cases = {
   'elírt olvasat (電車[でんさ])': t => { t.chapters[0].paras[0].w[14] = '電車[でんさ]'; },
   'szint feletti kandzsi (駅 N4 egy N5 szövegben)': t => { t.chapters[0].paras[0].w[10] = '駅[えき]'; },
@@ -15,11 +16,13 @@ const cases = {
   'ismétlődő bekezdés-azonosító': t => { t.chapters[0].paras[1].id = 'p1'; },
   'hiányzó fordítás': t => { t.chapters[0].paras[2].hu = ''; },
   'rossz műfaj': t => { t.type = 'poem'; },
-  'túl sok szómagyarázat': t => { t.gloss = { ...t.gloss, かさ: 'esernyő', えき: 'állomás', あさ: 'reggel', まど: 'ablak' }; }
+  'túl sok szómagyarázat': t => { t.gloss = { ...t.gloss, かさ: 'esernyő', えき: 'állomás', あさ: 'reggel', まど: 'ablak' }; },
+  // a jelentés-ellenőrzés nyomán (2026-12-16): a kana alapú szintellenőrzés ezt átengedné (おく = letesz, 21. lecke)
+  'nem tanított jelentés szómagyarázat nélkül (おく, yama)': () => { const t = yama(); delete t.gloss['おく']; return t; }
 };
 let ok = 0;
 for (const [name, fn] of Object.entries(cases)) {
-  const t = clone(); fn(t);
+  let t = clone(); t = fn(t) || t;
   const r = checkText(t);
   console.log(`${r.errors.length ? 'jelzi  ' : 'NEM JELZI'}  ${name}${r.errors.length ? ': ' + r.errors[0].slice(0, 90) : ''}`);
   if (r.errors.length) ok++;

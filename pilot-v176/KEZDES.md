@@ -7,7 +7,7 @@
 - A projekt a LexiLearn: japántanuló PWA, vanilla JS, magyar felülettel. Repó: Nokedli25TTV/LexiLearn. Fejlesztői ág: `claude/sleepy-sagan-j4wubn`.
 - Kiadott verzió: V13.175.1. A main a `cac8cf14fc247b0869769b18299eeff1b35aa0eb` commiton áll. A main CI és a Pages zöld, az élő oldal a 13.175.1-et szolgálja ki. A fejlesztői ágon ezen felül egy commit van: ez a pilotmappa.
 - Ütemterv: V13.176.0 Olvasmányok (alapok), V13.177.0 interaktív olvasás, V13.178.0 hosszabb szövegek és tartalombővítés.
-- A V13.176.0 hat pilot szövege (3 N5, 3 N4) a LexiLearn repó `pilot-v176/` mappájában van, csak a fejlesztői ágon. A felhasználó 2026-12-16-án engedte, hogy a pilot ide kerüljön; a mainen nincs. A japán anyanyelvi lektor mind a hatot jóváhagyta, a két tanulói próba lezárult. Most a felhasználó döntésére várunk (4. pont).
+- A V13.176.0 hat pilot szövege (3 N5, 3 N4) a LexiLearn repó `pilot-v176/` mappájában van, csak a fejlesztői ágon. A felhasználó 2026-12-16-án engedte, hogy a pilot ide kerüljön; a mainen nincs. A japán anyanyelvi lektor mind a hatot jóváhagyta, a két tanulói próba lezárult. A három nyitott kérdést a felhasználó 2026-12-16-án jóváhagyta, a javítás elkészült (pilot-allapot.md, napló); most a hat pilot végleges jóváhagyására várunk (5.8 pont).
 
 ## 2. Mit olvass el, ebben a sorrendben
 
@@ -35,7 +35,7 @@ pilot-v176/                   a LexiLearn repóban, csak a fejlesztői ágon
   tanuloi-eredmeny-n4.txt
   lecke-igeny.mjs
   jelentes-szures.mjs
-  jelentes-szures.txt         a jelentes-szures.mjs kimenete (326 sor, ebből 314 szósor)
+  jelentes-szures.txt         a jelentes-szures.mjs kimenete (a három szómagyarázat óta 323 sor, ebből 311 szósor)
   pilot/
     FROZEN.sha256
     lib.mjs

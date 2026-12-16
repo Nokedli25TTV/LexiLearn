@@ -33,6 +33,18 @@ export const LESSON_EXCEPTIONS = {
   つもり: { lesson: 14, why: '～つもりです, a 14. lecke nyelvtani pontja' },
   つぎ: { lesson: 21, why: '次に (21. lecke; a szólistában つぎに)' }
 };
+/* Nem tanított jelentések (jelentés-ellenőrzés, 2026-12-13; döntés 2026-12-16).
+   A vocabLevel a kana alapján keres, így egy nem tanított szó, amelynek ugyanaz a kanája, mint egy
+   tanítottnak, a tanított szó leckéje alapján átmenne. Az itt felsorolt kanaszavaknak van leckében
+   nem tanított jelentése: szómagyarázat nélkül hiba. Ha a szöveg a tanított jelentésben használja,
+   a SENSE_EXCEPTIONS-be kell szövegenkénti, indokolt kivétel. */
+export const UNTAUGHT_SENSES = {
+  いつか: { taught: 'ötödike, öt nap (5. lecke)', untaught: 'egyszer, valamikor' },
+  なくなる: { taught: 'eltűnik, megsemmisül (25. lecke)', untaught: 'meghal (亡くなる)' },
+  おく: { taught: 'letesz (21. lecke)', untaught: 'valaminek a belső, hátsó része (奥)' }
+};
+// szöveg-azonosító → { kana: indoklás }; jelenleg egyik szöveg sem használja a tanított jelentést
+export const SENSE_EXCEPTIONS = {};
 const lessonLv = l => (l <= 24 ? 1 : l <= 48 ? 2 : 9);
 export function vocabLevel(lemma) {
   const l = LESSON.get(lemma) ?? LESSON_EXCEPTIONS[lemma]?.lesson;
@@ -130,7 +142,7 @@ export function checkText(t) {
   const chIds = new Set();
   let words = 0;
   const contentSet = new Set(), glossedSet = new Set();
-  const kanjiSet = new Set(), bad = { level: [], reading: [], loose: [], vocab: [] };
+  const kanjiSet = new Set(), bad = { level: [], reading: [], loose: [], vocab: [], sense: [] };
   const texts = [t.title, ...t.chapters.flatMap(c => [c.title || '', ...c.paras.flatMap(p => p.w.map(surf))])];
   for (const s of texts) {
     const loose = s.replace(RUBY, '').match(/[㐀-鿿々]/g); if (loose) bad.loose.push(s);
@@ -160,6 +172,7 @@ export function checkText(t) {
         const v = vocabLevel(lemma);
         const g = t.gloss?.[kanjiView(s)] || t.gloss?.[lemma];
         if (g) { glossedSet.add(lemma); continue; }
+        if (UNTAUGHT_SENSES[lemma] && !SENSE_EXCEPTIONS[t.id]?.[lemma]) bad.sense.push(`${kanjiView(s)}→${lemma} (${c.id}/${p.id}; a lecke: ${UNTAUGHT_SENSES[lemma].taught})`);
         if (!v || v.lv > lvl) bad.vocab.push(`${kanjiView(s)}→${lemma} (${v ? `${v.lesson}. lecke` : 'nincs leckében'})`);
       }
     }
@@ -168,6 +181,7 @@ export function checkText(t) {
   if (bad.level.length) errors.push(`szint feletti kandzsi: ${[...new Set(bad.level)].join(' ')}`);
   if (bad.reading.length) errors.push(`nem levezethető olvasat: ${[...new Set(bad.reading)].join(' ')}`);
   if (bad.vocab.length) errors.push(`a szint leckéiben nincs, szómagyarázat nélkül: ${[...new Set(bad.vocab)].join(' ')}`);
+  if (bad.sense.length) errors.push(`nem tanított jelentés lehet, szómagyarázat vagy indokolt kivétel nélkül: ${[...new Set(bad.sense)].join(' ')}`);
   const content = contentSet.size, glossed = glossedSet.size;
   const share = content ? glossed / content : 0;
   if (share > 0.1) errors.push(`gloss aránya ${Math.round(share * 100)}% (legfeljebb 10%)`);

@@ -10,6 +10,8 @@
 @gloss 母 = anya (a saját anyám)
 @gloss おばあちゃん = nagyi
 @gloss いらっしゃい = Jó napot, jöjjön csak (üdvözlés boltban)
+@gloss なくなる = meghal, elhunyt
+@gloss おく = valaminek a belső, hátsó része
 # c1 | 山[やま]のむらへ | A hegyi faluba
 p1: 夏休[なつやす]み に 、 ユキ さん は 一人[ひとり] で バス に のりました{のる} 。
 = A nyári szünetben Juki egyedül felszállt egy buszra.

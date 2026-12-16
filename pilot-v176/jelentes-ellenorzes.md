@@ -1,6 +1,6 @@
 # Jelentés-ellenőrzés (1. szint, utólag, 2026-12-13)
 
-Kiváltó ok: az N4-es tanuló a yama c2/p2 「しろい かみ」 kifejezésnél jelezte, hogy a かみ több jelentésű. Ennek nyomán mind a hat szöveg minden tartalmi szavát (326 sor, jelentes-szures.mjs → jelentes-szures.txt) összevetettem azzal a jelentéssel, amelyet a lecke tanít.
+Kiváltó ok: az N4-es tanuló a yama c2/p2 「しろい かみ」 kifejezésnél jelezte, hogy a かみ több jelentésű. Ennek nyomán mind a hat szöveg minden tartalmi szavát (jelentes-szures.mjs → jelentes-szures.txt; a lista 326 sor, ebből 314 szósor) összevetettem azzal a jelentéssel, amelyet a lecke tanít.
 
 ## Az ellenőrző hiánya
 
@@ -18,7 +18,7 @@ A felhasználó 3. szabálya szerint („Ha nincs megfelelő leckéhez rendelve,
 
 Mindhárom helyet megértették a tanulók (tomo 4. kérdés, yama 1. kérdés, a yama c3/p1 „igen”); ez nem tanulói hiba, hanem szintszabály-sértés, amelyet az ellenőrző nem vett észre.
 
-## Javaslat (döntésre vár)
+## Javaslat (jóváhagyva 2026-12-16, beépítve)
 
 Szómagyarázat (a japán szöveg és a fordítás nem változik):
 - n5-atarashii-tomodachi: いつか: egyszer, valamikor (a jövőben)

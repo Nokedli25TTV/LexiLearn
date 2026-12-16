@@ -44,7 +44,7 @@ A kandzsi megjegyzésben szereplő 住所 nem fordul elő a kandzsi nézetben (o
 - Bizonyított félreértés nincs; a japán szövegen változtatást nem javaslok.
 - A ほん や tagolást a tanuló kifejezetten hasznosnak találta; a はは は elsőre furcsa, összességében segített. A tagolási döntés marad.
 - A gépi előszűrés a かみ-t nem jelezte, mert az app szólistájában csak egy かみ van (haj); a 紙 a kandzsitananyagból ismert. Az előszűrés csak a szólistákat ismeri.
-- A tanuló kérdésére adott válaszok mellett a 1. szintű utólagos jelentés-ellenőrzés három, leckében nem tanított jelentést talált (なくなる „meghal”, おく „belső rész”, és az N5-ös tomóban いつか „valamikor”); lásd jelentes-ellenorzes.md.
+- A tanuló kérdésére adott válaszok mellett az 1. szintű utólagos jelentés-ellenőrzés három, leckében nem tanított jelentést talált (なくなる „meghal”, おく „belső rész”, és az N5-ös tomóban いつか „valamikor”); lásd jelentes-ellenorzes.md.
 
 ## A V13.177 (interaktív olvasás) bemeneti listájára
 
