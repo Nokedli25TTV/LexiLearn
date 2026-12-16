@@ -166,6 +166,8 @@ ide is kerüljön egy lépés.
 | `sw.js` | service worker (offline gyorsítótár) |
 | `kanjivg/n5.json` … `n1.json` | a kandzsik vonássorrendje (KanjiVG), JLPT-szintenként; a `tools/build-kanjivg.mjs` állítja elő |
 | `kanjivg/kana.json` | V13.140: a kanák vonássorrendje (KanjiVG r20250816): a 142 egyjegyű hiragana és katakana, és az összevont hangok kis ゃゅょ / ャュョ jele (46 KB); a `tools/build-kana-strokes.mjs` állítja elő |
+| `js/reading/` | V13.176: az Olvasmányok terület: a megjelenítés tiszta függvényei (`text.js`: kandzsi és kana nézet, a kana tagolása, terjedelem), a haladás és a beállítások ellenőrzött olvasása és mentése (`store.js`), a könyvtár, az olvasó és a statisztika (`views.js`) |
+| `reading-src/*.txt`, `reading/<id>.json`, `reading_index.js` | V13.176: az olvasmányok jegyzet-forrása (szerkesztendő), a belőle generált szövegek (az olvasó tölti le) és az indexük (indításkor töltődik, `READING_INDEX`); a `tools/build-reading.mjs` állítja elő, a szintek ellenőrzése a `tools/reading-lib.mjs` |
 | `js/features/strokes.js` | vonássorrend a tanuló / ismétlő kártya hátoldalán (lusta betöltés, rajzolás, újrajátszás) |
 | `word_notes.js` | a japán szavak kézzel írt tudnivalói (`WORD_NOTES`, kana szerint: `pos`, `use`, `watch`, `rel`), klasszikus script, mind a 48 Dekiru-leckéhez (1. könyv: 1–24., 2. könyv: 25–48., tíz adagban) és az alapszótár szavaihoz, az N3 szókincshez témakörönként (1–2. adag: az összes ige, 3. adag: a melléknevek, 4. adag: a határozószók és kötőszók, 5. adag: a jövevényszavak, 6. adag: munka és gondolkodás, 7. adag: tárgyak és iskola, 8. adag: társadalom, gazdaság, kommunikáció, 9. adag: természet, időjárás, állatok, idő, 10. adag: ételek, egészség, testrészek, 11. adag: érzelmek, kapcsolatok, emberek, kultúra, 12. adag: helyek, közlekedés, utazás, irányok, 13. adag: mindennapi élet, bolt, szórakozás, sport, udvariasság, színek és a maradék; ezzel az N3 szókincs teljes); a `tests/word-notes.test.js` ellenőrzi |
 | `js/features/word-info.js` | szómagyarázat: „i” gomb a kártyák hátoldalán, a Figyelj sor, a hibás válasz utáni magyarázat és az alulról nyíló lap (`openWordInfo`) |
@@ -467,6 +469,53 @@ vár („W szó”), Lezárva. A kör vége a részkör, az első felmérés, a 
 mérő `#re-count`, a hibák címe, a gombok). A Kezdőlap, a Modulok kártyája, a Statisztika, a lecke menüje és a lecke
 állapota blokk a folyamatban lévő zárást is jelzi. Teszt: `tests/lesson-test-run.test.js`, `tests/lesson-test.test.js`,
 `tests/streak-restore.test.js`; böngészőben a 3e csoport, offline a 4. kör.
+
+### Olvasmányok (V13.176)
+
+A japán nyelv hatodik területe (`MODES` nem tartalmazza, a `LANG_AREAS.japanese` igen; a fejlécben „Olvasás”, a
+terület oldalán „Olvasmányok”). Olvasmányok módban (`body.mode-reading`) a Kezdőlap a könyvtár (`#reading-home`), a
+Statisztika az olvasás haladása (`#reading-stats`), az olvasó a `#screen-reader` alképernyő (szülője a Kezdőlap). A
+Gyakorlás és a Modulok itt nincs: az alsó menüben csak a Kezdőlap és a Statisztika, a `showScreen` a Gyakorlás és a
+körök képernyőiről (`READING_HIDDEN`) a Kezdőlapra visz, és az olvasó más módban nem nyílik meg. A Profil szavas
+beállításai és a félbehagyott kör sávja rejtve.
+
+**Szövegek.** A forrás a `reading-src/<n>-<szint>-<név>.txt` jegyzet (fejléc `@id`, `@type` story / news / serial,
+`@jlpt`, `@title`, `@titleHu`, `@lead`, `@gloss szó = magyarázat`; fejezet `# c1 | cím | magyar cím`; bekezdés
+`p1: egység egység …` szóközzel tagolva, a ragozott alak mögött `{szótári alak}`, szám és számláló mögött `{#}`; alatta
+`= magyar fordítás`). A `node tools/build-reading.mjs` ellenőriz és ír: a `reading/<id>.json` (rögzített mezősorrend,
+LF) és a `reading_index.js` (`{ id, type, jlpt, title, titleHu, lead, words, kanji, h, ch: [{ id, title?, titleHu?,
+words, paras }], ks? }`; `h` a JSON kivonata, `ks` a kana nézet egyértelműsítő szóközei). Hibás szövegnél nem ír.
+
+**Szintszabály** (`checkText`, a felhasználó szabályai szerint): a kandzsi a szöveg szintjén vagy alatta (a
+kandzsi-adat JLPT-szintje szerint), az olvasat a kandzsi olvasataiból levezethető (vagy indokolt kivétel); a szó
+szintje az első kifejezett tanítási helyéé (Dekiru 1. könyv: N5, 2. könyv: N4; a JLPT-címke nem számít, és nem is
+törlődik); leckéhez nem rendelt szó csak szómagyarázattal vagy leckére hivatkozó kivétellel (`LESSON_EXCEPTIONS`)
+szerepelhet. A tanítottól eltérő jelentésű szónál (`UNTAUGHT_SENSES`: いつか, なくなる, おく) szómagyarázat vagy
+indokolt kivétel (`SENSE_EXCEPTIONS`) kell. A szómagyarázatok aránya a különböző tartalmi szavak legfeljebb 10%-a.
+Új szövegnél a `node tools/reading-senses.mjs` listáját (minden magyarázat nélküli szó a tanított jelentéseivel) kézzel
+át kell nézni. A pilot (szövegek, tanulói próbák, jelentések) a `4226c40` commitban, a `pilot-v176/` mappában maradt meg.
+
+**Megjelenítés.** A szóegység `"今日[きょう]"`, `"は"`, `["まっていました","まつ"]` vagy írásjel. A kandzsi nézet a
+zárójelek nélküli szöveg, szóköz nélkül; a kana nézet a zárójelek olvasata, mondatrészenként szóközzel (`kanaText`: a
+partikula és a segédszó a szóhoz tapad, írásjel és idézőjel mellett nincs szóköz), ahol a tapadás más szót adna (はは は,
+ほん や), ott az index `ks` listája szerint külön. A kana nézet csak szóköznél és írásjel után törik (`keep-all`,
+`<wbr>`), a túl hosszú rész a sor szélén. A magyarázott szó pontozott aláhúzással, a magyarázat a fejezet végén.
+
+**Tárolás.** A haladás a japán `globalStats.reading`-ben (a felhővel szinkronizál, a konzisztenciát, a napi penzumot és
+a naplót nem érinti): `{ v: 1, texts: { id: { s: 'progress' | 'done', c, p, t, d?, n } }, last }`. A beállítások a
+`practiceOptions.reading`-ben (`script` kanji / kana, alapból kanji; `tr` a fordítás mindenhol; `level` all / N5 / N4),
+nem szinkronizált. Olvasáskor minden ellenőrzött: ismeretlen szöveg nem jelenik meg, de nem törlődik; ismeretlen
+fejezetnél a szöveg, ismeretlen bekezdésnél a fejezet eleje jön; hibás nap, szám vagy állapot helyett az alapérték; a
+sérült `reading` objektum helyett üres. A mentett mód (`lastMode`) is ellenőrzött: csak ismert mód, különben angol. A
+pozíció fejezetváltáskor, görgetés után (1 mp), a lap elhagyásakor és képernyőváltáskor mentődik; a befejezett szöveg
+befejezett marad, újranyitva az elejéről indul.
+
+**Offline.** A `reading_index.js` és a `js/reading/` az előtöltésben; a szövegek a leckék cache-first tárába
+(`COURSE_CACHE`) kerülnek a pontos URL-lel (`?v=h`). Online a könyvtár első megnyitása után mind a hat szöveg a
+háttérben letöltődik; a még le nem töltött szöveg offline üzenetet és vissza gombot ad. Teszt:
+`tests/reading-text.test.js` (a kana tagolás 16 esete), `tests/reading-data.test.js` (ellenőrzés, frissesség, a
+jóváhagyott szövegek kivonata, a 13 + 3 mutációs eset), `tests/reading-area.test.js`; böngészőben a 3f csoport, offline
+a 2. és a 4. kör.
 
 ### Kiadás
 
