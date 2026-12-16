@@ -1,15 +1,16 @@
-# V13.176.0 Olvasmányok – műszaki terv (jóváhagyásra, 2026-12-13)
+# V13.176.0 Olvasmányok – műszaki terv (jóváhagyásra, frissítve 2026-12-16)
 
-Állapot: V13.175.0 élesítve, main = dev = 5923366, a main Ellenőrzés és a Pages zöld.
-Sorrend (a felhasználó döntése, 2026-12-13): 1. a nyelvi lektorálás lezárása, 2. a tanulói próba eredményeinek feldolgozása, 3. a szövegek javítása és a gépi ellenőrzés újrafuttatása, 4. a hat pilot végleges jóváhagyása, 5. csak ezután a V13.176.0 fejlesztése. A repóhoz addig nem nyúlunk; minden a scratchpadben. A V13.175.1 csomagfrissítés (dec. 15.) külön feladat, ettől független.
+Állapot (2026-12-16): V13.175.1 élesítve, main = cac8cf1; a fejlesztői ágon (claude/sleepy-sagan-j4wubn) ezen felül csak a pilot-v176/ mappa (5b4e97f, de9d2e7). A main Ellenőrzés és a Pages zöld. A hat pilot szöveget a felhasználó 2026-12-16-án véglegesen jóváhagyta (pilot-allapot.md). Viszonyítás a fejlesztés előtt: npm run check 920/920, check:browser 87/87, check:offline 58/58.
+Sorrend (a felhasználó döntése, 2026-12-13): 1. a nyelvi lektorálás lezárása, 2. a tanulói próba eredményeinek feldolgozása, 3. a szövegek javítása és a gépi ellenőrzés újrafuttatása, 4. a hat pilot végleges jóváhagyása, 5. csak ezután a V13.176.0 fejlesztése. Az 1–4. lépés kész (2026-12-16). Az alábbi terv a V13.175.1 kódjához igazítva (a hivatkozott függvények és állandók megvannak: state.js LANG_AREAS, MODES, MODE_LABELS; nav.js NAV_AREAS; screens.js applyMode, setMode, showScreen, renderNavBar, NAV_PARENT, MODULE_SCREENS; storage.js savedMode; sw.js COURSE_CACHE; course-text.js RUBY; build-course.mjs mint a build-reading mintája).
 
 ## Felépítés (Kana minta)
 - state.js: appData.reading = createEmptyState() (nincs a MODES-ban: nem mentődik, nem szinkronizál), LANG_AREAS.japanese += 'reading', MODE_LABELS.reading.
-- nav.js: NAV_AREAS.reading { name: 'Olvasmányok', short: 'Olvasás', desc: 'Történetek és hírek', glyph: '本', ja: true }; a fejléc a short-ot mutatja.
-- screens.js: mode-reading body osztály; SCREENS.reader = 'screen-reader'; NAV_PARENT.reader = 'home'; renderNavBar: Gyakorlás is rejtve olvasás módban; showScreen: dashboard és modul-képernyők → home; setMode: reader képernyőről más területre → home.
+- nav.js: NAV_AREAS.reading { name: 'Olvasmányok', short: 'Olvasás', desc: 'Történetek és hírek', glyph: '本', ja: true }; a fejléc a short-ot mutatja. A japán területválasztóban öt kártya lesz (Szókincs, Kandzsi, Radikál, Kana, Olvasmányok).
+- Terület, nem modul: a V13.174 óta van Modulok képernyő, de az olvasmányoknak saját Kezdőlapja (könyvtár) és Statisztikája van, mint a Kanának, ezért a terv terület marad (döntési pont 4).
+- screens.js: mode-reading body osztály; SCREENS.reader = 'screen-reader'; NAV_PARENT.reader = 'home'; renderNavBar: olvasás módban a Gyakorlás is rejtve (a Modulok a V13.174 óta úgyis csak japán szókincsnél látszik), így két menüpont marad (Kezdőlap, Statisztika), a --nav-n ebből számol; showScreen: dashboard és modul-képernyők → home; setMode: reader képernyőről más területre → home.
 - habit/home.js → renderReadingHome; stats/view.js → renderReadingStats; library/list.js renderDashboard korai return; profile.js data-word-setting rejtve; practice/resume.js kártya rejtve.
 - storage.js: savedMode ellenőrzése (MODES vagy LANG_AREAS.japanese, különben 'english').
-- Új: js/reading/text.js (tiszta), js/reading/store.js, js/reading/views.js; reading_index.js (generált), reading/*.json, tools/build-reading.mjs.
+- Új: js/reading/text.js (tiszta), js/reading/store.js, js/reading/views.js; reading_index.js (generált), reading/*.json (generált), reading-src/*.txt (a szerzői jegyzetek, a forrás; az app nem tölti be), tools/build-reading.mjs, tools/reading-senses.mjs (a jelentés-ellenőrzés listája, a pilot jelentes-szures.mjs-éből).
 - index.html: .reading-view a Kezdőlapon és a Statisztikán, új screen-reader, reading_index.js script; data-registry readingIndex; core/data.js READING_INDEX.
 - sw.js: precache (reading_index.js, js/reading/*), /reading/ a COURSE_CACHE cache-first ágába.
 - style.css: V13.176 OLVASMÁNYOK szakasz. main.js: window exportok.
@@ -35,14 +36,22 @@ N4: 電車の中の手紙 (történet), 図書館、夜九時まで (hír), 山�
 Terjedelem: Rövid ≤ 120, Közepes 121–300, Hosszú > 300 szó.
 
 ## Ellenőrzések
-tests/reading-data.test.js (szerkezet, jelölés, olvasat-levezetés on/kun + rendaku/っ + kivétellista, kandzsiszint, szókincs-szint a leckék szerint vagy gloss ≤ 10%, index friss),
-tests/reading-text.test.js, tests/reading-store.test.js, tests/reading-area.test.js (bootApp), cloud-sync.test.js bővítés, nav-areas.test.js elvárás 5 területre, sw.test.js.
+tests/reading-data.test.js (szerkezet, jelölés, olvasat-levezetés on/kun + rendaku/っ + kivétellista, kandzsiszint, szókincs-szint a leckék szerint vagy gloss ≤ 10%, nem tanított jelentések (UNTAUGHT_SENSES, SENSE_EXCEPTIONS), a reading/*.json friss (a reading-src-ből ugyanez készülne), index friss; a pilot mutate.mjs mind a 13 hibás és 3 helyes esete tesztesetként),
+tests/reading-text.test.js (a pilot segment.test.mjs 16 esete), tests/reading-store.test.js, tests/reading-area.test.js (bootApp), cloud-sync.test.js bővítés, nav-areas.test.js (a japán választó öt kártyája), sw.test.js, version.test.js (13.176).
+Kézi lépés új szövegnél (V13.178-tól): a tools/reading-senses.mjs listájának átnézése, a technikai ellenőrzés kötelező része (döntés 2026-12-16).
 Böngészős 3f reading szakasz; offline lépés; 360/393/768/1280 világos-sötét.
 
 ## Döntési pontok
 1. Fejléc: „Olvasás” (360 px-en az „Olvasmányok” 17 px-szel nem fér el).
 2. Fordítás bekezdésenként, alapból rejtve, „Fordítás” gombbal.
 3. Napi cél / sorozat: nem számít bele.
+4. Terület (a fejléc választójában), nem kártya a Modulok képernyőn (lásd Felépítés).
+5. A szerzői jegyzetek a repóba kerülnek (reading-src/), a reading/*.json ezekből készül; így a V13.178 új szövegei ugyanígy szerkeszthetők és ellenőrizhetők.
+6. A pilot-v176/ mappa sorsa (a GitHub Pages a mainről szolgál ki): javaslat, hogy a V13.176 commitjai előtt egy külön commit törölje a fejlesztői ágról, miután a tartalma átkerült (szövegek: reading-src/, ellenőrzők: tools/ és tests/). Így a mainre és a webhelyre nem kerül; a fejlesztői ág előzményeiben (nyilvános repó) megmarad. A lektori és tanulói anyag (kiértékelések, tanulói lapok) nem kerül át a repóba.
+
+## Sorrend és ellenőrzés
+1. Terv, jóváhagyás. 2. A pilot-v176/ törlése külön commitban (6. döntési pont szerint). 3. Fejlesztés a fejlesztői ágon, adatréteg (build, tesztek) majd felület. 4. npm run check, check:browser, check:offline (új 3f olvasmány-csoport és offline lépés). 5. Commit, push, zöld CI. 6. Magyar jelentés, jóváhagyási kérdés. 7. Csak jóváhagyás után a main előretekerése (git push origin <sha>:main, git ls-remote).
+Verzió: 13.176.0 (új funkció), a kiadás neve V13.176; package.json, package-lock.json (2 hely), index.html ?v=, sw.js CACHE_NAME, js/main.js (2 hely), README jelvény.
 
 ## Minőségbiztosítás (a felhasználó kérése, 2026-12-13)
 Három külön szint: 1. technikai (gépi), 2. nyelvi lektorálás (anyanyelvi), 3. tanulói ellenőrzés (a szint tanulója, gépi előszűréssel).
