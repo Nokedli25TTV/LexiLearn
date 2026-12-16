@@ -1,0 +1,65 @@
+@id n4-yama-no-ue-no-mise
+@type serial
+@jlpt N4
+@title 山[やま]の上[うえ]の小[ちい]さな店[みせ]
+@titleHu Kis bolt a hegy tetején
+@lead Juki elhunyt nagymamája szobájában egy régi levelet talál, rajta egy hegyi bolt nevével. Elutazik, hogy megkeresse.
+@gloss ユキ = Juki (női név)
+@gloss みどり屋 = Midorija (a bolt neve)
+@gloss はるこ = Haruko (női név, Juki nagymamája)
+@gloss 母 = anya (a saját anyám)
+@gloss おばあちゃん = nagyi
+@gloss いらっしゃい = Jó napot, jöjjön csak (üdvözlés boltban)
+@gloss なくなる = meghal, elhunyt
+@gloss おく = valaminek a belső, hátsó része
+# c1 | 山[やま]のむらへ | A hegyi faluba
+p1: 夏休[なつやす]み に 、 ユキ さん は 一人[ひとり] で バス に のりました{のる} 。
+= A nyári szünetben Juki egyedül felszállt egy buszra.
+p2: バス は 町[まち] を 出[で]て{でる} 、 山[やま] の 中[なか] の ほそい 道[みち] を 走[はし]りました{はしる} 。
+= A busz kiért a városból, és keskeny úton haladt a hegyek között.
+p3: ユキ さん の かばん の 中[なか] に は 、 古[ふる]い 手紙[てがみ] が 一通[いっつう]{#} 入[はい]っていました{はいる} 。 去年[きょねん] なくなった{なくなる} おばあさん の へや で 見[み]つけた{みつける} 手紙[てがみ] です 。
+= Juki táskájában egy régi levél lapult. Tavaly elhunyt nagymamája szobájában találta.
+p4: 手紙[てがみ] に は 、 山[やま] の 上[うえ] の 小[ちい]さな 店[みせ] の 名前[なまえ] が 書[か]いてありました{かく} 。 「 みどり屋[や]{みどりや} 」 。
+= A levélen egy kis hegyi bolt neve állt: „Midorija”.
+p5: 「 おばあちゃん は 、 どうして この 店[みせ] を 知[し]っていた{しる} の かな 。 」
+= „Vajon honnan ismerte a nagyi ezt a boltot?”
+p6: バス は 一時間[いちじかん]{#} 走[はし]って{はしる} 、 小[ちい]さな むら に つきました{つく} 。
+= Egy óra múlva a busz megérkezett egy kis faluba.
+p7: 店[みせ] は 、 むら の いちばん 上[うえ] に ありました{ある} 。 古[ふる]い 木[き] の 家[いえ] で 、 入[い]り口[ぐち]{いりぐち} に は 「 みどり屋[や]{みどりや} 」 と 書[か]いてありました{かく} 。
+= A bolt a falu legtetején állt. Régi faház volt, a bejáratánál ez a felirat állt: „Midorija”.
+p8: ユキ さん は 、 ゆっくり ドア を 開[あ]けました{あける} 。
+= Juki lassan kinyitotta az ajtót.
+# c2 | 店[みせ]の主人[しゅじん] | A bolt gazdája
+p1: 店[みせ] の 中[なか] は 思[おも]った{おもう} より 明[あか]るくて{あかるい} 、 古[ふる]い 本[ほん] や 手紙[てがみ] が たくさん ありました{ある} 。
+= A bolt belül világosabb volt, mint gondolta, és rengeteg régi könyv és levél volt benne.
+p2: 「 いらっしゃい 。 」 おく から 、 白[しろ]い かみ の おじいさん が 出[で]てきました{でる} 。
+= „Jó napot, jöjjön csak.” Hátulról egy fehér hajú idős férfi lépett elő.
+p3: 「 この 店[みせ] は 、 ずっと 前[まえ] から ここ に あります{ある} 。 むら の 人[ひと] は 、 みんな ここ で 手紙[てがみ] を 書[か]いて{かく} 、 送[おく]っていました{おくる} 。 」
+= „Ez a bolt már nagyon régóta itt áll. A falu lakói mind itt írták és adták fel a leveleiket.”
+p4: ユキ さん は 、 かべ の 古[ふる]い 写真[しゃしん] を 見[み]つけました{みつける} 。 写真[しゃしん] の 中[なか] で 、 二人[ふたり] の 学生[がくせい] が わらっていました{わらう} 。
+= Juki egy régi fényképet vett észre a falon. A képen két diáklány nevetett.
+p5: 「 左[ひだり] は 、 わたし の 母[はは] です 。 」 おじいさん は しずかに{しずか} 言[い]いました{いう} 。
+= „A bal oldali az édesanyám” mondta csendesen az öregember.
+p6: ユキ さん は 右[みぎ] の 人[ひと] を 見[み]て{みる} 、 びっくりしました{びっくりする} 。 「 これ は 、 そぼ です 。 」
+= Juki a jobb oldali lányra nézett, és meglepődött. „Ez a nagymamám.”
+p7: ユキ さん は かばん から 手紙[てがみ] を 出[だ]しました{だす} 。 「 この 手紙[てがみ] は 、 そぼ の へや に ありました{ある} 。 」
+= Juki elővette a levelet a táskájából. „Ezt a levelet a nagymamám szobájában találtam.”
+p8: おじいさん は 手紙[てがみ] を 読[よ]んで{よむ} 、 目[め] を 大[おお]きく{おおきい} 開[あ]けました{あける} 。 「 はるこ さん の 手紙[てがみ] だ 。 母[はは] と はるこ さん は 、 子[こ]ども の 時[とき] 、 毎日[まいにち] この 店[みせ] で あそんでいた{あそぶ} そうです 。 」
+= Az öregember elolvasta a levelet, és tágra nyílt a szeme. „Ez Haruko levele. Anyám és Haruko gyerekkorukban állítólag minden nap itt játszottak a boltban.”
+# c3 | 帰[かえ]り道[みち] | Hazafelé
+p1: おじいさん は 、 おく の へや から 小[ちい]さな はこ を 出[だ]してきました{だす} 。
+= Az öregember a hátsó szobából elhozott egy kis dobozt.
+p2: はこ の 中[なか] に は 、 手紙[てがみ] が 一通[いっつう]{#} ありました{ある} 。 手紙[てがみ] に は 、 「 はるこ さん へ 」 と 書[か]いてありました{かく} 。
+= A dobozban egy levél volt. A levélen ez állt: „Harukónak”.
+p3: 「 母[はは] は 、 この 手紙[てがみ] を ずっと 送[おく]りたかった{おくる} んです 。 でも 、 はるこ さん の じゅうしょ が わからなかった{わかる} んです 。 」
+= „Anyám mindig el akarta küldeni ezt a levelet. Csak nem tudta Haruko címét.”
+p4: 「 これ は 、 ユキ さん が 持[も]っていてください{もつ} 。 」
+= „Kérem, Juki, maradjon ez magánál.”
+p5: ユキ さん は 、 二[ふた]つ{#} の 手紙[てがみ] を 大切[たいせつ]に{たいせつ} かばん に 入[い]れました{いれる} 。 「 また 来[き]ます{くる} 。 」 ユキ さん が 言[い]う と 、 おじいさん は うれしそうに{うれしい} わらいました{わらう} 。
+= Juki gondosan a táskájába tette a két levelet. „Még visszajövök” mondta, és az öregember boldogan elmosolyodott.
+p6: バス の まど から 、 山[やま] の 上[うえ] の 店[みせ] が 小[ちい]さく{ちいさい} 見[み]えました{みえる} 。
+= A busz ablakából még látszott a kis bolt a hegy tetején.
+p7: ユキ さん は 、 はるこ さん へ の 手紙[てがみ] を もう一度[いちど] 読[よ]みました{よむ} 。
+= Juki még egyszer elolvasta a Harukónak szóló levelet.
+p8: 「 おばあちゃん 、 とどいた{とどく} よ 。 」 ユキ さん は 小[ちい]さな こえ で 言[い]いました{いう} 。
+= „Nagyi, megérkezett” mondta Juki halkan.

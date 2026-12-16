@@ -1,0 +1,37 @@
+@id n5-atarashii-tomodachi
+@type serial
+@jlpt N5
+@title あたらしい友[とも]だち
+@titleHu Az új barát
+@lead Anna magyar egyetemistaként tanul Japánban. Az első órán még egyedül ül, aztán valaki megszólítja.
+@gloss アンナ = Anna (női név)
+@gloss ゆい = Jui (női név)
+@gloss いつか = egyszer, valamikor (a jövőben)
+# c1 | 大学[だいがく]の一日[いちにち] | Egy nap az egyetemen
+p1: アンナ さん は ハンガリー の 学生[がくせい] です 。 今[いま] 、 日本[にほん] の 大学[だいがく] で 日本語[にほんご] を べんきょうしています{べんきょうする} 。
+= Anna magyar egyetemista. Most egy japán egyetemen tanul japánul.
+p2: 今日[きょう] 、 アンナ さん は 大学[だいがく] の クラス に 行[い]きました{いく} 。 クラス に は 二十人[にじゅうにん]{#} の 学生[がくせい] が います{いる} 。 でも 、 アンナ さん は まだ 友[とも]だち が いません{いる} 。
+= Ma Anna elment az egyetemi órájára. Húsz diák jár az osztályba, de Annának még nincsenek barátai.
+p3: 十二時[じゅうにじ]{#} に 、 アンナ さん は 一人[ひとり] で パン を 食[た]べていました{たべる} 。
+= Délben Anna egyedül evett egy péksüteményt.
+p4: となり の 学生[がくせい] が 、 「 こんにちは 。 ハンガリー の 人[ひと] です か 。 」 と 聞[き]きました{きく} 。
+= A mellette ülő diák megkérdezte: „Szia. Magyar vagy?”
+p5: 「 はい 、 そう です 。 アンナ です 。 」 と こたえました{こたえる} 。 となり の 学生[がくせい] は 「 わたし は ゆい です 。 いっしょに 食[た]べて{たべる} も いい です か 。 」 と 聞[き]きました{きく} 。
+= „Igen, így van. Anna vagyok” felelte. A mellette ülő diák megkérdezte: „Jui vagyok. Ehetek veled?”
+p6: ゆい さん は とても やさしい 人[ひと] でした 。 二人[ふたり] は パン を 食[た]べて{たべる} 、 たくさん 話[はな]しました{はなす} 。
+= Jui nagyon kedves volt. Együtt ettek, és sokat beszélgettek.
+# c2 | 休[やす]みの日[ひ] | A szabadnap
+p1: 休[やす]み の 日[ひ] 、 アンナ さん は ゆい さん と まち へ 行[い]きました{いく} 。
+= A szabadnapján Anna Juival a városba ment.
+p2: 二人[ふたり] は 大[おお]きい 本[ほん]や{ほんや} に 入[はい]りました{はいる} 。 アンナ さん は 日本語[にほんご] の 本[ほん] を 一[いっ]さつ{#} かいました{かう} 。
+= Bementek egy nagy könyvesboltba. Anna vett egy japán nyelvű könyvet.
+p3: 二人[ふたり] は 川[かわ] の ちかく の みせ で コーヒー も のみました{のむ} 。
+= Aztán egy folyóparti kávézóban kávéztak is.
+p4: ゆい さん は 「 ハンガリー は どんな 国[くに] です か 。 」 と 聞[き]きました{きく} 。
+= Jui megkérdezte: „Milyen ország Magyarország?”
+p5: アンナ さん は 、 ハンガリー の 川[かわ] や 山[やま] や 食[た]べもの の 話[はなし] を しました{する} 。
+= Anna mesélt Magyarország folyóiról, hegyeiről és ételeiről.
+p6: 「 いつか ハンガリー に 行[い]きたい{いく} です 。 」 ゆい さん は そう いいました{いう} 。
+= „Egyszer szeretnék elmenni Magyarországra” mondta Jui.
+p7: アンナ さん は とても うれしかった{うれしい} です 。 日本[にほん] で 、 やさしい 友[とも]だち が できました{できる} 。
+= Anna nagyon boldog volt. Japánban egy kedves barátra talált.
