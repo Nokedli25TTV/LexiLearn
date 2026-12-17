@@ -93,14 +93,28 @@ Tájékoztatásul, a build bővítése (a terv része, a próbaszövegekkel tesz
 
 ## Észrevétel-napló
 
-Minden lektori és tanulói észrevétel ide kerül, azonosítóval: L-T3-01 (lektor), D-T1-01 (tanuló). A javítás után az érintett bekezdés újra a lektorhoz kerül; az „Újraellenőrzés” oszlopba a dátum és az új ellenőrzőösszeg kerül.
+Minden lektori és tanulói észrevétel ide kerül, azonosítóval: L-T3-01 (lektor), D-T1-01 (tanuló), F-T2-01 (fejlesztői javaslat a felhasználó döntésével). A javítás után az érintett bekezdés újra a lektorhoz kerül; az „Újraellenőrzés” oszlopba a dátum és az új ellenőrzőösszeg kerül.
 
 | Azonosító | Hely | Észrevétel | Forrás | Döntés | Javítás | Újraellenőrzés |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| F-T2-01 | T2 c1/p1 | A japánban a megszólítás (はいけい) után sortörés van, a fordításban nincs. | fejlesztői javaslat | jóváhagyva (a felhasználó, 2026-12-17), a 2. kapu javítási körében | javasolt: „Kedves Tanárnő, / Magyarországra is megérkezett a tavasz. Remélem, jól van.” | kell: levélforma |
+| F-T2-02 | T2 c1/p8 | A japánban a záró szó (けいぐ), a keltezés, a feladó és a címzett külön sorban áll, a fordításban egy sorban. | fejlesztői javaslat | jóváhagyva (a felhasználó, 2026-12-17), a 2. kapu javítási körében | javasolt: „Tisztelettel. / Április 10. / Anna / Jamada tanárnőnek.” (a keltezés utáni vessző és az „Anna” utáni pont elmarad) | kell: levélforma, írásjel |
+| F-T2-03 | T2 c2/p6 | A japánban a záró mondat, a keltezés és az aláírás külön sorban áll, a fordításban egy sorban. | fejlesztői javaslat | jóváhagyva (a felhasználó, 2026-12-17), a 2. kapu javítási körében | javasolt: „Minden jót. / Április 25. / Jamada” (a keltezés utáni vessző elmarad) | kell: levélforma, írásjel |
+| F-T2-04 | T2 c3/p8 | A japánban az aláírás (アンナ) külön sorban áll, a fordításban nem. | fejlesztői javaslat | jóváhagyva (a felhasználó, 2026-12-17), a 2. kapu javítási körében | javasolt: „Nagyon várom, hogy nyáron találkozzunk. / Anna” | kell: levélforma |
+| F-T4-01 | T4 c1/p1 | A japánban a megszólítás (さくら町のみなさんへ) külön sorban áll, a fordításban nem. | fejlesztői javaslat | jóváhagyva (a felhasználó, 2026-12-17), a 2. kapu javítási körében | javasolt: „A Szakura negyed lakóinak: / idén is megrendezzük a nyári fesztivált. …” (a többi mondat változatlan) | kell: a megszólítás formája (kettőspont, kisbetűs folytatás) |
+| F-T4-02 | T4 c1/p2 | A japánban a két adatsor (日時, ばしょ) külön sorban áll, a fordításban egy sorban. | fejlesztői javaslat | jóváhagyva (a felhasználó, 2026-12-17), a 2. kapu javítási körében | javasolt: „Időpont: augusztus 15. (szombat), délután négytől kilencig. / Helyszín: Szakura park (gyalog öt percre az állomástól).” | tájékoztatásul: csak a sortörés jele kerül be |
+| F-T4-03 | T4 c1/p6 | A japánban az aláírás (さくら町やくしょ) külön sorban áll, a fordításban nem. | fejlesztői javaslat | jóváhagyva (a felhasználó, 2026-12-17), a 2. kapu javítási körében | javasolt: „… forduljon a hivatalhoz. / Szakura negyed hivatala” (a többi mondat változatlan) | tájékoztatásul: csak a sortörés jele kerül be |
+
+Az F-tételek javasolt sorai a lektorhoz került fordításból készültek; ha a lektori javítás az érintett japán bekezdést módosítja, a sortörés a javított japánhoz igazodik.
 
 ## Szabály a 2. kapu utáni változtatásra
 
+- A 2. kapu javítási köre a lektori észrevételek után, a 2. kapu lezárása előtt van: ekkor készülnek a lektori javítások és a jóváhagyott F-tételek, és utána a javított bekezdések visszamennek ellenőrzésre.
+- F-T2-01–04 és F-T4-01–03 (a fordítás sortörése, a felhasználó döntése, 2026-12-17):
+  - Csak a fordítási („= ”) sorok változnak, külön commitban, a lektori javítások után. A magyar sortörés ugyanott van, ahol a japán.
+  - A lektor elé került japán rész emiatt nem változhat. A forrás a „= ” sorok nélkül a lektorhoz került változatban: T2 d41f7c68b9942ebc, T4 484bcbf727843ccf (sha256, az első 16 jegy). A sortörés-commit előtt és után ennek egyeznie kell.
+  - Utána a qa.mjs és a lapok.mjs újra fut, és frissül a forrás ellenőrzőösszege, a lapok fejléce (`tanuloi-n4-1.txt`, `lektor-kiserolap-ja.md`, `lektori-lap.md`) és ez a fájl. A változásnapló rögzíti.
+  - Visszamegy ellenőrzésre a magyar lektori lapon minden sor, amelynél az „Újraellenőrzés” oszlopban „kell” áll (a jelentést vagy a levélformát érintő tördelés).
 - A 2. kapu lezárása után a szöveg befagy: a tanulói próba és a kiadás ugyanazt a változatot kapja.
 - Változtatás csak bizonyított hiba miatt lehet. Ilyenkor a módosított bekezdés újra a lektorhoz kerül, a qa.mjs és a lapok.mjs újra fut, az ellenőrzőösszeg frissül ebben a fájlban, és a napló rögzíti.
 - A kiadáskor a `reading-src/` alá másolt fájlok ellenőrzőösszegének egyeznie kell az itt jóváhagyottal.
@@ -115,3 +129,4 @@ Minden lektori és tanulói észrevétel ide kerül, azonosítóval: L-T3-01 (le
 - 2026-12-17: a felhasználó jóváhagyta a pilotcsomagot (az öt vázlateltérés, a két technikai javaslat, 1655 szó); a 2. kapu elindult. A régi hat szöveg öt hibás jelentése külön javítási feladat.
 - 2026-12-17: a lektori lapok szempontjai közé került, hogy a természetes japán nyelvhasználat az elsődleges, és hogy a gépi ellenőrzőn való átjutás ezt nem bizonyítja (`lapok.mjs`, mindkét lektori lap). A szövegek, az ellenőrzőösszegek és a tanulói lapok nem változtak.
 - 2026-12-17: a felület a lektorálással párhuzamosan, kizárólag próbaszövegekkel készült (`tests/fixtures/reading-v178/`): szövegközi kérdések és a Kérdések olvasás közben kapcsoló, a félbehagyott próbálkozás mentése az eszközön, az új műfajok, a beszélők és a bekezdésen belüli sortörés, a fordításban is (a forrásban „ / ”). A pilot szövegei, ellenőrzőösszegei és lapjai nem változtak. Javaslat, a felhasználó döntésére: a japán sortörés a fordításban is jelenjen meg ott, ahol a japánban van (T2 c1/p1, c1/p8, c2/p6, c3/p8; T4 c1/p1, c1/p2, c1/p6). Ez a magyar sorokat és az ellenőrzőösszeget érinti, ezért a 2. kapu utáni javítási körbe kerülne.
+- 2026-12-17: a felhasználó jóváhagyta a fordítás sortörését a T2 négy és a T4 három bekezdésében (F-T2-01–04, F-T4-01–03), a 2. kapu javítási körében. Feltételek: a magyar sortörés ugyanott, ahol a japán; a lektor elé került japán szöveg emiatt nem változik; az ellenőrzőösszegek és a tanulói lapok frissülnek; ha a tördelés a jelentést vagy a levélformát érinti, a fordítás visszamegy ellenőrzésre. Most csak a döntés, a javasolt sorok és a japán rész ellenőrzőösszege került ide; a szövegek, az ellenőrzőösszegek és a lapok nem változtak.
