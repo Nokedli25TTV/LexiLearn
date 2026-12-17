@@ -10,7 +10,9 @@ A lapot a `node pilot-v178/lapok.mjs` állítja elő a forrásból (pilot-v178/s
 
 ## Szempontok
 
-1. Természetes-e a japán mondat, a szint szókincsén és nyelvtanán belül.
+A legfontosabb szempont a természetes japán nyelvhasználat (a felhasználó döntése, 2026-12-17). Ha egy mondat átmegy a gépi ellenőrzőn, az csak annyit jelent, hogy a szavai és a nyelvtana megvan a leckékben; attól még nem biztos, hogy természetes, és az sem, hogy megfelelő az adott tanulói szinten. A nem természetes mondatot akkor is jelezd, ha a természetes változathoz szint feletti szó vagy szerkezet kellene; a megoldásról (átfogalmazás, szómagyarázat) az észrevétel-napló alapján döntünk.
+
+1. Természetes-e a japán mondat, és megfelelő-e az adott tanulói szinten (N5 vagy N4).
 2. Beszélői stílus: ki beszél kivel, illik-e a helyzethez az udvarias vagy a közvetlen forma, és következetes-e.
 3. Műfaj: a levél, az e-mail, a hirdetmény, a napló és a párbeszéd formája.
 4. Nyelvtan és írásmód: partikulák, igeidők, kana és kandzsi, írásjelek, sortörések.
@@ -25,7 +27,7 @@ A lapot a `node pilot-v178/lapok.mjs` állítja elő a forrásból (pilot-v178/s
 - Szint: N5 = 1–24. lecke, N4 = 25–48. lecke (az app saját beosztása). Egy szó szintjét az első kifejezett tanítási helye adja; ami nincs leckében, szómagyarázatot vagy indokolt kivételt kap. A kandzsik szintje külön ellenőrzés.
 - A szint feletti kandzsit kana helyettesíti; ez szándékos (például はいけい, けいぐ, りょう).
 - A kana nézet szóközei csak a megjelenítést szolgálják (mondatrészenként).
-- Leckéhez rendelt kivételek, új: すみません (1. lecke), よろしく (1. lecke), さいご (10. lecke), なさる (38. lecke), おかげ (24. lecke, új javaslat). Régiek: ありがとう, こんにちは, ぜんぶ, もういちど, つもり, つぎ.
+- Leckéhez rendelt kivételek, új: すみません (1. lecke), よろしく (1. lecke), さいご (10. lecke), なさる (38. lecke), おかげ (24. lecke). Régiek: ありがとう, こんにちは, ぜんぶ, もういちど, つもり, つぎ.
 - Olvasati kivételek, új: 一日[ついたち], 三日[みっか], 七日[なのか], 来[こ]. Új funkciószó: にかけて.
 - A 日 (ひ, nap) mindhárom szövegben szómagyarázatot kap, mert a szókincsben a ひ csak a 火 (tűz, 20. lecke): lásd jelentes-ellenorzes.md.
 - Jelölés: „c1/p4” = 1. fejezet, 4. bekezdés. A beszélő neve a bekezdés előtt áll (a párbeszédben).
@@ -55,7 +57,7 @@ A lapot a `node pilot-v178/lapok.mjs` állítja elő a forrásból (pilot-v178/s
 - A c4/p6 visszautalása valódi mondatra épül: n5-atarashii-tomodachi c2/p6, 「いつかハンガリーに行きたいです。」 (a szabadnapjukon, nem az első találkozáskor).
 - いつか szómagyarázattal (a leckében csak „ötödike”), 日 szómagyarázattal (a szókincsben csak 火 = tűz).
 
-### Eltérés a jóváhagyott vázlattól (jóváhagyásra)
+### Eltérés a vázlattól (a felhasználó jóváhagyta, 2026-12-17)
 
 - c3/p1: a vázlatban あいさつ és おかし. Egyik sincs a leckékben, ezért: ハンガリーのチョコレートを持って、となりの人に会いに行きました.
 
@@ -366,7 +368,7 @@ Szólap, az egész szövegre: おばあさん: nagymama (másé) (13. lecke), it
 - なさる: leckéhez rendelt kivétel (38. lecke, tiszteleti igék).
 - A 日 szómagyarázattal (a szókincsben csak 火 = tűz).
 
-### Eltérés a jóváhagyott vázlattól (jóváhagyásra)
+### Eltérés a vázlattól (a felhasználó jóváhagyta, 2026-12-17)
 
 - c3/p7: ピアノの先生 (a vázlatban となりのおばあさん). A T1 4. fejezetében Anna zongorázni tanul a nénitől; így a két történet összeér, és az e-mailben nem áll egymás mellett az おばあさん és a そぼ (c3/p5).
 - A dátumok: április 10. és április 25. Az idővonal miatt: egy év Japánban április 1-jétől, egy hónapja otthon, まださむい日.
@@ -559,9 +561,9 @@ Szólap, az egész szövegre: おばあさん: nagymama (másé) (13. lecke), it
 ### Eldöntött pontok
 
 - Az elbeszélő bekezdéseknek nincs beszélője (p1, p10, p16; a vázlat jóváhagyása).
-- Leckéhez rendelt kivételek: すみません (1. lecke), さいご (10. lecke, 8. pont; újra a 37. leckében), おかげ (24. lecke, 7. pont; új javaslat).
+- Leckéhez rendelt kivételek: すみません (1. lecke), さいご (10. lecke, 8. pont; újra a 37. leckében), おかげ (24. lecke, 7. pont; jóváhagyva 2026-12-17).
 
-### Eltérés a jóváhagyott vázlattól (jóváhagyásra)
+### Eltérés a vázlattól (a felhasználó jóváhagyta, 2026-12-17)
 
 - Vonat (電車) a vázlat busza helyett: az elveszett holmit az állomáson adják le (駅にとどけられる), és a 37. lecke saját párbeszéde is vonaton elvesztett pénztárcáról szól (財布が駅に届けられたそうだよ).
 - 16 bekezdés (a vázlatban 15): a p16 zárja a jelenetet (köszönet, Maria az állomásra siet).

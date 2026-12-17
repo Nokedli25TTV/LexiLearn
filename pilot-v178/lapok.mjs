@@ -99,7 +99,7 @@ const META = {
     ],
     decided: [
       'Az elbeszélő bekezdéseknek nincs beszélője (p1, p10, p16; a vázlat jóváhagyása).',
-      'Leckéhez rendelt kivételek: すみません (1. lecke), さいご (10. lecke, 8. pont; újra a 37. leckében), おかげ (24. lecke, 7. pont; új javaslat).'
+      'Leckéhez rendelt kivételek: すみません (1. lecke), さいご (10. lecke, 8. pont; újra a 37. leckében), おかげ (24. lecke, 7. pont; jóváhagyva 2026-12-17).'
     ],
     changed: [
       'Vonat (電車) a vázlat busza helyett: az elveszett holmit az állomáson adják le (駅にとどけられる), és a 37. lecke saját párbeszéde is vonaton elvesztett pénztárcáról szól (財布が駅に届けられたそうだよ).',
@@ -233,7 +233,8 @@ function lektoriLap(items) {
   L.push('- A japán anyanyelvi lektor a `lektor-kiserolap-ja.md` lapot kapja: japánul, a japán szövegekkel és a célzott kérdésekkel. A magyar tartalmat (fordítás, megjegyzés, kérdés) ő nem ellenőrzi.');
   L.push('- Az észrevételek az `allapot.md` észrevétel-naplójába kerülnek, azonosítóval (például L-T3-01).', '');
   L.push('## Szempontok', '');
-  ['Természetes-e a japán mondat, a szint szókincsén és nyelvtanán belül.',
+  L.push('A legfontosabb szempont a természetes japán nyelvhasználat (a felhasználó döntése, 2026-12-17). Ha egy mondat átmegy a gépi ellenőrzőn, az csak annyit jelent, hogy a szavai és a nyelvtana megvan a leckékben; attól még nem biztos, hogy természetes, és az sem, hogy megfelelő az adott tanulói szinten. A nem természetes mondatot akkor is jelezd, ha a természetes változathoz szint feletti szó vagy szerkezet kellene; a megoldásról (átfogalmazás, szómagyarázat) az észrevétel-napló alapján döntünk.', '');
+  ['Természetes-e a japán mondat, és megfelelő-e az adott tanulói szinten (N5 vagy N4).',
     'Beszélői stílus: ki beszél kivel, illik-e a helyzethez az udvarias vagy a közvetlen forma, és következetes-e.',
     'Műfaj: a levél, az e-mail, a hirdetmény, a napló és a párbeszéd formája.',
     'Nyelvtan és írásmód: partikulák, igeidők, kana és kandzsi, írásjelek, sortörések.',
@@ -248,7 +249,7 @@ function lektoriLap(items) {
   L.push('- Szint: N5 = 1–24. lecke, N4 = 25–48. lecke (az app saját beosztása). Egy szó szintjét az első kifejezett tanítási helye adja; ami nincs leckében, szómagyarázatot vagy indokolt kivételt kap. A kandzsik szintje külön ellenőrzés.');
   L.push('- A szint feletti kandzsit kana helyettesíti; ez szándékos (például はいけい, けいぐ, りょう).');
   L.push('- A kana nézet szóközei csak a megjelenítést szolgálják (mondatrészenként).');
-  L.push('- Leckéhez rendelt kivételek, új: すみません (1. lecke), よろしく (1. lecke), さいご (10. lecke), なさる (38. lecke), おかげ (24. lecke, új javaslat). Régiek: ありがとう, こんにちは, ぜんぶ, もういちど, つもり, つぎ.');
+  L.push('- Leckéhez rendelt kivételek, új: すみません (1. lecke), よろしく (1. lecke), さいご (10. lecke), なさる (38. lecke), おかげ (24. lecke). Régiek: ありがとう, こんにちは, ぜんぶ, もういちど, つもり, つぎ.');
   L.push('- Olvasati kivételek, új: 一日[ついたち], 三日[みっか], 七日[なのか], 来[こ]. Új funkciószó: にかけて.');
   L.push('- A 日 (ひ, nap) mindhárom szövegben szómagyarázatot kap, mert a szókincsben a ひ csak a 火 (tűz, 20. lecke): lásd jelentes-ellenorzes.md.');
   L.push('- Jelölés: „c1/p4” = 1. fejezet, 4. bekezdés. A beszélő neve a bekezdés előtt áll (a párbeszédben).', '');
@@ -269,7 +270,7 @@ function lektoriLap(items) {
     m.decided.forEach(s => L.push(`- ${s}`));
     L.push('');
     if (m.changed.length) {
-      L.push('### Eltérés a jóváhagyott vázlattól (jóváhagyásra)', '');
+      L.push('### Eltérés a vázlattól (a felhasználó jóváhagyta, 2026-12-17)', '');
       m.changed.forEach(s => L.push(`- ${s}`));
       L.push('');
     }
@@ -308,12 +309,13 @@ function kiserolap(items) {
   L.push('## アプリと読み物について', '');
   L.push('- LexiLearn は、ハンガリー語を母語とする学習者のための日本語学習アプリです。今回の読み物は5本（N5が1本、N4が4本）です。');
   L.push('- 語彙と文法は、アプリの課に合わせています（N5＝1～24課、N4＝25～48課）。課で習っていない語は使わないか、ハンガリー語の注をつけています。');
-  L.push('- レベル外の漢字はひらがなで書いています（例：はいけい、けいぐ、りょう）。不自然に見えるところも意図的ですが、読みにくいところがあれば教えてください。');
+  L.push('- レベル外の漢字はひらがなで書いています（例：はいけい、けいぐ、りょう）。ひらがな書きが不自然に見えるところもありますが、これは意図的です。読みにくいところがあれば教えてください。');
   L.push('- アプリには漢字表示とかな表示があります。かな表示では、文節ごとにスペースを入れています（下の5）。');
   L.push('- 内容理解の問題と文法の解説はハンガリー語なので、今回の確認には含みません。');
   L.push('- アンナ（ハンガリー人の留学生）とゆいの話は、前の読み物（N5「あたらしい友だち」）の続きです。', '');
   L.push('## 確認していただきたい点', '');
-  ['日本語として自然か（学習者向けの語彙・文法の制限の中で）。',
+  L.push('いちばん大切なのは、日本語として自然かどうかです。アプリの機械的なチェックで確かめているのは、語彙と文法が課の範囲内かどうかだけです。チェックを通った文でも、自然な日本語だとは限りませんし、そのレベル（N5・N4）の学習者に合っているとも限りません。自然な言い方にするとレベル外の言葉が必要になる場合も、遠慮なく教えてください。', '');
+  ['日本語として自然か。そのレベルの学習者にとって適切か。',
     '話し手と文体：だれがだれに話しているか、丁寧体と普通体が場面に合っているか。',
     'ジャンルの形式：手紙・メール、お知らせ、日記、会話として自然か。',
     '文法と表記：助詞、時制、かなと漢字の使い分け、句読点、改行。',

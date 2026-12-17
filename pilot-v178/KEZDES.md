@@ -19,7 +19,7 @@ Ezt olvasd el elsőként. Frissítve: 2026-12-17.
 ## A négy kapu (kötelező, ebben a sorrendben)
 
 1. **Technikai ellenőrzés.** `qa.mjs`: a repó saját ellenőrzője (ugyanazok a szabályok, mint a kiadásban), a hat meglévő szöveg változatlansága, a kézi jelentés-ellenőrzés listája és a tanulói gépi előszűrés. A kézi átnézés eredménye: `jelentes-ellenorzes.md`.
-2. **Nyelvi lektorálás és az észrevételek lezárása.** `lektori-lap.md` (magyarul, kétnyelvű lektornak és neked), `lektor-kiserolap-ja.md` (japánul, az anyanyelvi lektornak). Az észrevételek és a döntések az `allapot.md` naplójába kerülnek.
+2. **Nyelvi lektorálás és az észrevételek lezárása.** `lektori-lap.md` (magyarul, kétnyelvű lektornak és neked), `lektor-kiserolap-ja.md` (japánul, az anyanyelvi lektornak). Az észrevételek és a döntések az `allapot.md` naplójába kerülnek. A legfontosabb szempont a természetes japán nyelvhasználat: ha egy mondat átmegy a gépi ellenőrzőn, attól még nem biztos, hogy természetes, vagy hogy megfelelő az adott tanulói szinten. Állapot: folyamatban, indult 2026-12-17.
 3. **N4/N5 tanulói próba.** `tanuloi-n5.txt`, `tanuloi-n4-1.txt`, `tanuloi-n4-2.txt`; a megoldás a szervezőnek: `tanuloi-kulcs.txt`. A tanulói lapokat a 2. kapu lezárása után újra kell generálni, és azt a változatot kell kiküldeni (a mostani lapok előnézetek).
 4. **Végleges tartalmi jóváhagyás.** A felhasználó dönt, az ellenőrzőösszegekkel azonosított változatról.
 

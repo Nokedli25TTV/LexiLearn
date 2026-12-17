@@ -6,13 +6,13 @@ Frissítve: 2026-12-17. A pilot a fejlesztői ágon van (`claude/sleepy-sagan-j4
 
 | Szöveg | 1. technikai | 2. nyelvi lektorálás | 3. tanulói próba | 4. végleges jóváhagyás |
 |---|---|---|---|---|
-| T1 n4-anna-no-hikkoshi | rendben, 2026-12-17 | kiküldésre vár | a 2. kapu után | nyitott |
-| T2 n4-tegami-to-meeru | rendben, 2026-12-17 | kiküldésre vár | a 2. kapu után | nyitott |
-| T3 n4-kouban-de | rendben, 2026-12-17 | kiküldésre vár | a 2. kapu után | nyitott |
-| T4 n4-natsumatsuri | rendben, 2026-12-17 | kiküldésre vár | a 2. kapu után | nyitott |
-| T5 n5-anna-no-nikki | rendben, 2026-12-17 | kiküldésre vár | a 2. kapu után | nyitott |
+| T1 n4-anna-no-hikkoshi | rendben, 2026-12-17 | folyamatban, indult 2026-12-17 | a 2. kapu után | nyitott |
+| T2 n4-tegami-to-meeru | rendben, 2026-12-17 | folyamatban, indult 2026-12-17 | a 2. kapu után | nyitott |
+| T3 n4-kouban-de | rendben, 2026-12-17 | folyamatban, indult 2026-12-17 | a 2. kapu után | nyitott |
+| T4 n4-natsumatsuri | rendben, 2026-12-17 | folyamatban, indult 2026-12-17 | a 2. kapu után | nyitott |
+| T5 n5-anna-no-nikki | rendben, 2026-12-17 | folyamatban, indult 2026-12-17 | a 2. kapu után | nyitott |
 
-Az 1. kapu részletei (`qa-kimenet.txt`): mind az öt szöveg átmegy a repó ellenőrzőjén; a hat meglévő szöveg JSON-ja (6/6) és a `reading_index.js` betűre egyezik; a kézi jelentés-ellenőrzés kész (`jelentes-ellenorzes.md`). Jóváhagyásra vár a két technikai javaslat (lásd lent): az おかげ kivétel és a 日 szómagyarázata.
+Az 1. kapu részletei (`qa-kimenet.txt`): mind az öt szöveg átmegy a repó ellenőrzőjén; a hat meglévő szöveg JSON-ja (6/6) és a `reading_index.js` betűre egyezik; a kézi jelentés-ellenőrzés kész (`jelentes-ellenorzes.md`). A két technikai javaslatot (az おかげ kivétel és a 日 szómagyarázata) a felhasználó 2026-12-17-én jóváhagyta.
 
 ## Számok
 
@@ -25,11 +25,11 @@ Az 1. kapu részletei (`qa-kimenet.txt`): mind az öt szöveg átmegy a repó el
 | T5 | 201 | 3 | 15 | 3 | 6 (0) | 1 |
 | Összesen | 1655 | 12 | 100 | 32 | 44 (10) | 12 |
 
-A terv kb. 1860, a vázlat kb. 1880 szót jelölt; a tényleges szám 1655. A vázlat bekezdéstervét a szövegek követik, a szószám-becslése volt magas a saját bekezdéstervéhez képest, leginkább a T2-nél (becslés kb. 490, tényleges 343). A végleges szószámot a jóváhagyott japán szöveg adja.
+A terv kb. 1860, a vázlat kb. 1880 szót jelölt; a tényleges szám 1655. A vázlat bekezdéstervét a szövegek követik, a szószám-becslése volt magas a saját bekezdéstervéhez képest, leginkább a T2-nél (becslés kb. 490, tényleges 343). A felhasználó 2026-12-17-én az 1655 szavas terjedelmet jóváhagyta, mesterséges bővítés nélkül, a T2-nél sem: „Fontosabb, hogy a levelek természetesek és nyelvileg megfelelőek legyenek, mint hogy elérjük a korábbi becslést.” Ha a lektorálás miatt változik a szöveg, a szószám a javított szövegből frissül.
 
 ## Ellenőrzőösszegek (sha256, az első 16 jegy)
 
-Ez a változat megy a lektorhoz. A tanulói próbára és a kiadásba csak a jóváhagyott, itt rögzített változat kerülhet.
+Ez a változat megy a lektorhoz (a felhasználó jóváhagyta, 2026-12-17). A tanulói próbára és a kiadásba csak a jóváhagyott, itt rögzített változat kerülhet.
 
 | Fájl | Forrás | Kiegészítő réteg |
 |---|---|---|
@@ -53,6 +53,16 @@ A felhasználó három feltétele:
 
 A tartalmi vázlat jóváhagyásából: az Anna és Jui szál folytatódik; すみません, よろしく, さいご és なさる leckéhez rendelt kivétel; a T3-ban lehet beszélő nélküli elbeszélő bekezdés; a könyvtár sorrendje szint szerint, a régi szövegek előbb.
 
+A pilotcsomag jóváhagyása és a 2. kapu indítása (2026-12-17): az öt vázlateltérés, a két technikai javaslat és az 1655 szavas terjedelem jóváhagyva. A 2. kapu szabályai a felhasználó szavaival:
+
+- „A jelenlegi japán szövegek és kiegészítő anyagok mehetnek a nyelvi lektorhoz.”
+- „A lektori észrevételeket azonosítóval rögzítsétek az állapotlapon.”
+- „A tanulói lapok végleges változatát csak a lektorálás után generáljátok újra.”
+- „A lektorálás alatt a felület fejlesztése folytatódhat, de kizárólag külön próbaszövegekkel.”
+- „A reading-src/ tartalma és a main ág egyelőre maradjon változatlan.”
+- „Különösen fontos: a lektorálás során a természetes japán nyelvhasználat legyen az elsődleges. Ha egy mondat technikailag átmegy az ellenőrzőn, attól még nem feltétlenül természetes vagy megfelelő az adott tanulói szinten.”
+- „A végleges tartalmi jóváhagyás továbbra is a 4. kapu része.”
+
 A javítási pontok és a megoldásuk:
 
 | Pont | Megoldás |
@@ -65,7 +75,7 @@ A javítási pontok és a megoldásuk:
 | T5: szigorúan az 1–24. lecke, egyszerű naplóstílus | A gépi előszűrés szerint nincs szint feletti nyelvtan és szókincs; célzott kérdés: T5/1. |
 | Szószám | Tényleges: 1655 (lásd Számok). |
 
-## Eltérés a jóváhagyott vázlattól (jóváhagyásra)
+## Eltérés a jóváhagyott vázlattól (jóváhagyva 2026-12-17)
 
 1. **T3 helyszíne: vonat a busz helyett.** Az elveszett holmit az állomáson adják le (駅にとどけられる), és a 37. lecke saját párbeszéde is vonaton elvesztett pénztárcáról szól (財布が駅に届けられたそうだよ).
 2. **T3: 16 bekezdés a 15 helyett.** A p16 elbeszélő bekezdés zárja a jelenetet (köszönet, Maria az állomásra siet).
@@ -73,11 +83,11 @@ A javítási pontok és a megoldásuk:
 4. **T2 dátumai: április 10. és április 25.** Az idővonal miatt: Anna április 1-jén érkezett (T5), egy évet töltött Japánban, a levél idején egy hónapja van otthon, és Magyarországon még vannak hideg napok.
 5. **T1 c3/p1: nincs あいさつ és おかし.** Egyik sincs a leckékben; helyette: ハンガリーのチョコレートを持って、となりの人に会いに行きました.
 
-## Technikai javaslatok (jóváhagyásra)
+## Technikai javaslatok (döntés: 2026-12-17)
 
-1. **おかげ leckéhez rendelt kivétel** (24. lecke, 7. pont: のおかげで; újra a 37. lecke 6. pontjában). A T1, T2 és T3 használja.
-2. **A 日 (nap) szómagyarázattal** a T1, T2 és T4 szövegben: a szókincsben a ひ csak a 火 (tűz). Részletek: `jelentes-ellenorzes.md`.
-3. **A hat meglévő szöveg ugyanilyen hibája** (今 = „nappali”, 日 = „tűz” a szólapon, három szövegben, öt helyen): a V13.178 feltétele miatt itt nem javítható; külön döntést kér (`jelentes-ellenorzes.md`, utolsó rész).
+1. **おかげ leckéhez rendelt kivétel** (24. lecke, 7. pont: のおかげで; újra a 37. lecke 6. pontjában). A T1, T2 és T3 használja. Jóváhagyva.
+2. **A 日 (nap) szómagyarázattal** a T1, T2 és T4 szövegben: a szókincsben a ひ csak a 火 (tűz). Részletek: `jelentes-ellenorzes.md`. Jóváhagyva, „nap, naptári nap” jelentéssel.
+3. **A hat meglévő szöveg ugyanilyen hibája** (今 = „nappali”, 日 = „tűz” a szólapon, három szövegben, öt helyen): a felhasználó döntése szerint külön javítási feladat, nem a V13.178 része. A régi hat szöveghez most nem nyúlunk, így a V13.177 változatlan állapotának ellenőrzése érvényes marad (`jelentes-ellenorzes.md`, utolsó rész).
 
 Tájékoztatásul, a build bővítése (a terv része, a próbaszövegekkel tesztelve): a にかけて funkciószó; olvasati kivétel: 一日[ついたち], 三日[みっか], 七日[なのか], 来[こ]; a leckéhez rendelt kivétel magyar jelentése akkor jelenik meg a szólapon, ha a szó a szókincsben nincs meg (よろしく, なさる).
 
@@ -102,3 +112,5 @@ Minden lektori és tanulói észrevétel ide kerül, azonosítóval: L-T3-01 (le
 - 2026-12-17: kézi jelentés-ellenőrzés: a 日 szómagyarázatot kapott (T1, T2, T4); új „itt:” sor: おこなう (T4), いくら (T3), どうぞ (T2). A qa.mjs új ellenőrzése: ismert jelentéshiány (ひ, いま).
 - 2026-12-17: fordításjavítás: T1 c2/p3 („megáztak”), T2 c1/p8 (a záró sorok), T4 c1/p6 („Szakura negyed hivatala”).
 - 2026-12-17: elkészült a lektori lap, a japán kísérőlap, a három tanulói lap és a megoldókulcs (`lapok.mjs`).
+- 2026-12-17: a felhasználó jóváhagyta a pilotcsomagot (az öt vázlateltérés, a két technikai javaslat, 1655 szó); a 2. kapu elindult. A régi hat szöveg öt hibás jelentése külön javítási feladat.
+- 2026-12-17: a lektori lapok szempontjai közé került, hogy a természetes japán nyelvhasználat az elsődleges, és hogy a gépi ellenőrzőn való átjutás ezt nem bizonyítja (`lapok.mjs`, mindkét lektori lap). A szövegek, az ellenőrzőösszegek és a tanulói lapok nem változtak.
