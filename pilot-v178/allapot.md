@@ -77,7 +77,7 @@ A javítási pontok és a megoldásuk:
 
 1. **おかげ leckéhez rendelt kivétel** (24. lecke, 7. pont: のおかげで; újra a 37. lecke 6. pontjában). A T1, T2 és T3 használja.
 2. **A 日 (nap) szómagyarázattal** a T1, T2 és T4 szövegben: a szókincsben a ひ csak a 火 (tűz). Részletek: `jelentes-ellenorzes.md`.
-3. **A hat meglévő szöveg ugyanilyen hibája** (今 = „nappali”, 日 = „tűz” a szólapon, négy szövegben): a V13.178 feltétele miatt itt nem javítható; külön döntést kér (`jelentes-ellenorzes.md`, utolsó rész).
+3. **A hat meglévő szöveg ugyanilyen hibája** (今 = „nappali”, 日 = „tűz” a szólapon, három szövegben, öt helyen): a V13.178 feltétele miatt itt nem javítható; külön döntést kér (`jelentes-ellenorzes.md`, utolsó rész).
 
 Tájékoztatásul, a build bővítése (a terv része, a próbaszövegekkel tesztelve): a にかけて funkciószó; olvasati kivétel: 一日[ついたち], 三日[みっか], 七日[なのか], 来[こ]; a leckéhez rendelt kivétel magyar jelentése akkor jelenik meg a szólapon, ha a szó a szókincsben nincs meg (よろしく, なさる).
 
