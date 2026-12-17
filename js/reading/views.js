@@ -1,4 +1,4 @@
-// LexiLearn – reading/views.js (V13.176, V13.177)
+// LexiLearn – reading/views.js (V13.176, V13.177, V13.178)
 // Az Olvasmányok terület képernyői. A terület a japán nyelv része (a fejléc területválasztójából, a fejlécben
 // „Olvasás”); ilyenkor a Kezdőlap a könyvtárat, a Statisztika az olvasás haladását mutatja (body.mode-reading),
 // a Gyakorlás és a Modulok nem látszik.
@@ -15,6 +15,11 @@
 //    pontjaira hivatkozva). Egyszeri tipp a szóra koppintásról (eszközönként).
 //  - A fejezet végén szövegértési kérdések (quiz.js); az eredmény a könyvtár sorában (Kérdések k/n, a legutóbbi) és a
 //    Statisztikában (Szövegértés: minden befejezett próbálkozás összesen) látszik. Az Elolvastam ettől független.
+// V13.178: új műfajok (Levél, Párbeszéd, Hirdetmény, Napló), a több fejezetes szöveg meta sorában a fejezetszám.
+//  - Párbeszéd: a beszélő neve a sor előtt (a nézet szerint), a fordítás előtt a magyar neve; nem koppintható, nem szó.
+//  - Sortörés a bekezdésen belül (a hirdetmény adatsorai, a levél zárása): a japánban és, ha a fordításban is van, ott.
+//  - A hosszú fejezet szövegbeli kérdései a bekezdés után, összecsukott sorként; a Szövegértés blokkban a Kérdések
+//    olvasás közben kapcsoló (quiz.js). A félbehagyott próbálkozás az eszközön marad (attempts.js).
 import { fmtDay, fmtNum } from '../core/dates.js';
 import { READING_INDEX } from '../core/data.js';
 import { currentMode } from '../core/state.js';
@@ -22,8 +27,8 @@ import { escHtml, jsArg } from '../core/util.js';
 import { courseLabel } from '../features/course.js';
 import { showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
-import { answerQuiz, quizHtml, resetQuiz, restartQuiz } from './quiz.js';
-import { FUNC, PUNCT, RUBY, kanaView, kanjiView, lemmaOf, lengthLabel, surf } from './text.js';
+import { answerQuiz, jumpInline, quizParts, resetQuiz, restartQuiz, toggleInline } from './quiz.js';
+import { FUNC, LINE, NO_SPACE_AFTER, PUNCT, RUBY, kanaView, kanjiView, lemmaOf, lengthLabel, surf } from './text.js';
 import { LEVELS, markDone, quizLatest, readingOpts, readingSummary, resumeTarget, savePosition, setReadingOpts, textMeta, textState, validPos } from './store.js';
 import { closeWordSheet, isTappable, openWordSheet, speakSheetWord, toggleSheetFocus, wordListHtml } from './words.js';
 
@@ -31,13 +36,14 @@ const ARROW = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" strok
 const CHEVRON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>';
 const BACK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>';
 const CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
-const TYPE_NAME = { story: 'Történet', news: 'Hír', serial: 'Folytatásos' };
+const TYPE_NAME = { story: 'Történet', news: 'Hír', serial: 'Folytatásos', letter: 'Levél', dialogue: 'Párbeszéd', notice: 'Hirdetmény', diary: 'Napló' };
 const LEVEL_NAME = { all: 'Mind', N5: 'N5', N4: 'N4' };
 
 const setHtml = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
 const isReading = () => currentMode === 'reading';
 const jaTitle = (s, script) => escHtml(script === 'kana' ? kanaView(s) : kanjiView(s));
-const metaLine = m => `${m.jlpt} · ${TYPE_NAME[m.type] || ''} · ${lengthLabel(m.words)}, ${fmtNum(m.words)} szó`;
+// V13.178: a több fejezetes szövegnél a fejezetszám is („N4 · Folytatásos · 4 fejezet · Hosszú, 812 szó”)
+const metaLine = m => `${m.jlpt} · ${TYPE_NAME[m.type] || ''}${m.ch.length > 1 ? ` · ${m.ch.length} fejezet` : ''} · ${lengthLabel(m.words)}, ${fmtNum(m.words)} szó`;
 const chapterLabel = (m, c) => { const i = m.ch.findIndex(x => x.id === c); return m.ch.length > 1 ? `${i + 1}. fejezet` : ''; };
 
 /* ── A szövegek betöltése (reading/<id>.json, a kivonattal; a service worker cache-first tárolja) ── */
@@ -137,19 +143,21 @@ let _scrollTimer = null;
 // Egy bekezdés japán szövege: a kana nézet a tagolás szóközeivel (lásd text.js kanaText), a magyarázott szavak
 // jelölve; írásjel után sortörési lehetőség. V13.177: a koppintható szavak egy-egy span-ban (data-i: a szóegység
 // indexe); a kattintást a #reader-root kezeli (lásd lent), a billentyűzetes út a bekezdés Szavak listája.
+// V13.178: a sortörés (LINE) <br>; utána nincs szóköz, és a „：” után sem (text.js NO_SPACE_AFTER, mint a kanaText).
 function paraHtml(units, script, splitAt, gloss) {
   let out = '', plain = '';
   units.forEach((u, i) => {
+    if (u === LINE) { out += '<br>'; plain += '\n'; return; }
     const s = surf(u), l = lemmaOf(u);
     const k = script === 'kana' ? kanaView(s) : kanjiView(s);
     if (script === 'kana') {
       const content = !PUNCT.test(kanaView(s)) && !FUNC.has(l);
-      if ((content || splitAt.has(i)) && plain && !/[「『（、。？！」』）\s]$/.test(plain)) { out += ' '; plain += ' '; }
+      if ((content || splitAt.has(i)) && plain && !NO_SPACE_AFTER.test(plain)) { out += ' '; plain += ' '; }
     }
     const g = gloss && (gloss[kanjiView(s)] || gloss[l]);
     out += isTappable(u) ? `<span class="rd-w${g ? ' rd-gl' : ''}" data-i="${i}">${escHtml(k)}</span>` : escHtml(k);
     plain += k;
-    if (script === 'kana' && /[、。？！」』]$/.test(k)) out += '<wbr>';
+    if (script === 'kana' && /[、。？！」』：]$/.test(k)) out += '<wbr>';
   });
   return out;
 }
@@ -195,21 +203,33 @@ function notesHtml(notes, script) {
         </section>`).join('');
 }
 
+// V13.178: a párbeszéd beszélője: a japán név a nézet szerint, a magyar név a beszélők listájából (nagy kezdőbetűvel)
+const capital = s => s.charAt(0).toUpperCase() + s.slice(1);
+function speaker(t, sp, script) {
+  if (!sp) return null;
+  const hu = t.cast?.find(c => c.name === sp)?.hu || kanjiView(sp);
+  return { ja: script === 'kana' ? kanaView(sp) : kanjiView(sp), hu: capital(hu) };
+}
+// V13.178: a fordítás sortörése (a forrásban „ / ”, a JSON-ban \n)
+const huHtml = s => escHtml(s).replace(/\n/g, '<br>');
+
 function readerHtml(t, meta, st) {
   const o = readingOpts();
   const ch = t.chapters.find(c => c.id === st.c) || t.chapters[0];
   const ci = t.chapters.indexOf(ch);
   const last = ci === t.chapters.length - 1;
   const ks = meta.ks || {};
+  const qp = quizParts(t, ch.id); // V13.178: a szövegbeli kérdések a bekezdésük után, a többi a fejezet végén
   const paras = ch.paras.map(p => {
     const key = `${ch.id}/${p.id}`, id = `${ch.id}-${p.id}`;
     const open = o.tr || _cur.open.has(key);
     const wOpen = _cur.panels.has(`w:${key}`), nOpen = _cur.panels.has(`n:${key}`);
     const notes = t.notes?.[key] || [];
+    const sp = speaker(t, p.sp, o.script);
     return `
       <section class="rd-para" id="rd-${id}" data-c="${escHtml(ch.id)}" data-p="${escHtml(p.id)}">
-        <p class="rd-ja${o.script === 'kana' ? ' is-kana' : ''}" lang="ja">${paraHtml(p.w, o.script, new Set(ks[key] || []), t.gloss)}</p>
-        <p class="rd-tr" id="rd-tr-${id}"${open ? '' : ' hidden'}>${escHtml(p.hu)}</p>
+        <p class="rd-ja${o.script === 'kana' ? ' is-kana' : ''}" lang="ja">${sp ? `<span class="rd-sp">${escHtml(sp.ja)}：</span>` : ''}${paraHtml(p.w, o.script, new Set(ks[key] || []), t.gloss)}</p>
+        <p class="rd-tr" id="rd-tr-${id}"${open ? '' : ' hidden'}>${sp ? `<span class="rd-sp-hu">${escHtml(sp.hu)}:</span> ` : ''}${huHtml(p.hu)}</p>
         <div class="rd-para-tools">
           ${o.tr ? '' : `<button type="button" class="rd-tr-btn" aria-expanded="${open}" aria-controls="rd-tr-${id}" onclick="toggleReadingPara(${jsArg(key)})">${open ? 'Fordítás elrejtése' : 'Fordítás'}</button>`}
           <button type="button" class="rd-tool-btn rd-words-btn" aria-expanded="${wOpen}" aria-controls="rd-words-${id}" onclick="toggleReadingPanel('w', ${jsArg(key)})">${wOpen ? 'Szavak elrejtése' : 'Szavak'}</button>
@@ -217,7 +237,7 @@ function readerHtml(t, meta, st) {
         </div>
         <div class="rd-words" id="rd-words-${id}"${wOpen ? '' : ' hidden'}>${wOpen ? wordListHtml(t, key, p.w, o.script) : ''}</div>
         ${notes.length ? `<div class="rd-notes" id="rd-notes-${id}" role="region" aria-label="Nyelvtan"${nOpen ? '' : ' hidden'}>${notesHtml(notes, o.script)}</div>` : ''}
-      </section>`;
+      </section>${qp.after[p.id] || ''}`;
   }).join('');
   const gl = chapterGloss(t, ch, o.script);
   const glossHtml = gl.length ? `
@@ -260,7 +280,7 @@ function readerHtml(t, meta, st) {
     ${o.tip ? '' : `<div class="rd-tip" role="note"><p>Koppints egy szóra: jelentés, olvasat, lecke.</p><button type="button" class="inspector-close rd-tip-close" onclick="dismissReadingTip()" aria-label="Tipp bezárása">×</button></div>`}
     <div class="rd-body">${paras}</div>
     ${glossHtml}
-    ${quizHtml(t, ch.id)}
+    ${qp.end}
     <div class="rd-nav">${prevBtn}${nextBtn}</div>`;
 }
 
@@ -415,6 +435,19 @@ function dismissReadingTip() {
 
 function answerReadingQuiz(qi, oi) { const t = _cur && _loaded.get(_cur.id); if (t) answerQuiz(t, Number(qi), Number(oi)); }
 function restartReadingQuiz() { const t = _cur && _loaded.get(_cur.id); if (t) restartQuiz(t); }
+// V13.178: a szövegbeli kérdés sora (kinyitás, összecsukás), Ugrás a kérdéshez, és a Kérdések olvasás közben kapcsoló
+function toggleReadingInline(qi) { if (_cur) toggleInline(Number(qi)); }
+function readingInlineJump() { const t = _cur && _loaded.get(_cur.id); if (t) jumpInline(t); }
+function toggleReadingInlineMode() {
+  setReadingOpts({ iq: !readingOpts().iq });
+  if (!_cur) return;
+  renderReader();
+  // a kapcsoló a helyén marad a képernyőn, és rajta a fókusz
+  const sw = document.querySelector('#reader-root .rd-iq-switch');
+  if (!sw) return;
+  if (typeof sw.scrollIntoView === 'function') sw.scrollIntoView({ block: 'center' });
+  sw.focus({ preventScroll: true });
+}
 
 // Megnézem a szövegben: a válasz bekezdéséhez görget, és a bekezdés(eke)t rövid ideig kiemeli
 let _flashTimer = null;
@@ -506,7 +539,7 @@ if (typeof window !== 'undefined') {
 }
 
 // A showScreen hívja minden képernyőváltáskor (még a váltás előtt): az olvasóból elmenve a pozíció mentődik, a szólap
-// bezárul, a félbehagyott kérdés-próbálkozás elvész
+// bezárul, a futó kérdés-próbálkozás a memóriából törlődik (V13.178: a félbehagyott állása az eszközön marad, attempts.js)
 const readingOnScreen = key => {
   if (key === 'reader') return;
   closeWordSheet();
@@ -516,9 +549,9 @@ const readingOnScreen = key => {
 
 export {
   answerReadingQuiz, dismissReadingTip, finishReading, isReading, kanaParaText, loadReadingText, openReading, openReadingWord, paraHtml, readingBack,
-  readingChapter, readingJump, readingOnScreen, renderReader, renderReadingHome, renderReadingStats, restartReadingQuiz, setReadingLevel, setReadingScript,
-  toggleReadingPanel, toggleReadingPara, toggleReadingTr
+  readingChapter, readingInlineJump, readingJump, readingOnScreen, renderReader, renderReadingHome, renderReadingStats, restartReadingQuiz, setReadingLevel,
+  setReadingScript, toggleReadingInline, toggleReadingInlineMode, toggleReadingPanel, toggleReadingPara, toggleReadingTr
 };
 export { closeWordSheet as closeReadingWord, speakSheetWord as speakReadingWord, toggleSheetFocus as toggleReadingWordFocus };
-// A tesztekhez: egy bekezdés megjelenített kana szövege (a jelölés nélkül)
-function kanaParaText(units, splitAt) { return paraHtml(units, 'kana', splitAt, null).replace(/<[^>]+>/g, ''); }
+// A tesztekhez: egy bekezdés megjelenített kana szövege (a jelölés nélkül; V13.178: a sortörés \n, mint a kanaText-ben)
+function kanaParaText(units, splitAt) { return paraHtml(units, 'kana', splitAt, null).replace(/<br>/g, '\n').replace(/<[^>]+>/g, ''); }

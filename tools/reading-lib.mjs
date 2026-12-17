@@ -76,7 +76,8 @@ export function vocabLevel(lemma) {
    p1: egység egység まっていました{まつ} 五十年[ごじゅうねん]{#} 。
    p2 マリア: egység …                   (V13.178, párbeszéd: a bekezdés beszélője; beszélő nélkül elbeszélés)
    = magyar fordítás
-   A bekezdésben az önálló „/” egység sortörés (V13.178; a JSON-ban "\n", lásd text.js LINE).        */
+   A bekezdésben az önálló „/” egység sortörés (V13.178; a JSON-ban "\n", lásd text.js LINE). A fordításban a
+   szóközök közti „ / ” a sortörés (a JSON-ban "\n"); ha van, ugyanannyi, mint a japánban.                          */
 // Egy szóegység a forrás egy tagjából: 漢字[かな] | まっていました{まつ} | / (sortörés)
 const unitOf = tok => {
   if (tok === '/') return LINE;
@@ -107,6 +108,8 @@ export function parseNote(text) {
       para.hu = (para.hu ? para.hu + ' ' : '') + line.slice(1).trim();
     } else throw new Error(`Értelmezhetetlen sor: ${line}`);
   }
+  // V13.178: a fordítás sortörése (a hat régi szöveg fordításában nincs „ / ”, így azok JSON-ja nem változik)
+  for (const c of t.chapters) for (const p of c.paras) if (p.hu.includes('/')) p.hu = p.hu.split(/\s+\/\s+/).join('\n');
   if (!Object.keys(t.gloss).length) delete t.gloss;
   if (!t.cast.length) delete t.cast;
   return t;
@@ -224,6 +227,10 @@ export function checkText(t) {
       if (!p.w.length || !p.hu) errors.push(`üres bekezdés vagy fordítás: ${c.id}/${p.id}`);
       // V13.178: a sortörés két sor között áll, nem a bekezdés elején vagy végén, és nem kettesével
       if (p.w[0] === LINE || p.w[p.w.length - 1] === LINE || p.w.some((u, i) => u === LINE && p.w[i + 1] === LINE)) errors.push(`sortörés a bekezdés elején, végén vagy kettesével: ${c.id}/${p.id}`);
+      // a fordítás sortörése: nincs, vagy ugyanannyi, mint a japánban; magányos „/” (a sor elején vagy végén) nincs
+      const huBreaks = (p.hu.match(/\n/g) || []).length, jaBreaks = p.w.filter(u => u === LINE).length;
+      if (huBreaks && huBreaks !== jaBreaks) errors.push(`a fordítás sortörése (${huBreaks}) nem egyezik a japánéval (${jaBreaks}): ${c.id}/${p.id}`);
+      if (/(^|\s)\/(\s|$)/.test(p.hu)) errors.push(`magányos „/” a fordításban: ${c.id}/${p.id}`);
       for (const u of p.w) {
         if (!isWord(u)) continue;
         words++;

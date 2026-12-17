@@ -23,8 +23,11 @@ function listModules(dir) {
 /**
  * Felépíti az oldalt (index.html body), betölti az adatokat, importálja az összes modult
  * (a main.js-t utoljára, ez indítja az appot), és visszaadja az exportált függvényeket.
+ * V13.178: readingFixtures: egy próbaszöveg-mappa (pl. 'tests/fixtures/reading-v178'). A szövegei a build
+ * függvényeivel épülnek fel (tools/build-reading.mjs), az olvasmányok indexének végére kerülnek, a JSON-juk a
+ * memóriából jön. Így a felület a valódi tartalom (reading-src/) érintése nélkül próbálható ki.
  */
-export async function bootApp({ seed = 1 } = {}) {
+export async function bootApp({ seed = 1, readingFixtures = null } = {}) {
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(new Date(FIXED_NOW));
 
@@ -50,11 +53,24 @@ export async function bootApp({ seed = 1 } = {}) {
   }
   if (typeof globalThis.requestAnimationFrame !== 'function') globalThis.requestAnimationFrame = cb => setTimeout(cb, 16);
   for (const f of DATA_FILES) vm.runInThisContext(read(f), { filename: f });
+  // V13.178: a próbaszövegek az index végére (hibás próbaszöveg esetén az indítás hibát dob)
+  const fixtureTexts = new Map();
+  if (readingFixtures) {
+    const { indexEntry, readSources } = await import('../../tools/build-reading.mjs');
+    const index = window.LEXI_DATA.readingIndex;
+    for (const x of readSources(abs(readingFixtures))) {
+      if (x.check.errors.length) throw new Error(`Hibás próbaszöveg (${x.file}): ${x.check.errors.join('; ')}`);
+      if (!index.some(m => m.id === x.t.id)) index.push(indexEntry(x.t, x.text));
+      fixtureTexts.set(`reading/${x.t.id}.json`, x.text);
+    }
+  }
   // V13.148: a leckék (course/<id>.json?v=…) a lemezről jönnek; V13.157: a Mondat-Mester mondatai
   // (mondat/sentences.json?v=…) is; V13.176: az olvasmányok (reading/<id>.json?v=…) is; minden más a valódi fetch-hez megy
   const realFetch = globalThis.fetch;
   globalThis.fetch = async (url, ...rest) => {
     const u = String(url);
+    const fx = fixtureTexts.get(u.split('?')[0]);
+    if (fx) return { ok: true, status: 200, json: async () => JSON.parse(fx), text: async () => fx };
     if (u.startsWith('course/') || u.startsWith('mondat/') || u.startsWith('reading/')) {
       const text = read(u.split('?')[0]);
       return { ok: true, status: 200, json: async () => JSON.parse(text), text: async () => text };

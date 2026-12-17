@@ -1,4 +1,4 @@
-// LexiLearn – reading/store.js (V13.176, V13.177)
+// LexiLearn – reading/store.js (V13.176, V13.177, V13.178)
 // Az olvasmányok haladása és beállításai.
 //  - Haladás: a japán mód statisztikájában (globalStats.reading), így a felhővel szinkronizál, de a konzisztenciát,
 //    a napi penzumot és a naplót nem érinti (a Kana mintájára, a terv 3. döntési pontja).
@@ -10,10 +10,12 @@
 //    l: a legutóbbi befejezett próbálkozás, b: a legjobb, a: minden befejezett próbálkozás összesen (k helyes,
 //    n megválaszolt kérdés; a legutóbbitól és a legjobbtól független). d: a nap, h: a kérdéssor kivonata (az index
 //    qh mezője). Ha a kérdéssor megváltozik, a régi l és b nem számít (de nem törlődik); az a összesítés marad.
-//    A félbehagyott próbálkozás nem számít; az Újra új próbálkozást kezd.
+//    A félbehagyott próbálkozás nem számít; az Újra új próbálkozást kezd. V13.178: a félbehagyott próbálkozás állása
+//    az eszközön marad (attempts.js, külön kulcson, 7 napig), ide csak a befejezett próbálkozás kerül, egyszer.
 //  - Beállítások: a japán mód gyakorlási beállításai közt (practiceOptions.reading), az eszközön:
 //    { script: 'kanji' | 'kana', tr: a fordítás mindenhol látszik, level: 'all' | 'N5' | 'N4',
-//      tip: a szóra koppintás tippjét már bezárta (V13.177) }.
+//      tip: a szóra koppintás tippjét már bezárta (V13.177),
+//      iq: a szövegbeli kérdések a szövegben állnak (V13.178; alapból igen, csak a false kapcsolja ki) }.
 // A mentett adatot olvasáskor mindig ellenőrizzük (a felhasználó szabálya): ismeretlen szöveg nem jelenik meg, de
 // nem is törlődik (egy későbbi változat ismerheti); ismeretlen fejezetnél a szöveg eleje, ismeretlen bekezdésnél a
 // fejezet eleje jön; a befejezett szöveg befejezett marad. Íráskor a rekord ismeretlen mezői megmaradnak (V13.177).
@@ -24,7 +26,7 @@ import { READING_INDEX } from '../core/data.js';
 
 const SCRIPTS = ['kanji', 'kana'];
 const LEVELS = ['all', 'N5', 'N4'];
-const DEFAULT_OPTS = { script: 'kanji', tr: false, level: 'all', tip: false };
+const DEFAULT_OPTS = { script: 'kanji', tr: false, level: 'all', tip: false, iq: true };
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
 const textMeta = id => READING_INDEX.find(t => t.id === id) || null;
@@ -37,7 +39,8 @@ function readingOpts() {
     script: SCRIPTS.includes(src.script) ? src.script : DEFAULT_OPTS.script,
     tr: src.tr === true,
     level: LEVELS.includes(src.level) ? src.level : DEFAULT_OPTS.level,
-    tip: src.tip === true
+    tip: src.tip === true,
+    iq: src.iq !== false
   };
 }
 function setReadingOpts(patch) {

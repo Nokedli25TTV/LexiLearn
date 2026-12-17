@@ -5597,3 +5597,35 @@ body.mode-reading #screen-stats > .stats { display: none; }
 .rd-flag.is-on { border-color: transparent; background: var(--accent-dim); color: var(--accent-h); }
 .rd-flag.is-on svg { fill: currentColor; }
 .rd-flag-note { margin: 10px 0 0; font-size: 13px; font-weight: 650; line-height: 1.45; color: var(--text-2); }
+
+/* ══════════════════════════════════════════════════════
+   V13.178: AZ OLVASMÁNYOK BŐVÍTÉSE
+   Párbeszéd: a beszélő neve a sor elején, a szövegnél kisebb, félkövér és halványabb; a fordításban a magyar neve.
+   A hosszú fejezet szövegbeli kérdése a bekezdése után egy keretes, egysoros gomb („Ellenőrző kérdés”), kinyitva
+   alatta a kérdés a fejezet végi kérdés elemével; válasz után a felirat az eredményt is mutatja. A Szövegértés
+   blokkban a Kérdések olvasás közben kapcsoló, és ha a szövegben még vár kérdés, az Ugrás a kérdéshez. Itt is csak
+   osztályhoz kötött szabály áll (clickable-buttons teszt), @keyframes nincs.
+══════════════════════════════════════════════════════ */
+.rd-sp { margin-right: 2px; font-size: 0.8em; font-weight: 800; letter-spacing: 0; color: var(--text-2); }
+.rd-sp-hu { font-weight: 800; color: var(--text); }
+.rd-iq { margin-top: -6px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); scroll-margin-top: calc(76px + var(--safe-t)); }
+.rd-iq.is-open { padding-bottom: 16px; }
+.rd-iq-btn {
+  width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 14px;
+  border: none; border-radius: 14px; background: none; color: var(--primary-h); font-family: 'Nunito', sans-serif;
+  font-size: 14px; font-weight: 800; text-align: left; cursor: pointer;
+}
+.rd-iq-btn:focus-visible { outline: 2px solid var(--primary-h); outline-offset: -2px; }
+.rd-iq.is-right .rd-iq-label b { color: var(--success); }
+.rd-iq.is-wrong .rd-iq-label b { color: var(--error); }
+.rd-iq-chev { flex: none; transition: transform 0.18s var(--ease-out); }
+.rd-iq.is-open .rd-iq-chev { transform: rotate(90deg); }
+.rd-iq-body { padding: 0 14px; }
+.rd-iq-body[hidden] { display: none; }
+.rd-iq .rd-q { counter-increment: none; }
+.rd-iq .rd-q-text::before { content: none; }
+.rd-iq-switch { width: auto; align-self: flex-start; gap: 12px; margin-top: 8px; font-size: 15px; }
+.rd-iq-wait { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 10px; }
+.rd-iq-wait:empty { display: none; }
+.rd-iq-wait-text { margin: 0; font-size: 14px; font-weight: 700; color: var(--text-2); }
+@media (prefers-reduced-motion: reduce) { .rd-iq-chev { transition: none; } }

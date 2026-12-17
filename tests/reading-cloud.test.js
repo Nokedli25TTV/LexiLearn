@@ -2,6 +2,8 @@
 // appal, memóriabeli Firestore-ral). A Megjelölöm a japán szókártya lessonFocus mezője (a módosult szavakkal utazik), a
 // kérdések eredménye a japán statisztikában (globalStats.reading.texts[id].q). Egy másik eszköz változása az olvasóban
 // is látszik: a szólap jelölése, a legutóbbi és a legjobb eredmény, a könyvtár sora.
+// V13.178: a félbehagyott próbálkozás állása az eszközön marad (localStorage, js/reading/attempts.js): nem kerül fel a
+// felhőbe, a letöltés nem írja felül, és befejezve az eredménye a megszokott módon szinkronizál.
 import { expect, it, vi } from 'vitest';
 import { bootApp } from './harness/boot.js';
 import { createFakeFirestore } from './fakes/firestore.js';
@@ -76,6 +78,36 @@ it('az olvasó jelölése és a kérdések eredménye két irányban szinkroniz�
   api.closeReadingWord();
   expect(text(doc.getElementById('rd-quiz-sub'))).toBe('3 kérdés · Legutóbb: 3/3');
   expect(api.readingSummary().quiz).toEqual({ k: 5, n: 6 });
+
+  // 4. V13.178: a kenyérbolt kérdéseiből egy megválaszolva, a szöveg elhagyva. A megnyitás pozíciója feltöltődik, a
+  // félbehagyott állás nem (az eszközön marad); egy másik eszköz változásának letöltése sem törli
+  const PAN = 'n5-pan-no-mise', KEY = 'lexi_reading_attempts_v1';
+  api.readingBack();
+  await api.openReading(PAN);
+  const half = api.quizRun();
+  api.answerReadingQuiz(0, 0);
+  api.readingBack();
+  const local = localStorage.getItem(KEY);
+  expect(JSON.parse(local)).toEqual({ [`${PAN}/c1`]: { v: 1, h: api.textMeta(PAN).ch[0].qh, o: half.order, p: [0, null, null, null], t: Date.now() } });
+  await until(async () => !!(await cloud()).stats.japanese.globalStats.reading?.texts?.[PAN]);
+  const mid = await cloud();
+  expect(mid.stats.japanese.globalStats.reading.texts[PAN].q).toBeUndefined();
+  expect(JSON.stringify(mid)).not.toContain(KEY);
+  expect(JSON.stringify(mid)).not.toContain(JSON.stringify(half.order));
+  const { snap: other } = await phone.load({ firstOnThisDevice: false });
+  other.stats.japanese.globalStats.reading.texts[ID].q.c1.a = { k: 7, n: 9 };
+  await phone.save({ ...other, updatedAt: Date.now() + 2 });
+  await until(() => ja().globalStats.reading?.texts?.[ID]?.q?.c1?.a?.k === 7);
+  expect(localStorage.getItem(KEY)).toBe(local);
+  // újranyitva folytatódik; befejezve az eredmény egyszer íródik, feltöltődik, és a helyi állás törlődik
+  await api.openReading(PAN);
+  expect(api.quizRun()).toEqual({ ...half, picked: [0, null, null, null] });
+  for (let i = 1; i < 4; i++) api.answerReadingQuiz(i, 0);
+  expect(localStorage.getItem(KEY)).toBeNull();
+  const qPan = { c1: { l: { k: 4, n: 4, d: today, h: api.textMeta(PAN).ch[0].qh }, b: { k: 4, n: 4, d: today, h: api.textMeta(PAN).ch[0].qh }, a: { k: 4, n: 4 } } };
+  expect(ja().globalStats.reading.texts[PAN].q).toEqual(qPan);
+  await until(async () => !!(await cloud()).stats.japanese.globalStats.reading?.texts?.[PAN]?.q);
+  expect((await cloud()).stats.japanese.globalStats.reading.texts[PAN].q).toEqual(qPan);
 
   expect(errors).toEqual([]);
 });

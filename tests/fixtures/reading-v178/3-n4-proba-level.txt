@@ -1,4 +1,4 @@
-// Próbaszöveg a V13.178 build-tesztjeihez: levél két fejezettel (címmel), sortöréssel a záró sorokban.
+// Próbaszöveg a V13.178 build-tesztjeihez: levél két fejezettel (címmel), sortöréssel a záró sorokban (a fordításban is).
 @id n4-proba-level
 @type letter
 @jlpt N4
@@ -10,9 +10,9 @@
 p1: 先生[せんせい] 、 お元気[げんき]{げんき} です か 。 わたし は 毎日[まいにち] 日本語[にほんご] を べんきょうしています{べんきょうする} 。
 = Tanárnő, hogy van? Én minden nap tanulok japánul.
 p2: 来月[らいげつ] 、 また 手紙[てがみ] を 書[か]きます{かく} 。 / アンナ
-= Jövő hónapban megint írok levelet. Anna
+= Jövő hónapban megint írok levelet. / Anna
 # c2 | アンナさんへ | Annának
 p1: 手紙[てがみ] を ありがとう 。 わたし も 元気[げんき] です 。
 = Köszönöm a levelet. Én is jól vagyok.
 p2: また 会[あ]いましょう{あう} 。 / 先生[せんせい] より
-= Találkozzunk újra. A tanárod
+= Találkozzunk újra. / A tanárod

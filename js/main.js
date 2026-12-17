@@ -33,8 +33,9 @@ import { listeningDontKnow, listeningNext, listeningPick, listeningPlay, listeni
 import { grammarQuizAgain, grammarQuizDone, grammarQuizNext, grammarQuizPick, grammarQuizRetry, openGrammarFromQuiz, practiceGrammarUnit, quitGrammarQuiz, setGrammarPracticeScope, setGrammarPracticeType, speakGrammarQuiz, startGrammarPractice } from './features/grammar-practice.js';
 import { closeKanaInfo, kanaSelectBack, openKanaInfo, openKanaSelect, practiceHardestKana, setKanaInput, setKanaOrder, setKanaSelTable, setKanaTable, speakKana, stepKanaCount, toggleKanaChar, toggleKanaDir, toggleKanaGroup, toggleKanaRow, writeKanaRow } from './kana/views.js';
 import {
-  answerReadingQuiz, closeReadingWord, dismissReadingTip, finishReading, openReading, openReadingWord, readingBack, readingChapter, readingJump,
-  restartReadingQuiz, setReadingLevel, setReadingScript, speakReadingWord, toggleReadingPanel, toggleReadingPara, toggleReadingTr, toggleReadingWordFocus
+  answerReadingQuiz, closeReadingWord, dismissReadingTip, finishReading, openReading, openReadingWord, readingBack, readingChapter, readingInlineJump, readingJump,
+  restartReadingQuiz, setReadingLevel, setReadingScript, speakReadingWord, toggleReadingInline, toggleReadingInlineMode, toggleReadingPanel, toggleReadingPara,
+  toggleReadingTr, toggleReadingWordFocus
 } from './reading/views.js';
 import { kanaDontKnow, kanaMatchPick, kanaNewRound, kanaNext, kanaPick, kanaQuizDone, kanaRetryWrong, kanaSubmitTyped, quitKanaQuiz, startKanaRound, startKanaWriteRow } from './kana/quiz.js';
 import { openQuest } from './features/quests.js';
@@ -249,6 +250,8 @@ Object.assign(window, {
   // V13.177: interaktív olvasás (szólap, Szavak, Nyelvtan, tipp, szövegértési kérdések)
   answerReadingQuiz, closeReadingWord, dismissReadingTip, openReadingWord, readingJump, restartReadingQuiz, speakReadingWord, toggleReadingPanel,
   toggleReadingWordFocus,
+  // V13.178: szövegbeli kérdések (a sor, az ugrás, a kapcsoló)
+  readingInlineJump, toggleReadingInline, toggleReadingInlineMode,
   startNextRound,
   startPractice,
   sbGiveUp,

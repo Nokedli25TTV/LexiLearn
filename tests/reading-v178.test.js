@@ -108,6 +108,32 @@ describe('V13.178 build: sortörés és „：”', () => {
     expect(kanaText(w)).toBe('ひ：どようび\nじかん：じゅうじから じゅうにじまで');
   });
 
+  it('a fordításban a szóközök közti „ / ” sortörés ("\\n"); a többi „/” (pl. km/h) marad', () => {
+    expect(byId['n4-proba-level'].t.chapters.map(c => c.paras[1].hu)).toEqual(['Jövő hónapban megint írok levelet.\nAnna', 'Találkozzunk újra.\nA tanárod']);
+    const hu = line => parseNote(`@id n4-x\n# c1\np1: あめ です 。 / アンナ\n= ${line}`).chapters[0].paras[0].hu;
+    expect(hu('Esik. / Anna')).toBe('Esik.\nAnna');
+    expect(hu('Esik.  /  Anna')).toBe('Esik.\nAnna');
+    expect(hu('Esik, 5 km/h a szél.')).toBe('Esik, 5 km/h a szél.');
+    // a japán sortörés mellett a fordítás sortörés nélkül is rendben (a hirdetmény próbaszövege)
+    expect(byId['n4-proba-hirdetmeny'].t.chapters[0].paras[1].hu).not.toContain('\n');
+    expect(textErrors(NOTICE)).toEqual([]);
+  });
+
+  const huCases = {
+    'a fordításban több sortörés, mint a japánban': [LETTER, t => { t.chapters[0].paras[1].hu = 'Jövő hónapban\nmegint írok\nAnna'; }],
+    'a fordításban sortörés, a japánban nincs': [LETTER, t => { t.chapters[0].paras[0].hu = 'Tanárnő, hogy van?\nÉn minden nap tanulok japánul.'; }],
+    'magányos „/” a fordítás elején': [LETTER, t => { t.chapters[0].paras[0].hu = '/ Tanárnő, hogy van?'; }],
+    'magányos „/” a fordítás végén': [LETTER, t => { t.chapters[0].paras[0].hu = 'Tanárnő, hogy van? /'; }]
+  };
+  for (const [name, [f, fn]] of Object.entries(huCases)) {
+    it(`jelzi: ${name}`, () => { expect(textErrors(f, fn).length).toBeGreaterThan(0); });
+  }
+  it('a forrásban: a sor végi „ /” magányos marad, és a build jelzi', () => {
+    const t = textJson(parseNote('@id n4-x\n@type story\n@jlpt N4\n@title あめ\n@titleHu Eső\n@lead Próba.\n# c1\np1: あめ です 。 / アンナ\n= Esik. /'));
+    expect(t.chapters[0].paras[0].hu).toBe('Esik. /');
+    expect(checkText(t).errors.join(' ')).toMatch(/magányos „\/” a fordításban: c1\/p1/);
+  });
+
   const errorCases = {
     'sortörés a bekezdés elején': t => { t.chapters[0].paras[0].w.unshift(LINE); },
     'sortörés a bekezdés végén': t => { t.chapters[0].paras[0].w.push(LINE); },

@@ -120,6 +120,7 @@ const STATIC_ASSETS = [
   './js/reading/views.js',
   './js/reading/words.js', // V13.177
   './js/reading/quiz.js',
+  './js/reading/attempts.js', // V13.178 (a félbehagyott szövegértési próbálkozás az eszközön)
   './js/srs/fsrs.js',
   './js/srs/schedule.js',
   './js/stats/model.js',

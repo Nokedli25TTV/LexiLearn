@@ -107,18 +107,40 @@ it('Olvasmányok: szövegértési kérdések, legutóbbi, legjobb, összesítés
   for (const args of [['c1', 'p99'], ['c9', 'p1'], [null, null], ['c1', '__proto__']]) api.readingJump(...args);
   expect(flashed()).toEqual(['rd-c1-p5']);
 
-  // Félbehagyott próbálkozás: elmenve nem számít, újranyitva új próbálkozás kezdődik
+  // Félbehagyott próbálkozás (V13.178, a terv 4.3 pontja; a V13.177-ben újranyitva új próbálkozás kezdődött): elmenve
+  // nem számít, az eszközön marad (a localStorage saját kulcsán, nem az appData-ban), és újranyitva ugyanott
+  // folytatódik, ugyanazzal a válaszsorrenddel. A legutóbbi, a legjobb és az összesítés érintetlen (a felhasználó
+  // 1. feltétele); a befejezés egyszeri mentését a tests/reading-attempts.test.js ellenőrzi.
   api.restartReadingQuiz();
   api.answerReadingQuiz(0, 0);
+  const half = api.quizRun();
+  const qDone = JSON.stringify(rec().q);
   api.readingBack();
   expect(api.quizRun()).toBeNull();
   expect(rec().q.c1.a).toEqual({ k: 6, n: 9 });
+  expect(JSON.stringify(rec().q)).toBe(qDone);
+  const stored = () => JSON.parse(localStorage.getItem(api.ATTEMPTS_KEY));
+  expect(stored()).toEqual({ [`${ID}/c1`]: { v: 1, h: qh, o: half.order, p: [0, null, null], t: Date.now() } });
   // A könyvtár sora a legutóbbi eredményt mutatja
   expect(text(doc.querySelector(`[data-text="${ID}"] .rd-qtag`))).toBe('Kérdések 1/3');
   expect(doc.querySelector('[data-text="n5-pan-no-mise"] .rd-qtag')).toBeNull();
   await api.openReading(ID);
-  expect(api.quizRun().picked).toEqual([null, null, null]);
+  expect(api.quizRun()).toEqual(half);
+  // a megválaszolt kérdés megválaszolva (letiltva, visszajelzéssel), a többi nyitott; a válaszok a mentett sorrendben
+  expect(text($('rd-q-0').querySelector('.rd-q-fb'))).toBe('Helyes.');
+  expect([...$('rd-q-0').querySelectorAll('.rd-opt')].every(b => b.disabled)).toBe(true);
+  expect([...doc.querySelectorAll('#rd-q-1 .rd-opt, #rd-q-2 .rd-opt')].some(b => b.disabled)).toBe(false);
+  qs().forEach((q, qi) => expect([...q.querySelectorAll('.rd-opt')].map(b => b.textContent)).toEqual(half.order[qi].map(oi => t.questions.c1[qi].a[oi])));
   expect(text($('rd-quiz-sub'))).toBe('3 kérdés · Legutóbb: 1/3 · Legjobb: 3/3');
+  expect(text($('rd-quiz-result'))).toBe('');
+  expect(JSON.stringify(rec().q)).toBe(qDone);
+  api.readingBack();
+  // Hibás mentés (itt: más kérdéssor kivonata) nem jön vissza: új próbálkozás kezdődik, a mentés törlődik
+  localStorage.setItem(api.ATTEMPTS_KEY, JSON.stringify({ [`${ID}/c1`]: { ...stored()[`${ID}/c1`], h: 'masik' } }));
+  await api.openReading(ID);
+  expect(api.quizRun()).toMatchObject({ picked: [null, null, null], saved: false });
+  expect(localStorage.getItem(api.ATTEMPTS_KEY)).toBeNull();
+  expect(JSON.stringify(rec().q)).toBe(qDone);
   api.readingBack();
 
   // Több fejezet: fejezetenként külön kérdések; a könyvtár sora csak akkor mutat eredményt, ha mindegyikre van
