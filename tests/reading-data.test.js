@@ -4,14 +4,19 @@
 //    szómagyarázatok aránya), és a generált fájlok frissek (a forrás változása után a buildet futtatni kell);
 //  - az ellenőrzés tényleg jelzi a pilotban kipróbált 13 hibát, és nem jelzi a 3 helyes esetet (mutációs próba);
 //  - a hat jóváhagyott szöveg betűre az, amit a felhasználó 2026-12-16-án véglegesnek fogadott el.
+// V13.177: a kiegészítő réteg (reading-src/extra/*.txt: jelentésválasztás, nyelvtani megjegyzések, kérdések) a JSON
+// végére három kulcsot ír; ezek nélkül a JSON betűre a jóváhagyott. Itt ellenőrizzük a réteg jóváhagyott tartalmát
+// (17 jelentésválasztás 18 előfordulásra, 7 megjegyzés, 27 kérdés), hogy minden koppintható szónak van jelentése, és
+// hogy az ellenőrzés jelzi a réteg hibáit (mutációs próba).
 import { describe, expect, it } from 'vitest';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { checkText, UNTAUGHT_SENSES, SENSE_EXCEPTIONS, vocabLevel } from '../tools/reading-lib.mjs';
-import { INDEX_FILE, indexSource, readSources } from '../tools/build-reading.mjs';
+import { COURSE, checkText, extraJson, lessonSenses, parseExtra, textJson, parseNote, UNTAUGHT_SENSES, SENSE_EXCEPTIONS, vocabLevel } from '../tools/reading-lib.mjs';
+import { INDEX_FILE, indexSource, jsonText, questionHash, readSources } from '../tools/build-reading.mjs';
+import { FUNC, isWord, kanaView, kanjiView, surf } from '../js/reading/text.js';
 import { senseList } from '../tools/reading-senses.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -37,6 +42,17 @@ const APPROVED = {
   'reading/n5-atarashii-tomodachi.json': '84810bfab5e8a653a618daf0be9b17716cc03b739c73c2bb8fb733177243d686',
   'reading/n5-pan-no-mise.json': '8753cf4441777aad9d7da0cf705f8c922af6f4866cdf21436bb05d09e37b4f92'
 };
+// V13.177: a kiegészítő réteg jóváhagyott tartalma (a felhasználó 2026-12-16-án véglegesnek fogadta el; LF sorvéggel)
+const APPROVED_EXTRA = {
+  'reading-src/extra/1-n5-ame.txt': '5010c517a25d4a951aa349aaa5910e0757061dc8b447c5e7feb812ca1060ec47',
+  'reading-src/extra/2-n5-pan.txt': 'a59f7167d462e52daa531b6ae41d2d7b8203d4724ce21edaf8d349d19c2d16b8',
+  'reading-src/extra/3-n5-tomo.txt': '94bb440766a97040a82a4a57051218ff177de215a4aa9a4a6e3ff0b9767dd00c',
+  'reading-src/extra/4-n4-tegami.txt': '16a69abdaa77ad5eff805815db4b0bb3564b0d96ec7b0e097149d13e4e73b236',
+  'reading-src/extra/5-n4-tosho.txt': '3f56deb636abd9b15f15785a22b38e026cf01d11d2a6de981ba97b24e370f7c6',
+  'reading-src/extra/6-n4-yama.txt': '931369a4ae9d44a2e2f566f31a18c23c49a1b3aa064b07cd83dbd8814abb17bb'
+};
+const EXTRA_KEYS = ['vocab', 'notes', 'questions'];
+const stripExtra = text => { const t = JSON.parse(text); for (const k of EXTRA_KEYS) delete t[k]; return jsonText(t); };
 
 describe('olvasmányok: a szövegek', () => {
   it('hat szöveg, három N5 és három N4, mindhárom műfajjal; az azonosítók egyediek', () => {
@@ -49,10 +65,17 @@ describe('olvasmányok: a szövegek', () => {
     expect(Object.fromEntries(items.map(x => [x.t.id, x.check.errors]))).toEqual(Object.fromEntries(items.map(x => [x.t.id, []])));
   });
 
-  it('a jóváhagyott hat szöveg forrása és JSON-ja betűre változatlan', () => {
+  it('a jóváhagyott hat szöveg forrása betűre változatlan, a JSON-ja a kiegészítő réteg nélkül szintén', () => {
     const files = [...readdirSync(path.join(ROOT, 'reading-src')).filter(f => f.endsWith('.txt')).map(f => `reading-src/${f}`),
       ...readdirSync(path.join(ROOT, 'reading')).filter(f => f.endsWith('.json')).map(f => `reading/${f}`)].sort();
-    expect(Object.fromEntries(files.map(f => [f, sha(read(f))]))).toEqual(APPROVED);
+    expect(Object.fromEntries(files.map(f => [f, sha(f.endsWith('.json') ? stripExtra(read(f)) : read(f))]))).toEqual(APPROVED);
+    // a réteg a JSON végén áll, a szöveg kulcsai előtte a régi sorrendben
+    for (const { t } of items) expect(Object.keys(t).slice(-3), t.id).toEqual(EXTRA_KEYS);
+  });
+
+  it('a kiegészítő réteg forrása a jóváhagyott (V13.177)', () => {
+    const files = readdirSync(path.join(ROOT, 'reading-src/extra')).filter(f => f.endsWith('.txt')).map(f => `reading-src/extra/${f}`).sort();
+    expect(Object.fromEntries(files.map(f => [f, sha(read(f))]))).toEqual(APPROVED_EXTRA);
   });
 
   it('a reading/<id>.json a forrásból generált, és friss', () => {
@@ -66,6 +89,8 @@ describe('olvasmányok: a szövegek', () => {
       expect(e.h).toBe(createHash('sha1').update(text).digest('hex').slice(0, 10));
       expect(e.ch.map(c => c.id)).toEqual(t.chapters.map(c => c.id));
       expect(e.ch.map(c => c.paras)).toEqual(t.chapters.map(c => c.paras.map(p => p.id)));
+      // V13.177: fejezetenként a kérdések száma és a kérdéssor kivonata
+      expect(e.ch.map(c => [c.q, c.qh])).toEqual(t.chapters.map(c => [t.questions[c.id].length, questionHash(t.questions[c.id])]));
     }
   });
 
@@ -87,6 +112,95 @@ describe('olvasmányok: a szövegek', () => {
       const hu = [t.titleHu, t.lead, ...t.chapters.flatMap(c => [c.titleHu || '', ...c.paras.map(p => p.hu)]), ...Object.values(t.gloss || {})];
       expect(hu.filter(s => /[—!]/.test(s)), t.id).toEqual([]);
     }
+  });
+});
+
+describe('olvasmányok: a kiegészítő réteg (V13.177)', () => {
+  const byId = Object.fromEntries(items.map(x => [x.t.id, x.t]));
+  // A koppintható szavak: minden tartalmi szó (a FUNC, a szám és számláló kivételével), a szómagyarázatosak is
+  const tappable = t => t.chapters.flatMap(c => c.paras.flatMap(p => p.w.filter(isWord).map(u => {
+    const s = surf(u), lemma = Array.isArray(u) ? u[1] : kanaView(s);
+    return { where: `${c.id}/${p.id}`, s, lemma, gloss: t.gloss?.[kanjiView(s)] || t.gloss?.[lemma] || null };
+  }).filter(x => x.lemma !== '#' && !FUNC.has(x.lemma))));
+
+  it('514 koppintható szó, mindegyiknek van jelentése (szókincs, jelentésválasztás vagy szómagyarázat)', () => {
+    const all = items.flatMap(({ t }) => tappable(t).map(x => ({ ...x, t })));
+    expect(all).toHaveLength(514);
+    const missing = all.filter(({ t, where, lemma, gloss }) => !gloss && !(t.vocab.senses[where]?.[lemma] || t.vocab.senses['*']?.[lemma] || t.vocab.words[lemma]));
+    expect(missing.map(x => `${x.t.id} ${x.where} ${x.lemma}`)).toEqual([]);
+    // a szókincs lecke-száma a szint leckéi közé esik, a jelentés nem üres
+    for (const { t } of items) for (const [lemma, v] of Object.entries(t.vocab.words)) {
+      expect(v.hu, lemma).toBeTruthy();
+      expect(v.l, lemma).toBeLessThanOrEqual(t.jlpt === 'N5' ? 24 : 48);
+    }
+  });
+
+  it('a jelentésválasztás a jóváhagyott 17 sor, 18 előfordulás; a többi több jelentésű szó nincs a szövegekben', () => {
+    const lines = items.flatMap(({ t }) => Object.entries(t.vocab.senses).flatMap(([where, o]) => Object.entries(o).map(([lemma, v]) => `${t.id.split('-')[1]} ${where} ${lemma} ${v.l}${v.here ? ' | ' + v.here : ''}`)));
+    expect(lines).toEqual([
+      'ame c1/p2 いる 3', 'ame c1/p4 あげる 13',
+      'pan c1/p1 できる 21 | megnyílik (az új bolt)', 'pan c1/p5 あげる 13',
+      'atarashii c1/p2 いる 3', 'atarashii c2/p2 かう 6', 'atarashii c2/p3 かわ 8', 'atarashii c2/p3 のむ 6', 'atarashii c2/p5 かわ 8', 'atarashii c2/p7 できる 21 | lett egy barátja (barátra talált)',
+      'densha c1/p3 はる 21', 'densha c1/p5 つく 19',
+      'toshokan c1/p1 あく 20 | nyitva tart', 'toshokan c1/p2 あく 20 | nyitva van', 'toshokan c1/p4 あく 20 | nyitva van', 'toshokan c1/p4 できる 16',
+      'yama c1/p6 つく 19'
+    ]);
+    const multi = items.flatMap(({ t }) => tappable(t).filter(x => !x.gloss && lessonSenses(x.lemma).length > 1));
+    expect(multi).toHaveLength(18);
+    expect([...new Set(multi.map(x => x.lemma))].sort()).toEqual(['あく', 'あげる', 'いる', 'かう', 'かわ', 'つく', 'できる', 'のむ', 'はる']);
+    // a választott jelentés a lecke szólistájáé
+    expect(byId['n5-pan-no-mise'].vocab.senses['c1/p1'].できる).toEqual({ l: 21, hu: 'elkészül, felépül, megépül', here: 'megnyílik (az új bolt)' });
+    expect(byId['n4-toshokan-yoru'].vocab.senses['c1/p4'].できる).toEqual({ l: 16, hu: 'tud, képes vmire' });
+  });
+
+  it('hét nyelvtani megjegyzés; a hivatkozások és a leckepéldák a leckékéi', () => {
+    const notes = items.flatMap(({ t }) => Object.entries(t.notes).flatMap(([where, list]) => list.map(n => ({ id: t.id, where, ...n }))));
+    expect(notes.map(n => `${n.id} ${n.where} ${n.title}`)).toEqual([
+      'n5-ame-no-hi c1/p3 Válasz tagadó kérdésre: はい／いいえ',
+      'n5-ame-no-hi c1/p4 もう + mennyiség: még egy',
+      'n5-atarashii-tomodachi c2/p5 や: nyitott felsorolás',
+      'n5-atarashii-tomodachi c2/p7 友[とも]だちが できる: barátra talál',
+      'n4-toshokan-yoru c1/p3 ～そうです: hallomás',
+      'n4-toshokan-yoru c1/p7 ～てほしいです: szeretném, ha más megtenné',
+      'n4-yama-no-ue-no-mise c2/p8 ～そうです: hallomás'
+    ]);
+    for (const n of notes) {
+      expect(n.refs.length, n.where).toBeGreaterThan(0);
+      for (const r of n.refs) {
+        if (r.role === 'szo') { expect(lessonSenses(r.word).some(o => o.l === Number(r.unit.slice(1))), r.word).toBe(true); continue; }
+        expect(COURSE.get(r.unit).points[r.point].pattern, `${n.where} ${r.unit}`).toBe(r.title);
+      }
+      for (const e of n.ex || []) if (e.src) expect(COURSE.get(e.src.unit).points[e.src.point].ex[e.src.i]).toEqual([e.ja, e.hu]);
+    }
+    // a 4. pontosítás: a tagadó kérdés példái baráti és udvarias párban; a 6.: a に a végrehajtót jelöli
+    const ame = byId['n5-ame-no-hi'].notes['c1/p3'][0];
+    expect(ame.refs.map(r => `${r.role} ${r.unit} ${r.point}`)).toEqual(['szerkezet l12 0', 'kapcsolodo l4 7']);
+    expect(ame.ex.map(e => e.ja)).toEqual(['「かさが ないの？」「うん、ないよ。」', '「かさが ないの？」「ううん、あるよ。」', '「かさが ないんですか。」「はい、ないんです。」', '「かさが ないんですか。」「いいえ、あります。」']);
+    const hoshii = byId['n4-toshokan-yoru'].notes['c1/p7'][0].text;
+    expect(hoshii).toContain('a に a kívánt cselekvés végrehajtóját jelöli');
+    expect(hoshii).not.toMatch(/akitől/);
+  });
+
+  it('27 kérdés, fejezetenként legalább kettő, a bekezdések sorrendjében; három válasz, az első a helyes', () => {
+    const per = Object.fromEntries(items.map(({ t }) => [t.id, Object.fromEntries(Object.entries(t.questions).map(([c, l]) => [c, l.length]))]));
+    expect(per).toEqual({
+      'n5-ame-no-hi': { c1: 3 }, 'n5-pan-no-mise': { c1: 4 }, 'n5-atarashii-tomodachi': { c1: 3, c2: 2 },
+      'n4-densha-no-tegami': { c1: 5 }, 'n4-toshokan-yoru': { c1: 4 }, 'n4-yama-no-ue-no-mise': { c1: 2, c2: 2, c3: 2 }
+    });
+    const all = items.flatMap(({ t }) => Object.entries(t.questions).flatMap(([c, l]) => l.map(q => ({ t, c, ...q }))));
+    expect(all).toHaveLength(27);
+    for (const q of all) {
+      expect(q.a, q.q).toHaveLength(3);
+      expect(new Set(q.a).size).toBe(3);
+      const paras = q.t.chapters.find(c => c.id === q.c).paras.map(p => p.id);
+      expect(paras).toContain(q.p);
+      if (q.to) expect(paras.indexOf(q.to)).toBeGreaterThan(paras.indexOf(q.p));
+      expect([q.q, ...q.a].filter(s => /[—!]/.test(s))).toEqual([]);
+    }
+    // a több bekezdésre támaszkodó kérdések (a válasz a második bekezdésben teljes)
+    expect(all.filter(q => q.to).map(q => `${q.t.id} ${q.c}/${q.p}-${q.to}`)).toEqual([
+      'n5-atarashii-tomodachi c1/p4-p5', 'n4-densha-no-tegami c1/p6-p8', 'n4-yama-no-ue-no-mise c2/p5-p6', 'n4-yama-no-ue-no-mise c3/p2-p3'
+    ]);
   });
 });
 
@@ -144,5 +258,59 @@ describe('olvasmányok: az ellenőrzés jelzi a hibákat (mutációs próba)', (
       const t = base(); fn(t);
       expect(checkText(t).errors).toEqual([]);
     });
+  }
+});
+
+describe('olvasmányok: a kiegészítő réteg ellenőrzése jelzi a hibákat (V13.177, mutációs próba)', () => {
+  const src = name => readFileSync(path.join(ROOT, 'reading-src', name), 'utf8');
+  const baseText = name => textJson(parseNote(src(name)));
+  const extra = name => parseExtra(src(`extra/${name}`));
+  const run = (name, fn) => { const t = baseText(name); const x = extra(name); return extraJson(t, fn(x, t) || x).errors; };
+  it('a változatlan réteg hibátlan (mind a hat szöveg)', () => {
+    for (const f of readdirSync(path.join(ROOT, 'reading-src/extra'))) expect(run(f, () => {}), f).toEqual([]);
+  });
+  const ame = '1-n5-ame.txt', tomo = '3-n5-tomo.txt', tosho = '5-n4-tosho.txt';
+  const errorCases = {
+    'más szöveg azonosítója': [ame, x => { x.text = 'n5-pan-no-mise'; }],
+    'több jelentésű szó jelentésválasztás nélkül (いる)': [ame, x => { x.senses.splice(0, 1); }],
+    'a lecke nem tanítja a választott jelentést (いる, 4. lecke)': [ame, x => { x.senses[0].l = 4; }],
+    'a választott jelentés a szint felett van (かわ: bőr, 48. lecke, N5 szövegben)': [tomo, x => { x.senses.find(s => s.lemma === 'かわ').l = 48; }],
+    'fölösleges jelentésválasztás (a szó nincs a bekezdésben)': [ame, x => { x.senses.push({ where: 'c1/p1', lemma: 'できる', l: 16 }); }],
+    'ismeretlen bekezdés a jelentésválasztásban': [ame, x => { x.senses[0].where = 'c1/p99'; }],
+    'felkiáltójel a pontosításban': [tosho, x => { x.senses[0].here = 'nyitva tart!'; }],
+    'megjegyzés ismeretlen bekezdéshez': [ame, x => { x.notes[0].where = 'c2/p1'; }],
+    'a hivatkozott pont címe más': [ame, x => { x.notes[0].refs[0].title = 'Udvarias stílus'; }],
+    'ismeretlen lecke a hivatkozásban': [ame, x => { x.notes[0].refs[0].unit = 'l99'; }],
+    'a szó nincs a hivatkozott lecke szólistájában (できる, 20. lecke)': [tomo, x => { x.notes[1].refs[0].unit = 'l20'; }],
+    'a leckepélda szövege eltér a leckétől': [ame, x => { x.notes[1].ex[0].hu = 'Kérsz még egy kávét?'; }],
+    'saját példa szint feletti szóval (ひっこす)': [ame, x => { x.notes[0].ex[0].w.splice(1, 1, 'ひっこす'); }],
+    'saját példa zárójel nélküli kandzsival': [ame, x => { x.notes[0].ex[0].w.splice(1, 1, '雨'); }],
+    'gondolatjel a megjegyzés szövegében': [ame, x => { x.notes[0].text += ' — így'; }],
+    'zárójel nélküli kandzsi a megjegyzés szövegében': [ame, x => { x.notes[1].text = x.notes[1].text.replace('食[た]べました', '食べました'); }],
+    'hibás furigana a megjegyzés szövegében': [ame, x => { x.notes[1].text = x.notes[1].text.replace('一本[いっぽん]', '一本[いちほ]'); }],
+    'kérdés helyes válasz nélkül': [ame, x => { x.questions[0].right = []; }],
+    'kérdés két helyes válasszal': [ame, x => { x.questions[0].right.push('A peronon.'); }],
+    'kérdés egy rossz válasszal': [ame, x => { x.questions[0].wrong.pop(); }],
+    'ismétlődő válasz': [ame, x => { x.questions[0].wrong[0] = x.questions[0].right[0]; }],
+    'kérdés ismeretlen bekezdéshez': [ame, x => { x.questions[0].p = 'p9'; }],
+    'fordított bekezdés-tartomány': [tomo, x => { const q = x.questions.find(y => y.to); q.to = 'p3'; }],
+    'a kérdések nem a bekezdések sorrendjében': [ame, x => { x.questions.reverse(); }],
+    'fejezet kettőnél kevesebb kérdéssel': [tomo, x => { x.questions = x.questions.filter(q => !(q.c === 'c2' && q.p === 'p6')); }],
+    'kérdőjel nélküli kérdés': [ame, x => { x.questions[0].q = 'Hol várta Maria a vonatot'; }],
+    'felkiáltójel a válaszban': [ame, x => { x.questions[0].wrong[0] = 'A buszmegállóban!'; }]
+  };
+  for (const [name, [file, fn]] of Object.entries(errorCases)) {
+    it(`jelzi: ${name}`, () => { expect(run(file, fn).length).toBeGreaterThan(0); });
+  }
+  it('a formátum hibás sora hibát dob', () => {
+    expect(() => parseExtra('@text n5-ame-no-hi\nvalami más')).toThrow(/Értelmezhetetlen/);
+  });
+  const fineCases = {
+    'az egész szövegre szóló jelentésválasztás (*)': [ame, x => { x.senses = x.senses.map(s => ({ ...s, where: '*' })); }],
+    'egy jelentésű szó pontosítással': [ame, x => { x.senses.push({ where: 'c1/p1', lemma: 'あめ', l: 8, here: 'esik az eső' }); }],
+    'megjegyzés nélküli szöveg': [ame, x => { x.notes = []; }]
+  };
+  for (const [name, [file, fn]] of Object.entries(fineCases)) {
+    it(`nem jelzi: ${name}`, () => { expect(run(file, fn)).toEqual([]); });
   }
 });

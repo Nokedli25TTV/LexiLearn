@@ -33,6 +33,12 @@
 //      Folytatás, a folytatásos szöveg fejezetei, a görgetés utáni pozíció újratöltés után ugyanott, az Elolvastam
 //      értesítője és a Statisztika; 360, 393, 768 és 1280 px-en, sötét és világos témában a könyvtár, mind a hat szöveg
 //      minden fejezete mindkét nézetben és a Statisztika nem lóg ki.
+//   3g. Interaktív olvasás (V13.177): telefonon (393 px) valódi kattintással a szöveg egy szavára a szólap (jelentés,
+//      lecke, kandzsi, a fókusz a bezáró gombon, az egyszeri tipp eltűnik), Megjelölöm és értesítő, Escape; billentyűzettel
+//      a Szavak lista és a sor gombja (a fókusz visszatér); a Nyelvtan panel; a kérdések (rossz és jó válasz, mentett
+//      eredmény, Megnézem a szövegben); a könyvtár sora; a teljes fókuszlista-út: a Szókincs lecke fókusz listája, a
+//      gyakorlókártya zászlója (levéve), újratöltés után az olvasóban is levéve, újra jelölve és újratöltve jelölve;
+//      360, 393, 768 és 1280 px-en, sötét és világos témában a szólap, a panelek és a kérdések nem lógnak ki.
 //   4. Tanulás: a Kezdőlap gombja, Tudom, a mentés újratöltés után, a Kilépés gomb.
 //   5. Navigáció és gombok (V13.166, V13.168): a logó, a hat tanulási terület (V13.176-tól az Olvasmányok is) és a négy fő képernyő a fejléc és az alsó
 //      menü valódi kattintásával, a modulok vissza gombja, a Profil Új szó ablaka, a Statisztika fülei, a párbeszéd
@@ -46,7 +52,7 @@
 // része); zárt hálózaton egy helyi példány adható meg: LOCALFORAGE=<localforage.min.js útvonala>. Hiba: kezeletlen
 // kivétel, konzolhiba, a saját címről elbukott kérés, váratlan megerősítő ablak, vagy egy ellenőrzés, ami nem teljesül.
 //
-// Csak néhány csoport: ONLY=practice,resume (betoltes, practice, resume, rounds, focus, status, lessontest, reading, learn, nav,
+// Csak néhány csoport: ONLY=practice,resume (betoltes, practice, resume, rounds, focus, status, lessontest, reading, reading2, learn, nav,
 // nav2, exam, layout). Képek az elrendezésről és a fő lépésekről: SHOTS=<mappa>. Kell hozzá a Playwright és a Chromium
 // (npm ci, majd npx playwright install chromium).
 // Kilépési kód: 0, ha minden rendben, 1, ha valami nem, 2, ha nincs Playwright.
@@ -1301,6 +1307,198 @@ async function main() {
             await w.P(() => { window.setReadingScript('kanji'); window.readingBack(); window.showScreen('stats'); });
             await w.wait(300);
             if ((await over()) > 1) bad.push(`${theme} statisztika`);
+          }
+          return { ok: !bad.length, detail: bad.join('; ') };
+        } finally {
+          await w.ctx.close();
+        }
+      });
+    }
+  }
+
+  /* ── 3g. Interaktív olvasás ──────────────────────────── */
+  if (section('reading2', '3g. Interaktív olvasás: szólap, Megjelölöm, Szókincs és gyakorlás, Szavak, Nyelvtan, kérdések (V13.177)')) {
+    const t = await open({ width: 393, height: 852, serviceWorkers: 'block' });
+    await t.goto();
+    const sheet = () => t.P(() => {
+      const m = document.getElementById('rd-word-modal');
+      const q = s => m.querySelector(s);
+      const box = q('.rd-word-sheet').getBoundingClientRect();
+      return {
+        open: m.classList.contains('open'), hidden: m.getAttribute('aria-hidden'), inert: m.hasAttribute('inert'),
+        title: q('#rd-word-title')?.textContent.trim() || '', meaning: q('.wi-meaning')?.textContent.trim() || '',
+        chips: [...m.querySelectorAll('.wi-chip')].map(c => c.textContent.trim()).join(','),
+        pressed: q('.rd-flag')?.getAttribute('aria-pressed') || null, note: q('.rd-flag-note')?.textContent.trim() || '',
+        focus: String(document.activeElement?.className || ''),
+        fits: box.width > 0 && box.left >= 0 && box.right <= innerWidth + 1 && box.top >= 0 && box.bottom <= innerHeight + 1,
+        over: document.documentElement.scrollWidth - innerWidth
+      };
+    });
+    const ameId = await t.P(() => window.appData.japanese.words.find(w => w.en === 'あめ').id);
+    const ameOn = () => t.P(id => window.appData.japanese.words.find(w => w.id === id).lessonFocus === true, ameId);
+    const qtag = () => t.P(() => document.querySelector('[data-text="n5-ame-no-hi"] .rd-qtag')?.textContent.trim() || '');
+    await check('a fejléccel az Olvasás, a CTA az Esős napot nyitja; az egyszeri tipp a szöveg fölött', async () => {
+      await click(t, '#lang-pick', 300); await click(t, '.nav-lang[data-lang="japanese"]', 500);
+      await click(t, '#area-pick', 300); await click(t, '.area-card[data-area="reading"]', 600);
+      await click(t, '#reading-home .rd-cta', 700);
+      const tip = await t.P(() => document.querySelector('#reader-root .rd-tip p')?.textContent.trim() || '');
+      const words = await t.P(() => document.querySelectorAll('#reader-root .rd-w').length);
+      return { ok: (await t.screen()) === 'reader' && tip === 'Koppints egy szóra: jelentés, olvasat, lecke.' && words > 50, detail: `${tip}; ${words} koppintható szó` };
+    });
+    await check('koppintás a 雨 szóra: jelentés, lecke, kandzsi; a fókusz a bezáró gombon, a tipp eltűnik, a lap a képernyőn belül', async () => {
+      await click(t, '#rd-c1-p1 .rd-w[data-i="4"]', 400);
+      const s = await sheet();
+      const kanji = await t.P(() => [...document.querySelectorAll('#rd-word-body .rd-kanji li b')].map(b => b.textContent).join(''));
+      const tipGone = await t.P(() => !document.querySelector('#reader-root .rd-tip') && window.appData.japanese.practiceOptions.reading.tip === true);
+      const active = await t.P(() => document.querySelector('#rd-c1-p1 .rd-w[data-i="4"]').classList.contains('is-active'));
+      await t.shot('03g-szolap');
+      return { ok: s.open && s.hidden === 'false' && !s.inert && s.title === '雨' && s.meaning === 'eső' && s.chips === 'Dekiru 8. lecke' && kanji === '雨'
+        && s.pressed === 'false' && /inspector-close/.test(s.focus) && s.fits && tipGone && active && s.over <= 1, detail: `${s.title}: ${s.meaning}, ${s.chips}, ${kanji}; fókusz: ${s.focus}; belül: ${s.fits}` };
+    });
+    await check('Megjelölöm: a japán szókártya jelölése, értesítő, a lap jelzi; az Escape bezárja', async () => {
+      await click(t, '#rd-word-modal .rd-flag', 400);
+      const s = await sheet();
+      const toast = await t.toast();
+      const on = await ameOn();
+      await t.shot('03g-szolap-megjelolve');
+      await t.page.keyboard.press('Escape');
+      await t.wait(200);
+      const closed = await sheet();
+      return { ok: on && s.pressed === 'true' && s.note === 'Megjelölve: a Dekiru 8. lecke fókusz listáján van (Szókincs, gyakorlás).' && toast === 'Hozzáadva: Dekiru 8. lecke fókusz listája'
+        && !closed.open && closed.inert && closed.hidden === 'true', detail: `${toast}; ${s.note}; bezárva: ${!closed.open}` };
+    });
+    await check('billentyűzettel: a Szavak gomb (Enter) kinyitja a listát, a sor gombja (Tab, Enter) a lapot, az Escape után a fókusz a sorra tér vissza', async () => {
+      await t.page.focus('#rd-c1-p1 .rd-words-btn');
+      await t.page.keyboard.press('Enter');
+      await t.wait(200);
+      const label = await t.P(() => document.querySelector('#rd-c1-p1 .rd-words-btn').textContent.trim());
+      const rows = await t.P(() => document.querySelectorAll('#rd-words-c1-p1 .rd-wrow').length);
+      await t.page.keyboard.press('Tab');
+      const first = await t.P(() => document.activeElement?.closest('.rd-wrow')?.querySelector('b')?.textContent || String(document.activeElement?.className));
+      await t.page.keyboard.press('Enter');
+      await t.wait(300);
+      const s = await sheet();
+      await t.page.keyboard.press('Escape');
+      await t.wait(200);
+      const back = await t.P(() => document.activeElement?.closest('.rd-wrow')?.querySelector('b')?.textContent || '');
+      return { ok: label === 'Szavak elrejtése' && rows === 7 && first === '今日' && s.open && s.title === '今日' && s.meaning === 'ma' && back === '今日',
+        detail: `${label}; ${rows} sor; Tab: ${first}; lap: ${s.title} (${s.meaning}); vissza: ${back}` };
+    });
+    await check('Nyelvtan: a bekezdés megjegyzése (cím, magyarázat, négy példa, a leckék hivatkozásai)', async () => {
+      await click(t, '#rd-c1-p3 .rd-note-btn', 300);
+      const n = await t.P(() => {
+        const el = document.getElementById('rd-notes-c1-p3');
+        return { hidden: el.hidden, title: el.querySelector('.rd-note-title').textContent.trim(), ex: el.querySelectorAll('.rd-ex-ja').length,
+          refs: [...el.querySelectorAll('.rd-note-refs li')].map(li => li.textContent.replace(/\s+/g, ' ').trim()).join(' | '),
+          label: document.querySelector('#rd-c1-p3 .rd-note-btn').textContent.trim(), over: document.documentElement.scrollWidth - innerWidth };
+      });
+      await t.shot('03g-nyelvtan');
+      return { ok: !n.hidden && n.label === 'Nyelvtan elrejtése' && n.title === 'Válasz tagadó kérdésre: はい／いいえ' && n.ex === 4
+        && n.refs === 'A mondatban: Közvetlen stílus (12. lecke) | Kapcsolódó: ～では ありませんか (4. lecke)' && n.over <= 1, detail: `${n.title}; ${n.ex} példa; ${n.refs}` };
+    });
+    await check('kérdések: egy rossz és két jó válasz, visszajelzés, az eredmény mentve (2/3); a Megnézem a szövegben a bekezdéshez ugrik', async () => {
+      const pick = (qi, right) => click(t, right ? `#rd-q-${qi} .rd-opt[onclick$=", 0)"]` : `#rd-q-${qi} .rd-opt:not([onclick$=", 0)"])`, 250);
+      await pick(0, false); await pick(1, true); await pick(2, true);
+      const r = await t.P(() => ({
+        fb: document.querySelector('#rd-q-0 .rd-q-fb')?.textContent.trim(),
+        result: document.getElementById('rd-quiz-result').textContent.replace(/\s+/g, ' ').trim(),
+        sub: document.getElementById('rd-quiz-sub').textContent.trim(),
+        q: window.appData.japanese.globalStats.reading.texts['n5-ame-no-hi'].q?.c1 || null,
+        s: window.appData.japanese.globalStats.reading.texts['n5-ame-no-hi'].s
+      }));
+      await t.shot('03g-kerdesek');
+      await click(t, '#rd-q-0 .rd-q-ref', 500);
+      const jump = await t.P(() => { const el = document.getElementById('rd-c1-p1'); return { flash: el.classList.contains('is-flash'), top: Math.round(el.getBoundingClientRect().top), focus: document.activeElement?.id }; });
+      return { ok: r.fb === 'Nem jó. A helyes válasz: Az állomáson.' && r.result.startsWith('2 / 3 helyes válasz') && r.sub === '3 kérdés · Legutóbb: 2/3'
+        && r.q?.l?.k === 2 && r.q?.b?.k === 2 && r.q?.a?.k === 2 && r.q?.a?.n === 3 && r.s === 'progress' && jump.flash && jump.top >= 0 && jump.top < 220 && jump.focus === 'rd-c1-p1',
+        detail: `${r.fb}; ${r.result}; ${r.sub}; ugrás: ${JSON.stringify(jump)}` };
+    });
+    await check('vissza a könyvtárba: a sorban Kérdések 2/3', async () => {
+      await click(t, '#reader-root .goal-back', 400);
+      const tag = await qtag();
+      return { ok: tag === 'Kérdések 2/3', detail: tag };
+    });
+    await check('Szókincs: a Dekiru 8. lecke fókusz listája az olvasóban jelölt szót mutatja, a sor zászlója bekapcsolva', async () => {
+      await click(t, '#area-pick', 300); await click(t, '.area-card[data-area="japanese"]', 600);
+      await click(t, '.bottom-nav .nav-item[data-screen="dashboard"]', 500);
+      await click(t, '#filter-pills [data-menu="list"]', 300);
+      const menu = await t.P(() => document.getElementById('filter-menu')?.textContent.replace(/\s+/g, ' ') || '');
+      await click(t, '#filter-menu .menu-opt[onclick*="__lesson:8"]', 500);
+      const rows = await t.P(() => [...document.querySelectorAll('#word-list .word-row')].map(r => r.dataset.id));
+      const flagOn = await t.P(() => document.querySelector('#word-list .word-row .word-flag')?.classList.contains('is-on') === true);
+      await t.shot('03g-szokincs-fokusz');
+      return { ok: /Leckék fókusz listái/.test(menu) && /Dekiru 8\. lecke/.test(menu) && rows.length === 1 && rows[0] === ameId && flagOn, detail: `${rows.join(',')}; zászló: ${flagOn}` };
+    });
+    await check('gyakorlás: a kártya zászlója bekapcsolva; a gyakorlásban levéve, értesítővel', async () => {
+      await click(t, '#word-list .word-row .word-toggle', 200);
+      await click(t, '.dock-start', 700);
+      const sel = `#lesson-focus-btn-${ameId}`;
+      const before = await t.P(s => { const b = document.querySelector(s); return b ? `${b.classList.contains('is-on')}/${b.getAttribute('aria-pressed')}` : 'nincs'; }, sel);
+      await click(t, sel, 400);
+      const toast = await t.toast();
+      const after = await t.P(s => document.querySelector(s)?.getAttribute('aria-pressed'), sel);
+      return { ok: (await t.screen()) === 'practice' && before === 'true/true' && after === 'false' && !(await ameOn()) && toast === 'Eltávolítva: Dekiru 8. lecke fókusz listája',
+        detail: `előtte ${before}, utána ${after}; ${toast}` };
+    });
+    await check('újratöltés után az olvasóban is levéve; ott újra megjelölve, újratöltés után megjelölve, a kérdések eredménye megvan', async () => {
+      await t.reload();
+      await click(t, '#area-pick', 300); await click(t, '.area-card[data-area="reading"]', 600);
+      await click(t, '[data-text="n5-ame-no-hi"]', 700);
+      await click(t, '#rd-c1-p1 .rd-w[data-i="4"]', 400);
+      const s1 = await sheet();
+      await click(t, '#rd-word-modal .rd-flag', 400);
+      await t.wait(300);
+      await t.reload();
+      const area = await t.P(() => document.querySelector('#area-pick .nav-pick-label')?.textContent.trim());
+      const tag = await qtag();
+      await click(t, '[data-text="n5-ame-no-hi"]', 700);
+      const tip = await t.P(() => !!document.querySelector('#reader-root .rd-tip'));
+      await click(t, '#rd-c1-p1 .rd-w[data-i="4"]', 400);
+      const s2 = await sheet();
+      return { ok: s1.pressed === 'false' && s2.pressed === 'true' && (await ameOn()) && area === 'Olvasás' && tag === 'Kérdések 2/3' && !tip,
+        detail: `előtte ${s1.pressed}, újratöltés után ${s2.pressed}; ${area}; ${tag}; tipp: ${tip}` };
+    });
+    await t.ctx.close();
+
+    for (const width of [360, 393, 768, 1280]) {
+      await check(`${width} px, sötét és világos: a szólap, a Szavak, a Nyelvtan és a kérdések (Kandzsi és Kana) nem lógnak ki, a lap a képernyőn belül`, async () => {
+        const w = await open({ width, height: width >= 768 ? 900 : 852, serviceWorkers: 'block' });
+        try {
+          await w.goto();
+          const bad = [];
+          for (const theme of ['dark', 'light']) {
+            if ((await w.P(() => document.documentElement.getAttribute('data-theme'))) !== theme) {
+              await w.P(() => window.showScreen('profile'));
+              await click(w, '#theme-switch', 400);
+            }
+            for (const script of ['kanji', 'kana']) {
+              for (const id of ['n5-ame-no-hi', 'n4-toshokan-yoru']) {
+                await w.P(async ([i, s]) => { window.setMode('reading'); await window.openReading(i); window.setReadingScript(s); }, [id, script]);
+                await w.wait(80);
+                // minden panel nyitva, minden kérdés megválaszolva (az első gombbal)
+                await w.P(() => document.querySelectorAll('#reader-root .rd-words-btn, #reader-root .rd-note-btn').forEach(b => b.click()));
+                await w.P(() => { for (let i = 0; i < 10; i++) document.querySelector(`#rd-q-${i} .rd-opt`)?.click(); });
+                await w.wait(120);
+                const o = await w.P(() => document.documentElement.scrollWidth - innerWidth);
+                if (o > 1) bad.push(`${theme} ${script} ${id}: ${o} px`);
+                // a szólap a leghosszabb kandzsis szóval
+                await w.P(() => {
+                  const els = [...document.querySelectorAll('#reader-root .rd-ja .rd-w')];
+                  const longest = els.reduce((a, b) => ((b.textContent.match(/[㐀-鿿]/g) || []).length > (a.textContent.match(/[㐀-鿿]/g) || []).length ? b : a), els[0]);
+                  longest.click();
+                });
+                await w.wait(250);
+                const fit = await w.P(() => {
+                  const b = document.querySelector('#rd-word-modal .rd-word-sheet').getBoundingClientRect();
+                  return { ok: b.left >= 0 && b.right <= innerWidth + 1 && b.top >= 0 && b.bottom <= innerHeight + 1, over: document.documentElement.scrollWidth - innerWidth };
+                });
+                if (!fit.ok || fit.over > 1) bad.push(`${theme} ${script} ${id}: a szólap kilóg`);
+                if (script === 'kanji') await w.shot(`layout-${theme}-${width}-reading-sheet-${id}`);
+                await w.P(() => window.closeReadingWord());
+                if (script === 'kanji' && id === 'n5-ame-no-hi') { await w.P(() => document.getElementById('rd-quiz').scrollIntoView()); await w.shot(`layout-${theme}-${width}-reading-quiz`); }
+              }
+            }
+            await w.P(() => { window.setReadingScript('kanji'); window.readingBack(); });
           }
           return { ok: !bad.length, detail: bad.join('; ') };
         } finally {

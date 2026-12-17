@@ -170,8 +170,8 @@ it('Olvasmányok: könyvtár, olvasó, nézetek, fordítás, fejezetek, Elolvast
   await api.openReading('nincs-ilyen');
   expect(doc.body.dataset.screen).toBe('home');
   // hibás beállítások: az alapértelmezés (Kandzsi, fordítás rejtve, Mind)
-  win.appData.japanese.practiceOptions.reading = { script: 'hiragana', tr: 'igen', level: 7 };
-  expect(api.readingOpts()).toEqual({ script: 'kanji', tr: false, level: 'all' });
+  win.appData.japanese.practiceOptions.reading = { script: 'hiragana', tr: 'igen', level: 7, tip: 'igen' };
+  expect(api.readingOpts()).toEqual({ script: 'kanji', tr: false, level: 'all', tip: false });
   win.appData.japanese.globalStats.reading = 'sérült';
   expect(api.readingSummary()).toMatchObject({ total: 6, done: 0, progress: 0 });
   api.renderReadingHome();

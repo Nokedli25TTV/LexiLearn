@@ -15,7 +15,9 @@
 //   4. Második offline kör: a lecke, a modulok körei, a dolgozat és a vonássorrend hálózat nélkül is megy; V13.172: a
 //      félbehagyott kör (a Mondat-Mester és a lecke köre) offline újratöltés után is folytatható; V13.175: a félbehagyott
 //      Lecke-zárás is, a lecke oldaláról, ugyanannál a kérdésnél; V13.176: egy olvasmány offline végigolvasható (Kana
-//      nézet, fejezetek, Elolvastam), és az eredmény offline újratöltés után is megvan.
+//      nézet, fejezetek, Elolvastam), és az eredmény offline újratöltés után is megvan; V13.177: a szólap, a Megjelölöm, a
+//      Szavak, a Nyelvtan és a kérdések offline is mennek, és a jelölés meg a kérdések eredménye offline újratöltés után is
+//      megvan (a Szókincs fókusz listája is mutatja a jelölt szót).
 //
 // A külső szolgáltatások (kiejtés: Google TTS; felhő: Firebase; betűk: Google Fonts) offline nem érhetők el. Ezeket a
 // jelentés külön sorolja, és nem számítanak hibának. Az app saját hibája: kezeletlen kivétel, konzolhiba, a saját
@@ -503,6 +505,52 @@ async function main() {
     await P(() => window.setReadingScript('kanji'));
     await goArea('japanese');
     return { ok: kana.startsWith('なつやすみに、') && st?.s === 'done' && st.n === 1 && status === 'Elolvasva', detail: `${kana.slice(0, 20)}; ${JSON.stringify(st)}; ${status}` };
+  });
+  // V13.177: az interaktív olvasás hálózat nélkül: a szólap, a Megjelölöm (a japán szókártya), a Szavak, a Nyelvtan és a
+  // kérdések; offline újratöltés után a jelölés és a kérdések eredménye megvan, a Szókincs fókusz listája is mutatja
+  await check('interaktív olvasás offline: szólap, Megjelölöm, Szavak, Nyelvtan, kérdések; offline újratöltés után a jelölés, az eredmény és a Szókincs fókusz listája megvan', async () => {
+    const ame = () => P(() => window.appData.japanese.words.find(w => w.en === 'あめ'));
+    await goArea('reading');
+    await page.click('[data-text="n5-ame-no-hi"]');
+    await wait(600);
+    await page.click('#rd-c1-p1 .rd-w[data-i="4"]');
+    await wait(300);
+    const sheet = await P(() => ({
+      open: document.getElementById('rd-word-modal').classList.contains('open'),
+      title: document.getElementById('rd-word-title')?.textContent.trim(), meaning: document.querySelector('#rd-word-body .wi-meaning')?.textContent.trim()
+    }));
+    await page.click('#rd-word-modal .rd-flag');
+    await wait(300);
+    const pressed = await P(() => document.querySelector('#rd-word-modal .rd-flag')?.getAttribute('aria-pressed'));
+    await page.keyboard.press('Escape');
+    await wait(200);
+    await page.click('#rd-c1-p1 .rd-words-btn');
+    await page.click('#rd-c1-p3 .rd-note-btn');
+    const panels = await P(() => ({ words: document.querySelectorAll('#rd-words-c1-p1 .rd-wrow').length, notes: document.querySelectorAll('#rd-notes-c1-p3 .rd-note').length }));
+    for (let i = 0; i < 3; i++) await page.click(`#rd-q-${i} .rd-opt[onclick$=", 0)"]`);
+    await wait(300);
+    const result = await P(() => document.getElementById('rd-quiz-result')?.textContent.replace(/\s+/g, ' ').trim() || '');
+    await snap('offline-reading-quiz');
+    await reloadOffline();
+    const tag = await P(() => document.querySelector('[data-text="n5-ame-no-hi"] .rd-qtag')?.textContent.trim() || '');
+    const q = await P(() => window.appData.japanese.globalStats.reading.texts['n5-ame-no-hi']?.q?.c1 || null);
+    const card = await ame();
+    await page.click('[data-text="n5-ame-no-hi"]');
+    await wait(600);
+    await page.click('#rd-c1-p1 .rd-w[data-i="4"]');
+    await wait(300);
+    const after = await P(() => document.querySelector('#rd-word-modal .rd-flag')?.getAttribute('aria-pressed'));
+    await P(() => { window.closeReadingWord(); window.readingBack(); });
+    await goArea('japanese');
+    await P(() => { window.showScreen('dashboard'); window.setListFilter('__lesson:8'); });
+    await wait(400);
+    const rows = await P(() => [...document.querySelectorAll('#word-list .word-row')].map(r => r.dataset.id));
+    await P(() => { window.setListFilter('all'); window.showScreen('home'); });
+    return {
+      ok: sheet.open && sheet.title === '雨' && sheet.meaning === 'eső' && pressed === 'true' && panels.words === 7 && panels.notes === 1 && result.startsWith('3 / 3 helyes válasz')
+        && tag === 'Kérdések 3/3' && q?.l?.k === 3 && q?.a?.n === 3 && card?.lessonFocus === true && after === 'true' && rows.length === 1 && rows[0] === card.id,
+      detail: `${sheet.title}: ${sheet.meaning}; jelölve: ${pressed}; ${panels.words} szó, ${panels.notes} megjegyzés; ${result}; újratöltés után: ${tag}, jelölve: ${after}; Szókincs: ${rows.join(',')}`
+    };
   });
   await check('a vonássorrend offline is megvan (kandzsi és kana)', () => P(async () => {
     const get = async f => { const r = await fetch(`kanjivg/${f}.json`); return r.ok ? r.json() : null; };
