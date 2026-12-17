@@ -5489,11 +5489,11 @@ body.mode-reading #screen-stats > .stats { display: none; }
 .rd-gl { text-decoration: underline dotted var(--primary-h); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 .rd-tr { margin: 6px 0 0; max-width: 62ch; font-size: 15px; font-weight: 600; line-height: 1.55; color: var(--text-2); }
 .rd-tr[hidden] { display: none; }
-.rd-tr-btn {
+.rd-tr-btn, .rd-tool-btn {
   min-height: 44px; display: inline-flex; align-items: center; padding: 0 2px; border: none; background: none;
   color: var(--primary-h); font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 800; cursor: pointer;
 }
-.rd-tr-btn:focus-visible { outline: 2px solid var(--primary-h); outline-offset: 2px; border-radius: 6px; }
+.rd-tr-btn:focus-visible, .rd-tool-btn:focus-visible { outline: 2px solid var(--primary-h); outline-offset: 2px; border-radius: 6px; }
 .rd-gloss { margin-top: 26px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
 .rd-gloss-title { margin: 0 0 8px; font-size: 13px; font-weight: 800; color: var(--text-2); }
 .rd-gloss dl { display: grid; gap: 8px; margin: 0; }
@@ -5507,3 +5507,93 @@ body.mode-reading #screen-stats > .stats { display: none; }
 .rd-loading { margin-top: 24px; }
 .kpi-strip.rd-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .rd-stat-block { display: flex; flex-direction: column; gap: 10px; }
+
+/* ══════════════════════════════════════════════════════
+   V13.177: INTERAKTÍV OLVASÁS
+   A szövegben a tartalmi szavak koppinthatók: nyugalmi állapotban a szöveg szöveg marad (nincs aláhúzás, csak a
+   mutató és egy halvány háttér az egér alatt); a koppintott szó a lap nyitva tartásáig kiemelve. Bekezdésenként egy
+   linkszerű gombsor (Fordítás, Szavak, Nyelvtan), alatta a nyitott panelek. A fejezet végén a szövegértési kérdések
+   a nyelvtani kör válaszgombjaival (gq-opt). A szólap a szóinformációs lap (word-info) mintája. Itt nincs @keyframes:
+   a V13.168-as gombállapot-blokktól a fájl végéig csak osztályhoz kötött szabály állhat (clickable-buttons teszt).
+══════════════════════════════════════════════════════ */
+.rd-w { border-radius: 4px; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 0.15s, box-shadow 0.15s; }
+@media (hover: hover) { .rd-w:hover { background: var(--soft-hover); box-shadow: 0 0 0 2px var(--soft-hover); } }
+.rd-w.is-active { background: var(--primary-dim); box-shadow: 0 0 0 2px var(--primary-dim); }
+/* Megnézem a szövegben: a válasz bekezdése azonnal kiemelődik, majd a kiemelés lassan elhalványul */
+.rd-para { border-radius: 12px; box-shadow: 0 0 0 8px transparent; transition: background-color 1.4s var(--ease-out), box-shadow 1.4s var(--ease-out); }
+.rd-para.is-flash { background-color: var(--primary-dim); box-shadow: 0 0 0 8px var(--primary-dim); transition: none; }
+@media (prefers-reduced-motion: reduce) { .rd-para { transition: none; } }
+.rd-para:focus { outline: none; }
+.rd-para-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
+.rd-words[hidden], .rd-notes[hidden] { display: none; }
+
+/* A bekezdés szavai */
+.rd-wlist { margin: 4px 0 6px; padding: 0; list-style: none; overflow: hidden; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.rd-wlist li + li { border-top: 1px solid var(--border); }
+.rd-wrow {
+  width: 100%; min-height: 48px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 10px 14px;
+  border: none; background: none; color: var(--text); font-family: 'Nunito', sans-serif; text-align: left; cursor: pointer;
+}
+@media (hover: hover) { .rd-wrow:hover { background: var(--surface-2); } }
+.rd-wrow:focus-visible { outline: 2px solid var(--primary-h); outline-offset: -2px; }
+.rd-wrow b { font-size: 18px; font-weight: 700; line-height: 1.4; }
+.rd-wlemma { font-size: 14px; font-weight: 700; color: var(--text-2); }
+.rd-wmean { flex: 1 1 7em; min-width: 0; font-size: 14px; font-weight: 650; line-height: 1.45; color: var(--text-2); overflow-wrap: break-word; }
+
+/* A bekezdés nyelvtani megjegyzése */
+.rd-notes { margin: 4px 0 6px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.rd-note + .rd-note { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.rd-note-title { margin: 0 0 6px; font-size: 16px; font-weight: 800; line-height: 1.5; color: var(--text); }
+.rd-note-text { margin: 0; max-width: 62ch; font-size: 15px; font-weight: 600; line-height: 1.65; color: var(--text); }
+.rd-notes rt { color: var(--text-2); font-weight: 700; }
+.rd-note-ex { display: grid; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
+.rd-note-ex li { display: grid; gap: 1px; padding-left: 12px; border-left: 2px solid var(--border); }
+.rd-ex-ja { font-size: 17px; font-weight: 600; line-height: 1.8; color: var(--text); overflow-wrap: anywhere; }
+.rd-ex-hu { font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--text-2); }
+.rd-note-refs { display: grid; gap: 4px; margin: 12px 0 0; padding: 10px 0 0; list-style: none; border-top: 1px solid var(--border); font-size: 13px; font-weight: 650; line-height: 1.5; color: var(--text-2); }
+.rd-note-refs b { font-weight: 800; color: var(--text); }
+
+/* Egyszeri tipp */
+.rd-tip {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding: 4px 4px 4px 14px;
+  border-radius: 14px; background: var(--surface-2); color: var(--text-2); font-size: 14px; font-weight: 700; line-height: 1.4;
+}
+.rd-tip p { margin: 0; }
+.rd-tip .rd-tip-close { margin: 0; background: none; }
+
+/* Szövegértés */
+.rd-quiz { display: flex; flex-direction: column; gap: 4px; margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border); }
+.rd-quiz-title { margin: 0; font-size: 20px; font-weight: 800; color: var(--text); }
+.rd-quiz-sub { margin: 0; font-size: 13px; font-weight: 700; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.rd-qlist { display: flex; flex-direction: column; gap: 24px; margin: 14px 0 0; padding: 0; list-style: none; counter-reset: rdq; }
+.rd-q { display: flex; flex-direction: column; gap: 10px; counter-increment: rdq; }
+.rd-q-text { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.45; color: var(--text); }
+.rd-q-text::before { content: counter(rdq) ". "; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.rd-q-fb { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.45; color: var(--text); }
+.rd-q-fb:focus { outline: none; }
+.rd-quiz-result {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 22px; padding: 16px;
+  border-radius: 16px; background: var(--surface-2);
+}
+.rd-quiz-result:empty { display: none; }
+.rd-quiz-score { margin: 0; font-size: 16px; font-weight: 700; color: var(--text); }
+.rd-quiz-score b { font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.rd-quiz-best { margin: 0; font-size: 14px; font-weight: 700; color: var(--text-2); }
+.rd-qtag { white-space: nowrap; }
+
+/* A szó lapja */
+.rd-word-sheet h3.wi-label { margin: 0 0 8px; }
+.rd-lemma { margin: 10px 0 0; font-size: 14px; font-weight: 700; color: var(--text-2); }
+.rd-lemma span { font-size: 16px; color: var(--text); }
+.rd-here { margin: 6px 0 0; max-width: 60ch; font-size: 14px; font-weight: 650; line-height: 1.45; color: var(--text-2); }
+.rd-here b { font-weight: 800; color: var(--text); }
+.rd-kanji { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.rd-kanji li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; align-items: center; }
+.rd-kanji b { grid-row: span 2; font-size: 30px; font-weight: 700; line-height: 1.2; color: var(--text); }
+.rd-kmean { font-size: 15px; font-weight: 800; color: var(--text); overflow-wrap: anywhere; }
+.rd-kread { font-size: 13px; font-weight: 650; color: var(--text-2); overflow-wrap: anywhere; }
+.rd-word-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.rd-word-actions .btn-quiet { flex: 1 1 10em; }
+.rd-flag.is-on { border-color: transparent; background: var(--accent-dim); color: var(--accent-h); }
+.rd-flag.is-on svg { fill: currentColor; }
+.rd-flag-note { margin: 10px 0 0; font-size: 13px; font-weight: 650; line-height: 1.45; color: var(--text-2); }

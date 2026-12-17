@@ -1,6 +1,6 @@
 // LexiLearn – features/bookmarks.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
-import { currentMode, state } from '../core/state.js';
+import { appData, currentMode, state } from '../core/state.js';
 import { saveWords } from '../core/storage.js';
 import { escHtml, jsArg } from '../core/util.js';
 import { LESSON_FOCUS_PREFIX, lessonFocusKeys, lessonFocusLabel } from '../library/filters.js';
@@ -83,7 +83,10 @@ function focusFlagHtml(word) {
 }
 
 function toggleLessonFocus(wordId) {
-  const w = state.words.find(x => x.id === wordId);
+  // V13.177: az Olvasmányok területen (az olvasó Megjelölöm gombja) az aktív szólista üres; ott a japán szókincs
+  // kártyáját jelöljük, ugyanazt, amelyet a Szókincs és a gyakorlás mutat
+  const words = currentMode === 'reading' ? appData.japanese?.words || [] : state.words;
+  const w = words.find(x => x.id === wordId);
   if (!w || !hasLessonFocus()) return;
   w.lessonFocus = !w.lessonFocus;
   saveWords();

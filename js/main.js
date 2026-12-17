@@ -1,4 +1,4 @@
-// LexiLearn – belépési pont (V13.176)
+// LexiLearn – belépési pont (V13.177)
 // 1) betölti az összes modult, 2) az inline eseménykezelőknek (onclick="…") és a
 // firebase-sync.js-nek a window-ra teszi a szükséges függvényeket, 3) elindítja az appot
 // ugyanabban a sorrendben, ahogy az egykori app.js tette.
@@ -32,7 +32,10 @@ import { openProductionScreen, productionAccept, productionDontKnow, productionI
 import { listeningDontKnow, listeningNext, listeningPick, listeningPlay, listeningPreview, listeningQuizDone, listeningReplay, listeningRetryWrong, listeningScreenBack, listeningSubmit, openListeningScreen, quitListeningQuiz, setListeningCount, setListeningMode, setListeningTier, startListeningRound, toggleListeningAdaptive } from './listening/practice.js';
 import { grammarQuizAgain, grammarQuizDone, grammarQuizNext, grammarQuizPick, grammarQuizRetry, openGrammarFromQuiz, practiceGrammarUnit, quitGrammarQuiz, setGrammarPracticeScope, setGrammarPracticeType, speakGrammarQuiz, startGrammarPractice } from './features/grammar-practice.js';
 import { closeKanaInfo, kanaSelectBack, openKanaInfo, openKanaSelect, practiceHardestKana, setKanaInput, setKanaOrder, setKanaSelTable, setKanaTable, speakKana, stepKanaCount, toggleKanaChar, toggleKanaDir, toggleKanaGroup, toggleKanaRow, writeKanaRow } from './kana/views.js';
-import { finishReading, openReading, readingBack, readingChapter, setReadingLevel, setReadingScript, toggleReadingPara, toggleReadingTr } from './reading/views.js';
+import {
+  answerReadingQuiz, closeReadingWord, dismissReadingTip, finishReading, openReading, openReadingWord, readingBack, readingChapter, readingJump,
+  restartReadingQuiz, setReadingLevel, setReadingScript, speakReadingWord, toggleReadingPanel, toggleReadingPara, toggleReadingTr, toggleReadingWordFocus
+} from './reading/views.js';
 import { kanaDontKnow, kanaMatchPick, kanaNewRound, kanaNext, kanaPick, kanaQuizDone, kanaRetryWrong, kanaSubmitTyped, quitKanaQuiz, startKanaRound, startKanaWriteRow } from './kana/quiz.js';
 import { openQuest } from './features/quests.js';
 import { practiceHardestWords } from './stats/insights.js';
@@ -243,6 +246,9 @@ Object.assign(window, {
   closeKanaInfo, openKanaInfo, startKanaWriteRow, writeKanaRow,
   // V13.176: Olvasmányok
   finishReading, openReading, readingBack, readingChapter, setReadingLevel, setReadingScript, toggleReadingPara, toggleReadingTr,
+  // V13.177: interaktív olvasás (szólap, Szavak, Nyelvtan, tipp, szövegértési kérdések)
+  answerReadingQuiz, closeReadingWord, dismissReadingTip, openReadingWord, readingJump, restartReadingQuiz, speakReadingWord, toggleReadingPanel,
+  toggleReadingWordFocus,
   startNextRound,
   startPractice,
   sbGiveUp,
@@ -287,7 +293,7 @@ Object.assign(window, {
 /* ══════════════════════════════════════════════════════
    DEBUG ÉS BIZTONSÁGI ELLENŐRZÉS
 ══════════════════════════════════════════════════════ */
-console.log("[LexiLearn] V13.176 indítása...");
+console.log("[LexiLearn] V13.177 indítása...");
 initV6Features();
 initViewportFix(); // V13.20: iOS 26 standalone – a fix sávok ne csússzanak el a billentyűzet után
 initLibraryEvents();

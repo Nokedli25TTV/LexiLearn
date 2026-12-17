@@ -110,7 +110,7 @@ const SORT_OPTIONS = [
 function lessonLabel(v) {
   const prefix = currentMode === 'kanji' ? 'Kanji' : currentMode === 'radicals' ? 'Radikál' : 'Dekiru'; // V13.24: útvonal-lecke
   if (Number.isNaN(Number(v))) return `${prefix}: ${v}`;
-  const book = currentMode === 'japanese' && Number(v) >= 25 ? ' · 2. könyv' : '';
+  const book = (currentMode === 'japanese' || currentMode === 'reading') && Number(v) >= 25 ? ' · 2. könyv' : ''; // V13.177: az olvasó szólapja is
   return `${prefix} ${v}. lecke${book}`;
 }
 
