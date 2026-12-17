@@ -1,0 +1,14 @@
+// Próbaszöveg a V13.178 build-tesztjeihez: hirdetmény adatsorokkal („：” és sortörés).
+@id n4-proba-hirdetmeny
+@type notice
+@jlpt N4
+@title 図書館[としょかん]のお知[し]らせ
+@titleHu Könyvtári értesítő
+@lead Próbaszöveg: rövid értesítő.
+# c1
+p1: 来月[らいげつ] 、 図書館[としょかん] で 日本語[にほんご] の クラス が あります{ある} 。
+= Jövő hónapban japánóra lesz a könyvtárban.
+p2: 日[ひ] ： 土曜日[どようび] / 時間[じかん] ： 十時[じゅうじ]{#} から 十二時[じゅうにじ]{#} まで
+= Nap: szombat. Idő: tíztől tizenkettőig.
+p3: だれでも 来[き]てください{くる} 。
+= Bárki jöhet.

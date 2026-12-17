@@ -1,6 +1,8 @@
-// LexiLearn – tools/reading-lib.mjs (V13.176, V13.177)
+// LexiLearn – tools/reading-lib.mjs (V13.176, V13.177, V13.178)
 // Az olvasmányok építése és tartalmi ellenőrzése (Node). V13.177: a kiegészítő réteg (jelentésválasztás, nyelvtani
-// megjegyzések, szövegértési kérdések; lásd lent, parseExtra és extraJson). A V13.176 pilotjának lib.mjs-éből és qa.mjs-éből
+// megjegyzések, szövegértési kérdések; lásd lent, parseExtra és extraJson). V13.178: négy új műfaj (levél, párbeszéd,
+// hirdetmény, napló), a párbeszéd beszélői (@cast), sortörés a bekezdésen belül, és a hosszú fejezet olvasás közbeni
+// kérdései (?>, lásd extraJson). A V13.176 pilotjának lib.mjs-éből és qa.mjs-éből
 // (a pilot anyaga a fejlesztői ág előzményeiben: 4226c40, pilot-v176/). A tools/build-reading.mjs és a
 // tests/reading-data.test.js használja; a böngészős rész (tagolás, nézetek) a js/reading/text.js.
 //
@@ -14,7 +16,7 @@ import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FUNC, PUNCT, RUBY, isWord, kanaView, kanjiView, lemmaOf, lengthLabel, surf } from '../js/reading/text.js';
+import { FUNC, LINE, NO_SPACE_AFTER, PUNCT, RUBY, isWord, kanaView, kanjiView, lemmaOf, lengthLabel, surf } from '../js/reading/text.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -40,7 +42,13 @@ export const LESSON_EXCEPTIONS = {
   ぜんぶ: { lesson: 4, why: 'ぜんぶで, a 4. lecke magyarázza' },
   もういちど: { lesson: 10, why: 'もう一度言ってください (10. lecke), もう一度 magyarázattal (23. lecke)' },
   つもり: { lesson: 14, why: '～つもりです, a 14. lecke nyelvtani pontja' },
-  つぎ: { lesson: 21, why: '次に (21. lecke; a szólistában つぎに)' }
+  つぎ: { lesson: 21, why: '次に (21. lecke; a szólistában つぎに)' },
+  // V13.178 (döntés: 2026-12-17; az おかげ új javaslat, a technikai ellenőrzés kapujában jóváhagyásra)
+  すみません: { lesson: 1, why: 'az 1. lecke kifejezései között (Elnézést)' },
+  よろしく: { lesson: 1, why: 'どうぞ よろしく おねがいします, az 1. lecke kifejezései között', hu: 'szíves üdvözlet, jóindulatot kérő kifejezés' },
+  さいご: { lesson: 10, why: 'まず… それから… 最後に… (10. lecke, 8. pont; újra: 37. lecke, 5. pont)' },
+  なさる: { lesson: 38, why: 'なさいます, a 38. lecke tiszteleti igéi között (3. pont)', hu: 'tesz, csinál (tiszteleti)' },
+  おかげ: { lesson: 24, why: 'A のおかげで, a 24. lecke nyelvtani pontja (7. pont; újra: 37. lecke, 6. pont)' }
 };
 /* Nem tanított jelentések (jelentés-ellenőrzés, 2026-12-13; döntés 2026-12-16).
    A vocabLevel a kana alapján keres, így egy nem tanított szó, amelynek ugyanaz a kanája, mint egy
@@ -63,41 +71,50 @@ export function vocabLevel(lemma) {
 
 /* ── Szerzői jegyzet → JSON ────────────────────────────────
    @id, @type, @jlpt, @title, @titleHu, @lead, @gloss szó = magyarázat
+   @cast név = magyar név               (V13.178, párbeszéd: a beszélők; a név furiganával is állhat)
    # c1 | 漢字[かな]cím | magyar cím      (fejezet; rövid szövegnél cím nélkül: "# c1")
    p1: egység egység まっていました{まつ} 五十年[ごじゅうねん]{#} 。
-   = magyar fordítás                                                   */
+   p2 マリア: egység …                   (V13.178, párbeszéd: a bekezdés beszélője; beszélő nélkül elbeszélés)
+   = magyar fordítás
+   A bekezdésben az önálló „/” egység sortörés (V13.178; a JSON-ban "\n", lásd text.js LINE).        */
+// Egy szóegység a forrás egy tagjából: 漢字[かな] | まっていました{まつ} | / (sortörés)
+const unitOf = tok => {
+  if (tok === '/') return LINE;
+  const m = tok.match(/^(.*)\{(.+)\}$/);
+  return m ? [m[1], m[2]] : tok;
+};
 export function parseNote(text) {
-  const t = { chapters: [], gloss: {} };
+  const t = { chapters: [], gloss: {}, cast: [] };
   let ch = null, para = null;
   for (const raw of text.split('\n')) {
     const line = raw.trim();
     if (!line || line.startsWith('//')) continue;
     if (line.startsWith('@')) {
       const [, key, val] = line.match(/^@(\w+)\s+(.*)$/);
-      if (key === 'gloss') { const [w, g] = val.split(/\s+=\s+/); t.gloss[w.trim()] = g.trim(); } else t[key] = val.trim();
+      if (key === 'gloss') { const [w, g] = val.split(/\s+=\s+/); t.gloss[w.trim()] = g.trim(); }
+      else if (key === 'cast') { const [name, hu = ''] = val.split(/\s+=\s+/); t.cast.push({ name: name.trim(), hu: hu.trim() }); }
+      else t[key] = val.trim();
     } else if (line.startsWith('#')) {
       const [id, title, titleHu] = line.slice(1).split('|').map(s => s.trim());
       ch = { id, ...(title ? { title, titleHu } : {}), paras: [] };
       t.chapters.push(ch);
-    } else if (/^p\d+:/.test(line)) {
-      const [, id, body] = line.match(/^(p\d+):\s*(.*)$/);
-      const w = body.split(/\s+/).filter(Boolean).map(tok => {
-        const m = tok.match(/^(.*)\{(.+)\}$/);
-        return m ? [m[1], m[2]] : tok;
-      });
-      para = { id, w, hu: '' };
+    } else if (/^p\d+(\s+[^\s:]+)?:/.test(line)) {
+      const [, id, sp, body] = line.match(/^(p\d+)(?:\s+([^\s:]+))?:\s*(.*)$/);
+      const w = body.split(/\s+/).filter(Boolean).map(unitOf);
+      para = { id, ...(sp ? { sp } : {}), w, hu: '' };
       ch.paras.push(para);
     } else if (line.startsWith('=')) {
       para.hu = (para.hu ? para.hu + ' ' : '') + line.slice(1).trim();
     } else throw new Error(`Értelmezhetetlen sor: ${line}`);
   }
   if (!Object.keys(t.gloss).length) delete t.gloss;
+  if (!t.cast.length) delete t.cast;
   return t;
 }
-// A reading/<id>.json tartalma (a mezők sorrendje rögzített)
+// A reading/<id>.json tartalma (a mezők sorrendje rögzített; a cast V13.178 óta, csak párbeszédben)
 export function textJson(t) {
-  const { id, type, jlpt, title, titleHu, lead, chapters, gloss } = t;
-  return { id, type, jlpt, title, titleHu, lead, chapters, ...(gloss ? { gloss } : {}) };
+  const { id, type, jlpt, title, titleHu, lead, chapters, gloss, cast } = t;
+  return { id, type, jlpt, title, titleHu, lead, chapters, ...(gloss ? { gloss } : {}), ...(cast ? { cast } : {}) };
 }
 
 /* ── Olvasat levezetése a kandzsiadatból ───────────────── */
@@ -133,13 +150,46 @@ export const READING_EXCEPTIONS = {
   '日本語[にほんご]': 'a 日 olvasata itt に',
   '来[き]': 'a くる ige ます- és て-töve, a kandzsiadatban csak く',
   '話[はなし]': 'főnév (はなし), a kandzsiadatban csak はな',
-  '切手[きって]': 'a 手 olvasata itt って (kettőzés)'
+  '切手[きって]': 'a 手 olvasata itt って (kettőzés)',
+  // V13.178: a dátumok rendhagyó olvasata (5. lecke, 6. pont) és a くる ige ない-töve
+  '一日[ついたち]': 'dátum: a hónap első napja (5. lecke, 6. pont)',
+  '三日[みっか]': 'dátum: a hónap harmadik napja (5. lecke, 6. pont)',
+  '七日[なのか]': 'dátum: a hónap hetedik napja (5. lecke, 6. pont)',
+  '来[こ]': 'a くる ige ない-töve, a kandzsiadatban csak く'
 };
 
 /* ── A tartalmi ellenőrzés ─────────────────────────────── */
-export const TYPES = ['story', 'news', 'serial'];
+// V13.178: levél, párbeszéd, hirdetmény, napló
+export const TYPES = ['story', 'news', 'serial', 'letter', 'dialogue', 'notice', 'diary'];
+// A több fejezetes műfajok legkisebb fejezetszáma; ezek fejezeteinek címe van (a levél címzettje, a napló dátuma).
+// A többi műfaj pontosan egy fejezet.
+export const MULTI_CHAPTER = { serial: 2, letter: 1, diary: 1 };
 export const LENGTH = lengthLabel;
 export const GLOSS_MAX = 0.1;
+
+/* V13.178: a párbeszéd beszélői. A @cast sorai a beszélők (japán név, furiganával is; magyar név); a bekezdés
+   beszélője (sp) a cast egyik neve. Beszélő nélküli bekezdés elbeszélés (döntés: 2026-12-17). Beszélő és cast
+   csak párbeszédben áll; legalább két beszélő van, és mindegyik megszólal.                              */
+function castProblems(t) {
+  const out = [];
+  const names = (t.cast || []).map(c => c.name);
+  if (t.type === 'dialogue') { if (names.length < 2) out.push(`a párbeszédnek legalább két beszélője legyen (@cast): ${names.length}`); }
+  else if (t.cast) out.push(`beszélők (@cast) csak párbeszédben: ${names.join(', ')}`);
+  if (new Set(names).size !== names.length) out.push(`ismétlődő beszélő: ${names.join(', ')}`);
+  for (const c of t.cast || []) {
+    if (!c.name || !c.hu) out.push(`beszélő japán vagy magyar név nélkül: ${c.name || '?'}`);
+    else if (HU_BAD.test(c.hu)) out.push(`gondolatjel, felkiáltójel vagy emodzsi: beszélő ${c.name}`);
+  }
+  const spoken = new Set();
+  for (const c of t.chapters) for (const p of c.paras) {
+    if (!p.sp) continue;
+    if (t.type !== 'dialogue') out.push(`beszélő csak párbeszédben: ${c.id}/${p.id}`);
+    else if (!names.includes(p.sp)) out.push(`ismeretlen beszélő: ${p.sp} (${c.id}/${p.id})`);
+    spoken.add(p.sp);
+  }
+  if (t.type === 'dialogue') for (const n of names) if (!spoken.has(n)) out.push(`a beszélő nem szólal meg: ${n}`);
+  return out;
+}
 
 export function checkText(t) {
   const errors = [], notes = [];
@@ -148,12 +198,14 @@ export function checkText(t) {
   if (!TYPES.includes(t.type)) errors.push(`műfaj: ${t.type}`);
   if (!['N5', 'N4'].includes(t.jlpt)) errors.push(`szint: ${t.jlpt}`);
   for (const k of ['title', 'titleHu', 'lead']) if (!t[k]) errors.push(`hiányzik: ${k}`);
-  if (t.type === 'serial' ? t.chapters.length < 2 : t.chapters.length !== 1) errors.push(`fejezetszám: ${t.chapters.length}`);
+  const multi = MULTI_CHAPTER[t.type];
+  if (multi ? t.chapters.length < multi : t.chapters.length !== 1) errors.push(`fejezetszám: ${t.chapters.length}`);
+  errors.push(...castProblems(t));
   const chIds = new Set();
   let words = 0;
   const contentSet = new Set(), glossedSet = new Set();
   const kanjiSet = new Set(), bad = { level: [], reading: [], loose: [], vocab: [], sense: [] };
-  const texts = [t.title, ...t.chapters.flatMap(c => [c.title || '', ...c.paras.flatMap(p => p.w.map(surf))])];
+  const texts = [t.title, ...(t.cast || []).map(c => c.name), ...t.chapters.flatMap(c => [c.title || '', ...c.paras.flatMap(p => p.w.map(surf))])];
   for (const s of texts) {
     const loose = s.replace(RUBY, '').match(/[㐀-鿿々]/g); if (loose) bad.loose.push(s);
     if (/[[\]]/.test(s.replace(RUBY, ''))) bad.loose.push(s);
@@ -164,12 +216,14 @@ export function checkText(t) {
   }
   for (const c of t.chapters) {
     if (chIds.has(c.id) || !/^c\d+$/.test(c.id)) errors.push(`fejezet-azonosító: ${c.id}`); chIds.add(c.id);
-    if (t.type === 'serial' && !(c.title && c.titleHu)) errors.push(`fejezetcím: ${c.id}`);
+    if (multi && !(c.title && c.titleHu)) errors.push(`fejezetcím: ${c.id}`);
     const pIds = new Set();
     if (!c.paras.length) errors.push(`üres fejezet: ${c.id}`);
     for (const p of c.paras) {
       if (pIds.has(p.id) || !/^p\d+$/.test(p.id)) errors.push(`bekezdés-azonosító: ${c.id}/${p.id}`); pIds.add(p.id);
       if (!p.w.length || !p.hu) errors.push(`üres bekezdés vagy fordítás: ${c.id}/${p.id}`);
+      // V13.178: a sortörés két sor között áll, nem a bekezdés elején vagy végén, és nem kettesével
+      if (p.w[0] === LINE || p.w[p.w.length - 1] === LINE || p.w.some((u, i) => u === LINE && p.w[i + 1] === LINE)) errors.push(`sortörés a bekezdés elején, végén vagy kettesével: ${c.id}/${p.id}`);
       for (const u of p.w) {
         if (!isWord(u)) continue;
         words++;
@@ -241,6 +295,8 @@ export const KANA_JOIN_OK = {};
    ex: l23 5 0 | コーヒーを… = Parancsol még egy csésze kávét?   a lecke példája (lecke, pont, példa; a build ellenőrzi)
    ex: 「 かさ が ない の ？ 」 = „Nincs esernyőd?”                saját példa szóegységekkel (szintellenőrzéssel)
    ? c1/p4 | kérdés                     szövegértési kérdés; a bekezdés az, amelyben a válasz áll (c1/p4-p5: több)
+   ?> c1/p4 | kérdés                    V13.178: olvasás közbeni kérdés, a bekezdés (tartománynál az utolsó) után áll;
+                                        csak hosszú fejezetben (lásd LONG_CHAPTER, INLINE)
    + helyes válasz
    - rossz válasz                       (legalább kettő)
    ══════════════════════════════════════════════════════════ */
@@ -250,13 +306,17 @@ export const COURSE = new Map(ctxC.C.map(l => [l.id, l]));
 
 export const NOTE_ROLES = ['szerkezet', 'kapcsolodo', 'ellenpelda', 'szo'];
 export const QUESTION_MIN = 2; // fejezetenként legalább ennyi kérdés
+/* V13.178 (döntés: 2026-12-17, D és E pont): hosszú a fejezet, ha legalább 200 szava vagy 10 bekezdése van. A hosszú
+   fejezetnek legalább 4 kérdése van, ebből 1–3 olvasás közbeni (a szerző jelöli: ?>), egymástól legalább 4 bekezdésnyire,
+   és egyik sem az utolsó bekezdés után (ott már a fejezet végi kérdések jönnek). Rövid fejezetben nincs ilyen kérdés. */
+export const LONG_CHAPTER = { words: 200, paras: 10 };
+export const LONG_QUESTION_MIN = 4;
+export const INLINE = { min: 1, max: 3, gap: 4 };
+export const isLongChapter = c => wordCount(c.paras.flatMap(p => p.w)) >= LONG_CHAPTER.words || c.paras.length >= LONG_CHAPTER.paras;
 export const HU_BAD = /[—!]|\p{Extended_Pictographic}/u; // a magyar szövegekben nincs gondolatjel, felkiáltójel és emodzsi
 
 // A szóegységek egy sorból (a parseNote bekezdés-sorával azonos szabály: szóköz, a szótári alak {}-ben)
-export const unitsOf = body => body.split(/\s+/).filter(Boolean).map(tok => {
-  const m = tok.match(/^(.*)\{(.+)\}$/);
-  return m ? [m[1], m[2]] : tok;
-});
+export const unitsOf = body => body.split(/\s+/).filter(Boolean).map(unitOf);
 
 export function parseExtra(text) {
   const x = { text: null, senses: [], notes: [], questions: [] };
@@ -273,8 +333,8 @@ export function parseExtra(text) {
     else if (note && (m = line.match(/^ref:\s*szo\s+([lk]\d+)\s+(\S+)$/))) note.refs.push({ role: 'szo', unit: m[1], word: m[2] });
     else if (note && (m = line.match(/^ex:\s*([lk]\d+)\s+(\d+)\s+(\d+)\s*\|\s*(.+?)\s+=\s+(.+)$/))) note.ex.push({ ja: m[4].trim(), hu: m[5].trim(), src: { unit: m[1], point: Number(m[2]), i: Number(m[3]) } });
     else if (note && (m = line.match(/^ex:\s*(.+?)\s+=\s+(.+)$/))) note.ex.push({ w: unitsOf(m[1]), hu: m[2].trim() });
-    else if ((m = line.match(/^\?\s*(c\d+)\/(p\d+)(?:-(p\d+))?\s*\|\s*(.+)$/))) {
-      q = { c: m[1], p: m[2], ...(m[3] ? { to: m[3] } : {}), q: m[4].trim(), right: [], wrong: [] };
+    else if ((m = line.match(/^\?(>?)\s*(c\d+)\/(p\d+)(?:-(p\d+))?\s*\|\s*(.+)$/))) {
+      q = { c: m[2], p: m[3], ...(m[4] ? { to: m[4] } : {}), q: m[5].trim(), right: [], wrong: [], ...(m[1] ? { inline: true } : {}) };
       x.questions.push(q); note = null;
     } else if (q && (m = line.match(/^([+-])\s*(.+)$/))) (m[1] === '+' ? q.right : q.wrong).push(m[2].trim());
     else throw new Error(`Értelmezhetetlen sor a kiegészítő rétegben: ${line}`);
@@ -330,7 +390,7 @@ export function exampleJa(w) {
   w.forEach(u => {
     const s = surf(u), l = lemmaOf(u);
     const content = !PUNCT.test(kanaView(s)) && !FUNC.has(l);
-    if (content && out && !/[「『（、。？！」』）\s]$/.test(out)) out += ' ';
+    if (content && out && !NO_SPACE_AFTER.test(out)) out += ' ';
     out += s;
   });
   return out;
@@ -344,7 +404,7 @@ const huProblems = (what, s) => (HU_BAD.test(s) ? [`gondolatjel, felkiáltójel 
      kivételével, ezek a szómagyarázatot mutatják). Az egy jelentésű szó a words-ben van; a több jelentésűnél
      (a leckék szólistáiban több jelentés) minden előfordulásnak jelentésválasztás kell, és az a senses-ben van.
    notes: { 'c1/p3': [{ title, text, refs: [...], ex: [{ ja, hu, src? }] }] }
-   questions: { c1: [{ p, to?, q, a: [helyes, rossz, rossz, …] }] }                                       */
+   questions: { c1: [{ p, to?, q, a: [helyes, rossz, rossz, …], inline? (V13.178: olvasás közbeni) }] }            */
 export function extraJson(t, x) {
   const errors = [];
   const lvl = LV[t.jlpt];
@@ -385,7 +445,7 @@ export function extraJson(t, x) {
     if (opts.length > 1) { errors.push(`több jelentésű szó jelentésválasztás nélkül: ${lemma} (${where}; ${opts.map(o => `${o.l}: ${o.hu}`).join(' / ')})`); continue; }
     if (words[lemma]) continue;
     const v = vocabLevel(lemma);
-    const hu = opts[0]?.hu || plainMeaning(lemma);
+    const hu = opts[0]?.hu || plainMeaning(lemma) || LESSON_EXCEPTIONS[lemma]?.hu; // V13.178: a szókincsben nem szereplő kivételek jelentése
     if (!v || !hu) { errors.push(`nincs jelentés a szóinformációhoz: ${lemma}`); continue; }
     words[lemma] = { l: v.lesson, hu };
   }
@@ -440,7 +500,7 @@ export function extraJson(t, x) {
     if (new Set(a).size !== a.length) errors.push(`ismétlődő válasz: ${where} ${q.q}`);
     if (!/\?$/.test(q.q)) errors.push(`a kérdés kérdőjellel végződjön: ${where} ${q.q}`);
     errors.push(...huProblems(`${where} kérdés`, q.q), ...a.flatMap(s => huProblems(`${where} válasz`, s)));
-    (questions[q.c] ||= []).push({ p: q.p, ...(q.to ? { to: q.to } : {}), q: q.q, a });
+    (questions[q.c] ||= []).push({ p: q.p, ...(q.to ? { to: q.to } : {}), q: q.q, a, ...(q.inline ? { inline: true } : {}) });
   }
   for (const c of t.chapters) {
     const n = questions[c.id]?.length || 0;
@@ -451,6 +511,21 @@ export function extraJson(t, x) {
     const order = t.chapters.find(x2 => x2.id === c)?.paras.map(p => p.id) || [];
     const idx = list.map(q => order.indexOf(q.p));
     if (idx.some((v, i) => i && v < idx[i - 1])) errors.push(`a ${c} kérdései nem a bekezdések sorrendjében vannak`);
+  }
+  // V13.178: a hosszú fejezet olvasás közbeni kérdései (LONG_CHAPTER, INLINE)
+  for (const c of t.chapters) {
+    const list = questions[c.id] || [];
+    const order = c.paras.map(p => p.id);
+    const inl = list.filter(q => q.inline);
+    if (isLongChapter(c)) {
+      if (list.length < LONG_QUESTION_MIN) errors.push(`a ${c.id} hosszú fejezet, ${list.length} kérdése van (legalább ${LONG_QUESTION_MIN})`);
+      if (inl.length < INLINE.min || inl.length > INLINE.max) errors.push(`a ${c.id} hosszú fejezet, ${inl.length} olvasás közbeni kérdése van (${INLINE.min}–${INLINE.max})`);
+    } else if (inl.length) errors.push(`olvasás közbeni kérdés csak hosszú fejezetben (legalább ${LONG_CHAPTER.words} szó vagy ${LONG_CHAPTER.paras} bekezdés): ${c.id}`);
+    const at = inl.map(q => order.indexOf(q.to || q.p));
+    at.forEach((a, i) => {
+      if (a === order.length - 1) errors.push(`az olvasás közbeni kérdés az utolsó bekezdés után állna: ${c.id}/${order[a]}`);
+      if (i && a - at[i - 1] < INLINE.gap) errors.push(`két olvasás közbeni kérdés túl közel: ${c.id}/${order[at[i - 1]]} és ${order[a]} (legalább ${INLINE.gap} bekezdés)`);
+    });
   }
   return { json: { vocab: { words, senses }, notes, questions }, errors };
 }

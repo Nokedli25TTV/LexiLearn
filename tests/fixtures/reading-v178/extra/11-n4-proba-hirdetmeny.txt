@@ -1,0 +1,11 @@
+@text n4-proba-hirdetmeny
+
+? c1/p1 | Mi lesz jövő hónapban a könyvtárban?
++ Japánóra.
+- Könyvvásár.
+- Koncert.
+
+? c1/p2 | Melyik napon lesz?
++ Szombaton.
+- Vasárnap.
+- Pénteken.

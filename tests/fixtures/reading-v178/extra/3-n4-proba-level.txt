@@ -1,0 +1,22 @@
+@text n4-proba-level
+@sense c2/p2 あう 6
+
+? c1/p1 | Mit csinál Anna minden nap?
++ Japánul tanul.
+- Levelet ír.
+- Dolgozik.
+
+? c1/p2 | Mikor ír megint Anna?
++ Jövő hónapban.
+- Jövő héten.
+- Jövőre.
+
+? c2/p1 | Hogy van a tanár?
++ Jól van.
+- Beteg.
+- Fáradt.
+
+? c2/p2 | Mit javasol a tanár?
++ Hogy találkozzanak újra.
+- Hogy Anna írjon többet.
+- Hogy Anna tanuljon többet.

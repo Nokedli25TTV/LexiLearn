@@ -1,0 +1,27 @@
+@text n5-proba-hosszu
+@sense c1/p6 かえる 5
+
+? c1/p1 | Hánykor kel?
++ Hatkor.
+- Hétkor.
+- Nyolckor.
+
+?> c1/p3 | Mit tanul az egyetemen?
++ Japánt.
+- Angolt.
+- Magyart.
+
+? c1/p5 | Hol vásárol be?
++ A szupermarketben.
+- A piacon.
+- Az egyetemen.
+
+?> c1/p7 | Mit csinál este?
++ Vacsorát főz.
+- Tanul.
+- Futni megy.
+
+? c1/p9 | Hánykor fekszik le?
++ Tizenegykor.
+- Tízkor.
+- Éjfélkor.

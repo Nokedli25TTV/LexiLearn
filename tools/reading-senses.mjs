@@ -1,4 +1,4 @@
-// LexiLearn – tools/reading-senses.mjs (V13.176; a pilot jelentes-szures.mjs-éből)
+// LexiLearn – tools/reading-senses.mjs (V13.176, V13.178; a pilot jelentes-szures.mjs-éből)
 // Minden olvasmány minden szómagyarázat nélküli tartalmi szava, a szókincs összes jelentésével (kana szerint,
 // a lecke számával; [-] = leckéhez nem rendelt). Arra való, hogy kézzel ellenőrizzük: a szöveg azt a jelentést
 // használja-e, amelyet a lecke tanít. Új szövegnél ennek átnézése a technikai ellenőrzés kötelező lépése
@@ -9,7 +9,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FUNC, kanaView, kanjiView, surf } from '../js/reading/text.js';
+import { FUNC, PUNCT, kanaView, kanjiView, surf } from '../js/reading/text.js';
 import { ALL_WORDS } from './reading-lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -23,7 +23,7 @@ export function senseList(dir = path.join(ROOT, 'reading')) {
     const seen = new Map();
     for (const c of t.chapters) for (const p of c.paras) for (const u of p.w) {
       const s = surf(u);
-      if (/^[。、？！「」『』（）]$/.test(s)) continue;
+      if (PUNCT.test(s)) continue; // V13.178: a „：” és a sortörés is (text.js PUNCT)
       const lemma = Array.isArray(u) ? u[1] : kanaView(s);
       if (lemma === '#' || FUNC.has(lemma)) continue;
       if (t.gloss?.[kanjiView(s)] || t.gloss?.[lemma]) continue;

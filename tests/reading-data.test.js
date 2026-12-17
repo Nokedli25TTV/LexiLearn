@@ -51,6 +51,24 @@ const APPROVED_EXTRA = {
   'reading-src/extra/5-n4-tosho.txt': '3f56deb636abd9b15f15785a22b38e026cf01d11d2a6de981ba97b24e370f7c6',
   'reading-src/extra/6-n4-yama.txt': '931369a4ae9d44a2e2f566f31a18c23c49a1b3aa064b07cd83dbd8814abb17bb'
 };
+// V13.178 (a felhasználó feltétele, 2026-12-17): a hat szöveg teljes JSON-ja (a kiegészítő réteggel), a szöveg kivonata
+// (h) és a fejezetek kérdéssorának kivonata (qh) a V13.177-es; a build bővítése ezeket nem érintheti.
+const APPROVED_V177 = {
+  'reading/n4-densha-no-tegami.json': '7dc1df94e08835093b86834563abad7ff7bf153c845069f42683349bb6180590',
+  'reading/n4-toshokan-yoru.json': '32a19f90031e89ef9d572957c23b56083954c6f6f600dc96d4ffd24e1424cebe',
+  'reading/n4-yama-no-ue-no-mise.json': 'e44c6f70889360b70f5b764c8e6695fcef5466343c06ab9468472bd247624e06',
+  'reading/n5-ame-no-hi.json': '3c8ade297d0bf2f0aa6a09010c3f3d2e1e257f49f7425de3be8aac57fe06c591',
+  'reading/n5-atarashii-tomodachi.json': 'b85ecdf03b354b6f831dd5ef900b0e74ed26c4709b8967fbcfc333f3a5b43f44',
+  'reading/n5-pan-no-mise.json': '5d2e94525ec3880e06d8304de33f1b97501b0c1891d6bf3531917c5d91572ae6'
+};
+const APPROVED_INDEX_V177 = {
+  'n5-ame-no-hi': { h: 'c22eb1a70a', qh: ['cffe29a15f'] },
+  'n5-pan-no-mise': { h: 'e20c697df3', qh: ['1ecb9320f9'] },
+  'n5-atarashii-tomodachi': { h: '930d612653', qh: ['31c1cb3df6', 'f3c66dcbd3'] },
+  'n4-densha-no-tegami': { h: '0d40f3a398', qh: ['bd51057a3c'] },
+  'n4-toshokan-yoru': { h: '2b02edacd9', qh: ['4aa1944982'] },
+  'n4-yama-no-ue-no-mise': { h: '3c8759c528', qh: ['29e113c508', '8b9ac67982', 'c942aca500'] }
+};
 const EXTRA_KEYS = ['vocab', 'notes', 'questions'];
 const stripExtra = text => { const t = JSON.parse(text); for (const k of EXTRA_KEYS) delete t[k]; return jsonText(t); };
 
@@ -71,6 +89,15 @@ describe('olvasmányok: a szövegek', () => {
     expect(Object.fromEntries(files.map(f => [f, sha(f.endsWith('.json') ? stripExtra(read(f)) : read(f))]))).toEqual(APPROVED);
     // a réteg a JSON végén áll, a szöveg kulcsai előtte a régi sorrendben
     for (const { t } of items) expect(Object.keys(t).slice(-3), t.id).toEqual(EXTRA_KEYS);
+  });
+
+  it('V13.178: a hat szöveg teljes JSON-ja, szövegkivonata és kérdéskivonatai a V13.177-esek', () => {
+    const old = Object.keys(APPROVED_V177);
+    expect(Object.fromEntries(old.map(f => [f, sha(read(f))]))).toEqual(APPROVED_V177);
+    for (const [id, v] of Object.entries(APPROVED_INDEX_V177)) {
+      const e = INDEX.find(x => x.id === id);
+      expect({ h: e.h, qh: e.ch.map(c => c.qh) }, id).toEqual(v);
+    }
   });
 
   it('a kiegészítő réteg forrása a jóváhagyott (V13.177)', () => {

@@ -1,0 +1,28 @@
+// Próbaszöveg a V13.178 build-tesztjeihez: hosszú fejezet (10 bekezdés) olvasás közbeni kérdésekkel (?>).
+@id n5-proba-hosszu
+@type story
+@jlpt N5
+@title 長[なが]い一日[いちにち]
+@titleHu Egy hosszú nap
+@lead Próbaszöveg: tíz rövid bekezdés.
+# c1
+p1: わたし は 毎日[まいにち] 六時[ろくじ]{#} に おきます{おきる} 。
+= Minden nap hatkor kelek.
+p2: あさ ごはん を 食[た]べて{たべる} 、 大学[だいがく] に 行[い]きます{いく} 。
+= Megreggelizem, és elmegyek az egyetemre.
+p3: 大学[だいがく] で 日本語[にほんご] を べんきょうします{べんきょうする} 。
+= Az egyetemen japánt tanulok.
+p4: ひる は 友[とも]だち と パン を 食[た]べます{たべる} 。
+= Délben a barátommal pékárut eszem.
+p5: 三時[さんじ]{#} に スーパー で かいもの を します{する} 。
+= Háromkor bevásárolok a szupermarketben.
+p6: 五時[ごじ]{#} に うち に かえります{かえる} 。
+= Ötkor hazamegyek.
+p7: よる は ごはん を つくります{つくる} 。
+= Este vacsorát főzök.
+p8: それから テレビ を 見[み]ます{みる} 。
+= Utána tévét nézek.
+p9: 十一時[じゅういちじ]{#} に ねます{ねる} 。
+= Tizenegykor lefekszem.
+p10: たのしい 一日[いちにち] です 。
+= Vidám nap.

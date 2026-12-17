@@ -1,0 +1,19 @@
+// Próbaszöveg a V13.178 build-tesztjeihez (tests/reading-v178.test.js): párbeszéd beszélőkkel (@cast) és egy
+// elbeszélő bekezdéssel. Az appba nem kerül; a valódi szövegek a pilot-v178/ mappában készülnek.
+@id n5-proba-parbeszed
+@type dialogue
+@jlpt N5
+@title 学校[がっこう]で
+@titleHu Az iskolában
+@lead Próbaszöveg: párbeszéd két beszélővel.
+@cast 先生[せんせい] = tanár
+@cast 学生[がくせい] = diák
+# c1
+p1: 今日[きょう] は 雨[あめ] です 。 学生[がくせい] は 学校[がっこう] で 先生[せんせい] と 話[はな]しました{はなす} 。
+= Ma esik az eső. A diák az iskolában beszélgetett a tanárral.
+p2 先生[せんせい]: 今日[きょう] は 何[なに] を 読[よ]みます{よむ} か 。
+= Ma mit olvasol?
+p3 学生[がくせい]: 日本語[にほんご] の 本[ほん] を 読[よ]みます{よむ} 。
+= Egy japán nyelvű könyvet olvasok.
+p4 先生[せんせい]: いい です ね 。
+= Az jó.

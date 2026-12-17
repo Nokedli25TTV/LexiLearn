@@ -1,0 +1,21 @@
+@text n5-proba-nikki
+
+? c1/p1 | Hová ment ma?
++ Az egyetemre.
+- A boltba.
+- Haza.
+
+? c1/p2 | Mit evett a barátjával?
++ Pékárut.
+- Rizst.
+- Halat.
+
+? c2/p1 | Milyen idő volt?
++ Esett az eső.
+- Szép idő volt.
+- Hideg volt.
+
+? c2/p2 | Mit csinált egész nap?
++ Olvasott.
+- Dolgozott.
+- Aludt.

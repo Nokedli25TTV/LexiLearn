@@ -1,4 +1,4 @@
-// LexiLearn – tools/build-reading.mjs (V13.176, V13.177)
+// LexiLearn – tools/build-reading.mjs (V13.176, V13.177, V13.178)
 // Az olvasmányok adatfájljai.
 //
 //   node tools/build-reading.mjs        a reading-src/*.txt szerzői jegyzetekből: reading/<id>.json és reading_index.js,
@@ -17,6 +17,8 @@
 // ks: a kana nézet egyértelműsítő szóközei, { 'c3/p3': [2] } (bekezdés → a szóegységek indexei).
 // q, qh (V13.177): a fejezet szövegértési kérdéseinek száma és a kérdéssor kivonata; a mentett eredmény (legutóbbi,
 // legjobb) csak ugyanahhoz a kérdéssorhoz számít.
+// V13.178: a sorrend a fájl sorszáma szerint (a 10 a 9 után), a könyvtárban szintenként: előbb az N5, aztán az N4,
+// a szinten belül a sorszám rendjében (döntés: 2026-12-17).
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
@@ -58,10 +60,15 @@ export function indexEntry(t, text) {
   return e;
 }
 
+// A forrásfájlok sorrendje: a sorszám (a név eleje) számként, egyezésnél a név
+const fileNo = f => parseInt(f, 10);
+export const byFileNo = (a, b) => (fileNo(a) - fileNo(b)) || (a < b ? -1 : a > b ? 1 : 0);
+const LEVEL_ORDER = { N5: 0, N4: 1 };
+
 // Minden szöveg a forrásból: { file, t (a JSON tartalma), text (a JSON fájl szövege), check }
 // V13.177: a kiegészítő réteg (extra/<file>) a JSON végére kerül; a hibái a check.errors közé.
 export function readSources(dir = SRC, extraDir = path.join(dir, 'extra')) {
-  return readdirSync(dir).filter(f => f.endsWith('.txt')).sort().map(file => {
+  return readdirSync(dir).filter(f => f.endsWith('.txt')).sort(byFileNo).map(file => {
     const base = textJson(parseNote(readFileSync(path.join(dir, file), 'utf8')));
     const check = checkText(base);
     const xf = path.join(extraDir, file);
@@ -75,7 +82,7 @@ export function readSources(dir = SRC, extraDir = path.join(dir, 'extra')) {
       } catch (e) { check.errors.push(`kiegészítő réteg: ${e.message}`); }
     }
     return { file, t, text: jsonText(t), check };
-  });
+  }).sort((a, b) => (LEVEL_ORDER[a.t.jlpt] ?? 9) - (LEVEL_ORDER[b.t.jlpt] ?? 9));
 }
 
 export function indexSource(items) {

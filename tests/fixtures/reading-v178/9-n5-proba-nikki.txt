@@ -1,0 +1,17 @@
+// Próbaszöveg a V13.178 build-tesztjeihez: napló két keltezett bejegyzéssel.
+@id n5-proba-nikki
+@type diary
+@jlpt N5
+@title わたしのにっき
+@titleHu A naplóm
+@lead Próbaszöveg: két rövid bejegyzés.
+# c1 | 四月[しがつ]五日[いつか] | Április 5.
+p1: 今日[きょう] は 大学[だいがく] に 行[い]った{いく} 。
+= Ma elmentem az egyetemre.
+p2: 友[とも]だち と パン を 食[た]べた{たべる} 。
+= A barátommal pékárut ettem.
+# c2 | 四月[しがつ]三十日[さんじゅうにち] | Április 30.
+p1: 今日[きょう] は 雨[あめ] だった 。
+= Ma esett az eső.
+p2: 一日[いちにち] 本[ほん] を 読[よ]んだ{よむ} 。
+= Egész nap olvastam.

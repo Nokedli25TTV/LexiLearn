@@ -1,0 +1,12 @@
+// A próbaszöveg kiegészítő rétege (tests/reading-v178.test.js).
+@text n5-proba-parbeszed
+
+? c1/p1 | Hol beszélgetett a diák a tanárral?
++ Az iskolában.
+- Otthon.
+- Egy boltban.
+
+? c1/p3 | Mit olvas a diák?
++ Egy japán nyelvű könyvet.
+- Egy levelet.
+- Egy magyar nyelvű könyvet.
