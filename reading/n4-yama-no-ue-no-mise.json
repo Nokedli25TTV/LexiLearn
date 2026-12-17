@@ -782,5 +782,462 @@
   "いらっしゃい": "Jó napot, jöjjön csak (üdvözlés boltban)",
   "なくなる": "meghal, elhunyt",
   "おく": "valaminek a belső, hátsó része"
+ },
+ "vocab": {
+  "words": {
+   "なつやすみ": {
+    "l": 5,
+    "hu": "nyári szünet"
+   },
+   "ひとり": {
+    "l": 3,
+    "hu": "egy ember"
+   },
+   "バス": {
+    "l": 5,
+    "hu": "busz"
+   },
+   "のる": {
+    "l": 7,
+    "hu": "felszáll (járműre)"
+   },
+   "まち": {
+    "l": 8,
+    "hu": "város"
+   },
+   "でる": {
+    "l": 10,
+    "hu": "kijön, kimegy, elmegy"
+   },
+   "やま": {
+    "l": 5,
+    "hu": "hegy"
+   },
+   "なか": {
+    "l": 3,
+    "hu": "bent, belül"
+   },
+   "ほそい": {
+    "l": 18,
+    "hu": "vékony, keskeny, karcsú"
+   },
+   "みち": {
+    "l": 3,
+    "hu": "út, utca"
+   },
+   "はしる": {
+    "l": 13,
+    "hu": "fut, szalad"
+   },
+   "かばん": {
+    "l": 2,
+    "hu": "táska"
+   },
+   "ふるい": {
+    "l": 8,
+    "hu": "régi"
+   },
+   "てがみ": {
+    "l": 6,
+    "hu": "levél"
+   },
+   "はいる": {
+    "l": 7,
+    "hu": "belép, bemegy"
+   },
+   "きょねん": {
+    "l": 5,
+    "hu": "múlt év, tavaly"
+   },
+   "おばあさん": {
+    "l": 13,
+    "hu": "nagymama (másé)"
+   },
+   "へや": {
+    "l": 2,
+    "hu": "szoba"
+   },
+   "みつける": {
+    "l": 12,
+    "hu": "megtalál"
+   },
+   "うえ": {
+    "l": 3,
+    "hu": "fölött, fent, -on, -en, -ön"
+   },
+   "ちいさな": {
+    "l": 19,
+    "hu": "kicsiny"
+   },
+   "みせ": {
+    "l": 3,
+    "hu": "üzlet"
+   },
+   "なまえ": {
+    "l": 1,
+    "hu": "név"
+   },
+   "かく": {
+    "l": 6,
+    "hu": "ír / rajzol"
+   },
+   "どうして": {
+    "l": 7,
+    "hu": "miért?"
+   },
+   "この": {
+    "l": 2,
+    "hu": "ez a"
+   },
+   "しる": {
+    "l": 7,
+    "hu": "tud, ismer"
+   },
+   "むら": {
+    "l": 20,
+    "hu": "falu"
+   },
+   "いちばん": {
+    "l": 10,
+    "hu": "leg...bb (felsőfok)"
+   },
+   "ある": {
+    "l": 3,
+    "hu": "van, létezik (tárgy, növény)"
+   },
+   "き": {
+    "l": 3,
+    "hu": "fa"
+   },
+   "いえ": {
+    "l": 3,
+    "hu": "lakás, ház"
+   },
+   "いりぐち": {
+    "l": 19,
+    "hu": "bejárat"
+   },
+   "ゆっくり": {
+    "l": 14,
+    "hu": "lassan, nyugodtan"
+   },
+   "ドア": {
+    "l": 20,
+    "hu": "ajtó"
+   },
+   "あける": {
+    "l": 8,
+    "hu": "kinyit"
+   },
+   "おもう": {
+    "l": 14,
+    "hu": "gondol, vél"
+   },
+   "あかるい": {
+    "l": 18,
+    "hu": "világos"
+   },
+   "ほん": {
+    "l": 1,
+    "hu": "könyv"
+   },
+   "たくさん": {
+    "l": 4,
+    "hu": "sok"
+   },
+   "しろい": {
+    "l": 8,
+    "hu": "fehér"
+   },
+   "かみ": {
+    "l": 12,
+    "hu": "haj"
+   },
+   "おじいさん": {
+    "l": 13,
+    "hu": "nagypapa (másé)"
+   },
+   "ずっと": {
+    "l": 12,
+    "hu": "végig, egyfolytában"
+   },
+   "まえ": {
+    "l": 3,
+    "hu": "előtt"
+   },
+   "ここ": {
+    "l": 2,
+    "hu": "itt"
+   },
+   "ひと": {
+    "l": 3,
+    "hu": "ember"
+   },
+   "みんな": {
+    "l": 13,
+    "hu": "mind, mindenki"
+   },
+   "おくる": {
+    "l": 9,
+    "hu": "küld vmit"
+   },
+   "かべ": {
+    "l": 21,
+    "hu": "fal"
+   },
+   "しゃしん": {
+    "l": 1,
+    "hu": "fénykép"
+   },
+   "ふたり": {
+    "l": 3,
+    "hu": "két ember"
+   },
+   "がくせい": {
+    "l": 1,
+    "hu": "diák"
+   },
+   "わらう": {
+    "l": 11,
+    "hu": "nevet"
+   },
+   "ひだり": {
+    "l": 3,
+    "hu": "bal(ra)"
+   },
+   "わたし": {
+    "l": 1,
+    "hu": "én"
+   },
+   "しずか": {
+    "l": 8,
+    "hu": "csendes"
+   },
+   "いう": {
+    "l": 17,
+    "hu": "mond"
+   },
+   "みぎ": {
+    "l": 3,
+    "hu": "jobb(ra)"
+   },
+   "みる": {
+    "l": 6,
+    "hu": "néz, lát"
+   },
+   "びっくりする": {
+    "l": 12,
+    "hu": "meglepődik, elcsodálkozik"
+   },
+   "これ": {
+    "l": 2,
+    "hu": "ez"
+   },
+   "そぼ": {
+    "l": 13,
+    "hu": "nagymamám"
+   },
+   "だす": {
+    "l": 9,
+    "hu": "felad (levelet)"
+   },
+   "よむ": {
+    "l": 6,
+    "hu": "olvas"
+   },
+   "め": {
+    "l": 11,
+    "hu": "szem"
+   },
+   "おおきい": {
+    "l": 8,
+    "hu": "nagy"
+   },
+   "こども": {
+    "l": 18,
+    "hu": "gyermek"
+   },
+   "とき": {
+    "l": 17,
+    "hu": "akkor, amikor..."
+   },
+   "まいにち": {
+    "l": 6,
+    "hu": "mindennap"
+   },
+   "あそぶ": {
+    "l": 9,
+    "hu": "játszik, szórakozik"
+   },
+   "はこ": {
+    "l": 3,
+    "hu": "doboz"
+   },
+   "でも": {
+    "l": 4,
+    "hu": "de, viszont"
+   },
+   "じゅうしょ": {
+    "l": 16,
+    "hu": "lakcím"
+   },
+   "わかる": {
+    "l": 8,
+    "hu": "ért, tud"
+   },
+   "もつ": {
+    "l": 8,
+    "hu": "kézben tart, fog"
+   },
+   "たいせつ": {
+    "l": 11,
+    "hu": "fontos, értékes"
+   },
+   "いれる": {
+    "l": 10,
+    "hu": "betesz"
+   },
+   "また": {
+    "l": 4,
+    "hu": "megint, ismét"
+   },
+   "くる": {
+    "l": 5,
+    "hu": "jön"
+   },
+   "うれしい": {
+    "l": 14,
+    "hu": "boldog, örül vminek"
+   },
+   "まど": {
+    "l": 2,
+    "hu": "ablak"
+   },
+   "ちいさい": {
+    "l": 8,
+    "hu": "kicsi"
+   },
+   "みえる": {
+    "l": 31,
+    "hu": "látszik"
+   },
+   "もういちど": {
+    "l": 10,
+    "hu": "még egyszer"
+   },
+   "とどく": {
+    "l": 25,
+    "hu": "megérkezik, eljut vhová (küldemény)"
+   },
+   "こえ": {
+    "l": 15,
+    "hu": "hang (emberi)"
+   }
+  },
+  "senses": {
+   "c1/p6": {
+    "つく": {
+     "l": 19,
+     "hu": "érkezik, megérkezik"
+    }
+   }
+  }
+ },
+ "notes": {
+  "c2/p8": [
+   {
+    "title": "～そうです: hallomás",
+    "text": "Az öregember ezt nem maga látta, hanem hallotta: あそんで いた そうです = állítólag itt játszottak. Előtte teljes rövid alak áll (あそんでいた), ezért hallomás, nem látszat.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "l34",
+      "point": 0,
+      "title": "～そうです (hallomás)"
+     },
+     {
+      "role": "kapcsolodo",
+      "unit": "l34",
+      "point": 1,
+      "title": "Hallomás vagy látszat?"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "田中[たなか]さんは来月[らいげつ]結婚[けっこん]するそうです。",
+      "hu": "Úgy hallom, Tanaka jövő hónapban megházasodik.",
+      "src": {
+       "unit": "l34",
+       "point": 0,
+       "i": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "questions": {
+  "c1": [
+   {
+    "p": "p3",
+    "q": "Mit talált Juki, és hol?",
+    "a": [
+     "Egy régi levelet a tavaly elhunyt nagymamája szobájában.",
+     "Egy régi fényképet a nagymamája szobájában.",
+     "Egy régi levelet a hegyi boltban."
+    ]
+   },
+   {
+    "p": "p4",
+    "q": "Mi állt a levélen?",
+    "a": [
+     "Egy hegy tetején álló kis bolt neve: Midorija.",
+     "A nagymamája címe.",
+     "Juki neve és címe."
+    ]
+   }
+  ],
+  "c2": [
+   {
+    "p": "p5",
+    "to": "p6",
+    "q": "Kik vannak a régi fényképen?",
+    "a": [
+     "Az öregember anyja és Juki nagymamája.",
+     "Az öregember és Juki nagymamája.",
+     "Juki és a nagymamája."
+    ]
+   },
+   {
+    "p": "p8",
+    "q": "Az öregember szerint mit csináltak az anyja és Haruko gyerekkorukban?",
+    "a": [
+     "Minden nap ebben a boltban játszottak.",
+     "Együtt jártak iskolába a városban.",
+     "Minden nap leveleket írtak egymásnak."
+    ]
+   }
+  ],
+  "c3": [
+   {
+    "p": "p2",
+    "to": "p3",
+    "q": "Mi volt a dobozban, és miért nem küldte el az öregember anyja?",
+    "a": [
+     "Egy levél Harukónak; nem tudta Haruko címét.",
+     "Egy levél Harukónak; elfelejtette feladni.",
+     "Egy fénykép Harukóról; a posta már bezárt."
+    ]
+   },
+   {
+    "p": "p7",
+    "q": "A történet végén melyik levelet olvasta el Juki még egyszer?",
+    "a": [
+     "A Harukónak szóló levelet a dobozból.",
+     "A levelet, amelyet a nagymamája szobájában talált.",
+     "Egy levelet, amelyet az öregember írt neki."
+    ]
+   }
+  ]
  }
 }

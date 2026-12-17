@@ -1,0 +1,44 @@
+// A „Kis bolt a hegy tetején” (n4-yama-no-ue-no-mise) kiegészítő rétege, V13.177. A szöveg forrása a ../6-n4-yama.txt
+// (változatlan); a formátum a tools/reading-lib.mjs parseExtra-jánál. A tartalmat a felhasználó 2026-12-16-án hagyta jóvá.
+@text n4-yama-no-ue-no-mise
+
+// Jelentésválasztás a több jelentésű szavaknál
+@sense c1/p6 つく 19
+
+// Nyelvtani megjegyzések
+== c2/p8 | ～そうです: hallomás
+text: Az öregember ezt nem maga látta, hanem hallotta: あそんで いた そうです = állítólag itt játszottak. Előtte teljes rövid alak áll (あそんでいた), ezért hallomás, nem látszat.
+ref: szerkezet l34 0 | ～そうです (hallomás)
+ref: kapcsolodo l34 1 | Hallomás vagy látszat?
+ex: l34 0 1 | 田中[たなか]さんは来月[らいげつ]結婚[けっこん]するそうです。 = Úgy hallom, Tanaka jövő hónapban megházasodik.
+
+// Szövegértési kérdések
+? c1/p3 | Mit talált Juki, és hol?
++ Egy régi levelet a tavaly elhunyt nagymamája szobájában.
+- Egy régi fényképet a nagymamája szobájában.
+- Egy régi levelet a hegyi boltban.
+
+? c1/p4 | Mi állt a levélen?
++ Egy hegy tetején álló kis bolt neve: Midorija.
+- A nagymamája címe.
+- Juki neve és címe.
+
+? c2/p5-p6 | Kik vannak a régi fényképen?
++ Az öregember anyja és Juki nagymamája.
+- Az öregember és Juki nagymamája.
+- Juki és a nagymamája.
+
+? c2/p8 | Az öregember szerint mit csináltak az anyja és Haruko gyerekkorukban?
++ Minden nap ebben a boltban játszottak.
+- Együtt jártak iskolába a városban.
+- Minden nap leveleket írtak egymásnak.
+
+? c3/p2-p3 | Mi volt a dobozban, és miért nem küldte el az öregember anyja?
++ Egy levél Harukónak; nem tudta Haruko címét.
+- Egy levél Harukónak; elfelejtette feladni.
+- Egy fénykép Harukóról; a posta már bezárt.
+
+? c3/p7 | A történet végén melyik levelet olvasta el Juki még egyszer?
++ A Harukónak szóló levelet a dobozból.
+- A levelet, amelyet a nagymamája szobájában talált.
+- Egy levelet, amelyet az öregember írt neki.

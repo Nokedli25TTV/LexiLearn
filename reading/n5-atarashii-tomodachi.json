@@ -410,5 +410,343 @@
   "アンナ": "Anna (női név)",
   "ゆい": "Jui (női név)",
   "いつか": "egyszer, valamikor (a jövőben)"
+ },
+ "vocab": {
+  "words": {
+   "ハンガリー": {
+    "l": 1,
+    "hu": "Magyarország"
+   },
+   "がくせい": {
+    "l": 1,
+    "hu": "diák"
+   },
+   "いま": {
+    "l": 2,
+    "hu": "nappali"
+   },
+   "にほん": {
+    "l": 1,
+    "hu": "Japán"
+   },
+   "だいがく": {
+    "l": 1,
+    "hu": "egyetem, főiskola"
+   },
+   "にほんご": {
+    "l": 1,
+    "hu": "japán nyelv"
+   },
+   "べんきょうする": {
+    "l": 6,
+    "hu": "tanul"
+   },
+   "きょう": {
+    "l": 4,
+    "hu": "ma"
+   },
+   "クラス": {
+    "l": 5,
+    "hu": "osztály, tanóra"
+   },
+   "いく": {
+    "l": 5,
+    "hu": "megy"
+   },
+   "でも": {
+    "l": 4,
+    "hu": "de, viszont"
+   },
+   "まだ": {
+    "l": 14,
+    "hu": "még (tagadással: még nem)"
+   },
+   "ともだち": {
+    "l": 5,
+    "hu": "barát"
+   },
+   "ひとり": {
+    "l": 3,
+    "hu": "egy ember"
+   },
+   "パン": {
+    "l": 4,
+    "hu": "kenyér, péksütemény"
+   },
+   "たべる": {
+    "l": 6,
+    "hu": "eszik"
+   },
+   "となり": {
+    "l": 3,
+    "hu": "mellett, szomszéd"
+   },
+   "こんにちは": {
+    "l": 1,
+    "hu": "jó napot / szia"
+   },
+   "ひと": {
+    "l": 3,
+    "hu": "ember"
+   },
+   "きく": {
+    "l": 6,
+    "hu": "hallgat, hall, kérdez"
+   },
+   "はい": {
+    "l": 1,
+    "hu": "igen"
+   },
+   "そう": {
+    "l": 1,
+    "hu": "úgy"
+   },
+   "こたえる": {
+    "l": 22,
+    "hu": "válaszol, felel"
+   },
+   "わたし": {
+    "l": 1,
+    "hu": "én"
+   },
+   "いっしょに": {
+    "l": 5,
+    "hu": "együtt"
+   },
+   "いい": {
+    "l": 6,
+    "hu": "jó"
+   },
+   "とても": {
+    "l": 7,
+    "hu": "nagyon"
+   },
+   "やさしい": {
+    "l": 12,
+    "hu": "kedves, gyengéd"
+   },
+   "ふたり": {
+    "l": 3,
+    "hu": "két ember"
+   },
+   "たくさん": {
+    "l": 4,
+    "hu": "sok"
+   },
+   "はなす": {
+    "l": 9,
+    "hu": "beszél"
+   },
+   "やすみ": {
+    "l": 5,
+    "hu": "pihenés, szünet"
+   },
+   "ひ": {
+    "l": 20,
+    "hu": "tűz"
+   },
+   "まち": {
+    "l": 8,
+    "hu": "város"
+   },
+   "おおきい": {
+    "l": 8,
+    "hu": "nagy"
+   },
+   "ほんや": {
+    "l": 3,
+    "hu": "könyvesbolt"
+   },
+   "はいる": {
+    "l": 7,
+    "hu": "belép, bemegy"
+   },
+   "ほん": {
+    "l": 1,
+    "hu": "könyv"
+   },
+   "ちかく": {
+    "l": 5,
+    "hu": "közel"
+   },
+   "みせ": {
+    "l": 3,
+    "hu": "üzlet"
+   },
+   "コーヒー": {
+    "l": 2,
+    "hu": "kávé"
+   },
+   "どんな": {
+    "l": 7,
+    "hu": "milyen?"
+   },
+   "くに": {
+    "l": 5,
+    "hu": "ország"
+   },
+   "やま": {
+    "l": 5,
+    "hu": "hegy"
+   },
+   "たべもの": {
+    "l": 7,
+    "hu": "ennivaló"
+   },
+   "はなし": {
+    "l": 12,
+    "hu": "beszélgetés, beszéd, történet"
+   },
+   "する": {
+    "l": 6,
+    "hu": "csinál, tesz"
+   },
+   "いう": {
+    "l": 17,
+    "hu": "mond"
+   },
+   "うれしい": {
+    "l": 14,
+    "hu": "boldog, örül vminek"
+   }
+  },
+  "senses": {
+   "c1/p2": {
+    "いる": {
+     "l": 3,
+     "hu": "van, létezik (élőlény)"
+    }
+   },
+   "c2/p2": {
+    "かう": {
+     "l": 6,
+     "hu": "vesz, vásárol"
+    }
+   },
+   "c2/p3": {
+    "かわ": {
+     "l": 8,
+     "hu": "folyó"
+    },
+    "のむ": {
+     "l": 6,
+     "hu": "iszik"
+    }
+   },
+   "c2/p5": {
+    "かわ": {
+     "l": 8,
+     "hu": "folyó"
+    }
+   },
+   "c2/p7": {
+    "できる": {
+     "l": 21,
+     "hu": "elkészül, felépül, megépül",
+     "here": "lett egy barátja (barátra talált)"
+    }
+   }
+  }
+ },
+ "notes": {
+  "c2/p5": [
+   {
+    "title": "や: nyitott felsorolás",
+    "text": "A や nyitott felsorolás: példákat mond, és lehet még más is. Anna a folyókról, a hegyekről és az ételekről mesélt, és talán másról is. Felsorolásban a と lezárt: pontosan ezek, és semmi más. Itt csak ezt a különbséget nézzük; a と-nak más szerepei is vannak, például ゆいさんと = Juival, vagy az idézés: 「…」と 聞[き]きました.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "l3",
+      "point": 4,
+      "title": "と・や"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "つくえの うえに ほんと ペンが あります。",
+      "hu": "Az asztalon egy könyv és egy toll van.",
+      "src": {
+       "unit": "l3",
+       "point": 4,
+       "i": 0
+      }
+     },
+     {
+      "ja": "まちに ぎんこうや スーパーが あります。",
+      "hu": "A városban van bank, szupermarket meg egyebek.",
+      "src": {
+       "unit": "l3",
+       "point": 4,
+       "i": 1
+      }
+     }
+    ]
+   }
+  ],
+  "c2/p7": [
+   {
+    "title": "友[とも]だちが できる: barátra talál",
+    "text": "A できる itt nem azt jelenti, hogy tud, hanem azt, hogy létrejön, lesz. 友[とも]だちが できました: Lett egy barátom, vagy: Barátra találtam. A szövegben Annáról szól: Anna barátra talált Japánban. A „létrejön” jelentést a 21. lecke tanítja, a „tud” jelentést a 16. lecke.",
+    "refs": [
+     {
+      "role": "szo",
+      "unit": "l21",
+      "word": "できる"
+     }
+    ]
+   }
+  ]
+ },
+ "questions": {
+  "c1": [
+   {
+    "p": "p1",
+    "q": "Ki Anna, és mit csinál most Japánban?",
+    "a": [
+     "Magyar egyetemista, és japánt tanul egy japán egyetemen.",
+     "Magyar egyetemista, és egy japán cégnél dolgozik.",
+     "Japán egyetemista, és magyarul tanul."
+    ]
+   },
+   {
+    "p": "p4",
+    "to": "p5",
+    "q": "Ki szólította meg Annát, amikor délben egyedül evett?",
+    "a": [
+     "A mellette lévő diák, Jui.",
+     "Az egyetem egyik tanára.",
+     "Egy régi barátja Magyarországról."
+    ]
+   },
+   {
+    "p": "p5",
+    "q": "Mit kérdezett Jui, miután bemutatkozott?",
+    "a": [
+     "Hogy ehet-e Annával együtt.",
+     "Hogy hol lakik Anna.",
+     "Hogy eljön-e vele Anna a városba."
+    ]
+   }
+  ],
+  "c2": [
+   {
+    "p": "p2",
+    "q": "Mit vett Anna a könyvesboltban?",
+    "a": [
+     "Egy japán nyelvű könyvet.",
+     "Egy magyar nyelvű könyvet.",
+     "Egy füzetet és egy tollat."
+    ]
+   },
+   {
+    "p": "p6",
+    "q": "Mit szeretne Jui egyszer?",
+    "a": [
+     "Elmenni Magyarországra.",
+     "Megtanulni magyarul.",
+     "Magyar ételt főzni Annával."
+    ]
+   }
+  ]
  }
 }

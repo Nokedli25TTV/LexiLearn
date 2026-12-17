@@ -1,0 +1,33 @@
+// A „Levél a vonaton” (n4-densha-no-tegami) kiegészítő rétege, V13.177. A szöveg forrása a ../4-n4-tegami.txt
+// (változatlan); a formátum a tools/reading-lib.mjs parseExtra-jánál. A tartalmat a felhasználó 2026-12-16-án hagyta jóvá.
+@text n4-densha-no-tegami
+
+// Jelentésválasztás a több jelentésű szavaknál
+@sense c1/p3 はる 21
+@sense c1/p5 つく 19
+
+// Szövegértési kérdések
+? c1/p2 | Mit talált Hiroto a vonaton?
++ Egy levelet az egyik ülésen.
+- Egy táskát az egyik ülésen.
+- Egy bélyeget a vonat padlóján.
+
+? c1/p3 | Mi volt a levélen, és mi a hátoldalán?
++ Bélyeg, a hátoldalán pedig a feladó neve, Jamamoto.
+- Bélyeg, a hátoldalán pedig egy cím.
+- Nem volt rajta bélyeg, a hátoldalán Hiroto neve állt.
+
+? c1/p4 | Mit akart Hiroto kezdeni a levéllel?
++ Bedobni a munkahelye közelében lévő postaládába.
+- Odaadni a vonat személyzetének.
+- Kinyitni és elolvasni.
+
+? c1/p6-p8 | Ki volt az új kolléga, és kinek írta a levelet?
++ Jamamoto, a levél feladója; a nagymamájának írta.
+- Jamamoto, a levél feladója; a főnökének írta.
+- A főnök fia; Hirotónak írta.
+
+? c1/p9 | Mit csináltak ketten aznap hazafelé?
++ Elmentek az állomásnál lévő postaládához, és feladták a levelet.
+- Elvitték a levelet Jamamoto nagymamájához.
+- Együtt vacsoráztak az állomás előtt.

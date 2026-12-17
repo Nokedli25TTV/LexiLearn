@@ -339,5 +339,302 @@
   "山本": "Jamamoto (családnév)",
   "はじめまして": "Örvendek (bemutatkozáskor)",
   "よろしくおねがいします": "Kérem, fogadjanak szívesen (bemutatkozáskor)"
+ },
+ "vocab": {
+  "words": {
+   "げつようび": {
+    "l": 4,
+    "hu": "hétfő"
+   },
+   "あさ": {
+    "l": 4,
+    "hu": "reggel"
+   },
+   "いつも": {
+    "l": 5,
+    "hu": "mindig"
+   },
+   "でんしゃ": {
+    "l": 5,
+    "hu": "(villany)vonat"
+   },
+   "のる": {
+    "l": 7,
+    "hu": "felszáll (járműre)"
+   },
+   "とても": {
+    "l": 7,
+    "hu": "nagyon"
+   },
+   "こむ": {
+    "l": 15,
+    "hu": "zsúfolódik, tele lesz"
+   },
+   "つぎ": {
+    "l": 21,
+    "hu": "következő"
+   },
+   "えき": {
+    "l": 3,
+    "hu": "állomás, pályaudvar"
+   },
+   "たくさん": {
+    "l": 4,
+    "hu": "sok"
+   },
+   "ひと": {
+    "l": 3,
+    "hu": "ember"
+   },
+   "おりる": {
+    "l": 8,
+    "hu": "leszáll, lemegy"
+   },
+   "その": {
+    "l": 2,
+    "hu": "az a..."
+   },
+   "とき": {
+    "l": 17,
+    "hu": "akkor, amikor..."
+   },
+   "いす": {
+    "l": 3,
+    "hu": "szék"
+   },
+   "うえ": {
+    "l": 3,
+    "hu": "fölött, fent, -on, -en, -ön"
+   },
+   "てがみ": {
+    "l": 6,
+    "hu": "levél"
+   },
+   "ある": {
+    "l": 3,
+    "hu": "van, létezik (tárgy, növény)"
+   },
+   "みつける": {
+    "l": 12,
+    "hu": "megtalál"
+   },
+   "もう": {
+    "l": 4,
+    "hu": "már / még"
+   },
+   "きって": {
+    "l": 4,
+    "hu": "bélyeg"
+   },
+   "うら": {
+    "l": 48,
+    "hu": "visszája, hátoldal"
+   },
+   "だす": {
+    "l": 9,
+    "hu": "felad (levelet)"
+   },
+   "なまえ": {
+    "l": 1,
+    "hu": "név"
+   },
+   "かく": {
+    "l": 6,
+    "hu": "ír / rajzol"
+   },
+   "だれ": {
+    "l": 2,
+    "hu": "ki?, kicsoda?"
+   },
+   "わすれる": {
+    "l": 11,
+    "hu": "elfelejt"
+   },
+   "かばん": {
+    "l": 2,
+    "hu": "táska"
+   },
+   "いれる": {
+    "l": 10,
+    "hu": "betesz"
+   },
+   "かいしゃ": {
+    "l": 12,
+    "hu": "cég, vállalat"
+   },
+   "ちかく": {
+    "l": 5,
+    "hu": "közel"
+   },
+   "ポスト": {
+    "l": 9,
+    "hu": "postaláda"
+   },
+   "つもり": {
+    "l": 14,
+    "hu": "szándék (～するつもり: szándékozik)"
+   },
+   "でも": {
+    "l": 4,
+    "hu": "de, viszont"
+   },
+   "ぶちょう": {
+    "l": 29,
+    "hu": "főosztályvezető"
+   },
+   "きょう": {
+    "l": 4,
+    "hu": "ma"
+   },
+   "あたらしい": {
+    "l": 8,
+    "hu": "új"
+   },
+   "くる": {
+    "l": 5,
+    "hu": "jön"
+   },
+   "いう": {
+    "l": 17,
+    "hu": "mond"
+   },
+   "どうぞ": {
+    "l": 2,
+    "hu": "tessék"
+   },
+   "びっくりする": {
+    "l": 12,
+    "hu": "meglepődik, elcsodálkozik"
+   },
+   "これ": {
+    "l": 2,
+    "hu": "ez"
+   },
+   "なか": {
+    "l": 3,
+    "hu": "bent, belül"
+   },
+   "かお": {
+    "l": 10,
+    "hu": "arc"
+   },
+   "あかるい": {
+    "l": 18,
+    "hu": "világos"
+   },
+   "なる": {
+    "l": 18,
+    "hu": "válik vmivé, lesz"
+   },
+   "そぼ": {
+    "l": 13,
+    "hu": "nagymamám"
+   },
+   "けさ": {
+    "l": 6,
+    "hu": "ma reggel"
+   },
+   "なくす": {
+    "l": 15,
+    "hu": "elveszít vmit"
+   },
+   "おもう": {
+    "l": 14,
+    "hu": "gondol, vél"
+   },
+   "ほんとう": {
+    "l": 5,
+    "hu": "igazság, valóság"
+   },
+   "ありがとう": {
+    "l": 1,
+    "hu": "köszönöm"
+   },
+   "ひ": {
+    "l": 20,
+    "hu": "tűz"
+   },
+   "かえり": {
+    "l": 18,
+    "hu": "visszatérés, hazaút"
+   },
+   "ふたり": {
+    "l": 3,
+    "hu": "két ember"
+   },
+   "いっしょに": {
+    "l": 5,
+    "hu": "együtt"
+   },
+   "いく": {
+    "l": 5,
+    "hu": "megy"
+   }
+  },
+  "senses": {
+   "c1/p3": {
+    "はる": {
+     "l": 21,
+     "hu": "ragaszt"
+    }
+   },
+   "c1/p5": {
+    "つく": {
+     "l": 19,
+     "hu": "érkezik, megérkezik"
+    }
+   }
+  }
+ },
+ "notes": {},
+ "questions": {
+  "c1": [
+   {
+    "p": "p2",
+    "q": "Mit talált Hiroto a vonaton?",
+    "a": [
+     "Egy levelet az egyik ülésen.",
+     "Egy táskát az egyik ülésen.",
+     "Egy bélyeget a vonat padlóján."
+    ]
+   },
+   {
+    "p": "p3",
+    "q": "Mi volt a levélen, és mi a hátoldalán?",
+    "a": [
+     "Bélyeg, a hátoldalán pedig a feladó neve, Jamamoto.",
+     "Bélyeg, a hátoldalán pedig egy cím.",
+     "Nem volt rajta bélyeg, a hátoldalán Hiroto neve állt."
+    ]
+   },
+   {
+    "p": "p4",
+    "q": "Mit akart Hiroto kezdeni a levéllel?",
+    "a": [
+     "Bedobni a munkahelye közelében lévő postaládába.",
+     "Odaadni a vonat személyzetének.",
+     "Kinyitni és elolvasni."
+    ]
+   },
+   {
+    "p": "p6",
+    "to": "p8",
+    "q": "Ki volt az új kolléga, és kinek írta a levelet?",
+    "a": [
+     "Jamamoto, a levél feladója; a nagymamájának írta.",
+     "Jamamoto, a levél feladója; a főnökének írta.",
+     "A főnök fia; Hirotónak írta."
+    ]
+   },
+   {
+    "p": "p9",
+    "q": "Mit csináltak ketten aznap hazafelé?",
+    "a": [
+     "Elmentek az állomásnál lévő postaládához, és feladták a levelet.",
+     "Elvitték a levelet Jamamoto nagymamájához.",
+     "Együtt vacsoráztak az állomás előtt."
+    ]
+   }
+  ]
  }
 }

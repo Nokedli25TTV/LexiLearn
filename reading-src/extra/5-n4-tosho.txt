@@ -1,0 +1,43 @@
+// „A könyvtár este kilencig nyitva” (n4-toshokan-yoru) kiegészítő rétege, V13.177. A szöveg forrása a ../5-n4-tosho.txt
+// (változatlan); a formátum a tools/reading-lib.mjs parseExtra-jánál. A tartalmat a felhasználó 2026-12-16-án hagyta jóvá.
+@text n4-toshokan-yoru
+
+// Jelentésválasztás a több jelentésű szavaknál
+@sense c1/p1 あく 20 | nyitva tart
+@sense c1/p2 あく 20 | nyitva van
+@sense c1/p4 あく 20 | nyitva van
+@sense c1/p4 できる 16
+
+// Nyelvtani megjegyzések
+== c1/p3 | ～そうです: hallomás
+text: A mondat végi ～そうです hallomás: az értesülés nem a szerzőtől van, hanem a könyvtártól (図書館[としょかん]に よると = a könyvtár szerint). Előtte teljes rövid alak áll: 多[おお]かった そうです = állítólag sokan kérték ezt.
+ref: szerkezet l34 0 | ～そうです (hallomás)
+ex: l34 0 0 | あしたは雪[ゆき]が降[ふ]るそうです。 = Azt hallottam, holnap havazni fog.
+
+== c1/p7 | ～てほしいです: szeretném, ha más megtenné
+text: A ～てほしいです azt fejezi ki, hogy a beszélő azt szeretné, ha valaki más megtenne valamit: 使[つか]って ほしいです = szeretnénk, ha használnák.
+text: Ebben a szerkezetben a に a kívánt cselekvés végrehajtóját jelöli: 仕事[しごと]で いそがしい 人[ひと]にも 使[つか]って ほしい = szeretnénk, ha a sokat dolgozók is használnák (a も jelentése: is).
+text: Ha a beszélő maga szeretne valamit csinálni, ～たいです állna: 使[つか]いたいです = használni szeretném.
+ref: szerkezet k6 0 | ～てほしいです
+ex: k6 0 0 | 母[はは]に早[はや]く元気[げんき]になってほしいです。 = Szeretném, ha anyám hamar meggyógyulna.
+
+// Szövegértési kérdések
+? c1/p1 | Mi változik jövő hónaptól?
++ Hétköznap este kilencig lesz nyitva a könyvtár.
+- Hétvégén is este kilencig lesz nyitva a könyvtár.
+- A könyvtár reggel kilenckor nyit majd.
+
+? c1/p3 | Mit jeleztek sokan a könyvtárnak?
++ Hogy munka után szeretnének könyvet kölcsönözni.
+- Hogy este csendes helyen szeretnének tanulni.
+- Hogy hétvégén is tovább legyen nyitva a könyvtár.
+
+? c1/p5 | Meddig lehet este könyvet kölcsönözni?
++ Háromnegyed kilencig (8:45-ig).
+- Kilencig, amíg nyitva van.
+- Délután hatig.
+
+? c1/p6 | Mi marad ugyanúgy, mint eddig?
++ Hétvégén továbbra is délután hatig van nyitva.
+- Hétköznap továbbra is délután hatig van nyitva.
+- A csendes terem hétvégén is este kilencig nyitva van.

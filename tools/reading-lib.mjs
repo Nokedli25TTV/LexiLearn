@@ -1,5 +1,6 @@
-// LexiLearn – tools/reading-lib.mjs (V13.176)
-// Az olvasmányok építése és tartalmi ellenőrzése (Node). A V13.176 pilotjának lib.mjs-éből és qa.mjs-éből
+// LexiLearn – tools/reading-lib.mjs (V13.176, V13.177)
+// Az olvasmányok építése és tartalmi ellenőrzése (Node). V13.177: a kiegészítő réteg (jelentésválasztás, nyelvtani
+// megjegyzések, szövegértési kérdések; lásd lent, parseExtra és extraJson). A V13.176 pilotjának lib.mjs-éből és qa.mjs-éből
 // (a pilot anyaga a fejlesztői ág előzményeiben: 4226c40, pilot-v176/). A tools/build-reading.mjs és a
 // tests/reading-data.test.js használja; a böngészős rész (tagolás, nézetek) a js/reading/text.js.
 //
@@ -222,3 +223,234 @@ export function kanaSplits(units) {
 }
 // Téves egyértelműsítés esetére indokolt kivételek (szöveg/fejezet/bekezdés → index → indoklás); most üres
 export const KANA_JOIN_OK = {};
+
+/* ══════════════════════════════════════════════════════════
+   V13.177: a kiegészítő réteg (reading-src/extra/<ugyanaz a név>.txt)
+   A jóváhagyott szövegek forrása változatlan marad; a szóinformáció jelentésválasztásai, a nyelvtani
+   megjegyzések és a szövegértési kérdések külön fájlban vannak. A build a szöveg JSON-jának végére három
+   kulcsot ír (vocab, notes, questions); ezek nélkül a JSON betűre a V13.176-os.
+
+   @text <a szöveg azonosítója>
+   @sense c1/p2 いる 3                  jelentésválasztás: bekezdés (vagy * = az egész szöveg), szótári alak, a lecke
+   @sense c1/p1 できる 21 | megnyílik    ahol a lecke jelentése mellé pontosítás kell, az „itt:” sora
+   == c1/p3 | cím                       nyelvtani megjegyzés a bekezdéshez; utána:
+   text: magyarázat                     (több sor egybefűzve; japán rész furiganával: 食[た]べました)
+   ref: szerkezet l12 0 | Közvetlen stílus    hivatkozás a lecke egy pontjára (szerepe: szerkezet | kapcsolodo |
+                                              ellenpelda; a lecke, a pont sorszáma, a pont címe ellenőrzésre)
+   ref: szo l21 できる                  hivatkozás a lecke szólistájának egy szavára
+   ex: l23 5 0 | コーヒーを… = Parancsol még egy csésze kávét?   a lecke példája (lecke, pont, példa; a build ellenőrzi)
+   ex: 「 かさ が ない の ？ 」 = „Nincs esernyőd?”                saját példa szóegységekkel (szintellenőrzéssel)
+   ? c1/p4 | kérdés                     szövegértési kérdés; a bekezdés az, amelyben a válasz áll (c1/p4-p5: több)
+   + helyes válasz
+   - rossz válasz                       (legalább kettő)
+   ══════════════════════════════════════════════════════════ */
+const ctxC = {}; vm.createContext(ctxC);
+vm.runInContext(readFileSync(path.join(ROOT, 'course_index.js'), 'utf8') + ';this.C=COURSE_INDEX;', ctxC);
+export const COURSE = new Map(ctxC.C.map(l => [l.id, l]));
+
+export const NOTE_ROLES = ['szerkezet', 'kapcsolodo', 'ellenpelda', 'szo'];
+export const QUESTION_MIN = 2; // fejezetenként legalább ennyi kérdés
+export const HU_BAD = /[—!]|\p{Extended_Pictographic}/u; // a magyar szövegekben nincs gondolatjel, felkiáltójel és emodzsi
+
+// A szóegységek egy sorból (a parseNote bekezdés-sorával azonos szabály: szóköz, a szótári alak {}-ben)
+export const unitsOf = body => body.split(/\s+/).filter(Boolean).map(tok => {
+  const m = tok.match(/^(.*)\{(.+)\}$/);
+  return m ? [m[1], m[2]] : tok;
+});
+
+export function parseExtra(text) {
+  const x = { text: null, senses: [], notes: [], questions: [] };
+  let note = null, q = null;
+  for (const raw of text.split('\n')) {
+    const line = raw.trim();
+    if (!line || line.startsWith('//')) continue;
+    let m;
+    if ((m = line.match(/^@text\s+(\S+)$/))) x.text = m[1];
+    else if ((m = line.match(/^@sense\s+(\*|c\d+\/p\d+)\s+(\S+)\s+(\d+)(?:\s*\|\s*(.+))?$/))) x.senses.push({ where: m[1], lemma: m[2], l: Number(m[3]), ...(m[4] ? { here: m[4].trim() } : {}) });
+    else if ((m = line.match(/^==\s*(c\d+\/p\d+)\s*\|\s*(.+)$/))) { note = { where: m[1], title: m[2].trim(), text: '', refs: [], ex: [] }; x.notes.push(note); q = null; }
+    else if (note && (m = line.match(/^text:\s*(.+)$/))) note.text = (note.text ? note.text + ' ' : '') + m[1].trim();
+    else if (note && (m = line.match(/^ref:\s*(szerkezet|kapcsolodo|ellenpelda)\s+([lk]\d+)\s+(\d+)\s*\|\s*(.+)$/))) note.refs.push({ role: m[1], unit: m[2], point: Number(m[3]), title: m[4].trim() });
+    else if (note && (m = line.match(/^ref:\s*szo\s+([lk]\d+)\s+(\S+)$/))) note.refs.push({ role: 'szo', unit: m[1], word: m[2] });
+    else if (note && (m = line.match(/^ex:\s*([lk]\d+)\s+(\d+)\s+(\d+)\s*\|\s*(.+?)\s+=\s+(.+)$/))) note.ex.push({ ja: m[4].trim(), hu: m[5].trim(), src: { unit: m[1], point: Number(m[2]), i: Number(m[3]) } });
+    else if (note && (m = line.match(/^ex:\s*(.+?)\s+=\s+(.+)$/))) note.ex.push({ w: unitsOf(m[1]), hu: m[2].trim() });
+    else if ((m = line.match(/^\?\s*(c\d+)\/(p\d+)(?:-(p\d+))?\s*\|\s*(.+)$/))) {
+      q = { c: m[1], p: m[2], ...(m[3] ? { to: m[3] } : {}), q: m[4].trim(), right: [], wrong: [] };
+      x.questions.push(q); note = null;
+    } else if (q && (m = line.match(/^([+-])\s*(.+)$/))) (m[1] === '+' ? q.right : q.wrong).push(m[2].trim());
+    else throw new Error(`Értelmezhetetlen sor a kiegészítő rétegben: ${line}`);
+  }
+  return x;
+}
+
+// A szótári alak tanított jelentései a leckék szólistáiból: [{ l, hu }], leckeszám szerint
+const LESSON_SENSES = new Map();
+ctx.ALL.forEach(w => {
+  if (!w.lesson?.length) return;
+  const l = Math.min(...w.lesson);
+  for (const k of w.kana.split('/')) {
+    const list = LESSON_SENSES.get(k) || [];
+    const same = list.find(s => s.hu === w.hu);
+    if (same) same.l = Math.min(same.l, l); else list.push({ l, hu: w.hu });
+    LESSON_SENSES.set(k, list);
+  }
+});
+for (const list of LESSON_SENSES.values()) list.sort((a, b) => a.l - b.l);
+export const lessonSenses = lemma => LESSON_SENSES.get(lemma) || [];
+// A leckéhez nem rendelt, kivétellel elfogadott szavak jelentése (pl. ありがとう): a szókincs első bejegyzése
+const plainMeaning = lemma => ctx.ALL.find(w => w.kana.split('/').includes(lemma))?.hu || null;
+
+// A furigana olvasata és a zárójel nélküli kandzsi egy magyarázó szövegben (megjegyzés, példa)
+function rubyProblems(s) {
+  const out = [];
+  if (/[㐀-鿿々]/.test(s.replace(RUBY, ''))) out.push(`zárójel nélküli kandzsi: ${s}`);
+  for (const m of s.matchAll(RUBY)) if (!derivable(m[1], m[2]) && !READING_EXCEPTIONS[m[0]]) out.push(`nem levezethető olvasat: ${m[0]}`);
+  return out;
+}
+
+// Egy saját példa szóegységeinek ellenőrzése a szöveg szintjén (kandzsi, olvasat, szókincs, nem tanított jelentés)
+function checkExampleUnits(w, lvl) {
+  const out = [];
+  for (const u of w) {
+    if (!isWord(u)) continue;
+    const s = surf(u);
+    out.push(...rubyProblems(s));
+    for (const m of s.matchAll(RUBY)) [...m[1]].forEach(c => { const k = KANJI.get(c); if (!k || LV[k.jlpt] > lvl) out.push(`szint feletti kandzsi: ${c}`); });
+    const lemma = Array.isArray(u) ? u[1] : kanaView(s);
+    if (lemma === '#' || FUNC.has(lemma)) continue;
+    const v = vocabLevel(lemma);
+    if (!v || v.lv > lvl) out.push(`a szint leckéiben nincs: ${lemma}`);
+    if (UNTAUGHT_SENSES[lemma]) out.push(`nem tanított jelentés lehet: ${lemma}`);
+  }
+  return out;
+}
+
+// A saját példa megjelenített alakja: a kana nézet tagolása (mondatrészek szóközzel), a furigana megmarad
+export function exampleJa(w) {
+  let out = '';
+  w.forEach(u => {
+    const s = surf(u), l = lemmaOf(u);
+    const content = !PUNCT.test(kanaView(s)) && !FUNC.has(l);
+    if (content && out && !/[「『（、。？！」』）\s]$/.test(out)) out += ' ';
+    out += s;
+  });
+  return out;
+}
+
+const huProblems = (what, s) => (HU_BAD.test(s) ? [`gondolatjel, felkiáltójel vagy emodzsi: ${what}`] : []);
+
+/* A kiegészítő réteg a szöveghez: { json: { vocab, notes, questions }, errors }
+   vocab: { words: { szótári alak: { l, hu } }, senses: { 'c1/p2' | '*': { szótári alak: { l, hu, here? } } } }
+     A szövegben koppintható minden tartalmi szó (a FUNC, a szám és számláló, valamint a szómagyarázatos szavak
+     kivételével, ezek a szómagyarázatot mutatják). Az egy jelentésű szó a words-ben van; a több jelentésűnél
+     (a leckék szólistáiban több jelentés) minden előfordulásnak jelentésválasztás kell, és az a senses-ben van.
+   notes: { 'c1/p3': [{ title, text, refs: [...], ex: [{ ja, hu, src? }] }] }
+   questions: { c1: [{ p, to?, q, a: [helyes, rossz, rossz, …] }] }                                       */
+export function extraJson(t, x) {
+  const errors = [];
+  const lvl = LV[t.jlpt];
+  const maxLesson = lvl === 1 ? 24 : 48;
+  if (x.text !== t.id) errors.push(`a kiegészítő réteg más szövegé: ${x.text}`);
+  const paraSet = new Set(t.chapters.flatMap(c => c.paras.map(p => `${c.id}/${p.id}`)));
+
+  /* ── Szavak és jelentésválasztás ── */
+  const words = {}, senses = {};
+  const senseKey = (where, lemma) => `${where} ${lemma}`;
+  const senseLines = new Map();
+  for (const s of x.senses) {
+    const k = senseKey(s.where, s.lemma);
+    if (senseLines.has(k)) errors.push(`ismétlődő jelentésválasztás: ${s.where} ${s.lemma}`);
+    senseLines.set(k, { ...s, used: false });
+    if (s.where !== '*' && !paraSet.has(s.where)) errors.push(`jelentésválasztás ismeretlen bekezdésre: ${s.where}`);
+    const opts = lessonSenses(s.lemma);
+    const hit = opts.find(o => o.l === s.l);
+    if (!hit) errors.push(`a ${s.lemma} szót a ${s.l}. lecke nem tanítja (${opts.map(o => o.l).join(', ') || 'nincs leckében'})`);
+    else if (s.l > maxLesson) errors.push(`a választott jelentés a szint felett van: ${s.lemma} (${s.l}. lecke)`);
+    if (s.here) errors.push(...huProblems(`${s.where} ${s.lemma}`, s.here));
+  }
+  for (const c of t.chapters) for (const p of c.paras) for (const u of p.w) {
+    if (!isWord(u)) continue;
+    const s = surf(u);
+    const lemma = Array.isArray(u) ? u[1] : kanaView(s);
+    if (lemma === '#' || FUNC.has(lemma)) continue;
+    if (t.gloss?.[kanjiView(s)] || t.gloss?.[lemma]) continue;
+    const where = `${c.id}/${p.id}`;
+    const line = senseLines.get(senseKey(where, lemma)) || senseLines.get(senseKey('*', lemma));
+    const opts = lessonSenses(lemma);
+    if (line) {
+      line.used = true;
+      const hit = opts.find(o => o.l === line.l);
+      if (hit) (senses[line.where] ||= {})[lemma] = { l: hit.l, hu: hit.hu, ...(line.here ? { here: line.here } : {}) };
+      continue;
+    }
+    if (opts.length > 1) { errors.push(`több jelentésű szó jelentésválasztás nélkül: ${lemma} (${where}; ${opts.map(o => `${o.l}: ${o.hu}`).join(' / ')})`); continue; }
+    if (words[lemma]) continue;
+    const v = vocabLevel(lemma);
+    const hu = opts[0]?.hu || plainMeaning(lemma);
+    if (!v || !hu) { errors.push(`nincs jelentés a szóinformációhoz: ${lemma}`); continue; }
+    words[lemma] = { l: v.lesson, hu };
+  }
+  for (const s of senseLines.values()) if (!s.used) errors.push(`fölösleges jelentésválasztás (a szó nincs ott): ${s.where} ${s.lemma}`);
+
+  /* ── Nyelvtani megjegyzések ── */
+  const notes = {};
+  for (const n of x.notes) {
+    const where = n.where;
+    if (!paraSet.has(where)) errors.push(`megjegyzés ismeretlen bekezdéshez: ${where}`);
+    if (!n.title || !n.text) errors.push(`üres megjegyzés: ${where}`);
+    errors.push(...huProblems(`${where} ${n.title}`, n.title), ...huProblems(`${where} szöveg`, n.text));
+    errors.push(...rubyProblems(n.title).map(e => `${where}: ${e}`), ...rubyProblems(n.text).map(e => `${where}: ${e}`));
+    if (!n.refs.length) errors.push(`megjegyzés hivatkozás nélkül: ${where}`);
+    for (const r of n.refs) {
+      const unit = COURSE.get(r.unit);
+      if (!unit) { errors.push(`ismeretlen lecke: ${r.unit} (${where})`); continue; }
+      if (r.role === 'szo') {
+        const no = Number(r.unit.slice(1));
+        if (!(r.unit.startsWith('l') && lessonSenses(r.word).some(o => o.l === no))) errors.push(`a ${r.unit} szólistájában nincs: ${r.word} (${where})`);
+        continue;
+      }
+      const pt = unit.points[r.point];
+      if (!pt) errors.push(`ismeretlen pont: ${r.unit} ${r.point} (${where})`);
+      else if (pt.pattern !== r.title) errors.push(`a hivatkozott pont címe más: ${r.unit} ${r.point} „${pt.pattern}”, a jegyzetben „${r.title}” (${where})`);
+    }
+    const ex = n.ex.map(e => {
+      errors.push(...huProblems(`${where} példa`, e.hu));
+      if (e.src) {
+        const real = COURSE.get(e.src.unit)?.points[e.src.point]?.ex?.[e.src.i];
+        if (!real) errors.push(`ismeretlen példa: ${e.src.unit} ${e.src.point} ${e.src.i} (${where})`);
+        else if (real[0] !== e.ja || real[1] !== e.hu) errors.push(`a példa nem egyezik a leckével: ${e.src.unit} ${e.src.point} ${e.src.i} (${where}): „${real[0]}” = „${real[1]}”`);
+        return { ja: e.ja, hu: e.hu, src: e.src };
+      }
+      errors.push(...checkExampleUnits(e.w, lvl).map(m => `saját példa (${where}): ${m}`));
+      return { ja: exampleJa(e.w), hu: e.hu };
+    });
+    (notes[where] ||= []).push({ title: n.title, text: n.text, refs: n.refs, ...(ex.length ? { ex } : {}) });
+  }
+
+  /* ── Szövegértési kérdések ── */
+  const questions = {};
+  for (const q of x.questions) {
+    const ch = t.chapters.find(c => c.id === q.c);
+    const where = `${q.c}/${q.p}${q.to ? '-' + q.to : ''}`;
+    const pi = ch ? ch.paras.findIndex(p => p.id === q.p) : -1;
+    const ti = q.to ? ch?.paras.findIndex(p => p.id === q.to) ?? -1 : pi;
+    if (!ch || pi < 0 || ti < pi || (q.to && ti === pi)) errors.push(`kérdés ismeretlen vagy hibás bekezdéshez: ${where}`);
+    if (q.right.length !== 1) errors.push(`a kérdésnek pontosan egy helyes válasza legyen: ${where} ${q.q}`);
+    if (q.wrong.length < 2) errors.push(`a kérdésnek legalább két rossz válasza legyen: ${where} ${q.q}`);
+    const a = [...q.right, ...q.wrong];
+    if (new Set(a).size !== a.length) errors.push(`ismétlődő válasz: ${where} ${q.q}`);
+    if (!/\?$/.test(q.q)) errors.push(`a kérdés kérdőjellel végződjön: ${where} ${q.q}`);
+    errors.push(...huProblems(`${where} kérdés`, q.q), ...a.flatMap(s => huProblems(`${where} válasz`, s)));
+    (questions[q.c] ||= []).push({ p: q.p, ...(q.to ? { to: q.to } : {}), q: q.q, a });
+  }
+  for (const c of t.chapters) {
+    const n = questions[c.id]?.length || 0;
+    if (n < QUESTION_MIN) errors.push(`a ${c.id} fejezetnek ${n} kérdése van (legalább ${QUESTION_MIN})`);
+  }
+  // A kérdések a fejezet végén a bekezdések sorrendjében jönnek: a forrásban is így legyenek
+  for (const [c, list] of Object.entries(questions)) {
+    const order = t.chapters.find(x2 => x2.id === c)?.paras.map(p => p.id) || [];
+    const idx = list.map(q => order.indexOf(q.p));
+    if (idx.some((v, i) => i && v < idx[i - 1])) errors.push(`a ${c} kérdései nem a bekezdések sorrendjében vannak`);
+  }
+  return { json: { vocab: { words, senses }, notes, questions }, errors };
+}

@@ -206,5 +206,258 @@
  ],
  "gloss": {
   "マリア": "Maria (női név)"
+ },
+ "vocab": {
+  "words": {
+   "きょう": {
+    "l": 4,
+    "hu": "ma"
+   },
+   "あさ": {
+    "l": 4,
+    "hu": "reggel"
+   },
+   "あめ": {
+    "l": 8,
+    "hu": "eső"
+   },
+   "えき": {
+    "l": 3,
+    "hu": "állomás, pályaudvar"
+   },
+   "でんしゃ": {
+    "l": 5,
+    "hu": "(villany)vonat"
+   },
+   "まつ": {
+    "l": 10,
+    "hu": "vár"
+   },
+   "となり": {
+    "l": 3,
+    "hu": "mellett, szomszéd"
+   },
+   "ちいさい": {
+    "l": 8,
+    "hu": "kicsi"
+   },
+   "こども": {
+    "l": 18,
+    "hu": "gyermek"
+   },
+   "その": {
+    "l": 2,
+    "hu": "az a..."
+   },
+   "かさ": {
+    "l": 2,
+    "hu": "esernyő"
+   },
+   "もつ": {
+    "l": 8,
+    "hu": "kézben tart, fog"
+   },
+   "ない": {
+    "l": 11,
+    "hu": "nincs"
+   },
+   "きく": {
+    "l": 6,
+    "hu": "hallgat, hall, kérdez"
+   },
+   "こえ": {
+    "l": 15,
+    "hu": "hang (emberi)"
+   },
+   "はい": {
+    "l": 1,
+    "hu": "igen"
+   },
+   "いう": {
+    "l": 17,
+    "hu": "mond"
+   },
+   "かばん": {
+    "l": 2,
+    "hu": "táska"
+   },
+   "なか": {
+    "l": 3,
+    "hu": "bent, belül"
+   },
+   "もう": {
+    "l": 4,
+    "hu": "már / még"
+   },
+   "ある": {
+    "l": 3,
+    "hu": "van, létezik (tárgy, növény)"
+   },
+   "おおきい": {
+    "l": 8,
+    "hu": "nagy"
+   },
+   "ありがとう": {
+    "l": 1,
+    "hu": "köszönöm"
+   },
+   "まど": {
+    "l": 2,
+    "hu": "ablak"
+   },
+   "そと": {
+    "l": 3,
+    "hu": "kint, kívül"
+   },
+   "みる": {
+    "l": 6,
+    "hu": "néz, lát"
+   },
+   "まだ": {
+    "l": 14,
+    "hu": "még (tagadással: még nem)"
+   },
+   "ふる": {
+    "l": 18,
+    "hu": "esik (az eső)"
+   },
+   "でも": {
+    "l": 4,
+    "hu": "de, viszont"
+   },
+   "とても": {
+    "l": 7,
+    "hu": "nagyon"
+   },
+   "うれしい": {
+    "l": 14,
+    "hu": "boldog, örül vminek"
+   }
+  },
+  "senses": {
+   "c1/p2": {
+    "いる": {
+     "l": 3,
+     "hu": "van, létezik (élőlény)"
+    }
+   },
+   "c1/p4": {
+    "あげる": {
+     "l": 13,
+     "hu": "ad"
+    }
+   }
+  }
+ },
+ "notes": {
+  "c1/p3": [
+   {
+    "title": "Válasz tagadó kérdésre: はい／いいえ",
+    "text": "「かさが ないの？」 tagadó kérdés: Nincs esernyőd? Japánul a はい azt jelenti, hogy a kérdés úgy igaz, ahogy elhangzott: igen, nincs. Az いいえ azt jelentené, hogy nem igaz: de, van. Magyarul ilyenkor nemmel felelünk, ezért a fordításban „Nincs” áll. Baráti beszédben a はい helyett うん, az いいえ helyett ううん áll, ugyanezzel a logikával. A 4. lecke ugyanezt a válaszlogikát a ～では ありませんか kérdésnél mutatja be; az egy másik, udvarias kérdésforma, nem ugyanaz a szerkezet.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "l12",
+      "point": 0,
+      "title": "Közvetlen stílus"
+     },
+     {
+      "role": "kapcsolodo",
+      "unit": "l4",
+      "point": 7,
+      "title": "～では ありませんか"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "「かさが ないの？」「うん、ないよ。」",
+      "hu": "„Nincs esernyőd?” „Nincs.” (baráti)"
+     },
+     {
+      "ja": "「かさが ないの？」「ううん、あるよ。」",
+      "hu": "„Nincs esernyőd?” „De, van.” (baráti)"
+     },
+     {
+      "ja": "「かさが ないんですか。」「はい、ないんです。」",
+      "hu": "„Nincs esernyője?” „Nincs.” (udvarias)"
+     },
+     {
+      "ja": "「かさが ないんですか。」「いいえ、あります。」",
+      "hu": "„Nincs esernyője?” „De, van.” (udvarias)"
+     }
+    ]
+   }
+  ],
+  "c1/p4": [
+   {
+    "title": "もう + mennyiség: még egy",
+    "text": "Mennyiség előtt a もう azt jelenti: még. もう 一本[いっぽん] = még egy (a 本[ほん] a hosszú tárgyak számlálója, itt esernyő). Maria táskájában volt még egy kis esernyő. Ha nem mennyiség, hanem múlt idejű ige áll mellette, a もう azt jelenti: már. もう 食[た]べました = már ettem.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "l23",
+      "point": 5,
+      "title": "もう + mennyiség"
+     },
+     {
+      "role": "ellenpelda",
+      "unit": "l14",
+      "point": 0,
+      "title": "もう・まだ"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "コーヒーをもう一杯[いっぱい]いかがですか。",
+      "hu": "Parancsol még egy csésze kávét?",
+      "src": {
+       "unit": "l23",
+       "point": 5,
+       "i": 0
+      }
+     },
+     {
+      "ja": "はい、もう食[た]べました。",
+      "hu": "Igen, már ettem.",
+      "src": {
+       "unit": "l14",
+       "point": 0,
+       "i": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "questions": {
+  "c1": [
+   {
+    "p": "p1",
+    "q": "Hol várta Maria a vonatot?",
+    "a": [
+     "Az állomáson.",
+     "A buszmegállóban.",
+     "Otthon, az ablak mellett."
+    ]
+   },
+   {
+    "p": "p4",
+    "q": "Miért tudott Maria esernyőt adni a gyereknek?",
+    "a": [
+     "Mert a táskájában volt még egy kis esernyő.",
+     "Mert az állomáson vett egyet.",
+     "Mert elállt az eső, és neki már nem kellett."
+    ]
+   },
+   {
+    "p": "p6",
+    "q": "Amikor Maria már a vonaton volt, esett-e még, és milyen kedve volt?",
+    "a": [
+     "Még esett, de Maria nagyon boldog volt.",
+     "Már nem esett, és Maria boldog volt.",
+     "Még esett, és Maria szomorú volt."
+    ]
+   }
+  ]
  }
 }

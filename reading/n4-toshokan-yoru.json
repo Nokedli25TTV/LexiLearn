@@ -231,5 +231,248 @@
  ],
  "gloss": {
   "田中": "Tanaka (családnév)"
+ },
+ "vocab": {
+  "words": {
+   "らいげつ": {
+    "l": 5,
+    "hu": "jövő hónap"
+   },
+   "まち": {
+    "l": 8,
+    "hu": "város"
+   },
+   "としょかん": {
+    "l": 5,
+    "hu": "könyvtár"
+   },
+   "へいじつ": {
+    "l": 7,
+    "hu": "hétköznap"
+   },
+   "よる": {
+    "l": 4,
+    "hu": "este, éjjel"
+   },
+   "こと": {
+    "l": 14,
+    "hu": "dolog, ügy"
+   },
+   "なる": {
+    "l": 18,
+    "hu": "válik vmivé, lesz"
+   },
+   "いま": {
+    "l": 2,
+    "hu": "nappali"
+   },
+   "ゆうがた": {
+    "l": 6,
+    "hu": "késő délután, alkony"
+   },
+   "しごと": {
+    "l": 1,
+    "hu": "munka"
+   },
+   "あと": {
+    "l": 14,
+    "hu": "után, azután"
+   },
+   "ほん": {
+    "l": 1,
+    "hu": "könyv"
+   },
+   "かりる": {
+    "l": 10,
+    "hu": "kölcsönöz, kölcsönkér"
+   },
+   "いう": {
+    "l": 17,
+    "hu": "mond"
+   },
+   "こえ": {
+    "l": 15,
+    "hu": "hang (emberi)"
+   },
+   "おおい": {
+    "l": 9,
+    "hu": "sok"
+   },
+   "しずか": {
+    "l": 8,
+    "hu": "csendes"
+   },
+   "へや": {
+    "l": 2,
+    "hu": "szoba"
+   },
+   "がくせい": {
+    "l": 1,
+    "hu": "diák"
+   },
+   "かいしゃいん": {
+    "l": 1,
+    "hu": "vállalati dolgozó"
+   },
+   "べんきょうする": {
+    "l": 6,
+    "hu": "tanul"
+   },
+   "つかう": {
+    "l": 10,
+    "hu": "használ, (pénzt) költ"
+   },
+   "でも": {
+    "l": 4,
+    "hu": "de, viszont"
+   },
+   "どようび": {
+    "l": 4,
+    "hu": "szombat"
+   },
+   "にちようび": {
+    "l": 4,
+    "hu": "vasárnap"
+   },
+   "おなじ": {
+    "l": 12,
+    "hu": "ugyanolyan, azonos"
+   },
+   "いそがしい": {
+    "l": 9,
+    "hu": "elfoglalt"
+   },
+   "ひと": {
+    "l": 3,
+    "hu": "ember"
+   },
+   "ほしい": {
+    "l": 14,
+    "hu": "kíván, szeretne vmit"
+   },
+   "はなす": {
+    "l": 9,
+    "hu": "beszél"
+   }
+  },
+  "senses": {
+   "c1/p1": {
+    "あく": {
+     "l": 20,
+     "hu": "kinyílik",
+     "here": "nyitva tart"
+    }
+   },
+   "c1/p2": {
+    "あく": {
+     "l": 20,
+     "hu": "kinyílik",
+     "here": "nyitva van"
+    }
+   },
+   "c1/p4": {
+    "あく": {
+     "l": 20,
+     "hu": "kinyílik",
+     "here": "nyitva van"
+    },
+    "できる": {
+     "l": 16,
+     "hu": "tud, képes vmire"
+    }
+   }
+  }
+ },
+ "notes": {
+  "c1/p3": [
+   {
+    "title": "～そうです: hallomás",
+    "text": "A mondat végi ～そうです hallomás: az értesülés nem a szerzőtől van, hanem a könyvtártól (図書館[としょかん]に よると = a könyvtár szerint). Előtte teljes rövid alak áll: 多[おお]かった そうです = állítólag sokan kérték ezt.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "l34",
+      "point": 0,
+      "title": "～そうです (hallomás)"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "あしたは雪[ゆき]が降[ふ]るそうです。",
+      "hu": "Azt hallottam, holnap havazni fog.",
+      "src": {
+       "unit": "l34",
+       "point": 0,
+       "i": 0
+      }
+     }
+    ]
+   }
+  ],
+  "c1/p7": [
+   {
+    "title": "～てほしいです: szeretném, ha más megtenné",
+    "text": "A ～てほしいです azt fejezi ki, hogy a beszélő azt szeretné, ha valaki más megtenne valamit: 使[つか]って ほしいです = szeretnénk, ha használnák. Ebben a szerkezetben a に a kívánt cselekvés végrehajtóját jelöli: 仕事[しごと]で いそがしい 人[ひと]にも 使[つか]って ほしい = szeretnénk, ha a sokat dolgozók is használnák (a も jelentése: is). Ha a beszélő maga szeretne valamit csinálni, ～たいです állna: 使[つか]いたいです = használni szeretném.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "k6",
+      "point": 0,
+      "title": "～てほしいです"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "母[はは]に早[はや]く元気[げんき]になってほしいです。",
+      "hu": "Szeretném, ha anyám hamar meggyógyulna.",
+      "src": {
+       "unit": "k6",
+       "point": 0,
+       "i": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "questions": {
+  "c1": [
+   {
+    "p": "p1",
+    "q": "Mi változik jövő hónaptól?",
+    "a": [
+     "Hétköznap este kilencig lesz nyitva a könyvtár.",
+     "Hétvégén is este kilencig lesz nyitva a könyvtár.",
+     "A könyvtár reggel kilenckor nyit majd."
+    ]
+   },
+   {
+    "p": "p3",
+    "q": "Mit jeleztek sokan a könyvtárnak?",
+    "a": [
+     "Hogy munka után szeretnének könyvet kölcsönözni.",
+     "Hogy este csendes helyen szeretnének tanulni.",
+     "Hogy hétvégén is tovább legyen nyitva a könyvtár."
+    ]
+   },
+   {
+    "p": "p5",
+    "q": "Meddig lehet este könyvet kölcsönözni?",
+    "a": [
+     "Háromnegyed kilencig (8:45-ig).",
+     "Kilencig, amíg nyitva van.",
+     "Délután hatig."
+    ]
+   },
+   {
+    "p": "p6",
+    "q": "Mi marad ugyanúgy, mint eddig?",
+    "a": [
+     "Hétvégén továbbra is délután hatig van nyitva.",
+     "Hétköznap továbbra is délután hatig van nyitva.",
+     "A csendes terem hétvégén is este kilencig nyitva van."
+    ]
+   }
+  ]
  }
 }

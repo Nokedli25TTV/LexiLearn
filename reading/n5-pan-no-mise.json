@@ -201,5 +201,153 @@
  "gloss": {
   "こむぎ": "Komugi (a bolt neve; jelentése: búza)",
   "中山": "Nakajama (családnév)"
+ },
+ "vocab": {
+  "words": {
+   "あした": {
+    "l": 4,
+    "hu": "holnap"
+   },
+   "えき": {
+    "l": 3,
+    "hu": "állomás, pályaudvar"
+   },
+   "まえ": {
+    "l": 3,
+    "hu": "előtt"
+   },
+   "あたらしい": {
+    "l": 8,
+    "hu": "új"
+   },
+   "パン": {
+    "l": 4,
+    "hu": "kenyér, péksütemény"
+   },
+   "みせ": {
+    "l": 3,
+    "hu": "üzlet"
+   },
+   "なまえ": {
+    "l": 1,
+    "hu": "név"
+   },
+   "あさ": {
+    "l": 4,
+    "hu": "reggel"
+   },
+   "よる": {
+    "l": 4,
+    "hu": "este, éjjel"
+   },
+   "やすみ": {
+    "l": 5,
+    "hu": "pihenés, szünet"
+   },
+   "すいようび": {
+    "l": 4,
+    "hu": "szerda"
+   },
+   "まいにち": {
+    "l": 6,
+    "hu": "mindennap"
+   },
+   "つくる": {
+    "l": 6,
+    "hu": "készít, gyárt"
+   },
+   "この": {
+    "l": 2,
+    "hu": "ez a"
+   },
+   "ぜんぶ": {
+    "l": 4,
+    "hu": "az összes, minden"
+   },
+   "おいしい": {
+    "l": 4,
+    "hu": "finom"
+   },
+   "いう": {
+    "l": 17,
+    "hu": "mond"
+   },
+   "くる": {
+    "l": 5,
+    "hu": "jön"
+   },
+   "ひと": {
+    "l": 3,
+    "hu": "ember"
+   },
+   "ちいさい": {
+    "l": 8,
+    "hu": "kicsi"
+   },
+   "どうぞ": {
+    "l": 2,
+    "hu": "tessék"
+   },
+   "はなす": {
+    "l": 9,
+    "hu": "beszél"
+   }
+  },
+  "senses": {
+   "c1/p1": {
+    "できる": {
+     "l": 21,
+     "hu": "elkészül, felépül, megépül",
+     "here": "megnyílik (az új bolt)"
+    }
+   },
+   "c1/p5": {
+    "あげる": {
+     "l": 13,
+     "hu": "ad"
+    }
+   }
+  }
+ },
+ "notes": {},
+ "questions": {
+  "c1": [
+   {
+    "p": "p1",
+    "q": "Hol és mikor nyílik az új pékség?",
+    "a": [
+     "Holnap, az állomás előtt.",
+     "Ma, az állomás előtt.",
+     "Holnap, az állomás mögött."
+    ]
+   },
+   {
+    "p": "p2",
+    "q": "Mikor van nyitva a bolt, és melyik nap tart zárva?",
+    "a": [
+     "Reggel héttől este hétig, szerdán zárva.",
+     "Reggel héttől este hétig, vasárnap zárva.",
+     "Hajnali négytől este hétig, szerdán zárva."
+    ]
+   },
+   {
+    "p": "p3",
+    "q": "Mennyibe kerül egy péksütemény?",
+    "a": [
+     "Nagyjából száz és háromszáz jen között.",
+     "Mindegyik pontosan száz jen.",
+     "Nagyjából háromszáz és ötszáz jen között."
+    ]
+   },
+   {
+    "p": "p5",
+    "q": "Mit kap holnap, aki betér a boltba?",
+    "a": [
+     "Egy kis kenyeret ajándékba.",
+     "Egy kávét ajándékba.",
+     "Fél áron vehet kenyeret."
+    ]
+   }
+  ]
  }
 }

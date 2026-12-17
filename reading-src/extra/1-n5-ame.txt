@@ -1,0 +1,43 @@
+// Az „Esős nap” (n5-ame-no-hi) kiegészítő rétege, V13.177. A szöveg forrása a ../1-n5-ame.txt (változatlan);
+// a formátum a tools/reading-lib.mjs parseExtra-jánál. A tartalmat a felhasználó 2026-12-16-án hagyta jóvá.
+@text n5-ame-no-hi
+
+// Jelentésválasztás a több jelentésű szavaknál: bekezdés, szótári alak, a lecke száma (| a szövegbeli pontosítás)
+@sense c1/p2 いる 3
+@sense c1/p4 あげる 13
+
+// Nyelvtani megjegyzések
+== c1/p3 | Válasz tagadó kérdésre: はい／いいえ
+text: 「かさが ないの？」 tagadó kérdés: Nincs esernyőd? Japánul a はい azt jelenti, hogy a kérdés úgy igaz, ahogy elhangzott: igen, nincs. Az いいえ azt jelentené, hogy nem igaz: de, van.
+text: Magyarul ilyenkor nemmel felelünk, ezért a fordításban „Nincs” áll. Baráti beszédben a はい helyett うん, az いいえ helyett ううん áll, ugyanezzel a logikával.
+text: A 4. lecke ugyanezt a válaszlogikát a ～では ありませんか kérdésnél mutatja be; az egy másik, udvarias kérdésforma, nem ugyanaz a szerkezet.
+ref: szerkezet l12 0 | Közvetlen stílus
+ref: kapcsolodo l4 7 | ～では ありませんか
+ex: 「 かさ が ない の ？ 」 「 うん 、 ない よ 。 」 = „Nincs esernyőd?” „Nincs.” (baráti)
+ex: 「 かさ が ない の ？ 」 「 ううん 、 ある よ 。 」 = „Nincs esernyőd?” „De, van.” (baráti)
+ex: 「 かさ が ない んです か 。 」 「 はい 、 ない んです 。 」 = „Nincs esernyője?” „Nincs.” (udvarias)
+ex: 「 かさ が ない んです か 。 」 「 いいえ 、 あります{ある} 。 」 = „Nincs esernyője?” „De, van.” (udvarias)
+
+== c1/p4 | もう + mennyiség: még egy
+text: Mennyiség előtt a もう azt jelenti: még. もう 一本[いっぽん] = még egy (a 本[ほん] a hosszú tárgyak számlálója, itt esernyő). Maria táskájában volt még egy kis esernyő.
+text: Ha nem mennyiség, hanem múlt idejű ige áll mellette, a もう azt jelenti: már. もう 食[た]べました = már ettem.
+ref: szerkezet l23 5 | もう + mennyiség
+ref: ellenpelda l14 0 | もう・まだ
+ex: l23 5 0 | コーヒーをもう一杯[いっぱい]いかがですか。 = Parancsol még egy csésze kávét?
+ex: l14 0 1 | はい、もう食[た]べました。 = Igen, már ettem.
+
+// Szövegértési kérdések: a bekezdés az, amelyben a válasz áll (több bekezdésnél c1/p4-p5); az első válasz a helyes
+? c1/p1 | Hol várta Maria a vonatot?
++ Az állomáson.
+- A buszmegállóban.
+- Otthon, az ablak mellett.
+
+? c1/p4 | Miért tudott Maria esernyőt adni a gyereknek?
++ Mert a táskájában volt még egy kis esernyő.
+- Mert az állomáson vett egyet.
+- Mert elállt az eső, és neki már nem kellett.
+
+? c1/p6 | Amikor Maria már a vonaton volt, esett-e még, és milyen kedve volt?
++ Még esett, de Maria nagyon boldog volt.
+- Már nem esett, és Maria boldog volt.
+- Még esett, és Maria szomorú volt.

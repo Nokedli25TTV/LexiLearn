@@ -1,0 +1,50 @@
+// „Az új barát” (n5-atarashii-tomodachi) kiegészítő rétege, V13.177. A szöveg forrása a ../3-n5-tomo.txt
+// (változatlan); a formátum a tools/reading-lib.mjs parseExtra-jánál. A tartalmat a felhasználó 2026-12-16-án hagyta jóvá.
+@text n5-atarashii-tomodachi
+
+// Jelentésválasztás a több jelentésű szavaknál
+@sense c1/p2 いる 3
+@sense c2/p2 かう 6
+@sense c2/p3 かわ 8
+@sense c2/p3 のむ 6
+@sense c2/p5 かわ 8
+@sense c2/p7 できる 21 | lett egy barátja (barátra talált)
+
+// Nyelvtani megjegyzések
+== c2/p5 | や: nyitott felsorolás
+text: A や nyitott felsorolás: példákat mond, és lehet még más is. Anna a folyókról, a hegyekről és az ételekről mesélt, és talán másról is. Felsorolásban a と lezárt: pontosan ezek, és semmi más.
+text: Itt csak ezt a különbséget nézzük; a と-nak más szerepei is vannak, például ゆいさんと = Juival, vagy az idézés: 「…」と 聞[き]きました.
+ref: szerkezet l3 4 | と・や
+ex: l3 4 0 | つくえの うえに ほんと ペンが あります。 = Az asztalon egy könyv és egy toll van.
+ex: l3 4 1 | まちに ぎんこうや スーパーが あります。 = A városban van bank, szupermarket meg egyebek.
+
+== c2/p7 | 友[とも]だちが できる: barátra talál
+text: A できる itt nem azt jelenti, hogy tud, hanem azt, hogy létrejön, lesz. 友[とも]だちが できました: Lett egy barátom, vagy: Barátra találtam. A szövegben Annáról szól: Anna barátra talált Japánban.
+text: A „létrejön” jelentést a 21. lecke tanítja, a „tud” jelentést a 16. lecke.
+ref: szo l21 できる
+
+// Szövegértési kérdések
+? c1/p1 | Ki Anna, és mit csinál most Japánban?
++ Magyar egyetemista, és japánt tanul egy japán egyetemen.
+- Magyar egyetemista, és egy japán cégnél dolgozik.
+- Japán egyetemista, és magyarul tanul.
+
+? c1/p4-p5 | Ki szólította meg Annát, amikor délben egyedül evett?
++ A mellette lévő diák, Jui.
+- Az egyetem egyik tanára.
+- Egy régi barátja Magyarországról.
+
+? c1/p5 | Mit kérdezett Jui, miután bemutatkozott?
++ Hogy ehet-e Annával együtt.
+- Hogy hol lakik Anna.
+- Hogy eljön-e vele Anna a városba.
+
+? c2/p2 | Mit vett Anna a könyvesboltban?
++ Egy japán nyelvű könyvet.
+- Egy magyar nyelvű könyvet.
+- Egy füzetet és egy tollat.
+
+? c2/p6 | Mit szeretne Jui egyszer?
++ Elmenni Magyarországra.
+- Megtanulni magyarul.
+- Magyar ételt főzni Annával.
