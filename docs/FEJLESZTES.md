@@ -166,8 +166,8 @@ ide is kerüljön egy lépés.
 | `sw.js` | service worker (offline gyorsítótár) |
 | `kanjivg/n5.json` … `n1.json` | a kandzsik vonássorrendje (KanjiVG), JLPT-szintenként; a `tools/build-kanjivg.mjs` állítja elő |
 | `kanjivg/kana.json` | V13.140: a kanák vonássorrendje (KanjiVG r20250816): a 142 egyjegyű hiragana és katakana, és az összevont hangok kis ゃゅょ / ャュョ jele (46 KB); a `tools/build-kana-strokes.mjs` állítja elő |
-| `js/reading/` | V13.176: az Olvasmányok terület: a megjelenítés tiszta függvényei (`text.js`: kandzsi és kana nézet, a kana tagolása, terjedelem), a haladás és a beállítások ellenőrzött olvasása és mentése (`store.js`), a könyvtár, az olvasó és a statisztika (`views.js`) |
-| `reading-src/*.txt`, `reading/<id>.json`, `reading_index.js` | V13.176: az olvasmányok jegyzet-forrása (szerkesztendő), a belőle generált szövegek (az olvasó tölti le) és az indexük (indításkor töltődik, `READING_INDEX`); a `tools/build-reading.mjs` állítja elő, a szintek ellenőrzése a `tools/reading-lib.mjs` |
+| `js/reading/` | V13.176: az Olvasmányok terület: a megjelenítés tiszta függvényei (`text.js`: kandzsi és kana nézet, a kana tagolása, terjedelem), a haladás és a beállítások ellenőrzött olvasása és mentése (`store.js`), a könyvtár, az olvasó és a statisztika (`views.js`); V13.177: a szólap és a Szavak lista (`words.js`), a szövegértési kérdések (`quiz.js`) |
+| `reading-src/*.txt`, `reading/<id>.json`, `reading_index.js` | V13.176: az olvasmányok jegyzet-forrása (szerkesztendő), a belőle generált szövegek (az olvasó tölti le) és az indexük (indításkor töltődik, `READING_INDEX`); a `tools/build-reading.mjs` állítja elő, a szintek ellenőrzése a `tools/reading-lib.mjs`; V13.177: a `reading-src/extra/*.txt` kiegészítő réteg (jelentésválasztás, nyelvtani megjegyzések, kérdések) |
 | `js/features/strokes.js` | vonássorrend a tanuló / ismétlő kártya hátoldalán (lusta betöltés, rajzolás, újrajátszás) |
 | `word_notes.js` | a japán szavak kézzel írt tudnivalói (`WORD_NOTES`, kana szerint: `pos`, `use`, `watch`, `rel`), klasszikus script, mind a 48 Dekiru-leckéhez (1. könyv: 1–24., 2. könyv: 25–48., tíz adagban) és az alapszótár szavaihoz, az N3 szókincshez témakörönként (1–2. adag: az összes ige, 3. adag: a melléknevek, 4. adag: a határozószók és kötőszók, 5. adag: a jövevényszavak, 6. adag: munka és gondolkodás, 7. adag: tárgyak és iskola, 8. adag: társadalom, gazdaság, kommunikáció, 9. adag: természet, időjárás, állatok, idő, 10. adag: ételek, egészség, testrészek, 11. adag: érzelmek, kapcsolatok, emberek, kultúra, 12. adag: helyek, közlekedés, utazás, irányok, 13. adag: mindennapi élet, bolt, szórakozás, sport, udvariasság, színek és a maradék; ezzel az N3 szókincs teljes); a `tests/word-notes.test.js` ellenőrzi |
 | `js/features/word-info.js` | szómagyarázat: „i” gomb a kártyák hátoldalán, a Figyelj sor, a hibás válasz utáni magyarázat és az alulról nyíló lap (`openWordInfo`) |
@@ -503,8 +503,9 @@ partikula és a segédszó a szóhoz tapad, írásjel és idézőjel mellett nin
 
 **Tárolás.** A haladás a japán `globalStats.reading`-ben (a felhővel szinkronizál, a konzisztenciát, a napi penzumot és
 a naplót nem érinti): `{ v: 1, texts: { id: { s: 'progress' | 'done', c, p, t, d?, n } }, last }`. A beállítások a
-`practiceOptions.reading`-ben (`script` kanji / kana, alapból kanji; `tr` a fordítás mindenhol; `level` all / N5 / N4),
-nem szinkronizált. Olvasáskor minden ellenőrzött: ismeretlen szöveg nem jelenik meg, de nem törlődik; ismeretlen
+`practiceOptions.reading`-ben (`script` kanji / kana, alapból kanji; `tr` a fordítás mindenhol; `level` all / N5 / N4;
+V13.177-től `tip`: a szóra koppintás tippjét már bezárta), nem szinkronizált. A kérdések eredménye (V13.177) a szöveg
+`q` mezőjében, lásd lent. Olvasáskor minden ellenőrzött: ismeretlen szöveg nem jelenik meg, de nem törlődik; ismeretlen
 fejezetnél a szöveg, ismeretlen bekezdésnél a fejezet eleje jön; hibás nap, szám vagy állapot helyett az alapérték; a
 sérült `reading` objektum helyett üres. A mentett mód (`lastMode`) is ellenőrzött: csak ismert mód, különben angol. A
 pozíció fejezetváltáskor, görgetés után (1 mp), a lap elhagyásakor és képernyőváltáskor mentődik; a befejezett szöveg
@@ -516,6 +517,85 @@ háttérben letöltődik; a még le nem töltött szöveg offline üzenetet és 
 `tests/reading-text.test.js` (a kana tagolás 16 esete), `tests/reading-data.test.js` (ellenőrzés, frissesség, a
 jóváhagyott szövegek kivonata, a 13 + 3 mutációs eset), `tests/reading-area.test.js`; böngészőben a 3f csoport, offline
 a 2. és a 4. kör.
+
+### Interaktív olvasás (V13.177)
+
+Az olvasó szavai koppinthatók (szólap: jelentés, olvasat, lecke, kandzsi, Meghallgatom, Megjelölöm), a bekezdések alatt
+a Szavak lista és a Nyelvtan panel, a fejezetek végén szövegértési kérdések. A jóváhagyott szövegek forrása változatlan.
+
+**Kiegészítő réteg.** A szöveghez tartozó `reading-src/extra/<ugyanaz a név>.txt` (formátuma a
+`tools/reading-lib.mjs` `parseExtra`-jánál): `@text <id>`; `@sense c1/p2 いる 3` jelentésválasztás (bekezdés vagy `*`,
+szótári alak, a lecke, ahol a szöveg jelentését tanítja; `| pontosítás` esetén a lapon „Itt:” sor); `== c1/p3 | cím`
+nyelvtani megjegyzés `text:` (magyarázat, japán rész furiganával), `ref:` (szerepe `szerkezet`, `kapcsolodo`,
+`ellenpelda` a lecke egy pontjára, címmel; vagy `szo` a lecke szólistájának egy szavára) és `ex:` (a lecke példája
+lecke, pont, sorszám szerint, vagy saját példa szóegységekkel) sorokkal; `? c1/p4 | kérdés` (a bekezdés, amelyben a
+válasz áll, több bekezdésnél `c1/p4-p5`), alatta egy `+` helyes és legalább két `-` rossz válasz. A build a szöveg
+JSON-jának végére írja a `vocab` (`words`: az egy jelentésű szavak `{ l, hu }`-ja a leckék szólistáiból; `senses`:
+bekezdésenként a választott jelentés), `notes` (bekezdésenként `[{ title, text, refs, ex }]`) és `questions`
+(fejezetenként `[{ p, to?, q, a }]`, az első válasz a helyes) kulcsot; nélkülük a JSON betűre a V13.176-os. Az indexben
+a fejezet `q`-ja a kérdések száma, `qh`-ja a kérdéssor kivonata (sha1, 10 jel).
+
+**Ellenőrzés** (`extraJson`, hibánál a build nem ír). Minden koppintható szónak van jelentése; a leckékben több
+jelentéssel tanított szónál minden előfordulásnak jelentésválasztás kell, a választott leckének tanítania kell a szót, és
+a szint leckéi közé kell esnie; az ismétlődő és a fölösleges (a bekezdésben nem szereplő szóra mutató) választás hiba. A
+megjegyzés ismert bekezdéshez tartozik, van címe, szövege és legalább egy hivatkozása; a hivatkozott lecke, pont és
+szó létezik, a pont címe egyezik; a lecke példája betűre a leckéé; a saját példa átmegy a szintellenőrzésen (kandzsi,
+olvasat, szókincs, nem tanított jelentés). A kérdés ismert bekezdés(ek)re mutat, pontosan egy helyes és legalább két
+rossz válasza van, a válaszok különbözők, kérdőjellel végződik; fejezetenként legalább kettő (`QUESTION_MIN`), a
+bekezdések sorrendjében. A magyar szövegekben nincs gondolatjel, felkiáltójel és emodzsi. A jóváhagyott réteg forrását
+a `tests/reading-data.test.js` sha256 kivonattal rögzíti: tartalmi változtatás csak jóváhagyással, a kivonattal együtt.
+
+**Szólap** (`js/reading/words.js`). A koppintható egység (`isTappable`): szó, nem írásjel, nem partikula vagy toldalék
+(`FUNC`), nem szám és számláló. A kirajzolás `span.rd-w[data-i]`-be teszi (a szöveg betűre ugyanaz), a koppintást a
+`#reader-root` egyetlen kezelője fogja (`openReadingWord('c1/p1', i)`); a szavak nem fókuszálhatók, a billentyűzetes és
+képernyőolvasós út a bekezdés Szavak listája (ugyanaz a lap, gombokról). A lap (`#rd-word-modal`) a szóinformáció
+mintáját követi (`.modal-overlay.open`, `aria-hidden`, `inert`; Escape és a háttér bezárja; a fókusz a bezáró gombra,
+bezáráskor vissza oda, ahonnan nyílt): a szó a szövegbeli alakjában, az olvasata és a szótári alakja, a jelentés, az
+„Itt:” pontosítás, a lecke, a kandzsik (jelentés, kun, on), Meghallgatom (a meglévő kiejtés) és Megjelölöm. A
+szómagyarázatos szó a szómagyarázatot mutatja, Megjelölöm nélkül. Az első koppintás után az egyszeri tipp eltűnik
+(`tip`). A lap az olvasó elhagyásakor (vissza, Elolvastam, másik képernyő) bezárul.
+
+**Megjelölöm és a fókuszlista.** A Megjelölöm pontosan a meglévő japán lecke-fókusz jelölés: a `cardOf` a japán
+szókincsben keresi a kártyát (a kana szerint; a több alakú kártyánál, pl. `いい/よい`, az egyik alak is elég), a
+`toggleLessonFocus` Olvasmányok módban is a japán kártyát jelöli (`w.lessonFocus`, mentés a `lexi_words`-be, a felhő a
+módosított beépített szavakkal viszi). A Szókincs fókusz listái (`getLessonFocusGroups`, a `__lesson:<n>` szűrő) és a
+gyakorlókártya zászlója (`#lesson-focus-btn-<id>`) ugyanazt az állapotot látják; az értesítő is ugyanaz
+(„Hozzáadva: Dekiru 8. lecke fókusz listája”). A lista a kártya leckéje szerint dől el: a több leckében tanított,
+egy kártyára összevont szó (pl. できる: 16. és 21. lecke) mindegyik leckéjének listájában van, a leckéhez nem rendelt
+kártya (a hat kivételszó: ありがとう, ぜんぶ, こんにちは, つぎ, つもり, もういちど) a „Lecke nélkül” listába kerül, ahogy
+a gyakorlásban is. A `lessonLabel` Olvasmányok módban is jelzi a 2. könyvet (25. leckétől).
+
+**Szavak és Nyelvtan.** A bekezdés alatti eszközsorban (`.rd-para-tools`) a Fordítás (ha nincs mindenhol bekapcsolva), a
+Szavak és, ha van megjegyzés, a Nyelvtan gomb (`aria-expanded`, `aria-controls`); a panelek `#rd-words-c1-p1` és
+`#rd-notes-c1-p3` (`role="region"`), a nyitott panelek az olvasóban maradnak nyitva (nézetváltáskor is), új szövegnél
+csukva. A Szavak lista a bekezdés koppintható szavai, ismétlés nélkül. A megjegyzés: cím, magyarázat, példák, a leckék
+hivatkozásai („A mondatban”, „Kapcsolódó”, „Ellenpélda”, „A szó”, a lecke nevével); a japán részek `lang="ja"`-t
+kapnak, Kandzsi nézetben furiganával, Kana nézetben csak kanával. A nyelvtan képernyője nem nyílik meg az olvasóból.
+
+**Kérdések** (`js/reading/quiz.js`). A fejezet végén (`#rd-quiz`, a szómagyarázat és a lapozó között) a kérdések
+sorban, a válaszok próbálkozásonként keverve; kérdésenként egy válasz, utána „Helyes.” vagy „Nem jó. A helyes válasz: …”
+és Megnézem a szövegben (`readingJump`: a bekezdéshez görget, kiemeli és fókuszálja). Az utolsó válasz után mentődik
+(`recordQuiz`), az eredmény alatt az Újra; a félbehagyott próbálkozás nem mentődik. Az Elolvastam független a
+kérdésektől. A bekezdésenkénti ellenőrzés adatmodellje megvan (a kérdés `p` és `to` mezője), a megjelenítése a
+V13.178-ra maradt.
+
+**Tárolás.** A szöveg rekordjában `q: { c1: { l, b, a } }`: `l` a legutóbbi és `b` a legjobb befejezett próbálkozás
+(`{ k, n, d, h }`: helyes, kérdésszám, nap, a kérdéssor kivonata; a legjobb az egyenlő eredménynél a régebbi marad), `a`
+az összes befejezett próbálkozás összesen (`{ k, n }`: minden próbálkozás hozzáadódik, az újrapróbált fejezeteké is).
+Olvasáskor minden ellenőrzött: az `l` és a `b` csak akkor érvényes, ha az `n` a fejezet mostani kérdésszáma és a `h` a
+mostani kivonat (megváltozott kérdéssornál a régi eredmény nem jelenik meg, az összesítés marad); a `k` legfeljebb `n`,
+a nap érvényes; ismeretlen fejezet, sérült érték kimarad. A `savePosition` és a `markDone` a `q`-t és az ismeretlen
+kulcsokat megtartja. A `q` a `globalStats`-szal szinkronizál. A könyvtár sorában „Kérdések k/n” (a fejezetek legutóbbi
+eredményének összege, ha minden fejezetnek van), a Statisztikában a Szövegértés sor (az összesítés: helyes válasz,
+kérdés, arány).
+
+**Offline.** A `words.js` és a `quiz.js` az előtöltésben; a jelentések, a megjegyzések és a kérdések a szöveg
+JSON-jában, így offline is megvannak. Teszt: `tests/reading-data.test.js` (a réteg: 514 koppintható szó jelentéssel, a
+17 jelentésválasztás, 7 megjegyzés, 27 kérdés, a jóváhagyott forrás kivonata, mutációs esetek),
+`tests/reading-interactive.test.js` (szólap, Szavak, Nyelvtan, tipp, bezárás), `tests/reading-quiz.test.js` (kérdések,
+mentés, ellenőrzés, könyvtár, Statisztika), `tests/reading-focus.test.js` (a fókuszlista teljes útja: olvasó, mentés,
+Szókincs, gyakorlókártya, újratöltés), `tests/reading-cloud.test.js` (a jelölés és az eredmény a felhőn át két eszköz
+között); böngészőben a 3g csoport, offline a 4. kör.
 
 ### Kiadás
 
