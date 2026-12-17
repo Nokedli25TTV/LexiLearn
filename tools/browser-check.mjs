@@ -43,9 +43,11 @@
 //      lektorálás után jön, addig a reading-src/ és a reading/ nem változik): a könyvtárban az új műfajok és a
 //      fejezetszám; a hosszú fejezet szövegbeli kérdései (összecsukott sor, kinyitás, rossz válasz, felirat, összecsukás,
 //      Ugrás a kérdéshez, újratöltés félúton és visszaállítás, egyszer mentett eredmény); a Kérdések olvasás közben
-//      kapcsoló újratöltés után is; a párbeszéd beszélője, a levél és a hirdetmény sortörése; 360, 393, 768 és 1280
-//      px-en, sötét és világos témában, Kandzsi és Kana nézetben a párbeszéd, a levél, a napló, a hirdetmény és a hosszú
-//      fejezet (nyitott kérdésekkel, fordítással) nem lóg ki.
+//      kapcsoló újratöltés után is; a párbeszéd beszélője, a levél és a hirdetmény sortörése. Két élő szövegen is
+//      (n5-pan-no-mise, n5-ame-no-hi): a félbehagyott próbálkozás újratöltés után visszajön (válaszsorrend, válaszok), közben
+//      nincs új eredmény, és a V13.177-es eredmény (legutóbbi, legjobb, összesítés) betűre változatlan; a befejezés egyszer
+//      számít. 360, 393, 768 és 1280 px-en, sötét és világos témában, Kandzsi és Kana nézetben a párbeszéd, a levél, a
+//      napló, a hirdetmény és a hosszú fejezet (nyitott kérdésekkel, fordítással) nem lóg ki.
 //   4. Tanulás: a Kezdőlap gombja, Tudom, a mentés újratöltés után, a Kilépés gomb.
 //   5. Navigáció és gombok (V13.166, V13.168): a logó, a hat tanulási terület (V13.176-tól az Olvasmányok is) és a négy fő képernyő a fejléc és az alsó
 //      menü valódi kattintásával, a modulok vissza gombja, a Profil Új szó ablaka, a Statisztika fülei, a párbeszéd
@@ -159,6 +161,13 @@ async function main() {
     t.ready = () => t.page.waitForFunction(() => typeof window.showScreen === 'function' && typeof window.resumePracticeRun === 'function'
       && window.appData?.japanese?.words?.length > 0 && !!document.body.dataset.screen, null, { timeout: 45000 });
     t.goto = async () => { await t.page.goto(BASE + 'index.html', { waitUntil: 'load' }); await t.ready(); await t.wait(600); };
+    // Service workerrel az első megnyitáskor a service worker átveszi az oldalt, és az app egyszer újratölt (js/app/sw.js,
+    // controllerchange). Ezt kivárjuk: az újratöltött, már a service worker alatt futó lapon megyünk tovább, különben az
+    // első kattintás az újratöltés közepére eshet (a lap gombjai alatt még nincs ott az app kódja).
+    t.swTakeover = async () => {
+      await t.until(() => !!navigator.serviceWorker.controller && performance.getEntriesByType('navigation')[0]?.type === 'reload', null, 30000);
+      await t.ready();
+    };
     t.reload = async () => { await t.page.reload({ waitUntil: 'load' }); await t.ready(); await t.wait(600); };
     t.screen = () => t.P(() => document.body.dataset.screen);
     t.toast = () => t.P(() => document.getElementById('toast')?.textContent.trim() || '');
@@ -206,8 +215,7 @@ async function main() {
     if (!main) {
       main = await open();
       await main.goto();
-      await main.until(() => !!navigator.serviceWorker.controller, null, 30000);
-      await main.ready();
+      await main.swTakeover();
       await main.wait(1000);
     }
     return main;
@@ -1201,6 +1209,8 @@ async function main() {
   if (section('reading', '3f. Olvasmányok: könyvtár, olvasó, nézetek, fordítás, fejezetek, mentés, Elolvastam (V13.176)')) {
     const t = await open({ width: 360, height: 780 });
     await t.goto();
+    await t.swTakeover(); // service workerrel nyílik: az átvétel utáni újratöltést kivárjuk
+    await t.wait(600);
     const rd = () => t.P(() => ({
       screen: document.body.dataset.screen,
       area: document.querySelector('#area-pick .nav-pick-label')?.textContent.trim(),
@@ -1693,6 +1703,101 @@ async function main() {
       return { ok: ja && hu && n.br === 1 && nl && n.text === 'ひ：どようびじかん：じゅうじから じゅうにじまで', detail: `levél: ${ja}/${hu}; hirdetmény: ${norm(n.text)}, új sor: ${nl}` };
     });
     await t.ctx.close();
+
+    // Az élő szövegeken (próbaszövegek nélkül): a hat V13.177-es szöveg kérdései a fejezet végén állnak, a félbehagyott
+    // próbálkozásuk V13.178-tól szintén az eszközön marad. Valódi újratöltéssel visszajön; közben a V13.177 eredménye
+    // (legutóbbi, legjobb, összesítés) nem változik, és a könyvtár sem mutat új eredményt.
+    const L = await open({ width: 393, height: 852, serviceWorkers: 'block' });
+    await L.goto();
+    const PAN = 'n5-pan-no-mise', AME = 'n5-ame-no-hi';
+    const liveQ = id => L.P(i => JSON.parse(JSON.stringify(window.appData.japanese.globalStats.reading?.texts?.[i]?.q || null)), id);
+    const liveSaved = () => L.P(k => JSON.parse(localStorage.getItem(k) || 'null'), KEY);
+    // a fejezet végi kérdések: a válaszok sorrendje (eredeti index), az állapot és a visszajelzés
+    const liveState = () => L.P(() => [...document.querySelectorAll('#rd-quiz .rd-q')].map(li => ({
+      order: [...li.querySelectorAll('.rd-opt')].map(b => Number(/,\s*(\d+)\)$/.exec(b.getAttribute('onclick'))?.[1])),
+      done: [...li.querySelectorAll('.rd-opt')].every(b => b.disabled),
+      st: li.classList.contains('is-right') ? 'right' : li.classList.contains('is-wrong') ? 'wrong' : '-',
+      fb: li.querySelector('.rd-q-fb')?.textContent.trim() || ''
+    })));
+    const sts = s => s.map(x => x.st).join(',');
+    const liveSub = () => L.P(() => document.getElementById('rd-quiz-sub')?.textContent.trim() || '');
+    const liveOpen = async id => { await L.P(async i => { window.setMode('reading'); await window.openReading(i); }, id); await L.wait(300); };
+    // vissza a könyvtárba: a szöveg sora
+    const liveRow = async id => {
+      await L.P(() => window.readingBack());
+      await L.wait(300);
+      return L.P(i => document.querySelector(`#reading-home .rd-row[data-text="${i}"]`)?.textContent.replace(/\s+/g, ' ').trim() || '', id);
+    };
+    const qtag = row => row.match(/Kérdések \d+\/\d+/)?.[0] || 'nincs Kérdések';
+    const kn = r => (r ? `${r.k}/${r.n}` : 'nincs');
+    const pick = (qi, oi, after = 200) => click(L, `#rd-q-${qi} .rd-opt[onclick$=", ${oi})"]`, after);
+    await check('élő szöveg (n5-pan-no-mise), félbehagyva: két válasz után a mentés az eszközön (v, kivonat, sorrend, választás, időpont), eredmény nincs, a könyvtár sorában sincs Kérdések; újratöltés után ugyanaz a válaszsorrend, az 1. helyes, a 2. rossz (zárolva, visszajelzéssel), a 3. és a 4. nyitott, és közben sincs eredmény', async () => {
+      await liveOpen(PAN);
+      const order = JSON.stringify((await liveState()).map(x => x.order));
+      await pick(0, 0); await pick(1, 1);
+      const e = (await liveSaved())?.[`${PAN}/c1`];
+      const half = await liveQ(PAN);
+      const row = await liveRow(PAN);
+      await L.wait(800);
+      await L.reload();
+      await liveOpen(PAN);
+      const after = await liveState();
+      const mid = await liveQ(PAN);
+      const same = JSON.stringify(after.map(x => x.order)) === order;
+      return {
+        ok: e?.v === 1 && /^[0-9a-f]{10}$/.test(e.h) && JSON.stringify(e.o) === order && JSON.stringify(e.p) === '[0,1,null,null]' && Number.isFinite(e.t)
+          && half === null && row !== '' && !/Kérdések/.test(row) && same && after.length === 4 && sts(after) === 'right,wrong,-,-'
+          && after[0].done && after[1].done && !after[2].done && !after[3].done
+          && after[0].fb === 'Helyes.' && /^Nem jó\. A helyes válasz: /.test(after[1].fb) && mid === null,
+        detail: `mentve: v${e?.v}, ${e?.h}, ${JSON.stringify(e?.p)}; a könyvtárban: ${qtag(row)}; újratöltés után a sorrend azonos: ${same}, ${sts(after)}; eredmény közben: ${JSON.stringify(mid)}`
+      };
+    });
+    await check('élő szöveg (n5-pan-no-mise), befejezés: egyszer mentve (3/4: legutóbbi, legjobb, összesítés), a helyi mentés törlődik; újratöltés után új próbálkozás (minden kérdés nyitott), alatta Legutóbb: 3/4, a könyvtár sorában Kérdések 3/4', async () => {
+      await pick(2, 0); await pick(3, 0, 300);
+      const q = await liveQ(PAN);
+      const left = await liveSaved();
+      await L.wait(800);
+      await L.reload();
+      await liveOpen(PAN);
+      const fresh = await liveState();
+      const sub = await liveSub();
+      const row = await liveRow(PAN);
+      return {
+        ok: q?.c1?.l?.k === 3 && q.c1.l.n === 4 && q.c1.b.k === 3 && q.c1.b.n === 4 && q.c1.a.k === 3 && q.c1.a.n === 4 && left === null
+          && fresh.length === 4 && fresh.every(x => !x.done) && sub === '4 kérdés · Legutóbb: 3/4' && qtag(row) === 'Kérdések 3/4',
+        detail: `befejezve: legutóbbi ${kn(q?.c1?.l)}, legjobb ${kn(q?.c1?.b)}, összesen ${kn(q?.c1?.a)}; helyi mentés: ${JSON.stringify(left)}; újranyitva: ${sts(fresh)}, ${sub}; a könyvtárban: ${qtag(row)}`
+      };
+    });
+    await check('élő szöveg (n5-ame-no-hi): a kész 2/3 után új próbálkozás egy válasszal, újratöltés: a válasz megvan, a többi nyitott; közben az eredmény (legutóbbi, legjobb, összesítés) betűre a régi, alatta és a könyvtárban 2/3; a befejezéskor egyszer számít (3/3, összesen 5/6), a helyi mentés törlődik', async () => {
+      await liveOpen(AME);
+      await pick(0, 1); await pick(1, 0); await pick(2, 0, 300);
+      const r1 = await liveQ(AME);
+      await L.wait(800);
+      await L.reload();
+      await liveOpen(AME);
+      await pick(0, 0);
+      await L.wait(800);
+      await L.reload();
+      await liveOpen(AME);
+      const mid = await liveState();
+      const r2 = await liveQ(AME);
+      const sub = await liveSub();
+      const row = await liveRow(AME);
+      await liveOpen(AME);
+      await pick(1, 0); await pick(2, 0, 300);
+      const r3 = await liveQ(AME);
+      const left = await liveSaved();
+      await L.P(() => window.readingBack());
+      const same = JSON.stringify(r2) === JSON.stringify(r1);
+      return {
+        ok: r1?.c1?.l?.k === 2 && r1.c1.l.n === 3 && r1.c1.b.k === 2 && r1.c1.a.k === 2 && r1.c1.a.n === 3
+          && mid.length === 3 && sts(mid) === 'right,-,-' && mid[0].done && !mid[1].done && !mid[2].done && same
+          && sub === '3 kérdés · Legutóbb: 2/3' && qtag(row) === 'Kérdések 2/3'
+          && r3?.c1?.l?.k === 3 && r3.c1.l.n === 3 && r3.c1.b.k === 3 && r3.c1.b.n === 3 && r3.c1.a.k === 5 && r3.c1.a.n === 6 && left === null,
+        detail: `első: ${kn(r1?.c1?.l)}; újratöltés után: ${sts(mid)}, ${sub}, a könyvtárban: ${qtag(row)}, az eredmény betűre azonos: ${same}; befejezve: legutóbbi ${kn(r3?.c1?.l)}, legjobb ${kn(r3?.c1?.b)}, összesen ${kn(r3?.c1?.a)}; helyi mentés: ${JSON.stringify(left)}`
+      };
+    });
+    await L.ctx.close();
 
     for (const width of [360, 393, 768, 1280]) {
       await check(`${width} px, sötét és világos, Kandzsi és Kana: a párbeszéd, a napló, a hosszú fejezet, a levél és a hirdetmény (nyitott kérdésekkel, fordítással) nem lóg ki`, async () => {

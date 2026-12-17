@@ -17,7 +17,9 @@
 //      Lecke-zárás is, a lecke oldaláról, ugyanannál a kérdésnél; V13.176: egy olvasmány offline végigolvasható (Kana
 //      nézet, fejezetek, Elolvastam), és az eredmény offline újratöltés után is megvan; V13.177: a szólap, a Megjelölöm, a
 //      Szavak, a Nyelvtan és a kérdések offline is mennek, és a jelölés meg a kérdések eredménye offline újratöltés után is
-//      megvan (a Szókincs fókusz listája is mutatja a jelölt szót).
+//      megvan (a Szókincs fókusz listája is mutatja a jelölt szót); V13.178: a félbehagyott szövegértési próbálkozás
+//      (n5-pan-no-mise) offline újratöltés után ugyanazzal a válaszsorrenddel és a válaszokkal folytatódik, közben nincs
+//      eredmény, a befejezés egyszer számít, és a helyi mentés törlődik.
 //
 // A külső szolgáltatások (kiejtés: Google TTS; felhő: Firebase; betűk: Google Fonts) offline nem érhetők el. Ezeket a
 // jelentés külön sorolja, és nem számítanak hibának. Az app saját hibája: kezeletlen kivétel, konzolhiba, a saját
@@ -550,6 +552,49 @@ async function main() {
       ok: sheet.open && sheet.title === '雨' && sheet.meaning === 'eső' && pressed === 'true' && panels.words === 7 && panels.notes === 1 && result.startsWith('3 / 3 helyes válasz')
         && tag === 'Kérdések 3/3' && q?.l?.k === 3 && q?.a?.n === 3 && card?.lessonFocus === true && after === 'true' && rows.length === 1 && rows[0] === card.id,
       detail: `${sheet.title}: ${sheet.meaning}; jelölve: ${pressed}; ${panels.words} szó, ${panels.notes} megjegyzés; ${result}; újratöltés után: ${tag}, jelölve: ${after}; Szókincs: ${rows.join(',')}`
+    };
+  });
+  // V13.178: a félbehagyott szövegértési próbálkozás az eszközön marad (localStorage), hálózat nélkül is: offline
+  // újratöltés után ugyanazzal a válaszsorrenddel és a válaszokkal folytatódik, közben nincs eredmény; a befejezés egyszer
+  // számít, és a helyi mentés törlődik
+  await check('félbehagyott szövegértés offline (V13.178): két válasz, offline újratöltés: a könyvtárban nincs eredmény, a válaszsorrend és a válaszok visszajönnek; a befejezés egyszer menti (3/4), a helyi mentés törlődik, a könyvtárban Kérdések 3/4', async () => {
+    const PAN = 'n5-pan-no-mise', KEY = 'lexi_reading_attempts_v1';
+    const state = () => P(() => [...document.querySelectorAll('#rd-quiz .rd-q')].map(li => ({
+      order: [...li.querySelectorAll('.rd-opt')].map(b => Number(/,\s*(\d+)\)$/.exec(b.getAttribute('onclick'))?.[1])),
+      st: li.classList.contains('is-right') ? 'right' : li.classList.contains('is-wrong') ? 'wrong' : '-',
+      done: [...li.querySelectorAll('.rd-opt')].every(b => b.disabled)
+    })));
+    const tag = () => P(i => document.querySelector(`[data-text="${i}"]`) ? document.querySelector(`[data-text="${i}"] .rd-qtag`)?.textContent.trim() || 'nincs' : 'nincs sor', PAN);
+    await goArea('reading');
+    await page.click(`[data-text="${PAN}"]`);
+    await wait(600);
+    const order = JSON.stringify((await state()).map(x => x.order));
+    await page.click('#rd-q-0 .rd-opt[onclick$=", 0)"]');
+    await page.click('#rd-q-1 .rd-opt[onclick$=", 1)"]');
+    await wait(300);
+    const e = await P(([k, id]) => JSON.parse(localStorage.getItem(k) || 'null')?.[`${id}/c1`] || null, [KEY, PAN]);
+    const r = await reloadOffline();
+    const halfTag = await tag();
+    await page.click(`[data-text="${PAN}"]`);
+    await wait(600);
+    const after = await state();
+    const mid = (await rdState(PAN))?.q || null;
+    await page.click('#rd-q-2 .rd-opt[onclick$=", 0)"]');
+    await page.click('#rd-q-3 .rd-opt[onclick$=", 0)"]');
+    await wait(300);
+    const q = (await rdState(PAN))?.q?.c1 || null;
+    const left = await P(k => localStorage.getItem(k), KEY);
+    await snap('offline-reading-attempt');
+    await P(() => window.readingBack());
+    await wait(300);
+    const doneTag = await tag();
+    await goArea('japanese');
+    const same = JSON.stringify(after.map(x => x.order)) === order;
+    return {
+      ok: r.fromSw && e?.v === 1 && /^[0-9a-f]{10}$/.test(e.h) && JSON.stringify(e.o) === order && JSON.stringify(e.p) === '[0,1,null,null]' && Number.isFinite(e.t)
+        && halfTag === 'nincs' && same && after.length === 4 && after.map(x => x.st).join() === 'right,wrong,-,-' && after[0].done && after[1].done && !after[2].done && !after[3].done
+        && mid === null && q?.l?.k === 3 && q.l.n === 4 && q.b?.k === 3 && q.a?.k === 3 && q.a.n === 4 && left === null && doneTag === 'Kérdések 3/4',
+      detail: `mentve: v${e?.v}, ${JSON.stringify(e?.p)}; offline újratöltés után a könyvtárban: ${halfTag}, a sorrend azonos: ${same}, ${after.map(x => x.st).join(',')}; eredmény közben: ${JSON.stringify(mid)}; befejezve: legutóbbi ${q?.l ? `${q.l.k}/${q.l.n}` : 'nincs'}, összesen ${q?.a ? `${q.a.k}/${q.a.n}` : 'nincs'}; helyi mentés: ${left}; a könyvtárban: ${doneTag}`
     };
   });
   await check('a vonássorrend offline is megvan (kandzsi és kana)', () => P(async () => {
