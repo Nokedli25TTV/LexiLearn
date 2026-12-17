@@ -1,0 +1,343 @@
+LexiLearn olvasmányok, V13.178 pilot: tanulói próba (N4, 2. lap)
+Szint: N4 (Dekiru 2, 25–48. lecke). Változat: 2026-12-17; T1 a445cb7ea3decb9f
+
+Köszönjük, hogy kipróbálod az új olvasmányokat. Minden bekezdés két sorban áll: fent kandzsival, alatta kanával, ahogy az app két nézete mutatja. Szótárt ne használj; ha egy szót nem ismersz, a szöveg végén írd fel. A „Kérdés olvasás közben” jelűekre a bekezdés után válaszolj, a többire a fejezet végén. A nyelvtani megjegyzést csak akkor olvasd el, ha elakadtál. A ☐ helyére tegyél X-et.
+
+Hányadik leckénél tartasz?
+
+========================================================================
+1. アンナのひっこし · Anna költözik (folytatásos történet, N4)
+Anna fél éve tanul Japánban. A kollégium szabályai miatt saját lakást keres, Jui segít neki. Költözés, egy szomszéd néni és egy zongora.
+Szómagyarázat: アンナ = Anna (női név); ゆい = Jui (női név); いつか = egyszer, valamikor (a jövőben); 日 = nap (naptári nap)
+========================================================================
+
+-- 1. fejezet: へやをさがす · Lakáskeresés
+
+[1] アンナさんは大学のりょうに住んでいます。りょうでは、夜十一時までに帰ることになっています。
+    アンナさんは だいがくの りょうに すんでいます。りょうでは、よる じゅういちじまでに かえる ことに なっています。
+    Nyelvtani megjegyzés: ～ことになっています: szabály. A 十一時までに 帰ることになっています azt mondja, hogy ez a kollégium szabálya: nem Anna döntötte el. A 3. fejezetben ugyanez: ごみは 火曜日と 金曜日に 出すことになっています.
+
+[2] でも、アンナさんのアルバイトは夜十時半に終わります。いそいで帰っても、十一時にまにあわない日があります。
+    でも、アンナさんの アルバイトは よる じゅうじはんに おわります。いそいで かえっても、じゅういちじに まにあわない ひが あります。
+
+[3] アンナさんは、一人で住むへやをさがすことにしました。それを聞いたゆいさんは、「わたしもいっしょにさがしてあげるよ。」と言いました。
+    アンナさんは、ひとりで すむ へやを さがす ことに しました。それを きいた ゆいさんは、「わたしも いっしょに さがしてあげるよ。」と いいました。
+
+[4] 二人はまず、駅の前のアパートを見に行きました。そのへやは駅から近いし、新しいし、とてもべんりでした。でも、せまいし、高いし、アンナさんにはあいませんでした。
+    ふたりは まず、えきの まえの アパートを みに いきました。その へやは えきから ちかいし、あたらしいし、とても べんりでした。でも、せまいし、たかいし、アンナさんには あいませんでした。
+    Nyelvtani megjegyzés: ～し、～し: több ok egymás mellett. A 近いし、新しいし a lakás jó oldalait sorolja, a せまいし、高いし a rossz oldalait. A ～し azt sugallja, hogy ezek az okok együtt vezetnek a döntéshez, és lehet még más ok is.
+
+   K1. Kérdés olvasás közben: Mi volt a baj az első lakással?
+       ☐ A) Szűk és drága volt.
+       ☐ B) Messze volt az állomástól.
+       ☐ C) Régi és sötét volt.
+
+[5] つぎに見たへやは、駅から歩いて十五分で、たてものも古かったです。でも、ひろくて明るくて、まどから大きなこうえんが見えました。
+    つぎ に みた へやは、えきから あるいて じゅうごふんで、たてものも ふるかったです。でも、ひろくて あかるくて、まどから おおきな こうえんが みえました。
+
+[6] へやを見せてくれた人によると、となりのへやにはピアノの先生が住んでいるそうです。
+    へやを みせてくれた ひとによると、となりの へやには ピアノの せんせいが すんでいるそうです。
+    Nyelvtani megjegyzés: ～によると～そうです: hallomás. へやを 見せてくれた人によると = annak a szavai szerint, aki megmutatta a lakást. A によると megnevezi, kitől származik a hír, a mondat végén a そうです pedig jelzi, hogy ez hallomás: 住んでいるそうです = azt mondják, ott lakik.
+
+[7] ゆいさんは「ここ、いいね。自転車があれば、駅までとおくないよ。」と言いました。
+    ゆいさんは「ここ、いいね。じてんしゃが あれば、えきまで とおくないよ。」と いいました。
+
+[8] アンナさんは少し考えて、「ここにします。」と言いました。
+    アンナさんは すこし かんがえて、「ここに します。」と いいました。
+
+   K2. Kérdés olvasás közben: Mit mondott Jui, és mit döntött Anna?
+       ☐ A) Biciklivel nincs messze az állomás; Anna a második lakást választotta.
+       ☐ B) Túl drága a lakás; Anna tovább keresett.
+       ☐ C) Közel van az egyetem; Anna az első lakást választotta.
+
+[9] 来月の土曜日にひっこすことになりました。にもつは、ゆいさんのおかあさんに車ではこんでもらいます。
+    らいげつの どようびに ひっこす ことに なりました。にもつは、ゆいさんの おかあさんに くるまで はこんでもらいます。
+
+[10] アンナさんはその日から、本や服をはこに入れはじめました。
+     アンナさんは その ひから、ほん や ふくを はこに いれはじめました。
+
+   Kérdések (1. fejezet)
+
+   K3. Miért nehéz Annának a kollégiumi élet?
+       ☐ A) A kollégiumi szobája kicsi és sötét.
+       ☐ B) Tizenegyre vissza kell érnie, de a munkája fél tizenegykor ér véget.
+       ☐ C) A kollégium nagyon messze van az egyetemtől.
+
+   K4. Ki lakik a második lakás mellett?
+       ☐ A) Egy diák az egyetemről.
+       ☐ B) Jui édesanyja.
+       ☐ C) Egy zongoratanárnő.
+
+   K5. Ki segít a költözésben?
+       ☐ A) Jui édesanyja, aki autóval átviszi a holmit.
+       ☐ B) A zongoratanárnő és a fia.
+       ☐ C) Egy költöztető cég.
+
+
+-- 2. fejezet: ひっこしの日 (ひっこしのひ) · A költözés napja
+
+[1] ひっこす前の日に、アンナさんはにもつをぜんぶはこに入れておきました。
+    ひっこす まえの ひに、アンナさんは にもつを ぜんぶ はこに いれておきました。
+
+[2] つぎの日は、朝から雨でした。ゆいさんがおかあさんと車で来てくれました。
+    つぎの ひは、あさから あめでした。ゆいさんが おかあさんと くるまで きてくれました。
+
+[3] 三人は雨にふられて、はこを車にはこびました。
+    さんにんは あめに ふられて、はこを くるまに はこびました。
+    Nyelvtani megjegyzés: 雨にふられて: kellemetlenség szenvedő alakkal. Az 雨に ふられて azt mondja, hogy esett rájuk az eső, és ez kellemetlen volt. A ふる tárgyatlan ige, mégis lehet szenvedő alakja: azt fejezi ki, hogy a dolog rosszul érintette őket.
+
+[4] 新しいアパートは三がいですが、エレベーターがありません。三人はかいだんではこをはこびました。
+    あたらしい アパートは さんがいですが、エレベーターが ありません。さんにんは かいだんで はこを はこびました。
+
+[5] かいだんで、はこが一つおちてしまいました。中には、おばあさんのカップが入っていました。アンナさんがハンガリーから持ってきた、大切なカップです。そのカップが二つ、われてしまいました。
+    かいだんで、はこが ひとつ おちてしまいました。なかには、おばあさんの カップが はいっていました。アンナさんが ハンガリーから もってきた、たいせつな カップです。その カップが ふたつ、われてしまいました。
+
+   K6. Kérdés olvasás közben: Mi történt a lépcsőn?
+       ☐ A) Anna elesett, és megfájdult a lába.
+       ☐ B) Leesett egy doboz, és eltört két csésze.
+       ☐ C) Kiszakadt egy doboz, és kiestek belőle a könyvek.
+
+[6] アンナさんはとてもかなしくなりました。ゆいさんのおかあさんは「だいじょうぶ。まだよっつあるよ。」とやさしく言いました。
+    アンナさんは とても かなしく なりました。ゆいさんの おかあさんは「だいじょうぶ。まだ よっつ あるよ。」と やさしく いいました。
+
+[7] ひるごろ、雨がやみました。ゆいさんのおかあさんはしごとに行かなければならないので、車ででかけました。
+    ひるごろ、あめが やみました。ゆいさんの おかあさんは しごとに いかなければならないので、くるまで でかけました。
+
+[8] へやにははこがたくさんあります。二人はおなかがすきました。でも、なべを入れたはこが見つかりません。
+    へやには はこが たくさん あります。ふたりは おなかが すきました。でも、なべを いれた はこが みつかりません。
+
+[9] 「コンビニでべんとうを買ってこよう。」二人はゆかにすわって、べんとうを食べました。
+    「コンビニで べんとうを かってこよう。」ふたりは ゆかに すわって、べんとうを たべました。
+
+   K7. Kérdés olvasás közben: Miért ettek bolti ételt?
+       ☐ A) Jui nem szeret főzni.
+       ☐ B) Nem találták a dobozt, amelyben a lábas volt.
+       ☐ C) Még nem volt áram a lakásban.
+
+[10] 「ゆいさんのおかげで、一日でぜんぶ終わったよ。ありがとう。」アンナさんが言うと、ゆいさんもうれしそうにわらいました。
+     「ゆいさんの おかげで、いちにちで ぜんぶ おわったよ。ありがとう。」アンナさんが いうと、ゆいさんも うれしそうに わらいました。
+     Nyelvtani megjegyzés: ～のおかげで: valakinek köszönhetően. ゆいさんの おかげで = Juinak köszönhetően. Jó eredményről szól: egy nap alatt mindennel végeztek. Ha valami rosszul sikerül, nem ezt mondjuk.
+
+[11] その夜、となりのへやからピアノの音が聞こえました。しずかできれいな音でした。アンナさんはその音を聞きながら、ねむりました。
+     その よる、となりの へやから ピアノの おとが きこえました。しずかで きれいな おとでした。アンナさんは その おとを ききながら、ねむりました。
+     Nyelvtani megjegyzés: 聞こえる: hallatszik. ピアノの 音が 聞こえました: hallatszott a zongora. A 聞こえる azt jelenti, hogy a hang magától eljut hozzánk. A 聞く szándékos hallgatás: その 音を 聞きながら.
+
+   Kérdések (2. fejezet)
+
+   K8. Mit csinált Anna a költözés előtti napon?
+       ☐ A) Kitakarította az új lakást.
+       ☐ B) Minden holmiját bepakolta dobozokba.
+       ☐ C) Elbúcsúzott a kollégiumi barátaitól.
+
+   K9. Miért ment el Jui édesanyja délben?
+       ☐ A) Elállt az eső, és már nem kellett segíteni.
+       ☐ B) Munkába kellett mennie.
+       ☐ C) Ennivalót ment venni.
+
+   K10. Mit hallott Anna este?
+       ☐ A) Jui hangját a telefonban.
+       ☐ B) Esőt az ablakon.
+       ☐ C) Zongoraszót a szomszéd lakásból.
+
+
+-- 3. fejezet: となりの人 (となりのひと) · A szomszéd
+
+[1] つぎの日、アンナさんはハンガリーのチョコレートを持って、となりの人に会いに行きました。
+    つぎの ひ、アンナさんは ハンガリーの チョコレートを もって、となりの ひとに あいに いきました。
+
+[2] ドアを開けたのは、白いかみの小さなおばあさんでした。「ハンガリーの方ですか。チョコレート、ありがとう。」おばあさんはうれしそうにわらいました。
+    ドアを あけたのは、しろい かみの ちいさな おばあさんでした。「ハンガリーの かたですか。チョコレート、ありがとう。」おばあさんは うれしそうに わらいました。
+
+[3] 土曜日の朝、アンナさんはごみを出しました。
+    どようびの あさ、アンナさんは ごみを だしました。
+
+[4] でも、夕方、ごみのふくろはまだそこにありました。ふくろには「きょうはごみの日ではありません。」と書いてありました。
+    でも、ゆうがた、ごみの ふくろは まだ そこに ありました。ふくろには「きょうは ごみの ひではありません。」と かいてありました。
+    Nyelvtani megjegyzés: ～てあります: az eredmény látszik. と 書いてありました: rá volt írva. Valaki ráírta, és az írás ott maradt. A ～てあります a cselekvés eredményét mutatja, a cselekvőt nem: Anna nem tudja, ki írta.
+
+   K11. Kérdés olvasás közben: Mi volt a baj a szemeteszsákkal?
+       ☐ A) A szomszéd néni visszahozta Annának.
+       ☐ B) Túl nehéz volt, és kiszakadt.
+       ☐ C) Rossz napon tette ki, ezért nem vitték el.
+
+[5] 「となりのおばあさんが書いたかもしれない。」アンナさんはこわくなりました。
+    「となりの おばあさんが かいたかもしれない。」アンナさんは こわく なりました。
+    Nyelvtani megjegyzés: ～かもしれない: lehet, hogy. 書いたかもしれない = lehet, hogy ő írta rá. Anna nem tudja biztosan, csak tart tőle. Udvarias alakban: ～かもしれません.
+
+[6] アンナさんはふくろを持って、おばあさんにあやまりに行きました。「すみません。ごみの日を知らなかったんです。」
+    アンナさんは ふくろを もって、おばあさんに あやまりに いきました。「すみません。ごみの ひを しらなかったんです。」
+
+[7] おばあさんはわらって、「だいじょうぶよ。あれは、ごみをあつめる人が書いたのよ。」と言いました。
+    おばあさんは わらって、「だいじょうぶよ。あれは、ごみを あつめる ひとが かいたのよ。」と いいました。
+
+[8] 「この町では、ごみは火曜日と金曜日に出すことになっています。」
+    「この まちでは、ごみは かようびと きんようびに だす ことに なっています。」
+
+   K12. Kérdés olvasás közben: Mikor kell kitenni a szemetet ebben a városrészben?
+       ☐ A) Kedden és pénteken.
+       ☐ B) Minden nap reggel.
+       ☐ C) Szombat reggel.
+
+[9] おばあさんはごみの日のカレンダーをくれました。アンナさんはそれをへやのかべにはりました。
+    おばあさんは ごみの ひの カレンダーを くれました。アンナさんは それを へやの かべに はりました。
+
+[10] おばあさんは一人で住んでいます。「むすこはとおい町に住んでいて、まごにもあまり会えないの。だから、となりにわかい人が来てくれて、うれしいのよ。」
+     おばあさんは ひとりで すんでいます。「むすこは とおい まちに すんでいて、まごにも あまり あえないの。だから、となりに わかい ひとが きてくれて、うれしいのよ。」
+
+   Kérdések (3. fejezet)
+
+   K13. Ki lakik Anna mellett?
+       ☐ A) Egy magyar diák.
+       ☐ B) Egy fiatal zongoratanár.
+       ☐ C) Egy kis termetű, ősz hajú idős asszony.
+
+   K14. Ki írta rá a szöveget a zsákra?
+       ☐ A) A szemetesek.
+       ☐ B) Jui.
+       ☐ C) A szomszéd néni.
+
+   K15. Miért örül a néni Annának?
+       ☐ A) Mert Anna minden nap bevásárol neki.
+       ☐ B) Mert Anna magyar ételt főz neki.
+       ☐ C) Egyedül él, és örül, hogy fiatal szomszédja lett.
+
+
+-- 4. fejezet: にぎやかな夜 (にぎやかなよる) · Vidám este
+
+[1] ひっこしてから一か月たちました。アンナさんはゆいさんととなりのおばあさんをへやにしょうたいしました。
+    ひっこしてから いっかげつ たちました。アンナさんは ゆいさんと となりの おばあさんを へやに しょうたいしました。
+
+[2] アンナさんはハンガリーのりょうりを作りました。パプリカをたくさん使ったりょうりです。でも、作りすぎて、なべがいっぱいになりました。
+    アンナさんは ハンガリーの りょうりを つくりました。パプリカを たくさん つかった りょうりです。でも、つくりすぎて、なべが いっぱいに なりました。
+    Nyelvtani megjegyzés: ～すぎる: túl sok. 作りすぎて = túl sokat főzött. Az ige ます-töve után a すぎる azt mondja, hogy a cselekvés a kelleténél nagyobb mértékben történt: annyit főzött, hogy tele lett a lábas.
+
+[3] ゆいさんはケーキを、おばあさんは花を持ってきてくれました。
+    ゆいさんは ケーキを、おばあさんは はなを もってきてくれました。
+
+[4] 「おいしそう。」二人はアンナさんのりょうりをたくさん食べました。アンナさんは二人にりょうりをほめられて、とてもうれしかったです。
+    「おいしそう。」ふたりは アンナさんの りょうりを たくさん たべました。アンナさんは ふたりに りょうりを ほめられて、とても うれしかったです。
+
+   K16. Kérdés olvasás közben: Mit dicsértek meg a vendégek?
+       ☐ A) Anna főztjét.
+       ☐ B) Anna japántudását.
+       ☐ C) Anna lakását.
+
+[5] 食べたあとで、みんなでしゃしんをとりました。
+    たべた あとで、みんなで しゃしんを とりました。
+
+[6] ゆいさんはアンナさんのハンガリーのしゃしんを見て、「いつかハンガリーに行きたいな。」と言いました。アンナさんは「前にも同じことを言ったよ。」とわらいました。
+    ゆいさんは アンナさんの ハンガリーの しゃしんを みて、「いつか ハンガリーに いきたいな。」と いいました。アンナさんは「まえにも おなじ ことを いったよ。」と わらいました。
+
+[7] そのあと、三人はおばあさんのへやへ行きました。おばあさんはピアノをひいてくれました。
+    その あと、さんにんは おばあさんの へやへ いきました。おばあさんは ピアノを ひいてくれました。
+
+[8] アンナさんは子どものとき、ピアノをならっていました。「わたしもまたひいてみたいです。」アンナさんはそう言って、おばあさんにピアノをならうことにしました。
+    アンナさんは こどもの とき、ピアノを ならっていました。「わたしも また ひいてみたいです。」アンナさんは そう いって、おばあさんに ピアノを ならう ことに しました。
+    Nyelvtani megjegyzés: ～ことにしました: saját döntés. ならうことにしました = elhatározta, hogy tanulni fog. A ～ことにする saját döntés, a ～ことになる a körülmények alakulását vagy mások döntését jelzi. Az 1. fejezetben mindkettő szerepel: へやを さがすことにしました (Anna döntése) és ひっこすことになりました (így alakult).
+
+   K17. Kérdés olvasás közben: Mit határozott el Anna?
+       ☐ A) Hogy vesz egy zongorát.
+       ☐ B) Hogy zongorázni tanul a szomszéd nénitől.
+       ☐ C) Hogy jövőre is Japánban marad.
+
+[9] 「アンナさんが来てから、このアパートがにぎやかになりましたね。」おばあさんはうれしそうに言いました。
+    「アンナさんが きてから、この アパートが にぎやかに なりましたね。」おばあさんは うれしそうに いいました。
+
+[10] 日本にいるのは、あと半年です。でも、アンナさんは「ひっこして、よかった。」と思いました。
+     にほんに いるのは、あと はんとしです。でも、アンナさんは「ひっこして、よかった。」と おもいました。
+
+   Kérdések (4. fejezet)
+
+   K18. Kiket hívott meg Anna?
+       ☐ A) A kollégiumi barátait.
+       ☐ B) Juit és az édesanyját.
+       ☐ C) Juit és a szomszéd nénit.
+
+   K19. Mit mondott Jui, amikor meglátta Anna fényképeit?
+       ☐ A) Hogy egyszer szeretne Magyarországra menni.
+       ☐ B) Hogy szeretne magyarul tanulni.
+       ☐ C) Hogy szeretne paprikás ételt főzni.
+
+   K20. Mennyi ideig marad még Anna Japánban?
+       ☐ A) Egy évig.
+       ☐ B) Fél évig.
+       ☐ C) Egy hónapig.
+
+Visszajelzés: アンナのひっこし
+
+Bekezdésenkénti értés:
+  1. fejezet
+   1. ☐ igen  ☐ részben  ☐ nem
+   2. ☐ igen  ☐ részben  ☐ nem
+   3. ☐ igen  ☐ részben  ☐ nem
+   4. ☐ igen  ☐ részben  ☐ nem
+   5. ☐ igen  ☐ részben  ☐ nem
+   6. ☐ igen  ☐ részben  ☐ nem
+   7. ☐ igen  ☐ részben  ☐ nem
+   8. ☐ igen  ☐ részben  ☐ nem
+   9. ☐ igen  ☐ részben  ☐ nem
+  10. ☐ igen  ☐ részben  ☐ nem
+  2. fejezet
+   1. ☐ igen  ☐ részben  ☐ nem
+   2. ☐ igen  ☐ részben  ☐ nem
+   3. ☐ igen  ☐ részben  ☐ nem
+   4. ☐ igen  ☐ részben  ☐ nem
+   5. ☐ igen  ☐ részben  ☐ nem
+   6. ☐ igen  ☐ részben  ☐ nem
+   7. ☐ igen  ☐ részben  ☐ nem
+   8. ☐ igen  ☐ részben  ☐ nem
+   9. ☐ igen  ☐ részben  ☐ nem
+  10. ☐ igen  ☐ részben  ☐ nem
+  11. ☐ igen  ☐ részben  ☐ nem
+  3. fejezet
+   1. ☐ igen  ☐ részben  ☐ nem
+   2. ☐ igen  ☐ részben  ☐ nem
+   3. ☐ igen  ☐ részben  ☐ nem
+   4. ☐ igen  ☐ részben  ☐ nem
+   5. ☐ igen  ☐ részben  ☐ nem
+   6. ☐ igen  ☐ részben  ☐ nem
+   7. ☐ igen  ☐ részben  ☐ nem
+   8. ☐ igen  ☐ részben  ☐ nem
+   9. ☐ igen  ☐ részben  ☐ nem
+  10. ☐ igen  ☐ részben  ☐ nem
+  4. fejezet
+   1. ☐ igen  ☐ részben  ☐ nem
+   2. ☐ igen  ☐ részben  ☐ nem
+   3. ☐ igen  ☐ részben  ☐ nem
+   4. ☐ igen  ☐ részben  ☐ nem
+   5. ☐ igen  ☐ részben  ☐ nem
+   6. ☐ igen  ☐ részben  ☐ nem
+   7. ☐ igen  ☐ részben  ☐ nem
+   8. ☐ igen  ☐ részben  ☐ nem
+   9. ☐ igen  ☐ részben  ☐ nem
+  10. ☐ igen  ☐ részben  ☐ nem
+
+Kandzsi nézet: el tudtad olvasni a kandzsis szavakat? Melyik okozott gondot?
+
+Hosszú mondat (1. fejezet, 6. bekezdés: へやをみせてくれたひとに…): ☐ könnyen  ☐ nehezen követhető
+
+Hosszú mondat (2. fejezet, 7. bekezdés: ゆいさんのおかあさんはし…): ☐ könnyen  ☐ nehezen követhető
+
+Hosszú mondat (3. fejezet, 1. bekezdés: つぎのひ、アンナさんはハ…): ☐ könnyen  ☐ nehezen követhető
+
+Hosszú mondat (4. fejezet, 6. bekezdés: ゆいさんはアンナさんのハ…): ☐ könnyen  ☐ nehezen követhető
+
+Mindig tudtad, ki beszél az idézeteknél? ☐ igen ☐ nem. Ha nem, hol nem?
+
+A szöveg közbeni kérdések segítettek, vagy megzavartak az olvasásban?
+
+A はりました szó jelentése (3. fejezet, 9. bekezdés):
+
+A 4. fejezet 6. bekezdésében Anna ezt mondja: 「前にも同じことを言ったよ。」 Érthető volt? (Olvastad az N5-ös „あたらしい友だち” olvasmányt? ☐ igen ☐ nem)
+
+Volt olyan kérdés, amelyik nem volt egyértelmű? (a K-szám és az ok)
+
+A nyelvtani megjegyzések: ☐ nem néztem meg  ☐ megnéztem, segített  ☐ megnéztem, nem segített
+
+Ismeretlen szavak (ha volt):
+
+Hol akadtál el?
+
+A szöveg nehézsége: ☐ könnyű  ☐ éppen jó  ☐ nehéz
+Olvasási idő (perc):
+

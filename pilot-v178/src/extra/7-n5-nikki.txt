@@ -1,0 +1,58 @@
+// „Anna naplója” (n5-anna-no-nikki) kiegészítő rétege, V13.178 pilot. A szöveg forrása a ../7-n5-nikki.txt;
+// a formátum a tools/reading-lib.mjs parseExtra-jánál. Tervezet: a négy jóváhagyási kapu lezárásáig nem végleges.
+@text n5-anna-no-nikki
+
+// Jelentésválasztás a több jelentésű szavaknál
+@sense c1/p1 つく 19
+@sense c1/p1 かかる 9
+@sense c1/p3 いる 3
+@sense c1/p5 はやい 10
+@sense c2/p2 かう 6
+@sense c3/p3 とる 7
+@sense c3/p2 はな 3
+@sense c3/p5 はる 8
+
+// Nyelvtani megjegyzések
+== c1/p1 | Napló rövid alakban
+text: Anna a naplót magának írja, ezért rövid alakban fogalmaz: ついた (megérkeztem), かかった (tartott), 行[い]った (mentem). Levélben vagy beszélgetésben udvariasan így mondaná: つきました, かかりました, 行[い]きました.
+text: A melléknév és a főnév után a です helyett だ áll: きれいだ (tiszta), にちようびだった (vasárnap volt).
+ref: szerkezet l12 0 | Közvetlen stílus
+
+== c2/p4 | ～てしまった: sajnos megtörtént
+text: A まちがえてしまった azt mondja, hogy a dolog megtörtént, és ez kellemetlen: Anna véletlenül összecserélte a sót és a cukrot. Udvarias alakban: まちがえてしまいました.
+ref: szerkezet l15 1 | ～てしまいます
+
+== c3/p3 | ～たり～たりした: többek között
+text: A 食[た]べたり、とったり した néhány dolgot sorol fel a sok közül: ettünk, fényképeztünk, és talán mást is csináltunk. A felsorolás végén a する áll, itt rövid múlt alakban: した.
+ref: szerkezet l15 2 | ～たり～たりします
+
+// Szövegértési kérdések
+? c1/p3 | Milyen Anna szobája a kollégiumban?
++ Kicsi, de tiszta.
+- Nagy és világos.
+- Kicsi, és nincs benne ágy.
+
+? c1/p5 | Miért feküdt le Anna korán?
++ Mert nagyon elfáradt.
+- Mert másnap korán kel.
+- Mert nem tudott e-mailt írni.
+
+? c2/p2-p4 | Mit kevert össze Anna?
++ A sót és a cukrot.
+- A tojást és a kenyeret.
+- A kenyeret és a cukrot.
+
+? c2/p5 | Milyen volt az édes tojás?
++ Finom.
+- Túl sós.
+- Olyan rossz, hogy nem tudta megenni.
+
+? c3/p3 | Mit csináltak a barátok a parkban?
++ Onigirit ettek és fényképeztek.
+- Énekeltek és táncoltak.
+- Teát ittak és sétáltak.
+
+? c3/p5 | Mit szeretne Anna jövőre?
++ Újra cseresznyevirágot nézni Japánban.
+- Tavasszal hazautazni Magyarországra.
+- A családjával együtt Japánba jönni.

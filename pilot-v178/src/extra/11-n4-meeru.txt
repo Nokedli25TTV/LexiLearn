@@ -1,0 +1,100 @@
+// „Levél és e-mail” (n4-tegami-to-meeru) kiegészítő rétege, V13.178 pilot. A szöveg forrása a ../11-n4-meeru.txt;
+// a formátum a tools/reading-lib.mjs parseExtra-jánál. Tervezet: a négy jóváhagyási kapu lezárásáig nem végleges.
+@text n4-tegami-to-meeru
+
+// Jelentésválasztás a több jelentésű szavaknál
+@sense c1/p1 はる 8
+@sense c1/p2 かえる 5
+@sense c1/p2 いる 3
+@sense c1/p6 とる 7
+@sense c1/p7 どうぞ 2 | itt: kérem (udvarias kérésben)
+@sense c2/p3 いる 3
+@sense c2/p3 りょう 25
+@sense c2/p3 すむ 14
+@sense c2/p4 りょう 25
+@sense c2/p5 あう 6
+@sense c3/p3 とまる 17
+@sense c3/p4 はし 19
+@sense c3/p5 あう 6
+@sense c3/p8 あう 6
+@sense c3/p8 たのしみ 42 | itt: たのしみに する = örömmel vár valamit
+
+// Nyelvtani megjegyzések
+== c1/p1 | はいけい … けいぐ: a levél kerete
+text: Az udvarias japán levél a はいけい szóval kezdődik, és a けいぐ szóval zárul: a kettő párban jár. A はいけい után az évszakról és a címzett hogylétéről szól egy mondat, a けいぐ alatt a dátum, a levélíró neve, legvégül a címzett neve áll. A két szó kandzsija szint feletti, ezért itt kanával írjuk.
+ref: szerkezet l48 6 | 手紙[てがみ]の書[か]き方[かた]
+
+== c1/p2 | お世話[せわ]になりました: köszönet
+text: ほんとうに お世話[せわ]に なりました = nagyon sokat köszönhetek önnek. Búcsúzáskor és köszönőlevélben mondjuk annak, aki sokat segített nekünk.
+ref: szerkezet l48 4 | Köszönet és búcsú
+
+== c1/p4 | ～ことになりました: így alakult
+text: ガイドを することに なりました = úgy alakult, hogy idegenvezető leszek. A ～ことになる azt jelzi, hogy nem egyedül Anna döntött: megkapta az állást. Saját döntésnél ～ことにしました állna.
+ref: szerkezet l32 1 | ～ことになります
+ref: ellenpelda l18 3 | ～ことにします
+
+== c1/p7 | なさってください: tiszteleti kérés
+text: お体[からだ]を 大切[たいせつ]に なさってください = vigyázzon az egészségére. A なさる a する tiszteleti párja. A levél udvariasabb a beszédnél, ezért a levél elején is tiszteleti ige áll: お元気[げんき]で いらっしゃいますか (いる → いらっしゃる).
+ref: szerkezet l38 2 | Különleges tiszteleti igék
+
+== c2/p2 | ～つづける: folytatja
+text: 使[つか]いつづけてください = továbbra is használd. Az ige ます-töve után a つづける azt mondja, hogy a cselekvés tovább tart.
+ref: szerkezet l40 4 | ～つづけます
+
+== c2/p4 | ～てあげてください: tedd meg az ő kedvéért
+text: 教[おし]えてあげてください = mondd el neki. A ～てあげる azt fejezi ki, hogy a cselekvés másnak tesz jót, itt az új diáknak; a ください kéréssé teszi.
+ref: szerkezet l22 0 | ～てあげます
+
+== c3/p2 | ～って: azt hallottam, hogy
+text: 夏[なつ]に ハンガリーに 来[く]るって、ほんとう = igaz, hogy nyáron Magyarországra jössz? A beszélt nyelvben a って jelöli, amit valakitől hallottunk vagy olvastunk. Az 5. bekezdésben is: 会[あ]いたいって = azt mondja, szeretne megismerni.
+ref: szerkezet l21 6 | ～って
+
+== c3/p4 | 行[い]こう: közvetlen javaslat
+text: いっしょに 見[み]に 行[い]こう = menjünk el együtt megnézni. A 行[い]こう a 行[い]きましょう közvetlen alakja: barátnak így javaslunk valamit.
+ref: szerkezet l26 2 | Szándékos alak
+
+== c3/p6 | ～と: valahányszor
+text: 日本[にほん]の 人[ひと]と 話[はな]すと、… 思[おも]い出[だ]す = valahányszor japánokkal beszélek, eszembe jut. A ～と után az áll, ami ilyenkor mindig, magától bekövetkezik; kérést vagy szándékot nem fejez ki, arra a ～たら való: 来[き]たら、うちに とまってね.
+ref: szerkezet l31 0 | ～と
+ref: ellenpelda l26 0 | ～たら (feltétel)
+
+// Szövegértési kérdések
+? c1/p2 | Mióta van otthon Anna?
++ Egy hónapja.
+- Egy éve.
+- Egy hete.
+
+? c1/p4 | Milyen munkát kapott Anna?
++ Idegenvezető lesz Budapesten a Japánból érkezőknek.
+- Japánt fog tanítani egy budapesti iskolában.
+- Egy japán cégnél fog dolgozni Tokióban.
+
+? c1/p6 | Mit tett Anna a levél mellé?
++ Egy fényképet, amely a japán barátaival, cseresznyevirág-nézéskor készült.
+- Egy magyar szakácskönyvet.
+- Egy képeslapot Budapestről.
+
+? c2/p3-p4 | Mire kéri a tanárnő Annát?
++ Írja meg az új magyar diáknak, mi történt vele a kollégiumban.
+- Küldjön még fényképeket.
+- Jöjjön vissza Japánba tanítani.
+
+? c2/p5 | Mit hallott a tanárnő Juitól?
++ Hogy nyáron Magyarországra utazik.
+- Hogy elköltözött egy másik városba.
+- Hogy ő is idegenvezető lett.
+
+? c3/p2 | Honnan tudta meg Anna, hogy Jui Magyarországra jön?
++ Jamada tanárnő leveléből.
+- Jui édesanyjától.
+- A zongoratanárnőtől.
+
+? c3/p3-p4 | Mit tervez Anna Jui látogatására?
++ Kimegy elé a repülőtérre, nála alhat, és együtt megnézik az esti Budapestet.
+- Jui egy szállodában alszik, és együtt dolgoznak.
+- Együtt utaznak vissza Japánba.
+
+? c3/p7 | Mit kér Anna Juitól?
++ Adja át üdvözletét a zongoratanárnőnek.
+- Hozzon neki japán könyveket.
+- Írjon neki gyakrabban.
