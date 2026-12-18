@@ -1,8 +1,10 @@
 /* ══════════════════════════════════════════════════════
    LexiLearn V10.5 – Service Worker
    Stratégiák:
-     index.html  → Network-first (mindig a legfrissebb UI)
-     JS/CSS/ikonok → Cache-first (villámgyors indulás)
+     index.html  → Network-first (mindig a legfrissebb UI); V13.178: a válasz nem kerül a gyorsítótárba,
+                   offline a saját verzió előtöltött lapja jön
+     JS/CSS/ikonok → Cache-first (villámgyors indulás); V13.178: csak a saját verzió gyorsítótárából, a ?v=<saját verzió>
+                   kérés az előtöltött (verzió nélküli) fájlt kapja, a más verziójú kérés a hálózatra megy, tárolás nélkül
      kanjivg/*.json → Cache-first, külön, verziófüggetlen cache-ben (V13.9)
      hang (Range / audio), Firestore, kiejtés → nem nyúl hozzá (V13.25)
      Tanulási adatok → SOHA nem kerülnek ide (IndexedDB kezeli)
@@ -15,9 +17,14 @@ const KANJIVG_CACHE = 'lexilearn-kanjivg-1';
 // V13.148: a leckék (course/<id>.json?v=<kivonat>) saját cache-ben, verziófüggetlenül: egy lecke csak akkor
 // töltődik le újra, ha a tartalma változott (más a kivonat az URL-ben); a régi változatot ilyenkor eldobja
 const COURSE_CACHE = 'lexilearn-course-1';
+// V13.178: a service worker saját verziója a gyorsítótár nevéből (lexilearn-v13-178 → 13.178). Az index.html ?v= paraméterei
+// és az import map ugyanezt a nevet viselik (tests/version.test.js), így az app ezzel veti össze a saját verzióját.
+const VERSION = CACHE_NAME.slice('lexilearn-v'.length).replace(/-/g, '.');
 
 const STATIC_ASSETS = [
   './index.html',
+  // V13.178: a navigációs válasz már nem kerül a gyorsítótárba, ezért az adat-visszaállító lap előre: offline is megnyílik
+  './recover.html',
   './style.css',
   // V13.3: ES modulok (js/) + adat-regiszter
   './js/app/auth-ui.js',
@@ -159,7 +166,12 @@ const STATIC_ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './favicon.ico',
-  'https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js'
+  'https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js',
+  // V13.178: a Firebase SDK (a firebase-sync.js importjai; a két nagyobb csak a firebase-app.js-t importálja) is előre.
+  // Eddig csak az első megnyitás utáni újratöltéskor került a gyorsítótárba; újratöltés nélkül offline hiányozna.
+  'https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js',
+  'https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js',
+  'https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js'
 ];
 
 /* ── TELEPÍTÉS ────────────────────────────────────────── */
@@ -198,13 +210,20 @@ self.addEventListener('activate', event => {
         console.log('[SW] Régi cache törölve:', k);
         return caches.delete(k);
       }))
-    )
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
+  // V13.178: az átvétel (clients.claim) az első megnyitáskor sem tölti újra az oldalt: a js/app/sw.js csak akkor
+  // jelez, ha egy korábbi vezérlőt egy más verziójú vált fel, és akkor is csak értesítőt mutat
 });
 
 /* ── ÜZENETKEZELŐ: frissítési parancs az apptól (js/app/sw.js) ── */
 self.addEventListener('message', event => {
+  // V13.178: az app megkérdezi az új vezérlő verzióját (js/app/sw.js): azonos verziónál nincs teendő, eltérőnél értesítő
+  if (event.data?.type === 'GET_VERSION') {
+    event.ports?.[0]?.postMessage({ type: 'VERSION', version: VERSION });
+    return;
+  }
+  // A V13.177 oldalainak Frissítés gombja is ezt küldi; a telepítés amúgy is azonnal aktivál (skipWaiting)
   if (event.data?.type === 'SKIP_WAITING') {
     console.log('[SW] SKIP_WAITING üzenet fogadva – azonnali frissítés.');
     self.skipWaiting();
@@ -262,32 +281,34 @@ self.addEventListener('fetch', event => {
   }
 
   if (isNavigation) {
-    /* index.html: Network-first, cache fallback */
+    /* index.html: Network-first. V13.178: a válasz nem kerül a gyorsítótárba. Korábban igen, és ha a kiadás után a még
+       régi service worker alatt nyílt meg az új lap, az felülírta az előtöltött index.html-t: offline az új lap a régi
+       verzió fájljaival indult volna. Offline a saját verzió előtöltött lapja jön (a recover.html is előtöltött). */
     event.respondWith(
-      fetch(event.request)
-        .then(networkRes => {
-          const clone = networkRes.clone();
-          caches.open(CACHE_NAME).then(c => c.put(event.request, clone));
-          return networkRes;
-        })
-        .catch(() => {
-          console.log('[SW] Offline – index.html a cache-ből töltve.');
-          return caches.match('./index.html');
-        })
+      fetch(event.request).catch(async () => {
+        console.log('[SW] Offline: a lap a saját gyorsítótárból.');
+        const cache = await caches.open(CACHE_NAME);
+        return (await cache.match(event.request, { ignoreSearch: true })) || cache.match('./index.html');
+      })
     );
   } else {
-    /* Statikus fájlok: Cache-first */
+    /* Statikus fájlok: Cache-first. V13.178: csak a saját verzió gyorsítótárából. A ?v=<saját verzió> kérés (index.html,
+       import map) az előtöltött, verzió nélküli fájlt kapja, így az első megnyitás utáni újratöltés nélkül is indul
+       offline. A más verziójú kérés a hálózatra megy, és nem kerül a tárba: régi és új fájl nem keveredhet. */
+    const v = url.origin === self.location.origin ? url.searchParams.get('v') : null;
     event.respondWith(
-      caches.match(event.request).then(cached => {
-        if (cached) return cached;
-        return fetch(event.request).then(networkRes => {
-          if (!networkRes || networkRes.status !== 200 || networkRes.type === 'opaque') {
-            return networkRes;
-          }
-          const clone = networkRes.clone();
-          caches.open(CACHE_NAME).then(c => c.put(event.request, clone));
-          return networkRes;
-        });
+      caches.open(CACHE_NAME).then(async cache => {
+        const exact = await cache.match(event.request);
+        if (exact) return exact;
+        if (v === VERSION) {
+          const pre = await cache.match(event.request, { ignoreSearch: true });
+          if (pre) return pre;
+        }
+        const networkRes = await fetch(event.request);
+        if (v !== null && v !== VERSION) return networkRes;
+        if (!networkRes || networkRes.status !== 200 || networkRes.type === 'opaque') return networkRes;
+        cache.put(event.request, networkRes.clone()).catch(() => {});
+        return networkRes;
       })
     );
   }

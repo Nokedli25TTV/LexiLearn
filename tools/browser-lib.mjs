@@ -23,7 +23,9 @@ const MIME = {
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.ico': 'image/x-icon',
   '.webp': 'image/webp', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.woff2': 'font/woff2'
 };
-export function startServer(port = 0) {
+// V13.178: transform (elhagyható): (útvonal, tartalom) → új tartalom vagy null (változatlan). A service worker frissítési
+// próbája (tools/browser-check.mjs, „sw” szakasz) ezzel szolgál ki egy következő verziót a lemez módosítása nélkül.
+export function startServer(port = 0, { transform = null } = {}) {
   const sockets = new Set();
   const server = http.createServer((req, res) => {
     let rel;
@@ -33,8 +35,9 @@ export function startServer(port = 0) {
     if (!file.startsWith(ROOT + path.sep)) { res.writeHead(403).end(); return; }
     readFile(file, (err, buf) => {
       if (err) { res.writeHead(404).end(); return; }
+      const out = transform ? transform(rel, buf) : null;
       res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
-      res.end(buf);
+      res.end(out == null ? buf : out);
     });
   });
   server.on('connection', s => { sockets.add(s); s.on('close', () => sockets.delete(s)); });

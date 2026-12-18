@@ -45,10 +45,13 @@ GitHub Actions a legújabb 22-est telepíti). Frissítéskor:
 **Offline ellenőrzés** (`tools/offline-check.mjs`, V13.167). Saját helyi szervert és fej nélküli Chromiumot indít
 tiszta profillal. Négy kör:
 
-1. **Online, telepítés:** a service worker települ és átveszi az oldalt, a `STATIC_ASSETS` minden fájlja (a cdnjs-ről
-   jövő localforage is) a gyorsítótárban van, a tároló IndexedDB-n fut.
+1. **Online, telepítés:** a service worker települ és átveszi az oldalt (V13.178: újratöltés nélkül, egyetlen
+   betöltéssel), a `STATIC_ASSETS` minden fájlja (a cdnjs-ről jövő localforage és a Firebase SDK is) a gyorsítótárban
+   van, a tároló IndexedDB-n fut, a felhő-szinkron modulja betölt.
 2. **Offline, csak az app héja:** a helyi szerver leáll (a kérés valóban nem ér célba), a böngésző offline módba kerül,
-   újratöltés. Az oldal a service workerből jön; az öt tanulási terület (a fejléc választóival) és mindegyikben a
+   újratöltés. Az oldal a service workerből jön; V13.178: az `index.html` minden verziózott (`?v=`) fájlja és minden
+   modul (az import map `?v=` címén) is a service workerből jön, a `firebase-sync.js` offline is betölt
+   (`window.LexiFirebase`); az öt tanulási terület (a fejléc választóival) és mindegyikben a
    Kezdőlap, a Gyakorlás, a Statisztika (az alsó menüből) és a Profil (a fejléc fiókgombjáról; V13.174), japán
    szókincsnél a Modulok is, japánul a Tanulási út, a Dolgozatok, a Leckék, a Nyelvtan és A hét
    megjelenik; a tanulókártya hangja nem akasztja meg az appot; egy megtanult szó elmentődik, és újabb offline
@@ -66,15 +69,32 @@ Az app saját hibája: kezeletlen kivétel, konzolhiba, a saját címről elbuko
 nem jelent meg, egy hiányzó fájl a gyorsítótárban. A külső szolgáltatások (kiejtés: Google TTS; felhő: Firebase;
 betűk: Google Fonts) offline elérhetetlenségét a jelentés külön sorolja, nem hiba; ahogy az első offline körben a
 háttérben kért, még le nem töltött tartalmat sem (például a Kana mód `kanjivg/kana.json` előtöltése). Kilépési kód 0,
-ha minden saját ellenőrzés rendben van. Zárt hálózatban (a cdnjs nem érhető el) a localforage egy helyi példánya adható
+ha minden saját ellenőrzés rendben van. A Firebase SDK három fájlja (www.gstatic.com) helyett a próba online egy helyi
+csonkot ad (a `firebase-sync.js` által importált nevekkel, kijelentkezett állapottal), offline a kérésük elbukik: így a
+próba nem függ a Google elérhetőségétől, és csak a service worker gyorsítótára adhatja őket. Zárt hálózatban (a cdnjs nem érhető el) a localforage egy helyi példánya adható
 meg: `LOCALFORAGE=<localforage.min.js> npm run check:offline`; képek a lépésekről: `SHOTS=<mappa>`.
 
 **Böngészős ellenőrzés** (`tools/browser-check.mjs`). A jsdom-os tesztek a logikát nézik; ez azt, amit a felhasználó
 lát és megnyom: a valódi `index.html` egy fej nélküli Chromiumban, service workerrel, IndexedDB-vel, újratöltéssel és
-valódi kattintásokkal (kb. 2 perc). Hét csoport (a 3. mellett a 3b, a 3c, a 3d és a 3e, az 5. mellett az 5b):
+valódi kattintásokkal (kb. 2 perc). Hét csoport (az 1. mellett az 1b, a 3. mellett a 3b, a 3c, a 3d és a 3e, az 5.
+mellett az 5b):
 
 1. **Betöltés:** tiszta profil, a service worker átveszi az oldalt, a gyorsítótár neve a `sw.js` `CACHE_NAME`-je, a
-   tároló IndexedDB-n fut.
+   tároló IndexedDB-n fut; V13.178: az átvétel után sincs újratöltés (egyetlen betöltés, a navigáció „navigate”).
+
+   **1b. Service worker** (V13.178): a próba saját szervere a kiadást memóriában játssza el (az `index.html` `?v=`
+   paraméterei és a `sw.js` `CACHE_NAME`-je egy kitalált következő verzióra, a `js/ui/toast.js` egy új exportot kap,
+   amit a `js/main.js` importál: ha a két fájl különböző változatból jön, a modul nem töltődik be). Friss profilon az
+   első látogatás egyetlen betöltés, a megnyitás után azonnal tett koppintás az átvétel után is érvényes. Két lappal:
+   az A lapon V13.177-es olvasási eredmény, félbehagyott szövegértési próbálkozás és félbehagyott gyakorlókör; a
+   kiadás után a B lap az új verzióval hibátlanul fut, értesítő és újratöltés nélkül; az A lapon kör és olvasás
+   közben nincs értesítő, a kör elhagyása után (Gyakorlás) és a könyvtárba visszalépve megjelenik, az alsó sáv
+   fölött, 8 s után eltűnik. A Frissítés hálózat nélkül: a tároló írásai lassítva és naplózva, a kilépéskor indult
+   írás függőben; előbb a `pagehide` mentők, a teljes mentés minden írása befejeződik, utána pontosan egy újratöltés,
+   az új verzió a gyorsítótárból; utána megvan az olvasási pozíció, a próbálkozás (sorrend, válaszok), a
+   gyakorlókör és az eredmény, és egy hideg offline indulás is az új verzióval megy. Import map nélküli böngészőt
+   utánozva (a szerver kiveszi az import mapet) a kiadás utáni első betöltés a keveredés miatt elbukik, a
+   védőszkript egyszer újratölt, utána az új verzió fut.
 2. **Gyakorlókör:** szavak kijelölése a listában, Indítás, Nem tudom és Tovább, a kör vége, a Befejezés gomb (keretes,
    legalább 44 px), az értesítő és az előzmény, újratöltés után az eredmény.
 3. **Kilépés és folytatás** (V13.170): a Kilépés megerősítés nélkül ment, az értesítő, a Félbehagyott kör sora,
@@ -141,7 +161,7 @@ valódi kattintásokkal (kb. 2 perc). Hét csoport (a 3. mellett a 3b, a 3c, a 3
 A külső szolgáltatásokat (Google TTS, Firebase, Google Fonts) a próba letiltja, így helyben és a GitHub Actionsben
 ugyanaz fut. Hiba: kezeletlen kivétel, konzolhiba, a saját címről elbukott kérés, váratlan megerősítő ablak (`confirm`),
 vagy egy ellenőrzés, ami nem teljesül. Csak néhány csoport: `ONLY=resume,layout npm run check:browser` (a nevek:
-`betoltes`, `practice`, `resume`, `rounds`, `focus`, `status`, `lessontest`, `learn`, `nav`, `nav2`, `exam`, `layout`); képek az elrendezésről és a fő lépésekről:
+`betoltes`, `sw`, `practice`, `resume`, `rounds`, `focus`, `status`, `lessontest`, `learn`, `nav`, `nav2`, `exam`, `layout`); képek az elrendezésről és a fő lépésekről:
 `SHOTS=<mappa>`; zárt hálózatban `LOCALFORAGE=<localforage.min.js>`. Új funkciónál, ami a felhasználó útját érinti,
 ide is kerüljön egy lépés.
 
@@ -611,10 +631,29 @@ A kiadás neve a `.0`-s kiadásnál két szám (V13.173), a javító kiadásnál
 helyre, együtt: `package.json` és `package-lock.json` (a teljes verzió), `index.html` (`?v=<név>` a script / style
 linkeken; a Profil a `main.js` paraméteréből mutatja a verziót), `sw.js` (`CACHE_NAME` = `lexilearn-v<név>`, pontok
 helyett kötőjellel; az új név miatt frissül a telepített app), a `js/main.js` fejléce és indító sora, és a README
-jelvénye. A `tests/version.test.js` elbukik, ha bármelyik eltér. Új modul fájlnál vedd fel a `sw.js`
-`STATIC_ASSETS` listájába is; a `tests/sw.test.js` elbukik, ha kimarad, vagy ha a lista nem létező fájlt tartalmaz
-(egyetlen hiányzó fájl miatt a service worker nem települ, és az app nem működik offline). A kiadás előtt a
-`npm run check` mellett a `npm run check:browser` és a `npm run check:offline` is fusson.
+jelvénye. Az `index.html` `?v=` paraméterei közé az import map értékei is beletartoznak (V13.178): a csere ott is
+fusson. A `tests/version.test.js` elbukik, ha bármelyik eltér. Új modul fájlnál vedd fel a `sw.js`
+`STATIC_ASSETS` listájába és az `index.html` import mapjébe is (`"./js/<útvonal>": "./js/<útvonal>?v=<név>"`,
+betűrendben); a `tests/sw.test.js` és a `tests/import-map.test.js` elbukik, ha kimarad, vagy ha a lista nem létező
+fájlt tartalmaz (egyetlen hiányzó fájl miatt a service worker nem települ, és az app nem működik offline). A kiadás
+előtt a `npm run check` mellett a `npm run check:browser` és a `npm run check:offline` is fusson.
+
+**Service worker és frissítés** (V13.178). Az első telepítés nem tölt újra: a lap a hálózatról betöltött fájlokkal fut
+tovább, a service worker a háttérben előtölt, a régi tárak törlése után átveszi a lapot (`clients.claim()`), és ettől
+kezdve offline is minden a gyorsítótárából jön. Kiadáskor (új `CACHE_NAME`) az új service worker azonnal aktív
+(`skipWaiting`); a lap (`js/app/sw.js`) `GET_VERSION` üzenettel megkérdezi a verzióját, és csak ha az eltér a saját
+`main.js?v=` paraméterétől, jön a „Új verzió érhető el.” értesítő a Frissítés gombbal: nyugodt képernyőn (Kezdőlap,
+Gyakorlás, Modulok, Statisztika, Profil; kör, olvasás vagy dolgozat közben nem, utána igen, a háttérből visszatérve
+újra), az alsó sáv fölött, 8 másodpercig, a gomb a beúszás alatt nem kattintható. Magától az app soha nem tölt újra.
+A Frissítés előbb lefuttatja a `pagehide` mentőket (olvasási pozíció, körök, gyakorlókör, dolgozat) és a teljes
+mentést (`saveState`, legfeljebb 1,5 másodpercig vár rá), utána pontosan egyszer újratölt. A verziókeveredés ellen az
+import map minden `js/` modult a `?v=<név>` címére irányít, így a kiadás utáni első megnyitáskor a régi service worker
+alatt is egyetlen változat fut. A service worker a saját verziójú `?v=` kérést az előtöltött fájllal szolgálja ki
+(`ignoreSearch`), az idegen verziót a hálózatról adja, tárolás nélkül, a verzió nélküli kérést csak a saját tárából;
+a navigáció válaszát nem tárolja (offline az előtöltött `index.html`). Az import mapet nem ismerő régi böngészőkben
+(Chrome 89, Firefox 108, Safari 16.4 előtt) az `index.html` `#sw-heal` védőszkriptje csak sikertelen indulás és
+vezérlőcsere után, munkamenetenként legfeljebb egyszer tölt újra. A Firebase SDK három fájlja (www.gstatic.com) is
+előtöltött, hogy a `firebase-sync.js` offline is betöltsön. A `COURSE_CACHE` és a `KANJIVG_CACHE` változatlan.
 
 **GitHub Actions** (`.github/workflows/check.yml`): minden pushra (bármelyik ágra), pull requestre és kézzel az
 Actions fülről két feladat fut párhuzamosan (Node 22, Ubuntu, UTC-s gép): a **Lint és tesztek** (`npm ci`,
@@ -812,7 +851,25 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
 - **`tests/sw.test.js`** – a service worker előtöltési listája: minden fájl létezik, minden modul benne van. V13.167: a
   telepítés a külső fájlt (localforage) CORS-kéréssel teszi a cache-be (a no-cors kérés átlátszatlan válaszát a
   `cache.add()` mindig elutasította), a helyieket `cache: 'reload'`-dal; a zászlók helyiek (`#flag-jp`, `#flag-gb`), a
-  `flagcdn.com` nincs a külső hosztok listáján.
+  `flagcdn.com` nincs a külső hosztok listáján. V13.178: a verzió a `CACHE_NAME`-ből jön és egyezik az `index.html`
+  `?v=`-jével; a saját verziójú `?v=` kérés az előtöltött fájlból, hálózat nélkül; az idegen verzió a hálózatról,
+  tárolás nélkül; a verzió nélküli kérés csak a saját tárból (a régi verzió tára nem számít); a navigáció nem
+  tárolódik, offline az `index.html`; `GET_VERSION`, `SKIP_WAITING`; az aktiválás csak a régi tárakat törli, utána
+  vesz át; minden `?v=` fájl, a `recover.html` és a `firebase-sync.js` külső importjai (a Firebase SDK) előtöltöttek.
+- **`tests/import-map.test.js`** (V13.178) az `index.html` import mapjét nézi: megvan, érvényes JSON, egyetlen, és az első
+  modul előtt áll; minden `js/` modul pontosan egyszer szerepel, elavult bejegyzés nincs, az érték a kulcs és a
+  `?v=<név>`; minden statikus import (a többsoros is, a `firebase-sync.js`-é is) leképezett fájlra mutat, külső import
+  csak a `firebase-sync.js`-ben van; nincs dinamikus import, `import.meta`, Worker; `?v=` csak a két belépő modulon.
+- **`tests/sw-heal.test.js`** (V13.178) a régi böngészők védőszkriptjét nézi: elindult appnál nem tölt újra (és törli a
+  kulcsot); sikertelen indulás és vezérlőcsere után egyszer (a csere a betöltés előtt vagy után), többszöri cserére is
+  egyszer; a munkamenet-kulcs miatt nincs újratöltési hurok; első telepítésnél, csere nélkül, tároló vagy service
+  worker nélkül semmit nem tesz.
+- **`tests/sw-app.test.js`** (V13.178) a frissítés kezelését nézi a teljes appal: az első átvétel és az azonos verzió
+  csendes; eltérő verziónál (és ha az új service worker nem válaszol) értesítő, de csak nyugodt képernyőn (kör és
+  olvasás közben nem, utána igen; a háttérből visszatérve újra, rejtett lapon nem); a gomb a beúszás alatt nem
+  kattintható, 8 s után eltűnik, magától soha nem tölt újra; a Frissítés sorrendje: `pagehide` mentők, teljes mentés,
+  egyetlen újratöltés, dupla kattintásra is egy; ha a mentés nem ér véget vagy hibát ad, legfeljebb 1,5 s után akkor is
+  újratölt.
 - **`tests/unit/srs.test.js`, `tests/review.test.js`, `tests/learn-srs.test.js`** – FSRS számítások,
   ütemezés, beosztás; az ismétlés a Kezdőlaptól az összegzésig, és a "Tudom" (kártya nélkül) a teljes appal.
 - **`tests/unit/answer.test.js`, `tests/review-typed.test.js`** – a hibatűrő ellenőrző; gépelős, választós, vegyes és fordított ismétlés a teljes appal, a megtartási arány számolása.

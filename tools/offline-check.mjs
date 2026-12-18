@@ -3,9 +3,11 @@
 //   npm run check:offline
 //
 // A menete:
-//   1. Online, tiszta profillal: a service worker települ, átveszi az oldalt, és az előtöltési lista (sw.js,
-//      STATIC_ASSETS) minden fájlja a gyorsítótárban van.
+//   1. Online, tiszta profillal: a service worker települ, átveszi az oldalt (V13.178: újratöltés nélkül, egyetlen
+//      betöltéssel), és az előtöltési lista (sw.js, STATIC_ASSETS) minden fájlja a gyorsítótárban van, a Firebase SDK is.
 //   2. Első offline kör, csak az app héjával: a helyi szerver leáll, a böngésző offline módba kerül, újratöltés.
+//      V13.178: az index.html minden verziózott (?v=) fájlja és minden modul (az import map ?v= címén) a service
+//      workerből jön, és a felhő-szinkron modulja (firebase-sync.js a Firebase SDK-val) is betölt.
 //      A hat tanulási terület (Angol, Szókincs, Kandzsi, Radikál, Kana, V13.176-tól Olvasmányok) és a fő képernyők
 //      megnyílnak, egy megtanult kártya offline elmentődik, és egy újabb offline újratöltés után is megvan. A még le nem
 //      töltött lecke és olvasmány helyett hibaüzenet jön, az app nem omlik össze.
@@ -22,7 +24,10 @@
 //      eredmény, a befejezés egyszer számít, és a helyi mentés törlődik.
 //
 // A külső szolgáltatások (kiejtés: Google TTS; felhő: Firebase; betűk: Google Fonts) offline nem érhetők el. Ezeket a
-// jelentés külön sorolja, és nem számítanak hibának. Az app saját hibája: kezeletlen kivétel, konzolhiba, a saját
+// jelentés külön sorolja, és nem számítanak hibának. A Firebase SDK három fájlja (www.gstatic.com) kivétel: az app
+// előtölti, mert nélküle a firebase-sync.js offline be sem tölt. Ezek helyett a próba online egy helyi csonkot ad (a
+// firebase-sync.js által használt nevekkel), így a próba nem függ a Google elérhetőségétől; offline a kérésük elbukik,
+// tehát csak a service worker gyorsítótárából jöhetnek. Az app saját hibája: kezeletlen kivétel, konzolhiba, a saját
 // címéről elbukott kérés, egy képernyő, ami nem jelent meg, vagy egy hiányzó fájl a gyorsítótárban. A tárolót adó
 // localforage a cdnjs-ről jön, de az app része: offline a service worker adja.
 //
@@ -45,6 +50,42 @@ const COURSE_CACHE = swConst('COURSE_CACHE');
 const KANJIVG_CACHE = swConst('KANJIVG_CACHE');
 const ASSETS_BLOCK = SW_SRC.slice(SW_SRC.indexOf('const STATIC_ASSETS'), SW_SRC.indexOf('];', SW_SRC.indexOf('const STATIC_ASSETS')));
 const STATIC_ASSETS = [...ASSETS_BLOCK.matchAll(/'((?:\.\/|https:)[^']+)'/g)].map(m => m[1]);
+
+// V13.178: az index.html verziózott hivatkozásai (az import map nélkül) és a modulok, amelyeket a js/main.js és a
+// firebase-sync.js statikusan betölt. Offline mind a service workerből jön.
+const read = f => readFileSync(path.join(ROOT, f), 'utf8');
+const INDEX_SRC = read('index.html');
+const IM_AT = INDEX_SRC.indexOf('<script type="importmap">');
+const INDEX_REST = IM_AT < 0 ? INDEX_SRC : INDEX_SRC.slice(0, IM_AT) + INDEX_SRC.slice(INDEX_SRC.indexOf('</script>', IM_AT));
+const VERSIONED = [...INDEX_REST.matchAll(/(?:src|href)="([^"]+\?v=[^"]+)"/g)].map(m => m[1]);
+const VERSION = /js\/main\.js\?v=([^"]+)"/.exec(INDEX_SRC)[1];
+function importsOf(file) {
+  const text = read(file);
+  const specs = [
+    ...[...text.matchAll(/(?:^|[;\n])\s*(?:import|export)\s[^;]*?\sfrom\s*['"]([^'"]+)['"]/g)].map(m => m[1]),
+    ...[...text.matchAll(/(?:^|[;\n])\s*import\s*['"]([^'"]+)['"]/g)].map(m => m[1])
+  ];
+  return specs.map(spec => (/^https?:/.test(spec) ? spec : path.posix.normalize(path.posix.join(path.posix.dirname(file), spec))));
+}
+const MODULES = new Set();
+const EXT_IMPORTS = new Set(); // a firebase-sync.js külső importjai: a Firebase SDK
+for (const todo = ['js/main.js', 'firebase-sync.js']; todo.length;) {
+  const f = todo.pop();
+  if (MODULES.has(f)) continue;
+  MODULES.add(f);
+  for (const dep of importsOf(f)) (/^https?:/.test(dep) ? EXT_IMPORTS.add(dep) : todo.push(dep));
+}
+// A Firebase SDK helyi csonkja: ugyanazok a nevek, amelyeket a firebase-sync.js importál (kijelentkezett állapot)
+const SDK_STUB = {
+  'firebase-app.js': 'export function initializeApp(options) { return { options, stub: true }; }',
+  'firebase-auth.js': 'export function getAuth(app) { return { app, currentUser: null }; }\nexport class GoogleAuthProvider {}\n'
+    + 'export async function signInWithPopup() { throw new Error(\'offline próba: csonk\'); }\nexport async function signOut() {}\n'
+    + 'export function onAuthStateChanged(auth, cb) { setTimeout(() => cb(null), 0); return () => {}; }',
+  'firebase-firestore.js': 'export function getFirestore(app) { return { app }; }\nexport function doc() { return {}; }\n'
+    + 'export async function getDoc() { return { exists: () => false, data: () => null }; }\n'
+    + 'export function writeBatch() { return { set() {}, update() {}, delete() {}, commit: async () => {} }; }\n'
+    + 'export function serverTimestamp() { return null; }\nexport function onSnapshot() { return () => {}; }'
+};
 
 // A külső szolgáltatások (Kiejtés, Felhő-szinkron, Betűtípusok), a helyi szerver és a Playwright betöltése:
 // tools/browser-lib.mjs. Offline a külső szolgáltatás elérhetetlensége nem hiba.
@@ -104,7 +145,18 @@ async function main() {
       ? route.fulfill({ path: LOCALFORAGE, contentType: 'text/javascript; charset=utf-8', headers: { 'access-control-allow-origin': '*' } })
       : route.abort('internetdisconnected')));
   }
+  // V13.178: a Firebase SDK online a helyi csonk, offline elérhetetlen (lásd fent)
+  for (const url of EXT_IMPORTS) {
+    const stub = SDK_STUB[url.split('/').pop()];
+    if (!stub) throw new Error(`ismeretlen külső import a firebase-sync.js-ben: ${url}`);
+    await ctx.route(url, route => (online
+      ? route.fulfill({ body: stub, contentType: 'text/javascript; charset=utf-8', headers: { 'access-control-allow-origin': '*' } })
+      : route.abort('internetdisconnected')));
+  }
   const page = await ctx.newPage();
+  let loads = 0; // a lap betöltéseinek száma (V13.178: az első átvétel nem tölt újra)
+  page.on('load', () => { loads++; });
+  let versioned = null; // az offline indulás helyi ?v= válaszai: cím → { sw, status }
   let shot = 0;
   const snap = async name => { if (SHOTS) { mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: path.join(SHOTS, `${String(++shot).padStart(2, '0')}-${name}.png`) }); } };
 
@@ -132,12 +184,13 @@ async function main() {
   });
   page.on('response', res => {
     if (isLocal(res.url()) && res.status() >= 400) note('HTTP ' + res.status(), res.url().replace(BASE, '/'));
+    if (versioned && isLocal(res.url()) && /\?v=/.test(res.url())) versioned.set(res.url().slice(BASE.length), { sw: res.fromServiceWorker(), status: res.status() });
   });
 
   const P = (fn, arg) => page.evaluate(fn, arg);
   const wait = ms => page.waitForTimeout(ms);
   // Vár, amíg a (lapon belül futó, akár aszinkron) feltétel teljesül; a waitForFunction az ígéretet rögtön igaznak venné.
-  // Közben újratöltődhet az oldal (az első átvételkor): az a kör nem számít, a következő újra kérdez.
+  // Ha közben az oldal újratöltődik, az a kör nem számít, a következő újra kérdez.
   const until = async (fn, arg, ms = 30000) => {
     for (const end = Date.now() + ms; Date.now() < end; await wait(250)) {
       if (await P(fn, arg).catch(() => false)) return true;
@@ -217,11 +270,16 @@ async function main() {
   console.log(`\n${phase} (${BASE})`);
   await page.goto(BASE + 'index.html', { waitUntil: 'load' });
   await check('az app betölt', async () => { await appReady(); return true; });
-  await check('a service worker aktív és átveszi az oldalt', async () => {
+  await check('a service worker aktív és átveszi az oldalt, újratöltés nélkül (egyetlen betöltés, a navigáció „navigate”)', async () => {
     await until(async () => !!(await navigator.serviceWorker.ready).active && !!navigator.serviceWorker.controller);
-    await appReady(); // az első átvételkor az app egyszer újratölt (js/app/sw.js, controllerchange)
-    await wait(1500);
-    return P(() => !!navigator.serviceWorker.controller);
+    await wait(1500); // V13.178: az átvétel után sincs újratöltés (js/app/sw.js)
+    await appReady();
+    const r = await P(() => ({ ctrl: !!navigator.serviceWorker.controller, nav: performance.getEntriesByType('navigation')[0]?.type }));
+    return { ok: r.ctrl && r.nav === 'navigate' && loads === 1, detail: `betöltés: ${loads}, navigáció: ${r.nav}` };
+  });
+  await check(`a felhő-szinkron modulja online betölt (firebase-sync.js, a Firebase SDK ${EXT_IMPORTS.size} fájlja a helyi csonkból)`, async () => {
+    const r = await P(() => ({ api: typeof window.LexiFirebase?.triggerPush === 'function', conf: window.LexiFirebase?.isConfigured?.() }));
+    return { ok: r.api && EXT_IMPORTS.size === 3, detail: `LexiFirebase: ${r.api}, beállítva: ${r.conf}` };
   });
   await check(`az előtöltési lista mind a ${STATIC_ASSETS.length} fájlja a gyorsítótárban (${CACHE_NAME})`, async () => {
     const have = new Set((await cacheKeys(CACHE_NAME)).map(rel));
@@ -237,9 +295,22 @@ async function main() {
   onDemandMissing = new Map();
   await goOffline();
   await check('újratöltés hálózat nélkül: az oldal a service workerből jön', async () => {
+    versioned = new Map();
     const r = await reloadOffline();
     const onLine = await P(() => navigator.onLine);
     return { ok: r.fromSw && r.status === 200 && onLine === false, detail: `service worker: ${r.fromSw}, állapot: ${r.status}, navigator.onLine: ${onLine}` };
+  });
+  await check(`az offline indulás: az index.html ${VERSIONED.length} verziózott fájlja és ${MODULES.size} modulja (?v=${VERSION}) mind a service workerből jön`, async () => {
+    const seen = versioned;
+    versioned = null;
+    const want = new Set([...VERSIONED, ...[...MODULES].map(f => `${f}?v=${VERSION}`)]);
+    const missing = [...want].filter(u => !seen.has(u));
+    const bad = [...seen].filter(([, x]) => !x.sw || x.status !== 200).map(([u, x]) => `${u} (${x.sw ? 'sw' : 'nem sw'}, ${x.status})`);
+    return { ok: missing.length === 0 && bad.length === 0, detail: `${seen.size} válasz${missing.length ? `; nem jött: ${missing.slice(0, 5).join(', ')}` : ''}${bad.length ? `; ${bad.slice(0, 5).join(', ')}` : ''}` };
+  });
+  await check('a felhő-szinkron modulja offline is betölt (a Firebase SDK a gyorsítótárból): window.LexiFirebase megvan', async () => {
+    const r = await P(() => ({ api: typeof window.LexiFirebase?.triggerPush === 'function' }));
+    return { ok: r.api, detail: `LexiFirebase: ${r.api}` };
   });
   await check('a tároló offline is működik', () => P(async () => typeof localforage !== 'undefined' && localforage.driver() === 'asyncStorage' && Array.isArray(await localforage.keys())));
   await snap('offline-start');

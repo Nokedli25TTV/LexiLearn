@@ -1190,6 +1190,156 @@
   }
 </script>
 
+<!-- V13.178: védőháló az import mapet nem ismerő böngészőkre (Chrome 89, Firefox 108, Safari 16.4 előtt). Ott a kiadás
+     után a még régi service worker a verzió nélküli modulokat a régi gyorsítótárból adhatja, és az app el sem indul.
+     Ha az oldal már egy service worker alatt nyílt meg, azt egy új váltotta fel, és a betöltés végére az app nem
+     indult el (nincs window.showScreen), egyetlen újratöltés jön: azt már az új service worker szolgálja ki.
+     A munkamenet-kulcs miatt legfeljebb egyszer; sikeres induláskor törlődik. Első telepítéskor (vezérlő nélküli
+     oldalon) nem lép működésbe. Egységteszt: tests/sw-heal.test.js -->
+<script id="sw-heal">
+  (function () {
+    var sw = navigator.serviceWorker, KEY = 'lexi_sw_heal';
+    if (!sw || !sw.controller) return;
+    var swapped = false;
+    function started() { return typeof window.showScreen === 'function'; }
+    function heal() {
+      if (!swapped || started() || document.readyState !== 'complete') return;
+      try { if (sessionStorage.getItem(KEY)) return; sessionStorage.setItem(KEY, '1'); } catch (e) { return; }
+      location.reload();
+    }
+    sw.addEventListener('controllerchange', function () { swapped = true; heal(); });
+    window.addEventListener('load', function () {
+      if (started()) { try { sessionStorage.removeItem(KEY); } catch (e) {} }
+      else heal();
+    });
+  })();
+</script>
+
+<!-- V13.178: import map. Minden js/ modul a kiadás ?v= címén töltődik be (a kiadáskori ?v= csere ezt is frissíti):
+     a kiadás utáni első megnyitáskor a még régi service worker alatt is az új verzió minden modulja jön, régi és új
+     modul nem keveredhet. Új modult ide és a sw.js előtöltésébe is fel kell venni (tests/import-map.test.js). -->
+<script type="importmap">
+{ "imports": {
+  "./js/app/auth-ui.js": "./js/app/auth-ui.js?v=13.177",
+  "./js/app/cloud-store.js": "./js/app/cloud-store.js?v=13.177",
+  "./js/app/sw.js": "./js/app/sw.js?v=13.177",
+  "./js/conj/adjectives.js": "./js/conj/adjectives.js?v=13.177",
+  "./js/conj/engine.js": "./js/conj/engine.js?v=13.177",
+  "./js/conj/practice.js": "./js/conj/practice.js?v=13.177",
+  "./js/conj/verbs.js": "./js/conj/verbs.js?v=13.177",
+  "./js/core/answer.js": "./js/core/answer.js?v=13.177",
+  "./js/core/counters.js": "./js/core/counters.js?v=13.177",
+  "./js/core/data.js": "./js/core/data.js?v=13.177",
+  "./js/core/dates.js": "./js/core/dates.js?v=13.177",
+  "./js/core/romaji.js": "./js/core/romaji.js?v=13.177",
+  "./js/core/round-runs.js": "./js/core/round-runs.js?v=13.177",
+  "./js/core/state.js": "./js/core/state.js?v=13.177",
+  "./js/core/storage.js": "./js/core/storage.js?v=13.177",
+  "./js/core/util.js": "./js/core/util.js?v=13.177",
+  "./js/counter/data.js": "./js/counter/data.js?v=13.177",
+  "./js/counter/engine.js": "./js/counter/engine.js?v=13.177",
+  "./js/counter/practice.js": "./js/counter/practice.js?v=13.177",
+  "./js/datetime/data.js": "./js/datetime/data.js?v=13.177",
+  "./js/datetime/engine.js": "./js/datetime/engine.js?v=13.177",
+  "./js/datetime/practice.js": "./js/datetime/practice.js?v=13.177",
+  "./js/exam/data.js": "./js/exam/data.js?v=13.177",
+  "./js/exam/engine.js": "./js/exam/engine.js?v=13.177",
+  "./js/exam/practice.js": "./js/exam/practice.js?v=13.177",
+  "./js/exam/stats.js": "./js/exam/stats.js?v=13.177",
+  "./js/features/bookmarks.js": "./js/features/bookmarks.js?v=13.177",
+  "./js/features/course-laps.js": "./js/features/course-laps.js?v=13.177",
+  "./js/features/course-quiz.js": "./js/features/course-quiz.js?v=13.177",
+  "./js/features/course-reader.js": "./js/features/course-reader.js?v=13.177",
+  "./js/features/course-text.js": "./js/features/course-text.js?v=13.177",
+  "./js/features/course.js": "./js/features/course.js?v=13.177",
+  "./js/features/grammar-match.js": "./js/features/grammar-match.js?v=13.177",
+  "./js/features/grammar-practice.js": "./js/features/grammar-practice.js?v=13.177",
+  "./js/features/grammar-screen.js": "./js/features/grammar-screen.js?v=13.177",
+  "./js/features/grammar.js": "./js/features/grammar.js?v=13.177",
+  "./js/features/import-export.js": "./js/features/import-export.js?v=13.177",
+  "./js/features/kanji-links.js": "./js/features/kanji-links.js?v=13.177",
+  "./js/features/learning-inspector.js": "./js/features/learning-inspector.js?v=13.177",
+  "./js/features/leeches.js": "./js/features/leeches.js?v=13.177",
+  "./js/features/lesson-status.js": "./js/features/lesson-status.js?v=13.177",
+  "./js/features/modules-screen.js": "./js/features/modules-screen.js?v=13.177",
+  "./js/features/practice-views.js": "./js/features/practice-views.js?v=13.177",
+  "./js/features/profile.js": "./js/features/profile.js?v=13.177",
+  "./js/features/quest-launcher.js": "./js/features/quest-launcher.js?v=13.177",
+  "./js/features/quests.js": "./js/features/quests.js?v=13.177",
+  "./js/features/reminder.js": "./js/features/reminder.js?v=13.177",
+  "./js/features/streak.js": "./js/features/streak.js?v=13.177",
+  "./js/features/strokes.js": "./js/features/strokes.js?v=13.177",
+  "./js/features/word-info.js": "./js/features/word-info.js?v=13.177",
+  "./js/goal/jlpt.js": "./js/goal/jlpt.js?v=13.177",
+  "./js/goal/radical-path.js": "./js/goal/radical-path.js?v=13.177",
+  "./js/goal/view.js": "./js/goal/view.js?v=13.177",
+  "./js/habit/goal.js": "./js/habit/goal.js?v=13.177",
+  "./js/habit/home.js": "./js/habit/home.js?v=13.177",
+  "./js/habit/learn.js": "./js/habit/learn.js?v=13.177",
+  "./js/habit/review.js": "./js/habit/review.js?v=13.177",
+  "./js/kana/data.js": "./js/kana/data.js?v=13.177",
+  "./js/kana/quiz.js": "./js/kana/quiz.js?v=13.177",
+  "./js/kana/store.js": "./js/kana/store.js?v=13.177",
+  "./js/kana/views.js": "./js/kana/views.js?v=13.177",
+  "./js/library/dock.js": "./js/library/dock.js?v=13.177",
+  "./js/library/filters.js": "./js/library/filters.js?v=13.177",
+  "./js/library/list.js": "./js/library/list.js?v=13.177",
+  "./js/library/menus.js": "./js/library/menus.js?v=13.177",
+  "./js/library/playlists.js": "./js/library/playlists.js?v=13.177",
+  "./js/listening/data.js": "./js/listening/data.js?v=13.177",
+  "./js/listening/engine.js": "./js/listening/engine.js?v=13.177",
+  "./js/listening/practice.js": "./js/listening/practice.js?v=13.177",
+  "./js/main.js": "./js/main.js?v=13.177",
+  "./js/masu/data.js": "./js/masu/data.js?v=13.177",
+  "./js/masu/engine.js": "./js/masu/engine.js?v=13.177",
+  "./js/masu/practice.js": "./js/masu/practice.js?v=13.177",
+  "./js/path/data.js": "./js/path/data.js?v=13.177",
+  "./js/path/engine.js": "./js/path/engine.js?v=13.177",
+  "./js/path/session.js": "./js/path/session.js?v=13.177",
+  "./js/path/view.js": "./js/path/view.js?v=13.177",
+  "./js/patterns/data.js": "./js/patterns/data.js?v=13.177",
+  "./js/patterns/engine.js": "./js/patterns/engine.js?v=13.177",
+  "./js/patterns/practice.js": "./js/patterns/practice.js?v=13.177",
+  "./js/practice/engine.js": "./js/practice/engine.js?v=13.177",
+  "./js/practice/flashcard.js": "./js/practice/flashcard.js?v=13.177",
+  "./js/practice/lesson-test-run.js": "./js/practice/lesson-test-run.js?v=13.177",
+  "./js/practice/lesson-test.js": "./js/practice/lesson-test.js?v=13.177",
+  "./js/practice/lesson-tests-screen.js": "./js/practice/lesson-tests-screen.js?v=13.177",
+  "./js/practice/resume.js": "./js/practice/resume.js?v=13.177",
+  "./js/practice/sentence-build.js": "./js/practice/sentence-build.js?v=13.177",
+  "./js/practice/tts.js": "./js/practice/tts.js?v=13.177",
+  "./js/practice/writing.js": "./js/practice/writing.js?v=13.177",
+  "./js/production/engine.js": "./js/production/engine.js?v=13.177",
+  "./js/production/practice.js": "./js/production/practice.js?v=13.177",
+  "./js/reading/attempts.js": "./js/reading/attempts.js?v=13.177",
+  "./js/reading/quiz.js": "./js/reading/quiz.js?v=13.177",
+  "./js/reading/store.js": "./js/reading/store.js?v=13.177",
+  "./js/reading/text.js": "./js/reading/text.js?v=13.177",
+  "./js/reading/views.js": "./js/reading/views.js?v=13.177",
+  "./js/reading/words.js": "./js/reading/words.js?v=13.177",
+  "./js/sentence/data.js": "./js/sentence/data.js?v=13.177",
+  "./js/sentence/engine.js": "./js/sentence/engine.js?v=13.177",
+  "./js/sentence/practice.js": "./js/sentence/practice.js?v=13.177",
+  "./js/srs/fsrs.js": "./js/srs/fsrs.js?v=13.177",
+  "./js/srs/schedule.js": "./js/srs/schedule.js?v=13.177",
+  "./js/stats/grammar-stats.js": "./js/stats/grammar-stats.js?v=13.177",
+  "./js/stats/insights.js": "./js/stats/insights.js?v=13.177",
+  "./js/stats/model.js": "./js/stats/model.js?v=13.177",
+  "./js/stats/view.js": "./js/stats/view.js?v=13.177",
+  "./js/stats/week.js": "./js/stats/week.js?v=13.177",
+  "./js/ui/confetti.js": "./js/ui/confetti.js?v=13.177",
+  "./js/ui/module-card.js": "./js/ui/module-card.js?v=13.177",
+  "./js/ui/motion.js": "./js/ui/motion.js?v=13.177",
+  "./js/ui/nav.js": "./js/ui/nav.js?v=13.177",
+  "./js/ui/romaji-peek.js": "./js/ui/romaji-peek.js?v=13.177",
+  "./js/ui/screens.js": "./js/ui/screens.js?v=13.177",
+  "./js/ui/swipe.js": "./js/ui/swipe.js?v=13.177",
+  "./js/ui/theme.js": "./js/ui/theme.js?v=13.177",
+  "./js/ui/toast.js": "./js/ui/toast.js?v=13.177",
+  "./js/ui/viewport-fix.js": "./js/ui/viewport-fix.js?v=13.177"
+} }
+</script>
+
 <!-- V13.3: az alkalmazás ES modulokként (js/). A main.js a firebase-sync előtt fut,
      hogy az auth / szinkron események hallgatói már feliratkozva legyenek. -->
 <script type="module" src="js/main.js?v=13.177"></script>

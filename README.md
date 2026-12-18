@@ -216,7 +216,7 @@ Saját szó felvehető kézzel vagy listából importálva.
 
 ### Offline és felhő
 
-- **PWA:** telepíthető, a service worker az app minden fájlját eltárolja, így internet nélkül is teljes értékű. A leckék, a modulok mondatai és a vonássorrend az első használatkor töltődnek le, utána offline is megvannak. Internet csak a kiejtéshez és a felhő szinkronhoz kell. V13.167 óta a tárolót adó localforage is biztosan a service worker gyorsítótárában van (korábban offline csak a böngésző saját gyorsítótárából jöhetett; ha onnan kikerült, az app offline a mentett haladás nélkül indult, és az offline tanulás nem mentődött).
+- **PWA:** telepíthető, a service worker az app minden fájlját eltárolja, így internet nélkül is teljes értékű. A leckék, a modulok mondatai és a vonássorrend az első használatkor töltődnek le, utána offline is megvannak. Internet csak a kiejtéshez és a felhő szinkronhoz kell. V13.167 óta a tárolót adó localforage is biztosan a service worker gyorsítótárában van (korábban offline csak a böngésző saját gyorsítótárából jöhetett; ha onnan kikerült, az app offline a mentett haladás nélkül indult, és az offline tanulás nem mentődött). V13.178 óta az első megnyitás nem tölt újra (az azonnali koppintás is megmarad), és frissítéskor az app magától sem: az „Új verzió érhető el.” értesítő csak két feladat között jelenik meg, a Frissítés gombja előbb mindent elment, aztán egyszer tölt újra. A kiadás utáni első megnyitás is azonnal az új változattal fut, és a felhő szinkron modulja offline is betölt.
 - **Google bejelentkezés** és Firestore szinkron több eszköz között; mentéskor csak a megváltozott részek íródnak.
 - **Biztonsági mentés** egy fájlba (statisztika, listák, saját szavak), telefoncserénél egy kattintással visszaállítható.
 

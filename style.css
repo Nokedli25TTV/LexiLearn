@@ -272,6 +272,8 @@ button.logo { min-height: 44px; margin-left: -10px; padding: 0 10px; border: non
 textarea.import-area { width: 100%; height: 160px; border: 2px solid var(--border); border-radius: 10px; padding: 12px; font-family: 'Courier New', monospace; font-size: 12px; color: var(--text); background: var(--bg); resize: vertical; margin-bottom: 10px; }
 .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--primary); color: var(--on-strong); padding: 11px 22px; border-radius: 12px; font-size: 13px; font-weight: 700; z-index: 500; transition: transform 0.28s ease; white-space: nowrap; box-shadow: 0 4px 24px rgba(0,0,0,0.3); pointer-events: none; }
 .toast.show { transform: translateX(-50%) translateY(0); }
+/* V13.178: a frissítési értesítő az alsó sáv fölött jelenik meg, hogy a Frissítés gomb ne fogjon el navigációs koppintást */
+.toast.toast-update.show { bottom: calc(var(--nav-floor) + 12px); }
 .add-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .form-field input, .form-field select { width: 100%; padding: 8px 12px; border: 2px solid var(--border); border-radius: 8px; font-family: 'Nunito', sans-serif; font-size: 14px; color: var(--text); background: var(--bg); }
 .form-field input:focus, .form-field select:focus { outline: none; border-color: var(--primary); }

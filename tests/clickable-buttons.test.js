@@ -87,9 +87,15 @@ describe('az alkalmazásban', () => {
     expect(win.document.body.dataset.screen).toBe('home');
   });
 
-  it('a frissítési értesítőben gomb van, és a várakozó service workert aktiválja', () => {
+  it('a frissítési értesítőben gomb van, és a várakozó service workert aktiválja', async () => {
     const { api, win } = app;
     const sent = [];
+    // V13.178: a Frissítés előbb ment, aztán pontosan egyszer tölt újra (a jsdom nem tud újratölteni: a tesztben számoljuk)
+    const env = api._swTest.env;
+    const saved = { reload: env.reload, save: env.save };
+    let reloads = 0, saves = 0;
+    env.reload = () => { reloads++; };
+    env.save = () => { saves++; return Promise.resolve(); };
     api.showUpdateToast({ waiting: { postMessage: m => sent.push(m) } });
     const toast = win.document.getElementById('toast');
     expect(toast.classList.contains('show')).toBe(true);
@@ -99,9 +105,13 @@ describe('az alkalmazásban', () => {
     expect(btn.textContent).toBe('Frissítés');
     expect(btn.getAttribute('onclick')).toBe('activateNewSW(event)');
     let prevented = false;
-    api.activateNewSW({ preventDefault: () => { prevented = true; } });
+    const done = api.activateNewSW({ preventDefault: () => { prevented = true; } });
     expect(prevented).toBe(true);
     expect(sent).toEqual([{ type: 'SKIP_WAITING' }]);
+    await done;
+    expect([saves, reloads]).toEqual([1, 1]);
+    Object.assign(env, saved);
+    api._swTest.state.reloading = false;
   });
 
   it('párbeszéd: Csak japánul módban soronként Fordítás gomb, aria-expanded követi, a sorra koppintás is működik', async () => {

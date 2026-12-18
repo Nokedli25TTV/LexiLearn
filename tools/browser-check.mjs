@@ -4,7 +4,15 @@
 //
 // A jsdom-os tesztek (npm test) a logikát nézik; ez azt, amit a felhasználó lát és megnyom, egy valódi Chromiumban,
 // service workerrel, IndexedDB-vel és újratöltéssel. A csoportok:
-//   1. Betöltés: az app betölt, a service worker átveszi az oldalt, a gyorsítótár neve a sw.js szerinti, a tároló működik.
+//   1. Betöltés: az app betölt, a service worker átveszi az oldalt (V13.178: újratöltés nélkül), a gyorsítótár neve a
+//      sw.js szerinti, a tároló működik.
+//   1b. Service worker (V13.178): friss profilban egyetlen betöltés, a megnyitás után azonnal tett koppintás az átvétel
+//      után is érvényes; frissítés futás közben két lappal (a szerver a következő verziót szolgálja ki: emelt ?v= és
+//      gyorsítótárnév, és egy keveredésjelző export és import): az új lap hibátlan, értesítő nélkül; a régi lapon nincs
+//      újratöltés, kör és olvasás közben értesítő sincs, a fő képernyőn igen (az alsó sáv fölött); a Frissítés hálózat
+//      nélkül: előbb a mentés (a pagehide mentők, a tároló írásai megvárva), utána pontosan egy újratöltés; az új verzió
+//      a gyorsítótárból indul, az olvasási pozíció, a félbehagyott próbálkozás, a kör és a V13.177-es eredmény megvan;
+//      az import mapet nem ismerő böngésző utánzása: a keveredés után egyetlen javító újratöltés, hurok nélkül.
 //   2. Gyakorlókör: szavak kijelölése a listában, Indítás, Nem tudom és Tovább, a kör vége, Befejezés, újratöltés után
 //      megvan az eredmény.
 //   3. Kilépés és folytatás (V13.170): a Kilépés megerősítés nélkül ment, értesítő, a Gyakorlás „Félbehagyott kör” sora,
@@ -61,7 +69,7 @@
 // része); zárt hálózaton egy helyi példány adható meg: LOCALFORAGE=<localforage.min.js útvonala>. Hiba: kezeletlen
 // kivétel, konzolhiba, a saját címről elbukott kérés, váratlan megerősítő ablak, vagy egy ellenőrzés, ami nem teljesül.
 //
-// Csak néhány csoport: ONLY=practice,resume (betoltes, practice, resume, rounds, focus, status, lessontest, reading, reading2, reading3, learn, nav,
+// Csak néhány csoport: ONLY=practice,resume (betoltes, sw, practice, resume, rounds, focus, status, lessontest, reading, reading2, reading3, learn, nav,
 // nav2, exam, layout). Képek az elrendezésről és a fő lépésekről: SHOTS=<mappa>. Kell hozzá a Playwright és a Chromium
 // (npm ci, majd npx playwright install chromium).
 // Kilépési kód: 0, ha minden rendben, 1, ha valami nem, 2, ha nincs Playwright.
@@ -132,6 +140,8 @@ async function main() {
     }
     const t = { ctx, dialogs: [] };
     t.attach = page => {
+      t.loads = 0;
+      page.on('load', () => { t.loads++; });
       page.on('pageerror', e => { const text = String(e && e.message || e); if (!externalOf(text)) note('kivétel', text); });
       page.on('console', m => {
         if (m.type() !== 'error') return;
@@ -161,12 +171,15 @@ async function main() {
     t.ready = () => t.page.waitForFunction(() => typeof window.showScreen === 'function' && typeof window.resumePracticeRun === 'function'
       && window.appData?.japanese?.words?.length > 0 && !!document.body.dataset.screen, null, { timeout: 45000 });
     t.goto = async () => { await t.page.goto(BASE + 'index.html', { waitUntil: 'load' }); await t.ready(); await t.wait(600); };
-    // Service workerrel az első megnyitáskor a service worker átveszi az oldalt, és az app egyszer újratölt (js/app/sw.js,
-    // controllerchange). Ezt kivárjuk: az újratöltött, már a service worker alatt futó lapon megyünk tovább, különben az
-    // első kattintás az újratöltés közepére eshet (a lap gombjai alatt még nincs ott az app kódja).
+    // Service workerrel az első megnyitáskor a service worker átveszi az oldalt. V13.178-tól ez nem tölt újra (js/app/sw.js):
+    // kivárjuk az átvételt és utána még 1,5 s-ot (ha valami mégis újratöltene, az most történne), és feljegyezzük,
+    // hány betöltés volt (az 1. csoport ellenőrzi, hogy egy).
     t.swTakeover = async () => {
-      await t.until(() => !!navigator.serviceWorker.controller && performance.getEntriesByType('navigation')[0]?.type === 'reload', null, 30000);
+      const controlled = await t.until(() => !!navigator.serviceWorker.controller, null, 30000);
+      await t.wait(1500);
       await t.ready();
+      t.takeover = { controlled, loads: t.loads, nav: await t.P(() => performance.getEntriesByType('navigation')[0]?.type) };
+      return t.takeover;
     };
     t.reload = async () => { await t.page.reload({ waitUntil: 'load' }); await t.ready(); await t.wait(600); };
     t.screen = () => t.P(() => document.body.dataset.screen);
@@ -210,7 +223,7 @@ async function main() {
   const stats = t => t.P(() => { const g = window.appData.japanese.globalStats; return { sessions: g.totalSessions || 0, wrong: g.totalWrong || 0, history: (g.sessionHistory || []).length, last: (g.sessionHistory || []).slice(-1)[0] || null }; });
 
   let main = null; // az 1–4. csoport közös profilja (service workerrel)
-  // Az első megnyitáskor a service worker átveszi az oldalt, és az app egyszer újratölt: ezt kivárjuk
+  // Az első megnyitáskor a service worker átveszi az oldalt (V13.178: újratöltés nélkül): ezt kivárjuk
   const mainTab = async () => {
     if (!main) {
       main = await open();
@@ -221,6 +234,274 @@ async function main() {
     return main;
   };
 
+  /* ── 1b. Service worker (V13.178) ─────────────────────
+     Saját szerveren: a „transform” kampóval a lemez módosítása nélkül szolgálja ki a következő verziót (N+1): emelt ?v=
+     és gyorsítótárnév, és egy keveredésjelző (a js/ui/toast.js új exportja, a main.js importálja; régi toast.js mellett
+     a modulgráf elbukik). „N1-old”: ugyanez import map nélkül (az import mapet nem ismerő böngésző utánzása). */
+  async function swSection() {
+    const VERSION = CACHE_NAME.slice('lexilearn-v'.length).replace(/-/g, '.');
+    const NEXT = `${VERSION}.9`;
+    const NEXT_CACHE = `lexilearn-v${NEXT.replace(/\./g, '-')}`;
+    const ATTEMPTS = 'lexi_reading_attempts_v1';
+    const PAN = 'n5-pan-no-mise', AME = 'n5-ame-no-hi', YAMA = 'n4-yama-no-ue-no-mise';
+    let mode = 'N';
+    const transform = (rel, buf) => {
+      if (mode === 'N') return null;
+      const s = buf.toString('utf8');
+      if (rel === '/index.html') {
+        const html = s.split(`?v=${VERSION}`).join(`?v=${NEXT}`);
+        return mode === 'N1-old' ? html.replace(/<script type="importmap">[\s\S]*?<\/script>/, '') : html;
+      }
+      if (rel === '/sw.js') return s.replace(`const CACHE_NAME = '${CACHE_NAME}'`, `const CACHE_NAME = '${NEXT_CACHE}'`);
+      if (rel === '/js/ui/toast.js') return `${s}\nexport const __swProbe = '${NEXT}';\n`;
+      if (rel === '/js/main.js') return `import { __swProbe } from './ui/toast.js';\nwindow.__swProbe = __swProbe;\n${s}`;
+      return null;
+    };
+    // Saját profil és lapok, saját hibagyűjtéssel (a régi böngésző utánzásában a keveredés hibája várt)
+    const swOpen = async base => {
+      const ctx = await browser.newContext({ viewport: { width: 393, height: 852 }, serviceWorkers: 'allow' });
+      await ctx.route(url => !!externalOf(url.href), route => route.abort('blockedbyclient'));
+      if (LOCALFORAGE) await ctx.route(LF_URL, route => route.fulfill({ path: LOCALFORAGE, contentType: 'text/javascript; charset=utf-8', headers: { 'access-control-allow-origin': '*' } }));
+      const tab = async () => {
+        const page = await ctx.newPage();
+        const p = { ctx, page, loads: 0, errs: [] };
+        page.on('load', () => { p.loads++; });
+        page.on('pageerror', e => { const text = String(e && e.message || e); if (!externalOf(text)) p.errs.push(`kivétel: ${text}`); });
+        page.on('console', m => {
+          if (m.type() !== 'error') return;
+          const text = m.text();
+          if (/^Failed to load resource/.test(text) || externalOf(text) || externalOf(m.location()?.url || '') || /firebase|firestore/i.test(text)) return;
+          p.errs.push(`konzolhiba: ${text}`);
+        });
+        page.on('requestfailed', req => {
+          const url = req.url();
+          if (!externalOf(url) && (url.startsWith(base) || url === LF_URL)) p.errs.push(`elbukott kérés: ${url.replace(base, '/')} (${req.failure()?.errorText})`);
+        });
+        page.on('dialog', d => { p.errs.push(`megerősítő ablak: ${d.message()}`); d.accept().catch(() => {}); });
+        p.P = (fn, arg) => page.evaluate(fn, arg);
+        p.wait = ms => page.waitForTimeout(ms);
+        p.until = async (fn, arg, ms = 15000) => {
+          for (const end = Date.now() + ms; Date.now() < end; await p.wait(150)) if (await p.P(fn, arg).catch(() => false)) return true;
+          return false;
+        };
+        p.ready = () => page.waitForFunction(() => typeof window.showScreen === 'function' && window.appData?.japanese?.words?.length > 0
+          && !!document.body.dataset.screen, null, { timeout: 45000 });
+        p.goto = async () => { await page.goto(base + 'index.html', { waitUntil: 'load' }); await p.ready(); };
+        return p;
+      };
+      return { ctx, tab };
+    };
+    const cacheNames = p => p.P(async () => (await caches.keys()).sort());
+    const toastState = p => p.P(() => {
+      const t = document.getElementById('toast');
+      const nav = document.getElementById('bottom-nav');
+      const r = t.getBoundingClientRect(), n = nav?.getBoundingClientRect();
+      return {
+        shown: t.classList.contains('show') && t.classList.contains('toast-update') && !!t.querySelector('button.toast-action'),
+        text: t.textContent.replace(/\s+/g, ' ').trim(),
+        overlap: !!n && n.height > 0 && getComputedStyle(nav).display !== 'none' && r.bottom > n.top && r.top < n.bottom,
+        gap: n ? Math.round(n.top - r.bottom) : null
+      };
+    });
+    const rOpen = async (p, id) => { await p.P(async i => { window.setMode('reading'); await window.openReading(i); }, id); await p.wait(400); };
+    const rPick = (p, qi, oi) => click(p, `#rd-q-${qi} .rd-opt[onclick$=", ${oi})"]`, 250);
+    const rBack = async p => { await p.P(() => window.readingBack()); await p.wait(300); };
+    const rState = p => p.P(() => [...document.querySelectorAll('#rd-quiz .rd-q')].map(li => ({
+      order: [...li.querySelectorAll('.rd-opt')].map(b => Number(/,\s*(\d+)\)$/.exec(b.getAttribute('onclick'))?.[1])),
+      st: li.classList.contains('is-right') ? 'right' : li.classList.contains('is-wrong') ? 'wrong' : '-'
+    })));
+    const snap = p => p.P(([k, pan, ame, run]) => {
+      const r = window.appData.japanese.globalStats.reading?.texts || {};
+      return { ame: JSON.stringify(r[ame]?.q ?? null), pan: JSON.stringify(r[pan]?.q ?? null), attempt: JSON.stringify(JSON.parse(localStorage.getItem(k) || 'null')?.[`${pan}/c1`] ?? null), run: localStorage.getItem(run) };
+    }, [ATTEMPTS, PAN, AME, RUN_KEY]);
+
+    let S = await startServer(0, { transform });
+    let SB = `http://127.0.0.1:${S.port}/`;
+
+    // 1. Friss profil, első látogatás: egyetlen betöltés, az azonnali koppintás megmarad
+    {
+      const prof = await swOpen(SB);
+      const p = await prof.tab();
+      await check('friss profil, első látogatás: egyetlen betöltés; a megnyitás után azonnal, még az átvétel előtt tett koppintás (Statisztika) az átvétel után is érvényes, értesítő nincs', async () => {
+        await p.page.goto(SB + 'index.html', { waitUntil: 'load' });
+        await p.ready();
+        await p.P(() => { window.__takenAt = null; navigator.serviceWorker.addEventListener('controllerchange', () => { window.__takenAt = performance.now(); }); });
+        const before = await p.P(() => ({ controlled: !!navigator.serviceWorker.controller, t: Math.round(performance.now()) }));
+        await click(p, '.bottom-nav .nav-item[data-screen="stats"]', 0);
+        const clickedAt = await p.P(() => Math.round(performance.now()));
+        const taken = await p.until(() => !!navigator.serviceWorker.controller, null, 30000);
+        await p.wait(3000);
+        const after = await p.P(() => ({ screen: document.body.dataset.screen, nav: performance.getEntriesByType('navigation')[0]?.type, takenAt: Math.round(window.__takenAt || -1), toast: document.getElementById('toast').textContent }));
+        const names = await cacheNames(p);
+        return {
+          ok: !before.controlled && taken && after.takenAt > clickedAt && after.screen === 'stats' && p.loads === 1 && after.nav === 'navigate'
+            && !/Új verzió/.test(after.toast) && names.includes(CACHE_NAME) && p.errs.length === 0,
+          detail: `betöltés: ${p.loads}, navigáció: ${after.nav}; kattintás ${before.t} és ${clickedAt} ms között, átvétel ${after.takenAt} ms-nál; képernyő: ${after.screen}${p.errs.length ? `; ${p.errs.join(' | ')}` : ''}`
+        };
+      });
+      await prof.ctx.close();
+    }
+
+    // 2–4. Frissítés futás közben két lappal, értesítő, Frissítés hálózat nélkül
+    const prof = await swOpen(SB);
+    const A = await prof.tab();
+    await A.goto();
+    await A.until(async n => !!navigator.serviceWorker.controller && (await caches.keys()).includes(n), CACHE_NAME, 30000);
+    let s0 = null, B = null;
+    await check('az A lapon (V(N)) a kiinduló állapot: V13.177-es eredmény (Esős nap 2/3), félbehagyott próbálkozás (Pékség, 2 válasz), félbehagyott gyakorlókör', async () => {
+      await rOpen(A, AME);
+      await rPick(A, 0, 0); await rPick(A, 1, 0); await rPick(A, 2, 1);
+      await rBack(A);
+      await rOpen(A, PAN);
+      await rPick(A, 0, 0); await rPick(A, 1, 1);
+      await rBack(A);
+      const n = await selectWords(A, 3);
+      await click(A, '.dock-start', 600);
+      await dontKnow(A);
+      s0 = await snap(A);
+      const q = JSON.parse(s0.ame);
+      return {
+        ok: n === 3 && q?.c1?.l?.k === 2 && q.c1.l.n === 3 && JSON.stringify(JSON.parse(s0.attempt)?.p) === '[0,1,null,null]' && (await A.P(() => document.body.dataset.screen)) === 'practice' && A.errs.length === 0,
+        detail: `Esős nap: ${JSON.stringify(q?.c1?.l)}; Pékség: ${JSON.stringify(JSON.parse(s0.attempt)?.p)}${A.errs.length ? `; ${A.errs.join(' | ')}` : ''}`
+      };
+    });
+    await check('kiadás (a szerver N+1-et ad), a B lap megnyílik: az új verzió hibátlanul fut (keveredésjelző), értesítő és újratöltés nincs (azonos verzió)', async () => {
+      mode = 'N1';
+      B = await prof.tab();
+      await B.goto();
+      const swapped = await A.until(async ([nn, on]) => { const k = await caches.keys(); return k.includes(nn) && !k.includes(on); }, [NEXT_CACHE, CACHE_NAME], 40000);
+      await B.wait(3000);
+      const b = await B.P(() => ({ probe: window.__swProbe, ctrl: !!navigator.serviceWorker.controller, toast: document.getElementById('toast').textContent }));
+      return {
+        ok: swapped && b.probe === NEXT && b.ctrl && !/Új verzió/.test(b.toast) && B.loads === 1 && B.errs.length === 0,
+        detail: `új gyorsítótár: ${swapped}; keveredésjelző: ${b.probe}; B betöltés: ${B.loads}${B.errs.length ? `; ${B.errs.join(' | ')}` : ''}`
+      };
+    });
+    await check('az A lapon (régi verzió, gyakorlókör közben): nincs újratöltés és nincs értesítő; az állapot érintetlen', async () => {
+      await A.wait(1500);
+      const st = await toastState(A);
+      const now = await snap(A);
+      return {
+        ok: A.loads === 1 && !st.shown && (await A.P(() => document.body.dataset.screen)) === 'practice' && JSON.stringify(now) === JSON.stringify(s0) && A.errs.length === 0,
+        detail: `betöltés: ${A.loads}; értesítő: ${st.shown}; állapot azonos: ${JSON.stringify(now) === JSON.stringify(s0)}`
+      };
+    });
+    let runAfterExit = null;
+    await check('a kör elhagyása után (Gyakorlás, a kör mentve) megjelenik az értesítő a Frissítés gombbal, az alsó sáv fölött; 8 s után eltűnik, újratöltés közben sincs', async () => {
+      await click(A, '#screen-practice .practice-top .btn-ghost', 600);
+      runAfterExit = await A.P(k => localStorage.getItem(k), RUN_KEY);
+      const screen = await A.P(() => document.body.dataset.screen);
+      const st = await toastState(A);
+      if (SHOTS) { mkdirSync(SHOTS, { recursive: true }); await A.page.screenshot({ path: path.join(SHOTS, '01b-frissites-ertesito.png') }); }
+      await A.wait(8600);
+      const later = await toastState(A);
+      return {
+        ok: screen === 'dashboard' && !!runAfterExit && st.shown && st.text === 'Új verzió érhető el. Frissítés' && !st.overlap && st.gap >= 8 && !later.shown && A.loads === 1 && A.errs.length === 0,
+        detail: `${screen}: „${st.text}”, az alsó sáv fölött ${st.gap} px; 8,6 s múlva látszik: ${later.shown}; betöltés: ${A.loads}`
+      };
+    });
+    let pos = null;
+    await check('olvasás közben (előtérbe kerülés után sem) nincs értesítő; a könyvtárba visszalépve újra megjelenik', async () => {
+      await rOpen(A, YAMA);
+      await A.P(() => document.dispatchEvent(new Event('visibilitychange'))); // az app előtérbe kerül: újra jár az értesítő
+      await A.wait(300);
+      const inReader = await toastState(A);
+      // A tároló írásai naplózva (a munkamenet-tárban, az újratöltés után is olvasható) és lassítva: a kattintás előtt
+      // indult írás függőben marad (lassú tároló), utána 400 ms. A kilépéskor mentett pozíció így csak akkor kerül a
+      // tárolóba, ha a Frissítés a saját teljes mentését megvárja.
+      await A.P(() => {
+        window.__lfDelay = 600000;
+        sessionStorage.setItem('__swlog', '[]');
+        const log = x => { const l = JSON.parse(sessionStorage.getItem('__swlog') || '[]'); l.push(x); sessionStorage.setItem('__swlog', JSON.stringify(l)); };
+        window.addEventListener('pagehide', e => log(`pagehide:${e.isTrusted ? 'valódi' : 'mentés'}`));
+        const orig = localforage.setItem.bind(localforage);
+        localforage.setItem = (k, v) => { log(`ír:${k}`); return new Promise(r => setTimeout(r, window.__lfDelay)).then(() => orig(k, v)).then(res => { log(`kész:${k}`); return res; }); };
+      });
+      await A.P(() => { const el = document.querySelector('#reader-root .rd-para:nth-child(5)'); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 90); });
+      await A.wait(250); // a görgetés mentése (1 s) előtt lép vissza: a pozíciót a kilépés menti, lassú írással
+      await rBack(A);
+      pos = await A.P(id => { const x = window.appData.japanese.globalStats.reading.texts[id]; return `${x.c}/${x.p}`; }, YAMA);
+      const ok = await A.until(() => document.getElementById('toast').classList.contains('toast-update'), null, 3000);
+      const st = await toastState(A);
+      return { ok: !inReader.shown && ok && st.shown && !st.overlap && pos !== 'c1/p1', detail: `olvasóban: ${inReader.shown}; a könyvtárban: ${st.shown}; a pozíció a memóriában: ${pos}` };
+    });
+    await check('Frissítés hálózat nélkül: előbb a pagehide mentők, a tároló minden írása befejeződik, utána pontosan egy újratöltés; az új verzió a gyorsítótárból indul', async () => {
+      await A.wait(400); // a gomb a beúszás után kattintható
+      await A.P(() => { window.__lfDelay = 400; });
+      await S.stop();
+      await prof.ctx.setOffline(true);
+      const loaded = A.page.waitForEvent('load', { timeout: 30000 });
+      await click(A, '#toast .toast-action', 0);
+      await loaded;
+      await A.ready();
+      await A.wait(2500);
+      const log = await A.P(() => JSON.parse(sessionStorage.getItem('__swlog') || '[]'));
+      const a = await A.P(() => ({ probe: window.__swProbe, nav: performance.getEntriesByType('navigation')[0]?.type, ctrl: !!navigator.serviceWorker.controller }));
+      const names = await cacheNames(A);
+      const real = log.indexOf('pagehide:valódi');
+      const flush = log.indexOf('pagehide:mentés');
+      const pending = log.slice(0, flush).filter(x => x.startsWith('ír:')); // a kilépés függőben lévő írása
+      const writes = log.slice(flush, real).filter(x => x.startsWith('ír:'));
+      const done = log.slice(flush, real).filter(x => x.startsWith('kész:'));
+      return {
+        ok: flush >= 0 && real > flush && log.filter(x => x === 'pagehide:valódi').length === 1 && log.filter(x => x === 'pagehide:mentés').length === 1
+          && pending.includes('ír:lexi_stats') && !log.slice(0, flush).includes('kész:lexi_stats')
+          && ['lexi_words', 'lexi_stats', 'lexi_playlists', 'lexi_settings'].every(k => writes.includes(`ír:${k}`) && done.includes(`kész:${k}`)) && done.length === writes.length
+          && A.loads === 2 && a.nav === 'reload' && a.probe === NEXT && a.ctrl && names.includes(NEXT_CACHE) && !names.includes(CACHE_NAME) && A.errs.length === 0,
+        detail: `napló: ${log.join(' ')}; betöltés: ${A.loads}, ${a.nav}; verzió: ${a.probe}; tárak: ${names.join(', ')}${A.errs.length ? `; ${A.errs.join(' | ')}` : ''}`
+      };
+    });
+    await check('az újratöltés után (hálózat nélkül) megvan: az olvasási pozíció, a félbehagyott próbálkozás (sorrend, válaszok), a gyakorlókör és a V13.177-es eredmény betűre', async () => {
+      const now = await snap(A);
+      const got = await A.P(id => { const x = window.appData.japanese.globalStats.reading?.texts?.[id]; return x ? `${x.c}/${x.p}` : null; }, YAMA);
+      await rOpen(A, PAN);
+      const half = await rState(A);
+      const order = JSON.stringify(JSON.parse(s0.attempt)?.o);
+      return {
+        ok: got === pos && now.ame === s0.ame && now.pan === s0.pan && now.attempt === s0.attempt && now.run === runAfterExit
+          && half.map(x => x.st).join(',') === 'right,wrong,-,-' && JSON.stringify(half.map(x => x.order)) === order && A.errs.length === 0,
+        detail: `pozíció: ${got} (mentve: ${pos}); Esős nap azonos: ${now.ame === s0.ame}; Pékség: ${half.map(x => x.st).join(',')}, sorrend azonos: ${JSON.stringify(half.map(x => x.order)) === order}; kör azonos: ${now.run === runAfterExit}`
+      };
+    });
+    await check('hálózat nélkül még egy hideg indulás: az új verzió a gyorsítótárból', async () => {
+      await A.page.reload({ waitUntil: 'load' });
+      await A.ready();
+      const probe = await A.P(() => window.__swProbe);
+      return { ok: probe === NEXT && A.loads === 3 && A.errs.length === 0, detail: `verzió: ${probe}; betöltés: ${A.loads}` };
+    });
+    await prof.ctx.close();
+
+    // 5. Az import mapet nem ismerő böngésző utánzása: a V(N) service worker alatt a verzió nélküli modulok a régi
+    // gyorsítótárból jönnek, a keveredésjelző elbuktatja az indulást; az új service worker átvétele után a védőháló
+    // pontosan egyszer tölt újra
+    mode = 'N';
+    S = await startServer(0, { transform });
+    SB = `http://127.0.0.1:${S.port}/`;
+    {
+      const old = await swOpen(SB);
+      const p = await old.tab();
+      await p.goto();
+      await p.until(async n => !!navigator.serviceWorker.controller && (await caches.keys()).includes(n), CACHE_NAME, 30000);
+      await check('import map nélküli böngésző a kiadás után: az első betöltés a keveredés miatt elbukik, a védőháló egyszer újratölt, utána az új verzió fut, több újratöltés nincs', async () => {
+        mode = 'N1-old';
+        const startLoads = p.loads;
+        await p.page.reload({ waitUntil: 'load' });
+        const healed = await p.until(n => window.__swProbe === n && typeof window.showScreen === 'function', NEXT, 40000);
+        await p.wait(5000);
+        const st = await p.P(() => ({ key: sessionStorage.getItem('lexi_sw_heal'), probe: window.__swProbe, nav: performance.getEntriesByType('navigation')[0]?.type, map: !!document.querySelector('script[type="importmap"]') }));
+        const loads = p.loads - startLoads;
+        const mixed = p.errs.filter(e => /__swProbe/.test(e));
+        const other = p.errs.filter(e => !/__swProbe/.test(e));
+        return {
+          ok: healed && loads === 2 && st.probe === NEXT && st.key === null && !st.map && mixed.length >= 1 && other.length === 0,
+          detail: `betöltés a kiadás után: ${loads}; fut: ${healed}, verzió: ${st.probe}; kulcs: ${st.key}; a keveredés hibája: ${mixed[0]?.slice(0, 90)}${other.length ? `; más hiba: ${other.join(' | ')}` : ''}`
+        };
+      });
+      await old.ctx.close();
+    }
+    await S.stop();
+  }
+
   /* ── 1. Betöltés ───────────────────────────────────── */
   if (section('betoltes', '1. Betöltés (tiszta profil, service worker)')) {
     const t = await mainTab();
@@ -230,7 +511,17 @@ async function main() {
       return { ok, detail: (await t.P(async () => (await caches.keys()).join(', '))) };
     });
     await check('a tároló (localforage, IndexedDB) működik', () => t.P(() => typeof localforage !== 'undefined' && localforage.driver() === 'asyncStorage'));
+    // V13.178: az átvétel nem tölt újra (az első koppintás nem vész el; részletesen: 1b. csoport)
+    await check('az átvétel után sincs újratöltés: egyetlen betöltés, a lap navigációja „navigate”', async () => ({
+      ok: t.takeover?.controlled === true && t.takeover.loads === 1 && t.takeover.nav === 'navigate',
+      detail: `vezérelt: ${t.takeover?.controlled}, betöltés: ${t.takeover?.loads}, navigáció: ${t.takeover?.nav}`
+    }));
     await t.shot('01-betoltes');
+  }
+
+  /* ── 1b. Service worker (V13.178) ───────────────────── */
+  if (section('sw', '1b. Service worker: első megnyitás, frissítés futás közben, Frissítés hálózat nélkül, régi böngésző')) {
+    await swSection();
   }
 
   /* ── 2. Gyakorlókör ────────────────────────────────── */
