@@ -808,6 +808,8 @@ localForage-kulcsot mindig a `slotKey()`-en át kell használni, és a `PERSONAL
   találkozik a felhőjével (`_fresh`); a V13.177-ről frissülő eszközön nem, mert ott a helyi adat a felhőben is meglehet.
 - **Visszaállító lap** (`recover.html`): az éppen nyitott tárral dolgozik, a gomb és a szöveg a fiók e-mail-címét írja ki
   (`lexi_profiles.labels`). Más fiók mentésének visszatöltése előtt rákérdez.
+- **Belépéskor** a Google mindig megkérdezi a fiókot (`prompt: 'select_account'`, `signInGoogle`). Enélkül egyetlen
+  bejelentkezett Google-fióknál választó nélkül azzal léptetne be, és közös eszközön nem lehetne fiókot váltani.
 - **Kijelentkezéskor** legfeljebb 3 mp-ig vár a feltöltésre; ami nem ért fel, a fiók tárában marad, és a következő belépés viszi fel.
 
 **A „Tudom” állapot** (V13.178). A felhőbe minden olyan szó felkerül, amelynek van bármilyen állapota (`isBlankWord`), a csak

@@ -1426,6 +1426,25 @@ async function main() {
   const inCloud = (cloud, s, i, uid) => cloud.word('japanese', s.ids[i], uid)?.stats.srs?.last === s.today;
 
   if (section('accounts', '3b4. Fiókok elkülönítése és a Tudom állapot szinkronja (V13.178)')) {
+    await check('fiókválasztó: ha a böngészőben csak az egyik Google-fiók van bejelentkezve, belépéskor akkor is választható a másik', async () => {
+      const cloud = createCloud();
+      return world(async w => {
+        const page = await w.tab(), s = await seed(page), bad = [];
+        bad.push(await rate(page, s.ids[0]));
+        await eventually(() => inCloud(cloud, s, 0, 'proba'));
+        await signOut(page);
+        await page.evaluate(u => localStorage.setItem('proba_google', JSON.stringify(u)), A);
+        await signIn(page, B).catch(() => {});
+        const email = await page.evaluate(() => document.getElementById('user-menu-email').textContent);
+        if (email !== B.email) return `a választott ${B.email} helyett ez lépett be: ${email}`;
+        bad.push(empty(await personal(page), 'a második fiók'));
+        await signOut(page);
+        await signIn(page, A);
+        bad.push(expectRated(await look2(page, s), [0], 1, 'vissza az első fiókba'));
+        return done(bad, `${B.email}, majd ${A.email}`);
+      }, { cloud });
+    });
+
     await check('két fiók egy eszközön: egyik sem látja és nem tölti fel a másik haladását, felváltva is', async () => {
       const cloud = createCloud();
       return world(async w => {

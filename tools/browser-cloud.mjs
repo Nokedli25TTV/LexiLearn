@@ -4,7 +4,9 @@
 // más írta, elölről fut. cloud.offline = true: minden kérés elbukik. cloud.block: a feltöltések nem jutnak el (a lap
 // bezárása a feltöltés előtt).
 // Fiókok: a bejelentkezés a profil localStorage-ában él (proba_auth), minden ablak látja, és újratöltés után is megvan, mint
-// a valódi SDK-nál. A Google-ablak helyett a window.__nextUser lép be. Más fiók mappáját (users/<uid>/) a csonk elutasítja,
+// a valódi SDK-nál. A Google-ablak helyett a window.__nextUser lép be
+// (akit a felhasználó a fiókválasztóban kiválaszt). proba_google: az egyetlen fiók, amely a böngészőben a Google-nál be van
+// jelentkezve; ha az app nem kéri a fiókválasztót, a valódihoz hasonlóan kérdés nélkül ez lép be. Más fiók mappáját (users/<uid>/) a csonk elutasítja,
 // ahogy a valódi szabályok; ezeket a cloud.denied számolja. cloud.dbOffline: csak az adatbázis nem érhető el.
 const URL_BASE = 'https://firestore.googleapis.com/lexi-proba/';
 const SDK = {
@@ -15,8 +17,8 @@ const SDK = {
     const auth = window.__auth = { get currentUser() { return user; } };
     const set = next => { user = next; cbs.forEach(cb => setTimeout(() => cb(user), 0)); };
     window.addEventListener('storage', e => { if (e.key === KEY) set(read()); });
-    export const getAuth = () => auth; export class GoogleAuthProvider {}
-    export async function signInWithPopup() { const next = window.__nextUser; if (!next) throw new Error('próba'); localStorage.setItem(KEY, JSON.stringify(next)); set(next); return { user: next }; }
+    export const getAuth = () => auth; export class GoogleAuthProvider { params = {}; setCustomParameters(p) { this.params = p; return this; } }
+    export async function signInWithPopup(a, provider) { const only = JSON.parse(localStorage.getItem('proba_google') || 'null'), next = only && provider?.params?.prompt !== 'select_account' ? only : window.__nextUser; if (!next) throw new Error('próba'); localStorage.setItem(KEY, JSON.stringify(next)); set(next); return { user: next }; }
     export async function signOut() { localStorage.setItem(KEY, 'null'); set(null); }
     export function onAuthStateChanged(a, cb) { cbs.push(cb); setTimeout(() => cb(user), 0); return () => {}; }`,
   // A writeBatch-et az app már nem használja: a V13.177-es kód is lefuttatható vele (összehasonlításhoz)

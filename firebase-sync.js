@@ -143,6 +143,8 @@ async function signInGoogle() {
   }
   _signInAsked = true;
   const provider = new GoogleAuthProvider();
+  // V13.178: mindig jöjjön a fiókválasztó; enélkül a Google az egyetlen bejelentkezett fiókkal kérdés nélkül beléptet
+  provider.setCustomParameters({ prompt: 'select_account' });
   try {
     const result = await signInWithPopup(_auth, provider);
     return result.user;
