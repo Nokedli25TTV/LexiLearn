@@ -1,0 +1,13 @@
+rules_version = '2';
+// LexiLearn: a Firestore hozzáférési szabályai. Ez a fájl a szabályok nyilvántartása és a próbájuk alapja
+// (npm run check:rules); önmagában semmit sem élesít. Az éles szabály a Firebase Console-ban van
+// (Firestore Database → Rules): ha ott változik valami, itt is át kell vezetni. Részletek: docs/BIZTONSAG.md
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Csak a bejelentkezett felhasználó, csak a saját UID-ja alatt. Az e-mail-cím sehol sem számít.
+    match /users/{userId}/data/{docId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    // Minden más út tiltva (ami nincs engedélyezve, az a Firestore-ban tilos)
+  }
+}

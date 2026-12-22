@@ -185,7 +185,7 @@ function practiceInspected() {
 function dailyDetailRow(key, entry) {
   const answers = (entry?.a || 0) + (entry?.k || 0) + (entry?.g || 0);
   return `<li class="inspect-row inspect-day-row">
-    <div class="inspect-row-main"><b>${escHtml(fmtDayLong(key))}</b><span class="inspect-meta">${answers} válasz · ${entry?.n || 0} új szó</span></div>
+    <div class="inspect-row-main"><b>${escHtml(fmtDayLong(key))}</b><span class="inspect-meta">${escHtml(answers)} válasz · ${escHtml(entry?.n || 0)} új szó</span></div>
     <span class="inspect-side">${fmtDuration(entry?.s || 0)}</span>
   </li>`;
 }

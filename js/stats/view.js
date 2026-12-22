@@ -256,7 +256,7 @@ function renderRetention(idx) {
     const v = pct(p, n);
     return `<div class="ret-row${total ? ' is-total' : ''}">
       <div class="ret-head"><span class="ret-name">${label}</span><span class="ret-val">${v === null ? '–' : `${v}%`}</span></div>
-      <div class="ret-bar" role="img" aria-label="${label}: ${v === null ? 'még nincs adat' : `${v}%, ${n} ismétlésből`}; cél ${target}%"><i style="--p:${v === null ? 0 : v / 100}"></i><b style="--p:${RETENTION_TARGET}"></b></div>
+      <div class="ret-bar" role="img" aria-label="${label}: ${v === null ? 'még nincs adat' : `${v}%, ${escHtml(n)} ismétlésből`}; cél ${target}%"><i style="--p:${v === null ? 0 : v / 100}"></i><b style="--p:${RETENTION_TARGET}"></b></div>
       <span class="ret-count">${n ? `${fmtNum(p)} / ${fmtNum(n)} elsőre` : 'Még nincs ilyen ismétlés'}</span>
     </div>`;
   }).join('')}</div>
@@ -538,8 +538,8 @@ function renderStatsDetails() {
     return `
       <div class="hist-row">
         <div><span class="hist-date">${escHtml(h.date)}</span>
-          <span class="hist-score">${h.correct} helyes · ${h.wrong} hibás</span>${learnedLine(h)}</div>
-        <span class="hist-meta">${h.rounds} kör${h.partial ? ' · félbehagyva' : ''} · ${mins > 0 ? `${mins} p ${secs} mp` : `${secs} mp`}</span>
+          <span class="hist-score">${escHtml(h.correct)} helyes · ${escHtml(h.wrong)} hibás</span>${learnedLine(h)}</div>
+        <span class="hist-meta">${escHtml(h.rounds)} kör${h.partial ? ' · félbehagyva' : ''} · ${mins > 0 ? `${mins} p ${secs} mp` : `${secs} mp`}</span>
       </div>`;
   }).join(''));
 

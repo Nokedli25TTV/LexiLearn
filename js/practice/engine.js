@@ -4,7 +4,7 @@ import { JAPANESE_SENTENCES, english_sentences2 } from '../core/data.js';
 import { todayKey } from '../core/dates.js';
 import { currentMode, diffOrder, isCharMode, state, unitOf } from '../core/state.js';
 import { saveStats, saveWords } from '../core/storage.js';
-import { escHtml, escRegex, jsArg, optionAttrs, shuffle } from '../core/util.js';
+import { escHtml, escRegex, jsArg, jsStr, optionAttrs, shuffle } from '../core/util.js';
 import { checkDailyReset, renderDailyQuests, updateQuestProgress } from '../features/quests.js';
 import { getPracticeOptions, practiceTypesFor } from '../library/dock.js';
 import { statusFilter } from '../library/filters.js';
@@ -346,7 +346,7 @@ function showQuestion() {
       </div>
       
       <div class="options-grid" style="margin-top: 25px;">
-        ${options.map(opt => `<button ${optionAttrs(opt)} onclick="checkSentenceAnswer(this, '${escHtml(opt)}')">${escHtml(opt)}</button>`).join('')}
+        ${options.map(opt => `<button ${optionAttrs(opt)} onclick="checkSentenceAnswer(this, ${jsStr(opt)})">${escHtml(opt)}</button>`).join('')}
       </div>
       <button class="dont-know" onclick="checkSentenceAnswer(null, null)">Nem tudom</button>
     `;
@@ -360,16 +360,16 @@ function showQuestion() {
       ${isJapanMode && isEnHu ? '<div id="reveal-text" class="reveal-text"></div>' : ''}
       <div class="q-tools">
         ${isJapanMode && isEnHu ? `
-          <button class="eye-btn" onclick="toggleEye('${word.id}')" title="Olvasat felfedése" aria-label="Olvasat felfedése"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+          <button class="eye-btn" onclick="toggleEye(${jsStr(word.id)})" title="Olvasat felfedése" aria-label="Olvasat felfedése"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
         ` : ''}
         <button class="speak-btn" id="speak-btn" onclick="speakQuestionWord()" aria-label="Kiejtés">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
         </button>
       </div>
       <div class="options-grid">
-        ${options.map(opt => `<button ${optionAttrs(opt)} onclick="checkAnswer(this,'${escHtml(opt)}','${escHtml(correctText)}')">${escHtml(opt)}</button>`).join('')}
+        ${options.map(opt => `<button ${optionAttrs(opt)} onclick="checkAnswer(this,${jsStr(opt)},${jsStr(correctText)})">${escHtml(opt)}</button>`).join('')}
       </div>
-      <button class="dont-know" onclick="checkAnswer(null,null,'${escHtml(correctText)}')">Nem tudom</button>
+      <button class="dont-know" onclick="checkAnswer(null,null,${jsStr(correctText)})">Nem tudom</button>
     `;
   }
   else if (p.type === 'listening') {
@@ -388,9 +388,9 @@ function showQuestion() {
         <div class="listen-word" id="listen-word" aria-live="polite"></div>
       </div>
       <div class="options-grid">
-        ${options.map(opt => `<button ${optionAttrs(opt)} onclick="checkAnswer(this,'${escHtml(opt)}','${escHtml(word.hu)}')">${escHtml(opt)}</button>`).join('')}
+        ${options.map(opt => `<button ${optionAttrs(opt)} onclick="checkAnswer(this,${jsStr(opt)},${jsStr(word.hu)})">${escHtml(opt)}</button>`).join('')}
       </div>
-      <button class="dont-know" onclick="checkAnswer(null,null,'${escHtml(word.hu)}')">Nem tudom</button>
+      <button class="dont-know" onclick="checkAnswer(null,null,${jsStr(word.hu)})">Nem tudom</button>
     `;
   }
   else if (p.type === 'sentenceBuild') {
@@ -493,8 +493,8 @@ function showQuestion() {
       <div class="q-word" style="margin-bottom:26px;">${escHtml(questionText)}</div>
       <div style="margin-bottom: 20px;"><input type="text" id="hardcore-input" class="search-input" placeholder="${placeholderText}" autocomplete="off" autocapitalize="off" spellcheck="false" style="text-align:center; font-size:18px; padding: 14px; border-width: 3px;">
         ${isJapanMode && !isEnHu ? '<div class="kana-preview" id="kana-preview" aria-live="polite"></div>' : ''}</div>
-      <button class="btn btn-primary btn-lg" style="width:100%; justify-content:center; margin-bottom: 10px;" onclick="checkHardcoreAnswer('${word.id}')">Ellenőrzés</button>
-      <button class="dont-know" onclick="revealHardcoreAnswer('${word.id}')">Nem tudom</button>
+      <button class="btn btn-primary btn-lg" style="width:100%; justify-content:center; margin-bottom: 10px;" onclick="checkHardcoreAnswer(${jsStr(word.id)})">Ellenőrzés</button>
+      <button class="dont-know" onclick="revealHardcoreAnswer(${jsStr(word.id)})">Nem tudom</button>
       <div id="hardcore-feedback" style="margin-top: 16px; font-weight: 800; font-size: 16px; display:none;"></div>
     `;
   }
@@ -502,8 +502,8 @@ function showQuestion() {
   const qArea = document.getElementById('question-area');
   if (qArea) {
     const bookmarkBtnHtml = `
-      <button class="bookmark-btn ${word.bookmarked ? 'bookmarked' : ''}" id="bookmark-btn-${word.id}"
-              onclick="event.stopPropagation(); toggleBookmark('${word.id}')"
+      <button class="bookmark-btn ${word.bookmarked ? 'bookmarked' : ''}" id="bookmark-btn-${escHtml(word.id)}"
+              onclick="event.stopPropagation(); toggleBookmark(${jsStr(word.id)})"
               title="${word.bookmarked ? 'Eltávolítás a Fókusz Listából' : 'Hozzáadás a Fókusz Listához'}">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
@@ -514,8 +514,8 @@ function showQuestion() {
     // V13.17: zászló – a nehéz szó a saját leckéjének fókusz listájába kerül
     const focusTitle = hasLessonFocus() ? escHtml(lessonFocusTitle(word)) : '';
     const lessonFocusBtnHtml = focusTitle ? `
-      <button class="bookmark-btn lesson-focus-btn ${word.lessonFocus ? 'is-on' : ''}" id="lesson-focus-btn-${word.id}"
-              onclick="event.stopPropagation(); toggleLessonFocus('${word.id}')"
+      <button class="bookmark-btn lesson-focus-btn ${word.lessonFocus ? 'is-on' : ''}" id="lesson-focus-btn-${escHtml(word.id)}"
+              onclick="event.stopPropagation(); toggleLessonFocus(${jsStr(word.id)})"
               aria-pressed="${!!word.lessonFocus}" aria-label="${focusTitle}" title="${focusTitle}">${UI_ICONS.flag}</button>` : '';
 
     qArea.innerHTML = `
@@ -524,7 +524,7 @@ function showQuestion() {
         <div class="q-hint" style="display:flex; justify-content:center; align-items:center; margin-bottom:14px;">
           <span style="letter-spacing:0.1em; color:var(--text-3); font-weight:800; font-size:11px; text-transform:uppercase;">${hintText}</span>
           <span style="margin: 0 8px; color: var(--border);">|</span>
-          <span class="diff-pill d${word.diff}" style="font-size:11px; padding:2px 8px;">${word.diff}</span>
+          <span class="diff-pill d${escHtml(word.diff)}" style="font-size:11px; padding:2px 8px;">${escHtml(word.diff)}</span>
         </div>
         ${p.type !== 'flashcard3d' && counterTagHtml(word) ? `<div class="q-note">${counterTagHtml(word)}</div>` : ''}
         ${contentHtml}
@@ -696,7 +696,7 @@ function checkSentenceAnswer(btn, chosen) {
     if(qCard) qCard.classList.add('bounce'); 
     if(blankSpace) {
       blankSpace.classList.add('filled');
-      blankSpace.innerHTML = isEnHu ? sObj.correctAnswer : word.hu;
+      blankSpace.innerHTML = isEnHu ? sObj.correctAnswer : escHtml(word.hu);
     }
   } else {
     if (btn) btn.classList.add('wrong');
@@ -705,7 +705,7 @@ function checkSentenceAnswer(btn, chosen) {
     if(blankSpace) {
       blankSpace.style.borderBottomColor = 'var(--error)';
       blankSpace.style.color = 'var(--error)';
-      blankSpace.innerHTML = isEnHu ? sObj.correctAnswer : word.hu;
+      blankSpace.innerHTML = isEnHu ? sObj.correctAnswer : escHtml(word.hu);
     }
   }
 
@@ -831,12 +831,12 @@ function toggleEye(wordId) {
   
   if (currentMode === 'japanese') {
     if (eyeState > 1) eyeState = 0;
-    rt.innerHTML = eyeState === 1 ? `<span style="color:var(--primary-h)">${word.romaji}</span>` : '';
+    rt.innerHTML = eyeState === 1 ? `<span style="color:var(--primary-h)">${escHtml(word.romaji)}</span>` : '';
   } else if (isCharMode()) {
     if (eyeState > 2) eyeState = 0;
     if (eyeState === 0) rt.innerHTML = '';
-    if (eyeState === 1) rt.innerHTML = `<span style="color:var(--primary-h)">On: ${word.onyomi} | Kun: ${word.kunyomi}</span>`;
-    if (eyeState === 2) rt.innerHTML = `<span style="color:var(--primary-h)">On: ${word.onyomi} | Kun: ${word.kunyomi}</span><br><span style="font-size:13px;color:var(--text-3)">${word.romaji}</span>`;
+    if (eyeState === 1) rt.innerHTML = `<span style="color:var(--primary-h)">On: ${escHtml(word.onyomi)} | Kun: ${escHtml(word.kunyomi)}</span>`;
+    if (eyeState === 2) rt.innerHTML = `<span style="color:var(--primary-h)">On: ${escHtml(word.onyomi)} | Kun: ${escHtml(word.kunyomi)}</span><br><span style="font-size:13px;color:var(--text-3)">${escHtml(word.romaji)}</span>`;
   }
 }
 

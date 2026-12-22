@@ -1,0 +1,78 @@
+// V13.178: a betöltött mentésfájl ellenőrzése (js/core/backup.js). Ami nem LexiLearn-mentés, az nem használható; a hibás
+// részek kimaradnak; az ép mentés viszont betűre ugyanaz marad.
+import { describe, expect, it } from 'vitest';
+import { LIMITS, readBackup } from '../../js/core/backup.js';
+
+const card = { due: '2026-09-29', s: 5, d: 5, last: '2026-09-14', reps: 3, lapses: 1 };
+const word = (id, more) => ({ id, en: 'inu', hu: 'kutya', romaji: 'inu', tags: ['állat'], diff: 'N5', lesson: ['3', 4], bookmarked: true, stats: { streak: 2, totalCorrect: 5, totalWrong: 1, lastAttempt: 100, learnedAt: '2026-09-01', srs: card, srsRev: card }, ...more });
+const file = more => ({
+  _format: 'lexilearn_v10_5',
+  words: { japanese: [word('a'), word('b')] },
+  stats: { japanese: { globalStats: { totalSessions: 2, sessionHistory: [{ date: '2026. 09. 01. 10:00:00', correct: 3, wrong: 1, rounds: 1, duration: 60 }], studyDays: { '2026-09-01': true }, daily: { '2026-09-01': { a: 5, c: 4 } }, grammarRead: { 'l1:て-alak': true } }, dailyQuests: { date: '2026-09-01', list: [{ id: 'q1', type: 'solve', target: 5, progress: 1, title: 'Feladat' }] } } },
+  playlists: { japanese: [{ id: 'p1', name: 'Saját', wordIds: ['a'] }] },
+  settings: { lastMode: 'japanese', theme: 'dark', uiVersion: 13, japanese: { direction: 'hu-en', filters: { diff: ['N5'], lesson: 'all', search: '' }, selectedIds: ['a'], practiceOptions: { type: 'classic', count: 10 } } },
+  ...more
+});
+const read = o => readBackup(typeof o === 'string' ? o : JSON.stringify(o));
+
+describe('ép mentés', () => {
+  it('változatlanul jön vissza', () => {
+    const src = file(), r = read(src);
+    const { _format, ...data } = src;
+    expect(r).toEqual({ format: 'split', data, account: '', dropped: 0 });
+  });
+  it('a visszaállító lap fájlja és a régi, egy objektumos mentés is jó', () => {
+    const { words, stats, playlists, settings } = file();
+    const rec = read({ _format: 'lexilearn_recovery', _account: 'x', lexi_words: words, lexi_stats: stats, lexi_playlists: playlists, lexi_settings: settings });
+    expect(rec).toMatchObject({ format: 'split', account: 'x', data: { words, stats, playlists, settings } });
+    const old = { lastMode: 'japanese', japanese: { words: words.japanese, playlists: playlists.japanese, ...stats.japanese, direction: 'hu-en' } };
+    for (const f of [old, { _format: 'lexilearn_recovery', localStorage_v5: old }]) {
+      const r = read(f);
+      expect(r.format).toBe('monolith');
+      expect(r.data.lastMode).toBe('japanese');
+      expect(r.data.japanese).toMatchObject({ words: words.japanese, playlists: playlists.japanese, ...stats.japanese, direction: 'hu-en' });
+    }
+  });
+});
+
+describe('nem használható fájl: null, semmit sem szabad írni', () => {
+  const bad = {
+    'nem JSON': 'LexiLearn', üres: '', null: 'null', szám: '5', lista: '[]', 'üres objektum': '{}', 'idegen JSON': { name: 'valami', items: [1] },
+    'csak a jelölés': { _format: 'lexilearn_v10_5' }, 'csak statisztika': file({ words: undefined }), 'szavak nélkül': file({ words: { japanese: [] } }),
+    'a szavak szövegként': file({ words: { japanese: 'abc' } }), 'egy mód szavai hibásak': file({ words: { japanese: [word('a')], english: 'x' } }),
+    'a statisztika szövegként': file({ stats: 'y' }), 'visszaállító fájl adat nélkül': { _format: 'lexilearn_recovery', lexi_words: null }, 'csupa hibás szó': file({ words: { japanese: [null, 5, {}] } })
+  };
+  it.each(Object.entries(bad))('%s', (name, f) => { expect(read(f)).toBeNull(); });
+  it('a határnál nagyobb fájl', () => { expect(readBackup(' '.repeat(LIMITS.file + 1))).toBeNull(); });
+});
+
+describe('hibás részek', () => {
+  it('a hibás szó kimarad, és meg is számolja; a hiányzó statisztika pótlódik', () => {
+    const r = read(file({ words: { japanese: [word('a'), null, 5, {}, { id: 'x', en: 'x' }, { id: 7, en: 'y', hu: 9, stats: 'z', tags: 'w' }] } }));
+    expect(r.dropped).toBe(3);
+    expect(r.data.words.japanese.map(w => w.id)).toEqual(['a', 'x', '7']);
+    expect(r.data.words.japanese[1]).toMatchObject({ hu: '', tags: [], stats: { streak: 0, totalCorrect: 0, totalWrong: 0, lastAttempt: null } });
+  });
+  it('a rossz típusú számok, dátumok és kártyák nem jutnak tovább', () => {
+    const w = read(file({ words: { japanese: [word('a', { diff: '"><b>', stats: { streak: '<b>', totalCorrect: '4', totalWrong: -2, lastAttempt: 'x', learnedAt: '<img>', srs: { ...card, s: 'x' }, srsRev: { ...card, due: '"' } } })] } })).data.words.japanese[0];
+    expect(w.diff).toBe('');
+    expect(w.stats).toEqual({ streak: 0, totalCorrect: 4, totalWrong: 0, lastAttempt: null });
+    const g = read(file({ stats: { japanese: { globalStats: { totalSessions: '<b>', sessionHistory: 'x', studyDays: [1], daily: { '<b>': { a: 1 }, '2026-09-01': { a: '<b>' } } }, dailyQuests: { date: 5 } } } })).data.stats.japanese;
+    expect(g).toEqual({ globalStats: { sessionHistory: [], studyDays: {}, daily: { '2026-09-01': { a: 0 } } }, dailyQuests: { date: '', list: [] } });
+  });
+  it('a szövegek hossza korlátos', () => {
+    const w = read(file({ words: { japanese: [word('a', { hu: 'x'.repeat(1e5) })] } })).data.words.japanese[0];
+    expect(w.hu).toHaveLength(LIMITS.text);
+  });
+  it('a __proto__, constructor és prototype mező sehol sem jut tovább', () => {
+    const p = '"__proto__":{"polluted":1},"constructor":{"prototype":{"polluted":1}},"prototype":{"polluted":1},';
+    const text = JSON.stringify(file()).replace(/\{(?=")/g, `{${p}`);
+    const r = read(text), bad = [];
+    const visit = (v, at) => { if (!v || typeof v !== 'object') return; Object.keys(v).forEach(k => { if (['__proto__', 'constructor', 'prototype', 'polluted'].includes(k)) bad.push(`${at}.${k}`); visit(v[k], `${at}.${k}`); }); if (!Array.isArray(v) && Object.getPrototypeOf(v) !== Object.prototype) bad.push(`${at}: idegen prototípus`); };
+    visit(r.data, 'data');
+    expect(bad).toEqual([]);
+    expect({}.polluted).toBeUndefined();
+    const { _format, ...data } = file();
+    expect(r.data).toEqual(data);
+  });
+});

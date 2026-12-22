@@ -3,6 +3,9 @@
 
 // Érték biztonságos átadása inline onclick-nek (idézőjelek, aposztrófok is)
 const jsArg = v => escHtml(JSON.stringify(v));
+// V13.178: szöveg egyszeres idézőjelben az inline onclick-ben. Az escHtml ide önmagában kevés: a böngésző előbb a HTML-t
+// bontja ki, utána olvassa kódként, így egy aposztróf (don't) lezárná a szöveget, és ami utána áll, kódként futna.
+const jsStr = v => `'${escHtml(String(v).replace(/[\\']/g, '\\$&').replace(/[\n\r\u2028\u2029]/g, ' '))}'`;
 function shuffle(arr) { const a=[...arr]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function escHtml(str) { return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function escRegex(str) { return String(str).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
@@ -41,4 +44,4 @@ function optionAttrs(text) {
   return `class="opt-btn${[...s].length === 1 ? ' opt-char' : ''}" lang="ja"`;
 }
 
-export { az, downloadText, escHtml, escRegex, japaneseBackLine, jsArg, optionAttrs, shuffle };
+export { az, downloadText, escHtml, escRegex, japaneseBackLine, jsArg, jsStr, optionAttrs, shuffle };

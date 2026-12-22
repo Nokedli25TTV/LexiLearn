@@ -10,7 +10,9 @@ const SEPARATORS = /\s*(?:[,;/]|\s(?:vagy|or)\s)\s*/;
 const JAPANESE = /[぀-ヿ㐀-鿿]/;
 
 const stripAccents = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
-const dropNotes = s => String(s || '').replace(/\([^)]*\)|\[[^\]]*\]/g, ' ');
+// V13.178: a hossz korlátos: egy beillesztett, több tízezer jeles szövegen a kifejezés percekre lefagyasztaná az appot
+const MAX_LENGTH = 1000;
+const dropNotes = s => String(s || '').slice(0, MAX_LENGTH).replace(/\([^)]*\)|\[[^\]]*\]/g, ' ');
 
 function normalizeText(s, lang = 'hu') {
   const t = stripAccents(dropNotes(s).toLowerCase()).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();

@@ -97,8 +97,8 @@ function renderHome() {
   }
   const source = document.getElementById('goal-source');
   if (source) {
-    source.innerHTML = (revTarget > 0 ? `<span><b>${revDone} / ${revTarget}</b> ismétlés</span> · ` : '') +
-      `<span><b>${newDone} / ${goal}</b> új ${unit}</span>`;
+    source.innerHTML = (revTarget > 0 ? `<span><b>${escHtml(revDone)} / ${escHtml(revTarget)}</b> ismétlés</span> · ` : '') +
+      `<span><b>${escHtml(newDone)} / ${escHtml(goal)}</b> új ${unit}</span>`;
   }
   renderCurrentLesson();
   renderPathHome(); // V13.163: a tanulási út kártyája (japán módban)

@@ -1,6 +1,7 @@
 // LexiLearn – features/import-export.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
 import { currentMode, state } from '../core/state.js';
+import { LIMITS, readBackup } from '../core/backup.js';
 import { replaceLocal, setSharedPart, withoutMark } from '../core/local-store.js';
 import { slotKey } from '../core/profile.js';
 import { _migrateMonolithToSplit, saveWords, stableWordId } from '../core/storage.js';
@@ -45,8 +46,11 @@ function importData(event) {
   const reader = new FileReader();
   reader.onload = async function(e) {
     try {
-      const parsed = JSON.parse(e.target.result);
-      if (parsed._format === 'lexilearn_v10_5') {
+      // V13.178: előbb az egész fájl ellenőrzése (core/backup.js); ami nem LexiLearn-mentés, az semmit sem ír felül
+      const backup = readBackup(e.target.result);
+      if (!backup) { showToast('Ez nem érvényes mentésfájl. A haladásod nem változott.'); return; }
+      const parsed = backup.data;
+      if (backup.format === 'split') {
         // Új split-formátum: közvetlen visszaírás a 4 kulcsba
         await Promise.all([
           replaceLocal(parsed),
@@ -57,10 +61,11 @@ function importData(event) {
         // Régi monolit formátum: migráció menet közben
         await setSharedPart(await _migrateMonolithToSplit(parsed));
       }
-      showToast('Adatok betöltve, újraindítás…');
+      showToast(backup.dropped ? `Adatok betöltve, ${backup.dropped} hibás szó kimaradt. Újraindítás…` : 'Adatok betöltve, újraindítás…');
       setTimeout(() => location.reload(), 1500);
     } catch(err) {
-      showToast('Ez nem érvényes mentésfájl.');
+      console.warn('[LexiLearn] Mentés betöltése:', err);
+      showToast('A mentés betöltése nem sikerült.');
     }
   };
   reader.readAsText(file);
@@ -82,8 +87,14 @@ function openImportModal() {
 function doImport() {
   const text = document.getElementById('import-textarea').value.trim();
   if (!text) return;
-  let added = 0;
-  text.split('\n').filter(l=>l.trim()).forEach(line=>{
+  // V13.178: korlátos sorszám és hossz; a meglévő szavak halmazban (soronkénti keresésnél egy hosszú lista lefagyasztotta az appot)
+  const rows = text.split('\n').filter(l => l.trim());
+  if (rows.length > LIMITS.rows) { showToast(`Egyszerre legfeljebb ${LIMITS.rows} sor importálható.`); return; }
+  const known = new Set(state.words.map(w => w.en.toLowerCase()));
+  const isNew = en => { const k = en.toLowerCase(); if (known.has(k)) return false; known.add(k); return true; };
+  let added = 0, tooLong = 0;
+  rows.forEach(line=>{
+    if (line.length > LIMITS.text || line.split(',')[0].length > LIMITS.name) { tooLong++; return; }
     const parts = line.split(',').map(p=>p.trim().replace(/^"|"$/g,''));
     if (parts.length < 2) return;
     
@@ -91,18 +102,19 @@ function doImport() {
       const [en, hu, tagsStr, diffStr] = parts;
       if (!en||!hu) return;
       const tags = tagsStr ? tagsStr.split(/[,;]/).map(t=>t.trim().toLowerCase()).filter(Boolean) : [];
-      if (state.words.some(w=>w.en.toLowerCase()===en.toLowerCase())) return;
+      if (!isNew(en)) return;
       state.words.push({ id: stableWordId('en_imp', en), en, hu, tags, diff: migrateDiff(diffStr || 'B2'), syn:'', sentence:'', bookmarked:false, stats:{streak:0,totalCorrect:0,totalWrong:0,lastAttempt:null} });
     } else {
       const [en, hu, romaji, tagsStr, diffStr] = parts;
       if (!en||!hu) return;
       const tags = tagsStr ? tagsStr.split(/[,;]/).map(t=>t.trim().toLowerCase()).filter(Boolean) : [];
-      if (state.words.some(w=>w.en.toLowerCase()===en.toLowerCase())) return;
+      if (!isNew(en)) return;
       state.words.push({ id: stableWordId('jp_imp', en), en, hu, romaji: romaji || '', tags, diff: migrateDiff(diffStr || 'N5'), sentence:'', bookmarked:false, stats:{streak:0,totalCorrect:0,totalWrong:0,lastAttempt:null} });
     }
     added++;
   });
-  saveWords(); closeModal('import-modal'); renderDashboard(); showToast(added+' elem importálva');
+  saveWords(); closeModal('import-modal'); renderDashboard();
+  showToast(added + ' elem importálva' + (tooLong ? `, ${tooLong} túl hosszú sor kimaradt` : ''));
 }
 
 function openAddModal() {
@@ -163,6 +175,8 @@ function doAddWord() {
   const sentence = sentInput ? sentInput.value.trim() : '';
 
   if (!en || !hu) { showToast('Az első két mezőt ki kell tölteni.'); return; }
+
+  if (en.length > LIMITS.name || [hu, tagsRaw, synOrRomaji, sentence].some(t => t.length > LIMITS.text)) { showToast('Túl hosszú szöveg.'); return; }
 
   const tags = tagsRaw ? tagsRaw.split(',').map(t=>t.trim().toLowerCase()).filter(Boolean) : [];
 

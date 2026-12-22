@@ -80,6 +80,7 @@ const slotReady = localforage.getItem('lexi_profiles').then(rec => {
 // Az app belső jelei nem tartoznak a mentéshez
 const clean = v => { if (!v || typeof v !== 'object') return v; const { _cloud, _fresh, _adopted, ...rest } = v; return rest; };
 const log = document.getElementById('log');
+const esc = v => String(v).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`); // a tárolt adat sosem kerülhet nyersen a lapba
 
 function addLog(msg, type='') {
   const span = document.createElement('span');
@@ -124,7 +125,7 @@ async function runDiagnostic() {
     try {
       const parsed = JSON.parse(lsRaw);
       const wc = countWordsInMonolit(parsed);
-      lsRow.innerHTML = `<span class="key-name">localStorage: lexilearn_v5</span><span class="key-info">⚠️ RÉGI ADAT TALÁLHATÓ ITT – ${bytesOf(lsRaw)} – kb. ${wc} szó</span><span class="badge badge-old">RÉGI</span>`;
+      lsRow.innerHTML = `<span class="key-name">localStorage: lexilearn_v5</span><span class="key-info">⚠️ RÉGI ADAT TALÁLHATÓ ITT – ${bytesOf(lsRaw)} – kb. ${esc(wc)} szó</span><span class="badge badge-old">RÉGI</span>`;
       addLog(`⚠️  localStorage: lexilearn_v5 → ${bytesOf(lsRaw)}, ~${wc} szó`, 'warn');
     } catch(e) { lsRow.innerHTML = `<span class="key-name">localStorage: lexilearn_v5</span><span class="badge badge-empty">HIBÁS JSON</span>`; }
   } else {
@@ -171,7 +172,7 @@ async function runDiagnostic() {
           addLog(`⚠️  lexilearn_v5 (régi formátum) → ${info}${extra}`, 'warn');
         }
 
-        row.innerHTML = `<span class="key-name">IndexedDB: ${key}</span><span class="key-info">${info}${extra}</span><span class="badge badge-ok">VAN ADAT</span>`;
+        row.innerHTML = `<span class="key-name">IndexedDB: ${key}</span><span class="key-info">${esc(info + extra)}</span><span class="badge badge-ok">VAN ADAT</span>`;
       } else {
         row.innerHTML = `<span class="key-name">IndexedDB: ${key}</span><span class="key-info">Üres</span><span class="badge badge-empty">ÜRES</span>`;
         addLog(`❌ ${key} → ÜRES`, 'err');
@@ -227,27 +228,21 @@ async function importFromFile(event) {
   const reader = new FileReader();
   reader.onload = async (e) => {
     try {
-      const data = JSON.parse(e.target.result);
-      addLog('JSON feldolgozva. Formátum: ' + (data._format || 'ismeretlen'), 'info');
+      // V13.178: ugyanaz az ellenőrzés, mint az appban (js/core/backup.js): ami nem LexiLearn-mentés, az semmit sem ír felül
+      const { readBackup } = await import('./js/core/backup.js');
+      const backup = readBackup(e.target.result);
+      if (!backup) { addLog('❌ Ez nem érvényes LexiLearn-mentés. Semmi sem változott.', 'err'); return; }
+      addLog(`A mentés rendben. Formátum: ${backup.format === 'split' ? 'mostani' : 'régi, átalakítással'}`, 'info');
+      if (backup.dropped) addLog(`${backup.dropped} hibás szó kimarad.`, 'warn');
       await slotReady;
       // Más fiók mentése: csak kifejezett jóváhagyással, hogy két fiók haladása ne keveredjen
-      if (data._account && data._account !== account && !confirm(`Ez a mentés egy másik fiókból való: ${data._account}. Most ez van nyitva: ${who()}. A visszatöltés ennek a haladását cseréli le. Folytatod?`)) {
+      if (backup.account && backup.account !== account && !confirm(`Ez a mentés egy másik fiókból való: ${backup.account}. Most ez van nyitva: ${who()}. A visszatöltés ennek a haladását cseréli le. Folytatod?`)) {
         addLog('A visszatöltés elmaradt, semmi sem változott.', 'warn');
         return;
       }
-
-      if (data._format === 'lexilearn_recovery') {
-        // Recovery formátum – a legjobb elérhető adatból állítunk vissza
-        addLog('Recovery formátum észlelve – visszaállítás...', 'info');
-        await restoreFromRecovery(data);
-      } else if (data._format === 'lexilearn_v10_5') {
-        addLog('V10.5 split formátum – visszaírás...', 'info');
-        await writeSplitKeys(data.words, data.stats, data.playlists, data.settings);
-      } else {
-        // Régi monolit formátum
-        addLog('Régi/monolit formátum – migrálás...', 'info');
-        await migrateAndWrite(data);
-      }
+      const { words, stats, playlists, settings } = backup.data;
+      if (backup.format === 'split') await writeSplitKeys(words, stats, playlists, settings);
+      else await migrateAndWrite(backup.data);
 
       addLog('✅ Visszaállítás sikeres! Visszatérés az apphoz...', 'ok');
       setTimeout(() => { window.location.href = 'index.html'; }, 2000);
@@ -257,22 +252,6 @@ async function importFromFile(event) {
   };
   reader.readAsText(file);
   event.target.value = '';
-}
-
-async function restoreFromRecovery(data) {
-  // Prioritás: lexi_* kulcsok (ha van bennük adat), különben monolit fallback
-  const hasNewData = data['lexi_words'] && data['lexi_stats'];
-
-  if (hasNewData) {
-    addLog('Split kulcsok visszaírása...', 'info');
-    await writeSplitKeys(data['lexi_words'], data['lexi_stats'], data['lexi_playlists'], data['lexi_settings']);
-  } else if (data['lexilearn_v5'] || data['localStorage_v5']) {
-    const monolit = data['lexilearn_v5'] || data['localStorage_v5'];
-    addLog(`Monolit adatból visszaállítás (${countWordsInMonolit(monolit)} szó)...`, 'warn');
-    await migrateAndWrite(monolit);
-  } else {
-    throw new Error('Nincs visszaállítható adat a fájlban!');
-  }
 }
 
 async function writeSplitKeys(words, stats, playlists, settings) {

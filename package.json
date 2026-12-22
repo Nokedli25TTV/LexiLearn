@@ -11,6 +11,8 @@
     "check": "npm run lint && npm test",
     "check:offline": "node tools/offline-check.mjs",
     "check:browser": "node tools/browser-check.mjs",
+    "check:security": "node tools/security-check.mjs",
+    "check:rules": "node tools/rules-check.mjs",
     "serve": "npx -y serve -l 5599 ."
   },
   "devDependencies": {

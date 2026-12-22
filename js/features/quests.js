@@ -249,7 +249,7 @@ function renderDailyQuests() {
         ${meta && !done ? `<span class="dq-meta">${escHtml(meta)}</span>` : ''}
         <span class="dq-bar" aria-hidden="true"><i style="transform:scaleX(${pct / 100})"></i></span>
       </span>
-      <span class="dq-prog">${done ? 'Kész' : progressText(q)}</span>`;
+      <span class="dq-prog">${done ? 'Kész' : escHtml(progressText(q))}</span>`;
     return done
       ? `<div class="dq-item is-done${justDone.has(q.id) ? ' just-done' : ''}" data-q="${escHtml(q.id)}">${inner}</div>`
       : `<button type="button" class="dq-item" data-q="${escHtml(q.id)}" onclick="openQuest(${jsArg(q.id)})" aria-label="${label}, ${escHtml(progressText(q))}. Indítás">${inner}${CHEVRON}</button>`;

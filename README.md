@@ -277,6 +277,7 @@ npm run check      # lint + az összes teszt
 npx playwright install chromium  # egyszer: a böngésző a két böngészős ellenőrzéshez
 npm run check:browser  # a fő folyamatok valódi böngészőben
 npm run check:offline  # offline ellenőrzés valódi böngészőben
+npm run check:security # biztonsági próbák valódi böngészőben (docs/BIZTONSAG.md)
 ```
 
 > [!NOTE]

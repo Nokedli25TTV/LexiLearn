@@ -19,6 +19,8 @@ function stableStringify(value) {
   return '{' + keys.map(k => JSON.stringify(k) + ':' + stableStringify(value[k])).join(',') + '}';
 }
 
+// A __proto__ nevű mező sosem adat: átmásolva az összes objektum közös ősét (Object.prototype) írná felül
+const keysOf = o => Object.keys(o).filter(k => k !== '__proto__');
 const eq = (a, b) => a === b || stableStringify(a) === stableStringify(b);
 const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 const isNum = v => typeof v === 'number' && Number.isFinite(v);
@@ -188,7 +190,7 @@ function mergeValue(b, l, r, ctx, path) {
   if (top === 'reverseSeeded') return l.day === r.day ? { ...l, n: Math.max(num(l.n), num(r.n)) } : String(l.day) > String(r.day) ? l : r;
   if (isObj(l) && isObj(r)) {
     const out = {};
-    [...new Set([...Object.keys(l), ...Object.keys(r)])].forEach(k => {
+    [...new Set([...keysOf(l), ...keysOf(r)])].forEach(k => {
       const v = mergeValue(isObj(b) ? b[k] : undefined, l[k], r[k], ctx, [...path, k]);
       if (v !== undefined) out[k] = v;
     });
@@ -245,10 +247,10 @@ function mergePlaylists(b, l, r, { known = false } = {}) {
 // Az új érték a meglévő objektumba írva, hogy a futó kör hivatkozásai érvényesek maradjanak
 function patchInPlace(target, value) {
   if (target === value) return;
-  Object.keys(target).forEach(k => { if (!(k in value)) delete target[k]; });
-  Object.keys(value).forEach(k => {
+  Object.keys(target).forEach(k => { if (!Object.hasOwn(value, k)) delete target[k]; });
+  keysOf(value).forEach(k => {
     if (target[k] === value[k]) return;
-    if (isObj(target[k]) && isObj(value[k])) patchInPlace(target[k], value[k]);
+    if (Object.hasOwn(target, k) && isObj(target[k]) && isObj(value[k])) patchInPlace(target[k], value[k]);
     else target[k] = value[k];
   });
 }

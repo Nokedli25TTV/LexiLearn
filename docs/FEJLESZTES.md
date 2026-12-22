@@ -23,7 +23,11 @@ npm test           # csak a tesztek
 npm run test:watch # tesztek figyelő módban fejlesztés közben
 npm run check:offline  # V13.167: offline ellenőrzés valódi böngészőben (tools/offline-check.mjs)
 npm run check:browser  # a fő folyamatok valódi böngészőben, valódi kattintásokkal (tools/browser-check.mjs)
+npm run check:security # kártékony mentések és bemenetek a valódi appban (tools/security-check.mjs)
+npm run check:rules    # a Firestore-szabályok az emulátorban, Java 21 kell hozzá (tools/rules-check.mjs)
 ```
+
+A biztonsági próbák, a leletek és az új funkciókra vonatkozó szabályok: [BIZTONSAG.md](BIZTONSAG.md).
 
 A két böngészős ellenőrzéshez a Playwright a `package.json` fejlesztői függősége (pontos változat, `npm ci` telepíti),
 a Chromiumot egyszer kell letölteni: `npx playwright install chromium` (a GitHub Actionsben `--with-deps`-szel). A
@@ -679,8 +683,9 @@ vezérlőcsere után, munkamenetenként legfeljebb egyszer tölt újra. A Fireba
 előtöltött, hogy a `firebase-sync.js` offline is betöltsön. A `COURSE_CACHE` és a `KANJIVG_CACHE` változatlan.
 
 **GitHub Actions** (`.github/workflows/check.yml`): minden pushra (bármelyik ágra), pull requestre és kézzel az
-Actions fülről két feladat fut párhuzamosan (Node 22, Ubuntu, UTC-s gép): a **Lint és tesztek** (`npm ci`,
-`npm run check`; az időzónát a `vitest.config.js` rögzíti), és a **Böngészős és offline próba** (`npm ci`,
+Actions fülről három feladat fut párhuzamosan (Node 22, Ubuntu, UTC-s gép): a **Lint és tesztek** (`npm ci`,
+`npm run check`; az időzónát a `vitest.config.js` rögzíti), a **Biztonsági próba** (`npm run check:rules`,
+`npm run check:security`), és a **Böngészős és offline próba** (`npm ci`,
 `npx playwright install --with-deps chromium`, `npm run check:browser`, majd akkor is, ha az elbukott,
 `npm run check:offline`). Ha a böngészős próba elbukik, a képei (`SHOTS=shots/browser`) a futás oldalán 7 napig
 letölthetők (`bongeszos-kepek`). A commit mellett zöld pipa vagy piros kereszt jelzi az eredményt, a README jelvénye a
