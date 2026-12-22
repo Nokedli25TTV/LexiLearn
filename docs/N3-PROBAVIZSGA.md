@@ -1,6 +1,7 @@
 # N3 próbavizsga: specifikáció és adat-audit (V1)
 
-Állapot: 2026-12-22, a fejlesztői ág `c3571f3` állapotán. Ez a szakasz felmérés és terv, az alkalmazás kódja nem változott.
+Állapot: 2026-12-22. A felmérés a fejlesztői ág `c3571f3` állapotán készült. A terv elfogadva: a 10. fejezet hibái
+kijavítva, utánuk a V2 első adagja jön (35 szókincskérdés). Az N3 vizsga kódja (V3) még nem kezdődött el.
 
 A darabszámok a repó adataiból mért értékek. A mintakérdéseket egy próbagenerátor állította össze (nem került a repóba), és
 kézzel, egyenként értékeltük őket. Anyanyelvi lektor nem látta sem a mintát, sem az értékelést.
@@ -39,14 +40,17 @@ A sikeres vizsgához összesen legalább 95 pont kell a 180-ból. A hivatalos po
 
 **Mennyire biztosak ezek a számok?**
 
-- Hivatalos forrásból: a három idő, a három terület, a ponthatárok, a skálázás, és a szókincs öt darabszáma (8, 6, 11, 5, 5).
-  A hivatalos útmutató szerint a darabszámok vizsgánként eltérhetnek.
-- Csak nem hivatalos forrásokból, **a hivatalos oldalon még ellenőrizendő**: a nyelvtan (13, 5, 5), az olvasás (4, 6, 4, 2) és
-  a hallás (6, 6, 3, 4, 9) darabszámai, a szövegek hossza, és a hallásfeladatok menete (hány válasz, mi van leírva, egyszeri
-  lejátszás). A darabszámokban a források egyeznek, egy kivétellel: egy egyetemi cikk a 発話表現 helyén mást említ. A
-  hosszakban jobban szórnak. Ezek a számok a vizsgatervben egy helyen állnak, így egy eltérés egy sor átírása.
-- Hivatalos N3-as szó-, kandzsi- és nyelvtanlista 2010 óta nincs. Az „N3-as” ezért nálunk mindenhol közelítés: a repó
-  szintjelölése, amely nem hivatalos listákon alapul.
+- **Hivatalos forrásból való** (12. fejezet): a három idő, a három terület, a ponthatárok, a skálázás, és mind a 17 típus
+  darabszáma: szókincs 8, 6, 11, 5, 5; nyelvtan 13, 5, 5; olvasás 4, 6, 4, 2; hallás 6, 6, 3, 4, 9. A hivatalos útmutató
+  szerint ezek hozzávetőleges számok, vizsgánként eltérhetnek. Hivatalos a szövegek hossza is (5. fejezet), és az, hogy a
+  発話表現-hoz kép tartozik, a 概要理解-nál a füzetben semmi nincs nyomtatva, a 即時応答 válaszai pedig csak elhangzanak.
+- **Hivatalosan még nincs megerősítve:** hány válasz van a hallás feladataiban (nálunk 4, illetve 3), és hogy a hanganyag
+  egyszer szól. Nem hivatalos források ezt egybehangzóan így írják. A hivatalos mintafeladatok hallásfüzetéből olvasható ki;
+  a D adag (hallás) előtt kell ellenőrizni.
+- **Nem ellenőrizhető:** hivatalos N3-as szó-, kandzsi- és nyelvtanlista 2010 óta nincs. Az „N3-as” ezért nálunk mindenhol
+  közelítés: a repó szintjelölése, amely nem hivatalos listákon alapul.
+
+A számok a vizsgatervben egy helyen állnak, így egy későbbi eltérés egy sor átírása.
 
 A korábbi felsorolásból két hallástípus kimaradt, a teljes szerkezethez ezek is kellenek: 概要理解 és 発話表現.
 
@@ -149,7 +153,7 @@ Véletlen összeállítás a második és a harmadik sorral lesz: három sornál
 | 16 | helyzet egy mondatban (a vizsgán képpel is): mit mondasz? | 3, csak hang | 1 mondat | a szerep vagy az udvariasság hibás |
 | 17 | egy megszólalás, rá a válasz | 3, csak hang | 1 mondat | hasonló hangzású vagy félreértett válasz |
 
-A 9–12. sor hosszai nem hivatalos forrásból valók (1. fejezet), a többi saját célérték.
+A 9–12. sor hosszai hivatalosak (1. fejezet), a többi hossz saját célérték.
 
 ### Mitől N3-as egy kérdés
 
@@ -332,44 +336,58 @@ rögzíti: `tests/exam.test.js`, `tests/exam-mock.test.js`, `tests/exam-stats.te
 Mindkét állítás ki van próbálva egy eldobható másolatban, ahová csak az N3 leírása és a `vocab` rész került be: rejtett N3-mal
 mind az 1241 teszt módosítás nélkül átment, látható N3-mal pontosan ez az öt fájl jelzett.
 
-## 10. Meglévő hibák, amelyek az N3-nál súlyosabbak lennének
+## 10. Meglévő hibák, amelyek az N3-nál súlyosabbak lettek volna
 
-Az audit közben kerültek elő, mindhárom kipróbálva. Az N5-öt, az N4-et és a többi dolgozatot is érintik, és **nincsenek
-kijavítva**.
+Az audit közben kerültek elő, mind kipróbálva. Az N5-öt, az N4-et és a többi dolgozatot is érintették. **2026-12-22-én, a V2
+előtt kijavítva**, a javítás előtti kódon bukó állandó tesztekkel (`tests/exam-paused.test.js`,
+`tests/unit/exam-engine.test.js`, a böngészős próba 6. pontja).
 
-1. **Másik dolgozat indítása szó nélkül eldobja a félbehagyottat.** Egyetlen mentett kör van. Egy félbehagyott N5 után a t04
-   lobbija nem figyelmeztet, a Kezdés pedig felülírja. Egy 140 perces vizsgánál ez komoly veszteség.
-2. **A Folytatom a leckék betöltése előtt is él.** Lassú kapcsolaton az olvasás kérdése a szöveg nélkül jelenik meg, és azon a
-   kártyán a betöltés után sem pótlódik. A következő kérdésnél már látszik.
-3. **Két eszköz összefésülése után a kitöltések nincsenek időrendben.** Ilyenkor a lobbiban téves az „utoljára” dátuma, az utolsó
-   öt sor és a fejlődés: a próbában +17 százalékpont látszott a valódi +57 helyett. A Statisztika füle rendez, ott jó.
+1. **Másik dolgozat indítása szó nélkül eldobta a félbehagyottat.** Egyetlen mentett kör volt. Most dolgozatonként külön
+   mentés van, 7 napig; a frissítés előtti mentés is folytatható marad.
+2. **A Folytatom a leckék betöltése előtt is élt.** Lassú kapcsolaton az olvasás kérdése a szöveg nélkül jelent meg. Most a
+   gomb megvárja a dolgozat olvasott szövegeit, betöltési hibánál pedig a mentés megmarad.
+3. **Két eszköz összefésülése után a kitöltések nem voltak időrendben.** Téves volt az „utoljára” dátuma, az utolsó öt sor, a
+   fejlődés és az előző kitöltéshez mért különbség. Most a lobbi, az eredmény és a Statisztika ugyanazt az időrendes listát
+   használja, és 200 kitöltés fölött a legrégebbi esik ki. A szinkronizált adat formája nem változott.
+4. **Gyakorló módban az utolsó magyarázatnál kilépve elveszett a megválaszolt dolgozat.** A javítás közben derült ki, külön
+   commitban javítva: most a lobbiban vár az eredmény, és egyszer rögzíthető.
 
-Javaslat: a három javítás egy külön, kis commit a V3 előtt, saját tesztekkel.
+A V3-ban erre épül az N3: a mentett kör már a saját kulcsán van, és a 6–7. fejezet szerint a szövegeket is tartalmazza majd.
 
 ## 11. Döntések
 
-| # | Kérdés | Javaslat |
-|---|---|---|
-| 1 | Mi legyen az első mérföldkő? | egy teljes, átnézett kérdéssor (102 kérdés), négy adagban: A, B, C, D; utána a motor, majd a második és a harmadik sor |
-| 2 | Mikor lesz látható az N3? | ha egy teljes sor és a V3, V4 kész; addig rejtett |
-| 3 | Milyen hang legyen? | a mostani hálózati hang, soronként, a beszélő jelölésével (nő, férfi). Egyetlen hangszín van, és offline csak a készülék saját japán hangja szólhat, ha van. Felvett hang később a `file` mezővel adható hozzá |
-| 4 | Kép a 発話表現-hoz? | először kép nélkül, a helyzet egy mondatban (hangban és a kártyán); kép később |
-| 5 | Visszalépés részen belül? | igen, csak az N3-nál, az 1. és a 2. részben |
-| 6 | A határok (60% és 40%, illetve 75% és 60%)? | elfogadható kiindulás, valódi kitöltések után újranézhető |
-| 7 | A három meglévő hiba javítása? | külön commit a V3 előtt |
-| 8 | Jelezze a lobbi, hogy a kérdéseket anyanyelvi lektor nem nézte át? | igen, egy mondatban |
-| 9 | Rákerüljön az N3 a Tanulási útra? | nem: az út a Dekiru két könyvét követi, és az N4 próbavizsgával zárul |
+| # | Kérdés | Javaslat | Állapot |
+|---|---|---|---|
+| 1 | Mi legyen az első mérföldkő? | egy teljes, átnézett kérdéssor (102 kérdés), négy adagban: A, B, C, D; utána a motor, majd a második és a harmadik sor | **elfogadva**, az A adag indul |
+| 2 | Mikor lesz látható az N3? | ha egy teljes sor és a V3, V4 kész; addig rejtett | nyitott, a V3 előtt kell |
+| 3 | Milyen hang legyen? | a mostani hálózati hang, soronként, a beszélő jelölésével (nő, férfi). Egyetlen hangszín van, és offline csak a készülék saját japán hangja szólhat, ha van. Felvett hang később a `file` mezővel adható hozzá | nyitott, a V3 előtt kell |
+| 4 | Kép a 発話表現-hoz? | először kép nélkül, a helyzet egy mondatban (hangban és a kártyán); kép később | nyitott, a V3 előtt kell |
+| 5 | Visszalépés részen belül? | igen, csak az N3-nál, az 1. és a 2. részben | nyitott, a V3 előtt kell |
+| 6 | A határok (60% és 40%, illetve 75% és 60%)? | elfogadható kiindulás, valódi kitöltések után újranézhető | nyitott, a V3 előtt kell |
+| 7 | A meglévő hibák javítása? | külön commit a V3 előtt | **elfogadva, kész** (10. fejezet) |
+| 8 | Jelezze a lobbi, hogy a kérdéseket anyanyelvi lektor nem nézte át? | igen, egy mondatban | nyitott, a V3 előtt kell |
+| 9 | Rákerüljön az N3 a Tanulási útra? | nem: az út a Dekiru két könyvét követi, és az N4 próbavizsgával zárul | nyitott, a V3 előtt kell |
 
 ## 12. Források
 
-A hivatalos oldalakat csak a kereső kivonataiból ismerjük: a fejlesztői környezet hálózata a jlpt.jp-t nem éri el.
+A `www.jlpt.jp` 2026-12-22-én karbantartás alatt állt, ezért az itt felsorolt hivatalos oldalak tartalmát a kereső kivonataiból
+ellenőriztük, az összesített számokat (idők, kérdésszámok, ponthatárok) külön, második olvasatban is. Ha az oldal visszatér, a
+hallásfeladatokról (1. fejezet) még a mintafeladatok füzetét kell elolvasni.
 
-- Hivatalos: [a vizsga részei](https://www.jlpt.jp/guideline/testsections.html),
-  [eredmények és ponthatárok](https://jlpt.jp/e/guideline/results.html),
-  [útmutató, 2009](https://www.jlpt.jp/reference/pdf/guidebook1.pdf) és [angolul](https://www.jlpt.jp/reference/pdf/guidebook1e.pdf),
-  [a skálázott pontszám](https://www.jlpt.jp/e/about/pdf/scaledscore_e.pdf?mode=pc), [kérdések és válaszok](https://jlpt.jp/e/faq/).
-- Az ellenőrizendő számokhoz (1. fejezet) még elolvasandó: [N3 összefoglaló](https://www.jlpt.jp/guideline/pdf/n3.pdf).
-- Nem hivatalos: [nihongo-quiz.jp](https://nihongo-quiz.jp/N3/list/),
-  [passjapanese.com, hallás](https://passjapanese.com/en/jlpt/n3/listening-prep),
-  [passjapanese.com, olvasás](https://passjapanese.com/en/blog/jlpt-n3-reading-comprehension-tips),
+- **A vizsga szerkezete és darabszámai:** [N3 összefoglaló](https://www.jlpt.jp/guideline/pdf/n3.pdf)
+  ([angolul](https://www.jlpt.jp/e/guideline/pdf/n3_e.pdf)),
+  [a vizsga részei](https://www.jlpt.jp/guideline/testsections.html)
+  ([angolul](https://www.jlpt.jp/e/guideline/testsections.html)),
+  [útmutató, rövid változat, angolul](https://www.jlpt.jp/e/reference/pdf/guidebook_s_e.pdf),
+  [útmutató, 2009, angolul](https://www.jlpt.jp/reference/pdf/guidebook1e.pdf).
+- **Ponthatárok, skálázás:** [eredmények](https://www.jlpt.jp/e/guideline/results.html),
+  [a skálázott pontszám](https://www.jlpt.jp/e/about/pdf/scaledscore_e.pdf), [kérdések és válaszok](https://www.jlpt.jp/e/faq/).
+- **Mintafeladatok, 2018** (a nehézség és a forma mércéje, kérdést nem veszünk át belőlük):
+  [szókincs](https://www.jlpt.jp/samples/sample2018/pdf/N3V.pdf),
+  [nyelvtan és olvasás](https://www.jlpt.jp/samples/sample2018/pdf/N3G.pdf),
+  [hallás](https://www.jlpt.jp/samples/sample2018/pdf/N3L.pdf).
+- **A 2026-os vizsga kiírása** (idők):
+  [JEES](https://info.jees-jlpt.jp/wp-content/uploads/2026/02/ddb072fcbc37f22844858b481e730d91.pdf),
+  [Japan Foundation, Sydney](https://sydney.jpf.go.jp/jpf/jpfmedia/JLPT_July_2026_Australia_Test_Guide.pdf).
+- **Nem hivatalos** (a hallásfeladatok menetéhez): [passjapanese.com](https://passjapanese.com/en/jlpt/n3/listening-prep),
   [jlptopencatalogue.com](https://jlptopencatalogue.com/guide/n3).
