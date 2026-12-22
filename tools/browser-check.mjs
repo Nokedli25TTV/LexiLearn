@@ -74,8 +74,8 @@
 //      menü valódi kattintásával, a modulok vissza gombja, a Profil Új szó ablaka, a Statisztika fülei, a párbeszéd
 //      Fordítás gombja és a Csak japánul beállítás újratöltés után, a tanulási út, a csökkentett mozgás.
 //   6. Dolgozat: indítás a listából, egy válasz, kilépés, újratöltés, Folytatom ugyanannál a kérdésnél, Eldobom. V13.178:
-//      másik dolgozat indítása és eldobása után az első félbehagyott megmarad; lassú kapcsolatnál a Folytatom a hátralévő
-//      olvasott szövegre vár, és utána a kérdés a szövegével együtt jelenik meg.
+//      másik dolgozat indítása és eldobása után az első félbehagyott megmarad; lassú kapcsolatnál a Folytatom a dolgozat
+//      olvasott szövegeire vár, és utána a kérdés a szövegével együtt jelenik meg.
 //   7. Elrendezés: 360, 393, 768 és 1280 px széles ablak, világos és sötét téma: a fő képernyők nem lógnak ki oldalra,
 //      a téma a választott.
 //
@@ -3572,7 +3572,7 @@ async function main() {
       const left = await t.P(() => !!document.querySelector('#screen-exam .ex-resume') || Object.keys(localStorage).some(k => k.startsWith('lexi_exam_run')));
       return { ok: !left, detail: left ? 'megmaradt' : '' };
     });
-    await check('lassú kapcsolat: a Folytatom a hátralévő szövegre vár, utána a kérdés a szövegével jelenik meg', async () => {
+    await check('lassú kapcsolat: a Folytatom az olvasott szövegekre vár, utána a kérdés a szövegével jelenik meg', async () => {
       const s = await open({ serviceWorkers: 'block' });
       try {
         await s.goto();

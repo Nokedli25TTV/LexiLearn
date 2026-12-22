@@ -104,7 +104,8 @@ function loadRun(id) {
   const old = oldRun(id);
   const st = old && !(own?.savedTs >= old.savedTs) ? old : own; // egy régi verziójú ablak közben frissebbet is menthetett
   if (!st || st.exam !== id || !Array.isArray(st.items) || !st.items.length) return null;
-  if (Date.now() - st.savedTs > RUN_MAX_AGE || (st.results || []).length >= st.items.length) return null;
+  // minden kérdés megválaszolva is lehet: gyakorló módban az utolsó magyarázatnál maradt abba, és az eredménye vár
+  if (Date.now() - st.savedTs > RUN_MAX_AGE || (st.results || []).length > st.items.length) return null;
   return st;
 }
 function clearRun(id) { try { localStorage.removeItem(runKey(id)); dropOldRun(id); } catch (e) { /* privát mód */ } }
@@ -132,8 +133,9 @@ function loadExamData(ex) {
   _pendingData.set(ex.id, p);
   return p;
 }
-// A folytatáshoz a hátralévő kérdések olvasott szövegei kellenek (a leckék adatából); minden más a mentésben van
-const canResume = (ex, st) => _ready.has(ex.id) || st.items.slice(st.results.length).every(it => it.kind !== 'passage' || loadedCourseLesson(it.lesson));
+// A folytatáshoz a dolgozat olvasott szövegei kellenek (a leckék adatából); minden más a mentésben van. A már
+// megválaszolt kérdéseké is: az eredmény a szöveg fordítását, a Hibáim újra kör magát a szöveget mutatja.
+const canResume = (ex, st) => _ready.has(ex.id) || st.items.every(it => it.kind !== 'passage' || loadedCourseLesson(it.lesson));
 // van-e olvasmány a dolgozat (vagy a korábbi) leckéinél (a betöltés előtt: igen, minden dolgozatnál van)
 const hasPassages = ex => !_ready.has(ex.id) || lessonsOf(ex).some(id => { const r = loadedCourseLesson(id)?.reading; return !!(r?.text?.length && r.questions?.length); });
 const planOpts = (ex, o = examOpts()) => ({ audio: o.audio, passages: hasPassages(ex) });
@@ -245,7 +247,8 @@ function renderLobby(ex, body, sub) {
   const saved = loadRun(ex.id);
   const waits = !!saved && !canResume(ex, saved); // a szöveg nélkül a kérdés nem volna megválaszolható
   const savedBreak = saved && runInBreak(saved);
-  const savedLeft = !saved ? '' : saved.examMode
+  const allDone = !!saved && saved.results.length >= saved.items.length;
+  const savedLeft = !saved ? '' : allDone ? `, az eredmény vár · <span class="ex-nw">${saved.examMode ? 'vizsga-mód' : 'gyakorló mód'}</span>` : saved.examMode
     ? (savedBreak ? ' · a következő rész előtt <span class="ex-nw">(vizsga-mód)</span>' : ` · ${fmtTime(saved.leftMs)} van hátra${multiPart(saved.items) ? ' a részből' : ''} <span class="ex-nw">(vizsga-mód)</span>`)
     : `${savedBreak ? ' · a következő rész előtt' : ''} · <span class="ex-nw">gyakorló mód</span>`;
   const resume = !saved ? '' : `
@@ -255,7 +258,7 @@ function renderLobby(ex, body, sub) {
         <p class="ex-resume-sub">${saved.results.length} / ${saved.items.length} kérdés megvan${savedLeft}</p>
       </div>
       <div class="ex-resume-actions">
-        <button type="button" class="btn-quiet ex-resume-go" onclick="resumeExam()"${waits ? ' disabled' : ''}>${waits && _failed !== ex.id ? 'Betöltés' : 'Folytatom'}</button>
+        <button type="button" class="btn-quiet ex-resume-go" onclick="resumeExam()"${waits ? ' disabled' : ''}>${waits && _failed !== ex.id ? 'Betöltés' : allDone ? 'Eredmény' : 'Folytatom'}</button>
         <button type="button" class="btn-quiet" onclick="discardExamRun()">Eldobom</button>
       </div>
     </section>`;

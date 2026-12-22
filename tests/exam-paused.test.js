@@ -1,10 +1,12 @@
-// V13.178: három hiba a dolgozatoknál, amelyet az N3 próbavizsga előkészítése közben találtunk.
+// V13.178: négy hiba a dolgozatoknál, amelyet az N3 próbavizsga előkészítése közben találtunk.
 //   1. Dolgozatonként külön mentés: egy másik dolgozat indítása, befejezése vagy eldobása a félbehagyottat nem érinti.
 //      Korábban egyetlen mentés volt (lexi_exam_run), és az új dolgozat szó nélkül felülírta.
-//   2. A Folytatom megvárja a hátralévő kérdések olvasott szövegeit. Korábban betöltés közben is indult, és a kérdés
-//      a szövege nélkül jelent meg.
+//   2. A Folytatom megvárja a dolgozat olvasott szövegeit. Korábban betöltés közben is indult, és a kérdés a szövege
+//      nélkül jelent meg.
 //   3. A kitöltések időrendben látszanak akkor is, ha a tárban nem úgy állnak (két eszköz összefésülése után). Korábban
 //      a lista „utoljára” dátuma, az utolsó öt sor, a fejlődés és az eredmény összehasonlítása is téves lehetett.
+//   4. Gyakorló módban az utolsó kérdés magyarázatánál kilépve (vagy a lapot bezárva) az eredmény nem vész el. Korábban a
+//      teljesen megválaszolt dolgozat nem volt folytatható, és a kitöltések közé sem került be.
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -49,6 +51,7 @@ function paused(id, answered) {
 }
 const atPassage = items => items.findIndex(it => it.kind === 'passage');
 const afterPassages = items => items.findLastIndex(it => it.kind === 'passage') + 1;
+const noPassages = st => ({ ...st, items: st.items.filter(it => it.kind !== 'passage') });
 
 beforeAll(async () => {
   ({ api, win } = await bootApp());
@@ -121,18 +124,90 @@ describe('a folytatás megvárja az olvasott szöveget', () => {
     expect(doc.querySelector('#exq-body .lq-passage')).not.toBeNull();
   });
 
-  it('ha a hátralévő kérdésekhez nem kell szöveg, betöltés közben és hiba után is folytatható', async () => {
+  it('a már megválaszolt kérdések szövegét is megvárja: az eredményhez és a Hibáim újra körhöz kell', async () => {
     store('t28', paused('t28', afterPassages));
-    noNetwork();
+    slowNetwork();
     api.openExam('t28');
+    expect(go().disabled).toBe(true);
+    release();
+    await load('t28');
+    expect(api.resumeExam()).toBe(true);
+    expect(R().items[R().idx].kind).toBe('listen');
+    while (!R().done) api.examDontKnow();
+    expect(text(doc.querySelector('#exq-body .lq-trans summary'))).toBe('Az olvasott szöveg fordítása');
+    api.examRetry();
+    while (R().items[R().idx].kind !== 'passage') { api.examDontKnow(); api.examNext(); }
+    expect(doc.querySelectorAll('#exq-body .lq-passage-text p').length).toBeGreaterThan(0);
+  });
+
+  it('ha a dolgozatban nincs szöveges kérdés, betöltés közben és hiba után is folytatható', async () => {
+    store('t32', noPassages(paused('t32', 5)));
+    noNetwork();
+    api.openExam('t32');
     expect(go().disabled).toBe(false);
-    await api.loadExamData(api.examById('t28')).catch(() => {});
+    await api.loadExamData(api.examById('t32')).catch(() => {});
     await tick();
     expect(go().disabled).toBe(false);
     expect(text(body.querySelector('.kana-start .lt-note'))).toBe('A kérdésekhez szükséges leckék most nem töltődtek be. Ellenőrizd az internetkapcsolatot, és próbáld újra.');
     expect(api.resumeExam()).toBe(true);
     expect(screen()).toBe('examquiz');
-    expect(R().items[R().idx].kind).toBe('listen');
+    expect(R().idx).toBe(5);
+  });
+});
+
+describe('gyakorló módban az utolsó kérdés után', () => {
+  // a dolgozat minden kérdése megválaszolva, az utolsó magyarázata látszik (a gombon: Eredmény)
+  const answerAll = async id => {
+    await load(id);
+    api.openExam(id);
+    if (body.querySelector('[onclick="toggleExamSetting(\'examMode\')"]').getAttribute('aria-checked') === 'true') api.toggleExamSetting('examMode');
+    expect(api.startExam()).toBe(true);
+    const n = R().items.length;
+    for (let i = 0; i < n; i++) { api.examDontKnow(); if (i < n - 1) api.examNext(); }
+    expect(text(doc.querySelector('#exq-next button'))).toBe('Eredmény');
+    return n;
+  };
+  const attempts = () => win.appData.japanese.globalStats.exams;
+  afterEach(() => { api.openExam('t04'); if (body.querySelector('[onclick="toggleExamSetting(\'examMode\')"]').getAttribute('aria-checked') === 'false') api.toggleExamSetting('examMode'); });
+
+  it('kilépve a lobbiban az eredmény vár, és az Eredmény gomb egyszer rögzíti a kitöltést', async () => {
+    const n = await answerAll('t04');
+    api.quitExamQuiz();
+    expect(sub()).toBe(`${n} / ${n} kérdés megvan, az eredmény vár · gyakorló mód`);
+    expect(text(go())).toBe('Eredmény');
+    expect(go().disabled).toBe(false);
+    expect(attempts()).toEqual([]);
+
+    expect(api.resumeExam()).toBe(true);
+    expect(R().done).toBe(true);
+    expect(attempts()).toHaveLength(1);
+    expect(attempts()[0]).toMatchObject({ exam: 't04', total: n, correct: 0, examMode: false, timeUp: false });
+    expect(text(doc.querySelector('#exq-body .goal-count'))).toBe(`0 / ${n} · 0%`);
+    // a félbehagyott lezárult, és a kitöltés nem számolódik kétszer
+    expect(storedKeys()).toEqual([]);
+    api.examAgain();
+    expect(card()).toBeNull();
+    expect(api.resumeExam()).toBe(false);
+    expect(attempts()).toHaveLength(1);
+  });
+
+  it('a lapot bezárva is megvan, az Eldobom kitöltés nélkül törli', async () => {
+    const n = await answerAll('t04');
+    const saved = localStorage.getItem(keyOf('t04')); // kilépés nélkül: az utolsó válasz után mentett állapot
+    api.quitExamQuiz();
+    localStorage.setItem(keyOf('t04'), saved);
+    api.renderExamScreen();
+    expect(sub()).toMatch(new RegExp(`^${n} / ${n} kérdés megvan, az eredmény vár`));
+    // másik dolgozat indítása ezt sem törli
+    await load('t08');
+    start('t08', 0);
+    api.quitExamQuiz();
+    expect(storedKeys()).toEqual([keyOf('t04'), keyOf('t08')]);
+    api.openExam('t04');
+    api.discardExamRun();
+    expect(card()).toBeNull();
+    expect(storedKeys()).toEqual([keyOf('t08')]);
+    expect(attempts()).toEqual([]);
   });
 });
 

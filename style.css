@@ -5111,7 +5111,7 @@ details[open] > summary .pt-chev { transform: rotate(180deg); }
 .ex-resume-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .ex-resume-actions .btn-quiet { flex: 1 1 140px; min-height: 44px; border-radius: 14px; }
 .ex-resume-go { border: 1.5px solid var(--accent-h); background: var(--surface); color: var(--accent-h); font-weight: 900; }
-.ex-resume-go:disabled { border-color: var(--border); background: var(--surface-2); color: var(--text-3); cursor: not-allowed; } /* V13.178: a hátralévő szövegre vár */
+.ex-resume-go:disabled { border-color: var(--border); background: var(--surface-2); color: var(--text-3); cursor: not-allowed; } /* V13.178: a dolgozat olvasott szövegeire vár */
 .ex-nw { white-space: nowrap; }
 .ex-hero { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 14px; margin-bottom: 18px; }
 .ex-hero-desc { margin: 0; min-width: 0; max-width: 60ch; font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--text); }
