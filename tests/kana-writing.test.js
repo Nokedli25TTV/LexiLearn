@@ -51,12 +51,13 @@ it('Kana írás: beállítás, kör rajzolással, összesítés, statisztika, a 
   expect(text(doc.querySelector('.kq-card .kq-prompt'))).toBe(cur().romaji);
   expect(text(doc.querySelector('.kq-card'))).not.toContain(cur().char);
   expect(doc.getElementById('wr-status').textContent).toBe(`Rajzold meg vonásonként · ${STROKES[cur().char].length} vonás`);
+  expect(text(doc.getElementById('kq-feedback'))).toBe(''); // V13.178: a sorozat a válasz előtt nem látszik
 
   // 1. hibátlanul: helyes, magától továbblép
   const first = cur().char;
   expect(draw(first).every(v => v === 'ok')).toBe(true);
   expect(doc.getElementById('wr-status').textContent).toBe('Hibátlan.');
-  expect(text(doc.getElementById('kq-feedback'))).toBe('Helyes');
+  expect(text(doc.getElementById('kq-feedback'))).toBe('Helyes 1 egymás után helyes');
   expect(api.itemStats(first)).toMatchObject({ s: 1, c: 1, w: 0 });
   await wait(1200);
   expect(Q().idx).toBe(1);

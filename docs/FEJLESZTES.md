@@ -76,7 +76,7 @@ meg: `LOCALFORAGE=<localforage.min.js> npm run check:offline`; képek a lépése
 
 **Böngészős ellenőrzés** (`tools/browser-check.mjs`). A jsdom-os tesztek a logikát nézik; ez azt, amit a felhasználó
 lát és megnyom: a valódi `index.html` egy fej nélküli Chromiumban, service workerrel, IndexedDB-vel, újratöltéssel és
-valódi kattintásokkal (kb. 2 perc). Hét csoport (az 1. mellett az 1b, a 3. mellett a 3b, a 3c, a 3d és a 3e, az 5.
+valódi kattintásokkal (kb. 2 perc). Hét csoport (az 1. mellett az 1b, a 3. mellett a 3b, a 3b2, a 3c, a 3d és a 3e, az 5.
 mellett az 5b):
 
 1. **Betöltés:** tiszta profil, a service worker átveszi az oldalt, a gyorsítótár neve a `sw.js` `CACHE_NAME`-je, a
@@ -112,6 +112,12 @@ mellett az 5b):
    köre: a sáv az olvasóban, újratöltés után a Nyelvtan Leckék fülén, Folytatom a 3. kérdésnél, Elvetem az olvasóból
    (a `courseRounds` nem változik); asztali szélességen (1280 px) a Nyelvtani minták köre; 360 px-en a sáv nem lóg ki.
    Az ellenőrzés a kör azonosságát a mentésből nézi: a folytatás után a következő válasz ugyanazokat a kérdéseket menti.
+
+   **3b2. Kana kör telefonon** (V13.178): 320, 360, 375 és 393 px szélesen, olvasásnál (sötét) és felismerésnél
+   (világos) a négy egyforma gomb a képernyő aljáig ér, nincs görgetés; a sorozat („2 egymás után helyes”) csak a
+   helyes válasz után látszik, a következő kérdésen már nem, és a kártya nem ugrik; hibánál a gombok a Tovább fölött
+   maradnak, és egy dupla koppintás nem ugorja át a javítást. A gépelés, az írás, a párosítás és az asztali nézet nem
+   lóg ki, és ott sincs sorozat a válasz előtt.
 
    **3c. Zászló és romaji** (V13.172.1): az ismétlő kártya (gépelés) helyes válasza után a zászló látszik (előtte
    rejtve), valódi kattintással jelöl, a szó ütemezése nem változik, a fókusz a Jó gombon marad, és az Enter értékel;
@@ -161,7 +167,7 @@ mellett az 5b):
 A külső szolgáltatásokat (Google TTS, Firebase, Google Fonts) a próba letiltja, így helyben és a GitHub Actionsben
 ugyanaz fut. Hiba: kezeletlen kivétel, konzolhiba, a saját címről elbukott kérés, váratlan megerősítő ablak (`confirm`),
 vagy egy ellenőrzés, ami nem teljesül. Csak néhány csoport: `ONLY=resume,layout npm run check:browser` (a nevek:
-`betoltes`, `sw`, `practice`, `resume`, `rounds`, `focus`, `status`, `lessontest`, `learn`, `nav`, `nav2`, `exam`, `layout`); képek az elrendezésről és a fő lépésekről:
+`betoltes`, `sw`, `practice`, `resume`, `rounds`, `kana`, `focus`, `status`, `lessontest`, `learn`, `nav`, `nav2`, `exam`, `layout`); képek az elrendezésről és a fő lépésekről:
 `SHOTS=<mappa>`; zárt hálózatban `LOCALFORAGE=<localforage.min.js>`. Új funkciónál, ami a felhasználó útját érinti,
 ide is kerüljön egy lépés.
 

@@ -3846,7 +3846,7 @@ body.mode-kana[data-screen="dashboard"]:not([data-screen="practice"]):not([data-
 .kq-kind { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
 .kq-prompt { font-size: 92px; font-weight: 600; line-height: 1.15; color: var(--text); }
 .kq-prompt.is-romaji { padding: 18px 0 10px; font-size: 56px; font-weight: 900; line-height: 1.1; letter-spacing: -0.01em; }
-.kq-streak { font-size: 13px; font-weight: 700; color: var(--text-3); }
+.kq-streak { flex-basis: 100%; font-size: 13px; font-weight: 700; line-height: 1.3; color: var(--text-2); } /* V13.178: csak a helyes válasz alatt */
 .kq-feedback { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 16px; font-weight: 700; color: var(--text); }
 .kq-ok { color: var(--success); font-weight: 800; }
 .kq-right b { font-weight: 900; }
@@ -3879,6 +3879,25 @@ body.mode-kana[data-screen="dashboard"]:not([data-screen="practice"]):not([data-
 .kq-input.is-wrong { border-color: var(--error); color: var(--error); }
 .kq-check { min-height: 58px; padding: 0 18px; border: none; border-radius: 16px; background: var(--text); color: var(--surface); font: 900 15px 'Nunito', sans-serif; cursor: pointer; }
 .kq-check:disabled { background: var(--surface-2); color: var(--text-3); cursor: default; }
+/* V13.178: telefonon a választós kérdés négy gombja a kártya alatti teljes helyet kitölti, a hüvelykujj alatt. A kártya
+   a tartalmához igazodik (nem nő), a jel mérete a képernyő magasságával csökken. A Tovább sávnak csak akkor van hely, ha
+   látszik (is-next): ekkor a gombok összébb húzódnak, hogy a helyes válasz ne kerüljön alá. A sáv az első 350 ms-ban nem
+   fogad érintést: a válaszra adott dupla koppintás ne ugorja át a javítást. */
+@media (max-width: 680px) {
+  #screen-kana-quiz.is-choice .kq-wrap { padding-bottom: calc(16px + var(--safe-b)); }
+  #screen-kana-quiz.is-choice.is-next .kq-wrap { padding-bottom: calc(88px + var(--safe-b)); }
+  #screen-kana-quiz.is-choice .kq-body { gap: 12px; margin-top: 12px; }
+  #screen-kana-quiz.is-choice .kq-card { flex: none; gap: 2px; padding: 14px 16px 8px; }
+  #screen-kana-quiz.is-choice .kq-prompt { font-size: clamp(60px, 11vh, 92px); }
+  #screen-kana-quiz.is-choice .kq-prompt.is-romaji { padding: 8px 0 4px; font-size: clamp(44px, 7vh, 56px); }
+  #screen-kana-quiz.is-choice .kq-dunno { min-height: 44px; }
+  #screen-kana-quiz.is-choice .kq-options { flex: 1; grid-auto-rows: minmax(0, 1fr); }
+  #screen-kana-quiz.is-choice .kq-opt { font-size: clamp(30px, 11vw, 44px); }
+  #screen-kana-quiz.is-choice .kq-opt.is-kana { font-size: clamp(40px, min(16vw, 8vh), 64px); }
+  #screen-kana-quiz.is-choice.is-next .kq-opt { min-height: 60px; padding-block: 2px; line-height: 1.1; }
+  #screen-kana-quiz.is-choice.is-next .next-bar { animation: sheetIn 240ms var(--ease-out), kq-next-arm 350ms; }
+}
+@keyframes kq-next-arm { from, to { pointer-events: none; } }
 .kana-end .re-err-word [lang="ja"], .kana-end .re-err-word:lang(ja) { font-size: 22px; }
 
 /* V13.162: a rossz válasz magyarázata a Helyesen sor alatt (A tsu a ツ olvasata.) */

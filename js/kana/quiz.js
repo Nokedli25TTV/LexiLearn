@@ -15,6 +15,9 @@
 // V13.171: minden válasz azonnal mentődik (korábban csak a kör végén vagy a Kilépés gombra, így az app bezárásakor a
 // kör válaszai elvesztek). A félbehagyott kör folytatható (core/round-runs.js): a Kilépés gombra és háttérbe tételkor
 // az állása az eszközre kerül, a Gyakorlás tetején Folytatom / Elvetem. V13.172: a tanulási útról indított kör is (a Tanulási útról is).
+// V13.178: a sorozat („5 egymás után helyes”) csak a válasz után, a helyes válasz visszajelzésében jelenik meg, a kérdés
+// alatt nem (a kérdés közben elárulta, mennyire megy a jel). Telefonon a négy lehetőség a képernyő aljáig ér (is-choice),
+// hibás válasz után a Tovább sávnak helyet adva (is-next).
 import { fmtDuration, todayKey } from '../core/dates.js';
 import { clearRound, closeRound, leaveRound, storeRound } from '../core/round-runs.js';
 import { currentMode } from '../core/state.js';
@@ -93,8 +96,16 @@ function shuffle(a) {
   return out;
 }
 
+// A képernyő állapota a CSS-nek: választós kérdés (a lehetőségek kitöltik a helyet), és látszik-e a Tovább sáv
+function setStage({ choice = false, next = false } = {}) {
+  const cl = $('screen-kana-quiz')?.classList;
+  cl?.toggle('is-choice', choice);
+  cl?.toggle('is-next', next);
+}
+
 function renderQuestion() {
   const q = Q.items[Q.idx];
+  setStage({ choice: q.dir !== 'match' && q.dir !== 'write' && !(Q.input === 'type' && q.dir === 'read') });
   if (q.dir === 'match') { renderMatchQuestion(q); return; }
   const k = kanaOf(q.ch);
   if (q.dir === 'write') { renderWriteQuestion(q, k); return; }
@@ -117,7 +128,6 @@ function renderQuestion() {
     <div class="kq-card">
       <p class="kq-kind">${SCRIPTS[k.script]} · ${DIRS[q.dir]}</p>
       ${prompt}
-      <p class="kq-streak">${streakText(k)}</p>
       <div class="kq-feedback" id="kq-feedback" aria-live="polite"></div>
     </div>
     <button type="button" class="kq-dunno" id="kq-dunno" onclick="kanaDontKnow()">Nem tudom</button>
@@ -142,14 +152,14 @@ function updateTop() {
   if (count) count.textContent = `${w > 1 ? `${start + 1}–${start + w}` : start + 1} / ${total}`;
 }
 
-function streakText(k) {
-  const st = itemStats(k.char);
-  const streak = st?.s || 0;
-  return streak ? `${streak} egymás után helyes` : st ? 'Legutóbb hibás' : 'Új';
+// A sorozat a most adott válasszal együtt; csak a helyes válasz visszajelzésébe kerül (answer), a kérdésre nem
+function streakHtml(k) {
+  const streak = itemStats(k.char)?.s || 0;
+  return streak ? ` <span class="kq-streak">${streak} egymás után helyes</span>` : '';
 }
 
 // Írás: a romaji (és az írás) a kártyán, alatta a rajzfelület; a Nem tudom a hátralévő vonásokat rajzolja ki.
-// Az eredmény a sorozat sorának helyére kerül (fix magasság), így a kész rajz alatt nem ugrik el a felület.
+// Az eredmény a kártya üresen tartott, fix magasságú sorába kerül, így a kész rajz alatt nem ugrik el a felület.
 function renderWriteQuestion(q, k) {
   Q.cur = { q, k, write: true, typed: false, options: [], done: false, t0: now() };
   updateTop();
@@ -157,7 +167,7 @@ function renderWriteQuestion(q, k) {
     <div class="kq-card is-write">
       <p class="kq-kind">${SCRIPTS[k.script]} · ${DIRS.write}</p>
       <div class="kq-prompt is-romaji">${escHtml(k.romaji)}</div>
-      <div class="kq-feedback" id="kq-feedback" aria-live="polite"><span class="kq-streak">${streakText(k)}</span></div>
+      <div class="kq-feedback" id="kq-feedback" aria-live="polite"></div>
     </div>
     <div class="kq-pad">${writingPadHtml({ label: `Rajzfelület: ${SCRIPTS[k.script].toLowerCase()} ${k.romaji}`, revealClass: 'kq-dunno' })}</div>
     ${NEXT_BAR}`;
@@ -286,6 +296,7 @@ function matchDontKnow() {
 
 function showNext() {
   const next = $('kq-next');
+  $('screen-kana-quiz')?.classList.add('is-next');
   if (next) { next.hidden = false; setTimeout(() => next.querySelector('button')?.focus({ preventScroll: true }), 30); }
 }
 
@@ -334,7 +345,7 @@ function answer(ok, given) {
   const fb = $('kq-feedback');
   if (fb) {
     fb.innerHTML = ok
-      ? `<span class="kq-ok">Helyes${res?.justMastered ? ' · megtanult' : ''}</span>`
+      ? `<span class="kq-ok">Helyes${res?.justMastered ? ' · megtanult' : ''}</span>${streakHtml(c.k)}`
       : `<span class="kq-right">Helyesen: <b lang="ja">${c.k.char}</b> · <b>${escHtml(c.k.romaji)}</b></span>
          <button type="button" class="kq-speak" onclick="speakKana('${c.k.char}')" aria-label="Felolvasás: ${c.k.char}">${SPEAKER}</button>${
   given ? `<span class="kq-why">${whyHtml(c, given)}</span>` : ''}`;
@@ -404,6 +415,7 @@ function finishRound() {
   const misses = Q.answers.filter(a => !a.ok && !seen.has(`${a.ch}|${a.dir}`) && seen.add(`${a.ch}|${a.dir}`));
   const fill = $('kq-fill');
   if (fill) fill.style.transform = 'scaleX(1)';
+  setStage();
   $('screen-kana-quiz')?.classList.add('is-end');
   const path = pathRoundEnd('kana', correct, total); // V13.163: a tanulási út lépésének eredménye
   const actions = wrong

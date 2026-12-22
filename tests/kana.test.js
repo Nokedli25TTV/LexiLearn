@@ -75,8 +75,14 @@ it('Kana mód: tábla, beállítások, kör, megtanult, eredmény, statisztika, 
   expect(api.startKanaRound()).toBe(true);
   expect(doc.body.dataset.screen).toBe('kanaquiz');
   expect(text(doc.getElementById('kq-count'))).toBe('1 / 15');
+  // V13.178: a sorozat a válasz állapotához kötött: előtte semmi nem utal rá, a helyes válasz után a friss érték áll ott
+  const NO_HINT = /egymás után helyes|Legutóbb hibás|Új/;
   const answerCurrent = ok => {
     const c = api.kanaQuizState().cur;
+    expect(doc.querySelector('#kq-body .kq-streak')).toBeNull();
+    expect(text(doc.querySelector('#kq-body .kq-card'))).not.toMatch(NO_HINT);
+    const screen = doc.getElementById('screen-kana-quiz').classList;
+    expect([screen.contains('is-choice'), screen.contains('is-next')]).toEqual([!c.typed, false]);
     if (c.typed) {
       doc.getElementById('kq-input').value = ok ? c.k.accept[0].toUpperCase() : 'xyz';
       api.kanaSubmitTyped({ preventDefault() {} });
@@ -86,6 +92,8 @@ it('Kana mód: tábla, beállítások, kör, megtanult, eredmény, statisztika, 
       expect(new Set(c.options.map(o => (c.q.dir === 'read' ? o.romaji : o.char))).size).toBe(4);
       api.kanaPick(i);
     }
+    expect(text(doc.querySelector('#kq-body .kq-streak'))).toBe(ok ? `${api.itemStats(c.k.char).s} egymás után helyes` : '');
+    expect(screen.contains('is-next')).toBe(!ok);
     return c;
   };
   const first = answerCurrent(false);
@@ -98,6 +106,7 @@ it('Kana mód: tábla, beállítások, kör, megtanult, eredmény, statisztika, 
   // Vége: összesítés, a rossz a Nem ült listában, a kör elmentve
   const end = doc.querySelector('#kq-body .kana-end');
   expect(end).not.toBeNull();
+  expect(doc.getElementById('screen-kana-quiz').className).not.toMatch(/is-choice|is-next/);
   expect(text(end.querySelector('.re-score'))).toContain('93%');
   expect(text(end.querySelector('.re-errors'))).toContain(first.k.char);
   const kana = ja.globalStats.kana;

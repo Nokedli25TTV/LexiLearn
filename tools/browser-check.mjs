@@ -24,6 +24,10 @@
 //      mondatokkal folytatódik; a tanulási útról indított kör a Tanulási úton folytatható, és a lépés egyszer kap
 //      eredményt; a lecke köre az olvasóból és a Nyelvtan oldaláról folytatható; asztali szélességen (1280 px) is, és a
 //      sáv 360 és 1280 px-en sem lóg ki.
+//   3b2. Kana kör telefonon (V13.178): 320, 360, 375 és 393 px-en, sötétben és világosban, olvasásnál és felismerésnél a
+//      négy egyforma gomb a képernyő aljáig ér, nincs görgetés; a sorozat csak a helyes válasz után látszik, a következő
+//      kérdésen már nem; hibánál a gombok a Tovább fölött maradnak, a dupla koppintás nem ugorja át a javítást;
+//      a gépelés, az írás, a párosítás és az asztali nézet nem lóg ki.
 //   3c. Zászló és romaji (V13.172.1): az ismétlő kártya zászlója helyes válasz után is látszik és jelöl, a fókusz a Jó
 //      gombon marad (az Enter értékel), az ütemezés nem változik; a lecke körének Romaji gombja alapból rejtve, bekapcsolva
 //      a romaji látszik, és újratöltés után is bekapcsolva marad; 360 és 1280 px-en a kártya nem lóg ki.
@@ -932,6 +936,123 @@ async function main() {
   }
 
   /* ── 3c. Zászló és romaji (V13.172.1) ───────────────── */
+  if (section('kana', '3b2. Kana kör telefonon: a négy válaszgomb, a sorozat a válasz után (V13.178)')) {
+    const KANA_SIZES = [[320, 568], [360, 640], [375, 667], [393, 852]];
+    // Egy pillanatkép: a gombok helye, mi látszik a kártyán, takar-e valamit a Tovább
+    const kanaView = t => t.P(() => {
+      const box = el => { const r = el.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, h: r.height, w: r.width }; };
+      const next = document.getElementById('kq-next');
+      return {
+        card: box(document.querySelector('#kq-body .kq-card')), text: document.querySelector('#kq-body .kq-card').textContent.replace(/\s+/g, ' ').trim(),
+        streak: document.querySelector('#kq-body .kq-streak')?.textContent || '', opts: [...document.querySelectorAll('#kq-body .kq-opt')].map(box),
+        next: next && !next.hidden ? box(next) : null, count: document.getElementById('kq-count').textContent.trim(),
+        over: [document.documentElement.scrollHeight - innerHeight, document.documentElement.scrollWidth - innerWidth],
+        cut: [...document.querySelectorAll('#kq-body .kq-opt, #kq-body .kq-card')].filter(e => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1).length
+      };
+    });
+    const HINT = /egymás után helyes|Legutóbb hibás|Új/;
+    for (const [width, height] of KANA_SIZES) {
+      await check(`${width}×${height}: a gombok kitöltik az alsó részt, a sorozat csak a helyes válasz után, hibánál a Tovább nem takar`, async () => {
+        const t = await open({ width, height, reducedMotion: 'reduce' });
+        try {
+          await t.goto();
+          const bad = [];
+          let share = 0;
+          for (const [dir, theme] of [['read', 'dark'], ['rec', 'light']]) {
+            await t.P(([d, th]) => {
+              document.documentElement.dataset.theme = th;
+              window.setMode('kana');
+              window.startKanaRound({ dirs: [d], input: 'choice' });
+            }, [dir, theme]);
+            await t.wait(400);
+            const size = async (v, end, label) => {
+              const hs = v.opts.map(o => o.h);
+              if (v.opts.length !== 4 || Math.max(...hs) - Math.min(...hs) > 1) bad.push(`${label}: nem egyforma gombok (${hs.map(Math.round)})`);
+              if (Math.abs(end - Math.max(...v.opts.map(o => o.bottom))) > 20) bad.push(`${label}: a gombok nem érnek le (${Math.round(Math.max(...v.opts.map(o => o.bottom)))} / ${Math.round(end)})`);
+              if (v.over[0] > 0 || v.over[1] > 0 || v.cut) bad.push(`${label}: görget vagy kilóg (${v.over}, ${v.cut})`);
+            };
+            const v0 = await kanaView(t);
+            await size(v0, height, `${dir} kérdés`);
+            const area = v0.opts[3].bottom - v0.opts[0].top;
+            share = area / height;
+            if (area <= v0.card.h) bad.push(`${dir}: a kártya nagyobb, mint a válaszok`);
+            if (v0.streak || HINT.test(v0.text)) bad.push(`${dir}: a válasz előtt látszik a sorozat (${v0.text})`);
+            await t.shot(`03b2-kana-${dir}-${width}-kerdes`);
+            // helyes válasz: a sorozat megjelenik, a kártya nem ugrik, a következő kérdésen megint nincs
+            const right = await t.P(async () => { const c = (await import('/js/kana/quiz.js')).kanaQuizState().cur; return c.options.indexOf(c.k); });
+            await click(t, `#kq-body .kq-opt[data-i="${right}"]`, 60);
+            const v1 = await kanaView(t);
+            if (!/^\d+ egymás után helyes$/.test(v1.streak)) bad.push(`${dir}: helyes után nincs sorozat (${v1.text})`);
+            if (Math.abs(v1.card.h - v0.card.h) > 1) bad.push(`${dir}: helyes után a kártya ugrik (${v0.card.h} → ${v1.card.h})`);
+            await t.shot(`03b2-kana-${dir}-${width}-helyes`);
+            await t.wait(900);
+            const v2 = await kanaView(t);
+            if (v2.streak || HINT.test(v2.text) || v2.count === v0.count) bad.push(`${dir}: a következő kérdés (${v2.count}: ${v2.text})`);
+            // hibás válasz: a gombok a Tovább fölött maradnak, és a dupla koppintás nem ugorja át
+            const wrong = await t.P(async () => { const c = (await import('/js/kana/quiz.js')).kanaQuizState().cur; return c.options.findIndex(o => o !== c.k); });
+            await click(t, `#kq-body .kq-opt[data-i="${wrong}"]`, 450);
+            const v3 = await kanaView(t);
+            if (v3.streak || !v3.text.includes('Helyesen')) bad.push(`${dir}: hibás után (${v3.text})`);
+            if (!v3.next) bad.push(`${dir}: nincs Tovább`);
+            else await size(v3, v3.next.top, `${dir} hibás`);
+            if (v3.next && v3.opts.some(o => o.bottom > v3.next.top)) bad.push(`${dir}: a Tovább eltakar egy gombot`);
+            await t.shot(`03b2-kana-${dir}-${width}-hibas`);
+            await click(t, '#kq-next .next-btn', 200);
+            if ((await kanaView(t)).count === v2.count) bad.push(`${dir}: a Tovább nem lép`);
+          }
+          return { ok: !bad.length, detail: bad.join('; ') || `a gombok a képernyő ${Math.round(share * 100)}%-a` };
+        } finally {
+          await t.ctx.close();
+        }
+      });
+    }
+    await check('dupla koppintás a jobb alsó gombra: a javítás nem ugrik át', async () => {
+      const t = await open({ width: 393, height: 852 });
+      try {
+        await t.goto();
+        await t.P(() => { window.setMode('kana'); window.startKanaRound({ dirs: ['read'], input: 'choice' }); });
+        await t.wait(400);
+        const at = await t.P(async () => {
+          const s = (await import('/js/kana/quiz.js')).kanaQuizState().cur; // az import map miatt az app saját példánya
+          if (s.options[3] === s.k) { [s.options[3], s.options[2]] = [s.options[2], s.options[3]]; } // a jobb alsó legyen rossz válasz
+          const r = document.querySelector('#kq-body .kq-opt[data-i="3"]').getBoundingClientRect();
+          return { x: r.left + r.width / 2, y: r.bottom - 12 };
+        });
+        await t.page.mouse.dblclick(at.x, at.y, { delay: 20 });
+        await t.wait(500);
+        const v = await kanaView(t);
+        return { ok: /^1 \//.test(v.count) && v.text.includes('Helyesen'), detail: `${v.count}: ${v.text}` };
+      } finally {
+        await t.ctx.close();
+      }
+    });
+    await check('gépelés, írás, párosítás és asztali nézet: nem lóg ki, a sorozat ott is csak a válasz után', async () => {
+      const bad = [];
+      for (const [width, height] of [[375, 667], [1280, 800]]) {
+        const t = await open({ width, height, reducedMotion: 'reduce' });
+        try {
+          await t.goto();
+          for (const [dir, input] of [['read', 'type'], ['write', 'choice'], ['match', 'choice'], ['read', 'choice']]) {
+            await t.P(([d, i]) => { window.setMode('kana'); window.startKanaRound({ dirs: [d], input: i }); }, [dir, input]);
+            await t.wait(500);
+            const v = await kanaView(t);
+            const label = `${width} ${dir}/${input}`;
+            if (v.streak || HINT.test(v.text)) bad.push(`${label}: válasz előtt „${v.text}”`);
+            if (v.over[1] > 0) bad.push(`${label}: vízszintesen kilóg`);
+            if (width === 375 && dir === 'write') { // a rajzfelület és a gombjai görgetés nélkül látszanak (alatta csak a Tovább üres helye van)
+              const end = await t.P(() => document.querySelector('#kq-body .kq-pad').getBoundingClientRect().bottom);
+              if (end > height) bad.push(`${label}: a rajzfelület kilóg (${Math.round(end)})`);
+            }
+            await t.shot(`03b2-kana-${width}-${dir}-${input}`);
+          }
+        } finally {
+          await t.ctx.close();
+        }
+      }
+      return { ok: !bad.length, detail: bad.join('; ') };
+    });
+  }
+
   if (section('focus', '3c. Zászló az ismétlésben, romaji a lecke köreiben (V13.172.1)')) {
     await check('Ismétlés: helyes válasz után a zászló látszik és jelöl; a fókusz a Jó gombon marad, az Enter értékel', async () => {
       const t = await open({ serviceWorkers: 'block' });
