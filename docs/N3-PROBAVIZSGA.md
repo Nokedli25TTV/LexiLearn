@@ -248,6 +248,7 @@ export const EXAM_N3 = {
 | Kitöltések, szinkron | `examPushAttempt`, `globalStats.exams` | **marad**, a hibalista tömörebb (lásd lent) |
 | Hibáim újra | `startRetry` | **marad** |
 | A dolgozatok listája | `EXAMS`, `examById`, `examsShown` | **bővül**: a végén az N3, „Próbavizsga · 140 perc”; amíg `hidden: true`, nem látszik |
+| Tanulási út | mind a 14 dolgozat lépés is rajta, az N4 próbavizsga az utolsó | **marad**: az N3 nem kerül rá, a Dolgozatok képernyőről érhető el |
 | Részek neve, sorrendje | `EXAM_SECTIONS`, `EXAM_SEC_ORDER` | **bővül** a `vocab` résszel az elején; az N5 és az N4 nem használja |
 | Betöltés | `loadExamData`: leckék, mondatok, minták | **elágazik**: az N3 csak a bankot tölti |
 | Összeállítás | `buildExam`: leckékből gyárt, részen belül kever | **új függvény**: `tasks` szerint válogat, a feladatok a vizsga sorrendjében |
@@ -269,6 +270,9 @@ mert a meglévő `EXAM_HIDDEN` halmazt egy teszt üresnek várja.
 - A hallás előtti szünetkártyán hangpróba van. Ha a hang nem szól, a vizsga a szünetben elmenthető és később folytatható; a
   leírt szöveg vizsga-módban nem jelenik meg helyette.
 - A mentett kör a szövegeket is tartalmazza, így a folytatás nem függ a bank betöltésétől és egy közben kijött új verziótól.
+- A mostani lobbi és eredménylap néhány mondata az N3-nál nem igaz, ezek helyett saját szöveg kell: „A vizsga szókincs- és
+  írásjegy-része itt nincs benne”, „a gyengébb leckéket”, és amíg egyetlen kérdéssor van, a „minden kitöltés más kérdésekből
+  áll” és a „más kérdéseket kapsz”.
 
 **Tárolás.** Egy kitöltésnél a hibák listája a legnagyobb rész. A mostani forma 60 hibánál vágja; N3-nál ez 200 kitöltésnél kb.
 790 KB lenne, vágás nélkül kb. 1300 KB, miközben a felhő egy dokumentuma legfeljebb 1024 KB, és ebben más adat is van. Csak
@@ -284,6 +288,9 @@ visszakereshető. A mostani kód egy N3-as kitöltést tartalmazó fiókkal is h
   skálázott, a jó válaszok arányából nem számolható.
 - **Megvan a próbavizsga** (a LexiLearn saját mércéje, javaslat): összesen legalább 60%, és minden területen legalább 40%. Az első
   szám a mostani dolgozatok határa, a második a hivatalos területi minimum elvét követi.
+- **Egy közös szabály kell hozzá.** Ma a lista, a lobbi előzményei, az eredménylap és a Statisztika külön-külön, csak az
+  összesített százalékból dönt. Ha ez így maradna, a lista megvanként jelölne egy olyan N3-at is, amelynek egy területe 40%
+  alatt van.
 - **Becsült felkészültség** három fokozatban, mindig „becslés” felirattal:
 
 | Fokozat | Feltétel (javaslat) |
@@ -314,13 +321,16 @@ Ezért:
 | V3 | offline | az első megnyitás után hálózat nélkül is összeáll; hang nélkül a hallás elhalasztható |
 | V4 | eredmény | a területek számítása, a határok mindkét oldala, egy és három kitöltés; JLPT-pontszám (0–60, 0–180) sehol nem jelenik meg |
 | V4 | felhő | két eszköz kitöltései összefésülve, időrendben; 200 kitöltés a méretkorlát alatt |
-| V5 | böngésző, mobilon és asztalon | valódi kattintásokkal végigírt vizsga; hosszú szöveg és táblázat vízszintes görgetés nélkül; sötét és világos téma |
+| V5 | böngésző, mobilon és asztalon | kattintással és billentyűzettel is végigírt vizsga; hosszú szöveg és táblázat vízszintes görgetés nélkül; sötét és világos téma |
 | V5 | teljes ellenőrzés | lint, minden teszt, böngészős, offline és biztonsági próba helyben és a GitHubon |
 
 Amikor az N3 láthatóvá válik, öt teszt szándékosan változik, mert a dolgozatok számát, sorrendjét vagy leghosszabb idejét
 rögzíti: `tests/exam.test.js`, `tests/exam-mock.test.js`, `tests/exam-stats.test.js`, `tests/module-cards.test.js`,
 `tests/unit/exam-engine.test.js`. Velük változik a lista, a modulkártya és a Statisztika szövege, a README, a `DESIGN.md` és a
 `FEJLESZTES.md`. Ha más tesztet is át kellene írni, az hibát jelez.
+
+Mindkét állítás ki van próbálva egy eldobható másolatban, ahová csak az N3 leírása és a `vocab` rész került be: rejtett N3-mal
+mind az 1241 teszt módosítás nélkül átment, látható N3-mal pontosan ez az öt fájl jelzett.
 
 ## 10. Meglévő hibák, amelyek az N3-nál súlyosabbak lennének
 
@@ -348,6 +358,7 @@ Javaslat: a három javítás egy külön, kis commit a V3 előtt, saját tesztek
 | 6 | A határok (60% és 40%, illetve 75% és 60%)? | elfogadható kiindulás, valódi kitöltések után újranézhető |
 | 7 | A három meglévő hiba javítása? | külön commit a V3 előtt |
 | 8 | Jelezze a lobbi, hogy a kérdéseket anyanyelvi lektor nem nézte át? | igen, egy mondatban |
+| 9 | Rákerüljön az N3 a Tanulási útra? | nem: az út a Dekiru két könyvét követi, és az N4 próbavizsgával zárul |
 
 ## 12. Források
 
