@@ -1,7 +1,7 @@
 // LexiLearn – features/import-export.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
 import { currentMode, state } from '../core/state.js';
-import { replaceLocal, withoutMark } from '../core/local-store.js';
+import { replaceLocal, setSharedStats, withoutMark } from '../core/local-store.js';
 import { slotKey } from '../core/profile.js';
 import { _migrateMonolithToSplit, saveWords, stableWordId } from '../core/storage.js';
 import { applyFilters, renderDashboard } from '../library/list.js';
@@ -50,11 +50,12 @@ function importData(event) {
         // Új split-formátum: közvetlen visszaírás a 4 kulcsba
         await Promise.all([
           replaceLocal(parsed),
+          parsed.stats ? setSharedStats(parsed.stats) : Promise.resolve(), // a mentés egy fiókban is meglehet: ne adódjon hozzá újra
           parsed.settings  ? localforage.setItem(slotKey('lexi_settings'),  parsed.settings)  : Promise.resolve()
         ]);
       } else {
         // Régi monolit formátum: migráció menet közben
-        await _migrateMonolithToSplit(parsed);
+        await setSharedStats((await _migrateMonolithToSplit(parsed)).stats);
       }
       showToast('Adatok betöltve, újraindítás…');
       setTimeout(() => location.reload(), 1500);

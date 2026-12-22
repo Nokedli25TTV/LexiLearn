@@ -154,18 +154,21 @@ function mergeHistory(l, r, onlyRemoteChanged) {
 const isCounter = path => (path.length === 1 && TOP_COUNTERS.has(path[0])) || path.includes('totals')
   || (path.includes('items') && ['c', 'w'].includes(path[path.length - 1]));
 
+// disjoint: két külön szerzett haladás (vendég és fiók): a számlálók összeadódnak, az alap (b) csak az, ami mindkettőben
+// benne lehet (egy visszatöltött mentés); minden más úgy dől el, mintha nem volna alap
 // ctx: { known: van közös alap, trusted: a másik oldal is összefésülve írt (nem egy régi verzió vak felülírása) }
 function mergeValue(b, l, r, ctx, path) {
   const top = path[0];
   // Az egyenlő számláló nem biztos, hogy ugyanaz a változás (mindkét eszközön egy új válasz), ezért ez az első
-  if (top === 'daily' && path.length === 3) return addUp(b, l, r, ctx.known);
+  if (top === 'daily' && path.length === 3) return addUp(b, l, r, ctx.known || ctx.disjoint);
   if (isNum(l) && isNum(r) && isCounter(path)) {
+    if (ctx.disjoint) return addUp(b, l, r, true);
     if (ctx.known && l !== b && r === b) return l;
     if (ctx.known && ctx.trusted) return l === b ? r : addUp(b, l, r, true);
     return Math.max(l, r);
   }
   // Két egyforma objektum is lehet két külön változás (mindkét eszközön ugyanannyi új válasz): a számlálókig le kell menni
-  if (eq(l, r) && !(ctx.known && isObj(l) && !eq(l, b))) return l;
+  if (eq(l, r) && !((ctx.known || ctx.disjoint) && isObj(l) && !eq(l, b))) return l;
   const known = ctx.known && ctx.trusted;
   if (top === 'sessionHistory' && path.length === 1 && Array.isArray(l) && Array.isArray(r)) return mergeHistory(l, r, known && eq(l.slice(-r.length), b));
   const guarded = top === 'daily' || NEVER_SHRINK.has(top);
@@ -204,10 +207,10 @@ function mergeValue(b, l, r, ctx, path) {
   return mine ? l : r;
 }
 
-function mergeStats(b, l, r, { known = false, trusted = true, keepLocal = false } = {}) {
+function mergeStats(b, l, r, { known = false, trusted = true, keepLocal = false, disjoint = false } = {}) {
   if (!isObj(r)) return l;
   if (!isObj(l)) return r;
-  return mergeValue(known ? b || {} : undefined, l, r, { known, trusted, keepLocal }, []);
+  return mergeValue(known || disjoint ? b || {} : undefined, l, r, { known: known && !disjoint, trusted, keepLocal, disjoint }, []);
 }
 
 // Napi feladatok: a későbbi nap listája; azonos listánál feladatonként a nagyobb haladás; ha a két eszköz külön sorsolt,
@@ -254,20 +257,21 @@ function patchInPlace(target, value) {
  * @param remote   { words: {mód: []}, stats: {mód: {globalStats, dailyQuests}}, playlists: {mód: []} } – friss, saját példány
  * @param base     ugyanilyen alakú közös alap, vagy null
  * @param opts     { langs, trusted, renamed: mód → Map,
+ *                   disjoint: a statisztika két külön szerzett haladás, a számlálók összeadódnak (lásd mergeValue),
  *                   keepLocal: alap nélkül, döntetlennél a helyi marad (egyébként a másik oldalé) }
  * @returns {boolean} változott-e a helyi állapot
  */
-function mergeIntoAppData(appData, remote, base, { langs, trusted = true, keepLocal = false, renamed = {} } = {}) {
+function mergeIntoAppData(appData, remote, base, { langs, trusted = true, keepLocal = false, disjoint = false, renamed = {} } = {}) {
   let changed = false;
   langs.forEach(lang => {
     const local = appData[lang];
     if (remote.words?.[lang]) {
       if (mergeWords(base?.words?.[lang], local.words, remote.words[lang], { renamed: renamed[lang], trusted, keepLocal })) changed = true;
     }
-    const known = !!base?.stats?.[lang];
+    const known = !disjoint && !!base?.stats?.[lang];
     const rs = remote.stats?.[lang], bs = base?.stats?.[lang];
     if (rs?.globalStats) {
-      const next = mergeStats(bs?.globalStats, local.globalStats, rs.globalStats, { known, trusted, keepLocal });
+      const next = mergeStats(bs?.globalStats, local.globalStats, rs.globalStats, { known, trusted, keepLocal, disjoint });
       if (!eq(next, local.globalStats)) { patchInPlace(local.globalStats, next); changed = true; }
     }
     if (rs?.dailyQuests) {

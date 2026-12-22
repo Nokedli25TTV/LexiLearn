@@ -44,8 +44,9 @@
 
 <div class="card">
   <h2>🛠️ Műveletek</h2>
+  <p class="subtitle" id="slot-text"></p>
   <button class="btn-blue" onclick="runDiagnostic()">🔄 Újra ellenőrzés</button>
-  <button class="btn-green" onclick="exportAll()">💾 Minden adat exportálása (JSON)</button>
+  <button class="btn-green" id="export-btn" onclick="exportAll()">💾 A megnyitott haladás exportálása (JSON)</button>
   <button class="btn-gray" onclick="document.getElementById('file-import').click()">📂 Visszaállítás fájlból</button>
   <input type="file" id="file-import" style="display:none" accept=".json" onchange="importFromFile(event)">
   <div class="log" id="log">Diagnosztika indítása...</div>
@@ -61,14 +62,23 @@ const KEYS = ['lexi_words','lexi_stats','lexi_playlists','lexi_settings','lexile
 // V13.178: fiókonként külön tár (js/core/profile.js). Ez a lap mindig az éppen nyitott tárral dolgozik, a többi fiókéhoz nem nyúl.
 let slot = '';
 const keyOf = k => (slot && k !== 'lexilearn_v5' ? `${k}@${slot}` : k);
-let slotInfo = [];
+let slotInfo = [], guest = true, account = '';
+const who = () => (guest ? 'a bejelentkezés nélküli haladás' : account);
 const slotReady = localforage.getItem('lexi_profiles').then(rec => {
   if (!rec) return;
   slot = rec.active || '';
+  guest = slot ? /^guest(\.|$)/.test(slot) : !rec.owner;
+  account = guest ? '' : (rec.labels || {})[slot ? slot.slice(2) : rec.owner] || 'az utoljára használt fiók';
   const accounts = [rec.owner, ...(rec.accounts || [])].filter(Boolean).length;
-  slotInfo.push(slot === 'guest' || !accounts ? 'ℹ️  A bejelentkezés nélküli haladás van nyitva.' : 'ℹ️  Az utoljára használt fiók haladása van nyitva.');
+  slotInfo.push(guest ? 'ℹ️  A bejelentkezés nélküli haladás van nyitva.' : `ℹ️  Ennek a fióknak a haladása van nyitva: ${account}`);
   if (accounts) slotInfo.push(`ℹ️  Fiókok elmentett haladással ezen az eszközön: ${accounts}. Egy másik fiókéhoz előbb lépj be vele az appban.`);
-}).catch(() => {});
+}).catch(() => {}).then(() => {
+  const nev = guest ? 'A bejelentkezés nélküli haladás' : account === 'az utoljára használt fiók' ? 'Az utoljára használt fiók haladásának' : `${account} haladásának`;
+  document.getElementById('export-btn').textContent = `💾 ${nev} exportálása (JSON)`;
+  document.getElementById('slot-text').textContent = `Az exportálás és a visszaállítás csak erre vonatkozik: ${who()}. A többi fiók haladását nem menti, és nem módosítja.`;
+});
+// Az app belső jelei nem tartoznak a mentéshez
+const clean = v => { if (!v || typeof v !== 'object') return v; const { _cloud, _fresh, _adopted, ...rest } = v; return rest; };
 const log = document.getElementById('log');
 
 function addLog(msg, type='') {
@@ -188,12 +198,12 @@ function countWordsInMonolit(obj) {
 async function exportAll() {
   await slotReady;
   addLog('Export indítása...', 'info');
-  const out = { _format: 'lexilearn_recovery', _date: new Date().toISOString() };
+  const out = { _format: 'lexilearn_recovery', _date: new Date().toISOString(), _account: account };
 
   for (const key of KEYS) {
     try {
       const val = await localforage.getItem(keyOf(key));
-      out[key] = val;
+      out[key] = clean(val);
       addLog(`  ${key}: ${val ? bytesOf(val) : 'üres'}`, val ? 'ok' : 'warn');
     } catch(e) { addLog(`  ${key}: hiba`, 'err'); }
   }
@@ -219,6 +229,12 @@ async function importFromFile(event) {
     try {
       const data = JSON.parse(e.target.result);
       addLog('JSON feldolgozva. Formátum: ' + (data._format || 'ismeretlen'), 'info');
+      await slotReady;
+      // Más fiók mentése: csak kifejezett jóváhagyással, hogy két fiók haladása ne keveredjen
+      if (data._account && data._account !== account && !confirm(`Ez a mentés egy másik fiókból való: ${data._account}. Most ez van nyitva: ${who()}. A visszatöltés ennek a haladását cseréli le. Folytatod?`)) {
+        addLog('A visszatöltés elmaradt, semmi sem változott.', 'warn');
+        return;
+      }
 
       if (data._format === 'lexilearn_recovery') {
         // Recovery formátum – a legjobb elérhető adatból állítunk vissza
@@ -261,13 +277,19 @@ async function restoreFromRecovery(data) {
 
 async function writeSplitKeys(words, stats, playlists, settings) {
   await slotReady;
-  const ops = [];
+  [words, stats, playlists] = [words, stats, playlists].map(clean);
+  // Új jel az adat előtt: egy közben nyitva lévő app-ablak is észreveszi a cserét (js/core/local-store.js)
+  const token = 'visszaallitas-' + Date.now().toString(36);
+  const rev = { ...(await localforage.getItem(keyOf('lexi_rev'))) };
+  if (words) rev.words = token; if (stats) rev.stats = token; if (playlists) rev.playlists = token;
+  const ops = [localforage.setItem(keyOf('lexi_rev'), rev)];
+  if (stats) ops.push(localforage.setItem(keyOf('lexi_shared_stats'), stats)); // egy fiókban is meglehet: összevonáskor ne számítson kétszer
   if (words)     ops.push(localforage.setItem(keyOf('lexi_words'),    words));
   if (stats)     ops.push(localforage.setItem(keyOf('lexi_stats'),    stats));
   if (playlists) ops.push(localforage.setItem(keyOf('lexi_playlists'), playlists));
   if (settings)  ops.push(localforage.setItem(keyOf('lexi_settings'), settings));
   await Promise.all(ops);
-  addLog(`✅ ${ops.length} kulcs visszaírva`, 'ok');
+  addLog(`✅ ${[words, stats, playlists, settings].filter(Boolean).length} kulcs visszaírva ide: ${who()}`, 'ok');
 }
 
 async function migrateAndWrite(monolit) {

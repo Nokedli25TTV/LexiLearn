@@ -107,6 +107,32 @@ describe('napi feladatok, listák, szavak', () => {
   });
 });
 
+describe('két külön szerzett haladás összevonása (disjoint: vendég → fiók)', () => {
+  const day = (r, more = {}) => ({ a: r, c: r, k: 0, g: 0, s: 10 * r, r, rp: r, ...more });
+  const join = (b, l, r) => mergeStats(b, l, r, { disjoint: true, keepLocal: true });
+  it('az azonos nap összeadódik, akkor is, ha a két oldal betűre egyforma; a többi nap változatlan', () => {
+    const l = { daily: { '2026-09-28': day(8), '2026-09-29': day(3) }, studyDays: { '2026-09-28': true, '2026-09-29': true }, totalCorrect: 10, dailyGoal: 7 };
+    const r = { daily: { '2026-09-20': day(5), '2026-09-29': day(2) }, studyDays: { '2026-09-20': true, '2026-09-29': true }, totalCorrect: 4, dailyGoal: 15 };
+    const m = join(null, l, r);
+    expect(m.daily).toEqual({ '2026-09-20': day(5), '2026-09-28': day(8), '2026-09-29': day(5) });
+    expect(Object.keys(m.studyDays)).toHaveLength(3);
+    expect(m).toMatchObject({ totalCorrect: 14, dailyGoal: 7 });
+    expect(join(null, { daily: { x: day(2) } }, { daily: { x: day(2) } }).daily.x).toEqual(day(4));
+  });
+  it('ami egy visszatöltött mentésből származik (alap), nem számít kétszer; csak az azóta hozzátett', () => {
+    const saved = { daily: { x: day(3) }, totalCorrect: 3 };
+    expect(join(saved, saved, saved)).toEqual(saved);
+    expect(join(saved, saved, { daily: { x: day(4) }, totalCorrect: 4 })).toEqual({ daily: { x: day(4) }, totalCorrect: 4 });
+    expect(join(saved, { daily: { x: day(5) } }, { daily: { x: day(4) } }).daily.x.r).toBe(6);
+  });
+  it('előzmények és gyakorlóelemek: a körök uniója, a jó és hibás összege', () => {
+    const e = n => ({ date: `2026. 09. 0${n}. 10:00:00`, correct: n });
+    const m = join(null, { sessionHistory: [e(1), e(3)], kana: { items: { a: { c: 2, w: 1, s: 1, t: '2026-09-01' } } } }, { sessionHistory: [e(2)], kana: { items: { a: { c: 1, w: 1, s: 0, t: '2026-09-02' } } } });
+    expect(m.sessionHistory).toEqual([e(1), e(2), e(3)]);
+    expect(m.kana.items.a).toEqual({ c: 3, w: 2, s: 0, t: '2026-09-02' });
+  });
+});
+
 it('véletlen műveletek három eszközön, sorban egyeztetve: mind ugyanoda jut, és egyetlen válasz sem vész el', () => {
   let seed = 7;
   const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 65536) % n; };

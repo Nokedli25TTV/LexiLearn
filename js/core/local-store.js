@@ -12,7 +12,7 @@
 // _cloud a mentett objektumokban: hányadik felhő-összefésülést tartalmazza az állapot (firebase-sync.js). Azért van az
 // adattal egy objektumban, hogy egy félbeszakadt mentés után is egyértelmű legyen, mi a közös alap a felhővel.
 import { MODES, appData } from './state.js';
-import { isBlankWord, isBuiltIn, mergeIntoAppData, stableStringify } from './merge.js';
+import { isBlankWord, isBuiltIn, mergeIntoAppData, mergeStats, stableStringify } from './merge.js';
 import { currentSlot, slotKey, slotKeyOf } from './profile.js';
 
 const KINDS = ['words', 'stats', 'playlists'];
@@ -29,6 +29,10 @@ let winId = '';
 const seen = { words: '', stats: '', playlists: '' };      // a tár jele, ahogy ez az ablak utoljára látta
 const base = { words: null, stats: null, playlists: null }; // a tár akkori tartalma, tömören, JSON-ban
 const marks = { words: 0, stats: 0, playlists: 0 };        // _cloud
+// A statisztika két további jele, vele egy objektumban mentve, így egy félbeszakadás után is hozzá tartoznak:
+// _fresh: a fiók ezen az eszközön még nem találkozott a felhőjével, tehát a helyi haladás külön szerzett: az első
+//   összefésüléskor a napi számok összeadódnak. _adopted: a már beleszámított vendég átvétel azonosítója.
+let fresh = false, adopted = '';
 const issued = new Map();                                  // saját, még vissza nem igazolt mentések: jel → { seq, rész: tömör tartalom }
 const unsaved = new Set();                                 // kért, de még be nem fejezett mentések
 let onExternalChange = () => {};
@@ -69,6 +73,8 @@ function compact(kind, data) {
 
 function snapshotOf(kind) {
   const out = marks[kind] ? { _cloud: marks[kind] } : {};
+  if (kind === 'stats' && fresh) out._fresh = true;
+  if (kind === 'stats' && adopted) out._adopted = adopted;
   MODES.forEach(lang => {
     out[lang] = kind === 'words' ? appData[lang].words
       : kind === 'playlists' ? appData[lang].playlists
@@ -90,6 +96,7 @@ async function pullKinds(kinds, rev) {
     if (mergeIntoAppData(appData, { [k]: data[i] }, base[k] && { [k]: JSON.parse(base[k]) }, { langs: MODES })) changed = true;
     base[k] = next;
     marks[k] = Math.max(marks[k], data[i]._cloud || 0);
+    if (k === 'stats') { fresh = !marks.stats && (fresh || !!data[i]._fresh); adopted = data[i]._adopted || adopted; }
   });
   return changed;
 }
@@ -180,7 +187,7 @@ function keepUnsaved() {
       if (list.length) words[lang] = list.map(wordState);
     });
     winId = winId || uid();
-    localStorage.setItem(unsavedPrefix() + winId, JSON.stringify({ seen: { ...seen }, words, stats: snapshotOf('stats'), playlists: snapshotOf('playlists') }));
+    localStorage.setItem(unsavedPrefix() + winId, JSON.stringify({ seen: { ...seen }, marks: { ...marks }, words, stats: snapshotOf('stats'), playlists: snapshotOf('playlists') }));
     return true;
   } catch (err) { console.warn('[LexiLearn] Gyorsmentés:', err); return false; }
 }
@@ -204,7 +211,10 @@ function takeUnsaved() {
       KINDS.forEach(kind => {
         const ahead = (kept.seen?.[kind] || '') === seen[kind];
         mergeIntoAppData(appData, { [kind]: kept[kind] }, ahead ? { [kind]: JSON.parse(base[kind] || '{}') } : null, { langs: MODES, keepLocal: true });
+        // Ha a mentés már egy újabb felhő-összefésülést is tartalmazott, a közös alap is az: különben kétszer számolna
+        marks[kind] = Math.max(marks[kind], kept.marks?.[kind] || 0);
       });
+      if (kept.stats) { fresh = fresh && !!kept.stats._fresh; adopted = kept.stats._adopted || adopted; }
     } catch (err) { console.warn('[LexiLearn] Gyorsmentés olvasása:', err); }
   });
   return () => dropKeys(keys);
@@ -221,6 +231,8 @@ async function readLocal() {
     base[k] = data[k] ? compact(k, data[k]) : null;
     marks[k] = data[k]?._cloud || 0;
   });
+  fresh = !!stats?._fresh;
+  adopted = stats?._adopted || '';
   return data;
 }
 
@@ -234,26 +246,48 @@ async function replaceLocal(data) {
   });
   announce();
 }
-const withoutMark = data => { if (!data || typeof data !== 'object') return data; const rest = { ...data }; delete rest._cloud; return rest; };
+const withoutMark = data => { if (!data || typeof data !== 'object') return data; const rest = { ...data }; ['_cloud', '_fresh', '_adopted'].forEach(k => delete rest[k]); return rest; };
 
 /* ── Egy másik tár átvétele (bejelentkezés nélküli haladás → fiók) ── */
-// Összefésüli a from tárat a nyitottba. Alap nélkül: a frissebb ismétlés és a nagyobb számláló marad, ezért egy félbeszakadt
-// átvétel megismételhető, semmi sem számolódik kétszer. A visszaadott függvény törli a forrást; csak mentés után hívható.
-async function absorbSlot(from) {
+// Összefésüli a from tárat a nyitottba: a frissebb ismétlés marad, a statisztika számlálói összeadódnak. id: az átvétel
+// azonosítója; az összeadott statisztikával együtt mentődik (_adopted), ezért egy félbeszakadt átvétel megismételve nem
+// számol kétszer. A visszaadott függvény törli a forrást; csak mentés után hívható.
+async function absorbSlot(from, id) {
   const data = await Promise.all(KINDS.map(k => localforage.getItem(slotKeyOf(DATA_KEY[k], from))));
+  const shared = await sharedStats(from);
+  if (isFresh()) await setSharedStats(shared); // a felhővel is ez lehet közös, az első szinkronkor számít
   const keys = unsavedKeys(from);
   const parts = [Object.fromEntries(KINDS.map((k, i) => [k, data[i]]))];
   keys.forEach(k => { try { parts.push(JSON.parse(localStorage.getItem(k))); } catch (e) { /* olvashatatlan gyorsmentés */ } });
-  parts.forEach(part => KINDS.forEach(k => { if (part[k]) mergeIntoAppData(appData, { [k]: part[k] }, null, { langs: MODES, keepLocal: true }); }));
-  return async () => {
-    dropKeys(keys);
-    await Promise.all([...Object.values(DATA_KEY), REV_KEY, 'lexi_settings', 'lexi_cloudsync_base', 'lexi_cloudsync_meta'].map(k => localforage.removeItem(slotKeyOf(k, from))));
-  };
+  const take = (part, base, opts) => mergeIntoAppData(appData, part, base, { langs: MODES, keepLocal: true, ...opts });
+  parts.forEach(part => ['words', 'playlists'].forEach(k => { if (part[k]) take({ [k]: part[k] }, null); }));
+  // A forrás gyorsmentései ugyanannak a statisztikának a későbbi állapotai: előbb egymással, és csak egyszer adódnak hozzá
+  const done = !!id && adopted === id;
+  MODES.forEach(lang => {
+    const all = parts.map(part => part.stats?.[lang]).filter(Boolean);
+    if (!all.length) return;
+    const globalStats = all.map(x => x.globalStats || {}).reduce((l, r) => mergeStats(null, l, r, { keepLocal: true }));
+    take({ stats: { [lang]: { globalStats, dailyQuests: all[all.length - 1].dailyQuests } } }, { stats: { [lang]: shared[lang] || {} } }, { disjoint: !done });
+  });
+  if (id) adopted = id;
+  return () => clearSlot(from);
+}
+
+async function clearSlot(of) {
+  dropKeys(unsavedKeys(of));
+  await Promise.all([...Object.values(DATA_KEY), REV_KEY, SHARED_KEY, 'lexi_settings', 'lexi_cloudsync_base', 'lexi_cloudsync_meta'].map(k => localforage.removeItem(slotKeyOf(k, of))));
 }
 
 /* ── Felhő-jel (firebase-sync.js) ────────────────────────── */
 const cloudMarks = () => ({ ...marks });
-function setCloudMark(n) { KINDS.forEach(k => { marks[k] = n; }); }
+function setCloudMark(n) { KINDS.forEach(k => { marks[k] = n; }); fresh = false; }
+
+/* ── Külön szerzett haladás (vendég, vagy a fiók első napjai egy új eszközön) ── */
+const SHARED_KEY = 'lexi_shared_stats'; // vendég tárban: a statisztika egy visszatöltött mentésből való, máshol is meglévő része
+const markFresh = () => { fresh = true; };
+const isFresh = () => fresh && !marks.stats;
+const sharedStats = async (of = currentSlot()) => (await localforage.getItem(slotKeyOf(SHARED_KEY, of))) || {};
+const setSharedStats = (stats, of = currentSlot()) => localforage.setItem(slotKeyOf(SHARED_KEY, of), withoutMark(stats));
 
 /* ── A többi ablak értesítése ────────────────────────────── */
 let channel = null, pullTimer = null;
@@ -277,4 +311,4 @@ function initLocalStore({ onExternal } = {}) {
 
 const _storeTest = { seen, base, marks, unsaved, keepUnsaved, compact };
 
-export { absorbSlot, cloudMarks, uid as storeId, initLocalStore, readLocal, refreshLocal, replaceLocal, trackedSave as saveLocal, setCloudMark, snapshotOf, takeUnsaved, withLock, withoutMark, _storeTest };
+export { absorbSlot, clearSlot, cloudMarks, uid as storeId, initLocalStore, isFresh, markFresh, readLocal, refreshLocal, replaceLocal, trackedSave as saveLocal, setCloudMark, setSharedStats, sharedStats, snapshotOf, takeUnsaved, withLock, withoutMark, _storeTest };

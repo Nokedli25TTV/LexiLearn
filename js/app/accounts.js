@@ -3,7 +3,7 @@
 // a mostani haladást elmenti a saját helyére, feljegyzi az új tárat, és újratölti az oldalt. Egyik fiók adatát sem törli
 // és nem írja a másikéba. A bejelentkezés nélkül szerzett haladás csak kérdés és igenlő válasz után kerül egy fiókhoz.
 import { MODES, appData } from '../core/state.js';
-import { refreshLocal, withLock } from '../core/local-store.js';
+import { markFresh, refreshLocal, saveLocal, setSharedStats, storeId, withLock } from '../core/local-store.js';
 import { isBlankWord, isBuiltIn, stableStringify } from '../core/merge.js';
 import { accountSlot, appLoaded, currentSlot, guestSlot, readProfiles, writeProfiles } from '../core/profile.js';
 import { saveState } from '../core/storage.js';
@@ -41,6 +41,9 @@ function ownProgress() {
 async function firstRecord(user, restored) {
   const [base, meta] = await Promise.all([localforage.getItem('lexi_cloudsync_base'), localforage.getItem('lexi_cloudsync_meta')]);
   const owner = base?.uid || meta?.cloudV2Uid || (user && restored ? user.uid : null);
+  // Valaki már szinkronizált itt, de nem tudni, ki: ami eddig összegyűlt, az a fiókjában is meglehet, nem adódhat hozzá újra
+  const stats = !owner && meta?.lastSyncAt ? await localforage.getItem('lexi_stats') : null;
+  if (stats) await setSharedStats(stats, '');
   return { active: '', owner, accounts: [], declined: {} };
 }
 
@@ -100,12 +103,20 @@ async function settleAccount(user, { restored = false } = {}) {
       const rec = { accounts: [], declined: {}, ...(await load()) };
       if (!user) return finish({ ...rec, active: guestSlot(rec) });
       const { uid } = user;
+      rec.labels = { ...rec.labels, [uid]: user.email || user.displayName || '' };
       const known = rec.owner === uid || rec.accounts.includes(uid);
       const inGuest = currentSlot() === guestSlot(rec);
       // A régi kulcsoknak nincs gazdája, és a fióknak még nincs tára: a haladás helyben a fiókhoz rendelhető
-      if (inGuest && !rec.owner && !known && (answer === true || !progress.any)) return finish({ ...rec, active: '', owner: uid });
+      if (inGuest && !currentSlot() && !rec.owner && !known && (answer === true || !progress.any)) {
+        markFresh(); // a fiók itt még nem találkozott a felhőjével: az első szinkron összeadja a napi számokat
+        if (!(await saveLocal('stats'))) throw new Error('A mentés nem sikerült');
+        return finish({ ...rec, active: '', owner: uid });
+      }
       const next = { ...rec, active: accountSlot(rec, uid), accounts: known ? rec.accounts : [...rec.accounts, uid] };
-      if (inGuest && answer === true) next.adopt = { from: guestSlot(rec), to: next.active };
+      if (inGuest && answer === true) {
+        const id = storeId();
+        Object.assign(next, { adopt: { from: guestSlot(rec), to: next.active, id }, guest: 'guest.' + id });
+      }
       if (inGuest && answer === false) next.declined = { ...rec.declined, [uid]: progress.stamp };
       return finish(next);
     });

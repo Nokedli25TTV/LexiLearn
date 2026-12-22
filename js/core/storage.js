@@ -9,8 +9,8 @@ import { dropLearningCards, seedMissing, seedPracticeBacklog, seedReverseCards }
 import { backfillPracticeLearned } from '../goal/jlpt.js';
 import { applyTheme } from '../ui/theme.js';
 import { renderStats } from '../stats/view.js';
-import { absorbSlot, initLocalStore, readLocal, replaceLocal, saveLocal, snapshotOf, takeUnsaved, withLock } from './local-store.js';
-import { currentSlot, markLoaded, moveRuns, openProfile, readProfiles, slotKey, writeProfiles } from './profile.js';
+import { absorbSlot, clearSlot, initLocalStore, markFresh, readLocal, replaceLocal, saveLocal, snapshotOf, takeUnsaved, withLock } from './local-store.js';
+import { currentSlot, isGuestSlot, markLoaded, moveRuns, openProfile, readProfiles, slotKey, writeProfiles } from './profile.js';
 
 /* ══════════════════════════════════════════════════════
    V12.4: STABIL SZÓ ID GENERÁTOR (cloud sync alapfeltétele)
@@ -362,7 +362,10 @@ async function loadState() {
       savedMode  = lexiSettings?.lastMode || 'english';
       savedTheme = (lexiSettings?.uiVersion || 0) < UI_VERSION ? 'dark' : (lexiSettings?.theme || 'dark');
       _applyParsedData(local.words, local.stats, local.playlists, lexiSettings);
-    } else if (currentSlot()) savedTheme = deviceTheme(); // egy fiók első megnyitása: a téma az eszközé marad
+    } else if (currentSlot()) {
+      savedTheme = deviceTheme(); // egy fiók első megnyitása: a téma az eszközé marad
+      if (!isGuestSlot(currentSlot())) markFresh();
+    }
 
     // V12.4: stabil ID migráció ELŐSZÖR (mielőtt a syncNewWords új szavakat ad hozzá)
     const migrated = migrateToStableIds();
@@ -393,6 +396,8 @@ async function loadState() {
   renderHome();
   renderStorageInfo(); // Tárhely kijelző frissítése
   markLoaded();
+  // Amit egy lemaradt ablak egy már átvett vendég tárba írt vissza
+  if (profiles) (profiles.spent || []).filter(s => isGuestSlot(s) && s !== currentSlot() && s !== profiles.adopt?.from).forEach(s => clearSlot(s).catch(() => {}));
 }
 
 const deviceTheme = () => { try { return localStorage.getItem('lexi_theme') === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; } };
@@ -402,13 +407,13 @@ const deviceTheme = () => { try { return localStorage.getItem('lexi_theme') === 
 const adoptProgress = () => withLock('lexi-profiles', async () => {
   const rec = await readProfiles();
   if (!rec?.adopt || rec.adopt.to !== currentSlot()) return;
-  const { from, to } = rec.adopt;
-  const clear = await absorbSlot(from);
+  const { from, to, id } = rec.adopt;
+  const clear = await absorbSlot(from, id);
   seedSrsAll();
   if (!(await saveLocal('words', 'stats', 'playlists'))) throw new Error('A mentés nem sikerült');
   await clear();
   moveRuns(from, to);
-  const next = { ...rec };
+  const next = { ...rec, spent: [...(rec.spent || []), from].filter(isGuestSlot).slice(-5) };
   delete next.adopt;
   await writeProfiles(next);
 });

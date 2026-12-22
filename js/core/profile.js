@@ -7,7 +7,9 @@
 // frissítéskor szinkronizált; ha nem volt ilyen, a bejelentkezés nélküli haladásé.
 //
 // A nyilvántartás (lexi_profiles): { active: a nyitott tár, owner: a régi kulcsok gazdája vagy null, accounts: a többi fiók,
-// declined: { uid: melyik bejelentkezés nélküli haladást nem kérte }, adopt: { from, to } egy átvétel, amíg be nem fejeződik }
+// declined: { uid: melyik bejelentkezés nélküli haladást nem kérte }, adopt: { from, to, id } egy átvétel, amíg be nem fejeződik,
+// guest: a vendég tár neve az első átvétel után, spent: a már átvett vendég tárak, labels: { uid: e-mail-cím } a visszaállító
+// lap felirataihoz }
 //
 // Egy ablak tára a betöltéstől az újratöltésig nem változik. Fiókváltáskor (js/app/accounts.js) az oldal újratöltődik, így
 // semmilyen, a memóriában maradt haladás nem juthat át a másik fiókhoz.
@@ -19,7 +21,9 @@ const slotKeyOf = (name, of) => (of ? `${name}@${of}` : name);
 const slotKey = name => slotKeyOf(name, slot);
 const currentSlot = () => slot;
 const accountSlot = (rec, uid) => (rec.owner === uid ? '' : 'u.' + uid);
-const guestSlot = rec => (rec.owner ? GUEST : '');
+// Átvétel után a vendég tár új nevet kap (guest.<azonosító>): egy lemaradt ablak régi vendég állapota így nem kerülhet vissza
+const guestSlot = rec => rec.guest || (rec.owner ? GUEST : '');
+const isGuestSlot = of => of === GUEST || of.startsWith(GUEST + '.');
 
 const readProfiles = async () => (await localforage.getItem(RECORD_KEY)) || null;
 const writeProfiles = rec => localforage.setItem(RECORD_KEY, rec);
@@ -53,4 +57,4 @@ function moveRuns(from, to) {
   } catch (e) { /* nincs localStorage */ }
 }
 
-export { GUEST, accountSlot, appLoaded, currentSlot, guestSlot, markLoaded, moveRuns, openProfile, readProfiles, slotKey, slotKeyOf, writeProfiles };
+export { GUEST, accountSlot, appLoaded, currentSlot, guestSlot, isGuestSlot, markLoaded, moveRuns, openProfile, readProfiles, slotKey, slotKeyOf, writeProfiles };

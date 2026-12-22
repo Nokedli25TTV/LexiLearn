@@ -119,7 +119,8 @@ mellett az 5b):
    maradnak, és egy dupla koppintás nem ugorja át a javítást. A gépelés, az írás, a párosítás és az asztali nézet nem
    lóg ki, és ott sincs sorozat a válasz előtt.
 
-   **3b4. Fiókok és Tudom** (V13.178; `ONLY=accounts,accounts2`), a memóriabeli felhővel, amely más fiók mappáját elutasítja: két
+   **3b4. Fiókok és Tudom** (V13.178; `ONLY=accounts,accounts2`; a **3b5.**, `accounts3,accounts4`: azonos napi számok
+   összevonása, ismételt és megszakadt összevonás, új eszköz, a visszaállító lap felirata és működése), a memóriabeli felhővel, amely más fiók mappáját elutasítja: két
    fiók egy eszközön felváltva, kijelentkezés és visszajelentkezés, a Tudom két eszköz között, offline fiókváltás,
    V13.177-ből maradt fel nem töltött haladás (bejelentkezve, és ha előbb a másik fiók lép be), a bejelentkezés nélküli
    haladás kérdése, két ablak.
@@ -757,7 +758,7 @@ Csak az egyik: az marad. Mindkettő:
 | előzmények, körök, vizsgák | unió; a helyi, 100-nál hosszabb előzményt a felhő nem rövidíti |
 | egyéb beállítás | aki változtatta; ha mindkettő, a helyi |
 
-Közös alap nélkül (az első szinkron V13.177 után, vendégként gyűjtött haladás) a frissebb kártya és a nagyobb számláló
+Közös alap nélkül (az első szinkron V13.177 után) a frissebb kártya és a nagyobb számláló
 marad, a beállítás a felhőé. Az ütemezéshez az összefésülés nem
 nyúl, a kártyákat egészben hagyja. Régi verziójú eszköz a felhőt még vakon írja felül: az új verzió ilyenkor (nincs
 `merge` jel) a frissebb kártyát és a nagyobb napi értéket tartja meg, és visszatölti; a régi eszközön magán a régi hiba él.
@@ -795,9 +796,18 @@ localForage-kulcsot mindig a `slotKey()`-en át kell használni, és a `PERSONAL
   (`lexi_cloudsync_base.uid`, a V13.177-nél `lexi_cloudsync_meta.cloudV2Uid`); ha ilyen nincs, de a frissítéskor be volt
   jelentkezve valaki, az övé. Amit a régi verzió már összekevert, azt utólag nem lehet szétválasztani.
 - **Bejelentkezés nélküli haladás:** belépéskor az app megkérdezi, a fiókhoz kerüljön-e; magától sosem adja hozzá. Igen: ha a
-  fióknak még nincs itt tára, a régi kulcsok helyben az övéi lesznek, különben összefésülődik (alap nélkül: a frissebb kártya, a
-  nagyobb napi szám), és csak a sikeres mentés után törlődik a vendég tárból. Nem: külön marad, és ugyanarra a haladásra
+  fióknak még nincs itt tára, a régi kulcsok helyben az övéi lesznek, különben összefésülődik, és csak a sikeres
+  mentés után törlődik a vendég tárból. Nem: külön marad, és ugyanarra a haladásra
   ugyanannál a fióknál nem kérdez újra.
+- **Összevonás, napi számok** (`absorbSlot`, `mergeStats` `disjoint`): a két haladás külön szerzett, ezért a napi napló és az
+  összesített számlálók összeadódnak (a fiókban 3, vendégként 2 ismétlés ugyanaznap: 5); csak az egyik oldalon meglévő nap
+  változatlan. Szavanként a frissebb kártya és a nagyobb találatszám marad. Kétszer semmi sem számít: az átvétel azonosítója
+  (`_adopted`) a statisztikával egy objektumban mentődik, így egy megszakadt átvétel megismételhető; a vendégként visszatöltött
+  mentés statisztikája (`lexi_shared_stats`) közös résznek számít; átvétel után a vendég tár új nevet kap (`guest.<id>`), egy
+  lemaradt ablak a régit már nem hozhatja vissza. Ugyanez az összeadás érvényes, amikor egy fiók egy új eszközön először
+  találkozik a felhőjével (`_fresh`); a V13.177-ről frissülő eszközön nem, mert ott a helyi adat a felhőben is meglehet.
+- **Visszaállító lap** (`recover.html`): az éppen nyitott tárral dolgozik, a gomb és a szöveg a fiók e-mail-címét írja ki
+  (`lexi_profiles.labels`). Más fiók mentésének visszatöltése előtt rákérdez.
 - **Kijelentkezéskor** legfeljebb 3 mp-ig vár a feltöltésre; ami nem ért fel, a fiók tárában marad, és a következő belépés viszi fel.
 
 **A „Tudom” állapot** (V13.178). A felhőbe minden olyan szó felkerül, amelynek van bármilyen állapota (`isBlankWord`), a csak

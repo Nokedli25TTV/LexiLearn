@@ -345,3 +345,27 @@ describe('két ablak ugyanazon az eszközön', () => {
     expect(await Promise.all([w, other, sameBucket].map(diskDue))).toEqual([w, other, sameBucket].map(x => x.stats.srs.due));
   }, 30000);
 });
+
+// A végén, mert az app újratölti a szavait (az eddigi hivatkozások utána nem élnek)
+it('bezárás a felhő összefésülése közben: a másik eszköz ismétlései a következő szinkronnál sem számolódnak kétszer', async () => {
+  await review(w);
+  await push();
+  const snap = await cloudSnap(), d = snap.stats.japanese.globalStats.daily[TODAY];
+  Object.assign(d, { r: d.r + 2, rp: d.rp + 2 });
+  const remote = device();
+  await remote.load({ firstOnThisDevice: false });
+  await remote.save({ ...snap, updatedAt: later() });
+  const real = win.localforage.setItem;
+  win.localforage.setItem = async (k, v) => { if (/^lexi_(words|stats|playlists|rev)$/.test(k)) throw new Error('bezárás'); return real(k, v); };
+  await reopen();
+  expect(day().r).toBe(3);                                    // a memóriában már összefésülve
+  win.dispatchEvent(new win.Event('pagehide'));
+  win.localforage.setItem = real;
+  expect((await win.localforage.getItem('lexi_stats')).japanese.globalStats.daily[TODAY].r).toBe(1); // a tárban még nem
+  await api.loadState();
+  expect(day().r).toBe(3);
+  for (let i = 0; i < 2; i++) await reopen();
+  await push();
+  expect(day().r).toBe(3);
+  expect((await cloudSnap()).stats.japanese.globalStats.daily[TODAY].r).toBe(3);
+}, 30000);
