@@ -3,6 +3,22 @@
 Az első teljes átvizsgálás: 2026-12-22, a fejlesztői ág `981697a` állapotán. A sorrend mindenhol ugyanaz volt: előbb egy
 megismételhető támadó próba, utána csak annak a javítása, amit a próba tényleg igazolt.
 
+## Állapot (2026-12-22, fejlesztői ág, `4adbfbf`)
+
+| Terület | Állapot |
+|---|---|
+| Az alkalmazáskód biztonsági javításai | javítva, a teljes GitHub-ellenőrzés sikeres |
+| A repóban lévő Firestore-szabályok | tesztelve az emulátorban (23/23) |
+| Az éles Firestore-szabályok | **nem ellenőrzött** (a szövegük csak a Firebase Console-ban van meg) |
+| Valódi Google-fiókos próba | **hátravan** a `0e9cdcf` utáni változásokra, lásd lent |
+
+Az audit ezért nem teljesen lezárt; a többi fejlesztést ez nem akadályozza. Kiadás előtt valódi tesztfiókkal kipróbálandó (a
+korábbi, 36 lépéses próba az `a90e908` kódon futott, a fiókválasztóé a `0e9cdcf`-en):
+
+- a szavankénti találatszámok összeadása összevonáskor;
+- a vendég csillagainak és zászlóinak átvétele, új eszközön is;
+- a mentés betöltésének új ellenőrzése, utána szinkronnal.
+
 ## A próbák futtatása
 
 | Parancs | Mit próbál | Idő kb. |
@@ -18,7 +34,7 @@ minden pushnál lefuttatja mindkettőt. Valódi fiókhoz és az éles Firestore-
 
 | Terület | Eredmény a `981697a`-n | Most |
 |---|---|---|
-| Firestore-szabályok | az éles szöveg nincs a repóban; a leírása szerinti szabály megfelel | próba kész, az éles szöveggel még le kell futtatni |
+| Firestore-szabályok | az éles szöveg nincs a repóban; a leírása szerinti szabály megfelel | állandó próba őrzi a repóban lévőt; az éles nem ellenőrzött |
 | Kártékony mentés, prototípus-szennyezés | **igazolt hiba** (B1, B2) | javítva |
 | DOM XSS | **igazolt hiba** (B3) | javítva |
 | Lefagyasztó bemenet | **igazolt hiba** (B4) | javítva |
