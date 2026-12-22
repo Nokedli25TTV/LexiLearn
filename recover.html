@@ -283,7 +283,10 @@ async function writeSplitKeys(words, stats, playlists, settings) {
   const rev = { ...(await localforage.getItem(keyOf('lexi_rev'))) };
   if (words) rev.words = token; if (stats) rev.stats = token; if (playlists) rev.playlists = token;
   const ops = [localforage.setItem(keyOf('lexi_rev'), rev)];
-  if (stats) ops.push(localforage.setItem(keyOf('lexi_shared_stats'), stats)); // egy fiókban is meglehet: összevonáskor ne számítson kétszer
+  // Egy fiókban is meglehet: összevonáskor ne számítson kétszer
+  const shared = { ...(await localforage.getItem(keyOf('lexi_shared'))) };
+  if (words) shared.words = words; if (stats) shared.stats = stats;
+  ops.push(localforage.setItem(keyOf('lexi_shared'), shared));
   if (words)     ops.push(localforage.setItem(keyOf('lexi_words'),    words));
   if (stats)     ops.push(localforage.setItem(keyOf('lexi_stats'),    stats));
   if (playlists) ops.push(localforage.setItem(keyOf('lexi_playlists'), playlists));

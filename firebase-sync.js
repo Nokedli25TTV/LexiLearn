@@ -39,7 +39,7 @@ import {
   getFirestore, doc, getDoc, runTransaction, serverTimestamp, onSnapshot
 } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
 import { createCloudStore } from "./js/app/cloud-store.js";
-import { cloudMarks, isFresh, refreshLocal, saveLocal, setCloudMark, sharedStats, storeId, withLock } from "./js/core/local-store.js";
+import { cloudMarks, isFresh, refreshLocal, saveLocal, setCloudMark, sharedPart, storeId, withLock } from "./js/core/local-store.js";
 import { isBlankWord, mergeIntoAppData } from "./js/core/merge.js";
 import { slotKey } from "./js/core/profile.js";
 import { settleAccount } from "./js/app/accounts.js";
@@ -263,16 +263,17 @@ function buildCloudSnapshot() {
 // ─── 8. A FELHŐ ÁLLAPOTÁNAK ÖSSZEFÉSÜLÉSE + HELYI MENTÉS + UI ───
 // Beépített szavakon a haladás és a jelölések, saját szavakon minden mező; a data.js-listák a helyiek.
 // bases: részenként (words / stats / playlists) a közös alap vagy null.
-// shared: a fiók ezen az eszközön most találkozik először a felhőjével: a két oldal napi számai összeadódnak, kivéve,
-// ami egy visszatöltött mentésből mindkettőben meglehet (js/core/local-store.js, _fresh).
+// shared: { words, stats }, részenként csak akkor, ha a fiók ezen az eszközön most találkozik először a felhőjével: a két
+// oldal számlálói (napi számok, szavankénti találatok) összeadódnak, kivéve, ami egy visszatöltött mentésből
+// mindkettőben meglehet (js/core/local-store.js, _fresh).
 function mergeCloud(remote, bases, { trusted, shared }) {
   // V13.18: adatjavításból átnevezett szavak – a még régi alakú felhőszó is párt talál (új kana → régi kana)
   const renamed = Object.fromEntries(LANGS.map(lang => [lang,
     new Map(Object.entries(window.lexiRenamedWords?.[lang] || {}).map(([oldEn, newEn]) => [newEn, oldEn]))]));
   let changed = false;
   ['words', 'stats', 'playlists'].forEach(kind => {
-    const disjoint = kind === 'stats' && !bases.stats && !!shared;
-    const base = disjoint ? { stats: shared } : bases[kind];
+    const disjoint = !bases[kind] && !!shared[kind];
+    const base = disjoint ? shared : bases[kind];
     if (mergeIntoAppData(window.appData, { [kind]: remote[kind] }, base && { [kind]: base[kind] }, { langs: LANGS, trusted, renamed, disjoint })) changed = true;
   });
   return changed;
@@ -330,11 +331,12 @@ async function syncCycle(store, user, alive, load) {
         const snap = remote.snap || { words: {}, stats: {}, playlists: {}, updatedAt: null };
         rec.bases = [...rec.bases.filter(b => Object.values(marks).includes(b.epoch)), { epoch, at: snap.updatedAt, snap: copyOf(snap) }].slice(-3);
         await writeBase(rec);
-        const shared = await sharedStats();
+        const part = await sharedPart(), shared = {};
+        ['words', 'stats'].forEach(k => { if (isFresh(k)) shared[k] = part[k] || {}; });
         if (!alive()) return null;
         const unwrap = b => b && b.snap;
         if (remote.snap && mergeCloud(remote.snap, { words: unwrap(bases.words), stats: unwrap(bases.stats), playlists: unwrap(bases.playlists) },
-          { trusted: remote.trusted === true, shared: isFresh() ? shared : null })) result.changed = true;
+          { trusted: remote.trusted === true, shared })) result.changed = true;
         setCloudMark(epoch);
         await persistMerged();
         if (result.changed) renderAfterMerge();

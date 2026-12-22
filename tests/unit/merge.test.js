@@ -133,6 +133,33 @@ describe('két külön szerzett haladás összevonása (disjoint: vendég → fi
   });
 });
 
+describe('szavak két külön szerzett haladásból (disjoint)', () => {
+  const word = (stats, more = {}) => ({ id: 'a', en: 'a', source: 'data_js', bookmarked: false, lessonFocus: false, stats, ...more });
+  const st = (c, w, day, reps, more = {}) => ({ streak: 1, totalCorrect: c, totalWrong: w, lastAttempt: day * 1000, srs: { due: `2026-10-${day}`, s: day, d: 5, last: `2026-09-${day}`, reps, lapses: 0 }, ...more });
+  const join = (base, l, r) => { const words = [copy(l)]; mergeWords(base && [copy(base)], words, [copy(r)], { disjoint: true, keepLocal: true }); return words[0]; };
+  it('a jó és a hibás találat összeadódik, akkor is, ha a két oldal betűre egyforma', () => {
+    expect(join(null, word(st(6, 1, 20, 3)), word(st(2, 3, 10, 1))).stats).toMatchObject({ totalCorrect: 8, totalWrong: 4 });
+    expect(join(null, word(st(2, 1, 20, 3)), word(st(2, 1, 20, 3))).stats).toMatchObject({ totalCorrect: 4, totalWrong: 2 });
+    expect(join(null, word({ streak: 0, totalCorrect: 0, totalWrong: 0, lastAttempt: null }), word(st(2, 1, 10, 1))).stats).toEqual(st(2, 1, 10, 1));
+  });
+  it('az ütemezés nem változik: egészben a frissebb kártya, sorozat és nap marad, ugyanaz, mint összeadás nélkül', () => {
+    for (const [l, r] of [[st(6, 1, 20, 3), st(2, 3, 10, 1)], [st(6, 1, 10, 3), st(2, 3, 20, 1)], [st(6, 1, 20, 3), st(2, 3, 20, 3)]]) {
+      const words = [word(copy(l))];
+      mergeWords(null, words, [word(copy(r))], { keepLocal: true });
+      const { totalCorrect: c1, totalWrong: w1, ...before } = words[0].stats;
+      const { totalCorrect: c2, totalWrong: w2, ...now } = join(null, word(l), word(r)).stats;
+      expect(now).toEqual(before);
+      expect([c1, w1, c2, w2]).toEqual([6, 3, 8, 4]);
+    }
+  });
+  it('ami egy visszatöltött mentésből való, nem számít kétszer; csak az azóta adott válasz', () => {
+    const saved = word(st(6, 1, 10, 3));
+    expect(join(saved, saved, saved)).toEqual(saved);
+    expect(join(saved, saved, word(st(7, 1, 20, 4))).stats).toEqual(st(7, 1, 20, 4));
+    expect(join(saved, word(st(8, 1, 15, 4)), word(st(7, 2, 20, 4))).stats).toMatchObject({ totalCorrect: 9, totalWrong: 2 });
+  });
+});
+
 it('véletlen műveletek három eszközön, sorban egyeztetve: mind ugyanoda jut, és egyetlen válasz sem vész el', () => {
   let seed = 7;
   const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 65536) % n; };

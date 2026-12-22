@@ -119,8 +119,8 @@ mellett az 5b):
    maradnak, és egy dupla koppintás nem ugorja át a javítást. A gépelés, az írás, a párosítás és az asztali nézet nem
    lóg ki, és ott sincs sorozat a válasz előtt.
 
-   **3b4. Fiókok és Tudom** (V13.178; `ONLY=accounts,accounts2`; a **3b5.**, `accounts3,accounts4`: azonos napi számok
-   összevonása, ismételt és megszakadt összevonás, új eszköz, a visszaállító lap felirata és működése), a memóriabeli felhővel, amely más fiók mappáját elutasítja: két
+   **3b4. Fiókok és Tudom** (V13.178; `ONLY=accounts,accounts2`; a **3b5.**, `accounts3,accounts4,accounts5`: azonos napi
+   számok és szavankénti találatok összevonása, ismételt, megszakadt és félig mentett összevonás, új eszköz, a visszaállító lap felirata és működése), a memóriabeli felhővel, amely más fiók mappáját elutasítja: két
    fiók egy eszközön felváltva, kijelentkezés és visszajelentkezés, a Tudom két eszköz között, offline fiókváltás,
    V13.177-ből maradt fel nem töltött haladás (bejelentkezve, és ha előbb a másik fiók lép be), a bejelentkezés nélküli
    haladás kérdése, két ablak.
@@ -799,11 +799,13 @@ localForage-kulcsot mindig a `slotKey()`-en át kell használni, és a `PERSONAL
   fióknak még nincs itt tára, a régi kulcsok helyben az övéi lesznek, különben összefésülődik, és csak a sikeres
   mentés után törlődik a vendég tárból. Nem: külön marad, és ugyanarra a haladásra
   ugyanannál a fióknál nem kérdez újra.
-- **Összevonás, napi számok** (`absorbSlot`, `mergeStats` `disjoint`): a két haladás külön szerzett, ezért a napi napló és az
-  összesített számlálók összeadódnak (a fiókban 3, vendégként 2 ismétlés ugyanaznap: 5); csak az egyik oldalon meglévő nap
-  változatlan. Szavanként a frissebb kártya és a nagyobb találatszám marad. Kétszer semmi sem számít: az átvétel azonosítója
-  (`_adopted`) a statisztikával egy objektumban mentődik, így egy megszakadt átvétel megismételhető; a vendégként visszatöltött
-  mentés statisztikája (`lexi_shared_stats`) közös résznek számít; átvétel után a vendég tár új nevet kap (`guest.<id>`), egy
+- **Összevonás, számlálók** (`absorbSlot`, `mergeIntoAppData` `disjoint`): a két haladás külön szerzett, ezért a napi napló, az
+  összesített számlálók és a szavankénti jó és hibás találatok összeadódnak (a fiókban 3, vendégként 2 ismétlés ugyanaznap: 5);
+  csak az egyik oldalon meglévő nap változatlan. Az ütemezés nem adódik össze: szavanként egészben a frissebb kártya marad.
+  Kétszer semmi sem számít: az átvétel azonosítója (`_adopted`) a szavakkal és a statisztikával is egy objektumban mentődik,
+  részenként, így egy megszakadt átvétel akkor is megismételhető, ha a kettőből csak az egyik ért be; ugyanezért a mentés
+  visszaigazolása is részenkénti (`confirm`). A vendégként visszatöltött mentés (`lexi_shared`: szavak, statisztika) közös
+  résznek számít; átvétel után a vendég tár új nevet kap (`guest.<id>`), egy
   lemaradt ablak a régit már nem hozhatja vissza. Ugyanez az összeadás érvényes, amikor egy fiók egy új eszközön először
   találkozik a felhőjével (`_fresh`); a V13.177-ről frissülő eszközön nem, mert ott a helyi adat a felhőben is meglehet.
 - **Visszaállító lap** (`recover.html`): az éppen nyitott tárral dolgozik, a gomb és a szöveg a fiók e-mail-címét írja ki

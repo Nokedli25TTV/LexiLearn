@@ -82,7 +82,7 @@
 // része); zárt hálózaton egy helyi példány adható meg: LOCALFORAGE=<localforage.min.js útvonala>. Hiba: kezeletlen
 // kivétel, konzolhiba, a saját címről elbukott kérés, váratlan megerősítő ablak, vagy egy ellenőrzés, ami nem teljesül.
 //
-// Csak néhány csoport: ONLY=practice,resume (betoltes, sw, practice, resume, rounds, sync, accounts, accounts2, accounts3, accounts4, focus, status, lessontest, reading, reading2, reading3, learn, nav,
+// Csak néhány csoport: ONLY=practice,resume (betoltes, sw, practice, resume, rounds, sync, accounts, accounts2, accounts3, accounts4, accounts5, focus, status, lessontest, reading, reading2, reading3, learn, nav,
 // nav2, exam, layout). Képek az elrendezésről és a fő lépésekről: SHOTS=<mappa>. Kell hozzá a Playwright és a Chromium
 // (npm ci, majd npx playwright install chromium).
 // Kilépési kód: 0, ha minden rendben, 1, ha valami nem, 2, ha nincs Playwright.
@@ -1711,11 +1711,29 @@ async function main() {
   // Vendég haladás: négy esedékes kártya, egy korábbi nap 5 ismétléssel
   const seedGuest = async page => {
     const s = await seed(page);
-    await page.evaluate(async day => { const gs = window.appData.japanese.globalStats; gs.daily = { [day]: { a: 5, c: 4, k: 0, g: 0, s: 50, r: 5, rp: 4 } }; gs.studyDays = { [day]: true }; gs.sessionHistory = []; await window.saveStats(); }, OLDER);
+    await page.evaluate(async day => { const gs = window.appData.japanese.globalStats; gs.daily = { [day]: { a: 5, c: 4, k: 0, g: 0, s: 50, r: 5, rp: 4 } }; gs.studyDays = { [day]: true }; gs.sessionHistory = [];
+      window.appData.japanese.words.slice(0, 4).forEach(w => Object.assign(w.stats, { totalCorrect: 2, totalWrong: 1 })); // a fiókban 6 / 0
+      await Promise.all([window.saveWords(), window.saveStats()]); }, OLDER);
     return s;
   };
   const rateAll = async (page, s, list) => { const bad = []; for (const i of list) bad.push(await rate(page, s.ids[i])); return V(bad).join(); };
   const numbers = (page, s) => page.evaluate(([today, prev, older]) => { const d = window.appData.japanese.globalStats.daily || {}; return [today, prev, older].map(k => d[k]?.r || 0).join(' / '); }, [s.today, s.prev, OLDER]);
+  // Szavankénti találat (jó-hibás)
+  const hits = (page, s) => page.evaluate(ids => { const ws = ids.map(id => window.appData.japanese.words.find(w => w.id === id)); return ws.map(w => `${w.stats.totalCorrect || 0}-${w.stats.totalWrong || 0}`).join(' '); }, s.ids);
+  const hitsInCloud = (cloud, s) => { const ws = s.ids.map(id => cloud.word('japanese', id)); return ws.map(w => `${w?.stats.totalCorrect || 0}-${w?.stats.totalWrong || 0}`).join(' '); };
+  // Tárolási hiba: proba_hiba = 'put <kulcs>' vagy 'delete <kulcsrész>'; proba_gyors nélkül közben gyorsmentés sincs. A
+  // proba_vege után a következő megnyitás már hibátlan. Az IndexedDB szintjén, mert
+  // a localForage a saját metódusait indulás után lecseréli, így egy azokra tett hiba hatástalan maradna.
+  const breakable = ctx => ctx.addInitScript(() => {
+    if (localStorage.getItem('proba_vege')) ['proba_hiba', 'proba_vege', 'proba_gyors'].forEach(k => localStorage.removeItem(k));
+    const broken = (op, k) => { const [o, what] = (localStorage.getItem('proba_hiba') || '').split(' '); return o === op && (op === 'put' ? k === what : String(k).includes(what)); };
+    const store = IDBObjectStore.prototype, { put, delete: del } = store, set = Storage.prototype.setItem;
+    store.put = function (v, k) { if (broken('put', k)) throw new Error('próba'); return put.apply(this, arguments); };
+    store.delete = function (k) { if (broken('delete', k)) throw new Error('próba'); return del.apply(this, arguments); };
+    Storage.prototype.setItem = function (k, v) { if (!localStorage.getItem('proba_hiba') || localStorage.getItem('proba_gyors') || !k.startsWith('lexi_unsaved')) set.call(this, k, v); };
+  });
+  const pending = page => page.evaluate(async () => !!(await window.localforage.getItem('lexi_profiles')).adopt);
+  const SUM = '8-1 8-1 8-1 8-1';
   const inCloudNumbers = (cloud, s) => [s.today, s.prev, OLDER].map(k => cloud.stats('japanese')?.daily?.[k]?.r || 0).join(' / ');
   const same = (got, want, what) => (got === want ? '' : `${what}: ${got} (várt: ${want})`);
   const reopen = async (page, user) => { await page.reload({ waitUntil: 'load' }); await settled(page, user); };
@@ -1732,11 +1750,11 @@ async function main() {
         bad.push(await rateAll(page, s, [2, 3]), same(await numbers(page, s), '2 / 0 / 5', 'vendégként'));
         await signIn(page, A, 'igen');
         const want = '5 / 8 / 5';
-        bad.push(same(await numbers(page, s), want, 'összevonva'));
+        bad.push(same(await numbers(page, s), want, 'összevonva'), same(await hits(page, s), SUM, 'találatok összevonva'));
         await page.evaluate(async () => { for (let i = 0; i < 3; i++) await window.LexiFirebase.forcePull(); });
-        bad.push(same(await numbers(page, s), want, 'három szinkron után'), same(inCloudNumbers(cloud, s), want, 'a felhőben'));
+        bad.push(same(await numbers(page, s), want, 'három szinkron után'), same(inCloudNumbers(cloud, s), want, 'a felhőben'), same(await hits(page, s), SUM, 'találatok három szinkron után'), same(hitsInCloud(cloud, s), SUM, 'találatok a felhőben'));
         await reopen(page, A);
-        bad.push(same(await numbers(page, s), want, 'újratöltve'));
+        bad.push(same(await numbers(page, s), want, 'újratöltve'), same(await hits(page, s), SUM, 'találatok újratöltve'));
         await signOut(page);
         bad.push(empty(await personal(page), 'összevonás után kijelentkezve'));
         await signIn(page, A);
@@ -1744,11 +1762,11 @@ async function main() {
         await world(async w2 => {
           const second = await w2.tab();
           await second.waitForTimeout(1500);
-          bad.push(same(await numbers(second, s), want, 'a második eszközön'));
+          bad.push(same(await numbers(second, s), want, 'a második eszközön'), same(await hits(second, s), SUM, 'találatok a második eszközön'));
           await second.evaluate(() => window.LexiFirebase.forcePull());
         }, { cloud });
         await page.waitForTimeout(3500);
-        bad.push(same(await numbers(page, s), want, 'a második eszköz szinkronja után'), same(inCloudNumbers(cloud, s), want, 'a felhőben a végén'));
+        bad.push(same(await numbers(page, s), want, 'a második eszköz szinkronja után'), same(inCloudNumbers(cloud, s), want, 'a felhőben a végén'), same(await hits(page, s), SUM, 'találatok a végén'), same(hitsInCloud(cloud, s), SUM, 'találatok a felhőben a végén'));
         const last = await page.evaluate(([ids, t]) => ids.map(id => window.appData.japanese.words.find(x => x.id === id).stats.srs.last === t).join(), [s.ids, s.today]);
         bad.push(same(last, 'true,true,true,true', 'kártyák'));
         return done(bad, `ma / tegnap / régebben: ${want}`);
@@ -1775,42 +1793,112 @@ async function main() {
         bad.push(same(await numbers(fresh, s), want, 'az új eszközön'));
         await fresh.evaluate(async () => { for (let i = 0; i < 2; i++) await window.LexiFirebase.forcePull(); });
         await reopen(fresh, A);
-        bad.push(same(await numbers(fresh, s), want, 'az új eszközön, ismételt szinkron és újratöltés után'));
+        bad.push(same(await numbers(fresh, s), want, 'az új eszközön, ismételt szinkron és újratöltés után'), same(await hits(fresh, s), SUM, 'találatok az új eszközön'));
         if (!await eventually(async () => await numbers(first, s) === want, 8000)) bad.push(same(await numbers(first, s), want, 'az első eszközön'));
-        bad.push(same(inCloudNumbers(cloud, s), want, 'a felhőben'));
+        bad.push(same(await hits(first, s), SUM, 'találatok az első eszközön'), same(hitsInCloud(cloud, s), SUM, 'találatok a felhőben'), same(inCloudNumbers(cloud, s), want, 'a felhőben'));
         return done(bad, `ma / tegnap / régebben: ${want}`);
       }, { cloud }), { cloud });
     });
 
   }
 
-  if (section('accounts4', '3b5. Megszakadt és ismételt összevonás, visszaállító lap (V13.178)')) {
-    await check('félbeszakadt összevonás: a vendég tár törlése nem sikerül, a következő megnyitás megismétli: a napi szám 5 marad', async () => {
+  if (section('accounts5', '3b5. Félig mentett összevonás (V13.178)')) {
+    for (const part of ['lexi_words', 'lexi_stats']) for (const quick of ['', '1']) await check(`félbeszakadt összevonás: csak a ${part === 'lexi_words' ? 'szavak' : 'statisztika'} mentése nem sikerül, ${quick ? 'de van gyorsmentés' : 'gyorsmentés sincs'}: megismételve minden szám egyszer adódik hozzá`, async () => {
       const cloud = createCloud();
       return world(async w => {
-        await w.ctx.addInitScript(() => {
-          let lf;
-          Object.defineProperty(window, 'localforage', { configurable: true, get: () => lf, set: v => {
-            const real = v.removeItem.bind(v);
-            v.removeItem = k => (localStorage.getItem('proba_hiba') === '1' && k.includes('@guest') ? Promise.reject(new Error('próba')) : real(k));
-            lf = v;
-          } });
-        });
+        await breakable(w.ctx);
         const page = await w.tab(), s = await seed(page), bad = [];
         bad.push(await rateAll(page, s, [0, 1, 2]));
         await eventually(() => cloud.stats('japanese')?.daily?.[s.today]?.r === 3);
         await signOut(page);
         await seedGuest(page);
         bad.push(await rateAll(page, s, [2, 3]));
-        await page.evaluate(() => localStorage.setItem('proba_hiba', '1'));
+        cloud.dbOffline = true;
+        await page.evaluate(([k, q]) => { localStorage.setItem('proba_hiba', k); if (q) localStorage.setItem('proba_gyors', q); }, ['put ' + part, quick]);
         await signIn(page, A, 'igen');
-        bad.push(same(await numbers(page, s), '5 / 8 / 5', 'az első próbálkozás'));
+        if (!await pending(page)) bad.push('az összevonás nem szakadt félbe');
+        await page.evaluate(() => localStorage.setItem('proba_vege', '1'));
         await reopen(page, A);
-        bad.push(same(await numbers(page, s), '5 / 8 / 5', 'megismételve, újra hibával'));
+        cloud.dbOffline = false;
+        await reopen(page, A);
+        bad.push(same(await numbers(page, s), '5 / 8 / 5', 'megismételve'), same(await hits(page, s), SUM, 'találatok megismételve'));
+        await page.waitForTimeout(3500);
+        bad.push(same(inCloudNumbers(cloud, s), '5 / 8 / 5', 'a felhőben'), same(hitsInCloud(cloud, s), SUM, 'találatok a felhőben'));
+        return done(bad, `napi szám 5, találatok ${SUM}`);
+      }, { cloud });
+    });
+
+    await check('félbeszakadt összevonás egy új, még üres fiókkal: csak a statisztika ért be; megismételve a vendég számai egyszer szerepelnek', async () => {
+      const cloud = createCloud();
+      return world(async w => {
+        await breakable(w.ctx);
+        const page = await w.tab(), s = await seed(page), bad = [], want = ['2 / 0 / 5', '2-1 2-1 2-1 2-1'];
+        await signOut(page);
+        await seedGuest(page);
+        bad.push(await rateAll(page, s, [2, 3]));
+        cloud.dbOffline = true;
+        await page.evaluate(k => localStorage.setItem('proba_hiba', k), 'put lexi_words@u.masik');
+        await signIn(page, B, 'igen');
+        if (!await pending(page)) bad.push('az összevonás nem szakadt félbe');
+        const kept = await page.evaluate(async () => [await window.localforage.getItem('lexi_words@u.masik'), await window.localforage.getItem('lexi_stats@u.masik')].map(Boolean).join());
+        bad.push(same(kept, 'false,true', 'a tárban (szavak, statisztika)'));
+        await page.evaluate(() => localStorage.setItem('proba_vege', '1'));
+        await reopen(page, B);
+        bad.push(same(await numbers(page, s), want[0], 'megismételve'), same(await hits(page, s), want[1], 'találatok megismételve'));
+        cloud.dbOffline = false;
+        await reopen(page, B);
+        bad.push(same(await numbers(page, s), want[0], 'szinkron után'), same(await hits(page, s), want[1], 'találatok szinkron után'));
+        return done(bad, want.join(', '));
+      }, { cloud });
+    });
+
+    await check('a fiók mentése a visszaállító lappal vendégként visszatöltve: összevonáskor semmi sem számít kétszer', async () => {
+      const cloud = createCloud();
+      return world(async w => {
+        const page = await w.tab(), s = await seed(page), bad = [];
+        bad.push(await rateAll(page, s, [0, 1]));
+        await eventually(() => cloud.stats('japanese')?.daily?.[s.today]?.r === 2);
+        const url = page.url().replace('index.html', 'recover.html');
+        const open = async () => { const p = await w.ctx.newPage(); p.on('dialog', d => d.accept().catch(() => {})); await p.goto(url, { waitUntil: 'load' }); await p.waitForTimeout(700); return p; };
+        let r = await open();
+        const [file] = await Promise.all([r.waitForEvent('download'), r.locator('#export-btn').click()]);
+        const json = readFileSync(await file.path(), 'utf8');
+        await r.close();
+        await signOut(page);
+        r = await open();
+        await r.setInputFiles('#file-import', { name: 'mentes.json', mimeType: 'application/json', buffer: Buffer.from(json) });
+        await r.waitForTimeout(700);
+        await r.close();
+        await reopen(page, null);
+        bad.push(same(await hits(page, s), '6-0 6-0 6-0 6-0', 'visszatöltve'));
+        await signIn(page, A, 'igen');
+        bad.push(same(await numbers(page, s), '2 / 8 / 0', 'összevonva'), same(await hits(page, s), '6-0 6-0 6-0 6-0', 'találatok összevonva'));
+        return done(bad, 'napi szám 2, találat szavanként 6');
+      }, { cloud });
+    });
+  }
+
+  if (section('accounts4', '3b5. Megszakadt és ismételt összevonás, visszaállító lap (V13.178)')) {
+    await check('félbeszakadt összevonás: a vendég tár törlése nem sikerül, a következő megnyitás megismétli: a napi szám 5 marad', async () => {
+      const cloud = createCloud();
+      return world(async w => {
+        await breakable(w.ctx);
+        const page = await w.tab(), s = await seed(page), bad = [];
+        bad.push(await rateAll(page, s, [0, 1, 2]));
+        await eventually(() => cloud.stats('japanese')?.daily?.[s.today]?.r === 3);
+        await signOut(page);
+        await seedGuest(page);
+        bad.push(await rateAll(page, s, [2, 3]));
+        await page.evaluate(() => localStorage.setItem('proba_hiba', 'delete @guest'));
+        await signIn(page, A, 'igen');
+        bad.push(same(await numbers(page, s), '5 / 8 / 5', 'az első próbálkozás'), same(await hits(page, s), SUM, 'találatok elsőre'));
+        if (!await pending(page)) bad.push('az összevonás nem szakadt félbe');
+        await reopen(page, A);
+        bad.push(same(await numbers(page, s), '5 / 8 / 5', 'megismételve, újra hibával'), same(await hits(page, s), SUM, 'találatok megismételve'));
         await page.evaluate(() => localStorage.removeItem('proba_hiba'));
         await reopen(page, A);
         await reopen(page, A);
-        bad.push(same(await numbers(page, s), '5 / 8 / 5', 'megismételve, sikerrel'));
+        bad.push(same(await numbers(page, s), '5 / 8 / 5', 'megismételve, sikerrel'), same(await hits(page, s), SUM, 'találatok sikerrel'));
         if (await page.evaluate(async () => !!(await window.localforage.getItem('lexi_profiles')).adopt)) bad.push('az összevonás nem fejeződött be');
         await page.waitForTimeout(3500);
         bad.push(same(inCloudNumbers(cloud, s), '5 / 8 / 5', 'a felhőben'));
@@ -1833,11 +1921,12 @@ async function main() {
         await page.waitForTimeout(3000);
         await settled(page, null);
         bad.push(same(await numbers(page, s), '3 / 8 / 0', 'visszatöltve'), await rateAll(page, s, [3]));
+        await page.evaluate(async id => { window.appData.japanese.words.find(w => w.id === id).stats.totalCorrect++; await window.saveWords(); }, s.ids[3]); // egy vendégként adott jó válasz
         await signIn(page, A, 'igen');
-        bad.push(same(await numbers(page, s), '4 / 8 / 0', 'összevonva'));
+        bad.push(same(await numbers(page, s), '4 / 8 / 0', 'összevonva'), same(await hits(page, s), '6-0 6-0 6-0 7-0', 'találatok'));
         await reopen(page, A);
         await page.waitForTimeout(3500);
-        bad.push(same(await numbers(page, s), '4 / 8 / 0', 'újratöltve'), same(inCloudNumbers(cloud, s), '4 / 8 / 0', 'a felhőben'));
+        bad.push(same(await numbers(page, s), '4 / 8 / 0', 'újratöltve'), same(await hits(page, s), '6-0 6-0 6-0 7-0', 'találatok újratöltve'), same(hitsInCloud(cloud, s), '6-0 6-0 6-0 7-0', 'találatok a felhőben'), same(inCloudNumbers(cloud, s), '4 / 8 / 0', 'a felhőben'));
         return done(bad, '3 a mentésből, 1 vendégként: 4');
       }, { cloud });
     });

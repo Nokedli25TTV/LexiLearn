@@ -408,7 +408,8 @@ const adoptProgress = () => withLock('lexi-profiles', async () => {
   const rec = await readProfiles();
   if (!rec?.adopt || rec.adopt.to !== currentSlot()) return;
   const { from, to, id } = rec.adopt;
-  const clear = await absorbSlot(from, id);
+  const renamed = Object.fromEntries(MODES.map(lang => [lang, new Map(Object.entries(RENAMED_WORDS[lang] || {}).map(([was, now]) => [now, was]))]));
+  const clear = await absorbSlot(from, id, renamed);
   seedSrsAll();
   if (!(await saveLocal('words', 'stats', 'playlists'))) throw new Error('A mentés nem sikerült');
   await clear();

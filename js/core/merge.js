@@ -7,6 +7,8 @@
 //   - nincs közös alap (az első szinkron ezzel a verzióval) → a frissebb ismétlés, a számlálókból a nagyobb.
 // Egy ismétlés sosem íródik vissza egy régebbire (cardOrder), és a napi napló meg a tanult napok sosem fogynak: egy régi
 // verziójú eszköz a felhőt még vakon írja felül, és ez a két védelem ellene is megtartja a frisset.
+//   - két külön szerzett haladás (disjoint: vendég → fiók, vagy egy fiók első szinkronja egy új eszközön) → a frissebb
+//     ismétlés, a számlálók összeadódnak; az alap itt csak az, ami mindkettőben meglehet (egy visszatöltött mentés).
 // Az ütemezéshez (srs/) nem nyúl: a kártyákat egészben hagyja, csak azt dönti el, melyik oldalé marad.
 
 // Kulcssorrendtől független JSON (a Firestore-ból visszaolvasott objektumok sorrendje eltérhet)
@@ -54,20 +56,20 @@ const isBlankWord = w => !w.bookmarked && !w.lessonFocus && isBlankStats(w.stats
 const wentBack = (l, r) => num(r.lastAttempt) < num(l.lastAttempt)
   || CARD_FIELDS.some(f => (r[f] || !r.srsSuspended) && cardOrder(l[f], r[f]) > 0);
 
-function mergeWordStats(b, l, r, { trusted = true, keepLocal = false } = {}) {
-  if (!r || eq(l, r)) return l;
+function mergeWordStats(b, l, r, { trusted = true, keepLocal = false, disjoint = false } = {}) {
+  if (!r || (!disjoint && eq(l, r))) return l;
   if (!l || isBlankStats(l)) return r;
-  let known = isObj(b);
+  let known = isObj(b) && !disjoint;
   if (known && eq(r, b)) return l;
   if (known && eq(l, b)) {
     if (trusted || !wentBack(l, r)) return r;
     known = false;
   }
-  const base = known ? b : {};
+  const base = known || disjoint ? b || {} : {};
   const lAt = num(l.lastAttempt), rAt = num(r.lastAttempt);
   const newer = lAt === rAt ? (known || keepLocal ? l : r) : lAt > rAt ? l : r;
   const out = { ...(newer === l ? r : l), ...newer };
-  WORD_COUNTERS.forEach(k => { if (k in out) out[k] = addUp(base[k], l[k], r[k], known); });
+  WORD_COUNTERS.forEach(k => { if (k in out) out[k] = addUp(base[k], l[k], r[k], known || disjoint); });
   if (lAt || rAt) out.lastAttempt = Math.max(lAt, rAt);
   FIRST_DAYS.forEach(k => { const d = earliest(l[k], r[k]); if (d) out[k] = d; });
   // Kézi szüneteltetés: amelyik oldal változtatott rajta, az dönt; alap nélkül a frissebb kártya, egyébként a felhő
@@ -95,8 +97,8 @@ const OWN_FIELDS = ['en', 'hu', 'tags', 'diff', 'syn', 'sentence', 'romaji', 'on
 function mergeWord(b, local, r, opts) {
   let changed = false;
   const set = (k, v) => { if (v !== undefined && !eq(local[k], v)) { local[k] = v; changed = true; } };
-  const known = !!b;
-  if (r.stats) set('stats', mergeWordStats(known ? b.stats || {} : undefined, local.stats, r.stats, opts));
+  const known = !!b && !opts.disjoint;
+  if (r.stats) set('stats', mergeWordStats(b ? b.stats || {} : undefined, local.stats, r.stats, opts));
   FLAGS.forEach(k => { if (r[k] !== undefined) set(k, pickField(!!b?.[k], !!local[k], !!r[k], known, opts.keepLocal)); });
   if (!isBuiltIn(local)) OWN_FIELDS.forEach(k => { if (r[k] !== undefined) set(k, pickField(b?.[k], local[k], r[k], known, opts.keepLocal)); });
   return changed;
@@ -104,7 +106,7 @@ function mergeWord(b, local, r, opts) {
 
 // Szólista helyben frissítve; a változott szavak száma. renamed: Map (mai alak → régi alak), a még régi alakú szóhoz
 // Az alapban csak a haladással bíró szavak vannak: ha van alap, a belőle hiányzó szó akkor még érintetlen volt
-function mergeWords(baseWords, localWords, remoteWords, { renamed = new Map(), trusted = true, keepLocal = false } = {}) {
+function mergeWords(baseWords, localWords, remoteWords, { renamed = new Map(), trusted = true, keepLocal = false, disjoint = false } = {}) {
   const index = words => {
     const byId = new Map(), byEn = new Map();
     (words || []).forEach(w => { byId.set(w.id, w); if (w.en) byEn.set(w.en, w); });
@@ -114,7 +116,7 @@ function mergeWords(baseWords, localWords, remoteWords, { renamed = new Map(), t
   let changed = 0;
   localWords.forEach(local => {
     const r = remoteOf(local);
-    if (r && mergeWord(baseOf(local) || (baseWords ? { stats: {} } : undefined), local, r, { trusted, keepLocal })) changed++;
+    if (r && mergeWord(baseOf(local) || (baseWords ? { stats: {} } : undefined), local, r, { trusted, keepLocal, disjoint })) changed++;
   });
   // Csak a másik oldalon létező saját szavak (a beépítettek az app adataiból jönnek)
   const ids = new Set(localWords.map(w => w.id)), ens = new Set(localWords.map(w => w.en));
@@ -257,7 +259,7 @@ function patchInPlace(target, value) {
  * @param remote   { words: {mód: []}, stats: {mód: {globalStats, dailyQuests}}, playlists: {mód: []} } – friss, saját példány
  * @param base     ugyanilyen alakú közös alap, vagy null
  * @param opts     { langs, trusted, renamed: mód → Map,
- *                   disjoint: a statisztika két külön szerzett haladás, a számlálók összeadódnak (lásd mergeValue),
+ *                   disjoint: két külön szerzett haladás, a szavak és a statisztika számlálói összeadódnak,
  *                   keepLocal: alap nélkül, döntetlennél a helyi marad (egyébként a másik oldalé) }
  * @returns {boolean} változott-e a helyi állapot
  */
@@ -266,7 +268,7 @@ function mergeIntoAppData(appData, remote, base, { langs, trusted = true, keepLo
   langs.forEach(lang => {
     const local = appData[lang];
     if (remote.words?.[lang]) {
-      if (mergeWords(base?.words?.[lang], local.words, remote.words[lang], { renamed: renamed[lang], trusted, keepLocal })) changed = true;
+      if (mergeWords(base?.words?.[lang], local.words, remote.words[lang], { renamed: renamed[lang], trusted, keepLocal, disjoint })) changed = true;
     }
     const known = !disjoint && !!base?.stats?.[lang];
     const rs = remote.stats?.[lang], bs = base?.stats?.[lang];
