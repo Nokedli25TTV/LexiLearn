@@ -32,6 +32,8 @@
 //      tárolóval is), két ablak (egyszerre értékelve, elavult ablakból mentve, újratöltés után is), offline (service
 //      workerrel, leállított szerverrel: értékelés, bezárás, újranyitás, visszatérés), és ugyanez egy memóriabeli felhővel
 //      (tools/browser-cloud.mjs); a napi statisztika pontosan annyit nő, ahány értékelés volt.
+//   3b4. Fiókok (V13.178): két fiók ugyanazon az eszközön, kijelentkezés és visszajelentkezés, offline fiókváltás, régi
+//      verzióból maradt fel nem töltött haladás, bejelentkezés nélküli haladás, két ablak; a Tudom állapot két eszközön.
 //   3c. Zászló és romaji (V13.172.1): az ismétlő kártya zászlója helyes válasz után is látszik és jelöl, a fókusz a Jó
 //      gombon marad (az Enter értékel), az ütemezés nem változik; a lecke körének Romaji gombja alapból rejtve, bekapcsolva
 //      a romaji látszik, és újratöltés után is bekapcsolva marad; 360 és 1280 px-en a kártya nem lóg ki.
@@ -77,7 +79,7 @@
 // része); zárt hálózaton egy helyi példány adható meg: LOCALFORAGE=<localforage.min.js útvonala>. Hiba: kezeletlen
 // kivétel, konzolhiba, a saját címről elbukott kérés, váratlan megerősítő ablak, vagy egy ellenőrzés, ami nem teljesül.
 //
-// Csak néhány csoport: ONLY=practice,resume (betoltes, sw, practice, resume, rounds, focus, status, lessontest, reading, reading2, reading3, learn, nav,
+// Csak néhány csoport: ONLY=practice,resume (betoltes, sw, practice, resume, rounds, sync, accounts, accounts2, focus, status, lessontest, reading, reading2, reading3, learn, nav,
 // nav2, exam, layout). Képek az elrendezésről és a fő lépésekről: SHOTS=<mappa>. Kell hozzá a Playwright és a Chromium
 // (npm ci, majd npx playwright install chromium).
 // Kilépési kód: 0, ha minden rendben, 1, ha valami nem, 2, ha nincs Playwright.
@@ -1059,70 +1061,76 @@ async function main() {
   }
 
   /* ── 3b3. A haladás megőrzése (V13.178) ─────────────── */
-  if (section('sync', '3b3. A haladás megőrzése: gyors bezárás, két ablak, offline (V13.178)')) {
-    // Saját szerver (leállítható) és saját profil próbánként; a lapokon négy ma esedékes kártya
-    const world = async (fn, { cloud = null, sw = false } = {}) => {
-      let server = await startServer();
-      const port = server.port, url = `http://127.0.0.1:${port}/index.html`;
-      const ctx = await browser.newContext({ viewport: { width: 393, height: 852 }, reducedMotion: 'reduce', serviceWorkers: sw ? 'allow' : 'block' });
-      let up = true;
-      await ctx.route(u => !!externalOf(u.href), route => route.abort('blockedbyclient'));
-      if (LOCALFORAGE) await ctx.route(LF_URL, route => (up ? route.fulfill({ path: LOCALFORAGE, contentType: 'text/javascript; charset=utf-8', headers: { 'access-control-allow-origin': '*' } }) : route.abort('internetdisconnected')));
-      if (cloud) await cloud.attach(ctx);
-      const w = {
-        ctx,
-        tab: async () => {
-          const page = await ctx.newPage();
-          page.on('pageerror', e => { const text = String(e && e.message || e); if (!externalOf(text)) note('kivétel', text); });
-          await page.goto(url, { waitUntil: 'load' });
-          await page.waitForFunction(() => window.appData?.japanese?.words?.length > 0 && !!document.body.dataset.screen && typeof window.startReviewSession === 'function', null, { timeout: 45000 });
-          await page.waitForTimeout(cloud ? 1500 : 500);
-          return page;
-        },
-        net: async on => {
-          up = on;
-          if (cloud) cloud.offline = !on;
-          await ctx.setOffline(!on);
-          if (on) server = await startServer(port); else await server.stop();
-        }
-      };
-      try { return await fn(w); } finally { await ctx.close(); if (up) await server.stop(); }
+  // Saját szerver (leállítható) és saját profil próbánként; a lapokon négy ma esedékes kártya
+  const world = async (fn, { cloud = null, sw = false } = {}) => {
+    let server = await startServer();
+    const port = server.port, url = `http://127.0.0.1:${port}/index.html`;
+    const ctx = await browser.newContext({ viewport: { width: 393, height: 852 }, reducedMotion: 'reduce', serviceWorkers: sw ? 'allow' : 'block' });
+    let up = true;
+    await ctx.route(u => !!externalOf(u.href), route => route.abort('blockedbyclient'));
+    if (LOCALFORAGE) await ctx.route(LF_URL, route => (up ? route.fulfill({ path: LOCALFORAGE, contentType: 'text/javascript; charset=utf-8', headers: { 'access-control-allow-origin': '*' } }) : route.abort('internetdisconnected')));
+    if (cloud) await cloud.attach(ctx);
+    const w = {
+      ctx,
+      tab: async () => {
+        const page = await ctx.newPage();
+        page.on('pageerror', e => { const text = String(e && e.message || e); if (!externalOf(text)) note('kivétel', text); });
+        await page.goto(url, { waitUntil: 'load' });
+        await page.waitForFunction(() => window.appData?.japanese?.words?.length > 0 && !!document.body.dataset.screen && typeof window.startReviewSession === 'function', null, { timeout: 45000 });
+        await page.waitForTimeout(cloud ? 1500 : 500);
+        return page;
+      },
+      net: async on => {
+        up = on;
+        if (cloud) cloud.offline = !on;
+        await ctx.setOffline(!on);
+        if (on) server = await startServer(port); else await server.stop();
+      }
     };
-    const seed = page => page.evaluate(async () => {
-      window.setMode('japanese');
-      const ja = window.appData.japanese, d = new Date(), key = x => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
-      const today = key(d), last = key(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 15)), prev = key(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1));
-      const words = ja.words.slice(0, 4);
-      words.forEach(w => { w.stats = { streak: 5, totalCorrect: 6, totalWrong: 0, lastAttempt: Date.now() - 15 * 86400000, learnedAt: '2026-01-05', srs: { due: today, s: 15, d: 5, last, reps: 3, lapses: 0 } }; });
-      Object.assign(ja.globalStats, { reviewStyle: 'self', reverseSeeded: { day: today, n: 99 }, daily: { [prev]: { a: 12, c: 10, k: 0, g: 0, s: 300, r: 8, rp: 7 } }, studyDays: { [prev]: true },
-        sessionHistory: [{ date: '2026. 01. 05. 10:00:00', type: 'classic', correct: 9, total: 10 }] });
-      await Promise.all([window.saveWords(), window.saveStats()]);
-      return { ids: words.map(w => w.id), today, prev };
-    });
-    // Valódi koppintások: csak a kért szó esedékes ebben a lapban, a jelentés megnyitva, majd Jó
-    const openCard = (page, id) => page.evaluate(want => {
-      const ja = window.appData.japanese, others = ja.words.filter(w => w.id !== want && w.stats.srs).map(w => [w, w.stats.srs.due]);
-      others.forEach(([w]) => { w.stats.srs.due = '2999-01-01'; });
-      window.startReviewSession();
-      others.forEach(([w, due]) => { w.stats.srs.due = due; });
-      window.flipReviewCard();
-      return ja.practice.queue[0] === want;
-    }, id);
-    const good = (page, opts) => page.locator('.rate-btn.rate-3').filter({ visible: true }).first().click(opts);
-    // A lap állapota és a táré (friss olvasás): esedékesség szavanként, napi napló, előzmény
-    const look = (page, s) => page.evaluate(async ({ ids, today, prev }) => {
-      const view = (words, gs) => ({ last: ids.map(id => words.find(w => w.id === id).stats.srs.last === today), due: ids.map(id => words.find(w => w.id === id).stats.srs.due),
-        r: gs.daily[today]?.r || 0, prev: gs.daily[prev]?.a, days: Object.keys(gs.studyDays).length, hist: gs.sessionHistory.length });
-      const ja = window.appData.japanese, W = await window.localforage.getItem('lexi_words'), S = await window.localforage.getItem('lexi_stats');
-      return { mem: view(ja.words, ja.globalStats), disk: view(W.japanese, S.japanese.globalStats) };
-    }, s);
-    const expectRated = (v, rated, r, what) => {
-      const want = [0, 1, 2, 3].map(i => rated.includes(i)).join();
-      const ok = ['mem', 'disk'].every(k => v[k].last.join() === want && v[k].r === r && v[k].prev === 12 && v[k].days === 2 && v[k].hist === 1);
-      return ok ? '' : `${what}: ${JSON.stringify(v)}`;
-    };
-    const eventually = async (fn, ms = 15000) => { for (const end = Date.now() + ms; Date.now() < end; await new Promise(ok => setTimeout(ok, 150))) if (await fn()) return true; return false; };
+    try { return await fn(w); } finally { await ctx.close(); if (up) await server.stop(); }
+  };
+  const seed = page => page.evaluate(async () => {
+    window.setMode('japanese');
+    const ja = window.appData.japanese, d = new Date(), key = x => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+    const today = key(d), last = key(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 15)), prev = key(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1));
+    const words = ja.words.slice(0, 4);
+    words.forEach(w => { w.stats = { streak: 5, totalCorrect: 6, totalWrong: 0, lastAttempt: Date.now() - 15 * 86400000, learnedAt: '2026-01-05', srs: { due: today, s: 15, d: 5, last, reps: 3, lapses: 0 } }; });
+    Object.assign(ja.globalStats, { reviewStyle: 'self', reverseSeeded: { day: today, n: 99 }, daily: { [prev]: { a: 12, c: 10, k: 0, g: 0, s: 300, r: 8, rp: 7 } }, studyDays: { [prev]: true },
+      sessionHistory: [{ date: '2026. 01. 05. 10:00:00', type: 'classic', correct: 9, total: 10 }] });
+    await Promise.all([window.saveWords(), window.saveStats()]);
+    return { ids: words.map(w => w.id), today, prev };
+  });
+  // Valódi koppintások: csak a kért szó esedékes ebben a lapban, a jelentés megnyitva, majd Jó
+  const openCard = (page, id) => page.evaluate(want => {
+    const ja = window.appData.japanese, others = ja.words.filter(w => w.id !== want && w.stats.srs).map(w => [w, w.stats.srs.due]);
+    others.forEach(([w]) => { w.stats.srs.due = '2999-01-01'; });
+    window.startReviewSession();
+    others.forEach(([w, due]) => { w.stats.srs.due = due; });
+    window.flipReviewCard();
+    return ja.practice.queue[0] === want;
+  }, id);
+  const good = (page, opts) => page.locator('.rate-btn.rate-3').filter({ visible: true }).first().click(opts);
+  // A lap állapota és a táré (friss olvasás): esedékesség szavanként, napi napló, előzmény
+  const look = (page, s) => page.evaluate(async ({ ids, today, prev }) => {
+    const view = (words, gs) => ({ last: ids.map(id => words.find(w => w.id === id).stats.srs.last === today), due: ids.map(id => words.find(w => w.id === id).stats.srs.due),
+      r: gs.daily[today]?.r || 0, prev: gs.daily[prev]?.a, days: Object.keys(gs.studyDays).length, hist: gs.sessionHistory.length });
+    const ja = window.appData.japanese, W = await window.localforage.getItem('lexi_words'), S = await window.localforage.getItem('lexi_stats');
+    return { mem: view(ja.words, ja.globalStats), disk: view(W.japanese, S.japanese.globalStats) };
+  }, s);
+  // Fiókváltás után a tár kulcsa fiókonként más lehet: az app betöltött állapota számít, és az újratöltés után is ez legyen
+  const look2 = (page, s) => page.evaluate(({ ids, today, prev }) => {
+    const ja = window.appData.japanese, gs = ja.globalStats, srs = ids.map(id => ja.words.find(w => w.id === id).stats.srs || {});
+    const view = { last: srs.map(c => c.last === today), due: srs.map(c => c.due), r: gs.daily?.[today]?.r || 0, prev: gs.daily?.[prev]?.a, days: Object.keys(gs.studyDays || {}).length, hist: (gs.sessionHistory || []).length };
+    return { mem: view, disk: view };
+  }, s);
+  const expectRated = (v, rated, r, what) => {
+    const want = [0, 1, 2, 3].map(i => rated.includes(i)).join();
+    const ok = ['mem', 'disk'].every(k => v[k].last.join() === want && v[k].r === r && v[k].prev === 12 && v[k].days === 2 && v[k].hist === 1);
+    return ok ? '' : `${what}: ${JSON.stringify(v)}`;
+  };
+  const eventually = async (fn, ms = 15000) => { for (const end = Date.now() + ms; Date.now() < end; await new Promise(ok => setTimeout(ok, 150))) if (await fn()) return true; return false; };
 
+  if (section('sync', '3b3. A haladás megőrzése: gyors bezárás, két ablak, offline (V13.178)')) {
     await check('gyors bezárás: az értékelés után azonnal bezárt lap (rendes és hatszor lassabb gépen, 4 bezárás): minden értékelés megvan', () => world(async w => {
       let page = await w.tab();
       const s = await seed(page), bad = [];
@@ -1377,6 +1385,304 @@ async function main() {
         return { ok: fit, detail: `kifér: ${fit}` };
       });
     }
+  }
+
+  /* ── 3b4. Fiókok ugyanazon az eszközön, Tudom két eszközön (V13.178) ── */
+  const A = { uid: 'proba', email: 'proba@example.com', displayName: 'Első' }, B = { uid: 'masik', email: 'masik@example.com', displayName: 'Második' };
+  const V = v => v.filter(Boolean);
+  const done = (bad, ok) => ({ ok: !V(bad).length, detail: V(bad).join(' | ') || ok });
+  // A fiókváltás újratöltheti a lapot: kivárjuk, amíg a Profil a várt állapotot mutatja, és a szinkron lecseng
+  const settled = async (page, user) => {
+    await page.waitForTimeout(700);
+    await page.waitForFunction(email => window.appData?.japanese?.words?.length > 0 && !!document.body.dataset.screen && typeof window.startReviewSession === 'function'
+      && (email ? document.getElementById('auth-user-block').style.display !== 'none' && document.getElementById('user-menu-email').textContent === email
+        : document.getElementById('auth-user-block').style.display === 'none'), user?.email || '', { timeout: 20000 });
+    await page.waitForTimeout(1300);
+    await page.evaluate(() => window.setMode('japanese'));
+  };
+  const signOut = async (page, wait = true) => {
+    await page.evaluate(() => window.showScreen('profile'));
+    await page.locator('.pf-signout').click({ noWaitAfter: true });
+    if (wait) await settled(page, null);
+  };
+  const signIn = async (page, user, answer = null) => {
+    await page.evaluate(u => { window.__nextUser = u; window.showScreen('profile'); }, user);
+    await page.locator('#auth-login-btn').click({ noWaitAfter: true });
+    if (answer) await page.locator(answer === 'igen' ? '#guest-yes' : '#guest-no').click({ timeout: 6000, noWaitAfter: true });
+    else { await page.waitForTimeout(400); if (await page.locator('#guest-modal.open').count().catch(() => 0)) throw new Error('váratlan kérdés a bejelentkezéskor'); }
+    await settled(page, user);
+  };
+  // Minden személyes haladás, ami a lapon látszik: szavak, napi napló, körök, listák, félbehagyott kör
+  const personal = page => page.evaluate(() => {
+    const ja = window.appData.japanese, gs = ja.globalStats;
+    return { words: ja.words.filter(w => w.bookmarked || Object.values(w.stats || {}).some(Boolean)).map(w => w.id), r: Object.values(gs.daily || {}).reduce((n, d) => n + (d.r || 0), 0), days: Object.keys(gs.studyDays || {}).length,
+      hist: (gs.sessionHistory || []).length, lists: ja.playlists.filter(p => p.source !== 'data_js').map(p => p.name) };
+  });
+  const empty = (v, what) => (v.words.length || v.r || v.days || v.hist || v.lists.length ? `${what}: idegen haladás ${JSON.stringify(v).slice(0, 160)}` : '');
+  const rate = async (page, id) => { const ok = await openCard(page, id); await good(page); await page.waitForTimeout(250); return ok ? '' : 'nem a kért kártya'; };
+  const inCloud = (cloud, s, i, uid) => cloud.word('japanese', s.ids[i], uid)?.stats.srs?.last === s.today;
+
+  if (section('accounts', '3b4. Fiókok elkülönítése és a Tudom állapot szinkronja (V13.178)')) {
+    await check('két fiók egy eszközön: egyik sem látja és nem tölti fel a másik haladását, felváltva is', async () => {
+      const cloud = createCloud();
+      return world(async w => {
+        const page = await w.tab(), s = await seed(page), bad = [];
+        bad.push(await rate(page, s.ids[0]));
+        await eventually(() => inCloud(cloud, s, 0, 'proba'));
+        await signOut(page);
+        bad.push(empty(await personal(page), 'kijelentkezve'));
+        await signIn(page, B);
+        bad.push(empty(await personal(page), 'a második fiók első belépése'));
+        await seed(page);
+        bad.push(await rate(page, s.ids[1]));
+        if (!await eventually(() => inCloud(cloud, s, 1, 'masik'))) bad.push('a második fiók értékelése nem ért fel');
+        bad.push(expectRated(await look2(page, s), [1], 1, 'második fiók'));
+        await signOut(page);
+        await signIn(page, A);
+        bad.push(expectRated(await look2(page, s), [0], 1, 'vissza az első fiókba'));
+        await signOut(page);
+        await signIn(page, B);
+        bad.push(expectRated(await look2(page, s), [1], 1, 'vissza a második fiókba'));
+        await page.waitForTimeout(3500);
+        if (inCloud(cloud, s, 1, 'proba') || inCloud(cloud, s, 0, 'masik')) bad.push('a felhőben keveredett a két fiók');
+        if (cloud.stats('japanese', 'proba').daily[s.today].r !== 1 || cloud.stats('japanese', 'masik').daily[s.today].r !== 1) bad.push('napi napló a felhőben');
+        if (cloud.denied) bad.push(`${cloud.denied} kérés más fiók mappájába`);
+        return done(bad, 'fiókonként 1 értékelés, külön helyben és a felhőben');
+      }, { cloud });
+    });
+
+    await check('kijelentkezés és visszajelentkezés: minden visszaáll (haladás, saját lista, félbehagyott kör, még fel nem töltött értékelés), a kettő között semmi sem látszik', async () => {
+      const cloud = createCloud();
+      return world(async w => {
+        const page = await w.tab(), s = await seed(page), bad = [];
+        await page.evaluate(ids => {
+          window.appData.japanese.playlists.push({ id: 'pl_proba', name: 'Saját lista', wordIds: ids });
+          return window.savePlaylists();
+        }, s.ids);
+        // Egy félbehagyott gyakorló kör (az első kártya után, mint a lap elrejtésekor)
+        const paused = p => p.evaluate(() => { window.setMode('japanese'); window.showScreen('dashboard'); return document.getElementById('practice-resume').textContent.includes('Félbehagyott kör'); });
+        await page.evaluate(() => {
+          const ja = window.appData.japanese;
+          ja.selectedIds = new Set(ja.words.slice(10, 16).map(x => x.id));
+          window.showScreen('dashboard');
+          window.startPractice();
+          ja.practice.currentIdx = 1;
+          window.dispatchEvent(new Event('pagehide'));
+        });
+        if (!await paused(page)) bad.push('a próba hibás: nincs félbehagyott kör');
+        cloud.dbOffline = true; // az utolsó értékelés már nem jut fel a felhőbe
+        bad.push(await rate(page, s.ids[2]));
+        const before = await personal(page);
+        await signOut(page);
+        bad.push(empty(await personal(page), 'kijelentkezve'));
+        if (await paused(page)) bad.push('kijelentkezve látszik a félbehagyott kör');
+        cloud.dbOffline = false;
+        await signIn(page, A);
+        const after = await personal(page);
+        bad.push(expectRated(await look2(page, s), [2], 1, 'visszajelentkezve'));
+        if (JSON.stringify(before) !== JSON.stringify(after)) bad.push(`eltér: ${JSON.stringify(before).slice(0, 120)} → ${JSON.stringify(after).slice(0, 120)}`);
+        if (!after.lists.includes('Saját lista')) bad.push('a saját lista hiányzik');
+        if (!await paused(page)) bad.push('a félbehagyott kör elveszett');
+        if (!await eventually(() => inCloud(cloud, s, 2, 'proba'))) bad.push('a fel nem töltött értékelés visszalépés után sem ment fel');
+        return done(bad, `${after.words.length} szó, saját lista, félbehagyott kör, 1 utólag feltöltött értékelés`);
+      }, { cloud });
+    });
+
+    await check('„Tudom” két eszköz között: átkerül, nem számít ismétlésnek, a meglévő kártyák változatlanok', async () => {
+      const cloud = createCloud();
+      return world(async w1 => world(async w2 => {
+        const phone = await w1.tab(), s = await seed(phone), bad = [];
+        await eventually(() => cloud.word('japanese', s.ids[3]));
+        const laptop = await w2.tab();
+        await laptop.evaluate(() => window.setMode('japanese'));
+        const cards = page => page.evaluate(ids => JSON.stringify(ids.map(id => window.appData.japanese.words.find(x => x.id === id).stats)), s.ids);
+        const cardsBefore = await cards(phone);
+        await phone.evaluate(() => { window.setMode('japanese'); window.startLearnSession(); });
+        for (let i = 0; i < 2; i++) {
+          await phone.locator('button').filter({ hasText: /^\s*Tudom/ }).filter({ visible: true }).first().click();
+          await phone.waitForTimeout(500);
+        }
+        const intro = page => page.evaluate(() => window.appData.japanese.words.filter(x => x.stats?.introducedAt).map(x => ({ id: x.id, s: x.stats })));
+        const mine = await intro(phone);
+        if (mine.length !== 2) bad.push(`a próba hibás: ${mine.length} elkezdett szó`);
+        const got = await eventually(async () => (await intro(laptop)).length === 2, 10000);
+        const theirs = await intro(laptop);
+        if (!got) bad.push(`a másik eszközön ${theirs.length} elkezdett szó`);
+        if (theirs.some(x => x.s.srs || x.s.srsRev || x.s.learnedAt || x.s.lastAttempt || x.s.totalCorrect || x.s.totalWrong)) bad.push('ismétlési előzmény keletkezett');
+        if (JSON.stringify(theirs) !== JSON.stringify(mine) && got) bad.push('eltérő állapot');
+        const st = await laptop.evaluate(t => { const g = window.appData.japanese.globalStats; return { r: g.daily?.[t]?.r || 0, a: g.daily?.[t]?.a || 0, hist: g.sessionHistory.length }; }, s.today);
+        if (st.r || st.a || st.hist !== 1) bad.push(`statisztika: ${JSON.stringify(st)}`);
+        if (await cards(phone) !== cardsBefore || await cards(laptop) !== cardsBefore) bad.push('egy meglévő kártya megváltozott');
+        return done(bad, '2 szó átkerült, ismétlés: 0');
+      }, { cloud }), { cloud });
+    });
+
+    await check('offline fiókváltás: hálózat nélkül értékelve és kijelentkezve, majd online a másik, végül az első fiók: minden a saját felhőjébe kerül', async () => {
+      const cloud = createCloud();
+      return world(async w => {
+        let page = await w.tab();
+        const s = await seed(page), bad = [];
+        await eventually(() => cloud.word('japanese', s.ids[0]));
+        if (!await eventually(() => page.evaluate(() => !!navigator.serviceWorker.controller), 30000)) bad.push('nincs service worker');
+        await page.waitForTimeout(1500);
+        await w.net(false);
+        bad.push(await rate(page, s.ids[0]));
+        await signOut(page);
+        bad.push(empty(await personal(page), 'offline kijelentkezve'));
+        await page.close();
+        page = await w.tab();
+        bad.push(empty(await personal(page), 'offline újranyitva'));
+        await page.close();
+        await w.net(true);
+        page = await w.tab();
+        await signIn(page, B);
+        bad.push(empty(await personal(page), 'a második fiók'));
+        cloud.dbOffline = true; // a második fiók is offline tanul, majd így vált vissza az elsőre
+        await seed(page);
+        bad.push(await rate(page, s.ids[1]));
+        await signOut(page);
+        await signIn(page, A);
+        bad.push(expectRated(await look2(page, s), [0], 1, 'az első fiók, még offline'));
+        cloud.dbOffline = false;
+        await page.evaluate(() => window.dispatchEvent(new Event('online')));
+        if (!await eventually(() => inCloud(cloud, s, 0, 'proba'))) bad.push('az első fiók offline értékelése nem ment fel');
+        if (cloud.of('masik').some(d => d.kind === 'words' && d.words.length)) bad.push('a második fiók adata az első nevében ment fel');
+        await signOut(page);
+        await signIn(page, B);
+        if (!await eventually(() => inCloud(cloud, s, 1, 'masik'))) bad.push('a második fiók offline értékelése nem ment fel');
+        bad.push(expectRated(await look2(page, s), [1], 1, 'a második fiók vissza'));
+        if (inCloud(cloud, s, 1, 'proba') || inCloud(cloud, s, 0, 'masik') || cloud.denied) bad.push('keveredés a felhőben');
+        for (const uid of ['proba', 'masik']) if (cloud.stats('japanese', uid).daily[s.today].r !== 1) bad.push(`napi napló (${uid})`);
+        return done(bad, 'fiókonként 1 offline értékelés, mindkettő a saját felhőjében');
+      }, { cloud, sw: true });
+    });
+
+  }
+
+  if (section('accounts2', '3b4. Fiókok: régi adatok, bejelentkezés nélküli haladás, két ablak (V13.178)')) {
+    // A V13.177-es app által hagyott állapot: nincs jel, közös alap, gazda; csak az, hogy melyik fiókkal szinkronizált utoljára
+    const asOldVersion = page => page.evaluate(async () => {
+      for (const k of await window.localforage.keys()) if (!/^lexi_(words|stats|playlists|settings)$/.test(k)) await window.localforage.removeItem(k);
+      for (const k of ['lexi_words', 'lexi_stats', 'lexi_playlists']) { const v = await window.localforage.getItem(k); delete v._cloud; await window.localforage.setItem(k, v); }
+      await window.localforage.setItem('lexi_cloudsync_meta', { lastLocalChangeAt: Date.now(), lastSyncAt: Date.now() - 86400000, cloudV2Uid: 'proba' });
+    });
+    for (const [title, first] of [['frissítés bejelentkezve', A], ['frissítés után a másik fiók lép be előbb', B]]) {
+      await check(`régi verzióból maradt, fel nem töltött haladás (${title}): a gazdájánál marad, és utólag felmegy`, async () => {
+        const cloud = createCloud();
+        return world(async w => {
+          let page = await w.tab();
+          const s = await seed(page), bad = [];
+          await eventually(() => cloud.word('japanese', s.ids[0]));
+          await page.waitForTimeout(800);
+          cloud.dbOffline = true;
+          bad.push(await rate(page, s.ids[0]));
+          await page.waitForTimeout(500);
+          await asOldVersion(page);
+          if (first === B) await page.evaluate(() => localStorage.setItem('proba_auth', 'null'));
+          await page.goto('about:blank');
+          await page.close();
+          cloud.dbOffline = false;
+          page = await w.tab();
+          if (first === B) {
+            await settled(page, null);
+            bad.push(empty(await personal(page), 'kijelentkezve'));
+            await signIn(page, B);
+            bad.push(empty(await personal(page), 'a másik fiók'));
+            await page.waitForTimeout(3500);
+            if (cloud.of('masik').some(d => d.kind === 'words' && d.words.length)) bad.push('a régi adat a másik fiókba ment fel');
+            await signOut(page);
+            await signIn(page, A);
+          }
+          if (!await eventually(() => inCloud(cloud, s, 0, 'proba'))) bad.push('nem ment fel');
+          bad.push(expectRated(await look2(page, s), [0], 1, 'a gazdájánál'));
+          if (cloud.stats('japanese').daily[s.today]?.r !== 1) bad.push('napi napló a felhőben');
+          return done(bad, 'napi napló: 1');
+        }, { cloud });
+      });
+    }
+
+    await check('bejelentkezés nélküli haladás: belépéskor kérdez; Nem: külön marad; Igen: a fiókhoz kerül, egyszer', async () => {
+      const cloud = createCloud();
+      return world(async w => {
+        const page = await w.tab(), bad = [];
+        await signOut(page);
+        const s = await seed(page);
+        bad.push(await rate(page, s.ids[0]));
+        await signIn(page, B, 'nem');
+        bad.push(empty(await personal(page), 'Nem után'));
+        await signOut(page);
+        bad.push(expectRated(await look2(page, s), [0], 1, 'kijelentkezve megvan'));
+        await signIn(page, B); // ugyanarra nem kérdez újra
+        await signOut(page);
+        await signIn(page, A, 'igen');
+        bad.push(expectRated(await look2(page, s), [0], 1, 'Igen után'));
+        if (!await eventually(() => inCloud(cloud, s, 0, 'proba'))) bad.push('nem ment fel');
+        await signOut(page);
+        bad.push(empty(await personal(page), 'átvétel után kijelentkezve'));
+        if (cloud.of('masik').some(d => d.kind === 'words' && d.words.length)) bad.push('a másik fiókba is bekerült');
+        return done(bad, '');
+      }, { cloud });
+    });
+
+    await check('bejelentkezés nélküli haladás: új eszközön az első fiók helyben átveszi; ha a fióknak is van haladása, mindkettő megmarad, visszaállító lapon is a nyitott tár látszik', async () => {
+      const cloud = createCloud();
+      return world(async w => {
+        await w.ctx.addInitScript(() => { if (localStorage.getItem('proba_auth') === null) localStorage.setItem('proba_auth', 'null'); });
+        const page = await w.tab(), s = await seed(page), bad = [];
+        bad.push(await rate(page, s.ids[0]));
+        await signIn(page, B, 'igen');
+        bad.push(expectRated(await look2(page, s), [0], 1, 'új eszköz, első belépés'));
+        if (!await eventually(() => inCloud(cloud, s, 0, 'masik'))) bad.push('nem ment fel');
+        await signOut(page);
+        bad.push(empty(await personal(page), 'kijelentkezve'));
+        // Kijelentkezve két másik szó, kör és lista; a fiók saját haladása közben érintetlen
+        const extra = await page.evaluate(async () => {
+          const ja = window.appData.japanese, d = new Date(), t = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          const two = ja.words.slice(20, 22);
+          two.forEach(x => { x.stats = { streak: 1, totalCorrect: 1, totalWrong: 0, lastAttempt: Date.now(), introducedAt: t }; });
+          Object.assign(ja.globalStats, { daily: { [t]: { a: 2, c: 2, k: 0, g: 0, s: 20 } }, studyDays: { [t]: true } });
+          await Promise.all([window.saveWords(), window.saveStats()]);
+          return two.map(x => x.id);
+        });
+        await signIn(page, B, 'igen');
+        const got = await personal(page);
+        bad.push(expectRated(await look2(page, s), [0], 1, 'összeadva'));
+        if (!extra.every(id => got.words.includes(id)) || got.words.length !== 6) bad.push(`szavak: ${got.words.join()}`);
+        if (cloud.denied) bad.push('más fiók mappája');
+        const recover = await w.ctx.newPage();
+        await signOut(page);
+        await recover.goto(page.url().replace('index.html', 'recover.html'), { waitUntil: 'load' });
+        await recover.waitForTimeout(800);
+        const log = await recover.locator('#log').textContent();
+        if (!log.includes('bejelentkezés nélküli') || log.includes('Hiba')) bad.push(`visszaállító lap: ${log.slice(0, 120)}`);
+        return done(bad, '');
+      }, { cloud });
+    });
+
+    await check('két ablak: az egyikben kijelentkezve a másik is vált; értékelés után azonnali kijelentkezés sem veszít és nem kever', async () => {
+      const cloud = createCloud();
+      return world(async w => {
+        const a = await w.tab(), s = await seed(a), bad = [];
+        const b = await w.tab();
+        await b.evaluate(() => window.setMode('japanese'));
+        await openCard(b, s.ids[1]); await openCard(a, s.ids[0]);
+        await good(b, { noWaitAfter: true });
+        await good(a, { noWaitAfter: true });
+        await signOut(a);
+        await settled(b, null);
+        bad.push(empty(await personal(a), '1. ablak'), empty(await personal(b), '2. ablak'));
+        await signIn(b, B);
+        await settled(a, B);
+        bad.push(empty(await personal(a), '1. ablak, második fiók'), empty(await personal(b), '2. ablak, második fiók'));
+        await signOut(b);
+        await settled(a, null);
+        await signIn(a, A);
+        await settled(b, A);
+        bad.push(expectRated(await look2(a, s), [0, 1], 2, '1. ablak vissza'), expectRated(await look2(b, s), [0, 1], 2, '2. ablak vissza'));
+        if (cloud.of('masik').some(d => d.kind === 'words' && d.words.length)) bad.push('a második fiókba is bekerült');
+        return done(bad, '2 értékelés, napi napló: 2');
+      }, { cloud });
+    });
   }
 
   /* ── 3d. A lecke állapota ──────────────────────────── */

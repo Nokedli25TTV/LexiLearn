@@ -8,6 +8,8 @@
      - V13.178, háromutas összefésülés (js/core/merge.js): a közös alap az az állapot, amit ez az
        eszköz utoljára a felhővel egyeztetett (lexi_cloudsync_base). Szavanként a frissebb ismétlés
        marad, a számlálók összeadódnak; a friss helyi értékelést a felhő nem írja felül.
+     - V13.178: minden fióknak saját helyi tára van (js/core/profile.js). Szinkron csak akkor indul, ha a lapon
+       a bejelentkezett fiók tára van nyitva (js/app/accounts.js); másik fiókba lépéskor az oldal újratöltődik.
      - Egy kör (syncCycle): a felhő betöltése és összefésülése, majd mentés tranzakcióban. Ha közben
        más eszköz írt, a mentés nem ír, hanem a kör újraindul.
      - Mikor: bejelentkezéskor, helyi mentés után (3 s), háttérbe kerüléskor azonnal, a hálózat
@@ -38,7 +40,9 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
 import { createCloudStore } from "./js/app/cloud-store.js";
 import { cloudMarks, refreshLocal, saveLocal, setCloudMark, storeId, withLock } from "./js/core/local-store.js";
-import { mergeIntoAppData } from "./js/core/merge.js";
+import { isBlankWord, mergeIntoAppData } from "./js/core/merge.js";
+import { slotKey } from "./js/core/profile.js";
+import { settleAccount } from "./js/app/accounts.js";
 
 // ─── 3. ÁLLAPOT ───
 let _firebaseApp = null;
@@ -47,6 +51,8 @@ let _db          = null;
 let _currentUser = null;
 let _isConfigured = false;
 let _pushDebounceTimer = null;
+let _authTurn = 0;               // V13.178: a bejelentkezési állapot hányadik változása
+let _signInAsked = false;        // ezen a lapon kértek-e bejelentkezést (különben a megnyitáskor talált állapot)
 
 // V12.2: race condition + real-time sync javítás
 let _dirty = false;              // V13.178: van helyi változás, ami még nem ért fel
@@ -62,6 +68,7 @@ let _store = null;               // V13.4: a bejelentkezett felhasználó felhő
 const PUSH_DEBOUNCE_MS = 3000;
 const CYCLE_LIMIT_MS = 30000;                 // ennyi után egy beragadt kör elengedi a zárat (a késve beérő mentést a writers jelzi)
 const RETRY_MS = [10000, 30000, 60000, 300000];
+const SIGN_OUT_WAIT_MS = 3000;
 const META_KEY = 'lexi_cloudsync_meta'; // localForage kulcs
 const BASE_KEY = 'lexi_cloudsync_base'; // { uid, device, bases: [{ epoch, at, snap }], pending: [ugyanígy] }
 const LANGS = ['english', 'japanese', 'kanji', 'radicals'];
@@ -91,11 +98,16 @@ function initFirebase() {
 
     // Auth állapot figyelés
     onAuthStateChanged(_auth, async (user) => {
-      _currentUser = user;
+      const turn = ++_authTurn;
+      _currentUser = null;      // a fiókváltás végéig nincs szinkron
       stopCloudListener();      // előző listener leiratkozás (ha volt)
       _store = null;
       clearTimeout(_pushDebounceTimer);
       clearTimeout(_retryTimer);
+      // Csak a fiók saját tárával szabad továbbmenni; ha nem az van nyitva, az oldal újratöltődik
+      const { stay, saved } = await settleAccount(user, { restored: turn === 1 && !_signInAsked });
+      if (!stay || turn !== _authTurn) return;
+      _currentUser = user;
 
       if (user) {
         console.log('[FirebaseSync] Bejelentkezve:', user.email || user.displayName);
@@ -112,7 +124,7 @@ function initFirebase() {
         startCloudListener();
       } else {
         console.log('[FirebaseSync] Kijelentkezve.');
-        window.dispatchEvent(new CustomEvent('lexi:authChanged', { detail: { user: null } }));
+        window.dispatchEvent(new CustomEvent('lexi:authChanged', { detail: { user: null, saved } }));
       }
     });
     return true;
@@ -129,6 +141,7 @@ async function signInGoogle() {
       throw new Error('Firebase nincs konfigurálva – nézd meg a firebase-sync.js fájlt.');
     }
   }
+  _signInAsked = true;
   const provider = new GoogleAuthProvider();
   try {
     const result = await signInWithPopup(_auth, provider);
@@ -141,6 +154,8 @@ async function signInGoogle() {
 
 async function signOutUser() {
   if (!_auth) return;
+  // Ami még nem ért fel, arra röviden várunk; ha nem sikerül (offline), a fiók tárában marad, és a következő belépés feltölti
+  if (_dirty && _store) await Promise.race([requestSync(), new Promise(ok => setTimeout(ok, SIGN_OUT_WAIT_MS))]);
   await signOut(_auth);
 }
 
@@ -151,26 +166,26 @@ function getCurrentUser() {
 // ─── 6. META (utolsó sync timestamp) ───
 async function getMeta() {
   try {
-    const m = await localforage.getItem(META_KEY);
+    const m = await localforage.getItem(slotKey(META_KEY));
     return m || { lastLocalChangeAt: 0, lastSyncAt: 0 };
   } catch { return { lastLocalChangeAt: 0, lastSyncAt: 0 }; }
 }
 
 async function setMeta(meta) {
-  try { await localforage.setItem(META_KEY, meta); } catch (e) { console.warn(e); }
+  try { await localforage.setItem(slotKey(META_KEY), meta); } catch (e) { console.warn(e); }
 }
 
 // V13.178: az utoljára egyeztetett állapot. Az epoch a felhő-összefésülések sorszáma; a mentett haladásban lévő _cloud
 // jel (js/core/local-store.js) mondja meg, melyik alap tartozik hozzá, akkor is, ha a mentés félbeszakadt.
 async function readBase() {
   let rec = null;
-  try { rec = await localforage.getItem(BASE_KEY); } catch (e) { console.warn(e); }
+  try { rec = await localforage.getItem(slotKey(BASE_KEY)); } catch (e) { console.warn(e); }
   if (rec?.device && Array.isArray(rec.bases)) return rec;
   rec = { uid: null, device: storeId(), bases: [], pending: [] };
   await writeBase(rec);
   return rec;
 }
-const writeBase = rec => localforage.setItem(BASE_KEY, rec);
+const writeBase = rec => localforage.setItem(slotKey(BASE_KEY), rec);
 const copyOf = v => JSON.parse(JSON.stringify(v));
 
 // ─── 7. SNAPSHOT BUILDER ───
@@ -182,13 +197,8 @@ const copyOf = v => JSON.parse(JSON.stringify(v));
 
 const MAX_SESSION_HISTORY = 100;
 
-function _isWordModified(w) {
-  if (!w) return false;
-  if (w.bookmarked || w.lessonFocus) return true;
-  const s = w.stats || {};
-  // V13: a "Tudom"-mal megtanult (még nem kvízelt) szó is módosult → learnedAt a stats-ban utazik
-  return (s.totalCorrect > 0) || (s.totalWrong > 0) || (s.streak > 0) || (s.lastAttempt > 0) || !!s.learnedAt;
-}
+// V13.178: minden szó, aminek van bármilyen állapota; a csak „Tudom”-mal elkezdett (introducedAt) is
+const _isWordModified = w => !!w && !isBlankWord(w);
 
 let _lastStamp = 0;
 function buildCloudSnapshot() {
@@ -250,15 +260,15 @@ function buildCloudSnapshot() {
 
 // ─── 8. A FELHŐ ÁLLAPOTÁNAK ÖSSZEFÉSÜLÉSE + HELYI MENTÉS + UI ───
 // Beépített szavakon a haladás és a jelölések, saját szavakon minden mező; a data.js-listák a helyiek.
-// bases: részenként (words / stats / playlists) a közös alap vagy null; replace: más fiókba lépéskor a felhő nyer.
-function mergeCloud(remote, bases, { trusted, replace }) {
+// bases: részenként (words / stats / playlists) a közös alap vagy null.
+function mergeCloud(remote, bases, { trusted }) {
   // V13.18: adatjavításból átnevezett szavak – a még régi alakú felhőszó is párt talál (új kana → régi kana)
   const renamed = Object.fromEntries(LANGS.map(lang => [lang,
     new Map(Object.entries(window.lexiRenamedWords?.[lang] || {}).map(([oldEn, newEn]) => [newEn, oldEn]))]));
   let changed = false;
   ['words', 'stats', 'playlists'].forEach(kind => {
-    const base = replace ? null : bases[kind];
-    if (mergeIntoAppData(window.appData, { [kind]: remote[kind] }, base && { [kind]: base[kind] }, { langs: LANGS, trusted, replace, renamed })) changed = true;
+    const base = bases[kind];
+    if (mergeIntoAppData(window.appData, { [kind]: remote[kind] }, base && { [kind]: base[kind] }, { langs: LANGS, trusted, renamed })) changed = true;
   });
   return changed;
 }
@@ -285,16 +295,17 @@ async function syncCycle(store, user, alive, load) {
   for (let attempt = 0; attempt < 5; attempt++) {
     await refreshLocal();
     const rec = await readBase();
+    const meta = await getMeta();
     if (!alive()) return null;
+    // Biztosíték: a tár egy másik fiókkal volt egyeztetve. Ilyen nem fordulhat elő; ha mégis, semmit sem töltünk fel.
+    const owner = rec.uid || meta.cloudV2Uid;
+    if (owner && owner !== user.uid) throw new Error('A helyi tár egy másik fiókhoz tartozik');
 
     if (load) {
-      const meta = await getMeta();
       const remote = await store.load({ firstOnThisDevice: meta.cloudV2Uid !== user.uid });
       if (!alive()) return null;
       result.source = result.source || remote.source;
       _lastStamp = Math.max(_lastStamp, remote.snap?.updatedAt || 0); // az új mentés azonosítója ennél nagyobb legyen
-      const switched = rec.uid ? rec.uid !== user.uid : !!meta.cloudV2Uid && meta.cloudV2Uid !== user.uid;
-      if (rec.uid !== user.uid) { rec.bases = []; rec.pending = []; }
       rec.uid = user.uid;
 
       // Egy korábbi mentésünk, amelynek a beérkezését már nem láttuk: ha beért, az a közös alap
@@ -317,7 +328,7 @@ async function syncCycle(store, user, alive, load) {
         if (!alive()) return null;
         const unwrap = b => b && b.snap;
         if (remote.snap && mergeCloud(remote.snap, { words: unwrap(bases.words), stats: unwrap(bases.stats), playlists: unwrap(bases.playlists) },
-          { trusted: remote.trusted === true, replace: switched })) result.changed = true;
+          { trusted: remote.trusted === true })) result.changed = true;
         setCloudMark(epoch);
         await persistMerged();
         if (result.changed) renderAfterMerge();

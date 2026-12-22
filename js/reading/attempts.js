@@ -11,6 +11,7 @@
 //  - Befejezéskor és az Újra gombra törlődik. Ha a tár nem írható (megtelt, tiltott), az állás az app futása alatt a
 //    memóriában marad.
 // Formátum: { "<szöveg>/<fejezet>": { v: 1, h: a kérdéssor kivonata, o: [[2, 0, 1], …], p: [0, null, …], t: ms } }
+import { slotKey } from '../core/profile.js';
 import { textMeta } from './store.js';
 
 const KEY = 'lexi_reading_attempts_v1';
@@ -51,16 +52,16 @@ function fullValid(t, c, e, now) {
 
 function readAll() {
   let s = null;
-  try { s = localStorage.getItem(KEY); } catch (e) { return {}; } // a tár nem olvasható: csak a memória
+  try { s = localStorage.getItem(slotKey(KEY)); } catch (e) { return {}; } // a tár nem olvasható: csak a memória
   if (s == null) return {};
   try { const o = JSON.parse(s); if (isObj(o)) return o; } catch (e) { /* sérült JSON */ }
-  try { localStorage.removeItem(KEY); } catch (e) { /* a tár nem írható */ }
+  try { localStorage.removeItem(slotKey(KEY)); } catch (e) { /* a tár nem írható */ }
   return {};
 }
 function writeAll(all) {
   try {
-    if (Object.keys(all).length) localStorage.setItem(KEY, JSON.stringify(all));
-    else localStorage.removeItem(KEY);
+    if (Object.keys(all).length) localStorage.setItem(slotKey(KEY), JSON.stringify(all));
+    else localStorage.removeItem(slotKey(KEY));
     return true;
   } catch (e) { return false; }
 }

@@ -240,18 +240,73 @@ describe('félbeszakadt és első szinkron', () => {
     expect(await cloudDue(w)).toBe(due);
   }, 30000);
 
-  it('másik fiókba lépve a felhő állapota érvényes, nem az előző fiók frissebb értékelése', async () => {
+  it('másik fiókba lépve ez az ablak semmit sem tölt fel az új fiók nevében, és újratöltődik a másik fiók tárával', async () => {
+    await review(w);
+    const due = w.stats.srs.due, reload = vi.spyOn(api._accountsPage, 'reload').mockImplementation(() => {});
+    await globalThis.__fakeAuth.emit({ uid: 'u2', email: 'masik@example.com' });
+    expect(reload).toHaveBeenCalledTimes(1);
+    expect(await win.localforage.getItem('lexi_profiles')).toMatchObject({ active: 'u.u2', owner: 'u1', accounts: ['u2'] });
+    await save(); // az újratöltésig még mentett haladás is az első fióké marad
+    await wait(PUSH);
+    expect([...f.docs.keys()].filter(k => k.startsWith('users/u2/'))).toEqual([]);
+    expect(await win.localforage.getItem('lexi_words@u.u2')).toBeNull();
+    expect(await diskDue(w)).toBe(due);
+    await reopen(); // vissza az első fiókba: ugyanez a tár, újratöltés nélkül
+    expect(reload).toHaveBeenCalledTimes(1);
+    await wait(PUSH);
+    expect(await cloudDue(w)).toBe(due);
+    expect(day()).toMatchObject({ r: 1 });
+    reload.mockRestore();
+  }, 30000);
+
+  it('ha a fiókváltás feljegyzése nem sikerül, a másik fiókkal nincs szinkron, és az első fiók haladása sértetlen', async () => {
+    const real = win.localforage.setItem, reload = vi.spyOn(api._accountsPage, 'reload').mockImplementation(() => {});
+    await review(w);
+    const due = w.stats.srs.due;
+    win.localforage.setItem = async (k, v) => { if (k === 'lexi_profiles') throw new Error('betelt a tár'); return real(k, v); };
+    await globalThis.__fakeAuth.emit({ uid: 'u3', email: 'harmadik@example.com' });
+    win.localforage.setItem = real;
+    await save();
+    await wait(PUSH);
+    expect(reload).not.toHaveBeenCalled();
+    expect([...f.docs.keys()].filter(k => k.startsWith('users/u3/'))).toEqual([]);
+    expect(await diskDue(w)).toBe(due);
+    await reopen();
+    await push();
+    expect(await cloudDue(w)).toBe(due);
+    reload.mockRestore();
+  }, 30000);
+
+  it('egy másik fiókhoz tartozó helyi tár (sérült nyilvántartás): nincs feltöltés és nincs összefésülés', async () => {
+    await win.localforage.setItem('lexi_cloudsync_base', { uid: 'u9', device: 'd', bases: [], pending: [] });
+    const before = f.stats.writes;
     await review(w);
     await push();
+    await reopen();
+    expect(f.stats.writes).toBe(before);
+    expect(w.stats.srs.last).toBe(TODAY);
+  }, 30000);
+
+  it('a csak „Tudom”-mal elkezdett szó is feltöltődik; nem lesz belőle ismétlés, és a másik oldal hiánya nem törli', async () => {
+    const x = ja.words.find(v => v !== w && v !== other && v !== sameBucket && !v.bookmarked && !Object.values(v.stats).some(Boolean));
+    const kept = JSON.stringify([w, sameBucket, other].map(v => v.stats));
+    api.markWordIntroduced(x);
+    await win.saveWords();
+    await push();
+    expect(inCloud(await cloudSnap(), x).stats).toEqual(x.stats);
+    expect(x.stats).toMatchObject({ introducedAt: TODAY, totalCorrect: 0, totalWrong: 0, lastAttempt: null });
+    // Egy régi verziójú eszköz a szó nélkül írja vissza a részt
     const snap = await cloudSnap();
-    inCloud(snap, w).stats = { totalCorrect: 1, streak: 1, learnedAt: '2026-05-05', srs: { ...card('2026-10-01'), last: '2026-09-10', reps: 1 } };
-    snap.stats.japanese.globalStats.daily = { '2026-05-05': { a: 1 } };
-    await createCloudStore({ ...f, uid: 'u2' }).save(snap);
-    await globalThis.__fakeAuth.emit({ uid: 'u2', email: 'masik@example.com' });
-    expect(w.stats.srs).toMatchObject({ due: '2026-10-01', reps: 1 });
-    expect(ja.globalStats.daily).toEqual({ '2026-05-05': { a: 1 } });
-    await win.localforage.removeItem('lexi_cloudsync_base');
-    await win.localforage.setItem('lexi_cloudsync_meta', { cloudV2Uid: 'u1' });
+    snap.words.japanese = snap.words.japanese.filter(v => v.id !== x.id);
+    await device().save({ ...snap, updatedAt: later() });
+    await reopen();
+    await push();
+    expect(x.stats.introducedAt).toBe(TODAY);
+    expect(x.stats.srs || x.stats.srsRev || x.stats.learnedAt).toBeFalsy();
+    expect(day().r || 0).toBe(0);
+    expect(inCloud(await cloudSnap(), x).stats.introducedAt).toBe(TODAY);
+    expect(JSON.stringify([w, sameBucket, other].map(v => v.stats))).toBe(kept);
+    delete x.stats.introducedAt;
   }, 30000);
 });
 

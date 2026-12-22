@@ -2,6 +2,7 @@
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
 import { currentMode, state } from '../core/state.js';
 import { replaceLocal, withoutMark } from '../core/local-store.js';
+import { slotKey } from '../core/profile.js';
 import { _migrateMonolithToSplit, saveWords, stableWordId } from '../core/storage.js';
 import { applyFilters, renderDashboard } from '../library/list.js';
 import { closeModal, showToast } from '../ui/toast.js';
@@ -16,10 +17,10 @@ async function exportData() {
   try {
     // Mind a 4 kulcs tartalmát összegyűjtjük, és egyetlen JSON-ba csomagoljuk
     const [words, stats, playlists, settings] = await Promise.all([
-      localforage.getItem('lexi_words'),
-      localforage.getItem('lexi_stats'),
-      localforage.getItem('lexi_playlists'),
-      localforage.getItem('lexi_settings')
+      localforage.getItem(slotKey('lexi_words')),
+      localforage.getItem(slotKey('lexi_stats')),
+      localforage.getItem(slotKey('lexi_playlists')),
+      localforage.getItem(slotKey('lexi_settings'))
     ]);
     if (!words && !stats) { showToast('Nincs mit menteni.'); return; }
     // Visszafelé kompatibilis export formátum (egyetlen JSON)
@@ -49,7 +50,7 @@ function importData(event) {
         // Új split-formátum: közvetlen visszaírás a 4 kulcsba
         await Promise.all([
           replaceLocal(parsed),
-          parsed.settings  ? localforage.setItem('lexi_settings',  parsed.settings)  : Promise.resolve()
+          parsed.settings  ? localforage.setItem(slotKey('lexi_settings'),  parsed.settings)  : Promise.resolve()
         ]);
       } else {
         // Régi monolit formátum: migráció menet közben

@@ -3,15 +3,25 @@
 // látja, valódi hálózat és fiók nélkül. A tranzakció úgy viselkedik, mint a valódi: ha az olvasott dokumentumot közben
 // más írta, elölről fut. cloud.offline = true: minden kérés elbukik. cloud.block: a feltöltések nem jutnak el (a lap
 // bezárása a feltöltés előtt).
+// Fiókok: a bejelentkezés a profil localStorage-ában él (proba_auth), minden ablak látja, és újratöltés után is megvan, mint
+// a valódi SDK-nál. A Google-ablak helyett a window.__nextUser lép be. Más fiók mappáját (users/<uid>/) a csonk elutasítja,
+// ahogy a valódi szabályok; ezeket a cloud.denied számolja. cloud.dbOffline: csak az adatbázis nem érhető el.
 const URL_BASE = 'https://firestore.googleapis.com/lexi-proba/';
 const SDK = {
   'firebase-app.js': 'export const initializeApp = options => ({ options });',
-  'firebase-auth.js': `export const getAuth = () => ({}); export class GoogleAuthProvider {}
-    export async function signInWithPopup() { throw new Error('próba'); } export async function signOut() {}
-    export function onAuthStateChanged(auth, cb) { setTimeout(() => cb({ uid: 'proba', email: 'proba@example.com' }), 0); return () => {}; }`,
+  'firebase-auth.js': `const KEY = 'proba_auth', cbs = [];
+    const read = () => { const v = localStorage.getItem(KEY); return v === null ? { uid: 'proba', email: 'proba@example.com' } : JSON.parse(v); };
+    let user = read();
+    const auth = window.__auth = { get currentUser() { return user; } };
+    const set = next => { user = next; cbs.forEach(cb => setTimeout(() => cb(user), 0)); };
+    window.addEventListener('storage', e => { if (e.key === KEY) set(read()); });
+    export const getAuth = () => auth; export class GoogleAuthProvider {}
+    export async function signInWithPopup() { const next = window.__nextUser; if (!next) throw new Error('próba'); localStorage.setItem(KEY, JSON.stringify(next)); set(next); return { user: next }; }
+    export async function signOut() { localStorage.setItem(KEY, 'null'); set(null); }
+    export function onAuthStateChanged(a, cb) { cbs.push(cb); setTimeout(() => cb(user), 0); return () => {}; }`,
   // A writeBatch-et az app már nem használja: a V13.177-es kód is lefuttatható vele (összehasonlításhoz)
   'firebase-firestore.js': `
-    const call = async (op, body) => { const r = await fetch('${URL_BASE}' + op, { method: 'POST', body: JSON.stringify(body) }); if (!r.ok) throw new Error('client is offline'); return r.json(); };
+    const call = async (op, body) => { const r = await fetch('${URL_BASE}' + op, { method: 'POST', body: JSON.stringify({ ...body, uid: window.__auth?.currentUser?.uid || '' }) }); if (!r.ok) throw new Error('client is offline'); return r.json(); };
     const snap = x => ({ exists: () => !!x.data, data: () => x.data, metadata: { hasPendingWrites: false } });
     export const getFirestore = () => ({}); export const doc = (db, ...p) => p.join('/'); export const serverTimestamp = () => 0;
     export const getDoc = async p => snap(await call('get', { p }));
@@ -35,9 +45,10 @@ export function createCloud() {
   const docs = new Map(); // út → { rev, data }
   const get = p => docs.get(p) || { rev: 0, data: null };
   const cloud = {
-    docs, offline: false, block: false, commits: 0,
-    word: (lang, id) => { for (const { data } of docs.values()) { const w = data.lang === lang && data.kind === 'words' && data.words.find(x => x.id === id); if (w) return w; } return null; },
-    stats: lang => [...docs.values()].find(x => x.data.lang === lang && x.data.kind === 'meta')?.data.stats.globalStats || null,
+    docs, offline: false, dbOffline: false, block: false, commits: 0, denied: 0,
+    of: uid => [...docs].filter(([p]) => p.startsWith(`users/${uid}/`)).map(([, x]) => x.data),
+    word: (lang, id, uid = 'proba') => { for (const data of cloud.of(uid)) { const w = data.lang === lang && data.kind === 'words' && data.words.find(x => x.id === id); if (w) return w; } return null; },
+    stats: (lang, uid = 'proba') => cloud.of(uid).find(x => x.lang === lang && x.kind === 'meta')?.stats.globalStats || null,
     async attach(ctx) {
       for (const [file, body] of Object.entries(SDK)) {
         await ctx.route(url => url.href.includes('gstatic.com/firebasejs') && url.pathname.endsWith('/' + file), route => (cloud.offline
@@ -46,9 +57,11 @@ export function createCloud() {
       }
       await ctx.route(url => url.href.startsWith(URL_BASE), route => {
         const op = route.request().url().slice(URL_BASE.length);
-        if (cloud.offline || (cloud.block && op === 'commit')) return route.abort('internetdisconnected');
+        if (cloud.offline || cloud.dbOffline || (cloud.block && op === 'commit')) return route.abort('internetdisconnected');
         const body = JSON.parse(route.request().postData());
         const reply = json => route.fulfill({ body: JSON.stringify(json), contentType: 'application/json', headers: { 'access-control-allow-origin': '*' } });
+        const paths = op === 'get' ? [body.p] : [...body.reads, ...body.writes].map(x => x[0]);
+        if (paths.some(p => !p.startsWith(`users/${body.uid}/`))) { cloud.denied++; return route.fulfill({ status: 403, body: '{}', headers: { 'access-control-allow-origin': '*' } }); }
         if (op === 'get') return reply(get(body.p));
         if (body.reads.some(([p, rev]) => get(p).rev !== rev)) return reply({ ok: false });
         body.writes.forEach(([p, data]) => docs.set(p, { rev: get(p).rev + 1, data }));

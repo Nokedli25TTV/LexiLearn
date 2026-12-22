@@ -76,7 +76,7 @@ meg: `LOCALFORAGE=<localforage.min.js> npm run check:offline`; képek a lépése
 
 **Böngészős ellenőrzés** (`tools/browser-check.mjs`). A jsdom-os tesztek a logikát nézik; ez azt, amit a felhasználó
 lát és megnyom: a valódi `index.html` egy fej nélküli Chromiumban, service workerrel, IndexedDB-vel, újratöltéssel és
-valódi kattintásokkal (kb. 2 perc). Hét csoport (az 1. mellett az 1b, a 3. mellett a 3b, a 3b2, a 3b3, a 3c, a 3d és a 3e, az 5.
+valódi kattintásokkal (kb. 2 perc). Hét csoport (az 1. mellett az 1b, a 3. mellett a 3b, a 3b2, a 3b3, a 3b4, a 3c, a 3d és a 3e, az 5.
 mellett az 5b):
 
 1. **Betöltés:** tiszta profil, a service worker átveszi az oldalt, a gyorsítótár neve a `sw.js` `CACHE_NAME`-je, a
@@ -118,6 +118,11 @@ mellett az 5b):
    helyes válasz után látszik, a következő kérdésen már nem, és a kártya nem ugrik; hibánál a gombok a Tovább fölött
    maradnak, és egy dupla koppintás nem ugorja át a javítást. A gépelés, az írás, a párosítás és az asztali nézet nem
    lóg ki, és ott sincs sorozat a válasz előtt.
+
+   **3b4. Fiókok és Tudom** (V13.178; `ONLY=accounts,accounts2`), a memóriabeli felhővel, amely más fiók mappáját elutasítja: két
+   fiók egy eszközön felváltva, kijelentkezés és visszajelentkezés, a Tudom két eszköz között, offline fiókváltás,
+   V13.177-ből maradt fel nem töltött haladás (bejelentkezve, és ha előbb a másik fiók lép be), a bejelentkezés nélküli
+   haladás kérdése, két ablak.
 
    **3b3. A haladás megőrzése** (V13.178), valódi koppintással, saját szerverrel és profillal próbánként. Gyors
    bezárás: a „Jó” után azonnal bezárt lap, rendes és hatszor lassabb gépen; beragadt tárolóval is (ami nem ért be az
@@ -753,7 +758,7 @@ Csak az egyik: az marad. Mindkettő:
 | egyéb beállítás | aki változtatta; ha mindkettő, a helyi |
 
 Közös alap nélkül (az első szinkron V13.177 után, vendégként gyűjtött haladás) a frissebb kártya és a nagyobb számláló
-marad, a beállítás a felhőé. Más fiókba lépve a felhő állapota érvényes, mint eddig. Az ütemezéshez az összefésülés nem
+marad, a beállítás a felhőé. Az ütemezéshez az összefésülés nem
 nyúl, a kártyákat egészben hagyja. Régi verziójú eszköz a felhőt még vakon írja felül: az új verzió ilyenkor (nincs
 `merge` jel) a frissebb kártyát és a nagyobb napi értéket tartja meg, és visszatölti; a régi eszközön magán a régi hiba él.
 
@@ -775,6 +780,28 @@ igazolt írását a jeléről ismeri fel.
 után). Ha a lap elrejtésekor még tart egy mentés, a haladás szinkron a localStorage-ba kerül (`lexi_unsaved:<ablak>`), és a
 következő betöltés visszafésüli. A beállítások (`lexi_settings`: téma, szűrők, kijelölés) nem részei ennek, ott az
 utolsó mentés marad.
+
+**Fiókok ugyanazon az eszközön** (`js/core/profile.js`, `js/app/accounts.js`). Minden fióknak saját helyi tára van, ezért két
+felhasználó haladása nem keveredhet. A tár neve a kulcsok utótagja: nincs (a régi kulcsok), `@guest` (bejelentkezés nélkül)
+vagy `@u.<uid>`; így külön van a haladás, a beállítások, a közös alap, a gyorsmentés és a félbehagyott körök,
+olvasmányok, leckeállások is. A téma, az emlékeztető és a hangbeállítás az eszközé. Új személyes `localStorage`- vagy
+localForage-kulcsot mindig a `slotKey()`-en át kell használni, és a `PERSONAL` listába felvenni.
+
+- **Váltás:** be- és kijelentkezéskor a `settleAccount()` elmenti a mostani tárat, feljegyzi az újat (`lexi_profiles`), és
+  újratölti az oldalt. Egy ablak tára a betöltéstől az újratöltésig állandó, így a memóriából sem juthat át semmi. A többi
+  ablak is vált. Szinkron csak akkor indul, ha a bejelentkezett fiók tára van nyitva; ha a feljegyzés nem sikerül, vagy a
+  tár közös alapja másik fióké, nincs feltöltés.
+- **Régi adat gazdája:** az utótag nélküli kulcsok azé a fióké, amelyikkel az eszköz utoljára szinkronizált
+  (`lexi_cloudsync_base.uid`, a V13.177-nél `lexi_cloudsync_meta.cloudV2Uid`); ha ilyen nincs, de a frissítéskor be volt
+  jelentkezve valaki, az övé. Amit a régi verzió már összekevert, azt utólag nem lehet szétválasztani.
+- **Bejelentkezés nélküli haladás:** belépéskor az app megkérdezi, a fiókhoz kerüljön-e; magától sosem adja hozzá. Igen: ha a
+  fióknak még nincs itt tára, a régi kulcsok helyben az övéi lesznek, különben összefésülődik (alap nélkül: a frissebb kártya, a
+  nagyobb napi szám), és csak a sikeres mentés után törlődik a vendég tárból. Nem: külön marad, és ugyanarra a haladásra
+  ugyanannál a fióknál nem kérdez újra.
+- **Kijelentkezéskor** legfeljebb 3 mp-ig vár a feltöltésre; ami nem ért fel, a fiók tárában marad, és a következő belépés viszi fel.
+
+**A „Tudom” állapot** (V13.178). A felhőbe minden olyan szó felkerül, amelynek van bármilyen állapota (`isBlankWord`), a csak
+elkezdett (`introducedAt`) is. Ismétlőkártyája és ismétlési előzménye ettől nem lesz.
 
 A biztonsági mentés fájljába a `_cloud` jel nem kerül be; a betöltése a többi ablakot és a felhőt is összefésülve éri el.
 

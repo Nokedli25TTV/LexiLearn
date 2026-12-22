@@ -12,6 +12,7 @@
 // V13.173: ez csak az N3 témakörökre áll. A leckénél a tananyag teljesítését a lapkövetés igazolja (lesson-status.js):
 // minden tartalmi lap legalább egyszer, és minden gyors kérdésre válasz; a Befejezés és a kör indítása már nem jelöl.
 // A régi grammarRead dátumok megmaradnak (a gyakorlás „elolvasottak” köre használja), de nem számítanak teljesítésnek.
+import { slotKey } from '../core/profile.js';
 import { GRAMMAR_N3 } from '../core/data.js';
 import { todayKey } from '../core/dates.js';
 import { currentMode, state } from '../core/state.js';
@@ -341,9 +342,9 @@ function renderStep(dir = 0) {
 /* ── Hol tartottál: leckénként az utolsó lap (eszközön marad) ── */
 
 const POS_KEY = 'lexi_course_pos_v1';
-function readPos() { try { return JSON.parse(localStorage.getItem(POS_KEY) || '{}') || {}; } catch (e) { return {}; } }
+function readPos() { try { return JSON.parse(localStorage.getItem(slotKey(POS_KEY)) || '{}') || {}; } catch (e) { return {}; } }
 function savePos(key, step) {
-  try { localStorage.setItem(POS_KEY, JSON.stringify({ ...readPos(), [courseId(key)]: step })); } catch (e) { /* privát mód */ }
+  try { localStorage.setItem(slotKey(POS_KEY), JSON.stringify({ ...readPos(), [courseId(key)]: step })); } catch (e) { /* privát mód */ }
 }
 
 // A lecke lapjai a betöltés után; a lap: a kért szerkezet szabálya, különben ahol abbahagytad

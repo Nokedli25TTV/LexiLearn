@@ -9,7 +9,8 @@ import { dropLearningCards, seedMissing, seedPracticeBacklog, seedReverseCards }
 import { backfillPracticeLearned } from '../goal/jlpt.js';
 import { applyTheme } from '../ui/theme.js';
 import { renderStats } from '../stats/view.js';
-import { initLocalStore, readLocal, replaceLocal, saveLocal, snapshotOf, takeUnsaved } from './local-store.js';
+import { absorbSlot, initLocalStore, readLocal, replaceLocal, saveLocal, snapshotOf, takeUnsaved, withLock } from './local-store.js';
+import { currentSlot, markLoaded, moveRuns, openProfile, readProfiles, slotKey, writeProfiles } from './profile.js';
 
 /* ══════════════════════════════════════════════════════
    V12.4: STABIL SZÓ ID GENERÁTOR (cloud sync alapfeltétele)
@@ -260,7 +261,7 @@ const pushAfter = async kind => { await saveLocal(kind); if (window.LexiFirebase
 const saveWords = () => pushAfter('words');
 const saveStats = () => pushAfter('stats');
 const savePlaylists = () => pushAfter('playlists');
-async function saveSettings()  { try { await localforage.setItem('lexi_settings', _buildSettings()); } catch(e) { console.warn('[LexiLearn] saveSettings hiba:', e); } /* settings NEM sync-elt */ }
+async function saveSettings()  { try { await localforage.setItem(slotKey('lexi_settings'), _buildSettings()); } catch(e) { console.warn('[LexiLearn] saveSettings hiba:', e); } /* settings NEM sync-elt */ }
 
 // ── Teljes mentés – pl. frissítés előtt ─────────────────────────
 async function saveState() {
@@ -312,7 +313,7 @@ async function _migrateMonolithToSplit(monolit) {
       selectedIds: d.selectedIds || []
     };
   });
-  await Promise.all([replaceLocal({ words, stats, playlists }), localforage.setItem('lexi_settings', settings)]);
+  await Promise.all([replaceLocal({ words, stats, playlists }), localforage.setItem(slotKey('lexi_settings'), settings)]);
   // Régi monolit kulcs törlése
   await localforage.removeItem('lexilearn_v5');
   console.log('[LexiLearn] Migráció kész, lexilearn_v5 törölve.');
@@ -323,12 +324,15 @@ async function _migrateMonolithToSplit(monolit) {
 async function loadState() {
   let savedMode = 'english';
   let savedTheme = 'dark';
+  let profiles = null;
 
   try {
+    // V13.178: melyik fiók tára van nyitva (profile.js); a régi formátumok csak az utótag nélküli tárban lehetnek
+    profiles = await openProfile();
     // ═══ 1. LÉPÉS: már split-DB-ben van? (V10.5 formátum) ═══════
-    let lexiWords = await localforage.getItem('lexi_words');
+    let lexiWords = await localforage.getItem(slotKey('lexi_words'));
 
-    if (!lexiWords) {
+    if (!lexiWords && !currentSlot()) {
       // ═══ 2. LÉPÉS: V10 monolit localForage kulcs? ═══════════
       const monolitIDB = await localforage.getItem('lexilearn_v5');
       if (monolitIDB) {
@@ -354,11 +358,11 @@ async function loadState() {
 
     // ═══ ADATOK BETÖLTÉSE (ha van mit) ══════════════════════════
     if (lexiWords) {
-      const [local, lexiSettings] = await Promise.all([readLocal(), localforage.getItem('lexi_settings')]);
+      const [local, lexiSettings] = await Promise.all([readLocal(), localforage.getItem(slotKey('lexi_settings'))]);
       savedMode  = lexiSettings?.lastMode || 'english';
       savedTheme = (lexiSettings?.uiVersion || 0) < UI_VERSION ? 'dark' : (lexiSettings?.theme || 'dark');
       _applyParsedData(local.words, local.stats, local.playlists, lexiSettings);
-    }
+    } else if (currentSlot()) savedTheme = deviceTheme(); // egy fiók első megnyitása: a téma az eszközé marad
 
     // V12.4: stabil ID migráció ELŐSZÖR (mielőtt a syncNewWords új szavakat ad hozzá)
     const migrated = migrateToStableIds();
@@ -380,6 +384,7 @@ async function loadState() {
   seedSrsAll();
   if (dropUnsaved) saveLocal('words', 'stats', 'playlists').then(ok => { if (ok) dropUnsaved(); });
   initLocalStore({ onExternal: renderExternal });
+  if (profiles?.adopt) await adoptProgress().catch(err => console.warn('[LexiLearn] Átvétel:', err)); // a következő megnyitás újra megpróbálja
   applyTheme(savedTheme);
   // V13.176: a mentett módot ellenőrizzük (csak ismert mód; egy ismeretlen vagy sérült érték miatt ne álljon le az app)
   if (!MODES.includes(savedMode) && !LANG_AREAS.japanese.includes(savedMode)) savedMode = 'english';
@@ -387,7 +392,26 @@ async function loadState() {
   renderDashboard();
   renderHome();
   renderStorageInfo(); // Tárhely kijelző frissítése
+  markLoaded();
 }
+
+const deviceTheme = () => { try { return localStorage.getItem('lexi_theme') === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; } };
+
+// V13.178: a bejelentkezés nélküli haladás átvétele a fiókba (js/app/accounts.js kérdezte meg). A forrás csak azután
+// törlődik, hogy az összefésült haladás a tárban van; egyszerre egy ablak végzi.
+const adoptProgress = () => withLock('lexi-profiles', async () => {
+  const rec = await readProfiles();
+  if (!rec?.adopt || rec.adopt.to !== currentSlot()) return;
+  const { from, to } = rec.adopt;
+  const clear = await absorbSlot(from);
+  seedSrsAll();
+  if (!(await saveLocal('words', 'stats', 'playlists'))) throw new Error('A mentés nem sikerült');
+  await clear();
+  moveRuns(from, to);
+  const next = { ...rec };
+  delete next.adopt;
+  await writeProfiles(next);
+});
 
 // Egy másik ablakból átvett haladás: ugyanazok a felületek frissülnek, mint a felhőből érkező változásnál
 function renderExternal() {

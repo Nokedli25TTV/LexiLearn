@@ -10,6 +10,7 @@
 // A Tanulás és az Ismétlés minden választ azonnal ment, ezekre nem vonatkozik.
 // V13.175: a Lecke-zárás haladása válaszonként a lecke tartós folyamatában van (practice/lesson-test.js); itt csak a
 // részkörön belüli hely. Folytatáskor a helyi mentést a folyamattal egyeztetjük (lessonTestRunCheck).
+import { slotKey } from '../core/profile.js';
 import { dateKey, savedWhen } from '../core/dates.js';
 import { currentMode, state, unitOf } from '../core/state.js';
 import { saveStats, saveWords } from '../core/storage.js';
@@ -31,7 +32,7 @@ const RUN_FIELDS = ['type', 'origin', 'direction', 'roundNumber', 'roundWords', 
   'lessonTest', 'mix', 'listen', 'runId', 'phase', 'chunk', 'chunks', 'fixNo', 'closedRun', 'flashcardHistory', '_combo',
   '_roundEndLogged'];
 
-const runKey = mode => RUN_PREFIX + mode;
+const runKey = mode => slotKey(RUN_PREFIX + mode);
 const isResumable = p => !!p && Array.isArray(p.roundWords) && p.type !== 'learn' && p.type !== 'review';
 // Megválaszolt, de még nem továbblépett kérdés (a hibás válasz után a Tovább gombra vár, a helyes még látszik)
 const answeredHere = p => p.answeredAt === p.currentIdx;

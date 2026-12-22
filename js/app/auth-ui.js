@@ -1,6 +1,6 @@
 // LexiLearn – app/auth-ui.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
-import { showToast } from '../ui/toast.js';
+import { closeModal, showToast } from '../ui/toast.js';
 
 /* V13.174: a fejléc fiókgombjának felirata (képernyőolvasónak) a bejelentkezést és a
    szinkron állapotát is kimondja. Az állapot csak az ismert értékek egyike lehet. */
@@ -53,6 +53,7 @@ async function googleSignIn() {
 
 async function signOutCloud() {
   if (!window.LexiFirebase) return;
+  showToast('Kijelentkezés…');
   await window.LexiFirebase.signOut();
   showToast('Kijelentkeztél');
 }
@@ -67,6 +68,45 @@ async function manualCloudSync() {
   } catch (err) {
     showToast('Sync sikertelen');
   }
+}
+
+/* ── V13.178: a bejelentkezés nélküli haladás sorsa ──────── */
+// Bejelentkezéskor, ha az eszközön van fiókhoz nem kötött haladás. Igaz: a fiókhoz kerül; hamis: külön marad; null: a
+// kérdés tárgytalan lett (közben más lépett be vagy ki, és új kérdés jött, vagy az oldal újratöltődik).
+let _guestAnswer = null;
+const dropGuestQuestion = () => { if (_guestAnswer) _guestAnswer(null); };
+function askGuestProgress(user, { words, days }) {
+  dropGuestQuestion();
+  const modal = document.getElementById('guest-modal');
+  if (!modal) return Promise.resolve(false);
+  const parts = [words && `${words} szó vagy jel`, days && `${days} tanulási nap`].filter(Boolean).join(', ');
+  document.getElementById('guest-text').textContent = `Ezen az eszközön van olyan haladás, amelyet bejelentkezés nélkül szereztek${parts ? ` (${parts})` : ''}. Hozzáadjuk ehhez a fiókhoz: ${user.email || user.displayName || 'a most bejelentkezett fiók'}?`;
+  const yes = document.getElementById('guest-yes'), no = document.getElementById('guest-no');
+  const back = document.activeElement;
+  modal.classList.add('open');
+  modal.removeAttribute('inert');
+  modal.setAttribute('aria-hidden', 'false');
+  no.focus();
+  return new Promise(resolve => {
+    const onKey = e => {
+      if (e.key === 'Escape') { e.preventDefault(); finish(false); }
+      if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === no ? yes : no).focus(); }
+    };
+    const finish = answer => {
+      _guestAnswer = null;
+      yes.onclick = no.onclick = null;
+      modal.removeEventListener('keydown', onKey);
+      closeModal('guest-modal');
+      modal.setAttribute('inert', '');
+      modal.setAttribute('aria-hidden', 'true');
+      if (back && back.isConnected) back.focus?.();
+      resolve(answer);
+    };
+    _guestAnswer = finish;
+    modal.addEventListener('keydown', onKey);
+    yes.onclick = () => finish(true);
+    no.onclick = () => finish(false);
+  });
 }
 
 // Auth állapot változás (firebase-sync.js → custom event)
@@ -88,6 +128,8 @@ window.addEventListener('lexi:authChanged', (e) => {
 
   if (loginBlock) loginBlock.style.display = user ? 'none' : '';
   if (userBlock)  userBlock.style.display  = user ? '' : 'none';
+  const savedHint = document.getElementById('auth-saved-hint');
+  if (savedHint) savedHint.hidden = !!user || !(e.detail && e.detail.saved); // V13.178
   if (syncDot)    syncDot.style.display    = user ? '' : 'none';
 
   if (avatar) {
@@ -132,4 +174,4 @@ window.addEventListener('lexi:syncStatus', (e) => {
   }
 });
 
-export { accountLabel, googleSignIn, manualCloudSync, signOutCloud };
+export { accountLabel, askGuestProgress, dropGuestQuestion, googleSignIn, manualCloudSync, signOutCloud };

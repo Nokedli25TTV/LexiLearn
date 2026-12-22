@@ -33,6 +33,7 @@
 //   current()?: V13.172: a futó kérdés állása ({ done, t0 }); háttérben töltött idő nem számít a válasz idejébe
 //   render(): a modul képernyője (Elvetem után)
 //   place: hol folytatható (a Kilépés értesítőjében: „Mentve. A kört a Gyakorlásban folytathatod.”)
+import { slotKey } from './profile.js';
 import { showToast } from '../ui/toast.js';
 import { savedWhen } from './dates.js';
 import { escHtml } from './util.js';
@@ -55,12 +56,12 @@ const notify = () => { if (typeof document !== 'undefined') document.dispatchEve
 
 function clearRound(key) {
   _mem.delete(key);
-  try { localStorage.removeItem(PREFIX + key); } catch (e) { /* privát mód */ }
+  try { localStorage.removeItem(slotKey(PREFIX + key)); } catch (e) { /* privát mód */ }
 }
 
 function rawRound(key) {
   try {
-    const s = localStorage.getItem(PREFIX + key);
+    const s = localStorage.getItem(slotKey(PREFIX + key));
     if (s != null) return s;
   } catch (e) { /* a tár nem olvasható */ }
   return _mem.has(key) ? _mem.get(key) : null;
@@ -95,11 +96,11 @@ function storeRound(key, keep = false) {
   const run = { v: VERSION, key, savedAt: Date.now(), entry: snap.entry, where: snap.where, title: snap.title || '', resume: snap.resume || null, ...(path ? { path } : {}) };
   const json = JSON.stringify(run);
   try {
-    localStorage.setItem(PREFIX + key, json);
+    localStorage.setItem(slotKey(PREFIX + key), json);
     _mem.delete(key);
   } catch (e) {
     // megtelt vagy tiltott tár: a régi (elavult) állás ne maradjon ott, az új a memóriában
-    try { localStorage.removeItem(PREFIX + key); } catch (e2) { /* a tár nem írható */ }
+    try { localStorage.removeItem(slotKey(PREFIX + key)); } catch (e2) { /* a tár nem írható */ }
     _mem.set(key, json);
   }
   return true;

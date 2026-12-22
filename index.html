@@ -860,6 +860,7 @@
       <h2 class="pf-group-title" id="pf-account-title">Fiók és szinkron</h2>
       <div id="auth-login-block">
         <p class="pf-text">Jelentkezz be, és a sorozatod, a statisztikáid és a saját listáid minden eszközödön megmaradnak.</p>
+        <p class="pf-text" id="auth-saved-hint" hidden>Ezen az eszközön van fiókhoz mentett haladás. Jelentkezz be ugyanazzal a fiókkal, és újra megjelenik.</p>
         <button class="google-signin-btn" id="auth-login-btn" onclick="googleSignIn()">
           <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
             <path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/>
@@ -890,6 +891,7 @@
           </button>
           <button class="btn btn-outline pf-signout" onclick="signOutCloud()">Kijelentkezés</button>
         </div>
+        <p class="pf-sync-info">Kijelentkezés után a haladásod itt nem látszik, de megmarad: ha visszalépsz, újra megjelenik.</p>
       </div>
     </section>
 
@@ -1084,6 +1086,19 @@
   </div>
 </div>
 
+<!-- V13.178: bejelentkezéskor: a fiókhoz nem kötött haladás a fiókhoz kerüljön-e (js/app/auth-ui.js) -->
+<div class="modal-overlay" id="guest-modal" aria-hidden="true" inert>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="guest-title" aria-describedby="guest-text">
+    <div class="modal-title" id="guest-title">Kié ez a haladás?</div>
+    <p class="pf-text" id="guest-text"></p>
+    <p class="pf-text">Ha nem a tiéd, vagy nem vagy biztos benne, hagyd külön: kijelentkezve továbbra is megtalálod.</p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="guest-yes">Hozzáadás a fiókhoz</button>
+      <button class="btn btn-outline" id="guest-no">Maradjon külön</button>
+    </div>
+  </div>
+</div>
+
 <!-- Importálás modal -->
 <div class="modal-overlay" id="import-modal">
   <div class="modal">
@@ -1220,6 +1235,7 @@
      modul nem keveredhet. Új modult ide és a sw.js előtöltésébe is fel kell venni (tests/import-map.test.js). -->
 <script type="importmap">
 { "imports": {
+  "./js/app/accounts.js": "./js/app/accounts.js?v=13.177",
   "./js/app/auth-ui.js": "./js/app/auth-ui.js?v=13.177",
   "./js/app/cloud-store.js": "./js/app/cloud-store.js?v=13.177",
   "./js/app/sw.js": "./js/app/sw.js?v=13.177",
@@ -1233,6 +1249,7 @@
   "./js/core/dates.js": "./js/core/dates.js?v=13.177",
   "./js/core/local-store.js": "./js/core/local-store.js?v=13.177",
   "./js/core/merge.js": "./js/core/merge.js?v=13.177",
+  "./js/core/profile.js": "./js/core/profile.js?v=13.177",
   "./js/core/romaji.js": "./js/core/romaji.js?v=13.177",
   "./js/core/round-runs.js": "./js/core/round-runs.js?v=13.177",
   "./js/core/state.js": "./js/core/state.js?v=13.177",

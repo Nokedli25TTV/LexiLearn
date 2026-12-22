@@ -16,6 +16,7 @@
 // csak a lecke mostani lapjainak kulcsait tartalmazhatja (az index laps mezője, a lecke adatából generálva:
 // course-laps.js), és a lapok száma is a mostani; a dátumok formája, a százalékok 0 és 100 között. Ami hibás, hiányzónak
 // számít.
+import { slotKey } from '../core/profile.js';
 import { fmtDay, todayKey } from '../core/dates.js';
 import { appData } from '../core/state.js';
 import { escHtml } from '../core/util.js';
@@ -55,7 +56,7 @@ const sameLaps = (a, laps) => Array.isArray(a) && a.length === laps.length && la
 
 function readSeenAll() {
   try {
-    const o = JSON.parse(localStorage.getItem(SEEN_KEY) || '{}');
+    const o = JSON.parse(localStorage.getItem(slotKey(SEEN_KEY)) || '{}');
     return isPlain(o) ? o : {};
   } catch (e) { return {}; }
 }
@@ -85,7 +86,7 @@ function writeSeenAll(all, id, entry) {
     if (e) out[k] = { h: courseMeta(k).h ?? null, n: e.n, s: e.s, ...(e.d ? { d: e.d } : {}) };
   });
   out[id] = entry;
-  try { localStorage.setItem(SEEN_KEY, JSON.stringify(out)); } catch (e) { /* privát mód: a haladás most nem marad meg */ }
+  try { localStorage.setItem(slotKey(SEEN_KEY), JSON.stringify(out)); } catch (e) { /* privát mód: a haladás most nem marad meg */ }
 }
 
 // Az olvasó hívja minden megjelenített tartalmi lapnál (a gyors kérdésnél csak a válasz után). A lap a lecke mostani

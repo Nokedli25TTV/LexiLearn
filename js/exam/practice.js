@@ -22,6 +22,7 @@
 // lobbiból folytatható, a szünetben is). Az óra a távollét alatt és a szünetben áll: kilépve, és akkor is, ha a lap csak háttérbe kerül (lezárt
 // telefon, másik alkalmazás). A válaszok a napi naplóba kerülnek, és a nap tanult nap. A dolgozat a tanulási út nem
 // kötelező lépése: 60%-tól kész, akárhonnan nyílt meg.
+import { slotKey } from '../core/profile.js';
 import { todayKey } from '../core/dates.js';
 import { appData, currentMode } from '../core/state.js';
 import { saveSettings, saveStats } from '../core/storage.js';
@@ -86,7 +87,7 @@ function saveRun() {
   const now = R.pausedAt || Date.now(); // háttérben az óra áll: a megállás pillanatának állása mentődik
   const upTo = R.inBreak ? R.breakTs || now : now; // a szünet ideje nem számít bele a kitöltés idejébe
   try {
-    localStorage.setItem(RUN_KEY, JSON.stringify({
+    localStorage.setItem(slotKey(RUN_KEY), JSON.stringify({
       exam: R.exam.id, savedTs: Date.now(), examMode: R.examMode, score: R.score, inBreak: !!R.inBreak,
       elapsedMs: upTo - R.startTs, leftMs: R.examMode && !R.inBreak ? Math.max(0, R.endTs - now) : 0,
       items: R.items.map(({ picked, order, tray, ...it }) => it),
@@ -96,13 +97,13 @@ function saveRun() {
 }
 function loadRun(examId) {
   try {
-    const st = JSON.parse(localStorage.getItem(RUN_KEY) || 'null');
+    const st = JSON.parse(localStorage.getItem(slotKey(RUN_KEY)) || 'null');
     if (!st || st.exam !== examId || !Array.isArray(st.items) || !st.items.length) return null;
     if (Date.now() - st.savedTs > RUN_MAX_AGE || (st.results || []).length >= st.items.length) return null;
     return st;
   } catch (e) { return null; }
 }
-function clearRun() { try { localStorage.removeItem(RUN_KEY); } catch (e) { /* privát mód */ } }
+function clearRun() { try { localStorage.removeItem(slotKey(RUN_KEY)); } catch (e) { /* privát mód */ } }
 // a mentett kör két rész között áll-e (a szünetben, vagy az előző rész utolsó válasza után zárult be a lap)
 function runInBreak(st) {
   const at = (st.results || []).length;

@@ -47,6 +47,8 @@ const FIRST_DAYS = ['learnedAt', 'practiceLearnedAt', 'introducedAt'];
 const WORD_COUNTERS = ['totalCorrect', 'totalWrong'];
 
 const isBlankStats = s => !Object.values(s).some(Boolean);
+// Haladás és jelölés nélküli szó: ezeket nem mentjük a közös alapba és nem töltjük fel (a „Tudom”-mal elkezdett már nem ilyen)
+const isBlankWord = w => !w.bookmarked && !w.lessonFocus && isBlankStats(w.stats || {});
 
 // r régebbi, mint amit már láttunk: egy elavult eszköz írta vissza
 const wentBack = (l, r) => num(r.lastAttempt) < num(l.lastAttempt)
@@ -251,38 +253,30 @@ function patchInPlace(target, value) {
  * @param appData  { mód: { words, globalStats, dailyQuests, playlists } }
  * @param remote   { words: {mód: []}, stats: {mód: {globalStats, dailyQuests}}, playlists: {mód: []} } – friss, saját példány
  * @param base     ugyanilyen alakú közös alap, vagy null
- * @param opts     { langs, trusted, renamed: mód → Map, replace: a másik oldal nyer (más fiókba lépéskor),
+ * @param opts     { langs, trusted, renamed: mód → Map,
  *                   keepLocal: alap nélkül, döntetlennél a helyi marad (egyébként a másik oldalé) }
  * @returns {boolean} változott-e a helyi állapot
  */
-function mergeIntoAppData(appData, remote, base, { langs, trusted = true, replace = false, keepLocal = false, renamed = {} } = {}) {
+function mergeIntoAppData(appData, remote, base, { langs, trusted = true, keepLocal = false, renamed = {} } = {}) {
   let changed = false;
   langs.forEach(lang => {
     const local = appData[lang];
     if (remote.words?.[lang]) {
-      if (replace) { // a másik oldal szava változtatás nélkül: a helyi az „alap”, így csak a másik oldal változott
-        const byId = new Map(remote.words[lang].map(w => [w.id, w]));
-        local.words.forEach(w => {
-          const r = byId.get(w.id);
-          if (r) { if (r.stats) w.stats = r.stats; FLAGS.forEach(k => { if (r[k] !== undefined) w[k] = r[k]; }); }
-        });
-        changed = true;
-      }
       if (mergeWords(base?.words?.[lang], local.words, remote.words[lang], { renamed: renamed[lang], trusted, keepLocal })) changed = true;
     }
     const known = !!base?.stats?.[lang];
     const rs = remote.stats?.[lang], bs = base?.stats?.[lang];
     if (rs?.globalStats) {
-      const next = replace ? rs.globalStats : mergeStats(bs?.globalStats, local.globalStats, rs.globalStats, { known, trusted, keepLocal });
+      const next = mergeStats(bs?.globalStats, local.globalStats, rs.globalStats, { known, trusted, keepLocal });
       if (!eq(next, local.globalStats)) { patchInPlace(local.globalStats, next); changed = true; }
     }
     if (rs?.dailyQuests) {
-      const next = replace ? rs.dailyQuests : mergeQuests(bs?.dailyQuests, local.dailyQuests, rs.dailyQuests, { known });
+      const next = mergeQuests(bs?.dailyQuests, local.dailyQuests, rs.dailyQuests, { known });
       if (!eq(next, local.dailyQuests)) { local.dailyQuests = next; changed = true; }
     }
     if (remote.playlists?.[lang]) {
-      const hasBase = !replace && !!base?.playlists?.[lang];
-      const next = mergePlaylists(base?.playlists?.[lang], replace ? (local.playlists || []).filter(p => p.source === 'data_js') : local.playlists, remote.playlists[lang], { known: hasBase });
+      const hasBase = !!base?.playlists?.[lang];
+      const next = mergePlaylists(base?.playlists?.[lang], local.playlists, remote.playlists[lang], { known: hasBase });
       if (!eq(next, local.playlists || [])) { local.playlists = next; changed = true; }
     }
   });
@@ -290,5 +284,5 @@ function mergeIntoAppData(appData, remote, base, { langs, trusted = true, replac
 }
 
 export {
-  cardOrder, isBuiltIn, mergeCard, mergeIntoAppData, mergePlaylists, mergeQuests, mergeStats, mergeWordStats, mergeWords, patchInPlace, stableStringify
+  cardOrder, isBlankWord, isBuiltIn, mergeCard, mergeIntoAppData, mergePlaylists, mergeQuests, mergeStats, mergeWordStats, mergeWords, patchInPlace, stableStringify
 };

@@ -27,6 +27,7 @@ const STATIC_ASSETS = [
   './recover.html',
   './style.css',
   // V13.3: ES modulok (js/) + adat-regiszter
+  './js/app/accounts.js', // V13.178
   './js/app/auth-ui.js',
   './js/app/cloud-store.js',
   './js/app/sw.js',
@@ -39,7 +40,7 @@ const STATIC_ASSETS = [
   './js/core/romaji.js',
   './js/core/answer.js', // V13.31
   './js/core/counters.js', // V13.32
-  './js/core/local-store.js', './js/core/merge.js', // V13.178: két ablak és a felhő összefésülése
+  './js/core/local-store.js', './js/core/merge.js', './js/core/profile.js', // V13.178: két ablak és a felhő összefésülése
   './js/features/word-info.js', // V13.33
   './js/features/grammar.js', // V13.35
   './js/features/practice-views.js', // V13.155
