@@ -125,7 +125,8 @@ it('gépelés hibatűréssel, választás, vegyes, fordított kártya és megtar
   const seeded = api.seedReverseCards(ja.words, ja.globalStats);
   expect(seeded).toBeGreaterThan(0);
   expect(seeded).toBeLessThanOrEqual(5);
-  expect(rev.stats.srsRev).toMatchObject({ due: TODAY, reps: 0 });
+  expect(rev.stats.srsRev).toMatchObject({ due: '2026-09-30', reps: 0 }); // V13.178: holnaptól
+  rev.stats.srsRev.due = TODAY;
   expect(plain.stats.srsRev).toBeUndefined(); // friss szó nem kap
   expect(api.seedReverseCards(ja.words, ja.globalStats)).toBe(0); // ma már nincs több alkalmas szó
   ja.words.forEach(w => { if (w.stats.srsRev && w !== rev) w.stats.srsRev.due = FAR; if (w.stats.srs) w.stats.srs.due = FAR; });

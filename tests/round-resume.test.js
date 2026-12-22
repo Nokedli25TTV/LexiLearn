@@ -17,6 +17,9 @@ const toast = () => text(doc.getElementById('toast'));
 const screen = () => doc.body.dataset.screen;
 const stored = key => JSON.parse(win.localStorage.getItem(`lexi_round_${key}`) || 'null');
 const store = (key, run) => win.localStorage.setItem(`lexi_round_${key}`, JSON.stringify(run));
+// V13.178: a mentés előtt az ablak megnézi, írt-e másik ablak a tárba, ezért pár mikrolépéssel később ér be (időzítő nélkül).
+// A közben bezárt lapot a gyorsmentés védi (js/core/local-store.js, tools/browser-check.mjs 3b3).
+const saved = async () => { for (let i = 0; i < 40; i++) await Promise.resolve(); };
 const disk = () => win.localforage.__dump().lexi_stats.japanese.globalStats;
 const bar = id => doc.querySelector(`#${id} .rr-resume`);
 const hide = () => {
@@ -44,15 +47,17 @@ describe('Kana kör', () => {
     expect(screen()).toBe('kanaquiz');
   }
 
-  it('a válaszok válaszonként a lemezre kerülnek; Kilépéskor a kör a Gyakorlásból folytatható', () => {
+  it('a válaszok válaszonként a lemezre kerülnek; Kilépéskor a kör a Gyakorlásból folytatható', async () => {
     start();
     const r0 = rounds().length;
     const n0 = answered(ja.globalStats.kana?.totals);
     pick(false);
+    await saved();
     expect(answered(disk().kana.totals)).toBe(n0 + 1); // az első válasz után már a lemezen
     api.kanaNext();
     pick(true); api.kanaNext();
     pick(true); // a harmadik megválaszolva, a Tovább még nincs megnyomva
+    await saved();
     expect(answered(disk().kana.totals)).toBe(n0 + 3);
     const chars = K().items.map(q => q.ch);
     api.quitKanaQuiz();
@@ -106,7 +111,7 @@ describe('Kana kör', () => {
     expect(rounds()).toHaveLength(r0 + 1);
   });
 
-  it('Elvetem: félbehagyva a körök közé, a Statisztikában jelölve', () => {
+  it('Elvetem: félbehagyva a körök közé, a Statisztikában jelölve', async () => {
     start();
     const r0 = rounds().length;
     pick(true); api.kanaNext();
@@ -115,6 +120,7 @@ describe('Kana kör', () => {
     expect(toast()).toBe('A kört elvetetted. Az eddigi válaszaid mentve maradnak.');
     expect(rounds()).toHaveLength(r0 + 1);
     expect(rounds().at(-1)).toMatchObject({ total: 1, correct: 1, partial: true });
+    await saved();
     expect(disk().kana.rounds.at(-1)).toMatchObject({ total: 1, partial: true });
     expect(stored('kana')).toBeNull();
     expect(bar('kana-practice')).toBeNull();
@@ -231,7 +237,7 @@ describe('Kana kör', () => {
     expect(rounds()).toHaveLength(r0);
   });
 
-  it('párosítás: a tábla válaszai a lemezre kerülnek; a folytatás ugyanazokkal a táblákkal', () => {
+  it('párosítás: a tábla válaszai a lemezre kerülnek; a folytatás ugyanazokkal a táblákkal', async () => {
     api.setMode('kana');
     api.showScreen('dashboard');
     const sel = [...'あいうえおかきくけこ'];
@@ -247,6 +253,7 @@ describe('Kana kör', () => {
     });
     solve();
     expect(K().cur.done).toBe(true);
+    await saved();
     expect(answered(disk().kana.totals)).toBe(n0 + 5); // a tábla öt válasza a lemezen
     api.kanaNext();
     api.quitKanaQuiz();
@@ -463,7 +470,7 @@ describe('Alap igék (V13.172: folytatható)', () => {
   const right = () => api.masuQuizState().cur.options.findIndex(o => o.correct);
   const drill = () => api.runMasuItems('drill', api.MASU_DRILL_CARDS.slice(0, 4), { verbs: {}, time: 0 });
 
-  it('Kilépéskor folytatható (Félbehagyott kör a képernyő tetején); Elvetem után félbehagyva a körök közé', () => {
+  it('Kilépéskor folytatható (Félbehagyott kör a képernyő tetején); Elvetem után félbehagyva a körök közé', async () => {
     api.setMode('japanese');
     api.showScreen('masu');
     drill();
@@ -479,6 +486,7 @@ describe('Alap igék (V13.172: folytatható)', () => {
     api.discardRound('masu');
     expect(ms().rounds).toHaveLength(r0 + 1);
     expect(ms().rounds.at(-1)).toMatchObject({ mode: 'drill', total: 1, correct: 1, partial: true });
+    await saved();
     expect(disk().masu.rounds.at(-1)).toMatchObject({ total: 1, partial: true });
     expect(stored('masu')).toBeNull();
     expect(doc.querySelector('#screen-masu .rr-resume')).toBeNull();

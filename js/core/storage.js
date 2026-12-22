@@ -8,6 +8,8 @@ import { setMode } from '../ui/screens.js';
 import { dropLearningCards, seedMissing, seedPracticeBacklog, seedReverseCards } from '../srs/schedule.js';
 import { backfillPracticeLearned } from '../goal/jlpt.js';
 import { applyTheme } from '../ui/theme.js';
+import { renderStats } from '../stats/view.js';
+import { initLocalStore, readLocal, replaceLocal, saveLocal, snapshotOf, takeUnsaved } from './local-store.js';
 
 /* ══════════════════════════════════════════════════════
    V12.4: STABIL SZÓ ID GENERÁTOR (cloud sync alapfeltétele)
@@ -234,41 +236,35 @@ function migrateRenamedWords() {
 // (korábban a világos volt az alapértelmezés, így az elmentett 'light' nem tudatos választás).
 const UI_VERSION = 13;
 
-// ── Belső segéd: aktuális állapot → 4 mentési objektum ──────────
-function _buildSaveObjects() {
-  const words = {}, stats = {}, playlists = {}, settings = { lastMode: currentMode, lastArea: { ...lastArea }, theme: document.documentElement.getAttribute('data-theme') || 'dark', uiVersion: UI_VERSION };
+// ── Belső segéd: a beállítások mentési objektuma ────────────────
+function _buildSettings() {
+  const settings = { lastMode: currentMode, lastArea: { ...lastArea }, theme: document.documentElement.getAttribute('data-theme') || 'dark', uiVersion: UI_VERSION };
   MODES.forEach(lang => {
-    words[lang]     = appData[lang].words;
-    stats[lang]     = { globalStats: appData[lang].globalStats, dailyQuests: appData[lang].dailyQuests };
-    playlists[lang] = appData[lang].playlists;
-    settings[lang]  = {
+    settings[lang] = {
       direction:   appData[lang].direction,
       filters:     { ...appData[lang].filters, diff: Array.from(appData[lang].filters.diff) },
       selectedIds: Array.from(appData[lang].selectedIds),
       practiceOptions: appData[lang].practiceOptions
     };
   });
-  return { words, stats, playlists, settings };
+  return settings;
 }
+
+// Az aktuális állapot a 4 mentési objektumként (a mentés részenként: local-store.js)
+const _buildSaveObjects = () => ({ words: snapshotOf('words'), stats: snapshotOf('stats'), playlists: snapshotOf('playlists'), settings: _buildSettings() });
 
 // ── Célzott mentő függvények (processzorkímélő) ──────────────────
 // V12: a sync-relevant mentések (words/stats/playlists) trigger-elik a felhő push-t
-async function saveWords()     { try { const {words}     = _buildSaveObjects(); await localforage.setItem('lexi_words',     words);     } catch(e) { console.warn('[LexiLearn] saveWords hiba:', e); } if (window.LexiFirebase) window.LexiFirebase.triggerPush(); }
-async function saveStats()     { try { const {stats}     = _buildSaveObjects(); await localforage.setItem('lexi_stats',     stats);     } catch(e) { console.warn('[LexiLearn] saveStats hiba:', e); } if (window.LexiFirebase) window.LexiFirebase.triggerPush(); }
-async function savePlaylists() { try { const {playlists} = _buildSaveObjects(); await localforage.setItem('lexi_playlists', playlists); } catch(e) { console.warn('[LexiLearn] savePlaylists hiba:', e); } if (window.LexiFirebase) window.LexiFirebase.triggerPush(); }
-async function saveSettings()  { try { const {settings}  = _buildSaveObjects(); await localforage.setItem('lexi_settings',  settings);  } catch(e) { console.warn('[LexiLearn] saveSettings hiba:', e); } /* settings NEM sync-elt */ }
+// V13.178: a mentés a local-store.js-é: egy másik ablak közben mentett haladását nem írja felül
+const pushAfter = async kind => { await saveLocal(kind); if (window.LexiFirebase) window.LexiFirebase.triggerPush(); };
+const saveWords = () => pushAfter('words');
+const saveStats = () => pushAfter('stats');
+const savePlaylists = () => pushAfter('playlists');
+async function saveSettings()  { try { await localforage.setItem('lexi_settings', _buildSettings()); } catch(e) { console.warn('[LexiLearn] saveSettings hiba:', e); } /* settings NEM sync-elt */ }
 
-// ── Teljes mentés (párhuzamos) – pl. import/export előtt ────────
+// ── Teljes mentés – pl. frissítés előtt ─────────────────────────
 async function saveState() {
-  const { words, stats, playlists, settings } = _buildSaveObjects();
-  try {
-    await Promise.all([
-      localforage.setItem('lexi_words',     words),
-      localforage.setItem('lexi_stats',     stats),
-      localforage.setItem('lexi_playlists', playlists),
-      localforage.setItem('lexi_settings',  settings)
-    ]);
-  } catch(e) { console.warn('[LexiLearn] saveState hiba:', e); }
+  await Promise.all([saveLocal('words', 'stats', 'playlists'), saveSettings()]);
 }
 
 // ── Betöltő segéd: parsed objektumból appData feltöltése ────────
@@ -316,12 +312,7 @@ async function _migrateMonolithToSplit(monolit) {
       selectedIds: d.selectedIds || []
     };
   });
-  await Promise.all([
-    localforage.setItem('lexi_words',     words),
-    localforage.setItem('lexi_stats',     stats),
-    localforage.setItem('lexi_playlists', playlists),
-    localforage.setItem('lexi_settings',  settings)
-  ]);
+  await Promise.all([replaceLocal({ words, stats, playlists }), localforage.setItem('lexi_settings', settings)]);
   // Régi monolit kulcs törlése
   await localforage.removeItem('lexilearn_v5');
   console.log('[LexiLearn] Migráció kész, lexilearn_v5 törölve.');
@@ -363,14 +354,10 @@ async function loadState() {
 
     // ═══ ADATOK BETÖLTÉSE (ha van mit) ══════════════════════════
     if (lexiWords) {
-      const [lexiStats, lexiPlaylists, lexiSettings] = await Promise.all([
-        localforage.getItem('lexi_stats'),
-        localforage.getItem('lexi_playlists'),
-        localforage.getItem('lexi_settings')
-      ]);
+      const [local, lexiSettings] = await Promise.all([readLocal(), localforage.getItem('lexi_settings')]);
       savedMode  = lexiSettings?.lastMode || 'english';
       savedTheme = (lexiSettings?.uiVersion || 0) < UI_VERSION ? 'dark' : (lexiSettings?.theme || 'dark');
-      _applyParsedData(lexiWords, lexiStats, lexiPlaylists, lexiSettings);
+      _applyParsedData(local.words, local.stats, local.playlists, lexiSettings);
     }
 
     // V12.4: stabil ID migráció ELŐSZÖR (mielőtt a syncNewWords új szavakat ad hozzá)
@@ -388,7 +375,11 @@ async function loadState() {
   }
 
   cleanTags();
+  // V13.178: ha az előző bezárás félbeszakított egy mentést, a haladás innen kerül vissza
+  const dropUnsaved = takeUnsaved();
   seedSrsAll();
+  if (dropUnsaved) saveLocal('words', 'stats', 'playlists').then(ok => { if (ok) dropUnsaved(); });
+  initLocalStore({ onExternal: renderExternal });
   applyTheme(savedTheme);
   // V13.176: a mentett módot ellenőrizzük (csak ismert mód; egy ismeretlen vagy sérült érték miatt ne álljon le az app)
   if (!MODES.includes(savedMode) && !LANG_AREAS.japanese.includes(savedMode)) savedMode = 'english';
@@ -396,6 +387,13 @@ async function loadState() {
   renderDashboard();
   renderHome();
   renderStorageInfo(); // Tárhely kijelző frissítése
+}
+
+// Egy másik ablakból átvett haladás: ugyanazok a felületek frissülnek, mint a felhőből érkező változásnál
+function renderExternal() {
+  renderDashboard();
+  renderHome();
+  if (document.getElementById('screen-stats')?.classList.contains('active')) renderStats();
 }
 
 // ── Tárhely méret kijelző ────────────────────────────────────────

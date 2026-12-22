@@ -39,6 +39,7 @@ const STATIC_ASSETS = [
   './js/core/romaji.js',
   './js/core/answer.js', // V13.31
   './js/core/counters.js', // V13.32
+  './js/core/local-store.js', './js/core/merge.js', // V13.178: két ablak és a felhő összefésülése
   './js/features/word-info.js', // V13.33
   './js/features/grammar.js', // V13.35
   './js/features/practice-views.js', // V13.155

@@ -906,6 +906,7 @@
   },
   "storage": {
     "keys": [
+      "lexi_rev",
       "lexi_settings",
       "lexi_stats",
       "lexi_words"

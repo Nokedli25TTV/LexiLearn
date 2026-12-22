@@ -129,7 +129,7 @@ A Kezdőlapon mindig egyetlen korall gomb mutatja a következő lépést: ha van
 - **Romaji a szem mögött** (V13.142, a Tanulás kártyáján V13.143-tól): japánul a kártya elején csak a szó látszik kanával, a romaji nem; a szó alatti kis szem gombra jelenik meg (újra koppintva eltűnik), mint a Gyakorlásban. Így a kanát olvasod, nem a romajit. Minden kártya rejtve indul, a gomb nem fordítja meg a kártyát, gépelés közben a billentyűzet nyitva marad; a válasz után a hátoldalon a romaji is ott van.
 - **Olvasható lehetőségek** (V13.144): a választós kérdések gombjain mindenhol nagyobb a betű (Gyakorlás, Lecke-zárás, hallás, mondat-kiegészítés, ismétlés): magyarul 17px, japánul 21px, az egyetlen kandzsi 32px.
 - **Egy képernyőn** (V13.143): az ismétlés és a tanulás kártyája a gombokkal együtt görgetés nélkül ráfér a telefonra (a kártya annyival kisebb, amennyi hely kell a gomboknak). Választós ismétlésnél a négy lehetőség 2×2-es rácsban, nagyobb betűvel (magyarul 17px, japánul 21px); válasz után semmi nem ugrik el, az értékelés vagy a Tovább a már előre kihagyott helyen jelenik meg.
-- **Fordított irány:** a már stabil szavak magyar → japán (angol) kártyát is kapnak, saját ütemezéssel, naponta legfeljebb 5 újat; japánul romajival is gépelhető, élő kana-előnézettel.
+- **Fordított irány:** a már stabil szavak magyar → japán (angol) kártyát is kapnak, saját ütemezéssel, naponta legfeljebb 5 újat, és legkorábban az eredeti irány utáni napon; japánul romajival is gépelhető, élő kana-előnézettel.
 - **Megtartási arány:** a Statisztikában, hogy az esedékes szavak hány százalékát tudtad elsőre (friss és rögzült bontásban, a 90%-os célhoz mérve).
 - 90%-os célzott megtartás, napi felbontás; a „Rögzült” szó ismétlési köze legalább 21 nap.
 - Egy alkalom alapból legfeljebb 20 kártya (a Profilban módonként 10, 20, 30 vagy 50); az „Újra” még aznap visszajön. Húzással (balra Újra, jobbra Jó) és az 1-4 billentyűkkel is értékelhetsz.
@@ -217,7 +217,7 @@ Saját szó felvehető kézzel vagy listából importálva.
 ### Offline és felhő
 
 - **PWA:** telepíthető, a service worker az app minden fájlját eltárolja, így internet nélkül is teljes értékű. A leckék, a modulok mondatai és a vonássorrend az első használatkor töltődnek le, utána offline is megvannak. Internet csak a kiejtéshez és a felhő szinkronhoz kell. V13.167 óta a tárolót adó localforage is biztosan a service worker gyorsítótárában van (korábban offline csak a böngésző saját gyorsítótárából jöhetett; ha onnan kikerült, az app offline a mentett haladás nélkül indult, és az offline tanulás nem mentődött). V13.178 óta az első megnyitás nem tölt újra (az azonnali koppintás is megmarad), és frissítéskor az app magától sem: az „Új verzió érhető el.” értesítő csak két feladat között jelenik meg, a Frissítés gombja előbb mindent elment, aztán egyszer tölt újra. A kiadás utáni első megnyitás is azonnal az új változattal fut, és a felhő szinkron modulja offline is betölt.
-- **Google bejelentkezés** és Firestore szinkron több eszköz között; mentéskor csak a megváltozott részek íródnak.
+- **Google bejelentkezés** és Firestore szinkron több eszköz között; mentéskor csak a megváltozott részek íródnak. Az offline vagy két ablakban, két eszközön gyűjtött haladás összefésülődik: szavanként a frissebb ismétlés marad, a napi számok összeadódnak.
 - **Biztonsági mentés** egy fájlba (statisztika, listák, saját szavak), telefoncserénél egy kattintással visszaállítható.
 
 ### Kényelem és hozzáférhetőség

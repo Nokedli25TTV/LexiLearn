@@ -60,11 +60,9 @@ async function signOutCloud() {
 async function manualCloudSync() {
   if (!window.LexiFirebase) return;
   showToast('Szinkronizálás...');
-  // 1. Pull a cloud-ról (másik eszközről érkezett változások letöltése)
-  // 2. Push a frissített lokálisat (saját változások felfelé)
+  // Egy teljes kör: a felhő betöltése, összefésülés, a saját változások feltöltése (V13.178: hiba esetén hamis)
   try {
-    await window.LexiFirebase.forcePull();
-    await window.LexiFirebase.forcePush();
+    if (await window.LexiFirebase.forcePull() === false) throw new Error('A szinkron nem sikerült');
     showToast('Szinkronizálva');
   } catch (err) {
     showToast('Sync sikertelen');

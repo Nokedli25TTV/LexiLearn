@@ -7,3 +7,4 @@ export const getDoc = (...a) => f().fs.getDoc(...a);
 export const writeBatch = (...a) => f().fs.writeBatch(...a);
 export const onSnapshot = (...a) => f().fs.onSnapshot(...a);
 export const serverTimestamp = () => f().fs.serverTimestamp();
+export const runTransaction = (...a) => f().fs.runTransaction(...a);

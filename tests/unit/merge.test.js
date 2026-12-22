@@ -1,0 +1,136 @@
+// V13.178: két állapot háromutas összefésülése (js/core/merge.js): se friss ismétlés, se napi statisztika, se előzmény
+// nem veszhet el, semmi nem számolódik kétszer, és két eszköz egymás után egyeztetve ugyanoda jut.
+import { describe, expect, it } from 'vitest';
+import { cardOrder, mergeIntoAppData, mergePlaylists, mergeQuests, mergeStats, mergeWordStats, mergeWords, stableStringify } from '../../js/core/merge.js';
+
+const copy = v => JSON.parse(JSON.stringify(v));
+const card = (due, last, reps, more) => ({ due, s: 15, d: 5, last, reps, lapses: 0, ...more });
+const OLD = card('2026-09-29', '2026-09-14', 3);
+const NEW = card('2026-11-16', '2026-09-29', 4);
+const known = { known: true };
+
+describe('kártyák', () => {
+  it('a frissebb ismétlés marad: előbb a nap, azon belül az ismétlések száma', () => {
+    expect(cardOrder(NEW, OLD)).toBeGreaterThan(0);
+    expect(cardOrder(card('2026-09-29', '2026-09-29', 5), NEW)).toBeGreaterThan(0);
+    expect(cardOrder(NEW, null)).toBeGreaterThan(0);
+  });
+  it('az eredeti és a fordított kártya külön dől el, a számlálók összeadódnak', () => {
+    const b = { srs: OLD, srsRev: OLD, totalCorrect: 6, totalWrong: 1, streak: 5, lastAttempt: 100 };
+    const l = { ...b, srs: NEW, totalCorrect: 8, lastAttempt: 300, streak: 7 };
+    const r = { ...b, srsRev: NEW, totalCorrect: 7, totalWrong: 2, lastAttempt: 200, streak: 0 };
+    const m = mergeWordStats(b, l, r);
+    expect(m).toEqual({ srs: NEW, srsRev: NEW, totalCorrect: 9, totalWrong: 2, streak: 7, lastAttempt: 300 });
+    expect(mergeWordStats(b, r, l)).toEqual(m); // a másik oldalról nézve ugyanaz
+  });
+  it('csak az egyik oldal változott: az marad, a halasztás és a szüneteltetés is', () => {
+    const b = { srs: OLD, totalCorrect: 6 };
+    const postponed = { srs: { ...OLD, due: '2026-10-02' }, totalCorrect: 6 };
+    const paused = { srsSuspended: true, totalCorrect: 6 };
+    expect(mergeWordStats(b, b, postponed)).toEqual(postponed);
+    expect(mergeWordStats(b, postponed, b)).toEqual(postponed);
+    expect(mergeWordStats(b, b, paused)).toEqual(paused);
+    expect(mergeWordStats(b, paused, { ...b, totalCorrect: 7 })).toEqual({ srsSuspended: true, totalCorrect: 7 });
+  });
+  it('régi verziójú eszköz visszaírása (nem megbízható): a frissebb kártya marad; összefésülve író eszköztől elfogadva', () => {
+    const synced = { srs: NEW, totalCorrect: 7 };
+    expect(mergeWordStats(synced, synced, { srs: OLD, totalCorrect: 6 }, { trusted: false })).toEqual(synced);
+    expect(mergeWordStats(synced, synced, { srs: OLD, totalCorrect: 6 }, { trusted: true })).toEqual({ srs: OLD, totalCorrect: 6 });
+  });
+  it('alap nélkül (első szinkron ezzel a verzióval): a frissebb kártya, a nagyobb számláló', () => {
+    expect(mergeWordStats(undefined, { srs: NEW, totalCorrect: 7, learnedAt: '2026-09-02' }, { srs: OLD, totalCorrect: 6, learnedAt: '2026-09-01' }))
+      .toEqual({ srs: NEW, totalCorrect: 7, learnedAt: '2026-09-01' });
+  });
+});
+
+describe('statisztika', () => {
+  const day = { a: 3, c: 2, k: 1, g: 0, s: 60, r: 1, rp: 1 };
+  const base = { totalSessions: 5, dailyGoal: 10, daily: { '2026-09-28': day }, studyDays: { '2026-09-28': true }, sessionHistory: [] };
+  it('ugyanaz a nap két eszközön: összeadódik, akkor is, ha mindkettő ugyanannyit nőtt; újra összefésülve nem nő tovább', () => {
+    const l = copy(base), r = copy(base);
+    [l, r].forEach(x => { x.daily['2026-09-28'].r = 2; x.daily['2026-09-29'] = { a: 5, r: 1 }; x.totalSessions = 6; });
+    const m = mergeStats(base, l, r, known);
+    expect(m.daily).toEqual({ '2026-09-28': { ...day, r: 3 }, '2026-09-29': { a: 10, r: 2 } });
+    expect(m.totalSessions).toBe(7);
+    expect(mergeStats(r, m, r, known)).toEqual(m);
+    expect(mergeStats(m, m, m, known)).toEqual(m);
+  });
+  it('a napok és a tanult napok sosem fogynak, egy elavult vagy hiányos másik oldaltól sem', () => {
+    const l = { ...copy(base), daily: { ...base.daily, '2026-09-29': { a: 9 } }, studyDays: { '2026-09-28': true, '2026-09-29': true } };
+    const m = mergeStats(l, l, { ...copy(base), daily: {}, studyDays: {} }, { known: true, trusted: false });
+    expect(m.daily).toEqual(l.daily);
+    expect(m.studyDays).toEqual(l.studyDays);
+  });
+  it('beállítás: aki változtatta, az nyer', () => {
+    expect(mergeStats(base, { ...base, dailyGoal: 15 }, base, known).dailyGoal).toBe(15);
+    expect(mergeStats(base, base, { ...base, dailyGoal: 20 }, known).dailyGoal).toBe(20);
+  });
+  it('gyakorlóelemek és körök: a jó és hibás összeadódik, a sorozat a későbbi válaszé, egyik kör sem vész el', () => {
+    const b = { conj: { items: { te: { c: 4, w: 1, s: 2, t: '2026-09-20' } }, totals: { c: 4, w: 1 }, rounds: [{ d: '1', c: 5 }] } };
+    const l = { conj: { items: { te: { c: 6, w: 1, s: 4, t: '2026-09-28' } }, totals: { c: 6, w: 1 }, rounds: [{ d: '1', c: 5 }, { d: '2', c: 6 }] } };
+    const r = { conj: { items: { te: { c: 4, w: 2, s: 0, t: '2026-09-29' } }, totals: { c: 4, w: 2 }, rounds: [{ d: '1', c: 5 }, { d: '3', c: 7 }] } };
+    expect(mergeStats(b, l, r, known)).toEqual({ conj: {
+      items: { te: { c: 6, w: 2, s: 0, t: '2026-09-29' } }, totals: { c: 6, w: 2 }, rounds: [{ d: '1', c: 5 }, { d: '2', c: 6 }, { d: '3', c: 7 }] } });
+  });
+  it('előzmények: a felhő utolsó 100 eleme nem rövidíti a helyi hosszabb listát, és a sorrend mindkét oldalon ugyanaz', () => {
+    const e = i => ({ date: `2026. 09. ${10 + Math.floor(i / 24)}. ${i % 24}:05:00`, correct: i });
+    const all = Array.from({ length: 150 }, (_, i) => e(i));
+    const l = { sessionHistory: all }, cloud = { sessionHistory: all.slice(-100) };
+    expect(mergeStats(cloud, l, cloud, known).sessionHistory).toEqual(all);
+    const mine = { sessionHistory: [...all, e(151)] }, other = { sessionHistory: [...all.slice(-99), e(150)] };
+    const m1 = mergeStats(cloud, mine, other, known).sessionHistory, m2 = mergeStats(cloud, other, mine, known).sessionHistory;
+    expect(m1).toHaveLength(152);
+    expect(m1.slice(-100)).toEqual(m2.slice(-100));
+  });
+});
+
+describe('napi feladatok, listák, szavak', () => {
+  it('napi feladat: a későbbi nap, azonos listánál feladatonként a nagyobb haladás', () => {
+    const q = (p, done = false) => ({ id: 'q0', type: 'LearnWords', target: 10, progress: p, completed: done });
+    const a = { date: '2026-09-29', list: [q(4)] }, b = { date: '2026-09-29', list: [q(10, true)] };
+    expect(mergeQuests(null, a, b).list[0].completed).toBe(true);
+    expect(mergeQuests(null, b, a).list[0].completed).toBe(true);
+    expect(mergeQuests(null, a, { date: '2026-09-28', list: [q(9)] })).toEqual(a);
+  });
+  it('listák: mindkét új megmarad, a törölt törölve marad', () => {
+    const p = id => ({ id, name: id, ids: [] });
+    const m = mergePlaylists([p('regi'), p('torolt')], [p('regi'), p('en')], [p('regi'), p('torolt'), p('masik')], known);
+    expect(m.map(x => x.id).sort()).toEqual(['en', 'masik', 'regi']);
+  });
+  it('a szó objektuma megmarad (egy futó kör hivatkozik rá), a másik oldal saját szava bekerül', () => {
+    const w = { id: 'a', en: 'a', source: 'data_js', stats: { totalCorrect: 0 }, bookmarked: false };
+    const words = [w];
+    expect(mergeWords([], words, [{ id: 'a', en: 'a', source: 'data_js', stats: { totalCorrect: 2, srs: NEW }, bookmarked: true }, { id: 'm', en: 'm', stats: {} }])).toBe(2);
+    expect(words[0]).toBe(w);
+    expect(w).toMatchObject({ bookmarked: true, stats: { srs: NEW } });
+    expect(words).toHaveLength(2);
+  });
+});
+
+it('véletlen műveletek három eszközön, sorban egyeztetve: mind ugyanoda jut, és egyetlen válasz sem vész el', () => {
+  let seed = 7;
+  const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 65536) % n; };
+  const fresh = () => ({ ja: { words: Array.from({ length: 6 }, (_, i) => ({ id: `w${i}`, en: `w${i}`, source: 'data_js', stats: { totalCorrect: 0 }, bookmarked: false })), globalStats: { daily: {}, totalSessions: 0 }, dailyQuests: { date: '', list: [] }, playlists: [] } });
+  const snap = d => copy({ words: { ja: d.ja.words }, stats: { ja: { globalStats: d.ja.globalStats, dailyQuests: d.ja.dailyQuests } }, playlists: { ja: d.ja.playlists } });
+  let cloud = snap(fresh()), answers = 0;
+  const devs = [0, 1, 2].map(() => ({ app: fresh(), base: copy(cloud) }));
+  const latest = {};
+  const sync = d => { mergeIntoAppData(d.app, copy(cloud), d.base, { langs: ['ja'] }); cloud = snap(d.app); d.base = copy(cloud); };
+  for (let i = 0; i < 400; i++) {
+    const d = devs[rnd(3)];
+    if (rnd(4) === 0) { sync(d); continue; }
+    const w = d.app.ja.words[rnd(6)], day = `2026-10-${10 + Math.floor(i / 20)}`, gs = d.app.ja.globalStats;
+    w.stats.srs = card(`due${i}`, day, (w.stats.srs?.reps || 0) + 1);
+    w.stats.totalCorrect++;
+    (gs.daily[day] ||= { a: 0 }).a++;
+    gs.totalSessions++;
+    answers++;
+    if (!latest[w.id] || day > latest[w.id]) latest[w.id] = day;
+  }
+  devs.forEach(sync); devs.forEach(sync);
+  devs.forEach(d => expect(stableStringify(snap(d.app))).toBe(stableStringify(cloud)));
+  expect(cloud.stats.ja.globalStats.totalSessions).toBe(answers);
+  expect(Object.values(cloud.stats.ja.globalStats.daily).reduce((n, x) => n + x.a, 0)).toBe(answers);
+  expect(cloud.words.ja.reduce((n, w) => n + w.stats.totalCorrect, 0)).toBe(answers);
+  cloud.words.ja.forEach(w => expect(w.stats.srs.last).toBe(latest[w.id]));
+});

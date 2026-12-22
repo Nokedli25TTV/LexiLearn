@@ -172,6 +172,7 @@ it('Dolgozatok: lista, lobbi, beállítások, gyakorló és vizsga-mód, folytat
   expect(ja.globalStats.studyDays[today]).toBe(true);
   expect(ja.globalStats.path.steps.t04).toEqual({ best: 28 / 30, done: true, t: today });
   expect(localStorage.getItem('lexi_exam_run')).toBeNull();
+  for (let i = 0; i < 40; i++) await Promise.resolve(); // V13.178: a mentés a tár jelének ellenőrzése után ér be, időzítő nélkül
   expect((await win.localforage.getItem('lexi_stats')).japanese.globalStats.exams).toHaveLength(1);
 
   // Hibáim újra: a két hibás kérdés gyakorló módban; nem számít kitöltésnek

@@ -5,7 +5,7 @@
 // beállítások érintetlenek); a kör végén a lépés eredménye (60%-tól kész, a legjobb eredmény marad), az Új kör
 // ugyanazt a lépést indítja, a Vissza az útra visz. Egy indításból egy kör számít. A lecke-lépés a lecke köreiből jön
 // (az olvasóból indított kör is számít). A kana-lépés a Kana módban fut, utána vissza a japánba.
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { bootApp } from './harness/boot.js';
 
 const text = el => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
@@ -127,7 +127,8 @@ it('Tanulási út: kezdőpont, Kezdőlap, az út képernyője, lépés indítás
   expect(end.querySelector('.path-end-go').getAttribute('onclick')).toBe("startPathStep('l1-lesson')");
   expect(text(end.querySelector('.path-end-go'))).toBe('Következő lépés Magyarázat: です, は, の');
   expect(ja.globalStats.path.steps['l1-patterns']).toEqual({ best: 1, done: true, t: today });
-  expect((await win.localforage.getItem('lexi_stats')).japanese.globalStats.path.steps['l1-patterns'].done).toBe(true);
+  // V13.178: a mentés előtt az ablak megnézi a tár jelét, ezért pár lépéssel később ér a tárba
+  await vi.waitFor(async () => expect((await win.localforage.getItem('lexi_stats')).japanese.globalStats.path.steps['l1-patterns'].done).toBe(true));
   const newRound = () => [...quizBody.querySelectorAll('button')].find(b => text(b) === 'Új kör');
   expect(newRound().getAttribute('onclick')).toBe('pathStepAgain()');
   expect(text(quizBody)).not.toMatch(BAD);

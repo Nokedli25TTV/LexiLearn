@@ -1,0 +1,258 @@
+// LexiLearn – core/local-store.js
+// V13.178: a haladás (szavak, statisztika, listák) mentése úgy, hogy két megnyitott ablak ne írja felül egymást.
+//
+// Minden mentés egy jelet is ír (lexi_rev: { words, stats, playlists }). Mentés előtt az ablak megnézi a jelet: ha nem az,
+// amit utoljára látott, közben egy másik ablak mentett. Ilyenkor előbb beolvassa a tárat, háromutasan összefésüli a saját
+// állapotával (core/merge.js; az alap az, amit ez az ablak utoljára a tárban látott), és csak utána ír. A jel az adat
+// előtt íródik: ha a mentés félbeszakad, a következő összefésül, ami változatlan tárnál nem módosít semmit.
+//
+// Gyors bezárás: a mentés aszinkron. Ha az oldal elrejtésekor vagy bezárásakor még tart, a nem mentett haladás azonnal
+// (szinkron) a localStorage-ba kerül (lexi_unsaved:<ablak>), és a következő betöltés összefésüli a tárral.
+//
+// _cloud a mentett objektumokban: hányadik felhő-összefésülést tartalmazza az állapot (firebase-sync.js). Azért van az
+// adattal egy objektumban, hogy egy félbeszakadt mentés után is egyértelmű legyen, mi a közös alap a felhővel.
+import { MODES, appData } from './state.js';
+import { isBuiltIn, mergeIntoAppData, stableStringify } from './merge.js';
+
+const KINDS = ['words', 'stats', 'playlists'];
+const DATA_KEY = { words: 'lexi_words', stats: 'lexi_stats', playlists: 'lexi_playlists' };
+const REV_KEY = 'lexi_rev';
+const UNSAVED_PREFIX = 'lexi_unsaved:';
+const LOCK_WAIT_MS = 3000;
+const WRITE_HOLD_MS = 500; // a zár ennyit vár egy írásra; ami tovább tart, sorban az IndexedDB-ben fejeződik be, és nem tartja fel a következőt
+// Nem Math.random: a mentés ne befolyásolja a körök (a tesztekben rögzített) véletlen sorrendjét
+const uid = () => Date.now().toString(36) + '-' + [...crypto.getRandomValues(new Uint32Array(2))].map(n => n.toString(36)).join('');
+let winId = '';
+
+const seen = { words: '', stats: '', playlists: '' };      // a tár jele, ahogy ez az ablak utoljára látta
+const base = { words: null, stats: null, playlists: null }; // a tár akkori tartalma, tömören, JSON-ban
+const marks = { words: 0, stats: 0, playlists: 0 };        // _cloud
+const issued = new Map();                                  // saját, még vissza nem igazolt mentések: jel → { seq, rész: tömör tartalom }
+const unsaved = new Set();                                 // kért, de még be nem fejezett mentések
+let onExternalChange = () => {};
+
+/* ── Zár: egyszerre egy ablak ír ─────────────────────────── */
+const chains = new Map();
+function chained(name, fn) {
+  const run = (chains.get(name) || Promise.resolve()).then(fn);
+  chains.set(name, run.catch(() => {}));
+  return run;
+}
+// Web Locks, ahol van (minden mai böngésző); nélküle csak ez az ablak sorosít. Ha a zár waitMs-ig nem szabadul fel (egy
+// befagyasztott háttérablak tarthatja), force: mégis lefut (a helyi mentés nem maradhat el), egyébként null.
+async function withLock(name, fn, { waitMs = LOCK_WAIT_MS, force = true } = {}) {
+  const locks = typeof navigator !== 'undefined' && navigator.locks;
+  if (!locks?.request || typeof AbortController !== 'function') return chained(name, fn);
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), waitMs);
+  let started = false;
+  try {
+    return await locks.request(name, { signal: ctl.signal }, () => { started = true; clearTimeout(timer); return fn(); });
+  } catch (err) {
+    if (started) throw err;
+    return force ? chained(name, fn) : null;
+  } finally { clearTimeout(timer); }
+}
+
+/* ── A tár tömör képe (az összefésülés alapja) ───────────── */
+const isBlank = w => !w.bookmarked && !w.lessonFocus && !Object.values(w.stats || {}).some(Boolean);
+const wordState = w => (isBuiltIn(w) ? { id: w.id, en: w.en, source: w.source, stats: w.stats, bookmarked: !!w.bookmarked, lessonFocus: !!w.lessonFocus } : w);
+function compact(kind, data) {
+  const out = {};
+  MODES.forEach(lang => {
+    const d = data?.[lang];
+    if (d) out[lang] = kind === 'words' ? d.filter(w => !isBuiltIn(w) || !isBlank(w)).map(wordState) : d;
+  });
+  return JSON.stringify(out);
+}
+
+function snapshotOf(kind) {
+  const out = marks[kind] ? { _cloud: marks[kind] } : {};
+  MODES.forEach(lang => {
+    out[lang] = kind === 'words' ? appData[lang].words
+      : kind === 'playlists' ? appData[lang].playlists
+      : { globalStats: appData[lang].globalStats, dailyQuests: appData[lang].dailyQuests };
+  });
+  return out;
+}
+
+const readRev = async () => (await localforage.getItem(REV_KEY)) || {};
+
+/* ── Olvasás: egy másik ablak mentésének beolvasása ──────── */
+async function pullKinds(kinds, rev) {
+  const data = await Promise.all(kinds.map(k => localforage.getItem(DATA_KEY[k])));
+  let changed = false;
+  kinds.forEach((k, i) => {
+    seen[k] = rev[k] || '';
+    if (!data[i]) return;
+    const next = compact(k, data[i]); // az összefésülés előtt: az átvett objektumokat az app később módosítja
+    if (mergeIntoAppData(appData, { [k]: data[i] }, base[k] && { [k]: JSON.parse(base[k]) }, { langs: MODES })) changed = true;
+    base[k] = next;
+    marks[k] = Math.max(marks[k], data[i]._cloud || 0);
+  });
+  return changed;
+}
+
+async function pullStale() {
+  const rev = await readRev();
+  // Egy saját írás, amelynek a visszaigazolása késik: nem másik ablak, az alap az, amit akkor kiírtunk
+  KINDS.forEach(k => { const own = rev[k] !== seen[k] && issued.get(rev[k])?.[k]; if (own) { seen[k] = rev[k]; base[k] = own; } });
+  const stale = KINDS.filter(k => (rev[k] || '') !== seen[k]);
+  if (!stale.length) return { rev, changed: false };
+  const changed = await pullKinds(stale, rev);
+  if (changed) onExternalChange();
+  return { rev, changed };
+}
+
+// Friss-e ez az ablak: ha közben egy másik mentett, beolvassa. Igaz, ha változott valami.
+function refreshLocal() {
+  return withLock('lexi-store', async () => (await pullStale()).changed).catch(err => { console.warn('[LexiLearn] Beolvasási hiba:', err); return false; });
+}
+
+/* ── Mentés ──────────────────────────────────────────────── */
+let queued = null;
+let writeSeq = 0;
+
+// A kért részek mentése. Az egyszerre kért mentések egy körben mennek; az ígéret akkor teljesül, amikor a tárban vannak.
+function saveLocal(...kinds) {
+  kinds.forEach(k => unsaved.add(k));
+  if (!queued) {
+    const job = { kinds: new Set() };
+    let landing = null;
+    job.promise = withLock('lexi-store', async () => {
+      queued = null;
+      landing = (await flush([...job.kinds])).landed;
+      await Promise.race([landing.catch(() => {}), new Promise(ok => setTimeout(ok, WRITE_HOLD_MS))]);
+    }).then(() => landing)
+      .catch(err => { if (queued === job) queued = null; console.warn('[LexiLearn] Mentési hiba:', err); return false; });
+    queued = job;
+  }
+  kinds.forEach(k => queued.kinds.add(k));
+  return queued.promise;
+}
+
+// Kiadja az írásokat; a landed ígéret akkor teljesül, ha a tárban vannak (objektumban, hogy a hívó a kiadásra várjon, ne erre)
+async function flush(kinds) {
+  const { rev } = await pullStale();
+  const token = uid();
+  const next = { ...rev };
+  kinds.forEach(k => { next[k] = token; });
+  const data = kinds.map(snapshotOf);
+  issued.set(token, { seq: ++writeSeq, ...Object.fromEntries(kinds.map((k, i) => [k, compact(k, data[i])])) });
+  if (issued.size > 5) issued.delete(issued.keys().next().value); // beragadt írások: ne gyűljenek a memóriában
+  kinds.forEach(k => unsaved.delete(k)); // ami ezután változik, új mentést kér
+  // Egyszerre kiadva: az IndexedDB a kiadás sorrendjében írja (előbb a jel), és egy bezárás már nem szakítja szét
+  const writes = Promise.all([localforage.setItem(REV_KEY, next), ...kinds.map((k, i) => localforage.setItem(DATA_KEY[k], data[i]))]);
+  return { landed: writes.then(() => { confirm(token); announce(); return true; }, err => { issued.delete(token); kinds.forEach(k => unsaved.add(k)); throw err; }) };
+}
+
+// A visszaigazolt írás az új alap; ha közben egy későbbi is beért, az az érvényes
+const confirmedSeq = { words: 0, stats: 0, playlists: 0 };
+function confirm(token) {
+  const { seq, ...own } = issued.get(token) || {};
+  Object.keys(own).forEach(k => {
+    if (seq < confirmedSeq[k]) return;
+    confirmedSeq[k] = seq;
+    seen[k] = token;
+    base[k] = own[k];
+  });
+  issued.delete(token);
+}
+
+/* ── Gyors bezárás ───────────────────────────────────────── */
+let inFlight = 0;
+const trackedSave = (...kinds) => { inFlight++; return saveLocal(...kinds).finally(() => { inFlight--; if (!inFlight && !unsaved.size) dropOwnUnsaved(); }); };
+
+function dropOwnUnsaved() {
+  try { if (winId) localStorage.removeItem(UNSAVED_PREFIX + winId); } catch (e) { /* nincs localStorage */ }
+}
+
+// Az oldal elrejtésekor: ha van be nem fejezett mentés, a tárhoz képest megváltozott szavak és a statisztika
+function keepUnsaved() {
+  if (!inFlight && !unsaved.size) return false;
+  try {
+    const was = new Map();
+    Object.values(JSON.parse(base.words || '{}')).forEach(list => list.forEach(w => was.set(w.id, stableStringify(w))));
+    const words = {};
+    MODES.forEach(lang => {
+      const list = appData[lang].words.filter(w => (was.has(w.id) || !isBuiltIn(w) || !isBlank(w)) && was.get(w.id) !== stableStringify(wordState(w)));
+      if (list.length) words[lang] = list.map(wordState);
+    });
+    winId = winId || uid();
+    localStorage.setItem(UNSAVED_PREFIX + winId, JSON.stringify({ seen: { ...seen }, words, stats: snapshotOf('stats'), playlists: snapshotOf('playlists') }));
+    return true;
+  } catch (err) { console.warn('[LexiLearn] Gyorsmentés:', err); return false; }
+}
+
+// Betöltéskor: a félbeszakadt mentések összefésülése. Ha a tár jele még az, amit a bezárt ablak látott, a gyorsmentés
+// pontosan a tár folytatása (a tár az alap). Ha nem, vagy maga a mentés is beért, vagy más írt azóta: alap nélkül
+// a frissebb ismétlés és a nagyobb számláló marad, egyébként a tár tartalma; semmi sem számolódik kétszer.
+function takeUnsaved() {
+  const keys = [];
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k?.startsWith(UNSAVED_PREFIX)) keys.push(k); } } catch (e) { return null; }
+  if (!keys.length) return null;
+  keys.forEach(k => {
+    try {
+      const kept = JSON.parse(localStorage.getItem(k));
+      KINDS.forEach(kind => {
+        const ahead = (kept.seen?.[kind] || '') === seen[kind];
+        mergeIntoAppData(appData, { [kind]: kept[kind] }, ahead ? { [kind]: JSON.parse(base[kind] || '{}') } : null, { langs: MODES, keepLocal: true });
+      });
+    } catch (err) { console.warn('[LexiLearn] Gyorsmentés olvasása:', err); }
+  });
+  return () => keys.forEach(k => { try { localStorage.removeItem(k); } catch (e) { /* nincs localStorage */ } });
+}
+
+/* ── Betöltés ────────────────────────────────────────────── */
+// A tár tartalma az indításhoz; innentől ez az ablak alapja. A jel előbb: ha közben más ír, a következő mentés beolvassa.
+async function readLocal() {
+  const rev = await readRev();
+  const [words, stats, playlists] = await Promise.all(KINDS.map(k => localforage.getItem(DATA_KEY[k])));
+  const data = { words, stats, playlists };
+  KINDS.forEach(k => {
+    seen[k] = rev[k] || '';
+    base[k] = data[k] ? compact(k, data[k]) : null;
+    marks[k] = data[k]?._cloud || 0;
+  });
+  return data;
+}
+
+// Az egész tár cseréje (biztonsági mentés betöltése): a többi ablak is észreveszi, a felhő-jel nélkül
+async function replaceLocal(data) {
+  await withLock('lexi-store', async () => {
+    const rev = { ...(await readRev()) }, token = uid();
+    const kinds = KINDS.filter(k => data[k]);
+    kinds.forEach(k => { rev[k] = token; });
+    await Promise.all([localforage.setItem(REV_KEY, rev), ...kinds.map(k => localforage.setItem(DATA_KEY[k], withoutMark(data[k])))]);
+  });
+  announce();
+}
+const withoutMark = data => { if (!data || typeof data !== 'object') return data; const rest = { ...data }; delete rest._cloud; return rest; };
+
+/* ── Felhő-jel (firebase-sync.js) ────────────────────────── */
+const cloudMarks = () => ({ ...marks });
+function setCloudMark(n) { KINDS.forEach(k => { marks[k] = n; }); }
+
+/* ── A többi ablak értesítése ────────────────────────────── */
+let channel = null, pullTimer = null;
+function announce() { try { channel?.postMessage('saved'); } catch (e) { /* lezárt csatorna */ } }
+
+function initLocalStore({ onExternal } = {}) {
+  if (onExternal) onExternalChange = onExternal;
+  if (channel || typeof window === 'undefined') return;
+  const visible = () => document.visibilityState !== 'hidden';
+  const soon = () => { if (!visible()) return; clearTimeout(pullTimer); pullTimer = setTimeout(refreshLocal, 250); };
+  if (typeof window.BroadcastChannel === 'function') {
+    channel = new window.BroadcastChannel('lexi-store');
+    channel.onmessage = soon;
+    channel.unref?.(); // Node (tesztek): ne tartsa életben a folyamatot
+  }
+  window.addEventListener('pagehide', keepUnsaved);
+  window.addEventListener('pageshow', e => { if (e.persisted) refreshLocal(); });
+  window.addEventListener('focus', soon);
+  document.addEventListener('visibilitychange', () => { if (visible()) refreshLocal(); else keepUnsaved(); });
+}
+
+const _storeTest = { seen, base, marks, unsaved, keepUnsaved, compact };
+
+export { cloudMarks, uid as storeId, initLocalStore, readLocal, refreshLocal, replaceLocal, trackedSave as saveLocal, setCloudMark, snapshotOf, takeUnsaved, withLock, withoutMark, _storeTest };

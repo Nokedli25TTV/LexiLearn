@@ -21,7 +21,7 @@ import { escHtml, japaneseBackLine, optionAttrs, shuffle } from '../core/util.js
 import { mountStrokes, playStrokes, stopStrokes, strokeFigureHtml } from '../features/strokes.js';
 import { AGAIN, HARD, GOOD, EASY } from '../srs/fsrs.js';
 import { MATURE_DAYS } from '../goal/jlpt.js';
-import { cardInterval, dueForecast, fmtInterval, getDueCards, previewWord, rateWord, seedReverseCards } from '../srs/schedule.js';
+import { cardInterval, dueForecast, fmtInterval, getDueCards, isDue, previewWord, rateWord, seedReverseCards } from '../srs/schedule.js';
 import { getDailyGoal, getNewWordPool, getReviewBatch, getReviewStyle, getTodayWords, logActivity } from './goal.js';
 import { renderHome } from './home.js';
 import { milestoneNoteHtml, progressBaseline } from './learn.js';
@@ -167,6 +167,13 @@ function showReviewCard() {
 
   const { word, rev } = currentCard();
   if (!word) { p.queue.shift(); showReviewCard(); return; }
+  // V13.178: a sor indulása óta (másik ablakban vagy eszközön) ma értékelt szó fordítottja holnapra marad
+  if (rev && !isDue(word, todayKey(), true)) {
+    const key = p.queue.shift();
+    if (!p.loggedIds.includes(key)) p.batchIds = p.batchIds.filter(id => id !== key);
+    showReviewCard();
+    return;
+  }
   _reviewFlipped = false;
   _reviewRevealed = false;
   const style = pickStyle();
@@ -368,10 +375,12 @@ function rateReview(rating, dir) {
   if (p.card && p.card.style !== 'self' && p.card.answer === 'miss' && rating !== AGAIN) return;
   const card = document.getElementById('review-card');
   if (!card || card.dataset.swipeLocked) return;
-  flyOut(card, dir || (rating === AGAIN ? 'left' : 'right'), () => resolveReview(rating));
+  // V13.178: az értékelés a koppintáskor rögzül és mentődik, nem a kirepülés (0,24 s) után: egy azonnali bezárás sem viszi el
+  recordReview(rating);
+  flyOut(card, dir || (rating === AGAIN ? 'left' : 'right'), () => { if (state.practice === p) showReviewCard(); });
 }
 
-function resolveReview(rating) {
+function recordReview(rating) {
   const p = state.practice;
   const key = p.queue.shift();
   const { word, rev } = parseKey(key);
@@ -396,7 +405,6 @@ function resolveReview(rating) {
     saveWords();
     saveStats();
   }
-  showReviewCard();
 }
 
 function showReviewComplete() {
@@ -458,4 +466,4 @@ document.addEventListener('keydown', e => {
   }
 });
 
-export { acceptReviewAnswer, flipReviewCard, pickReviewOption, rateReview, resolveReview, seedReverseForMode, showReviewCard, showReviewComplete, speakReviewWord, startReviewSession, submitReviewAnswer };
+export { acceptReviewAnswer, flipReviewCard, pickReviewOption, rateReview, seedReverseForMode, showReviewCard, showReviewComplete, speakReviewWord, startReviewSession, submitReviewAnswer };

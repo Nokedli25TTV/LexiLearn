@@ -218,7 +218,7 @@ describe('a zárás a gyakorlásban', () => {
     // az első részkör (10) és a második elejéből 3 válasz; a folyamat minden válasz után a tárolóba kerül
     play([false, ...Array(12).fill(true)]);
     expect(P()).toMatchObject({ chunk: 2, currentIdx: 3 });
-    await Promise.resolve();
+    for (let i = 0; i < 40; i++) await Promise.resolve(); // V13.178: a mentés a tár jelének ellenőrzése után ér be, időzítő nélkül
     const stored = win.localforage.__dump().lexi_stats.japanese.globalStats.lessonTestRuns['5'];
     expect(stored.right.length + stored.wrong.length).toBe(13);
     // Kilépés a részkör közepén: a Gyakorlásban és a lecke oldalán is folytatható

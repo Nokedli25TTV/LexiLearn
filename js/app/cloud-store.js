@@ -10,21 +10,19 @@
 // A régi "snapshot" dokumentum érintetlen marad biztonsági mentésnek; az első V2 szinkron
 // eszközönként egyszer megnézi, hátha egy még régi verziójú eszköz frissebbet írt bele.
 //
+// V13.178: a mentés tranzakció: csak akkor ír, ha a felhő még az, amit az eszköz utoljára látott. Ha közben más írt,
+// conflict-ot ad vissza, és a hívó (firebase-sync.js) előbb betölti és összefésüli. Offline a mentés azonnal elbukik
+// (nem marad sorban álló, később mindent felülíró írás). A manifest merge: 1 jele: összefésülve írt eszköz.
+//
 // A Firestore függvényeket kívülről kapja (fs), így Firestore nélkül is tesztelhető.
+
+import { stableStringify } from '../core/merge.js';
 
 const LANGS = ['english', 'japanese', 'kanji', 'radicals']; // V13.23: radikálok
 const WORD_BUCKETS = 8;
 const MANIFEST_ID = 'v2_manifest';
 const LEGACY_ID = 'snapshot';
 const PART_WARN_BYTES = 800 * 1024; // Firestore dokumentum limit: 1 MiB
-
-// Kulcssorrendtől független JSON (a Firestore-ból visszaolvasott objektumok sorrendje eltérhet)
-function stableStringify(value) {
-  if (value === null || typeof value !== 'object') return JSON.stringify(value) ?? 'null';
-  if (Array.isArray(value)) return '[' + value.map(v => stableStringify(v === undefined ? null : v)).join(',') + ']';
-  const keys = Object.keys(value).filter(k => value[k] !== undefined).sort();
-  return '{' + keys.map(k => JSON.stringify(k) + ':' + stableStringify(value[k])).join(',') + '}';
-}
 
 // FNV-1a, 32 bit
 function hashString(str) {
@@ -53,7 +51,7 @@ function splitSnapshot(snap) {
   return parts;
 }
 
-// A részekből újra az applyCloudSnapshot által várt alak (mély másolat, hogy a cache ne
+// A részekből újra az összefésülés által várt alak (mély másolat, hogy a cache ne
 // keveredjen össze az élő appData objektumaival)
 function joinParts(parts, updatedAt) {
   const snap = { words: {}, stats: {}, playlists: {}, updatedAt };
@@ -85,14 +83,20 @@ function chooseInitialSource(manifest, legacy) {
   return (legacy.updatedAt || 0) > (manifest.updatedAt || 0) ? 'legacy' : 'v2';
 }
 
-function createCloudStore({ fs, db, uid, log = console }) {
+// A 20 legutóbbi eszköz elég
+const lastWriters = w => Object.fromEntries(Object.entries(w).sort((a, b) => b[1] - a[1]).slice(0, 20));
+
+// device: az eszköz azonosítója. A manifest writers mezője eszközönként az utolsó beért mentést őrzi: egy félbeszakadt
+// mentésről így később, más eszközök írása után is eldönthető, hogy beért-e.
+function createCloudStore({ fs, db, uid, device = null, log = console }) {
   const ref = id => fs.doc(db, 'users', uid, 'data', id);
-  let knownUpdatedAt = null;   // a felhő manifest updatedAt-je, amit utoljára láttunk / írtunk
+  let knownUpdatedAt;          // a felhő manifest updatedAt-je, amit utoljára láttunk / írtunk (null: a felhő üres)
   let pendingUpdatedAt = null; // épp íródó saját mentés (a listener echo-jának elnyomásához)
   let knownHashes = {};        // a felhőben lévő részek hash-e (a manifestből)
   const cache = {};            // partId → { hash, data }
 
   const read = async id => { const d = await fs.getDoc(ref(id)); return d.exists() ? d.data() : null; };
+  const copy = v => JSON.parse(JSON.stringify(v));
 
   async function fetchFromManifest(manifest) {
     const ids = Object.keys(manifest.parts || {});
@@ -103,8 +107,8 @@ function createCloudStore({ fs, db, uid, log = console }) {
     knownHashes = { ...manifest.parts };
     knownUpdatedAt = manifest.updatedAt;
     const parts = {};
-    ids.forEach(id => { if (cache[id].data) parts[id] = cache[id].data; });
-    return { snap: joinParts(parts, manifest.updatedAt), fetched: need.length };
+    ids.forEach(id => { if (cache[id].data) parts[id] = copy(cache[id].data); });
+    return { snap: joinParts(parts, manifest.updatedAt), trusted: manifest.merge === 1, writers: manifest.writers || {}, fetched: need.length };
   }
 
   // Betöltés. firstOnThisDevice: az eszköz még nem szinkronizált V2-vel → a régi doc-ot is megnézzük.
@@ -113,47 +117,60 @@ function createCloudStore({ fs, db, uid, log = console }) {
     const legacy = (firstOnThisDevice || !manifest) ? await read(LEGACY_ID) : null;
     const source = chooseInitialSource(manifest, legacy);
     if (source === 'v2') return { source, ...(await fetchFromManifest(manifest)) };
+    knownUpdatedAt = manifest ? manifest.updatedAt : null;
     if (source === 'legacy') return { source, snap: legacy };
     return { source, snap: null };
   }
 
-  async function save(snap) {
+  // Mi változna a felhőben ezzel az állapottal
+  function diff(snap) {
     const parts = splitSnapshot(snap);
     const hashes = hashParts(parts);
     const changed = Object.keys(parts).filter(id => knownHashes[id] !== hashes[id]);
+    return { parts, hashes, changed, same: !changed.length && Object.keys(knownHashes).length === Object.keys(hashes).length };
+  }
+
+  async function save(snap, plan = diff(snap)) {
+    const { parts, hashes, changed, same } = plan;
     // Semmi sem változott → nem írunk (különben két eszköz a végtelenségig visszhangozná egymást)
-    if (!changed.length && Object.keys(knownHashes).length === Object.keys(hashes).length) return { written: 0, bytes: 0, skipped: true };
+    if (same) return { written: 0, bytes: 0, skipped: true };
+    // A mentés azonosítója is: mindig nagyobb, mint amit a felhőben láttunk (eltérő órájú eszközöknél is egyedi)
+    const updatedAt = Math.max(snap.updatedAt || 0, (knownUpdatedAt || 0) + 1);
     let bytes = 0;
     changed.forEach(id => {
       const size = JSON.stringify(parts[id]).length;
       bytes += size;
       if (size > PART_WARN_BYTES) log.warn(`[CloudStore] A(z) ${id} rész ${(size / 1024).toFixed(0)} KB, közel az 1 MiB limithez.`);
     });
-    const batch = fs.writeBatch(db);
-    changed.forEach(id => batch.set(ref(id), parts[id]));
-    batch.set(ref(MANIFEST_ID), { version: 2, updatedAt: snap.updatedAt, parts: hashes, serverUpdatedAt: fs.serverTimestamp() });
-    pendingUpdatedAt = snap.updatedAt;
-    await batch.commit();
-    changed.forEach(id => { cache[id] = { hash: hashes[id], data: JSON.parse(JSON.stringify(parts[id])) }; });
+    pendingUpdatedAt = updatedAt;
+    let written = false;
+    try { written = await fs.runTransaction(db, async tx => {
+      const d = await tx.get(ref(MANIFEST_ID));
+      const old = d.exists() ? d.data() : null;
+      if ((old?.updatedAt ?? null) !== (knownUpdatedAt ?? null)) return false; // közben más írta (vagy még be sem töltöttük)
+      changed.forEach(id => tx.set(ref(id), parts[id]));
+      const writers = device ? lastWriters({ ...old?.writers, [device]: updatedAt }) : { ...old?.writers };
+      tx.set(ref(MANIFEST_ID), { version: 2, merge: 1, updatedAt: updatedAt, parts: hashes, writers, serverUpdatedAt: fs.serverTimestamp() });
+      return true;
+    }); } finally { pendingUpdatedAt = null; }
+    if (!written) return { written: 0, bytes: 0, conflict: true };
+    changed.forEach(id => { cache[id] = { hash: hashes[id], data: copy(parts[id]) }; });
     knownHashes = hashes;
-    knownUpdatedAt = snap.updatedAt;
-    return { written: changed.length, bytes };
+    knownUpdatedAt = updatedAt;
+    return { written: changed.length, bytes, updatedAt };
   }
 
-  // Más eszközről érkező változások: csak a manifestet figyeljük, és csak a változott részeket töltjük le.
-  function watch(onRemote, onError) {
-    return fs.onSnapshot(ref(MANIFEST_ID), async d => {
+  // Más eszközről érkező változás jelzése: csak a manifestet figyeljük; a letöltés és az összefésülés a hívóé (load)
+  function watch(onChange, onError) {
+    return fs.onSnapshot(ref(MANIFEST_ID), d => {
       if (!d.exists() || d.metadata?.hasPendingWrites) return;
       const m = d.data();
       if (!m?.updatedAt || m.updatedAt === knownUpdatedAt || m.updatedAt === pendingUpdatedAt) return;
-      try {
-        const { snap, fetched } = await fetchFromManifest(m);
-        onRemote(snap, fetched);
-      } catch (err) { onError(err); }
+      onChange(m.updatedAt);
     }, onError);
   }
 
-  return { load, save, watch };
+  return { load, save, diff, watch };
 }
 
 export {

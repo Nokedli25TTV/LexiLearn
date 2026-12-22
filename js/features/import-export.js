@@ -1,6 +1,7 @@
 // LexiLearn – features/import-export.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
 import { currentMode, state } from '../core/state.js';
+import { replaceLocal, withoutMark } from '../core/local-store.js';
 import { _migrateMonolithToSplit, saveWords, stableWordId } from '../core/storage.js';
 import { applyFilters, renderDashboard } from '../library/list.js';
 import { closeModal, showToast } from '../ui/toast.js';
@@ -22,7 +23,7 @@ async function exportData() {
     ]);
     if (!words && !stats) { showToast('Nincs mit menteni.'); return; }
     // Visszafelé kompatibilis export formátum (egyetlen JSON)
-    const exportObj = { _format: 'lexilearn_v10_5', words, stats, playlists, settings };
+    const exportObj = { _format: 'lexilearn_v10_5', words: withoutMark(words), stats: withoutMark(stats), playlists: withoutMark(playlists), settings };
     const blob = new Blob([JSON.stringify(exportObj)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -47,9 +48,7 @@ function importData(event) {
       if (parsed._format === 'lexilearn_v10_5') {
         // Új split-formátum: közvetlen visszaírás a 4 kulcsba
         await Promise.all([
-          parsed.words     ? localforage.setItem('lexi_words',     parsed.words)     : Promise.resolve(),
-          parsed.stats     ? localforage.setItem('lexi_stats',     parsed.stats)     : Promise.resolve(),
-          parsed.playlists ? localforage.setItem('lexi_playlists', parsed.playlists) : Promise.resolve(),
+          replaceLocal(parsed),
           parsed.settings  ? localforage.setItem('lexi_settings',  parsed.settings)  : Promise.resolve()
         ]);
       } else {

@@ -197,10 +197,17 @@ function learnSwipe(dir) {
   if (!p || p.type !== 'learn' || p.queue.length === 0) return;
   const card = document.getElementById('learn-card');
   if (!card || card.dataset.swipeLocked) return;
-  flyOut(card, dir, () => resolveLearnCard(dir === 'right'));
+  // V13.178: a döntés a koppintáskor mentődik, nem a kirepülés után (azonnali bezárás)
+  recordLearnCard(dir === 'right');
+  flyOut(card, dir, () => { if (state.practice === p) showLearnCard(); });
 }
 
 function resolveLearnCard(known) {
+  recordLearnCard(known);
+  showLearnCard();
+}
+
+function recordLearnCard(known) {
   const p = state.practice;
   const id = p.queue.shift();
   const word = state.words.find(w => w.id === id);
@@ -217,7 +224,6 @@ function resolveLearnCard(known) {
       if (!p.againIds.includes(id)) p.againIds.push(id);
     }
   }
-  showLearnCard();
 }
 
 function showLearnComplete() {

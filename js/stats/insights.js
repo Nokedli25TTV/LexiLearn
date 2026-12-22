@@ -7,6 +7,7 @@ import { addDays, dateKey, fmtDay, fmtDayLong, fmtNum, keyToDate, lastNDays, tod
 import { state, unitOf } from '../core/state.js';
 import { escHtml } from '../core/util.js';
 import { isLearnedWord } from '../goal/jlpt.js';
+import { cardDue } from '../srs/schedule.js';
 import { dataTable, hideVizTip, setHtml, setText, showVizTip, vizEmpty } from './view.js';
 
 const FORECAST_DAYS = 14;
@@ -20,8 +21,8 @@ function computeForecast(words = state.words, today = todayKey(), days = FORECAS
   const keys = Array.from({ length: days }, (_, i) => dateKey(addDays(keyToDate(today), i)));
   const counts = keys.map(() => 0);
   const last = keys[keys.length - 1];
-  words.forEach(w => ['srs', 'srsRev'].forEach(f => {
-    const due = w.stats && w.stats[f] && w.stats[f].due;
+  words.forEach(w => [false, true].forEach(rev => {
+    const due = cardDue(w, rev, today);
     if (!due || due > last) return;
     const i = due <= today ? 0 : keys.indexOf(due);
     if (i >= 0) counts[i]++;

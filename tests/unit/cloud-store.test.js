@@ -110,8 +110,9 @@ describe('createCloudStore', () => {
     await b.load({ firstOnThisDevice: false });
 
     const gotA = [], gotB = [];
-    a.watch((s, fetched) => gotA.push(fetched), e => { throw e; });
-    b.watch((s, fetched) => gotB.push({ s, fetched }), e => { throw e; });
+    a.watch(at => gotA.push(at), e => { throw e; });
+    // V13.178: a figyelő csak jelez; a letöltés a load (így egy mentés sem hiheti a még össze nem fésült állapotot ismertnek)
+    b.watch(async () => { const { snap: s, fetched } = await b.load({ firstOnThisDevice: false }); gotB.push({ s, fetched }); }, e => { throw e; });
     await flush(); await flush();
     expect(gotA).toEqual([]); expect(gotB).toEqual([]); // az induló állapot már ismert
 
@@ -123,6 +124,33 @@ describe('createCloudStore', () => {
     expect(gotB[0].fetched).toBe(1);
     expect(gotB[0].s.stats.kanji.globalStats.dailyGoal).toBe(15);
     expect(gotB[0].s.words.japanese).toHaveLength(120); // a többi rész a cache-ből
+  });
+
+  it('V13.178: ha közben más eszköz írt, a mentés nem ír semmit; betöltés után igen, és a másik mentése látszik', async () => {
+    const f = createFakeFirestore();
+    const a = createCloudStore({ ...f, uid: UID, device: 'a', log: quiet });
+    const b = createCloudStore({ ...f, uid: UID, device: 'b', log: quiet });
+    const snap = makeSnap();
+    await a.save(snap);
+    const mine = (await b.load({ firstOnThisDevice: false })).snap;
+    snap.stats.english.globalStats.dailyGoal = 11;
+    await a.save({ ...snap, updatedAt: 2000 });
+    const before = f.stats.writes;
+    mine.stats.english.globalStats.dailyGoal = 22;
+    expect(await b.save({ ...mine, updatedAt: 2500 })).toMatchObject({ conflict: true, written: 0 });
+    expect(f.stats.writes).toBe(before);
+    const again = await b.load({ firstOnThisDevice: false });
+    expect(again.snap.stats.english.globalStats.dailyGoal).toBe(11);
+    expect(again).toMatchObject({ trusted: true, writers: { a: 2000 } });
+    expect((await b.save({ ...mine, updatedAt: 2600 })).written).toBe(1);
+    expect((await a.load({ firstOnThisDevice: false })).writers).toEqual({ a: 2000, b: 2600 }); // mindkettő mentése beért
+  });
+
+  it('V13.178: aki még nem töltötte be a felhőt, nem írhat rá', async () => {
+    const f = createFakeFirestore();
+    await createCloudStore({ ...f, uid: UID, log: quiet }).save(makeSnap());
+    const blind = createCloudStore({ ...f, uid: UID, log: quiet });
+    expect(await blind.save(makeSnap({ japanese: 3 }, 9000))).toMatchObject({ conflict: true });
   });
 
   it('régi verziójú eszköz a migráció után még a snapshot-ba írt → az eszköz első V2 szinkronja azt veszi át', async () => {

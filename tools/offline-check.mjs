@@ -83,7 +83,7 @@ const SDK_STUB = {
     + 'export function onAuthStateChanged(auth, cb) { setTimeout(() => cb(null), 0); return () => {}; }',
   'firebase-firestore.js': 'export function getFirestore(app) { return { app }; }\nexport function doc() { return {}; }\n'
     + 'export async function getDoc() { return { exists: () => false, data: () => null }; }\n'
-    + 'export function writeBatch() { return { set() {}, update() {}, delete() {}, commit: async () => {} }; }\n'
+    + 'export async function runTransaction() {}\n'
     + 'export function serverTimestamp() { return null; }\nexport function onSnapshot() { return () => {}; }'
 };
 

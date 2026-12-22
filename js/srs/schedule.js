@@ -22,7 +22,15 @@ const fieldOf = rev => (rev ? 'srsRev' : 'srs');
 function srsOf(word, rev = false) { return (word.stats && word.stats[fieldOf(rev)]) || null; }
 // Új kártya: még nem értékelted (a fordított kártya első megjelenéséig nincs stabilitása)
 const isFresh = card => !card || !(card.s > 0);
-function isDue(word, today = todayKey(), rev = false) { const s = srsOf(word, rev); return !!s && s.due <= today; }
+// V13.178: mikor esedékes valójában. A fordított kártya nem jön ugyanaznap, amikor az eredetit értékelted: ha az ma
+// megtörtént, vagy ma még hátravan, a fordított legkorábban holnapi. A tárolt due nem változik (null: nincs kártya).
+function cardDue(word, rev = false, today = todayKey()) {
+  const s = srsOf(word, rev);
+  if (!s) return null;
+  const fwd = rev && s.due <= today ? srsOf(word) : null;
+  return fwd && (fwd.last === today || fwd.due <= today) ? shiftKey(today, 1) : s.due;
+}
+function isDue(word, today = todayKey(), rev = false) { const due = cardDue(word, rev, today); return !!due && due <= today; }
 
 // Esedékes szavak: a legrégebben esedékes elöl, azon belül a leginkább felejtett
 function getDueWords(words, today = todayKey()) {
@@ -45,10 +53,10 @@ function dueForecast(words, today = todayKey()) {
   const tomorrow = shiftKey(today, 1), weekEnd = shiftKey(today, 7);
   let due = 0, tomorrowCount = 0, week = 0;
   words.forEach(w => [false, true].forEach(rev => {
-    const s = srsOf(w, rev);
-    if (!s) return;
-    if (s.due <= today) due++;
-    else if (s.due <= weekEnd) { week++; if (s.due === tomorrow) tomorrowCount++; }
+    const d = cardDue(w, rev, today);
+    if (!d) return;
+    if (d <= today) due++;
+    else if (d <= weekEnd) { week++; if (d === tomorrow) tomorrowCount++; }
   }));
   return { due, tomorrow: tomorrowCount, week };
 }
@@ -79,7 +87,8 @@ function cardInterval(word, rev = false) {
 /* ── V13.31: fordított kártyák (magyar → japán / angol) ──
    Csak a már stabil szó kap: ha az eredeti kártya köze legalább REVERSE_MIN_INTERVAL nap. Módonként naponta
    legfeljebb REVERSE_PER_DAY új, a legstabilabbal kezdve, hogy ne torlódjon az Ismétlés. A napi számláló a
-   globalStats-ban van, így két eszközön sem jön kétszer annyi. Melyik mód kap ilyet, azt a hívó dönti el. */
+   globalStats-ban van, így két eszközön sem jön kétszer annyi. V13.178: holnaptól esedékes, hogy az aznap értékelt
+   szó ne jöjjön vissza még aznap a másik irányban. Melyik mód kap ilyet, azt a hívó dönti el. */
 function seedReverseCards(words, gs, today = todayKey()) {
   if (!gs) return 0;
   const already = gs.reverseSeeded && gs.reverseSeeded.day === today ? gs.reverseSeeded.n : 0;
@@ -89,7 +98,7 @@ function seedReverseCards(words, gs, today = todayKey()) {
       && isLearnedWord(w) && intervalFor(w.stats.srs.s) >= REVERSE_MIN_INTERVAL)
     .sort((a, b) => (b.stats.srs.s - a.stats.srs.s) || String(a.id).localeCompare(String(b.id)))
     .slice(0, room);
-  ready.forEach(w => { w.stats.srsRev = { due: today, s: 0, d: 0, last: today, reps: 0, lapses: 0 }; });
+  ready.forEach(w => { w.stats.srsRev = { due: shiftKey(today, 1), s: 0, d: 0, last: today, reps: 0, lapses: 0 }; });
   if (ready.length) gs.reverseSeeded = { day: today, n: already + ready.length };
   return ready.length;
 }
@@ -193,5 +202,5 @@ function fmtInterval(days) {
   return `${(Math.round(days / 36.5) / 10).toLocaleString('hu-HU')} év`;
 }
 
-export { PRACTICE_BACKLOG_PER_DAY, REVERSE_MIN_INTERVAL, REVERSE_PER_DAY, REVIEW_BATCH_SIZE, cardInterval, daysBetween, dropLearningCards, dueForecast, fmtInterval, getDueCards, getDueWords, hasHistory, isDue, newCardPreview, practiceLapse, seedReverseCards,
+export { PRACTICE_BACKLOG_PER_DAY, REVERSE_MIN_INTERVAL, REVERSE_PER_DAY, REVIEW_BATCH_SIZE, cardDue, cardInterval, daysBetween, dropLearningCards, dueForecast, fmtInterval, getDueCards, getDueWords, hasHistory, isDue, newCardPreview, practiceLapse, seedReverseCards,
   previewWord, rateWord, rescheduleNewCard, seedMissing, seedPracticeBacklog, shiftKey, srsOf };

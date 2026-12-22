@@ -187,7 +187,9 @@ describe('fordított kártyák (V13.31)', () => {
     const w = stable('x', 30);
     seedReverseCards([w], {}, TODAY);
     expect(cardInterval(w, true)).toBe(0);
-    expect(getDueCards([w], TODAY)).toEqual([{ word: w, rev: true }]);
+    expect(getDueCards([w], TODAY)).toEqual([]); // V13.178: legkorábban másnap
+    expect(dueForecast([w], TODAY)).toMatchObject({ due: 0, tomorrow: 1 });
+    expect(getDueCards([w], '2026-09-30')).toEqual([{ word: w, rev: true }]);
     expect(previewWord(w, TODAY, true)[3].days).toBe(3); // új kártya: Jó = 3 nap
     rateWord(w, 1, TODAY, true);
     expect(w.stats.srsRev.lapses).toBe(0); // az első Újra nem visszaesés

@@ -76,7 +76,7 @@ meg: `LOCALFORAGE=<localforage.min.js> npm run check:offline`; képek a lépése
 
 **Böngészős ellenőrzés** (`tools/browser-check.mjs`). A jsdom-os tesztek a logikát nézik; ez azt, amit a felhasználó
 lát és megnyom: a valódi `index.html` egy fej nélküli Chromiumban, service workerrel, IndexedDB-vel, újratöltéssel és
-valódi kattintásokkal (kb. 2 perc). Hét csoport (az 1. mellett az 1b, a 3. mellett a 3b, a 3b2, a 3c, a 3d és a 3e, az 5.
+valódi kattintásokkal (kb. 2 perc). Hét csoport (az 1. mellett az 1b, a 3. mellett a 3b, a 3b2, a 3b3, a 3c, a 3d és a 3e, az 5.
 mellett az 5b):
 
 1. **Betöltés:** tiszta profil, a service worker átveszi az oldalt, a gyorsítótár neve a `sw.js` `CACHE_NAME`-je, a
@@ -118,6 +118,14 @@ mellett az 5b):
    helyes válasz után látszik, a következő kérdésen már nem, és a kártya nem ugrik; hibánál a gombok a Tovább fölött
    maradnak, és egy dupla koppintás nem ugorja át a javítást. A gépelés, az írás, a párosítás és az asztali nézet nem
    lóg ki, és ott sincs sorozat a válasz előtt.
+
+   **3b3. A haladás megőrzése** (V13.178), valódi koppintással, saját szerverrel és profillal próbánként. Gyors
+   bezárás: a „Jó” után azonnal bezárt lap, rendes és hatszor lassabb gépen; beragadt tárolóval is (ami nem ért be az
+   IndexedDB-be, a következő megnyitás visszahozza). Két ablak: egyszerre és felváltva értékelve, és egy befagyott,
+   elavult ablak későbbi mentése. Offline: leállított szerverrel értékelés, bezárás, offline újranyitás, majd vissza a
+   hálózat; nyitva maradt lap is. Memóriabeli felhővel (`tools/browser-cloud.mjs`): bezárás a feltöltés előtt, két ablak
+   egyszerre. Mindenhol: a napi napló pontosan annyit nő, ahány értékelés volt, az előző nap és az előzmény megmarad.
+   A V13.177 kódján mind a nyolc elbukik.
 
    **3c. Zászló és romaji** (V13.172.1): az ismétlő kártya (gépelés) helyes válasza után a zászló látszik (előtte
    rejtve), valódi kattintással jelöl, a szó ütemezése nem változik, a fókusz a Jó gombon marad, és az Enter értékel;
@@ -179,7 +187,7 @@ ide is kerüljön egy lépés.
 | `data.js`, `japanese_words.js`, `jlpt_n3_words.js`, `dekiru.js`, `dekiru2.js`, `kanji_data.js`, `japanese_sentences.js`, `japanese_sentences2.js`, `japanese_sentences3.js`, `english_sentences2.js` | a szótár adatai, **kézzel szerkeszthető** klasszikus scriptek (a `jlpt_n3_words.js` szavai `kanji` írásmódot is kapnak, ami a kártya hátoldalán jelenik meg; a Dekiru-szavak csak homográfnál, lásd lent; a `japanese_sentences2.js` a Dekiru 2. könyv mondatai, `JAPANESE_SENTENCES_BOOK2`, szavanként egy, a 25–48. lecke minden szavához (V13.94–V13.107): a kana felolvasás és a kitöltős mondat a furiganás alakból készül, a `tests/sentences-book2.test.js` ellenőrzi az egyezést és azt, hogy a 2. könyv minden szavának van mondata; a `japanese_sentences3.js` az N3 szavak mondatai, `JAPANESE_SENTENCES_N3`, ugyanebben a formában, V13.111–V13.131 húsz adagban a `jlpt_n3_words.js` sorrendjében, szavanként egy és csak a még mondat nélküli szavakhoz; ezzel az N3 szólista minden szavának van mondata, amit a `tests/sentences-n3.test.js` ellenőriz) |
 | `data-registry.js` | a fenti adatokat `eval` nélkül gyűjti a `window.LEXI_DATA`-ba (új Dekiru lecke 30-ig magától bekerül) |
 | `js/main.js` | belépési pont: betölti a modulokat, az inline `onclick` kezelőknek a `window`-ra teszi a függvényeket, elindítja az appot |
-| `js/core/` | állapot (`state`), statikus adatok (`data`), mentés / betöltés / migráció (`storage`), dátumok, segédek (V13.144: `optionAttrs` a válaszgombok osztálya és nyelve, a kvízek és az ismétlés közös), hibatűrő válaszellenőrző (`answer`), számlálószó-címkék (`counters`), V13.171: a modulok félbehagyott köre (`round-runs`, lásd lent), a mentés ideje szövegesen (`dates.js` `savedWhen`) |
+| `js/core/` | állapot (`state`), statikus adatok (`data`), mentés / betöltés / migráció (`storage`), dátumok, segédek (V13.144: `optionAttrs` a válaszgombok osztálya és nyelve, a kvízek és az ismétlés közös), hibatűrő válaszellenőrző (`answer`), számlálószó-címkék (`counters`), V13.178: két ablak közös mentése és a gyorsmentés (`local-store`), két állapot összefésülése (`merge`), V13.171: a modulok félbehagyott köre (`round-runs`, lásd lent), a mentés ideje szövegesen (`dates.js` `savedWhen`) |
 | `js/library/` | Gyakorlás fül: szűrők, lenyíló menük, szólista, gyakorlás dokk, saját listák |
 | `js/practice/` | gyakorló motor (kvíz, gépelős, mondat), 3D kártya, kandzsi írásgyakorlás (`writing.js`), felolvasás (TTS) |
 | `js/habit/` | napi szokás: napi penzum, új szavak tanulása, esedékes ismétlés (`review.js`), Kezdőlap |
@@ -187,7 +195,7 @@ ide is kerüljön egy lépés.
 | `js/srs/` | ismétlésütemezés: FSRS-5 algoritmus (`fsrs.js`) és szó-szintű ütemezés, beosztás, előrejelzés (`schedule.js`) |
 | `js/stats/` | statisztika: számítások (`model`), ábrák (`view`) és a heti összefoglaló (`week`) |
 | `js/features/`, `js/ui/`, `js/app/` | feladatok, sorozat, könyvjelzők, profil, import/export; képernyők, téma, toast, húzás, konfetti, a romaji szem gombja (`romaji-peek.js`, V13.142: az ismétlő és a tanuló kártya előoldalán); service worker, bejelentkezés |
-| `firebase-sync.js` | Google bejelentkezés + felhő szinkron (Firestore) |
+| `firebase-sync.js` | Google bejelentkezés + felhő szinkron (Firestore), V13.178: háromutas összefésüléssel (lásd „A haladás megőrzése”) |
 | `js/app/cloud-store.js` | a felhő adat felosztása több Firestore dokumentumra (lásd lent) |
 | `sw.js` | service worker (offline gyorsítótár) |
 | `kanjivg/n5.json` … `n1.json` | a kandzsik vonássorrendje (KanjiVG), JLPT-szintenként; a `tools/build-kanjivg.mjs` állítja elő |
@@ -415,7 +423,7 @@ lecke létező lapját jegyzi fel, és ha az olvasó lapsora nem egyezik az inde
 ellenőrzött bejegyzésből, az index sorrendjében keres. Ha az index lapjai hiányoznak vagy hibásak, semmi nem
 teljesül és semmi nem íródik. A teljesítés napja a szinkronizált `courseContent`-be is
 bekerül: enélkül az elsajátítás eszközfüggő lenne. A `courseContent`-et csak a lapkövetés írja. Ha a felhőből jött
-statisztika felülírja (a `globalStats` egészben szinkronizál, az utolsó író nyer), de az eszközön a lapkövetés teljes,
+statisztikából mégis hiányzik (V13.178 óta az összefésülés nem törli; más fiókba lépéskor), de az eszközön a lapkövetés teljes,
 a következő lapnál az eredeti nappal visszaíródik (küldetés és értesítő nélkül).
 
 **A régi elolvasva dátum.** A `globalStats.grammarRead` megmarad, de a leckéknél nem számít tananyag-teljesítésnek
@@ -722,6 +730,54 @@ jóval 1 MiB alatt marad (N3 szintű adatnál kb. 200 KB). Az első V13.4-es szi
 egyszer a régi `snapshot`-ot is megnézi, és ha az frissebb (egy még régi verziójú eszköz írta),
 abból migrál.
 
+A manifest V13.178 óta két mezővel több: `merge: 1` (az utolsó író már összefésülve ír) és `writers` (eszközönként az
+utolsó beért mentés azonosítója). A régebbi verziók ezeket nem olvassák, a szerkezet nekik változatlan.
+
+## A haladás megőrzése: felhő, offline, két ablak (V13.178)
+
+V13.177-ig minden megnyitás és minden más eszközről jött változás a felhő állapotával írta felül a helyit, két ablak közül
+pedig az utoljára mentő a másikét. Egy ismétlés így elveszett, ha az app a 3 mp-es feltöltés előtt bezárult, ha offline
+történt, ha közben egy másik eszköz mentett, vagy ha egy régebben megnyitott ablak mentett utána.
+
+**Összefésülés** (`js/core/merge.js`, tiszta függvények). Háromutas: a közös alaphoz képest dől el, melyik oldal változott.
+Csak az egyik: az marad. Mindkettő:
+
+| Adat | Szabály |
+|---|---|
+| ismétlőkártya (`srs`, `srsRev`, külön) | egészben a frissebb: a későbbi `last`, azon belül a több `reps` |
+| `totalCorrect`, `totalWrong`, napi napló, `totals`, `items` c / w | mindkét oldal növekménye hozzáadva az alaphoz |
+| egymás utáni találatok, utolsó próbálkozás | a későbbi válasz oldaláról |
+| megtanulás, kezdés napja | a korábbi |
+| tanult napok, napi napló napjai, tananyag, elolvasott leckék | unió, sosem fogy |
+| előzmények, körök, vizsgák | unió; a helyi, 100-nál hosszabb előzményt a felhő nem rövidíti |
+| egyéb beállítás | aki változtatta; ha mindkettő, a helyi |
+
+Közös alap nélkül (az első szinkron V13.177 után, vendégként gyűjtött haladás) a frissebb kártya és a nagyobb számláló
+marad, a beállítás a felhőé. Más fiókba lépve a felhő állapota érvényes, mint eddig. Az ütemezéshez az összefésülés nem
+nyúl, a kártyákat egészben hagyja. Régi verziójú eszköz a felhőt még vakon írja felül: az új verzió ilyenkor (nincs
+`merge` jel) a frissebb kártyát és a nagyobb napi értéket tartja meg, és visszatölti; a régi eszközön magán a régi hiba él.
+
+**A felhő** (`firebase-sync.js`). Egy kör: a másik ablak mentésének beolvasása, a felhő betöltése, összefésülés, helyi
+mentés, feltöltés tranzakcióban. Ha a manifest közben változott, a feltöltés semmit sem ír, és a kör újraindul. A közös
+alap a `lexi_cloudsync_base` kulcsban van (`bases`: a sorszámozott összefésülések felhő-állapota; `pending`: az elindított,
+vissza nem igazolt mentés). A mentett haladás `_cloud` mezője mondja meg, melyik alaphoz tartozik, a `writers` pedig, hogy egy
+félbeszakadt mentés beért-e: így bárhol szakad meg, semmi sem vész el és nem számolódik kétszer. Kör indul:
+bejelentkezéskor, 3 mp-cel az utolsó helyi mentés után, háttérbe kerüléskor azonnal, előtérbe kerüléskor, ha van
+feltöltetlen változás, a hálózat visszatérésekor és más eszköz mentésekor; hiba után 10 mp, 30 mp, 1 perc, majd 5 percenként.
+
+**Két ablak** (`js/core/local-store.js`). Minden mentés egy jelet is ír (`lexi_rev`). Ha a jel nem az, amit az ablak utoljára
+látott, előbb beolvassa és összefésüli a tárat, és csak utána ír (Web Locks zárban). A többi ablak BroadcastChannelen
+értesül; ha ez elmarad (befagyasztott lap), a következő mentése vagy előtérbe kerülése pótolja.
+A zár egy írásra legfeljebb 0,5 mp-ig vár (egy beragadt írás nem tartja fel a többit); az ablak a saját, még vissza nem
+igazolt írását a jeléről ismeri fel.
+
+**Gyors bezárás.** Az ismétlés értékelése és a Tanulás döntése a koppintáskor mentődik (V13.177-ig a kártya kirepülése, 0,24 s
+után). Ha a lap elrejtésekor még tart egy mentés, a haladás szinkron a localStorage-ba kerül (`lexi_unsaved:<ablak>`), és a
+következő betöltés visszafésüli. A beállítások (`lexi_settings`: téma, szűrők, kijelölés) nem részei ennek, ott az
+utolsó mentés marad.
+
+A biztonsági mentés fájljába a `_cloud` jel nem kerül be; a betöltése a többi ablakot és a felhőt is összefésülve éri el.
+
 ## Ismétlésütemezés (SRS)
 
 Anki-szerű: minden tanult szó `stats.srs` mezőjében él a következő esedékesség (`due`), a stabilitás
@@ -732,7 +788,7 @@ A stats-szal együtt mentődik és szinkronizálódik.
 - **Új szó:** a tanuló kártyán a "Tudom" csak elkezdi a szót (`stats.introducedAt`, Tanulás alatt); ez a dátum számít a napi penzumba. V13.97 óta ismétlőkártyát nem ad: kártyája csak megtanult szónak van. A régebbi "Tudom"-kártyákat a még meg nem tanult szavakról a `dropLearningCards()` veszi le betöltéskor és felhő szinkron után (`seedSrsAll`); a kézi szüneteltetés jelzője marad.
 - **Ismétlés:** Újra / Nehéz / Jó / Könnyű; az Újra még ma visszajön. Egy alkalom legfeljebb 20 kártya.
 - **Ismétlés módja (V13.31):** `globalStats.reviewStyle` módonként: `type` (alap) / `choice` / `self` / `mixed` (kártyánként véletlen). Gépelésnél és választásnál az app dönti el, tudtad-e: helyesnél Nehéz / Jó / Könnyű, hibásnál Újra ("Elírás volt" után mégis értékelhető). Az ellenőrző a `js/core/answer.js` (`checkMeaning`, `checkJapanese`), a Gépelős gyakorlás is ezt használja.
-- **Fordított kártyák (V13.31):** `stats.srsRev`, saját FSRS-ütemezéssel; a sorban `r:<id>` kulccsal. Japán és angol módban, ha az eredeti kártya köze legalább 7 nap; módonként naponta legfeljebb 5 új (`seedReverseCards`, a napi számláló a `globalStats.reverseSeeded`-ben, így szinkronizálódik). Betöltéskor és az ismétlés indításakor jönnek. Fordított kártyát csak megtanult szó kap.
+- **Fordított kártyák (V13.31):** `stats.srsRev`, saját FSRS-ütemezéssel; a sorban `r:<id>` kulccsal. Japán és angol módban, ha az eredeti kártya köze legalább 7 nap; módonként naponta legfeljebb 5 új (`seedReverseCards`, a napi számláló a `globalStats.reverseSeeded`-ben, így szinkronizálódik). Betöltéskor és az ismétlés indításakor jönnek. Fordított kártyát csak megtanult szó kap. **V13.178: legkorábban másnap.** Az új fordított kártya holnaptól esedékes, és egy meglévő sem jön azon a napon, amikor az eredetit értékelted vagy ma még esedékes: a `cardDue` ilyenkor holnapot ad (a tárolt `due` nem változik). Ezt használja a sor, a Kezdőlap száma és az előrejelzés; egy már futó sorból is kimarad, ha az eredetit közben másik ablakban vagy eszközön értékelted.
 - **Megtartási arány (V13.31):** egy kártya első mai értékelése a napi naplóba kerül (`globalStats.daily[nap].r / rp / rm / rmp`: összes, elsőre tudott, ugyanez a 21+ napos közű kártyákra). A Statisztika 30 napot mutat (`computeRetention`).
 - **Megtanult:** V13.97 óta csak a szabad gyakorlásból (lásd lent). A V13.27 és V13.97 között két egymás utáni sikeres ismétléssel megtanult szavak `stats.learnedAt` dátuma megmarad, ezek továbbra is megtanultak.
 - **Szabad gyakorlás:** az ötödik egymás utáni helyes kvíz- / gépelős / mondat- / hallás válasznál a szó megtanult (`stats.practiceLearnedAt`), bekerül a JLPT-haladásba, és Jó értékeléssel új ismétlőkártyát kap (a szüneteltetetthez nem nyúl). A kör végén Nehéz / Jó / Könnyű gombbal átállítható (`setLearnedRating()`, 1, 3 vagy 16 nap); ha nem választasz, marad a 3 nap. A szüneteltetett kártya nem jön vissza magától. Kártyás szónál a hibás válasz holnapra hozza az ismétlést; a helyes válasz nem tolja ki. Az 5 találat alatti próbálkozás nem hoz létre kártyát, így egy véletlenül kiválasztott, későbbi lecke szava nem kerül az ismétlésbe.
@@ -956,5 +1012,7 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
 - **`tests/learned-rule.test.js`, `tests/practice-card.test.js`** – a "Tudom" csak elkezd, kártyát nem ad, a régi "Tudom"-kártya lekerül; az ötödik gyakorlási találat tesz megtanulttá és ad kártyát, a kör végén értékelhető; a régi szavak napi adagban jönnek.
 - Egy tesztfájl a `bootApp()`-ot csak egyszer hívhatja (az adatfájlok globális konstansai miatt).
 - **`tests/setup/settle-timers.js`** (V13.50) – minden tesztfájl végén 700 ms-ot vár, hogy az app rövid időzítői (kiejtés 300 ms, Tovább gomb 500 ms) még élő környezetben fussanak le. Nélküle időnként „window / document is not defined” kezeletlen hiba jött a lebontott jsdom-ból, miközben minden teszt átment.
+- **`tests/sync-safety.test.js`** (V13.178) – a haladás megőrzése a teljes appal: gyors bezárás, offline, két eszköz, lassú feltöltés, elavult régi verziójú eszköz, félbeszakadt mentés, első szinkron, fiókváltás, két ablak; a napi napló, a tanult napok és az előzmény is. `tests/unit/merge.test.js`: az összefésülés szabályai és egy véletlen próba három eszközzel (egyetlen válasz sem veszhet el).
+- **`tests/review-reverse-day.test.js`** (V13.178) – a fordított kártya legkorábban másnap; az eredeti ütemezése változatlan.
 - **`tests/cloud-sync.test.js`** – a valódi `firebase-sync.js` a teljes appal, memóriabeli Firestore-ral
   (`tests/fakes/`; a `vitest.config.js` a Firebase CDN importokat ezekre cseréli).
