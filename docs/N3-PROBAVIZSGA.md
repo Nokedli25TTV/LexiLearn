@@ -1,0 +1,364 @@
+# N3 próbavizsga: specifikáció és adat-audit (V1)
+
+Állapot: 2026-12-22, a fejlesztői ág `c3571f3` állapotán. Ez a szakasz felmérés és terv, az alkalmazás kódja nem változott.
+
+A darabszámok a repó adataiból mért értékek. A mintakérdéseket egy próbagenerátor állította össze (nem került a repóba), és
+kézzel, egyenként értékeltük őket. Anyanyelvi lektor nem látta sem a mintát, sem az értékelést.
+
+## Röviden
+
+1. **Milyen N3-as tartalom van?** Szó (2181), hozzá példamondat (2173) és nyelvtani szerkezet (147) elég, mind magyar
+   jelentéssel. N3-as olvasmány, párbeszéd, szinonimaadat és kép nincs.
+2. **Mely kérdéstípusokhoz van használható adat?** A vizsga 17 feladattípusából öthöz van nyersanyag, egyhez jelöltlista,
+   tizenegyhez semmi. Átnézés nélkül betehető kérdés egyikhez sincs.
+3. **Mit kell újonnan elkészíteni?** Egy teljes vizsgához 102 átnézett kérdést, benne 9 szöveget és 28 hallásfeladatot.
+   Változatos összeállításhoz ennek legalább a háromszorosa kell.
+4. **Hogyan használható a mostani motor?** A vizsga kerete megmarad: külön mért részek, szünet, óra, mentés, folytatás,
+   eredmény, statisztika. A kérdéseket viszont az N3-nál nem futás közben gyártja, hanem ellenőrzött kérdésbankból válogatja.
+5. **Milyen tesztek kellenek?** Szakaszonként a 9. fejezetben. A legfontosabb mérce: az N5 és az N4 rögzített véletlennel
+   pontosan ugyanazt a kérdéssort adja, mint ma, és amíg az N3 rejtett, egyetlen meglévő tesztet sem kell átírni.
+
+## 1. A vizsga szerkezete
+
+| Rész | Idő | Feladattípus | Kérdés |
+|---|---|---|---|
+| 1. Szókincs (文字・語彙) | 30 perc | 5 | 35 |
+| 2. Nyelvtan és olvasás (文法・読解) | 70 perc | 7 | 39 |
+| 3. Hallás (聴解) | 40 perc | 5 | 28 |
+| **Összesen** | **140 perc** | **17** | **102** |
+
+Az értékelés három területe **nem azonos** a három résszel: a nyelvtan a 2. részben van, de az első területhez számít.
+
+| Terület | Mi tartozik bele | Kérdés | Hivatalos skála |
+|---|---|---|---|
+| Nyelvi ismeretek (言語知識) | az 1. rész és a 2. rész nyelvtana | 58 | 0–60, legalább 19 |
+| Olvasás (読解) | a 2. rész olvasása | 16 | 0–60, legalább 19 |
+| Hallás (聴解) | a 3. rész | 28 | 0–60, legalább 19 |
+
+A sikeres vizsgához összesen legalább 95 pont kell a 180-ból. A hivatalos pontszám skálázott: nem a jó válaszok aránya.
+
+**Mennyire biztosak ezek a számok?**
+
+- Hivatalos forrásból: a három idő, a három terület, a ponthatárok, a skálázás, és a szókincs öt darabszáma (8, 6, 11, 5, 5).
+  A hivatalos útmutató szerint a darabszámok vizsgánként eltérhetnek.
+- Csak nem hivatalos forrásokból, **a hivatalos oldalon még ellenőrizendő**: a nyelvtan (13, 5, 5), az olvasás (4, 6, 4, 2) és
+  a hallás (6, 6, 3, 4, 9) darabszámai, a szövegek hossza, és a hallásfeladatok menete (hány válasz, mi van leírva, egyszeri
+  lejátszás). A darabszámokban a források egyeznek, egy kivétellel: egy egyetemi cikk a 発話表現 helyén mást említ. A
+  hosszakban jobban szórnak. Ezek a számok a vizsgatervben egy helyen állnak, így egy eltérés egy sor átírása.
+- Hivatalos N3-as szó-, kandzsi- és nyelvtanlista 2010 óta nincs. Az „N3-as” ezért nálunk mindenhol közelítés: a repó
+  szintjelölése, amely nem hivatalos listákon alapul.
+
+A korábbi felsorolásból két hallástípus kimaradt, a teljes szerkezethez ezek is kellenek: 概要理解 és 発話表現.
+
+## 2. Milyen N3-as tartalom van a repóban
+
+| Adat | Fájl | Összes | N3-as | Mire jó | Ami hiányzik belőle |
+|---|---|---|---|---|---|
+| Szavak | `jlpt_n3_words.js`, `japanese_words.js` | 2539 | 2181 | célszó, jelentés, kandzsis írásmód (1886 szónál) | szinonima, tipikus szókapcsolat |
+| Példamondatok | `japanese_sentences.js`, `…2.js`, `…3.js` | 5550 | 2173, 2149 szóhoz | kandzsi olvasása, írásmód, hiányos mondat | hosszabb mondat: ezek 9–25 jelesek, medián 15 |
+| Kandzsik | `kanji_data.js` | 1715 | 371 (N5–N3 együtt 618) | szintellenőrzés, on- és kun-olvasatok | – |
+| Szómagyarázatok | `word_notes.js` | 4018 | 2181 | az indoklások alapja | – |
+| N3 nyelvtan | `grammar_n3.js` | 147 szerkezet | 147 | 294 példa magyar fordítással | rossz válaszok, hosszabb mondatok |
+| Nyelvtani minták | `mondat/patterns.json` | 283 | 53 | kiegészítő példák | rossz válaszok |
+| Mondat-Mester | `mondat/sentences.json` | 627 | 102 | darabolt mondatok | csak 30 áll legalább hat darabból, és ezek a ★ feladathoz túl egyszerűek |
+| Hallás és kiejtés | `mondat/listening.json` | 1065 | 208 | egy mondat, magyar jelentéssel | párbeszéd, beszélők, helyzet |
+| Olvasmányok | `reading/`, `course/` | 6 + 56 | 0 | a megjelenítés és az adatforma | N3-as szöveg |
+| Képek | – | 0 | 0 | – | minden |
+
+Két korlát, ami a táblázatból nem látszik:
+
+- **A kandzsival írt N3-as szavak közel felénél az írásmódban N3 fölötti kandzsi is van.** Az 1886 szóból 926 áll csak N5–N3
+  kandzsikból (39-nek több írásmódja van, ezek nincsenek benne). A kandzsis feladatokhoz ez a 926 az alap, és közülük 889
+  szerepel a saját mondatában is kandzsival.
+- **A példamondatok egy szó megtanulásához készültek, nem vizsgához.** Rövidek, és az N3-as szó körül többnyire egyszerűbbek az
+  N3-nál. Kandzsiolvasáshoz ez elég, a hiányzó szóhoz és a nyelvtanhoz sokszor nem.
+
+## 3. Lefedettség feladattípusonként
+
+A minta három száma: **használható** / **javítható** (egy-két rossz válasz cserélendő) / **nem használható** (több jó válasz van,
+mindhárom rossz válasz elsőre kizárható, vagy a kérdés össze sem áll). A várható darabszám a minta aránya a teljes
+jelöltkészletre vetítve, tehát csak nagyságrend.
+
+| # | Feladattípus | Kell | Nyersanyag a repóban | Kézi minta | Ami ebből várható |
+|---|---|---|---|---|---|
+| 1 | 漢字読み: kandzsi olvasása | 8 | 889 szó a mondatával | on 37/3/0, kun 9/8/8 | kb. 250 on- és 40 kun-olvasatú kérdés |
+| 2 | 表記: kana írása kandzsival | 6 | ugyanaz | on 13/19/8, kun 4/8/13 | kb. 120 on- és 15 kun-olvasatú kérdés |
+| 3 | 文脈規定: a hiányzó szó | 11 | 1810 szó a mondatával | 10/24/16 | a mondat jó, a rossz válaszok többsége kézzel |
+| 4 | 言い換え類義: rokon értelmű kifejezés | 5 | csak jelöltlista: 517 szópár | 6/11/23 | kb. 75 szópár, a mondatok kézzel |
+| 5 | 用法: szóhasználat | 5 | nincs | – | minden kérdés új |
+| 6 | 文法形式の判断: nyelvtani alak | 13 | 280 példa, 147 szerkezet | 0/12/28 | a mondat 40-ből 39-szer jó, a rossz válaszok kézzel |
+| 7 | 文の組み立て: a ★ helye | 5 | 83 példa | 17/4/9 | kb. 45 kérdés |
+| 8 | 文章の文法: szöveg hiányokkal | 5 (1 szöveg) | nincs | – | minden szöveg új |
+| 9 | 短文: rövid szövegek | 4 (4 szöveg) | nincs | – | minden szöveg új |
+| 10 | 中文: közepes szövegek | 6 (2 szöveg) | nincs | – | minden szöveg új |
+| 11 | 長文: hosszú szöveg | 4 (1 szöveg) | nincs | – | minden szöveg új |
+| 12 | 情報検索: tájékoztató, táblázat | 2 (1 szöveg) | nincs | – | minden szöveg új |
+| 13 | 課題理解: mi a teendő? | 6 | nincs | – | minden párbeszéd új |
+| 14 | ポイント理解: a lényeges részlet | 6 | nincs | – | minden párbeszéd új |
+| 15 | 概要理解: miről szól? | 3 | nincs | – | minden hanganyag új |
+| 16 | 発話表現: mit mondasz? | 4 | nincs | – | minden helyzet új |
+| 17 | 即時応答: gyors válasz | 9 | nincs | – | minden mondat új |
+
+## 4. Miért nem elég a gépi összeállítás
+
+Az N5 és az N4 próbavizsga futás közben gyártja a kérdéseit a leckékből. Az N3 öt feladattípusánál, ahol van nyersanyag, ugyanez
+technikailag menne, de a minta szerint sok kérdés hibás vagy túl könnyű lenne:
+
+- **Több jó válasz.** 毎朝（　　）を食べています: a ヨーグルト mellett a ゆで卵 is helyes. 落とし物を（　　）に届けました: a 警察署
+  mellett a 市役所 is. Az 50 ilyen mintából 16 emiatt nem használható.
+- **Elsőre kizárható rossz olvasat.** A 国会 olvasatai között a „こっがい” ilyen: kínai eredetű szóban nem fordul elő.
+- **A rossz válasz be sem köthető a mondatba.** 最近少し太り（　　）です: ide csak a 気味 illik, a másik három (きり, たって,
+  を通して) alakilag sem, így a kérdés nem méri a szerkezet ismeretét. A 40 nyelvtani mintából 24 ilyen.
+- **Több jó sorrend.** 子供のころは、よくこの川で泳いだものだ: a この川でよく is helyes.
+- **Két mondat egy feladatban.** 明日は来られない。つまり、会議には出ないということだ: a ★ feladat egyetlen mondatot kér.
+
+Ezért a generátor csak jelöltlistát ad. A bankba kizárólag egyenként átnézett kérdés kerül.
+
+## 5. Mit kell újonnan elkészíteni
+
+| Adag | Tartalom | Egy vizsga | Három vizsga |
+|---|---|---|---|
+| A. Szókincs | 1–5. típus | 35 kérdés | 105 |
+| B. Nyelvtan | 6–8. típus, 1 szöveg öt hiánnyal | 23 kérdés | 69 (3 szöveg) |
+| C. Olvasás | 9–12. típus, 8 szöveg | 16 kérdés | 48 (24 szöveg) |
+| D. Hallás | 13–17. típus, 28 hanganyag | 28 kérdés | 84 |
+| **Összesen** | | **102** | **306 (27 szöveg, 84 hanganyag)** |
+
+Egy kérdéssorral a vizsga már kipróbálható, de minden kitöltés ugyanazokból a kérdésekből áll, csak más sorrendű válaszokkal.
+Véletlen összeállítás a második és a harmadik sorral lesz: három sornál két kitöltés átlagosan a kérdések harmadában egyezik.
+
+### Előírás feladattípusonként
+
+| # | A feladat | Válasz | Anyag | Szabály a rossz válaszokra |
+|---|---|---|---|---|
+| 1 | mondat, az aláhúzott kandzsis szó olvasata | 4 | 15–35 jel | lehetséges hangalak: hossz, zönge, っ vagy másik olvasat; a szó elfogadott másik olvasata tilos |
+| 2 | mondat, az aláhúzott kanás szó írásmódja | 4 | 15–35 jel | hasonló alakú vagy azonos olvasatú kandzsi; a mondatba illő valódi szó tilos |
+| 3 | mondat egy hiánnyal | 4 | 20–40 jel | azonos szófaj és szint; behelyettesítve egyik sem lehet jó |
+| 4 | mondat, az aláhúzott kifejezés legközelebbi jelentése | 4 | 15–35 jel | behelyettesítve más értelmű mondatot adnak |
+| 5 | egy szó, négy teljes mondat | 4 | 20–40 jel mondatonként | mindhárom rossz mondat a szó egy tipikus félreértése, nem értelmetlenség |
+| 6 | mondat vagy rövid párbeszéd egy hiánnyal | 4 | 20–50 jel | azonos kapcsolódású alakok: a jelentés dönt, nem az, hogy be sem köthető |
+| 7 | mondat négy üres hellyel, a ★ helyére melyik kerül | 4 | 25–50 jel, egy mondat | egyetlen helyes sorrend |
+| 8 | egy szöveg öt számozott hiánnyal | 4 hiányonként | kb. 300–400 jel | a szövegösszefüggés döntse el: kötőszó, utalás, mondatvég |
+| 9 | egy szöveg, egy kérdés | 4 | 150–200 jel | a szövegből cáfolható |
+| 10 | egy szöveg, három kérdés | 4 | kb. 350 jel | ok, utalás és mondanivaló is legyen köztük |
+| 11 | egy szöveg, négy kérdés | 4 | kb. 550 jel | mint a 10. |
+| 12 | hirdetés, menetrend vagy táblázat, két kérdés | 4 | kb. 600 jel | két feltételt kell egyszerre teljesíteni |
+| 13 | helyzet, kérdés, párbeszéd, újra a kérdés | 4, leírva | 6–10 megszólalás | mind elhangzik, de csak egy a teendő |
+| 14 | kérdés, idő a válaszok elolvasására, párbeszéd | 4, leírva | 6–10 megszólalás | mind elhangzik vagy következtethető |
+| 15 | hanganyag, utána a kérdés és a válaszok is csak hangban | 4, csak hang | 5–8 mondat | a témára kérdez, nem részletre |
+| 16 | helyzet egy mondatban (a vizsgán képpel is): mit mondasz? | 3, csak hang | 1 mondat | a szerep vagy az udvariasság hibás |
+| 17 | egy megszólalás, rá a válasz | 3, csak hang | 1 mondat | hasonló hangzású vagy félreértett válasz |
+
+A 9–12. sor hosszai nem hivatalos forrásból valók (1. fejezet), a többi saját célérték.
+
+### Mitől N3-as egy kérdés
+
+- **Célszó, célszerkezet:** a repó N3-as szava vagy a `grammar_n3.js` egyik szerkezete. Típusonként legfeljebb minden ötödik
+  kérdés célja lehet N4-es.
+- **A mondat többi szava:** N5–N3. Ami fölötte van, azt cserélni kell; ha a szöveghez kell, furigana és jegyzet jár hozzá.
+- **Kandzsi:** furigana nélkül csak N5–N3-as (618 kandzsi). Fölötte mindig van furigana.
+- **Nehézség:** a mondatok és a szövegek hosszabbak és összetettebbek a mostani példamondatoknál. Mércének a nyilvános hivatalos
+  mintafeladatok jók, összehasonlításra.
+- **Saját szöveg:** hivatalos vagy könyvből vett kérdést és szöveget nem másolunk, átírva sem.
+
+### Minőségi kapu (lektorálás nélkül)
+
+A lektorálás nem feltétele a fejlesztésnek, ezért minden kérdésnek öt lépésen kell átmennie, és a bankban `lektoralatlan`
+jelzéssel áll:
+
+1. gépi ellenőrzés: adatforma, szint, ismétlődés (6. fejezet);
+2. újramegoldás kulcs nélkül, külön menetben: ha az eredmény eltér a kulcstól, a kérdés visszamegy;
+3. behelyettesítés: mindhárom rossz választ be kell írni a mondatba, és meg kell nevezni, mitől rossz;
+4. a magyar indoklás megírása: ha egy mondatban nem indokolható, a kérdés nem elég jó;
+5. az egész sor átolvasása egyben: ne árulja el egyik kérdés a másikat.
+
+Ez csökkenti a hibákat, de nem helyettesít anyanyelvi lektort. Javaslat: a lobbiban egy mondat ezt ki is mondja (11. fejezet).
+
+## 6. A kérdésbank formátuma
+
+Egy új fájl, `n3/bank.json`, a `mondat/patterns.json` mintájára: egy kérdés egy sor, a címében kivonattal (`?v=`), amelyet
+teszt ellenőriz. A betöltése az első megnyitáskor történik, utána offline is megvan.
+
+```json
+{
+  "items": [
+    { "id": "n3-kr-001", "type": "kanji_read", "jp": "{道路}は工事中です。", "a": "どうろ",
+      "wrong": ["とうろ", "どろう", "とうろう"], "hu": "Az úton felújítás folyik.",
+      "why": "道路: どうろ, út.", "src": "どうろ", "level": "N3", "status": "lektoralatlan" },
+    { "id": "n3-rs-001-1", "type": "read_short", "text": "n3-rs-001", "q": "…", "a": "…", "wrong": ["…", "…", "…"],
+      "why": "…", "level": "N3", "status": "lektoralatlan" }
+  ],
+  "texts": [
+    { "id": "n3-rs-001", "title": "…", "titleHu": "…", "text": [{ "jp": "…", "hu": "…", "par": true }], "words": [] }
+  ],
+  "audio": [
+    { "id": "n3-lt-001", "scene": "…", "ask": "…", "lines": [{ "who": "f", "jp": "…", "hu": "…" }] }
+  ]
+}
+```
+
+- **`id`**: végleges és soha nem kap új jelentést, mert a kitöltések ezt tárolják. A kivett kérdés azonosítója sem használható újra.
+- **`{…}`**: az aláhúzott rész. A furigana jelölése a meglévő `漢字[かな]`.
+- **`texts`**: ugyanaz a forma, mint a leckék olvasmánya (`title`, `titleHu`, `text[{jp, hu, par}]`, `words`), így a mostani
+  szövegmegjelenítés és a végén a fordítás változtatás nélkül elfogadja. A számozott hiány és a táblázat új.
+- **`src`**: a célszó kanája (`どうろ`), nyelvtannál a témakör és a szerkezet (`ido:～たびに`; a `grammar_n3.js` szerkezeteinek nincs
+  saját azonosítójuk). Ebből készül a hibák utáni „mit ismételj” lista, és ez zárja ki, hogy egy vizsgában kétszer szerepeljen
+  ugyanaz a szó vagy szerkezet.
+- **`who`**: `f`, `m` vagy `n` (nő, férfi, narrátor). Később egy `file` mező adhat felvett hangot a gépi helyett.
+
+**Gépi ellenőrző** (`tools/check-n3.mjs`, tesztből is fut). Hibát ad, ha:
+
+- hiányzik mező, ismétlődik azonosító, válasz vagy kérdésmondat, vagy a jó válasz a rosszak között is szerepel;
+- nem annyi válasz van, amennyit a típus kér; a ★ feladat több mondatból áll, vagy nem pontosan négy darabra van bontva;
+- a mondatban N3 fölötti kandzsi áll furigana nélkül, vagy egy furigana nem vezethető le a kandzsi olvasataiból;
+- egy szöveg hossza a típus határain kívül esik;
+- az olvasásnál és a hallásnál a jó válasz feltűnően hosszabb vagy rövidebb a többinél;
+- a magyar szövegben gondolatjel, felkiáltójel vagy emodzsi van;
+- a `src` nem létező szó vagy szerkezet.
+
+A `tools/reading-lib.mjs`-ből használható a `KANJI`, a `VOCAB`, a `derivable` és a `HU_BAD`. A `vocabLevel` és a `checkText` nem,
+mert a Dekiru-leckékhez és az N5, N4 szinthez kötöttek.
+
+## 7. A motor: mi marad, mi változik
+
+Az N3 leírása külön fájlba kerül (`js/exam/n3.js`), mert a `js/exam/data.js` generált: újrafuttatáskor elveszne belőle.
+
+```js
+export const EXAM_N3 = {
+  id: 'n3', kind: 'mock', level: 'N3', glyph: '模', title: 'N3 próbavizsga', lessons: [], hidden: true,
+  desc: 'JLPT N3 teljes vizsgaszerkezet: szókincs, nyelvtan, olvasás és hallás.',
+  tasks: [{ type: 'kanji_read', sec: 'vocab', n: 8 }, { type: 'orthography', sec: 'vocab', n: 6 } /* … 17 sor */],
+  parts: [
+    { title: 'Szókincs', minutes: 30, secs: ['vocab'] },
+    { title: 'Nyelvtan és olvasás', minutes: 70, secs: ['gram', 'read'] },
+    { title: 'Hallás', minutes: 40, secs: ['listen'] }
+  ],
+  areas: [
+    { title: 'Nyelvi ismeretek', secs: ['vocab', 'gram'] },
+    { title: 'Olvasás', secs: ['read'] },
+    { title: 'Hallás', secs: ['listen'] }
+  ]
+};
+```
+
+| Terület | Most | Az N3-hoz |
+|---|---|---|
+| Részek, idő, szünet | `examParts`, `examRunParts`, `showBreak`, `examStartPart` | **marad**: a `parts` formája ugyanaz |
+| Óra, háttér, lejárat | `tick`, `timeUp`, `pauseExamClock` | **marad** |
+| Kitöltések, szinkron | `examPushAttempt`, `globalStats.exams` | **marad**, a hibalista tömörebb (lásd lent) |
+| Hibáim újra | `startRetry` | **marad** |
+| A dolgozatok listája | `EXAMS`, `examById`, `examsShown` | **bővül**: a végén az N3, „Próbavizsga · 140 perc”; amíg `hidden: true`, nem látszik |
+| Részek neve, sorrendje | `EXAM_SECTIONS`, `EXAM_SEC_ORDER` | **bővül** a `vocab` résszel az elején; az N5 és az N4 nem használja |
+| Betöltés | `loadExamData`: leckék, mondatok, minták | **elágazik**: az N3 csak a bankot tölti |
+| Összeállítás | `buildExam`: leckékből gyárt, részen belül kever | **új függvény**: `tasks` szerint válogat, a feladatok a vizsga sorrendjében |
+| Megjelenítés | választós, mondatrakós, beírós kártya | **új nézetek**: aláhúzott szó, ★, számozott hiányok, táblázat, párbeszéd; kiírás a `BIZTONSAG.md` szerint |
+| Hang | `speakWord`: egy szöveg, legfeljebb 180 jel | **új**: soronkénti lejátszó (a `setTtsOnEnd` jelzi egy sor végét) |
+| Eredmény | részenként és leckénként | **bővül** a három területtel; lecke helyett ismétlendő szavak és szerkezetek |
+| Offline | `sw.js`: `/course/`, `/mondat/`, `/reading/` | **bővül** az `/n3/` mappával; új modulnál az `index.html` import mapja és a `sw.js` listája is |
+
+Az összeállított kérdés alakja ugyanaz marad, mint most (`type`, `sec`, `kind`, `key`, `prompt`, `jp`, `answer`, `options`, `why`,
+`part`), ezért a válasz ellenőrzése, a mentés, az összesítés és a hibalista közös kód. A rejtés saját mezővel (`hidden`) történik,
+mert a meglévő `EXAM_HIDDEN` halmazt egy teszt üresnek várja.
+
+**Ami az N3-nál másképp működik:**
+
+- Vizsga-módban a romaji és a magyar segítség ki van kapcsolva, és a hanganyag egyszer szól. Gyakorló módban mindkettő szabad.
+- Az 1. és a 2. részben lehet kihagyni és visszalépni, mint a papíron. A mostani kör csak előre halad (a válaszok sorrendben
+  gyűlnek), ezért ez csak az N3-nál bekapcsolt új működés. A napi naplóba a válasz a rész lezárásakor kerül, hogy egy
+  módosítás ne számítson kétszer.
+- A hallás előtti szünetkártyán hangpróba van. Ha a hang nem szól, a vizsga a szünetben elmenthető és később folytatható; a
+  leírt szöveg vizsga-módban nem jelenik meg helyette.
+- A mentett kör a szövegeket is tartalmazza, így a folytatás nem függ a bank betöltésétől és egy közben kijött új verziótól.
+
+**Tárolás.** Egy kitöltésnél a hibák listája a legnagyobb rész. A mostani forma 60 hibánál vágja; N3-nál ez 200 kitöltésnél kb.
+790 KB lenne, vágás nélkül kb. 1300 KB, miközben a felhő egy dokumentuma legfeljebb 1024 KB, és ebben más adat is van. Csak
+azonosítókkal mind a 102 hiba elfér: legfeljebb 420 KB. Az N3 kitöltése ezért csak azonosítókat tárol, a többi a bankból
+visszakereshető. A mostani kód egy N3-as kitöltést tartalmazó fiókkal is hibátlanul fut (kipróbálva): a listában nem mutatja, az
+összesített számokba beleszámítja.
+
+## 8. Eredmény és felkészültség
+
+- **Részterületek:** a három terület külön, helyes válasz és százalék (például „Olvasás 11 / 16, 69%”). A kitöltésben már most is
+  tárolt, részenkénti számokból adódnak, új mentett mező nem kell.
+- **Nincs JLPT-pontszám.** 0–60 vagy 0–180 közötti szám sehol nem jelenik meg. Egy mondat megmondja, miért: a hivatalos pont
+  skálázott, a jó válaszok arányából nem számolható.
+- **Megvan a próbavizsga** (a LexiLearn saját mércéje, javaslat): összesen legalább 60%, és minden területen legalább 40%. Az első
+  szám a mostani dolgozatok határa, a második a hivatalos területi minimum elvét követi.
+- **Becsült felkészültség** három fokozatban, mindig „becslés” felirattal:
+
+| Fokozat | Feltétel (javaslat) |
+|---|---|
+| Felkészült | összesen legalább 75%, minden terület legalább 60% |
+| Közel vagy | összesen legalább 60%, minden terület legalább 40% |
+| Még gyakorolni kell | a többi |
+
+**Mennyit ér egy kitöltés?** Az olvasás 16 kérdés, tehát egy válasz 6 százalékpont. 60%-os tudásnál egyetlen kitöltés eredménye
+véletlenül is kb. ±24 százalékpontot mozoghat az olvasásnál, ±18-at a hallásnál, ±13-at a nyelvi ismereteknél (95%-os sáv).
+Ezért:
+
+- a becslés a legutóbbi, legfeljebb három vizsga-módban írt kitöltés összegéből készül; egy kitöltésnél ez oda is van írva;
+- a gyakorló mód nem számít bele;
+- amíg csak egy kérdéssor van, a becslés az első kitöltésből készül, mert a második már az emlékezetet is méri.
+
+## 9. Elfogadási tesztek
+
+| Szakasz | Teszt | Mit igazol |
+|---|---|---|
+| V2 | `tests/n3-bank.test.js` és a gépi ellenőrző | minden kérdés átmegy a 6. fejezet szabályain; típusonként megvan a kellő darab; a kivonat egyezik |
+| V2 | kulcs nélküli újramegoldás jegyzőkönyve | kérdésenként egyezik a kulccsal; az eltérések és a javításuk látszik |
+| V3 | **N5/N4 rögzített kép**, az első változtatás **előtt** | mind a 14 dolgozat ugyanazzal a véletlennel ugyanazokat a kérdéseket adja, hanggal és hang nélkül |
+| V3 | meglévő tesztek | amíg az N3 rejtett, egyetlen meglévő tesztet sem kell átírni |
+| V3 | összeállítás | 102 kérdés, típusonként a terv szerint, a feladatok sorrendben; 200 véletlen összeállítás egyikében sincs ismétlődő kérdés, célszó vagy szöveg |
+| V3 | teljes folyamat | három rész, két szünet, visszalépés részen belül, lejárat részenként, egyszeri lejátszás |
+| V3 | mentés és folytatás | mindhárom részből és mindkét szünetből, újratöltés után, a bank betöltése előtt is |
+| V3 | offline | az első megnyitás után hálózat nélkül is összeáll; hang nélkül a hallás elhalasztható |
+| V4 | eredmény | a területek számítása, a határok mindkét oldala, egy és három kitöltés; JLPT-pontszám (0–60, 0–180) sehol nem jelenik meg |
+| V4 | felhő | két eszköz kitöltései összefésülve, időrendben; 200 kitöltés a méretkorlát alatt |
+| V5 | böngésző, mobilon és asztalon | valódi kattintásokkal végigírt vizsga; hosszú szöveg és táblázat vízszintes görgetés nélkül; sötét és világos téma |
+| V5 | teljes ellenőrzés | lint, minden teszt, böngészős, offline és biztonsági próba helyben és a GitHubon |
+
+Amikor az N3 láthatóvá válik, öt teszt szándékosan változik, mert a dolgozatok számát, sorrendjét vagy leghosszabb idejét
+rögzíti: `tests/exam.test.js`, `tests/exam-mock.test.js`, `tests/exam-stats.test.js`, `tests/module-cards.test.js`,
+`tests/unit/exam-engine.test.js`. Velük változik a lista, a modulkártya és a Statisztika szövege, a README, a `DESIGN.md` és a
+`FEJLESZTES.md`. Ha más tesztet is át kellene írni, az hibát jelez.
+
+## 10. Meglévő hibák, amelyek az N3-nál súlyosabbak lennének
+
+Az audit közben kerültek elő, mindhárom kipróbálva. Az N5-öt, az N4-et és a többi dolgozatot is érintik, és **nincsenek
+kijavítva**.
+
+1. **Másik dolgozat indítása szó nélkül eldobja a félbehagyottat.** Egyetlen mentett kör van. Egy félbehagyott N5 után a t04
+   lobbija nem figyelmeztet, a Kezdés pedig felülírja. Egy 140 perces vizsgánál ez komoly veszteség.
+2. **A Folytatom a leckék betöltése előtt is él.** Lassú kapcsolaton az olvasás kérdése a szöveg nélkül jelenik meg, és azon a
+   kártyán a betöltés után sem pótlódik. A következő kérdésnél már látszik.
+3. **Két eszköz összefésülése után a kitöltések nincsenek időrendben.** Ilyenkor a lobbiban téves az „utoljára” dátuma, az utolsó
+   öt sor és a fejlődés: a próbában +17 százalékpont látszott a valódi +57 helyett. A Statisztika füle rendez, ott jó.
+
+Javaslat: a három javítás egy külön, kis commit a V3 előtt, saját tesztekkel.
+
+## 11. Döntések
+
+| # | Kérdés | Javaslat |
+|---|---|---|
+| 1 | Mi legyen az első mérföldkő? | egy teljes, átnézett kérdéssor (102 kérdés), négy adagban: A, B, C, D; utána a motor, majd a második és a harmadik sor |
+| 2 | Mikor lesz látható az N3? | ha egy teljes sor és a V3, V4 kész; addig rejtett |
+| 3 | Milyen hang legyen? | a mostani hálózati hang, soronként, a beszélő jelölésével (nő, férfi). Egyetlen hangszín van, és offline csak a készülék saját japán hangja szólhat, ha van. Felvett hang később a `file` mezővel adható hozzá |
+| 4 | Kép a 発話表現-hoz? | először kép nélkül, a helyzet egy mondatban (hangban és a kártyán); kép később |
+| 5 | Visszalépés részen belül? | igen, csak az N3-nál, az 1. és a 2. részben |
+| 6 | A határok (60% és 40%, illetve 75% és 60%)? | elfogadható kiindulás, valódi kitöltések után újranézhető |
+| 7 | A három meglévő hiba javítása? | külön commit a V3 előtt |
+| 8 | Jelezze a lobbi, hogy a kérdéseket anyanyelvi lektor nem nézte át? | igen, egy mondatban |
+
+## 12. Források
+
+A hivatalos oldalakat csak a kereső kivonataiból ismerjük: a fejlesztői környezet hálózata a jlpt.jp-t nem éri el.
+
+- Hivatalos: [a vizsga részei](https://www.jlpt.jp/guideline/testsections.html),
+  [eredmények és ponthatárok](https://jlpt.jp/e/guideline/results.html),
+  [útmutató, 2009](https://www.jlpt.jp/reference/pdf/guidebook1.pdf) és [angolul](https://www.jlpt.jp/reference/pdf/guidebook1e.pdf),
+  [a skálázott pontszám](https://www.jlpt.jp/e/about/pdf/scaledscore_e.pdf?mode=pc), [kérdések és válaszok](https://jlpt.jp/e/faq/).
+- Az ellenőrizendő számokhoz (1. fejezet) még elolvasandó: [N3 összefoglaló](https://www.jlpt.jp/guideline/pdf/n3.pdf).
+- Nem hivatalos: [nihongo-quiz.jp](https://nihongo-quiz.jp/N3/list/),
+  [passjapanese.com, hallás](https://passjapanese.com/en/jlpt/n3/listening-prep),
+  [passjapanese.com, olvasás](https://passjapanese.com/en/blog/jlpt-n3-reading-comprehension-tips),
+  [jlptopencatalogue.com](https://jlptopencatalogue.com/guide/n3).

@@ -4,6 +4,7 @@ Offline is működő, felhőben szinkronizált szótanuló PWA (japán a JLPT N3
 Élő verzió: https://nokedli25ttv.github.io/LexiLearn/ (GitHub Pages, a `main` ágból, build lépés nélkül).
 
 A bemutató a [README](../README.md)-ben van. Termék- és design-kontextus: [PRODUCT.md](../PRODUCT.md), [DESIGN.md](../DESIGN.md).
+Tervezett, még nem készült el: az N3 próbavizsga, a specifikációja és az adat-audit: [N3-PROBAVIZSGA.md](N3-PROBAVIZSGA.md).
 
 ## Futtatás helyben
 
