@@ -47,7 +47,7 @@ jobs:
   browser:
     name: Böngészős és offline próba
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - name: Kód letöltése
         uses: actions/checkout@v5

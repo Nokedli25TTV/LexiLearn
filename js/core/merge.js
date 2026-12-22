@@ -101,30 +101,40 @@ function mergeWord(b, local, r, opts) {
   const set = (k, v) => { if (v !== undefined && !eq(local[k], v)) { local[k] = v; changed = true; } };
   const known = !!b && !opts.disjoint;
   if (r.stats) set('stats', mergeWordStats(b ? b.stats || {} : undefined, local.stats, r.stats, opts));
-  FLAGS.forEach(k => { if (r[k] !== undefined) set(k, pickField(!!b?.[k], !!local[k], !!r[k], known, opts.keepLocal)); });
+  FLAGS.forEach(k => {
+    if (r[k] === undefined) return;
+    // Vendég haladás átvétele (opts.adopt): a vendégként adott jelölés átkerül, a meglévő marad. Ami egy visszatöltött
+    // mentésből való (b), azt a fiókban közben szándékosan levehették: az csak akkor kerül át, ha adopt.all
+    const own = !!opts.adopt && !!r[k] && !b?.[k];
+    if (own) opts.adopt.took(local, k);
+    set(k, own || (opts.adopt?.all && r[k]) ? true : pickField(!!b?.[k], !!local[k], !!r[k], known, opts.keepLocal));
+  });
   if (!isBuiltIn(local)) OWN_FIELDS.forEach(k => { if (r[k] !== undefined) set(k, pickField(b?.[k], local[k], r[k], known, opts.keepLocal)); });
   return changed;
 }
 
+// Egy szó párja egy másik listában: azonosító, alak, vagy a régi (átnevezés előtti) alak szerint
+function finder(words, renamed = new Map()) {
+  const byId = new Map(), byEn = new Map();
+  (words || []).forEach(w => { byId.set(w.id, w); if (w.en) byEn.set(w.en, w); });
+  return w => byId.get(w.id) || byEn.get(w.en) || (renamed.has(w.en) ? byEn.get(renamed.get(w.en)) : undefined);
+}
+
 // Szólista helyben frissítve; a változott szavak száma. renamed: Map (mai alak → régi alak), a még régi alakú szóhoz
 // Az alapban csak a haladással bíró szavak vannak: ha van alap, a belőle hiányzó szó akkor még érintetlen volt
-function mergeWords(baseWords, localWords, remoteWords, { renamed = new Map(), trusted = true, keepLocal = false, disjoint = false } = {}) {
-  const index = words => {
-    const byId = new Map(), byEn = new Map();
-    (words || []).forEach(w => { byId.set(w.id, w); if (w.en) byEn.set(w.en, w); });
-    return w => byId.get(w.id) || byEn.get(w.en) || (renamed.has(w.en) ? byEn.get(renamed.get(w.en)) : undefined);
-  };
-  const remoteOf = index(remoteWords), baseOf = index(baseWords);
+function mergeWords(baseWords, localWords, remoteWords, { renamed = new Map(), trusted = true, keepLocal = false, disjoint = false, adopt = null } = {}) {
+  const remoteOf = finder(remoteWords, renamed), baseOf = finder(baseWords, renamed);
   let changed = 0;
   localWords.forEach(local => {
     const r = remoteOf(local);
-    if (r && mergeWord(baseOf(local) || (baseWords ? { stats: {} } : undefined), local, r, { trusted, keepLocal, disjoint })) changed++;
+    if (r && mergeWord(baseOf(local) || (baseWords ? { stats: {} } : undefined), local, r, { trusted, keepLocal, disjoint, adopt })) changed++;
   });
   // Csak a másik oldalon létező saját szavak (a beépítettek az app adataiból jönnek)
   const ids = new Set(localWords.map(w => w.id)), ens = new Set(localWords.map(w => w.en));
   (remoteWords || []).forEach(r => {
     if (isBuiltIn(r) || ids.has(r.id) || (r.en && ens.has(r.en))) return;
     localWords.push(r);
+    if (adopt) FLAGS.forEach(k => { if (r[k] && !baseOf(r)?.[k]) adopt.took(r, k); });
     changed++;
   });
   return changed;
@@ -262,15 +272,16 @@ function patchInPlace(target, value) {
  * @param base     ugyanilyen alakú közös alap, vagy null
  * @param opts     { langs, trusted, renamed: mód → Map,
  *                   disjoint: két külön szerzett haladás, a szavak és a statisztika számlálói összeadódnak,
+ *                   adopt: { all, took(szó, mező) } a vendég csillagai és zászlói is átkerülnek (csak a vendég haladás átvételekor),
  *                   keepLocal: alap nélkül, döntetlennél a helyi marad (egyébként a másik oldalé) }
  * @returns {boolean} változott-e a helyi állapot
  */
-function mergeIntoAppData(appData, remote, base, { langs, trusted = true, keepLocal = false, disjoint = false, renamed = {} } = {}) {
+function mergeIntoAppData(appData, remote, base, { langs, trusted = true, keepLocal = false, disjoint = false, renamed = {}, adopt = null } = {}) {
   let changed = false;
   langs.forEach(lang => {
     const local = appData[lang];
     if (remote.words?.[lang]) {
-      if (mergeWords(base?.words?.[lang], local.words, remote.words[lang], { renamed: renamed[lang], trusted, keepLocal, disjoint })) changed = true;
+      if (mergeWords(base?.words?.[lang], local.words, remote.words[lang], { renamed: renamed[lang], trusted, keepLocal, disjoint, adopt })) changed = true;
     }
     const known = !disjoint && !!base?.stats?.[lang];
     const rs = remote.stats?.[lang], bs = base?.stats?.[lang];
@@ -292,5 +303,5 @@ function mergeIntoAppData(appData, remote, base, { langs, trusted = true, keepLo
 }
 
 export {
-  cardOrder, isBlankWord, isBuiltIn, mergeCard, mergeIntoAppData, mergePlaylists, mergeQuests, mergeStats, mergeWordStats, mergeWords, patchInPlace, stableStringify
+  cardOrder, finder, FLAGS, isBlankWord, isBuiltIn, mergeCard, mergeIntoAppData, mergePlaylists, mergeQuests, mergeStats, mergeWordStats, mergeWords, patchInPlace, stableStringify
 };

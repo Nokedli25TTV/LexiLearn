@@ -78,7 +78,7 @@ const slotReady = localforage.getItem('lexi_profiles').then(rec => {
   document.getElementById('slot-text').textContent = `Az exportálás és a visszaállítás csak erre vonatkozik: ${who()}. A többi fiók haladását nem menti, és nem módosítja.`;
 });
 // Az app belső jelei nem tartoznak a mentéshez
-const clean = v => { if (!v || typeof v !== 'object') return v; const { _cloud, _fresh, _adopted, ...rest } = v; return rest; };
+const clean = v => { if (!v || typeof v !== 'object') return v; const { _cloud, _fresh, _adopted, _guest, ...rest } = v; return rest; };
 const log = document.getElementById('log');
 const esc = v => String(v).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`); // a tárolt adat sosem kerülhet nyersen a lapba
 
@@ -264,7 +264,7 @@ async function writeSplitKeys(words, stats, playlists, settings) {
   const ops = [localforage.setItem(keyOf('lexi_rev'), rev)];
   // Egy fiókban is meglehet: összevonáskor ne számítson kétszer
   const shared = { ...(await localforage.getItem(keyOf('lexi_shared'))) };
-  if (words) shared.words = words; if (stats) shared.stats = stats;
+  if (words) { shared.words = words; shared.backup = true; } if (stats) shared.stats = stats;
   ops.push(localforage.setItem(keyOf('lexi_shared'), shared));
   if (words)     ops.push(localforage.setItem(keyOf('lexi_words'),    words));
   if (stats)     ops.push(localforage.setItem(keyOf('lexi_stats'),    stats));

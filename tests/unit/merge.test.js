@@ -9,6 +9,29 @@ const OLD = card('2026-09-29', '2026-09-14', 3);
 const NEW = card('2026-11-16', '2026-09-29', 4);
 const known = { known: true };
 
+describe('a vendég csillagai és zászlói (adopt)', () => {
+  const w = (id, flags, more) => ({ id, en: id, source: 'dekiru', stats: {}, bookmarked: flags.includes('a'), lessonFocus: flags.includes('b'), ...more });
+  const flagsOf = list => list.map(x => `${x.id}:${x.bookmarked ? 'a' : ''}${x.lessonFocus ? 'b' : ''}`).join(' ');
+  const merge = (local, guest, { backup = [], all = false, on = true } = {}) => {
+    const took = [];
+    mergeWords(backup, local, guest, { keepLocal: true, disjoint: true, adopt: on ? { all, took: (x, k) => took.push(`${x.id}.${k}`) } : null });
+    return { flags: flagsOf(local), took };
+  };
+  it('a két oldal jelölései együtt maradnak meg', () => {
+    expect(merge([w('1', 'a'), w('2', ''), w('3', 'b'), w('4', 'ab')], [w('1', 'b'), w('2', 'ab'), w('3', 'b'), w('4', '')]))
+      .toEqual({ flags: '1:ab 2:ab 3:b 4:ab', took: ['1.lessonFocus', '2.bookmarked', '2.lessonFocus', '3.lessonFocus'] });
+  });
+  it('ami egy visszatöltött mentésből való, csak üres fiókba kerül át', () => {
+    const guest = [w('1', 'a'), w('2', 'ab')], backup = [w('1', 'a'), w('2', 'b')];
+    expect(merge([w('1', ''), w('2', '')], copy(guest), { backup })).toEqual({ flags: '1: 2:a', took: ['2.bookmarked'] });
+    expect(merge([w('1', ''), w('2', '')], copy(guest), { backup, all: true })).toEqual({ flags: '1:a 2:ab', took: ['2.bookmarked'] });
+  });
+  it('a vendég saját szava a jelölésével együtt jön; adopt nélkül a jelölésekről a szokásos szabály dönt', () => {
+    expect(merge([], [w('x', 'a', { source: 'manual' })])).toEqual({ flags: 'x:a', took: ['x.bookmarked'] });
+    expect(merge([w('1', '')], [w('1', 'ab')], { on: false }).flags).toBe('1:');
+  });
+});
+
 describe('kártyák', () => {
   it('a frissebb ismétlés marad: előbb a nap, azon belül az ismétlések száma', () => {
     expect(cardOrder(NEW, OLD)).toBeGreaterThan(0);

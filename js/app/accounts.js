@@ -3,7 +3,7 @@
 // a mostani haladást elmenti a saját helyére, feljegyzi az új tárat, és újratölti az oldalt. Egyik fiók adatát sem törli
 // és nem írja a másikéba. A bejelentkezés nélkül szerzett haladás csak kérdés és igenlő válasz után kerül egy fiókhoz.
 import { MODES, appData } from '../core/state.js';
-import { markFresh, refreshLocal, saveLocal, setSharedPart, storeId, withLock } from '../core/local-store.js';
+import { claimGuestFlags, markFresh, refreshLocal, saveLocal, setSharedPart, storeId, withLock } from '../core/local-store.js';
 import { isBlankWord, isBuiltIn, stableStringify } from '../core/merge.js';
 import { accountSlot, appLoaded, currentSlot, guestSlot, readProfiles, writeProfiles } from '../core/profile.js';
 import { saveState } from '../core/storage.js';
@@ -108,6 +108,7 @@ async function settleAccount(user, { restored = false } = {}) {
       // A régi kulcsoknak nincs gazdája, és a fióknak még nincs tára: a haladás helyben a fiókhoz rendelhető
       if (inGuest && !currentSlot() && !rec.owner && !known && (answer === true || !progress.any)) {
         markFresh(); // a fiók itt még nem találkozott a felhőjével: az első szinkron összeadja a számlálókat
+        await claimGuestFlags(); // és a vendégként adott csillagokat, zászlókat megtartja
         if (!(await saveLocal('words', 'stats'))) throw new Error('A mentés nem sikerült');
         return finish({ ...rec, active: '', owner: uid });
       }

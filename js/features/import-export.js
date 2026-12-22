@@ -54,12 +54,12 @@ function importData(event) {
         // Új split-formátum: közvetlen visszaírás a 4 kulcsba
         await Promise.all([
           replaceLocal(parsed),
-          setSharedPart(parsed), // a mentés egy fiókban is meglehet: ne adódjon hozzá újra
+          setSharedPart({ ...parsed, backup: true }), // a mentés egy fiókban is meglehet: ne adódjon hozzá újra
           parsed.settings  ? localforage.setItem(slotKey('lexi_settings'),  parsed.settings)  : Promise.resolve()
         ]);
       } else {
         // Régi monolit formátum: migráció menet közben
-        await setSharedPart(await _migrateMonolithToSplit(parsed));
+        await setSharedPart({ ...(await _migrateMonolithToSplit(parsed)), backup: true });
       }
       showToast(backup.dropped ? `Adatok betöltve, ${backup.dropped} hibás szó kimaradt. Újraindítás…` : 'Adatok betöltve, újraindítás…');
       setTimeout(() => location.reload(), 1500);

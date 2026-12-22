@@ -813,6 +813,13 @@ localForage-kulcsot mindig a `slotKey()`-en át kell használni, és a `PERSONAL
   résznek számít; átvétel után a vendég tár új nevet kap (`guest.<id>`), egy
   lemaradt ablak a régit már nem hozhatja vissza. Ugyanez az összeadás érvényes, amikor egy fiók egy új eszközön először
   találkozik a felhőjével (`_fresh`); a V13.177-ről frissülő eszközön nem, mert ott a helyi adat a felhőben is meglehet.
+- **Összevonás, csillagok és zászlók** (`bookmarked`, `lessonFocus`; `mergeWords` `adopt`): a vendégként adott jelölés átkerül a
+  fiókba, a fiók meglévő jelölése marad. Az átvétel itt is egyszeri (`_adopted`): megismételve nem hozza vissza, amit közben
+  levettek. Ha a fiók ezen az eszközön még nem találkozott a felhőjével, az átvett jelölések listája (`_guest`) a szavakkal
+  együtt mentődik, és az első szinkronkor ezeknél a helyi állapot dönt (`keepGuestFlags`); utána a lista megszűnik.
+  Egy visszatöltött mentés jelölése (`lexi_shared.backup`) nem vendégként adott: csak üres fiókba kerül át, mert máshol
+  azóta szándékosan levehették. A felhő nem jegyzi fel a levett jelölést, ezért ilyenkor nem dönthető el, hogy a fiók
+  levette, vagy sosem ismerte; az app a levettet feltételezi. A normál szinkron konfliktuskezelése nem változott.
 - **Visszaállító lap** (`recover.html`): az éppen nyitott tárral dolgozik, a gomb és a szöveg a fiók e-mail-címét írja ki
   (`lexi_profiles.labels`). Más fiók mentésének visszatöltése előtt rákérdez.
 - **Belépéskor** a Google mindig megkérdezi a fiókot (`prompt: 'select_account'`, `signInGoogle`). Enélkül egyetlen

@@ -39,7 +39,7 @@ import {
   getFirestore, doc, getDoc, runTransaction, serverTimestamp, onSnapshot
 } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
 import { createCloudStore } from "./js/app/cloud-store.js";
-import { cloudMarks, isFresh, refreshLocal, saveLocal, setCloudMark, sharedPart, storeId, withLock } from "./js/core/local-store.js";
+import { cloudMarks, isFresh, keepGuestFlags, refreshLocal, saveLocal, setCloudMark, sharedPart, storeId, withLock } from "./js/core/local-store.js";
 import { isBlankWord, mergeIntoAppData } from "./js/core/merge.js";
 import { slotKey } from "./js/core/profile.js";
 import { settleAccount } from "./js/app/accounts.js";
@@ -265,17 +265,19 @@ function buildCloudSnapshot() {
 // bases: részenként (words / stats / playlists) a közös alap vagy null.
 // shared: { words, stats }, részenként csak akkor, ha a fiók ezen az eszközön most találkozik először a felhőjével: a két
 // oldal számlálói (napi számok, szavankénti találatok) összeadódnak, kivéve, ami egy visszatöltött mentésből
-// mindkettőben meglehet (js/core/local-store.js, _fresh).
-function mergeCloud(remote, bases, { trusted, shared }) {
+// mindkettőben meglehet (js/core/local-store.js, _fresh). part: a visszatöltött mentés része (sharedPart).
+function mergeCloud(remote, bases, { trusted, shared, part }) {
   // V13.18: adatjavításból átnevezett szavak – a még régi alakú felhőszó is párt talál (új kana → régi kana)
   const renamed = Object.fromEntries(LANGS.map(lang => [lang,
     new Map(Object.entries(window.lexiRenamedWords?.[lang] || {}).map(([oldEn, newEn]) => [newEn, oldEn]))]));
   let changed = false;
+  const settle = keepGuestFlags(remote.words, part, renamed); // a bejelentkezéskor átvett csillagok és zászlók
   ['words', 'stats', 'playlists'].forEach(kind => {
     const disjoint = !bases[kind] && !!shared[kind];
     const base = disjoint ? shared : bases[kind];
     if (mergeIntoAppData(window.appData, { [kind]: remote[kind] }, base && { [kind]: base[kind] }, { langs: LANGS, trusted, renamed, disjoint })) changed = true;
   });
+  if (settle()) changed = true;
   return changed;
 }
 
@@ -336,7 +338,7 @@ async function syncCycle(store, user, alive, load) {
         if (!alive()) return null;
         const unwrap = b => b && b.snap;
         if (remote.snap && mergeCloud(remote.snap, { words: unwrap(bases.words), stats: unwrap(bases.stats), playlists: unwrap(bases.playlists) },
-          { trusted: remote.trusted === true, shared })) result.changed = true;
+          { trusted: remote.trusted === true, shared, part })) result.changed = true;
         setCloudMark(epoch);
         await persistMerged();
         if (result.changed) renderAfterMerge();

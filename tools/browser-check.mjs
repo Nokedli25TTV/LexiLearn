@@ -82,7 +82,7 @@
 // része); zárt hálózaton egy helyi példány adható meg: LOCALFORAGE=<localforage.min.js útvonala>. Hiba: kezeletlen
 // kivétel, konzolhiba, a saját címről elbukott kérés, váratlan megerősítő ablak, vagy egy ellenőrzés, ami nem teljesül.
 //
-// Csak néhány csoport: ONLY=practice,resume (betoltes, sw, practice, resume, rounds, sync, accounts, accounts2, accounts3, accounts4, accounts5, focus, status, lessontest, reading, reading2, reading3, learn, nav,
+// Csak néhány csoport: ONLY=practice,resume (betoltes, sw, practice, resume, rounds, sync, accounts, accounts2, accounts3, accounts4, accounts5, accounts6, focus, status, lessontest, reading, reading2, reading3, learn, nav,
 // nav2, exam, layout). Képek az elrendezésről és a fő lépésekről: SHOTS=<mappa>. Kell hozzá a Playwright és a Chromium
 // (npm ci, majd npx playwright install chromium).
 // Kilépési kód: 0, ha minden rendben, 1, ha valami nem, 2, ha nincs Playwright.
@@ -1874,6 +1874,175 @@ async function main() {
         await signIn(page, A, 'igen');
         bad.push(same(await numbers(page, s), '2 / 8 / 0', 'összevonva'), same(await hits(page, s), '6-0 6-0 6-0 6-0', 'találatok összevonva'));
         return done(bad, 'napi szám 2, találat szavanként 6');
+      }, { cloud });
+    });
+  }
+
+  if (section('accounts6', '3b5. A vendég csillagai és zászlói (V13.178)')) {
+    // Jelölések a próba szavain, a valódi kapcsolókkal: 'a' csillag, 'b' zászló, 'ab' mindkettő, '-' egyik sem
+    const want = (page, s, list) => page.evaluate(([ids, list]) => ids.forEach((id, i) => {
+      const w = window.appData.japanese.words.find(x => x.id === id);
+      if (!!w.bookmarked !== list[i].includes('a')) window.toggleBookmark(id);
+      if (!!w.lessonFocus !== list[i].includes('b')) window.toggleLessonFocus(id);
+    }), [s.words, list.split(' ')]);
+    const mark = w => `${w?.bookmarked ? 'a' : ''}${w?.lessonFocus ? 'b' : ''}` || '-';
+    const flags = async (page, s) => (await page.evaluate(ids => ids.map(id => { const w = window.appData.japanese.words.find(x => x.id === id); return { bookmarked: w.bookmarked, lessonFocus: w.lessonFocus }; }), s.words)).map(mark).join(' ');
+    const cloudFlags = (cloud, s, uid = 'proba') => s.words.map(id => mark(cloud.word('japanese', id, uid))).join(' ');
+    // Négy szó haladással (a felhőben mindig megvan), két szó egyetlen válasz nélkül (jelölés nélkül a felhőből is kimarad)
+    const start = async page => { const s = await seed(page); s.words = [...s.ids.slice(0, 4), ...await page.evaluate(() => window.appData.japanese.words.slice(30, 32).map(w => w.id))]; return s; };
+    const uploaded = async (cloud, s, list, uid) => (await eventually(() => cloudFlags(cloud, s, uid) === list) ? '' : `a felhőben ${cloudFlags(cloud, s, uid)} (várt: ${list})`);
+    const guestStart = ctx => ctx.addInitScript(() => { if (localStorage.getItem('proba_auth') === null) localStorage.setItem('proba_auth', 'null'); });
+    const save = async page => { const [file] = await Promise.all([page.waitForEvent('download'), page.evaluate(() => window.exportData())]); return readFileSync(await file.path(), 'utf8'); };
+    const restore = async (page, json) => {
+      await page.evaluate(text => window.importData({ target: { files: [new File([text], 'mentes.json')], value: '' } }), json);
+      await page.waitForTimeout(3000);
+      await settled(page, null);
+    };
+
+    await check('összevonás egy már ismert fiókkal: a vendég csillagai és zászlói átkerülnek, a fiókéi maradnak; a később levett jelölés sem ki- és belépés, sem egy második eszköz után nem jön vissza', async () => {
+      const cloud = createCloud();
+      return world(async w => {
+        const page = await w.tab(), s = await start(page), bad = [];
+        await want(page, s, 'a b ab - - -');
+        bad.push(await uploaded(cloud, s, 'a b ab - - -'));
+        await signOut(page);
+        await seedGuest(page);
+        await want(page, s, 'b - a ab a b');
+        await signIn(page, A, 'igen');
+        const sum = 'ab b ab ab a b';
+        bad.push(same(await flags(page, s), sum, 'összevonva'), await uploaded(cloud, s, sum));
+        await want(page, s, 'b b a - - b');
+        const later = 'b b a - - b';
+        bad.push(await uploaded(cloud, s, later));
+        await reopen(page, A);
+        await signOut(page);
+        bad.push(empty(await personal(page), 'kijelentkezve'));
+        await signIn(page, A);
+        bad.push(same(await flags(page, s), later, 'levéve, újra belépve'));
+        await world(async w2 => { const p2 = await w2.tab(); await settled(p2, A); await p2.waitForTimeout(1500); bad.push(same(await flags(p2, s), later, 'második eszköz')); }, { cloud });
+        bad.push(same(cloudFlags(cloud, s), later, 'a felhőben a végén'));
+        return done(bad, `${sum}, később ${later}`);
+      }, { cloud });
+    });
+
+    for (const own of [true, false]) await check(`a fiók ${own ? 'ezen az eszközön új, és a vendég tárat helyben veszi át' : 'mellett az eszközön már van egy másik fiók'}: a felhő régi „nincs jelölve” állapota nem törli a vendég jelöléseit; amit a szinkron előtt levettek, levéve marad`, async () => {
+      const cloud = createCloud();
+      let s;
+      await world(async w => { const page = await w.tab(); s = await start(page); await want(page, s, '- b a a - a'); await uploaded(cloud, s, '- b a a - a'); }, { cloud });
+      return world(async w => {
+        if (own) await guestStart(w.ctx);
+        else await w.ctx.addInitScript(u => { if (localStorage.getItem('proba_auth') === null) localStorage.setItem('proba_auth', JSON.stringify(u)); }, B);
+        const page = await w.tab(), bad = [];
+        if (!own) { await settled(page, B); await page.waitForTimeout(1500); await signOut(page); }
+        await seedGuest(page);
+        await want(page, s, 'ab a - a a -');
+        cloud.dbOffline = true;
+        await signIn(page, A, 'igen');
+        bad.push(same(await flags(page, s), 'ab a - a a -', 'átvéve, felhő nélkül'));
+        await want(page, s, 'ab a - - a -'); // a 4. szó átvett csillaga a szinkron előtt lekerül
+        await page.waitForTimeout(500);
+        await reopen(page, A);
+        cloud.dbOffline = false;
+        await reopen(page, A);
+        const sum = 'ab ab a - a a';
+        if (!await eventually(async () => await flags(page, s) === sum)) bad.push(same(await flags(page, s), sum, 'szinkron után'));
+        bad.push(await uploaded(cloud, s, sum));
+        if (cloud.of('masik').some(d => d.kind === 'words' && d.words.some(x => x.bookmarked || x.lessonFocus))) bad.push('a másik fiókba is bekerült');
+        return done(bad, sum);
+      }, { cloud });
+    });
+
+    await check('félbeszakadt összevonás: megismételve sem hozza vissza, amit közben levettek', async () => {
+      const cloud = createCloud();
+      return world(async w => {
+        await breakable(w.ctx);
+        const page = await w.tab(), s = await start(page), bad = [];
+        await eventually(() => cloud.word('japanese', s.ids[0]));
+        await signOut(page);
+        await seedGuest(page);
+        await want(page, s, 'a b ab - a b');
+        await page.evaluate(() => localStorage.setItem('proba_hiba', 'delete @guest'));
+        await signIn(page, A, 'igen');
+        bad.push(same(await flags(page, s), 'a b ab - a b', 'az első próbálkozás'));
+        if (!await pending(page)) bad.push('az összevonás nem szakadt félbe');
+        await want(page, s, '- b a - - b');
+        await page.waitForTimeout(500);
+        await reopen(page, A);
+        bad.push(same(await flags(page, s), '- b a - - b', 'megismételve, újra hibával'));
+        await page.evaluate(() => localStorage.setItem('proba_vege', '1'));
+        await reopen(page, A);
+        await reopen(page, A);
+        if (await pending(page)) bad.push('az összevonás nem fejeződött be');
+        bad.push(same(await flags(page, s), '- b a - - b', 'megismételve, sikerrel'), await uploaded(cloud, s, '- b a - - b'));
+        return done(bad, '');
+      }, { cloud });
+    });
+
+    await check('régi mentés vendégként visszatöltve: a fiókban azóta levett jelölés nem jön vissza, sem ismert, sem új eszközön; a vendégként újonnan adott átkerül', async () => {
+      const cloud = createCloud();
+      return world(async w => {
+        const page = await w.tab(), s = await start(page), bad = [];
+        await want(page, s, 'a b ab - a b');
+        bad.push(await uploaded(cloud, s, 'a b ab - a b'));
+        const old = await save(page);
+        await want(page, s, '- - a - - -');
+        bad.push(await uploaded(cloud, s, '- - a - - -'));
+        const asGuest = async p => { await restore(p, old); bad.push(same(await flags(p, s), 'a b ab - a b', 'visszatöltve')); await want(p, s, 'a b ab ab a b'); };
+        await signOut(page);
+        await asGuest(page);
+        await signIn(page, A, 'igen');
+        bad.push(same(await flags(page, s), '- - a ab - -', 'ismert eszköz'));
+        await want(page, s, '- - a - - -');
+        bad.push(await uploaded(cloud, s, '- - a - - -'));
+        await world(async w2 => {
+          await guestStart(w2.ctx);
+          const p2 = await w2.tab();
+          await asGuest(p2);
+          await signIn(p2, A, 'igen');
+          if (!await eventually(async () => await flags(p2, s) === '- - a ab - -')) bad.push(same(await flags(p2, s), '- - a ab - -', 'új eszköz'));
+          bad.push(await uploaded(cloud, s, '- - a ab - -'));
+        }, { cloud });
+        // Egy üres fiókban nem lehetett levenni semmit: oda a mentés jelölései is átkerülnek
+        await world(async w3 => {
+          await guestStart(w3.ctx);
+          const p3 = await w3.tab();
+          await asGuest(p3);
+          await signIn(p3, B, 'igen');
+          await p3.waitForTimeout(1500);
+          bad.push(same(await flags(p3, s), 'a b ab ab a b', 'új fiók'), await uploaded(cloud, s, 'a b ab ab a b', 'masik'));
+        }, { cloud });
+        return done(bad, '- - a ab - -');
+      }, { cloud });
+    });
+
+    await check('a normál szinkron és a Nem válasz változatlan: ütközésnél a szokásos szabály dönt, vendég jelölés nem kerül át', async () => {
+      const cloud = createCloud();
+      return world(async w => {
+        const page = await w.tab(), s = await start(page), bad = [];
+        await want(page, s, 'a b - - - -');
+        bad.push(await uploaded(cloud, s, 'a b - - - -'));
+        await signOut(page);
+        await seedGuest(page);
+        await want(page, s, 'b a ab a a b');
+        await signIn(page, A, 'nem');
+        await page.waitForTimeout(1500);
+        bad.push(same(await flags(page, s), 'a b - - - -', 'Nem után'), same(cloudFlags(cloud, s), 'a b - - - -', 'a felhőben'));
+        // Egy új eszközön, vendég haladás nélkül: a szinkron előtt adott jelölésnél a felhő dönt, mint eddig
+        await world(async w2 => {
+          cloud.dbOffline = true;
+          const p2 = await w2.tab(); await settled(p2, A);
+          await want(p2, s, '- a a - a -');
+          await p2.waitForTimeout(500);
+          cloud.dbOffline = false;
+          await reopen(p2, A);
+          await p2.waitForTimeout(2500);
+          bad.push(same(await flags(p2, s), 'a b - - a -', 'új eszköz vendég nélkül'));
+        }, { cloud });
+        // Két élő eszköz: az egyik leveszi, a másik mást jelöl; mindkét változás megmarad
+        await want(page, s, '- b - - a a');
+        await page.waitForTimeout(5000);
+        bad.push(same(await flags(page, s), '- b - - a a', 'levéve'), await uploaded(cloud, s, '- b - - a a'));
+        return done(bad, '');
       }, { cloud });
     });
   }
