@@ -3828,6 +3828,8 @@ body.mode-kana[data-screen="dashboard"]:not([data-screen="practice"]):not([data-
   background: linear-gradient(to top, var(--bg) 62%, color-mix(in oklch, var(--bg) 0%, transparent));
 }
 .kana-start .cta-learn:disabled { cursor: not-allowed; background: var(--surface-2); color: var(--text-3); box-shadow: none; }
+/* V13.178: a betöltési hiba több soros szövege alatt nem látszik át a lap tartalma; csak a felső térköz halványul */
+.kana-start:has(> .lt-note) { background: linear-gradient(to top, var(--bg) calc(100% - 20px), color-mix(in oklch, var(--bg) 0%, transparent)); }
 .kana-sel-done .hw-practice { margin-top: 0; box-shadow: 0 10px 24px -14px oklch(0.1 0.01 165 / 0.6); }
 
 /* A kör */
@@ -5109,6 +5111,7 @@ details[open] > summary .pt-chev { transform: rotate(180deg); }
 .ex-resume-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .ex-resume-actions .btn-quiet { flex: 1 1 140px; min-height: 44px; border-radius: 14px; }
 .ex-resume-go { border: 1.5px solid var(--accent-h); background: var(--surface); color: var(--accent-h); font-weight: 900; }
+.ex-resume-go:disabled { border-color: var(--border); background: var(--surface-2); color: var(--text-3); cursor: not-allowed; } /* V13.178: a hátralévő szövegre vár */
 .ex-nw { white-space: nowrap; }
 .ex-hero { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 14px; margin-bottom: 18px; }
 .ex-hero-desc { margin: 0; min-width: 0; max-width: 60ch; font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--text); }

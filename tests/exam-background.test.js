@@ -21,7 +21,7 @@ it('Dolgozatok: háttérben megáll az óra, visszatéréskor onnan folytatódik
   const later = ms => vi.setSystemTime(Date.now() + ms);
   const R = () => api.examQuizState();
   const clock = () => text(doc.getElementById('exq-clock'));
-  const saved = () => JSON.parse(localStorage.getItem('lexi_exam_run'));
+  const saved = () => JSON.parse(localStorage.getItem('lexi_exam_run_t04'));
   const audio = api._getTTSAudio();
   audio.play = () => new Promise(() => {});
 
@@ -94,12 +94,12 @@ it('Dolgozatok: háttérben megáll az óra, visszatéréskor onnan folytatódik
   expect(text(doc.querySelector('#exq-body .re-title'))).toBe('Lejárt az idő');
   const att = ja.globalStats.exams.at(-1);
   expect(att).toMatchObject({ exam: 't04', examMode: true, timeUp: true, durationMs: 30 * MIN, limitMs: 30 * MIN, total: 30 });
-  expect(localStorage.getItem('lexi_exam_run')).toBeNull();
+  expect(localStorage.getItem('lexi_exam_run_t04')).toBeNull();
   // a lezárt dolgozatnál a háttér és a visszatérés már nem csinál semmit
   setHidden(true);
   setHidden(false);
   expect(ja.globalStats.exams).toHaveLength(1);
-  expect(localStorage.getItem('lexi_exam_run')).toBeNull();
+  expect(localStorage.getItem('lexi_exam_run_t04')).toBeNull();
 
   // Gyakorló mód: nincs óra, de a távollét a kitöltés idejébe sem számít bele
   api.examAgain();

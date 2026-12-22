@@ -30,7 +30,7 @@ it('Próbavizsga: lobbi részenként, rész-óra, szünetkártya, mentés és fo
   const clock = () => text(doc.getElementById('exq-clock'));
   const sec = () => text(doc.getElementById('exq-sec'));
   const count = () => text(doc.getElementById('exq-count'));
-  const saved = () => JSON.parse(localStorage.getItem('lexi_exam_run'));
+  const saved = () => JSON.parse(localStorage.getItem('lexi_exam_run_n5'));
   const key = k => doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: k, bubbles: true }));
   const audio = api._getTTSAudio();
   audio.play = () => new Promise(() => {});
@@ -165,7 +165,7 @@ it('Próbavizsga: lobbi részenként, rész-óra, szünetkártya, mentés és fo
   expect(doc.body.dataset.screen).toBe('exam');
   expect(text(body.querySelector('.ex-resume-sub'))).toBe('36 / 50 kérdés megvan · a következő rész előtt (vizsga-mód)');
   // ha a lap az 1. rész utolsó válasza után, a szünet mentése előtt zárult be, akkor is a szünetről indul
-  localStorage.setItem('lexi_exam_run', JSON.stringify({ ...saved(), inBreak: false, leftMs: 12 * MIN }));
+  localStorage.setItem('lexi_exam_run_n5', JSON.stringify({ ...saved(), inBreak: false, leftMs: 12 * MIN }));
   api.renderExamScreen();
   expect(text(body.querySelector('.ex-resume-sub'))).toBe('36 / 50 kérdés megvan · a következő rész előtt (vizsga-mód)');
   api.resumeExam();
@@ -223,7 +223,7 @@ it('Próbavizsga: lobbi részenként, rész-óra, szünetkártya, mentés és fo
   expect(att.wrong.filter(w => w.c === 'timeout')).toHaveLength(10);
   expect([...end.querySelectorAll('#ex-by-sec ~ .perf-row .perf-name')].map(text)).toEqual(['Nyelvtan és mondatértés', 'Partikulák és mondatépítés', 'Olvasásértés', 'Hallás']);
   expect(end.querySelectorAll('.ex-lesson').length).toBeGreaterThan(0);
-  expect(localStorage.getItem('lexi_exam_run')).toBeNull();
+  expect(localStorage.getItem('lexi_exam_run_n5')).toBeNull();
   expect(ja.globalStats.studyDays[today]).toBe(true);
   expect(ja.globalStats.path.steps.n5).toMatchObject({ best: 0.76, done: true });
   expect([...end.querySelectorAll('.re-actions button')].map(text)).toEqual(['Hibáim újra · 12', 'Megírom újra', 'Minden dolgozat']);
@@ -241,7 +241,7 @@ it('Próbavizsga: lobbi részenként, rész-óra, szünetkártya, mentés és fo
   }
   expect(text(qbody().querySelector('.re-title'))).toBe('Hibáid újra');
   expect(ja.globalStats.exams).toHaveLength(2);
-  expect(localStorage.getItem('lexi_exam_run')).toBeNull();
+  expect(localStorage.getItem('lexi_exam_run_n5')).toBeNull();
 
   // Az 1. rész ideje lejár: csak az 1. rész zárul le, a maradéka megválaszolatlan, és jön a szünet
   api.examAgain();

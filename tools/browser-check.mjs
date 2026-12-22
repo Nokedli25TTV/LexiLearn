@@ -73,7 +73,9 @@
 //   5. Navigáció és gombok (V13.166, V13.168): a logó, a hat tanulási terület (V13.176-tól az Olvasmányok is) és a négy fő képernyő a fejléc és az alsó
 //      menü valódi kattintásával, a modulok vissza gombja, a Profil Új szó ablaka, a Statisztika fülei, a párbeszéd
 //      Fordítás gombja és a Csak japánul beállítás újratöltés után, a tanulási út, a csökkentett mozgás.
-//   6. Dolgozat: indítás a listából, egy válasz, kilépés, újratöltés, Folytatom ugyanannál a kérdésnél, Eldobom.
+//   6. Dolgozat: indítás a listából, egy válasz, kilépés, újratöltés, Folytatom ugyanannál a kérdésnél, Eldobom. V13.178:
+//      másik dolgozat indítása és eldobása után az első félbehagyott megmarad; lassú kapcsolatnál a Folytatom a hátralévő
+//      olvasott szövegre vár, és utána a kérdés a szövegével együtt jelenik meg.
 //   7. Elrendezés: 360, 393, 768 és 1280 px széles ablak, világos és sötét téma: a fő képernyők nem lógnak ki oldalra,
 //      a téma a választott.
 //
@@ -3535,11 +3537,67 @@ async function main() {
       const count = await t.P(() => document.getElementById('exq-count')?.textContent.trim());
       return { ok: (await t.screen()) === 'examquiz' && /^2 \//.test(count || ''), detail: count };
     });
-    await check('kilépés, majd Eldobom: a félbehagyott dolgozat eltűnik', async () => {
+    // V13.178: dolgozatonként külön mentés
+    const discard = () => click(t, '#screen-exam .ex-resume-actions .btn-quiet:not(.ex-resume-go)', 400);
+    await check('másik dolgozat indítása, kilépés és Eldobom után is megvan az első félbehagyott', async () => {
+      const row = async n => {
+        await t.P(() => window.openExamScreen());
+        await t.wait(300);
+        await click(t, `#screen-exam .ex-row >> nth=${n}`, 500);
+        await visible(t, '#ex-start').waitFor({ timeout: 20000 });
+      };
+      const sub = () => t.P(() => document.querySelector('#screen-exam .ex-resume-sub')?.textContent.replace(/\s+/g, ' ').trim() || '');
       await click(t, '#screen-exam-quiz .kq-close', 500);
-      await click(t, '#screen-exam .ex-resume-actions .btn-quiet:not(.ex-resume-go)', 400);
-      const left = await t.P(() => !!document.querySelector('#screen-exam .ex-resume') || !!localStorage.getItem('lexi_exam_run'));
+      await row(1);
+      const fresh = await sub(); // a másik dolgozatnak még nincs félbehagyottja
+      await click(t, '#ex-start', 600);
+      await click(t, '#exq-dunno', 300);
+      await click(t, '#exq-dunno', 300);
+      await click(t, '#screen-exam-quiz .kq-close', 500);
+      const other = await sub();
+      await row(0);
+      const both = await sub();
+      await row(1);
+      await discard();
+      const gone = await sub();
+      await row(0);
+      const first = await sub();
+      return {
+        ok: fresh === '' && /^2 \/ \d+ kérdés megvan/.test(other) && /^1 \/ \d+ kérdés megvan/.test(both) && gone === '' && first === both,
+        detail: `a másik: ${other}; az első: ${both}, az Eldobom után: ${first || 'eltűnt'}`
+      };
+    });
+    await check('Eldobom: a félbehagyott dolgozat eltűnik', async () => {
+      await discard();
+      const left = await t.P(() => !!document.querySelector('#screen-exam .ex-resume') || Object.keys(localStorage).some(k => k.startsWith('lexi_exam_run')));
       return { ok: !left, detail: left ? 'megmaradt' : '' };
+    });
+    await check('lassú kapcsolat: a Folytatom a hátralévő szövegre vár, utána a kérdés a szövegével jelenik meg', async () => {
+      const s = await open({ serviceWorkers: 'block' });
+      try {
+        await s.goto();
+        const lobby = async () => { await s.P(() => { window.setMode('japanese'); window.openExam('t08'); }); await s.wait(400); };
+        await lobby();
+        await click(s, '#ex-start', 600);
+        for (let i = 0; i < 40 && !(await s.P(() => !!document.querySelector('#exq-body .lq-passage'))); i++) await click(s, '#exq-dunno', 60);
+        const at = await s.P(() => document.getElementById('exq-count').textContent.trim());
+        await click(s, '#screen-exam-quiz .kq-close', 400);
+        // újratöltés úgy, hogy a leckék adata csak a jelre érkezik meg
+        let release;
+        const gate = new Promise(done => { release = done; });
+        await s.ctx.route(url => url.href.startsWith(BASE + 'course/'), async route => { await gate; await route.continue(); });
+        await s.reload();
+        await lobby();
+        const go = () => s.P(() => { const b = document.querySelector('#screen-exam .ex-resume-go'); return b && `${b.textContent.trim()}${b.disabled ? ' (tiltva)' : ''}`; });
+        const waiting = await go();
+        await s.shot('06-dolgozat-folytatas-betoltes');
+        release();
+        await s.page.locator('#screen-exam .ex-resume-go:not([disabled])').waitFor({ timeout: 20000 });
+        const ready = await go();
+        await click(s, '#screen-exam .ex-resume-go', 600);
+        const q = await s.P(() => ({ count: document.getElementById('exq-count')?.textContent.trim(), text: document.querySelector('#exq-body .lq-passage-text')?.textContent.trim().length || 0 }));
+        return { ok: waiting === 'Betöltés (tiltva)' && ready === 'Folytatom' && q.count === at && q.text > 20, detail: `${waiting} → ${ready}; ${q.count}, a szöveg ${q.text} jel` };
+      } finally { await s.ctx.close(); }
     });
   }
 

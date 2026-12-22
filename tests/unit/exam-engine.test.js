@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { EXAMS } from '../../js/exam/data.js';
 import {
-  EXAM_HIDDEN, EXAM_LESSON_ORDER, EXAM_MAX_ATTEMPTS, EXAM_PLAN, EXAM_SECTIONS, buildExam, examById, examCheckPuzzle, examCheckTyped, examCount,
+  EXAM_HIDDEN, EXAM_LESSON_ORDER, EXAM_MAX_ATTEMPTS, EXAM_PLAN, EXAM_SECTIONS, buildExam, examAttemptsInOrder, examById, examCheckPuzzle, examCheckTyped, examCount,
   examInputKana, examMinutes, examOptionRomaji, examPlanSummary, examPushAttempt, examReviewLessons, examRomaji, examsShown, examTally,
   examTrendText, examWeakLessons
 } from '../../js/exam/engine.js';
@@ -213,5 +213,24 @@ describe('Dolgozatok: az eredmény és a kitöltések', () => {
     const before = [{ id: 'a' }];
     expect(examPushAttempt(before, { id: 'b' })).toEqual([{ id: 'a' }, { id: 'b' }]);
     expect(before).toHaveLength(1);
+  });
+
+  // V13.178: két eszköz összefésülése után a másik eszköz (akár régebbi) kitöltései a helyiek után állnak
+  it('rendezetlen listából is a legrégebbiek esnek ki, az új akkor is bekerül, ha az eszköz órája késik; a sorrend és az eredeti lista marad', () => {
+    const list = [{ id: 'dec1', ts: 50 }, { id: 'dec2', ts: 60 }, { id: 'okt1', ts: 10 }, { id: 'okt2', ts: 20 }];
+    const ids = l => l.map(a => a.id);
+    expect(ids(examPushAttempt(list, { id: 'uj', ts: 70 }, 4))).toEqual(['dec1', 'dec2', 'okt2', 'uj']);
+    expect(ids(examPushAttempt(list, { id: 'uj', ts: 70 }, 3))).toEqual(['dec1', 'dec2', 'uj']);
+    expect(ids(examPushAttempt(list, { id: 'uj', ts: 1 }, 4))).toEqual(['dec1', 'dec2', 'okt2', 'uj']);
+    expect(ids(examPushAttempt(list, { id: 'uj', ts: 70 }, 5))).toEqual(['dec1', 'dec2', 'okt1', 'okt2', 'uj']);
+    expect(ids(list)).toEqual(['dec1', 'dec2', 'okt1', 'okt2']);
+  });
+
+  it('a kitöltések időrendben, a hibás elemek nélkül; az eredeti lista nem változik', () => {
+    const list = [{ exam: 't04', total: 30, ts: 3 }, null, { exam: 'n5', total: 50, ts: 1 }, { exam: 't04', ts: 2 }, { exam: 't08', total: 30 }];
+    expect(examAttemptsInOrder(list).map(a => [a.exam, a.ts])).toEqual([['t08', undefined], ['n5', 1], ['t04', 3]]);
+    expect(list.map(a => a?.ts)).toEqual([3, undefined, 1, 2, undefined]);
+    expect(examAttemptsInOrder(undefined)).toEqual([]);
+    expect(examAttemptsInOrder({})).toEqual([]);
   });
 });

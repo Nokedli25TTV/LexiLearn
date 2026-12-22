@@ -11,7 +11,7 @@
 import { appData } from '../core/state.js';
 import { escHtml } from '../core/util.js';
 import { hideVizTip, showVizTip } from '../stats/view.js';
-import { EXAM_PASS, EXAM_SECTIONS, EXAM_SEC_ORDER, examLessonName, examPct, examsShown } from './engine.js';
+import { EXAM_PASS, EXAM_SECTIONS, EXAM_SEC_ORDER, examAttemptsInOrder, examLessonName, examPct, examsShown } from './engine.js';
 
 const PASS100 = EXAM_PASS * 100;
 const pad = n => String(n).padStart(2, '0');
@@ -20,10 +20,7 @@ const dayShort = ts => { const d = new Date(ts); return `${pad(d.getMonth() + 1)
 const clock = ms => { const s = Math.max(0, Math.round((ms || 0) / 1000)); return `${Math.floor(s / 60)}:${pad(s % 60)}`; };
 const pc = a => examPct(a.correct, a.total);
 
-function examStatAttempts() {
-  const list = appData.japanese?.globalStats?.exams;
-  return (Array.isArray(list) ? list : []).filter(a => a && a.exam && a.total).sort((a, b) => (a.ts || 0) - (b.ts || 0));
-}
+const examStatAttempts = () => examAttemptsInOrder(appData.japanese?.globalStats?.exams);
 
 // Az utolsó 12 kitöltés vonala: 0–100%, a 60%-os határ; az x a kitöltés sorszáma (nem az idő)
 function trendSvg(mine, W) {

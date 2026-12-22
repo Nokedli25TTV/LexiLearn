@@ -40,7 +40,7 @@ let markLoaded;
 const appLoaded = new Promise(ok => { markLoaded = ok; });
 
 /* ── A localStorage személyes kulcsai (félbehagyott körök, olvasás helye) ── */
-const PERSONAL = /^lexi_(exam_run|reading_attempts_v1|course_pos_v1|course_seen_v1|round_.+|practice_run_.+)$/;
+const PERSONAL = /^lexi_(exam_run|exam_run_.+|reading_attempts_v1|course_pos_v1|course_seen_v1|round_.+|practice_run_.+)$/;
 
 // Átvételkor: ami a célban még nincs, átkerül; a forrásban semmi sem marad
 function moveRuns(from, to) {

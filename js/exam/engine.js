@@ -46,6 +46,7 @@ export const EXAM_HIDDEN = new Set();
 
 const BY_ID = new Map(EXAMS.map(e => [e.id, e]));
 export const examById = id => BY_ID.get(id) || null;
+export const examIds = () => [...BY_ID.keys()];
 export const examsShown = () => EXAMS.filter(e => !EXAM_HIDDEN.has(e.id));
 export const examPlanOf = ex => ex.plan || EXAM_PLAN[ex.kind === 'big' ? 'big' : 'quick'];
 export const examIsMock = ex => !!ex && ex.kind === 'mock';
@@ -490,12 +491,15 @@ export function examTally(results) {
 export const examWeakLessons = lessons => Object.keys(lessons)
   .filter(l => lessons[l][1] >= 2 && examPct(lessons[l][0], lessons[l][1]) < EXAM_PASS * 100)
   .sort((a, b) => EXAM_LESSON_ORDER.indexOf(a) - EXAM_LESSON_ORDER.indexOf(b));
-// a kitöltések listája a tárban (a legrégebbiek esnek ki)
+// V13.178: a tárolt lista sorrendje nem feltétlenül az idő sorrendje (két eszköz összefésülésekor a másik eszköz
+// kitöltései a helyiek után kerülnek: js/core/merge.js), ezért ami a sorrendre épül, innen kéri
+const byTime = (a, b) => (a?.ts || 0) - (b?.ts || 0);
+export const examAttemptsInOrder = list => (Array.isArray(list) ? list : []).filter(a => a && a.exam && a.total).sort(byTime);
+// a kitöltések listája a tárban (a legrégebbiek esnek ki, az új mindig bekerül)
 export function examPushAttempt(list, att, max = EXAM_MAX_ATTEMPTS) {
-  const all = Array.isArray(list) ? list.slice() : [];
-  all.push(att);
-  if (all.length > max) all.splice(0, all.length - max);
-  return all;
+  const all = Array.isArray(list) ? list : [];
+  const oldest = new Set(all.slice().sort(byTime).slice(0, Math.max(0, all.length + 1 - max)));
+  return [...all.filter(a => !oldest.has(a)), att];
 }
 // a változás az első kitöltés óta (a lobbi szövege)
 export function examTrendText(mine) {

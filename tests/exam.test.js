@@ -128,7 +128,7 @@ it('Dolgozatok: lista, lobbi, beállítások, gyakorló és vizsga-mód, folytat
   expect(text(doc.getElementById('exq-count'))).toBe('1 / 30');
   expect(text(doc.getElementById('exq-clock'))).toBe('Helyes: 0');
   expect(text(doc.getElementById('exq-sec'))).toBe('Nyelvtan');
-  expect(localStorage.getItem('lexi_exam_run')).not.toBeNull();
+  expect(localStorage.getItem('lexi_exam_run_t04')).not.toBeNull();
   const seen = new Set();
   const plan = { 0: 'wrong', 1: 'dunno' };
   for (let n = 0; n < 30; n++) {
@@ -171,7 +171,7 @@ it('Dolgozatok: lista, lobbi, beállítások, gyakorló és vizsga-mód, folytat
   expect(ja.globalStats.daily[today]).toMatchObject({ a: 30, c: 28 });
   expect(ja.globalStats.studyDays[today]).toBe(true);
   expect(ja.globalStats.path.steps.t04).toEqual({ best: 28 / 30, done: true, t: today });
-  expect(localStorage.getItem('lexi_exam_run')).toBeNull();
+  expect(localStorage.getItem('lexi_exam_run_t04')).toBeNull();
   for (let i = 0; i < 40; i++) await Promise.resolve(); // V13.178: a mentés a tár jelének ellenőrzése után ér be, időzítő nélkül
   expect((await win.localforage.getItem('lexi_stats')).japanese.globalStats.exams).toHaveLength(1);
 
@@ -186,7 +186,7 @@ it('Dolgozatok: lista, lobbi, beállítások, gyakorló és vizsga-mód, folytat
   expect(text(doc.querySelector('#exq-body .re-title'))).toBe('Hibáid újra');
   expect(text(doc.querySelector('#exq-body .ex-note'))).toBe('Most mindegyik megvan. A dolgozat eredménye ettől nem változik: ha javítanál rajta, írd meg újra.');
   expect(ja.globalStats.exams).toHaveLength(1);
-  expect(localStorage.getItem('lexi_exam_run')).toBeNull();
+  expect(localStorage.getItem('lexi_exam_run_t04')).toBeNull();
 
   // Vissza a dolgozathoz: a lobbiban a korábbi eredmény; a listában a legjobb
   api.examAgain();
@@ -221,7 +221,7 @@ it('Dolgozatok: lista, lobbi, beállítások, gyakorló és vizsga-mód, folytat
   expect(screen()).toBe('exam');
   expect(text(body.querySelector('.ex-resume-sub'))).toBe('2 / 30 kérdés megvan · 30:00 van hátra (vizsga-mód)');
   expect(text(cta())).toBe('Új kitöltés · 30 kérdés');
-  expect(JSON.parse(localStorage.getItem('lexi_exam_run'))).toMatchObject({ exam: 't04', examMode: true, leftMs: 30 * 60000 });
+  expect(JSON.parse(localStorage.getItem('lexi_exam_run_t04'))).toMatchObject({ exam: 't04', examMode: true, leftMs: 30 * 60000 });
   api.resumeExam();
   expect(screen()).toBe('examquiz');
   expect(R().items.map(it => it.key)).toEqual(runItems);
@@ -230,7 +230,7 @@ it('Dolgozatok: lista, lobbi, beállítások, gyakorló és vizsga-mód, folytat
 
   // A kör képernyőjét elhagyva (kilépés nélkül) is elmentődik
   api.showScreen('dashboard');
-  expect(JSON.parse(localStorage.getItem('lexi_exam_run')).results).toHaveLength(3);
+  expect(JSON.parse(localStorage.getItem('lexi_exam_run_t04')).results).toHaveLength(3);
   api.openExam('t04');
   expect(text(body.querySelector('.ex-resume-sub'))).toBe('3 / 30 kérdés megvan · 30:00 van hátra (vizsga-mód)');
   api.resumeExam();
@@ -250,7 +250,7 @@ it('Dolgozatok: lista, lobbi, beállítások, gyakorló és vizsga-mód, folytat
   expect(att2.correct).toBeLessThanOrEqual(3);
   expect(att2.wrong.filter(w => w.c === 'timeout')).toHaveLength(27);
   expect(ja.globalStats.path.steps.t04).toMatchObject({ best: 28 / 30, done: true });
-  expect(localStorage.getItem('lexi_exam_run')).toBeNull();
+  expect(localStorage.getItem('lexi_exam_run_t04')).toBeNull();
 
   // Új kitöltés, kilépés, eldobás
   api.examAgain();
@@ -260,7 +260,7 @@ it('Dolgozatok: lista, lobbi, beállítások, gyakorló és vizsga-mód, folytat
   expect(body.querySelector('.ex-resume')).not.toBeNull();
   api.discardExamRun();
   expect(body.querySelector('.ex-resume')).toBeNull();
-  expect(localStorage.getItem('lexi_exam_run')).toBeNull();
+  expect(localStorage.getItem('lexi_exam_run_t04')).toBeNull();
   expect(text(cta())).toBe('Kezdés · 30 kérdés');
 
   // Vissza: lobbi → lista → Modulok
