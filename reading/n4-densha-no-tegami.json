@@ -338,7 +338,8 @@
   "ひろと": "Hiroto (férfinév)",
   "山本": "Jamamoto (családnév)",
   "はじめまして": "Örvendek (bemutatkozáskor)",
-  "よろしくおねがいします": "Kérem, fogadjanak szívesen (bemutatkozáskor)"
+  "よろしくおねがいします": "Kérem, fogadjanak szívesen (bemutatkozáskor)",
+  "日": "nap (naptári nap)"
  },
  "vocab": {
   "words": {
@@ -549,10 +550,6 @@
    "ありがとう": {
     "l": 1,
     "hu": "köszönöm"
-   },
-   "ひ": {
-    "l": 20,
-    "hu": "tűz"
    },
    "かえり": {
     "l": 18,

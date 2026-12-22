@@ -7,6 +7,8 @@
 @gloss アンナ = Anna (női név)
 @gloss ゆい = Jui (női név)
 @gloss いつか = egyszer, valamikor (a jövőben)
+@gloss 今 = most
+@gloss 日 = nap (naptári nap)
 # c1 | 大学[だいがく]の一日[いちにち] | Egy nap az egyetemen
 p1: アンナ さん は ハンガリー の 学生[がくせい] です 。 今[いま] 、 日本[にほん] の 大学[だいがく] で 日本語[にほんご] を べんきょうしています{べんきょうする} 。
 = Anna magyar egyetemista. Most egy japán egyetemen tanul japánul.

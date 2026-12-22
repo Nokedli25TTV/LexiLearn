@@ -69,3 +69,5 @@ Az おこなう szókincsében a „végez, tart (rendezvényt)” jelentés is 
 Az n5-ame-no-hi címében is 日 áll, de a cím szavai nem kerülnek a szólistába.
 
 A V13.178 feltétele szerint a hat szöveg forrása, JSON-ja és rögzített kivonata nem változhat, ezért itt csak jelzem. Javaslat, külön döntésre: a három érintett szövegben (öt helyen) szómagyarázat a két szóhoz (a forrás, a JSON és a rögzített kivonat tudatosan változik), utána az ひ és az いま felvétele az UNTAUGHT_SENSES listára, hogy a build a jövőben magától jelezze.
+
+Javítva 2026-12-22-én, a V13.178 tartalmi kapuitól független feladatként, a fejlesztői ágon: mind az öt helyen szómagyarázat (今 = most, 日 = nap (naptári nap)), és az いま és az ひ felkerült az UNTAUGHT_SENSES listára. A szövegek, a fordítás és a kérdések nem változtak; a három szöveg forrásának, JSON-jának és indexének új kivonatát a tests/reading-data.test.js rögzíti.

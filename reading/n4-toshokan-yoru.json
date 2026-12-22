@@ -230,7 +230,8 @@
   }
  ],
  "gloss": {
-  "田中": "Tanaka (családnév)"
+  "田中": "Tanaka (családnév)",
+  "今": "most"
  },
  "vocab": {
   "words": {
@@ -261,10 +262,6 @@
    "なる": {
     "l": 18,
     "hu": "válik vmivé, lesz"
-   },
-   "いま": {
-    "l": 2,
-    "hu": "nappali"
    },
    "ゆうがた": {
     "l": 6,

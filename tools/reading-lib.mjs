@@ -59,7 +59,10 @@ export const LESSON_EXCEPTIONS = {
 export const UNTAUGHT_SENSES = {
   いつか: { taught: 'ötödike, öt nap (5. lecke)', untaught: 'egyszer, valamikor' },
   なくなる: { taught: 'eltűnik, megsemmisül (25. lecke)', untaught: 'meghal (亡くなる)' },
-  おく: { taught: 'letesz (21. lecke)', untaught: 'valaminek a belső, hátsó része (奥)' }
+  おく: { taught: 'letesz (21. lecke)', untaught: 'valaminek a belső, hátsó része (奥)' },
+  // V13.178: a szókincsben ezen a kanán csak egy másik szó van (居間, 火), a szólap annak a jelentését mutatná
+  いま: { taught: 'nappali (居間, 2. lecke)', untaught: 'most (今)' },
+  ひ: { taught: 'tűz (火, 20. lecke)', untaught: 'nap (日)' }
 };
 // szöveg-azonosító → { kana: indoklás }; jelenleg egyik szöveg sem használja a tanított jelentést
 export const SENSE_EXCEPTIONS = {};

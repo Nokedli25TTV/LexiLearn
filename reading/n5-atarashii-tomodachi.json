@@ -409,7 +409,9 @@
  "gloss": {
   "アンナ": "Anna (női név)",
   "ゆい": "Jui (női név)",
-  "いつか": "egyszer, valamikor (a jövőben)"
+  "いつか": "egyszer, valamikor (a jövőben)",
+  "今": "most",
+  "日": "nap (naptári nap)"
  },
  "vocab": {
   "words": {
@@ -420,10 +422,6 @@
    "がくせい": {
     "l": 1,
     "hu": "diák"
-   },
-   "いま": {
-    "l": 2,
-    "hu": "nappali"
    },
    "にほん": {
     "l": 1,
@@ -540,10 +538,6 @@
    "やすみ": {
     "l": 5,
     "hu": "pihenés, szünet"
-   },
-   "ひ": {
-    "l": 20,
-    "hu": "tűz"
    },
    "まち": {
     "l": 8,

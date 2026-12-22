@@ -8,6 +8,7 @@
 @gloss 山本 = Jamamoto (családnév)
 @gloss はじめまして = Örvendek (bemutatkozáskor)
 @gloss よろしくおねがいします = Kérem, fogadjanak szívesen (bemutatkozáskor)
+@gloss 日 = nap (naptári nap)
 # c1
 p1: 月曜日[げつようび] の 朝[あさ] 、 ひろと さん は いつも の 電車[でんしゃ] に のりました{のる} 。 電車[でんしゃ] は とても こんでいました{こむ} 。
 = Hétfő reggel Hiroto felszállt a szokásos vonatára. A vonat nagyon zsúfolt volt.

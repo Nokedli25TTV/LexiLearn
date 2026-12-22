@@ -5,6 +5,7 @@
 @titleHu A könyvtár este kilencig nyitva
 @lead Jövő hónaptól a városi könyvtár hétköznap este kilencig tart nyitva, és este egy csendes terem is használható.
 @gloss 田中 = Tanaka (családnév)
+@gloss 今 = most
 # c1
 p1: 来月[らいげつ] から 、 町[まち] の 図書館[としょかん] は 、 へいじつ は 夜[よる] 九時[くじ]{#} まで 開[あ]く こと に なりました{なる} 。
 = Jövő hónaptól a városi könyvtár hétköznap este kilencig tart nyitva.

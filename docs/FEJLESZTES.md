@@ -510,8 +510,11 @@ words, paras }], ks? }`; `h` a JSON kivonata, `ks` a kana nézet egyértelműsí
 kandzsi-adat JLPT-szintje szerint), az olvasat a kandzsi olvasataiból levezethető (vagy indokolt kivétel); a szó
 szintje az első kifejezett tanítási helyéé (Dekiru 1. könyv: N5, 2. könyv: N4; a JLPT-címke nem számít, és nem is
 törlődik); leckéhez nem rendelt szó csak szómagyarázattal vagy leckére hivatkozó kivétellel (`LESSON_EXCEPTIONS`)
-szerepelhet. A tanítottól eltérő jelentésű szónál (`UNTAUGHT_SENSES`: いつか, なくなる, おく) szómagyarázat vagy
-indokolt kivétel (`SENSE_EXCEPTIONS`) kell. A szómagyarázatok aránya a különböző tartalmi szavak legfeljebb 10%-a.
+szerepelhet. A tanítottól eltérő jelentésű szónál (`UNTAUGHT_SENSES`: いつか, なくなる, おく, いま, ひ) szómagyarázat vagy
+indokolt kivétel (`SENSE_EXCEPTIONS`) kell. A szómagyarázatok aránya a különböző tartalmi szavak legfeljebb 10%-a. Az いま és az ひ
+2026-12-22 óta van a listán: a szókincsben ezen a kanán csak a 居間 (nappali) és a 火 (tűz) áll, ezért a 今 (most) és a 日
+(nap) lapja a tomo, a tegami és a tosho szövegben, összesen öt helyen, a másik szó jelentését mutatta; azóta
+szómagyarázatot kapnak.
 Új szövegnél a `node tools/reading-senses.mjs` listáját (minden magyarázat nélküli szó a tanított jelentéseivel) kézzel
 át kell nézni. A pilot (szövegek, tanulói próbák, jelentések) a `4226c40` commitban, a `pilot-v176/` mappában maradt meg.
 

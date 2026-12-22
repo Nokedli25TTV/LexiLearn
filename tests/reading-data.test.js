@@ -27,19 +27,20 @@ const ctx = {}; vm.createContext(ctx);
 vm.runInContext(readFileSync(INDEX_FILE, 'utf8') + '\nthis.READING_INDEX = READING_INDEX;', ctx);
 const INDEX = ctx.READING_INDEX;
 
-// A jóváhagyott szövegek (a pilot FROZEN.sha256 listája, LF sorvéggel)
+// A jóváhagyott szövegek (a pilot FROZEN.sha256 listája, LF sorvéggel). 2026-12-22: a tomo, a tegami és a tosho kivonata
+// a 今 (most) és a 日 (nap) szómagyarázatával; a bekezdések, a fordítás és a kérdések változatlanok (lásd MEANING_FIX).
 const APPROVED = {
   'reading-src/1-n5-ame.txt': 'e9aeb2354839fdccf48b44ff34ece6980aa0b2229a7ba8030207149ec4b24593',
   'reading-src/2-n5-pan.txt': '37d0a6bbc0387efe9c9dac612e5060a2c99431829aca35639193693997db9379',
-  'reading-src/3-n5-tomo.txt': '590ff68ad04c6aa0a409f582c53692a587939928daf2c9f6ee6c264670ebe8db',
-  'reading-src/4-n4-tegami.txt': '74aaa347f7d2a5746af6351b1ce705abffdb23daa220ebb8fe9e34e8cea2d206',
-  'reading-src/5-n4-tosho.txt': '264132d0acaf3c80a4c341a610c375cff0dc87276fc2be9077b6864752b285ad',
+  'reading-src/3-n5-tomo.txt': '1ccdb8c8aace0e92fe90389e4dbcde85099afa7e63def169e0b50044d2c5536f',
+  'reading-src/4-n4-tegami.txt': 'df0eb51a36d3b2e87c972ee8b51ecfa9da9008a8bf9e4b9d8a87249ee44c661c',
+  'reading-src/5-n4-tosho.txt': 'cfd84ef7671a33e7335969b4c9e997bd5bcd95f7b659d91e9cd8302e34078598',
   'reading-src/6-n4-yama.txt': '9bb46183eb23a52737ad9d6c3bcec123c9f7625a74b2debc7d1f14cfe51fc48b',
-  'reading/n4-densha-no-tegami.json': 'fb7e1ae298be2cee81a8aec410026e498b112a60a769045942576223466e5cdb',
-  'reading/n4-toshokan-yoru.json': '2f70e35bec472397d851fef5535c8f7f32923936a0e41a5aeebcf7c3c0dd1e0b',
+  'reading/n4-densha-no-tegami.json': 'fb0411596e4ddf793f43c95eb6460195d17d9febc963193dc810456ae6d9521f',
+  'reading/n4-toshokan-yoru.json': 'd6068c3591e2857c92a080da522bd188f476de16a1c06d230894e92e11aa329e',
   'reading/n4-yama-no-ue-no-mise.json': '3de4e47b196a6e790af7a0fc0281f1a61d2aca7ad0bd3f695c81436000b5afe4',
   'reading/n5-ame-no-hi.json': 'c7e5556783e509c24210885afbe2093c8ba33e6e7a541f5d00f6ed0567e1d7d1',
-  'reading/n5-atarashii-tomodachi.json': '84810bfab5e8a653a618daf0be9b17716cc03b739c73c2bb8fb733177243d686',
+  'reading/n5-atarashii-tomodachi.json': 'af5dc888f0929a336af6d881763d1fc657575851ff7556a29c805e73b5c8466b',
   'reading/n5-pan-no-mise.json': '8753cf4441777aad9d7da0cf705f8c922af6f4866cdf21436bb05d09e37b4f92'
 };
 // V13.177: a kiegészítő réteg jóváhagyott tartalma (a felhasználó 2026-12-16-án véglegesnek fogadta el; LF sorvéggel)
@@ -52,22 +53,30 @@ const APPROVED_EXTRA = {
   'reading-src/extra/6-n4-yama.txt': '931369a4ae9d44a2e2f566f31a18c23c49a1b3aa064b07cd83dbd8814abb17bb'
 };
 // V13.178 (a felhasználó feltétele, 2026-12-17): a hat szöveg teljes JSON-ja (a kiegészítő réteggel), a szöveg kivonata
-// (h) és a fejezetek kérdéssorának kivonata (qh) a V13.177-es; a build bővítése ezeket nem érintheti.
+// (h) és a fejezetek kérdéssorának kivonata (qh) a V13.177-es; a build bővítése ezeket nem érintheti. 2026-12-22: a három
+// javított szövegnél (MEANING_FIX) a JSON és a h új, a qh változatlan, így a mentett kérdéseredmények érvényesek maradnak.
 const APPROVED_V177 = {
-  'reading/n4-densha-no-tegami.json': '7dc1df94e08835093b86834563abad7ff7bf153c845069f42683349bb6180590',
-  'reading/n4-toshokan-yoru.json': '32a19f90031e89ef9d572957c23b56083954c6f6f600dc96d4ffd24e1424cebe',
+  'reading/n4-densha-no-tegami.json': 'ebcc6daeb29da98f97512f5b3713cc84c95e1f080aaee4a12245b6fd081da171',
+  'reading/n4-toshokan-yoru.json': 'f0f879ba7582cee0f44c24b4690dbc2efb0d18473b25ccf413a7d6dfad09db40',
   'reading/n4-yama-no-ue-no-mise.json': 'e44c6f70889360b70f5b764c8e6695fcef5466343c06ab9468472bd247624e06',
   'reading/n5-ame-no-hi.json': '3c8ade297d0bf2f0aa6a09010c3f3d2e1e257f49f7425de3be8aac57fe06c591',
-  'reading/n5-atarashii-tomodachi.json': 'b85ecdf03b354b6f831dd5ef900b0e74ed26c4709b8967fbcfc333f3a5b43f44',
+  'reading/n5-atarashii-tomodachi.json': '5e5187890631ee55e85cd8a575154bdd1f8958f734d6097c269374b575b0d989',
   'reading/n5-pan-no-mise.json': '5d2e94525ec3880e06d8304de33f1b97501b0c1891d6bf3531917c5d91572ae6'
 };
 const APPROVED_INDEX_V177 = {
   'n5-ame-no-hi': { h: 'c22eb1a70a', qh: ['cffe29a15f'] },
   'n5-pan-no-mise': { h: 'e20c697df3', qh: ['1ecb9320f9'] },
-  'n5-atarashii-tomodachi': { h: '930d612653', qh: ['31c1cb3df6', 'f3c66dcbd3'] },
-  'n4-densha-no-tegami': { h: '0d40f3a398', qh: ['bd51057a3c'] },
-  'n4-toshokan-yoru': { h: '2b02edacd9', qh: ['4aa1944982'] },
+  'n5-atarashii-tomodachi': { h: '8c898a510b', qh: ['31c1cb3df6', 'f3c66dcbd3'] },
+  'n4-densha-no-tegami': { h: '2b605f7c9c', qh: ['bd51057a3c'] },
+  'n4-toshokan-yoru': { h: '42452b4b97', qh: ['4aa1944982'] },
   'n4-yama-no-ue-no-mise': { h: '3c8759c528', qh: ['29e113c508', '8b9ac67982', 'c942aca500'] }
+};
+// 2026-12-22: öt helyen a szólap más szó jelentését mutatta (居間 nappali, 火 tűz), mert a szókincsben ezen a kanán csak az
+// van. A javítás szómagyarázat; a bekezdések és a fordítás kivonata a javítás előtti (V13.177).
+const MEANING_FIX = {
+  'n5-atarashii-tomodachi': { chapters: '97b430cbbf57ff105fbcf046cf012301e16f05a5b9904bcda8cabadf1a93b0ab', at: [['c1/p1', '今', 'most'], ['c2/p1', '日', 'nap (naptári nap)']] },
+  'n4-densha-no-tegami': { chapters: '4b37f420fdbc8f6bd334fccd12afe178a59b9c5903e779dde38a9374e1ecc70d', at: [['c1/p9', '日', 'nap (naptári nap)']] },
+  'n4-toshokan-yoru': { chapters: '1c28c633da3696ee22736a73a4607d0de8122c162a26d9d12a338f4207c4d823', at: [['c1/p2', '今', 'most'], ['c1/p6', '今', 'most']] }
 };
 const EXTRA_KEYS = ['vocab', 'notes', 'questions'];
 const stripExtra = text => { const t = JSON.parse(text); for (const k of EXTRA_KEYS) delete t[k]; return jsonText(t); };
@@ -91,13 +100,26 @@ describe('olvasmányok: a szövegek', () => {
     for (const { t } of items) expect(Object.keys(t).slice(-3), t.id).toEqual(EXTRA_KEYS);
   });
 
-  it('V13.178: a hat szöveg teljes JSON-ja, szövegkivonata és kérdéskivonatai a V13.177-esek', () => {
+  it('V13.178: a hat szöveg teljes JSON-ja, szövegkivonata és kérdéskivonatai a rögzítettek', () => {
     const old = Object.keys(APPROVED_V177);
     expect(Object.fromEntries(old.map(f => [f, sha(read(f))]))).toEqual(APPROVED_V177);
     for (const [id, v] of Object.entries(APPROVED_INDEX_V177)) {
       const e = INDEX.find(x => x.id === id);
       expect({ h: e.h, qh: e.ch.map(c => c.qh) }, id).toEqual(v);
     }
+  });
+
+  it('a 今 és a 日 mind az öt helyen a helyes jelentést kapja, a szöveg és a fordítás változatlan', () => {
+    const found = [];
+    for (const { t } of items) {
+      for (const c of t.chapters) for (const p of c.paras) for (const u of p.w) {
+        const s = surf(u);
+        if (['今', '日'].includes(kanjiView(s))) found.push([t.id, `${c.id}/${p.id}`, kanjiView(s), t.gloss?.[kanjiView(s)]]);
+      }
+      expect(Object.keys(t.vocab.words).filter(k => k === 'いま' || k === 'ひ'), t.id).toEqual([]);
+    }
+    expect(found).toEqual(Object.entries(MEANING_FIX).flatMap(([id, v]) => v.at.map(a => [id, ...a])));
+    for (const [id, v] of Object.entries(MEANING_FIX)) expect(sha(JSON.stringify(items.find(x => x.t.id === id).t.chapters)), id).toBe(v.chapters);
   });
 
   it('a kiegészítő réteg forrása a jóváhagyott (V13.177)', () => {
@@ -239,15 +261,15 @@ describe('olvasmányok: a szint szabályai', () => {
     expect(vocabLevel('みず')).toBeFalsy();
   });
 
-  it('a nem tanított jelentések listája: いつか, なくなる, おく; kivétel jelenleg nincs', () => {
-    expect(Object.keys(UNTAUGHT_SENSES).sort()).toEqual(['いつか', 'おく', 'なくなる']);
+  it('a nem tanított jelentések listája: いつか, なくなる, おく, いま, ひ; kivétel jelenleg nincs', () => {
+    expect(Object.keys(UNTAUGHT_SENSES).sort()).toEqual(['いつか', 'いま', 'おく', 'なくなる', 'ひ']);
     expect(SENSE_EXCEPTIONS).toEqual({});
   });
 
-  it('a szűrőlista: a három szó szómagyarázattal kikerült belőle', () => {
+  it('a szűrőlista: az öt szó szómagyarázattal kikerült belőle', () => {
     const list = senseList();
     expect(list.filter(l => l.startsWith('c')).length).toBeGreaterThan(300);
-    for (const w of ['いつか', 'なくなる', 'おく']) expect(list.some(l => l.includes(`→${w}  ::`)), w).toBe(false);
+    for (const w of ['いつか', 'なくなる', 'おく', 'いま', 'ひ']) expect(list.some(l => l.includes(`→${w}  ::`)), w).toBe(false);
   });
 });
 
@@ -267,7 +289,9 @@ describe('olvasmányok: az ellenőrzés jelzi a hibákat (mutációs próba)', (
     'hiányzó fordítás': t => { t.chapters[0].paras[2].hu = ''; },
     'rossz műfaj': t => { t.type = 'poem'; },
     'túl sok szómagyarázat': t => { t.gloss = { ...t.gloss, かさ: 'esernyő', えき: 'állomás', あさ: 'reggel', まど: 'ablak' }; },
-    'nem tanított jelentés szómagyarázat nélkül (おく, yama)': () => { const t = yama(); delete t.gloss['おく']; return t; }
+    'nem tanított jelentés szómagyarázat nélkül (おく, yama)': () => { const t = yama(); delete t.gloss['おく']; return t; },
+    '今 szómagyarázat nélkül (a szólap: nappali)': () => { const t = JSON.parse(read('reading/n4-toshokan-yoru.json')); delete t.gloss['今']; return t; },
+    '日 szómagyarázat nélkül (a szólap: tűz)': () => { const t = JSON.parse(read('reading/n4-densha-no-tegami.json')); delete t.gloss['日']; return t; }
   };
   for (const [name, fn] of Object.entries(errorCases)) {
     it(`jelzi: ${name}`, () => {
