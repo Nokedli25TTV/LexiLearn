@@ -57,7 +57,7 @@ kap (`tests/reading-coverage-app.test.js`).
 | Szöveg | 6. lecke | 12. lecke | 24. lecke | 48. lecke | minden kártya |
 |---|---|---|---|---|---|
 | Az első diákmunkám | 35 / 36 | 50 / 56 | 80 / 84 | 90 / 91 | 98 / 97 |
-| Étkezés Japánban | 31 / 25 | 54 / 48 | 80 / 73 | 85 / 81 | 91 / 90 |
+| Étkezés Japánban | 31 / 25 | 54 / 49 | 80 / 74 | 85 / 83 | 91 / 91 |
 | Egy elrontott utazás | 43 / 44 | 75 / 72 | 88 / 86 | 91 / 88 | 97 / 97 |
 
 Az étkezési szöveg a legnehezebb: a 48. lecke után is minden hetedik tartalmi szóelőfordulás ismeretlen, mert a téma saját szavai

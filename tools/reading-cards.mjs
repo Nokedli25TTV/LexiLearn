@@ -69,12 +69,14 @@ export function wordKinds(t) {
   return out;
 }
 
-/* A számolandó szavak a fedettséghez: [{ id, key, n }], az első előfordulás sorrendjében */
+/* A számolandó szavak a fedettséghez: [{ id, key, n }], az első előfordulás sorrendjében. A kártyához nem köthető,
+   szómagyarázatos szót a magyarázata azonosítja: a ragozott alakjai (立てて, 立てないように) egy szó, a külön írásmóddal
+   magyarázott 今 és 日 pedig külön szó marad. */
 export function contentWords(t) {
   const map = new Map();
   for (const w of wordKinds(t)) {
     if (!['card', 'gloss', 'nocard'].includes(w.kind)) continue;
-    const key = w.id ?? `${w.lemma}|${w.kind === 'gloss' ? w.form : ''}`;
+    const key = w.id ?? `${w.lemma}|${w.kind === 'gloss' ? (t.gloss[w.form] ? w.form : w.lemma) : ''}`;
     if (map.has(key)) map.get(key).n++;
     else map.set(key, { id: w.id, key: w.id ? w.lemma : key, n: 1 });
   }

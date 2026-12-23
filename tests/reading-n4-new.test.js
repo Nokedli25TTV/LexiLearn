@@ -74,6 +74,13 @@ describe('szókártyák és fedettség', () => {
     for (const { t } of items) expect(DOC, t.id).toContain(`| ${t.titleHu} | ${row(t).join(' | ')} |`);
   });
 
+  it('a különböző szavak száma az ellenőrzőé: a 立てる ragozott alakjai egy szónak számítanak', () => {
+    for (const x of all) expect(contentWords(x.t).length, x.t.id).toBe(Number(/(\d+) különböző tartalmi szó/.exec(x.check.notes.join())[1]));
+    const forms = new Set(wordKinds(text(MEAL)).filter(w => w.lemma === 'たてる').map(w => w.form));
+    expect(forms.size).toBeGreaterThan(1);
+    expect(contentWords(text(MEAL)).filter(w => w.key.startsWith('たてる')).map(w => [w.id, w.n])).toEqual([[null, wordKinds(text(MEAL)).filter(w => w.lemma === 'たてる').length]]);
+  });
+
   it('a 今 nem kapja meg a nappali, a 立てる az épít kártyáját: ezért mindig ismeretlenek', () => {
     const blocked = items.flatMap(x => collisions(x.t).filter(c => c.kind === 'blocked').map(c => `${x.t.id} ${c.lemma}`));
     expect(blocked.sort()).toEqual([`${MEAL} いま`, `${MEAL} たてる`, `${TRIP} いま`].sort());
