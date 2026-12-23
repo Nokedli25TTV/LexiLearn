@@ -1,9 +1,10 @@
 // @vitest-environment node
 // V13.178: az N3 próbavizsga kérdésbankja (n3/bank.json; docs/N3-PROBAVIZSGA.md, V2). Itt ellenőrizzük, hogy:
 //  - minden kérdés átmegy a gépi ellenőrzőn (tools/check-n3.mjs), és a fájl kötött alakú (egy kérdés egy sor);
-//  - az A adag (szókincs) egy teljes vizsgarészhez elég: típusonként a kellő darab, minden célszó más;
-//  - minden kérdésnek van sora az átnézési jegyzőkönyvben (docs/N3-ATNEZES-A.md), a mostani szövegéről, és a kulcs
-//    nélküli újramegoldás válasza a kulcs: módosított kérdés új átnézés nélkül nem maradhat a bankban;
+//  - az A adag (szókincs) és a B adag (nyelvtan) egy-egy teljes vizsgarészhez elég: típusonként a kellő darab, minden
+//    célszó és minden célszerkezet más;
+//  - minden kérdésnek van sora az adagja átnézési jegyzőkönyvében (docs/N3-ATNEZES-A.md, -B.md), a mostani szövegéről,
+//    és a kulcs nélküli újramegoldás válasza a kulcs: módosított kérdés új átnézés nélkül nem maradhat a bankban;
 //  - az ellenőrző tényleg jelez: szándékosan elrontott kérdések, egyenként (mutációs próba);
 //  - a feladatlap nem árulja el a kulcsot, és a parancs hibánál 1-es kóddal lép ki.
 import { afterAll, describe, expect, it } from 'vitest';
@@ -12,11 +13,12 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BANK_FILE, TYPES, bankText, checkBank, fingerprint, loadBank, optionsOf, sheet, sheetOptions } from '../tools/check-n3.mjs';
+import { BANK_FILE, SLOTS, TYPES, bankText, checkBank, fingerprint, loadBank, optionsOf, sentencesOf, sheet, sheetOptions } from '../tools/check-n3.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const bank = loadBank();
 const byId = new Map(bank.items.map(q => [q.id, q]));
+const isGrammar = q => !!TYPES[q.type].grammar;
 
 describe('a kérdésbank', () => {
   it('minden kérdés átmegy a gépi ellenőrzőn', () => {
@@ -27,11 +29,20 @@ describe('a kérdésbank', () => {
     expect(readFileSync(BANK_FILE, 'utf8')).toBe(bankText(bank));
   });
 
-  it('A adag: típusonként a vizsga darabszáma (8, 6, 11, 5, 5), és 35 különböző célszó', () => {
+  it('típusonként a vizsga darabszáma: A adag 8, 6, 11, 5, 5, B adag 13, 5, 5', () => {
     const { counts } = checkBank(bank);
-    expect(counts).toEqual({ kanji_read: 8, orthography: 6, context: 11, paraphrase: 5, usage: 5 });
+    expect(counts).toEqual({ kanji_read: 8, orthography: 6, context: 11, paraphrase: 5, usage: 5, grammar_form: 13, grammar_order: 5, grammar_text: 5 });
     for (const [t, { n }] of Object.entries(TYPES)) expect(counts[t], t).toBe(n);
-    expect(new Set(bank.items.map(q => q.src)).size).toBe(35);
+  });
+
+  it('35 különböző célszó és 23 különböző célszerkezet', () => {
+    expect(new Set(bank.items.filter(q => !isGrammar(q)).map(q => q.src)).size).toBe(35);
+    expect(new Set(bank.items.filter(isGrammar).map(q => q.src)).size).toBe(23);
+  });
+
+  it('B adag: egy szöveg, öt hiánnyal', () => {
+    expect(bank.texts.map(t => t.id)).toEqual(['n3-gt-001']);
+    expect(bank.items.filter(q => q.text === 'n3-gt-001').map(q => q.id)).toEqual([1, 2, 3, 4, 5].map(n => `n3-gt-001-${n}`));
   });
 
   it('minden kérdés állapota lektoralatlan, amíg anyanyelvi lektor nem látta', () => {
@@ -39,17 +50,18 @@ describe('a kérdésbank', () => {
   });
 });
 
-describe('az átnézési jegyzőkönyv (docs/N3-ATNEZES-A.md)', () => {
-  const rows = readFileSync(path.join(ROOT, 'docs', 'N3-ATNEZES-A.md'), 'utf8').split('\n')
-    .map(l => l.match(/^\| (n3-[a-z]{2}-\d{3}) \| `([0-9a-f]{8})` \| (.+?) \|/)).filter(Boolean)
+describe('az átnézési jegyzőkönyvek (docs/N3-ATNEZES-A.md, docs/N3-ATNEZES-B.md)', () => {
+  const rowsOf = file => readFileSync(path.join(ROOT, 'docs', file), 'utf8').split('\n')
+    .map(l => l.match(/^\| (n3-[a-z]{2}-\d{3}(?:-\d)?) \| `([0-9a-f]{8})` \| (.+?) \|/)).filter(Boolean)
     .map(([, id, print, answer]) => ({ id, print, answer }));
 
-  it('minden kérdésnek pontosan egy sora van', () => {
-    expect(rows.map(r => r.id).sort()).toEqual([...byId.keys()].sort());
-  });
-
-  it('a sor a kérdés mostani szövegéről szól, és az újramegoldás válasza a kulcs', () => {
-    expect(rows.map(r => `${r.id} ${r.print} ${r.answer}`)).toEqual(rows.map(r => `${r.id} ${fingerprint(byId.get(r.id))} ${byId.get(r.id).a}`));
+  it.each([
+    ['N3-ATNEZES-A.md', q => !isGrammar(q)],
+    ['N3-ATNEZES-B.md', isGrammar]
+  ])('%s: az adag minden kérdésének pontosan egy sora van, a mostani szövegéről, és az újramegoldás válasza a kulcs', (file, mine) => {
+    const rows = rowsOf(file);
+    expect(rows.map(r => r.id).sort()).toEqual(bank.items.filter(mine).map(q => q.id).sort());
+    expect(rows.map(r => `${r.id} ${r.print} ${r.answer}`)).toEqual(rows.map(r => `${r.id} ${fingerprint(byId.get(r.id), bank.texts)} ${byId.get(r.id).a}`));
   });
 
   it('az ujjlenyomat a kérdés, a kulcs és a rossz válaszok bármely változására más lesz, a magyarázatéra nem', () => {
@@ -58,6 +70,16 @@ describe('az átnézési jegyzőkönyv (docs/N3-ATNEZES-A.md)', () => {
     expect(fingerprint({ ...q, a: 'びょうどー' })).not.toBe(print);
     expect(fingerprint({ ...q, wrong: [...q.wrong].reverse() })).not.toBe(print);
     expect(fingerprint({ ...q, hu: 'Más fordítás.' })).toBe(print);
+  });
+
+  it('a sorrend és a szöveg változására is más lesz az ujjlenyomat, a szöveg fordításáéra nem', () => {
+    const o = byId.get('n3-go-001'), t = byId.get('n3-gt-001-2');
+    const texts = change => { const copy = structuredClone(bank.texts); change(copy[0]); return copy; };
+    const print = fingerprint(t, bank.texts);
+    expect(fingerprint({ ...o, order: [...o.order].reverse() })).not.toBe(fingerprint(o));
+    expect(fingerprint(t, texts(x => { x.title = '道'; }))).not.toBe(print);
+    expect(fingerprint(t, texts(x => { x.text.at(-1).jp = x.text.at(-1).jp.replace('からです', 'のです'); }))).not.toBe(print);
+    expect(fingerprint(t, texts(x => { x.text[0].hu = 'Más fordítás.'; }))).toBe(print);
   });
 });
 
@@ -77,7 +99,7 @@ describe('az ellenőrző elkapja a hibát', () => {
     // alak
     ['hiányzó mező', 'n3-kr-001', q => { delete q.whyNot; }, /a mezők sora nem/],
     ['ismeretlen mező', 'n3-kr-001', q => { q.megjegyzes = 'x'; }, /a mezők sora nem/],
-    ['ismeretlen feladattípus', 'n3-kr-001', set({ type: 'grammar_form' }), /ismeretlen feladattípus: grammar_form/],
+    ['ismeretlen feladattípus', 'n3-kr-001', set({ type: 'read_short' }), /ismeretlen feladattípus: read_short/],
     ['két rossz válasz', 'n3-kr-001', q => { q.wrong.pop(); }, /pontosan három elem kell: wrong/],
     ['két indoklás', 'n3-kr-001', q => { q.whyNot.pop(); }, /pontosan három elem kell: whyNot/],
     ['üres fordítás', 'n3-kr-001', set({ hu: '' }), /üres vagy hibás szöveg \(hu\)/],
@@ -142,7 +164,33 @@ describe('az ellenőrző elkapja a hibát', () => {
     ['az olvasat furiganában látszik', 'n3-pa-001', set({ jp: '{突然}、だれの意見も平等[びょうどう]に聞くことになった。' }), /n3-kr-001: a megoldása \(びょうどう\) látszik itt: n3-pa-001/],
     ['az olvasat kanával látszik', 'n3-us-003', q => { q.wrong[0] = 'このりんごは{x}'.replace('{x}', 'ぐうぜん、外国の出身で、とてもおいしい。'); }, /n3-kr-005: a megoldása \(ぐうぜん\) látszik itt: n3-us-003/],
     ['az írásmód látszik', 'n3-ct-010', jp('外が', '太陽が見えなくなり、外が'), /n3-or-001: a megoldása \(太陽\) látszik itt: n3-ct-010/],
-    ['a szótári alak írásmódja látszik', 'n3-us-004', q => { q.a = q.a.replace('仕事のこと', '転ぶこと'); }, /n3-or-006: a megoldása \(転んで\) látszik itt: n3-us-004/]
+    ['a szótári alak írásmódja látszik', 'n3-us-004', q => { q.a = q.a.replace('仕事のこと', '転ぶこと'); }, /n3-or-006: a megoldása \(転んで\) látszik itt: n3-us-004/],
+    ['az olvasat a nyelvtani részben látszik', 'n3-gf-012', jp('に高校', 'に、ぐうぜん高校'), /n3-kr-005: a megoldása \(ぐうぜん\) látszik itt: n3-gf-012/],
+    // nyelvtan: a célszerkezet
+    ['nem létező célszerkezet', 'n3-gf-001', set({ src: 'ido:～たびごとに' }), /a célszerkezet nincs a grammar_n3\.js-ben/],
+    ['a célszerkezet más témakörben', 'n3-gf-001', set({ src: 'wake:～たびに' }), /a célszerkezet nincs a grammar_n3\.js-ben/],
+    ['hibás nyelvtani kulcs', 'n3-gf-001', q => { [q.a, q.wrong[0]] = [q.wrong[0], q.a]; }, /a célszerkezet nincs a kitöltött mondatban: ido:～たびに/],
+    ['hibás kulcs a szövegben', 'n3-gt-001-4', q => { [q.a, q.wrong[0]] = [q.wrong[0], q.a]; }, /a célszerkezet nincs a kitöltött mondatban: wake:～わけではない/],
+    ['N4-es célszerkezet', 'n3-gf-001', set({ level: 'N4' }), /a célszerkezet szintje csak N3 lehet: N4/],
+    ['ugyanaz a célszerkezet két nyelvtani típusban', 'n3-go-004', q => { Object.assign(q, { src: 'ido:～たびに' }); }, /ugyanez a célszerkezet már szerepel \(n3-gf-001\)/],
+    // nyelvtan: a hiányzó alak
+    ['nincs hiány a nyelvtani mondatban', 'n3-gf-001', jp('（　　）', ''), /pontosan egy hiány kell/],
+    ['a párbeszéd második fele nincs lezárva', 'n3-gf-002', jp('んだ。」', 'んだ。'), /a párbeszéd alakja/],
+    ['a párbeszédben nincs megjelölve a beszélő', 'n3-gf-002', jp(' B「', ' 「'), /a párbeszéd alakja/],
+    ['túl hosszú párbeszéd', 'n3-gf-002', jp('大事な', 'どうしても出なければならない大事な'), /a mondat hossza \d+ jel, 20–50 kell/],
+    // nyelvtan: mondat-összeállítás
+    ['három hely', 'n3-go-001', jp(' ＿＿ ＿＿ ★ ＿＿ ', ' ＿＿ ★ ＿＿ '), /pontosan négy hely kell, a harmadik a ★/],
+    ['a ★ a második helyen', 'n3-go-001', jp(' ＿＿ ＿＿ ★ ＿＿ ', ' ＿＿ ★ ＿＿ ＿＿ '), /pontosan négy hely kell, a harmadik a ★/],
+    ['két ★', 'n3-go-001', jp('。', '★。'), /pontosan négy hely kell, a harmadik a ★/],
+    ['három darab a sorrendben', 'n3-go-001', q => { q.order.pop(); }, /pontosan négy darab kell: order/],
+    ['a sorrend darabja nem válasz', 'n3-go-001', q => { q.order[0] = '名字を'; }, /a sorrend négy darabja nem a négy válasz/],
+    ['a kulcs nem a ★ helyére kerül', 'n3-go-001', q => { [q.order[1], q.order[2]] = [q.order[2], q.order[1]]; }, /a ★ helyén a sorrend szerint nem a kulcs áll: 間違えられる \/ ことほど/],
+    ['két mondat egy feladatban', 'n3-go-001', jp('私にとって、', '困った。'), /a feladat egyetlen mondat legyen/],
+    ['a sorrend mezője hiányzik', 'n3-go-001', q => { delete q.order; }, /a mezők sora nem/],
+    // nyelvtan: a szöveg kérdése
+    ['nem létező szöveg', 'n3-gt-001-1', set({ text: 'n3-gt-009' }), /nincs ilyen szöveg: n3-gt-009/],
+    ['hiányszám nélküli azonosító', 'n3-gt-001-1', set({ id: 'n3-gt-001' }), /az azonosító nem n3-gt-000-1 alakú/],
+    ['hatodik hiány', 'n3-gt-001-5', set({ id: 'n3-gt-001-6' }), /a szövegnek 5 kérdése legyen/]
   ];
   it.each(CASES)('%s', (_name, id, change, message) => {
     expect(broken(id, change).join('\n')).toMatch(message);
@@ -158,10 +206,43 @@ describe('az ellenőrző elkapja a hibát', () => {
     expect(checkBank(two).errors.join('\n')).toMatch(/túl sok N4-es célszó \(paraphrase\): 2 \/ 5/);
   });
 
-  it('szöveg, hanganyag és más felső szintű alak hiba, amíg nincs rá szabály', () => {
-    expect(checkBank({ ...bank, texts: [{ id: 'n3-rs-001' }] }).errors).toEqual(['bank: szöveghez és hanganyaghoz még nincs ellenőrző szabály']);
+  // A szöveg módosítva, a kérdések érintetlenek
+  const T = 'n3-gt-001';
+  const TEXT_CASES = [
+    ['hiányzó mező', t => { delete t.titleHu; }, /a szöveg mezőinek sora nem/],
+    ['ismeretlen mező egy mondatban', t => { t.text[0].ro = 'x'; }, /egy mondat mezői/],
+    ['a bekezdés jele nem true', t => { t.text[2].par = 1; }, /egy mondat mezői/],
+    ['üres szöveg', t => { t.text = []; }, /a szöveg üres/],
+    ['felcserélt hiányok', t => { t.text = [...t.text].reverse(); }, /a hiányok sorban, egyszer-egyszer kellenek/],
+    ['kétszer ugyanaz a hiány', t => { t.text[0].jp = `（１）${t.text[0].jp}`; }, /a hiányok sorban, egyszer-egyszer kellenek/],
+    ['számozatlan hiány', t => { t.text[0].jp = `（　　）${t.text[0].jp}`; }, /a hiányok sorban, egyszer-egyszer kellenek/],
+    ['túl rövid szöveg', t => { t.text = t.text.filter(p => /[１-５]/.test(p.jp)); }, /a szöveg hossza \d+ jel, 300–400 kell/],
+    ['túl hosszú szöveg', t => { t.text[0].jp = t.text[0].jp.replace('。', 'が、それでも道に迷うことがよくありました。'); }, /a szöveg hossza \d+ jel, 300–400 kell/],
+    ['N3 fölötti kandzsi furigana nélkül', t => { t.text = t.text.map(p => ({ ...p, jp: p.jp.replace('[れきし]', '') })); }, /N3 fölötti kandzsi furigana nélkül: 歴/],
+    ['rossz furigana', t => { t.text = t.text.map(p => ({ ...p, jp: p.jp.replace('れきし', 'れくし') })); }, /a furigana nem vezethető le: 歴史\[れくし\]/],
+    ['mondatvég nélkül', t => { t.text[0].jp = t.text[0].jp.slice(0, -1); }, /nem 。 vagy ？ jellel zárul/],
+    ['felkiáltójel a fordításban', t => { t.text[0].hu = 'Eltévedtem!'; }, /gondolatjel, felkiáltójel vagy emodzsi/],
+    ['japán szó a fordításban', t => { t.text[0].hu = 'A 地図 hasznos.'; }, /tisztán magyar mondat legyen/],
+    ['szómagyarázat szabály nélkül', t => { t.words = ['道']; }, /a szómagyarázatnak \(words\) még nincs ellenőrző szabálya/],
+    ['másfajta szöveg', t => { t.id = 'n3-rs-001'; }, /ilyen szöveghez még nincs ellenőrző szabály/]
+  ];
+  it.each(TEXT_CASES)('a szövegben: %s', (_name, change, message) => {
+    const copy = structuredClone(bank);
+    change(copy.texts[0]);
+    expect(checkBank(copy).errors.join('\n')).toMatch(message);
+  });
+
+  it('szöveg kérdés nélkül, kérdés szöveg nélkül, ismétlődő szöveg', () => {
+    const errors = change => { const copy = structuredClone(bank); change(copy); return checkBank(copy).errors.join('\n'); };
+    expect(errors(b => { b.items = b.items.filter(q => q.text !== T || q.id.endsWith('1')); })).toMatch(/n3-gt-001: a szövegnek 5 kérdése legyen/);
+    expect(errors(b => { b.texts = []; })).toMatch(/n3-gt-001-1: nincs ilyen szöveg: n3-gt-001/);
+    expect(errors(b => { b.texts.push(b.texts[0]); })).toMatch(/n3-gt-001: ismétlődő azonosító/);
+  });
+
+  it('hanganyag és más felső szintű alak hiba, amíg nincs rá szabály', () => {
+    expect(checkBank({ ...bank, audio: [{ id: 'n3-lt-001' }] }).errors).toEqual(['bank: hanganyaghoz még nincs ellenőrző szabály']);
     expect(checkBank({ items: bank.items }).errors).toEqual(['bank: a felső szint három lista: items, texts, audio']);
-    expect(checkBank({ ...bank, items: [null] }).errors).toEqual(['1. kérdés: nem kérdés']);
+    expect(checkBank({ ...bank, items: [null], texts: [] }).errors).toEqual(['1. kérdés: nem kérdés']);
   });
 });
 
@@ -171,15 +252,24 @@ describe('a feladatlap és a parancs', () => {
   const run = (...args) => spawnSync(process.execPath, [path.join(ROOT, 'tools', 'check-n3.mjs'), ...args], { encoding: 'utf8' });
 
   it('a feladatlapon minden válasz ott van, a kulcs nincs megjelölve és nem mindig ugyanott áll', () => {
-    const text = sheet(bank.items);
+    const text = sheet(bank);
     const places = new Set();
     for (const q of bank.items) {
       expect([...sheetOptions(q)].sort()).toEqual([...optionsOf(q)].sort());
       places.add(sheetOptions(q).indexOf(q.a));
-      expect(text).not.toContain(q.hu);
+      if (q.hu) expect(text).not.toContain(q.hu);
       expect(text).not.toContain(q.why);
+      if (q.order) for (const s of sentencesOf(q)) expect(text).not.toContain(s);
     }
     expect([...places].sort()).toEqual([0, 1, 2, 3]);
+  });
+
+  it('a feladatlapon a szöveg egyszer áll, az első kérdése előtt, a mondat-összeállításban négy hely van', () => {
+    const text = sheet(bank);
+    const { title, text: [first] } = bank.texts[0];
+    expect(text.split(first.jp)).toHaveLength(2);
+    expect(text.indexOf(`n3-gt-001  ${title}`)).toBeLessThan(text.indexOf('n3-gt-001-1  （１）'));
+    expect(text.split(SLOTS)).toHaveLength(6);
   });
 
   it('hibátlan banknál 0, hibásnál 1 a kilépési kód, és a hiba olvasható', () => {
@@ -187,10 +277,10 @@ describe('a feladatlap és a parancs', () => {
     expect([ok.status, ok.stderr]).toEqual([0, '']);
     expect(ok.stdout).toContain('hiba: 0');
     const file = path.join(tmp, 'bank.json');
-    writeFileSync(file, bankText({ ...bank, items: [{ ...bank.items[0], hu: 'Hiba!' }] }));
+    writeFileSync(file, bankText({ ...bank, items: [{ ...bank.items[0], hu: 'Hiba!' }], texts: [] }));
     const bad = run(file);
     expect(bad.status).toBe(1);
     expect(bad.stderr).toContain('HIBA  n3-kr-001: gondolatjel, felkiáltójel vagy emodzsi: Hiba!');
-    expect(run('--feladatlap').stdout.trim()).toBe(sheet(bank.items));
+    expect(run('--feladatlap').stdout.trim()).toBe(sheet(bank));
   });
 });

@@ -1,8 +1,9 @@
 # N3 próbavizsga: specifikáció és adat-audit (V1)
 
-Állapot: 2026-12-22. A felmérés a fejlesztői ág `c3571f3` állapotán készült. A terv elfogadva, a 10. fejezet hibái
-kijavítva. A V2-ből az A adag első sora kész: 35 szókincskérdés, gépi ellenőrzővel és átnézési jegyzőkönyvvel, lektorálatlanul.
-A B, a C és a D adag hátravan, az N3 vizsga kódja (V3) még nem kezdődött el, az app a kérdésbankot még nem tölti be.
+Állapot: 2026-12-23. A felmérés a fejlesztői ág `c3571f3` állapotán készült. A terv elfogadva, a 10. fejezet hibái
+kijavítva. A V2-ből az A és a B adag első sora kész: 35 szókincs- és 23 nyelvtani kérdés, gépi ellenőrzővel és átnézési
+jegyzőkönyvekkel, lektorálatlanul, ideiglenes nehézséggel. A C és a D adag hátravan, az N3 vizsga kódja (V3) még nem kezdődött
+el, az app a kérdésbankot még nem tölti be.
 
 A darabszámok a repó adataiból mért értékek. A mintakérdéseket egy próbagenerátor állította össze (nem került a repóba), és
 kézzel, egyenként értékeltük őket. Anyanyelvi lektor nem látta sem a mintát, sem az értékelést.
@@ -129,7 +130,8 @@ Ezért a generátor csak jelöltlistát ad. A bankba kizárólag egyenként átn
 | D. Hallás | 13–17. típus, 28 hanganyag | 28 kérdés | 84 |
 | **Összesen** | | **102** | **306 (27 szöveg, 84 hanganyag)** |
 
-**Kész:** az A adag első sora, 35 kérdés (`n3/bank.json`, átnézve: [N3-ATNEZES-A.md](N3-ATNEZES-A.md)).
+**Kész** (`n3/bank.json`): az A adag első sora, 35 kérdés (átnézve: [N3-ATNEZES-A.md](N3-ATNEZES-A.md)), és a B adag első sora,
+23 kérdés (átnézve: [N3-ATNEZES-B.md](N3-ATNEZES-B.md)).
 
 Egy kérdéssorral a vizsga már kipróbálható, de minden kitöltés ugyanazokból a kérdésekből áll, csak más sorrendű válaszokkal.
 Véletlen összeállítás a második és a harmadik sorral lesz: három sornál két kitöltés átlagosan a kérdések harmadában egyezik.
@@ -144,8 +146,8 @@ Véletlen összeállítás a második és a harmadik sorral lesz: három sornál
 | 4 | mondat, az aláhúzott kifejezés legközelebbi jelentése | 4 | 15–35 jel | behelyettesítve más értelmű mondatot adnak |
 | 5 | egy szó, négy teljes mondat | 4 | 20–40 jel mondatonként | mindhárom rossz mondat a szó egy tipikus félreértése, nem értelmetlenség |
 | 6 | mondat vagy rövid párbeszéd egy hiánnyal | 4 | 20–50 jel | azonos kapcsolódású alakok: a jelentés dönt, nem az, hogy be sem köthető |
-| 7 | mondat négy üres hellyel, a ★ helyére melyik kerül | 4 | 25–50 jel, egy mondat | egyetlen helyes sorrend |
-| 8 | egy szöveg öt számozott hiánnyal | 4 hiányonként | kb. 300–400 jel | a szövegösszefüggés döntse el: kötőszó, utalás, mondatvég |
+| 7 | mondat négy üres hellyel, a ★ helyére (nálunk mindig a harmadik) melyik kerül | 4 | 25–50 jel, egy mondat | egyetlen helyes sorrend: mind a 24-et végig kell nézni |
+| 8 | egy szöveg öt számozott hiánnyal | 4 hiányonként | 300–400 jel, kitöltve | a szövegösszefüggés döntse el: kötőszó, utalás, mondatvég |
 | 9 | egy szöveg, egy kérdés | 4 | 150–200 jel | a szövegből cáfolható |
 | 10 | egy szöveg, három kérdés | 4 | kb. 350 jel | ok, utalás és mondanivaló is legyen köztük |
 | 11 | egy szöveg, négy kérdés | 4 | kb. 550 jel | mint a 10. |
@@ -180,8 +182,9 @@ jelzéssel áll:
 4. a magyar indoklás megírása: ha egy mondatban nem indokolható, a kérdés nem elég jó;
 5. az egész sor átolvasása egyben: ne árulja el egyik kérdés a másikat.
 
-A célszavakat a repón kívül egy második, független szójegyzék is N3-asnak jelölje, az olvasatokat és az írásmódokat pedig
-szótár (JMdict) igazolja. Adagonként jegyzőkönyv készül; az ujjlenyomat a kérdés látható szövegéhez köti a sorait, így egy
+A célszavakat és a célszerkezeteket a repón kívül egy második, független jegyzék is N3-asnak jelölje, az olvasatokat és az
+írásmódokat pedig szótár (JMdict) igazolja. A mondat ne legyen az app saját példája vagy annak mása, különben emlékezetből is
+megoldható. Adagonként jegyzőkönyv készül; az ujjlenyomat a kérdés látható szövegéhez köti a sorait, így egy
 később módosított kérdés új átnézés nélkül nem marad a bankban (teszt őrzi).
 
 Ez csökkenti a hibákat, de nem helyettesít anyanyelvi lektort. Javaslat: a lobbiban egy mondat ezt ki is mondja (11. fejezet).
@@ -201,6 +204,11 @@ megnyitáskor, a címében kivonattal (`?v=`), amelyet akkor teszt ellenőriz; u
     { "id": "n3-us-001", "type": "usage", "jp": "冷める", "a": "料理が冷めないうちに、みんなで食べましょう。",
       "wrong": ["…", "…", "…"], "hu": "Együnk, amíg ki nem hűl az étel.", "why": "…", "whyNot": ["…", "…", "…"],
       "src": "さめる", "level": "N3", "status": "lektoralatlan" },
+    { "id": "n3-go-004", "type": "grammar_order", "jp": "図書館へ ＿＿ ＿＿ ★ ＿＿ を買ってきてくれない？", "a": "ついでに",
+      "wrong": ["本を", "返しに行く", "切手"], "order": ["本を", "返しに行く", "ついでに", "切手"], "hu": "…", "why": "…",
+      "whyNot": ["…", "…", "…"], "src": "ido:～ついでに", "level": "N3", "status": "lektoralatlan" },
+    { "id": "n3-gt-001-1", "type": "grammar_text", "text": "n3-gt-001", "a": "ところが", "wrong": ["…", "…", "…"],
+      "why": "…", "whyNot": ["…", "…", "…"], "src": "kotoszo:ところが", "level": "N3", "status": "lektoralatlan" },
     { "id": "n3-rs-001-1", "type": "read_short", "text": "n3-rs-001", "q": "…", "a": "…", "wrong": ["…", "…", "…"],
       "why": "…", "level": "N3", "status": "lektoralatlan" }
   ],
@@ -214,19 +222,24 @@ megnyitáskor, a címében kivonattal (`?v=`), amelyet akkor teszt ellenőriz; u
 ```
 
 - **`id`**: végleges és soha nem kap új jelentést, mert a kitöltések ezt tárolják. A kivett kérdés azonosítója sem használható újra.
-  A szókincs betűjelei: `kr` olvasat, `or` írásmód, `ct` hiányzó szó, `pa` rokon jelentés, `us` szóhasználat.
+  A szókincs betűjelei: `kr` olvasat, `or` írásmód, `ct` hiányzó szó, `pa` rokon jelentés, `us` szóhasználat. A nyelvtané: `gf`
+  hiányzó alak, `go` mondat-összeállítás, `gt` szöveg hiányokkal; ennél az utolsó szám a hiány sorszáma (`n3-gt-001-3`).
 - **`jp`**: a mondat. `{…}` az aláhúzott rész, `（　　）` a hiány, a furigana jelölése a meglévő `漢字[かな]`. A szóhasználatnál (`usage`)
-  a kérdezett szó szótári alakja; ott az `a` és a `wrong` a négy teljes mondat, a `hu` pedig a jó mondat fordítása.
+  a kérdezett szó szótári alakja; ott az `a` és a `wrong` a négy teljes mondat, a `hu` pedig a jó mondat fordítása. Két
+  megszólalás alakja: `A「…。」 B「…。」`.
+- **`order`** (csak `grammar_order`): a négy darab a helyes sorrendben. A `jp`-ben a négy hely `＿＿ ＿＿ ★ ＿＿`, az `a` a harmadik darab.
+- **`text`** (szöveges kérdésnél, a `jp` és a `hu` helyett): a szöveg azonosítója. A szövegben a hiányok `（１）`–`（５）`.
 - **`why`, `whyNot`**: miért jó a jó válasz, és a `wrong` sorrendjében, válaszonként röviden, mitől rossz a másik három.
 - **`texts`**: ugyanaz a forma, mint a leckék olvasmánya (`title`, `titleHu`, `text[{jp, hu, par}]`, `words`), így a mostani
-  szövegmegjelenítés és a végén a fordítás változtatás nélkül elfogadja. A számozott hiány és a táblázat új.
+  szövegmegjelenítés és a végén a fordítás változtatás nélkül elfogadja. A számozott hiány és a táblázat megjelenítése új lesz.
 - **`src`**: a célszó kanája (`ぐうぜん`), nyelvtannál a témakör és a szerkezet (`ido:～たびに`; a `grammar_n3.js` szerkezeteinek nincs
-  saját azonosítójuk). Ebből készül a hibák utáni „mit ismételj” lista, és ez zárja ki, hogy egy vizsgában kétszer szerepeljen
+  saját azonosítójuk; a mintában a furigana nélkül). Ebből készül a hibák utáni „mit ismételj”
+  lista, és ez zárja ki, hogy egy vizsgában kétszer szerepeljen
   ugyanaz a szó vagy szerkezet.
 - **`who`**: `f`, `m` vagy `n` (nő, férfi, narrátor). Később egy `file` mező adhat felvett hangot a gépi helyett.
 
-**Gépi ellenőrző** (`tools/check-n3.mjs`, tesztből is fut). Az A adag öt feladattípusát ismeri; minden más típus, szöveg és
-hanganyag hiba, amíg a szabályai el nem készülnek. Hibát ad, ha:
+**Gépi ellenőrző** (`tools/check-n3.mjs`, tesztből is fut). Az A adag öt és a B adag három feladattípusát ismeri; minden más
+típus, más szöveg és minden hanganyag hiba, amíg a szabályai el nem készülnek. Hibát ad, ha:
 
 - a mezők sora eltér a fentitől, vagy ismétlődik egy azonosító, válasz, indoklás vagy mondat;
 - nem három rossz válasz van, vagy nem pontosan egy aláhúzott rész, illetve hiány áll a mondatban;
@@ -235,12 +248,20 @@ hanganyag hiba, amíg a szabályai el nem készülnek. Hibát ad, ha:
 - a mondatban N3 fölötti kandzsi áll furigana nélkül, a furigana fölösleges (N5–N3 kandzsin áll), vagy nem vezethető le a
   kandzsi olvasataiból (a kandzsiadat hiányaira indokolt kivétellista van);
 - a mondat hossza a típus határain kívül esik, vagy nincs mondatvége;
-- egy szókincskérdésben látszik egy másik megoldása: az olvasat-kérdés szavának olvasata vagy az írásmód-kérdés szavának
+- egy kérdésben látszik egy szókincskérdés megoldása: az olvasat-kérdés szavának olvasata vagy az írásmód-kérdés szavának
   kandzsis alakja;
+- a célszerkezet nincs a `grammar_n3.js`-ben (így N4-es nem is lehet), a három nyelvtani típusban kétszer szerepel, vagy a jó
+  válasszal kitöltött mondatban nincs benne;
+- a mondat-összeállításban nem négy hely és négy darab van, a kulcs nem a ★ darabja, vagy a feladat nem egyetlen mondat;
+- az öthiányos szövegben nem sorban, egyszer-egyszer áll az öt hiány, nincs mindegyikhez kérdés, vagy a kitöltött szöveg nem
+  300–400 jel;
 - a magyar szövegben gondolatjel, felkiáltójel vagy emodzsi van, vagy a fordításban japán szó áll.
 
-A B, C és D adaggal jön: a ★ feladat (egy mondat, pontosan négy darab), a szövegek hossza, a szerkezet mint `src`, és hogy az
-olvasásnál és a hallásnál a jó válasz ne legyen feltűnően hosszabb vagy rövidebb a többinél.
+Azt, hogy a ★ feladatnak egyetlen helyes sorrendje van-e, a gép nem tudja eldönteni: azt a kézi átnézés nézi, mind a 24
+sorrenddel.
+
+A C és D adaggal jön: az olvasás szövegeinek hossza, és hogy az olvasásnál és a hallásnál a jó válasz ne legyen feltűnően
+hosszabb vagy rövidebb a többinél.
 
 A `tools/reading-lib.mjs`-ből használja a `KANJI`, az `ALL_WORDS`, a `derivable`, a `READING_EXCEPTIONS` és a `HU_BAD` elemet. A
 `vocabLevel` és a `checkText` nem alkalmas, mert a Dekiru-leckékhez és az N5, N4 szinthez kötöttek.
@@ -381,7 +402,7 @@ A V3-ban erre épül az N3: a mentett kör már a saját kulcsán van, és a 6�
 
 | # | Kérdés | Javaslat | Állapot |
 |---|---|---|---|
-| 1 | Mi legyen az első mérföldkő? | egy teljes, átnézett kérdéssor (102 kérdés), négy adagban: A, B, C, D; utána a motor, majd a második és a harmadik sor | **elfogadva**; az A adag első sora kész, a B adag (nyelvtan) a következő |
+| 1 | Mi legyen az első mérföldkő? | egy teljes, átnézett kérdéssor (102 kérdés), négy adagban: A, B, C, D; utána a motor, majd a második és a harmadik sor | **elfogadva**; az A és a B adag első sora kész, a C adag (olvasás) a következő, külön jóváhagyással |
 | 2 | Mikor lesz látható az N3? | ha egy teljes sor és a V3, V4 kész; addig rejtett | nyitott, a V3 előtt kell |
 | 3 | Milyen hang legyen? | a mostani hálózati hang, soronként, a beszélő jelölésével (nő, férfi). Egyetlen hangszín van, és offline csak a készülék saját japán hangja szólhat, ha van. Felvett hang később a `file` mezővel adható hozzá | nyitott, a V3 előtt kell |
 | 4 | Kép a 発話表現-hoz? | először kép nélkül, a helyzet egy mondatban (hangban és a kártyán); kép később | nyitott, a V3 előtt kell |
@@ -393,9 +414,10 @@ A V3-ban erre épül az N3: a mentett kör már a saját kulcsán van, és a 6�
 
 ## 12. Források
 
-A `www.jlpt.jp` 2026-12-22-én karbantartás alatt állt, ezért az itt felsorolt hivatalos oldalak tartalmát a kereső kivonataiból
+A `www.jlpt.jp` 2026-12-22-én és 23-án karbantartás alatt állt, ezért az itt felsorolt hivatalos oldalak tartalmát a kereső kivonataiból
 ellenőriztük, az összesített számokat (idők, kérdésszámok, ponthatárok) külön, második olvasatban is. Ha az oldal visszatér, a
-hallásfeladatokról (1. fejezet) még a mintafeladatok füzetét kell elolvasni.
+hallásfeladatokról (1. fejezet) még a mintafeladatok füzetét kell elolvasni, és az A meg a B adag nehézségét is össze kell vetni
+a mintafüzetekkel.
 
 - **A vizsga szerkezete és darabszámai:** [N3 összefoglaló](https://www.jlpt.jp/guideline/pdf/n3.pdf)
   ([angolul](https://www.jlpt.jp/e/guideline/pdf/n3_e.pdf)),
