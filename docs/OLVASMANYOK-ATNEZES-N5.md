@@ -40,7 +40,7 @@ bármelyik változik, a `tests/reading-n5-new.test.js` jelez, és a szöveget ú
 | 7 | kérdések kulcs nélkül, kevert válaszokkal | 12 / 12 egyezik a kulccsal |
 | 8 | kérdések a szöveg nélkül | egy kérdés kitalálható volt, kicseréltük (lent) |
 | 9 | magyarázatok | mindegyik idézi azt a mondatot, amelyikből a válasz kiderül; az idézetet a gép szó szerint ellenőrzi |
-| 10 | tényállítások (kisboltok) | források lent |
+| 10 | tényállítások (kisboltok) | hat teljes cikk alapján; két állítás nyitott (lent) |
 | 11 | szint, második listával | a 119 szóból 112 N5–N4 a második listán is; こと, 私, 明日: N5–N4 és egy ritkább olvasatuk magasabb; 温める: ott N3, itt szómagyarázatot kap; 一緒に, 散歩する, お弁当 nincs rajta ebben az alakban |
 
 ## Szókincsfedettség mintatanulókkal
@@ -80,23 +80,52 @@ Eltérés a tervtől: az „Egy napom” japánóra és esti lecke helyett a kut
 
 ## Források (Japán kisboltjai)
 
-A kereső kivonata alapján, a lapok teljes szövegét nem olvastuk végig. A szöveg ezért általánosan fogalmaz („sok”, „lehet”), számot
-nem mond.
+Az első ellenőrzés csak a kereső kivonatait látta. 2026-12-23-án hat cikk teljes szövegét végigolvastuk, a táblázat már ezekre
+épül. A szöveg általánosan fogalmaz („sok”, „lehet”), számot nem mond. **A szöveg az ellenőrzés után sem változott:** ami nyitva
+maradt, arról a tartalmi jóváhagyáskor kell dönteni.
 
-| Állítás | Források |
+| Állítás a szövegben | Eredmény | Hol olvastuk |
+|---|---|---|
+| sok a kisbolt | alátámasztva | [nippon.com 1], [tsunagu Japan] |
+| sok éjjel is nyitva van | alátámasztva; egyes boltok rövidítik a nyitvatartást, a „sok” ezzel együtt is igaz | [nippon.com 1], [JNTO], ellenpéldákkal [nippon.com 3] |
+| kisvárosokban is van | alátámasztva | [JNTO] (a vidéki helyek láncai), [nippon.com 3] (vidéki közösségek) |
+| az állomások előtt is van | **szó szerint egyik cikkben sincs** | [nippon.com 2]: „szinte mindenhol”, ahol gyalogosok vagy autók járnak |
+| onigiri, kenyérféle, ital, helyben készült kávé | alátámasztva | onigiri: [nippon.com 1], [nippon.com 2], [JNTO], [tsunagu Japan]; kenyérféle: [nippon.com 1], [nippon.com 2] (szendvics), [tsunagu Japan]; kávé: [nippon.com 2], [JNTO] |
+| olcsó (やすくて) | **vitatott** | mellette [JNTO] (viszonylag olcsón) és [nippon.com 2] (elfogadható áron); ellene [nippon.com 3]: a fiatalok a diszkontokban és a neten vásárolva kerülik el a kisboltok magasabb árait |
+| csomagot lehet feladni | alátámasztva | [nippon.com 2], [nippon.com 3], [tsunagu Japan] |
+| koncertjegyet lehet venni | alátámasztva | [nippon.com 3], [nippon.com 4], [JNTO] |
+| az eladó megkérdezi, melegítse-e meg az ételt | alátámasztva, de csak egy teljes szövegben olvasott cikkből | [tsunagu Japan] |
+
+Nem sikerült elolvasni, ezért nem számít forrásnak: a Japan Fair Trade Commission 2020-as közleménye (a lap elutasította a gépi
+lekérést), a Tokyo Cheapo, a Lawson Ticket és a Coto Academy oldala. A közleményből korábban idézett boltszám így nincs ellenőrizve,
+a szövegben sem szerepel.
+
+[nippon.com 1]: https://www.nippon.com/en/articles/-/19496
+[nippon.com 2]: https://www.nippon.com/en/articles/-/18706
+[nippon.com 3]: https://www.nippon.com/en/in-depth/d00510/closing-for-the-night-japanese-convenience-stores-weigh-dropping-24-hour-service.html
+[nippon.com 4]: https://nippon.com/en/guide-to-japan/gu013004
+[JNTO]: https://www.japan.travel/en/japan-magazine/2002_konbini/
+[tsunagu Japan]: https://www.tsunagujapan.com/ja/12-phrases-at-convenience-stores-with-responses/
+
+## Nyitott kérdések a végleges tartalmi jóváhagyáshoz
+
+A technikai rész elfogadva, a három szöveg tartalmi jóváhagyása még hátravan. Ezekre anyanyelvi lektor válaszát kérjük; a szövegek
+addig nem változnak.
+
+| Szöveg | Kérdés |
 |---|---|
-| sok bolt éjjel is nyitva van | [Japan Fair Trade Commission, 2020](https://www.jftc.go.jp/houdou/pressrelease/2020/sep/200902_1.html): 2020 júliusában 48 888 bolt volt nyitva 24 órán át; [nippon.com](https://www.nippon.com/articles/-/19496) |
-| az állomásoknál és a kisebb helyeken is van | [JNTO](https://www.japan.travel/en/japan-magazine/2002_konbini/), [nippon.com](https://nippon.com/en/guide-to-japan/gu013004) |
-| csomagot lehet feladni | [JNTO](https://www.japan.travel/en/japan-magazine/2002_konbini/), [Tokyo Cheapo](https://tokyocheapo.com/living/what-you-can-do-convenience-store/) |
-| koncertjegyet lehet venni | [Lawson Ticket](https://cdn.l-tike.com/guide/loppi_english.html), [Tokyo Cheapo](https://tokyocheapo.com/living/what-you-can-do-convenience-store/) |
-| az eladó megkérdezi: あたためますか | [tsunagu Japan](https://www.tsunagujapan.com/ja/12-phrases-at-convenience-stores-with-responses/), [Coto Academy](https://cotoacademy.com/convenience-store-japanese/?noredirect=en-US) |
-
-## Amit egy lektornak érdemes megnéznie
-
-- **Egy napom:** az あの白いいぬ (a „már ismert” kutya) és a さんぽしています alanya, a kutya; a napló végén az いいます jövő értelemben.
-- **Japán kisboltjai:** てんいんが vagy てんいんさんが; a コンビニ kártyája „éjjel-nappali”, a fordítás „kisbolt”.
-- **Hétvégén a tengerhez:** つめたいですね és わらいました együtt; az, hogy a macska az おべんとう halából kap.
-- **おじいさん:** a kártyán „nagypapa (másé)”, itt „idős bácsi”; a szólap a szövegbeli jelentést mutatja.
+| Egy napom | おじいさん: idős bácsi vagy valakinek a nagypapája? A történetben idegen idős férfi, a fordítás „bácsi”, a kártyán viszont „nagypapa (másé)” áll. Egyértelmű-e így, vagy jobb volna más szó? |
+| Egy napom | あの白いいぬ: természetes-e az あの, vagyis a „már ismert” kutya? Az elbeszélő csak látta korábban, az olvasó a szövegből ismeri. |
+| Egy napom | A kutya felőli bemutatás: a mondat alanya a kutya („a bácsival sétál”), nem a bácsi. Természetes-e így, vagy a bácsi sétáltassa a kutyát? |
+| Egy napom | さんぽしています: ki az alany, a kutya, a bácsi vagy mindkettő? Egyértelmű-e, hogy rendszeres sétáról van szó, nem az éppen zajlóról? |
+| Egy napom | A történet időviszonyai: az első három bekezdés a szokásos nap (jelen idő), a negyediktől a mai délután és este (múlt idő). Elég világos-e a váltás a 今日 szóval? |
+| Egy napom | いいます a napló végén jövő értelemben („holnap ezt mondom majd”): természetes-e? |
+| Japán kisboltjai | てんいんが vagy てんいんさんが: melyik illik egy ismertető szövegbe? |
+| Japán kisboltjai | やすくて: a források nem egyeznek. Javaslat: az „olcsó” elhagyása (あたたかいコーヒーもあります。おいしいです。), a fordításban is. |
+| Japán kisboltjai | えきのまえ: a fenti cikkek nem mondják ki. Maradhat általános ismeretként, vagy kerüljön a helyére más példa? |
+| Japán kisboltjai | A コンビニ kártyája „éjjel-nappali”, a fordítás „kisbolt”. Maradhat-e a kettő egymás mellett? |
+| Hétvégén a tengerhez | つめたいですね és わらいました egymás után: természetes-e a jelenet? |
+| Hétvégén a tengerhez | A macska az おべんとう halából kap: jól érthető-e, honnan van a hal? |
 
 ## Megjelenítés
 
