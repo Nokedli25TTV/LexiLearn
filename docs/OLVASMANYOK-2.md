@@ -6,7 +6,8 @@ könyvtárában még nincsenek benne. Átnézési jegyzőkönyvek: [OLVASMANYOK-
 [OLVASMANYOK-ATNEZES-N4.md](OLVASMANYOK-ATNEZES-N4.md), [OLVASMANYOK-ATNEZES-N3.md](OLVASMANYOK-ATNEZES-N3.md). Az N5-ös szövegek
 technikai része elfogadva, a végleges tartalmi jóváhagyásuk nyitott. Az N4-es adag fejlesztési szinten elfogadva, négy kért
 pontosítással (a jegyzőkönyvben). A lektorálás mind a 12-nél hátravan, de a fejlesztés nem vár rá. A 12 szöveg összesített
-ellenőrzése és a nyitott pontok: [OLVASMANYOK-AUDIT.md](OLVASMANYOK-AUDIT.md).
+ellenőrzése és a nyitott pontok: [OLVASMANYOK-AUDIT.md](OLVASMANYOK-AUDIT.md). A 3–5. fázis technikai terve, végrehajtás
+nélkül: [OLVASMANYOK-INTEGRACIO.md](OLVASMANYOK-INTEGRACIO.md).
 
 Készült: 2026-12-23, a fejlesztői ág `5be0d47` állapotán. A `main` (`162edd9`) változatlan. Az 1–5. pont az akkori felmérés és terv:
 az app kódja, a megjelent szövegek, a leckék és az adatfájlok nem változtak.
