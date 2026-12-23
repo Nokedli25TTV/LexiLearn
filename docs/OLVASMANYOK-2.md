@@ -5,7 +5,8 @@ fejlesztői ágon: az ellenőrző bővítése, három N5-ös, három N4-es és h
 könyvtárában még nincsenek benne. Átnézési jegyzőkönyvek: [OLVASMANYOK-ATNEZES-N5.md](OLVASMANYOK-ATNEZES-N5.md),
 [OLVASMANYOK-ATNEZES-N4.md](OLVASMANYOK-ATNEZES-N4.md), [OLVASMANYOK-ATNEZES-N3.md](OLVASMANYOK-ATNEZES-N3.md). Az N5-ös szövegek
 technikai része elfogadva, a végleges tartalmi jóváhagyásuk nyitott. Az N4-es adag fejlesztési szinten elfogadva, négy kért
-pontosítással (a jegyzőkönyvben). A lektorálás mind a 12-nél hátravan, de a fejlesztés nem vár rá.
+pontosítással (a jegyzőkönyvben). A lektorálás mind a 12-nél hátravan, de a fejlesztés nem vár rá. A 12 szöveg összesített
+ellenőrzése és a nyitott pontok: [OLVASMANYOK-AUDIT.md](OLVASMANYOK-AUDIT.md).
 
 Készült: 2026-12-23, a fejlesztői ág `5be0d47` állapotán. A `main` (`162edd9`) változatlan. Az 1–5. pont az akkori felmérés és terv:
 az app kódja, a megjelent szövegek, a leckék és az adatfájlok nem változtak.
@@ -311,6 +312,7 @@ százalékot lefelé kerekítjük, hogy a 100% tényleg mindent jelentsen.
 | A számítás semmit nem ír: a kártyák, az ismétlési beosztás, a haladás és a tároló betűre változatlan | ugyanott |
 | Az új formátum minden szabálya jelez, ha egy hibát ültetünk a szövegbe (36 beültetett hiba); külön az N3-as szabályok (szint, szókincs, állandó furigana, nyelvtani elemek) | `tests/reading-format2.test.js` |
 | A 12 új szöveg: rögzített tartalom, szókártyák, fedettség külön összeadással, kérdések és magyarázatok, megjelenítés az app változatlan kódjával | `tests/reading-n5-new.test.js`, `tests/reading-n4-new.test.js`, `tests/reading-n3-new.test.js` |
+| Az összesített audit táblái (tartalom, fedettség, válaszhossz) a forrásból újraszámolva | `tests/reading-audit.test.js` |
 
 ### Megjelenítés és számítás
 
