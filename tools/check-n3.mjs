@@ -7,11 +7,11 @@
 //   node tools/check-n3.mjs --feladatlap   a kérdések kulcs nélkül, kevert válaszokkal (az újramegoldáshoz)
 //
 // Amit gép nem tud eldönteni (jó-e a mondat, tényleg csak egy jó válasz van-e), azt a kézi átnézés dönti el; annak a
-// jegyzőkönyve adagonként egy fájl (docs/N3-ATNEZES-A.md, docs/N3-ATNEZES-B.md). Az ujjlenyomat köti össze a kettőt: ha egy kérdés szövege
-// változik, a régi átnézése érvényét veszti, és a teszt jelez.
+// jegyzőkönyve adagonként egy fájl (docs/N3-ATNEZES-A.md, -B.md, -C.md). Az ujjlenyomat köti össze a kettőt: ha egy
+// kérdés szövege változik, a régi átnézése érvényét veszti, és a teszt jelez.
 //
-// Most az A adag (szókincs) öt és a B adag (nyelvtan) három feladattípusát ismeri. Más típusú kérdés, más szöveg és
-// minden hanganyag hiba, amíg a szabályai nincsenek itt: így ellenőrizetlen adag nem kerülhet a bankba.
+// Most az A adag (szókincs) öt, a B adag (nyelvtan) három és a C adag (olvasás) négy feladattípusát ismeri. Más típusú
+// kérdés és minden hanganyag hiba, amíg a szabályai nincsenek itt: így ellenőrizetlen adag nem kerülhet a bankba.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -29,16 +29,25 @@ export const STATUSES = ['lektoralatlan', 'lektoralt'];
 export const GAP = '（　　）'; // a hiány
 export const SLOTS = ' ＿＿ ＿＿ ★ ＿＿ '; // a mondat-összeállítás négy helye; a ★ mindig a harmadik
 const textGap = n => `（${'１２３４５'[n - 1]}）`; // a szöveg számozott hiányai
-const GAPS_PER_TEXT = 5;
-const TEXT_LENGTH = [300, 400]; // jelben, a jó válaszokkal kitöltve
+// A szövegek az azonosítójuk betűjele szerint. n: ennyi kérdés jár hozzá; len: a hossza jelben (a hiányok kitöltve);
+// focus: mire kérdezzen, legalább egyszer; lines: lehet benne mondatvég nélküli sor (címzés, aláírás, alcím); rows: táblázat
+const TEXTS = {
+  gt: { n: 5, len: [300, 400], gaps: true },
+  rs: { n: 1, len: [150, 200], lines: true },
+  rm: { n: 3, len: [300, 400], focus: ['reference', 'reason', 'gist'] },
+  rl: { n: 4, len: [500, 600], focus: ['reference', 'reason', 'gist'] },
+  ri: { n: 2, len: [550, 650], focus: ['conditions'], lines: true, rows: true }
+};
+const textKind = id => String(id).match(/^n3-(gt|rs|rm|rl|ri)-\d{3}$/)?.[1];
+export const FOCUS = ['detail', 'reason', 'reference', 'gist', 'conditions']; // részlet, ok, utalás, mondanivaló, több feltétel
 const DIALOG = /^A「[^「」]+[。？]」 B「[^「」]+[。？]」$/; // két megszólalás
 const EXAM_KANJI = new Set(['N5', 'N4', 'N3']); // furigana nélkül csak ilyen kandzsi állhat
 
 const KANJI_RE = /[㐀-鿿々]/;
 const KANA_ONLY = /^[ぁ-ゖァ-ヺー]+$/;
 const SENTENCE_END = /[。？]$/;
-const HU_START = /^[A-ZÁÉÍÓÖŐÚÜŰ]/;
-const HU_END = /[.?]$/;
+const HU_START = /^„?[A-ZÁÉÍÓÖŐÚÜŰ]/;
+const HU_END = /[.?]”?$/;
 const kanjiOf = s => [...s].filter(c => KANJI_RE.test(c));
 const count = (s, part) => s.split(part).length - 1;
 const sha = s => createHash('sha1').update(s).digest('hex');
@@ -57,19 +66,25 @@ const formsOf = src => [...new Set([src, ...(byKana.get(src) || []).flatMap(writ
 const startsWithWord = (text, src) => formsOf(src).some(f => kanjiView(text).startsWith(stem(f)));
 // A kandzsis rész a célszóé-e (ha a szókincsben van kandzsis írásmódja)
 const writtenAs = (src, base) => { const f = formsOf(src).filter(x => KANJI_RE.test(x)); return !f.length || f.some(x => head(x) === base); };
-// Kézzel írt kivételek, indoklással: a kandzsiadatból hiányzó vagy ott csak a teljes alakkal álló olvasatok
+// A kandzsiadatban a kun olvasat teljes szótári alak (すてる), a furigana viszont csak a tövét adja (捨[す]てる): ha a
+// kandzsi után kana áll, a szótári végződés nélküli alak is olvasat. Ha az alak てる, びる végű, a tő két kanával rövidebb
+// (捨[す]てる), eggyel csak akkor, ha a folytatás る-s ragozás (帰[かえ]らない).
+const kunStems = (c, next) => (KANJI.get(c)?.kunyomi || '').split('・').flatMap(k => {
+  const two = /.[いきぎしじちにびみりえけげせぜてでねべめれ]る$/.test(k);
+  return [/[うくぐすつぬぶむるい]$/.test(k) && (!two || /^[らりるれろっ]/.test(next)) ? k.slice(0, -1) : '', two ? k.slice(0, -2) : ''];
+}).filter(Boolean);
+const stemRead = (kanji, reading, next) => /^[ぁ-ゖ]/.test(next) && kunStems(kanji.at(-1), next).some(k => (kanji.length === 1 ? reading === k : reading.endsWith(k) && derivable(kanji.slice(0, -1), reading.slice(0, -k.length))));
+// Kézzel írt kivételek, indoklással: a kandzsiadatból hiányzó olvasatok
 export const N3_READINGS = {
-  '締[し]': '締める: a kandzsiadatban csak a teljes しめる',
-  '軽[かる]': '軽い: a kandzsiadatban csak a teljes かるい',
   '間[ま]': 'いつの間にか: a kandzsiadatban csak あいだ, a kandzsi jegyzetében megvan',
   '間違[まちが]': '間違える: a 間 olvasata itt is ま',
-  '焼[や]': '焼く, 焼きたて: a kandzsiadatban csak a teljes やく',
-  '泣[な]': '泣く, 泣き出す: a kandzsiadatban csak a teljes なく',
-  '日本人[にほんじん]': 'a 日 olvasata itt に, mint a 日本 szóban'
+  '日本人[にほんじん]': 'a 日 olvasata itt に, mint a 日本 szóban',
+  '棚[たな]': 'a 棚 nincs a kandzsiadatban',
+  '先輩[せんぱい]': 'a 輩 nincs a kandzsiadatban'
 };
-const readable = (kanji, reading) => {
+const readable = (kanji, reading, next) => {
   const key = `${kanji}[${reading}]`;
-  return derivable(kanji, reading) || key in READING_EXCEPTIONS || key in N3_READINGS;
+  return derivable(kanji, reading) || key in READING_EXCEPTIONS || key in N3_READINGS || stemRead(kanji, reading, next);
 };
 
 /* ── Szerkezetek ───────────────────────────────────────── */
@@ -86,8 +101,9 @@ const hasPattern = (sentence, src) => {
 /* ── A kérdés szövegei ─────────────────────────────────── */
 export const optionsOf = q => [q.a, ...q.wrong];
 export const plain = s => kanjiView(s).replace(/[{}]/g, ''); // furigana és aláhúzás nélkül, ahogy a papíron állna
-const gapNo = q => Number(q.id.at(-1)); // n3-gt-001-3: a szöveg harmadik hiánya
-const textJp = t => t.text.map(p => p.jp).join('');
+const gapNo = q => Number(q.id.at(-1)); // n3-gt-001-3: a szöveg harmadik hiánya, illetve kérdése
+const strOf = p => (p.rows ? p.rows.flat() : [p.jp]); // a szöveg egy eleme: mondat, sor vagy táblázat
+const textJp = t => t.text.flatMap(strOf).join('');
 // A kérdés mondatai a jó válasszal kitöltve (a szöveg kérdéséhez a hiány mondata a szövegben van)
 export function sentencesOf(q) {
   if (q.type === 'usage') return optionsOf(q);
@@ -96,11 +112,11 @@ export function sentencesOf(q) {
 }
 const underlined = q => { const m = [...q.jp.matchAll(/\{([^{}]*)\}/g)]; return m.length === 1 ? m[0][1] : null; };
 // A látható tartalom ujjlenyomata: az átnézési jegyzőkönyv ezzel azonosítja, melyik szövegre vonatkozik. A szöveg
-// kérdéséhez a cím és az egész szöveg is hozzátartozik, a mondat-összeállításhoz a négy darab sorrendje.
+// kérdéséhez a cím és az egész szöveg is hozzátartozik, a mondat-összeállításhoz a sorrend, az olvasáshoz a kérdés.
 export function fingerprint(q, texts = []) {
   const t = q.text && texts.find(x => x.id === q.text);
-  const shown = t ? [t.title, ...t.text.map(p => p.jp)] : q.jp;
-  return sha(JSON.stringify([q.type, shown, q.a, q.wrong, ...(q.order ? [q.order] : [])])).slice(0, 8);
+  const shown = t ? [t.title, ...t.text.map(p => p.rows || p.jp)] : q.jp;
+  return sha(JSON.stringify([q.type, shown, q.a, q.wrong, ...[q.order, q.q].filter(Boolean)])).slice(0, 8);
 }
 // A válaszok sorrendje a feladatlapon: állandó, de nem a bank sorrendje (ott a jó válasz az első)
 export const sheetOptions = q => optionsOf(q).map(o => [sha(q.id + o), o]).sort((x, y) => (x[0] < y[0] ? -1 : 1)).map(x => x[1]);
@@ -123,7 +139,7 @@ function kanjiRead(q, err) {
     if (!KANA_ONLY.test(o)) err(`a válasz csak kana lehet: ${o}`);
     if (!o.endsWith(oku)) err(`a válasz végződése nem az aláhúzott szóé (${oku}): ${o}`);
   }
-  if (!readable(base, q.a.slice(0, q.a.length - oku.length))) err(`az olvasat nem vezethető le a kandzsikból: ${base} ${q.a}`);
+  if (!readable(base, q.a.slice(0, q.a.length - oku.length), oku)) err(`az olvasat nem vezethető le a kandzsikból: ${base} ${q.a}`);
   if (!q.a.startsWith(stem(q.src)) || !writtenAs(q.src, base)) err(`az aláhúzott szó nem a célszó: ${u} ${q.a} / ${q.src}`);
   // Ugyanennek az írásmódnak a szókincsben álló bármely olvasata tilos rossz válaszként
   const accepted = ALL_WORDS.filter(w => writingsOf(w).some(f => head(f) === base)).flatMap(w => w.kana.split('/'));
@@ -139,7 +155,7 @@ function orthography(q, err) {
     if (!KANJI_RE.test(o) || o.includes('[')) err(`a válasz kandzsis alak legyen, furigana nélkül: ${o}`);
     if (okurigana(o) !== oku) err(`a válaszok végződése nem egyforma: ${o}`);
   }
-  if (!u.endsWith(oku) || !readable(head(q.a), u.slice(0, u.length - oku.length))) err(`a jó írásmód olvasata nem az aláhúzott szó: ${q.a} ${u}`);
+  if (!u.endsWith(oku) || !readable(head(q.a), u.slice(0, u.length - oku.length), oku)) err(`a jó írásmód olvasata nem az aláhúzott szó: ${q.a} ${u}`);
   if (!u.startsWith(stem(q.src)) || !writtenAs(q.src, head(q.a))) err(`az aláhúzott szó nem a célszó: ${u} ${q.a} / ${q.src}`);
 }
 
@@ -179,16 +195,39 @@ function grammarOrder(q, err) {
   if (q.order[2] !== q.a) err(`a ★ helyén a sorrend szerint nem a kulcs áll: ${q.order[2]} / ${q.a}`);
 }
 
-// 文章の文法: egy szöveg számozott hiánya; a szöveget a checkText nézi
-function grammarText(q, err, texts) {
+// A kérdés szövege; a szöveget magát a checkText nézi
+function ownText(q, err, texts) {
   const t = texts.find(x => x?.id === q.text);
-  if (!t) return err(`nincs ilyen szöveg: ${q.text}`);
-  if (!q.id.startsWith(`${q.text}-`)) err(`az azonosító nem a szövegé: ${q.text}`);
+  if (!t) err(`nincs ilyen szöveg: ${q.text}`);
+  else if (!q.id.startsWith(`${q.text}-`)) err(`az azonosító nem a szövegé: ${q.text}`);
+  return t;
+}
+
+// 内容理解, 情報検索: kérdés egy szövegről. A from a bizonyíték: a szöveg hányadik elemeiből derül ki a válasz.
+const UNDER = /\{([^{}]*)\}/g;
+const ASKED = /^「([^「」]+)」と(?:は、|あるが、)/; // a szöveg aláhúzott részére kérdez
+function reading(q, err, texts) {
+  const t = ownText(q, err, texts);
+  if (q.level !== 'N3') err(`az olvasás szintje csak N3 lehet: ${q.level}`);
+  if (!FOCUS.includes(q.focus)) err(`ismeretlen kérdésfajta (focus): ${q.focus}`);
+  if (!q.q.endsWith('か。')) err(`a kérdés vége か。 legyen: ${q.q}`);
+  if (/[{}]/.test(q.q)) err('a kérdésben nem állhat aláhúzás');
+  for (const o of optionsOf(q)) if (/[。？]$/.test(o)) err(`a válasz mondatvég nélkül álljon: ${o}`);
+  const [a, ...wrong] = optionsOf(q).map(o => plain(o).length);
+  if (a > Math.max(...wrong) * 1.25 || a < Math.min(...wrong) * 0.75) err(`a jó válasz hossza (${a} jel) elárulja: ${wrong.join(', ')}`);
+  if (!Array.isArray(t?.text)) return;
+  if (!q.from.length || q.from.some((n, i) => !Number.isInteger(n) || n < 1 || n > t.text.length || (i && n <= q.from[i - 1]))) err(`a bizonyíték (from) a szöveg elemeinek növekvő sorszáma, 1–${t.text.length}: ${q.from.join(', ')}`);
+  if (q.focus === 'conditions' && q.from.length < 2) err('a több feltételes kérdéshez legalább két bizonyíték kell');
+  const asked = q.q.match(ASKED)?.[1];
+  if (asked && !textJp(t).includes(`{${asked}}`)) err(`a kérdezett rész nincs aláhúzva a szövegben: ${asked}`);
+  if (q.type !== 'read_info' && plain(textJp(t)).includes(plain(q.a))) err(`a jó válasz szó szerint áll a szövegben: ${q.a}`);
 }
 
 // A nyelvtani kérdések mezői: a sorrendnél plusz order, a szövegnél text van a mondat és a fordítás helyett
 const ORDER_FIELDS = FIELDS.flatMap(f => (f === 'wrong' ? [f, 'order'] : [f]));
 const TEXT_FIELDS = FIELDS.flatMap(f => (f === 'jp' ? ['text'] : f === 'hu' ? [] : [f]));
+// Az olvasás kérdései: a szöveg, a kérdés és a fordítása, végül mire kérdez, és hol a bizonyíték
+const READ_FIELDS = ['id', 'type', 'text', 'q', 'hu', 'a', 'wrong', 'why', 'whyNot', 'focus', 'from', 'level', 'status'];
 
 // pre: az azonosító betűjele; n: ennyi kell egy vizsgához; len: a mondat hossza jelben, a jó válasszal kitöltve;
 // grammar: a célja szerkezet, nem szó
@@ -200,14 +239,19 @@ export const TYPES = {
   usage: { pre: 'us', n: 5, len: [20, 40], check: usage },
   grammar_form: { pre: 'gf', n: 13, len: [20, 50], check: grammarForm, grammar: true },
   grammar_order: { pre: 'go', n: 5, len: [25, 50], check: grammarOrder, grammar: true, fields: ORDER_FIELDS },
-  grammar_text: { pre: 'gt', n: 5, check: grammarText, grammar: true, fields: TEXT_FIELDS }
+  grammar_text: { pre: 'gt', n: 5, check: ownText, grammar: true, fields: TEXT_FIELDS },
+  read_short: { pre: 'rs', n: 4, check: reading, fields: READ_FIELDS },
+  read_medium: { pre: 'rm', n: 6, check: reading, fields: READ_FIELDS },
+  read_long: { pre: 'rl', n: 4, check: reading, fields: READ_FIELDS },
+  read_info: { pre: 'ri', n: 2, check: reading, fields: READ_FIELDS }
 };
 
 /* ── Közös szabályok ───────────────────────────────────── */
 // A furigana levezethető; a japán kérdésszövegben csak ott áll, ahol N3 fölötti kandzsi kéri
 function furigana(s, err, needed) {
-  for (const [, base, reading] of s.matchAll(RUBY)) {
-    if (!readable(base, reading)) err(`a furigana nem vezethető le: ${base}[${reading}]`);
+  for (const m of s.matchAll(RUBY)) {
+    const [all, base, reading] = m;
+    if (!readable(base, reading, s.slice(m.index + all.length))) err(`a furigana nem vezethető le: ${base}[${reading}]`);
     if (needed && kanjiOf(base).every(c => EXAM_KANJI.has(KANJI.get(c)?.jlpt))) err(`fölösleges furigana (N5–N3 kandzsi): ${base}[${reading}]`);
   }
   if (/[[\]]/.test(s.replace(RUBY, ''))) err(`hibás furigana-jelölés: ${s}`);
@@ -227,7 +271,8 @@ function shape(q, err) {
   if (Object.keys(q).join() !== fields.join()) { err(`a mezők sora nem ${fields.join(', ')}: ${Object.keys(q).join(', ')}`); return false; }
   for (const k of ['wrong', 'whyNot']) if (!Array.isArray(q[k]) || q[k].length !== 3) { err(`pontosan három elem kell: ${k}`); return false; }
   if (q.order && (!Array.isArray(q.order) || q.order.length !== 4)) { err('pontosan négy darab kell: order'); return false; }
-  const strings = fields.flatMap(k => [].concat(q[k]).map(s => [k, s]));
+  if (q.from !== undefined && !Array.isArray(q.from)) { err('lista kell: from'); return false; }
+  const strings = fields.filter(k => k !== 'from').flatMap(k => [].concat(q[k]).map(s => [k, s]));
   const bad = strings.filter(([, s]) => typeof s !== 'string' || !s || s !== s.trim() || / {2}/.test(s) || s !== s.normalize('NFC'));
   for (const [k, s] of bad) err(`üres vagy hibás szöveg (${k}): ${s}`);
   return !bad.length;
@@ -251,21 +296,22 @@ const huText = (s, err) => {
   if (HU_BAD.test(s)) err(`gondolatjel, felkiáltójel vagy emodzsi: ${s}`);
   if (!HU_END.test(s)) err(`a magyar szöveg nem mondatvéggel zárul: ${s}`);
 };
-const translation = (s, err) => { if (!HU_START.test(s) || /[ぁ-ヺ㐀-鿿]/.test(s)) err(`a fordítás nagybetűs, tisztán magyar mondat legyen: ${s}`); };
+const JP = /[ぁ-ヺ㐀-鿿]/;
+const translation = (s, err) => { if (!HU_START.test(s) || JP.test(s)) err(`a fordítás nagybetűs, tisztán magyar mondat legyen: ${s}`); };
 
 function common(q, err, texts) {
   const t = TYPES[q.type];
-  const tail = q.text ? '-[1-5]' : '';
+  const tail = q.text ? `-[1-${TEXTS[t.pre].n}]` : '';
   if (!new RegExp(`^n3-${t.pre}-\\d{3}${tail}$`).test(q.id)) err(`az azonosító nem n3-${t.pre}-000${q.text ? '-1' : ''} alakú`);
   if (!STATUSES.includes(q.status)) err(`ismeretlen állapot: ${q.status}`);
-  if (t.grammar) targetPattern(q, err, texts); else targetWord(q, err);
+  if (t.grammar) targetPattern(q, err, texts); else if (q.src) targetWord(q, err);
   if (new Set(optionsOf(q).map(kanjiView)).size !== 4) err('ismétlődő válasz');
   if (new Set(q.whyNot).size !== 3) err('ismétlődő indoklás');
   if (/[{}（）]/.test(optionsOf(q).join(''))) err('a válaszban nem állhat aláhúzás vagy hiány');
 
   // Japán szöveg: szint, furigana, hossz. Az írásmód rossz válaszaiban N3 fölötti kandzsi is állhat, de ismert legyen.
   const loose = q.type === 'orthography' ? q.wrong : [];
-  for (const s of [q.jp, ...optionsOf(q)].filter(Boolean)) {
+  for (const s of [q.jp, q.q, ...optionsOf(q)].filter(Boolean)) {
     furigana(s, err, true);
     if (!loose.includes(s)) kanjiLevel(s, err);
     else for (const c of kanjiOf(s)) if (!KANJI.has(c)) err(`a kandzsi nincs a kandzsiadatban: ${c}`);
@@ -282,34 +328,58 @@ function common(q, err, texts) {
 }
 
 /* ── Szövegek ──────────────────────────────────────────── */
-// Az öthiányos szöveg: ugyanaz a forma, mint a leckék olvasmánya, öt számozott hiánnyal, mindegyikhez egy kérdéssel
+// Ugyanaz a forma, mint a leckék olvasmánya (title, titleHu, text, words), a tájékoztatóban táblázattal is
+const TEXT_FIELDS_OF = ['id', 'title', 'titleHu', 'text', 'words'];
+const TEXT_END = /[。？]」?$/;
+const filled = s => typeof s === 'string' && s && s === s.trim();
+const isTable = r => Array.isArray(r) && r.length > 2 && r.every(row => Array.isArray(row) && row.length > 1 && row.length === r[0].length && row.every(filled));
+// Egy elem hibája; next: az utána álló elem. A mondatvég nélküli sor és a táblázat után új sornak kell kezdődnie.
+function partError(p, next, kind) {
+  const keys = Object.keys(p || {}).join();
+  const alone = !next || next.par || next.rows;
+  if (keys === 'rows,huRows') {
+    if (!kind.rows) return 'ebben a szövegben nem lehet táblázat';
+    if (![p.rows, p.huRows].every(isTable) || p.rows.length !== p.huRows.length || p.rows[0].length !== p.huRows[0].length) return 'a táblázat (rows, huRows) legalább fejléc és két sor, a kettő azonos alakú';
+    return alone ? '' : 'a táblázat után új sor kell (par)';
+  }
+  if (!/^jp,hu(,par)?$/.test(keys) || !filled(p.jp) || !filled(p.hu) || ('par' in p && p.par !== true)) return 'egy mondat mezői: jp, hu és új bekezdésnél par: true';
+  if (!TEXT_END.test(p.jp) && !(kind.lines && p.par && alone)) return `a mondat nem 。 vagy ？ jellel zárul: ${p.jp}`;
+  return '';
+}
+
 function checkText(t, items, err) {
-  const TEXT = ['id', 'title', 'titleHu', 'text', 'words'];
-  if (!t || typeof t !== 'object' || Object.keys(t).join() !== TEXT.join()) return err(`a szöveg mezőinek sora nem ${TEXT.join(', ')}`);
-  if (!/^n3-gt-\d{3}$/.test(t.id)) return err('ilyen szöveghez még nincs ellenőrző szabály, csak az öthiányoshoz: n3-gt-000');
+  if (!t || typeof t !== 'object' || Object.keys(t).join() !== TEXT_FIELDS_OF.join()) return err(`a szöveg mezőinek sora nem ${TEXT_FIELDS_OF.join(', ')}`);
+  const kind = TEXTS[textKind(t.id)];
+  if (!kind) return err('ilyen szöveghez még nincs ellenőrző szabály');
   if (!Array.isArray(t.words) || t.words.length) err('a szómagyarázatnak (words) még nincs ellenőrző szabálya');
   if (!Array.isArray(t.text) || !t.text.length) return err('a szöveg üres');
-  for (const p of t.text) {
-    if (!/^jp,hu(,par)?$/.test(Object.keys(p || {}).join()) || typeof p.jp !== 'string' || typeof p.hu !== 'string' || ('par' in p && p.par !== true)) return err('egy mondat mezői: jp, hu és új bekezdésnél par: true');
-    if (!SENTENCE_END.test(p.jp)) err(`a mondat nem 。 vagy ？ jellel zárul: ${p.jp}`);
-    huText(p.hu, err);
-  }
-  for (const s of [t.title, ...t.text.map(p => p.jp)]) { furigana(s, err, true); kanjiLevel(s, err); }
-  for (const s of [t.titleHu, ...t.text.map(p => p.hu)]) translation(s, err);
+  const bad = t.text.map((p, i) => partError(p, t.text[i + 1], kind)).filter(Boolean);
+  if (bad.length) return bad.forEach(err);
+  const parts = t.text.filter(p => p.jp);
+  if (kind.rows && parts.length === t.text.length) err('a tájékoztatóban táblázat is kell');
+  for (const s of [t.title, ...t.text.flatMap(strOf)]) { furigana(s, err, true); kanjiLevel(s, err); }
+  for (const p of parts) if (TEXT_END.test(p.jp)) huText(p.hu, err);
+  for (const s of [t.titleHu, ...parts.map(p => p.hu)]) translation(s, err);
+  for (const s of t.text.filter(p => p.rows).flatMap(p => p.huRows.flat())) if (HU_BAD.test(s) || JP.test(s)) err(`a fordított táblázat tisztán magyar legyen, gondolatjel nélkül: ${s}`);
 
   const whole = textJp(t);
-  const marks = [...Array(GAPS_PER_TEXT).keys()].map(i => textGap(i + 1));
-  if ((whole.match(/（[^）]*）/g) || []).join('') !== marks.join('')) err(`a hiányok sorban, egyszer-egyszer kellenek: ${marks.join('')}`);
   const own = items.filter(q => q.text === t.id);
-  if (own.map(gapNo).join('') !== marks.map((_, i) => i + 1).join('')) return err(`a szövegnek ${GAPS_PER_TEXT} kérdése legyen, a hiányok sorrendjében: ${own.map(q => q.id).join(', ')}`);
-  const n = plain(own.reduce((s, q) => s.replace(textGap(gapNo(q)), q.a), whole)).length;
-  if (n < TEXT_LENGTH[0] || n > TEXT_LENGTH[1]) err(`a szöveg hossza ${n} jel, ${TEXT_LENGTH.join('–')} kell`);
+  const nums = [...Array(kind.n).keys()].map(i => i + 1);
+  if (kind.gaps && (whole.match(/（[^）]*）/g) || []).join('') !== nums.map(textGap).join('')) err(`a hiányok sorban, egyszer-egyszer kellenek: ${nums.map(textGap).join('')}`);
+  if (own.map(gapNo).join('') !== nums.join('')) return err(`a szövegnek ${kind.n} kérdése legyen, ${kind.gaps ? 'a hiányok sorrendjében' : 'sorszám szerint'}: ${own.map(q => q.id).join(', ')}`);
+  const missing = (kind.focus || []).filter(f => !own.some(q => q.focus === f));
+  if (missing.length) err(`hiányzó kérdésfajta: ${missing.join(', ')}`);
+  if (!kind.gaps) for (const [, part] of whole.matchAll(UNDER)) {
+    if (own.filter(q => q.q.match(ASKED)?.[1] === part).length !== 1) err(`az aláhúzott részre pontosan egy kérdés kell: ${part}`);
+  }
+  const n = plain(kind.gaps ? own.reduce((s, q) => s.replace(textGap(gapNo(q)), q.a), whole) : whole).length;
+  if (n < kind.len[0] || n > kind.len[1]) err(`a szöveg hossza ${n} jel, ${kind.len.join('–')} kell`);
 }
 
 /* ── Az egész bank ─────────────────────────────────────── */
 // Az olvasat-kérdés szavának olvasata, illetve az írásmód-kérdés szavának kandzsis alakja más kérdésben nem látszhat
 function leaks(items, texts, err) {
-  const visible = q => [...(q.text ? texts.find(t => t?.id === q.text)?.text?.map(p => p.jp) || [] : [q.jp]), ...optionsOf(q)];
+  const visible = q => [...(q.text ? texts.find(t => t?.id === q.text)?.text?.flatMap?.(strOf) || [] : [q.jp]), q.q, ...optionsOf(q)].filter(Boolean);
   for (const q of items) {
     const u = q.type === 'kanji_read' ? underlined(q) : null;
     if (q.type === 'kanji_read' && u) {
@@ -349,6 +419,7 @@ export function checkBank(bank) {
     common(q, m => err(id, m), bank.texts);
     TYPES[q.type].check(q, m => err(id, m), bank.texts);
     for (const s of sentencesOf(q).map(plain)) { if (seen.has(s)) err(id, `ismétlődő mondat (${seen.get(s)}): ${s}`); seen.set(s, id); }
+    if (!q.src) return;
     // Egy szó feladattípusonként, egy szerkezet a három nyelvtani típusban együtt is csak egyszer lehet cél
     const { grammar } = TYPES[q.type];
     const key = grammar ? q.src : `${q.type}:${q.src}`;
@@ -365,6 +436,10 @@ export function checkBank(bank) {
     const n4 = good.filter(q => q.type === t && q.level === 'N4').length;
     if (n4 * 5 > counts[t]) err('bank', `túl sok N4-es célszó (${t}): ${n4} / ${counts[t]}, legfeljebb minden ötödik lehet`);
   }
+  // Az olvasás jó válasza ne legyen rendszeresen a leghosszabb
+  const read = good.filter(q => q.focus);
+  const longest = read.filter(q => q.wrong.every(w => plain(w).length < plain(q.a).length)).length;
+  if (longest * 2 > read.length) err('bank', `az olvasás kérdéseiben túl gyakran a jó válasz a leghosszabb: ${longest} / ${read.length}, legfeljebb minden második lehet`);
   leaks(good, bank.texts, err);
   return { errors, counts };
 }
@@ -376,14 +451,16 @@ const listText = (name, list) => `"${name}": [${list.length ? `\n${list.map(x =>
 export const bankText = bank => `{\n${['items', 'texts', 'audio'].map(k => listText(k, bank[k])).join(',\n')}\n}\n`;
 
 // A kérdések kulcs nélkül: az aláhúzott rész 【…】, a furigana 漢字[かな]; a szöveg az első kérdése előtt áll
+const mark = s => s.replaceAll('{', '【').replaceAll('}', '】');
 export function sheet({ items, texts }) {
   const shown = new Set();
   const head = q => {
-    if (!q.text) return `${q.id}  ${q.jp.replace('{', '【').replace('}', '】')}`;
+    if (!q.text) return `${q.id}  ${mark(q.jp)}`;
     const t = texts.find(x => x.id === q.text), first = !shown.has(q.text);
     shown.add(q.text);
-    const body = first ? `${t.id}  ${t.title}\n${t.text.map(p => (p.par ? '\n' : '') + p.jp).join('')}\n\n` : '';
-    return `${body}${q.id}  ${textGap(gapNo(q))}`;
+    const part = p => (p.rows ? `\n${p.rows.map(r => r.join(' | ')).join('\n')}` : (p.par ? '\n' : '') + mark(p.jp));
+    const body = first ? `${t.id}  ${t.title}\n${t.text.map(part).join('')}\n\n` : '';
+    return `${body}${q.id}  ${q.q || textGap(gapNo(q))}`;
   };
   return items.map(q => [head(q), ...sheetOptions(q).map((o, i) => `   ${i + 1}. ${o}`)].join('\n')).join('\n\n');
 }
