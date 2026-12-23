@@ -6,8 +6,7 @@
 @sense * とる 7
 @sense * ひとり 3 | egyedül (一人で)
 @sense * でかける 9 | elindul (utazni)
-@sense * はんたい 33 | ellenkező irányú
-@sense * もう 4 | már
+@sense * きれる 31 | でんちがきれる: lemerül
 @sense * みせ 3 | az étkezde
 
 // Szókártyák: a szó, ahogy itt értjük | a jelentés, ahogy a kártyán áll
@@ -40,11 +39,12 @@
 @card おかしい = おかしい | furcsa
 @card どうして = どうして | miért?
 @card はんたい = 反対 | ellenkező
+@card ほうこう = 方向 | irány
 @card スマホ = スマホ | okostelefon
 @card する = する | csinál
 @card でんち = 電池 | akkumulátor
-@card もう = もう | már
 @card ある = ある | van, létezik (tárgy, növény)
+@card きれる = 切れる | elszakad
 @card つぎ = 次 | következő
 @card えき = 駅 | állomás
 @card おりる = 降りる | leszáll
@@ -126,7 +126,7 @@ ex: l28 0 2 | 天気[てんき]がよければ、散歩[さんぽ]します。 =
 + Lemerült a telefon.
 - Otthon felejtette a telefont.
 - Nem volt térerő.
-= A が után áll az akadály: 「でんちがもうありませんでした」, vagyis már nem volt benne energia.
+= A が után áll az akadály: 「スマホのでんちが切[き]れていました」, vagyis a telefon le volt merülve.
 
 ? c1/p4 | Mit mondott az étkezde dolgozója a tengerről?
 + Jó időben késő délután szép.

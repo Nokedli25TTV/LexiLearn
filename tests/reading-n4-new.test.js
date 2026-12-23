@@ -129,10 +129,10 @@ describe('az appban, a mai megjelenítővel', () => {
       }
     }
     expect(bad).toEqual([]);
-    const meaning = async (id, para, word) => {
+    const meaning = async (id, para, word, part = '#rd-word-body .wi-meaning') => {
       await open(id);
       [...document.querySelectorAll(`#rd-c1-${para} .rd-w`)].find(e => e.textContent.replace(/\s/g, '') === word).click();
-      const s = $('#rd-word-body .wi-meaning').textContent.replace(/\s+/g, ' ');
+      const s = $(part).textContent.replace(/\s+/g, ' ');
       win.closeReadingWord();
       return s;
     };
@@ -146,6 +146,8 @@ describe('az appban, a mai megjelenítővel', () => {
     expect(await meaning(TRIP, 'p3', 'もどる')).toContain('visszatér');
     expect(await meaning(TRIP, 'p5', 'とれませんでした')).toContain('fényképet készít');
     expect(await meaning(TRIP, 'p6', '今')).not.toContain('nappali');
+    expect(await meaning(TRIP, 'p3', 'ほうこう')).toContain('irány');
+    expect(await meaning(TRIP, 'p3', '切れていました', '#rd-word-body')).toContain('Itt: でんちがきれる: lemerül'); // a kártyán: elszakad
   });
 
   it('végigolvasva és megválaszolva csak a saját eredményük mentődik: a kártyák, az ismétlés és a többi szöveg állása változatlan', async () => {

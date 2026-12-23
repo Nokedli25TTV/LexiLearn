@@ -20,6 +20,7 @@
 @card ごちそうさまでした = ごちそうさまでした | köszönöm az ételt
 @card いう = 言う | mond
 @card たべもの = 食べ物 | ennivaló
+@card りょうり = 料理 | étel
 @card つくる = 作る | készít
 @card ひと = 人 | ember
 @card ありがとう = ありがとう | köszönöm
@@ -55,6 +56,7 @@
 @card びっくりする = びっくりする | meglepődik
 @card みんな = みんな | mindenki
 @card おと = 音 | hang, zaj
+@card する = する | csinál
 @card くに = 国 | ország
 @card ふつう = 普通 | általános, átlagos
 @card しずか = 静か | csendes
@@ -77,7 +79,7 @@ ref: szerkezet l17 2 | ～てはいけません
 ex: l17 2 3 | 図書館[としょかん]で大[おお]きい声[こえ]で話[はな]してはいけません。 = A könyvtárban tilos hangosan beszélni.
 
 == c1/p5 | ～てもかまいません: szabad, nem baj
-text: Az előző bekezdés tiltásának az ellentéte. A 音[おと]を立[た]てて食[た]べてもかまいません nem azt jelenti, hogy hangosan kell enni, csak azt, hogy szabad. A mondat végi 食[た]べてもいいです is engedélyt ad.
+text: A harmadik bekezdés tiltásának az ellentéte. A 音[おと]を立[た]てて食[た]べてもかまいません nem azt jelenti, hogy hangosan kell enni, csak azt, hogy szabad. A bekezdés végi 食[た]べてもいいです is engedélyt ad.
 ref: szerkezet l30 2 | ～てもかまいません
 ref: ellenpelda l17 2 | ～てはいけません
 ex: l30 2 3 | 辞書[じしょ]を使[つか]ってもかまいません。 = Szótárt is használhat.
@@ -88,11 +90,11 @@ ref: szerkezet l30 3 | ～によって (különbség)
 ex: l30 3 0 | 国[くに]によって習慣[しゅうかん]が違[ちが]います。 = Országonként mások a szokások.
 
 // Szövegértési kérdések
-? c1/p1 | Kinek vagy minek szól az étkezéskor kimondott köszönet?
-+ Az ételnek, és annak, aki elkészítette.
-- Csak annak, aki fizet az ételért.
-- Azoknak, akik együtt ülnek az asztalnál.
-= A szöveg ezt a kettőt nevezi meg: 「食[た]べ物[もの]と、それを作[つく]った人[ひと]に」, vagyis az ételnek és az étel készítőjének.
+? c1/p1 | Miben különbözik a két kifejezés a szöveg szerint?
++ Az evés előtti az ételnek szól, az evés utáni például annak, aki főzött.
+- Az evés előtti annak szól, aki főzött, az evés utáni pedig magának az ételnek.
+- Mind a kettő ugyanazt jelenti, csak az egyik udvariasabb a másiknál.
+= A szöveg párba állítja őket: az いただきます a 「食[た]べ物[もの]に」, a ごちそうさまでした a 「料理[りょうり]を作[つく]った人[ひと]などに」 szól. A など azt jelzi, hogy nem csak a szakácsra gondolnak.
 
 ? c1/p2 | Mit nem vesznek kézbe evés közben?
 + A nagy tányért.

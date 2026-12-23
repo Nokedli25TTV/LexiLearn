@@ -4,7 +4,8 @@
 bővítése, három N5-ös és három N4-es szöveg) elkészült a fejlesztői ágon. Mind a hat szöveg lektorálatlan, az app könyvtárában még
 nincsenek benne. Átnézési jegyzőkönyvek: [OLVASMANYOK-ATNEZES-N5.md](OLVASMANYOK-ATNEZES-N5.md),
 [OLVASMANYOK-ATNEZES-N4.md](OLVASMANYOK-ATNEZES-N4.md). Az N5-ös szövegek technikai része elfogadva, a végleges tartalmi jóváhagyásuk
-nyitott. Az N3-as adag csak külön jóváhagyással indul.
+nyitott. Az N4-es adag fejlesztési szinten elfogadva, négy kért pontosítással (a jegyzőkönyvben); a lektorálásuk hátravan. Az N3-as
+adag az N4-es javítások és a CI lezárása után következhet.
 
 Készült: 2026-12-23, a fejlesztői ág `5be0d47` állapotán. A `main` (`162edd9`) változatlan. Az 1–5. pont az akkori felmérés és terv:
 az app kódja, a megjelent szövegek, a leckék és az adatfájlok nem változtak.

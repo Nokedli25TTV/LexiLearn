@@ -17,14 +17,14 @@
 @gloss によって = -tól, -től függően
 @gloss 今 = most
 # c1
-p1: 日本[にほん] で は 、 食[た]べる{たべる} 前[まえ] に 「 いただきます 」 、 食[た]べた{たべる} 後[あと] で 「 ごちそうさまでした 」 と 言[い]います{いう} 。 食[た]べ物[もの] と 、 それ を 作[つく]った{つくる} 人[ひと] に 、 「 ありがとう 」 の きもち を つたえる ことば です 。
-= Japánban evés előtt azt mondják: „itadakimaszu”, evés után pedig azt: „gocsiszószama desita”. Ezekkel a szavakkal az ételnek és annak mondanak köszönetet, aki elkészítette.
+p1: 日本[にほん] で は 、 食[た]べる{たべる} 前[まえ] に 「 いただきます 」 、 食[た]べた{たべる} 後[あと] で 「 ごちそうさまでした 」 と 言[い]います{いう} 。 「 いただきます 」 は 食[た]べ物[もの] に 、 「 ごちそうさまでした 」 は 料理[りょうり] を 作[つく]った{つくる} 人[ひと] など に 、 ありがとう の きもち を つたえる ことば です 。
+= Japánban evés előtt azt mondják: „itadakimaszu”, evés után pedig azt: „gocsiszószama desita”. Az elsővel az ételnek mondanak köszönetet, a másodikkal például annak, aki elkészítette.
 p2: ごはん を 食[た]べる{たべる} 時[とき] は 、 ちゃわん を 手[て] に 持[も]ちます{もつ} 。 みそしる を 飲[の]む{のむ} 時[とき] も 、 同[おな]じ{おなじ} です 。 でも 、 大[おお]きい おさら は 、 手[て] に 持[も]ちません{もつ} 。
 = Rizsevéskor a tálkát kézbe veszik. A miszolevessel is így tesznek. A nagy tányért viszont nem veszik kézbe.
 p3: はし を 使[つか]う{つかう} 時[とき] に も 、 きまり が あります{ある} 。 はし を ごはん に 立[た]ててはいけません{たてる} 。 はし から はし へ 食[た]べ物[もの] を わたす の も 、 だめ です 。 それ を 見[み]て{みる} 、 おそうしき を 思[おも]い出[だ]す{おもいだす} 人[ひと] が 多[おお]い{おおい} から です 。
 = A pálcika használatának is vannak szabályai. A pálcikát nem szabad a rizsbe állítani. Pálcikáról pálcikára ételt átadni sem szabad. Sokaknak ugyanis a temetés jut eszükbe róla.
-p4: りゅうがくせい の マルコ さん は 、 はじめて ラーメン の 店[みせ] に 入[はい]った{はいる} 時[とき] 、 びっくりしました{びっくりする} 。 みんな が 音[おと] を 立[た]てて{たてる} 食[た]べていた{たべる} から です 。 マルコ さん の 国[くに] で は 、 食[た]べる{たべる} 時[とき] に 音[おと] を 立[た]ててはいけません{たてる} 。
-= Marco, aki külföldi diák, meglepődött, amikor először ment be egy rámenezőbe. Mindenki hangosan szürcsölt. Marco hazájában evés közben nem szabad hangot adni.
+p4: りゅうがくせい の マルコ さん は 、 はじめて ラーメン の 店[みせ] に 入[はい]った{はいる} 時[とき] 、 びっくりしました{びっくりする} 。 みんな が 音[おと] を 立[た]てて{たてる} 食[た]べていた{たべる} から です 。 マルコ さん は 、 食[た]べる{たべる} 時[とき] に 音[おと] を 立[た]てないように{たてる} していました{する} 。
+= Marco, aki külföldi diák, meglepődött, amikor először ment be egy rámenezőbe. Mindenki hangosan evett. Marco viszont evés közben ügyelt rá, hogy ne adjon hangot.
 p5: 日本[にほん] で も 、 ふつう は しずか に 食[た]べます{たべる} 。 でも 、 ラーメン や うどん は 、 音[おと] を 立[た]てて{たてる} 食[た]べて{たべる} も かまいません{かまう} 。 もちろん 、 しずか に 食[た]べて{たべる} も いい です 。
 = Általában Japánban is csendben esznek. A ráment és az udont azonban szabad hangosan is enni. Természetesen csendben is lehet.
 p6: 食事[しょくじ]{しょくじする} の マナー は 、 国[くに] によって ちがいます{ちがう} 。 マルコ さん は 、 今[いま] も ラーメン を しずか に 食[た]べます{たべる} 。 でも 、 食[た]べた{たべる} 後[あと] は 、 いつも 大[おお]きい こえ で 「 ごちそうさまでした 」 と 言[い]います{いう} 。
