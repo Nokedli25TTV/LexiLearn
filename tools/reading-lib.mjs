@@ -462,6 +462,7 @@ export function extraJson(t, x) {
     if (!hit) errors.push(`a ${s.lemma} szót a ${s.l}. lecke nem tanítja (${opts.map(o => o.l).join(', ') || 'nincs leckében'})`);
     else if (s.l > maxLesson) errors.push(`a választott jelentés a szint felett van: ${s.lemma} (${s.l}. lecke)`);
     if (s.here) errors.push(...huProblems(`${s.where} ${s.lemma}`, s.here));
+    if (/\bitt:/i.test(s.here || '')) errors.push(`a pontosítás elé a szólap írja az „Itt:” szót: ${s.where} ${s.lemma}`);
   }
   for (const c of t.chapters) for (const p of c.paras) for (const u of p.w) {
     if (!isWord(u)) continue;

@@ -97,6 +97,7 @@ describe('beültetett hibák a kiegészítő rétegben', () => {
     ['a más szó jelentése nem az, ami a kártyán áll', '@other いま = 今 | nappali', '@other いま = 今 | konyha', /@other: a kártyán nem ez áll: いま/],
     ['fölösleges @other', '@other いま = 今 | nappali', '@other いま = 今 | nappali\n@other みず = 水 | víz', /ismétlődő|fölösleges @other: みず/],
     ['több jelentésű szó választás nélkül', '@sense * のむ 6\n', '', /több jelentésű szó jelentésválasztás nélkül: のむ/],
+    ['a pontosítás az „itt:” szóval kezdődik (a szólap is kiírja)', '@sense * のむ 6\n', '@sense * のむ 6 | itt: vizet iszik\n', /a szólap írja az „Itt:” szót: \* のむ/],
     ['kérdés magyarázat nélkül', '= Ez áll a szövegben: 「八時[はちじ]です」.\n', '', /Hány óra van\? magyarázat nélkül/],
     ['a magyarázat nem idézi a szöveget', '= Ez áll a szövegben: 「八時[はちじ]です」.', '= Mert a szöveg ezt mondja.', /nem idézi a szöveget/],
     ['a magyarázat olyat idéz, ami nincs a bekezdésben', '「八時[はちじ]です」', '「九時[くじ]です」', /idézete nincs a megadott bekezdésben: 「九時です」/],

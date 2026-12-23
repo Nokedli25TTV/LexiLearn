@@ -1,0 +1,141 @@
+// „Egy elrontott utazás” (n4-ryokou-no-shippai) kiegészítő rétege. Lektorálatlan; a formátum a tools/reading-lib.mjs parseExtra-jánál.
+@text n4-ryokou-no-shippai
+
+// Jelentésválasztás a több jelentésű szavaknál, és pontosítás, ahol a kártya mást emel ki
+@sense * もどる 17
+@sense * とる 7
+@sense * ひとり 3 | egyedül (一人で)
+@sense * でかける 9 | elindul (utazni)
+@sense * はんたい 33 | ellenkező irányú
+@sense * もう 4 | már
+@sense * みせ 3 | az étkezde
+
+// Szókártyák: a szó, ahogy itt értjük | a jelentés, ahogy a kártyán áll
+@card きょねん = 去年 | tavaly
+@card あき = 秋 | ősz
+@card ひとり = 一人 | egy ember
+@card りょこうする = 旅行する | utazik
+@card でかける = 出かける | elmegy
+@card やま = 山 | hegy
+@card なか = 中 | bent, belül
+@card ふるい = 古い | régi
+@card おてら = お寺 | buddhista templom
+@card みる = 見る | néz
+@card いく = 行く | megy
+@card つもり = つもり | szándék
+@card でんしゃ = 電車 | vonat
+@card じかん = 時間 | idő
+@card みち = 道 | út
+@card しらべる = 調べる | utánanéz
+@card これ = これ | ez
+@card だいじょうぶ = 大丈夫 | rendben lévő
+@card あさ = 朝 | reggel
+@card のる = 乗る | felszáll (járműre)
+@card すぐに = すぐに | rögtön
+@card ねる = 寝る | alszik
+@card おきる = 起きる | felébred
+@card まど = 窓 | ablak
+@card うみ = 海 | tenger
+@card みえる = 見える | látszik
+@card おかしい = おかしい | furcsa
+@card どうして = どうして | miért?
+@card はんたい = 反対 | ellenkező
+@card スマホ = スマホ | okostelefon
+@card する = する | csinál
+@card でんち = 電池 | akkumulátor
+@card もう = もう | már
+@card ある = ある | van, létezik (tárgy, növény)
+@card つぎ = 次 | következő
+@card えき = 駅 | állomás
+@card おりる = 降りる | leszáll
+@card そこ = そこ | ott
+@card なまえ = 名前 | név
+@card しる = 知る | ismer
+@card ちいさい = 小さい | kicsi
+@card まち = 町 | város
+@card もどる = 戻る | visszatér
+@card よる = 夜 | este
+@card まえ = 前 | előtt
+@card しょくどう = 食堂 | étkezde
+@card みせ = 店 | üzlet
+@card ひと = 人 | ember
+@card はなし = 話 | történet
+@card きく = 聞く | hallgat
+@card いう = 言う | mond
+@card それ = それ | az
+@card たいへん = 大変 | nehéz
+@card でも = でも | de
+@card てんき = 天気 | időjárás
+@card よい = よい | jó
+@card ゆうがた = 夕方 | késő délután
+@card きれい = きれい | szép
+@card そして = そして | és
+@card あたたかい = 温かい | meleg
+@card さかな = 魚 | hal
+@card スープ = スープ | leves
+@card つくる = 作る | készít
+@card あるく = 歩く | sétál
+@card そら = 空 | égbolt
+@card だんだん = だんだん | fokozatosan, lassan
+@card あかい = 赤い | piros
+@card なる = なる | válik vmivé, lesz
+@card とても = とても | nagyon
+@card うれしい = うれしい | boldog
+@card しゃしん = 写真 | fénykép
+@card とる = 撮る | fényképet készít
+@card ずっと = ずっと | végig
+@card わすれる = 忘れる | elfelejt
+@card おもう = 思う | gondol
+@card いつも = いつも | mindig
+@card その = その | az a
+@card まちがえる = 間違える | eltéveszt
+@card あの = あの | az a
+@other いま = 今 | nappali
+
+// Nyelvtani megjegyzések
+== c1/p2 | ～はずなのに: elvileg így volna, mégsem így van
+text: A はずです azt mondja, minek kellene lennie a beszélő tudása szerint. A なのに ehhez a meglepő valóságot kapcsolja: a hegyekbe kellene mennie, mégis a tenger látszik. Az első bekezdés végén a はずでした is ezt vetíti előre: elvileg mindennek rendben kellett volna lennie.
+ref: szerkezet l25 1 | ～はずです
+ref: kapcsolodo l30 0 | ～のに
+ex: l25 1 5 | バスは三時[さんじ]に来[く]るはずでしたが、まだ来[き]ません。 = A busznak háromkor kellett volna jönnie, de még nincs itt.
+
+== c1/p3 | ～ようとしましたが: megpróbálta volna, de nem ment
+text: A しらべよう a しらべる szándékot kifejező alakja. A ようとしました azt jelenti: hozzáfogott, vagy épp készült rá. Utána a が az akadályt vezeti be: lemerült a telefon.
+ref: szerkezet l45 0 | ～ようとします
+ex: l45 0 1 | 窓[まど]を開[あ]けようとしましたが、開[あ]きませんでした。 = Megpróbáltam kinyitni az ablakot, de nem nyílt.
+
+== c1/p6 | ～ば: ha így van, illetve ha nem így lett volna
+text: A まちがえる tagadó alakjából まちがえなければ lesz: ha nem tévesztem el. A mondat végén álló 見[み]られなかったでしょう megmutatja, hogy ez csak elképzelt eset: valójában eltévesztette, ezért látta a tengert. A negyedik bekezdésben a よければ valódi feltétel: ha jó az idő.
+ref: szerkezet l28 0 | ～ば
+ex: l28 0 2 | 天気[てんき]がよければ、散歩[さんぽ]します。 = Ha jó az idő, sétálok.
+
+// Szövegértési kérdések
+? c1/p1 | Mi volt Miszaki eredeti terve?
++ Megnézni egy régi templomot a hegyekben.
+- Halat enni egy tengerparti étkezdében.
+- Meglátogatni egy ismerősét egy tengerparti kisvárosban.
+= A つもりでした a tervet mondja ki: 「山[やま]の中[なか]の古[ふる]いおてらを見[み]に行[い]くつもりでした」, vagyis egy hegyek közti régi templomot akart megnézni.
+
+? c1/p2-p3 | Miből derült ki, hogy valami nincs rendben?
++ Az ablakból a tenger látszott.
+- A kalauz szólt, hogy rossz a jegye.
+- A vonat nem állt meg a templomnál.
+= Ébredés után 「まどから海[うみ]が見[み]えました」: a tenger látszott, pedig a hegyek felé kellett volna mennie. A következő bekezdés mondja ki az okot: rossz irányba tartó vonatra szállt.
+
+? c1/p3 | Miért nem tudott utánanézni a telefonján, hogy hol van?
++ Lemerült a telefon.
+- Otthon felejtette a telefont.
+- Nem volt térerő.
+= A が után áll az akadály: 「でんちがもうありませんでした」, vagyis már nem volt benne energia.
+
+? c1/p4 | Mit mondott az étkezde dolgozója a tengerről?
++ Jó időben késő délután szép.
+- Estefelé veszélyes a parton sétálni.
+- Túl messze van ahhoz, hogy gyalog menjen.
+= Ezt mondta: 「天気[てんき]がよければ、夕方[ゆうがた]の海[うみ]はきれいですよ」. A よければ a feltétel: ha jó az idő.
+
+? c1/p6 | Mit mond ma Miszaki arról, hogy rossz vonatra szállt?
++ A tévedés nélkül nem láthatta volna azt a tengert.
+- Jobban fel kellett volna készülnie az útra.
+- Kár, hogy azóta sem jutott el a templomhoz.
+= Az utolsó mondat két fele együtt adja a választ: 「電車[でんしゃ]をまちがえなければ」, vagyis ha nem téveszti el a vonatot, 「あの海[うみ]は見[み]られなかったでしょう」, vagyis azt a tengert nem láthatta volna.

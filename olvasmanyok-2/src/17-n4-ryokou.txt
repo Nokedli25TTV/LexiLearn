@@ -1,0 +1,27 @@
+// 17. szöveg, N4 történet (Olvasmányok 2.0, 2. fázis, 2. adag). Saját szöveg, lektorálatlan.
+@id n4-ryokou-no-shippai
+@format 2
+@type story
+@jlpt N4
+@topic travel
+@origin own
+@review none
+@title 旅行[りょこう]のしっぱい
+@titleHu Egy elrontott utazás
+@lead Egy gondosan megtervezett út, amely egészen máshol ér véget.
+@name みさき = Miszaki (női név)
+@gloss はず = elvileg így kell lennie
+@gloss 今 = most
+# c1
+p1: 去年[きょねん] の 秋[あき] 、 みさき さん は 一人[ひとり] で 旅行[りょこう]{りょこうする} に 出[で]かけました{でかける} 。 山[やま] の 中[なか] の 古[ふる]い おてら を 見[み]に{みる} 行[い]く つもり でした 。 電車[でんしゃ] の 時間[じかん] も 、 おてら まで の 道[みち] も しらべました{しらべる} 。 これ で だいじょうぶな{だいじょうぶ} はず でした 。
+= Tavaly ősszel Miszaki egyedül elutazott. Egy régi templomot akart megnézni a hegyek között. Megnézte a vonat indulását és a templomhoz vezető utat is. Elvileg mindennek rendben kellett volna lennie.
+p2: 朝[あさ] 、 電車[でんしゃ] に のって{のる} 、 すぐに ねてしまいました{ねる} 。 起[お]きる と 、 まど から 海[うみ] が 見[み]えました{みえる} 。 「 おかしい な 。 山[やま] へ 行[い]く はず な のに 、 どうして 海[うみ] が 見[み]える の かな 。 」
+= Reggel felszállt a vonatra, és hamar elaludt. Amikor felébredt, az ablakból a tenger látszott. „Furcsa. A hegyekbe kellene mennem, akkor miért látom a tengert?”
+p3: はんたい の 電車[でんしゃ] に のってしまった{のる} の です 。 スマホ で しらべよう{しらべる} と しました{する} が 、 でんち が もう ありませんでした{ある} 。 つぎ の 駅[えき] で おりる と 、 そこ は 名前[なまえ] も 知[し]らない{しる} 小[ちい]さい 町[まち] でした 。 もどる 電車[でんしゃ] は 、 夜[よる] まで ありませんでした{ある} 。
+= Az ellenkező irányba tartó vonatra szállt fel. A telefonján akart utánanézni, de az már lemerült. A következő állomáson leszállt egy kisvárosban, amelynek a nevét sem ismerte. Visszafelé csak este ment vonat.
+p4: 駅[えき] の 前[まえ] に 、 小[ちい]さい 食堂[しょくどう] が ありました{ある} 。 店[みせ] の 人[ひと] は 、 みさき さん の 話[はなし] を 聞[き]いて{きく} 、 言[い]いました{いう} 。 「 それ は たいへん でした ね 。 でも 、 天気[てんき] が よければ{よい} 、 夕方[ゆうがた] の 海[うみ] は きれい です よ 。 」 そして 、 あたたかい 魚[さかな] の スープ を 作[つく]ってくれました{つくる} 。
+= Az állomás előtt volt egy kis étkezde. Az ott dolgozó meghallgatta Miszakit, és azt mondta: „Hát ez nem volt könnyű. De ha jó az idő, késő délután szép a tenger.” Aztán meleg hallevest készített neki.
+p5: 夕方[ゆうがた] 、 みさき さん は 海[うみ] まで 歩[ある]きました{あるく} 。 空[そら] も 海[うみ] も 、 だんだん 赤[あか]く{あかい} なりました{なる} 。 おてら は 見[み]られなかった{みる} のに 、 とても うれしく{うれしい} なりました{なる} 。 写真[しゃしん] は とれませんでした{とる} が 、 ずっと わすれない{わすれる} と 思[おも]いました{おもう} 。
+= Késő délután Miszaki lesétált a tengerhez. Az ég is, a tenger is lassan vörösre váltott. A templomot nem látta, mégis nagyon boldog lett. Fényképezni nem tudott, de úgy érezte, ezt sosem felejti el.
+p6: 今[いま] で も 、 旅行[りょこう]{りょこうする} の 話[はなし] に なる と 、 みさき さん は いつも その 町[まち] の 話[はなし] を します{する} 。 「 電車[でんしゃ] を まちがえなければ{まちがえる} 、 あの 海[うみ] は 見[み]られなかった{みる} でしょう 。 」
+= Ha utazásról esik szó, Miszaki még ma is mindig arról a városról mesél. „Ha nem tévesztem el a vonatot, azt a tengert nem láttam volna.”

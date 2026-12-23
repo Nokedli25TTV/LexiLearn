@@ -20,6 +20,8 @@ szintje és a témaköre két forrásból ellenőrzött, és a kanája nem ütk�
 | 背 | せ | termet, hát | a せが たかい szerkezetben alapszó |
 | 終わらせる | おわらせる | befejez | az おわる műveltető párja; lehet, hogy csak nyelvtan |
 | 掃除 | そうじ | takarítás | a そうじする kártyája megvan; a főnév külön kérdés |
+| 葬式 | おそうしき | temetés | az „Étkezés Japánban” szövegben szómagyarázattal; a szintje nincs ellenőrizve |
+| いただきます | いただきます | evés előtti köszönetmondás | köszönés; a ごちそうさまでした kártyája megvan |
 | ほか | ほか | más, egyéb | a ほかの kártyája megvan |
 | おはよう | おはよう | jó reggelt | köszönés; a kisbolt és az „Egy napom” szövegben szómagyarázattal |
 
@@ -32,6 +34,8 @@ egyesítő kártyává tenni (ahogy az いか: 以下 és 烏賊), és meg kell 
 |---|---|---|---|
 | 今 | いま | most | 居間, nappali |
 | 日 | ひ | nap | 火, tűz |
+| 紙 | かみ | papír | 髪, haj |
+| 立てる | たてる | állít, beleállít | 建てる, (fel)épít; a kártya a két igét már egyesíti, de a leckei jelentés csak az építés |
 
 ## Az N3-as szövegekhez hiányzó szavak
 

@@ -1,8 +1,10 @@
 # Olvasmányok 2.0: audit, tartalmi backlog és specifikáció
 
-**Állapot (2026-12-23):** a tartalmi irány és a D1–D5 döntés jóváhagyva (8. pont). A 2. fázis első adagja (az ellenőrző
-bővítése és a három N5-ös szöveg) elkészült a fejlesztői ágon, a szövegek lektorálatlanok, az app könyvtárában még nincsenek
-benne. Átnézési jegyzőkönyv: [OLVASMANYOK-ATNEZES-N5.md](OLVASMANYOK-ATNEZES-N5.md). Az N4-es adag csak az értékelésük után indul.
+**Állapot (2026-12-23):** a tartalmi irány és a D1–D5 döntés jóváhagyva (8. pont). A 2. fázis első két adagja (az ellenőrző
+bővítése, három N5-ös és három N4-es szöveg) elkészült a fejlesztői ágon. Mind a hat szöveg lektorálatlan, az app könyvtárában még
+nincsenek benne. Átnézési jegyzőkönyvek: [OLVASMANYOK-ATNEZES-N5.md](OLVASMANYOK-ATNEZES-N5.md),
+[OLVASMANYOK-ATNEZES-N4.md](OLVASMANYOK-ATNEZES-N4.md). Az N5-ös szövegek technikai része elfogadva, a végleges tartalmi jóváhagyásuk
+nyitott. Az N3-as adag csak külön jóváhagyással indul.
 
 Készült: 2026-12-23, a fejlesztői ág `5be0d47` állapotán. A `main` (`162edd9`) változatlan. Az 1–5. pont az akkori felmérés és terv:
 az app kódja, a megjelent szövegek, a leckék és az adatfájlok nem változtak.
@@ -126,6 +128,8 @@ Elkészült, lektorálatlan ([jegyzőkönyv](OLVASMANYOK-ATNEZES-N5.md)). Az al�
 
 ### N4 (130–220 szó, 4–5 kérdés)
 
+Elkészült, lektorálatlan ([jegyzőkönyv](OLVASMANYOK-ATNEZES-N4.md)). Az alábbi a terv; ami menet közben változott, a jegyzőkönyvben van.
+
 **15. `n4-hajimete-no-arubaito` · はじめてのアルバイト · Az első diákmunkám** (történet)
 - Első nap egy étteremben: ideges, rossz asztalhoz viszi a rendelést, a vezető nyugodtan megmutatja, hogyan kell. A
   hét végén már egy új kollégának ő segít.
@@ -211,11 +215,13 @@ Az új szövegek forrása az `olvasmanyok-2/src/` mappában készül (a megjelen
 - lecke nélküli szó csak akkor, ha N5-ös vagy N4-es kártyája van, és a kártya egyetlen szót takar (a そば nem elfogadott:
   tészta és „mellett”); N5-ös szövegben az N4-es címkéjű, lecke nélküli szó legfeljebb 10%;
 - minden kérdésnek van magyarázata, és amit idéz, az szó szerint a megadott bekezdésben áll;
+- a szóhoz írt pontosítás (`@sense … | …`) nem kezdődhet az „itt:” szóval, mert a szólap kiírja elé;
 - a tulajdonnév külön sor (`@name`), nem számít bele a szómagyarázatok 10%-os keretébe.
 
 **Minőségi kapu, szövegenként jegyzőkönyvvel** (ahogy az N3 próbavizsgánál): nyelvtan és természetesség; minden szó
 szintje és jelentése; a kana teljes átolvasása; a fordítás mondatonként; a kérdések megoldása a kulcs nélkül, és a
-szöveg nélkül is (ha a szöveg nélkül kitalálható, a kérdés rossz); a magyarázatok; a szótári alakok.
+szöveg nélkül is (ha a szöveg nélkül kitalálható, a kérdés rossz); a helyes válasz ne a leghosszabb legyen (adagonként
+legfeljebb a kérdések harmadánál); a magyarázatok; a szótári alakok.
 
 ## 7. Személyes szókincsfedettség
 
@@ -327,7 +333,7 @@ Mind az öt ajánlás jóváhagyva 2026-12-23-án, ezekkel a pontosításokkal:
 |---|---|---|
 | 0. | audit | ez a dokumentum (1–4. pont) |
 | 1. | tartalmi terv | az 5. pont és a döntések jóváhagyva |
-| 2. | 12 új szöveg, három adagban: az ellenőrző és a három N5 (kész); három N4; hat N3 (az ellenőrző N3-as szabályaival) | minden szöveg átmegy a gépi és a kézi kapun, jegyzőkönyvvel, adagonként külön commit |
+| 2. | 12 új szöveg, három adagban: az ellenőrző és a három N5 (kész); három N4 (kész); hat N3 (az ellenőrző N3-as szabályaival) | minden szöveg átmegy a gépi és a kézi kapun, jegyzőkönyvvel, adagonként külön commit |
 | 3. | szó és kártya összekötése a buildben (az eszköz és a tesztjei a 2. fázissal elkészültek; hátravan a szólista az indexben) | minden számolandó szó kártyához kötött vagy kimondottan ismeretlen; mutációs tesztek |
 | 4. | fedettségszámítás (a tiszta függvény és a tesztjei elkészültek; hátravan az appba kötés) | kézzel kiszámolt mintatanulók eredménye egyezik; az FSRS és a haladás a számítás előtt és után betűre azonos |
 | 5. | könyvtár és olvasó: témakör, idő, százalék, jelölés, N3 | mobilon és asztalon, sötét és világos témában ellenőrizve |

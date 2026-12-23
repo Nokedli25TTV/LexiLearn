@@ -1,0 +1,124 @@
+// „Az első diákmunkám” (n4-hajimete-no-arubaito) kiegészítő rétege. Lektorálatlan; a formátum a tools/reading-lib.mjs parseExtra-jánál.
+@text n4-hajimete-no-arubaito
+
+// Pontosítás, ahol a kártya mást emel ki
+@sense * ひる 4 | dél, ebédidő
+@sense * みせ 3 | az étterem
+@sense * よぶ 11 | magához hív
+@sense * はじめ 9 | はじめは: eleinte
+@sense * しずか 8 | しずかに言う: nyugodt hangon mond
+@sense * はいる 7 | új munkatársként érkezik
+@sense * おとす 15 | leejt
+@sense * わる 20 | eltör
+
+// Szókártyák: a szó, ahogy itt értjük | a jelentés, ahogy a kártyán áll
+@card なつやすみ = 夏休み | nyári szünet
+@card わたし = 私 | én
+@card えき = 駅 | állomás
+@card ちかく = 近く | közel
+@card レストラン = レストラン | étterem
+@card アルバイト = アルバイト | diákmunka
+@card はじめる = 始める | elkezd
+@card はじめて = 初めて | először
+@card あさ = 朝 | reggel
+@card ひる = 昼 | nappal
+@card なる = なる | válik vmivé, lesz
+@card みせ = 店 | üzlet
+@card きゃく = 客 | vendég
+@card いっぱい = いっぱい | tele
+@card まど = 窓 | ablak
+@card テーブル = テーブル | asztal
+@card ピザ = ピザ | pizza
+@card はこぶ = 運ぶ | szállít
+@card すると = すると | és akkor ...
+@card いう = 言う | mond
+@card すみません = すみません | elnézést
+@card ちゅうもんする = 注文する | megrendel
+@card サンドイッチ = サンドイッチ | szendvics
+@card まちがえる = 間違える | eltéveszt
+@card すぐに = すぐに | rögtön
+@card あやまる = 謝る | elnézést kér
+@card はずかしい = 恥ずかしい | szégyelli magát
+@card かお = 顔 | arc
+@card あかい = 赤い | piros
+@card しごと = 仕事 | munka
+@card あと = 後 | után
+@card てんちょう = 店長 | üzletvezető
+@card よぶ = 呼ぶ | hív
+@card しかる = 叱る | megszid
+@card おもう = 思う | gondol
+@card でも = でも | de
+@card しずか = 静か | csendes
+@card はじめ = 初め | kezdet, eleje
+@card みんな = みんな | mindenki
+@card しっぱい = 失敗 | kudarc, hiba
+@card メモ = メモ | jegyzet
+@card ばんごう = 番号 | szám
+@card かく = 書く | ír
+@card まえ = 前 | előtt
+@card もういちど = もう一度 | még egyszer
+@card みる = 見る | néz
+@card いい = いい | jó
+@card そして = そして | és
+@card おしえる = 教える | tanít, tájékoztat
+@card それから = それから | azután
+@card いつも = いつも | mindig
+@card りょうり = 料理 | étel
+@card すこし = 少し | kicsit
+@card あたらしい = 新しい | új
+@card ひと = 人 | ember
+@card はいる = 入る | belép
+@card だいがくせい = 大学生 | egyetemista
+@card コップ = コップ | pohár
+@card おとす = 落とす | leejt
+@card わる = 割る | eltör
+@card ちいさい = 小さい | kicsi
+@card こえ = 声 | hang (emberi)
+@card かたづける = 片付ける | rendet tesz
+@card てつだう = 手伝う | segít
+@card だいじょうぶ = 大丈夫 | rendben lévő
+@card そう = そう | úgy
+@card わらう = 笑う | nevet
+@card おなじ = 同じ | ugyanolyan
+@card こと = こと | dolog
+
+// Nyelvtani megjegyzések
+== c1/p2 | ～と、～ました: amikor ez megtörtént, akkor…
+text: A と a szótári alak után két egymásból következő dolgot köt össze: ha az egyik megvan, jön a másik. Ha a mondat végén múlt idő áll, magyarul inkább „amikor”: 昼[ひる]になると = amikor dél lett.
+ref: szerkezet l31 0 | ～と
+ex: l31 0 1 | 春[はる]になると、暖[あたた]かくなります。 = Tavasszal felmelegszik az idő.
+
+== c1/p4 | ～てくれます: valaki megteszi nekem
+text: A megmutatást az üzletvezető végzi, és az elbeszélő kapja. A くれました ezt a szívességet jelöli, ezért nem kell külön kimondani, hogy „nekem”.
+ref: szerkezet l22 1 | ～てくれます
+ex: l22 1 3 | 田中[たなか]さんが町[まち]を案内[あんない]してくれました。 = Tanaka körbevezetett a városban.
+
+== c1/p5 | ～ようになります: lassan eljut odáig
+text: A ható alak (運[はこ]べる = ki tudja vinni) után a ようになりました azt mondja: korábban nem ment, mostanra viszont megy. A 少[すこ]しずつ is ezt a lassú változást erősíti.
+ref: szerkezet l31 5 | ～ようになります
+ex: l31 5 0 | 日本語[にほんご]が話[はな]せるようになりました。 = Már tudok japánul beszélni.
+
+// Szövegértési kérdések
+? c1/p3 | Miért kért elnézést az elbeszélő a vendégtől?
++ Rossz asztalhoz vitte ki a pizzát.
+- Elfelejtette felírni a rendelést.
+- Kihűlt az étel, mire kivitte.
+= Ezt írja: 「テーブルをまちがえてしまったのです」, vagyis eltévesztette az asztalt. A vendég nem pizzát, hanem szendvicset rendelt.
+
+? c1/p4 | Mit tanácsolt az üzletvezető?
++ Írja fel az asztal számát, és indulás előtt nézze meg.
+- Mielőtt viszi az ételt, kérdezze meg újra, ki mit rendelt.
+- Tanulja meg fejből az asztalok számát.
+= A tanács két lépés: 「メモにテーブルのばんごうを書[か]いて」, vagyis felírni az asztal számát, majd 「運[はこ]ぶ前[まえ]にもう一度[いちど]見[み]る」, vagyis indulás előtt újra megnézni.
+
+? c1/p5 | Hogyan ment a munka az első nap után?
++ Lassanként már nem tévesztett asztalt.
+- Eleinte jól ment, aztán megint rossz asztalhoz vitt valamit.
+- Többé nem ő vitte ki az ételt.
+= A változás lassú volt: 「少[すこ]しずつ、まちがえないで運[はこ]べるようになりました」, vagyis lassanként eljutott odáig, hogy tévedés nélkül ki tudja vinni az ételt.
+
+? c1/p6-p7 | Miért nevette el magát az elbeszélő a történet végén?
++ Mert ugyanazt mondta, amit neki az üzletvezető.
+- Mert Takuja viccesen kért elnézést a pohár miatt.
+- Mert eszébe jutott, hogy az első napján ő is eltört egy poharat.
+= Az utolsó mondat az ok: 「店長[てんちょう]と同[おな]じことを言[い]ったからです」, vagyis azért, mert ugyanazt mondta, mint az üzletvezető.

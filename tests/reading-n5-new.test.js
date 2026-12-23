@@ -18,7 +18,8 @@ import { kanaText, kanjiText } from '../js/reading/text.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = f => readFileSync(path.join(ROOT, f), 'utf8');
-const items = readSources(path.join(ROOT, 'olvasmanyok-2/src'));
+const all = readSources(path.join(ROOT, 'olvasmanyok-2/src')); // a mappában a többi adag is itt van (N4: reading-n4-new.test.js)
+const items = all.filter(x => x.t.id.startsWith('n5-'));
 const DOC = read('docs/OLVASMANYOK-ATNEZES-N5.md');
 const DAY = 'n5-watashi-no-ichinichi', KONBINI = 'n5-nihon-no-konbini', SEA = 'n5-shuumatsu-umi-e';
 const text = id => items.find(x => x.t.id === id).t;
@@ -84,9 +85,9 @@ describe('az appban, a mai megjelenítővel', () => {
   });
   const open = async id => { win.setMode('reading'); await win.openReading(id); };
 
-  it('a könyvtárban a hat régi mellett a három új; megnyitva a teljes szöveg, kandzsival és kanával', async () => {
+  it('a könyvtárban a hat régi mellett az újak; megnyitva a teljes szöveg, kandzsival és kanával', async () => {
     win.setMode('reading');
-    expect(document.querySelectorAll('#reading-home .rd-row').length).toBe(9);
+    expect(document.querySelectorAll('#reading-home .rd-row').length).toBe(6 + all.length);
     for (const { t } of items) {
       await open(t.id);
       for (const p of t.chapters[0].paras) {

@@ -655,8 +655,9 @@ JSON-jában, így offline is megvannak. Teszt: `tests/reading-data.test.js` (a r
 `tests/reading-interactive.test.js` (szólap, Szavak, Nyelvtan, tipp, bezárás), `tests/reading-quiz.test.js` (kérdések,
 mentés, ellenőrzés, könyvtár, Statisztika), `tests/reading-focus.test.js` (a fókuszlista teljes útja: olvasó, mentés,
 Szókincs, gyakorlókártya, újratöltés), `tests/reading-cloud.test.js` (a jelölés és az eredmény a felhőn át két eszköz
-között); böngészőben a 3g csoport, offline a 4. kör. Az Olvasmányok 2.0 három, még kiadatlan N5-ös szövege (`olvasmanyok-2/src/`):
-`tests/reading-n5-new.test.js`, böngészőben és offline a 3i csoport (külön helyi szerverrel, a könyvtárat a próba bővíti).
+között); böngészőben a 3g csoport, offline a 4. kör. Az Olvasmányok 2.0 hat, még kiadatlan szövege (`olvasmanyok-2/src/`, három
+N5 és három N4): `tests/reading-n5-new.test.js`, `tests/reading-n4-new.test.js`, böngészőben és offline a 3i csoport (külön helyi
+szerverrel, a könyvtárat a próba bővíti).
 
 ### Kiadás
 

@@ -1,0 +1,119 @@
+// „Étkezés Japánban” (n4-nihon-no-shokuji) kiegészítő rétege. Lektorálatlan; a formátum a tools/reading-lib.mjs parseExtra-jánál.
+@text n4-nihon-no-shokuji
+
+// Jelentésválasztás a több jelentésű szavaknál, és pontosítás, ahol a kártya mást emel ki
+@sense * のむ 6
+@sense * はし 23
+@sense * つたえる 24 | kifejez (érzést, köszönetet)
+@sense * ことば 14 | szó, kifejezés
+@sense * ごはん 6 | főtt rizs
+@sense * ちゃわん 33 | rizses tálka
+@sense * だめ 7 | nem szabad
+@sense * みせ 3 | étterem
+@sense * ふつう 17 | általában
+
+// Szókártyák: a szó, ahogy itt értjük | a jelentés, ahogy a kártyán áll
+@card にほん = 日本 | Japán
+@card たべる = 食べる | eszik
+@card まえ = 前 | előtt
+@card あと = 後 | után
+@card ごちそうさまでした = ごちそうさまでした | köszönöm az ételt
+@card いう = 言う | mond
+@card たべもの = 食べ物 | ennivaló
+@card つくる = 作る | készít
+@card ひと = 人 | ember
+@card ありがとう = ありがとう | köszönöm
+@card きもち = 気持ち | érzés
+@card つたえる = 伝える | átad (üzenetet)
+@card ことば = 言葉 | szó
+@card ごはん = ご飯 | főtt rizs
+@card とき = 時 | akkor, amikor
+@card ちゃわん = 茶碗 | csésze
+@card て = 手 | kéz
+@card もつ = 持つ | kézben tart
+@card みそしる = 味噌汁 | miso-leves
+@card のむ = 飲む | iszik
+@card おなじ = 同じ | ugyanolyan
+@card でも = でも | de
+@card おおきい = 大きい | nagy
+@card おさら = お皿 | tányér
+@card はし = 箸 | (evő)pálcika
+@card つかう = 使う | használ
+@card きまり = 決まり | szabály
+@card ある = ある | van, létezik (tárgy, növény)
+@card わたす = 渡す | átad
+@card だめ = だめ | nem megfelelő
+@card それ = それ | az
+@card みる = 見る | lát
+@card おもいだす = 思い出す | vmi eszébe jut
+@card おおい = 多い | sok
+@card りゅうがくせい = 留学生 | külföldön tanuló diák
+@card はじめて = 初めて | először
+@card ラーメン = ラーメン | rámen
+@card みせ = 店 | üzlet
+@card はいる = 入る | belép
+@card びっくりする = びっくりする | meglepődik
+@card みんな = みんな | mindenki
+@card おと = 音 | hang, zaj
+@card くに = 国 | ország
+@card ふつう = 普通 | általános, átlagos
+@card しずか = 静か | csendes
+@card うどん = うどん | udon
+@card かまう = 構う | törődik vele (tagadással: nem baj, nem zavar)
+@card もちろん = 勿論 | természetesen
+@card いい = いい | jó
+@card しょくじする = 食事する | étkezik
+@card マナー = マナー | illem, viselkedés
+@card ちがう = 違う | különbözik
+@card いつも = いつも | mindig
+@card こえ = 声 | hang (emberi)
+@other たてる = 建てる | (fel)épít
+@other いま = 今 | nappali
+
+// Nyelvtani megjegyzések
+== c1/p3 | ～てはいけません: tilos, nem szabad
+text: A て-alak után a はいけません tiltást vagy szabályt mond ki: 立[た]ててはいけません = nem szabad beleállítani. A következő mondat だめです fordulata ugyanezt mondja, csak hétköznapibb szóval.
+ref: szerkezet l17 2 | ～てはいけません
+ex: l17 2 3 | 図書館[としょかん]で大[おお]きい声[こえ]で話[はな]してはいけません。 = A könyvtárban tilos hangosan beszélni.
+
+== c1/p5 | ～てもかまいません: szabad, nem baj
+text: Az előző bekezdés tiltásának az ellentéte. A 音[おと]を立[た]てて食[た]べてもかまいません nem azt jelenti, hogy hangosan kell enni, csak azt, hogy szabad. A mondat végi 食[た]べてもいいです is engedélyt ad.
+ref: szerkezet l30 2 | ～てもかまいません
+ref: ellenpelda l17 2 | ～てはいけません
+ex: l30 2 3 | 辞書[じしょ]を使[つか]ってもかまいません。 = Szótárt is használhat.
+
+== c1/p6 | ～によって: valamitől függően más
+text: A によって előtt az áll, amitől a különbség függ. A mondat végén gyakori a ちがいます vagy a かわります: 国[くに]によってちがいます = országonként más.
+ref: szerkezet l30 3 | ～によって (különbség)
+ex: l30 3 0 | 国[くに]によって習慣[しゅうかん]が違[ちが]います。 = Országonként mások a szokások.
+
+// Szövegértési kérdések
+? c1/p1 | Kinek vagy minek szól az étkezéskor kimondott köszönet?
++ Az ételnek, és annak, aki elkészítette.
+- Csak annak, aki fizet az ételért.
+- Azoknak, akik együtt ülnek az asztalnál.
+= A szöveg ezt a kettőt nevezi meg: 「食[た]べ物[もの]と、それを作[つく]った人[ひと]に」, vagyis az ételnek és az étel készítőjének.
+
+? c1/p2 | Mit nem vesznek kézbe evés közben?
++ A nagy tányért.
+- A rizses tálkát.
+- A miszoleves edényét.
+= A でも fordítja meg a sort: 「大[おお]きいおさらは、手[て]に持[も]ちません」. A rizses tálkát és a miszolevest viszont kézbe veszik.
+
+? c1/p3 | Miért nem szabad a pálcikát a rizsbe állítani?
++ Mert sokakat a temetésre emlékeztet.
+- Mert megsérti azt, aki főzött.
+- Mert azt jelzi, hogy valaki még kér.
+= Az ok a bekezdés végén áll: 「おそうしきを思[おも]い出[だ]す人[ひと]が多[おお]いからです」, vagyis sokaknak a temetés jut eszükbe róla.
+
+? c1/p4-p5 | Mit ír a szöveg a hangos evésről Japánban?
++ Általában csendben esznek, de a rámen és az udon lehet kivétel.
+- Minden ételt hangosan esznek, mert ezzel dicsérik meg.
+- A rámennél és az udonnál kötelező, csendben enni ott nem illik.
+= Az általános szokás: 「ふつうはしずかに食[た]べます」. A két tésztás étel kivétel, de a 「音[おと]を立[た]てて食[た]べてもかまいません」 csak engedély: a szöveg szerint csendben is lehet enni.
+
+? c1/p6 | Hogyan eszi ma Marco a ráment, és mit tesz utána?
++ Csendben eszi, utána hangosan megköszöni az ételt.
+- Hangosan eszi, utána csendben elmegy.
+- Csendben eszi, és utána sem szólal meg.
+= Evés közben csendes: 「今[いま]もラーメンをしずかに食[た]べます」. Utána viszont 「大[おお]きいこえで」 köszöni meg az ételt.

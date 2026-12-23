@@ -1,0 +1,29 @@
+// 15. szöveg, N4 történet (Olvasmányok 2.0, 2. fázis, 2. adag). Saját szöveg, lektorálatlan.
+@id n4-hajimete-no-arubaito
+@format 2
+@type story
+@jlpt N4
+@topic work
+@origin own
+@review none
+@title はじめてのアルバイト
+@titleHu Az első diákmunkám
+@lead Az első nap nem úgy sikerül, ahogy kellene. Egy hét múlva valaki más jár így.
+@name たくや = Takuja (férfinév)
+@gloss どきどきする = izgul, hevesen dobog a szíve
+@gloss 書き方 = hogyan kell írni
+# c1
+p1: 夏休[なつやす]み に 、 わたし は 駅[えき] の 近[ちか]く の レストラン で アルバイト を 始[はじ]めました{はじめる} 。 はじめて の アルバイト でした 。
+= A nyári szünetben elkezdtem dolgozni egy étteremben, az állomás közelében. Ez volt az első diákmunkám.
+p2: 一日目[いちにちめ]{#} は 、 朝[あさ] から どきどきしていました{どきどきする} 。 昼[ひる] に なる と 、 店[みせ] は おきゃく{きゃく} さん で いっぱい に なりました{なる} 。
+= Az első napon már reggel óta izgultam. Délre az étterem megtelt vendégekkel.
+p3: わたし は 、 まど の 近[ちか]く の テーブル に ピザ を 運[はこ]びました{はこぶ} 。 すると 、 おきゃく{きゃく} さん が 言[い]いました{いう} 。 「 すみません 、 わたし が 注文[ちゅうもん]した{ちゅうもんする} の は サンドイッチ です 。 」 わたし は 、 テーブル を まちがえてしまった{まちがえる} の です 。 すぐに あやまりました{あやまる} 。 はずかしくて{はずかしい} 、 かお が 赤[あか]く{あかい} なりました{なる} 。
+= Kivittem egy pizzát az ablakhoz közeli asztalhoz. A vendég ekkor így szólt: „Elnézést, én szendvicset rendeltem.” Eltévesztettem az asztalt. Rögtön elnézést kértem. Szégyelltem magam, és elvörösödtem.
+p4: 仕事[しごと] の 後[あと] で 、 店長[てんちょう] に よばれました{よぶ} 。 しかられる{しかる} と 思[おも]いました{おもう} 。 でも 、 店長[てんちょう] は しずか に 言[い]いました{いう} 。 「 はじめ は 、 みんな しっぱいする{しっぱい} よ 。 メモ に テーブル の ばんごう を 書[か]いて{かく} 、 運[はこ]ぶ{はこぶ} 前[まえ] に もう一度[いちど]{もういちど} 見[み]る と いい よ 。 」 そして 、 メモ の 書[か]き方[かた]{かきかた} を 教[おし]えてくれました{おしえる} 。
+= Munka után az üzletvezető magához hívott. Azt hittem, meg fog szidni. Ő azonban nyugodtan azt mondta: „Az elején mindenki hibázik. Írd fel az asztal számát, és nézd meg még egyszer, mielőtt kiviszed az ételt.” Aztán megmutatta, hogyan érdemes jegyzetelni.
+p5: それから は 、 いつも メモ を 見[み]て{みる} から 、 料理[りょうり] を 運[はこ]びました{はこぶ} 。 少[すこ]し ずつ 、 まちがえないで{まちがえる} 運[はこ]べるように{はこぶ} なりました{なる} 。
+= Attól kezdve mindig megnéztem a jegyzetemet, és csak utána vittem ki az ételt. Lassanként már tévedés nélkül ment a felszolgálás.
+p6: 一週間後[いっしゅうかんご]{#} 、 店[みせ] に 新[あたら]しい 人[ひと] が 入[はい]りました{はいる} 。 大学生[だいがくせい] の たくや さん です 。 たくや さん は 、 コップ を おとして{おとす} 、 わってしまいました{わる} 。 そして 、 小[ちい]さい こえ で 「 すみません 」 と 言[い]いました{いう} 。
+= Egy hét múlva új munkatárs érkezett: Takuja, egy egyetemista. Leejtett egy poharat, és az összetört. Halkan azt mondta: „Elnézést.”
+p7: わたし は 、 すぐに かたづける の を てつだいました{てつだう} 。 「 だいじょうぶ です よ 。 はじめ は 、 みんな しっぱいします{しっぱい} 。 」 そう 言[い]って{いう} から 、 少[すこ]し わらってしまいました{わらう} 。 店長[てんちょう] と 同[おな]じ{おなじ} こと を 言[い]った{いう} から です 。
+= Rögtön segítettem neki összeszedni. „Semmi baj. Az elején mindenki hibázik.” Miután ezt kimondtam, elnevettem magam egy kicsit. Mert ugyanazt mondtam, amit az üzletvezető.
