@@ -1,0 +1,24 @@
+// 12. szöveg, N5 történet (Olvasmányok 2.0, 2. fázis, 1. adag). Saját szöveg, lektorálatlan.
+@id n5-watashi-no-ichinichi
+@format 2
+@type story
+@jlpt N5
+@topic daily
+@origin own
+@review none
+@title わたしの一日[いちにち]
+@titleHu Egy napom
+@lead Korai kelés, busz és egy nagy, fehér kutya a parkban.
+@name ゆき = Juki (a kutya neve; jelentése: hó)
+@gloss おはよう = jó reggelt
+# c1
+p1: わたし は 高校生[こうこうせい] です 。 学校[がっこう] は とおい です から 、 毎日[まいにち] 六時[ろくじ]{#} に おきます{おきる} 。
+= Gimnazista vagyok. Az iskolám messze van, ezért mindennap hatkor kelek.
+p2: わたし は バス で 学校[がっこう] へ 行[い]きます{いく} 。 いつも まど の ちかく に すわります{すわる} 。 まいあさ 、 まど から こうえん を 見[み]ます{みる} 。 大[おお]きくて{おおきい} 白[しろ]い いぬ が います{いる} 。 おじいさん と いっしょに さんぽしています{さんぽする} 。
+= Busszal járok iskolába. Mindig az ablak közelében ülök. Minden reggel kinézek az ablakon a parkra. Van ott egy nagy, fehér kutya. Egy idős bácsival sétál.
+p3: 学校[がっこう] は 八時半[はちじはん]{#} から 三時[さんじ]{#} まで です 。 わたし は えいご が いちばん すき です 。 でも 、 まだ へた です 。
+= Az iskola fél kilenctől háromig tart. Az angolt szeretem a legjobban. De még nem megy jól.
+p4: 今日[きょう] 、 じゅぎょう が おわって{おわる} から 、 友[とも]だち と こうえん へ 行[い]きました{いく} 。 あの 白[しろ]い いぬ と おじいさん が いました{いる} 。 「 名前[なまえ] は 何[なん] です か 。 」 と 、 わたし は おじいさん に 聞[き]きました{きく} 。 「 ゆき です よ 。 」 と おじいさん は いいました{いう} 。
+= Ma az órák után a barátommal elmentem a parkba. Ott volt az a fehér kutya és a bácsi. „Hogy hívják?” kérdeztem a bácsitól. „Jukinak” felelte.
+p5: よる 、 ねる まえ に 、 にっき を 書[か]きました{かく} 。 「 いぬ の 名前[なまえ] が わかりました{わかる} 。 あした 、 バス の 中[なか] から 『 おはよう 、 ゆき 』 と いいます{いう} 。 」
+= Este, lefekvés előtt naplót írtam. „Megtudtam a kutya nevét. Holnap a buszból azt mondom neki: Jó reggelt, Juki.”

@@ -1,0 +1,92 @@
+// „Japán kisboltjai” (n5-nihon-no-konbini) kiegészítő rétege. Lektorálatlan; a formátum a tools/reading-lib.mjs parseExtra-jánál.
+@text n5-nihon-no-konbini
+
+// Jelentésválasztás a több jelentésű szavaknál, és pontosítás, ahol a kártya mást emel ki
+@sense * あく 20 | nyitva van
+@sense * かう 6
+@sense * できる 16 | lehet, van rá mód
+@sense * もらう 11 | megkér valakit, hogy tegye meg (～てもらう)
+
+// Szókártyák: a szó, ahogy itt értjük | a jelentés, ahogy a kártyán áll
+@card にほん = 日本 | Japán
+@card コンビニ = コンビニ | éjjel-nappali
+@card たくさん = たくさん | sok
+@card ある = ある | van, létezik (tárgy, növény)
+@card えき = 駅 | állomás
+@card まえ = 前 | előtt
+@card ちいさい = 小さい | kicsi
+@card まち = 町 | város
+@card よる = 夜 | este, éjjel
+@card あく = 開く | kinyílik
+@card みせ = 店 | üzlet
+@card おおい = 多い | sok
+@card おにぎり = おにぎり | rizsgombóc
+@card パン = パン | kenyér, péksütemény
+@card のみもの = 飲み物 | innivaló
+@card かう = 買う | vesz, vásárol
+@card こと = こと | dolog, ügy
+@card できる = できる | tud, képes vmire
+@card あたたかい = 温かい | meleg
+@card コーヒー = コーヒー | kávé
+@card やすい = 安い | olcsó
+@card おいしい = おいしい | finom
+@card でも = でも | de, viszont
+@card たべもの = 食べ物 | ennivaló
+@card にもつ = 荷物 | csomag
+@card おくる = 送る | küld
+@card コンサート = コンサート | koncert
+@card チケット = チケット | jegy
+@card とても = とても | nagyon
+@card べんり = 便利 | praktikus
+@card レジ = レジ | pénztár
+@card おべんとう = お弁当 | dobozos étel
+@card とき = とき | amikor
+@card てんいん = 店員 | eladó (bolti alkalmazott)
+@card きく = 聞く | kérdez
+@card りゅうがくせい = 留学生 | külföldön tanuló diák
+@card はじめ = 初め | kezdet, eleje
+@card この = この | ez a
+@card ことば = 言葉 | szó
+@card わかる = わかる | ért, tud
+@card はい = はい | igen
+@card いう = 言う | mond
+@card もらう = もらう | kap
+@card あたためる = 温める | felmelegít
+@other いま = 今 | nappali
+
+// Nyelvtani megjegyzések
+== c1/p3 | ～ことができます: lehet, meg lehet tenni
+text: A szótári alak után álló ことができます kétféle lehet: valaki képes valamire, vagy valahol mód van rá. Itt a második: a kisboltban lehet csomagot küldeni és jegyet venni.
+text: Két ilyen részt a ことも … ことも köt össze: ezt is lehet, azt is lehet.
+ref: szerkezet l16 2 | ～ことができます
+ex: l16 2 1 | ここでインターネットを使[つか]うことができます。 = Itt lehet internetet használni.
+
+== c1/p5 | ～てもらいます: megkér valakit, és az megteszi
+text: Az étel melegítését az eladó végzi, de a mondat alanya Lisa: ő kapja a szívességet. Magyarul gyakran műveltető igével fordítjuk: megmelegítteti.
+ref: szerkezet l22 2 | ～てもらいます
+ex: l22 2 0 | 友[とも]だちに写真[しゃしん]を撮[と]ってもらいました。 = Megkértem a barátomat, hogy fényképezzen le.
+
+// Szövegértési kérdések
+? c1/p1 | Hol említ kisboltot a szöveg?
++ Az állomások előtt és a kisvárosokban.
+- A repülőtereken és a szállodákban.
+- Az iskolák és a kórházak mellett.
+= A szöveg két helyet nevez meg: 「えきのまえにも、小[ちい]さいまちにもあります」, vagyis az állomások előtt is, a kisvárosokban is van.
+
+? c1/p3 | Mire jó még a bolt a szöveg szerint, az ennivalón és az italon kívül?
++ Csomagot lehet küldeni, és koncertjegyet lehet venni.
+- Ruhát lehet tisztíttatni, és könyvet lehet kölcsönözni.
+- Pénzt lehet váltani, és buszjegyet lehet venni.
+= Két dolgot sorol fel: 「にもつをおくること」, vagyis csomagot küldeni, és 「コンサートのチケットをかうこと」, vagyis koncertjegyet venni.
+
+? c1/p4 | Mit kérdez az eladó, ha valaki dobozos ételt vesz?
++ Megmelegítse-e az ételt.
+- Kér-e hozzá italt.
+- Elviszi-e az ételt.
+= A kérdés 「あたためますか。」. Az あたためる jelentése: megmelegít.
+
+? c1/p4-p5 | Mi változott Lisánál?
++ Eleinte nem értette az eladó kérdését, most már igen.
+- Eleinte félt megszólalni, most már ő kérdez először.
+- Eleinte nem ízlett neki az étel, most már szereti.
+= Először 「このことばがわかりませんでした」: nem értette a szót. Utána viszont 「今[いま]はわかります」: most már érti, és válaszol is rá.

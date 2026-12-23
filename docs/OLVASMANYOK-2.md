@@ -1,7 +1,8 @@
 # Olvasmányok 2.0: audit, tartalmi backlog és specifikáció
 
 **Állapot (2026-12-23):** a tartalmi irány és a D1–D5 döntés jóváhagyva (8. pont). A 2. fázis első adagja (az ellenőrző
-bővítése és a három N5-ös szöveg) a fejlesztői ágon készül; az N4-es adag csak az értékelése után indul.
+bővítése és a három N5-ös szöveg) elkészült a fejlesztői ágon, a szövegek lektorálatlanok, az app könyvtárában még nincsenek
+benne. Átnézési jegyzőkönyv: [OLVASMANYOK-ATNEZES-N5.md](OLVASMANYOK-ATNEZES-N5.md). Az N4-es adag csak az értékelésük után indul.
 
 Készült: 2026-12-23, a fejlesztői ág `5be0d47` állapotán. A `main` (`162edd9`) változatlan. Az 1–5. pont az akkori felmérés és terv:
 az app kódja, a megjelent szövegek, a leckék és az adatfájlok nem változtak.
@@ -102,6 +103,8 @@ mostani szabály szerint kanával vagy más szóval kell írni őket.
 szómagyarázatot kapnak (a különböző tartalmi szavak legfeljebb 10%-a).
 
 ### N5 (80–130 szó, 3–4 kérdés)
+
+Elkészült, lektorálatlan ([jegyzőkönyv](OLVASMANYOK-ATNEZES-N5.md)). Az alábbi a terv; ami menet közben változott, a jegyzőkönyvben van.
 
 **12. `n5-watashi-no-ichinichi` · わたしの一日 · Egy napom** (történet, egyes szám első személyben)
 - Egy japán gimnazista hétköznapja: korai busz, japán- és angolóra, délután a barátokkal a parkban, este lecke és egy
@@ -324,7 +327,7 @@ Mind az öt ajánlás jóváhagyva 2026-12-23-án, ezekkel a pontosításokkal:
 |---|---|---|
 | 0. | audit | ez a dokumentum (1–4. pont) |
 | 1. | tartalmi terv | az 5. pont és a döntések jóváhagyva |
-| 2. | 12 új szöveg, három adagban: N3-ismerő ellenőrző és a három N5; három N4; hat N3 | minden szöveg átmegy a gépi és a kézi kapun, jegyzőkönyvvel, adagonként külön commit |
+| 2. | 12 új szöveg, három adagban: az ellenőrző és a három N5 (kész); három N4; hat N3 (az ellenőrző N3-as szabályaival) | minden szöveg átmegy a gépi és a kézi kapun, jegyzőkönyvvel, adagonként külön commit |
 | 3. | szó és kártya összekötése a buildben (az eszköz és a tesztjei a 2. fázissal elkészültek; hátravan a szólista az indexben) | minden számolandó szó kártyához kötött vagy kimondottan ismeretlen; mutációs tesztek |
 | 4. | fedettségszámítás (a tiszta függvény és a tesztjei elkészültek; hátravan az appba kötés) | kézzel kiszámolt mintatanulók eredménye egyezik; az FSRS és a haladás a számítás előtt és után betűre azonos |
 | 5. | könyvtár és olvasó: témakör, idő, százalék, jelölés, N3 | mobilon és asztalon, sötét és világos témában ellenőrizve |

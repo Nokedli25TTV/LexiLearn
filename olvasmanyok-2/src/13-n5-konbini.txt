@@ -1,0 +1,27 @@
+// 13. szöveg, N5 ismertető (Olvasmányok 2.0, 2. fázis, 1. adag). Saját szöveg, lektorálatlan.
+// A tényállítások forrásai: docs/OLVASMANYOK-ATNEZES-N5.md.
+@id n5-nihon-no-konbini
+@format 2
+@type article
+@jlpt N5
+@topic food
+@origin own
+@review none
+@title 日本[にほん]のコンビニ
+@titleHu Japán kisboltjai
+@lead Étel, jegy, csomag, és egy kérdés a pénztárnál.
+@name リサ = Lisa (női név)
+@gloss 今 = most
+@gloss あたためる = megmelegít
+@gloss おねがいします = kérem
+# c1
+p1: 日本[にほん] に は コンビニ が たくさん あります{ある} 。 えき の まえ に も 、 小[ちい]さい まち に も あります{ある} 。 よる も あいている{あく} みせ が おおい です 。
+= Japánban sok a kisbolt. Az állomások előtt is, a kisvárosokban is van. Sok közülük éjjel is nyitva tart.
+p2: コンビニ で は 、 おにぎり や パン や のみもの を かう こと が できます{できる} 。 あたたかい コーヒー も あります{ある} 。 やすくて{やすい} 、 おいしい です 。
+= A kisboltban onigirit, péksüteményt és italt lehet venni. Forró kávé is van. Olcsó és finom.
+p3: でも 、 食[た]べもの だけ ではありません 。 コンビニ から にもつ を おくる こと も 、 コンサート の チケット を かう こと も できます{できる} 。 とても べんり です 。
+= De nem csak ennivaló van. A kisboltból csomagot is lehet küldeni, és koncertjegyet is lehet venni. Nagyon praktikus.
+p4: レジ で おべんとう を かう とき 、 てんいん が 「 あたためます{あたためる} か 。 」 と 聞[き]きます{きく} 。 りゅうがくせい の リサ さん は 、 はじめ は 、 この ことば が わかりませんでした{わかる} 。
+= Amikor valaki dobozos ételt vesz a pénztárnál, az eladó megkérdezi: „Megmelegítsem?” Lisa, aki külföldi diák, eleinte nem értette ezt a szót.
+p5: でも 、 今[いま] は わかります{わかる} 。 「 はい 、 おねがいします 。 」 と いって{いう} 、 おべんとう を あたためて{あたためる} もらいます{もらう} 。
+= Most már érti. „Igen, kérem” mondja, és megmelegítteti az ételét.

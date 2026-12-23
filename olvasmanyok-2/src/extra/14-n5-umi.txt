@@ -1,0 +1,97 @@
+// „Hétvégén a tengerhez” (n5-shuumatsu-umi-e) kiegészítő rétege. Lektorálatlan; a formátum a tools/reading-lib.mjs parseExtra-jánál.
+@text n5-shuumatsu-umi-e
+
+// Jelentésválasztás a több jelentésű szavaknál, és pontosítás, ahol a kártya mást emel ki
+@sense * あう 6
+@sense * のむ 6
+@sense * つく 19
+@sense * かぜ 18
+@sense * あげる 13
+@sense * とる 7
+@sense * いれる 10 | beletesz (a vízbe)
+
+// Szókártyák: a szó, ahogy itt értjük | a jelentés, ahogy a kártyán áll
+@card どようび = 土曜日 | szombat
+@card あさ = 朝 | reggel
+@card えき = 駅 | állomás
+@card あう = 会う | találkozik
+@card きょう = 今日 | ma
+@card うみ = 海 | tenger
+@card いく = 行く | megy
+@card いう = 言う | mond
+@card ふたり = 二人 | két ember
+@card でんしゃ = 電車 | (villany)vonat
+@card のる = 乗る | felszáll (járműre)
+@card なか = 中 | bent, belül
+@card おちゃ = お茶 | tea
+@card のむ = 飲む | iszik
+@card まど = 窓 | ablak
+@card そと = 外 | kint, kívül
+@card みる = 見る | néz
+@card する = する | csinál, tesz
+@card つく = 着く | megérkezik
+@card てんき = 天気 | időjárás
+@card よい = よい | jó
+@card かぜ = 風 | szél
+@card つよい = 強い | erős
+@card みず = 水 | víz
+@card あし = 足 | láb
+@card いれる = 入れる | betesz
+@card つめたい = 冷たい | hideg (tárgyakra)
+@card わらう = 笑う | nevet
+@card およぐ = 泳ぐ | úszik
+@card おべんとう = お弁当 | dobozos étel
+@card たべる = 食べる | eszik
+@card まえ = 前 | előtt
+@card ちいさい = 小さい | kicsi
+@card ねこ = 猫 | macska
+@card くる = 来る | jön
+@card さかな = 魚 | hal
+@card すこし = 少し | kicsit
+@card あげる = あげる | ad
+@card あと = 後 | után
+@card しゃしん = 写真 | fénykép
+@card たくさん = たくさん | sok
+@card とる = 撮る | fényképet készít
+@card かえり = 帰り | hazaút
+@card さむい = 寒い | hideg (idő)
+@card たのしい = 楽しい | kellemes, szórakoztató
+@card つぎ = 次 | következő
+@card なつ = 夏 | nyár
+
+// Nyelvtani megjegyzések
+== c1/p2 | ～たり～たりします: ezt is, azt is csinál
+text: Néhány cselekvést sorol fel példaként, sorrend nélkül: teáztak, kinéztek az ablakon, és közben mást is csinálhattak. Az időt a végén álló します mutatja, itt múltban: しました.
+ref: szerkezet l15 2 | ～たり～たりします
+ex: l15 2 0 | 週末[しゅうまつ]は本[ほん]を読[よ]んだり、音楽[おんがく]を聞[き]いたりします。 = Hétvégén olvasok, zenét hallgatok, ilyesmi.
+
+== c1/p4 | ～るまえに, ～たあとで: előtte és utána
+text: A まえに előtt az ige mindig szótári alakban áll, akkor is, ha az egész múltban történt: 食[た]べるまえに. Az あとで előtt mindig た-alakban: 食[た]べたあとで.
+ref: szerkezet l14 2 | ～るまえに
+ref: szerkezet l14 1 | ～たあとで
+ex: l14 2 1 | 日本[にほん]へ来[く]るまえに、日本語[にほんご]を勉強[べんきょう]しました。 = Mielőtt Japánba jöttem, japánul tanultam.
+
+// Szövegértési kérdések
+? c1/p2 | Mit csináltak a vonaton?
++ Teát ittak, és kinéztek az ablakon.
+- Ettek, és zenét hallgattak.
+- Fényképeztek, és beszélgettek.
+= A szövegben ez áll: 「おちゃをのんだり、まどの外[そと]を見[み]たりしました」. Fényképezni csak később, a tengernél kezdtek.
+
+? c1/p3 | Milyen idő volt a tengernél?
++ Szép idő volt, de erősen fújt a szél.
+- Esett az eső, és hideg volt.
+- Meleg volt, és nem fújt a szél.
+= A mondat két fele ellentétes: 「天気[てんき]はよかったですが、かぜがつよかったです」. Az idő jó volt, a szél viszont erős.
+
+? c1/p4 | Mi történt, mielőtt megebédeltek?
++ Odajött hozzájuk egy kis macska.
+- Sok fényképet készítettek.
+- Vettek egy kis halat.
+= A 「おべんとうを食[た]べるまえに」 után a macska jön: 「小[ちい]さいねこが来[き]ました」. A fényképek az evés után készültek.
+
+? c1/p5 | Mit javasolt Mio a hazaúton?
++ Hogy legközelebb nyáron menjenek.
+- Hogy legközelebb autóval menjenek.
+- Hogy a jövő hétvégén is menjenek el.
+= Ezt mondta: 「つぎはなつに行[い]きましょう。」. A なつ nyarat jelent.

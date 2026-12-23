@@ -25,7 +25,8 @@ const MIME = {
 };
 // V13.178: transform (elhagyható): (útvonal, tartalom) → új tartalom vagy null (változatlan). A service worker frissítési
 // próbája (tools/browser-check.mjs, „sw” szakasz) ezzel szolgál ki egy következő verziót a lemez módosítása nélkül.
-export function startServer(port = 0, { transform = null } = {}) {
+// Olvasmányok 2.0: files (elhagyható): Map, útvonal → tartalom; a lemezen nem létező fájlok (a még ki nem adott szövegek).
+export function startServer(port = 0, { transform = null, files = null } = {}) {
   const sockets = new Set();
   const server = http.createServer((req, res) => {
     let rel;
@@ -33,12 +34,14 @@ export function startServer(port = 0, { transform = null } = {}) {
     if (rel.endsWith('/')) rel += 'index.html';
     const file = path.join(ROOT, rel);
     if (!file.startsWith(ROOT + path.sep)) { res.writeHead(403).end(); return; }
-    readFile(file, (err, buf) => {
+    const send = (err, buf) => {
       if (err) { res.writeHead(404).end(); return; }
       const out = transform ? transform(rel, buf) : null;
       res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
       res.end(out == null ? buf : out);
-    });
+    };
+    if (files?.has(rel)) send(null, files.get(rel));
+    else readFile(file, send);
   });
   server.on('connection', s => { sockets.add(s); s.on('close', () => sockets.delete(s)); });
   return new Promise((ok, fail) => {

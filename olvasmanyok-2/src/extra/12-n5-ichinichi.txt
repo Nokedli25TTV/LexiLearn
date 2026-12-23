@@ -1,0 +1,90 @@
+// „Egy napom” (n5-watashi-no-ichinichi) kiegészítő rétege. Lektorálatlan; a formátum a tools/reading-lib.mjs parseExtra-jánál.
+@text n5-watashi-no-ichinichi
+
+// Jelentésválasztás a több jelentésű szavaknál, és pontosítás, ahol a kártya mást emel ki
+@sense * いる 3
+@sense * おじいさん 13 | idős férfi, idős bácsi
+
+// Szókártyák: a szó, ahogy itt értjük | a jelentés, ahogy a kártyán áll
+@card わたし = 私 | én
+@card こうこうせい = 高校生 | gimnazista
+@card がっこう = 学校 | iskola
+@card とおい = 遠い | távoli, messzi
+@card まいにち = 毎日 | mindennap
+@card おきる = 起きる | felkel
+@card バス = バス | busz
+@card いく = 行く | megy
+@card いつも = いつも | mindig
+@card まど = 窓 | ablak
+@card ちかく = 近く | közel
+@card すわる = 座る | leül
+@card まいあさ = 毎朝 | minden reggel
+@card こうえん = 公園 | park
+@card みる = 見る | néz
+@card おおきい = 大きい | nagy
+@card しろい = 白い | fehér
+@card いぬ = 犬 | kutya
+@card いる = いる | van, létezik (élőlény)
+@card おじいさん = おじいさん | nagypapa (másé)
+@card いっしょに = 一緒に | együtt
+@card さんぽする = 散歩する | sétál
+@card えいご = 英語 | angol nyelv
+@card いちばん = 一番 | leg...bb (felsőfok)
+@card すき = 好き | szeretett, kedvelt
+@card でも = でも | de, viszont
+@card まだ = まだ | még (tagadással: még nem)
+@card へた = 下手 | ügyetlen
+@card きょう = 今日 | ma
+@card じゅぎょう = 授業 | tanóra (iskolai)
+@card おわる = 終わる | véget ér
+@card ともだち = 友だち | barát
+@card あの = あの | (am)az a...
+@card なまえ = 名前 | név
+@card なん = 何 | mi?, micsoda?
+@card きく = 聞く | kérdez
+@card いう = 言う | mond
+@card よる = 夜 | este, éjjel
+@card ねる = 寝る | lefekszik
+@card まえ = 前 | előtt
+@card にっき = 日記 | napló
+@card かく = 書く | ír
+@card わかる = わかる | ért, tud
+@card あした = 明日 | holnap
+@card なか = 中 | bent, belül
+
+// Nyelvtani megjegyzések
+== c1/p3 | ～から～まで: mettől meddig
+text: A から a kezdetet, a まで a végét jelöli, időnél és helynél is. A két rész után egyszerűen です áll: a japán itt nem használ külön „tart” igét.
+ref: szerkezet l4 6 | ～から ～まで
+ex: l4 6 0 | ぎんこうは くじから さんじまでです。 = A bank kilenctől háromig van nyitva.
+
+== c1/p4 | ～てから: miután
+text: A て-alak után álló から azt mondja: előbb ez, csak utána a következő. じゅぎょうが おわってから: miután véget ért az óra.
+text: Az első bekezdésben a です után álló から más: ott okot jelöl (とおいですから: mert messze van).
+ref: szerkezet l10 5 | ～てから
+ex: l10 5 1 | 宿題[しゅくだい]をしてから、遊[あそ]びます。 = Miután megcsináltam a leckét, játszom.
+
+// Szövegértési kérdések
+? c1/p2 | Kivel van a fehér kutya reggelente a parkban?
++ Egy idős bácsival.
+- Egy gimnazistával.
+- Az elbeszélő barátjával.
+= A szöveg szerint 「おじいさんといっしょにさんぽしています」: egy idős bácsival együtt sétál. Az elbeszélő ezt a busz ablakából látja.
+
+? c1/p3 | Mit mond az elbeszélő az angolról?
++ Ez a kedvence, de még nem megy jól.
+- Ebben a legjobb az osztályban.
+- Nehéz, ezért nem szereti.
+= A 「えいごがいちばんすきです」 azt jelenti, hogy az angolt szereti a legjobban, a 「まだへたです」 pedig azt, hogy még nem ügyes benne.
+
+? c1/p4 | Mit kérdezett az elbeszélő a bácsitól?
++ Hogy mi a kutya neve.
+- Hogy hány éves a kutya.
+- Hogy megsimogathatja-e a kutyát.
+= Ezt kérdezte: 「名前[なまえ]は何[なん]ですか。」. A válasz a kutya neve volt: 「ゆきですよ。」.
+
+? c1/p5 | Mit tervez az elbeszélő másnapra?
++ A buszból köszön a kutyának.
+- Iskola után megint a parkba megy.
+- A bácsival együtt sétáltatja a kutyát.
+= A naplóban ez áll: 「あした、バスの中[なか]から『おはよう、ゆき』といいます。」. Vagyis holnap a buszból köszön neki.

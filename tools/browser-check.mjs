@@ -69,6 +69,11 @@
 //      nincs új eredmény, és a V13.177-es eredmény (legutóbbi, legjobb, összesítés) betűre változatlan; a befejezés egyszer
 //      számít. 360, 393, 768 és 1280 px-en, sötét és világos témában, Kandzsi és Kana nézetben a párbeszéd, a levél, a
 //      napló, a hirdetmény és a hosszú fejezet (nyitott kérdésekkel, fordítással) nem lóg ki.
+//   3i. Olvasmányok 2.0: a három új, lektorálatlan N5-ös szöveg (olvasmanyok-2/src, a könyvtárban még nincsenek benne; az
+//      indexet a próba bővíti): a könyvtár sorai, a teljes szöveg kandzsival és kanával, minden szó lapja telefonon, a
+//      kérdések és az Elolvastam újratöltés után is, a szókártyák tárolója közben betűre változatlan; 360, 393, 768 és
+//      1280 px-en, sötét és világos témában semmi nem lóg ki; valódi offline próba: külön helyi szerver, service worker,
+//      a szerver leáll, mindhárom szöveg olvasható és megválaszolható, offline újratöltés után az eredmény megvan.
 //   4. Tanulás: a Kezdőlap gombja, Tudom, a mentés újratöltés után, a Kilépés gomb.
 //   5. Navigáció és gombok (V13.166, V13.168): a logó, a hat tanulási terület (V13.176-tól az Olvasmányok is) és a négy fő képernyő a fejléc és az alsó
 //      menü valódi kattintásával, a modulok vissza gombja, a Profil Új szó ablaka, a Statisztika fülei, a párbeszéd
@@ -144,7 +149,7 @@ async function main() {
   const browser = await pw.chromium.launch();
 
   // Egy böngészőprofil (tiszta tárolóval) és benne egy lap, a figyelőkkel
-  async function open({ width = 393, height = 852, reducedMotion = 'no-preference', serviceWorkers = 'allow' } = {}) {
+  async function open({ width = 393, height = 852, reducedMotion = 'no-preference', serviceWorkers = 'allow', base = BASE } = {}) {
     const ctx = await browser.newContext({ viewport: { width, height }, reducedMotion, serviceWorkers });
     await ctx.route(url => !!externalOf(url.href), route => {
       const svc = externalOf(route.request().url());
@@ -168,9 +173,9 @@ async function main() {
       page.on('requestfailed', req => {
         const url = req.url();
         if (externalOf(url)) return;
-        if (url.startsWith(BASE) || url === LF_URL) note('elbukott kérés', `${url.replace(BASE, '/')} (${req.failure()?.errorText})`);
+        if (url.startsWith(base) || url === LF_URL) note('elbukott kérés', `${url.replace(base, '/')} (${req.failure()?.errorText})`);
       });
-      page.on('response', res => { if (res.url().startsWith(BASE) && res.status() >= 400) note('HTTP ' + res.status(), res.url().replace(BASE, '/')); });
+      page.on('response', res => { if (res.url().startsWith(base) && res.status() >= 400) note('HTTP ' + res.status(), res.url().replace(base, '/')); });
       page.on('dialog', d => { t.dialogs.push(d.message()); note('megerősítő ablak', d.message()); d.accept().catch(() => {}); });
       t.page = page;
     };
@@ -186,7 +191,7 @@ async function main() {
     };
     t.ready = () => t.page.waitForFunction(() => typeof window.showScreen === 'function' && typeof window.resumePracticeRun === 'function'
       && window.appData?.japanese?.words?.length > 0 && !!document.body.dataset.screen, null, { timeout: 45000 });
-    t.goto = async () => { await t.page.goto(BASE + 'index.html', { waitUntil: 'load' }); await t.ready(); await t.wait(600); };
+    t.goto = async () => { await t.page.goto(base + 'index.html', { waitUntil: 'load' }); await t.ready(); await t.wait(600); };
     // Service workerrel az első megnyitáskor a service worker átveszi az oldalt. V13.178-tól ez nem tölt újra (js/app/sw.js):
     // kivárjuk az átvételt és utána még 1,5 s-ot (ha valami mégis újratöltene, az most történne), és feljegyezzük,
     // hány betöltés volt (az 1. csoport ellenőrzi, hogy egy).
@@ -203,6 +208,25 @@ async function main() {
     t.shot = async name => { if (SHOTS) { mkdirSync(SHOTS, { recursive: true }); await t.page.screenshot({ path: path.join(SHOTS, `${name}.png`) }); } };
     return t;
   }
+
+  // A könyvtáron kívüli olvasmányok (próbaszövegek, ki nem adott szövegek) a valódi appban: az index a végükkel bővül, a
+  // JSON-juk a memóriából jön. withTexts: a kiszolgált index; textOpener: böngészőprofil nyitása velük (service worker
+  // nélkül, hogy minden kérés a próbához jöjjön)
+  const withTexts = (index, items, indexEntry) => `${index}\n// böngészős próba: könyvtáron kívüli szövegek\nREADING_INDEX.push(...${JSON.stringify(items.map(x => indexEntry(x.t, x.text)))});\n`;
+  const textOpener = (items, indexEntry) => {
+    const json = new Map(items.map(x => [x.t.id, x.text]));
+    const idOf = href => /\/reading\/([^/?]+)\.json/.exec(href)?.[1] || '';
+    return async opts => {
+      const t = await open({ ...opts, serviceWorkers: 'block' });
+      await t.ctx.route(url => url.href.startsWith(BASE) && /\/reading_index\.js(\?|$)/.test(url.href), async route => {
+        const res = await route.fetch();
+        await route.fulfill({ status: 200, contentType: 'text/javascript; charset=utf-8', body: withTexts(await res.text(), items, indexEntry) });
+      });
+      await t.ctx.route(url => url.href.startsWith(BASE + 'reading/') && json.has(idOf(url.href)),
+        route => route.fulfill({ status: 200, contentType: 'application/json; charset=utf-8', body: json.get(idOf(route.request().url())) }));
+      return t;
+    };
+  };
 
   /* ── Közös lépések ─────────────────────────────────── */
   const visible = (t, sel) => t.page.locator(sel).filter({ visible: true }).first();
@@ -2961,21 +2985,9 @@ async function main() {
     const { indexEntry, readSources } = await import('./build-reading.mjs');
     const items = readSources(path.join(ROOT, 'tests/fixtures/reading-v178'));
     const FX_ERRORS = items.flatMap(x => x.check.errors.map(e => `${x.file}: ${e}`));
-    const FX_INDEX = `\n// böngészős próba (3h): a V13.178 próbaszövegei\nREADING_INDEX.push(...${JSON.stringify(items.map(x => indexEntry(x.t, x.text)))});\n`;
-    const FX_JSON = new Map(items.map(x => [x.t.id, x.text]));
     const FX_IDS = items.map(x => x.t.id);
-    const fxId = href => /\/reading\/([^/?]+)\.json/.exec(href)?.[1] || '';
     const LONG = 'n5-proba-hosszu', KEY = 'lexi_reading_attempts_v1';
-    const openFx = async opts => {
-      const t = await open({ ...opts, serviceWorkers: 'block' });
-      await t.ctx.route(url => url.href.startsWith(BASE) && /\/reading_index\.js(\?|$)/.test(url.href), async route => {
-        const res = await route.fetch();
-        await route.fulfill({ status: 200, contentType: 'text/javascript; charset=utf-8', body: (await res.text()) + FX_INDEX });
-      });
-      await t.ctx.route(url => url.href.startsWith(BASE + 'reading/') && FX_JSON.has(fxId(url.href)),
-        route => route.fulfill({ status: 200, contentType: 'application/json; charset=utf-8', body: FX_JSON.get(fxId(route.request().url())) }));
-      return t;
-    };
+    const openFx = textOpener(items, indexEntry);
     const norm = s => String(s || '').replace(/\s+/g, ' ').trim();
     const t = await openFx({ width: 393, height: 852 });
     await t.goto();
@@ -3275,6 +3287,161 @@ async function main() {
         }
       });
     }
+  }
+
+  /* ── 3i. A három új N5-ös szöveg (Olvasmányok 2.0, 2. fázis), a könyvtáron kívülről ── */
+  if (section('reading4', '3i. Új N5-ös szövegek, még kiadatlanul: mobil, asztali és offline (Olvasmányok 2.0)')) {
+    const { indexEntry, readSources } = await import('./build-reading.mjs');
+    const { kanaText, kanjiText } = await import('../js/reading/text.js');
+    const items = readSources(path.join(ROOT, 'olvasmanyok-2/src'));
+    const IDS = items.map(x => x.t.id);
+    const openNew = textOpener(items, indexEntry);
+    const flat = v => String(v || '').replace(/\s/g, '');
+    // Az olvasóban látható szöveg bekezdésenként, a forrásból számolttal összevetve
+    const wrongText = async (t, script) => {
+      const bad = [];
+      for (const { t: x } of items) {
+        await t.P(async ([i, s]) => { window.setMode('reading'); await window.openReading(i); window.setReadingScript(s); }, [x.id, script]);
+        await t.wait(150);
+        const shown = await t.P(() => Object.fromEntries([...document.querySelectorAll('#reader-root .rd-ja')].map(e => [e.closest('[id^="rd-c1-p"]')?.id, e.textContent])));
+        for (const p of x.chapters[0].paras) if (flat(shown[`rd-c1-${p.id}`]) !== flat(script === 'kana' ? kanaText(p.w, new Set()) : kanjiText(p.w))) bad.push(`${x.id} ${p.id} ${script}`);
+      }
+      return bad;
+    };
+    const answerAll = async (t, id) => {
+      await t.P(async i => { window.setMode('reading'); await window.openReading(i); }, id);
+      await t.wait(300);
+      for (let i = 0; i < 4; i++) await click(t, `#rd-q-${i} .rd-opt[onclick$=", 0)"]`, 100);
+      const result = await t.P(() => document.getElementById('rd-quiz-result').textContent.replace(/\s+/g, ' ').trim());
+      await click(t, '#reader-root .rd-done', 500);
+      return result;
+    };
+    const states = t => t.P(ids => ids.map(i => { const x = window.appData.japanese.globalStats.reading?.texts?.[i]; return `${x?.s || '-'} ${x?.q?.c1?.l ? `${x.q.c1.l.k}/${x.q.c1.l.n}` : '-'}`; }), IDS);
+
+    const t = await openNew({ width: 393, height: 852 });
+    await t.goto();
+    await check('a hat kiadott mellett a három új a könyvtárban; mind a hat nézetben a teljes szöveg látszik (kandzsi és kana)', async () => {
+      await click(t, '#lang-pick', 300); await click(t, '.nav-lang[data-lang="japanese"]', 500);
+      await click(t, '#area-pick', 300); await click(t, '.area-card[data-area="reading"]', 600);
+      const rows = await t.P(ids => ({ n: document.querySelectorAll('#reading-home .rd-row').length, own: ids.map(i => document.querySelector(`[data-text="${i}"]`)?.textContent.replace(/\s+/g, ' ').trim() || 'nincs') }), IDS);
+      await t.shot('03i-konyvtar');
+      const bad = [...await wrongText(t, 'kana'), ...await wrongText(t, 'kanji')];
+      return { ok: items.every(x => !x.check.errors.length) && rows.n === 9 && items.every((x, i) => rows.own[i].includes(x.t.titleHu)) && !bad.length, detail: `${rows.n} sor; ${bad.join(', ') || 'a szöveg egyezik'}` };
+    });
+    await check('telefonon minden szóra koppintva a szólap a képernyőn belül, van jelentés; 水: víz (lecke nélküli kártya), 今: most, nem nappali', async () => {
+      const bad = [], got = {};
+      let n = 0;
+      for (const id of IDS) {
+        await t.P(async i => { await window.openReading(i); window.setReadingScript('kanji'); }, id);
+        await t.wait(300);
+        const r = await t.P(async () => {
+          const out = [];
+          for (const el of document.querySelectorAll('#reader-root .rd-ja .rd-w')) {
+            el.click();
+            await new Promise(ok => setTimeout(ok, 15));
+            const m = document.getElementById('rd-word-modal'), b = m.querySelector('.rd-word-sheet').getBoundingClientRect();
+            out.push([el.textContent.replace(/\s/g, ''), m.querySelector('.wi-meaning')?.textContent.trim() || '', m.classList.contains('open') && b.left >= 0 && b.right <= innerWidth + 1 && document.documentElement.scrollWidth <= innerWidth + 1]);
+            window.closeReadingWord();
+          }
+          return out;
+        });
+        n += r.length;
+        for (const [w, hu, fits] of r) { got[w] = hu; if (hu.length < 2 || !fits || /undefined|null/.test(hu)) bad.push(`${w}: ${hu || 'nincs jelentés'}`); }
+      }
+      await click(t, '#rd-c1-p3 .rd-w:has-text("水")', 400);
+      await t.shot('03i-szolap');
+      await t.page.keyboard.press('Escape');
+      return { ok: n > 150 && !bad.length && /víz/.test(got['水']) && /most/.test(got['今']) && !/nappali/.test(got['今']), detail: `${n} szó; 水: ${got['水']}; 今: ${got['今']}; ${bad.slice(0, 5).join(', ')}` };
+    });
+    await check('végigolvasva, minden kérdés helyes: 4/4 és Elolvasva mindháromnál, újratöltés után is; a szókártyák tárolója betűre változatlan', async () => {
+      const words = () => t.P(async () => JSON.stringify(await localforage.getItem('lexi_words')));
+      const before = await words();
+      const results = [];
+      for (const id of IDS) results.push(await answerAll(t, id));
+      await t.shot('03i-kerdesek');
+      await t.wait(800);
+      await t.reload();
+      const st = await states(t);
+      return { ok: results.every(x => x.startsWith('4 / 4 helyes válasz')) && st.every(x => x === 'done 4/4') && (await words()) === before, detail: `${st.join('; ')}; a szókártyák változatlanok: ${(await words()) === before}` };
+    });
+    await t.ctx.close();
+
+    for (const width of [360, 393, 768, 1280]) {
+      await check(`${width} px, sötét és világos, Kandzsi és Kana: a három szöveg nyitott fordítással, szavakkal, nyelvtannal és megválaszolt kérdésekkel nem lóg ki`, async () => {
+        const w = await openNew({ width, height: width >= 768 ? 900 : 852 });
+        try {
+          await w.goto();
+          const bad = [];
+          await w.P(() => { window.setMode('reading'); if (!window.appData.japanese.practiceOptions?.reading?.tr) window.toggleReadingTr(); });
+          for (const theme of ['dark', 'light']) {
+            if ((await w.P(() => document.documentElement.getAttribute('data-theme'))) !== theme) {
+              await w.P(() => window.showScreen('profile'));
+              await click(w, '#theme-switch', 400);
+            }
+            for (const script of ['kanji', 'kana']) for (const id of IDS) {
+              await w.P(async ([i, s]) => { window.setMode('reading'); await window.openReading(i); window.setReadingScript(s); }, [id, script]);
+              await w.wait(80);
+              if (script === 'kanji') await w.shot(`03i-${theme}-${width}-${id}`);
+              await w.P(() => {
+                document.querySelectorAll('#reader-root .rd-words-btn[aria-expanded="false"], #reader-root .rd-note-btn[aria-expanded="false"]').forEach(b => b.click());
+                for (let i = 0; i < 4; i++) document.querySelector(`#rd-q-${i} .rd-opt:not(:disabled)`)?.click();
+              });
+              await w.wait(120);
+              const o = await w.P(() => ({
+                over: document.documentElement.scrollWidth - innerWidth,
+                n: document.querySelectorAll('#reader-root .rd-ja').length, panels: document.querySelectorAll('#reader-root .rd-wrow, #reader-root .rd-note').length,
+                out: [...document.querySelectorAll('#reader-root .rd-ja, #reader-root .rd-tr, #reader-root .rd-wrow, #reader-root .rd-note, #reader-root .rd-q, #reader-root .rd-opt')]
+                  .filter(el => { const b = el.getBoundingClientRect(); return b.width > 0 && (b.left < -1 || b.right > innerWidth + 1); }).map(el => el.id || el.className)
+              }));
+              if (o.over > 1 || o.out.length || o.n !== 5 || o.panels < 20) bad.push(`${theme} ${script} ${id}: ${o.over} px, ${o.n} bekezdés, ${o.panels} sor ${o.out.join(',')}`);
+              if (id === IDS[1] && script === 'kanji') { await w.P(() => document.querySelector('#rd-c1-p3 .rd-note-btn')?.scrollIntoView({ block: 'start' })); await w.shot(`03i-${theme}-${width}-panelek`); }
+            }
+            await w.P(() => { window.setReadingScript('kanji'); window.readingBack(); });
+          }
+          return { ok: !bad.length, detail: bad.join('; ') };
+        } finally {
+          await w.ctx.close();
+        }
+      });
+    }
+
+    // Offline: külön helyi szerver, amely a három szöveget is kiszolgálja, valódi service workerrel. A könyvtár online
+    // letölti mind a kilencet, aztán a szerver leáll és a böngésző offline lesz.
+    await check('offline (service worker, leállított szerver): mindhárom új szöveg olvasható és megválaszolható; offline újratöltés után az eredmény megvan', async () => {
+      const own = await startServer(0, {
+        transform: (rel, buf) => (rel === '/reading_index.js' ? withTexts(buf.toString('utf8'), items, indexEntry) : null),
+        files: new Map(items.map(x => [`/reading/${x.t.id}.json`, x.text]))
+      });
+      const o = await open({ width: 393, height: 852, base: `http://127.0.0.1:${own.port}/` });
+      try {
+        await o.goto();
+        const sw = await o.swTakeover();
+        await o.P(() => { window.setMode('reading'); window.showScreen('home'); });
+        const cached = () => o.P(async () => {
+          let n = 0;
+          for (const name of await caches.keys()) n += (await (await caches.open(name)).keys()).filter(r => /\/reading\/[\w-]+\.json/.test(r.url)).length;
+          return n;
+        });
+        for (let i = 0; i < 100 && (await cached()) < 9; i++) await o.wait(200);
+        const have = await cached();
+        await own.stop();
+        await o.ctx.setOffline(true);
+        await o.reload();
+        const wrong = [...await wrongText(o, 'kanji'), ...await wrongText(o, 'kana')];
+        await o.P(() => window.setReadingScript('kanji'));
+        for (const id of IDS) await answerAll(o, id);
+        await o.wait(800);
+        await o.reload();
+        const st = await states(o);
+        await o.P(() => { window.setMode('reading'); window.showScreen('home'); });
+        await o.wait(300);
+        await o.shot('03i-offline');
+        return { ok: sw.controlled && have === 9 && !wrong.length && st.every(x => x === 'done 4/4'), detail: `service worker: ${sw.controlled}; ${have} szöveg letöltve; ${wrong.join(', ') || 'a szöveg egyezik'}; ${st.join('; ')}` };
+      } finally {
+        await o.ctx.close();
+        await own.stop().catch(() => {});
+      }
+    });
   }
 
   /* ── 4. Tanulás ────────────────────────────────────── */

@@ -1,0 +1,24 @@
+// 14. szöveg, N5 történet (Olvasmányok 2.0, 2. fázis, 1. adag). Saját szöveg, lektorálatlan.
+@id n5-shuumatsu-umi-e
+@format 2
+@type story
+@jlpt N5
+@topic travel
+@origin own
+@review none
+@title しゅうまつ、うみへ
+@titleHu Hétvégén a tengerhez
+@lead Két barát, hideg víz, és mégis jó nap.
+@name そうた = Szóta (férfinév)
+@name みお = Mio (női név)
+# c1
+p1: どようび の あさ 、 そうた さん と みお さん は えき で あいました{あう} 。 「 今日[きょう] は うみ へ 行[い]きましょう{いく} 。 」 と みお さん が いいました{いう} 。
+= Szombat reggel Szóta és Mio az állomáson találkozott. „Menjünk ma a tengerhez” mondta Mio.
+p2: 二人[ふたり] は 電車[でんしゃ] に のりました{のる} 。 電車[でんしゃ] の 中[なか] で 、 おちゃ を のんだり{のむ} 、 まど の 外[そと] を 見[み]たり{みる} しました{する} 。 一時間[いちじかん]{#} で うみ に つきました{つく} 。
+= Felszálltak a vonatra. A vonaton teát ittak, és kinéztek az ablakon. Egy óra alatt a tengerhez értek.
+p3: 天気[てんき] は よかった{よい} です が 、 かぜ が つよかった{つよい} です 。 みお さん は 水[みず] に あし を 入[い]れました{いれる} 。 「 つめたい です ね 。 」 と いって{いう} 、 わらいました{わらう} 。 二人[ふたり] は およぎませんでした{およぐ} 。
+= Szép idő volt, de erősen fújt a szél. Mio beletette a lábát a vízbe. „Jó hideg” mondta nevetve. Nem úsztak.
+p4: おべんとう を 食[た]べる{たべる} まえ に 、 小[ちい]さい ねこ が 来[き]ました{くる} 。 そうた さん は 、 おべんとう の さかな を ねこ に すこし あげました{あげる} 。 食[た]べた{たべる} あと で 、 しゃしん を たくさん とりました{とる} 。
+= Mielőtt megebédeltek volna, odajött egy kis macska. Szóta adott neki egy kevés halat az ebédjéből. Evés után sok fényképet készítettek.
+p5: かえり の 電車[でんしゃ] で 、 みお さん は いいました{いう} 。 「 今日[きょう] は さむかった{さむい} です が 、 たのしかった{たのしい} です 。 つぎ は なつ に 行[い]きましょう{いく} 。 」
+= A hazafelé tartó vonaton Mio azt mondta: „Ma hideg volt, de jól éreztem magam. Legközelebb nyáron menjünk.”
