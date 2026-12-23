@@ -171,9 +171,12 @@ function verbForm(kana, cls, form) {
   }
 }
 
+// Az いい és a belőle képzett szavak (かっこいい, きもちいい): csak ezek ragozódnak a よい tövéből. A かわいい (可愛い) is
+// いい-re végződik, de szabályos i-melléknév: かわいくない, かわいかった
+const isIi = kana => kana.endsWith('いい') && !kana.endsWith('かわいい');
 // Az i-melléknév töve: az い nélkül; az いい (és a belőle képzett szavak) töve よ (よくない), kivéve a jelen
 // udvarias alakot (いいです)
-const adjStem = (kana, form) => (form !== 'pol' && kana.endsWith('いい') ? `${kana.slice(0, -2)}よ` : kana.slice(0, -1));
+const adjStem = (kana, form) => (form !== 'pol' && isIi(kana) ? `${kana.slice(0, -2)}よ` : kana.slice(0, -1));
 function adjForm(kana, cls, form) {
   const suf = ADJ_SUFFIX[cls]?.[form];
   if (suf === undefined) return null;
@@ -228,7 +231,7 @@ function explain(kana, cls, form) {
   }
   if (cls === 'iadj') {
     if (form === 'pol') return `${name}: a szótári alak után です (${kana}です).`;
-    const ii = kana.endsWith('いい') ? ' Az いい töve よ: よくない, よかった.' : '';
+    const ii = isIi(kana) ? ' Az いい töve よ: よくない, よかった.' : '';
     const alt = { polneg: ' (vagy くありません)', polpastneg: ' (vagy くありませんでした)' }[form] || '';
     return `${name}: az い helyett ${ADJ_SUFFIX.iadj[form]}${alt}.${ii}`;
   }
@@ -291,7 +294,7 @@ function distractors(kana, cls, form) {
     if (cls === 'iadj') {
       add(`${kana}${ADJ_SUFFIX.naadj[form]}`);
       add(`${kana}${iSuf}`);
-      if (kana.endsWith('いい') && form !== 'pol') add(kana.slice(0, -1) + iSuf);
+      if (isIi(kana) && form !== 'pol') add(kana.slice(0, -1) + iSuf);
       if (form === 'pol') add(`${kana.slice(0, -1)}です`);
     } else {
       if (iSuf) add(kana + iSuf);
@@ -358,7 +361,7 @@ function buildOptions(kana, cls, form, rand = Math.random) {
   const sp = split(kana, cls, form);
   const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   if (isAdj(cls)) {
-    const ii = cls === 'iadj' && kana.endsWith('いい');
+    const ii = cls === 'iadj' && isIi(kana);
     const stems = cls === 'naadj' ? [{ col: 'na', kana, label: 'tő' }]
       : ii ? [{ col: 'i', kana: kana.slice(0, -1), label: 'い-tő' }, { col: 'yo', kana: `${kana.slice(0, -2)}よ`, label: 'よ-tő' }]
         : [{ col: 'adj', kana: kana.slice(0, -1), label: 'tő' }];
@@ -421,7 +424,7 @@ function diagnose(kana, cls, form, given, opts = {}) {
   if (right.includes('っ') && g === right.replace('っ', '')) return { title: 'Hiányzó kis っ', text: `A(z) ${right} kis っ-val írandó.` };
   if (!isAdj(cls) && /[でだ]/.test(right) && g === right.replace(/で(?!.*で)/, 'て').replace(/だ(?!.*だ)/, 'た')) return { title: 'Hiányzó zöngésítés', text: 'A む, ぶ, ぬ végűeknél んで / んだ, a ぐ végűeknél いで / いだ: itt で (だ) kell, nem て (た).' };
   // V13.151: melléknév: az いい töve よ, a na-melléknév főnév előtt な-t kap, az udvarias alak です-re végződik
-  if (cls === 'iadj' && kana.endsWith('いい') && form !== 'pol' && g === kana.slice(0, -1) + ADJ_SUFFIX.iadj[form]) {
+  if (cls === 'iadj' && isIi(kana) && form !== 'pol' && g === kana.slice(0, -1) + ADJ_SUFFIX.iadj[form]) {
     return { title: 'いい-kivétel', text: kana === 'いい' ? `Az いい ragozott alakjai a よい tövéből képződnek: ${right} (nem ${g}).` : `A(z) ${kana} az いい-ből képződik, ezért a よい tövéből ragozódik: ${right}.` };
   }
   if (cls === 'naadj' && form === 'mod' && (g === kana || g === `${kana}の`)) return { title: 'Hiányzó な', text: `Főnév előtt a na-melléknév után な áll: ${kana}な + főnév${g === kana ? '' : ' (a の két főnév között áll)'}.` };

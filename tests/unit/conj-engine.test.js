@@ -5,6 +5,7 @@
 // a jelenkénti eltérés, és az alapigék (conj/verbs.js) mind ragozhatók.
 // V13.151: a melléknevek udvarias alakjai és változataik, a típuskérdés, az Építés a melléknevekre (az いい két
 // töve), a melléknév-hibák felismerése, és az alapmelléknevek (conj/adjectives.js) mind ragozhatók.
+// V13.178: a かわいい いい-re végződik, de szabályos (かわいくない); a kivétel csak az いい-ből képzett szavaké.
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -294,5 +295,52 @@ describe('ragozás: V13.151 (a NihonCore Melléknév moduljából)', () => {
     }
     expect(bad).toEqual([]);
     expect(conjugate('きもちいい', 'iadj', 'neg')).toBe('きもちよくない');
+  });
+});
+
+describe('ragozás: az いい kivétele és a かわいい (V13.178)', () => {
+  const FORMS = ['neg', 'past', 'pastneg', 'te', 'pol', 'polneg', 'polpast', 'polpastneg'];
+  const all = kana => FORMS.map(f => conjugate(kana, 'iadj', f));
+
+  it('a かわいい szabályos, az いい, a かっこいい és az きもちいい a よい tövéből ragozódik', () => {
+    expect(all('かわいい')).toEqual(['かわいくない', 'かわいかった', 'かわいくなかった', 'かわいくて', 'かわいいです', 'かわいくないです', 'かわいかったです', 'かわいくなかったです']);
+    expect(all('いい')).toEqual(['よくない', 'よかった', 'よくなかった', 'よくて', 'いいです', 'よくないです', 'よかったです', 'よくなかったです']);
+    for (const head of ['かっこ', 'きもち']) expect(all(`${head}いい`)).toEqual(all('いい').map(x => head + x));
+    expect(accepted('かわいい', 'iadj', 'polneg')).toEqual(['かわいくないです', 'かわいくありません']);
+    expect(withKanji('可愛い', 'かわいい', conjugate('かわいい', 'iadj', 'neg'))).toBe('可愛くない');
+  });
+
+  it('a szótár és az alapmelléknevek minden いい végű szaváról kézi döntés van', () => {
+    const ctx = {}; vm.createContext(ctx);
+    vm.runInContext(readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../word_notes.js'), 'utf8') + '\nthis.W = WORD_NOTES;', ctx);
+    const words = Object.entries(ctx.W).map(([entry, n]) => [conjBase(entry)?.base, n.pos]).filter(([k, pos]) => k && classify(k, pos) === 'iadj').map(([k]) => k);
+    const ii = [...new Set([...words, ...CORE_ADJECTIVES.filter(a => a.cls === 'iadj').map(a => a.kana)])].filter(k => k.endsWith('いい'));
+    // új szónál: いい-ből képzett (よくない), vagy szabályos, mint a かわいい (ekkor a motor isIi függvényét is bővíteni kell)
+    expect(Object.fromEntries(ii.sort().map(k => [k, conjugate(k, 'iadj', 'neg')]))).toEqual({ いい: 'よくない', かっこいい: 'かっこよくない', かわいい: 'かわいくない', きもちいい: 'きもちよくない' });
+  });
+
+  it('a magyarázat, az Építés és a tő a かわいい szónál a szabályos i-melléknévé', () => {
+    for (const f of FORMS) expect(explain('かわいい', 'iadj', f), f).not.toMatch(/よ/);
+    expect(explain('かわいい', 'iadj', 'type')).toContain('かわいくない, かわいかった');
+    expect(explain('かっこいい', 'iadj', 'neg')).toContain('Az いい töve よ');
+    expect(split('かわいい', 'iadj', 'neg')).toEqual({ stem: 'かわい', suffix: 'くない' });
+    for (const f of FORMS) {
+      const b = buildOptions('かわいい', 'iadj', f, () => 0.5);
+      expect(b.stems, f).toEqual([{ col: 'adj', kana: 'かわい', label: 'tő' }]);
+      expect([b.stem, b.note]).toEqual(['adj', 'i-melléknév: az い elmarad']);
+      expect(b.stems[0].kana + b.suffix).toBe(conjugate('かわいい', 'iadj', f));
+    }
+    expect(buildOptions('かっこいい', 'iadj', 'neg', () => 0.5).stems.map(x => x.kana)).toEqual(['かっこい', 'かっこよ']);
+  });
+
+  it('a helyes alak nem csapda; a かわよくない hibás válasz, a かわいくない nem kap hibajelzést', () => {
+    for (const f of FORMS) {
+      const d = distractors('かわいい', 'iadj', f), ok = accepted('かわいい', 'iadj', f);
+      expect(d.filter(x => ok.includes(x)), f).toEqual([]);
+      expect(d.length).toBeGreaterThanOrEqual(3);
+      expect(diagnose('かわいい', 'iadj', f, ok[0])).toBeNull();
+    }
+    expect(diagnose('かわいい', 'iadj', 'neg', 'かわよくない')).toEqual({ title: 'Rossz tő', text: 'A toldalék jó (くない), a tő viszont かわい, nem かわよ.' });
+    expect(distractors('かっこいい', 'iadj', 'neg')).toContain('かっこいくない');
   });
 });

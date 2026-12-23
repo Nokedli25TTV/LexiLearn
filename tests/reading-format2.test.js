@@ -142,9 +142,8 @@ describe('a ragozott alak és a szótári alak egyezése', () => {
       if (!fitsLemma(s, w.kana)) missed.push(`${s}→${w.kana} (${form})`);
     }
     expect(n).toBeGreaterThan(3000);
-    // A motor a かわいい szót az いい mintájára ragozza (かわよくない), pedig a helyes alak かわいくない: ez a ragozómotor
-    // ismert, külön javítandó hibája, itt nem mérce. A する lehetőség-alakja (できる) saját kártya, saját szótári alakkal.
-    expect(missed.filter(x => !x.includes('→かわいい (') && x !== 'できる→する (pot)')).toEqual([]);
+    // A する lehetőség-alakja (できる) saját kártya, saját szótári alakkal.
+    expect(missed.filter(x => x !== 'できる→する (pot)')).toEqual([]);
     for (const s of ['かわいくない', 'かわいかった', 'かわいくて']) expect(fitsLemma(s, 'かわいい'), s).toBe(true);
   });
 
