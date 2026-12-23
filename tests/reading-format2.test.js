@@ -6,7 +6,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { REVIEWS, TOPICS, checkText, extraJson, fitsLemma, parseExtra, parseNote, plainCard, textJson } from '../tools/reading-lib.mjs';
+import { ALL_WORDS, COURSE, GRAMMAR, LEVEL_WORDS, N3_MIN, PHRASES, REVIEWS, TOPICS, checkText, derivable, extraJson, fitsLemma, parseExtra, parseNote, plainCard, rubyList, textJson } from '../tools/reading-lib.mjs';
 import { indexEntry, readSources } from '../tools/build-reading.mjs';
 import { ADJ_FORMS, VERB_FORMS, classify, conjBase, conjugate } from '../js/conj/engine.js';
 import { kanaView, surf } from '../js/reading/text.js';
@@ -162,5 +162,59 @@ describe('a ragozott alak és a szótári alak egyezése', () => {
     // ami átmegy, az azonos alakú ige (いって: 行く, 言う, 要る); ezeket a kézi átnézés és a @card dönti el
     expect(wrong).toBeGreaterThan(5000);
     expect(passed.length / wrong).toBeLessThan(0.002);
+  });
+});
+
+/* N3 (harmadik adag): a szabályok önmagukban. A valódi N3-as szövegekbe ültetett hibák: tests/reading-n3-new.test.js. */
+describe('N3-as szabályok', () => {
+  const asN3 = src => swap(swap(src, '@jlpt N5', '@jlpt N3'), '@id n5-', '@id n3-');
+
+  it('N3-as szöveg csak az új formátumban, a szintjével kezdődő azonosítóval, elég hosszan és elég N3-as szóval', () => {
+    const errs = problems(asN3(SRC));
+    expect(errs.some(e => /hossz: \d+ szó \(N3: 200–350\)/.test(e))).toBe(true);
+    expect(errs.some(e => new RegExp(`kevés az N3-as szó: \\d+ \\(legalább ${N3_MIN.words}\\)`).test(e))).toBe(true);
+    expect(errs.some(e => /az N3 nyelvtanra .* legalább 2 megjegyzés/.test(e))).toBe(true);
+    expect(LEVEL_WORDS).toEqual({ N5: [80, 130], N4: [130, 220], N3: [200, 350] });
+    expect(problems(swap(SRC, '@id n5-', '@id n3-')).join('\n')).toMatch(/az azonosító eleje nem a szint/);
+    expect(problems(swap(asN3(SRC), '@format 2\n', '')).join('\n')).toMatch(/N3-as szöveg csak az új formátumban/);
+  });
+
+  it('az N5-ös és N4-es szövegben nincs nyelvtani elem (@phrase), és nem hivatkozhat az N3 nyelvtanra', () => {
+    expect(problems(swap(SRC, '@gloss 今', '@phrase まま = úgy, ahogy van\n@gloss 今')).join('\n')).toMatch(/nyelvtani elem \(@phrase\) csak N3-as szövegben: まま/);
+    const note = '\n== c1/p1 | próba\ntext: Próba.\nref: szerkezet n3-valtozas 0 | ～につれて\n';
+    expect(problems(SRC, EXTRA + note).join('\n')).toMatch(/az N3 nyelvtanra csak N3-as szöveg hivatkozhat: n3-valtozas/);
+  });
+
+  it('a nyelvtani elemek listája zárt: mindegyik mögött valódi nyelvtani pont áll, és egyiknek sincs szókártyája', () => {
+    const cards = new Set(ALL_WORDS.flatMap(w => w.kana.split('/')));
+    for (const [k, { src }] of Object.entries(PHRASES)) {
+      expect(cards.has(k), k).toBe(false);
+      for (const [unit, point] of src) expect((COURSE.get(unit) || GRAMMAR.get(unit))?.points[point], `${k}: ${unit} ${point}`).toBeTruthy();
+    }
+    expect(problems(swap(asN3(SRC), '@gloss 今', '@phrase みせ = üzlet\n@gloss 今')).join('\n')).toMatch(/ismeretlen nyelvtani elem \(PHRASES\): みせ/);
+    expect(problems(swap(asN3(SRC), '@gloss 今', '@phrase みせ = üzlet\n@gloss 今')).join('\n')).toMatch(/szókártyája van, szóként kell számolni: みせ/);
+  });
+
+  it('az N2-es és N1-es kandzsik okurigana előtti olvasata: csak ha a szövegbeli folytatás is illik', () => {
+    // Az adatban ezeknél a teljes szótári alak áll (減: へる, 短: みじかい, 預: あずける)
+    for (const [k, r, next] of [['減', 'へ', 'る'], ['減', 'へ', 'ら'], ['短', 'みじか', 'く'], ['預', 'あず', 'か'], ['預', 'あず', 'け']]) expect(derivable(k, r, next), `${k}[${r}]${next}`).toBe(true);
+    for (const [k, r, next] of [['減', 'へ', 'く'], ['減', 'へ', ''], ['短', 'みじ', 'か'], ['預', 'あ', 'ず']]) expect(derivable(k, r, next), `${k}[${r}]${next}`).toBe(false);
+    // Az alsóbb szintű kandzsiknál semmi nem lazult: a folytatás nem számít
+    expect(derivable('食', 'たべ', 'る')).toBe(false);
+  });
+
+  it('állandó furigana csak N3-ban: a szint fölötti kandzsi és minden tulajdonnév, egyszer', () => {
+    const note = jlpt => parseNote(['@id n3-proba', '@format 2', '@type article', `@jlpt ${jlpt}`, '@title 見本[みほん]', '@titleHu Minta', '@lead Minta.',
+      '@name 森 = Mori (családnév)', '# c1', 'p1: 森[もり] さん は 影響[えいきょう] を 見[み]る{みる} 。 影響[えいきょう] です 。', '= Mori a hatást nézi.'].join('\n'));
+    expect(rubyList(note('N3'))).toEqual(['森[もり]', '影響[えいきょう]']);
+    expect(textJson(note('N3')).ruby).toEqual(['森[もり]', '影響[えいきょう]']);
+    expect(rubyList(note('N4'))).toEqual([]);
+    expect(textJson(note('N4'))).not.toHaveProperty('ruby');
+  });
+
+  it('lecke nélküli N3-as kártya csak N3-as szövegben számít tanított szónak', () => {
+    expect(plainCard('まんいん')).toBe(null);
+    expect(plainCard('まんいん', 3)).toMatchObject({ jlpt: 'N3' });
+    expect(plainCard('げんしょう', 3)).toBe(null); // két szót takaró kártya (減少, 現象): ott sem
   });
 });

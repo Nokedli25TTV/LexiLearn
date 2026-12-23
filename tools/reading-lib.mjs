@@ -18,6 +18,9 @@
 // tulajdonnevek (@name), kézzel ellenőrzött szókártya-hozzárendelés (@card), válaszmagyarázat, 3–6 kérdés, hossz a
 // szint sávjában, és a ragozott alak meg a szótári alak egyezése. A szabályok a fájl végén (2.0). A régi formátumú
 // szövegekre semmi nem változik, a JSON-juk betűre a régi.
+// N3 (2.0, harmadik adag): csak az új formátumban. A szó kártyája N3-as is lehet; a szint fölötti kandzsi állandó
+// furiganát kap (a JSON ruby listája, lásd rubyList); a nyelvtani elem (@phrase) nem szókincs; a jegyzet az N3
+// nyelvtanra (grammar_n3.js) is hivatkozhat.
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -83,6 +86,7 @@ export function vocabLevel(lemma) {
    @cast név = magyar név               (V13.178, párbeszéd: a beszélők; a név furiganával is állhat)
    @format 2, @topic, @origin, @review  (2.0: új formátum, témakör, eredet, lektoráltság)
    @name név = magyarázat               (2.0: tulajdonnév; a lapon szómagyarázat, a fedettségbe nem számít)
+   @phrase につれて = ahogy …            (2.0, N3: nyelvtani elem a PHRASES listájából; a lapon magyarázat, nem szókincs)
    # c1 | 漢字[かな]cím | magyar cím      (fejezet; rövid szövegnél cím nélkül: "# c1")
    p1: egység egység まっていました{まつ} 五十年[ごじゅうねん]{#} 。
    p2 マリア: egység …                   (V13.178, párbeszéd: a bekezdés beszélője; beszélő nélkül elbeszélés)
@@ -96,7 +100,7 @@ const unitOf = tok => {
   return m ? [m[1], m[2]] : tok;
 };
 export function parseNote(text) {
-  const t = { chapters: [], gloss: {}, cast: [], names: [] };
+  const t = { chapters: [], gloss: {}, cast: [], names: [], phrases: [] };
   let ch = null, para = null;
   for (const raw of text.split('\n')) {
     const line = raw.trim();
@@ -105,6 +109,7 @@ export function parseNote(text) {
       const [, key, val] = line.match(/^@(\w+)\s+(.*)$/);
       if (key === 'gloss') { const [w, g] = val.split(/\s+=\s+/); t.gloss[w.trim()] = g.trim(); }
       else if (key === 'name') { const [w, g = ''] = val.split(/\s+=\s+/); t.gloss[w.trim()] = g.trim(); t.names.push(w.trim()); }
+      else if (key === 'phrase') { const [w, g = ''] = val.split(/\s+=\s+/); t.gloss[w.trim()] = g.trim(); t.phrases.push(w.trim()); }
       else if (key === 'format') t.format = Number(val);
       else if (key === 'cast') { const [name, hu = ''] = val.split(/\s+=\s+/); t.cast.push({ name: name.trim(), hu: hu.trim() }); }
       else t[key] = val.trim();
@@ -126,13 +131,15 @@ export function parseNote(text) {
   if (!Object.keys(t.gloss).length) delete t.gloss;
   if (!t.cast.length) delete t.cast;
   if (!t.names.length) delete t.names;
+  if (!t.phrases.length) delete t.phrases;
   return t;
 }
 // A reading/<id>.json tartalma (a mezők sorrendje rögzített; a cast V13.178 óta, csak párbeszédben)
 export function textJson(t) {
-  const { id, type, jlpt, title, titleHu, lead, chapters, gloss, cast, names, format, topic, origin, review } = t;
+  const { id, type, jlpt, title, titleHu, lead, chapters, gloss, cast, names, phrases, format, topic, origin, review } = t;
+  const ruby = rubyList(t);
   return { id, type, jlpt, title, titleHu, lead, ...(format ? { format, topic, origin, review } : {}), chapters,
-    ...(gloss ? { gloss } : {}), ...(cast ? { cast } : {}), ...(names ? { names } : {}) };
+    ...(gloss ? { gloss } : {}), ...(cast ? { cast } : {}), ...(names ? { names } : {}), ...(phrases ? { phrases } : {}), ...(ruby.length ? { ruby } : {}) };
 }
 
 /* ── Olvasat levezetése a kandzsiadatból ───────────────── */
@@ -150,15 +157,25 @@ const readingsOf = ch => {
   const k = KANJI.get(ch); if (!k) return null;
   return [...(k.onyomi || '').split(/[・、,\s]+/), ...(k.kunyomi || '').split(/[・、,\s]+/)].filter(Boolean).map(hira).flatMap(r => [...variants(r)]);
 };
-export function derivable(kanji, reading) {
+/* Az N2-es és N1-es kandzsik kun olvasata az adatban a teljes szótári alak (減: へる, 短: みじかい), az alsóbb szinteké a tő.
+   Ezeknél az utolsó kandzsi olvasata a szótári alak eleje is lehet, ha a szövegben utána álló kana (next) az elhagyott rész
+   folytatása: 減[へ]る, 減[へ]らす, 短[みじか]く; de 減[へ]く, 減[へる] és 短[みじ]かい hiba. Az elhagyott rész egy kana, ～る vagy
+   しい lehet; ami ennél hosszabb (暖[あたた]かい), indokolt kivétel. Az N5-ös és N4-es szövegekben ilyen kandzsi nincs. */
+const okurigana = (cut, next) => next !== '' && (cut === 'い' ? 'いくかけさそ'.includes(next)
+  : /^(.|.る|しい)$/.test(cut) && (next === cut[0] || Object.values(ROW).some(r => r.includes(cut[0]) && r.includes(next)))); // 預[あず]ける és 預[あず]かる
+const cutKun = (ch, rest, next) => LV[KANJI.get(ch)?.jlpt] > LV.N3
+  && (KANJI.get(ch).kunyomi || '').split(/[・、,\s]+/).map(hira).some(r => rest && r.startsWith(rest) && r !== rest && okurigana(r.slice(rest.length), next));
+export function derivable(kanji, reading, next = '') {
   const chars = [...kanji];
   const go = (i, rest) => {
     if (i === chars.length) return rest === '';
     const rs = readingsOf(chars[i]); if (!rs) return false;
-    return rs.some(r => r && rest.startsWith(r) && go(i + 1, rest.slice(r.length)));
+    return rs.some(r => r && rest.startsWith(r) && go(i + 1, rest.slice(r.length))) || (i === chars.length - 1 && cutKun(chars[i], rest, next));
   };
   return go(0, reading);
 }
+// Egy furiganás rész olvasata a kandzsiadatból levezethető-e (m: a RUBY találata az s szövegben), vagy indokolt kivétel
+const readingOk = (m, s) => derivable(m[1], m[2], s[m.index + m[0].length] || '') || Boolean(READING_EXCEPTIONS[m[0]]);
 // Kézzel írt kivételek (jukujikun és a kandzsiadatban hiányzó olvasatok), indoklással
 export const READING_EXCEPTIONS = {
   '今日[きょう]': 'jukujikun (ma)',
@@ -173,7 +190,20 @@ export const READING_EXCEPTIONS = {
   '一日[ついたち]': 'dátum: a hónap első napja (5. lecke, 6. pont)',
   '三日[みっか]': 'dátum: a hónap harmadik napja (5. lecke, 6. pont)',
   '七日[なのか]': 'dátum: a hónap hetedik napja (5. lecke, 6. pont)',
-  '来[こ]': 'a くる ige ない-töve, a kandzsiadatban csak く'
+  '来[こ]': 'a くる ige ない-töve, a kandzsiadatban csak く',
+  // N3 (2.0, harmadik adag)
+  '昨日[きのう]': 'jukujikun (tegnap)',
+  '四日[よっか]': 'dátum: a hónap negyedik napja (5. lecke, 6. pont)',
+  '仲間[なかま]': 'a 間 olvasata itt ま, a kandzsiadatban nincs',
+  '校舎[こうしゃ]': 'a 舎 (しゃ) nincs a kandzsiadatban',
+  '八十歳[はちじゅっさい]': 'a 十 olvasata itt じゅっ (kettőzés)',
+  '明[あ]': 'a 明かり olvasata あかり, a kandzsiadatban a tő あか',
+  '建物[たてもの]': 'a 建てる töve okurigana nélkül (たてもの)',
+  '間違[まちが]': 'a 間 olvasata itt ま, a kandzsiadatban nincs',
+  '部屋[へや]': 'jukujikun (szoba)',
+  '時計[とけい]': 'jukujikun (óra)',
+  '物置[ものおき]': 'a 置く töve okurigana nélkül (ものおき)',
+  '兄[にい]': 'megszólítás: 兄さん (にいさん)'
 };
 
 /* ── A tartalmi ellenőrzés ─────────────────────────────── */
@@ -212,9 +242,10 @@ function castProblems(t) {
 export function checkText(t) {
   const errors = [], notes = [];
   const lvl = LV[t.jlpt];
-  if (!/^n[45]-[a-z0-9-]+$/.test(t.id || '')) errors.push(`azonosító: ${t.id}`);
+  if (!/^n[345]-[a-z0-9-]+$/.test(t.id || '')) errors.push(`azonosító: ${t.id}`);
   if (!TYPES.includes(t.type)) errors.push(`műfaj: ${t.type}`);
-  if (!['N5', 'N4'].includes(t.jlpt)) errors.push(`szint: ${t.jlpt}`);
+  if (!['N5', 'N4', 'N3'].includes(t.jlpt)) errors.push(`szint: ${t.jlpt}`);
+  if (t.jlpt === 'N3' && !isV2(t)) errors.push('N3-as szöveg csak az új formátumban (@format 2)');
   for (const k of ['title', 'titleHu', 'lead']) if (!t[k]) errors.push(`hiányzik: ${k}`);
   const multi = MULTI_CHAPTER[t.type];
   if (multi ? t.chapters.length < multi : t.chapters.length !== 1) errors.push(`fejezetszám: ${t.chapters.length}`);
@@ -229,8 +260,13 @@ export function checkText(t) {
     const loose = s.replace(RUBY, '').match(/[㐀-鿿々]/g); if (loose) bad.loose.push(s);
     if (/[[\]]/.test(s.replace(RUBY, ''))) bad.loose.push(s);
     for (const m of s.matchAll(RUBY)) {
-      [...m[1]].forEach(c => { kanjiSet.add(c); const k = KANJI.get(c); if (!k || LV[k.jlpt] > lvl) bad.level.push(`${c}(${k ? k.jlpt : '?'})`); });
-      if (!derivable(m[1], m[2]) && !READING_EXCEPTIONS[m[0]]) bad.reading.push(m[0]);
+      [...m[1]].forEach(c => {
+        kanjiSet.add(c);
+        if (!aboveLevel(c, lvl)) return;
+        // N3 (D3 döntés): a szint fölötti kandzsi állandó furiganát kap (rubyList); a címekben, ahol nincs furigana, hiba
+        if (t.jlpt !== 'N3' || s === t.title || t.chapters.some(x => x.title === s)) bad.level.push(`${c}(${KANJI.get(c)?.jlpt || '?'})`);
+      });
+      if (!readingOk(m, s)) bad.reading.push(m[0]);
     }
   }
   for (const c of t.chapters) {
@@ -256,13 +292,17 @@ export function checkText(t) {
         if (Array.isArray(u) && /[^ぁ-ゖァ-ヺー]/.test(lemma)) errors.push(`szótári alak nem kana: ${lemma}`);
         if (FUNC.has(lemma)) continue;
         if (v2 && t.names?.some(n => n === kanjiView(s) || n === lemma)) continue; // 2.0: a tulajdonnév nem szókincs
+        if (v2 && t.phrases?.includes(lemma)) { // 2.0, N3: a nyelvtani elem sem az
+          if (PHRASES[lemma] && !PHRASES[lemma].form.test(kanaView(s))) errors.push(`a nyelvtani elem alakja: ${kanjiView(s)}→${lemma} (${c.id}/${p.id})`);
+          continue;
+        }
         contentSet.add(lemma);
         if (v2 && Array.isArray(u) && !fitsLemma(kanaView(s), lemma)) errors.push(`a ragozott alak nem illik a szótári alakhoz: ${kanjiView(s)}→${lemma} (${c.id}/${p.id})`);
         const v = vocabLevel(lemma);
         const g = t.gloss?.[kanjiView(s)] || t.gloss?.[lemma];
         if (g) { glossedSet.add(lemma); continue; }
         if (UNTAUGHT_SENSES[lemma] && !SENSE_EXCEPTIONS[t.id]?.[lemma]) bad.sense.push(`${kanjiView(s)}→${lemma} (${c.id}/${p.id}; a lecke: ${UNTAUGHT_SENSES[lemma].taught})`);
-        if (v2 && !v && plainCard(lemma)) { unlisted.add(lemma); continue; }
+        if (v2 && !v && plainCard(lemma, lvl)) { unlisted.add(lemma); continue; }
         if (!v || v.lv > lvl) bad.vocab.push(`${kanjiView(s)}→${lemma} (${v ? `${v.lesson}. lecke` : 'nincs leckében'})`);
       }
     }
@@ -275,8 +315,10 @@ export function checkText(t) {
   const content = contentSet.size, glossed = glossedSet.size;
   const share = content ? glossed / content : 0;
   if (share > GLOSS_MAX) errors.push(`gloss aránya ${Math.round(share * 100)}% (legfeljebb 10%)`);
-  if (v2) errors.push(...formatProblems(t, words, content, unlisted));
-  if (unlisted.size) notes.push(`lecke nélküli, kártyás szó: ${[...unlisted].map(k => `${k} (${plainCard(k).jlpt})`).join(', ')}`);
+  const n3 = [...contentSet].filter(k => VOCAB.get(k) === LV.N3 && !glossedSet.has(k));
+  if (v2) errors.push(...formatProblems(t, words, content, unlisted, n3));
+  if (unlisted.size) notes.push(`lecke nélküli, kártyás szó: ${[...unlisted].map(k => `${k} (${plainCard(k, lvl).jlpt})`).join(', ')}`);
+  if (t.jlpt === 'N3') notes.push(`N3-as szó: ${n3.length} (${Math.round((100 * n3.length) / content)}%): ${n3.join(', ')}`);
   notes.push(`${words} szó (${LENGTH(words)}), ${content} különböző tartalmi szó, ${glossed} szómagyarázattal (${Math.round(share * 100)}%), ${kanjiSet.size} kandzsi`);
   return { errors, notes, words, kanji: kanjiSet.size, glossed: [...glossedSet] };
 }
@@ -319,6 +361,7 @@ export const KANA_JOIN_OK = {};
    text: magyarázat                     (több sor egybefűzve; japán rész furiganával: 食[た]べました)
    ref: szerkezet l12 0 | Közvetlen stílus    hivatkozás a lecke egy pontjára (szerepe: szerkezet | kapcsolodo |
                                               ellenpelda; a lecke, a pont sorszáma, a pont címe ellenőrzésre)
+   ref: szerkezet n3-valtozas 0 | ～につれて   N3-as szövegben az N3 nyelvtan (grammar_n3.js) egy pontjára; az ex: is lehet ilyen
    ref: szo l21 できる                  hivatkozás a lecke szólistájának egy szavára
    ex: l23 5 0 | コーヒーを… = Parancsol még egy csésze kávét?   a lecke példája (lecke, pont, példa; a build ellenőrzi)
    ex: 「 かさ が ない の ？ 」 = „Nincs esernyőd?”                saját példa szóegységekkel (szintellenőrzéssel)
@@ -335,6 +378,11 @@ export const KANA_JOIN_OK = {};
 const ctxC = {}; vm.createContext(ctxC);
 vm.runInContext(readFileSync(path.join(ROOT, 'course_index.js'), 'utf8') + ';this.C=COURSE_INDEX;', ctxC);
 export const COURSE = new Map(ctxC.C.map(l => [l.id, l]));
+// Az N3 nyelvtan témakörei (grammar_n3.js) ugyanilyen egységként: n3-valtozas → { points: [{ pattern, ex }] }
+const ctxG = {}; vm.createContext(ctxG);
+vm.runInContext(readFileSync(path.join(ROOT, 'grammar_n3.js'), 'utf8') + ';this.G=GRAMMAR_N3;', ctxG);
+export const GRAMMAR = new Map(ctxG.G.map(g => [`n3-${g.id}`, g]));
+const grammarUnit = id => COURSE.get(id) || GRAMMAR.get(id);
 
 export const NOTE_ROLES = ['szerkezet', 'kapcsolodo', 'ellenpelda', 'szo'];
 export const QUESTION_MIN = 2; // fejezetenként legalább ennyi kérdés
@@ -363,9 +411,9 @@ export function parseExtra(text) {
     else if ((m = line.match(/^@other\s+(\S+)\s+=\s+(\S+)\s+\|\s+(.+)$/))) x.others.push({ lemma: m[1], writing: m[2], hu: m[3].trim() });
     else if ((m = line.match(/^==\s*(c\d+\/p\d+)\s*\|\s*(.+)$/))) { note = { where: m[1], title: m[2].trim(), text: '', refs: [], ex: [] }; x.notes.push(note); q = null; }
     else if (note && (m = line.match(/^text:\s*(.+)$/))) note.text = (note.text ? note.text + ' ' : '') + m[1].trim();
-    else if (note && (m = line.match(/^ref:\s*(szerkezet|kapcsolodo|ellenpelda)\s+([lk]\d+)\s+(\d+)\s*\|\s*(.+)$/))) note.refs.push({ role: m[1], unit: m[2], point: Number(m[3]), title: m[4].trim() });
+    else if (note && (m = line.match(/^ref:\s*(szerkezet|kapcsolodo|ellenpelda)\s+([lk]\d+|n3-[a-z]+)\s+(\d+)\s*\|\s*(.+)$/))) note.refs.push({ role: m[1], unit: m[2], point: Number(m[3]), title: m[4].trim() });
     else if (note && (m = line.match(/^ref:\s*szo\s+([lk]\d+)\s+(\S+)$/))) note.refs.push({ role: 'szo', unit: m[1], word: m[2] });
-    else if (note && (m = line.match(/^ex:\s*([lk]\d+)\s+(\d+)\s+(\d+)\s*\|\s*(.+?)\s+=\s+(.+)$/))) note.ex.push({ ja: m[4].trim(), hu: m[5].trim(), src: { unit: m[1], point: Number(m[2]), i: Number(m[3]) } });
+    else if (note && (m = line.match(/^ex:\s*([lk]\d+|n3-[a-z]+)\s+(\d+)\s+(\d+)\s*\|\s*(.+?)\s+=\s+(.+)$/))) note.ex.push({ ja: m[4].trim(), hu: m[5].trim(), src: { unit: m[1], point: Number(m[2]), i: Number(m[3]) } });
     else if (note && (m = line.match(/^ex:\s*(.+?)\s+=\s+(.+)$/))) note.ex.push({ w: unitsOf(m[1]), hu: m[2].trim() });
     else if ((m = line.match(/^\?(>?)\s*(c\d+)\/(p\d+)(?:-(p\d+))?\s*\|\s*(.+)$/))) {
       q = { c: m[2], p: m[3], ...(m[4] ? { to: m[4] } : {}), q: m[5].trim(), right: [], wrong: [], ...(m[1] ? { inline: true } : {}) };
@@ -398,22 +446,22 @@ const plainMeaning = lemma => ctx.ALL.find(w => w.kana.split('/').includes(lemma
 function rubyProblems(s) {
   const out = [];
   if (/[㐀-鿿々]/.test(s.replace(RUBY, ''))) out.push(`zárójel nélküli kandzsi: ${s}`);
-  for (const m of s.matchAll(RUBY)) if (!derivable(m[1], m[2]) && !READING_EXCEPTIONS[m[0]]) out.push(`nem levezethető olvasat: ${m[0]}`);
+  for (const m of s.matchAll(RUBY)) if (!readingOk(m, s)) out.push(`nem levezethető olvasat: ${m[0]}`);
   return out;
 }
 
 // Egy saját példa szóegységeinek ellenőrzése a szöveg szintjén (kandzsi, olvasat, szókincs, nem tanított jelentés)
-function checkExampleUnits(w, lvl, v2 = false) {
+function checkExampleUnits(w, lvl, v2 = false, phrases = []) {
   const out = [];
   for (const u of w) {
     if (!isWord(u)) continue;
     const s = surf(u);
     out.push(...rubyProblems(s));
-    for (const m of s.matchAll(RUBY)) [...m[1]].forEach(c => { const k = KANJI.get(c); if (!k || LV[k.jlpt] > lvl) out.push(`szint feletti kandzsi: ${c}`); });
+    for (const m of s.matchAll(RUBY)) [...m[1]].forEach(c => { if (aboveLevel(c, lvl) && lvl < LV.N3) out.push(`szint feletti kandzsi: ${c}`); });
     const lemma = Array.isArray(u) ? u[1] : kanaView(s);
-    if (lemma === '#' || FUNC.has(lemma)) continue;
+    if (lemma === '#' || FUNC.has(lemma) || phrases.includes(lemma)) continue;
     const v = vocabLevel(lemma);
-    if ((!v && !(v2 && plainCard(lemma))) || v?.lv > lvl) out.push(`a szint leckéiben nincs: ${lemma}`);
+    if ((!v && !(v2 && plainCard(lemma, lvl))) || v?.lv > lvl) out.push(`a szint leckéiben nincs: ${lemma}`);
     if (UNTAUGHT_SENSES[lemma]) out.push(`nem tanított jelentés lehet: ${lemma}`);
   }
   return out;
@@ -482,7 +530,7 @@ export function extraJson(t, x) {
     if (opts.length > 1) { errors.push(`több jelentésű szó jelentésválasztás nélkül: ${lemma} (${where}; ${opts.map(o => `${o.l}: ${o.hu}`).join(' / ')})`); continue; }
     if (words[lemma]) continue;
     const v = vocabLevel(lemma);
-    if (v2 && !v && plainCard(lemma)) { words[lemma] = { hu: plainCard(lemma).hu }; continue; } // lecke nélküli kártya: a lapon nincs lecke
+    if (v2 && !v && plainCard(lemma, lvl)) { words[lemma] = { hu: plainCard(lemma, lvl).hu }; continue; } // lecke nélküli kártya: a lapon nincs lecke
     const hu = opts[0]?.hu || plainMeaning(lemma) || LESSON_EXCEPTIONS[lemma]?.hu; // V13.178: a szókincsben nem szereplő kivételek jelentése
     if (!v || !hu) { errors.push(`nincs jelentés a szóinformációhoz: ${lemma}`); continue; }
     words[lemma] = { l: v.lesson, hu };
@@ -499,8 +547,9 @@ export function extraJson(t, x) {
     errors.push(...rubyProblems(n.title).map(e => `${where}: ${e}`), ...rubyProblems(n.text).map(e => `${where}: ${e}`));
     if (!n.refs.length) errors.push(`megjegyzés hivatkozás nélkül: ${where}`);
     for (const r of n.refs) {
-      const unit = COURSE.get(r.unit);
+      const unit = grammarUnit(r.unit);
       if (!unit) { errors.push(`ismeretlen lecke: ${r.unit} (${where})`); continue; }
+      if (GRAMMAR.has(r.unit) && t.jlpt !== 'N3') errors.push(`az N3 nyelvtanra csak N3-as szöveg hivatkozhat: ${r.unit} (${where})`);
       if (r.role === 'szo') {
         const no = Number(r.unit.slice(1));
         if (!(r.unit.startsWith('l') && lessonSenses(r.word).some(o => o.l === no))) errors.push(`a ${r.unit} szólistájában nincs: ${r.word} (${where})`);
@@ -513,12 +562,12 @@ export function extraJson(t, x) {
     const ex = n.ex.map(e => {
       errors.push(...huProblems(`${where} példa`, e.hu));
       if (e.src) {
-        const real = COURSE.get(e.src.unit)?.points[e.src.point]?.ex?.[e.src.i];
+        const real = grammarUnit(e.src.unit)?.points[e.src.point]?.ex?.[e.src.i];
         if (!real) errors.push(`ismeretlen példa: ${e.src.unit} ${e.src.point} ${e.src.i} (${where})`);
         else if (real[0] !== e.ja || real[1] !== e.hu) errors.push(`a példa nem egyezik a leckével: ${e.src.unit} ${e.src.point} ${e.src.i} (${where}): „${real[0]}” = „${real[1]}”`);
         return { ja: e.ja, hu: e.hu, src: e.src };
       }
-      errors.push(...checkExampleUnits(e.w, lvl, v2).map(m => `saját példa (${where}): ${m}`));
+      errors.push(...checkExampleUnits(e.w, lvl, v2, t.phrases).map(m => `saját példa (${where}): ${m}`));
       return { ja: exampleJa(e.w), hu: e.hu };
     });
     (notes[where] ||= []).push({ title: n.title, text: n.text, refs: n.refs, ...(ex.length ? { ex } : {}) });
@@ -568,8 +617,9 @@ export function extraJson(t, x) {
     });
   }
   const linked = v2 ? glossLemmas(t).filter(k => x.cards.some(c => c.lemma === k)) : []; // szómagyarázat, de ugyanaz a kártya
-  if (v2) errors.push(...cardProblems(t, x, words, senses, linked), ...questionCountProblems(questions));
+  if (v2) errors.push(...cardProblems(t, x, words, senses, linked), ...questionCountProblems(questions, t.chapters.length));
   else if (x.cards.length || x.others.length) errors.push('szókártya-hozzárendelés (@card, @other) csak az új formátumban (@format 2)');
+  if (t.jlpt === 'N3' && x.notes.filter(n => n.refs.some(r => GRAMMAR.has(r.unit))).length < N3_MIN.notes) errors.push(`az N3 nyelvtanra (grammar_n3.js) legalább ${N3_MIN.notes} megjegyzés hivatkozzon`);
   return { json: { vocab: { words, senses, ...(linked.length ? { linked } : {}) }, notes, questions }, errors };
 }
 
@@ -579,32 +629,90 @@ export function extraJson(t, x) {
 export function isV2(t) { return t.format === 2; }
 export const TOPICS = { daily: 'Hétköznapok', work: 'Munka és tanulás', travel: 'Utazás', food: 'Étel és szokások', society: 'Társadalom és technika' };
 export const REVIEWS = ['none', 'native']; // lektorálatlan | anyanyelvi lektor jóváhagyta
-export const LEVEL_WORDS = { N5: [80, 130], N4: [130, 220] };
-export const QUESTION_RANGE = [3, 6];
+export const LEVEL_WORDS = { N5: [80, 130], N4: [130, 220], N3: [200, 350] };
+export const QUESTION_RANGE = [3, 6]; // fejezetenként; több fejezetnél fejezetenként 2–6, összesen legalább MULTI_QUESTION_MIN
+export const MULTI_QUESTION_MIN = 5;
+// Az N3-as szöveg tényleg N3-as: ennyi különböző N3-as szókártya, és ennyi megjegyzés az N3 nyelvtanról
+export const N3_MIN = { words: 12, notes: 2 };
 export const UNLISTED_N4_MAX = 0.1; // N5-ös szövegben az N4-es címkéjű, lecke nélküli szavak aránya
 
 /* A lecke nélküli szó kártyája (D2 döntés: kártyával, N5 vagy N4 címkével leckés szó nélkül is használható).
-   Csak akkor, ha a kanán egyetlen jelentés áll: a több jelentésű kártyáról (そば: tészta, illetve mellett) a gép nem
+   N3-as szövegben az N3-as címke is elég. Csak akkor, ha a kanán egyetlen jelentés áll: a több jelentésű kártyáról (そば: tészta, illetve mellett) a gép nem
    tudja, melyik szó, ezért az nem elfogadott. */
-export function plainCard(lemma) {
+export function plainCard(lemma, lvl = LV.N4) {
   const recs = ctx.ALL.filter(w => w.kana.split('/').includes(lemma));
   if (!recs.length || recs.some(w => w.lesson?.length)) return null;
   if (new Set(recs.map(w => w.hu)).size > 1 || recs.some(w => /・/.test(w.kanji || '') || /\) \/ /.test(w.hu))) return null;
-  return LV[recs[0].jlpt] <= 2 ? { hu: recs[0].hu, jlpt: recs[0].jlpt } : null;
+  return LV[recs[0].jlpt] <= Math.max(LV.N4, lvl) ? { hu: recs[0].hu, jlpt: recs[0].jlpt } : null;
 }
+
+/* Állandó furigana (D3 döntés): az N3-as szövegben a szint fölötti (N2, N1 vagy a kandzsiadatban nem szereplő) kandzsi és
+   minden tulajdonnév (az olvasata nem kitalálható) olvasata mindig látszik. A build a szövegből számolja; a JSON ruby
+   listája a jelölt részek teljes alakja (影響[えいきょう]), az első előfordulás sorrendjében. N5-ös és N4-es szövegben szint
+   fölötti kandzsi nem állhat, ezért ott nincs ilyen lista. */
+const aboveLevel = (c, lvl) => { const k = KANJI.get(c); return !k || LV[k.jlpt] > lvl; };
+export function rubyList(t) {
+  if (t.jlpt !== 'N3') return [];
+  const out = new Set(), cast = (t.cast || []).map(c => c.name);
+  for (const s of [...cast, ...t.chapters.flatMap(c => c.paras.flatMap(p => p.w)).filter(isWord).map(surf)]) {
+    const name = cast.includes(s) || t.names?.includes(kanjiView(s));
+    for (const m of s.matchAll(RUBY)) if (name || [...m[1]].some(c => aboveLevel(c, LV.N3))) out.add(m[0]);
+  }
+  return [...out];
+}
+
+/* A nyelvtani elemek (@phrase), csak N3-as szövegben: amit a LexiLearn nyelvtana szerkezetként tanít (egy lecke vagy a
+   grammar_n3.js pontja), és nincs szókártyája. Koppintva magyarázatot ad, de nem szókincs: a szómagyarázatok 10%-os
+   keretébe és a fedettségbe nem számít (D4 döntés). Zárt lista, hogy szó ne kerülhessen ki így az ellenőrzés alól.
+   szótári alak → { src: a pontok („egység sorszám”), form: a szövegbeli alak kanával } */
+const PH = (src, form) => ({ src: src.split(', ').map(x => { const [u, p] = x.split(' '); return [u, Number(p)]; }), form });
+export const PHRASES = {
+  によって: PH('l30 3', /^よって$/),
+  にとって: PH('l42 0', /^とって$/),
+  にたいして: PH('n3-viszony 0', /^たいして$/),
+  につれて: PH('n3-valtozas 0', /^つれて$/),
+  とともに: PH('n3-valtozas 2', /^ともに$/),
+  として: PH('l48 3', /^して$/),
+  という: PH('l20 6', /^いう$/),
+  というより: PH('n3-beszelt 6', /^いうより$/),
+  からといって: PH('n3-ok 7', /^いって$/),
+  いっぽう: PH('n3-ellentet 6', /^いっぽう$/),
+  ばかり: PH('l32 3, k5 3', /^ばかり$/),
+  ばかりでなく: PH('n3-kiemeles 1', /^ばかりでなく$/),
+  うちに: PH('l38 5', /^うちに$/),
+  たびに: PH('n3-ido 2', /^たびに$/),
+  まま: PH('l35 4', /^まま$/),
+  ため: PH('l32 6, l43 4', /^ため$/),
+  べき: PH('l44 0', /^べき$/),
+  ではない: PH('l2 5', /^では(ない|なく)$/),
+  わけではない: PH('n3-wake 1', /^わけ(ではない|ではありません)$/),
+  とはかぎらない: PH('n3-wake 6', /^かぎ(らない|りません)$/),
+  ずにはいられない: PH('n3-erzes 3', /^いられ(ない|ません|なかった)$/),
+  おそれがある: PH('n3-latszat 1', /^おそれがあ(る|ります)$/),
+  ようなきがする: PH('n3-latszat 4', /^ようなきが(する|した|します)$/),
+  ようだ: PH('l43 2', /^よう(な|に)$/),
+  らしい: PH('l26 6', /^らしく(ない)?$/),
+  だろう: PH('l25 0', /^だろう$/),
+  かもしれない: PH('l18 0', /^かもしれ(ない|ません)$/),
+  んだ: PH('l11 6, k3 7', /^んだ$/),
+  じゃあ: PH('k1 6', /^じゃあ$/),
+  そのため: PH('n3-kotoszo 7', /^そのため$/),
+  それでも: PH('n3-kotoszo 1', /^それでも$/),
+  それなのに: PH('n3-kotoszo 0', /^それなのに$/)
+};
 
 /* A ragozott alak a szótári alaké-e (kanával). Kiszűri az elírt szótári alakot (食べました{のむ}); az azonos alakú
    párokat (いって: いく vagy いう) nem tudja, azt a kézi átnézés és a @card dönti el. Az igesorok: a, i, u, e, o tő és
    a て-alak hangváltozása; utánuk csak a rájuk épülő végződés állhat. */
 const ROW = { う: 'わいうえおっ', く: 'かきくけこい', ぐ: 'がぎぐげごい', す: 'さしすせそし', つ: 'たちつてとっ', ぬ: 'なにぬねのん', ぶ: 'ばびぶべぼん', む: 'まみむめもん', る: 'らりるれろっ' };
-const AFTER = [/^(な|れ|せ|ず)/, /^(ま|た|な|そ|に|は|や|すぎ|ください|つづけ|おわ|$)/, /^(と|な|の|ら|だ|で|$)/, /^(ば|る|ま|な|た|て|$)/, /^う/, /^[てたでだ]/];
+const AFTER = [/^(な|れ|せ|ず)/, /^(ま|た|な|そ|に|は|や|すぎ|ください|つづけ|おわ|$)/, /^(と|な|の|ら|だ|で|よう|$)/, /^(ば|る|ま|な|た|て|$)/, /^う/, /^[てたでだ]/];
 const ICHIDAN = /^(ま|て|た|な|ら|れば|る|よ|ろ$|ず(に|$)|さ|ちゃ|や|そ|に|すぎ|ください|はじめ|おわ|つづけ|$)/;
 const SURU = /^(し($|ま|て|た|な|よ|そ|ろ|に|は|や)|する|すれ|され|させ|せず)/;
 const KURU = /^(き($|ま|て|た|な|そ|に|は|や)|くる|くれ|こ(な|よ|ら|い|ず|させ))/;
 const HONORIFIC = /(いらっしゃ|くださ|なさ|おっしゃ|ござ)る$/; // ～います, ～い (いらっしゃいます, ください)
 export function fitsLemma(kana, lemma) {
   if (kana === lemma) return true;
-  if (kana.startsWith(lemma) && /^(な|に|だ|で|と|さ|じゃ|ございます|する|し(ま|て|た))/.test(kana.slice(lemma.length))) return true; // しずかな
+  if (kana.startsWith(lemma) && /^(な|に|だ|で|と|さ|じゃ|ございま|する|し(ま|て|た))/.test(kana.slice(lemma.length))) return true; // しずかな
   if (/^[おご]./.test(kana) && !/^[おご]/.test(lemma)) { // お名前, お待ちください
     const bare = kana.slice(1);
     return bare === lemma || (/(ください|になりま|します)/.test(bare) && fitsLemma(bare, lemma));
@@ -631,11 +739,19 @@ export function fitsLemma(kana, lemma) {
 const huBad = s => HU_BAD.test(s) || /\s–|–\s/.test(s);
 
 // Az adatok, a hossz és az N4-es, lecke nélküli szavak aránya
-function formatProblems(t, words, content, unlisted) {
+function formatProblems(t, words, content, unlisted, n3) {
   const out = [];
   if (!TOPICS[t.topic]) out.push(`témakör: ${t.topic}`);
   if (!(t.origin === 'own' || /\S \| \S/.test(t.origin || ''))) out.push(`eredet („own”, vagy „forrás | licenc”): ${t.origin}`);
   if (!REVIEWS.includes(t.review)) out.push(`lektoráltság: ${t.review}`);
+  if (t.id?.slice(0, 2).toUpperCase() !== t.jlpt) out.push(`az azonosító eleje nem a szint: ${t.id} (${t.jlpt})`);
+  if (t.jlpt === 'N3' && n3.length < N3_MIN.words) out.push(`kevés az N3-as szó: ${n3.length} (legalább ${N3_MIN.words})`);
+  for (const k of t.phrases || []) {
+    const src = PHRASES[k]?.src;
+    if (t.jlpt !== 'N3') out.push(`nyelvtani elem (@phrase) csak N3-as szövegben: ${k}`);
+    else if (!src) out.push(`ismeretlen nyelvtani elem (PHRASES): ${k}`);
+    if (ctx.ALL.some(w => w.kana.split('/').includes(k))) out.push(`a nyelvtani elemnek szókártyája van, szóként kell számolni: ${k}`);
+  }
   const range = LEVEL_WORDS[t.jlpt];
   if (range && (words < range[0] || words > range[1])) out.push(`hossz: ${words} szó (${t.jlpt}: ${range[0]}–${range[1]})`);
   const used = new Set(t.chapters.flatMap(c => c.paras.flatMap(p => p.w.flatMap(u => [kanjiView(surf(u)), lemmaOf(u)]))));
@@ -651,9 +767,13 @@ function formatProblems(t, words, content, unlisted) {
   return out;
 }
 
-const questionCountProblems = questions => Object.entries(questions)
-  .filter(([, l]) => l.length < QUESTION_RANGE[0] || l.length > QUESTION_RANGE[1])
-  .map(([c, l]) => `a ${c} fejezetnek ${l.length} kérdése van (${QUESTION_RANGE.join('–')})`);
+function questionCountProblems(questions, chapters) {
+  const min = chapters > 1 ? QUESTION_MIN : QUESTION_RANGE[0], lists = Object.entries(questions);
+  const out = lists.filter(([, l]) => l.length < min || l.length > QUESTION_RANGE[1]).map(([c, l]) => `a ${c} fejezetnek ${l.length} kérdése van (${min}–${QUESTION_RANGE[1]})`);
+  const all = lists.reduce((s, [, l]) => s + l.length, 0);
+  if (chapters > 1 && all < MULTI_QUESTION_MIN) out.push(`a több fejezetes szövegnek ${all} kérdése van (összesen legalább ${MULTI_QUESTION_MIN})`);
+  return out;
+}
 
 // A válaszmagyarázat: van, magyarul rendben, és minden 「…」 idézete szó szerint a kérdés bekezdéseiben áll
 function whyProblems(ch, from, to, q) {
@@ -667,9 +787,9 @@ function whyProblems(ch, from, to, q) {
   return out;
 }
 
-// A szómagyarázatos szavak szótári alakja (a tulajdonnevek nélkül)
+// A szómagyarázatos szavak szótári alakja (a tulajdonnevek és a nyelvtani elemek nélkül)
 const glossLemmas = t => [...new Set(t.chapters.flatMap(c => c.paras.flatMap(p => p.w)).filter(isWord)
-  .filter(u => !FUNC.has(lemmaOf(u)) && lemmaOf(u) !== '#' && !t.names?.some(n => n === kanjiView(surf(u)) || n === lemmaOf(u)))
+  .filter(u => !FUNC.has(lemmaOf(u)) && lemmaOf(u) !== '#' && !t.phrases?.includes(lemmaOf(u)) && !t.names?.some(n => n === kanjiView(surf(u)) || n === lemmaOf(u)))
   .filter(u => t.gloss?.[kanjiView(surf(u))] || t.gloss?.[lemmaOf(u)]).map(lemmaOf))];
 
 /* A kézi szókártya-hozzárendelés: minden kártyával számolt szó pontosan egyszer szerepel (@card); a leírt jelentés

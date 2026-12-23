@@ -5,7 +5,8 @@
 //                                           ütközések és a mintatanulók fedettsége (csak kiír, semmit nem módosít)
 //
 // Mi micsoda (wordKinds):
-//   func    partikula, kopula, toldalék (js/reading/text.js FUNC)         nem számít
+//   func    partikula, kopula, toldalék (js/reading/text.js FUNC),        nem számít
+//           és N3-as szövegben a nyelvtani elem (@phrase, reading-lib.mjs PHRASES)
 //   number  szám és számláló („#” szótári alak)                           nem számít
 //   name    tulajdonnév (@name; a hat régi szövegnél az OLD_NAMES)        nem számít
 //   gloss   szómagyarázatos szó: a jelentését nem a szókártya adja        számít, mindig ismeretlen
@@ -57,7 +58,7 @@ export function wordKinds(t) {
     if (!isWord(u) || PUNCT.test(kanaView(s))) continue;
     const add = (kind, id = null) => out.push({ where, form, lemma, kind, id });
     if (lemma === '#') add('number');
-    else if (FUNC.has(lemma)) add('func');
+    else if (FUNC.has(lemma) || t.phrases?.includes(lemma)) add('func');
     else if (names.has(form) || names.has(lemma)) add('name');
     else {
       const kana = cardKana(lemma), glossed = !!(t.gloss?.[form] || t.gloss?.[lemma]);

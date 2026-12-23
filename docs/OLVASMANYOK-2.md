@@ -219,6 +219,21 @@ Az új szövegek forrása az `olvasmanyok-2/src/` mappában készül (a megjelen
 - a szóhoz írt pontosítás (`@sense … | …`) nem kezdődhet az „itt:” szóval, mert a szólap kiírja elé;
 - a tulajdonnév külön sor (`@name`), nem számít bele a szómagyarázatok 10%-os keretébe.
 
+**Az N3-as szövegek további szabályai** (az N5-ös és N4-es szövegekre nem vonatkoznak, azok JSON-ja betűre változatlan):
+
+- a hossz 200–350 szó; legalább 12 különböző N3-as szókártya, és legalább két megjegyzés az N3 nyelvtanról (`grammar_n3.js`,
+  `ref: szerkezet n3-valtozas 0 | ～につれて`), hogy a szöveg tényleg N3-as legyen;
+- a szó kártyája N3-as címkéjű is lehet, lecke nélkül is, ha egyetlen szót takar (az げんしょう nem elfogadott: 減少 és 現象);
+- **állandó furigana (D3):** a szint fölötti kandzsi és minden tulajdonnév olvasatát a build a szövegből gyűjti ki a JSON
+  `ruby` listájába. Címben szint fölötti kandzsi nem állhat, mert ott nincs furigana. A lista megjelenítése a tanulói felület
+  dolga, az külön döntés;
+- **nyelvtani elem (`@phrase につれて = …`):** amit a LexiLearn nyelvtana szerkezetként tanít, és nincs szókártyája. Koppintva
+  magyarázatot ad, de nem szókincs: a szómagyarázatok 10%-os keretébe és a fedettségbe nem számít (D4). Zárt lista (`PHRASES`),
+  mindegyik mögött valódi nyelvtani pont áll, így szó nem kerülhet ki ezen az úton az ellenőrzés alól;
+- az N2-es és N1-es kandzsik kun olvasata az adatban teljes szótári alak (減: へる), ezért ezeknél a szövegbeli folytatásnak is
+  illenie kell: a 減[へ]らす jó, a 減[へ]く és a 短[みじ]かい hiba;
+- több fejezetnél fejezetenként 2–6, összesen legalább 5 kérdés.
+
 **Minőségi kapu, szövegenként jegyzőkönyvvel** (ahogy az N3 próbavizsgánál): nyelvtan és természetesség; minden szó
 szintje és jelentése; a kana teljes átolvasása; a fordítás mondatonként; a kérdések megoldása a kulcs nélkül, és a
 szöveg nélkül is (ha a szöveg nélkül kitalálható, a kérdés rossz); a helyes válasz ne a leghosszabb legyen (adagonként

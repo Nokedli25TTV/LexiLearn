@@ -66,7 +66,7 @@ export function indexEntry(t, text) {
 // A forrásfájlok sorrendje: a sorszám (a név eleje) számként, egyezésnél a név
 const fileNo = f => parseInt(f, 10);
 export const byFileNo = (a, b) => (fileNo(a) - fileNo(b)) || (a < b ? -1 : a > b ? 1 : 0);
-const LEVEL_ORDER = { N5: 0, N4: 1 };
+const LEVEL_ORDER = { N5: 0, N4: 1, N3: 2 };
 
 // Minden szöveg a forrásból: { file, t (a JSON tartalma), text (a JSON fájl szövege), check }
 // V13.177: a kiegészítő réteg (extra/<file>) a JSON végére kerül; a hibái a check.errors közé.
