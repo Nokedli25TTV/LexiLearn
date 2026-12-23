@@ -42,7 +42,7 @@ describe('V13.178 build: a próbaszövegek', () => {
   });
 
   it('a műfajok: a régi három és a négy új; a levél és a napló legalább egy, címes fejezet, a többi pontosan egy', () => {
-    expect(TYPES).toEqual(['story', 'news', 'serial', 'letter', 'dialogue', 'notice', 'diary']);
+    expect(TYPES).toEqual(['story', 'news', 'serial', 'letter', 'dialogue', 'notice', 'diary', 'article']);
     expect(MULTI_CHAPTER).toEqual({ serial: 2, letter: 1, diary: 1 });
     expect(items.map(x => `${x.t.type} ${x.t.chapters.length}`)).toEqual(['dialogue 1', 'diary 2', 'story 1', 'letter 2', 'notice 1']);
     for (const f of [LETTER, DIARY]) for (const c of base(f).chapters) expect(c.title && c.titleHu, `${f} ${c.id}`).toBeTruthy();

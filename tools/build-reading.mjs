@@ -3,6 +3,8 @@
 //
 //   node tools/build-reading.mjs        a reading-src/*.txt szerzői jegyzetekből: reading/<id>.json és reading_index.js,
 //                                       közben a tartalmi ellenőrzés (tools/reading-lib.mjs); hibánál kilépési kód 1
+//   node tools/build-reading.mjs --check olvasmanyok-2/src
+//                                       egy másik mappa szövegeinek ellenőrzése; nem ír semmit
 //
 // A forrás a reading-src/<n>-<szint>-<név>.txt (kézzel szerkeszthető, a formátum a reading-lib.mjs parseNote-jánál).
 // V13.177: mellette a reading-src/extra/<ugyanaz a név>.txt, a kiegészítő réteg (jelentésválasztás, nyelvtani
@@ -23,7 +25,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { KANA_JOIN_OK, checkText, extraJson, kanaSplits, parseExtra, parseNote, textJson, wordCount } from './reading-lib.mjs';
+import { KANA_JOIN_OK, checkText, extraJson, isV2, kanaSplits, parseExtra, parseNote, textJson, wordCount } from './reading-lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SRC = path.join(ROOT, 'reading-src');
@@ -51,6 +53,7 @@ export function textSplits(t) {
 export function indexEntry(t, text) {
   const r = checkText(t);
   const e = { id: t.id, type: t.type, jlpt: t.jlpt, title: t.title, titleHu: t.titleHu, lead: t.lead, words: r.words, kanji: r.kanji, h: hashOf(text) };
+  if (isV2(t)) Object.assign(e, { topic: t.topic, review: t.review }); // Olvasmányok 2.0: témakör és lektoráltság
   e.ch = t.chapters.map(c => {
     const qs = t.questions?.[c.id] || [];
     return { id: c.id, ...(c.title ? { title: c.title, titleHu: c.titleHu } : {}), words: wordCount(c.paras.flatMap(p => p.w)), paras: c.paras.map(p => p.id), ...(qs.length ? { q: qs.length, qh: questionHash(qs) } : {}) };
@@ -100,19 +103,20 @@ ${rows.join(',\n')}
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const items = readSources();
+  const checkDir = process.argv[2] === '--check' ? path.resolve(process.argv[3] || SRC) : null;
+  const items = checkDir ? readSources(checkDir) : readSources();
   const ids = new Set();
   let failed = 0;
-  mkdirSync(OUT, { recursive: true });
+  if (!checkDir) mkdirSync(OUT, { recursive: true });
   for (const { t, text, check } of items) {
     if (ids.has(t.id)) check.errors.push('ismétlődő azonosító');
     ids.add(t.id);
-    writeFileSync(path.join(OUT, `${t.id}.json`), text);
+    if (!checkDir) writeFileSync(path.join(OUT, `${t.id}.json`), text);
     if (check.errors.length) failed++;
     console.log(`${check.errors.length ? 'HIBA' : 'rendben'}  ${t.id} (${t.jlpt}, ${t.type}, ${t.chapters.length} fejezet): ${check.notes.join('; ')}`);
     check.errors.forEach(e => console.log('   - ' + e));
   }
-  writeFileSync(INDEX_FILE, indexSource(items));
-  console.log(failed ? `${failed} szövegben van hiba` : `mind a ${items.length} szöveg rendben; reading_index.js frissítve`);
+  if (!checkDir) writeFileSync(INDEX_FILE, indexSource(items));
+  console.log(failed ? `${failed} szövegben van hiba` : `mind a ${items.length} szöveg rendben${checkDir ? ' (csak ellenőrzés)' : '; reading_index.js frissítve'}`);
   if (failed) process.exitCode = 1;
 }

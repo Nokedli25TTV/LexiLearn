@@ -1,0 +1,28 @@
+// Próbaszöveg az Olvasmányok 2.0 formátumához és a szókincsfedettség kézi számításához; nem tartalom.
+@id n5-proba-minta
+@format 2
+@type article
+@jlpt N5
+@topic food
+@origin own
+@review none
+@title 水[みず]の本[ほん]
+@titleHu A víz könyve
+@lead Próbaszöveg a számításhoz.
+@name ミラ = Mira (női név)
+@gloss 今 = most
+@gloss おはよう = jó reggelt
+@gloss あたためる = megmelegít
+# c1
+p1: ミラ さん は 学生[がくせい] です 。 毎日[まいにち] 水[みず] を のみます{のむ} 。 水[みず] は つめたい です 。
+= Mira diák. Minden nap vizet iszik. A víz hideg.
+p2: 今[いま] 、 八時[はちじ]{#} です 。 ミラ さん は 「 おはよう 。 」 と いいました{いう} 。 そして 、 水[みず] を のみました{のむ} 。
+= Most nyolc óra van. Mira azt mondta: „Jó reggelt.” Aztán vizet ivott.
+p3: ミラ さん の 本[ほん] は 大[おお]きい です 。 本[ほん] の 名前[なまえ] は 「 水[みず] 」 です 。 とても いい 本[ほん] です 。
+= Mira könyve nagy. A könyv címe „Víz”. Nagyon jó könyv.
+p4: 学校[がっこう] で 、 水[みず] を あたためました{あたためる} 。 あたたかい 水[みず] も おいしい です 。
+= Az iskolában megmelegítette a vizet. A meleg víz is finom.
+p5: 友[とも]だち に 本[ほん] を あげました{あげる} 。 友[とも]だち は 「 いい 本[ほん] です ね 。 」 と いいました{いう} 。
+= A barátjának adta a könyvet. A barátja azt mondta: „Jó könyv.”
+p6: きのう 、 ミラ さん は こうえん へ 行[い]きました{いく} 。 白[しろ]い いぬ と 小[ちい]さい ねこ が いました{いる} 。 でも 、 雨[あめ] でした 。 かさ が ありませんでした{ある} 。
+= Tegnap Mira a parkba ment. Volt ott egy fehér kutya és egy kis macska. De esett az eső. Nem volt esernyője.

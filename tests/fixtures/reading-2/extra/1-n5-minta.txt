@@ -1,0 +1,54 @@
+// A próbaszöveg kiegészítő rétege; nem tartalom.
+@text n5-proba-minta
+@sense * のむ 6
+@sense * あげる 13
+@sense * いる 3
+@card がくせい = 学生 | diák
+@card まいにち = 毎日 | mindennap
+@card みず = 水 | víz
+@card のむ = 飲む | iszik
+@card つめたい = 冷たい | hideg
+@card いう = 言う | mond
+@card そして = そして | és
+@card ほん = 本 | könyv
+@card おおきい = 大きい | nagy
+@card なまえ = 名前 | név
+@card とても = とても | nagyon
+@card いい = いい | jó
+@card がっこう = 学校 | iskola
+@card あたたかい = 温かい | meleg
+@card おいしい = おいしい | finom
+@card ともだち = 友だち | barát
+@card あげる = あげる | ad
+@card あたためる = 温める | felmelegít
+@card きのう = 昨日 | tegnap
+@card こうえん = 公園 | park
+@card いく = 行く | megy
+@card しろい = 白い | fehér
+@card いぬ = 犬 | kutya
+@card ちいさい = 小さい | kicsi
+@card ねこ = 猫 | macska
+@card いる = いる | van, létezik (élőlény)
+@card でも = でも | de, viszont
+@card あめ = 雨 | eső
+@card かさ = 傘 | esernyő
+@card ある = ある | van, létezik (tárgy, növény)
+@other いま = 今 | nappali
+
+? c1/p1 | Mit iszik Mira minden nap?
++ Vizet.
+- Teát.
+- Kávét.
+= A szöveg szerint 「毎日[まいにち]水[みず]をのみます」: minden nap vizet iszik.
+
+? c1/p2 | Hány óra van?
++ Nyolc.
+- Hét.
+- Kilenc.
+= Ez áll a szövegben: 「八時[はちじ]です」.
+
+? c1/p5 | Mit adott Mira a barátjának?
++ Egy könyvet.
+- Vizet.
+- Ennivalót.
+= A mondat: 「本[ほん]をあげました」, vagyis könyvet adott.

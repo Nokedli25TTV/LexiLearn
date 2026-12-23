@@ -1,11 +1,13 @@
-# Olvasmányok 2.0: audit, tartalmi backlog és specifikáció (0. és 1. fázis)
+# Olvasmányok 2.0: audit, tartalmi backlog és specifikáció
 
-Készült: 2026-12-23, a fejlesztői ág `5be0d47` állapotán. A `main` (`162edd9`) változatlan. Ez a dokumentum terv:
-az app kódja, a megjelent szövegek, a leckék és az adatfájlok nem változtak. A 2. fázis (az új szövegek írása) a
-backlog és a 8. pont döntéseinek jóváhagyása után indul.
+**Állapot (2026-12-23):** a tartalmi irány és a D1–D5 döntés jóváhagyva (8. pont). A 2. fázis első adagja (az ellenőrző
+bővítése és a három N5-ös szöveg) a fejlesztői ágon készül; az N4-es adag csak az értékelése után indul.
 
-A mérések eldobható szkripttel készültek, amely csak olvasta a repó adatait; a végleges, állandó tesztekkel védett
-számítás a 3. és a 4. fázis feladata.
+Készült: 2026-12-23, a fejlesztői ág `5be0d47` állapotán. A `main` (`162edd9`) változatlan. Az 1–5. pont az akkori felmérés és terv:
+az app kódja, a megjelent szövegek, a leckék és az adatfájlok nem változtak.
+
+A felmérés eldobható szkripttel készült, amely csak olvasta a repó adatait. A 7. pont számai már a tesztekkel védett
+eszközökből jönnek (`tools/reading-cards.mjs`, `tools/vocab-coverage.mjs`).
 
 ## Röviden
 
@@ -184,7 +186,10 @@ szómagyarázatot kapnak (a különböző tartalmi szavak legfeljebb 10%-a).
 
 ## 6. Mit tartalmaz egy új szöveg
 
-A meglévő két forrásfájl (`reading-src/`, `reading-src/extra/`) bővül, a régi hat fájl betűre változatlan marad:
+Az új szövegek forrása az `olvasmanyok-2/src/` mappában készül (a megjelent hattól külön), és `@format 2` sorral jelzi az
+új formátumot. A régi hat fájl betűre változatlan, rájuk a régi szabály érvényes. Ellenőrzés írás nélkül:
+`node tools/build-reading.mjs --check olvasmanyok-2/src`, a szavak és a kártyák:
+`node tools/reading-cards.mjs olvasmanyok-2/src`.
 
 | Mező | Megjegyzés |
 |---|---|
@@ -194,10 +199,20 @@ A meglévő két forrásfájl (`reading-src/`, `reading-src/extra/`) bővül, a 
 | Válaszmagyarázat | kérdésenként egy-két mondat: miért jó a helyes válasz, a szöveg melyik része mondja ki |
 | Olvasási idő | szószámból becsült, felfelé kerekített perc. A sebesség (kezdésnek N5 40, N4 50, N3 60 szó percenként) feltételezés, nem mérés |
 
+**Amit a gép az új formátumnál külön ellenőriz** (`tools/reading-lib.mjs`, 2.0-s rész):
+
+- a témakör, az eredet és a lektoráltság megvan; a hossz a szint sávjában (N5 80–130, N4 130–220 szó); 3–6 kérdés fejezetenként;
+- **a ragozott alak a megadott szótári alaké:** a ragozómotor minden alakján és a meglévő szövegek 422 alakpárján próbálva;
+  ami szabályból nem dönthető el (いって: 行く vagy 言う), azt a kézi átnézés és a `@card` sor dönti el;
+- **minden szó kártyája kézzel hozzárendelve** (`@card みず = 水 | víz`): a leírt jelentésnek szó szerint a kártyán kell állnia;
+- lecke nélküli szó csak akkor, ha N5-ös vagy N4-es kártyája van, és a kártya egyetlen szót takar (a そば nem elfogadott:
+  tészta és „mellett”); N5-ös szövegben az N4-es címkéjű, lecke nélküli szó legfeljebb 10%;
+- minden kérdésnek van magyarázata, és amit idéz, az szó szerint a megadott bekezdésben áll;
+- a tulajdonnév külön sor (`@name`), nem számít bele a szómagyarázatok 10%-os keretébe.
+
 **Minőségi kapu, szövegenként jegyzőkönyvvel** (ahogy az N3 próbavizsgánál): nyelvtan és természetesség; minden szó
 szintje és jelentése; a kana teljes átolvasása; a fordítás mondatonként; a kérdések megoldása a kulcs nélkül, és a
-szöveg nélkül is (ha a szöveg nélkül kitalálható, a kérdés rossz); a magyarázatok; a szótári alakok. Új gépi
-ellenőrzés: a ragozott alak töve egyezzen a megadott szótári alakkal.
+szöveg nélkül is (ha a szöveg nélkül kitalálható, a kérdés rossz); a magyarázatok; a szótári alakok.
 
 ## 7. Személyes szókincsfedettség
 
@@ -233,11 +248,12 @@ Mintatanulók, akik az adott leckéig minden szót megtanultak. Előbb a szöveg
 | Az új barát | 73 / 65 | 89 / 83 | 95 / 92 | 95 / 92 | 96% |
 | Levél a vonaton | 54 / 49 | 77 / 70 | 90 / 86 | 92 / 90 | 96% |
 | A könyvtár | 47 / 43 | 71 / 71 | 95 / 96 | 95 / 96 | 95% |
-| Kis bolt a hegy tetején | 52 / 40 | 73 / 68 | 92 / 91 | 94 / 93 | 94% |
+| Kis bolt a hegy tetején | 52 / 40 | 73 / 68 | 92 / 91 | 94 / 94 | 95% |
 
-A sávjaid ezekre értelmes eredményt adnak: a 12. lecke végén az N5-ös szövegek 70–89%-on állnak (kihívást jelentő
-olvasás vagy jó gyakorlóanyag), a 24. végén 95–97%-on. A százalékot lefelé kerekítjük, ahogy a táblázatban is, hogy a
-100% tényleg mindent jelentsen.
+**Ezek példák, nem garanciák** (a jóváhagyás kikötése): csak arra igazak, aki pontosan a leckék sorrendjében halad, és
+mindent megtanult. Aki témák szerint vagy vegyesen tanul, ugyanannyi szóval egészen más számot kaphat, ezért az app sem
+ígérhet egy lecke alapján százalékot. A tesztek a mintatanulók mellett más állapotokat is végigpróbálnak (lásd lent). A
+százalékot lefelé kerekítjük, hogy a 100% tényleg mindent jelentsen.
 
 ### Szó és kártya összekötése
 
@@ -245,13 +261,28 @@ olvasás vagy jó gyakorlóanyag), a 24. végén 95–97%-on. A százalékot lef
   **kártya azonosítóját** írja be, és hibát ad, ha nincs ilyen kártya; az olvasóban nincs találgatás.
 - **Szómagyarázatos szó:** alapból nem kap kártyát. Kivétel csak kézzel megadva, ahol a kártya ugyanazt jelenti
   (なくなる: a kártyán a 亡くなる, meghal is szerepel). Négy szónál a kana létező, de más szóra mutatna: いま (nappali), ひ
-  (tűz), いつか (ötödike), おく (letesz).
+  (tűz), いつか (ötödike), おく (letesz). **Az új szövegeknél ezt a build kikényszeríti:** ha egy szómagyarázatos szó
+  kanáján kártya áll, a forrásban dönteni kell: ugyanaz a szó (`@card`, számít) vagy másik (`@other`, nem számít).
+- **Az azonosító a kanából számolódik,** nem a tárolt kártya `id` mezőjéből: a kézzel felvett szó (`jp_man_みず`) később
+  szótári szó lehet, és megtartja a régi azonosítóját.
 - **Egy kártyán több szó:** 43 lecke-kanának több tanított jelentése van (はし: híd és pálcika), 12 kártya két külön szót
   egyesít (いか: 以下 és 烏賊). Ezeknél az ismertség a kártyáé, nem a jelentésé: aki a はし kártyát megtanulta, annál mindkettő
   ismertnek számít. Ezt a kártyák szétválasztása nélkül nem lehet pontosítani.
 - **Főnév és する-ige egy kártyán:** 勉強, 食事, 準備, 説明 a する-ige kártyájához tartozik, ahogy a meglévő szövegekben is.
 - **Kandzsi és kana:** ugyanaz a kártya. A Kandzsi terület haladása nem számít bele, az más tudás.
 - **Hiányzó vagy törölt kártya:** ismeretlen.
+
+### Mit bizonyítanak a tesztek
+
+| Próba | Hol |
+|---|---|
+| Kézzel kiszámolt fedettség egy próbaszövegen, hatféle szókinccsel; a hat megjelent szöveg fenti táblázata | `tests/reading-cards.test.js` |
+| Mind a 4254 kártya azonosítója egyezik az appéval, és nincs két szó azonos azonosítóval | `tests/reading-coverage-app.test.js` |
+| 16 tanulói állapot: új tanuló, „Tudom”, megjelölt, négy találat, öt találat, régi szabály, elrontott, esedékes, felfüggesztett, törölt kártya, csak a kandzsi megtanulva, csak a más szó kártyája megtanulva és társaik | ugyanott |
+| Leckék, témakör és szint szerint tanuló, valamint húsz véletlen szókincs, független számlálással összevetve | ugyanott |
+| Szavanként tanulva egyik mutató sem csökken, és minden új szó pontosan az előfordulásaival növel | ugyanott |
+| A számítás semmit nem ír: a kártyák, az ismétlési beosztás, a haladás és a tároló betűre változatlan | ugyanott |
+| Az új formátum minden szabálya jelez, ha egy hibát ültetünk a szövegbe (35 beültetett hiba) | `tests/reading-format2.test.js` |
 
 ### Megjelenítés és számítás
 
@@ -269,6 +300,16 @@ olvasás vagy jó gyakorlóanyag), a 24. végén 95–97%-on. A százalékot lef
 
 ## 8. Döntések
 
+Mind az öt ajánlás jóváhagyva 2026-12-23-án, ezekkel a pontosításokkal:
+
+- **D2:** ezeket a szavakat a fedettség ugyanúgy kezeli, mint a többit.
+- **D3:** az N3-on nem korlátozzuk mesterségesen a természetes írásmódot, a nehezebb kandzsi állandó furiganát kap; az N5 és
+  az N4 szabálya marad.
+- **D4:** a fő mutató a tartalmi szóelőfordulások ismertségi aránya, a kiegészítő az egyedi ismert szavaké.
+- **D5:** külön szótárbővítési lista készül ([SZOTARBOVITES.md](SZOTARBOVITES.md)); szöveghez nem kerül be új, ellenőrizetlen
+  kártya.
+- A hat lektorált szöveg, a korábbi haladás, a szüneteltetett anyagok és az FSRS működése változatlan marad.
+
 | # | Kérdés | Ajánlás |
 |---|---|---|
 | D1 | Melyik 12 szöveg készüljön? | az 5. pont listája; a maradék négy téma és a tokiói történet a 18 után |
@@ -284,8 +325,8 @@ olvasás vagy jó gyakorlóanyag), a 24. végén 95–97%-on. A százalékot lef
 | 0. | audit | ez a dokumentum (1–4. pont) |
 | 1. | tartalmi terv | az 5. pont és a döntések jóváhagyva |
 | 2. | 12 új szöveg, három adagban: N3-ismerő ellenőrző és a három N5; három N4; hat N3 | minden szöveg átmegy a gépi és a kézi kapun, jegyzőkönyvvel, adagonként külön commit |
-| 3. | szó és kártya összekötése a buildben | minden számolandó szó kártyához kötött vagy kimondottan ismeretlen; mutációs tesztek |
-| 4. | fedettségszámítás | kézzel kiszámolt mintatanulók eredménye egyezik; az FSRS és a haladás a számítás előtt és után betűre azonos |
+| 3. | szó és kártya összekötése a buildben (az eszköz és a tesztjei a 2. fázissal elkészültek; hátravan a szólista az indexben) | minden számolandó szó kártyához kötött vagy kimondottan ismeretlen; mutációs tesztek |
+| 4. | fedettségszámítás (a tiszta függvény és a tesztjei elkészültek; hátravan az appba kötés) | kézzel kiszámolt mintatanulók eredménye egyezik; az FSRS és a haladás a számítás előtt és után betűre azonos |
 | 5. | könyvtár és olvasó: témakör, idő, százalék, jelölés, N3 | mobilon és asztalon, sötét és világos témában ellenőrizve |
 | 6. | teljes regresszió | egységteszt, böngészős, offline és biztonsági próba zöld, a CI is |
 

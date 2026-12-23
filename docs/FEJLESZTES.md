@@ -7,7 +7,7 @@ A bemutató a [README](../README.md)-ben van. Termék- és design-kontextus: [PR
 Készül, az app még nem használja: az N3 próbavizsga. A specifikációja és az adat-audit: [N3-PROBAVIZSGA.md](N3-PROBAVIZSGA.md),
 a kérdések átnézése: [N3-ATNEZES-A.md](N3-ATNEZES-A.md) (szókincs), [N3-ATNEZES-B.md](N3-ATNEZES-B.md) (nyelvtan),
 [N3-ATNEZES-C.md](N3-ATNEZES-C.md) (olvasás).
-Terv, jóváhagyásra vár: az Olvasmányok bővítése és a személyes szókincsfedettség: [OLVASMANYOK-2.md](OLVASMANYOK-2.md).
+Folyamatban, a fejlesztői ágon: az Olvasmányok bővítése és a személyes szókincsfedettség: [OLVASMANYOK-2.md](OLVASMANYOK-2.md).
 
 ## Futtatás helyben
 
@@ -524,8 +524,10 @@ mérő `#re-count`, a hibák címe, a gombok). A Kezdőlap, a Modulok kártyája
 
 ### Olvasmányok (V13.176)
 
-A bővítés terve (18 szöveg, N3 szint, személyes szókincsfedettség): `docs/OLVASMANYOK-2.md`. Jóváhagyásra vár, az app
-még nem használja.
+A bővítés (18 szöveg, N3 szint, személyes szókincsfedettség) terve és állása: `docs/OLVASMANYOK-2.md`. A fejlesztői ágon
+készül, az app még nem használja: az új szövegek az `olvasmanyok-2/src/` mappában, a könyvtáron kívül vannak, a
+szó és a kártya összekötése (`tools/reading-cards.mjs`) és a fedettség (`tools/vocab-coverage.mjs`) eszközként és
+tesztekkel él.
 
 A japán nyelv hatodik területe (`MODES` nem tartalmazza, a `LANG_AREAS.japanese` igen; a fejlécben „Olvasás”, a
 terület oldalán „Olvasmányok”). Olvasmányok módban (`body.mode-reading`) a Kezdőlap a könyvtár (`#reading-home`), a
