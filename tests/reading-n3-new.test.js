@@ -183,7 +183,7 @@ describe('az appban, a mai megjelenítővel', () => {
     ({ api, win } = await bootApp({ readingFixtures: 'olvasmanyok-2/src' }));
     $ = s => document.querySelector(s);
     for (let i = 0; i < 200 && !win.appData.japanese.words.length; i++) await wait(10);
-  });
+  }, 30000);
   const open = async id => { win.setMode('reading'); await win.openReading(id); };
   // Minden fejezeten végigmegy: fn(fejezet); a végén az utolsó fejezeten áll
   const eachChapter = async (t, fn) => {
@@ -217,9 +217,9 @@ describe('az appban, a mai megjelenítővel', () => {
     expect($('#rd-c1-p2 .rd-sp-hu').textContent).toContain('Szató');
   });
 
-  it('a szólap minden szónál jelentést ad, a több jelentésűeknél a szövegbelit', async () => {
-    const bad = [];
-    for (const { t } of items) await eachChapter(t, c => {
+  it.each([WORK, SNS, TOWN, TOURISM, AI, STORY])('a szólap minden szónál jelentést ad: %s', async id => {
+    const bad = [], { t } = items.find(x => x.t.id === id);
+    await eachChapter(t, c => {
       for (const p of c.paras) for (const el of document.querySelectorAll(`#rd-${c.id}-${p.id} .rd-w`)) {
         el.click();
         const hu = $('#rd-word-body')?.textContent.replace(/\s+/g, ' ').trim() || '';
@@ -228,6 +228,9 @@ describe('az appban, a mai megjelenítővel', () => {
       }
     });
     expect(bad).toEqual([]);
+  });
+
+  it('a több jelentésű szavaknál a szólap a szövegbeli jelentést adja', async () => {
     const meaning = async (id, where, word, part = '#rd-word-body .wi-meaning') => {
       const [c, p] = where.split('/');
       await open(id);

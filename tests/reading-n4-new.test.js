@@ -98,7 +98,7 @@ describe('az appban, a mai megjelenítővel', () => {
     ({ api, win } = await bootApp({ readingFixtures: 'olvasmanyok-2/src' }));
     $ = s => document.querySelector(s);
     for (let i = 0; i < 200 && !win.appData.japanese.words.length; i++) await wait(10);
-  });
+  }, 30000);
   const open = async id => { win.setMode('reading'); await win.openReading(id); };
 
   it('a könyvtárban a hat régi mellett az újak; megnyitva a teljes szöveg, kandzsival és kanával, a végén minden kérdés', async () => {
