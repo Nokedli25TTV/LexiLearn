@@ -127,6 +127,9 @@ addig nem változnak.
 | Hétvégén a tengerhez | つめたいですね és わらいました egymás után: természetes-e a jelenet? |
 | Hétvégén a tengerhez | A macska az おべんとう halából kap: jól érthető-e, honnan van a hal? |
 
+Nem nyelvi kérdés, de a jóváhagyás előtt érdemes rendezni: a 12 kérdésből hétnél a helyes válasz a leghosszabb, ami támpontot adhat
+a találgatáshoz. Javaslat: a hibás válaszok hosszát hozzá igazítani; ez a szövegeket nem érinti, csak a kérdéseket.
+
 ## Megjelenítés
 
 A három szöveget az app mai, változatlan kódja jeleníti meg (`tests/reading-n5-new.test.js`, böngészőben a 3i csoport: telefon és
