@@ -1,0 +1,36 @@
+// 21. szöveg, N3 ismertető (Olvasmányok 2.0, 2. fázis, 3. adag). Saját szöveg, lektorálatlan.
+// A tényállítások forrásai: docs/OLVASMANYOK-ATNEZES-N3.md. A város és a megszólaló nő kitalált, valódi város nincs megnevezve.
+@id n3-kankouchi-no-henka
+@format 2
+@type article
+@jlpt N3
+@topic travel
+@origin own
+@review none
+@title 観光地[かんこうち]の変化[へんか]
+@titleHu Amikor sok a turista
+@lead Tele szállodák és tele buszok: ugyanaz a siker kétféle ablakból nézve.
+@gloss ためいきをつく = sóhajt
+@gloss お金 = pénz
+@gloss 案内 = tájékoztató
+@gloss 今 = most
+@phrase にとって = valaki számára, szempontjából
+@phrase ばかりでなく = nemcsak…, hanem… is
+@phrase ため = azért, hogy…; valaminek a céljából
+@phrase ではない = nem (az)
+@phrase という = hogy…, amely szerint… (a tartalmát vezeti be)
+@phrase ようだ = ilyen, olyan (hasonló); どのように: hogyan, milyen módon
+@phrase によって = attól függően, hogy…
+# c1
+p1: 「 朝[あさ] 、 仕事[しごと] に 行[い]く バス に 乗[の]れない{のる} んです 。 」 有名[ゆうめい] な お寺[てら] の 近[ちか]く に 住[す]む 女性[じょせい] は 、 そう 言[い]って{いう} ため息[いき]をつきました{ためいきをつく} 。 この 数年[すうねん]{#} で 観光客[かんこうきゃく] が 急[きゅう]に 増[ふ]え{ふえる} 、 バス は いつも 満員[まんいん] です 。
+= „Reggelente nem férek fel a buszra, amivel dolgozni járok.” Ezt mondja sóhajtva egy nő, aki egy híres templom közelében lakik. Az elmúlt néhány évben hirtelen megnőtt a turisták száma, és a buszok mindig tele vannak.
+p2: 観光客[かんこうきゃく] が 多[おお]い の は 、 町[まち] に とって{にとって} 、 もちろん いい こと で も あります{ある} 。 ホテル や 店[みせ] で 働[はたら]く 人[ひと] が 増[ふ]え{ふえる} 、 観光客[かんこうきゃく] が 使[つか]う お金[かね] で 、 古[ふる]い 建物[たてもの] を 直[なお]す こと も できます{できる} 。 実際[じっさい] 、 駅前[えきまえ] の 商店街[しょうてんがい] は 、 十年[じゅうねん]{#} 前[まえ] より ずっと にぎやか に なりました{なる} 。
+= A sok turista persze jót is jelent a városnak. Többen dolgoznak a szállodákban és az üzletekben, és abból a pénzből, amelyet a vendégek itt költenek, régi épületeket is fel lehet újítani. Az állomás előtti bevásárlóutca valóban sokkal élénkebb, mint tíz éve.
+p3: しかし 、 困[こま]った{こまる} こと も あります{ある} 。 バス や 道[みち] が 混雑[こんざつ]する{こんざつ} ばかりでなく 、 ごみ や 、 夜[よる] 遅[おそ]く{おそい} まで 騒[さわ]ぐ 声[こえ] に 悩[なや]む 人[ひと] も います{いる} 。 写真[しゃしん] を 撮[と]る ため に 、 人[ひと] の 家[いえ] の 庭[にわ] に 入[はい]ってしまう{はいる} 観光客[かんこうきゃく] も いる そうです 。 その 多[おお]く{おおい} は 、 悪[わる]い 人[ひと] ではなく{ではない} 、 そこ で だれ か が 暮[く]らしている{くらす} こと に 気[き]がついていない{きがつく} だけ な の です 。
+= Csakhogy gondok is vannak. Nemcsak a buszok és az utak zsúfoltak: van, akit a szemét, van, akit a késő éjszakáig tartó hangoskodás visel meg. Állítólag olyan turista is akad, aki egy fénykép kedvéért besétál mások udvarára. Többségük nem rossz ember, egyszerűen nem gondol arra, hogy ott valaki él.
+p4: そこで 、 町[まち] で は いろいろ な 工夫[くふう] が 始[はじ]まっています{はじまる} 。 その 一[ひと]つ が 、 駅[えき] で 大[おお]きな 荷物[にもつ] を 預[あず]かり{あずかる} 、 ホテル まで 届[とど]ける サービス です 。 これ で 、 バス の 中[なか] の 荷物[にもつ] が 減[へ]りました{へる} 。 また 、 お寺[てら] の 案内[あんない] に は 、 「 朝[あさ] の お寺[てら] は 静[しず]か で 、 特[とく]に 美[うつく]しい です 」 と 書[か]かれています{かく} 。 昼[ひる] に 人[ひと] が 集[あつ]まりすぎないように{あつまる} する ため です 。
+= Ezért a városban többféle megoldással próbálkoznak. Az egyik az a szolgáltatás, amely az állomáson átveszi a nagy csomagokat, és elviszi őket a szállodáig. Így kevesebb lett a csomag a buszokon. A templom tájékoztatójában pedig ez áll: „Reggel a templom csendes, és különösen szép.” Ezzel azt szeretnék elérni, hogy napközben ne gyűljenek össze túl sokan.
+p5: 看板[かんばん] の 言葉[ことば] も 変[か]わりました{かわる} 。 以前[いぜん] は 、 「 入[はい]ってはいけません{はいる} 」 「 騒[さわ]いではいけません{さわぐ} 」 と 書[か]いてある{かく} だけ でした 。 今[いま] は 、 「 ここ は 、 毎日[まいにち] 暮[く]らしている{くらす} 人[ひと] が いる 場所[ばしょ] です 。 静[しず]か に 歩[ある]いてくださって{あるく} 、 ありがとうございます{ありがとう} 」 と 書[か]いてあります{かく} 。 歓迎[かんげい]{かんげいする} の 気持[きも]ち と 、 町[まち] の 人[ひと] の 願[ねが]い を 、 いっしょに 伝[つた]える ため です 。
+= A táblák szövege is megváltozott. Korábban csak ennyi állt rajtuk: „Belépni tilos”, „Hangoskodni tilos”. Most ezt lehet olvasni: „Ezen a helyen emberek élik a mindennapjaikat. Köszönjük, hogy csendben sétál.” Így egyszerre fejezik ki, hogy szívesen látják a vendégeket, és azt is, mit kérnek tőlük a helyiek.
+p6: 観光地[かんこうち] は 、 見[み]る ため の 場所[ばしょ] と いう{という} だけ ではありません 。 だれ か が 生活[せいかつ]している{せいかつする} 場所[ばしょ] で も あります{ある} 。 観光客[かんこうきゃく] が どんな 時間[じかん] に 、 どの ように{ようだ} 訪[おとず]れる か に よって{によって} 、 町[まち] の 未来[みらい] は 変[か]わります{かわる} 。 旅行[りょこう]{りょこうする} に 出[で]かける{でかける} 時[とき] 、 朝[あさ] の バス に 乗[の]れなかった{のる} あの 女性[じょせい] の こと も 、 少[すこ]し 思[おも]い出[だ]してみませんか{おもいだす} 。
+= Egy turistahely nem csak arra való, hogy megnézzék. Olyan hely is, ahol valaki él. Azon, hogy a látogatók mikor és hogyan érkeznek, múlik a város jövője. Ha útra kelsz, talán jusson eszedbe egy pillanatra az a nő is, aki nem fért fel a reggeli buszra.

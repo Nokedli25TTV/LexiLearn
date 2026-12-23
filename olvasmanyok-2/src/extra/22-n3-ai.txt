@@ -1,0 +1,160 @@
+// „MI a mindennapokban” (n3-ai-to-watashitachi) kiegészítő rétege. Lektorálatlan; a formátum a tools/reading-lib.mjs
+// parseExtra-jánál.
+@text n3-ai-to-watashitachi
+
+// Jelentésválasztás a több jelentésű szavaknál, és pontosítás, ahol a kártya mást emel ki
+@sense * できる 21
+@sense * あう 6
+@sense * どう 8
+@sense * きゃく 4 | ügyfél
+@sense c1/p4 もう 4 | もう少しで: kis híján
+@sense * ところ 8 | ～るところだった: majdnem megtörtént
+@sense * もんだい 22 | ～の問題だ: azon múlik
+@sense * それから 6 | és még valami
+@sense * ほんとう 5 | 本当だ: tényleg
+
+// Szókártyák: a szó, ahogy itt értjük | a jelentés, ahogy a kártyán áll
+@card ひるやすみ = 昼休み | ebédszünet
+@card かいしゃ = 会社 | cég
+@card しょくどう = 食堂 | étkezde
+@card はなす = 話す | beszél
+@card きゃく = 客 | vendég
+@card メール = メール | e-mail
+@card かく = 書く | ír
+@card できる = できる | elkészül
+@card ちょっと = ちょっと | egy kicsit
+@card みせる = 見せる | megmutat
+@card ぶんしょう = 文章 | szöveg
+@card きれい = きれい | szép
+@card しかも = しかも | ráadásul
+@card この = この | ez a
+@card せんしゅう = 先週 | múlt hét
+@card あう = 会う | találkozik
+@card ほんとう = 本当 | igazság
+@card きがつく = 気が付く | észrevesz
+@card もう = もう | még
+@card すこし = 少し | kicsit
+@card そのまま = そのまま | változatlanul
+@card おくる = 送る | küld vmit
+@card ところ = ところ | hely
+@card こたえ = 答え | válasz
+@card いつも = いつも | mindig
+@card ただしい = 正しい | helyes
+@card でも = でも | de
+@card それ = それ | az
+@card もんだい = 問題 | probléma
+@card おもう = 思う | gondol
+@card かんたん = 簡単 | egyszerű
+@card しごと = 仕事 | munka
+@card まかせる = 任せる | rábíz
+@card じかん = 時間 | idő
+@card ふえる = 増える | sokasodik
+@card わかる = わかる | ért
+@card わたし = 私 | én
+@card しんぱいする = 心配する | aggódik
+@card まちがい = 間違い | hiba
+@card じぶん = 自分 | saját maga
+@card かんがえる = 考える | gondol vmire
+@card なる = なる | válik vmivé
+@card こと = こと | dolog
+@card このあいだ = この間 | nemrég
+@card おとうと = 弟 | öcsém
+@card りょこうする = 旅行する | utazik
+@card かんそう = 感想 | benyomás
+@card いく = 行く | megy
+@card へん = 変 | furcsa
+@card べんり = 便利 | praktikus
+@card どうぐ = 道具 | eszköz
+@card つかう = 使う | használ
+@card もったいない = もったいない | kár érte
+@card いう = 言う | mond
+@card ただ = ただ | csak
+@card たよる = 頼る | támaszkodik
+@card ちから = 力 | képesség
+@card よわい = 弱い | gyenge
+@card なるほど = なるほど | értem
+@card さいしょ = 最初 | a kezdet
+@card アイデア = アイデア | ötlet
+@card その = その | az a
+@card あと = あと | után
+@card いけん = 意見 | vélemény
+@card きく = 聞く | kérdez
+@card どう = どう | milyen?
+@card いい = いい | jó
+@card さいご = 最後 | a vége
+@card きめる = 決める | dönt
+@card ひと = 人 | ember
+@card それから = それから | azután
+@card あやまる = 謝る | elnézést kér
+@card きもち = 気持ち | érzés
+@card そう = そう | úgy
+@card ことば = 言葉 | szó
+@card がめん = 画面 | képernyő
+@card けす = 消す | letöröl
+@card そして = そして | és
+@card ありがとう = ありがとう | köszönöm
+@card つかいかた = 使い方 | használati útmutató
+
+// Nyelvtani megjegyzések
+== c1/p3 | ～らしくない: nem rá vall
+text: A 佐藤[さとう]さんらしい azt jelenti: olyan, amilyennek Szatót ismerjük. A らしくない ennek a tagadása: a levél szép, csak épp nem ő szól belőle. Ez más らしい, mint a hallomásból tudott „állítólag”.
+ref: szerkezet l26 6 | főnév + らしい
+ref: ellenpelda l34 3 | ～らしいです
+ex: l26 6 3 | 文句[もんく]を言[い]うのは、あなたらしくないですよ。 = Nem vall rád, hogy panaszkodsz.
+
+== c1/p4 | もう少[すこ]しで～ところだった: majdnem megtörtént
+text: A 送[おく]るところだった nem azt jelenti, hogy elküldte. A もう少[すこ]しで és a ところだった együtt azt mondja: egy hajszálon múlt, de végül nem történt meg.
+ref: szerkezet l29 0 | ～るところです
+ex: l29 0 4 | もう少[すこ]しで電車[でんしゃ]に乗[の]り遅[おく]れるところでした。 = Kis híján lekéstem a vonatot.
+
+== c1/p5 | ～とは限[かぎ]らない: nem mindig igaz
+text: Az いつも正[ただ]しいとは限[かぎ]らない nem azt állítja, hogy a gép téved, csak azt, hogy a helyes válasz nem biztos. Az いつも gyakran áll előtte.
+ref: szerkezet n3-wake 6 | ～とは限[かぎ]らない
+ex: n3-wake 6 0 | 有名[ゆうめい]な 店[みせ]が おいしいとは 限[かぎ]らない。 = A híres étterem nem feltétlenül finom.
+
+== c1/p7 | ～というより: nem annyira ez, inkább az
+text: Kimura pontosítja, mitől tart. A 間違[まちが]いというより azt mondja: nem is a hiba a fő baj. Az utána álló rész a valódi válasz, ezért arra kell figyelni.
+ref: szerkezet n3-beszelt 6 | ～というより
+ex: n3-beszelt 6 0 | 今日[きょう]は 涼[すず]しい と いうより、 寒[さむ]い。 = Ma nem annyira hűvös, mint inkább hideg van.
+
+== c1/p9 | ～おそれがある: rossz következménytől tart
+text: A 弱[よわ]くなるおそれがある csak nem kívánt dologra használható. Hírekben, figyelmeztetésekben gyakori, ezért Kimura mondata itt komolyabban hangzik, mint a többi.
+ref: szerkezet n3-latszat 1 | ～おそれがある
+ex: n3-latszat 1 1 | この 薬[くすり]は 眠[ねむ]く なる 恐[おそ]れが ある。 = Ez a gyógyszer álmosságot okozhat.
+
+// Szövegértési kérdések
+?> c1/p3 | Miből derült ki, hogy a gép nem ismerte a valódi helyzetet?
++ Úgy köszönt, mintha rég nem találkoztak volna.
+- Rossz néven szólította meg az ügyfelet.
+- Olyan megbeszélést említett, amely csak jövő héten lesz.
+= A gépi levél „régen találkoztunk” köszönéssel kezd, Kimura viszont emlékezteti Szatót: 「先週[せんしゅう]会[あ]ったばかりじゃない？」. A たばかり azt jelenti: épp csak nemrég.
+
+? c1/p6 | Miért jó Szató szerint az MI-re bízni az egyszerű munkát?
++ Mert így több idő marad az ügyfelekre.
+- Mert a gép udvariasabban ír, mint ő maga.
+- Mert így hamarabb haza tud menni.
+= A ば feltétele után áll a haszon: 「お客[きゃく]さんと話[はな]す時間[じかん]が増[ふ]えるんだから」. Vagyis nem kevesebbet akar foglalkozni velük, hanem többet.
+
+?> c1/p7 | Mi aggasztja leginkább Kimurát?
++ Az, hogy leszokunk az önálló gondolkodásról.
+- Az, hogy a gép sok hibát hagy a levélben.
+- Az, hogy az öccse nem mesélt neki az utazásáról.
+= A というより elveti az első választ, és utána jön a valódi: 「自分[じぶん]で考[かんが]えなくなることなの」. Az öccse példája ezt mutatja meg.
+
+? c1/p10-p11 | Miben egyeznek meg?
++ Az ötlet és a döntés az emberé, a gép közben segíthet.
+- Az első változatot a gép írja, az ember csak ellenőrzi.
+- A fontos leveleket ezentúl mindig ketten írják meg.
+= Szató javaslata: 「最初[さいしょ]のアイデアは自分[じぶん]で考[かんが]えて」, és csak utána jön a gép véleménye. Kimura hozzáteszi: 「最後[さいご]に決[き]めるのは人[ひと]だよ」.
+
+? c1/p11 | Miért kivétel Kimura szerint a bocsánatkérő levél?
++ Mert az érzéseket nem lehet másra bízni.
+- Mert a gép nem ismer elég udvarias kifejezéseket.
+- Mert az ilyen levélnek nagyon rövidnek kell lennie.
+= Az okot az utolsó mondat から-ja adja: 「気持[きも]ちは任[まか]せられないから」. A べき azt fejezi ki, hogy szerinte ez így helyes.
+
+? c1/p13 | Mit mutat Szató új levelének első mondata?
++ Azt, hogy a valódi találkozásukból indul ki.
+- Azt, hogy a gép köszönését csak udvariasabbra cserélte.
+- Azt, hogy előbb bocsánatot kér a késői válaszért.
+= A gép régi ismeretségre utalt, Szató viszont a múlt heti találkozót köszöni meg: 「先週[せんしゅう]は、ありがとうございました」. Ezt a gép nem tudhatta.

@@ -1,0 +1,176 @@
+// „Munkakultúra Japánban” (n3-nihon-no-hatarakikata) kiegészítő rétege. Lektorálatlan; a formátum a tools/reading-lib.mjs
+// parseExtra-jánál.
+@text n3-nihon-no-hatarakikata
+
+// Jelentésválasztás a több jelentésű szavaknál, és pontosítás, ahol a kártya mást emel ki
+@sense * かえる 5
+@sense * いる 3
+@sense * あう 25
+@sense * かわる 20
+@sense * はやい 10
+@sense * かかる 9
+@sense * よい 6 | よく: gyakran
+@sense * まわり 12 | 周りの人: a körülötte lévők
+@sense * こえ 15 | vélemény, amelyet egyre többen kimondanak
+@sense * はじめ 9 | はじめは: eleinte
+@sense * もつ 8 | 持ってくる: hoz
+@sense * はんたい 33 | 反対する: ellenez, tiltakozik
+
+// Szókártyák: a szó, ahogy itt értjük | a jelentés, ahogy a kártyán áll
+@card まだ = まだ | még
+@card じょうし = 上司 | felettes
+@card のこる = 残る | marad
+@card かえる = 帰る | hazamegy
+@card いぜん = 以前 | korábban
+@card にほん = 日本 | Japán
+@card かいしゃ = 会社 | cég
+@card こんな = こんな | ilyen
+@card ことば = 言葉 | szó
+@card よい = よい | jó
+@card きく = 聞く | hall
+@card じぶん = 自分 | saját maga
+@card しごと = 仕事 | munka
+@card おわる = 終わる | véget ér
+@card まわり = 周り | környék
+@card ひと = 人 | ember
+@card はたらく = 働く | dolgozik
+@card さきに = 先に | előbb
+@card かんじる = 感じる | érez
+@card おおい = 多い | sok
+@card ながい = 長い | hosszú
+@card じかん = 時間 | idő
+@card まじめ = まじめ | szorgalmas
+@card おもう = 思う | gondol
+@card こと = こと | dolog
+@card ある = ある | van
+@card しかし = しかし | azonban
+@card つかれ = 疲れ | fáradtság
+@card たまる = たまる | felhalmozódik
+@card ミス = ミス | hiba
+@card ふえる = 増える | sokasodik
+@card かぞく = 家族 | család
+@card すごす = 過ごす | eltölt
+@card すくない = 少ない | kevés
+@card なる = なる | válik vmivé
+@card あたらしい = 新しい | új
+@card かんがえる = 考える | gondol vmire
+@card こえ = 声 | hang
+@card すこし = 少し | kicsit
+@card ひろがる = 広がる | elterjed
+@card たとえば = たとえば | például
+@card しょくひん = 食品 | élelmiszer
+@card すいようび = 水曜日 | szerda
+@card ざんぎょう = 残業 | túlóra
+@card する = する | csinál
+@card きめる = 決める | dönt
+@card でんき = 電気 | villany
+@card けす = 消す | lekapcsol
+@card はじめ = はじめ | kezdet
+@card はんたい = 反対 | ellenkező
+@card しゃいん = 社員 | alkalmazott
+@card いる = いる | van
+@card ところが = ところが | ámde
+@card かいぎ = 会議 | értekezlet
+@card みじかい = 短い | rövid
+@card ひつよう = 必要 | szükséges
+@card ない = ない | nincs
+@card しょるい = 書類 | irat
+@card へらす = 減らす | csökkent
+@card ほとんど = ほとんど | majdnem
+@card いえ = 家 | ház
+@card えらぶ = 選ぶ | választ
+@card つうきん = 通勤 | munkába járás
+@card こども = 子ども | gyermek
+@card あさごはん = 朝ごはん | reggeli
+@card たべる = 食べる | eszik
+@card よろこぶ = 喜ぶ | örül
+@card やすみ = 休み | pihenés
+@card くべつ = 区別 | megkülönböztetés
+@card むずかしい = 難しい | nehéz
+@card どうりょう = 同僚 | kolléga
+@card そうだんする = 相談する | megbeszél
+@card すべて = すべて | minden
+@card あう = 合う | megfelel
+@card かわる = 変わる | változik
+@card いい = いい | jó
+@card いみ = 意味 | jelentés
+@card あの = あの | az a
+@card しゃちょう = 社長 | vállalati igazgató
+@card はなし = 話 | beszéd
+@card おなじ = 同じ | ugyanolyan
+@card はやい = 早い | korai
+@card つぎ = 次 | következő
+@card あさ = 朝 | reggel
+@card アイデア = アイデア | ötlet
+@card もつ = 持つ | kézben tart
+@card せいど = 制度 | rendszer
+@card きもち = 気持ち | érzés
+@card もっと = もっと | még jobban
+@card かかる = かかる | tart
+@card きえる = 消える | kialszik
+@card その = その | az a
+@card へんか = 変化 | változás
+@card ちいさな = 小さな | kicsiny
+@card しるし = 印 | jel
+@other ひ = 日 | tűz
+@other いま = 今 | nappali
+
+// Nyelvtani megjegyzések
+== c1/p1 | ～にくい: nem a mozdulat nehéz, hanem kényelmetlen megtenni
+text: A 帰[かえ]りにくい nem azt jelenti, hogy fizikailag nehéz hazamenni. Az ember azért nem indul el, mert kellemetlen volna a többiek előtt. A negyedik bekezdésben a 相談[そうだん]しにくい ugyanígy érzésről szól: távolról kényelmetlenebb kérdezni.
+ref: szerkezet l39 4 | ～やすいです・～にくいです
+ex: l39 4 5 | 字[じ]が小[ちい]さくて、読[よ]みにくいです。 = Aprók a betűk, nehéz elolvasni.
+
+== c1/p3 | ～うちに: menet közben, idővel
+text: A したりするうちに azt mondja: miközben ezeket csinálták, lassan más is megváltozott. Nem egy határozott döntés hozta az eredményt, hanem az, hogy közben egyre jobban ment. A mondat végén a ようになりました ezt a fokozatos eredményt mutatja.
+ref: szerkezet l38 5 | ～うちに
+ref: kapcsolodo l31 5 | ～ようになります
+ex: l38 5 5 | 知[し]らないうちに、雨[あめ]がやんでいました。 = Észre sem vettem, és már elállt az eső.
+
+== c1/p4 | ～わけではない: nem mindenkire igaz
+text: A すべての人[ひと]に合[あ]うわけではない részleges tagadás: van, akinek jó, de nem mindenkinek. Ha azt mondanánk, hogy すべての人[ひと]に合[あ]わない, az azt jelentené, hogy senkinek sem jó. A bekezdés közepén a 一方[いっぽう]で készíti elő a fordulatot: előtte az előny, utána a nehézség áll.
+ref: szerkezet n3-wake 1 | ～わけではない
+ref: kapcsolodo n3-ellentet 6 | ～一方[いっぽう](で)
+ex: n3-wake 1 1 | 高[たか]い ものが いつも いい わけではない。 = Ami drága, nem feltétlenül jó.
+
+== c1/p5 | ～につれて: ahogy az egyik változik, úgy a másik is
+text: A 変[か]わるにつれて előtt és után is folyamat áll: változik a munka módja, és vele együtt lassan az is, kit tartanak jó munkatársnak. Egyszeri eseményre nem használjuk.
+ref: szerkezet n3-valtozas 0 | ～につれて
+ex: n3-valtozas 0 1 | 北[きた]へ 行[い]くに つれて、 寒[さむ]く なります。 = Minél északabbra megyünk, annál hidegebb lesz.
+
+// Szövegértési kérdések
+? c1/p1 | Mit jelent a szövegben, hogy „nehéz” volt elsőként hazamenni?
++ Kellemetlennek érezték a többiek előtt elindulni.
+- Olyan sok volt a munka, hogy nem lehetett időben végezni.
+- Engedélyt kellett kérni hozzá a főnöktől.
+= A saját munka kész, de a többiek még dolgoznak: 「先[さき]に帰[かえ]りにくいと感[かん]じる人[ひと]が多[おお]かったのです」. A にくい itt azt fejezi ki, hogy kellemetlen megtenni, nem azt, hogy tiltja valaki.
+
+? c1/p2 | Milyen következményét említi a szöveg a hosszú munkaidőnek?
++ Több lett a hiba, és kevesebb idő jutott a családra.
+- Sokan megbetegedtek, és hetekig hiányoztak a munkából.
+- Sokan új munkahelyet kerestek, ahol nincs túlóra.
+= Két következményt sorol fel: 「仕事[しごと]のミスも増[ふ]えます」, vagyis több a hiba, és 「家族[かぞく]と過[す]ごす時間[じかん]も少[すく]なくなります」, vagyis kevesebb a családdal töltött idő. A そのため ezekre utal vissza.
+
+?> c1/p3 | Hogyan sikerült az élelmiszercégnél hatig végezni a munkával?
++ Úgy, hogy rövidebbek lettek a megbeszélések, és kevesebb az irat.
+- Úgy, hogy szerdánként korábban kezdték a munkát.
+- Úgy, hogy a maradék feladatot hazavitték estére.
+= A うちに előtt áll, mit változtattak meg: 「会議[かいぎ]を短[みじか]くしたり、必要[ひつよう]のない書類[しょるい]を減[へ]らしたりするうちに」. A villany lekapcsolása csak a kezdet volt, ez a két változtatás hozta meg az eredményt.
+
+? c1/p4 | Kinek jelent gondot az otthoni munka a szöveg szerint?
++ Annak, aki nehezen választja el a munkát a pihenéstől.
+- Annak, akinek gyereke van, mert napközben zavarja.
+- Annak, aki messze lakik, mert ritkán tud bejutni a céghez.
+= A 一方[いっぽう]で után jönnek a nehézségek: 「家[いえ]では、仕事[しごと]と休[やす]みの区別[くべつ]が難[むずか]しい」. A gyerekkel közös reggeli és az elmaradó bejárás az előnyök között áll.
+
+? c1/p5 | Mire hozza fel az igazgató a korán hazamenő munkatárs példáját?
++ Arra, hogy a sok bent töltött óra még nem jó munka.
+- Arra, hogy a legjobb ötletek mindig otthon születnek.
+- Arra, hogy aki korán megy haza, annak korán is kell érkeznie.
+= A példa előtt ezt mondja: 「長[なが]く会社[かいしゃ]にいることと、いい仕事[しごと]をすることは、同[おな]じではありません」. A reggelre hozott új ötlet ezt támasztja alá.
+
+? c1/p6 | Mit jelképez a szöveg végén a hatkor kialvó villany?
++ Egy lassan haladó változásnak az apró jelét.
+- Azt, hogy a régi szokások már eltűntek.
+- Azt, hogy a cégek spórolni kezdtek az árammal.
+= Az utolsó mondat mondja ki: 「その変化[へんか]の小[ちい]さな印[しるし]なのかもしれません」. A változás lassú, mert előtte ezt írja: 「人[ひと]の気持[きも]ちが変[か]わるには、もっと長[なが]い時間[じかん]がかかります」.

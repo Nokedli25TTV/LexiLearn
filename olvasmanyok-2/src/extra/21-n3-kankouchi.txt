@@ -1,0 +1,192 @@
+// „Amikor sok a turista” (n3-kankouchi-no-henka) kiegészítő rétege. Lektorálatlan; a formátum a tools/reading-lib.mjs
+// parseExtra-jánál.
+@text n3-kankouchi-no-henka
+
+// Jelentésválasztás a több jelentésű szavaknál, és pontosítás, ahol a kártya mást emel ki
+@sense * すむ 14
+@sense * なおす 27 | (épületet) felújít
+@sense * できる 16
+@sense * いる 3
+@sense * とる 7
+@sense * かわる 20
+@sense * ずっと 12 | sokkal (összehasonlításnál)
+@sense * こまる 14 | 困ったこと: gond, kellemetlenség
+@sense c1/p3 おおい 9 | 多くは: a többségük
+@sense * だれ 2 | だれか: valaki
+@sense * また 4 | továbbá
+@sense * どの 2 | どのように: hogyan
+
+// Szókártyák: a szó, ahogy itt értjük | a jelentés, ahogy a kártyán áll
+@card あさ = 朝 | reggel
+@card しごと = 仕事 | munka
+@card いく = 行く | megy
+@card バス = バス | busz
+@card のる = 乗る | felszáll
+@card ゆうめい = 有名 | híres
+@card おてら = お寺 | buddhista templom
+@card ちかく = 近く | közel
+@card すむ = 住む | lakik
+@card じょせい = 女性 | nő
+@card そう = そう | úgy
+@card いう = 言う | mond
+@card この = この | ez a
+@card かんこうきゃく = 観光客 | turista
+@card きゅうに = 急に | hirtelen
+@card ふえる = 増える | sokasodik
+@card いつも = いつも | mindig
+@card まんいん = 満員 | zsúfolásig tele
+@card おおい = 多い | sok
+@card まち = 町 | város
+@card もちろん = もちろん | természetesen
+@card いい = いい | jó
+@card こと = こと | dolog
+@card ある = ある | van
+@card ホテル = ホテル | szálloda
+@card みせ = 店 | üzlet
+@card はたらく = 働く | dolgozik
+@card ひと = 人 | ember
+@card つかう = 使う | (pénzt) költ
+@card ふるい = 古い | régi
+@card たてもの = 建物 | épület
+@card なおす = 直す | megjavít
+@card できる = できる | tud
+@card じっさい = 実際 | valójában
+@card えきまえ = 駅前 | az állomás előtt
+@card しょうてんがい = 商店街 | bevásárlóutca
+@card まえ = 前 | előtt
+@card ずっと = ずっと | végig
+@card にぎやか = にぎやか | nyüzsgő
+@card なる = なる | válik vmivé
+@card しかし = しかし | azonban
+@card こまる = 困る | nehéz helyzetbe kerül
+@card みち = 道 | út
+@card こんざつ = 混雑 | zsúfoltság
+@card ごみ = ごみ | szemét
+@card よる = 夜 | este
+@card おそい = 遅い | késő
+@card さわぐ = 騒ぐ | zajong
+@card こえ = 声 | hang
+@card なやむ = 悩む | fáj a feje vmi miatt
+@card いる = いる | van
+@card しゃしん = 写真 | fénykép
+@card とる = 撮る | fényképet készít
+@card いえ = 家 | ház
+@card にわ = 庭 | kert
+@card はいる = 入る | belép
+@card その = その | az a
+@card わるい = 悪い | rossz
+@card そこ = そこ | ott
+@card だれ = だれ | ki?
+@card くらす = 暮らす | él
+@card きがつく = 気が付く | észrevesz
+@card そこで = そこで | ezért
+@card いろいろ = いろいろ | sokféle
+@card くふう = 工夫 | ötletes megoldás
+@card はじまる = 始まる | kezdődik
+@card ひとつ = 一つ | egy
+@card えき = 駅 | állomás
+@card おおきな = 大きな | nagy
+@card にもつ = 荷物 | csomag
+@card あずかる = 預かる | megőrzésre átvesz
+@card とどける = 届ける | kézbesít
+@card サービス = サービス | szolgáltatás
+@card これ = これ | ez
+@card なか = 中 | bent
+@card へる = 減る | csökken
+@card また = また | megint
+@card しずか = 静か | csendes
+@card とくに = 特に | különösképpen
+@card うつくしい = 美しい | gyönyörű
+@card かく = 書く | ír
+@card ひる = 昼 | nappal
+@card あつまる = 集まる | gyülekezik
+@card する = する | csinál
+@card かんばん = 看板 | felirat
+@card ことば = 言葉 | szó
+@card かわる = 変わる | változik
+@card いぜん = 以前 | korábban
+@card ここ = ここ | itt
+@card まいにち = 毎日 | mindennap
+@card ばしょ = 場所 | hely
+@card あるく = 歩く | gyalogol
+@card ありがとう = ありがとう | köszönöm
+@card かんげいする = 歓迎する | szívesen lát
+@card きもち = 気持ち | érzés
+@card ねがい = 願い | kérés
+@card いっしょに = いっしょに | együtt
+@card つたえる = 伝える | átad (üzenetet)
+@card かんこうち = 観光地 | turisták által látogatott hely
+@card みる = 見る | néz
+@card せいかつする = 生活する | él
+@card どんな = どんな | milyen?
+@card じかん = 時間 | idő
+@card どの = どの | melyik
+@card おとずれる = 訪れる | meglátogat
+@card みらい = 未来 | jövő
+@card りょこうする = 旅行する | utazik
+@card でかける = 出かける | elmegy
+@card とき = 時 | akkor
+@card あの = あの | az a
+@card すこし = 少し | kicsit
+@card おもいだす = 思い出す | eszébe jut
+@other いま = 今 | nappali
+
+// Nyelvtani megjegyzések
+== c1/p2 | ～にとって: az ő szempontjából
+text: A 町[まち]にとって megadja, kinek a szemszögéből igaz az állítás: a városnak ez jó. Az egész szöveg erre épül: ami a városnak jó, az a buszra váró nőnek gond.
+ref: szerkezet l42 0 | ～にとって
+ex: l42 0 6 | 学生[がくせい]にとって便利[べんり]でも、先生[せんせい]にとっては不便[ふべん]かもしれません。 = Ami a diáknak kényelmes, az a tanárnak talán kényelmetlen.
+
+== c1/p3 | ～ばかりでなく: nemcsak ez, más is
+text: A 混雑[こんざつ]するばかりでなく után jön a többi gond: a szemét és az éjszakai zaj. A második részben a も jelzi, hogy ez az előzőhöz adódik hozzá.
+ref: szerkezet n3-kiemeles 1 | ～ばかりでなく
+ex: n3-kiemeles 1 0 | この 本[ほん]は 子供[こども]ばかりでなく、 大人[おとな]にも 人気[にんき]が ある。 = Ez a könyv nemcsak a gyerekek, hanem a felnőttek körében is népszerű.
+
+== c1/p4 | ～ないように: hogy ne történjen meg
+text: A 集[あつ]まりすぎないように a cél, amelyet el akarnak érni: ne gyűljenek össze túl sokan. Az ember itt nem közvetlenül dönt erről, csak tesz érte valamit, ezért áll ように, és nem ために. A するため az egész tájékoztató célját mondja meg.
+ref: szerkezet l43 3 | ～ように (cél)
+ref: kapcsolodo l39 5 | ～すぎます
+ex: l43 3 0 | 忘[わす]れないように、メモします。 = Felírom, nehogy elfelejtsem.
+
+== c1/p6 | ～によって: ettől függ
+text: A 訪[おとず]れるかによって előtt két kérdőszó áll: どんな時間[じかん]に, どのように. Együtt azt jelentik: attól függően, hogy mikor és hogyan jönnek. A によって jelölhet okot vagy eszközt is, itt a különbség alapját adja meg.
+ref: szerkezet l30 3 | ～によって (különbség)
+ref: kapcsolodo n3-ok 1 | ～によって／～による
+ex: l30 3 2 | 日[ひ]によって値段[ねだん]が変[か]わります。 = Naptól függően változik az ár.
+
+// Szövegértési kérdések
+? c1/p1 | Miért éppen a buszra váró nővel kezdődik a szöveg?
++ Egy helybeli hétköznapján át mutatja meg a turizmus árát.
+- Azt akarja jelezni, hogy a városban kevés a buszjárat.
+- Egy turistát mutat be, aki nem jut el a híres templomhoz.
+= A nő nem kirándul, hanem dolgozni megy: 「朝[あさ]、仕事[しごと]に行[い]くバスに乗[の]れないんです」. Az okot a bekezdés vége adja: 「観光客[かんこうきゃく]が急[きゅう]に増[ふ]え、バスはいつも満員[まんいん]です」.
+
+? c1/p2 | Mivel támasztja alá a szöveg, hogy a turizmus jót is hozott?
++ Azzal, hogy élénkebb lett a bevásárlóutca.
+- Azzal, hogy olcsóbbak lettek a szállodai szobák.
+- Azzal, hogy új busz jár a templomhoz.
+= A 実際[じっさい] vezeti be a példát: 「駅前[えきまえ]の商店街[しょうてんがい]は、十年[じゅうねん]前[まえ]よりずっとにぎやかになりました」. A szállodák több munkát adnak, de az árakról nincs szó.
+
+?> c1/p3 | Mit gondol a szerző azokról, akik mások udvarára lépnek?
++ Többnyire figyelmetlenek, nem rosszindulatúak.
+- Tudják, hogy zavarnak, de nem érdekli őket.
+- Azért mennek be, mert el akarnak beszélgetni a lakókkal.
+= Védi őket: 「悪[わる]い人[ひと]ではなく」, és meg is indokolja: 「だれかが暮[く]らしていることに気[き]がついていないだけなのです」, vagyis csak nem gondolnak arra, hogy ott laknak.
+
+? c1/p4 | Melyik korábban említett gondon enyhít a csomagszállítás?
++ Azon, hogy a buszok zsúfoltak.
+- Azon, hogy éjszaka sokan hangoskodnak.
+- Azon, hogy a templomnál sok a szemét.
+= A これで után áll az eredmény: 「バスの中[なか]の荷物[にもつ]が減[へ]りました」. Így több hely marad azoknak, akik munkába mennének.
+
+? c1/p5 | Miben más a táblák új szövege, mint a régié?
++ Tiltás helyett elmondja, miért kell csend.
+- Szigorúbb, mert büntetést is kilátásba helyez.
+- Rövidebb, így hamar el lehet olvasni.
+= A régi csak tiltott. Az új megmondja az okot: 「毎日[まいにち]暮[く]らしている人[ひと]がいる場所[ばしょ]です」, és megköszöni a figyelmet: 「静[しず]かに歩[ある]いてくださって、ありがとうございます」.
+
+? c1/p6 | Mire kéri az olvasót a szöveg vége?
++ Utazás közben gondoljon az ott élő emberekre is.
+- Utazás helyett inkább maradjon otthon.
+- Busz helyett gyalog járja be a várost.
+= A 思[おも]い出[だ]してみませんか udvarias felhívás: 「朝[あさ]のバスに乗[の]れなかったあの女性[じょせい]のことも、少[すこ]し思[おも]い出[だ]してみませんか」. A szöveg így ér vissza a kezdő jelenethez.

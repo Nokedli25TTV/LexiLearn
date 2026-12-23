@@ -1,0 +1,199 @@
+// „Egy apró döntés” (n3-chiisana-ketsudan) kiegészítő rétege. Lektorálatlan; a formátum a tools/reading-lib.mjs
+// parseExtra-jánál.
+@text n3-chiisana-ketsudan
+
+// Jelentésválasztás a több jelentésű szavaknál, és pontosítás, ahol a kártya mást emel ki
+@sense * どう 8 | ～かどうか: vajon … vagy nem
+@sense * かける 9
+@sense * かう 6
+@sense * なおす 27
+@sense * つける 12 | 顔にペンキをつける: összefesti az arcát
+@sense * とる 8
+@sense * にる 20
+@sense c1/p1 でる 10 | (a képernyőn) megjelenik
+@sense c2/p1 でる 10 | 出てくる: előkerül
+@sense * きれる 31 | 電話が切れる: megszakad, véget ér a hívás
+@sense * かんけい 28 | 関係ない: semmi köze hozzá
+@sense * だす 9 | 声に出す: hangosan kimond
+@sense * はしる 13 | (jármű) megy
+@sense c3/p2 くれる 13 | 電話をくれる: felhív (engem)
+
+// Szókártyák: a szó, ahogy itt értjük | a jelentés, ahogy a kártyán áll
+@card にちようび = 日曜日 | vasárnap
+@card あさ = 朝 | reggel
+@card スマホ = スマホ | okostelefon
+@card がめん = 画面 | képernyő
+@card あに = 兄 | bátyám
+@card じ = 字 | írás
+@card でる = 出る | kijön
+@card みつめる = 見つめる | bámul
+@card うごく = 動く | mozog
+@card やがて = やがて | idővel
+@card でんわ = 電話 | telefon
+@card きれる = 切れる | elszakad
+@card へや = 部屋 | szoba
+@card とけい = 時計 | óra
+@card おと = 音 | hang
+@card のこる = 残る | marad
+@card はなす = 話す | beszél
+@card ちち = 父 | apám
+@card あと = 後 | után
+@card いえ = 家 | ház
+@card うる = 売る | elad
+@card どう = どう | milyen?
+@card けんか = けんか | veszekedés
+@card する = する | csinál
+@card かんけい = 関係 | kapcsolat
+@card ない = ない | nincs
+@card いう = 言う | mond
+@card どちら = どちら | melyik?
+@card もう = もう | már
+@card おぼえる = 覚える | emlékezik
+@card だいじ = 大事 | fontos
+@card よう = 用 | dolog
+@card また = また | megint
+@card かける = かける | telefonál
+@card こえ = 声 | hang
+@card だす = 出す | felad
+@card しかし = しかし | azonban
+@card ひる = 昼 | nappal
+@card すぎる = 過ぎる | elmúlik
+@card きもち = 気持ち | érzés
+@card おちつく = 落ち着く | megnyugszik
+@card ごご = 午後 | délután
+@card ものおき = 物置 | lomtár
+@card かたづける = 片づける | rendet tesz
+@card なに = 何 | mi?
+@card こと = こと | dolog
+@card かんがえる = 考える | gondol vmire
+@card おおきな = 大きな | nagy
+@card はこ = 箱 | doboz
+@card うごかす = 動かす | mozgat
+@card うしろ = 後ろ | mögött
+@card あおい = 青い | kék
+@card じてんしゃ = 自転車 | kerékpár
+@card ちゅうがくせい = 中学生 | felső tagozatos
+@card とき = 時 | akkor
+@card あたらしい = 新しい | új
+@card かう = 買う | vesz
+@card じぶん = 自分 | saját maga
+@card なおす = 直す | megjavít
+@card もの = もの | dolog
+@card いろ = 色 | szín
+@card ぬる = 塗る | fest
+@card かお = 顔 | arc
+@card ペンキ = ペンキ | falfesték
+@card つける = つける | feltesz
+@card わらう = 笑う | nevet
+@card すがた = 姿 | alak
+@card きゅうに = 急に | hirtelen
+@card おもいだす = 思い出す | eszébe jut
+@card くうき = 空気 | levegő
+@card ぬける = 抜ける | kijön
+@card はしる = 走る | fut
+@card ひっこし = 引っ越し | költözés
+@card この = この | ez a
+@card すてる = 捨てる | kidob
+@card その = その | az a
+@card りゆう = 理由 | ok
+@card ゆうがた = 夕方 | késő délután
+@card もういちど = もう一度 | még egyszer
+@card て = 手 | kéz
+@card とる = 取る | kézbe vesz
+@card いい = いい | jó
+@card まだ = まだ | még
+@card わかる = わかる | tud
+@card あやまる = 謝る | elnézést kér
+@card おなじ = 同じ | ugyanolyan
+@card つづく = 続く | folytatódik
+@card おす = 押す | nyom
+@card おもう = 思う | gondol
+@card にる = 似る | hasonlít
+@card くれる = くれる | ad
+@card べつに = 別に | különösebben
+@card すこし = 少し | kicsit
+@card だまる = 黙る | csendben marad
+@card きょう = 今日 | ma
+@card たんじょうび = 誕生日 | születésnap
+@card かべ = 壁 | fal
+@card カレンダー = カレンダー | naptár
+@card みる = 見る | néz
+@card そう = そう | úgy
+@card わすれる = 忘れる | elfelejt
+@card ドア = ドア | ajtó
+@card あの = あの | az a
+@card むこう = 向こう | túloldal
+@card なくなる = 亡くなる | meghal
+@other なる = 鳴る | válik
+@other ひ = 日 | tűz
+@other いま = 今 | nappali
+
+// Nyelvtani megjegyzések
+== c1/p1 | ～たまま: közben az egyik állapot nem változik
+text: A 見[み]つめたまま azt mondja: nézte a képernyőt, és ebben a helyzetben maradt. A második rész, a 動[うご]けなかった ugyanerre a pillanatra vonatkozik. Kenicsi tehát nem döntött úgy, hogy nem veszi fel, egyszerűen megdermedt.
+ref: szerkezet l35 4 | ～まま
+ex: l35 4 0 | 電気[でんき]をつけたまま、寝[ね]てしまいました。 = Égve hagyott villannyal aludtam el.
+
+== c2/p1 | ～ばかり: mindig csak ez
+text: A 電話[でんわ]のことばかり azt mondja: folyton csak a híváson jár az esze. A ～てしまう hozzáteszi, hogy nem akarja, mégis így történik. Ezért kezd el pakolni.
+ref: szerkezet l32 3 | főnév + ばかり
+ref: kapcsolodo l15 1 | ～てしまいます
+ex: l32 3 0 | 弟[おとうと]はゲームばかりしています。 = Az öcsém folyton csak játszik.
+
+== c2/p3 | ～たびに: minden egyes alkalommal
+text: A 引[ひ]っ越[こ]しのたびに nem egy költözésről szól, hanem mindegyikről: valahányszor költözött, a bicikli mindig maradt. A だけは kiemeli, hogy a többi holmi nem.
+ref: szerkezet n3-ido 2 | ～たびに
+ex: n3-ido 2 1 | 出張[しゅっちょう]の たびに、 お土産[みやげ]を 買[か]って きます。 = Minden üzleti útról hozok ajándékot.
+
+== c2/p3 | ～ようとしない: meg sem próbálja
+text: A 考[かんが]えようとしなかった nem azt jelenti, hogy nem jutott eszébe. Tudta, hogy van oka, de kerülte a gondolatot. Ez a mondat mutatja meg, hogy a bicikli fontosabb neki, mint amennyire bevallja.
+ref: szerkezet n3-szandek 8 | ～ようとしない
+ex: n3-szandek 8 1 | 彼[かれ]は 自分[じぶん]の 間違[まちが]いを 認[みと]めようと しない。 = Nem hajlandó beismerni a hibáját.
+
+== c3/p1 | それでも: ennek ellenére
+text: Előtte két ok áll arra, hogy ne hívja fel a bátyját: nem tudja, mit mondjon, és úgy érzi, nem neki kell bocsánatot kérnie. A それでも mindkettőt félreteszi, és ez vezet a döntéshez.
+ref: szerkezet n3-kotoszo 1 | それでも
+ex: n3-kotoszo 1 0 | 何度[なんど]も 失敗[しっぱい]した。 それでも、 あきらめなかった。 = Sokszor kudarcot vallottam. Ennek ellenére nem adtam fel.
+
+// Szövegértési kérdések
+? c1/p2 | Mit nem tud már biztosan Kenicsi?
++ Azt, melyikük mondta ki a bántó mondatot.
+- Azt, hogy végül eladták-e az apjuk házát.
+- Azt, hány éve beszélt utoljára a bátyjával.
+= A mondatra emlékszik, csak arra nem, ki mondta: 「言[い]ったのがどちらだったのか、今[いま]ではもう覚[おぼ]えていない」. A どちら két ember közül kérdez: ő mondta, vagy a bátyja.
+
+? c1/p3 | Miből látszik, hogy a hívás tovább foglalkoztatta?
++ Hiába győzködte magát, délután sem nyugodott meg.
+- Többször is visszahívta a számot, de nem vették fel.
+- Kikapcsolta a telefont, hogy ne halljon több csörgést.
+= Hangosan azt mondja, hogy ha fontos, majd újra keresik. A しかし után mégis ez áll: 「昼[ひる]を過[す]ぎても、気持[きも]ちは落[お]ち着[つ]かなかった」.
+
+? c2/p1 | Miért éppen ekkor kezdett el pakolni?
++ Hogy ne járjon folyton a híváson az esze.
+- Hogy megkeresse a bátyja régi biciklijét.
+- Hogy a költözés előtt kiürítse a lomtárat.
+= A から adja meg az okot: 「電話[でんわ]のことばかり考[かんが]えてしまうからだ」. A biciklit nem kereste, a doboz mögül véletlenül került elő.
+
+? c2/p2-p3 | Mit árul el Kenicsiről, hogy a biciklit sosem dobta ki?
++ Számít neki a bátyja, de ezt eddig kerülte.
+- Bízott benne, hogy egyszer jó áron eladhatja.
+- Megígérte az apjának, hogy vigyáz rá.
+= A bicikli a bátyja ajándéka volt: 「兄[あに]が自分[じぶん]の自転車[じてんしゃ]を直[なお]してくれたものだ」. Hogy miért tartotta meg, arra eddig nem mert gondolni: 「今[いま]まで考[かんが]えようとしなかった」.
+
+? c3/p1 | Mi vette rá, hogy mégis visszahívja a bátyját?
++ Nem akart még öt évet ugyanígy, hallgatásban tölteni.
+- Belátta, hogy neki kell bocsánatot kérnie.
+- Végre kitalálta, pontosan mit fog mondani.
+= A それでも utáni mondat dönt: 「何[なに]もしなければ、また五年[ごねん]、同[おな]じ日[ひ]が続[つづ]くような気[き]がした」. A másik két ok ellen szól: még mindig nem tudja, mit mondjon, és nem érzi magát hibásnak.
+
+? c3/p2 | Mi volt a reggeli hívás valódi oka?
++ A bátyja fel akarta köszönteni.
+- A bátyja az apjuk házáról akart beszélni.
+- A bátyja vissza akarta kérni a biciklit.
+= Előbb azt mondja, semmi különös, aztán rövid hallgatás után kiderül: 「今日[きょう]、お前[まえ]の誕生日[たんじょうび]だろう」.
+
+? c3/p4 | Mit fejez ki valójában a biciklivel kapcsolatos kérdés?
++ Azt, hogy szeretné rendbe hozni a kapcsolatukat.
+- Azt, hogy szerinte a bátyja rosszul javította meg.
+- Azt, hogy holnap már biciklivel menne dolgozni.
+= Az 「あの自転車[じてんしゃ]、まだ直[なお]せるかな」 kérdés a bicikliről szól, de a közös emlékre utal, és munkát ad kettejüknek. A bátyja nevetése, 「兄[あに]が笑[わら]ったのがわかった」, azt mutatja, hogy megértette.

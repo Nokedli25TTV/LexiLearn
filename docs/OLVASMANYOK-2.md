@@ -1,11 +1,11 @@
 # Olvasmányok 2.0: audit, tartalmi backlog és specifikáció
 
-**Állapot (2026-12-23):** a tartalmi irány és a D1–D5 döntés jóváhagyva (8. pont). A 2. fázis első két adagja (az ellenőrző
-bővítése, három N5-ös és három N4-es szöveg) elkészült a fejlesztői ágon. Mind a hat szöveg lektorálatlan, az app könyvtárában még
-nincsenek benne. Átnézési jegyzőkönyvek: [OLVASMANYOK-ATNEZES-N5.md](OLVASMANYOK-ATNEZES-N5.md),
-[OLVASMANYOK-ATNEZES-N4.md](OLVASMANYOK-ATNEZES-N4.md). Az N5-ös szövegek technikai része elfogadva, a végleges tartalmi jóváhagyásuk
-nyitott. Az N4-es adag fejlesztési szinten elfogadva, négy kért pontosítással (a jegyzőkönyvben); a lektorálásuk hátravan. Az N3-as
-adag az N4-es javítások és a CI lezárása után következhet.
+**Állapot (2026-12-23):** a tartalmi irány és a D1–D5 döntés jóváhagyva (8. pont). A 2. fázis mindhárom adagja elkészült a
+fejlesztői ágon: az ellenőrző bővítése, három N5-ös, három N4-es és hat N3-as szöveg. Mind a 12 szöveg lektorálatlan, az app
+könyvtárában még nincsenek benne. Átnézési jegyzőkönyvek: [OLVASMANYOK-ATNEZES-N5.md](OLVASMANYOK-ATNEZES-N5.md),
+[OLVASMANYOK-ATNEZES-N4.md](OLVASMANYOK-ATNEZES-N4.md), [OLVASMANYOK-ATNEZES-N3.md](OLVASMANYOK-ATNEZES-N3.md). Az N5-ös szövegek
+technikai része elfogadva, a végleges tartalmi jóváhagyásuk nyitott. Az N4-es adag fejlesztési szinten elfogadva, négy kért
+pontosítással (a jegyzőkönyvben). A lektorálás mind a 12-nél hátravan, de a fejlesztés nem vár rá.
 
 Készült: 2026-12-23, a fejlesztői ág `5be0d47` állapotán. A `main` (`162edd9`) változatlan. Az 1–5. pont az akkori felmérés és terv:
 az app kódja, a megjelent szövegek, a leckék és az adatfájlok nem változtak.
@@ -151,6 +151,8 @@ Elkészült, lektorálatlan ([jegyzőkönyv](OLVASMANYOK-ATNEZES-N4.md)). Az al�
 - Ne ismételje: vasárnapi baklövések (15. lecke), pocsék nap (37. lecke), a rendőrőrs (szüneteltetett szöveg).
 
 ### N3 (200–350 szó, 5–6 kérdés)
+
+Elkészült, lektorálatlan ([jegyzőkönyv](OLVASMANYOK-ATNEZES-N3.md)). Az alábbi a terv; ami menet közben változott, a jegyzőkönyvben van.
 
 **18. `n3-nihon-no-hatarakikata` · 日本の働き方 · Munkakultúra Japánban** (ismertető)
 - A sokáig bent maradás szokása, mi változik (otthoni munka, szabadság), kinek jó és kinek nehéz. Egy kitalált cég a
@@ -307,7 +309,8 @@ százalékot lefelé kerekítjük, hogy a 100% tényleg mindent jelentsen.
 | Leckék, témakör és szint szerint tanuló, valamint húsz véletlen szókincs, független számlálással összevetve | ugyanott |
 | Szavanként tanulva egyik mutató sem csökken, és minden új szó pontosan az előfordulásaival növel | ugyanott |
 | A számítás semmit nem ír: a kártyák, az ismétlési beosztás, a haladás és a tároló betűre változatlan | ugyanott |
-| Az új formátum minden szabálya jelez, ha egy hibát ültetünk a szövegbe (35 beültetett hiba) | `tests/reading-format2.test.js` |
+| Az új formátum minden szabálya jelez, ha egy hibát ültetünk a szövegbe (36 beültetett hiba); külön az N3-as szabályok (szint, szókincs, állandó furigana, nyelvtani elemek) | `tests/reading-format2.test.js` |
+| A 12 új szöveg: rögzített tartalom, szókártyák, fedettség külön összeadással, kérdések és magyarázatok, megjelenítés az app változatlan kódjával | `tests/reading-n5-new.test.js`, `tests/reading-n4-new.test.js`, `tests/reading-n3-new.test.js` |
 
 ### Megjelenítés és számítás
 
@@ -349,7 +352,7 @@ Mind az öt ajánlás jóváhagyva 2026-12-23-án, ezekkel a pontosításokkal:
 |---|---|---|
 | 0. | audit | ez a dokumentum (1–4. pont) |
 | 1. | tartalmi terv | az 5. pont és a döntések jóváhagyva |
-| 2. | 12 új szöveg, három adagban: az ellenőrző és a három N5 (kész); három N4 (kész); hat N3 (az ellenőrző N3-as szabályaival) | minden szöveg átmegy a gépi és a kézi kapun, jegyzőkönyvvel, adagonként külön commit |
+| 2. | 12 új szöveg, három adagban: az ellenőrző és a három N5 (kész); három N4 (kész); hat N3 az ellenőrző N3-as szabályaival (kész) | minden szöveg átmegy a gépi és a kézi kapun, jegyzőkönyvvel, adagonként külön commit |
 | 3. | szó és kártya összekötése a buildben (az eszköz és a tesztjei a 2. fázissal elkészültek; hátravan a szólista az indexben) | minden számolandó szó kártyához kötött vagy kimondottan ismeretlen; mutációs tesztek |
 | 4. | fedettségszámítás (a tiszta függvény és a tesztjei elkészültek; hátravan az appba kötés) | kézzel kiszámolt mintatanulók eredménye egyezik; az FSRS és a haladás a számítás előtt és után betűre azonos |
 | 5. | könyvtár és olvasó: témakör, idő, százalék, jelölés, N3 | mobilon és asztalon, sötét és világos témában ellenőrizve |

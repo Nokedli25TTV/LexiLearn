@@ -38,6 +38,7 @@ vm.runInContext(src, ctx);
 const LV = { N5: 1, N4: 2, N3: 3, N2: 4, N1: 5 };
 export const KANJI = new Map(ctx.KD.map(k => [k.kanji, k]));
 export const ALL_WORDS = ctx.ALL;
+const SLASH_KANA = [...new Set(ctx.ALL.map(w => w.kana))].filter(k => k.includes('/'));
 // kana → a legalacsonyabb JLPT-szint (csak azt mondja meg, szó-e; a perjeles alakok mindkét fele külön szó)
 export const VOCAB = new Map();
 ctx.ALL.forEach(w => { const o = LV[w.jlpt] || 9; for (const k of w.kana.split('/')) if (!VOCAB.has(k) || VOCAB.get(k) > o) VOCAB.set(k, o); });
@@ -312,7 +313,9 @@ export function checkText(t) {
   if (bad.reading.length) errors.push(`nem levezethető olvasat: ${[...new Set(bad.reading)].join(' ')}`);
   if (bad.vocab.length) errors.push(`a szint leckéiben nincs, szómagyarázat nélkül: ${[...new Set(bad.vocab)].join(' ')}`);
   if (bad.sense.length) errors.push(`nem tanított jelentés lehet, szómagyarázat vagy indokolt kivétel nélkül: ${[...new Set(bad.sense)].join(' ')}`);
-  const content = contentSet.size, glossed = glossedSet.size;
+  // Az いい és a よい egy kártya (いい/よい), ezért egy szó: a szám így egyezik a fedettségével (reading-cards.mjs contentWords)
+  const oneCard = k => SLASH_KANA.find(x => x.split('/').includes(k)) || k;
+  const content = new Set([...contentSet].map(oneCard)).size, glossed = glossedSet.size;
   const share = content ? glossed / content : 0;
   if (share > GLOSS_MAX) errors.push(`gloss aránya ${Math.round(share * 100)}% (legfeljebb 10%)`);
   const n3 = [...contentSet].filter(k => VOCAB.get(k) === LV.N3 && !glossedSet.has(k));

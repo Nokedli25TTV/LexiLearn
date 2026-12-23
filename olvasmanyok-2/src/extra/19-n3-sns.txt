@@ -1,0 +1,182 @@
+// „Közösségi média és fiatalok” (n3-sns-to-wakamono) kiegészítő rétege. Lektorálatlan; a formátum a tools/reading-lib.mjs
+// parseExtra-jánál.
+@text n3-sns-to-wakamono
+
+// Jelentésválasztás a több jelentésű szavaknál, és pontosítás, ahol a kártya mást emel ki
+@sense * かわる 20
+@sense * いる 3
+@sense * きっかけ 48 | az, ami elindította a dolgot
+@sense * すぎる 24 | (időpontot) elhagy: 二時を過ぎる = elmúlik két óra
+@sense c2/p2 いれる 10 | 仲間に入れる: bevesz a társaságba
+@sense * おばあさん 13 | idős asszony
+@sense c3/p1 はいる 7 | 大学に入る: bekerül az egyetemre
+@sense * くれる 13 | 電話をくれる: felhív (engem)
+@sense * ずっと 12 | sokkal (összehasonlításnál)
+@sense c4/p2 けす 14 | 音を消す: kikapcsolja a hangot
+
+// Szókártyák: a szó, ahogy itt értjük | a jelentés, ahogy a kártyán áll
+@card きょう = 今日 | ma
+@card みる = 見る | néz
+@card こと = こと | dolog
+@card する = する | csinál
+@card スマホ = スマホ | okostelefon
+@card アプリ = アプリ | alkalmazás
+@card けす = 消す | letöröl
+@card きっかけ = きっかけ | alkalom
+@card きのう = 昨日 | tegnap
+@card よる = 夜 | este
+@card ねる = 寝る | alszik
+@card まえ = 前 | előtt
+@card つもり = つもり | szándék
+@card きがつく = 気が付く | észrevesz
+@card すぎる = 過ぎる | elmúlik
+@card しかも = しかも | ráadásul
+@card なに = 何 | mi?
+@card ほとんど = ほとんど | majdnem
+@card おぼえる = 覚える | emlékezik
+@card ともだち = 友だち | barát
+@card はなす = 話す | beszél
+@card みっか = 三日 | három nap
+@card つづく = 続く | folytatódik
+@card わらう = 笑う | nevet
+@card そう = そう | úgy
+@card でも = でも | de
+@card やる = やる | csinál
+@card わかる = わかる | tud
+@card でんしゃ = 電車 | vonat
+@card なか = 中 | bent
+@card て = 手 | kéz
+@card ポケット = ポケット | zseb
+@card のびる = 伸びる | nyúlik
+@card もの = もの | dolog
+@card ない = ない | nincs
+@card がめん = 画面 | képernyő
+@card そんな = そんな | olyan
+@card じぶん = 自分 | saját maga
+@card すこし = 少し | kicsit
+@card こわい = 怖い | félelmetes
+@card なる = なる | válik vmivé
+@card サークル = サークル | szakkör
+@card あつまり = 集まり | összejövetel
+@card じかん = 時間 | idő
+@card かわる = 変わる | változik
+@card わたし = 私 | én
+@card しる = 知る | tud
+@card れんらく = 連絡 | értesítés
+@card いつも = いつも | mindig
+@card くる = 来る | jön
+@card だれ = だれ | ki?
+@card わるい = 悪い | rossz
+@card なかま = 仲間 | társ
+@card いれる = 入れる | betesz
+@card えき = 駅 | állomás
+@card あめ = 雨 | eső
+@card やむ = やむ | eláll
+@card まつ = 待つ | vár
+@card となり = 隣 | mellett
+@card おばあさん = おばあさん | nagymama
+@card はなしかける = 話しかける | szól vkihez
+@card まご = 孫 | unoka
+@card とおい = 遠い | távoli
+@card だいがく = 大学 | egyetem
+@card はいる = 入る | belép
+@card さびしい = さびしい | magányos
+@card はなし = 話 | beszélgetés
+@card みつめる = 見つめる | bámul
+@card ひと = 人 | ember
+@card いる = いる | van
+@card でんわ = 電話 | telefon
+@card くれる = くれる | ad
+@card メッセージ = メッセージ | üzenet
+@card かく = 書く | ír
+@card かわりに = かわりに | helyette
+@card こえ = 声 | hang
+@card きく = 聞く | hallgat
+@card もらう = もらう | kap
+@card ずっと = ずっと | végig
+@card うれしい = うれしい | örül vminek
+@card やくそくする = 約束する | ígéretet tesz
+@card おわる = 終わる | véget ér
+@card へいき = 平気 | nyugodt
+@card もう = もう | már
+@card つかう = 使う | használ
+@card ひつよう = 必要 | szükséges
+@card しゃしん = 写真 | fénykép
+@card たのしい = 楽しい | kellemes
+@card もういちど = もう一度 | még egyszer
+@card おしらせ = お知らせ | értesítés
+@card おと = 音 | hang
+@card かばん = かばん | táska
+@card ほん = 本 | könyv
+@card よむ = 読む | olvas
+
+// Nyelvtani megjegyzések
+== c2/p1 | ～ずにはいられない: nem tudja megállni
+text: A 見[み]ずに a 見[み]ないで írásosabb alakja. A 見[み]ずにはいられない azt mondja: tudom, hogy nincs miért, mégis megteszem, mert nem bírom ki nélküle. Ettől ijed meg kicsit a naplóíró.
+ref: szerkezet n3-erzes 3 | ～ずにはいられない
+ex: n3-erzes 3 1 | 困[こま]って いる 人[ひと]を 見[み]ると、 助[たす]けずには いられない。 = Ha bajban lévő embert látok, nem tudom megállni, hogy ne segítsek.
+
+== c2/p2 | ～ような気[き]がする: ez csak az érzése, nem tény
+text: A naplóíró tudja, hogy senki sem akarta kihagyni. A ような気[き]がした ezt a különbséget őrzi meg: nem azt állítja, hogy nem vették be, hanem hogy olyan érzése támadt. A mondat elején a それなのに jelzi, hogy az érzés ellentmond az előző mondatnak.
+ref: szerkezet n3-latszat 4 | ～ような気[き]がする
+ex: n3-latszat 4 0 | どこかで 会[あ]った ような 気[き]が します。 = Az az érzésem, hogy már találkoztunk valahol.
+
+== c3/p2 | ～かわりに: az egyik helyett a másik
+text: A メッセージを書[か]くかわりに után az jön, amit valóban csinálnak: beszélgetnek. A 百回[ひゃっかい]もらうより, ずっと rész már összehasonlítás: a より előtt álló dolog a kevesebb.
+ref: szerkezet l35 2 | ige + かわりに
+ex: l35 2 0 | 電話[でんわ]するかわりに、メールを送[おく]りました。 = Telefonálás helyett e-mailt küldtem.
+
+== c4/p1 | ～からといって～わけではない: ebből még nem következik
+text: A két szerkezet gyakran együtt áll. A からといって megnevezi az okot, amelyből elhamarkodottan következtetnénk (jól megvan nélkülük), a わけではない pedig visszautasítja a következtetést (akkor többé nem is használja).
+ref: szerkezet n3-ok 7 | ～からといって
+ref: kapcsolodo n3-wake 1 | ～わけではない
+ex: n3-ok 7 0 | 高[たか]い からと いって、 いい ものとは 限[かぎ]りません。 = Attól, hogy drága, még nem biztos, hogy jó.
+
+// Szövegértési kérdések
+? c1/p1 | Mi döbbentette rá a naplóírót, hogy változtatnia kell?
++ Öt percet tervezett, és hajnali kettő után tette le.
+- Elaludt a telefonja mellett, és lekésett egy reggeli óráról.
+- Olvasott valamit, ami miatt egész éjjel nem tudott aludni.
+= A terv és a valóság ütközik: 「五分[ごふん]だけ見[み]るつもりだったのに、気[き]がついたら二時[にじ]を過[す]ぎていた」. A しかも még egy okot tesz hozzá: alig emlékezett arra, amit látott.
+
+? c1/p2 | Hogyan fogadja a naplóíró, hogy Mai nem hisz benne?
++ Elismeri, hogy Mainak igaza lehet, de azért megpróbálja.
+- Megsértődik, és úgy dönt, nem beszél többet a tervéről.
+- Megígéri neki, hogy legalább három napig kitart.
+= Előbb enged: 「そうかもしれない」, aztán jön az ellenkező irány: 「やってみなければ、わからない」, vagyis amíg nem próbálja ki, nem derül ki.
+
+? c2/p1 | Mi ijesztette meg a vonaton?
++ Az, hogy ok nélkül is folyton a telefonért nyúl.
+- Az, hogy egy pillanatig nem találta a zsebében a telefont.
+- Az, hogy a többi utas mind a képernyőjét nézte.
+= A のに szembeállítja a kettőt: 「見[み]るものは何[なに]もないのに、画面[がめん]を見[み]ずにはいられない」. Ezután a saját viselkedésére mondja: 「そんな自分[じぶん]が、少[すこ]し怖[こわ]くなった」.
+
+? c2/p2 | Miért írja, hogy senki sem hibás?
++ Mert az értesítés ott jött, ahová ő most nem néz be.
+- Mert a többiek sem tudták, hogy megváltozott az időpont.
+- Mert szóltak neki, csak ő elfelejtette, mit mondtak.
+= Az okot a から adja meg: 「連絡[れんらく]は、いつもSNSで来[く]るからだ」. A közösségi oldalt ő maga tette le, a többiek a szokásos módon szóltak.
+
+? c3/p1 | Miért jegyzi fel az állomási beszélgetést?
++ Mert régen észre sem vette volna az asszonyt.
+- Mert az asszony unokája vele egy egyetemre jár.
+- Mert megtudta, mikor áll el az eső.
+= A 前[まえ]の私[わたし]なら elképzelt helyzetet vezet be: 「スマホを見[み]つめていて、隣[となり]に人[ひと]がいることにも気[き]がつかなかっただろう」. A beszélgetés tehát a változás jele.
+
+? c3/p2 | Mit ír a naplóíró Mai hívásáról?
++ Többet ért neki, mint a sok visszajelzés az oldalakon.
+- Meglepte, mert Mai a tervéről akarta lebeszélni.
+- Túl hosszú volt, mert lefekvés előtt már pihent volna.
+= A より után áll, mi a több: 「もらうより、ずっとうれしかった」. A ずっと itt azt jelenti: sokkal.
+
+? c4/p1 | Mire jutott a hónap végén?
++ Megvan nélkülük, de néhány dologra jók.
+- Ezután végleg lemond a közösségi oldalakról.
+- Belátta, hogy nélkülük elveszítené a barátait.
+= A からといって és a わけではない együtt utasítja el a végletet: 「平気[へいき]になったからといって、もう使[つか]わないというわけではない」. Utána két hasznos dolgot sorol fel: a szakköri értesítéseket és a távoli barátok képeit.
+
+? c4/p2 | Mi a közös célja az új szabályainak?
++ Az, hogy ő irányítsa a telefont, és ne fordítva.
+- Az, hogy minden este végigolvasson egy könyvet.
+- Az, hogy a szakköri értesítéseket se kapja meg.
+= A zárómondat foglalja össze: 「スマホに使[つか]われるのではなく、私[わたし]がスマホを使[つか]いたい」. Az elnémított értesítés, a napi két alkalom és az esti könyv mind ezt szolgálja.

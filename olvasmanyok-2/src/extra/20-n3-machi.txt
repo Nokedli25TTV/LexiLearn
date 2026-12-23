@@ -1,0 +1,175 @@
+// „A vidéki városok jövője” (n3-machi-no-mirai) kiegészítő rétege. Lektorálatlan; a formátum a tools/reading-lib.mjs
+// parseExtra-jánál.
+@text n3-machi-no-mirai
+
+// Jelentésválasztás a több jelentésű szavaknál, és pontosítás, ahol a kártya mást emel ki
+@sense * はる 8
+@sense * どう 8 | どうするか: mit kezdjenek vele
+@sense * できる 16
+@sense * すむ 14
+@sense * もどる 17
+@sense * いる 3
+@sense * つく 20
+@sense * きっかけ 48 | az, ami elindította a dolgot
+@sense * はいる 7 | 手に入る: hozzá lehet jutni
+@sense * こわす 20 | (épületet) lebont
+@sense * うごく 34 | 動き始める: megmozdul, tenni kezd valamit
+@sense * だれ 2 | だれも (tagadással): senki
+@sense c1/p5 こえ 15 | vélemény, hang (a városban)
+
+// Szókártyák: a szó, ahogy itt értjük | a jelentés, ahogy a kártyán áll
+@card まえ = 前 | előtt
+@card しょうがっこう = 小学校 | általános iskola
+@card この = この | ez a
+@card はる = 春 | tavasz
+@card かぐ = 家具 | bútor
+@card かいてん = 開店 | nyitás
+@card あつまる = 集まる | gyülekezik
+@card むかし = 昔 | régen
+@card きょうしつ = 教室 | tanterem
+@card いっぱい = いっぱい | tele
+@card なる = なる | válik vmivé
+@card じんこう = 人口 | népesség
+@card こうこう = 高校 | felső-középiskola
+@card そつぎょうする = 卒業する | iskolát, egyetemet elvégez
+@card とかい = 都会 | nagyváros
+@card でる = 出る | elmegy
+@card わかもの = 若者 | fiatal
+@card おおい = 多い | sok
+@card へる = 減る | csökken
+@card しまる = 閉まる | csukódik
+@card みせ = 店 | üzlet
+@card ふえる = 増える | sokasodik
+@card こども = 子ども | gyermek
+@card こうしゃ = 校舎 | iskolaépület
+@card どう = どう | milyen?
+@card する = する | csinál
+@card ながい = 長い | hosszú
+@card あいだ = 間 | alatt (időben)
+@card もんだい = 問題 | probléma
+@card へんか = 変化 | változás
+@card きっかけ = きっかけ | alkalom
+@card とうきょう = 東京 | Tokió
+@card ひっこす = 引っ越す | elköltözik
+@card しょくにん = 職人 | mesterember
+@card ふうふ = 夫婦 | házaspár
+@card はじめて = はじめて | először
+@card みる = 見る | lát
+@card とき = 時 | akkor
+@card ろうか = 廊下 | folyosó
+@card ゆか = 床 | padló
+@card おどろく = 驚く | meglepődik
+@card なかなか = なかなか | nemigen
+@card て = 手 | kéz
+@card はいる = 入る | belép
+@card き = 木 | fa
+@card こわす = 壊す | elront
+@card もったいない = もったいない | kár érte
+@card おもう = 思う | gondol
+@card そして = そして | és
+@card つかう = 使う | használ
+@card こと = こと | dolog
+@card まち = 町 | város
+@card ていあん = 提案 | javaslat
+@card ひと = 人 | ember
+@card うごく = 動く | mozog
+@card はたらく = 働く | dolgozik
+@card いりぐち = 入り口 | bejárat
+@card こくばん = 黒板 | iskolai tábla
+@card そのまま = そのまま | változatlanul
+@card のこす = 残す | otthagy
+@card メニュー = メニュー | menü
+@card かく = 書く | ír
+@card かつて = かつて | egykor
+@card がっこう = 学校 | iskola
+@card かよう = 通う | jár
+@card まご = 孫 | unoka
+@card じぶん = 自分 | saját maga
+@card べんきょうする = 勉強する | tanul
+@card みせる = 見せる | megmutat
+@card できる = できる | tud
+@card はなす = 話す | beszél
+@card しんぱいする = 心配する | aggódik
+@card こえ = 声 | hang
+@card ある = ある | van
+@card ちかく = 近く | közel
+@card すむ = 住む | lakik
+@card じょせい = 女性 | nő
+@card しゅうまつ = 週末 | hétvége
+@card くるま = 車 | autó
+@card みち = 道 | út
+@card あぶない = 危ない | veszélyes
+@card いう = 言う | mond
+@card ひとつ = 一つ | egy
+@card もどる = 戻る | visszatér
+@card いけん = 意見 | vélemény
+@card だから = だから | ezért
+@card まず = まず | először
+@card つづける = 続ける | folytat
+@card たいせつ = 大切 | fontos
+@card こたえる = 答える | válaszol
+@card らいげつ = 来月 | jövő hónap
+@card ちゅうがくせい = 中学生 | felső tagozatos
+@card おしえる = 教える | tanít
+@card よてい = 予定 | terv
+@card すぐに = すぐに | rögtön
+@card ゆうがた = 夕方 | késő délután
+@card だれ = だれ | ki?
+@card いる = いる | van
+@card まど = 窓 | ablak
+@card また = また | megint
+@card つく = つく | felgyullad
+@other ひ = 日 | tűz
+@other いま = 今 | nappali
+
+// Nyelvtani megjegyzések
+== c1/p2 | ～とともに: két változás együtt halad
+text: A 人口[じんこう]が減[へ]るとともに itt nem azt jelenti, hogy „valakivel együtt”. Két folyamatot köt össze: fogynak a lakók, és ezzel párhuzamosan egyre több az üres üzlet. Újságcikkekben gyakori, beszédben ritkább.
+ref: szerkezet n3-valtozas 2 | ～とともに
+ex: n3-valtozas 2 1 | 技術[ぎじゅつ]の 進歩[しんぽ]と ともに、 生活[せいかつ]も 便利[べんり]に なりました。 = A technika fejlődésével az élet is kényelmesebb lett.
+
+== c1/p2 | ～たまま: úgy maradt
+text: A 閉[し]まったままの店[みせ] olyan üzlet, amely bezárt, és azóta is zárva van. A まま a változatlanul maradó állapotot jelöli, a の pedig a főnévhez kapcsolja.
+ref: szerkezet l35 4 | ～まま
+ex: l35 4 6 | この町[まち]は昔[むかし]のままです。 = Ez a város ugyanolyan, mint régen.
+
+== c1/p4 | ～をきっかけに: innen indult el
+text: A 提案[ていあん]をきっかけに megmondja, mi adta a lökést ahhoz, hogy a városiak is tenni kezdjenek valamit. A harmadik bekezdésben a きっかけは夫婦[ふうふ]でした ugyanezt mondja ki az emberekről.
+ref: szerkezet l48 0 | ～をきっかけに
+ex: l48 0 0 | 旅行[りょこう]をきっかけに、日本語[にほんご]の勉強[べんきょう]を始[はじ]めました。 = Egy utazás hatására kezdtem japánul tanulni.
+
+== c1/p5 | ～に対[たい]して: arra adott válasz
+text: A 意見[いけん]に対[たい]して itt azt jelöli, mire irányul a válasz: Mori ezekre a véleményekre felel. Ugyanez a szerkezet két dolgot is szembeállíthat, itt nem erről van szó.
+ref: szerkezet n3-viszony 0 | ～に対[たい]して／～に対[たい]する
+ex: n3-viszony 0 0 | 先生[せんせい]に 対[たい]して 失礼[しつれい]な ことを 言[い]っては いけない。 = A tanárral szemben nem szabad udvariatlanul beszélni.
+
+// Szövegértési kérdések
+? c1/p2 | Hogyan függ össze az iskola bezárása a fiatalok elköltözésével?
++ Fogytak a lakók, így gyerek is kevesebb maradt.
+- A fiatalok azért mentek el, mert bezárt az iskola.
+- Az iskola helyére üzletek kellettek, ezért mentek el.
+= A sorrend: 「都会[とかい]へ出[で]る若者[わかもの]が多[おお]く」, ezért fogy a lakosság, és végül 「小学校[しょうがっこう]も子[こ]どもが減[へ]って閉校[へいこう]し」. Az elköltözés az ok, a bezárás a következmény.
+
+?> c1/p3 | Miért tartották kárnak Moriék az épület lebontását?
++ A padlója ma már alig kapható fából készült.
+- Gyerekkorukban ők is ebbe az iskolába jártak.
+- Drágább lett volna, mint egy új műhelyt építeni.
+= A folyosó padlójáról mondják: 「今[いま]ではなかなか手[て]に入[はい]らない木[き]です」. Ezért érezték úgy: 「壊[こわ]してしまうのはもったいないと思[おも]いました」. Ők maguk Tokióból költöztek ide.
+
+? c1/p4 | Miért jelent sokat Tanakának az átalakított épület?
++ Az unokájának is megmutathatta, hol tanult.
+- Nyolcvanévesen itt talált újra munkát magának.
+- Az ő javaslatára hagyták meg a régi táblát.
+= A saját szavai: 「孫[まご]にも、自分[じぶん]が勉強[べんきょう]した教室[きょうしつ]を見[み]せることができました」. A かつて jelzi, hogy ő maga is ide járt.
+
+? c1/p5 | Hogyan felel Mori azoknak, akik kételkednek?
++ Egyetért velük, és ezért a kitartást tartja fontosnak.
+- Azzal érvel, hogy a fiatalok már kezdenek visszatérni.
+- Megígéri, hogy hétvégente kevesebb autó lesz az úton.
+= Nem vitatkozik: 「そのとおりだと思[おも]います」. A だから ebből vonja le a tennivalót: 「まず続[つづ]けることが大切[たいせつ]なんです」.
+
+? c1/p6 | Milyen hangon zárul a cikk?
++ Óvatosan bizakodó: apró jele már van a változásnak.
+- Csalódott: az iskola ablakai este is sötétek maradnak.
+- Ünneplő: a városban végre nőni kezdett a lakosság.
+= Előbb visszafogja a várakozást: 「すぐには増[ふ]えないかもしれません」. A それでも után mégis jó hír jön: 「校舎[こうしゃ]の窓[まど]に、また明[あ]かりがつくようになりました」.

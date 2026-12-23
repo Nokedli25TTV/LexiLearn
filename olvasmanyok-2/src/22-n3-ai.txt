@@ -1,0 +1,55 @@
+// 22. szöveg, N3 párbeszéd (Olvasmányok 2.0, 2. fázis, 3. adag). Saját szöveg, lektorálatlan. A szereplők kitaláltak.
+@id n3-ai-to-watashitachi
+@format 2
+@type dialogue
+@jlpt N3
+@topic society
+@origin own
+@review none
+@title AIと私[わたし]たちの生活[せいかつ]
+@titleHu MI a mindennapokban
+@lead Két munkatárs egy tökéletesnek látszó levél fölött: mit érdemes gépre bízni, és mit nem?
+@cast 佐藤[さとう] = Szató
+@cast 木村[きむら] = Kimura
+@name 佐藤 = Szató (családnév), férfi
+@name 木村 = Kimura (családnév), nő
+@gloss AI = mesterséges intelligencia
+@gloss さっき = az imént, nemrég
+@gloss お久しぶり = régen találkoztunk (köszönés)
+@gloss 使い方 = a használat módja
+@gloss 書き直す = újraír
+@phrase んだ = magyarázó mondatzárás: tudod, ugyanis
+@phrase らしい = valakire, valamire jellemző
+@phrase ばかり = (～たばかり:) épp csak, nemrég
+@phrase とはかぎらない = nem biztos, hogy…; nem mindig
+@phrase というより = inkább, mint (nem annyira az egyik, mint a másik)
+@phrase おそれがある = fennáll a veszélye, hogy…
+@phrase べき = kell, helyénvaló (～べきだ: úgy helyes, ha…)
+@phrase じゃあ = akkor (hát)
+# c1
+p1: 昼休[ひるやす]み 、 会社[かいしゃ] の 食堂[しょくどう] で 、 佐藤[さとう] さん と 木村[きむら] さん が 話[はな]しています{はなす} 。
+= Ebédszünetben Szató és Kimura a vállalati étkezdében beszélget.
+p2 佐藤[さとう]: さっき 、 お客[きゃく]{きゃく} さん へ の メール を AI に 書[か]いてもらった{かく} んだ 。 三十秒[さんじゅうびょう]{#} で できた{できる} よ 。
+= Az imént az MI-vel írattam meg egy e-mailt az egyik ügyfélnek. Harminc másodperc alatt elkészült.
+p3 木村[きむら]: ちょっと 見[み]せて{みせる} 。 文章[ぶんしょう] は きれい だ けど 、 佐藤[さとう] さん らしくない{らしい} ね 。 しかも 、 「 お久[ひさ]しぶり です 」 って 書[か]いてある{かく} けど 、 この お客[きゃく]{きゃく} さん に は 、 先週[せんしゅう] 会[あ]った{あう} ばかり じゃない ？
+= Mutasd csak. A szöveg szép, de nem rád vall. Ráadásul azt írja: „Régen találkoztunk.” Nem épp a múlt héten találkoztál ezzel az ügyféllel?
+p4 佐藤[さとう]: あ 、 本当[ほんとう] だ 。 気[き]がつかなかった{きがつく} 。 もう 少[すこ]し で 、 そのまま 送[おく]る ところ だった よ 。
+= Ó, tényleg. Nem vettem észre. Kis híján így küldtem el.
+p5 木村[きむら]: AI の 答[こた]え が 、 いつも 正[ただ]しい と は 限[かぎ]らない{とはかぎらない} よ 。
+= Az MI válasza nem mindig helyes.
+p6 佐藤[さとう]: でも 、 それ は 使[つか]い方[かた] の 問題[もんだい] だ と 思[おも]う 。 簡単[かんたん] な 仕事[しごと] を AI に 任[まか]せれば{まかせる} 、 お客[きゃく]{きゃく} さん と 話[はな]す 時間[じかん] が 増[ふ]える んだ から 。
+= Szerintem viszont ez azon múlik, hogyan használjuk. Ha az egyszerű munkát az MI-re bízom, több időm marad az ügyfelekkel beszélni.
+p7 木村[きむら]: それ は わかる 。 でも 、 私[わたし] が 心配[しんぱい]{しんぱいする} な の は 、 間違[まちが]い と いうより{というより} 、 自分[じぶん] で 考[かんが]えなく{かんがえる} なる こと な の 。 この間[あいだ]{このあいだ} 、 弟[おとうと] は 旅行[りょこう]{りょこうする} の 感想[かんそう] まで 、 AI に 書[か]いてもらっていた{かく} の 。 行[い]った{いく} の は 自分[じぶん] な のに 、 変[へん] でしょう ？
+= Ezt értem. De én nem is annyira a hibáktól tartok, inkább attól, hogy leszokunk az önálló gondolkodásról. A napokban az öcsém még az úti élményeit is az MI-vel íratta meg. Pedig ő járt ott. Hát nem furcsa?
+p8 佐藤[さとう]: それ は 変[へん] だ ね 。 でも 、 便利[べんり] な 道具[どうぐ] を 使[つか]わない{つかう} の も 、 もったいない よ 。
+= Az furcsa. De az is kár, ha egy hasznos eszközt nem használunk.
+p9 木村[きむら]: 使[つか]うな{つかう} と は 言[い]っていない{いう} よ 。 ただ 、 頼[たよ]りすぎる{たよる} と 、 自分[じぶん] で 書[か]く 力[ちから] が 弱[よわ]く{よわい} なる おそれがある と 思[おも]う 。
+= Nem azt mondom, hogy ne használd. Csak attól tartok, hogy ha túlságosan rátámaszkodunk, gyengülhet a saját íráskészségünk.
+p10 佐藤[さとう]: なるほど 。 じゃあ 、 最初[さいしょ] の アイデア は 自分[じぶん] で 考[かんが]えて{かんがえる} 、 その あと で AI に 意見[いけん] を 聞[き]く の は どう ？
+= Értem. Akkor mit szólnál ahhoz, hogy az első ötletet magunk találjuk ki, és csak utána kérdezzük meg az MI véleményét?
+p11 木村[きむら]: いい ね 。 でも 、 最後[さいご] に 決[き]める の は 人[ひと] だ よ 。 それから 、 謝[あやま]る メール だけ は 、 最初[さいしょ] から 最後[さいご] まで 自分[じぶん] で 書[か]く べき だ と 思[おも]う 。 気持[きも]ち は 任[まか]せられない{まかせる} から 。
+= Jó ötlet. De a végén ember döntsön. És szerintem a bocsánatkérő levelet az elejétől a végéig nekünk kell megírni. Az érzéseket ugyanis nem lehet másra bízni.
+p12 佐藤[さとう]: そう だ ね 。 この メール も 、 自分[じぶん] の 言葉[ことば] で 書[か]き直[なお]す よ 。
+= Igazad van. Ezt a levelet is újraírom a saját szavaimmal.
+p13: 佐藤[さとう] さん は 、 画面[がめん] の 文章[ぶんしょう] を 消[け]しました{けす} 。 そして 、 少[すこ]し 考[かんが]えて{かんがえる} から 、 「 先週[せんしゅう] は 、 ありがとうございました{ありがとう} 」 と 書[か]き始[はじ]めました{かく} 。
+= Szató kitörölte a szöveget a képernyőről. Aztán gondolkodott egy kicsit, és így kezdte: „Köszönöm a múlt heti találkozót.”

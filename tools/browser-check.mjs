@@ -3289,55 +3289,83 @@ async function main() {
     }
   }
 
-  /* ── 3i. Az új N5-ös és N4-es szövegek (Olvasmányok 2.0, 2. fázis), a könyvtáron kívülről ── */
-  if (section('reading4', '3i. Új N5-ös és N4-es szövegek, még kiadatlanul: mobil, asztali és offline (Olvasmányok 2.0)')) {
+  /* ── 3i. Az új N5-ös, N4-es és N3-as szövegek (Olvasmányok 2.0, 2. fázis), a könyvtáron kívülről ── */
+  if (section('reading4', '3i. Új N5-ös, N4-es és N3-as szövegek, még kiadatlanul: mobil, asztali és offline (Olvasmányok 2.0)')) {
     const { indexEntry, readSources } = await import('./build-reading.mjs');
-    const { kanaText, kanjiText } = await import('../js/reading/text.js');
+    const { kanaText, kanaView, kanjiText, kanjiView } = await import('../js/reading/text.js');
     const { wordKinds } = await import('./reading-cards.mjs');
     const items = readSources(path.join(ROOT, 'olvasmanyok-2/src'));
     const IDS = items.map(x => x.t.id);
-    const QUIZ = Object.fromEntries(items.map(x => [x.t.id, Object.values(x.t.questions).flat().length]));
-    const PARAS = Object.fromEntries(items.map(x => [x.t.id, x.t.chapters[0].paras.length]));
-    const TAPS = items.flatMap(x => wordKinds(x.t)).filter(w => ['card', 'gloss', 'name'].includes(w.kind)).length; // koppintható szavak a forrás szerint
-    const DONE = IDS.map(i => `done ${QUIZ[i]}/${QUIZ[i]}`);
+    const ALL_ROWS = 6 + IDS.length; // a hat kiadott és az újak
+    const QUIZ = Object.fromEntries(items.map(x => [x.t.id, x.t.chapters.map(c => x.t.questions[c.id].length)])); // fejezetenként
+    // Koppintható szavak a forrás szerint: szókártya, szómagyarázat, név és az N3 nyelvtani elemei (@phrase)
+    const TAPS = items.flatMap(x => wordKinds(x.t).filter(w => ['card', 'gloss', 'name'].includes(w.kind) || x.t.phrases?.includes(w.lemma))).length;
+    const DONE = IDS.map(i => `done ${QUIZ[i].map(n => `${n}/${n}`).join(' ')}`);
     const openNew = textOpener(items, indexEntry);
     const flat = v => String(v || '').replace(/\s/g, '');
-    // Az olvasóban látható szöveg bekezdésenként, a forrásból számolttal összevetve
+    // Megnyitás az első fejezetnél (a félbehagyott szöveg ott nyílna, ahol abbamaradt)
+    const openFirst = (t, id, script = 'kanji') => t.P(async ([i, s]) => {
+      window.setMode('reading'); await window.openReading(i); window.setReadingScript(s);
+      while (document.querySelector('#reader-root .rd-prev')) window.readingChapter(-1);
+    }, [id, script]);
+    // Az olvasóban látható szöveg fejezetenként és bekezdésenként, a forrásból számolttal összevetve; a párbeszédben a beszélő is
     const wrongText = async (t, script) => {
       const bad = [];
       for (const { t: x } of items) {
-        await t.P(async ([i, s]) => { window.setMode('reading'); await window.openReading(i); window.setReadingScript(s); }, [x.id, script]);
+        await openFirst(t, x.id, script);
         await t.wait(150);
-        const shown = await t.P(() => Object.fromEntries([...document.querySelectorAll('#reader-root .rd-ja')].map(e => [e.closest('[id^="rd-c1-p"]')?.id, e.textContent])));
-        for (const p of x.chapters[0].paras) if (flat(shown[`rd-c1-${p.id}`]) !== flat(script === 'kana' ? kanaText(p.w, new Set()) : kanjiText(p.w))) bad.push(`${x.id} ${p.id} ${script}`);
+        const shown = Object.assign({}, ...await t.P(n => {
+          const out = [];
+          for (let k = 0; k < n; k++) {
+            if (k) window.readingChapter(1);
+            out.push(Object.fromEntries([...document.querySelectorAll('#reader-root .rd-para')].map(e => [e.id, { sp: e.querySelector('.rd-sp')?.textContent || '', all: e.querySelector('.rd-ja').textContent }])));
+          }
+          return out;
+        }, x.chapters.length));
+        for (const c of x.chapters) for (const p of c.paras) {
+          const got = shown[`rd-${c.id}-${p.id}`] || { sp: '', all: '' }, sp = p.sp ? `${script === 'kana' ? kanaView(p.sp) : kanjiView(p.sp)}：` : '';
+          if (got.sp !== sp || flat(got.all) !== flat(sp + (script === 'kana' ? kanaText(p.w, new Set()) : kanjiText(p.w)))) bad.push(`${x.id} ${c.id}/${p.id} ${script}`);
+        }
       }
       return bad;
     };
+    // Minden fejezet minden kérdése kattintva; a következő fejezetre és a végén az Elolvastam gombra is
     const answerAll = async (t, id) => {
-      await t.P(async i => { window.setMode('reading'); await window.openReading(i); }, id);
+      const results = [];
+      await openFirst(t, id);
       await t.wait(300);
-      for (let i = 0; i < QUIZ[id]; i++) await click(t, `#rd-q-${i} .rd-opt[onclick$=", 0)"]`, 100);
-      const result = await t.P(() => document.getElementById('rd-quiz-result').textContent.replace(/\s+/g, ' ').trim());
+      for (let c = 0; c < QUIZ[id].length; c++) {
+        if (c) await click(t, '#reader-root .rd-next', 300);
+        // a szövegbeli kérdés sora alapból csukott: előbb kinyitjuk
+        for (let i = 0; i < QUIZ[id][c]; i++) {
+          if (await t.P(n => document.querySelector(`#rd-iq-${n} .rd-iq-btn`)?.getAttribute('aria-expanded') === 'false', i)) await click(t, `#rd-iq-${i} .rd-iq-btn`, 80);
+          await click(t, `#rd-q-${i} .rd-opt[onclick$=", 0)"]`, 80);
+        }
+        results.push(await t.P(() => document.getElementById('rd-quiz-result').textContent.replace(/\s+/g, ' ').trim()));
+      }
       await click(t, '#reader-root .rd-done', 500);
-      return result;
+      return results;
     };
-    const states = t => t.P(ids => ids.map(i => { const x = window.appData.japanese.globalStats.reading?.texts?.[i]; return `${x?.s || '-'} ${x?.q?.c1?.l ? `${x.q.c1.l.k}/${x.q.c1.l.n}` : '-'}`; }), IDS);
+    const states = t => t.P(ids => ids.map(([i, n]) => {
+      const x = window.appData.japanese.globalStats.reading?.texts?.[i];
+      return `${x?.s || '-'} ${Array.from({ length: n }, (_, k) => { const l = x?.q?.[`c${k + 1}`]?.l; return l ? `${l.k}/${l.n}` : '-'; }).join(' ')}`;
+    }), IDS.map(i => [i, QUIZ[i].length]));
 
     const t = await openNew({ width: 393, height: 852 });
     await t.goto();
-    await check('a hat kiadott mellett a hat új a könyvtárban; mindegyiknél a teljes szöveg látszik (kandzsi és kana)', async () => {
+    await check('a hat kiadott mellett a tizenkét új a könyvtárban; mindegyiknél minden fejezet teljes szövege látszik (kandzsi és kana), a párbeszédben a beszélőkkel', async () => {
       await click(t, '#lang-pick', 300); await click(t, '.nav-lang[data-lang="japanese"]', 500);
       await click(t, '#area-pick', 300); await click(t, '.area-card[data-area="reading"]', 600);
       const rows = await t.P(ids => ({ n: document.querySelectorAll('#reading-home .rd-row').length, own: ids.map(i => document.querySelector(`[data-text="${i}"]`)?.textContent.replace(/\s+/g, ' ').trim() || 'nincs') }), IDS);
       await t.shot('03i-konyvtar');
       const bad = [...await wrongText(t, 'kana'), ...await wrongText(t, 'kanji')];
-      return { ok: IDS.length === 6 && items.every(x => !x.check.errors.length) && rows.n === 12 && items.every((x, i) => rows.own[i].includes(x.t.titleHu)) && !bad.length, detail: `${rows.n} sor; ${bad.join(', ') || 'a szöveg egyezik'}` };
+      return { ok: IDS.length === 12 && items.every(x => !x.check.errors.length) && rows.n === ALL_ROWS && items.every((x, i) => rows.own[i].includes(x.t.titleHu)) && !bad.length, detail: `${rows.n} sor; ${bad.join(', ') || 'a szöveg egyezik'}` };
     });
     await check('telefonon minden szóra koppintva a szólap a képernyőn belül, van jelentés; 水: víz (lecke nélküli kártya), 今: most, nem nappali, 立てる: beleállít, nem épít', async () => {
       const bad = [], got = {};
       let n = 0;
-      for (const id of IDS) {
-        await t.P(async i => { await window.openReading(i); window.setReadingScript('kanji'); }, id);
+      for (const id of IDS) for (let k = 0; k < QUIZ[id].length; k++) {
+        if (k) await t.P(() => window.readingChapter(1)); else await openFirst(t, id);
         await t.wait(300);
         const r = await t.P(async () => {
           const out = [];
@@ -3360,7 +3388,7 @@ async function main() {
       await t.page.keyboard.press('Escape');
       return { ok: n === TAPS && !bad.length && /víz/.test(got['水']) && /most/.test(got['今']) && !/nappali/.test(got['今']) && /beleállít/.test(got['立ててはいけません']), detail: `${n} / ${TAPS} szó; 水: ${got['水']}; 今: ${got['今']}; 立てる: ${got['立ててはいけません']}; ${bad.slice(0, 5).join(', ')}` };
     });
-    await check('végigolvasva, minden kérdés helyes (4/4, illetve 5/5) és Elolvasva mind a hatnál, újratöltés után is; a szókártyák tárolója betűre változatlan', async () => {
+    await check('végigolvasva, minden fejezet minden kérdése helyes, és Elolvasva mind a tizenkettőnél, újratöltés után is; a szókártyák tárolója betűre változatlan', async () => {
       const words = () => t.P(async () => JSON.stringify(await localforage.getItem('lexi_words')));
       const before = await words();
       const results = [];
@@ -3369,52 +3397,54 @@ async function main() {
       await t.wait(800);
       await t.reload();
       const st = await states(t);
-      return { ok: results.every((x, i) => x.startsWith(`${QUIZ[IDS[i]]} / ${QUIZ[IDS[i]]} helyes válasz`)) && st.join() === DONE.join() && (await words()) === before, detail: `${st.join('; ')}; a szókártyák változatlanok: ${(await words()) === before}` };
+      return { ok: results.every((x, i) => x.length === QUIZ[IDS[i]].length && x.every((y, k) => y.startsWith(`${QUIZ[IDS[i]][k]} / ${QUIZ[IDS[i]][k]} helyes válasz`))) && st.join() === DONE.join() && (await words()) === before, detail: `${st.join('; ')}; a szókártyák változatlanok: ${(await words()) === before}` };
     });
     await t.ctx.close();
 
-    for (const width of [360, 393, 768, 1280]) {
-      await check(`${width} px, sötét és világos, Kandzsi és Kana: a hat szöveg nyitott fordítással, szavakkal, nyelvtannal és megválaszolt kérdésekkel nem lóg ki`, async () => {
-        const w = await openNew({ width, height: width >= 768 ? 900 : 852 });
-        try {
-          await w.goto();
-          const bad = [];
-          await w.P(() => { window.setMode('reading'); if (!window.appData.japanese.practiceOptions?.reading?.tr) window.toggleReadingTr(); });
-          for (const theme of ['dark', 'light']) {
-            if ((await w.P(() => document.documentElement.getAttribute('data-theme'))) !== theme) {
-              await w.P(() => window.showScreen('profile'));
-              await click(w, '#theme-switch', 400);
-            }
-            for (const script of ['kanji', 'kana']) for (const id of IDS) {
-              await w.P(async ([i, s]) => { window.setMode('reading'); await window.openReading(i); window.setReadingScript(s); }, [id, script]);
-              await w.wait(80);
-              if (script === 'kanji') await w.shot(`03i-${theme}-${width}-${id}`);
-              await w.P(n => {
-                document.querySelectorAll('#reader-root .rd-words-btn[aria-expanded="false"], #reader-root .rd-note-btn[aria-expanded="false"]').forEach(b => b.click());
-                for (let i = 0; i < n; i++) document.querySelector(`#rd-q-${i} .rd-opt:not(:disabled)`)?.click();
-              }, QUIZ[id]);
-              await w.wait(120);
-              const o = await w.P(() => ({
-                over: document.documentElement.scrollWidth - innerWidth,
-                n: document.querySelectorAll('#reader-root .rd-ja').length, panels: document.querySelectorAll('#reader-root .rd-wrow, #reader-root .rd-note').length,
-                out: [...document.querySelectorAll('#reader-root .rd-ja, #reader-root .rd-tr, #reader-root .rd-wrow, #reader-root .rd-note, #reader-root .rd-q, #reader-root .rd-opt')]
-                  .filter(el => { const b = el.getBoundingClientRect(); return b.width > 0 && (b.left < -1 || b.right > innerWidth + 1); }).map(el => el.id || el.className)
-              }));
-              if (o.over > 1 || o.out.length || o.n !== PARAS[id] || o.panels < 20) bad.push(`${theme} ${script} ${id}: ${o.over} px, ${o.n} bekezdés, ${o.panels} sor ${o.out.join(',')}`);
-              if ((id === IDS[1] || id === IDS[4]) && script === 'kanji') { await w.P(() => document.querySelector('#rd-c1-p3 .rd-note-btn')?.scrollIntoView({ block: 'start' })); await w.shot(`03i-${theme}-${width}-panelek-${id}`); }
-            }
-            await w.P(() => { window.setReadingScript('kanji'); window.readingBack(); });
+    // A négy szélesség egymástól független oldal, ezért egyszerre futnak; az eredményük sorban íródik ki
+    const layout = async width => {
+      const w = await openNew({ width, height: width >= 768 ? 900 : 852 });
+      try {
+        await w.goto();
+        const bad = [];
+        await w.P(() => { window.setMode('reading'); if (!window.appData.japanese.practiceOptions?.reading?.tr) window.toggleReadingTr(); });
+        for (const theme of ['dark', 'light']) {
+          if ((await w.P(() => document.documentElement.getAttribute('data-theme'))) !== theme) {
+            await w.P(() => window.showScreen('profile'));
+            await click(w, '#theme-switch', 400);
           }
-          return { ok: !bad.length, detail: bad.join('; ') };
-        } finally {
-          await w.ctx.close();
+          for (const script of ['kanji', 'kana']) for (const { t: x } of items) for (const [k, ch] of x.chapters.entries()) {
+            const id = x.id;
+            if (k) await w.P(() => window.readingChapter(1)); else await openFirst(w, id, script);
+            await w.wait(80);
+            if (script === 'kanji') await w.shot(`03i-${theme}-${width}-${id}${k ? `-${ch.id}` : ''}`);
+            await w.P(n => {
+              document.querySelectorAll('#reader-root .rd-words-btn[aria-expanded="false"], #reader-root .rd-note-btn[aria-expanded="false"], #reader-root .rd-iq-btn[aria-expanded="false"]').forEach(b => b.click());
+              for (let i = 0; i < n; i++) document.querySelector(`#rd-q-${i} .rd-opt:not(:disabled)`)?.click();
+            }, QUIZ[id][k]);
+            await w.wait(120);
+            const o = await w.P(() => ({
+              over: document.documentElement.scrollWidth - innerWidth,
+              n: document.querySelectorAll('#reader-root .rd-ja').length, panels: document.querySelectorAll('#reader-root .rd-wrow, #reader-root .rd-note').length,
+              out: [...document.querySelectorAll('#reader-root .rd-ja, #reader-root .rd-tr, #reader-root .rd-wrow, #reader-root .rd-note, #reader-root .rd-q, #reader-root .rd-opt, #reader-root .rd-iq, #reader-root .rd-sp')]
+                .filter(el => { const b = el.getBoundingClientRect(); return b.width > 0 && (b.left < -1 || b.right > innerWidth + 1); }).map(el => el.id || el.className)
+            }));
+            if (o.over > 1 || o.out.length || o.n !== ch.paras.length || o.panels < 20) bad.push(`${theme} ${script} ${id} ${ch.id}: ${o.over} px, ${o.n} bekezdés, ${o.panels} sor ${o.out.join(',')}`);
+            if ((id === IDS[1] || id === IDS[4] || id === IDS[9]) && script === 'kanji') { await w.P(() => document.querySelector('#rd-c1-p3 .rd-note-btn')?.scrollIntoView({ block: 'start' })); await w.shot(`03i-${theme}-${width}-panelek-${id}`); }
+          }
+          await w.P(() => { window.setReadingScript('kanji'); window.readingBack(); });
         }
-      });
-    }
+        return { ok: !bad.length, detail: bad.join('; ') };
+      } finally {
+        await w.ctx.close();
+      }
+    };
+    const widths = [360, 393, 768, 1280].map(width => [width, layout(width).catch(e => ({ ok: false, detail: e.message }))]);
+    for (const [width, run] of widths) await check(`${width} px, sötét és világos, Kandzsi és Kana: a tizenkét szöveg minden fejezete nyitott fordítással, szavakkal, nyelvtannal és megválaszolt kérdésekkel nem lóg ki`, () => run);
 
     // Offline: külön helyi szerver, amely az új szövegeket is kiszolgálja, valódi service workerrel. A könyvtár online
-    // letölti mind a tizenkettőt, aztán a szerver leáll és a böngésző offline lesz.
-    await check('offline (service worker, leállított szerver): mind a hat új szöveg olvasható és megválaszolható; offline újratöltés után az eredmény megvan', async () => {
+    // letölti mind a tizennyolcat, aztán a szerver leáll és a böngésző offline lesz.
+    await check('offline (service worker, leállított szerver): mind a tizenkét új szöveg olvasható és megválaszolható; offline újratöltés után az eredmény megvan', async () => {
       const own = await startServer(0, {
         transform: (rel, buf) => (rel === '/reading_index.js' ? withTexts(buf.toString('utf8'), items, indexEntry) : null),
         files: new Map(items.map(x => [`/reading/${x.t.id}.json`, x.text]))
@@ -3429,7 +3459,7 @@ async function main() {
           for (const name of await caches.keys()) n += (await (await caches.open(name)).keys()).filter(r => /\/reading\/[\w-]+\.json/.test(r.url)).length;
           return n;
         });
-        for (let i = 0; i < 100 && (await cached()) < 12; i++) await o.wait(200);
+        for (let i = 0; i < 100 && (await cached()) < ALL_ROWS; i++) await o.wait(200);
         const have = await cached();
         await own.stop();
         await o.ctx.setOffline(true);
@@ -3443,7 +3473,7 @@ async function main() {
         await o.P(() => { window.setMode('reading'); window.showScreen('home'); });
         await o.wait(300);
         await o.shot('03i-offline');
-        return { ok: sw.controlled && have === 12 && !wrong.length && st.join() === DONE.join(), detail: `service worker: ${sw.controlled}; ${have} szöveg letöltve; ${wrong.join(', ') || 'a szöveg egyezik'}; ${st.join('; ')}` };
+        return { ok: sw.controlled && have === ALL_ROWS && !wrong.length && st.join() === DONE.join(), detail: `service worker: ${sw.controlled}; ${have} szöveg letöltve; ${wrong.join(', ') || 'a szöveg egyezik'}; ${st.join('; ')}` };
       } finally {
         await o.ctx.close();
         await own.stop().catch(() => {});

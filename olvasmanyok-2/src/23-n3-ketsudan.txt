@@ -1,0 +1,54 @@
+// 23. szöveg, N3 folytatásos történet, 3 fejezet (Olvasmányok 2.0, 2. fázis, 3. adag). Saját szöveg, lektorálatlan.
+@id n3-chiisana-ketsudan
+@format 2
+@type serial
+@jlpt N3
+@topic daily
+@origin own
+@review none
+@title 小[ちい]さな決断[けつだん]
+@titleHu Egy apró döntés
+@lead Egy csörgő telefon, egy régi bicikli és öt év hallgatás.
+@name 健一 = Kenicsi (férfinév)
+@gloss なる = (鳴る) megszólal, csörög
+@gloss なくなる = (亡くなる) meghal
+@gloss お前 = te (nagyon közvetlen, férfiak között)
+@gloss 今 = most
+@gloss タイヤ = gumiabroncs
+@gloss 日 = nap
+@gloss もしもし = halló (telefonban)
+@gloss 兄さん = bátyám (megszólítás)
+@phrase という = hogy…, amely szerint… (a tartalmát vezeti be)
+@phrase まま = úgy, ahogy van (változatlan állapotban)
+@phrase だろう = valószínűleg, nyilván
+@phrase ばかり = csak, folyton csak
+@phrase ため = valaki kedvéért, számára
+@phrase それなのに = és mégis, ennek ellenére
+@phrase たびに = valahányszor
+@phrase それでも = mégis, ennek ellenére
+@phrase ではない = nem (az)
+@phrase ようなきがする = az az érzésem, hogy…
+@phrase んだ = magyarázó mondatzárás: tudod, ugyanis
+# c1 | 出[で]なかった電話[でんわ] | A fel nem vett hívás
+p1: 日曜日[にちようび] の 朝[あさ] 、 健一[けんいち] の スマホ が 鳴[な]った{なる} 。 画面[がめん] に は 「 兄[あに] 」 と いう{という} 字[じ] が 出[で]ていた{でる} 。 健一[けんいち] は 画面[がめん] を 見[み]つめた{みつめる} まま 、 動[うご]けなかった{うごく} 。 やがて 電話[でんわ] は 切[き]れ{きれる} 、 部屋[へや] に は 時計[とけい] の 音[おと] だけ が 残[のこ]った{のこる} 。
+= Vasárnap reggel megszólalt Kenicsi telefonja. A kijelzőn egyetlen szó állt: „bátyám”. Kenicsi csak nézte a képernyőt, és nem bírt megmozdulni. Aztán a telefon elhallgatott, és a szobában csak az óra ketyegése maradt.
+p2: 兄[あに] と は 、 五年[ごねん]{#} も 話[はな]していない{はなす} 。 父[ちち] が 亡[な]くなった{なくなる} 後[あと] 、 家[いえ] を 売[う]る か どう か で けんか を した{する} 。 「 お前[まえ] に は 関係[かんけい] ない 」 と 言[い]った{いう} の が どちら だった の か 、 今[いま] で は もう 覚[おぼ]えていない{おぼえる} 。
+= A bátyjával öt éve nem beszélt. Az apjuk halála után összevesztek azon, eladják-e a házat. „Semmi közöd hozzá.” Hogy ezt melyikük mondta, arra ma már nem emlékszik.
+p3: 「 大事[だいじ] な 用[よう]なら{よう} 、 また かけてくる{かける} だろう 。 」 健一[けんいち] は 、 声[こえ] に 出[だ]して{だす} 言[い]ってみた{いう} 。 しかし 、 昼[ひる] を 過[す]ぎて{すぎる} も 、 気持[きも]ち は 落[お]ち着[つ]かなかった{おちつく} 。 電話[でんわ] も 、 もう 鳴[な]らなかった{なる} 。
+= „Ha fontos, majd hív újra.” Kenicsi ezt hangosan is kimondta. De elmúlt dél, és ő még mindig nem nyugodott meg. A telefon sem szólalt meg többé.
+# c2 | 古[ふる]い自転車[じてんしゃ] | A régi bicikli
+p1: 午後[ごご] 、 健一[けんいち] は 物置[ものおき] を 片[かた]づけ始[はじ]めた{かたづける} 。 何[なに] か していない{する} と 、 電話[でんわ] の こと ばかり 考[かんが]えてしまう{かんがえる} から だ 。 大[おお]きな 箱[はこ] を 動[うご]かす と 、 後[うし]ろ から 青[あお]い 自転車[じてんしゃ] が 出[で]てきた{でる} 。
+= Délután Kenicsi nekiállt rendet rakni a lomtárban. Ha nem csinált valamit, folyton csak a híváson járt az esze. Amikor arrébb tolt egy nagy dobozt, előkerült mögüle egy kék bicikli.
+p2: 中学生[ちゅうがくせい] の 時[とき] 、 新[あたら]しい の を 買[か]ってもらえなかった{かう} 健一[けんいち] の ため に 、 兄[あに] が 自分[じぶん] の 自転車[じてんしゃ] を 直[なお]してくれた{なおす} もの だ 。 青[あお]い 色[いろ] も 、 兄[あに] が 塗[ぬ]ってくれた{ぬる} 。 顔[かお] に まで 青[あお]い ペンキ を つけて{つける} 笑[わら]っていた{わらう} 兄[あに] の 姿[すがた] を 、 健一[けんいち] は 急[きゅう]に 思[おも]い出[だ]した{おもいだす} 。
+= Felső tagozatos korában nem kapott új biciklit, ezért a bátyja a sajátját javította meg neki. A kék színt is ő festette rá. Kenicsi egyszer csak maga előtt látta a bátyját, ahogy kék festékkel az arcán nevet.
+p3: タイヤ の 空気[くうき] は 抜[ぬ]け{ぬける} 、 もう 走[はし]れない{はしる} 。 それなのに 、 引[ひ]っ越[こ]し の たびに 、 この 自転車[じてんしゃ] だけ は 捨[す]てられなかった{すてる} 。 その 理由[りゆう] を 、 健一[けんいち] は 今[いま] まで 考[かんが]えよう{かんがえる} と しなかった{する} 。
+= A gumijából kiment a levegő, menni már nem lehet vele. Mégis, akárhányszor költözött, ezt az egyet sosem tudta kidobni. Hogy miért, azon Kenicsi eddig nem volt hajlandó gondolkodni.
+# c3 | 返事[へんじ] | Válasz
+p1: 夕方[ゆうがた] 、 健一[けんいち] は もう一度[いちど]{もういちど} スマホ を 手[て] に 取[と]った{とる} 。 何[なに] を 言[い]えば{いう} いい の か 、 まだ わからない{わかる} 。 謝[あやま]る の は 自分[じぶん] ではない と いう{という} 気持[きも]ち も 残[のこ]っている{のこる} 。 それでも 、 何[なに] も しなければ{する} 、 また 五年[ごねん]{#} 、 同[おな]じ 日[ひ] が 続[つづ]く ような気[き]がした{ようなきがする} 。
+= Késő délután Kenicsi újra kézbe vette a telefont. Még mindig nem tudja, mit mondjon. Az az érzés is megmaradt benne, hogy nem neki kell bocsánatot kérnie. Mégis úgy érezte, ha nem tesz semmit, megint öt év telik el ugyanilyen napokkal.
+p2: 健一[けんいち] は 「 兄[あに] 」 の 字[じ] を 押[お]した{おす} 。 「 もしもし 。 」 思[おも]っていた{おもう} より 、 父[ちち] に 似[に]た{にる} 声[こえ] だった 。 「 朝[あさ] 、 電話[でんわ] くれた{くれる} ？ 」 「 ああ 。 別[べつ]に 、 用[よう] は ない んだ 。 」 兄[あに] は 少[すこ]し 黙[だま]った{だまる} 。 「 今日[きょう] 、 お前[まえ] の 誕生日[たんじょうび] だろう 。 」
+= Kenicsi megnyomta a „bátyám” szót. „Halló.” A hang jobban hasonlított az apjukéra, mint várta. „Reggel te kerestél?” „Igen. Semmi különös.” A bátyja hallgatott egy kicsit. „Ma van a születésnapod, nem?”
+p3: 健一[けんいち] は 壁[かべ] の カレンダー を 見[み]た{みる} 。 そう だった 。 自分[じぶん] で も 忘[わす]れていた{わすれる} 。
+= Kenicsi a fali naptárra nézett. Tényleg. Ő maga is elfelejtette.
+p4: 「 兄[にい]さん 。 」 健一[けんいち] は 物置[ものおき] の ドア を 見[み]ながら{みる} 言[い]った{いう} 。 「 あの 自転車[じてんしゃ] 、 まだ 直[なお]せる{なおす} かな 。 」 電話[でんわ] の 向[む]こう で 、 兄[あに] が 笑[わら]った{わらう} の が わかった{わかる} 。
+= „Bátyám.” Kenicsi a lomtár ajtaját nézte, miközben kimondta. „Azt a biciklit… meg lehet még javítani?” Érezte, hogy a vonal túlsó végén a bátyja elmosolyodik.

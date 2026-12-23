@@ -36,11 +36,21 @@ egyesítő kártyává tenni (ahogy az いか: 以下 és 烏賊), és meg kell 
 | 日 | ひ | nap | 火, tűz |
 | 紙 | かみ | papír | 髪, haj |
 | 立てる | たてる | állít, beleállít | 建てる, (fel)épít; a kártya a két igét már egyesíti, de a leckei jelentés csak az építés |
+| 鳴る | なる | megszólal, csörög | なる (成る), válik valamivé |
 
 ## Az N3-as szövegekhez hiányzó szavak
 
-SNS, AI, 投稿 (とうこう), コメント, 住民 (じゅうみん), 支援 (しえん), 世代 (せだい), 転職 (てんしょく), 在宅 (ざいたく), 決断 (けつだん). Az N3-as adag
-előtt újra ellenőrizendő; a szövegekben addig szómagyarázatot kapnak.
+A hat N3-as szöveg elkészült (`docs/OLVASMANYOK-ATNEZES-N3.md`). Ezeknek nincs kártyájuk, ezért szómagyarázattal állnak bennük, és a
+fedettségben ismeretlennek számítanak:
+
+- hétköznapi szavak: さっき (az imént), 案内 (あんない, tájékoztató), 明かり (あかり, fény), 地元 (じもと, helyi), 工房 (こうぼう, műhely), カフェ,
+  タイヤ, SNS, AI, いいね (tetszik jelölés), ため息をつく (ためいきをつく, sóhajt), 生まれ変わる (うまれかわる, átalakul), 閉校する (へいこうする,
+  iskola bezár), 書き直す (かきなおす, újraír), 何度 (なんど, hányszor);
+- megszólítás és köszönés: もしもし, お久しぶり (おひさしぶり), お前 (おまえ), 兄さん (にいさん), そのとおり;
+- az igetőből és a 方 utótagból képzett szavak: 働き方, 作り方, 使い方. Ezek inkább nyelvtan (～かた), mint külön szó.
+
+A tervezéskor listázott, de végül egyik szövegben sem szereplő szavak: 投稿 (とうこう), コメント, 住民 (じゅうみん), 支援 (しえん), 世代
+(せだい), 転職 (てんしょく), 在宅 (ざいたく). A 決断 (けつだん) csak az egyik szöveg címében áll.
 
 ## Mit érint a bevitel
 

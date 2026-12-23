@@ -1,0 +1,35 @@
+// 18. szöveg, N3 ismertető (Olvasmányok 2.0, 2. fázis, 3. adag). Saját szöveg, lektorálatlan.
+// A tényállítások forrásai: docs/OLVASMANYOK-ATNEZES-N3.md. Az élelmiszercég kitalált.
+@id n3-nihon-no-hatarakikata
+@format 2
+@type article
+@jlpt N3
+@topic work
+@origin own
+@review none
+@title 日本[にほん]の働[はたら]き方[かた]
+@titleHu Munkakultúra Japánban
+@lead Miért nehéz elindulni haza, ha a főnök még bent van? És mi történik, ha hatkor lekapcsolják a villanyt?
+@gloss 働き方 = a munkavégzés módja
+@gloss 日 = nap
+@gloss 今 = most
+@phrase そのため = emiatt, ezért
+@phrase という = hogy…, amely szerint… (a tartalmát vezeti be)
+@phrase うちに = miközben, idővel (valaminek a során)
+@phrase いっぽう = másfelől, ugyanakkor
+@phrase わけではない = nem egészen így van, nem mondható, hogy…
+@phrase につれて = ahogy (az egyik változik, úgy a másik is)
+@phrase かもしれない = talán, lehet, hogy…
+# c1
+p1: 「 まだ 上司[じょうし] が 残[のこ]っている{のこる} ので 、 帰[かえ]れません{かえる} 。 」 以前[いぜん] 、 日本[にほん] の 会社[かいしゃ] で は 、 こんな 言葉[ことば] が よく{よい} 聞[き]かれました{きく} 。 自分[じぶん] の 仕事[しごと] が 終[お]わっていて{おわる} も 、 周[まわ]り の 人[ひと] が 働[はたら]いている{はたらく} と 、 先[さき]に 帰[かえ]りにくい{かえる} と 感[かん]じる 人[ひと] が 多[おお]かった{おおい} の です 。
+= „A főnököm még bent van, ezért nem mehetek haza.” Régebben gyakran lehetett ilyet hallani a japán cégeknél. Sokan akkor is nehezen indultak el elsőként, ha a saját munkájukkal már végeztek, de a többiek még dolgoztak.
+p2: 長[なが]い 時間[じかん] 働[はたら]く 人[ひと] は 、 「 まじめ な 人[ひと] 」 だ と 思[おも]われる{おもう} こと も ありました{ある} 。 しかし 、 疲[つか]れ が たまれば{たまる} 、 仕事[しごと] の ミス も 増[ふ]えます{ふえる} 。 家族[かぞく] と 過[す]ごす 時間[じかん] も 少[すく]なく{すくない} なります{なる} 。 そのため 、 新[あたら]しい 働[はたら]き方[かた] を 考[かんが]えよう{かんがえる} と いう{という} 声[こえ] が 、 少[すこ]し ずつ 広[ひろ]がってきました{ひろがる} 。
+= Aki sokáig dolgozott, arról könnyen azt gondolták, hogy szorgalmas. Csakhogy ha gyűlik a fáradtság, a munkában is több a hiba. A családra is kevesebb idő jut. Ezért lassan egyre többen mondták, hogy újfajta munkamódra van szükség.
+p3: たとえば 、 こんな 食品[しょくひん] 会社[かいしゃ] が あります{ある} 。 水曜日[すいようび] を 「 残業[ざんぎょう] を しない{する} 日[ひ] 」 と 決[き]め{きめる} 、 六時[ろくじ]{#} に なる と 、 会社[かいしゃ] の 電気[でんき] を 消[け]す の です 。 はじめ は 、 「 仕事[しごと] が 終[お]わらない{おわる} 」 と 反対[はんたい]する{はんたい} 社員[しゃいん] も いました{いる} 。 ところが 、 会議[かいぎ] を 短[みじか]く{みじかい} したり{する} 、 必要[ひつよう] の ない 書類[しょるい] を 減[へ]らしたり{へらす} する うちに 、 ほとんど の 社員[しゃいん] が 六時[ろくじ]{#} に 帰[かえ]れるようになりました{かえる} 。
+= Van például egy ilyen élelmiszercég. A szerdát túlóramentes nappá tették, és hatkor lekapcsolják a villanyt az irodában. Eleinte volt, aki tiltakozott: „Nem készülünk el a munkával.” Aztán rövidebbre fogták az értekezleteket, elhagyták a fölösleges iratokat, és idővel szinte minden munkatárs haza tudott menni hatkor.
+p4: 家[いえ] で 働[はたら]く 日[ひ] を 選[えら]べる{えらぶ} 会社[かいしゃ] も あります{ある} 。 通勤[つうきん] が ない ので 、 子[こ]ども と 朝[あさ]ごはん を 食[た]べられるようになった{たべる} と 喜[よろこ]ぶ 人[ひと] も います{いる} 。 一方[いっぽう] で 、 「 家[いえ] で は 、 仕事[しごと] と 休[やす]み の 区別[くべつ] が 難[むずか]しい 」 「 同僚[どうりょう] に 相談[そうだん]しにくい{そうだんする} 」 と 感[かん]じる 人[ひと] も います{いる} 。 新[あたら]しい 働[はたら]き方[かた] が 、 すべて の 人[ひと] に 合[あ]う わけではない の です 。
+= Olyan cég is van, ahol lehet otthoni munkanapot választani. Van, aki örül, hogy mivel nem kell bejárnia, együtt reggelizhet a gyerekével. Más viszont úgy érzi, otthon nehéz különválasztani a munkát és a pihenést, vagy nehezebb megbeszélni valamit a kollégákkal. Az új munkamód tehát nem mindenkinek való.
+p5: 働[はたら]き方[かた] が 変[か]わる に つれて{につれて} 、 「 いい 社員[しゃいん] 」 の 意味[いみ] も 変[か]わってきました{かわる} 。 あの 食品[しょくひん] 会社[かいしゃ] の 社長[しゃちょう] は 、 社員[しゃいん] に こんな 話[はなし] を する そうです 。 「 長[なが]く{ながい} 会社[かいしゃ] に いる こと と 、 いい 仕事[しごと] を する こと は 、 同[おな]じ ではありません 。 早[はや]く{はやい} 帰[かえ]った{かえる} 社員[しゃいん] が 、 次[つぎ] の 朝[あさ] 、 新[あたら]しい アイデア を 持[も]ってきてくれる{もつ} こと も ある んです よ 。 」
+= Ahogy változik a munka módja, úgy változik az is, ki számít jó munkatársnak. Annak az élelmiszercégnek az igazgatója állítólag ezt mondja a dolgozóinak: „Sokáig bent lenni és jól dolgozni nem ugyanaz. Előfordul, hogy aki korán hazament, másnap reggel új ötlettel érkezik.”
+p6: 今[いま] で も 、 上司[じょうし] より 先[さき]に 帰[かえ]りにくい{かえる} と いう{という} 人[ひと] は います{いる} 。 制度[せいど] は 一日[いちにち]{#} で 変[か]わって{かわる} も 、 人[ひと] の 気持[きも]ち が 変[か]わる に は 、 もっと 長[なが]い 時間[じかん] が かかります{かかる} 。 水曜日[すいようび] の 六時[ろくじ]{#} に 消[き]える 電気[でんき] は 、 その 変化[へんか] の 小[ちい]さな 印[しるし] な の かもしれません{かもしれない} 。
+= Ma is van, aki nehezen megy haza a főnöke előtt. A szabályok akár egy nap alatt megváltozhatnak, az emberek érzéseihez ennél sokkal több idő kell. A szerdánként hatkor kialvó villany talán ennek a változásnak az apró jele.

@@ -1,0 +1,44 @@
+// 19. szöveg, N3 napló (Olvasmányok 2.0, 2. fázis, 3. adag). Saját szöveg, lektorálatlan.
+@id n3-sns-to-wakamono
+@format 2
+@type diary
+@jlpt N3
+@topic society
+@origin own
+@review none
+@title SNSと若者[わかもの]
+@titleHu Közösségi média és fiatalok
+@lead Egy egyetemista egy hónapra leteszi a közösségi oldalakat, és feljegyzi, mi változik.
+@name まい = Mai (női név), a naplóíró barátja
+@gloss SNS = közösségi média, közösségi oldalak
+@gloss 何度 = hányszor; 何度も: újra meg újra
+@gloss いいね = „tetszik” jelölés
+@phrase かもしれない = talán, lehet, hogy…
+@phrase ずにはいられない = nem tudom megállni, hogy ne…
+@phrase それなのに = és mégis, ennek ellenére
+@phrase ようなきがする = az az érzésem, hogy…
+@phrase だろう = valószínűleg, nyilván
+@phrase からといって = csak azért, mert… (még nem következik belőle)
+@phrase わけではない = nem egészen így van, nem mondható, hogy…
+@phrase という = hogy…, amely szerint… (a tartalmát vezeti be)
+@phrase ではない = nem (az)
+# c1 | 十月[じゅうがつ]一日[ついたち] | Október 1.
+p1: 今日[きょう] から 一[いっ]か月[げつ]{#} 、 SNS を 見[み]ない{みる} こと に した{する} 。 スマホ の アプリ も 消[け]した{けす} 。 きっかけ は 、 昨日[きのう] の 夜[よる] の こと だ 。 寝[ね]る 前[まえ] に 五分[ごふん]{#} だけ 見[み]る つもり だった のに 、 気[き]がついたら{きがつく} 二時[にじ]{#} を 過[す]ぎていた{すぎる} 。 しかも 、 何[なに] を 見[み]た{みる} の か 、 ほとんど 覚[おぼ]えていなかった{おぼえる} 。
+= Mától egy hónapig nem nézek közösségi oldalakat. Az alkalmazásokat is letöröltem a telefonomról. A tegnap este adta meg a lökést. Lefekvés előtt csak öt percre akartam ránézni, és mire feleszméltem, már hajnali kettő is elmúlt. Ráadásul szinte semmire sem emlékeztem abból, amit láttam.
+p2: 友[とも]だち の まい に 話[はな]す と 、 「 三日[みっか] も 続[つづ]かない{つづく} よ 」 と 笑[わら]われた{わらう} 。 そう かもしれない 。 でも 、 やってみなければ{やる} 、 わからない{わかる} 。
+= Amikor elmondtam a barátomnak, Mainak, kinevetett: „Három napig sem bírod.” Lehet, hogy így lesz. De amíg meg nem próbálom, nem derül ki.
+# c2 | 十月[じゅうがつ]四日[よっか] | Október 4.
+p1: 電車[でんしゃ] の 中[なか] で 、 手[て] が 何度[なんど] も ポケット の スマホ に 伸[の]びる 。 見[み]る もの は 何[なに] も ない のに 、 画面[がめん] を 見[み]ず{みる} に は いられない{ずにはいられない} 。 そんな 自分[じぶん] が 、 少[すこ]し 怖[こわ]く{こわい} なった{なる} 。
+= A vonaton a kezem újra meg újra a zsebemben lévő telefon után nyúl. Nincs is mit néznem rajta, mégsem tudom megállni, hogy rá ne pillantsak a képernyőre. Kicsit megijedtem magamtól.
+p2: サークル の 集[あつ]まり の 時間[じかん] が 変[か]わった{かわる} の を 、 私[わたし] だけ が 知[し]らなかった{しる} 。 連絡[れんらく] は 、 いつも SNS で 来[く]る から だ 。 だれ も 悪[わる]くない{わるい} 。 それなのに 、 自分[じぶん] だけ 仲間[なかま] に 入[い]れてもらえなかった{いれる} ような気[き]がした{ようなきがする} 。
+= Megváltozott a szakkör összejövetelének az időpontja, és egyedül én nem tudtam róla. Az értesítés ugyanis mindig a közösségi oldalon érkezik. Senki sem hibás. Mégis úgy éreztem, mintha csak engem nem vettek volna be a társaságba.
+# c3 | 十月[じゅうがつ]十五日[じゅうごにち] | Október 15.
+p1: 駅[えき] で 雨[あめ] が やむ の を 待[ま]っていたら{まつ} 、 隣[となり] の おばあさん に 話[はな]しかけられた{はなしかける} 。 孫[まご] が 遠[とお]く{とおい} の 大学[だいがく] に 入[はい]って{はいる} 、 さびしい と いう{という} 話[はなし] だった 。 前[まえ] の 私[わたし]なら{わたし} 、 スマホ を 見[み]つめていて{みつめる} 、 隣[となり] に 人[ひと] が いる こと に も 気[き]がつかなかった{きがつく} だろう 。
+= Az állomáson vártam, hogy elálljon az eső, amikor megszólított egy mellettem álló idős asszony. Arról beszélt, hogy az unokája egy távoli egyetemre ment, és hiányzik neki. A régi énem biztosan a telefonját bámulta volna, és azt sem veszi észre, hogy van mellette valaki.
+p2: 夜[よる] 、 まい が 電話[でんわ] を くれた{くれる} 。 メッセージ を 書[か]く かわりに 、 声[こえ] を 聞[き]きながら{きく} 、 一時間[いちじかん]{#} も 話[はな]した{はなす} 。 「 いいね 」 を 百回[ひゃっかい]{#} もらう より 、 ずっと うれしかった{うれしい} 。
+= Este felhívott Mai. Üzenetek helyett egymás hangját hallgatva beszélgettünk, egy teljes órán át. Sokkal jobban örültem neki, mint száz „tetszik” jelölésnek.
+# c4 | 十月[じゅうがつ]三十一日[さんじゅういちにち] | Október 31.
+p1: 約束[やくそく]{やくそくする} の 一[いっ]か月[げつ]{#} が 終[お]わった{おわる} 。 SNS が なくて{ない} も 平気[へいき] に なった{なる} から と いって{からといって} 、 もう 使[つか]わない{つかう} と いう{という} わけではない 。 サークル の 連絡[れんらく] に は 必要[ひつよう] だ し 、 遠[とお]く{とおい} の 友[とも]だち の 写真[しゃしん] を 見[み]る の も 楽[たの]しい 。
+= Letelt az egy hónap, amit megfogadtam. Attól, hogy már jól megvagyok közösségi oldalak nélkül, még nem mondok le róluk. A szakkör értesítéseihez szükségem van rájuk, és a távol élő barátaim képeit is jó nézni.
+p2: アプリ を もう一度[いちど]{もういちど} 入[い]れた{いれる} が 、 お知[し]らせ の 音[おと] は 消[け]した{けす} 。 見[み]る の は 、 一日[いちにち]{#} に 二回[にかい]{#} だけ に する 。 寝[ね]る 前[まえ] は 、 スマホ を かばん に 入[い]れて{いれる} 、 本[ほん] を 読[よ]む つもり だ 。 スマホ に 使[つか]われる{つかう} の ではなく{ではない} 、 私[わたし] が スマホ を 使[つか]いたい{つかう} 。
+= Újra feltettem az alkalmazást, de az értesítések hangját kikapcsoltam. Naponta csak kétszer nézem meg. Lefekvés előtt a telefont a táskámba teszem, és könyvet olvasok. Nem azt akarom, hogy a telefon használjon engem, hanem hogy én használjam a telefont.
