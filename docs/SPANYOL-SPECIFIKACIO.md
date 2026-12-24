@@ -186,6 +186,21 @@ A spanyolról magyarra kérdező irány a mostani `js/core/answer.js` szerint m�
 kapnak helyet, a japán és az angol ág érintése nélkül. „Létező alaknak” az számít, ami a szólistában vagy a ragozó által előállított
 alakok közt szerepel. Az „Elírás volt, tudtam” gomb megmarad az ismétlésnél.
 
+**Kiegészítés a 2. fázisban** (`checkSpanish`, `spanishVerdict`). Ezekre a táblázat nem tért ki:
+
+| Eset | Eredmény |
+|---|---|
+| nőnemű pár vagy a melléknév nőnemű alakja (la médica, alta) | jó: „Helyes, ez a nőnemű alak.” |
+| határozatlan névelő jó nemmel (una habitación) | jó, jelzéssel |
+| fölösleges névelő (la Hungría) | jó, jelzéssel |
+| többes szám (las habitaciones) | rossz: „Ez a többes szám. Egyes számban: la habitación.” |
+| ragozott alak a főnévi igenév helyett (trabaja) | rossz: „Ez ragozott alak. A szótári alak: trabajar.” |
+| több beírt alak vesszővel | akkor jó, ha mindegyik jó; két névelőt nem lehet végigpróbálni |
+| két- és hárombetűs szó | nincs elírástűrés (sol, sal) |
+
+Másik létező szó az is, ami egy kézi jegyzékben áll: a tanult szavaktól egy betűben vagy ékezetben eltérő gyakori szavak, a jelentésükkel
+(ano, pero, papa, cosa). Így a hibajelzés azt is megmondja, mit írt be a tanuló.
+
 ### Igeragozó
 
 | Igeidő, forma | Személyek | Terjedelem | Hét |
@@ -326,6 +341,10 @@ kell tesztelni. Később érdemes megnézni: ha már nincs használatban a spany
 | Kockázat | nem hivatalos szolgáltatás, bármikor megszűnhet | nagyobb tárhely, külön gyorsítótár |
 
 - Indulás: online hang, **`es-ES`** kóddal. A rövid `es` amerikai kiejtést ad, ez ellentmondana az IPA-nak.
+  Méréssel is igazolva (2026-12-24): `es` kóddal a casa és a caza sziszegője 0,2 dB-re azonos, `es-ES` kóddal a cocer és a coser közt
+  19 dB a különbség, vagyis a c/z külön hang.
+- Tartaléknak a készülék hangja is csak `es-ES` lehet. Ha csak mexikói vagy amerikai van, az app inkább nem szól, és kiírja, hogy a
+  kiejtés most nem érhető el: a hang ne mondjon mást, mint amit az IPA jelöl.
 - A hallásfeladatok szövege mondatokra bontva készül, mondatonként legfeljebb 180 jellel. Így később saját hanganyagra cserélhető.
 - Ha nem szól semmi, a feladat nem számít hibának: „A hang most nem érhető el. A feladat később is megcsinálható.”
 - A szöveg csak válasz után jelenik meg. Lassú lejátszás van, az első hallgatás rendes tempójú.
@@ -416,7 +435,7 @@ készül. Ezen derül ki a lecke formájának és a tempónak a hibája, amikor 
 | 0. Audit és specifikáció | ez a három dokumentum | **kész:** a felhasználó jóváhagyta, a D1–D7 eldőlt (2026-12-24) |
 | 1a. Átalakítás | egyetlen módlista; a tároló paraméterezése; az „ami nem angol, az japán” elágazások rendezése | nincs látható változás, minden meglévő teszt sikeres; **elkészült**, az eredménye lent |
 | 1b. Nyelvi alap | spanyol adatkör, rejtett nyelvválasztó, mentés, szinkron, fiókok | a vegyes verziójú és a fióktesztek sikeresek; **elkészült**, az eredménye lent |
-| 2. Szókincs és ismétlés | az első két hét 144 szava, válaszellenőrzés, fordított kártya, hang | a napi adag, a gyakorlás és az ismétlés végigmegy két eszközön |
+| 2. Szókincs és ismétlés | az első két hét 144 szava, válaszellenőrzés, fordított kártya, hang | a napi adag, a gyakorlás és az ismétlés végigmegy két eszközön; **folyamatban**, a részei lent |
 | 3. Nyelvtan és ragozó | ragozómotor, nyelvtani modul, mondatépítés, hiányos mondatok | minden alak egyezik az átnézett listával |
 | 4a. Próbahét | az 1. hét hat leckéje és ellenőrzője teljes formában, az úttal | a felhasználó végigtanulta, és a formát elfogadta |
 | 4b. Tananyag | a többi hét, adagonként | minden adag átment a 15. pont kapuján |
@@ -490,6 +509,32 @@ A felhasználó 2026-12-24-én az 1a elkészülte után hagyta jóvá: a kód me
   offline tanulás, visszaállító lap. Valódi Google-fiókkal nem próbáltuk; ez kiadás előtti feladat.
 - **Visszatöltés:** ha a mentésben vagy az eszközön van spanyol haladás, az app előbb kiírja, mely nyelveket cseréli le, és rákérdez.
   A többi esetben a visszatöltés a régi, kérdés nélküli.
+
+### A 2. fázis határai
+
+A felhasználó 2026-12-24-én az 1b elkészülte után hagyta jóvá. A spanyol az egész fázis alatt rejtve marad, és egyetlen része sem kerül a
+`main` ágba vagy éles kiadásba; a spanyol kiadásához külön engedély kell.
+
+| Benne van | Nincs benne |
+|---|---|
+| az első két hét 144 szava (1–12. lecke szókincse) | a leckék szövege, párbeszéde, nyelvtana, heti ellenőrzője |
+| spanyol válaszellenőrzés, hibajelzésekkel | igeragozó, nyelvtani gyakorló, mondatépítés |
+| magyar → spanyol fordított kártya, naponta legfeljebb 8 új | saját szó felvétele és importálása spanyolul |
+| spanyolországi (`es-ES`) online hang | saját hanganyag, beszédmodul |
+| a meglévő gyakorlótípusok és az ismétlés spanyol szavakkal | az FSRS képletei, a japán és angol adatok és haladás |
+
+A fázis öt részben készül, mindegyik után teljes tesztelés és leírásfrissítés:
+
+| Rész | Tartalom | Állapot |
+|---|---|---|
+| 1 | válaszellenőrzés és `es-ES` hang, szavak és felület nélkül | **kész** |
+| 2 | a 144 szó, az építője és a gépi ellenőrzője, átnézési jegyzőkönyv | következik |
+| 3 | a szavak az appban: letöltés, offline, lista, napi adag, gyakorlás, ismétlés | |
+| 4 | fordított kártyák | |
+| 5 | végigjátszás két eszközön, mobil és asztali próba, teljes regresszió | |
+
+Az 1. rész tiszta logika: a `checkSpanish` és a `spanishVerdict` elkészült és tesztelt, de képernyőhöz még nincs kötve (3. rész). A japán és az
+angol válaszellenőrzés kódja nem változott, a japán és az angol kiejtés kérése betűre a régi.
 
 Minden fázis a `claude/exciting-hawking-7acai1` ágon, kisebb, önmagukban működő commitokban halad. Merge és kiadás csak külön jóváhagyással.
 

@@ -3,6 +3,8 @@
 // elütés döntsön arról, hogy tudtad-e: a kis- és nagybetű, az ékezet, az írásjel, a névelő és a zárójeles
 // megjegyzés nem számít, több jelentésből (vessző, perjel, pontosvessző) egy is elég, és a hossztól függően
 // egy-két betű elírás belefér. Japán válasznál kana, kandzsi és romaji is jó, a hosszú magánhangzó mindegy.
+// Spanyolul (magyar → spanyol) más a szabály: ott az ékezet, az ñ és a névelő a szó része, ezért külön függvény dönt, és
+// mindig megmondja, mi volt az eltérés (checkSpanish, spanishVerdict; docs/SPANYOL-SPECIFIKACIO.md, 7. pont).
 import { romajiToHiragana } from './romaji.js';
 
 const ARTICLES = { hu: ['a', 'az', 'egy'], en: ['a', 'an', 'the', 'to'] };
@@ -120,4 +122,143 @@ function checkJapanese(input, { kana, writing, romaji } = {}) {
   return { ok: false, exact: false };
 }
 
-export { checkJapanese, checkMeaning, editDistance, foldKana, normalizeRomaji, normalizeText, typoLimit, variantsOf };
+/* ── Spanyol válasz (magyar → spanyol) ───────────────────────
+   Egy szó: { en: 'la habitación', pos: 'n', pl: 'las habitaciones', fem, forms, alt: [{ w, where }], hu }. A szójegyzék (lexicon)
+   egy Map: a kisbetűs, ékezetes alak → a jelentése. Ami benne van és nem a kérdezett szó alakja, az másik létező szó: olyankor sem
+   az ékezet hiánya, sem az egybetűs eltérés nem elírás (hablo / habló, ano / año, pero / perro). */
+const INDEFINITE = { el: 'un', la: 'una', los: 'unos', las: 'unas' };
+const SPANISH_ARTICLES = [...Object.keys(INDEFINITE), ...Object.values(INDEFINITE)];
+const REGION_IN = { 'Latin-Amerika': 'Latin-Amerikában', 'Mexikó': 'Mexikóban', 'Argentína': 'Argentínában' };
+const CONJUGATED = /(?:o|as?|es?|an|en|mos|is)$/; // egy ige beírt alakja ilyen végződéssel nem elírt főnévi igenév
+
+const spanishText = s => dropNotes(s).normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const foldAccents = s => s.normalize('NFD').replace(/[\u0300-\u0302\u0304-\u036f]/g, '').normalize('NFC'); // az ñ hullámjele (U+0303) megmarad
+const foldEnye = s => s.replace(/ñ/g, 'n');
+const foldSpanish = s => foldEnye(foldAccents(s));
+
+// „la habitación” → névelő és szó; névelőt csak főnévnél választunk le
+function splitArticle(text, isNoun) {
+  const [first, ...rest] = text.split(' ');
+  return isNoun && rest.length && SPANISH_ARTICLES.includes(first) ? { article: first, base: rest.join(' ') } : { article: '', base: text };
+}
+
+// Egy szó minden ismert alakja névelő nélkül: a szótári alak, a többes szám, a nőnemű pár és az igék megadott alakjai
+function spanishForms(word) {
+  const base = s => splitArticle(spanishText(s), word.pos === 'n').base;
+  const forms = [{ form: base(word.en), kind: 'main' }];
+  if (word.pl) forms.push({ form: base(word.pl), kind: 'plural' });
+  if (word.fem) forms.push({ form: base(word.fem), kind: 'fem' }, { form: `${base(word.fem)}s`, kind: 'plural' });
+  (word.forms || []).forEach(f => forms.push({ form: spanishText(f), kind: 'conjugated' }));
+  return forms;
+}
+
+// A tanult szavak alakjai és a kézi jegyzék (others: { alak: jelentés }): gyakori szavak, amelyek egy tanult szótól egy betűben térnek el
+function spanishLexicon(words, others = {}) {
+  const lexicon = new Map();
+  words.forEach(w => spanishForms(w).forEach(({ form, kind }) => { if (!lexicon.has(form)) lexicon.set(form, kind === 'plural' ? `${w.hu} (többes szám)` : w.hu); }));
+  Object.entries(others).forEach(([form, hu]) => { const key = spanishText(form); if (!lexicon.has(key)) lexicon.set(key, hu); });
+  return lexicon;
+}
+
+const answerRank = r => (r.ok ? (r.exact ? 3 : 2) : r.kind === 'wrong' ? 0 : 1);
+
+/**
+ * Magyar → spanyol válasz ellenőrzése.
+ * @param {string} input
+ * @param {{ en: string, pos?: string, pl?: string, fem?: string, forms?: string[], alt?: { w: string, where?: string }[] }} word
+ * @param {Map<string, string>} [lexicon] a létező alakok és a jelentésük (spanishLexicon)
+ * @returns {{ ok: boolean, exact: boolean, kind: string, how: string, form: string, main: string, article: string, spelling: string[] }}
+ *   kind: exact | spelling | typo (elfogadva), article | plural | conjugated | other | wrong (rossz); how: '' | fem | region | same
+ */
+function checkSpanish(input, word, lexicon = new Map()) {
+  const parts = String(input || '').slice(0, MAX_LENGTH).split(/[,;/]/).map(spanishText).filter(Boolean);
+  const results = (parts.length ? parts : ['']).map(text => checkSpanishPart(text, word, lexicon));
+  // Több beírt alaknál (el médico, la médica) mindnek jónak kell lennie: két névelőt nem lehet végigpróbálni
+  return results.reduce((worst, r) => (answerRank(r) < answerRank(worst) ? r : worst));
+}
+
+function checkSpanishPart(text, word, lexicon) {
+  const isNoun = word.pos === 'n';
+  const typed = splitArticle(text, isNoun);
+  const targets = [
+    { full: word.en, how: '' }, ...(word.fem ? [{ full: word.fem, how: 'fem' }] : []),
+    ...(word.alt || []).map(a => ({ full: a.w, how: a.where ? 'region' : 'same', where: a.where || '' }))
+  ].map(t => ({ ...t, ...splitArticle(spanishText(t.full), isNoun) }));
+  const own = spanishForms(word);
+  const result = (ok, kind, target = targets[0], more = {}) =>
+    ({ ok, exact: false, kind, how: target.how, where: target.where || '', form: target.full, main: word.en, article: target.article, typed: text, spelling: [], ...more });
+  const otherWord = (form, more) => result(false, 'other', targets[0], { other: form, hu: lexicon.get(form), ...more });
+  const isOther = form => lexicon.has(form) && !own.some(f => f.form === form) && !targets.some(t => t.base === form);
+
+  // A szó megvan: a névelő dönt, és összegyűlik, mi hiányzott a helyes alakhoz
+  const accept = (target, kind, spelling) => {
+    const notes = [];
+    if (typed.article && target.article && ![target.article, INDEFINITE[target.article]].includes(typed.article)) return result(false, 'article', target, { typo: kind === 'typo' });
+    if (typed.article && !target.article) notes.push('noArticle');
+    else if (!typed.article && target.article) notes.push('article');
+    else if (typed.article !== target.article) notes.push('definite');
+    const all = [...notes, ...spelling];
+    const exact = !all.length && kind !== 'typo';
+    return result(true, exact ? 'exact' : kind, target, { exact: exact && !target.how, spelling: all });
+  };
+
+  const folded = foldSpanish(typed.base);
+  if (!folded) return result(false, 'wrong');
+  const target = targets.find(t => t.base === typed.base) || targets.find(t => foldSpanish(t.base) === folded);
+  if (target) {
+    const spelling = [];
+    if (foldEnye(typed.base) !== foldEnye(target.base)) spelling.push(foldAccents(target.base) === target.base ? 'noAccent' : foldAccents(typed.base) === typed.base ? 'accent' : 'accentPlace');
+    if (foldAccents(typed.base) !== foldAccents(target.base)) spelling.push(target.base.includes('ñ') ? 'enye' : 'noEnye');
+    if (spelling.length && isOther(typed.base)) return otherWord(typed.base, { without: spelling.includes('enye') ? 'ñ' : spelling.includes('accent') ? 'ékezet' : '' });
+    return accept(target, 'spelling', spelling);
+  }
+
+  const form = own.find(f => f.form === typed.base) || own.find(f => foldSpanish(f.form) === folded);
+  if (form) return result(false, form.kind);
+  if (isOther(typed.base)) return otherWord(typed.base);
+
+  // Elírás: egy betű, és három betűnél hosszabb szóban
+  const compact = s => s.replace(/ /g, '');
+  const near = targets.find(t => compact(t.base).length > 3 && editDistance(compact(folded), compact(foldSpanish(t.base)), 1) <= 1);
+  if (!near) return result(false, 'wrong');
+  if (word.pos === 'v' && CONJUGATED.test(folded)) return result(false, 'conjugated');
+  // Kifejezésben az eltérő szó is lehet másik létező szó (mucha gusto)
+  const words = typed.base.split(' '), expected = near.base.split(' ');
+  const swapped = words.length === expected.length ? words.find((w, i) => w !== expected[i] && isOther(w)) : null;
+  return swapped ? otherWord(swapped) : accept(near, 'typo', []);
+}
+
+const SPELLING_NOTES = {
+  article: 'névelővel', definite: 'határozott névelővel', noArticle: 'névelő nélkül', accent: 'ékezettel', noAccent: 'ékezet nélkül', accentPlace: 'a helyes ékezettel',
+  enye: 'ñ betűvel', noEnye: 'ñ nélkül'
+};
+const capital = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+/**
+ * Az eredmény szövege: mi volt az eltérés, és mi a helyes alak.
+ * @returns {{ text: string, form: string, end: string }[]} a form spanyol szöveg (kiemelve, lang="es" jelöléssel), az end az írásjel utána
+ */
+function spanishVerdict(r) {
+  const say = (text, form = '') => ({ text, form, end: form && !/[.?!]$/.test(form) ? '.' : '' });
+  if (r.ok) {
+    if (r.exact) return [say('Helyes.')];
+    if (r.kind === 'exact' && r.how === 'fem') return [say('Helyes, ez a nőnemű alak. A kártyán:', r.main)];
+    const out = [];
+    if (r.kind === 'typo') out.push(say('Elírás, elfogadva. Helyesen:', r.form));
+    else if (r.spelling.length) {
+      const notes = r.spelling.map(n => SPELLING_NOTES[n]);
+      out.push(say(`Elfogadva. ${capital(notes.length > 1 ? `${notes.slice(0, -1).join(', ')} és ${notes.at(-1)}` : notes[0])}:`, r.form));
+    }
+    if (r.how === 'fem') out.push(say('Ez a nőnemű alak, a kártyán:', r.main));
+    if (r.how === 'region') out.push(say(`${REGION_IN[r.where] || 'Más országban'} így mondják. Spanyolországban:`, r.main));
+    if (r.how === 'same') out.push(say('Ez is jó. A kártyán:', r.main));
+    return out;
+  }
+  if (r.kind === 'article') return r.typo ? [say('A névelője', r.article), say('Helyesen:', r.form)] : [say('A szó jó, a névelője', r.article)];
+  if (r.kind === 'plural') return [say('Ez a többes szám. Egyes számban:', r.main)];
+  if (r.kind === 'conjugated') return [say('Ez ragozott alak. A szótári alak:', r.main)];
+  if (r.kind === 'other') return [say(r.without ? `${capital(r.without)} nélkül másik szó:` : 'Másik szó:', r.other), ...(r.hu ? [say(`Jelentése: ${r.hu}.`)] : [])];
+  return [say('Nem ez volt.')];
+}
+
+export { REGION_IN, checkJapanese, checkMeaning, checkSpanish, editDistance, foldKana, normalizeRomaji, normalizeText, spanishForms, spanishLexicon, spanishText, spanishVerdict, splitArticle, typoLimit, variantsOf };

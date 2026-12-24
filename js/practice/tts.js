@@ -58,7 +58,11 @@ const TTS_START_TIMEOUT_MS = 2500;
 const TTS_ATTEMPTS = 2;    // ennyiszer próbálja a Google-hangot, mielőtt a beépített motorra váltana
 const TTS_RETRY_DELAY_MS = 300; // azonnali hiba után ennyit vár: egy rövid hálózati kihagyáson az azonnali újrapróbálás nem segít
 const TTS_MAX_CHARS = 180; // a Google-hang ennél hosszabb szöveget nem olvas fel egyben
-const TTS_LOCALES = { ja: 'ja-JP', hu: 'hu-HU', en: 'en-US' };
+const TTS_LOCALES = { ja: 'ja-JP', hu: 'hu-HU', en: 'en-US', es: 'es-ES' };
+// A Google-hang nyelvkódja, ha nem a rövid kód. A rövid „es” amerikai kiejtést ad (casa = caza); a leírt IPA spanyolországi.
+const GOOGLE_VOICES = { es: 'es-ES' };
+// Ahol a tartalék hang is csak a megadott országé lehet: egy mexikói hang mást mondana, mint amit a szó mellett az IPA jelöl
+const STRICT_LOCALES = ['es'];
 const IS_IOS = typeof navigator !== 'undefined'
   && (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
 
@@ -115,7 +119,7 @@ function ttsDiagnostics() {
   const voices = typeof window !== 'undefined' && window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
   const count = lang => voices.filter(v => v.lang.replace('_', '-').toLowerCase().startsWith(lang)).length;
   return [
-    `kiejtés: ${navigator.onLine === false ? 'offline' : 'online'} · kimenet ${_outputCtx ? _outputCtx.state : 'nincs'} · hangok: ja ${count('ja')}, en ${count('en')}, hu ${count('hu')}`,
+    `kiejtés: ${navigator.onLine === false ? 'offline' : 'online'} · kimenet ${_outputCtx ? _outputCtx.state : 'nincs'} · hangok: ja ${count('ja')}, en ${count('en')}, hu ${count('hu')}${langInfoOf(currentMode).speech === 'es' ? `, es-ES ${count('es-es')}` : ''}`,
     ..._ttsLog
   ];
 }
@@ -129,7 +133,7 @@ function notifyNoSpeech() {
 
 // V13.158: natural: természetes tempó (a Hallás & Kiejtés a lejátszás sebességével lassít, mint a NihonCore)
 function googleTtsUrl(text, lang, natural = false) {
-  return `https://translate.googleapis.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(text)}&tl=${lang}&client=gtx${lang === 'ja' && !natural ? '&ttsspeed=0.85' : ''}`;
+  return `https://translate.googleapis.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(text)}&tl=${GOOGLE_VOICES[lang] || lang}&client=gtx${lang === 'ja' && !natural ? '&ttsspeed=0.85' : ''}`;
 }
 
 /* ── V13.25: hivatkozó (Referer) nélküli lejátszás ──
@@ -238,9 +242,10 @@ function speakWord(text, forceHungarian = false, opts = {}) {
     if (!window.speechSynthesis) { noSpeech(reason); return; }
     const voices = window.speechSynthesis.getVoices();
     const locale = TTS_LOCALES[lang];
-    const matching = voices.filter(v => v.lang.replace('_', '-').toLowerCase().startsWith(lang));
+    const wanted = (STRICT_LOCALES.includes(lang) ? locale : lang).toLowerCase();
+    const matching = voices.filter(v => v.lang.replace('_', '-').toLowerCase().startsWith(wanted));
     // Androidon az üres lista azt is jelentheti, hogy még tölt: ilyenkor a rendszerre bízzuk a választást
-    if (voices.length > 0 && matching.length === 0) { noSpeech(`nincs ${lang} hang`); return; }
+    if (voices.length > 0 && matching.length === 0) { noSpeech(`nincs ${wanted === lang ? lang : locale} hang`); return; }
     const u = new SpeechSynthesisUtterance(text);
     u.lang = locale;
     const voice = (lang === 'ja' && matching.find(v => v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Premium')))

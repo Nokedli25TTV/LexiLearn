@@ -6,9 +6,10 @@
 // Szabály: ami itt nem szerepel, az nem létezik. Az ismeretlen mód nyelve null (nem a japán), a hiányzó nyelvi ág hiba (byLang).
 
 /* ── Nyelvek ─────────────────────────────────────────────── */
-// speech: a kiejtés nyelve (és a lang jelölés); latin: latin betűs írás; levels: a szintek a szűrő sorrendjében, defaultLevel: egy
-// szint nélkül felvett szóé; lessons: a szavai leckékhez tartoznak (leckeszűrő, lecke fókusz lista); typeHint: a gépelős
-// fordított kártya felirata; preview: fejlesztés alatt álló nyelv, a tanulók elől rejtve; az értéke a kapcsolója neve (core/preview.js)
+// speech: a kiejtés nyelve és a lang jelölés (hogy melyik ország hangja, azt a practice/tts.js tudja: a spanyol es-ES);
+// latin: latin betűs írás; levels: a szintek a szűrő sorrendjében, defaultLevel: egy szint nélkül felvett szóé;
+// lessons: a szavai leckékhez tartoznak (leckeszűrő, lecke fókusz lista); typeHint: a gépelős fordított kártya felirata;
+// preview: fejlesztés alatt álló nyelv, a tanulók elől rejtve; az értéke a kapcsolója neve (core/preview.js)
 const LANG_INFO = {
   english: {
     name: 'Angol', adjective: 'angol', desc: 'Angol nyelv tanulása', flag: 'gb', speech: 'en', latin: true,
