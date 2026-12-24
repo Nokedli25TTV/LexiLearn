@@ -1,5 +1,7 @@
 // LexiLearn – core/state.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
+// V13.178: hogy milyen nyelv és mód van, azt a core/modes.js írja le; itt csak az állapotuk él
+import { ALL_MODES, DEFAULT_MODE, LANG_AREAS, LANG_INFO, MODE_INFO, WORD_MODES, isKnownMode, langOfMode, modeInfo } from './modes.js';
 
 /* ══════════════════════════════════════════════════════
    MULTI-LANGUAGE ÁLLAPOTTÉR & KÜLDETÉSEK
@@ -17,53 +19,48 @@ function createEmptyState() {
   };
 }
 
-// V13.23: a negyedik mód, a 214 Kangxi-radikál (a KanjiRadical projektből)
-const MODES = ['english', 'japanese', 'kanji', 'radicals'];
-let appData = {
-  english: createEmptyState(),
-  japanese: createEmptyState(),
-  kanji: createEmptyState(),
-  radicals: createEmptyState(),
-  // V13.139: a Kana mód nem szavas mód (nincs a MODES-ban, nem mentődik és nem szinkronizál): a haladása a japán
-  // mód statisztikájában él (globalStats.kana), ez csak a mód közös állapota, hogy a módváltás egységes maradjon
-  kana: createEmptyState(),
-  // V13.176: az Olvasmányok terület sem szavas mód (a haladása a japán globalStats.reading-ben, lásd reading/store.js)
-  reading: createEmptyState()
-};
+// A szavas módok (saját szavakkal és mentett haladással)
+const MODES = WORD_MODES;
+// Minden módnak van állapota. A nem szavas módoké (V13.139 Kana, V13.176 Olvasmányok) nem mentődik és nem szinkronizál: csak azért
+// van, hogy a módváltás egységes maradjon; a haladásuk a japán mód statisztikájában él (globalStats.kana, globalStats.reading)
+let appData = Object.fromEntries(ALL_MODES.map(mode => [mode, createEmptyState()]));
 // V12: a firebase-sync.js (type=module) ezen keresztül éri el az adatokat
 window.appData = appData;
 
-let currentMode = 'english'; 
+let currentMode = DEFAULT_MODE;
 let state = appData[currentMode]; 
 
 function diffOrder(d) {
   const map = {B1:1, B2:2, C1:3, C2:4, N5:1, N4:2, N3:3, N2:4, N1:5, '–':6}; // '–': JLPT-n kívüli radikál
   return map[d] ?? 0;
 }
-const MODE_LABELS = { english: 'Angol', japanese: 'Japán', kanji: 'Kandzsi', radicals: 'Radikálok', kana: 'Kana', reading: 'Olvasmányok' };
+const MODE_LABELS = Object.fromEntries(ALL_MODES.map(mode => [mode, MODE_INFO[mode].label]));
 
 // V13.23: az egy karakteres módok (kandzsi, radikál) közös megjelenése: nagy írásjegy, on/kun olvasat
-const isCharMode = (mode = currentMode) => mode === 'kanji' || mode === 'radicals';
+const isCharMode = (mode = currentMode) => !!modeInfo(mode)?.char;
 // Mértékegység a szövegekben: „12 kanji”, „12 radikál”, „12 szó”
-const unitOf = (mode = currentMode) => (mode === 'kanji' ? 'kanji' : mode === 'radicals' ? 'radikál' : mode === 'kana' ? 'kana' : 'szó');
+const unitOf = (mode = currentMode) => modeInfo(mode)?.unit ?? 'szó';
 // V13.26: a „Új … tanulása” gomb többes száma módonként (alapból: szavak)
-const NEW_ITEMS = { kanji: 'kandzsik', radicals: 'radikálok' };
+const NEW_ITEMS = Object.fromEntries(WORD_MODES.map(mode => [mode, MODE_INFO[mode].newItems]));
 
 // V13.166: kétlépcsős navigáció: előbb a nyelv (angol, japán), azon belül a tanulási terület (ez a mód).
 // A japán nyelv területei: Szókincs (japanese), Kandzsi, Radikál, Kana, V13.176-tól Olvasmányok; az angolé csak a Szókincs.
-const LANG_AREAS = { english: ['english'], japanese: ['japanese', 'kanji', 'radicals', 'kana', 'reading'] };
-const langOf = (mode = currentMode) => (mode === 'english' ? 'english' : 'japanese');
-// Nyelvenként az utoljára használt terület (a lexi_settings-ben mentődik, a tanulási adatokhoz nem nyúl)
-const lastArea = { english: 'english', japanese: 'japanese' };
+// Az ismeretlen mód nyelve null, nem a japán
+const langOf = (mode = currentMode) => langOfMode(mode);
+// Nyelvenként az utoljára használt terület (a lexi_settings-ben mentődik, a tanulási adatokhoz nem nyúl); alapból az első
+const lastArea = Object.fromEntries(Object.keys(LANG_INFO).map(lang => [lang, LANG_AREAS[lang][0]]));
 function setLastArea(src) {
   Object.keys(LANG_AREAS).forEach(lang => { if (LANG_AREAS[lang].includes(src?.[lang])) lastArea[lang] = src[lang]; });
 }
 
 // V13.3: a módváltás egyetlen helye (ES modulban a state/currentMode élő kötés, kívülről nem írható)
+// Ismeretlen módra nem vált: a mostani marad, és hamisat ad vissza.
 function setCurrentMode(mode) {
+  if (!isKnownMode(mode)) { console.warn('[LexiLearn] Ismeretlen mód, a mostani marad:', mode); return false; }
   currentMode = mode;
   state = appData[currentMode];
-  if (LANG_AREAS[langOf(mode)].includes(mode)) lastArea[langOf(mode)] = mode; // V13.166
+  lastArea[langOf(mode)] = mode; // V13.166
+  return true;
 }
 
 export { LANG_AREAS, MODES, MODE_LABELS, NEW_ITEMS, appData, createEmptyState, currentMode, diffOrder, isCharMode, langOf, lastArea, setCurrentMode, setLastArea, state, unitOf };

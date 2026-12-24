@@ -1,5 +1,6 @@
 // LexiLearn – practice/tts.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
+import { langInfoOf } from '../core/modes.js';
 import { currentMode } from '../core/state.js';
 import { showToast } from '../ui/toast.js';
 
@@ -228,7 +229,7 @@ function speakWord(text, forceHungarian = false, opts = {}) {
   }
 
   // Japán módban (en-hu irányban): kana prioritás – word.en IS kana az adatstruktúrában
-  const lang = forceHungarian ? 'hu' : currentMode !== 'english' ? 'ja' : 'en';
+  const lang = forceHungarian ? 'hu' : langInfoOf(currentMode).speech;
 
   // Tartalék: a böngésző beépített beszédmotorja
   function useSpeechSynthesis(reason = 'hosszú szöveg') {

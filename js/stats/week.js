@@ -7,7 +7,8 @@
 // "megtanult" pedig ugyanaz a szabály, mint mindenhol (isLearnedWord). Nincs jutalom és nincs
 // ítélet: a hét tényei, és ami belőlük a következő lépés.
 import { HU_MONTHS, addDays, dateKey, fmtDay, fmtDuration, fmtNum, keyToDate, startOfWeek, todayKey } from '../core/dates.js';
-import { appData, currentMode, MODE_LABELS, state, unitOf } from '../core/state.js';
+import { WORD_MODES, langOfMode } from '../core/modes.js';
+import { appData, currentMode, langOf, MODE_LABELS, state, unitOf } from '../core/state.js';
 import { saveSettings, saveStats } from '../core/storage.js';
 import { escHtml } from '../core/util.js';
 import { LEVELS, TARGETS, isLearnedWord, srsInterval } from '../goal/jlpt.js';
@@ -20,7 +21,8 @@ import { showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
 
 const DAY_LABELS = ['H', 'K', 'Sz', 'Cs', 'P', 'Szo', 'V'];
-const MODES = ['japanese', 'kanji', 'radicals', 'english'];
+// Ebben a sorrendben látszanak: a japán nyelv módjai elöl
+const MODES = [...WORD_MODES].sort((a, b) => (langOfMode(b) === 'japanese') - (langOfMode(a) === 'japanese'));
 const JLPT_TRACKS = [['words', 'japanese', 'Szókincs'], ['kanji', 'kanji', 'Kandzsi']];
 const UNSURE_SHOWN = 6;
 
@@ -174,7 +176,7 @@ function daysHtml(week) {
 }
 
 function jlptHtml(startKey, endKey) {
-  if (currentMode === 'english') return '';
+  if (langOf() !== 'japanese') return '';
   const rows = JLPT_TRACKS.map(([kind, mode, label]) => {
     const t = jlptWeek(appData[mode].words || [], kind, startKey, endKey);
     return `<li class="wk-row">

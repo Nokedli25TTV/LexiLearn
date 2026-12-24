@@ -33,7 +33,7 @@ import { readingOnScreen } from '../reading/views.js';
 ══════════════════════════════════════════════════════ */
 // V13.166: a fejlécben a nyelv és a tanulási terület választója mutatja a módot (az öt módgomb helyett)
 function applyMode(mode) {
-  setCurrentMode(mode);
+  if (!setCurrentMode(mode)) return false; // ismeretlen mód: minden marad
   renderNavPickers();
   renderNavBar(); // V13.174: a Modulok menüpont csak japán szókincs módban
   // V13.139: Kana módban a Kezdőlap, a Gyakorlás és a Statisztika a saját kana nézetét mutatja
@@ -48,10 +48,11 @@ function applyMode(mode) {
   const searchInput = document.getElementById('search-input');
   if (searchInput) searchInput.value = state.filters.search || '';
   validateDayFilter();
+  return true;
 }
 
 function setMode(mode, isInit = false) {
-  applyMode(mode);
+  if (!applyMode(mode)) return;
   if (!isInit) {
     saveSettings(); // Módváltás csak beállítást érint
     renderDashboard();

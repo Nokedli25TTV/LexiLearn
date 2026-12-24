@@ -1,12 +1,15 @@
 // LexiLearn – core/backup.js
-// V13.178: egy betöltött mentésfájl ellenőrzése és tisztítása, mielőtt bármi felülíródna. Tiszta függvények, DOM, tárolás és
-// import nélkül: az app (features/import-export.js) és a visszaállító lap (recover.html) is ezt használja.
+// V13.178: egy betöltött mentésfájl ellenőrzése és tisztítása, mielőtt bármi felülíródna. Tiszta függvények, DOM és tárolás
+// nélkül: az app (features/import-export.js) és a visszaállító lap (recover.html) is ezt használja. Csak a módok leírását
+// importálja, az app többi részét nem.
 //   - ami nem LexiLearn-mentés (más JSON, üres vagy sérült), azt elutasítja: a meglévő haladás a helyén marad;
 //   - csak a várt szerkezet és típus marad: a hibás szó, lista vagy érték kimarad, a többi betöltődik;
 //   - __proto__, constructor és prototype nevű mező nem jut tovább;
 //   - a szövegek hossza korlátozott, a haladás szövegeiből (dátumok, azonosítók) a HTML-jelek kimaradnak.
 // A kiírás a képernyőkön ettől függetlenül is mindig védett (core/util.js: escHtml, jsArg, jsStr); ez a második vonal.
-const MODES = ['english', 'japanese', 'kanji', 'radicals'];
+import { DATA_GROUPS } from './modes.js';
+
+const { modes: MODES, keys: KEY } = DATA_GROUPS.core;
 const LIMITS = { file: 40 * 1024 * 1024, words: 50000, list: 20000, name: 300, text: 3000, rows: 20000, depth: 12 };
 const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
@@ -168,7 +171,7 @@ function readBackup(text) {
   const old = src => { const data = cleanMonolith(src); const lists = o => Object.fromEntries(MODES.map(m => [m, o[m]?.words])); return data && { format: 'monolith', data, account, dropped: countWords(lists(src)) - countWords(lists(data)) }; };
   if (raw._format === 'lexilearn_v10_5') return split(raw);
   if (raw._format === 'lexilearn_recovery') {
-    if (raw.lexi_words && raw.lexi_stats) return split({ words: raw.lexi_words, stats: raw.lexi_stats, playlists: raw.lexi_playlists, settings: raw.lexi_settings });
+    if (raw[KEY.words] && raw[KEY.stats]) return split({ words: raw[KEY.words], stats: raw[KEY.stats], playlists: raw[KEY.playlists], settings: raw[KEY.settings] });
     return old(raw.lexilearn_v5 || raw.localStorage_v5);
   }
   return old(raw);

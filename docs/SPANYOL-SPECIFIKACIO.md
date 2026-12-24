@@ -1,6 +1,6 @@
 # LexiLearn: Spanyol A1–A2, termékspecifikáció
 
-**Állapot (2026-12-24): a D1–D7 eldőlt, az 1a fázis jóváhagyva.** A `main` (`162edd9`) és a kiadott app változatlan. Ez a dokumentum azt
+**Állapot (2026-12-24): a D1–D7 eldőlt, az 1a fázis elkészült, a felhasználó átnézésére vár.** A `main` (`162edd9`) és a kiadott app változatlan. Ez a dokumentum azt
 írja le, mit kell megépíteni és hogyan ellenőrizzük. A 96 lecke tartalma: [SPANYOL-TANTERV.md](SPANYOL-TANTERV.md), a mérések és a kód
 felmérése: [SPANYOL-AUDIT.md](SPANYOL-AUDIT.md).
 
@@ -13,7 +13,7 @@ felmérése: [SPANYOL-AUDIT.md](SPANYOL-AUDIT.md).
   igeragozó készít magának kérdést.
 - **Új válaszellenőrzés kell:** a ragozásnál az ékezet a válasz része, mert a „hablo” és a „habló” mást jelent.
 - **A beszédet és az írást az app nem pontozza.** Felvételt, mintát és önértékelést ad, és ezt az eredményben is külön mutatja.
-- **A hét nyitott kérdést a felhasználó 2026-12-24-én eldöntötte** (2. pont). Engedélyezve csak az 1a fázis van, a határai a 17. pontban.
+- **A hét nyitott kérdést a felhasználó 2026-12-24-én eldöntötte** (2. pont). Engedélyezve csak az 1a fázis volt, a határai és az eredménye a 17. pontban.
 
 ## 1. Cél és hatókör
 
@@ -409,7 +409,7 @@ készül. Ezen derül ki a lecke formájának és a tempónak a hibája, amikor 
 | Fázis | Tartalom | Kész, ha |
 |---|---|---|
 | 0. Audit és specifikáció | ez a három dokumentum | **kész:** a felhasználó jóváhagyta, a D1–D7 eldőlt (2026-12-24) |
-| 1a. Átalakítás | egyetlen módlista; a tároló paraméterezése; az „ami nem angol, az japán” elágazások rendezése | nincs látható változás, minden meglévő teszt sikeres |
+| 1a. Átalakítás | egyetlen módlista; a tároló paraméterezése; az „ami nem angol, az japán” elágazások rendezése | nincs látható változás, minden meglévő teszt sikeres; **elkészült**, az eredménye lent |
 | 1b. Nyelvi alap | spanyol adatkör, rejtett nyelvválasztó, mentés, szinkron, fiókok | a vegyes verziójú és a fióktesztek sikeresek |
 | 2. Szókincs és ismétlés | az első két hét 144 szava, válaszellenőrzés, fordított kártya, hang | a napi adag, a gyakorlás és az ismétlés végigmegy két eszközön |
 | 3. Nyelvtan és ragozó | ragozómotor, nyelvtani modul, mondatépítés, hiányos mondatok | minden alak egyezik az átnézett listával |
@@ -430,6 +430,31 @@ A felhasználó 2026-12-24-én ezt hagyta jóvá. Minden más fázis külön eng
 | az angol és japán feltételezések helyett kimondott elágazások | új Firebase-dokumentum, adatmigráció, Firestore-szabály |
 | ismeretlen nyelv ne számítson magától japánnak | az FSRS, a válaszellenőrzés vagy a kiejtés változása |
 | a mentett és a felhőadatok formája változatlan | japán vagy angol tananyag, felhasználói haladás |
+
+### Az 1a eredménye
+
+- **Egyetlen leírás:** `js/core/modes.js` (nyelvek, módok, adatcsoportok). A korábbi hat külön módlista megszűnt.
+- **A tároló és a felhő adatcsoportot kap:** `createLocalStore(group)`, `createCloudStore({ group })`. Ma egy csoport van, a régi nevekkel.
+- **Az „ami nem angol, az japán” elágazások helyett** az adott nyelv leírása vagy ága dönt; a hiányzó ág hiba, az ismeretlen mód nem vált át
+  sehova.
+- **Ellenőrzés:** a mentett és a felhőbe írt teljes tartalom bájtra ugyanaz, mint előtte; a felület hat módban, összesen több mint
+  1 400 lépésben, HTML-re, feliratokra és hangkérésekre is azonos. Ezt teszt-felhővel mértük, valódi Google-fiókkal nem.
+
+Spanyol sehol nem szerepel benne. Az 1b-ben és utána ezek kérnek spanyol ágat vagy döntést:
+
+| Hely | Mi kell |
+|---|---|
+| `js/core/modes.js` | a spanyol nyelv, a módja és a saját adatcsoportja |
+| `firebase-sync.js` | az ütemezés ma egy csoportot futtat; a másodiknak saját kör kell |
+| `js/core/storage.js` | a beépített szavak felvétele (`syncNewWords`) és a mentés, betöltés nyelvenként kézzel írt |
+| `js/core/backup.js`, `recover.html` | a mentésfájl és a visszaállító lap csak a mostani csoportot ismeri |
+| `js/core/state.js` `diffOrder` | az A1 és az A2 helye a sorrendben |
+| `js/library/dock.js`, `js/habit/goal.js` | gyakorlástípusok, irányfeliratok, alap napi cél |
+| `js/practice/engine.js`, `js/habit/review.js` | spanyol válaszellenőrzés (7. pont); ma szándékosan hibát dobna |
+| `js/ui/screens.js` | a Modulok lap a japáné |
+
+Az átalakítás közben talált, **nem javított** régi hiba: Kana és Olvasmányok területen a Profil „Új szó hozzáadása” és importáló gombja
+sikert ír ki, de a szó nem mentődik, mert ezeknek a területeknek nincs saját szótáruk. A kiadott verzióban is így van.
 
 Minden fázis a `claude/exciting-hawking-7acai1` ágon, kisebb, önmagukban működő commitokban halad. Merge és kiadás csak külön jóváhagyással.
 

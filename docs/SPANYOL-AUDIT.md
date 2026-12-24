@@ -1,6 +1,7 @@
 # LexiLearn: Spanyol A1–A2, technikai audit
 
-**Állapot (2026-12-24): audit, kódmódosítás nélkül.** A fejlesztői ág `b9f65eb` állapotán készült. A `main` (`162edd9`) és a kiadott app
+**Állapot (2026-12-24): audit, kódmódosítás nélkül.** A fejlesztői ág `b9f65eb` állapotán készült, a fájl- és sorszámok arra vonatkoznak.
+Az 1a fázis azóta a 2. pont helyeit egy közös leírásba vonta össze (lásd ott). A `main` (`162edd9`) és a kiadott app
 változatlan. A tanterv: [SPANYOL-TANTERV.md](SPANYOL-TANTERV.md), a termékspecifikáció és a döntések:
 [SPANYOL-SPECIFIKACIO.md](SPANYOL-SPECIFIKACIO.md).
 
@@ -31,6 +32,10 @@ A kényes pontokat a repón kívüli, eldobható másolatokban ki is próbáltuk
 | Spanyol tananyag nincs | teljes repó | igaz |
 
 ## 2. Hol van a nyelv beleírva a kódba
+
+> **Az 1a fázis után (2026-12-24):** a módok listája már csak a `js/core/modes.js`-ben áll, kivéve a szándékosan önálló `recover.html`-t;
+> az ismeretlen nyelv nem számít japánnak. Ami spanyolhoz írt ágat kér, az a specifikáció 17. pontjában, „Az 1a eredménye” alatt
+> szerepel. Az alábbi táblázatok a kiinduló állapotot mutatják.
 
 **A módok listája hat fájlban, egymástól függetlenül szerepel.** Ha az egyik kimarad, az adat csendben elvész vagy nem látszik.
 

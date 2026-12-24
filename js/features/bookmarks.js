@@ -1,5 +1,6 @@
 // LexiLearn – features/bookmarks.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
+import { langInfoOf } from '../core/modes.js';
 import { appData, currentMode, state } from '../core/state.js';
 import { saveWords } from '../core/storage.js';
 import { escHtml, jsArg } from '../core/util.js';
@@ -64,7 +65,7 @@ function clearAllBookmarks() {
    a nehéz szó a saját leckéjének fókusz listájába kerül
    (state.words[].lessonFocus = true), a csillagos Fókusz Listától külön.
 ══════════════════════════════════════════════════════ */
-const hasLessonFocus = () => currentMode !== 'english';
+const hasLessonFocus = () => langInfoOf(currentMode).lessons;
 
 function lessonFocusTitle(w) {
   const where = lessonFocusKeys(w).map(lessonFocusLabel).join(', ');

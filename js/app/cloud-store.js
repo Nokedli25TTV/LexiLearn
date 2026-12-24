@@ -14,14 +14,17 @@
 // conflict-ot ad vissza, és a hívó (firebase-sync.js) előbb betölti és összefésüli. Offline a mentés azonnal elbukik
 // (nem marad sorban álló, később mindent felülíró írás). A manifest merge: 1 jele: összefésülve írt eszköz.
 //
-// A Firestore függvényeket kívülről kapja (fs), így Firestore nélkül is tesztelhető.
+// A Firestore függvényeket kívülről kapja (fs), így Firestore nélkül is tesztelhető. Azt is, melyik adatcsoport módjait és
+// dokumentumait kezeli (group, core/modes.js: DATA_GROUPS); a fenti nevek a core csoportéi, és ez az alapértelmezés.
 
+import { DATA_GROUPS } from '../core/modes.js';
 import { stableStringify } from '../core/merge.js';
 
-const LANGS = ['english', 'japanese', 'kanji', 'radicals']; // V13.23: radikálok
+const CORE = DATA_GROUPS.core;
+const LANGS = CORE.modes;
 const WORD_BUCKETS = 8;
-const MANIFEST_ID = 'v2_manifest';
-const LEGACY_ID = 'snapshot';
+const MANIFEST_ID = CORE.cloud.manifest;
+const LEGACY_ID = CORE.cloud.legacy;
 const PART_WARN_BYTES = 800 * 1024; // Firestore dokumentum limit: 1 MiB
 
 // FNV-1a, 32 bit
@@ -33,31 +36,34 @@ function hashString(str) {
 
 function bucketOf(id) { return hashString(String(id)) % WORD_BUCKETS; }
 
-function partIdsFor(lang) {
-  return [`v2_${lang}_meta`, ...Array.from({ length: WORD_BUCKETS }, (_, b) => `v2_${lang}_w${b}`)];
+const metaId = (lang, group) => `${group.cloud.prefix}${lang}_meta`;
+const bucketId = (lang, b, group) => `${group.cloud.prefix}${lang}_w${b}`;
+
+function partIdsFor(lang, group = CORE) {
+  return [metaId(lang, group), ...Array.from({ length: WORD_BUCKETS }, (_, b) => bucketId(lang, b, group))];
 }
 
 // { words:{lang:[]}, stats:{lang:{…}}, playlists:{lang:[]} }  →  { partId: dokumentum }
-function splitSnapshot(snap) {
+function splitSnapshot(snap, group = CORE) {
   const parts = {};
-  LANGS.forEach(lang => {
+  group.modes.forEach(lang => {
     // V13.23: egy régi eszköz mentéséből hiányzó mód (pl. radicals) kimarad: nem írunk helyette üreset,
     // ami beolvasáskor törölné az új eszközön meglévő adatait
     if (!snap.words?.[lang] && !snap.stats?.[lang] && !snap.playlists?.[lang]) return;
-    parts[`v2_${lang}_meta`] = { lang, kind: 'meta', stats: snap.stats?.[lang] || null, playlists: snap.playlists?.[lang] || [] };
-    for (let b = 0; b < WORD_BUCKETS; b++) parts[`v2_${lang}_w${b}`] = { lang, kind: 'words', words: [] };
-    (snap.words?.[lang] || []).forEach(w => parts[`v2_${lang}_w${bucketOf(w.id)}`].words.push(w));
+    parts[metaId(lang, group)] = { lang, kind: 'meta', stats: snap.stats?.[lang] || null, playlists: snap.playlists?.[lang] || [] };
+    for (let b = 0; b < WORD_BUCKETS; b++) parts[bucketId(lang, b, group)] = { lang, kind: 'words', words: [] };
+    (snap.words?.[lang] || []).forEach(w => parts[bucketId(lang, bucketOf(w.id), group)].words.push(w));
   });
   return parts;
 }
 
 // A részekből újra az összefésülés által várt alak (mély másolat, hogy a cache ne
 // keveredjen össze az élő appData objektumaival)
-function joinParts(parts, updatedAt) {
+function joinParts(parts, updatedAt, group = CORE) {
   const snap = { words: {}, stats: {}, playlists: {}, updatedAt };
   Object.keys(parts).sort().forEach(id => {
     const p = parts[id];
-    if (!p || !LANGS.includes(p.lang)) return;
+    if (!p || !group.modes.includes(p.lang)) return;
     if (p.kind === 'meta') {
       if (p.stats) snap.stats[p.lang] = p.stats;
       snap.playlists[p.lang] = p.playlists || [];
@@ -88,7 +94,8 @@ const lastWriters = w => Object.fromEntries(Object.entries(w).sort((a, b) => b[1
 
 // device: az eszköz azonosítója. A manifest writers mezője eszközönként az utolsó beért mentést őrzi: egy félbeszakadt
 // mentésről így később, más eszközök írása után is eldönthető, hogy beért-e.
-function createCloudStore({ fs, db, uid, device = null, log = console }) {
+function createCloudStore({ fs, db, uid, device = null, log = console, group = CORE }) {
+  const { manifest: manifestId, legacy: legacyId } = group.cloud; // legacy: null, ha a csoportnak nincs régi dokumentuma
   const ref = id => fs.doc(db, 'users', uid, 'data', id);
   let knownUpdatedAt;          // a felhő manifest updatedAt-je, amit utoljára láttunk / írtunk (null: a felhő üres)
   let pendingUpdatedAt = null; // épp íródó saját mentés (a listener echo-jának elnyomásához)
@@ -108,13 +115,13 @@ function createCloudStore({ fs, db, uid, device = null, log = console }) {
     knownUpdatedAt = manifest.updatedAt;
     const parts = {};
     ids.forEach(id => { if (cache[id].data) parts[id] = copy(cache[id].data); });
-    return { snap: joinParts(parts, manifest.updatedAt), trusted: manifest.merge === 1, writers: manifest.writers || {}, fetched: need.length };
+    return { snap: joinParts(parts, manifest.updatedAt, group), trusted: manifest.merge === 1, writers: manifest.writers || {}, fetched: need.length };
   }
 
   // Betöltés. firstOnThisDevice: az eszköz még nem szinkronizált V2-vel → a régi doc-ot is megnézzük.
   async function load({ firstOnThisDevice }) {
-    const manifest = await read(MANIFEST_ID);
-    const legacy = (firstOnThisDevice || !manifest) ? await read(LEGACY_ID) : null;
+    const manifest = await read(manifestId);
+    const legacy = legacyId && (firstOnThisDevice || !manifest) ? await read(legacyId) : null;
     const source = chooseInitialSource(manifest, legacy);
     if (source === 'v2') return { source, ...(await fetchFromManifest(manifest)) };
     knownUpdatedAt = manifest ? manifest.updatedAt : null;
@@ -124,7 +131,7 @@ function createCloudStore({ fs, db, uid, device = null, log = console }) {
 
   // Mi változna a felhőben ezzel az állapottal
   function diff(snap) {
-    const parts = splitSnapshot(snap);
+    const parts = splitSnapshot(snap, group);
     const hashes = hashParts(parts);
     const changed = Object.keys(parts).filter(id => knownHashes[id] !== hashes[id]);
     return { parts, hashes, changed, same: !changed.length && Object.keys(knownHashes).length === Object.keys(hashes).length };
@@ -145,12 +152,12 @@ function createCloudStore({ fs, db, uid, device = null, log = console }) {
     pendingUpdatedAt = updatedAt;
     let written = false;
     try { written = await fs.runTransaction(db, async tx => {
-      const d = await tx.get(ref(MANIFEST_ID));
+      const d = await tx.get(ref(manifestId));
       const old = d.exists() ? d.data() : null;
       if ((old?.updatedAt ?? null) !== (knownUpdatedAt ?? null)) return false; // közben más írta (vagy még be sem töltöttük)
       changed.forEach(id => tx.set(ref(id), parts[id]));
       const writers = device ? lastWriters({ ...old?.writers, [device]: updatedAt }) : { ...old?.writers };
-      tx.set(ref(MANIFEST_ID), { version: 2, merge: 1, updatedAt: updatedAt, parts: hashes, writers, serverUpdatedAt: fs.serverTimestamp() });
+      tx.set(ref(manifestId), { version: 2, merge: 1, updatedAt: updatedAt, parts: hashes, writers, serverUpdatedAt: fs.serverTimestamp() });
       return true;
     }); } finally { pendingUpdatedAt = null; }
     if (!written) return { written: 0, bytes: 0, conflict: true };
@@ -162,7 +169,7 @@ function createCloudStore({ fs, db, uid, device = null, log = console }) {
 
   // Más eszközről érkező változás jelzése: csak a manifestet figyeljük; a letöltés és az összefésülés a hívóé (load)
   function watch(onChange, onError) {
-    return fs.onSnapshot(ref(MANIFEST_ID), d => {
+    return fs.onSnapshot(ref(manifestId), d => {
       if (!d.exists() || d.metadata?.hasPendingWrites) return;
       const m = d.data();
       if (!m?.updatedAt || m.updatedAt === knownUpdatedAt || m.updatedAt === pendingUpdatedAt) return;

@@ -35,6 +35,7 @@ const STATIC_ASSETS = [
   './js/core/dates.js',
   './js/core/round-runs.js',
   './js/core/state.js',
+  './js/core/modes.js', // V13.178: a nyelvek, módok és adatcsoportok leírása
   './js/core/storage.js',
   './js/core/util.js',
   './js/core/romaji.js',

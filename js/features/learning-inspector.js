@@ -1,5 +1,6 @@
 // LexiLearn – tanulási állapot és ismétlési sor átlátható kezelése.
 import { fmtDay, fmtDayLong, fmtDuration, fmtNum, lastNDays, todayKey } from '../core/dates.js';
+import { langOfMode } from '../core/modes.js';
 import { appData, currentMode, state, unitOf } from '../core/state.js';
 import { saveSettings, saveWords } from '../core/storage.js';
 import { escHtml, jsArg } from '../core/util.js';
@@ -207,7 +208,7 @@ function openStatsBreakdown(kind) {
 }
 
 function openStatsExplanation(mode = currentMode) {
-  const selectedMode = mode === 'english' ? 'japanese' : (appData[mode] ? mode : currentMode);
+  const selectedMode = langOfMode(mode) === 'japanese' ? mode : 'japanese'; // a JLPT-haladás magyarázata: más nyelvnél is a japáné
   const words = appData[selectedMode].words;
   const inScope = words.filter(w => LEVELS.includes(w.diff));
   const daily = inScope.filter(w => !!w.stats?.learnedAt);

@@ -1,5 +1,6 @@
 // LexiLearn – features/import-export.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
+import { DATA_GROUPS, WORD_MODES, byLang, langInfoOf } from '../core/modes.js';
 import { currentMode, state } from '../core/state.js';
 import { LIMITS, readBackup } from '../core/backup.js';
 import { replaceLocal, setSharedPart, withoutMark } from '../core/local-store.js';
@@ -11,6 +12,8 @@ import { downloadText, escHtml } from '../core/util.js';
 import { todayKey } from '../core/dates.js';
 import { wordWriting } from './kanji-links.js';
 
+const KEY = DATA_GROUPS.core.keys; // a mentésfájl ennek az adatcsoportnak a tartalma
+
 /* ══════════════════════════════════════════════════════
    IMPORT / EXPORT
 ══════════════════════════════════════════════════════ */
@@ -18,10 +21,10 @@ async function exportData() {
   try {
     // Mind a 4 kulcs tartalmát összegyűjtjük, és egyetlen JSON-ba csomagoljuk
     const [words, stats, playlists, settings] = await Promise.all([
-      localforage.getItem(slotKey('lexi_words')),
-      localforage.getItem(slotKey('lexi_stats')),
-      localforage.getItem(slotKey('lexi_playlists')),
-      localforage.getItem(slotKey('lexi_settings'))
+      localforage.getItem(slotKey(KEY.words)),
+      localforage.getItem(slotKey(KEY.stats)),
+      localforage.getItem(slotKey(KEY.playlists)),
+      localforage.getItem(slotKey(KEY.settings))
     ]);
     if (!words && !stats) { showToast('Nincs mit menteni.'); return; }
     // Visszafelé kompatibilis export formátum (egyetlen JSON)
@@ -55,7 +58,7 @@ function importData(event) {
         await Promise.all([
           replaceLocal(parsed),
           setSharedPart({ ...parsed, backup: true }), // a mentés egy fiókban is meglehet: ne adódjon hozzá újra
-          parsed.settings  ? localforage.setItem(slotKey('lexi_settings'),  parsed.settings)  : Promise.resolve()
+          parsed.settings  ? localforage.setItem(slotKey(KEY.settings),  parsed.settings)  : Promise.resolve()
         ]);
       } else {
         // Régi monolit formátum: migráció menet közben
@@ -92,26 +95,28 @@ function doImport() {
   if (rows.length > LIMITS.rows) { showToast(`Egyszerre legfeljebb ${LIMITS.rows} sor importálható.`); return; }
   const known = new Set(state.words.map(w => w.en.toLowerCase()));
   const isNew = en => { const k = en.toLowerCase(); if (known.has(k)) return false; known.add(k); return true; };
+  // Nyelvenként más oszlopok: az angolnál nincs romaji
+  const addRow = byLang(currentMode, {
+    english: ([en, hu, tagsStr, diffStr]) => {
+      if (!en||!hu) return false;
+      const tags = tagsStr ? tagsStr.split(/[,;]/).map(t=>t.trim().toLowerCase()).filter(Boolean) : [];
+      if (!isNew(en)) return false;
+      state.words.push({ id: stableWordId('en_imp', en), en, hu, tags, diff: migrateDiff(diffStr), syn:'', sentence:'', bookmarked:false, stats:{streak:0,totalCorrect:0,totalWrong:0,lastAttempt:null} });
+      return true;
+    },
+    japanese: ([en, hu, romaji, tagsStr, diffStr]) => {
+      if (!en||!hu) return false;
+      const tags = tagsStr ? tagsStr.split(/[,;]/).map(t=>t.trim().toLowerCase()).filter(Boolean) : [];
+      if (!isNew(en)) return false;
+      state.words.push({ id: stableWordId('jp_imp', en), en, hu, romaji: romaji || '', tags, diff: migrateDiff(diffStr), sentence:'', bookmarked:false, stats:{streak:0,totalCorrect:0,totalWrong:0,lastAttempt:null} });
+      return true;
+    }
+  });
   let added = 0, tooLong = 0;
   rows.forEach(line=>{
     if (line.length > LIMITS.text || line.split(',')[0].length > LIMITS.name) { tooLong++; return; }
     const parts = line.split(',').map(p=>p.trim().replace(/^"|"$/g,''));
-    if (parts.length < 2) return;
-    
-    if (currentMode === 'english') {
-      const [en, hu, tagsStr, diffStr] = parts;
-      if (!en||!hu) return;
-      const tags = tagsStr ? tagsStr.split(/[,;]/).map(t=>t.trim().toLowerCase()).filter(Boolean) : [];
-      if (!isNew(en)) return;
-      state.words.push({ id: stableWordId('en_imp', en), en, hu, tags, diff: migrateDiff(diffStr || 'B2'), syn:'', sentence:'', bookmarked:false, stats:{streak:0,totalCorrect:0,totalWrong:0,lastAttempt:null} });
-    } else {
-      const [en, hu, romaji, tagsStr, diffStr] = parts;
-      if (!en||!hu) return;
-      const tags = tagsStr ? tagsStr.split(/[,;]/).map(t=>t.trim().toLowerCase()).filter(Boolean) : [];
-      if (!isNew(en)) return;
-      state.words.push({ id: stableWordId('jp_imp', en), en, hu, romaji: romaji || '', tags, diff: migrateDiff(diffStr || 'N5'), sentence:'', bookmarked:false, stats:{streak:0,totalCorrect:0,totalWrong:0,lastAttempt:null} });
-    }
-    added++;
+    if (parts.length >= 2 && addRow(parts)) added++;
   });
   saveWords(); closeModal('import-modal'); renderDashboard();
   showToast(added + ' elem importálva' + (tooLong ? `, ${tooLong} túl hosszú sor kimaradt` : ''));
@@ -135,22 +140,21 @@ function openAddModal() {
   const lblSyn = document.getElementById('lbl-add-syn');
   const diffSelect = document.getElementById('add-diff');
   const title = document.getElementById('add-modal-title');
+  const { levels, defaultLevel } = langInfoOf(currentMode);
+  if (diffSelect && WORD_MODES.includes(currentMode)) diffSelect.innerHTML = levels.map(l => `<option value="${l}"${l === defaultLevel ? ' selected' : ''}>${l}</option>`).join('');
 
   if (currentMode === 'english') {
     if(title) title.innerText = 'Új angol szó';
     if(lblEn) lblEn.innerText = 'Angol szó';
     if(lblSyn) lblSyn.innerText = 'Szinonima (opcionális)';
-    if(diffSelect) diffSelect.innerHTML = '<option value="B1">B1</option><option value="B2" selected>B2</option><option value="C1">C1</option><option value="C2">C2</option>';
   } else if (currentMode === 'japanese') {
     if(title) title.innerText = 'Új japán szó';
     if(lblEn) lblEn.innerText = 'Kana (Japán szó)';
     if(lblSyn) lblSyn.innerText = 'Romaji (Kötelező!)';
-    if(diffSelect) diffSelect.innerHTML = '<option value="N5" selected>N5</option><option value="N4">N4</option><option value="N3">N3</option><option value="N2">N2</option><option value="N1">N1</option>';
   } else if (currentMode === 'kanji') {
     if(title) title.innerText = 'Új kandzsi';
     if(lblEn) lblEn.innerText = 'Kandzsi (Jel)';
     if(lblSyn) lblSyn.innerText = 'On / Kun olvasat (vagy Romaji)';
-    if(diffSelect) diffSelect.innerHTML = '<option value="N5" selected>N5</option><option value="N4">N4</option><option value="N3">N3</option><option value="N2">N2</option><option value="N1">N1</option>';
   }
 
   const modal = document.getElementById('add-modal');
@@ -170,7 +174,7 @@ function doAddWord() {
   const en = enInput.value.trim();
   const hu = huInput.value.trim();
   const tagsRaw = tagsInput ? tagsInput.value.trim() : '';
-  const diff = diffInput ? diffInput.value : 'N5';
+  const diff = diffInput ? diffInput.value : langInfoOf(currentMode).defaultLevel;
   const synOrRomaji = synInput ? synInput.value.trim() : '';
   const sentence = sentInput ? sentInput.value.trim() : '';
 
@@ -204,13 +208,8 @@ function doAddWord() {
    Hiba: doImport() meghívta, de soha nem volt definiálva → ReferenceError
 ══════════════════════════════════════════════════════ */
 function migrateDiff(d) {
-  const enValid = ['B1','B2','C1','C2'];
-  const jpValid = ['N5','N4','N3','N2','N1'];
-  if (currentMode === 'english') {
-    return enValid.includes(d) ? d : 'B2';
-  } else {
-    return jpValid.includes(d) ? d : 'N5';
-  }
+  const { levels, defaultLevel } = langInfoOf(currentMode);
+  return levels.includes(d) ? d : defaultLevel;
 }
 
 /* ══════════════════════════════════════════════════════

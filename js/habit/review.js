@@ -15,6 +15,7 @@ import { focusFlagHtml } from '../features/bookmarks.js';
 import { updateQuestProgress } from '../features/quests.js';
 import { fillMissNote, infoButtonHtml, isWordInfoOpen } from '../features/word-info.js';
 import { kanjiLinksHtml, wordWriting } from '../features/kanji-links.js';
+import { byLang, langInfoOf, modeInfo } from '../core/modes.js';
 import { currentMode, isCharMode, NEW_ITEMS, state, unitOf } from '../core/state.js';
 import { saveStats, saveWords } from '../core/storage.js';
 import { escHtml, japaneseBackLine, optionAttrs, shuffle } from '../core/util.js';
@@ -40,9 +41,7 @@ const RATINGS = [
   { rating: EASY, label: 'Könnyű', key: '4' }
 ];
 const PASS_RATINGS = RATINGS.filter(r => r.rating !== AGAIN);
-const REVERSE_MODES = ['japanese', 'english']; // kandzsinál az Írás gyakorlás a fordított irány
 const MIXED_STYLES = ['type', 'choice', 'self'];
-const LANG_LABEL = { japanese: 'japán', english: 'angol' };
 
 let _reviewFlipped = false;
 let _reviewRevealed = false; // a jelentést egyszer már megnézte → értékelhet (visszafordítva is)
@@ -59,7 +58,7 @@ function parseKey(key) {
 
 // A fordított kártyák napi adagja a mostani módban (a mai keret erejéig; a többi mód a betöltéskor kap)
 function seedReverseForMode() {
-  if (!REVERSE_MODES.includes(currentMode)) return 0;
+  if (!modeInfo(currentMode).reverse) return 0;
   const n = seedReverseCards(state.words, state.globalStats);
   if (n) { saveWords(); saveStats(); }
   return n;
@@ -117,8 +116,8 @@ function controlsHtml(style, rev, preview) {
   const ask = style === 'type'
     ? `<form class="review-ask" onsubmit="submitReviewAnswer(); return false;" autocomplete="off">
         <input id="review-input" class="review-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"
-          ${rev && currentMode === 'japanese' ? 'lang="ja"' : ''} placeholder="${rev ? (currentMode === 'japanese' ? 'Japánul (romajival is lehet)' : 'Angolul') : 'Írd be a jelentését'}"
-          aria-label="${rev ? `A szó ${LANG_LABEL[currentMode] || ''}ul` : 'A szó jelentése'}">
+          ${rev && currentMode === 'japanese' ? 'lang="ja"' : ''} placeholder="${rev ? langInfoOf(currentMode).typeHint : 'Írd be a jelentését'}"
+          aria-label="${rev ? `A szó ${langInfoOf(currentMode).adjective}ul` : 'A szó jelentése'}">
         ${rev && currentMode === 'japanese' ? '<div class="kana-preview" id="kana-preview" aria-live="polite"></div>' : ''}
         <div class="review-reveal-row">
           <button type="submit" class="review-reveal">Ellenőrzés</button>
@@ -200,7 +199,7 @@ function showReviewCard() {
                 ${example.hu && example.hu !== word.hu ? `<div class="learn-example-hu">${escHtml(example.hu)}</div>` : ''}
               </div>` : '';
   // Egy semleges címke (a korall a Kezdőlap fő cselekvéséé): Újra, irány, vagy mindkettő
-  const pillText = [isAgain ? 'Újra' : '', rev ? `Magyar → ${LANG_LABEL[currentMode]}` : ''].filter(Boolean).join(' · ');
+  const pillText = [isAgain ? 'Újra' : '', rev ? `Magyar → ${langInfoOf(currentMode).adjective}` : ''].filter(Boolean).join(' · ');
   const pills = pillText ? `<span class="learn-pill is-again">${pillText}</span>` : '';
 
   // Fordított kártya: elöl a magyar jelentés, hátul a szó (írásmóddal, olvasattal)
@@ -225,7 +224,7 @@ function showReviewCard() {
   if (!qArea) return;
   qArea.innerHTML = `
     <div class="learn-stage review-stage is-${style}${style === 'self' ? '' : ' is-answering'}">
-      <div class="learn-card review-card" id="review-card" role="button" tabindex="0" aria-label="${rev ? `Kártya: ${escHtml(word.hu)}. Add meg ${LANG_LABEL[currentMode]}ul.` : `Kártya: ${escHtml(word.en)}. ${style === 'self' ? 'Koppints a jelentésért.' : 'Add meg a jelentését.'}`}">
+      <div class="learn-card review-card" id="review-card" role="button" tabindex="0" aria-label="${rev ? `Kártya: ${escHtml(word.hu)}. Add meg ${langInfoOf(currentMode).adjective}ul.` : `Kártya: ${escHtml(word.en)}. ${style === 'self' ? 'Koppints a jelentésért.' : 'Add meg a jelentését.'}`}">
         <div class="learn-card-inner">
           <div class="learn-face learn-front">
             ${front}
@@ -332,9 +331,10 @@ function submitReviewAnswer(giveUp = false) {
   const typed = input.value.trim();
   if (!giveUp && !typed) { input.focus(); return; }
   if (giveUp) { showAnswer('miss', 'A helyes válasz a kártyán.'); return; }
-  const result = !rev ? checkMeaning(typed, word.hu, 'hu')
-    : currentMode === 'japanese' ? checkJapanese(typed, { kana: word.en, writing: wordWriting(word), romaji: word.romaji })
-    : checkMeaning(typed, word.en, 'en');
+  const result = !rev ? checkMeaning(typed, word.hu, 'hu') : byLang(currentMode, {
+    japanese: () => checkJapanese(typed, { kana: word.en, writing: wordWriting(word), romaji: word.romaji }),
+    english: () => checkMeaning(typed, word.en, 'en')
+  })();
   if (result.ok) showAnswer('pass', result.exact ? 'Helyes.' : 'Majdnem pontos, elfogadva.');
   else showAnswer('miss', 'Nem ez volt. A helyes válasz a kártyán.');
 }

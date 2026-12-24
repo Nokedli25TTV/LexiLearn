@@ -2,7 +2,8 @@
 // V13.178: fiókváltás ugyanazon az eszközön. Be- és kijelentkezéskor az app a fiók saját tárára vált (js/core/profile.js):
 // a mostani haladást elmenti a saját helyére, feljegyzi az új tárat, és újratölti az oldalt. Egyik fiók adatát sem törli
 // és nem írja a másikéba. A bejelentkezés nélkül szerzett haladás csak kérdés és igenlő válasz után kerül egy fiókhoz.
-import { MODES, appData } from '../core/state.js';
+import { DATA_GROUPS } from '../core/modes.js';
+import { appData } from '../core/state.js';
 import { claimGuestFlags, markFresh, refreshLocal, saveLocal, setSharedPart, storeId, withLock } from '../core/local-store.js';
 import { isBlankWord, isBuiltIn, stableStringify } from '../core/merge.js';
 import { accountSlot, appLoaded, currentSlot, guestSlot, readProfiles, writeProfiles } from '../core/profile.js';
@@ -10,6 +11,7 @@ import { saveState } from '../core/storage.js';
 import { showToast } from '../ui/toast.js';
 import { askGuestProgress, dropGuestQuestion } from './auth-ui.js';
 
+const { modes: MODES, keys: KEY } = DATA_GROUPS.core;
 const LOCK = 'lexi-profiles';
 const SAVE_WAIT_MS = 3000;
 const NOTICE_KEY = 'lexi_notice'; // sessionStorage: üzenet az újratöltés utánra
@@ -39,10 +41,10 @@ function ownProgress() {
 // A régi kulcsok gazdája: akivel az eszköz utoljára szinkronizált. Ha ilyen nincs, de a lap megnyitásakor már be volt
 // jelentkezve valaki (nem most lépett be), a haladás az övé: a korábbi verzió is az ő nevében mentette.
 async function firstRecord(user, restored) {
-  const [base, meta] = await Promise.all([localforage.getItem('lexi_cloudsync_base'), localforage.getItem('lexi_cloudsync_meta')]);
+  const [base, meta] = await Promise.all([localforage.getItem(KEY.syncBase), localforage.getItem(KEY.syncMeta)]);
   const owner = base?.uid || meta?.cloudV2Uid || (user && restored ? user.uid : null);
   // Valaki már szinkronizált itt, de nem tudni, ki: ami eddig összegyűlt, az a fiókjában is meglehet, nem adódhat hozzá újra
-  if (!owner && meta?.lastSyncAt) await setSharedPart({ words: await localforage.getItem('lexi_words'), stats: await localforage.getItem('lexi_stats') }, '');
+  if (!owner && meta?.lastSyncAt) await setSharedPart({ words: await localforage.getItem(KEY.words), stats: await localforage.getItem(KEY.stats) }, '');
   return { active: '', owner, accounts: [], declined: {} };
 }
 

@@ -4,20 +4,20 @@
 // kana alakon megy, így az azonos darabok (pl. két „は”) bármelyike jó a helyén.
 // A szórendet gyakorolja, nem magát a szót: a szó statisztikáját nem érinti (mint a 3D kártya).
 import { JAPANESE_SENTENCES, english_sentences2 } from '../core/data.js';
+import { byLang, langInfoOf } from '../core/modes.js';
 import { escHtml, shuffle } from '../core/util.js';
 
 const TAIL_RE = /[。．.!?！？]+$/;
 const LIMITS = { japanese: [3, 7], english: [4, 9] };
 
-const sentenceDb = mode => (mode === 'english'
-  ? (typeof english_sentences2 !== 'undefined' ? english_sentences2 : [])
-  : (typeof JAPANESE_SENTENCES !== 'undefined' ? JAPANESE_SENTENCES : []));
+// Egy mód nyelvének példamondatai
+const sentenceDb = mode => byLang(mode, { english: english_sentences2, japanese: JAPANESE_SENTENCES });
 
 // A mondat csempékre bontva: { tiles: [{ html, text }], tail } vagy null, ha nem bontható megbízhatóan
 function tokenizeSentence(s, mode) {
   const speech = (s.ttsSentence || '').trim().split(/\s+/).filter(Boolean);
-  const shown = mode === 'english' ? speech.map(escHtml) : (s.fullSentenceHTML || '').trim().split(/\s+/).filter(Boolean);
-  const [min, max] = LIMITS[mode] || LIMITS.japanese;
+  const shown = byLang(mode, { english: () => speech.map(escHtml), japanese: () => (s.fullSentenceHTML || '').trim().split(/\s+/).filter(Boolean) })();
+  const [min, max] = byLang(mode, LIMITS);
   if (speech.length < min || speech.length > max || shown.length !== speech.length) return null;
   const last = speech.length - 1;
   const tail = (speech[last].match(TAIL_RE) || [''])[0];
@@ -72,7 +72,7 @@ function renderSentenceBuild() {
 function initSentenceBuild(mode, onDone) {
   if (!_sb) return;
   _sb.onDone = onDone;
-  _sb.lang = mode === 'english' ? 'en' : 'ja';
+  _sb.lang = langInfoOf(mode).speech;
   renderSentenceBuild();
 }
 
@@ -110,4 +110,4 @@ function sbGiveUp() {
   finish(false);
 }
 
-export { buildableSentences, initSentenceBuild, sbGiveUp, sbPick, sbUnpick, sentenceBuildHtml, tokenizeSentence };
+export { buildableSentences, initSentenceBuild, sbGiveUp, sbPick, sbUnpick, sentenceBuildHtml, sentenceDb, tokenizeSentence };

@@ -1,6 +1,7 @@
 // LexiLearn – stats/view.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
 import { HU_MONTHS, addDays, dateKey, fmtDay, fmtDayLong, fmtDuration, fmtNum, lastNDays, startOfWeek } from '../core/dates.js';
+import { langInfoOf, modeInfo } from '../core/modes.js';
 import { appData, currentMode, MODE_LABELS, state, unitOf } from '../core/state.js';
 import { renderKanaStats } from '../kana/views.js';
 import { renderReadingStats } from '../reading/views.js';
@@ -494,7 +495,7 @@ function renderStatsDetails() {
   if (currentMode !== 'japanese' && ['dekiru', 'exams'].some(t => document.getElementById(`stats-${t}-tab`)?.hidden === false)) switchStatsTab('topics');
 
   // Szintek
-  const levels = currentMode === 'english' ? ['B1', 'B2', 'C1', 'C2'] : ['N5', 'N4', 'N3', 'N2', 'N1'];
+  const levels = langInfoOf(currentMode).levels;
   const levelItems = levels.map(lv => {
     const ws = words.filter(w => w.diff === lv);
     if (ws.length === 0) return null;
@@ -521,7 +522,7 @@ function renderStatsDetails() {
   // Szavak: csak a már gyakoroltak, a legtöbbet gyakoroltak elöl
   const practiced = words.filter(w => w.stats.totalCorrect + w.stats.totalWrong > 0)
     .sort((a, b) => (b.stats.totalCorrect + b.stats.totalWrong) - (a.stats.totalCorrect + a.stats.totalWrong));
-  const srcHeader = currentMode === 'english' ? 'Angol' : currentMode === 'kanji' ? 'Kandzsi' : currentMode === 'radicals' ? 'Radikál' : 'Kana';
+  const srcHeader = modeInfo(currentMode).column;
   setHtml('word-stats-table', practiced.length
     ? `<div class="table-scroll">${dataTable([srcHeader, 'Magyar', 'Sorozat', 'Helyes', 'Hibás', '%', 'Szint'], practiced.map(w => {
         const t = w.stats.totalCorrect + w.stats.totalWrong;

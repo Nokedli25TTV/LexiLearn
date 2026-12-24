@@ -2,7 +2,8 @@
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
 import { JAPANESE_SENTENCES, english_sentences2 } from '../core/data.js';
 import { todayKey } from '../core/dates.js';
-import { currentMode, diffOrder, isCharMode, state, unitOf } from '../core/state.js';
+import { byLang, modeInfo } from '../core/modes.js';
+import { currentMode, diffOrder, isCharMode, langOf, state, unitOf } from '../core/state.js';
 import { saveStats, saveWords } from '../core/storage.js';
 import { escHtml, escRegex, jsArg, jsStr, optionAttrs, shuffle } from '../core/util.js';
 import { checkDailyReset, renderDailyQuests, updateQuestProgress } from '../features/quests.js';
@@ -16,7 +17,7 @@ import { hasStrokeData } from '../features/strokes.js';
 import { logActivity } from '../habit/goal.js';
 import { _currentTTSAudio, setTtsOnEnd, speakWord } from './tts.js';
 import { initWriting, isWritingCorrect, resetWritingOutline, writingHtml } from './writing.js';
-import { buildableSentences, initSentenceBuild, sentenceBuildHtml } from './sentence-build.js';
+import { buildableSentences, initSentenceBuild, sentenceBuildHtml, sentenceDb } from './sentence-build.js';
 import { clearPracticeRun, closePausedRun, savePracticeProgress } from './resume.js';
 import { hasKatakana, romajiToHiragana, toKatakana } from '../core/romaji.js';
 import { checkJapanese, checkMeaning } from '../core/answer.js';
@@ -170,7 +171,7 @@ function startPractice() {
 
   if (type === 'sentenceFill') {
     // BUG #1 JAVÍTVA: Angol mód most már támogatott – english_sentences2-t használja
-    const sentenceDB = currentMode === 'english' ? english_sentences2 : JAPANESE_SENTENCES;
+    const sentenceDB = sentenceDb(currentMode);
 
     orderedWords = orderedWords.filter(w =>
       sentenceDB && sentenceDB.some(s => s.baseWord === w.en)
@@ -287,12 +288,11 @@ function showQuestion() {
   else updatePracticeTop(p.lessonTest ? lessonTestBadge(p) : `${p.roundNumber}. kör`, p.currentIdx, p.roundWords.length, p.roundWrong);
 
   const isEnHu = practiceDir() === 'en-hu';
-  const isJapanMode = currentMode !== 'english';
+  const isJapanMode = langOf() === 'japanese';
   eyeState = 0; 
 
   // V13.8: az irány felirata zászlóképek nélkül (azok külső szerverről jöttek, offline nem töltődtek be)
-  const SOURCE_LABEL = { english: 'ANGOL', japanese: 'KANA', kanji: 'KANJI', radicals: 'RADIKÁL' }[currentMode] || 'ANGOL';
-  const TARGET_LABEL = { english: 'ANGOL', japanese: 'JAPÁN', kanji: 'KANJI', radicals: 'RADIKÁL' }[currentMode] || 'ANGOL';
+  const { ask: SOURCE_LABEL, answer: TARGET_LABEL } = modeInfo(currentMode);
   let hintText = isEnHu ? `${SOURCE_LABEL} &rarr; MAGYAR` : `MAGYAR &rarr; ${TARGET_LABEL}`;
 
   const questionText = isEnHu ? word.en : word.hu;
@@ -303,7 +303,7 @@ function showQuestion() {
     hintText = `MONDAT-KIEGÉSZÍTŐ · ${isEnHu ? 'OLVASÁS' : 'ÍRÁS'}`;
     
     // 1. Dinamikusan kiválasztjuk, hogy angol vagy japán mondatokat használunk
-    const sentencesDB = currentMode === 'english' ? english_sentences2 : JAPANESE_SENTENCES;
+    const sentencesDB = sentenceDb(currentMode);
     
     // 2. Kikeressük az adott szóhoz tartozó mondatokat
     const matchingSentences = sentencesDB.filter(s => s.baseWord === word.en);
@@ -763,9 +763,10 @@ function checkHardcoreAnswer(wordId) {
   
   // V13.31: hibatűrő ellenőrzés (ékezet, írásjel, névelő, egy jelentés a többől, kis elírás; japánnál kana,
   // kandzsi vagy romaji, a hosszú magánhangzó mindegy)
-  const isCorrect = (isEnHu ? checkMeaning(userAnswer, word.hu, 'hu')
-    : currentMode === 'english' ? checkMeaning(userAnswer, word.en, 'en')
-    : checkJapanese(userAnswer, { kana: word.en, writing: currentMode === 'japanese' ? wordWriting(word) : null, romaji: word.romaji })).ok;
+  const isCorrect = (isEnHu ? checkMeaning(userAnswer, word.hu, 'hu') : byLang(currentMode, {
+    english: () => checkMeaning(userAnswer, word.en, 'en'),
+    japanese: () => checkJapanese(userAnswer, { kana: word.en, writing: currentMode === 'japanese' ? wordWriting(word) : null, romaji: word.romaji })
+  })()).ok;
 
   if (feedbackEl) feedbackEl.style.display = 'block';
   const romajiAdd = (!isEnHu && word.romaji) ? `(${word.romaji})` : '';
@@ -857,7 +858,7 @@ function checkAnswer(btn, chosen, correct) {
     document.querySelectorAll('.opt-btn').forEach(b => { if (b.textContent === correct) b.classList.add('correct'); });
     if (word && !isCorrect) fillMissNote('miss-note', word, chosen); // V13.33: mit választottál helyette, mire figyelj
     if(qCard) qCard.classList.add('shake');
-    if(currentMode !== 'english' && practiceDir() === 'en-hu') {
+    if(langOf() === 'japanese' && practiceDir() === 'en-hu') {
       eyeState = isCharMode() ? 1 : 0; 
       toggleEye(word.id);
     }

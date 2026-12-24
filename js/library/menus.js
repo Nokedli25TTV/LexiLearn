@@ -1,5 +1,6 @@
 // LexiLearn – library/menus.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
+import { langInfoOf } from '../core/modes.js';
 import { currentMode, diffOrder, state, unitOf } from '../core/state.js';
 import { escHtml, jsArg } from '../core/util.js';
 import { getBookmarkedWords, hasLessonFocus } from '../features/bookmarks.js';
@@ -243,14 +244,14 @@ function setTags(list) {
 }
 
 function diffMenuHtml() {
-  const levels = currentMode === 'english' ? ['B1', 'B2', 'C1', 'C2'] : ['N5', 'N4', 'N3', 'N2', 'N1'];
+  const { levels, levelSystem } = langInfoOf(currentMode);
   const counts = {};
   state.words.forEach(w => { counts[w.diff] = (counts[w.diff] || 0) + 1; });
   const chips = levels.map(d => {
     const on = state.filters.diff.has(d);
     return `<button class="chip chip-level ${on ? 'is-selected' : ''}" aria-pressed="${on}" onclick="toggleDiff('${d}')">${d}<span class="chip-count">${counts[d] || 0}</span></button>`;
   }).join('');
-  return menuShell('Szint', currentMode === 'english' ? 'CEFR' : 'JLPT', `<div class="chip-grid">${chips}</div>`,
+  return menuShell('Szint', levelSystem, `<div class="chip-grid">${chips}</div>`,
     `<button class="menu-link" onclick="clearDiff()">Összes törlése</button><button class="menu-done" onclick="closeFilterMenu()">Kész</button>`);
 }
 

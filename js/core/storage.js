@@ -1,7 +1,8 @@
 // LexiLearn – core/storage.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
 import { DEKIRU_LESSONS, JAPANESE_WORDS, KANJI_DATA, MY_CUSTOM_LISTS, RADICALS_DATA, SAMPLE_WORDS } from './data.js';
-import { LANG_AREAS, MODES, appData, createEmptyState, currentMode, lastArea, setLastArea } from './state.js';
+import { DATA_GROUPS, DEFAULT_MODE, isKnownMode, modeInfo } from './modes.js';
+import { appData, createEmptyState, currentMode, lastArea, setLastArea } from './state.js';
 import { renderHome } from '../habit/home.js';
 import { renderDashboard } from '../library/list.js';
 import { setMode } from '../ui/screens.js';
@@ -11,6 +12,9 @@ import { applyTheme } from '../ui/theme.js';
 import { renderStats } from '../stats/view.js';
 import { absorbSlot, clearSlot, initLocalStore, markFresh, readLocal, replaceLocal, saveLocal, snapshotOf, takeUnsaved, withLock } from './local-store.js';
 import { currentSlot, isGuestSlot, markLoaded, moveRuns, openProfile, readProfiles, slotKey, writeProfiles } from './profile.js';
+
+// Ez a modul az angol, japán, kandzsi és radikál mód adatait tölti be és menti (egy adatcsoport)
+const { modes: MODES, keys: KEY } = DATA_GROUPS.core;
 
 /* ══════════════════════════════════════════════════════
    V12.4: STABIL SZÓ ID GENERÁTOR (cloud sync alapfeltétele)
@@ -120,8 +124,6 @@ const RENAMED_WORDS = {
   // V13.110: fordítás-ellenőrzés, elírt angol szavak (a mondataik is javultak)
   english: { 'assesment': 'assessment', 'artielly unit': 'artillery unit', 'despite , - of': 'despite', 'apenty': 'aplenty' }
 };
-// V13.110: az azonosító előtagja módonként (az angol szó en_, a japán ja_)
-const idPrefix = lang => (lang === 'english' ? 'en' : 'ja');
 
 // V13.45: elírt kana, ami egy másik, valódi szóval olvadt össze. A Dekiru 1 villamosa しでん, nem
 // してん; a Dekiru 2 してん (szempont) önálló szó. Csak a régi, összevont mentett szó költözik (amelyikben
@@ -192,7 +194,7 @@ function migrateRenamedWords() {
       const old = words.find(w => w.en === oldEn);
       if (!old) return;
       const oldId = old.id;
-      const newId = stableWordId(idPrefix(lang), newEn);
+      const newId = stableWordId(modeInfo(lang).idPrefix, newEn);
       const current = words.find(w => w.en === newEn);
       if (current) {
         // Az új alak már megvan (pl. másik eszközről): a régi haladás csak akkor költözik, ha az újnak nincs
@@ -217,7 +219,7 @@ function migrateRenamedWords() {
       if (!old || words.some(w => w.en === to)) return;
       const oldId = old.id;
       old.en = to;
-      old.id = stableWordId(idPrefix(lang), to);
+      old.id = stableWordId(modeInfo(lang).idPrefix, to);
       oldToNew.set(oldId, old.id);
       changed = true;
     });
@@ -264,7 +266,7 @@ const pushAfter = async kind => { await saveLocal(kind); if (window.LexiFirebase
 const saveWords = () => pushAfter('words');
 const saveStats = () => pushAfter('stats');
 const savePlaylists = () => pushAfter('playlists');
-async function saveSettings()  { try { await localforage.setItem(slotKey('lexi_settings'), _buildSettings()); } catch(e) { console.warn('[LexiLearn] saveSettings hiba:', e); } /* settings NEM sync-elt */ }
+async function saveSettings()  { try { await localforage.setItem(slotKey(KEY.settings), _buildSettings()); } catch(e) { console.warn('[LexiLearn] saveSettings hiba:', e); } /* settings NEM sync-elt */ }
 
 // ── Teljes mentés – pl. frissítés előtt ─────────────────────────
 async function saveState() {
@@ -302,7 +304,7 @@ function _applyParsedData(words, stats, playlists, settings) {
 async function _migrateMonolithToSplit(monolit) {
   console.log('[LexiLearn] Migráció: monolit → 4 split kulcs...');
   const words = {}, stats = {}, playlists = {}, settings = {
-    lastMode: monolit.lastMode || 'english',
+    lastMode: monolit.lastMode || DEFAULT_MODE,
     theme:    monolit.theme    || 'light'
   };
   MODES.forEach(lang => {
@@ -316,7 +318,7 @@ async function _migrateMonolithToSplit(monolit) {
       selectedIds: d.selectedIds || []
     };
   });
-  await Promise.all([replaceLocal({ words, stats, playlists }), localforage.setItem(slotKey('lexi_settings'), settings)]);
+  await Promise.all([replaceLocal({ words, stats, playlists }), localforage.setItem(slotKey(KEY.settings), settings)]);
   // Régi monolit kulcs törlése
   await localforage.removeItem('lexilearn_v5');
   console.log('[LexiLearn] Migráció kész, lexilearn_v5 törölve.');
@@ -325,7 +327,7 @@ async function _migrateMonolithToSplit(monolit) {
 
 // ── Fő betöltő ──────────────────────────────────────────────────
 async function loadState() {
-  let savedMode = 'english';
+  let savedMode = DEFAULT_MODE;
   let savedTheme = 'dark';
   let profiles = null;
 
@@ -333,7 +335,7 @@ async function loadState() {
     // V13.178: melyik fiók tára van nyitva (profile.js); a régi formátumok csak az utótag nélküli tárban lehetnek
     profiles = await openProfile();
     // ═══ 1. LÉPÉS: már split-DB-ben van? (V10.5 formátum) ═══════
-    let lexiWords = await localforage.getItem(slotKey('lexi_words'));
+    let lexiWords = await localforage.getItem(slotKey(KEY.words));
 
     if (!lexiWords && !currentSlot()) {
       // ═══ 2. LÉPÉS: V10 monolit localForage kulcs? ═══════════
@@ -361,8 +363,8 @@ async function loadState() {
 
     // ═══ ADATOK BETÖLTÉSE (ha van mit) ══════════════════════════
     if (lexiWords) {
-      const [local, lexiSettings] = await Promise.all([readLocal(), localforage.getItem(slotKey('lexi_settings'))]);
-      savedMode  = lexiSettings?.lastMode || 'english';
+      const [local, lexiSettings] = await Promise.all([readLocal(), localforage.getItem(slotKey(KEY.settings))]);
+      savedMode  = lexiSettings?.lastMode || DEFAULT_MODE;
       savedTheme = (lexiSettings?.uiVersion || 0) < UI_VERSION ? 'dark' : (lexiSettings?.theme || 'dark');
       _applyParsedData(local.words, local.stats, local.playlists, lexiSettings);
     } else if (currentSlot()) {
@@ -393,7 +395,7 @@ async function loadState() {
   if (profiles?.adopt) await adoptProgress().catch(err => console.warn('[LexiLearn] Átvétel:', err)); // a következő megnyitás újra megpróbálja
   applyTheme(savedTheme);
   // V13.176: a mentett módot ellenőrizzük (csak ismert mód; egy ismeretlen vagy sérült érték miatt ne álljon le az app)
-  if (!MODES.includes(savedMode) && !LANG_AREAS.japanese.includes(savedMode)) savedMode = 'english';
+  if (!isKnownMode(savedMode)) savedMode = DEFAULT_MODE;
   setMode(savedMode, true);
   renderDashboard();
   renderHome();
@@ -470,7 +472,7 @@ function seedSrsAll() {
     seeded += seedMissing(appData[lang].words);
     backlog += seedPracticeBacklog(appData[lang].words); // V13.27: a régi, csak gyakorlásból megtanult szavak
     // V13.31: fordított kártyák a stabil szavakhoz (kandzsinál az Írás gyakorlás a fordított irány)
-    if ((lang === 'japanese' || lang === 'english') && gs) reverse += seedReverseCards(appData[lang].words, gs);
+    if (modeInfo(lang).reverse && gs) reverse += seedReverseCards(appData[lang].words, gs);
   });
   if (seeded > 0) console.log(`[LexiLearn] Ismétlésütemezés: ${seeded} napi tanulásból származó szó beosztva.`);
   if (backlog > 0) console.log(`[LexiLearn] Ismétlésütemezés: ${backlog} gyakorlásból megtanult szó beosztva, napi adagokban.`);

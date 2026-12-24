@@ -1,6 +1,7 @@
 // LexiLearn – library/filters.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
 import { TRAVEL_PLAN, TRAVEL_PLAN_KANJI } from '../core/data.js';
+import { langInfoOf, modeInfo } from '../core/modes.js';
 import { currentMode, state } from '../core/state.js';
 import { isLearnedWord, isStartedWord } from '../goal/jlpt.js';
 import { isNewWord } from '../habit/goal.js';
@@ -65,7 +66,7 @@ function wordMatchesFilters(w, { ignoreSearch = false, ignoreTags = false, ignor
   }
   if (!ignoreTags && f.tags.length > 0 && !f.tags.some(t => w.tags.includes(t))) return false;
   if (f.diff.size > 0 && !f.diff.has(w.diff)) return false;
-  if (currentMode === 'kanji' || currentMode === 'japanese' || currentMode === 'radicals') {
+  if (langInfoOf(currentMode).lessons) {
     const lessons = selectedLessons(f);
     if (lessons.length > 0 && !wordLessons(w).some(l => lessons.includes(l))) return false;
   }
@@ -108,7 +109,7 @@ const SORT_OPTIONS = [
 
 /* ── Szűrő opciók ── */
 function lessonLabel(v) {
-  const prefix = currentMode === 'kanji' ? 'Kanji' : currentMode === 'radicals' ? 'Radikál' : 'Dekiru'; // V13.24: útvonal-lecke
+  const prefix = modeInfo(currentMode).lessonName; // V13.24: útvonal-lecke
   if (Number.isNaN(Number(v))) return `${prefix}: ${v}`;
   const book = (currentMode === 'japanese' || currentMode === 'reading') && Number(v) >= 25 ? ' · 2. könyv' : ''; // V13.177: az olvasó szólapja is
   return `${prefix} ${v}. lecke${book}`;
@@ -140,7 +141,7 @@ function getStatusCounts() {
 }
 
 function getLessonOptions() {
-  if (currentMode === 'english') return [];
+  if (!langInfoOf(currentMode).lessons) return [];
   const map = new Map();
   state.words.forEach(w => {
     wordLessons(w).forEach(key => {

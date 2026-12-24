@@ -1,7 +1,8 @@
 // LexiLearn – library/list.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
 import { JAPANESE_SENTENCES, english_sentences2 } from '../core/data.js';
-import { appData, currentMode, diffOrder, isCharMode, state, unitOf } from '../core/state.js';
+import { byLang } from '../core/modes.js';
+import { appData, currentMode, diffOrder, isCharMode, langOf, state, unitOf } from '../core/state.js';
 import { saveSettings } from '../core/storage.js';
 import { escHtml, escRegex } from '../core/util.js';
 import { hasLessonFocus, lessonFocusTitle, toggleBookmark, toggleLessonFocus } from '../features/bookmarks.js';
@@ -85,7 +86,7 @@ function renderActiveList() {
   if (other) other.innerHTML = '';
   if (!container) return;
 
-  if (isSentences && currentMode !== 'english') {
+  if (isSentences && langOf() === 'japanese') {
     // Ismert japán szavak a kék kiemeléshez, hosszabbak elöl (hogy a hosszabbat találja meg előbb)
     _knownWordsForSentences = appData.japanese.words.concat(appData.kanji.words)
       .map(w => w.en).filter(Boolean).sort((a, b) => b.length - a.length);
@@ -167,22 +168,26 @@ function sentenceCardHtml(w) {
   const head = count => `<header class="sent-head"><span class="sent-word">${escHtml(w.en)}</span><span class="sent-count">${count} mondat</span></header>`;
   const missing = `<p class="sent-missing">Nincs még példamondat ehhez a szóhoz.</p>`;
 
-  if (currentMode === 'english') {
-    const enSentences = typeof english_sentences2 !== 'undefined' ? english_sentences2.filter(s => s.baseWord === w.en) : [];
-    if (enSentences.length === 0) {
-      const own = w.sentence
-        ? `<div class="sent-text">${escHtml(w.sentence).replace(new RegExp('\\b(' + escRegex(w.en) + ')\\b', 'gi'), m => `<span class="hl-main">${m}</span>`)}</div>`
-        : missing;
-      return `<article class="sent-card">${head(w.sentence ? 1 : 0)}${own}${bottom}</article>`;
-    }
-    const items = enSentences.map(s => `
+  return byLang(currentMode, { english: englishSentenceCard, japanese: japaneseSentenceCard })(w, { head, missing, bottom });
+}
+
+function englishSentenceCard(w, { head, missing, bottom }) {
+  const enSentences = typeof english_sentences2 !== 'undefined' ? english_sentences2.filter(s => s.baseWord === w.en) : [];
+  if (enSentences.length === 0) {
+    const own = w.sentence
+      ? `<div class="sent-text">${escHtml(w.sentence).replace(new RegExp('\\b(' + escRegex(w.en) + ')\\b', 'gi'), m => `<span class="hl-main">${m}</span>`)}</div>`
+      : missing;
+    return `<article class="sent-card">${head(w.sentence ? 1 : 0)}${own}${bottom}</article>`;
+  }
+  const items = enSentences.map(s => `
       <div class="sent-item">
         <div class="sent-text">${s.fullSentenceHTML.replace(/<strong>(.*?)<\/strong>/g, '<span class="hl-main">$1</span>')}</div>
         <div class="sent-tr">${escHtml(s.hungarian)}</div>
       </div>`).join('');
-    return `<article class="sent-card">${head(enSentences.length)}${items}${bottom}</article>`;
-  }
+  return `<article class="sent-card">${head(enSentences.length)}${items}${bottom}</article>`;
+}
 
+function japaneseSentenceCard(w, { head, missing, bottom }) {
   const sentences = typeof JAPANESE_SENTENCES !== 'undefined' ? JAPANESE_SENTENCES.filter(s => s.baseWord === w.en) : [];
   const romaji = w.romaji ? `<div class="sent-romaji">${escHtml(w.romaji)}</div>` : '';
   if (sentences.length === 0) return `<article class="sent-card">${head(0)}${romaji}${missing}${bottom}</article>`;
