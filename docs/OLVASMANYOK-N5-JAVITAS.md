@@ -166,8 +166,9 @@ ez a könyvtár sorában és az olvasó fejlécében is olvasható.
 
 ### Ami máshol maradt
 
-A 3., 24. és 34. lecke, a 4. és néhány további lecke olvasmánya, két szómagyarázat (おでん, たくはいびん) és hét, más szavakhoz tartozó
-példamondat továbbra is „kisbolt” vagy „éjjel-nappali” szóval fordítja a コンビニ-t. Ezekhez a kérés nem szólt, nem változtak.
+A 3., 6., 24. és 34. lecke, a 4. kiegészítő lecke, két szómagyarázat (おでん, たくはいびん) és hét, más szavakhoz tartozó példamondat
+továbbra is „kisbolt” vagy „éjjel-nappali” szóval fordítja a コンビニ-t, és a 16. meg a 19. lecke magyar olvasnivalója is „kisbolt”-ot
+ír. Ezekhez a kérés nem szólt, nem változtak.
 
 [nippon.com 1]: https://www.nippon.com/en/articles/-/19496
 [nippon.com 2]: https://www.nippon.com/en/articles/-/18706
