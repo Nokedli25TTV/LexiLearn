@@ -1,7 +1,7 @@
 # LexiLearn: Spanyol A1–A2, technikai audit
 
 **Állapot (2026-12-24): audit, kódmódosítás nélkül.** A fejlesztői ág `b9f65eb` állapotán készült. A `main` (`162edd9`) és a kiadott app
-változatlan. A tanterv: [SPANYOL-TANTERV.md](SPANYOL-TANTERV.md), a termékspecifikáció és a kért döntések:
+változatlan. A tanterv: [SPANYOL-TANTERV.md](SPANYOL-TANTERV.md), a termékspecifikáció és a döntések:
 [SPANYOL-SPECIFIKACIO.md](SPANYOL-SPECIFIKACIO.md).
 
 A kényes pontokat a repón kívüli, eldobható másolatokban ki is próbáltuk. Ahol „mérve” áll, ott szám van mögötte, nem becslés.

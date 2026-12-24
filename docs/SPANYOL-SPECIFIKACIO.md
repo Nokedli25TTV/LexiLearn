@@ -1,6 +1,6 @@
 # LexiLearn: Spanyol A1–A2, termékspecifikáció
 
-**Állapot (2026-12-24): terv, jóváhagyásra vár. Kód nem készült.** A `main` (`162edd9`) és a kiadott app változatlan. Ez a dokumentum azt
+**Állapot (2026-12-24): a D1–D7 eldőlt, az 1a fázis jóváhagyva.** A `main` (`162edd9`) és a kiadott app változatlan. Ez a dokumentum azt
 írja le, mit kell megépíteni és hogyan ellenőrizzük. A 96 lecke tartalma: [SPANYOL-TANTERV.md](SPANYOL-TANTERV.md), a mérések és a kód
 felmérése: [SPANYOL-AUDIT.md](SPANYOL-AUDIT.md).
 
@@ -13,7 +13,7 @@ felmérése: [SPANYOL-AUDIT.md](SPANYOL-AUDIT.md).
   igeragozó készít magának kérdést.
 - **Új válaszellenőrzés kell:** a ragozásnál az ékezet a válasz része, mert a „hablo” és a „habló” mást jelent.
 - **A beszédet és az írást az app nem pontozza.** Felvételt, mintát és önértékelést ad, és ezt az eredményben is külön mutatja.
-- **Hét döntést kérünk** (2. pont). Az első nélkül a fejlesztés nem indulhat, a többihez van ajánlott alapérték.
+- **A hét nyitott kérdést a felhasználó 2026-12-24-én eldöntötte** (2. pont). Engedélyezve csak az 1a fázis van, a határai a 17. pontban.
 
 ## 1. Cél és hatókör
 
@@ -23,7 +23,7 @@ felmérése: [SPANYOL-AUDIT.md](SPANYOL-AUDIT.md).
 | Benne van | Nincs benne |
 |---|---|
 | 96 lecke, 16 heti ellenőrző, köztük négy mérföldkő | B1 és magasabb szint, üzleti nyelv |
-| 1 044 szókártya, ismétléssel | subjuntivo, futuro simple, összetett feltételes mondat, passzív |
+| 1 044 szókártya, ismétléssel | subjuntivo, condicional ragozása, összetett feltételes mondat, passzív; a futuro simple A2-es, de tudatosan kimarad |
 | igeragozó és hét további gyakorló | gépi pontozás beszédre és írásra |
 | spanyol statisztika, konzisztencia, napi penzum | 12 hetes gyorsított változat (később) |
 | offline tanulás a letöltött leckékkel | hivatalos szint vagy tanúsítvány |
@@ -35,18 +35,18 @@ működést védő tesztek változatlanul sikeresek.
 
 ## 2. Döntések
 
-A felhasználó három pontot már rögzített: aktív tú, usted, ustedes és felismerési vosotros; 16 hetes alapváltozat; közös funkciók, külön
-adatok. Ezeket a terv követi. Nyitott:
+A felhasználó a tervében három pontot rögzített: aktív tú, usted, ustedes és felismerési vosotros; 16 hetes alapváltozat; közös
+funkciók, külön adatok. A többi kérdésről 2026-12-24-én döntött:
 
-| Nr. | Kérdés | Ajánlás | Ha másképp döntesz |
+| Nr. | Kérdés | Döntés | Miért nem másképp |
 |---|---|---|---|
-| D1 | Hol éljen a spanyol haladás? | külön adatkör: saját helyi kulcsok, saját felhőjegyzék (9. pont) | közös tárolóval előbb minden eszközt frissíteni kell, különben elvész a haladás |
-| D2 | A condicional ragozása legyen tananyag? | nem; csak me gustaría, ¿podrías…?, querría, sería fordulatként | +1 lecke a 13. héten, az eredeti terv szerint, B1-es anyag |
-| D3 | Milyen hang szóljon? | induláskor a mostani online hang, `es-ES` kóddal; saját hanganyagról az 5. fázis előtt döntünk | saját hanganyag már most: offline is szól, kb. 40–50 MB, forrás és engedély kell hozzá |
-| D4 | Hogyan értékeljük a beszédet? | felvétel a készüléken, minta, önértékelés; a felvétel nem mentődik és nem hagyja el a készüléket | gépi beszédfelismerés: a hang külső szolgáltatóhoz menne, és az eredménye bizonytalan |
-| D5 | Külön számoljon a konzisztencia és a visszaállítás? | igen, saját spanyol számláló; visszaállítást a heti ellenőrző ad | közös visszaállítás: spanyol tanulással japán napot lehetne menteni, és fordítva |
-| D6 | Mennyi fordított kártya készülhet naponta spanyolul? | 8 a mostani 5 helyett; a japán és az angol marad 5 | 5-tel a 16 hét végére kb. 520 aktív szó várható a 700–900 helyett |
-| D7 | Megnyitható a két Cervantes-oldal ebben a környezetben? | igen: `cvc.cervantes.es` és `examenes.cervantes.es`, a szintek közvetlen ellenőrzéséhez | a „–” jelű szintek megerősítését neked vagy lektornak kell elvégeznie |
+| D1 | Hol éljen a spanyol haladás? | külön adatkör: saját helyi kulcsok, saját felhőjegyzék (9. pont) | a közös tárolóban egy régi verziójú eszköz mellett elvész a haladás |
+| D2 | A condicional ragozása legyen tananyag? | nem. A me gustaría + főnévi igenév aktív A2-es fordulat; az ¿podrías…?, a querría és a sería legfeljebb kiegészítő, nem számonkért | a teljes condicional simple a B1–B2 leltárban van |
+| D3 | Milyen hang szóljon? | alapból a spanyolországi, `es-ES` online hang; saját hanganyagról az 5. fázis előtt döntünk | a saját hanganyaghoz forrás és engedély kell, kb. 40–50 MB |
+| D4 | Hogyan értékeljük a beszédet? | felvétel a készüléken, minta, önértékelés; gépi pontozás nincs | a hang külső szolgáltatóhoz menne, és az eredménye bizonytalan |
+| D5 | Külön számoljon a konzisztencia és a visszaállítás? | igen, saját spanyol számláló | közös visszaállítással spanyol tanulás japán napot mentene, és fordítva |
+| D6 | Mennyi fordított kártya készülhet naponta spanyolul? | legfeljebb 8; a japán és az angol marad 5 | 5-tel a 16 hét végére kb. 520 aktív szó várható a 700–900 helyett |
+| D7 | Használhatók közvetlenül a Cervantes oldalai? | igen, a `cvc.cervantes.es` és az `examenes.cervantes.es` is | a tartalomgyártás előtt minden szintet ott ellenőrzünk |
 
 ## 3. Helye az alkalmazásban
 
@@ -150,7 +150,7 @@ nyelvtani gyakorlás és ragozó szabálya.
 |---|---|---|---|
 | 1. Szókincs | jelentés, felidézés, helyesírás, hallás utáni felismerés | gépelés, választás, kártya | elnéző, ékezetjelzéssel |
 | 2. Igeragozás | igeidő és személy | gépelés vagy választás | pontos |
-| 3. Nyelvtani szerkezetek | 77 elem magyarázata; jelentés és választás | választás | pontos |
+| 3. Nyelvtani szerkezetek | 79 elem magyarázata; jelentés és választás | választás | pontos |
 | 4. Mondatépítés | szórend, névmás helye, fordítás | szócsempék | minden helyes sorrend jó |
 | 5. Hiányos mondatok | igealak, névelő, névmás, elöljáró | gépelés vagy választás | pontos |
 | 6. Olvasás | rövid szövegek, információkeresés | választás | pontos |
@@ -195,8 +195,8 @@ alakok közt szerepel. Az „Elírás volt, tudtam” gomb megmarad az ismétlé
 | Pretérito imperfecto | mind | szabályos, ser, ir, ver | 10. |
 | ir a + főnévi igenév | mind | szabályos szerkezet | 6. |
 | estar + gerundio | mind | szabályos, leyendo, durmiendo, pidiendo | 10. |
-| Imperativo, állító | tú, usted | szabályos és hét rendhagyó tú alak | 14. |
-| Condicional | – | nem ragozzuk, fordulatként a nyelvtani modulban (D2) | 13. |
+| Imperativo, állító | tú, usted, ustedes | szabályos, hét rendhagyó tú alak, hét rendhagyó usted és ustedes alak | 14. |
+| Condicional | – | nem ragozzuk; csak a me gustaría fordulat, a nyelvtani modulban (D2) | 13. |
 
 - A motor tiszta számítás: ige, igeidő és személy alapján adja az alakot és a magyarázatát. A személyek kódja 1s, 2s, 3s, 1p, 2p, 3p.
 - **A vosotros (2p) minden alakját ismeri,** a táblázatban halványan látszik, kérdésként csak külön kapcsolóval jön.
@@ -214,7 +214,7 @@ Az `es-src/` forrásaiból egy építő szkript készíti az `es/` mappa fájlja
 |---|---|
 | `es/words.json` | 1 044 szókártya |
 | `es/verbs.json` | az igék ragozási adatai |
-| `es/grammar.json` | 77 nyelvtani elem magyarázata |
+| `es/grammar.json` | 79 nyelvtani elem magyarázata |
 | `es/lessons/es001.json` … `es096.json` | egy lecke szövegei és feladatai |
 | `es/checks/e01.json` … `e16.json` | heti ellenőrzők, mérföldkövek, A2 felmérő |
 | `es_index.js` | az út, címek, kivonatok; ez kerül az előtöltött fájlok közé |
@@ -256,7 +256,7 @@ Az írásbeli válasz szövege és a hangfelvétel nem kerül a felhőbe. A szö
 
 ## 9. Tárolás és szinkron: döntési jegyzék
 
-**Státusz:** javasolt, a felhasználó dönt (D1).
+**Státusz:** elfogadva (C lehetőség), 2026-12-24, a felhasználó döntése (D1).
 
 **Helyzet.** A négy mostani mód egy helyi kulcscsoportban és egy felhőjegyzékben él. A telepített app magától frissül, de nem minden
 eszközön egyszerre, ezért hetekig lehet régi és új verzió ugyanannál a tanulónál. A régi verzió csak azt írja vissza, amit ismer.
@@ -267,7 +267,7 @@ eszközön egyszerre, ezért hetekig lehet régi és új verzió ugyanannál a t
 | B. Külön alkalmazásrész, saját motorokkal | teljes elkülönítés | a gyakorló, ismétlő, statisztika megkettőződik, minden javítást kétszer kell megírni |
 | **C. Közös modell a memóriában, külön adatkör a mentésben** | 0 veszteség, 0 fölösleges írás (mérve); a motorok közösek | a tároló kódját egyszer paraméterezni kell; a kijelentkezés, átvétel, mentés két csoporttal számol |
 
-**Javaslat: C.**
+**Döntés: C.**
 
 ```text
               memória                    készülék (fiókonként)             felhő: users/{uid}/data/
@@ -377,7 +377,8 @@ A JLPT-kártya spanyolul nem látszik. A szintek A1 és A2.
 
 A tartalom hetenkénti adagokban készül (6 lecke, 72 szó, 60 feladat, egy ellenőrző). Egy adag akkor kerül be, ha:
 
-1. **Gépi ellenőrzés:** minden mondat csak tanult nyelvtani elemet és ismert vagy magyarázott szót használ; minden feladatnak van
+1. **Gépi ellenőrzés:** minden mondat csak tanult nyelvtani elemet és ismert vagy magyarázott szót használ; „kiegészítő” elemre nem
+   kérdez feladat vagy ellenőrző; minden feladatnak van
    magyarázata; a ragozott alakok egyeznek a motoréval; nincs ismétlődő azonosító; a névelő, a nem és a többes szám összeillik.
 2. **Kézi átnézés:** minden feladatot kulcs nélkül is megoldunk; van-e több jó válasz; nem árulja-e el a hossza vagy a helye.
 3. **Források:** rendhagyó alak, IPA és regionális változat két független forrásból.
@@ -407,7 +408,7 @@ készül. Ezen derül ki a lecke formájának és a tempónak a hibája, amikor 
 
 | Fázis | Tartalom | Kész, ha |
 |---|---|---|
-| 0. Audit és specifikáció | ez a három dokumentum | a felhasználó jóváhagyta, a D1–D7 eldőlt |
+| 0. Audit és specifikáció | ez a három dokumentum | **kész:** a felhasználó jóváhagyta, a D1–D7 eldőlt (2026-12-24) |
 | 1a. Átalakítás | egyetlen módlista; a tároló paraméterezése; az „ami nem angol, az japán” elágazások rendezése | nincs látható változás, minden meglévő teszt sikeres |
 | 1b. Nyelvi alap | spanyol adatkör, rejtett nyelvválasztó, mentés, szinkron, fiókok | a vegyes verziójú és a fióktesztek sikeresek |
 | 2. Szókincs és ismétlés | az első két hét 144 szava, válaszellenőrzés, fordított kártya, hang | a napi adag, a gyakorlás és az ismétlés végigmegy két eszközön |
@@ -417,6 +418,18 @@ készül. Ezen derül ki a lecke formájának és a tempónak a hibája, amikor 
 | 5. Olvasás és hallás | a két modul, előtte döntés a hangról (D3) | a 4. és 5. napi leckék feladatai a modulban is működnek |
 | 6. Beszéd és írás | készülékpróba, felvétel, minta, önértékelés | iPhone-on és Androidon is működik |
 | 7. Zárás | mérföldkövek, A2 felmérő, teljes regresszió, valódi kétfiókos próba | a CI sikeres, a jegyzőkönyv kész; a kiadás külön döntés |
+
+### Az 1a fázis határai
+
+A felhasználó 2026-12-24-én ezt hagyta jóvá. Minden más fázis külön engedélyt kér.
+
+| Benne van | Nincs benne |
+|---|---|
+| egyetlen központi nyelvi és módregiszter | látható spanyol nyelv |
+| a tároló és a felhőszinkron paraméterezése | spanyol haladás vagy tényleges spanyol adatcsoport |
+| az angol és japán feltételezések helyett kimondott elágazások | új Firebase-dokumentum, adatmigráció, Firestore-szabály |
+| ismeretlen nyelv ne számítson magától japánnak | az FSRS, a válaszellenőrzés vagy a kiejtés változása |
+| a mentett és a felhőadatok formája változatlan | japán vagy angol tananyag, felhasználói haladás |
 
 Minden fázis a `claude/exciting-hawking-7acai1` ágon, kisebb, önmagukban működő commitokban halad. Merge és kiadás csak külön jóváhagyással.
 

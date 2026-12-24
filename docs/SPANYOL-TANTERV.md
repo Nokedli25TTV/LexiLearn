@@ -1,6 +1,7 @@
 # LexiLearn: Spanyol A1–A2, részletes tanterv
 
-**Állapot (2026-12-24): terv, jóváhagyásra vár.** Tananyag, szólista és kód még nem készült. A felhasználó 16 hetes tervének kibontása
+**Állapot (2026-12-24): a felhasználó átnézte, a D1–D7 döntés és két pontosítása beépült.** Tananyag, szólista és kód még nem készült. A
+felhasználó 16 hetes tervének kibontása
 leckékre, a sorrend ellenőrzésével. Az alkalmazás működése és az adatmodell: [SPANYOL-SPECIFIKACIO.md](SPANYOL-SPECIFIKACIO.md), a
 technikai háttér: [SPANYOL-AUDIT.md](SPANYOL-AUDIT.md). A spanyol címeket és példákat anyanyelvi lektor még nem látta.
 
@@ -9,9 +10,11 @@ technikai háttér: [SPANYOL-AUDIT.md](SPANYOL-AUDIT.md). A spanyol címeket és
 - **A terv kerete megmarad:** 16 hét, 96 lecke, 16 heti ellenőrző, 1 110 szókincselem, négy mérföldkő, A2 a cél.
 - **A nyelvtani sorrenden kellett igazítani.** A terv 57 példamondata közül 12 olyan szerkezetet használt, amelyet a terv csak később
   vagy külön sehol nem tanít. A javított sorrendben ilyen nincs (gépi ellenőrzés).
-- **Húsz kisebb nyelvtani elem hiányzott,** például az al és del, a személyes tárgy a-ja, a rendhagyó yo-alakok és a llegué, busqué írásmód.
-- **Két elem a hivatalos leltár szerint nem A1–A2-es:** a condicional ragozása és a kettős névmás szabályrendszere. Ezek kész
-  fordulatként, illetve felismerésre maradnak benne.
+- **Huszonegy kisebb nyelvtani elem hiányzott,** például az al és del, a személyes tárgy a-ja, a rendhagyó yo-alakok és a llegué, busqué írásmód.
+- **Két elem a hivatalos leltár szerint nem A1–A2-es:** a condicional ragozása és a kettős névmás szabályrendszere. Az elsőből a me
+  gustaría marad meg aktív fordulatként, a második csak felismerés.
+- **Egy A2-es elem tudatosan marad ki: a futuro simple.** A jövőt a terv más eszközökkel fejezi ki (2. és 3. pont).
+- **Az állító felszólító mód a 79. és a 80. leckében van,** tú, usted és ustedes alakkal, szabályosan és rendhagyóan (4. pont).
 - **Minden lecke 12 új szót hoz,** így a napi penzum és a lecke ugyanaz az adag. A 15. héten fele ennyi, a 16. héten egy sem.
 - **A szókincsre napi 25 perc kell a tervezett 15 helyett** (mérés: audit, 4. pont). A 120 perc megmarad, a beosztás változik.
 
@@ -23,9 +26,10 @@ technikai háttér: [SPANYOL-AUDIT.md](SPANYOL-AUDIT.md). A spanyol címeket és
 | Hossz | 16 hét, napi 2 óra, összesen 224 óra |
 | Egységek | 96 lecke és 16 heti ellenőrző, összesen 112 |
 | Szókincs | 1 110 elem: 1 044 szókártya és 66 funkciószó a nyelvtani leckékben |
-| Nyelvtan | 77 elem: 70 aktív, 3 kész fordulat, 4 felismerés |
+| Nyelvtan | 79 elem: 71 aktív, 3 kész fordulat, 4 felismerés, 1 kiegészítő |
 | Nyelvváltozat | spanyolországi kiejtés és múltidő-használat; aktív tú, usted, ustedes; a vosotros felismerés; az amerikai változat elfogadott |
-| Nem tananyag | subjuntivo, tagadó felszólítás, futuro simple, összetett feltételes mondat, passzív, függő beszéd |
+| Nem tananyag, mert magasabb szint | subjuntivo, tagadó felszólítás, condicional ragozása, összetett feltételes mondat, passzív, függő beszéd |
+| Kihagyott A2-es anyag | futuro simple: egyszerűsítés, nem szintkérdés; a jövő ir a, pensar, querer és jelen idő |
 
 A Budapesti Cervantes Intézet A1 és A2 tanfolyama szintenként 80 tanóra. A 224 óra ennél több, de önálló tanulás: az A2-t a 16. heti
 felmérés mutatja meg, a terv nem ígéri.
@@ -71,7 +75,9 @@ A heti három önálló beszédblokk megmarad (2., 4. és 6. nap). A 7. napon 25
 | Estaba estudiando (10. hét), a gerundium a 12. héten | estar + gerundio a 10. héten, a 12.-en gyakorolva | az imperfecto háttere erre épül |
 | fui, tuve, hice, estuve, pude, vine, dije mind a 8. héten | fui, tuve, hice, estuve, vi, di a 8., pude, puse, vine, dije a 9. héten | egyszerre túl sok rendhagyó alak |
 | felsőfok a 14. héten | a 12. héten, felismerésként | az összehasonlítás része, a szintje bizonytalan |
-| condicional alapképzése (13. hét) | me gustaría, ¿podrías…?, querría, sería buena idea fordulatként | a ragozása a hivatalos leltárban B1; döntés kell róla |
+| condicional alapképzése (13. hét) | me gustaría + főnévi igenév aktív fordulat; ¿podrías…?, querría, sería kiegészítő, nem kérdezzük | D2 döntés; a teljes ragozás a B1–B2 leltárban van |
+| felszólító mód gyakori alakjai (14. hét) | tú, usted és ustedes, szabályos és rendhagyó alakok a 79. és 80. leckében | A2-es a leltárban, mind a három személlyel |
+| a teljes futuro simple kimarad | kimarad | A2-es, de a jövő nélküle is kifejezhető; tudatos egyszerűsítés |
 | Te lo puedo explicar (11. hét) | felismerés | a terv is ezt írja, a szabályrendszer B1–B2 |
 | szókincs 15 perc | 25 perc | mérés szerint kevés |
 
@@ -79,13 +85,15 @@ A heti három önálló beszédblokk megmarad (2., 4. és 6. nap). A 7. napon 25
 también, tampoco (A mí también) (25.); ¿por qué?, porque (25.); para + főnévi igenév (31.); rendhagyó yo-alakok: salgo, pongo, veo, sé,
 conozco (32.); személyes tárgy: conozco a Ana (32.); saber és conocer (32.); si + jelen idő (33.); me he levantado (39.); acabar de + főnévi
 igenév (39.); helyesírási váltás: llegué, busqué, empecé (43.); dátum, évszám, nagy számok (44.); vonatkozó que (44.); hace dos años, desde
-2020 (50.); ya no, todavía (56.); vonatkozó donde (57.); dar és decir, jelen idő (61.); creo que, me parece que (67.).
+2020 (50.); ya no, todavía (56.); vonatkozó donde (57.); dar és decir, jelen idő (61.); creo que, me parece que (67.); rendhagyó usted,
+ustedes alakok: diga, haga, ponga, salga, tenga, venga, vaya (80.).
 
 ## 4. Nyelvtani sorrend
 
 **Szint:** a Cervantes Intézet tantervének (Plan curricular) A1–A2 leltára szerint, de keresési kivonatból, nem közvetlen lapolvasásból.
 Ahol a szint „–”, ott a kivonatból nem derült ki; ezek szokásos kezdő témák, a besorolásuk megerősítésre vár (9. pont).
-**Elvárás:** aktív = a tanuló maga is használja; fordulat = egészben tanulja, ragozás nélkül; felismerés = érti, de nem kérjük tőle.
+**Elvárás:** aktív = a tanuló maga is használja; fordulat = egészben tanulja és használja, ragozás nélkül;
+felismerés = érti, de nem kérjük tőle; kiegészítő = megmutatjuk, de feladat és ellenőrző nem kérdezi.
 **Előfeltétel:** azok a korábbi leckék, amelyek nélkül az elem nem érthető.
 
 | Lecke | Nyelvtan | Elvárás | Szint | Előfeltétel |
@@ -160,13 +168,29 @@ Ahol a szint „–”, ott a kivonatból nem derült ki; ezek szokásos kezdő 
 | 68 | soler + főnévi igenév | felismerés | B1–B2 | 27 |
 | 69 | tan … como, mejor, peor, mayor, menor | aktív | A2 | 21 |
 | 69 | el más … de | felismerés | B1? | 21 |
-| 73 | me gustaría, ¿podrías…?, querría, sería buena idea | fordulat | A2 (a ragozás: B1) | 25, 33 |
+| 73 | me gustaría + főnévi igenév | fordulat | A2 | 25, 33 |
+| 73 | ¿podrías…?, querría, sería buena idea | kiegészítő | B1–B2 | – |
 | 74 | a jövő kifejezései: ir a, pensar, querer, jelen idő | aktív | A2 | 31, 33 |
 | 75 | ¿Por qué no…?, ¿Y si…?, ¿Vamos a…? | aktív | – | 25, 31 |
-| 79 | állító felszólítás: tú, usted; a névmás helye | aktív | A2 | 13, 63 |
-| 80 | di, haz, pon, sal, ten, ven, ve | aktív | A2 | 79 |
+| 79 | állító felszólítás: tú, usted, ustedes (gira, gire, giren); a névmás helye | aktív | A2 | 13, 63 |
+| 80 | rendhagyó tú alakok: di, haz, pon, sal, ten, ven, ve | aktív | A2 | 79 |
+| 80 | rendhagyó usted, ustedes alakok: diga, haga, ponga, salga, tenga, venga, vaya | aktív | A2 | 32, 61, 79 |
 | 81 | por és para | aktív | – | 31 |
 | 81 | deber, lo mejor es, no se puede, está prohibido | aktív | A2 | 33 |
+
+### Az állító felszólító mód
+
+| Alak | Lecke | Példa |
+|---|---|---|
+| szabályos: tú, usted, ustedes | 79 | gira, gire, giren; cruza, cruce, crucen; sube, suba, suban |
+| névmással | 79 | siéntate, siéntese, siéntense; dímelo csak felismerés |
+| rendhagyó tú | 80 | di, haz, pon, sal, ten, ven, ve |
+| rendhagyó usted, ustedes | 80 | diga, digan; haga, hagan; ponga, pongan; salga, tenga, venga, vaya ugyanígy |
+| vosotros | felismerés | girad, venid; szómagyarázattal, ha előfordul |
+| tagadó alak | nem tananyag | subjuntivót kér |
+
+Az usted alak a már tanult yo-alakból jön (digo, diga; hago, haga), ezért a 32. és a 61. lecke az előfeltétele. A helyesírási váltást (cruzar,
+cruce) a magyarázat a 43. lecke mintájához köti. Gyakorlás: 82., 83., 84., 87. és 94. lecke, valamint a 14. heti ellenőrző.
 
 ## 5. A 16 hét
 
@@ -357,7 +381,7 @@ A hét végére a tanuló udvariasan kér, meghív, elfogad és visszautasít. *
 
 | Nr. | Lecke | Új nyelvtan | Új szavak | Szöveg vagy hang | A lecke végén a tanuló | Vissza |
 |---|---|---|---|---|---|---|
-| 73 | **Me gustaría viajar**<br>Szeretnék utazni | me gustaría, ¿podrías…?, querría, sería buena idea | kívánság: el sueño, la beca, el extranjero, cumplir | Párbeszéd: mit szeretnél jövőre | elmond három kívánságot és két udvarias kérést | 25, 31, 33 |
+| 73 | **Me gustaría viajar**<br>Szeretnék utazni | me gustaría + főnévi igenév; ¿podrías…?, querría, sería buena idea | kívánság: el sueño, la beca, el extranjero, cumplir | Párbeszéd: mit szeretnél jövőre | elmond három kívánságot és két udvarias kérést | 25, 31, 33 |
 | 74 | **El año que viene**<br>Jövőre | a jövő kifejezései: ir a, pensar, querer, jelen idő | munka, tanulás: el contrato, el sueldo, el curso, la empresa | Egy év tervei | elmondja a következő éve terveit és feltételeit | 31, 33, 44 |
 | 75 | **¿Por qué no vienes?**<br>Miért nem jössz? | ¿Por qué no…?, ¿Y si…?, ¿Vamos a…? | meghívás: aceptar, la excusa, lo siento, de acuerdo | Párbeszéd: meghívás és visszautasítás | meghív valakit, elfogad, és udvariasan visszautasít | 25, 35, 73 |
 | 76 | **Un anuncio de trabajo**<br>Egy álláshirdetés | – | állás: la entrevista, el puesto, el horario, solicitar | Két hirdetés, együtt 120–140 szó | eldönti, melyik állás kinek való | 33, 74 |
@@ -371,8 +395,8 @@ A hét végére a tanuló útba igazít, elmagyaráz egy receptet, és tanácsot
 
 | Nr. | Lecke | Új nyelvtan | Új szavak | Szöveg vagy hang | A lecke végén a tanuló | Vissza |
 |---|---|---|---|---|---|---|
-| 79 | **Gira a la derecha**<br>Fordulj jobbra | állító felszólítás: tú, usted; a névmás helye | útbaigazítás: girar, cruzar, la esquina, el semáforo | Útleírás lépésekben | elirányít valakit a térképen | 20, 23, 63 |
-| 80 | **Pon la mesa y ven**<br>Teríts meg, és gyere | di, haz, pon, sal, ten, ven, ve | konyha: cortar, mezclar, el horno, la sartén | Egy konyhai beszélgetés | nyolc rövid utasítást ad | 32, 79 |
+| 79 | **Gira a la derecha**<br>Fordulj jobbra | állító felszólítás: tú, usted, ustedes (gira, gire, giren); a névmás helye | útbaigazítás: girar, cruzar, la esquina, el semáforo | Útleírás lépésekben | elirányít valakit a térképen, tegezve és hivatalosan | 20, 23, 63 |
+| 80 | **Pon la mesa y ven**<br>Teríts meg, és gyere | rendhagyó tú alakok: di, haz, pon, sal, ten, ven, ve; rendhagyó usted, ustedes alakok: diga, haga, ponga, salga, tenga, venga, vaya | konyha: cortar, mezclar, el horno, la sartén | Egy konyhai beszélgetés, otthon és egy főzőtanfolyamon | négy utasítást ad egy barátnak, négyet hivatalosan | 32, 61, 79 |
 | 81 | **Por la mañana, para la salud**<br>Reggel, az egészségért | por és para; deber, lo mejor es, no se puede, está prohibido | sport, szabályok: el gimnasio, estirar, prohibido, permitido | Egy edzőterem szabályai | tanácsot ad, és megmondja, mit nem szabad | 31, 33 |
 | 82 | **Tortilla paso a paso**<br>Tortilla lépésről lépésre | – | recept: el huevo, la patata, la sal, añadir | Recept, 120–140 szó | sorba rakja a lépéseket | 26, 79, 80 |
 | 83 | **Perdidos en la ciudad**<br>Eltévedve a városban | – | tájékozódás: perderse, el plano, la rotonda, seguir | Hang: három útbaigazítás | berajzolja az útvonalat | 23, 79, 80 |
@@ -489,6 +513,8 @@ vélemény, kapcsolatok; 10 kötőszavak, határozók, funkcionális kifejezése
 | több jó szórend és kihagyott alany | mondatépítésnél minden helyes változat a kulcsban van |
 | ser és estar jelentésváltása (es listo, está listo) | csak ha a mondat egyértelművé teszi |
 | usted és ustedes E/3 és T/3 alakot kér | a feladat megmondja, kihez szól |
+| ¿podrías…?, querría, sería | kiegészítő: megmutatjuk, de sem feladat, sem ellenőrző nem kérdezi; udvarias kérésre ¿puedes…?, ¿puede…? és me gustaría |
+| futuro simple (iré, será) | a leckékben és az ellenőrzőkben nem szerepel; A2-es, csak kihagytuk |
 | vosotros | a táblázatokban halványan, kérdésben csak bekapcsolva |
 | ustedes barátok közt | Spanyolországban hivatalosnak hat; a leckékben az ustedes hivatalos helyzetben áll, a baráti többes vosotros, szómagyarázattal |
 | fizetős tankönyv, kész Anki-pakli | nem forrás; minden szöveg, példa és feladat saját készítésű |
@@ -500,12 +526,14 @@ hivatkozhat rájuk, a tartalmukat nem veszi át.
 ## 9. Források, és ami nincs igazolva
 
 A Cervantes Intézet oldalai ebből a környezetből közvetlenül nem nyíltak meg. A besorolás keresési kivonatokból készült, ezért a
-tartalomfejlesztés előtt közvetlenül is ellenőrizni kell.
+tartalomfejlesztés előtt közvetlenül is ellenőrizni kell. Kivétel, amit a felhasználó 2026-12-24-én maga nézett meg a Cervantes oldalán: a
+futuro simple az A2-es funkciók között áll; az állító felszólító mód A2-es, a rendhagyó, az usted és az ustedes alakokkal együtt; a teljes
+condicional simple a B1–B2 nyelvtani leltárban van, a me gustaría az A2-es funkciók közt.
 
 | Forrás | Mire használtuk |
 |---|---|
-| [Plan curricular, nyelvtan, A1–A2](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/02_gramatica_inventario_a1-a2.htm) | igeidők, összehasonlítás, igés szerkezetek szintje |
-| [Plan curricular, funkciók, A1–A2](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/05_funciones_inventario_a1-a2.htm) | me gustaría + főnévi igenév A2, tanács, ízlés |
+| [Plan curricular, nyelvtan, A1–A2](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/02_gramatica_inventario_a1-a2.htm) | igeidők, összehasonlítás, igés szerkezetek, állító felszólító mód (tú, usted, ustedes) |
+| [Plan curricular, funkciók, A1–A2](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/05_funciones_inventario_a1-a2.htm) | me gustaría + főnévi igenév A2, futuro simple A2, tanács, ízlés |
 | [Plan curricular, nyelvtan, B1–B2](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/02_gramatica_inventario_b1-b2.htm) | condicional, soler, kettős névmás |
 | [DELE A2 specifikáció, 2020](https://examenes.cervantes.es/sites/default/files/Especificaciones_DELE_A2_2020.pdf), [vizsgaútmutató](https://examenes.cervantes.es/sites/default/files/DELE_A2_v2020_Guia_de_examen.pdf) | a vizsga részei, ideje, pontozása |
 | [Budapesti Cervantes, kezdő minimumszint](https://budapest.cervantes.es/hu/tanfolyamok_spanyol/tanulok_spanyol/altalanos_tanfolyamok/szintek/altalanos_kezdo_minimumszint.htm) | 80 tanóra szintenként; a lap címében még 60 áll |
