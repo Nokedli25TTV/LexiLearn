@@ -7,7 +7,7 @@ A bemutató a [README](../README.md)-ben van. Termék- és design-kontextus: [PR
 Készül, az app még nem használja: az N3 próbavizsga. A specifikációja és az adat-audit: [N3-PROBAVIZSGA.md](N3-PROBAVIZSGA.md),
 a kérdések átnézése: [N3-ATNEZES-A.md](N3-ATNEZES-A.md) (szókincs), [N3-ATNEZES-B.md](N3-ATNEZES-B.md) (nyelvtan),
 [N3-ATNEZES-C.md](N3-ATNEZES-C.md) (olvasás).
-A fejlesztői ágon, kiadás előtt: az Olvasmányok bővítése és a személyes szókincsfedettség: [OLVASMANYOK-2.md](OLVASMANYOK-2.md), a
+Az Olvasmányok bővítése és a személyes szókincsfedettség: [OLVASMANYOK-2.md](OLVASMANYOK-2.md), a
 megvalósítása: [OLVASMANYOK-INTEGRACIO.md](OLVASMANYOK-INTEGRACIO.md).
 
 ## Futtatás helyben
@@ -142,6 +142,10 @@ mellett az 5b):
    hálózat; nyitva maradt lap is. Memóriabeli felhővel (`tools/browser-cloud.mjs`): bezárás a feltöltés előtt, két ablak
    egyszerre. Mindenhol: a napi napló pontosan annyit nő, ahány értékelés volt, az előző nap és az előzmény megmarad.
    A V13.177 kódján mind a nyolc elbukik.
+
+   **3b6. Fordított kártyák két eszközön** (`ONLY=reverse`, HB-01): japánul és angolul külön, két böngészőprofil négy napon át, közös
+   teszt-felhővel. A gép két napig nem éri el a felhőt (`cloud.away`), a telefon közben valódi koppintásokkal értékel. A visszatérés után az
+   értékelt kártyák betűre a régiek, naponta egy adag új kártya marad, a gépen tanultak átérnek, a két eszköz, a tár és a felhő egyezik.
 
    **3c. Zászló és romaji** (V13.172.1): az ismétlő kártya (gépelés) helyes válasza után a zászló látszik (előtte
    rejtve), valódi kattintással jelöl, a szó ütemezése nem változik, a fókusz a Jó gombon marad, és az Enter értékel;
@@ -659,7 +663,7 @@ mentés, ellenőrzés, könyvtár, Statisztika), `tests/reading-focus.test.js` (
 Szókincs, gyakorlókártya, újratöltés), `tests/reading-cloud.test.js` (a jelölés és az eredmény a felhőn át két eszköz
 között); böngészőben a 3g csoport, offline a 4. kör.
 
-### Olvasmányok 2.0 (a fejlesztői ágon, kiadás előtt)
+### Olvasmányok 2.0 (V13.178)
 
 **Szövegek.** Az új szövegek forrása `@format 2` sorral jelzi az új formátumot (témakör, eredet, lektoráltság, nevek,
 nyelvtani elemek, szókártya-döntések, állandó furigana, válaszmagyarázat): `docs/OLVASMANYOK-2.md` 6. pont. A hat lektorált
@@ -799,6 +803,7 @@ Csak az egyik: az marad. Mindkettő:
 | Adat | Szabály |
 |---|---|
 | ismétlőkártya (`srs`, `srsRev`, külön) | egészben a frissebb: a későbbi `last`, azon belül a több `reps` |
+| fordított kártya (`srsRev`), ha valamelyik példányt még nem értékelték | az értékelt marad, bármilyen napú; két értékeletlenből a korábban kiosztott (HB-01) |
 | `totalCorrect`, `totalWrong`, napi napló, `totals`, `items` c / w | mindkét oldal növekménye hozzáadva az alaphoz |
 | egymás utáni találatok, utolsó próbálkozás | a későbbi válasz oldaláról |
 | megtanulás, kezdés napja | a korábbi |
@@ -808,7 +813,9 @@ Csak az egyik: az marad. Mindkettő:
 
 Közös alap nélkül (az első szinkron V13.177 után) a frissebb kártya és a nagyobb számláló
 marad, a beállítás a felhőé. Az ütemezéshez az összefésülés nem
-nyúl, a kártyákat egészben hagyja. Régi verziójú eszköz a felhőt még vakon írja felül: az új verzió ilyenkor (nincs
+nyúl, a kártyákat egészben hagyja. A fordított kártya külön szabálya azért kell, mert azt az app magától osztja ki, a megnyitáskor, még a
+szinkron előtt: a kiosztás napja nem ismétlés. Az értékelt kártya akkor is megmarad, ha az összefésülés szerint csak a másik oldal változott
+(`keepRated`). Régi verziójú eszköz a felhőt még vakon írja felül: az új verzió ilyenkor (nincs
 `merge` jel) a frissebb kártyát és a nagyobb napi értéket tartja meg, és visszatölti; a régi eszközön magán a régi hiba él.
 
 **A felhő** (`firebase-sync.js`). Egy kör: a másik ablak mentésének beolvasása, a felhő betöltése, összefésülés, helyi
@@ -885,6 +892,12 @@ A stats-szal együtt mentődik és szinkronizálódik.
 - **Ismétlés:** Újra / Nehéz / Jó / Könnyű; az Újra még ma visszajön. Egy alkalom legfeljebb 20 kártya.
 - **Ismétlés módja (V13.31):** `globalStats.reviewStyle` módonként: `type` (alap) / `choice` / `self` / `mixed` (kártyánként véletlen). Gépelésnél és választásnál az app dönti el, tudtad-e: helyesnél Nehéz / Jó / Könnyű, hibásnál Újra ("Elírás volt" után mégis értékelhető). Az ellenőrző a `js/core/answer.js` (`checkMeaning`, `checkJapanese`), a Gépelős gyakorlás is ezt használja.
 - **Fordított kártyák (V13.31):** `stats.srsRev`, saját FSRS-ütemezéssel; a sorban `r:<id>` kulccsal. Japán és angol módban, ha az eredeti kártya köze legalább 7 nap; módonként naponta legfeljebb 5 új (`seedReverseCards`, a napi számláló a `globalStats.reverseSeeded`-ben, így szinkronizálódik). Betöltéskor és az ismétlés indításakor jönnek. Fordított kártyát csak megtanult szó kap. **V13.178: legkorábban másnap.** Az új fordított kártya holnaptól esedékes, és egy meglévő sem jön azon a napon, amikor az eredetit értékelted vagy ma még esedékes: a `cardDue` ilyenkor holnapot ad (a tárolt `due` nem változik). Ezt használja a sor, a Kezdőlap száma és az előrejelzés; egy már futó sorból is kimarad, ha az eredetit közben másik ablakban vagy eszközön értékelted.
+- **Fordított kártyák, napi keret két eszközön (HB-01):** a keret japánul és angolul külön napi 5. Ha két eszköz a szinkron előtt más-más szavakhoz osztotta ki a maga adagját, az összefésülés után a `trimReverseCards`
+  kiosztási naponként a keret erejéig hagy meg új kártyát, a legstabilabb szavakét, akkor is, ha az eszközök csak napok múlva találkoznak. Csak
+  olyan kártyát vesz le, amelyet a tanuló még egyszer sem értékelt; a szó egy későbbi napon újra sorra kerülhet. Az értékelt kártya a saját
+  kiosztási napja keretét fogyasztja: ezt az első értékeléskor a `srsRev.from` jegyzi meg (a kártya többi mezője és az ütemezés változatlan). Ahol ez
+  a mező hiányzik (korábban értékelt kártya, régi verziójú eszköz), a kártya nem számít bele. Ha kapcsolat nélkül mindkét eszköz értékelte is a
+  maga adagját, mindkettő megmarad.
 - **Megtartási arány (V13.31):** egy kártya első mai értékelése a napi naplóba kerül (`globalStats.daily[nap].r / rp / rm / rmp`: összes, elsőre tudott, ugyanez a 21+ napos közű kártyákra). A Statisztika 30 napot mutat (`computeRetention`).
 - **Megtanult:** V13.97 óta csak a szabad gyakorlásból (lásd lent). A V13.27 és V13.97 között két egymás utáni sikeres ismétléssel megtanult szavak `stats.learnedAt` dátuma megmarad, ezek továbbra is megtanultak.
 - **Szabad gyakorlás:** az ötödik egymás utáni helyes kvíz- / gépelős / mondat- / hallás válasznál a szó megtanult (`stats.practiceLearnedAt`), bekerül a JLPT-haladásba, és Jó értékeléssel új ismétlőkártyát kap (a szüneteltetetthez nem nyúl). A kör végén Nehéz / Jó / Könnyű gombbal átállítható (`setLearnedRating()`, 1, 3 vagy 16 nap); ha nem választasz, marad a 3 nap. A szüneteltetett kártya nem jön vissza magától. Kártyás szónál a hibás válasz holnapra hozza az ismétlést; a helyes válasz nem tolja ki. Az 5 találat alatti próbálkozás nem hoz létre kártyát, így egy véletlenül kiválasztott, későbbi lecke szava nem kerül az ismétlésbe.
@@ -998,6 +1011,8 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
   egyezett. Szándékos viselkedésváltozásnál: `UPDATE_GOLDEN=1 npx vitest run tests/golden.test.js`, majd a
   `git diff`-ben ellenőrizd, hogy **csak** a szándékolt rész változott.
 - **`tests/handlers.test.js`** – minden kirajzolt inline eseménykezelő létező függvényt hív.
+- **`tests/add-word-areas.test.js`** – új szó és importálás: a szótár nélküli területeken (Kana, Olvasmányok) és a rögzített
+  radikállistánál nincs hamis siker, az app megmondja, hova kell váltani; szavas módban a felvétel változatlan.
 - **`tests/unit/`** – egységtesztek a mag logikára (dátumok, napi napló, statisztika, új szavak) és a felhő
   tárolóra (felosztás, migráció, csak a változott rész írása, két eszköz, méret).
 - **`tests/data.test.js`** – az N3 szókincs ellenőrzése: minden mező kitöltve, a romaji egyezik a kanával
@@ -1031,6 +1046,10 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
   kattintható, 8 s után eltűnik, magától soha nem tölt újra; a Frissítés sorrendje: `pagehide` mentők, teljes mentés,
   egyetlen újratöltés, dupla kattintásra is egy; ha a mentés nem ér véget vagy hibát ad, legfeljebb 1,5 s után akkor is
   újratölt.
+- **`tests/unit/reverse-devices.test.js`, `tests/reverse-two-devices.test.js`** (HB-01) – fordított kártyák két eszközön, japánul és
+  angolul külön. Az első a tiszta modulokkal: minden ütközés minden úton (alappal, alap nélkül, vendég és fiók, vakon író régi eszköz), 2–30 napig
+  álló eszköz, hat hét véletlen használat. A második a teljes appal és a valódi `firebase-sync.js`-szel: értékelt és értékeletlen példány, két
+  értékeletlen, oda-vissza szinkron, két napig kapcsolat nélküli eszköz, a napi keret; közben a haladás többi része és a másik nyelv betűre ugyanaz.
 - **`tests/unit/srs.test.js`, `tests/review.test.js`, `tests/learn-srs.test.js`** – FSRS számítások,
   ütemezés, beosztás; az ismétlés a Kezdőlaptól az összegzésig, és a "Tudom" (kártya nélkül) a teljes appal.
 - **`tests/unit/answer.test.js`, `tests/review-typed.test.js`** – a hibatűrő ellenőrző; gépelős, választós, vegyes és fordított ismétlés a teljes appal, a megtartási arány számolása.

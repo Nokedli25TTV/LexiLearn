@@ -1,8 +1,8 @@
 # Olvasmányok 2.0: a tanulói integráció terve és megvalósítása
 
-**Állapot (2026-12-24): a jóváhagyott rész elkészült a fejlesztői ágon, kiadás nem történt.** A könyvtárban 18 szöveg van: a hat
+**Állapot (2026-12-24): a jóváhagyott rész elkészült, a V13.178-ban jelenik meg.** A könyvtárban 18 szöveg van: a hat
 lektorált és a tizenkét új. A három új N5-ös szöveg utolsóként, a felhasználó külön jóváhagyásával került be. Az 1–8. pont a 2026-12-23-i terv, ahogy jóváhagyásra
-került; ami a megvalósításban másképp lett, az a 9. pontban áll. A `main` (`162edd9`) és a kiadott app változatlan. A szövegek állapota: [OLVASMANYOK-AUDIT.md](OLVASMANYOK-AUDIT.md), a fedettség szabályai:
+került; ami a megvalósításban másképp lett, az a 9. pontban áll. A szövegek állapota: [OLVASMANYOK-AUDIT.md](OLVASMANYOK-AUDIT.md), a fedettség szabályai:
 [OLVASMANYOK-2.md](OLVASMANYOK-2.md) 7. pont.
 
 A kényes részeket egy eldobható másolatban, a repón kívül kipróbáltuk (18 szöveg, állandó furigana, fedettség, jelölés,
