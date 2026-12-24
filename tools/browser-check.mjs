@@ -37,6 +37,9 @@
 //   3b5. Napi számok összevonása (V13.178): ugyanaznap a fiókban 3, vendégként 2 ismétlés, összesen 5, ismételt szinkron,
 //      megszakadt összevonás, új eszköz és vendégként visszatöltött mentés után is; a visszaállító lap felirata, mentése és
 //      visszatöltése fiókonként.
+//   3b6. A rejtett spanyol nyelv (1b fázis: van nyelv és saját adatcsoport, tananyag még nincs): a kapcsoló a címben, a nyelvválasztó és a
+//      képernyők valódi kattintással, 360 és 1280 px-en; két fiók spanyol haladása külön helyben és a felhőben; vendégként szerzett
+//      spanyol haladás átvétele, félbeszakítva is; offline; a visszaállító lap. A szavak a próbáé, az appban még nincs spanyol szó.
 //   3c. Zászló és romaji (V13.172.1): az ismétlő kártya zászlója helyes válasz után is látszik és jelöl, a fókusz a Jó
 //      gombon marad (az Enter értékel), az ütemezés nem változik; a lecke körének Romaji gombja alapból rejtve, bekapcsolva
 //      a romaji látszik, és újratöltés után is bekapcsolva marad; 360 és 1280 px-en a kártya nem lóg ki.
@@ -93,7 +96,7 @@
 // része); zárt hálózaton egy helyi példány adható meg: LOCALFORAGE=<localforage.min.js útvonala>. Hiba: kezeletlen
 // kivétel, konzolhiba, a saját címről elbukott kérés, váratlan megerősítő ablak, vagy egy ellenőrzés, ami nem teljesül.
 //
-// Csak néhány csoport: ONLY=practice,resume (betoltes, sw, practice, resume, rounds, sync, accounts, accounts2, accounts3, accounts4, accounts5, accounts6, focus, status, lessontest, reading, reading2, reading3, reading4, reading5, learn, nav,
+// Csak néhány csoport: ONLY=practice,resume (betoltes, sw, practice, resume, rounds, sync, accounts, accounts2, accounts3, accounts4, accounts5, accounts6, spanish, focus, status, lessontest, reading, reading2, reading3, reading4, reading5, learn, nav,
 // nav2, exam, layout). Képek az elrendezésről és a fő lépésekről: SHOTS=<mappa>. Kell hozzá a Playwright és a Chromium
 // (npm ci, majd npx playwright install chromium).
 // Kilépési kód: 0, ha minden rendben, 1, ha valami nem, 2, ha nincs Playwright.
@@ -1095,9 +1098,9 @@ async function main() {
 
   /* ── 3b3. A haladás megőrzése (V13.178) ─────────────── */
   // Saját szerver (leállítható) és saját profil próbánként; a lapokon négy ma esedékes kártya
-  const world = async (fn, { cloud = null, sw = false } = {}) => {
+  const world = async (fn, { cloud = null, sw = false, query = '' } = {}) => {
     let server = await startServer();
-    const port = server.port, url = `http://127.0.0.1:${port}/index.html`;
+    const port = server.port, url = `http://127.0.0.1:${port}/index.html${query}`;
     const ctx = await browser.newContext({ viewport: { width: 393, height: 852 }, reducedMotion: 'reduce', serviceWorkers: sw ? 'allow' : 'block' });
     let up = true;
     await ctx.route(u => !!externalOf(u.href), route => route.abort('blockedbyclient'));
@@ -2194,6 +2197,226 @@ async function main() {
         if (inCloud(cloud, s, 1, 'proba') || inCloud(cloud, s, 0, 'masik') || cloud.denied) bad.push('keveredés a felhőben');
         return done(bad, `${A.email}, ${B.email} és a vendég külön`);
       }, { cloud });
+    });
+  }
+
+  /* ── 3b6. A rejtett spanyol nyelv (1b fázis) ─────────── */
+  if (section('spanish', '3b6. Spanyol nyelv: rejtett kapcsoló, saját adatcsoport, fiókok (1b fázis)')) {
+    const BE = { query: '?spanyol=be' };
+    // A próba szavai: n jó válasz ma a megadott szóra, a saját adatcsoportba mentve
+    const learn = (page, word, n) => page.evaluate(async ([en, k]) => {
+      window.setMode('spanish');
+      const es = window.appData.spanish, gs = es.globalStats, d = new Date();
+      const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      let w = es.words.find(x => x.en === en);
+      if (!w) es.words.push(w = { id: `es_${en}`, en, hu: 'próba', tags: [], diff: 'A1', source: 'data_js', bookmarked: false, stats: { streak: 0, totalCorrect: 0, totalWrong: 0, lastAttempt: null } });
+      Object.assign(w.stats, { totalCorrect: w.stats.totalCorrect + k, streak: w.stats.streak + k, lastAttempt: Date.now() });
+      gs.daily = gs.daily || {};
+      const day = gs.daily[today] = gs.daily[today] || { a: 0, c: 0, k: 0, g: 0, s: 0 };
+      day.a += k; day.c += k;
+      gs.studyDays[today] = true;
+      await window.saveWords();
+      await window.saveStats();
+      window.setMode('japanese');
+    }, [word, n]);
+    const summary = (words, gs) => `${words.map(w => `${w.en} ${w.stats.totalCorrect}`).sort().join(', ') || 'nincs szó'}; ma ${Object.values(gs?.daily || {}).reduce((n, d) => n + d.a, 0)}`;
+    const NONE = 'nincs szó; ma 0';
+    const spanish = async page => { const x = await page.evaluate(() => { const es = window.appData.spanish; return { words: es.words.filter(w => w.stats.totalCorrect), gs: es.globalStats }; }); return summary(x.words, x.gs); };
+    const above = (cloud, uid = 'proba') => summary(cloud.of(uid).filter(d => d.lang === 'spanish' && d.kind === 'words').flatMap(d => d.words), cloud.stats('spanish', uid));
+    const docsOf = (cloud, uid) => [...cloud.docs.keys()].filter(p => p.startsWith(`users/${uid}/`) && /_es_|spanish/.test(p)).length;
+    const keysOf = page => page.evaluate(async () => (await window.localforage.keys()).filter(k => k.startsWith('lexi_es_')).sort().join());
+
+    await check('rejtve nincs nyoma; ?spanyol=be után valódi kattintással választható, minden képernyő működik és kifér, újratöltve ott folytatja; ?spanyol=ki után megint nincs', async () => {
+      const bad = [];
+      for (const [width, height] of [[360, 780], [1280, 800]]) for (const theme of ['dark', 'light']) {
+        const t = await open({ width, height, reducedMotion: 'reduce', serviceWorkers: 'block' });
+        try {
+          const at = `${width} ${theme}`;
+          await t.goto();
+          const langs = async () => { await click(t, '#lang-pick', 300); return t.P(() => [...document.querySelectorAll('#lang-sheet-list .nav-lang-name')].map(e => e.textContent).join()); };
+          bad.push(same(await langs(), 'Angol,Japán', `${at}: alapból`));
+          const base = t.page.url().split('?')[0];
+          const go = async query => { await t.page.goto(base + query, { waitUntil: 'load' }); await t.page.waitForFunction(() => window.appData?.japanese?.words?.length > 0 && !!document.body.dataset.screen, null, { timeout: 45000 }); await t.wait(600); };
+          await go('?spanyol=be');
+          bad.push(same(new URL(t.page.url()).search, '', `${at}: a paraméter a címben maradt`));
+          await t.P(name => { if (document.documentElement.dataset.theme !== name) window.toggleTheme(); }, theme);
+          bad.push(same(await langs(), 'Angol,Japán,Spanyol', `${at}: bekapcsolva`));
+          await t.shot(`03b6-spanyol-nyelvvalaszto-${width}-${theme}`);
+          await click(t, '#lang-sheet-list .nav-lang[data-lang="spanish"]', 600);
+          for (const screen of ['home', 'dashboard', 'stats', 'profile']) {
+            if (screen === 'profile') await click(t, '#account-btn', 400); else await click(t, `#bottom-nav .nav-item[data-screen="${screen}"]`, 400);
+            const v = await t.P(() => ({ screen: document.body.dataset.screen, over: document.documentElement.scrollWidth - innerWidth, text: document.querySelector('.screen.active').innerText }));
+            if (v.screen !== screen || v.over > 0) bad.push(`${at} ${screen}: ${v.screen}, kilóg ${v.over} px`);
+            if (/undefined|NaN|\[object/.test(v.text)) bad.push(`${at} ${screen}: hibás szöveg`);
+            if (screen === 'home' && !v.text.includes('A spanyol tananyag még készül.')) bad.push(`${at}: a Kezdőlap nem mondja el, hogy készül`);
+            await t.shot(`03b6-spanyol-${screen}-${width}-${theme}`);
+          }
+          if (await t.P(() => !!document.querySelector('#bottom-nav .nav-item[data-screen="modules"]:not([hidden])'))) bad.push(`${at}: van Modulok menüpont`);
+          await t.reload();
+          bad.push(same(await t.P(() => document.getElementById('lang-pick').getAttribute('aria-label')), 'Nyelv: Spanyol. Nyelv választása', `${at}: újratöltve`));
+          await go('?spanyol=ki');
+          bad.push(same(await langs(), 'Angol,Japán', `${at}: kikapcsolva`));
+          if (/spanyol/i.test(await t.P(() => document.body.innerText + document.getElementById('lang-pick').getAttribute('aria-label')))) bad.push(`${at}: kikapcsolva is látszik`);
+        } finally { await t.ctx.close(); }
+      }
+      return done(bad, '360 és 1280 px, sötét és világos téma');
+    });
+
+    await check('két fiók egy eszközön: a spanyol haladás is külön él, helyben és a felhőben; spanyol nélküli fióknak nincs spanyol dokumentuma', async () => {
+      const cloud = createCloud();
+      return world(async w => {
+        const page = await w.tab(), s = await seed(page), bad = [];
+        bad.push(await rate(page, s.ids[0]));
+        await eventually(() => inCloud(cloud, s, 0, 'proba'));
+        bad.push(same(docsOf(cloud, 'proba'), 0, 'spanyol dokumentum haladás nélkül'));
+        await learn(page, 'la casa', 3);
+        if (!await eventually(() => above(cloud) === 'la casa 3; ma 3')) bad.push(`az első fiók felhője: ${above(cloud)}`);
+        await signOut(page);
+        bad.push(same(await spanish(page), NONE, 'kijelentkezve'));
+        await signIn(page, B);
+        bad.push(same(await spanish(page), NONE, 'a második fiók első belépése'));
+        await seed(page);
+        bad.push(await rate(page, s.ids[1]));
+        await eventually(() => inCloud(cloud, s, 1, 'masik'));
+        bad.push(same(docsOf(cloud, 'masik'), 0, 'a második fiók spanyol dokumentuma'));
+        await learn(page, 'el perro', 2);
+        if (!await eventually(() => above(cloud, 'masik') === 'el perro 2; ma 2')) bad.push(`a második fiók felhője: ${above(cloud, 'masik')}`);
+        await signOut(page);
+        await signIn(page, A);
+        bad.push(same(await spanish(page), 'la casa 3; ma 3', 'vissza az első fiókba'), expectRated(await look2(page, s), [0], 1, 'a japán haladás'));
+        await page.waitForTimeout(3500);
+        bad.push(same(above(cloud), 'la casa 3; ma 3', 'az első fiók felhője a végén'), same(above(cloud, 'masik'), 'el perro 2; ma 2', 'a második fióké'));
+        if (cloud.denied) bad.push(`${cloud.denied} kérés más fiók mappájába`);
+        return done(bad, 'la casa 3 és el perro 2, külön');
+      }, { cloud, ...BE });
+    });
+
+    await check('vendégként szerzett spanyol haladás: igen válasz után egyszer adódik a fiókéhoz, ismételt szinkron, újratöltés és egy második eszköz után is; nem válasznál a vendégé marad', async () => {
+      const cloud = createCloud(), want = 'el perro 1, la casa 5; ma 6';
+      return world(async w => {
+        const page = await w.tab(), bad = [];
+        await learn(page, 'la casa', 3);
+        await eventually(() => above(cloud) === 'la casa 3; ma 3');
+        await signOut(page);
+        await learn(page, 'la casa', 2);
+        await learn(page, 'el perro', 1);
+        await signIn(page, B, 'nem');
+        bad.push(same(await spanish(page), NONE, 'nem válasz után a második fiók'));
+        await signOut(page);
+        bad.push(same(await spanish(page), 'el perro 1, la casa 2; ma 3', 'a vendégé megmaradt'));
+        await signIn(page, A, 'igen');
+        bad.push(same(await spanish(page), want, 'összevonva'));
+        await page.evaluate(async () => { for (let i = 0; i < 3; i++) await window.LexiFirebase.forcePull(); });
+        await reopen(page, A);
+        bad.push(same(await spanish(page), want, 'három szinkron és újratöltés után'));
+        if (!await eventually(() => above(cloud) === want)) bad.push(`a felhőben: ${above(cloud)}`);
+        await world(async w2 => {
+          const second = await w2.tab();
+          if (!await eventually(async () => await spanish(second) === want)) bad.push(`a második eszközön: ${await spanish(second)}`);
+        }, { cloud, ...BE });
+        // Ahol a spanyol rejtve van, ott nem töltődik le, és a felhőben sem változik
+        await world(async w3 => {
+          const hidden = await w3.tab();
+          await hidden.waitForTimeout(3500);
+          bad.push(same(await spanish(hidden), NONE, 'ahol rejtve van'), same(await keysOf(hidden), '', 'ahol rejtve van, a kulcsok'));
+        }, { cloud });
+        bad.push(same(above(cloud), want, 'a felhőben a végén'));
+        await signOut(page);
+        bad.push(same(await spanish(page), NONE, 'összevonás után kijelentkezve'), same(docsOf(cloud, 'masik'), 0, 'a második fiók spanyol dokumentuma'));
+        bad.push(same(await page.evaluate(async () => (await window.localforage.keys()).filter(k => k.startsWith('lexi_es_') && k.endsWith('@guest')).join()), '', 'a vendég spanyol tára'));
+        return done(bad, want);
+      }, { cloud, ...BE });
+    });
+
+    for (const [name, broken, quick] of [['a spanyol statisztika mentése', 'put lexi_es_stats', ''], ['a spanyol szavak mentése', 'put lexi_es_words', '1'], ['a vendég spanyol tárának törlése', 'delete lexi_es_words@guest', '']]) await check(`félbeszakadt átvétel (${name} nem sikerül${quick ? ', gyorsmentéssel' : ''}): megismételve minden egyszer adódik hozzá, a japán is`, async () => {
+      const cloud = createCloud();
+      return world(async w => {
+        await breakable(w.ctx);
+        const page = await w.tab(), s = await seed(page), bad = [], want = 'el perro 1, la casa 5; ma 6';
+        bad.push(await rateAll(page, s, [0, 1, 2]));
+        await learn(page, 'la casa', 3);
+        await eventually(() => above(cloud) === 'la casa 3; ma 3' && cloud.stats('japanese')?.daily?.[s.today]?.r === 3);
+        await signOut(page);
+        await seedGuest(page);
+        bad.push(await rateAll(page, s, [2, 3]));
+        await learn(page, 'la casa', 2);
+        await learn(page, 'el perro', 1);
+        cloud.dbOffline = true;
+        await page.evaluate(([k, q]) => { localStorage.setItem('proba_hiba', k); if (q) localStorage.setItem('proba_gyors', q); }, [broken, quick]);
+        await signIn(page, A, 'igen');
+        if (!await pending(page)) bad.push('az átvétel nem szakadt félbe');
+        await page.evaluate(() => localStorage.setItem('proba_vege', '1'));
+        await reopen(page, A);
+        cloud.dbOffline = false;
+        await reopen(page, A);
+        bad.push(same(await spanish(page), want, 'megismételve'), same(await numbers(page, s), '5 / 8 / 5', 'a japán napi számai'), same(await hits(page, s), SUM, 'a japán találatok'));
+        if (await pending(page)) bad.push('az átvétel nem fejeződött be');
+        if (!await eventually(() => above(cloud) === want)) bad.push(`a felhőben: ${above(cloud)}`);
+        await signOut(page);
+        bad.push(same(await spanish(page), NONE, 'utána kijelentkezve'));
+        return done(bad, want);
+      }, { cloud, ...BE });
+    });
+
+    await check('offline: a spanyol haladás bezárás és hálózat nélküli újranyitás után is megvan, a hálózat visszatérésekor felmegy', async () => {
+      const cloud = createCloud();
+      return world(async w => {
+        let page = await w.tab();
+        const bad = [];
+        if (!await eventually(() => page.evaluate(() => !!navigator.serviceWorker.controller), 30000)) bad.push('nincs service worker');
+        await page.waitForTimeout(1500);
+        await w.net(false);
+        await learn(page, 'la casa', 4);
+        await page.close();
+        page = await w.tab();
+        bad.push(same(await spanish(page), 'la casa 4; ma 4', 'offline újranyitva'), same(docsOf(cloud, 'proba'), 0, 'offline a felhőben'));
+        await w.net(true);
+        await page.reload({ waitUntil: 'load' });
+        await page.waitForTimeout(1500);
+        if (!await eventually(() => above(cloud) === 'la casa 4; ma 4')) bad.push(`a felhőben: ${above(cloud)}`);
+        return done(bad, 'la casa 4');
+      }, { cloud, sw: true, ...BE });
+    });
+
+    await check('visszaállító lap: a mentésben a spanyol is benne van és visszajön; egy spanyol nélküli mentés a spanyol haladást nem bántja; haladás nélkül a lap nem említi', async () => {
+      return world(async w => {
+        const page = await w.tab(), s = await seed(page), bad = [];
+        const url = page.url().split('?')[0].replace('index.html', 'recover.html');
+        const recover = async () => { const p = await w.ctx.newPage(); p.on('pageerror', e => note('kivétel', e.message)); p.on('dialog', d => d.accept().catch(() => {})); await p.goto(url, { waitUntil: 'load' }); await p.waitForTimeout(700); return p; };
+        const save = async p => { const [d] = await Promise.all([p.waitForEvent('download'), p.locator('#export-btn').click()]); return readFileSync(await d.path(), 'utf8'); };
+        // A lap a siker után magától visszamegy az appba, ezért minden visszatöltés új lapon történik
+        const load = async (text, langs) => {
+          const p = await recover();
+          await p.setInputFiles('#file-import', { name: 'mentes.json', mimeType: 'application/json', buffer: Buffer.from(text) });
+          const log = p.locator('#log');
+          if (!await log.filter({ hasText: 'Visszaállítás sikeres' }).waitFor({ timeout: 10000 }).then(() => true, () => false)) bad.push('a visszatöltés nem sikerült');
+          else if (!(await log.innerText()).includes(`A fájlban lévő haladás: ${langs}.`)) bad.push(`a lap nem ezeket a nyelveket írja ki: ${langs}`);
+          await p.close();
+        };
+        let r = await recover();
+        if (/spanyol/i.test(await r.locator('body').innerText())) bad.push('haladás nélkül is említi a spanyolt');
+        const plain = await save(r);
+        if (/lexi_es_(words|stats|playlists)/.test(plain)) bad.push('haladás nélkül is van spanyol haladás-kulcs a fájlban');
+        await r.close();
+        await learn(page, 'la casa', 3);
+        r = await recover();
+        const full = await save(r);
+        bad.push(same(summary(JSON.parse(full).lexi_es_words?.spanish || [], JSON.parse(full).lexi_es_stats?.spanish?.globalStats), 'la casa 3; ma 3', 'a mentésben'));
+        await r.close();
+        await learn(page, 'la casa', 4);
+        await page.close();
+        await load(plain, 'angol, japán');
+        let p2 = await w.tab();
+        bad.push(same(await spanish(p2), 'la casa 7; ma 7', 'a régi, spanyol nélküli mentés után'));
+        await p2.close();
+        await load(full, 'angol, japán, spanyol');
+        p2 = await w.tab();
+        bad.push(same(await spanish(p2), 'la casa 3; ma 3', 'a teljes mentés után'));
+        const japanese = await p2.evaluate(ids => ids.map(id => window.appData.japanese.words.find(x => x.id === id).stats.totalCorrect).join(), s.ids);
+        bad.push(same(japanese, '6,6,6,6', 'a japán haladás'));
+        if (!(await keysOf(p2)).includes('lexi_es_words')) bad.push('a spanyol nem a saját kulcsában van');
+        return done(bad, 'la casa 3 → 7 → 3');
+      }, BE);
     });
   }
 

@@ -65,6 +65,11 @@ const CASES = [
   ['a saját adatát írja', OK, c => c(A, 'PATCH', '/users/uid-a/data/v2_japanese_w0', doc('words'))],
   ['a saját gyűjteményét listázza', OK, c => c(A, 'GET', '/users/uid-a/data')],
   ['a saját dokumentumait egy tranzakcióban írja', OK, c => c(A, 'POST', ':commit', { writes: ['v2_manifest', 'v2_japanese_meta'].map(id => ({ update: { name: NAME(`/users/uid-a/data/${id}`), ...doc('x') } })) })],
+  // A spanyol adatcsoport dokumentumaira a mai szabály érvényes, szabálymódosítás nélkül
+  ['a saját spanyol dokumentumait egy tranzakcióban írja', OK, c => c(A, 'POST', ':commit', { writes: ['v2_es_manifest', 'v2_spanish_meta', 'v2_spanish_w0'].map(id => ({ update: { name: NAME(`/users/uid-a/data/${id}`), ...doc('x') } })) })],
+  ['a saját spanyol jegyzékét olvassa', OK, c => c(A, 'GET', '/users/uid-a/data/v2_es_manifest')],
+  ['más UID spanyol jegyzékét olvassa', DENIED, c => c(B, 'GET', '/users/uid-a/data/v2_es_manifest')],
+  ['más UID spanyol haladását felülírja', DENIED, c => c(B, 'PATCH', '/users/uid-a/data/v2_spanish_w0', doc('idegen'))],
   ['más UID adatát olvassa', DENIED, c => c(B, 'GET', '/users/uid-a/data/v2_manifest')],
   ['más UID gyűjteményét listázza', DENIED, c => c(B, 'GET', '/users/uid-a/data')],
   ['más UID adatát felülírja', DENIED, c => c(B, 'PATCH', '/users/uid-a/data/v2_manifest', doc('idegen'))],
