@@ -35,7 +35,7 @@ import { closeKanaInfo, kanaSelectBack, openKanaInfo, openKanaSelect, practiceHa
 import {
   answerReadingQuiz, closeReadingWord, dismissReadingTip, finishReading, openReading, openReadingWord, readingBack, readingChapter, readingInlineJump, readingJump,
   restartReadingQuiz, setReadingLevel, setReadingScript, speakReadingWord, toggleReadingInline, toggleReadingInlineMode, toggleReadingPanel, toggleReadingPara,
-  toggleReadingTr, toggleReadingWordFocus
+  toggleReadingMark, toggleReadingTr, toggleReadingWordFocus
 } from './reading/views.js';
 import { kanaDontKnow, kanaMatchPick, kanaNewRound, kanaNext, kanaPick, kanaQuizDone, kanaRetryWrong, kanaSubmitTyped, quitKanaQuiz, startKanaRound, startKanaWriteRow } from './kana/quiz.js';
 import { openQuest } from './features/quests.js';
@@ -246,7 +246,7 @@ Object.assign(window, {
   // V13.140: kana írás (a kana lapja, a sor írása)
   closeKanaInfo, openKanaInfo, startKanaWriteRow, writeKanaRow,
   // V13.176: Olvasmányok
-  finishReading, openReading, readingBack, readingChapter, setReadingLevel, setReadingScript, toggleReadingPara, toggleReadingTr,
+  finishReading, openReading, readingBack, readingChapter, setReadingLevel, setReadingScript, toggleReadingPara, toggleReadingTr, toggleReadingMark,
   // V13.177: interaktív olvasás (szólap, Szavak, Nyelvtan, tipp, szövegértési kérdések)
   answerReadingQuiz, closeReadingWord, dismissReadingTip, openReadingWord, readingJump, restartReadingQuiz, speakReadingWord, toggleReadingPanel,
   toggleReadingWordFocus,

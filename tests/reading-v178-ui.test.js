@@ -69,7 +69,7 @@ describe('V13.178: könyvtár és meta sor', () => {
 
   it('az olvasó fejlécében ugyanez a meta sor; a levél és a napló fejezetcímmel', async () => {
     await api.openReading(LETTER);
-    expect(text(doc.querySelector('.rd-title-hu span'))).toBe(`N4 · Levél · 2 fejezet · Rövid, ${api.textMeta(LETTER).words} szó`);
+    expect(text(doc.querySelector('.rd-title-hu span'))).toBe(`N4 · Levél · 2 fejezet · ${api.textMeta(LETTER).words} szó · kb. ${Math.ceil(api.textMeta(LETTER).words / 50)} perc`);
     expect(text(doc.querySelector('.rd-chapter .rd-kicker'))).toBe('1. fejezet / 2');
     expect(text(doc.querySelector('.rd-chapter h2'))).toBe('先生へ');
     expect(text(doc.querySelector('.rd-chapter p'))).toBe('A tanárnak');

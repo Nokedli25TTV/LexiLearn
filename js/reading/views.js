@@ -25,6 +25,8 @@
 //    fixedRuby, a szöveg ruby listájából); a nyelvtani hivatkozás az N3 nyelvtan témakörére is mutathat; Ismertető műfaj.
 //  - A könyvtár szintenként csoportosít; a sorban a becsült olvasási idő, az ismert szavak aránya (coverage.js, csak ha
 //    már van megtanult szó) és a Lektorálatlan jelölés, ami egyedül az index review mezőjéből jön.
+//  - Az olvasó fejlécében ugyanez: a becsült idő, a Lektorálatlan jelölés és egy lenyitható sor az ismert szavak
+//    arányával; benne az Ismeretlen szavak jelölése kapcsoló (alapból ki).
 import { fmtDay, fmtNum } from '../core/dates.js';
 import { GRAMMAR_N3, READING_INDEX } from '../core/data.js';
 import { currentMode } from '../core/state.js';
@@ -32,10 +34,10 @@ import { escHtml, jsArg } from '../core/util.js';
 import { courseLabel } from '../features/course.js';
 import { showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
-import { cardMap, hasLearned, textCoverage } from './coverage.js';
+import { cardMap, hasLearned, textCoverage, unknownWords } from './coverage.js';
 import { answerQuiz, jumpInline, quizParts, resetQuiz, restartQuiz, toggleInline } from './quiz.js';
 import { fixedRuby, jaPart, rubyText } from './ja-html.js';
-import { FUNC, LINE, NO_SPACE_AFTER, PUNCT, kanaView, kanjiView, lemmaOf, lengthLabel, surf } from './text.js';
+import { FUNC, LINE, NO_SPACE_AFTER, PUNCT, kanaView, kanjiView, lemmaOf, surf } from './text.js';
 import { LEVELS, markDone, quizLatest, readingOpts, readingSummary, resumeTarget, savePosition, setReadingOpts, textMeta, textState, validPos } from './store.js';
 import { closeWordSheet, isTappable, openWordSheet, speakSheetWord, toggleSheetFocus, wordListHtml } from './words.js';
 
@@ -52,12 +54,13 @@ const minutes = m => Math.max(1, Math.ceil(m.words / (PACE[m.jlpt] || PACE.N5)))
 const setHtml = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
 const isReading = () => currentMode === 'reading';
 const jaTitle = (s, script) => escHtml(script === 'kana' ? kanaView(s) : kanjiView(s));
-// V13.178: a több fejezetes szövegnél a fejezetszám is („N4 · Folytatásos · 4 fejezet · Hosszú, 812 szó”)
-const metaLine = m => `${m.jlpt} · ${TYPE_NAME[m.type] || ''}${m.ch.length > 1 ? ` · ${m.ch.length} fejezet` : ''} · ${lengthLabel(m.words)}, ${fmtNum(m.words)} szó`;
+// Az olvasó fejléce; V13.178: a több fejezetes szövegnél a fejezetszám is („N4 · Folytatásos · 3 fejezet · 334 szó · kb. 7 perc”)
+const metaLine = m => `${m.jlpt} · ${TYPE_NAME[m.type] || ''}${m.ch.length > 1 ? ` · ${m.ch.length} fejezet` : ''} · ${fmtNum(m.words)} szó · kb. ${minutes(m)} perc`;
 // A könyvtár sora: a szint a csoport címében áll („Folytatásos, 3 fejezet · kb. 7 perc”)
 const listLine = m => `${TYPE_NAME[m.type] || ''}${m.ch.length > 1 ? `, ${m.ch.length} fejezet` : ''} · kb. ${minutes(m)} perc`;
 // Lektorálatlan: anyanyelvi lektor még nem ellenőrizte. Egyetlen forrása az adat (a forrásfájl @review sora).
 const isUnreviewed = m => m.review === 'none';
+const unreviewedTag = m => (isUnreviewed(m) ? '<span class="rd-unrev">Lektorálatlan</span>' : '');
 const joinAnd = list => (list.length > 1 ? `${list.slice(0, -1).join(', ')} és ${list.at(-1)}` : list.join(''));
 const chapterLabel = (m, c) => { const i = m.ch.findIndex(x => x.id === c); return m.ch.length > 1 ? `${i + 1}. fejezet` : ''; };
 
@@ -124,7 +127,7 @@ function renderReadingHome() {
   const cards = cardMap(), any = hasLearned();
   const rowHtml = m => {
     const cov = any ? textCoverage(m.id, cards) : null;
-    const extra = [cov ? `<span class="rd-cov"><b>${cov.percent}%</b> ismert szó</span>` : '', isUnreviewed(m) ? '<span class="rd-unrev">Lektorálatlan</span>' : ''].join('');
+    const extra = [cov ? `<span class="rd-cov"><b>${cov.percent}%</b> ismert szó</span>` : '', unreviewedTag(m)].join('');
     const ql = quizLatest(m.id); // V13.177: a legutóbbi eredmény, ha minden fejezet kérdéseire válaszolt
     return `
       <li><button type="button" class="rd-row" data-text="${escHtml(m.id)}" onclick="openReading(${jsArg(m.id)})">
@@ -176,8 +179,9 @@ let _scrollTimer = null;
 // jelölve; írásjel után sortörési lehetőség. V13.177: a koppintható szavak egy-egy span-ban (data-i: a szóegység
 // indexe); a kattintást a #reader-root kezeli (lásd lent), a billentyűzetes út a bekezdés Szavak listája.
 // V13.178: a sortörés (LINE) <br>; utána nincs szóköz, és a „：” után sem (text.js NO_SPACE_AFTER, mint a kanaText).
-// ruby: az állandó furiganát kapó részek (Set), vagy null.
-function paraHtml(units, script, splitAt, gloss, ruby = null) {
+// ruby: az állandó furiganát kapó részek (Set), vagy null. unknown: a jelölendő ismeretlen szavak szótári alakja (Set, lásd
+// coverage.js unknownWords), vagy null; a jelölt szó a pontozott aláhúzás helyett folyamatosat kap.
+function paraHtml(units, script, splitAt, gloss, ruby = null, unknown = null) {
   let out = '', plain = '';
   units.forEach((u, i) => {
     if (u === LINE) { out += '<br>'; plain += '\n'; return; }
@@ -189,7 +193,7 @@ function paraHtml(units, script, splitAt, gloss, ruby = null) {
     }
     const g = gloss && (gloss[kanjiView(s)] || gloss[l]);
     const html = fixedRuby(s, script, ruby);
-    out += isTappable(u) ? `<span class="rd-w${g ? ' rd-gl' : ''}" data-i="${i}">${html}</span>` : html;
+    out += isTappable(u) ? `<span class="rd-w${unknown?.has(l) ? ' rd-unk' : g ? ' rd-gl' : ''}" data-i="${i}">${html}</span>` : html;
     plain += k;
     if (script === 'kana' && /[、。？！」』：]$/.test(k)) out += '<wbr>';
   });
@@ -240,6 +244,17 @@ function speaker(t, sp, script, ruby) {
 // V13.178: a fordítás sortörése (a forrásban „ / ”, a JSON-ban \n)
 const huHtml = s => escHtml(s).replace(/\n/g, '<br>');
 
+// Az ismert szavak aránya a fejlécben, lenyitható részletekkel; megtanult szó nélkül nincs (a könyvtár írja, miért)
+function coverHtml(cov, o) {
+  if (!cov) return '';
+  return `
+      <details class="inspect-suspended rd-cover"${_cur.cover ? ' open' : ''}>
+        <summary><span><b>${cov.percent}%</b> ismert szó</span></summary>
+        <p>Megtanult szavaid a szövegben: ${fmtNum(cov.total)} szóból ${fmtNum(cov.known)}, a különböző szavakat egyszer számolva ${fmtNum(cov.unique)} szóból ${fmtNum(cov.uniqueKnown)}. A nevek, a számok és a nyelvtani elemek nem számítanak bele, és a százalék a nyelvtan ismeretét nem méri.</p>
+        <button type="button" class="pf-toggle rd-mark" role="switch" aria-checked="${o.mark}" onclick="toggleReadingMark()"><span>Ismeretlen szavak jelölése</span><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span></button>
+      </details>`;
+}
+
 function readerHtml(t, meta, st) {
   const o = readingOpts();
   const ch = t.chapters.find(c => c.id === st.c) || t.chapters[0];
@@ -247,6 +262,8 @@ function readerHtml(t, meta, st) {
   const last = ci === t.chapters.length - 1;
   const ks = meta.ks || {};
   const ruby = new Set(t.ruby || []);
+  const cards = cardMap(), cov = hasLearned() ? textCoverage(t.id, cards) : null;
+  const unknown = cov && o.mark ? unknownWords(t.id, cards) : null;
   const qp = quizParts(t, ch.id); // V13.178: a szövegbeli kérdések a bekezdésük után, a többi a fejezet végén
   const paras = ch.paras.map(p => {
     const key = `${ch.id}/${p.id}`, id = `${ch.id}-${p.id}`;
@@ -256,7 +273,7 @@ function readerHtml(t, meta, st) {
     const sp = speaker(t, p.sp, o.script, ruby);
     return `
       <section class="rd-para" id="rd-${id}" data-c="${escHtml(ch.id)}" data-p="${escHtml(p.id)}">
-        <p class="rd-ja${o.script === 'kana' ? ' is-kana' : ''}" lang="ja">${sp ? `<span class="rd-sp">${sp.ja}：</span>` : ''}${paraHtml(p.w, o.script, new Set(ks[key] || []), t.gloss, ruby)}</p>
+        <p class="rd-ja${o.script === 'kana' ? ' is-kana' : ''}" lang="ja">${sp ? `<span class="rd-sp">${sp.ja}：</span>` : ''}${paraHtml(p.w, o.script, new Set(ks[key] || []), t.gloss, ruby, unknown)}</p>
         <p class="rd-tr" id="rd-tr-${id}"${open ? '' : ' hidden'}>${sp ? `<span class="rd-sp-hu">${escHtml(sp.hu)}:</span> ` : ''}${huHtml(p.hu)}</p>
         <div class="rd-para-tools">
           ${o.tr ? '' : `<button type="button" class="rd-tr-btn" aria-expanded="${open}" aria-controls="rd-tr-${id}" onclick="toggleReadingPara(${jsArg(key)})">${open ? 'Fordítás elrejtése' : 'Fordítás'}</button>`}
@@ -289,8 +306,8 @@ function readerHtml(t, meta, st) {
     <header class="jl-screen-head rd-head">
       <button class="goal-back" onclick="readingBack()" aria-label="Vissza: Olvasmányok">${BACK}<span>Olvasmányok</span></button>
       <h1 class="rd-title" lang="ja">${jaTitle(t.title, o.script)}</h1>
-      <p class="rd-title-hu">${escHtml(t.titleHu)} · <span>${escHtml(metaLine(meta))}</span></p>
-      <p class="rd-lead">${escHtml(t.lead)}</p>
+      <p class="rd-title-hu">${escHtml(t.titleHu)} · <span>${escHtml(metaLine(meta))}</span>${isUnreviewed(meta) ? ` ${unreviewedTag(meta)}` : ''}</p>
+      <p class="rd-lead">${escHtml(t.lead)}</p>${coverHtml(cov, o)}
     </header>
     <div class="rd-tools">
       <div class="segmented segmented-sm" role="group" aria-label="Írás">
@@ -318,6 +335,7 @@ function renderReader() {
   const t = _loaded.get(_cur.id), meta = textMeta(_cur.id);
   if (!t || !meta) return;
   const st = { ...(textState(_cur.id) || validPos(meta, null, null)), c: _cur.c };
+  _cur.cover = !!root.querySelector('.rd-cover')?.open; // újrarajzoláskor a lenyitott sor nyitva marad
   root.innerHTML = readerHtml(t, meta, st);
 }
 
@@ -414,6 +432,13 @@ function setReadingScript(s) {
 function toggleReadingTr() {
   setReadingOpts({ tr: !readingOpts().tr });
   if (_cur) renderReader();
+}
+// Olvasmányok 2.0: az ismeretlen szavak jelölése; a kapcsoló a helyén marad, és rajta a fókusz
+function toggleReadingMark() {
+  setReadingOpts({ mark: !readingOpts().mark });
+  if (!_cur) return;
+  renderReader();
+  document.querySelector('#reader-root .rd-mark')?.focus({ preventScroll: true });
 }
 function toggleReadingPara(key) {
   if (!_cur) return;
@@ -578,7 +603,7 @@ const readingOnScreen = key => {
 export {
   answerReadingQuiz, dismissReadingTip, finishReading, isReading, kanaParaText, loadReadingText, openReading, openReadingWord, paraHtml, readingBack,
   readingChapter, readingInlineJump, readingJump, readingOnScreen, renderReader, renderReadingHome, renderReadingStats, restartReadingQuiz, setReadingLevel,
-  setReadingScript, toggleReadingInline, toggleReadingInlineMode, toggleReadingPanel, toggleReadingPara, toggleReadingTr
+  setReadingScript, toggleReadingInline, toggleReadingInlineMode, toggleReadingMark, toggleReadingPanel, toggleReadingPara, toggleReadingTr
 };
 export { closeWordSheet as closeReadingWord, speakSheetWord as speakReadingWord, toggleSheetFocus as toggleReadingWordFocus };
 // A tesztekhez: egy bekezdés megjelenített kana szövege (a jelölés nélkül; V13.178: a sortörés \n, mint a kanaText-ben)

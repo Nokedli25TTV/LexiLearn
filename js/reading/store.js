@@ -15,7 +15,8 @@
 //  - Beállítások: a japán mód gyakorlási beállításai közt (practiceOptions.reading), az eszközön:
 //    { script: 'kanji' | 'kana', tr: a fordítás mindenhol látszik, level: 'all' | 'N5' | 'N4' | 'N3',
 //      tip: a szóra koppintás tippjét már bezárta (V13.177),
-//      iq: a szövegbeli kérdések a szövegben állnak (V13.178; alapból igen, csak a false kapcsolja ki) }.
+//      iq: a szövegbeli kérdések a szövegben állnak (V13.178; alapból igen, csak a false kapcsolja ki),
+//      mark: az ismeretlen szavak jelölve (Olvasmányok 2.0; alapból nem, csak a true kapcsolja be) }.
 // A mentett adatot olvasáskor mindig ellenőrizzük (a felhasználó szabálya): ismeretlen szöveg nem jelenik meg, de
 // nem is törlődik (egy későbbi változat ismerheti); ismeretlen fejezetnél a szöveg eleje, ismeretlen bekezdésnél a
 // fejezet eleje jön; a befejezett szöveg befejezett marad. Íráskor a rekord ismeretlen mezői megmaradnak (V13.177).
@@ -26,7 +27,7 @@ import { READING_INDEX } from '../core/data.js';
 
 const SCRIPTS = ['kanji', 'kana'];
 const LEVELS = ['all', 'N5', 'N4', 'N3'];
-const DEFAULT_OPTS = { script: 'kanji', tr: false, level: 'all', tip: false, iq: true };
+const DEFAULT_OPTS = { script: 'kanji', tr: false, level: 'all', tip: false, iq: true, mark: false };
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
 const textMeta = id => READING_INDEX.find(t => t.id === id) || null;
@@ -40,7 +41,8 @@ function readingOpts() {
     tr: src.tr === true,
     level: LEVELS.includes(src.level) ? src.level : DEFAULT_OPTS.level,
     tip: src.tip === true,
-    iq: src.iq !== false
+    iq: src.iq !== false,
+    mark: src.mark === true
   };
 }
 function setReadingOpts(patch) {

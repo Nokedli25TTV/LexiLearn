@@ -43,6 +43,20 @@ function textCoverage(id, cards = cardMap()) {
   return { total, known, percent: pct(known, total), unique, uniqueKnown, uniquePercent: pct(uniqueKnown, unique) };
 }
 
+// A szöveg ismeretlen szavai szótári alakban, az Ismeretlen szavak jelölése kapcsolóhoz. Ugyanabból a listából, mint a
+// százalék, ezért a szövegben pontosan annyi szó jelölt, amennyi a százalékból hiányzik. A több alakú kártya
+// (いい/よい) mindkét alakja benne van; a tulajdonnév, a szám és a nyelvtani elem soha.
+function unknownWords(id, cards = cardMap()) {
+  const list = listOf(id), out = new Set();
+  if (!list) return out;
+  for (const kana of Object.values(list.w).flat()) {
+    const card = cards.get(kana);
+    if (!card || !isLearnedWord(card)) kana.split('/').forEach(k => out.add(k));
+  }
+  for (const word of Object.values(list.g).flat()) out.add(word);
+  return out;
+}
+
 // A szövegbeli szó állapota a szólaphoz: 'learned' | 'learning' | 'new', vagy null, ha a szó nem számít a fedettségbe,
 // vagy nincs (megfelelő) kártyája. kana: a kártya kanája (words.js cardOf).
 function textWordState(id, kana, cards = cardMap()) {
@@ -51,4 +65,4 @@ function textWordState(id, kana, cards = cardMap()) {
   return isLearnedWord(card) ? 'learned' : isStartedWord(card) ? 'learning' : 'new';
 }
 
-export { cardMap, hasLearned, textCoverage, textWordState };
+export { cardMap, hasLearned, textCoverage, textWordState, unknownWords };

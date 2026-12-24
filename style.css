@@ -5495,7 +5495,7 @@ body.mode-reading #screen-stats > .stats { display: none; }
 .rd-group-title span { font-size: 13px; font-weight: 700; color: var(--text-2); }
 .rd-extra { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .rd-main .rd-cov b { font-size: inherit; line-height: inherit; color: var(--primary-h); font-variant-numeric: tabular-nums; }
-.rd-unrev { padding: 0 7px; border: 1px solid var(--border); border-radius: 6px; }
+.rd-unrev { padding: 0 7px; border: 1px solid var(--border); border-radius: 6px; white-space: nowrap; }
 .rd-status { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 800; color: var(--text-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .rd-status.is-progress, .rd-status.is-done { color: var(--primary-h); }
 .rd-when { font-size: 13px; font-weight: 700; color: var(--text-2); white-space: nowrap; }
@@ -5506,6 +5506,12 @@ body.mode-reading #screen-stats > .stats { display: none; }
 .rd-title-hu { margin: 0; font-size: 15px; font-weight: 800; color: var(--text); }
 .rd-title-hu span { font-weight: 650; color: var(--text-2); }
 .rd-lead { margin: 0; max-width: 62ch; font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--text-2); }
+.rd-title-hu .rd-unrev { display: inline-block; font-size: 13px; }
+/* Olvasmányok 2.0: az ismert szavak aránya (a .inspect-suspended lenyitható gomb formájával) és a jelölés kapcsolója */
+.rd-cover { margin-top: 4px; }
+.rd-cover summary b { color: var(--primary-h); font-variant-numeric: tabular-nums; }
+.rd-cover p { margin: 8px 0 10px; max-width: 62ch; font-size: 14px; font-weight: 600; line-height: 1.55; color: var(--text-2); }
+.rd-cover .rd-mark { width: auto; gap: 12px; font-size: 15px; }
 .rd-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 18px 0 6px; }
 .rd-tools .segmented button span[lang="ja"] { margin-right: 2px; }
 .rd-tr-all { width: auto; gap: 12px; font-size: 15px; }
@@ -5521,6 +5527,8 @@ body.mode-reading #screen-stats > .stats { display: none; }
 .rd-body.has-ruby .rd-ja { line-height: 2.15; }
 .rd-ja rt { font-size: 0.5em; font-weight: 700; letter-spacing: 0; color: var(--text-2); }
 .rd-gl { text-decoration: underline dotted var(--primary-h); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+/* Ismeretlen szó (kapcsolóval): a halvány háttér mellé folyamatos vonal kell, mert a háttér a laphoz képest alig látszik */
+.rd-unk { background: var(--primary-dim); text-decoration: underline solid var(--primary-h); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 .rd-tr { margin: 6px 0 0; max-width: 62ch; font-size: 15px; font-weight: 600; line-height: 1.55; color: var(--text-2); }
 .rd-tr[hidden] { display: none; }
 .rd-tr-btn, .rd-tool-btn {
