@@ -10,6 +10,7 @@ import { renderDashboard } from '../library/list.js';
 import { setMode } from '../ui/screens.js';
 import { dropLearningCards, seedMissing, seedPracticeBacklog, seedReverseCards, trimReverseCards } from '../srs/schedule.js';
 import { backfillPracticeLearned } from '../goal/jlpt.js';
+import { loadSpanishCourse } from '../spanish/lessons.js';
 import { fillSpanishWords, loadSpanishWords, spanishContentState } from '../spanish/words.js';
 import { applyTheme } from '../ui/theme.js';
 import { renderStats } from '../stats/view.js';
@@ -472,13 +473,17 @@ async function loadGroup(name, profiles, force) {
   return true;
 }
 // A tananyag, amelyik nem az app része, hanem igény szerint töltődik le
-const CONTENT = { spanish: { load: loadSpanishWords, fill: fillSpanishWords, state: spanishContentState } };
+// (more: ami a szavak után, a háttérben jön: a nyelvtan és a feladatok; a hibája a szavakat nem érinti)
+const CONTENT = { spanish: { load: loadSpanishWords, fill: fillSpanishWords, state: spanishContentState, more: loadSpanishCourse } };
 // Egy terület megnyitásakor (ui/screens.js): a tananyaga letöltődik, beépül, és a képernyők frissülnek. Az indulás erre nem vár.
 async function openContent(name) {
   const content = CONTENT[name];
-  if (!content || !isGroupOpen(name) || content.state() === 'ready') return;
-  if (await content.load()) seedSrsAll(name);
-  renderExternal();
+  if (!content || !isGroupOpen(name)) return;
+  if (content.state() !== 'ready') {
+    if (await content.load()) seedSrsAll(name);
+    renderExternal();
+  }
+  if (content.state() === 'ready') content.more?.();
 }
 // Hol tart a nyitott terület tananyaga: 'ready' (vagy az app része), 'loading', 'failed'
 const contentState = () => CONTENT[openGroupName()]?.state() || 'ready';
@@ -486,7 +491,7 @@ function retryContent() {
   openContent(openGroupName());
   renderExternal(); // a letöltés állapota azonnal látszik
 }
-if (typeof window !== 'undefined') window.addEventListener('online', () => { if (contentState() === 'failed') retryContent(); });
+if (typeof window !== 'undefined') window.addEventListener('online', () => { if (contentState() === 'failed') retryContent(); else CONTENT[openGroupName()]?.more?.(); });
 
 async function openExtraGroups(profiles) {
   for (const name of EXTRA_GROUPS) await openGroup(name, profiles).catch(err => console.warn(`[LexiLearn] Betöltési hiba (${name}):`, err));

@@ -17,6 +17,13 @@ import { downloadReminder, setReminderTime } from './features/reminder.js';
 import { replayStrokes } from './features/strokes.js';
 import { closeWordInfo, openWordInfo, wordInfoBack } from './features/word-info.js';
 import { typeSpanishLetter } from './spanish/cards.js';
+import {
+  esGrammarBack, esModuleBack, esQuizAgain, openEsGrammar, openEsModule, setEsFilter, setEsInput, setEsScope, setEsSize, speakEsExample,
+  startEsModule, startEsPoint, toggleVosotros
+} from './spanish/modules.js';
+import {
+  esQuizBuildCheck, esQuizDone, esQuizDontKnow, esQuizMove, esQuizNext, esQuizPick, esQuizRetryWrong, esQuizSubmit, quitEsQuiz, speakEsQuiz
+} from './spanish/practice.js';
 import { closeGrammar, discardLessonRound, grammarGo, grammarStep, openGrammar, resumeLessonRound, speakGrammar, startCourseRound, toggleGrammarToc } from './features/grammar.js';
 import { courseDialogueJp, courseDialoguePlay, courseLinePeek, courseQuickPick, courseSay } from './features/course-reader.js';
 import { toggleCourseRomaji } from './features/course-text.js';
@@ -272,6 +279,10 @@ Object.assign(window, {
   showGoalScreen,
   openWordInfo, closeWordInfo, wordInfoBack,
   retryContent, typeSpanishLetter, // a spanyol tananyag letöltése újra; ékezetes betű a válaszmezőbe
+  // A spanyol gyakorlómodulok
+  esGrammarBack, esModuleBack, esQuizAgain, openEsGrammar, openEsModule, setEsFilter, setEsInput, setEsScope, setEsSize, speakEsExample,
+  startEsModule, startEsPoint, toggleVosotros,
+  esQuizBuildCheck, esQuizDone, esQuizDontKnow, esQuizMove, esQuizNext, esQuizPick, esQuizRetryWrong, esQuizSubmit, quitEsQuiz, speakEsQuiz,
   practiceInspected,
   setGoalDate,
   setPathGoalDate,

@@ -86,6 +86,20 @@ const DAILY = ['a', 'c', 'k', 'g', 's', 'r', 'rp', 'n'];
 const HISTORY = ['rounds', 'correct', 'wrong', 'duration', 'total'];
 const onlyNumbers = (o, keys) => keys.forEach(k => { if (k in o && !isNum(o[k])) o[k] = Number(o[k]) || 0; });
 
+// A spanyol modulok haladása: { items: { azonosító: { c, w, s, t } }, totals: { fajta: { c, w } } } (spanish/progress.js)
+const MODULE_STATS = ['conj', 'grammar', 'tasks'];
+function cleanModuleStats(d) {
+  ['items', 'totals'].forEach(part => {
+    if (!isObj(d[part])) { d[part] = {}; return; }
+    Object.keys(d[part]).forEach(id => {
+      const s = d[part][id];
+      if (!isObj(s)) { delete d[part][id]; return; }
+      ['c', 'w', 's'].forEach(k => { if (k in s && !(isNum(s[k]) && s[k] >= 0)) delete s[k]; });
+      if ('t' in s && !(typeof s.t === 'string' && DAY.test(s.t))) delete s.t;
+    });
+  });
+}
+
 function cleanGlobalStats(raw) {
   const g = copy(raw, plain);
   GLOBAL_COUNTS.forEach(k => { if (k in g && !isNum(g[k])) delete g[k]; });
@@ -96,6 +110,7 @@ function cleanGlobalStats(raw) {
     if (!isObj(g.daily)) delete g.daily;
     else Object.keys(g.daily).forEach(k => { if (DAY.test(k) && isObj(g.daily[k])) onlyNumbers(g.daily[k], DAILY); else delete g.daily[k]; });
   }
+  MODULE_STATS.forEach(k => { if (k in g) { if (isObj(g[k])) cleanModuleStats(g[k]); else delete g[k]; } });
   return g;
 }
 

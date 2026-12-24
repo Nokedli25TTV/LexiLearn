@@ -27,6 +27,12 @@ function checkExact(input, answers, known = () => '') {
     const other = got.length === want.length ? got.find((w, i) => w !== want[i] && known(w)) : undefined;
     return other ? result(false, 'other', folded.form, { other, about: known(other) }) : result(true, 'accent', folded.form);
   }
+  // Egyetlen szó tér el, és az is létezik: meg lehet mondani, mit írt be a tanuló (Mi padre trabajo…: trabajar, jelen idő, yo)
+  for (const { form, text } of targets) {
+    const want = words(text), got = words(typed);
+    const off = got.length === want.length ? got.filter((w, i) => foldSpanish(w) !== foldSpanish(want[i])) : [];
+    if (off.length === 1 && known(off[0])) return result(false, 'other', form, { other: off[0], about: known(off[0]) });
+  }
   return known(typed) ? result(false, 'other', answers[0], { other: typed, about: known(typed) }) : result(false, 'wrong');
 }
 

@@ -64,6 +64,9 @@ function checks() {
 const checkSpanishWord = (input, word) => checkSpanish(input, word, checks().lexicon);
 const checkSpanishMeaning = (input, word) => checkMeaning(input, word.hu, 'hu', checks().meanings);
 
+// Egy tanult szó vagy ismert alak jelentése a nyelvtani feladatok hibajelzéséhez, vagy ''
+const spanishMeaning = form => checks().lexicon.get(form) || '';
+
 // Rossz válasznak nem ajánlható fel: van közös jelentésük (el amigo, el novio: barát), vagy ugyanazt mondják másképp (adiós, hasta luego)
 function sameAnswer(a, b) {
   const says = (x, y) => (x.alt || []).some(alt => alt.w === y.en);
@@ -71,4 +74,4 @@ function sameAnswer(a, b) {
   return says(a, b) || says(b, a) || variantsOf(b.hu, 'hu').some(m => meanings.has(m));
 }
 
-export { checkSpanishMeaning, checkSpanishWord, fillSpanishWords, loadSpanishWords, sameAnswer, spanishContentState };
+export { checkSpanishMeaning, checkSpanishWord, fillSpanishWords, loadSpanishWords, sameAnswer, spanishContentState, spanishMeaning };

@@ -139,6 +139,11 @@ const STATIC_ASSETS = [
   './js/spanish/check.js', // pontos válaszellenőrzés a ragozáshoz és a nyelvtani feladatokhoz
   './js/spanish/conjugate.js', // a spanyol ragozómotor
   './js/spanish/index.js', // a spanyol tananyag indexe; maga a tananyag (es/) nincs előtöltve
+  './js/spanish/lessons.js', // a spanyol nyelvtan és leckefeladatok betöltése
+  './js/spanish/modules.js', // a spanyol gyakorlómodulok oldalai és a nyelvtani magyarázatok
+  './js/spanish/practice.js', // a spanyol modulok köre
+  './js/spanish/progress.js', // a spanyol modulok haladása
+  './js/spanish/tasks.js', // a körök kérdései és lehetőségei
   './js/spanish/words.js', // a spanyol szavak betöltése és beépítése
   './js/srs/fsrs.js',
   './js/srs/schedule.js',

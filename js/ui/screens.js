@@ -1,7 +1,7 @@
 // LexiLearn – ui/screens.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
 import { currentMode, setCurrentMode, state } from '../core/state.js';
-import { groupOfMode } from '../core/modes.js';
+import { groupOfMode, modeInfo } from '../core/modes.js';
 import { openContent, saveGroup, saveSettings } from '../core/storage.js';
 import { renderProfile } from '../features/profile.js';
 import { renderHome } from '../habit/home.js';
@@ -23,6 +23,7 @@ import { renderPatternsScreen } from '../patterns/practice.js';
 import { renderProductionScreen } from '../production/practice.js';
 import { renderMasuScreen } from '../masu/practice.js';
 import { renderModulesScreen } from '../features/modules-screen.js';
+import { renderEsGrammar, renderEsModule } from '../spanish/modules.js';
 import { pathOnScreen } from '../path/session.js';
 import { renderPathScreen } from '../path/view.js';
 import { examOnScreen, renderExamScreen } from '../exam/practice.js';
@@ -36,7 +37,7 @@ import { readingOnScreen } from '../reading/views.js';
 function applyMode(mode) {
   if (!setCurrentMode(mode)) return false; // ismeretlen mód: minden marad
   renderNavPickers();
-  renderNavBar(); // V13.174: a Modulok menüpont csak japán szókincs módban
+  renderNavBar(); // V13.174: a Modulok menüpont csak ott, ahol vannak modulok (japán szókincs, spanyol)
   // V13.139: Kana módban a Kezdőlap, a Gyakorlás és a Statisztika a saját kana nézetét mutatja
   document.body.classList.toggle('mode-kana', mode === 'kana');
   // V13.176: Olvasmányok módban a Kezdőlap a könyvtár, a Statisztika az olvasás haladása
@@ -68,9 +69,9 @@ function setMode(mode, isInit = false) {
     renderModulesScreen(); // V13.174: más területen a kártyák helyett egy mondat (régi kártya nem marad a képernyőn)
     // V13: a módváltó a globális fejlécben van → az éppen látható képernyőt is frissítjük
     const active = document.body.dataset.screen;
-    // V13.174: a modulok csak japán szókincs módban vannak: más területen a Modulok képernyőről és a modulok
+    // V13.174: a modulok csak a saját területükön vannak: máshol a Modulok képernyőről és a modulok
     // képernyőiről a Kezdőlap nyílik (az alsó sávban sincs Modulok)
-    if (mode !== 'japanese' && MODULE_SCREENS.has(active)) { showScreen('home'); return; }
+    if (!opensIn(active, mode)) { showScreen('home'); return; }
     // V13.176: az olvasó csak az Olvasmányok területen, a Gyakorlás ott nincs: mindkettőről a Kezdőlap nyílik
     if ((active === 'reader' && mode !== 'reading') || (mode === 'reading' && READING_HIDDEN.has(active))) { showScreen('home'); return; }
     if (active === 'home')    renderHome();
@@ -111,7 +112,7 @@ function setMode(mode, isInit = false) {
 ══════════════════════════════════════════════════════ */
 const SCREENS = {
   home: 'screen-home', dashboard: 'screen-dashboard', practice: 'screen-practice',
-  modules: 'screen-modules', // V13.174: Modulok (az alsó sáv saját menüpontja, csak japán szókincs módban)
+  modules: 'screen-modules', // V13.174: Modulok (az alsó sáv saját menüpontja, japán szókincs és spanyol módban)
   roundend: 'screen-round-end', stats: 'screen-stats', profile: 'screen-profile',
   goal: 'screen-goal', // V13.6: a Statisztika alképernyője (a navigációban a Statisztika marad kiemelve)
   week: 'screen-week', // V13.13: heti összefoglaló, szintén a Statisztika alatt
@@ -140,17 +141,27 @@ const SCREENS = {
   path: 'screen-path', // V13.163: a tanulási út (a Kezdőlap alatt)
   exam: 'screen-exam', // V13.164: Dolgozatok (a Gyakorlás alatt)
   examquiz: 'screen-exam-quiz', // V13.164: a dolgozat köre (fejléc és alsó menü nélkül)
+  esmodule: 'screen-es-module', // egy spanyol modul oldala (a Modulok alatt)
+  esgrammar: 'screen-es-grammar', // egy spanyol nyelvtani elem magyarázata (a Modulok alatt)
+  esquiz: 'screen-es-quiz', // a spanyol modulok köre (fejléc és alsó menü nélkül)
   reader: 'screen-reader' // V13.176: az olvasmány olvasója (a Kezdőlap, azaz a könyvtár alatt)
 };
 // Az alképernyők szülője az alsó sávban (az ő menüpontja kiemelt). V13.174: a modulok képernyői a Modulok alatt
 // (onnan nyílnak, és oda térnek vissza); a kanák kiválasztása a Gyakorlás alatt marad
-const NAV_PARENT = { goal: 'stats', week: 'stats', lessons: 'modules', grammar: 'modules', kanasel: 'dashboard', conj: 'modules', counter: 'modules', datetime: 'modules', sentence: 'modules', listening: 'modules', patterns: 'modules', production: 'modules', masu: 'modules', path: 'home', exam: 'modules', reader: 'home' };
-// A Modulok képernyő és a modulok képernyői (ezek csak japán szókincs módban nyílnak)
+const NAV_PARENT = { goal: 'stats', week: 'stats', lessons: 'modules', grammar: 'modules', kanasel: 'dashboard', conj: 'modules', counter: 'modules', datetime: 'modules', sentence: 'modules', listening: 'modules', patterns: 'modules', production: 'modules', masu: 'modules', path: 'home', exam: 'modules', esmodule: 'modules', esgrammar: 'modules', reader: 'home' };
+// A Modulok képernyő és a modulok képernyői: a spanyoléi csak spanyol, a többi csak japán szókincs módban nyílik, maga a
+// Modulok képernyő mindkettőben
 const MODULE_SCREENS = new Set(['modules', ...Object.keys(NAV_PARENT).filter(k => NAV_PARENT[k] === 'modules')]);
+const SPANISH_SCREENS = new Set(['esmodule', 'esgrammar', 'esquiz']);
+function opensIn(key, mode) {
+  if (key === 'modules') return !!modeInfo(mode)?.modules;
+  if (SPANISH_SCREENS.has(key)) return mode === 'spanish';
+  return !MODULE_SCREENS.has(key) || mode === 'japanese';
+}
 // V13.176: az Olvasmányok területen nincs Gyakorlás (és a hozzá tartozó kör-képernyők)
 const READING_HIDDEN = new Set(['dashboard', 'practice', 'roundend', 'kanasel', 'kanaquiz', 'grammarquiz', 'coursequiz']);
 
-// V13.174: az alsó sáv: Kezdőlap, Gyakorlás, Modulok (csak japán szókincs módban), Statisztika. Az aktív menüpont
+// V13.174: az alsó sáv: Kezdőlap, Gyakorlás, Modulok (japán szókincs és spanyol módban), Statisztika. Az aktív menüpont
 // (vagy az alképernyő szülője) kiemelt, mögötte az üveg lencse a látható menüpontok közt csúszik (--nav-i, --nav-n).
 // Ha a képernyőnek nincs menüpontja (Profil), a lencse eltűnik.
 function renderNavBar(screen) {
@@ -166,7 +177,7 @@ function renderNavBar(screen) {
   const nav = document.getElementById('bottom-nav');
   if (!nav) return;
   const mods = nav.querySelector('[data-screen="modules"]');
-  if (mods) mods.hidden = currentMode !== 'japanese';
+  if (mods) mods.hidden = !opensIn('modules', currentMode);
   const dash = nav.querySelector('[data-screen="dashboard"]');
   if (dash) dash.hidden = currentMode === 'reading'; // V13.176: olvasásnál csak a Kezdőlap és a Statisztika
   const items = [...nav.querySelectorAll('.nav-item[data-screen]')];
@@ -185,7 +196,7 @@ function renderNavBar(screen) {
 
 function showScreen(name) {
   let key = SCREENS[name] ? name : 'home';
-  if (MODULE_SCREENS.has(key) && currentMode !== 'japanese') key = 'home'; // V13.174: a modulok csak japán szókincs módban
+  if (!opensIn(key, currentMode)) key = 'home'; // V13.174: a modulok csak a saját területükön
   if ((key === 'reader' && currentMode !== 'reading') || (currentMode === 'reading' && READING_HIDDEN.has(key))) key = 'home'; // V13.176
   readingOnScreen(key); // V13.176: az olvasóból elmenve a pozíció mentődik
   pathOnScreen(key); // V13.163: a tanulási út lépésének munkamenete a kör képernyőjén kívül véget ér
@@ -218,6 +229,8 @@ function showScreen(name) {
   if (key === 'patterns') renderPatternsScreen();
   if (key === 'production') renderProductionScreen();
   if (key === 'masu') renderMasuScreen();
+  if (key === 'esmodule') renderEsModule();
+  if (key === 'esgrammar') renderEsGrammar();
   if (key === 'path') renderPathScreen();
   if (key === 'exam') renderExamScreen();
 }

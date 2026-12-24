@@ -12,10 +12,11 @@ const CHEVRON = '<svg class="module-chev" width="18" height="18" viewBox="0 0 24
 // | rose | olive | slate | brown | indigo (V13.157: a teal a Mondat-Mesteré; V13.158: a rose a Hallás & Kiejtésé; V13.159: az
 // olive a Nyelvtani mintáké; V13.160: a slate a Szabad fordításé; V13.161: a brown az Alap igéké; V13.164: az indigo a
 // Dolgozatoké)
-function moduleCardHtml({ cls = '', onclick, icon, tone = 'green', phase, title, desc, meta = '' }) {
+// lang: a csempe jelének nyelve
+function moduleCardHtml({ cls = '', onclick, icon, tone = 'green', phase, title, desc, meta = '', lang = 'ja' }) {
   return `
     <button type="button" class="module-card${cls ? ` ${cls}` : ''}" onclick="${onclick}">
-      <span class="module-icon is-${TONES.includes(tone) ? tone : 'green'}" lang="ja" aria-hidden="true">${escHtml(icon)}</span>
+      <span class="module-icon is-${TONES.includes(tone) ? tone : 'green'}" lang="${lang}" aria-hidden="true">${escHtml(icon)}</span>
       <span class="module-phase">${escHtml(phase)}</span>
       <span class="module-title">${escHtml(title)}</span>
       <span class="module-desc">${escHtml(desc)}</span>

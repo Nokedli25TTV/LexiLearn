@@ -32,6 +32,7 @@ const LANG_INFO = {
 // nyelvű oszlop neve a statisztikában; ask / answer: a kérdés iránya a gyakorlásban; idPrefix: a beépített szavak azonosítójának
 // eleje; reverse: van-e fordított ismétlőkártya (srs/schedule.js), reversePerDay: naponta legfeljebb hány új, ha nem a szokásos 5;
 // lessonName: a lecke neve; ownWords: false, ha saját szó még nem vehető fel;
+// modules: van Modulok menüpontja (features/modules-screen.js);
 // practice: a gyakorlástípusok, ha még nem mindegyikhez van tananyag (library/dock.js); area: a területválasztó kártyája
 const MODE_INFO = {
   english: {
@@ -41,7 +42,7 @@ const MODE_INFO = {
   },
   japanese: {
     lang: 'japanese', words: true, label: 'Japán', unit: 'szó', newItems: 'szavak',
-    column: 'Kana', ask: 'KANA', answer: 'JAPÁN', idPrefix: 'ja', reverse: true, lessonName: 'Dekiru',
+    column: 'Kana', ask: 'KANA', answer: 'JAPÁN', idPrefix: 'ja', reverse: true, lessonName: 'Dekiru', modules: true,
     area: { name: 'Szókincs', desc: 'Szavak, ismétlés, FSRS', glyph: 'あ', book: true }
   },
   // A kandzsinál az Írás gyakorlás a fordított irány
@@ -69,7 +70,7 @@ const MODE_INFO = {
   // (docs/SPANYOL-SPECIFIKACIO.md, 17. pont)
   spanish: {
     lang: 'spanish', words: true, label: 'Spanyol', unit: 'szó', newItems: 'szavak',
-    column: 'Spanyol', ask: 'SPANYOL', answer: 'SPANYOL', idPrefix: 'es', reverse: true, reversePerDay: 8, lessonName: 'Spanyol', ownWords: false,
+    column: 'Spanyol', ask: 'SPANYOL', answer: 'SPANYOL', idPrefix: 'es', reverse: true, reversePerDay: 8, lessonName: 'Spanyol', ownWords: false, modules: true,
     practice: ['classic', 'hardcore', 'flashcard3d', 'listening'],
     area: { name: 'Szókincs', desc: 'Szavak, ismétlés, FSRS', glyph: 'Ññ', book: true }
   }

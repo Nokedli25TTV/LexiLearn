@@ -875,6 +875,7 @@ body[data-screen="kanaquiz"] #app-header,
 body[data-screen="grammarquiz"] #app-header,
 body[data-screen="coursequiz"] #app-header,
 body[data-screen="conjquiz"] #app-header,
+body[data-screen="esquiz"] #app-header,
 body[data-screen="counterquiz"] #app-header,
 body[data-screen="datetimequiz"] #app-header,
 body[data-screen="sentencequiz"] #app-header,
@@ -889,6 +890,7 @@ body[data-screen="kanaquiz"] .bottom-nav,
 body[data-screen="grammarquiz"] .bottom-nav,
 body[data-screen="coursequiz"] .bottom-nav,
 body[data-screen="conjquiz"] .bottom-nav,
+body[data-screen="esquiz"] .bottom-nav,
 body[data-screen="counterquiz"] .bottom-nav,
 body[data-screen="datetimequiz"] .bottom-nav,
 body[data-screen="sentencequiz"] .bottom-nav,
@@ -898,10 +900,10 @@ body[data-screen="productionquiz"] .bottom-nav,
 body[data-screen="masuquiz"] .bottom-nav,
 body[data-screen="examquiz"] .bottom-nav { display: none; }
 
-body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]):not([data-screen="grammarquiz"]):not([data-screen="coursequiz"]):not([data-screen="conjquiz"]):not([data-screen="counterquiz"]):not([data-screen="datetimequiz"]):not([data-screen="sentencequiz"]):not([data-screen="listeningquiz"]):not([data-screen="patternsquiz"]):not([data-screen="productionquiz"]):not([data-screen="masuquiz"]):not([data-screen="examquiz"]) {
+body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]):not([data-screen="grammarquiz"]):not([data-screen="coursequiz"]):not([data-screen="conjquiz"]):not([data-screen="esquiz"]):not([data-screen="counterquiz"]):not([data-screen="datetimequiz"]):not([data-screen="sentencequiz"]):not([data-screen="listeningquiz"]):not([data-screen="patternsquiz"]):not([data-screen="productionquiz"]):not([data-screen="masuquiz"]):not([data-screen="examquiz"]) {
   padding-bottom: calc(var(--nav-floor) + 20px);
 }
-body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]):not([data-screen="grammarquiz"]):not([data-screen="coursequiz"]):not([data-screen="conjquiz"]):not([data-screen="counterquiz"]):not([data-screen="datetimequiz"]):not([data-screen="sentencequiz"]):not([data-screen="listeningquiz"]):not([data-screen="patternsquiz"]):not([data-screen="productionquiz"]):not([data-screen="masuquiz"]):not([data-screen="examquiz"]) .toast {
+body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-screen="kanaquiz"]):not([data-screen="grammarquiz"]):not([data-screen="coursequiz"]):not([data-screen="conjquiz"]):not([data-screen="esquiz"]):not([data-screen="counterquiz"]):not([data-screen="datetimequiz"]):not([data-screen="sentencequiz"]):not([data-screen="listeningquiz"]):not([data-screen="patternsquiz"]):not([data-screen="productionquiz"]):not([data-screen="masuquiz"]):not([data-screen="examquiz"]) .toast {
   bottom: calc(var(--nav-floor) + 12px);
 }
 /* A rejtett toast már nem lóghat be a navigáció fölé */
@@ -1774,6 +1776,32 @@ body:not([data-screen="practice"]):not([data-screen="roundend"]):not([data-scree
 .es-rows { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; align-items: baseline; margin: 0; font-size: 15px; line-height: 1.45; color: var(--text); }
 .es-rows dt { font-size: 14px; font-weight: 700; color: var(--text-2); }
 .es-rows dd { margin: 0; font-weight: 700; }
+
+/* A spanyol gyakorlómodulok (spanish/modules.js, practice.js): a kör és az oldalak a Ragozás és a Mondat-Mester elemeiből, csak
+   az eltérések. A kérdés mondata nagyobb, a magyar fele alatta halványabb; a válasz helye a kártya alatt. */
+.es-sentence { font-size: 22px; font-weight: 700; line-height: 1.5; color: var(--text); overflow-wrap: break-word; }
+.es-feedback .cj-diag, .es-feedback .gq-fb-watch { max-width: 60ch; font-size: 15px; font-weight: 600; line-height: 1.5; text-align: left; }
+.cq-card .es-feedback { width: 100%; }
+.es-feedback .kq-ok, .es-feedback .gq-fb-wrong { text-align: left; }
+.es-controls { display: flex; flex-direction: column; gap: 12px; }
+.es-controls .kq-dunno { align-self: center; min-height: 44px; margin: 0; }
+.es-controls.is-answered :is(.es-keys, .kq-check, .kq-dunno, .mm-pool, .es-build-bottom) { display: none; }
+.es-build-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.kq-type.es-type-area { flex-direction: column; }
+.kq-input.es-area { flex: none; width: 100%; height: auto; min-height: 84px; padding: 12px 14px; font-size: 18px; line-height: 1.4; text-align: left; resize: none; }
+.sort-select.es-select { min-height: 48px; margin-top: 8px; padding: 0 12px; font-size: 16px; }
+.es-point { text-align: left; }
+.es-point .cj-group-lesson { text-align: right; line-height: 1.4; }
+.es-retry { margin-top: 14px; }
+.es-pattern { margin-bottom: 14px; padding: 12px 16px; border-radius: 16px; background: var(--primary-dim); font-size: 18px; font-weight: 800; line-height: 1.45; color: var(--primary-h); }
+.es-text { max-width: 62ch; margin-bottom: 10px; font-size: 16px; font-weight: 600; line-height: 1.55; color: var(--text); }
+.es-rare > * { color: var(--text-2); }
+.es-trap { margin-bottom: 4px; font-size: 16px; line-height: 1.5; color: var(--text); }
+.es-trap-label { display: inline-block; min-width: 92px; font-size: 14px; font-weight: 700; color: var(--text-2); }
+.es-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+.es-steps .btn-quiet { flex-direction: column; gap: 2px; min-width: 0; height: auto; padding: 10px 12px; line-height: 1.3; overflow-wrap: anywhere; }
+#eg-body .kana-start { position: static; } /* a magyarázat olvasnivaló: a gomb a végén áll, nem takarja a szöveget */
+.es-step { font-size: 12px; font-weight: 800; color: var(--text-2); }
 .review-controls.is-answered .review-ask .review-reveal-row,
 .review-controls.is-answered .review-ask .dont-know { display: none; }
 .review-options { margin-bottom: 0; }
@@ -4384,13 +4412,13 @@ body.mode-kana[data-screen="dashboard"]:not([data-screen="practice"]):not([data-
 .cj-group.is-on { border-color: transparent; background: var(--primary-dim); }
 .cj-group.is-on .cj-group-check { border: none; background: var(--primary); }
 .cj-note { margin: 10px 0 0; }
-#screen-conj-quiz .kq-wrap, #screen-counter-quiz .kq-wrap, #screen-datetime-quiz .kq-wrap, #screen-sentence-quiz .kq-wrap, #screen-listening-quiz .kq-wrap, #screen-patterns-quiz .kq-wrap, #screen-production-quiz .kq-wrap, #screen-masu-quiz .kq-wrap, #screen-exam-quiz .kq-wrap {
+#screen-conj-quiz .kq-wrap, #screen-es-quiz .kq-wrap, #screen-counter-quiz .kq-wrap, #screen-datetime-quiz .kq-wrap, #screen-sentence-quiz .kq-wrap, #screen-listening-quiz .kq-wrap, #screen-patterns-quiz .kq-wrap, #screen-production-quiz .kq-wrap, #screen-masu-quiz .kq-wrap, #screen-exam-quiz .kq-wrap {
   max-width: 560px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column;
   padding: calc(12px + var(--safe-t)) 16px calc(96px + var(--safe-b));
 }
-#screen-conj-quiz.is-end .kq-wrap, #screen-counter-quiz.is-end .kq-wrap, #screen-datetime-quiz.is-end .kq-wrap, #screen-sentence-quiz.is-end .kq-wrap, #screen-listening-quiz.is-end .kq-wrap, #screen-patterns-quiz.is-end .kq-wrap, #screen-production-quiz.is-end .kq-wrap, #screen-masu-quiz.is-end .kq-wrap, #screen-exam-quiz.is-end .kq-wrap { padding: 0; }
-#screen-conj-quiz.is-end .kq-top, #screen-counter-quiz.is-end .kq-top, #screen-datetime-quiz.is-end .kq-top, #screen-sentence-quiz.is-end .kq-top, #screen-listening-quiz.is-end .kq-top, #screen-patterns-quiz.is-end .kq-top, #screen-production-quiz.is-end .kq-top, #screen-masu-quiz.is-end .kq-top, #screen-exam-quiz.is-end .kq-top { display: none; }
-#screen-conj-quiz.is-end .kq-body, #screen-counter-quiz.is-end .kq-body, #screen-datetime-quiz.is-end .kq-body, #screen-sentence-quiz.is-end .kq-body, #screen-listening-quiz.is-end .kq-body, #screen-patterns-quiz.is-end .kq-body, #screen-production-quiz.is-end .kq-body, #screen-masu-quiz.is-end .kq-body, #screen-exam-quiz.is-end .kq-body { margin-top: 0; }
+#screen-conj-quiz.is-end .kq-wrap, #screen-es-quiz.is-end .kq-wrap, #screen-counter-quiz.is-end .kq-wrap, #screen-datetime-quiz.is-end .kq-wrap, #screen-sentence-quiz.is-end .kq-wrap, #screen-listening-quiz.is-end .kq-wrap, #screen-patterns-quiz.is-end .kq-wrap, #screen-production-quiz.is-end .kq-wrap, #screen-masu-quiz.is-end .kq-wrap, #screen-exam-quiz.is-end .kq-wrap { padding: 0; }
+#screen-conj-quiz.is-end .kq-top, #screen-es-quiz.is-end .kq-top, #screen-counter-quiz.is-end .kq-top, #screen-datetime-quiz.is-end .kq-top, #screen-sentence-quiz.is-end .kq-top, #screen-listening-quiz.is-end .kq-top, #screen-patterns-quiz.is-end .kq-top, #screen-production-quiz.is-end .kq-top, #screen-masu-quiz.is-end .kq-top, #screen-exam-quiz.is-end .kq-top { display: none; }
+#screen-conj-quiz.is-end .kq-body, #screen-es-quiz.is-end .kq-body, #screen-counter-quiz.is-end .kq-body, #screen-datetime-quiz.is-end .kq-body, #screen-sentence-quiz.is-end .kq-body, #screen-listening-quiz.is-end .kq-body, #screen-patterns-quiz.is-end .kq-body, #screen-production-quiz.is-end .kq-body, #screen-masu-quiz.is-end .kq-body, #screen-exam-quiz.is-end .kq-body { margin-top: 0; }
 .cq-card { gap: 6px; padding: 20px 16px 12px; }
 .cq-dict { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0 2px; }
 .cq-word { font-size: 44px; font-weight: 700; line-height: 1.2; color: var(--text); }

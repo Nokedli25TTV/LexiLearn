@@ -244,6 +244,35 @@ async function main() {
     await el.click();
     await t.wait(after);
   };
+  // A látható szöveg kontrasztja az összetett háttérhez mérve (átmenet nélkül), és a jelölés vonaláé; a leggyengébbek
+  const contrast = (t, root) => t.P(sel => {
+    const st = document.createElement('style');
+    st.textContent = '* { transition: none !important; animation: none !important; }';
+    document.head.append(st);
+    const g = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+    const rgba = c => { g.clearRect(0, 0, 1, 1); g.fillStyle = c; g.fillRect(0, 0, 1, 1); const d = g.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+    const mix = (a, b) => [0, 1, 2].map(i => a[i] * a[3] + b[i] * (1 - a[3]));
+    const lum = c => { const [r, gr, b] = c.map(v => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * gr + 0.0722 * b; };
+    const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+    const ground = el => {
+      const layers = [];
+      for (let e = el; e; e = e.parentElement) { const c = rgba(getComputedStyle(e).backgroundColor); if (c[3]) layers.push(c); if (c[3] === 1) break; }
+      return layers.reverse().reduce((b, c) => mix(c, b), rgba(getComputedStyle(document.body).backgroundColor).slice(0, 3));
+    };
+    const out = [];
+    for (const el of document.querySelectorAll(`${sel} *`)) {
+      const own = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+      if (!own || !el.getClientRects().length || !el.checkVisibility()) continue;
+      const cs = getComputedStyle(el), bg = ground(el);
+      let op = 1;
+      for (let e = el; e; e = e.parentElement) op *= Number(getComputedStyle(e).opacity);
+      const fg = rgba(cs.color); fg[3] *= op;
+      out.push([ratio(mix(fg, bg), bg), 4.5, el.className || el.tagName, el.textContent.trim().slice(0, 16)]);
+      if (el.classList.contains('rd-unk')) out.push([ratio(mix(rgba(cs.textDecorationColor), bg), bg), 3, 'jelölés vonala', el.textContent.trim().slice(0, 16)]);
+    }
+    st.remove();
+    return { n: out.length, bad: out.filter(x => x[0] < x[1]).map(x => `${x[2]} „${x[3]}” ${x[0].toFixed(2)}`), min: Math.min(...out.map(x => x[0])).toFixed(2) };
+  }, root);
   // A Gyakorlás, japán szókincs, a lista első n szava kijelölve (valódi kattintással)
   const selectWords = async (t, n) => {
     await t.P(() => { window.setMode('japanese'); window.showScreen('dashboard'); window.selectNone?.(); });
@@ -2245,7 +2274,7 @@ async function main() {
           bad.push(same(await langs(), 'Angol,Japán,Spanyol', `${at}: bekapcsolva`));
           await t.shot(`03b6-spanyol-nyelvvalaszto-${width}-${theme}`);
           await click(t, '#lang-sheet-list .nav-lang[data-lang="spanish"]', 600);
-          for (const screen of ['home', 'dashboard', 'stats', 'profile']) {
+          for (const screen of ['home', 'dashboard', 'modules', 'stats', 'profile']) {
             if (screen === 'profile') await click(t, '#account-btn', 400); else await click(t, `#bottom-nav .nav-item[data-screen="${screen}"]`, 400);
             const v = await t.P(() => ({ screen: document.body.dataset.screen, over: document.documentElement.scrollWidth - innerWidth, text: document.querySelector('.screen.active').innerText }));
             if (v.screen !== screen || v.over > 0) bad.push(`${at} ${screen}: ${v.screen}, kilóg ${v.over} px`);
@@ -2253,7 +2282,6 @@ async function main() {
             if (screen === 'home' && !/Új szavak tanulása[\s\S]*Spanyol 1\. lecke/.test(v.text)) bad.push(`${at}: a Kezdőlapon nincs új szó`);
             await t.shot(`03b6-spanyol-${screen}-${width}-${theme}`);
           }
-          if (await t.P(() => !!document.querySelector('#bottom-nav .nav-item[data-screen="modules"]:not([hidden])'))) bad.push(`${at}: van Modulok menüpont`);
           await t.reload();
           bad.push(same(await t.P(() => document.getElementById('lang-pick').getAttribute('aria-label')), 'Nyelv: Spanyol. Nyelv választása', `${at}: újratöltve`));
           await go('?spanyol=ki');
@@ -2360,6 +2388,147 @@ async function main() {
         } finally { await t.ctx.close(); }
       }));
       return done(bad, '360 px sötét, 1280 px világos; 144 szó');
+    });
+
+    // A gyakorlómodulok: valódi kattintással végig, aztán minden kérdés minden válaszmóddal a saját képernyőjén
+    const LOOKS = [[360, 780, 'dark'], [360, 640, 'light'], [768, 1024, 'dark'], [1280, 800, 'light']];
+    await check('gyakorlómodulok: Modulok menü, magyarázatok, beállítások, egy-egy kérdés minden fajtából valódi kattintással és billentyűvel; kiférnek, az érintési célok legalább 44 px-esek, a szöveg olvasható', async () => {
+      const bad = [];
+      let texts = 0, min = 99;
+      await Promise.all(LOOKS.map(async ([width, height, theme]) => {
+        const t = await open({ width, height, reducedMotion: 'reduce', serviceWorkers: 'block' }), at = `${width}×${height} ${theme}`;
+        try {
+          await t.goto();
+          await t.page.goto(`${t.page.url().split('?')[0]}?spanyol=be`, { waitUntil: 'load' });
+          await t.ready();
+          await t.wait(500);
+          await t.P(name => { if (document.documentElement.dataset.theme !== name) window.toggleTheme(); window.setMode('spanish'); window.showScreen('home'); }, theme);
+          const look = async (what, name = '') => {
+            await t.wait(450); // a Tovább sáv beúszása után
+            const v = await t.P(() => {
+              const root = document.querySelector('.screen.active');
+              const cut = [...root.querySelectorAll('.module-desc, .btn-quiet, .cj-group-text, textarea')].filter(b => b.checkVisibility() && (b.scrollHeight > b.clientHeight + 1 || b.scrollWidth > b.clientWidth + 1)).map(b => (b.value || b.textContent).trim().slice(0, 30));
+              const small = [...root.querySelectorAll('button, select, input, textarea')].filter(b => b.checkVisibility() && !b.disabled).map(b => [b, b.getBoundingClientRect()]).filter(([, r]) => r.height < 44 || r.width < 44).map(([b, r]) => `${b.className || b.id} ${Math.round(r.width)}×${Math.round(r.height)}`);
+              return { over: document.documentElement.scrollWidth - innerWidth, small, cut, id: root.id, wrong: /undefined|null|NaN|\[object|[{}]/.test(root.innerText) };
+            });
+            if (v.over > 0) bad.push(`${at} ${what}: kilóg ${v.over} px`);
+            if (v.small.length) bad.push(`${at} ${what}: kicsi: ${v.small.slice(0, 3).join(', ')}`);
+            if (v.cut.length) bad.push(`${at} ${what}: levágva: ${v.cut.slice(0, 3).join(', ')}`);
+            if (v.wrong) bad.push(`${at} ${what}: hibás szöveg`);
+            if (name) await t.shot(`03b6-modul-${name}-${width}-${theme}`);
+            const c = await contrast(t, `#${v.id}`);
+            texts += c.n; min = Math.min(min, Number(c.min));
+            c.bad.slice(0, 4).forEach(b => bad.push(`${at} ${what}: ${b}`));
+          };
+          const text = sel => t.P(q => (document.querySelector(q)?.innerText || '').replace(/\s+/g, ' ').trim(), sel);
+          await click(t, '#bottom-nav .nav-item[data-screen="modules"]', 400);
+          if (!await t.until(() => document.querySelectorAll('#modules-body .module-card').length === 4)) { bad.push(`${at}: nem jöttek meg a modulok`); return; }
+          await look('Modulok', 'lista');
+          await click(t, '.es-grammar-card', 400);
+          await look('Nyelvtani szerkezetek', 'nyelvtan');
+          await click(t, '.es-point:nth-child(5)', 400);
+          await look('magyarázat', 'magyarazat');
+          await t.P(() => window.scrollTo(0, document.body.scrollHeight));
+          await look('a magyarázat vége', 'magyarazat-vege');
+          for (const i of await t.P(() => [...document.querySelectorAll('.es-steps button')].map((_, k) => k))) if (!i) await click(t, '.es-steps button:last-child', 300);
+          await look('a következő magyarázat');
+          await click(t, '#screen-es-grammar .goal-back', 300);
+          await click(t, '#screen-es-module .goal-back', 300);
+          // Ragozás gépelve: jó válasz után magától jön a következő; a rossz alak neve; utána a kör vége
+          await click(t, '.es-conj-card', 400);
+          await look('Igeragozás', 'ragozas');
+          await click(t, '#em-body .cta-learn', 400);
+          await t.until(() => document.activeElement?.id === 'esq-input');
+          await look('ragozás, kérdés', 'ragozas-kerdes');
+          const want = () => t.P(async () => { const [{ esQuizState }, { conjugate }] = await Promise.all([import('./js/spanish/practice.js'), import('./js/spanish/conjugate.js')]); const x = esQuizState().cur.item; return x.task ? x.task.a[0] : conjugate(x.verb, x.tense, x.person).form; });
+          await t.page.keyboard.type(await want());
+          await t.page.keyboard.press('Enter');
+          await t.wait(150);
+          await look('ragozás, jó válasz', 'ragozas-jo');
+          if (!await t.until(() => document.getElementById('esq-count').textContent.startsWith('2 /'))) bad.push(`${at}: jó válasz után nem jött a következő`);
+          await t.until(() => document.activeElement?.id === 'esq-input');
+          await t.page.keyboard.type(await want() === 'eres' ? 'soy' : 'eres');
+          await t.page.keyboard.press('Enter');
+          await t.wait(150);
+          if (!/Ez egy másik alak: (eres|soy) \(ser, jelen idő, (tú|yo)\)/.test(await text('#esq-feedback'))) bad.push(`${at}: ragozás hibajelzése: ${await text('#esq-feedback')}`);
+          await look('ragozás, hibás válasz', 'ragozas-hiba');
+          await t.page.keyboard.press('Enter');
+          await t.wait(200);
+          bad.push(same((await text('#esq-count')).slice(0, 3), '3 /', `${at}: Enter a Tovább`));
+          await click(t, '.kq-close', 400);
+          if (!/2 \/ \d+ kérdés/.test(await text('#em-body .rr-resume'))) bad.push(`${at}: nincs folytatható kör: ${await text('#em-body')}`);
+          await look('félbehagyott kör', 'folytatas');
+          // Egy kérdés minden feladattípusból, jó és rossz válasszal
+          for (const [id, name] of [['es001-01', 'jelentes'], ['es001-06', 'valasztas'], ['es001-05', 'hianyos'], ['es001-13', 'javitas'], ['es001-09', 'epites']]) {
+            await t.P(async i => { const m = await import('./js/spanish/practice.js'); m.startSpanishRound({ mod: 'cloze', title: 'Próba', items: [m.itemOf(i)], input: 'type' }); }, id);
+            await t.wait(250);
+            await look(name, name);
+            const mode = await t.P(async () => (await import('./js/spanish/practice.js')).esQuizState().cur.mode);
+            if (mode === 'choice') { const right = await want(); await click(t, `.gq-opt:nth-child(${(await t.P(r => [...document.querySelectorAll('.gq-opt')].findIndex(b => b.textContent !== r), right)) + 1})`, 200); }
+            else if (mode === 'type') { await t.until(() => document.activeElement?.id === 'esq-input'); await t.page.keyboard.type(' es'); await t.page.keyboard.press('Enter'); }
+            else { for (let i = 0; i < 3; i++) await click(t, '#esq-pool .es-piece', 80); await look(`${name}, félkész`, `${name}-kozben`); await click(t, '#esq-check', 200); }
+            await look(`${name}, válasz után`, `${name}-valasz`);
+            await click(t, '#esq-next .next-btn', 300);
+          }
+          await look('a kör vége', 'kor-vege');
+          // A rontott mondatok a Hibáim közé kerültek
+          await t.P(() => { window.esQuizDone(); window.showScreen('modules'); });
+          bad.push(same(await text('.es-errors-card .module-meta'), '5 feladat vár javításra', `${at}: Hibáim`));
+          await look('Modulok a Hibáimmal');
+          await click(t, '.es-errors-card', 400);
+          await look('Hibáim', 'hibaim');
+        } catch (e) { bad.push(`${at}: ${String(e.message).split('\n')[0]}`); } finally { await t.ctx.close(); }
+      }));
+      return done(bad, `${LOOKS.map(x => x.slice(0, 2).join('×')).join(', ')} px; ${texts} szöveg, a leggyengébb kontraszt ${min}`);
+    });
+
+    await check('gyakorlómodulok: mind a 139 feladat és minden ragozott alak választva és gépelve is kifér; a válasz után a magyarázat nem marad a Tovább gomb alatt', async () => {
+      const bad = [];
+      let n = 0;
+      await Promise.all([[360, 640], [1280, 800]].map(async ([width, height]) => {
+        const t = await open({ width, height, reducedMotion: 'reduce', serviceWorkers: 'block' });
+        try {
+          await t.goto();
+          await t.page.goto(`${t.page.url().split('?')[0]}?spanyol=be`, { waitUntil: 'load' });
+          await t.ready();
+          await t.P(() => window.setMode('spanish'));
+          if (!await t.until(async () => (await import('./js/spanish/lessons.js')).courseState() === 'ready')) { bad.push(`${width}: nincs meg a nyelvtan`); return; }
+          const r = await t.P(async () => {
+            const [q, { spanishCourse }, { conjItems }] = await Promise.all(['practice', 'lessons', 'tasks'].map(m => import(`./js/spanish/${m}.js`)));
+            const { tasks, verbs, points } = spanishCourse(), out = [];
+            const ids = [...tasks.keys(), ...conjItems(verbs, () => true, true).map(x => x.id)];
+            const root = document.getElementById('screen-es-quiz');
+            const fits = what => {
+              if (document.documentElement.scrollWidth > innerWidth) out.push(`${what}: vízszintesen kilóg`);
+              for (const el of root.querySelectorAll('button, p, input, textarea, .kq-card')) if (el.checkVisibility() && el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).display !== 'inline') out.push(`${what}: kilógó szöveg: ${el.className}`);
+            };
+            let count = 0;
+            for (const id of ids) for (const input of ['choice', 'type']) {
+              q.startSpanishRound({ mod: 'cloze', title: 'Próba', items: [q.itemOf(id)], input });
+              const { mode, options } = q.esQuizState().cur;
+              if (mode !== 'type' && input === 'type') continue; // ugyanaz a kérdés, mint az előbb
+              count++;
+              fits(`${id} ${mode}`);
+              if (mode === 'choice') window.esQuizPick(options.length - 1); else window.esQuizDontKnow();
+              fits(`${id} ${mode}, válasz után`);
+              const bar = document.getElementById('esq-next'), fb = document.getElementById('esq-feedback');
+              if (bar.hidden) continue; // a jó ragozott alak után magától jön a következő
+              window.scrollTo(0, document.documentElement.scrollHeight);
+              const last = Math.max(fb.getBoundingClientRect().bottom, document.querySelector('.kq-card').getBoundingClientRect().bottom), top = bar.getBoundingClientRect().top;
+              if (last > top + 1) out.push(`${id} ${mode}: a magyarázat a Tovább alatt (${Math.round(last - top)} px)`);
+            }
+            window.quitEsQuiz();
+            for (const p of points) {
+              window.openEsGrammar(p.id);
+              if (document.documentElement.scrollWidth > innerWidth) out.push(`${p.id}: a magyarázat kilóg`);
+            }
+            return { out, count };
+          });
+          n += r.count;
+          if (r.out.length) bad.push(`${width}: ${r.out.length} hiba: ${r.out.slice(0, 5).join('; ')}`);
+        } finally { await t.ctx.close(); }
+      }));
+      return done(bad, `360 és 1280 px, ${n} kérdés`);
     });
 
     await check('végigjátszás két eszközön, öt napon át: napi adag a telefonon, gyakorlás a gépen, ismétlés mindkettőn, végül a fordított kártya; a két eszköz és a felhő egyezik, a japán és angol tár betűre a régi', async () => {
@@ -3956,35 +4125,6 @@ async function main() {
       await t.P(() => window.showScreen('profile'));
       await click(t, '#theme-switch', 400);
     };
-    // A látható szöveg kontrasztja az összetett háttérhez mérve (átmenet nélkül), és a jelölés vonaláé; a leggyengébbek
-    const contrast = (t, root) => t.P(sel => {
-      const st = document.createElement('style');
-      st.textContent = '* { transition: none !important; animation: none !important; }';
-      document.head.append(st);
-      const g = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
-      const rgba = c => { g.clearRect(0, 0, 1, 1); g.fillStyle = c; g.fillRect(0, 0, 1, 1); const d = g.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
-      const mix = (a, b) => [0, 1, 2].map(i => a[i] * a[3] + b[i] * (1 - a[3]));
-      const lum = c => { const [r, gr, b] = c.map(v => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * gr + 0.0722 * b; };
-      const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
-      const ground = el => {
-        const layers = [];
-        for (let e = el; e; e = e.parentElement) { const c = rgba(getComputedStyle(e).backgroundColor); if (c[3]) layers.push(c); if (c[3] === 1) break; }
-        return layers.reverse().reduce((b, c) => mix(c, b), rgba(getComputedStyle(document.body).backgroundColor).slice(0, 3));
-      };
-      const out = [];
-      for (const el of document.querySelectorAll(`${sel} *`)) {
-        const own = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
-        if (!own || !el.getClientRects().length || !el.checkVisibility()) continue;
-        const cs = getComputedStyle(el), bg = ground(el);
-        let op = 1;
-        for (let e = el; e; e = e.parentElement) op *= Number(getComputedStyle(e).opacity);
-        const fg = rgba(cs.color); fg[3] *= op;
-        out.push([ratio(mix(fg, bg), bg), 4.5, el.className || el.tagName, el.textContent.trim().slice(0, 16)]);
-        if (el.classList.contains('rd-unk')) out.push([ratio(mix(rgba(cs.textDecorationColor), bg), bg), 3, 'jelölés vonala', el.textContent.trim().slice(0, 16)]);
-      }
-      st.remove();
-      return { n: out.length, bad: out.filter(x => x[0] < x[1]).map(x => `${x[2]} „${x[3]}” ${x[0].toFixed(2)}`), min: Math.min(...out.map(x => x[0])).toFixed(2) };
-    }, root);
 
     const t = await openAll({ width: 393, height: 852 });
     await t.goto();

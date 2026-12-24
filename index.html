@@ -367,6 +367,50 @@
   </div>
 </div>
 
+<!-- Egy spanyol modul oldala (a Modulok alatt, spanyol módban); a tartalmat a spanish/modules.js rajzolja -->
+<div id="screen-es-module" class="screen">
+  <div class="stats jl-screen lt-screen cj-screen">
+    <header class="jl-screen-head">
+      <button class="goal-back" onclick="esModuleBack()" aria-label="Vissza: Modulok">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        <span>Modulok</span>
+      </button>
+      <h1 class="page-title" id="em-title"></h1>
+      <div class="goal-sub" id="em-sub"></div>
+    </header>
+    <div class="cj-body" id="em-body"></div>
+  </div>
+</div>
+
+<!-- Egy spanyol nyelvtani elem magyarázata -->
+<div id="screen-es-grammar" class="screen">
+  <div class="stats jl-screen lt-screen cj-screen">
+    <header class="jl-screen-head">
+      <button class="goal-back" onclick="esGrammarBack()" aria-label="Vissza: Nyelvtani szerkezetek">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        <span>Nyelvtan</span>
+      </button>
+      <h1 class="page-title" id="eg-title"></h1>
+      <div class="goal-sub" id="eg-sub"></div>
+    </header>
+    <div class="cj-body" id="eg-body"></div>
+  </div>
+</div>
+
+<!-- A spanyol modulok köre (fejléc és alsó menü nélkül); a tartalmat a spanish/practice.js rajzolja -->
+<div id="screen-es-quiz" class="screen">
+  <div class="kq-wrap cq-wrap">
+    <div class="kq-top">
+      <button type="button" class="gr-icon-btn kq-close" onclick="quitEsQuiz()" aria-label="Kilépés a körből">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="gr-track kq-track"><div class="gr-fill" id="esq-fill"></div></div>
+      <span class="kq-count" id="esq-count" aria-live="polite"></span>
+    </div>
+    <div class="kq-body" id="esq-body"></div>
+  </div>
+</div>
+
 <!-- V13.152: Számlálók (V13.155 óta a Gyakorlás Modulok nézetéből, japán módban): számlálószavak, válaszadás, olvasatok, haladás -->
 <div id="screen-counter" class="screen">
   <div class="stats jl-screen lt-screen cj-screen cn-screen">
@@ -1362,6 +1406,11 @@
   "./js/spanish/check.js": "./js/spanish/check.js?v=13.177",
   "./js/spanish/conjugate.js": "./js/spanish/conjugate.js?v=13.177",
   "./js/spanish/index.js": "./js/spanish/index.js?v=13.177",
+  "./js/spanish/lessons.js": "./js/spanish/lessons.js?v=13.177",
+  "./js/spanish/modules.js": "./js/spanish/modules.js?v=13.177",
+  "./js/spanish/practice.js": "./js/spanish/practice.js?v=13.177",
+  "./js/spanish/progress.js": "./js/spanish/progress.js?v=13.177",
+  "./js/spanish/tasks.js": "./js/spanish/tasks.js?v=13.177",
   "./js/spanish/words.js": "./js/spanish/words.js?v=13.177",
   "./js/srs/fsrs.js": "./js/srs/fsrs.js?v=13.177",
   "./js/srs/schedule.js": "./js/srs/schedule.js?v=13.177",

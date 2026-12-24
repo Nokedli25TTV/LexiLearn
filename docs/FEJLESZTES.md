@@ -10,7 +10,7 @@ a kérdések átnézése: [N3-ATNEZES-A.md](N3-ATNEZES-A.md) (szókincs), [N3-AT
 A fejlesztői ágon, kiadás előtt: az Olvasmányok bővítése és a személyes szókincsfedettség: [OLVASMANYOK-2.md](OLVASMANYOK-2.md), a
 megvalósítása: [OLVASMANYOK-INTEGRACIO.md](OLVASMANYOK-INTEGRACIO.md).
 A fejlesztői ágon, a tanulók elől rejtve: a spanyol A1–A2 tanulási út nyelvi alapja (nyelv, saját adatcsoport, szinkron), a válaszellenőrzése
-és az első két hét 144 szava, a napi adagban, a gyakorlásban és az ismétlésben is. Megnézni: `?spanyol=be` a cím végén. Audit: [SPANYOL-AUDIT.md](SPANYOL-AUDIT.md), a 96 lecke:
+és az első két hét 144 szava, a napi adagban, a gyakorlásban és az ismétlésben is, valamint az első két hét nyelvtana öt gyakorlómodullal. Megnézni: `?spanyol=be` a cím végén. Audit: [SPANYOL-AUDIT.md](SPANYOL-AUDIT.md), a 96 lecke:
 [SPANYOL-TANTERV.md](SPANYOL-TANTERV.md), specifikáció és döntések: [SPANYOL-SPECIFIKACIO.md](SPANYOL-SPECIFIKACIO.md).
 Megvizsgált, de még nem javított hibák (mindkettő a japánt és az angolt is érinti, döntésre várnak): fordított kártyák két eszközön
 ([HB-01](hibajegyek/HB-01-forditott-kartya-ket-eszkozon.md)), a magyar válaszok túl megengedő elfogadása
@@ -72,7 +72,7 @@ tiszta profillal. Négy kör:
    szókincsnél a Modulok is, japánul a Tanulási út, a Dolgozatok, a Leckék, a Nyelvtan és A hét
    megjelenik; a tanulókártya hangja nem akasztja meg az appot; egy megtanult szó elmentődik, és újabb offline
    újratöltés után is megvan; a még le nem töltött lecke helyett az olvasó hibaüzenete jön, a spanyol tananyag helyett (a rejtett nyelvet a
-   próba erre az időre bekapcsolja) üzenet és Újra gomb, és a kapcsolat visszatérésekor magától letöltődik.
+   próba erre az időre bekapcsolja) üzenet és Újra gomb, és a kapcsolat visszatérésekor magától letöltődik, a nyelvtannal együtt.
 3. **Újra online, a szokásos használat:** az első megnyitott lecke letölti mind az 57 leckét, a modulok a mondataikat
    (`mondat/*.json`), az első kandzsi kártya a vonássorrend minden szintjét, a Kana mód a kanákét.
 4. **Offline, a letöltött tartalommal:** a tanulási út lépései (lecke az olvasóban, Mondat-Mester, Nyelvtani minták,
@@ -145,6 +145,8 @@ mellett az 5b):
    **3b6. Spanyol nyelv** (`ONLY=spanish`): a rejtett nyelv kapcsolója és a képernyői valódi kattintással, 360 és 1280 px-en, két témában; két
    fiók és a vendég spanyol haladása, átvétel három ponton félbeszakítva, második eszköz, offline, a visszaállító lap. Tanulás a letöltött szavakkal: napi adag, gépelés az
    ékezetgombokkal, hibajelzés, szólap; mind a 144 szó tanuló és 3D kártyáján méri, hogy a szöveg elfér, és nem kerül a sarokban lévő gomb alá.
+   A gyakorlómodulok négy méretben (360×780, 360×640, 768×1024, 1280×800): menü, magyarázat, beállítások, minden feladatfajta valódi kattintással
+   és billentyűvel, kontraszt, érintési célok, levágott szöveg; külön próba mind a 139 feladatra és minden ragozott alakra.
    Végigjátszás két eszközön, öt napon át, közös teszt-felhővel: napi adag a telefonon, gyakorlás a gépen, ismétlés mindkettőn, végül a fordított
    kártyák; a két eszköz egyezik, a japán és az angol tár és felhődokumentumok betűre a régiek.
 
@@ -237,6 +239,7 @@ ide is kerüljön egy lépés.
 | `js/spanish/words.js`, `js/spanish/cards.js` | A spanyol szavak az appban (rejtett, a fejlesztői ágon). `words.js`: a letöltés, a szavak beépítése a tanuló adataiba, a válaszellenőrzés szójegyzéke. `cards.js`: ami a kártyákon, a szólapon és a válasz után csak spanyolul van (IPA, nőnemű alak, többes szám, hat jelen idejű alak, regionális változat, hibajelzés, ékezetgombok) |
 | `es-src/verbs.json`, `es-src/verb-forms.txt`, `es/verbs.json`, `js/spanish/conjugate.js`, `js/spanish/check.js` | A spanyol igeragozás (rejtett, a fejlesztői ágon). `verbs.json`: igénként csak az, ami szabályból nem jön ki (tőhangváltás, rendhagyó alakok); a `node tools/build-es.mjs` ebből és a szókártyákból írja az `es/verbs.json`-t. `verb-forms.txt`: kézzel írt, átnézett alaklista, ehhez méri a teszt a motort; **új igénél mindkettőt kézzel kell bővíteni**, a listát nem a motorból másolva. `conjugate.js`: ige, igeidő és személy → alak, másik jó alak, magyarázat; és egy alakról megmondja, micsoda. `check.js`: pontos válaszellenőrzés (elírás rossz, a hiányzó ékezet csak akkor jó, ha nem lesz belőle másik szó) |
 | `es-src/grammar.json`, `es-src/lessons/wNN.json`, `es/grammar.json`, `es/lessons/esNNN.json`, `tools/es-lessons.mjs` | A spanyol nyelvtani magyarázatok és leckefeladatok (rejtett, a fejlesztői ágon). Az `es-src/` a szerkesztendő forrás; a magyar szövegben a spanyol részt `{…}` jelöli. A `node tools/build-es.mjs` csak hibátlan forrásból ír, és frissíti a `docs/SPANYOL-ATNEZES-NYELVTAN.md` táblázatait is. Az ellenőrző szabályai (`tools/es-lessons.mjs`): csak tanult szó és nyelvtan (kivétel: az elem vagy a feladat `odd` listája), egyeztetés, magyarázat, egyedi azonosító, kirakható szórend, hosszról nem felismerhető válasz. **A feladat azonosítója állandó** (a haladás ehhez kötődik): új feladat a lecke végére kerül, meglévő azonosító alá nem kerülhet másik feladat |
+| `js/spanish/lessons.js`, `modules.js`, `practice.js`, `tasks.js`, `progress.js` | A spanyol gyakorlómodulok (rejtett, a fejlesztői ágon). `lessons.js`: a nyelvtan, az igék és a tizenkét lecke letöltése a szavak után, a háttérben; a `lexi:es-course` esemény szól a képernyőknek. `modules.js`: a kártyák a Modulok képernyőn, a modulok oldala (`esmodule`), a nyelvtani magyarázat (`esgrammar`), a közös beállítások (`practiceOptions.modules`). `practice.js`: a közös kör (`esquiz`), a hibajelzés, a kör vége, a folytatás. `tasks.js`: tiszta számítás: a kérdések kiválasztása és sorrendje, a rossz lehetőségek. `progress.js`: a haladás írása és olvasása (`globalStats.conj`, `grammar`, `tasks`) |
 | `reading-src/*.txt`, `reading/<id>.json`, `reading_index.js` | V13.176: az olvasmányok jegyzet-forrása (szerkesztendő), a belőle generált szövegek (az olvasó tölti le) és az indexük (indításkor töltődik, `READING_INDEX`, Olvasmányok 2.0: mellette a szövegek szólistája, `READING_WORDS`); a `tools/build-reading.mjs` állítja elő, a szintek ellenőrzése a `tools/reading-lib.mjs`; V13.177: a `reading-src/extra/*.txt` kiegészítő réteg (jelentésválasztás, nyelvtani megjegyzések, kérdések) |
 | `js/features/strokes.js` | vonássorrend a tanuló / ismétlő kártya hátoldalán (lusta betöltés, rajzolás, újrajátszás) |
 | `word_notes.js` | a japán szavak kézzel írt tudnivalói (`WORD_NOTES`, kana szerint: `pos`, `use`, `watch`, `rel`), klasszikus script, mind a 48 Dekiru-leckéhez (1. könyv: 1–24., 2. könyv: 25–48., tíz adagban) és az alapszótár szavaihoz, az N3 szókincshez témakörönként (1–2. adag: az összes ige, 3. adag: a melléknevek, 4. adag: a határozószók és kötőszók, 5. adag: a jövevényszavak, 6. adag: munka és gondolkodás, 7. adag: tárgyak és iskola, 8. adag: társadalom, gazdaság, kommunikáció, 9. adag: természet, időjárás, állatok, idő, 10. adag: ételek, egészség, testrészek, 11. adag: érzelmek, kapcsolatok, emberek, kultúra, 12. adag: helyek, közlekedés, utazás, irányok, 13. adag: mindennapi élet, bolt, szórakozás, sport, udvariasság, színek és a maradék; ezzel az N3 szókincs teljes); a `tests/word-notes.test.js` ellenőrzi |
@@ -310,6 +313,13 @@ mentési kulcs vagy egy felhődokumentum neve.
   fájlok közt: a terület első megnyitása tölti le őket (`es/words.json`, tartalom szerinti `?v=` kivonattal), a service worker a verzióváltást
   túlélő gyorsítótárba teszi. Az indulás nem vár rá. Amíg nincs meg, a Kezdőlap és a szólista ezt mondja, Újra gombbal; a kapcsolat
   visszatérésekor magától újrapróbálja. Új változatnál, ha az nem érhető el, a már letöltött régebbi is jó. Az új nyelv tananyaga ide kerül be.
+  A `CONTENT` `more` része a szavak után, a háttérben jön (a nyelvtan és a feladatok); a hibája a szótanulást nem érinti, és a már megjött
+  fájlokat az újrapróbálás nem kéri le még egyszer.
+- **Modulok nyelvenként** (`ui/screens.js`: `opensIn`). A Modulok képernyő ott nyílik, ahol a módnak a `modes.js`-ben `modules` jelölése van. A
+  spanyol modulok képernyői (`SPANISH_SCREENS`) csak spanyolul, a többi modulé csak japán szókincsnél nyílnak meg; máshonnan a Kezdőlap jön.
+- **A spanyol modulok haladása** `{ items: { azonosító: { c, w, s, t } }, totals: { fajta: { c, w } } }` alakú, mert ezt a közös összefésülés
+  ismeri: két eszköz jó és rossz válaszai összeadódnak, a sorozat a későbbié. A szavak állapotához egyik kör sem nyúl; a válasz a napi
+  naplóba és a konzisztenciába beleszámít. A kérdés azonosítója (`es001-05`, `ser|pres|1s`) állandó.
 - **A szó szövege a tananyagé, a haladása a tanulóé.** A felhőbe a szónak csak az azonosítója, a haladása és a jelölései mennek; a szövegét a
   `fillSpanishWords` adja minden betöltés, szinkron és átvétel után. Ha egy szónak nincs szövege (egy frissebb verzió szava, vagy a tananyag még nem
   töltődött le), a haladása megmarad, de sehol sem jelenik meg: ami szavakat sorol fel vagy számol, az a `hasText` szerint szűrjön
@@ -1138,6 +1148,11 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
   pontos válaszellenőrzés (hiányzó ékezet, másik létező alak, elírás, személyes névmás).
 - **`tests/spanish-lessons.test.js`** – a spanyol nyelvtan és a leckefeladatok tartalmi kapuja: a forrás hibátlan, a leckék a tantervet követik,
   minden jó válasz átmegy az app ellenőrzőjén és a rosszak nem, az ellenőrző megfog 22 szándékosan elrontott esetet.
+- **`tests/spanish-modules.test.js`** – a spanyol gyakorlómodulok a teljes appban: a nyelvtan letöltése és hibái, a Modulok képernyő nyelvenként, a
+  beállítások, mind a 12 magyarázat, a körök minden feladattípussal, a Hibáim, a folytatás, a mentés és két eszköz összefésülése; a szavak és
+  a többi nyelv adatai egyik körtől sem változnak.
+- **`tests/unit/spanish-tasks.test.js`** – a körök összeállítása: szűkítés, sorrend, rossz lehetőségek, a kimaradt és fölösleges szavak, a szó
+  pontosságú hibajelzés.
 - **`tests/spanish-voice.test.js`** – a spanyol hang `es-ES`, más spanyol hang nem szól helyette; a japán és angol hangkérés változatlan.
 - **`tests/unit/answer.test.js`, `tests/review-typed.test.js`** – a hibatűrő ellenőrző; gépelős, választós, vegyes és fordított ismétlés a teljes appal, a megtartási arány számolása.
 - **`tests/unit/option-attrs.test.js`** (V13.144) – a válaszgomb attribútumai: a magyar / angol lehetőség sima gomb, a japán `lang="ja"`, az egyetlen írásjegy `opt-char` is; a szöveg nem kerül az attribútumba.

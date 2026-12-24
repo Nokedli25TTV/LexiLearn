@@ -81,7 +81,7 @@ describe('alsó sáv és Modulok képernyő', () => {
       expect(current()).toEqual([parent]);
       expect(nav.classList.contains('no-lens')).toBe(false);
     }
-    expect([...api.MODULE_SCREENS].sort()).toEqual(['conj', 'counter', 'datetime', 'exam', 'grammar', 'lessons', 'listening', 'masu', 'modules', 'patterns', 'production', 'sentence']);
+    expect([...api.MODULE_SCREENS].sort()).toEqual(['conj', 'counter', 'datetime', 'esgrammar', 'esmodule', 'exam', 'grammar', 'lessons', 'listening', 'masu', 'modules', 'patterns', 'production', 'sentence']);
     // A kanák kiválasztása a Gyakorlás alatt marad (Kana módban)
     api.setMode('kana');
     api.showScreen('kanasel');

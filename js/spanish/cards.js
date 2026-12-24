@@ -75,11 +75,12 @@ const spanishVerdictHtml = result => spanishVerdict(result).map(({ text, form, e
 // A magyar billentyűzeten nincs ñ, és telefonon az ékezet hosszú nyomás: a hét betű a válaszmező fölött egy koppintás.
 // Az egérgomb lenyomása nem viszi el a fókuszt a mezőről, így a telefon billentyűzete is nyitva marad.
 const LETTERS = ['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ'];
-const letterKeysHtml = () => `<div class="es-keys" role="group" aria-label="Spanyol betűk">${LETTERS.map(l =>
-  `<button type="button" class="es-key" lang="es" onmousedown="event.preventDefault()" onclick="typeSpanishLetter(${jsArg(l)})">${l}</button>`).join('')}</div>`;
+// field: a válaszmező azonosítója, ha nem az ismétlőé vagy a gyakorlásé
+const letterKeysHtml = (field = '') => `<div class="es-keys" role="group" aria-label="Spanyol betűk">${LETTERS.map(l =>
+  `<button type="button" class="es-key" lang="es" onmousedown="event.preventDefault()" onclick="typeSpanishLetter(${jsArg(l)}${field ? `, ${jsArg(field)}` : ''})">${l}</button>`).join('')}</div>`;
 
-function typeSpanishLetter(letter) {
-  const input = document.querySelector('#review-input, #hardcore-input');
+function typeSpanishLetter(letter, field = '') {
+  const input = field ? document.getElementById(field) : document.querySelector('#review-input, #hardcore-input');
   if (!input || input.disabled || !LETTERS.includes(letter)) return;
   input.setRangeText(letter, input.selectionStart ?? input.value.length, input.selectionEnd ?? input.value.length, 'end');
   input.focus({ preventScroll: true });

@@ -123,6 +123,19 @@ describe('a külön tárú nyelv (spanyol)', () => {
     expect(Object.keys(broken).filter(k => k in dropped)).toEqual([]);
     expect([dropped.en, dropped.hu, dropped.stats.totalCorrect]).toEqual(['la casa', 'ház', 5]);
   });
+  it('a gyakorlómodulok haladása visszajön; a hibás alakú része kimarad, a többi megmarad', () => {
+    const ok = { items: { 'ser|pres|1s': { c: 3, w: 1, s: 2, t: '2026-09-28' }, uj: { c: 1 } }, totals: { pres: { c: 3, w: 1 } } };
+    const stats = more => ({ ...parts.stats, globalStats: { ...parts.stats.globalStats, ...more } });
+    const back = more => read(withEs({ stats: stats(more) })).extra.spanish.stats.spanish.globalStats;
+    expect(back({ conj: ok, grammar: ok, tasks: ok })).toMatchObject({ conj: ok, grammar: ok, tasks: ok });
+    const g = back({
+      conj: [1], grammar: { items: 'x', totals: { pres: 5 } },
+      tasks: { items: { a: { c: '9', w: -1, s: 2, t: 'ma' }, b: null, c: { c: 2, w: 0, s: 2, t: '2026-09-28' } } }
+    });
+    expect('conj' in g).toBe(false);
+    expect(g.grammar).toEqual({ items: {}, totals: {} });
+    expect(g.tasks).toEqual({ items: { a: { s: 2 }, c: { c: 2, w: 0, s: 2, t: '2026-09-28' } }, totals: {} });
+  });
   it('csak spanyolt tartalmazó fájl nem használható: a többi nyelv haladása nem veszhet el miatta', () => {
     const f = withEs();
     ['words', 'stats', 'playlists', 'settings'].forEach(k => { delete f[k].japanese; });

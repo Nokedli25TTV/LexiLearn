@@ -406,9 +406,11 @@ async function main() {
     await wait(500);
     const again = await esState();
     for (const [screen] of mainOf('spanish')) { await goNav(screen); const v = screenOk(await view(), screen); if (!v.ok) return v; }
+    await P(() => window.showScreen('modules'));
+    const modules = await P(() => document.getElementById('modules-body').innerText.replace(/\s+/g, ' '));
     await goNav('home');
     await snap('offline-spanish-missing');
-    return { ok: first.words === 0 && first.home.includes(FAIL) && again.home.includes(FAIL), detail: `${first.words} szó; ${FAIL}` };
+    return { ok: first.words === 0 && first.home.includes(FAIL) && again.home.includes(FAIL) && /nyelvtan első letöltéséhez kapcsolat kell.*Újra/.test(modules), detail: `${first.words} szó; ${FAIL}; Modulok: ${modules}` };
   });
 
   if (onDemandMissing.size) console.log(`  (még le nem töltött tartalom, a háttérben kérve: ${[...onDemandMissing.keys()].join(', ')})`);
@@ -421,14 +423,18 @@ async function main() {
   await goOnline();
   await check('a kapcsolat visszatérésekor a nyitott spanyol terület magától letölti a tananyagát, és a gyorsítótárba kerül', async () => {
     const ready = await until(() => window.appData.spanish.words.filter(w => w.hu).length === 144);
-    const es = await esState(), have = (await cacheKeys(COURSE_CACHE)).filter(u => /\/es\/[\w-]+\.json/.test(u)).map(u => u.split('/es/')[1].split('?')[0]);
+    // A szavak után a háttérben a nyelvtan, az igék és a tizenkét lecke feladatai is
+    const files = async () => (await cacheKeys(COURSE_CACHE)).filter(u => /\/es\/(lessons\/)?[\w-]+\.json/.test(u)).map(u => u.split('/es/')[1].split('?')[0]).sort();
+    const want = ['grammar.json', ...Array.from({ length: 12 }, (_, i) => `lessons/es${String(i + 1).padStart(3, '0')}.json`), 'verbs.json', 'words.json'].join();
+    for (let i = 0; i < 100 && (await files()).join() !== want; i++) await wait(100);
+    const es = await esState(), have = await files();
     await goLang('japanese');
     await showSpanish(false);
     await page.click('#lang-pick');
     const langs = await page.locator('#lang-sheet-list .nav-lang').count();
     await page.click('#lang-sheet-list .nav-lang[data-lang="japanese"]');
     await wait(300);
-    return { ok: ready && /Új szavak tanulása/.test(es.home) && have.join() === 'words.json' && langs === 2, detail: `${es.words} szó, ${have.join()}; a kapcsoló nélkül ${langs} nyelv` };
+    return { ok: ready && /Új szavak tanulása/.test(es.home) && have.join() === want && langs === 2, detail: `${es.words} szó, ${have.length} fájl; a kapcsoló nélkül ${langs} nyelv` };
   });
   await check('az első megnyitott lecke után az összes lecke letöltődik (offline olvasáshoz)', async () => {
     await P(() => window.showScreen('path'));
@@ -771,10 +777,29 @@ async function main() {
     await P(() => window.appData.spanish.practice && window.confirmQuit());
     await wait(500);
     const r = await reloadOffline();
+    // A gyakorlómodulok az újratöltés után, kapcsolat nélkül: egy ragozás és a magyarázat; a kör folytatható, a haladás megvan
+    await P(() => window.showScreen('modules'));
+    const cards = await until(() => document.querySelectorAll('#modules-body .module-card').length === 4);
+    await P(() => { window.openEsModule('conj'); window.startEsModule(); });
+    await until(() => document.activeElement?.id === 'esq-input');
+    await page.keyboard.type('hola');
+    await page.keyboard.press('Enter');
+    await wait(300);
+    const conj = await P(() => document.getElementById('esq-feedback').innerText.replace(/\s+/g, ' ').trim());
+    await snap('offline-spanish-module');
+    await P(() => window.quitEsQuiz());
+    await P(() => window.openEsGrammar('ser'));
+    const point = await P(() => document.querySelectorAll('#eg-body tbody tr').length);
+    await wait(500);
+    await reloadOffline();
+    const kept = await P(() => Object.values(window.appData.spanish.globalStats.conj?.items || {}).map(s => `${s.c}/${s.w}`).join());
+    await P(() => window.openEsModule('conj'));
+    const paused = await until(() => /1 \/ \d+ kérdés/.test(document.querySelector('#em-body .rr-resume')?.innerText || ''));
+    const modules = cards && /^Helyesen: .*Ez egy másik szó: hola \(szia/.test(conj) && point === 6 && kept === '0/1' && paused;
     const after = await P(() => window.appData.spanish.words.filter(w => w.stats.introducedAt || w.stats.totalCorrect + w.stats.totalWrong).map(w => `${w.en} ${w.stats.introducedAt ? 'elkezdve' : `${w.stats.totalCorrect}/${w.stats.totalWrong}`}`).sort().join(', '));
     await goLang('japanese');
     await showSpanish(false);
-    return { ok: es.words === 144 && r.fromSw && /la mesa/.test(feedback) && /hola elkezdve/.test(after) && /la mesa \d\/\d/.test(after), detail: `${es.words} szó; „${feedback.trim()}”; ${after}` };
+    return { ok: modules && es.words === 144 && r.fromSw && /la mesa/.test(feedback) && /hola elkezdve/.test(after) && /la mesa \d\/\d/.test(after), detail: `${es.words} szó; „${feedback.trim()}”; ${after}; modulok: ${cards}, „${conj}”, ${point} sor, ${kept}, folytatható: ${paused}` };
   });
   await snap('offline-end');
 

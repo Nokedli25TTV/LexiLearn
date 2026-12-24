@@ -3,7 +3,7 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { WORDS, bootSpanish, esStats, esWord, until, used, wait } from './harness/spanish.js';
 
-let api, win, es, doc, calls, answer;
+let api, win, es, doc, calls, answer, courseState;
 const $ = id => doc.getElementById(id);
 const text = el => (el?.textContent || '').replace(/\s+/g, ' ').trim();
 const stub = (id, en, ok, more) => ({ id, en, source: 'data_js', bookmarked: false, lessonFocus: false, stats: { ...esWord('x', ok).stats, ...more } });
@@ -24,6 +24,7 @@ beforeAll(async () => {
     await w.localforage.setItem('lexi_es_stats', { spanish: { globalStats: esStats(), dailyQuests: null } });
   } }));
   doc = win.document;
+  ({ courseState } = await import('../js/spanish/lessons.js'));
   const real = globalThis.fetch;
   calls = [];
   answer = null; // null: a lemezről
@@ -94,7 +95,7 @@ describe('letöltés', () => {
     win.showScreen('home');
     win.dispatchEvent(new Event('online'));
     expect(await until(() => api.contentState() === 'ready', 2000)).toBe(true);
-    expect(calls.at(-1)).toMatch(/^es\/words\.json\?v=[0-9a-f]{10}$/);
+    expect(calls.filter(u => u.startsWith('es/words')).at(-1)).toMatch(/^es\/words\.json\?v=[0-9a-f]{10}$/);
     await wait(20);
     expect(es.words.filter(w => w.hu).map(w => w.id)).toEqual(WORDS.map(w => w.id));
     expect(es.words.find(w => w.id === 'es_mesa')).toMatchObject({ hu: 'asztal', g: 'f', stats: { totalCorrect: 5, learnedAt: '2026-09-20' } });
@@ -113,11 +114,13 @@ describe('letöltés', () => {
   });
 
   it('újranyitáskor nem töltődik le még egyszer', async () => {
+    expect(await until(() => courseState() === 'ready', 2000)).toBe(true);
     const n = calls.length;
     api.setMode('english');
     api.setMode('spanish');
     win.dispatchEvent(new Event('online'));
     await wait(30);
     expect(calls.length).toBe(n);
+    expect(new Set(calls.slice(-15)).size).toBe(15); // a szavak, a nyelvtan, az igék és a tizenkét lecke
   });
 });

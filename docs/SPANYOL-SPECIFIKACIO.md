@@ -384,7 +384,7 @@ beszéd a másik, csoportonként 50 pont, a határ 30. Az írás és a beszéd p
 
 ## 13. Offline és méret
 
-- Állapot: a szavakra ez a 2. fázisban elkészült; a leckékre a 4. fázisban jön.
+- Állapot: a szavakra ez a 2., a nyelvtanra és a feladatokra a 3. fázisban elkészült; a leckék többi részére a 4. fázisban jön.
 - Az `es/` fájlok a leckék mostani módján töltődnek: első használatkor, tartalom szerinti kivonattal, a verzióváltást túlélő
   gyorsítótárba. Az előtöltött fájlok közé csak az új kód és az index kerül, a tananyag nem, így a japán tanuló nem tölti le.
 - Beállítás: „Spanyol leckék letöltése offline használatra”, a méret kiírásával. A 96 lecke tömörítve kb. 1,3 MB.
@@ -580,7 +580,7 @@ vagy éles kiadásba, a kiadásához külön engedély kell.
 |---|---|---|
 | 1 | ragozómotor, átnézett alaklista, pontos válaszellenőrzés, [átnézési jegyzőkönyv](SPANYOL-ATNEZES-NYELVTAN.md) | **kész** |
 | 2 | nyelvtani magyarázatok és feladatok az 1–12. leckéhez, építővel és gépi ellenőrzővel | **kész** |
-| 3 | a négy modul az appban: képernyők, haladás, folytatás, mentés, szinkron | folyamatban |
+| 3 | a négy modul az appban: képernyők, haladás, folytatás, mentés, szinkron | **kész** |
 | 4 | statisztika, végigjátszás két eszközön, mobil és asztali próba, teljes regresszió | – |
 
 **Az 1. rész** tiszta számítás, képernyő nélkül (`js/spanish/conjugate.js`, `js/spanish/check.js`): 61 ige, hét igeidő, minden alakhoz
@@ -592,6 +592,19 @@ jelentés, választás, kiegészítés, mondatépítés, hibajavítás. Minden f
 `node tools/build-es.mjs` a hibás forrásból nem épít: ellenőrzi, hogy csak tanult szó és nyelvtan szerepel, a jó mondatok egyeztetése
 hibátlan, és a jó válasz nem ismerhető fel a formájáról. A hibajavító lista nem külön tár: a `tasks.items` rontott, két egymás utáni jó
 válaszig benne maradó feladataiból áll össze.
+
+**A 3. rész** a Modulok menü spanyolul (`js/spanish/modules.js`, `practice.js`, `tasks.js`, `progress.js`, `lessons.js`):
+
+- **Négy modul:** Nyelvtani szerkezetek (a 12 magyarázat, jelentés és választás), Mondatépítés, Hiányos mondatok (kiegészítés és hibajavítás),
+  Igeragozás. Ötödiknek a **Hibáim**, amíg van benne feladat.
+- **Beállítás:** miből (elkezdett leckék, egy hét, mind), nyelvtani elem, 10, 15 vagy 20 kérdés, gépelés vagy választás. Elkezdett az a lecke,
+  amelyikből már van tanult szó; az első mindig az. Az Igeragozás a **vosotros** alakokat csak külön kapcsolóval kérdezi.
+- **Sorrend:** előbb a legutóbb rontott, aztán az új, végül a régebben látott kérdések.
+- **Hibajelzés:** ha a beírt szó egy másik létező alak vagy szó, a visszajelzés megnevezi („Ez egy másik alak: eres (ser, jelen idő, tú).”);
+  a mondatépítésnél kiírja, mi maradt ki, mi a fölösleges, vagy hogy csak a sorrend rossz. A hiányzó ékezet itt is jelzéssel jó, kivéve,
+  ha így másik szó lesz belőle; a mondatépítésnél a rossz csempe mindig hiba.
+- **Eltérés a 6. ponttól:** a „hét hibái” helyett egy folyamatos lista van, mert az út és a napi blokkok csak a 4a. fázisban jönnek.
+- A nyelvtan a szavak után, a háttérben töltődik le (15 fájl a szavakkal együtt); utána kapcsolat nélkül is működik.
 
 Minden fázis a `claude/exciting-hawking-7acai1` ágon, kisebb, önmagukban működő commitokban halad. Merge és kiadás csak külön jóváhagyással.
 
