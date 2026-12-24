@@ -35,9 +35,9 @@ describe('a próbaszöveg', () => {
     expect(indexEntry(t, text)).toMatchObject({ topic: 'food', review: 'none', words: 86 });
   });
 
-  it('a hat lektorált szöveg a régi formátumú: egyik új mező sincs bennük; a kilenc új mind új formátumú', () => {
-    const all = readSources(), six = all.slice(0, 6);
-    expect(all.slice(6).map(x => [x.t.format, x.t.review])).toEqual(Array(9).fill([2, 'none']));
+  it('a hat lektorált szöveg a régi formátumú: egyik új mező sincs bennük; a tizenkét új mind új formátumú', () => {
+    const all = readSources(), six = all.filter(x => !('review' in x.t));
+    expect(all.filter(x => !six.includes(x)).map(x => [x.t.format, x.t.review])).toEqual(Array(12).fill([2, 'none']));
     expect(six.map(x => x.t.id)).toEqual(['n5-ame-no-hi', 'n5-pan-no-mise', 'n5-atarashii-tomodachi', 'n4-densha-no-tegami', 'n4-toshokan-yoru', 'n4-yama-no-ue-no-mise']);
     for (const { t, text } of six) {
       for (const k of ['format', 'topic', 'origin', 'review', 'names']) expect(t, `${t.id} ${k}`).not.toHaveProperty(k);

@@ -13,7 +13,7 @@
 //      töltött lecke és olvasmány helyett hibaüzenet jön, az app nem omlik össze.
 //   3. Újra online: a szokásos használat letölti a menet közben töltődő adatokat (az első megnyitott lecke az összes
 //      leckét, a modulok a mondataikat, az első kandzsi kártya a vonássorrendet, a Kana mód a kanák vonásait, az
-//      Olvasmányok könyvtára mind a tizenöt szöveget).
+//      Olvasmányok könyvtára mind a tizennyolc szöveget).
 //   4. Második offline kör: a lecke, a modulok körei, a dolgozat és a vonássorrend hálózat nélkül is megy; V13.172: a
 //      félbehagyott kör (a Mondat-Mester és a lecke köre) offline újratöltés után is folytatható; V13.175: a félbehagyott
 //      Lecke-zárás is, a lecke oldaláról, ugyanannál a kérdésnél; V13.176: egy olvasmány offline végigolvasható (Kana
@@ -21,7 +21,7 @@
 //      Szavak, a Nyelvtan és a kérdések offline is mennek, és a jelölés meg a kérdések eredménye offline újratöltés után is
 //      megvan (a Szókincs fókusz listája is mutatja a jelölt szót); V13.178: a félbehagyott szövegértési próbálkozás
 //      (n5-pan-no-mise) offline újratöltés után ugyanazzal a válaszsorrenddel és a válaszokkal folytatódik, közben nincs
-//      eredmény, a befejezés egyszer számít, és a helyi mentés törlődik. Olvasmányok 2.0: offline mind a tizenöt szöveg
+//      eredmény, a befejezés egyszer számít, és a helyi mentés törlődik. Olvasmányok 2.0: offline mind a tizennyolc szöveg
 //      megnyílik, és egy N3-as napló végigolvasható: állandó furigana, Lektorálatlan, szólap, válaszmagyarázat.
 //
 // A külső szolgáltatások (kiejtés: Google TTS; felhő: Firebase; betűk: Google Fonts) offline nem érhetők el. Ezeket a
@@ -432,13 +432,13 @@ async function main() {
     return { ok: want.every(f => files.includes(f)), detail: files.join(', ') };
   });
 
-  await check('az Olvasmányok könyvtára online letölti mind a tizenöt szöveget (offline olvasáshoz)', async () => {
+  await check('az Olvasmányok könyvtára online letölti mind a tizennyolc szöveget (offline olvasáshoz)', async () => {
     await goArea('reading');
     const total = await P(() => document.querySelectorAll('#reading-home .rd-row').length);
     await until(async ([n, want]) => (await (await caches.open(n)).keys()).filter(r => /\/reading\/[\w-]+\.json/.test(r.url)).length >= want, [COURSE_CACHE, total], 60000);
     const have = (await cacheKeys(COURSE_CACHE)).filter(u => /\/reading\/[\w-]+\.json/.test(u)).length;
     await goArea('japanese');
-    return { ok: total === 15 && have === total, detail: `${have}/${total} olvasmány` };
+    return { ok: total === 18 && have === total, detail: `${have}/${total} olvasmány` };
   });
 
   /* ── 4. Második offline kör: a letöltött tartalom ──── */
@@ -581,7 +581,7 @@ async function main() {
     return { ok: kana.startsWith('なつやすみに、') && st?.s === 'done' && st.n === 1 && status === 'Elolvasva', detail: `${kana.slice(0, 20)}; ${JSON.stringify(st)}; ${status}` };
   });
   // Olvasmányok 2.0: a könyvtár minden szövege megnyílik hálózat nélkül; egy új, N3-as szöveg minden új eleme offline is megvan
-  await check('mind a tizenöt olvasmány megnyílik offline; az N3-as napló négy fejezete furiganával, Lektorálatlan jelöléssel, válaszmagyarázattal; offline újratöltés után Elolvasva', async () => {
+  await check('mind a tizennyolc olvasmány megnyílik offline; az N3-as napló négy fejezete furiganával, Lektorálatlan jelöléssel, válaszmagyarázattal; offline újratöltés után Elolvasva', async () => {
     const SNS = 'n3-sns-to-wakamono';
     await goArea('reading');
     const opened = await P(async () => {
@@ -616,7 +616,7 @@ async function main() {
     const st = await rdState(SNS);
     const status = await P(i => document.querySelector(`[data-text="${i}"] .rd-status`)?.textContent.trim() || '', SNS);
     await goArea('japanese');
-    return { ok: opened.length === 15 && !bad.length && ruby.join() === '0,3,3,1' && meaning.length > 1 && why.includes('「') && st?.s === 'done' && status === 'Elolvasva',
+    return { ok: opened.length === 18 && !bad.length && ruby.join() === '0,3,3,1' && meaning.length > 1 && why.includes('「') && st?.s === 'done' && status === 'Elolvasva',
       detail: `${opened.length} szöveg, hibás: ${bad.join(', ') || 'nincs'}; furigana fejezetenként: ${ruby.join(', ')}; ${meaning}; ${why.slice(0, 40)}; ${status}` };
   });
   // V13.177: az interaktív olvasás hálózat nélkül: a szólap, a Megjelölöm (a japán szókártya), a Szavak, a Nyelvtan és a

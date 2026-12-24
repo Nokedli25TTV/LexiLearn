@@ -1,7 +1,7 @@
 # Olvasmányok 2.0, első adag (három N5-ös szöveg): átnézési jegyzőkönyv
 
-2026-12-23. A szövegek forrása az `olvasmanyok-2/src/` mappában van. A lépések az [OLVASMANYOK-2.md](OLVASMANYOK-2.md) 6. pontjának
-minőségi kapuja szerint. Az app könyvtárában a három szöveg még nincs benne.
+2026-12-23. A szövegek forrása az átnézéskor az `olvasmanyok-2/src/` mappában volt, 2026-12-24 óta a `reading-src/`-ben, az app
+könyvtárában van. A lépések az [OLVASMANYOK-2.md](OLVASMANYOK-2.md) 6. pontjának minőségi kapuja szerint.
 
 **2026-12-24-i javítások:** a felhasználó kérésére két körben. Előbb a válaszok hossza és a konbinis szöveg két vitatott állítása, utána
 az „Egy napom” sétáló mondata, a コンビニ jelentése és a kávés mondat. Az ujjlenyomatok, az adattábla és a fedettség itt már a mostani
@@ -111,10 +111,11 @@ a szövegben sem szerepel.
 [JNTO]: https://www.japan.travel/en/japan-magazine/2002_konbini/
 [tsunagu Japan]: https://www.tsunagujapan.com/ja/12-phrases-at-convenience-stores-with-responses/
 
-## Nyitott kérdések a végleges tartalmi jóváhagyáshoz
+## Nyitott kérdések a lektornak
 
 A felhasználó 2026-12-24-én átnézte a három szöveget: a „Hétvégén a tengerhez” elfogadva, a másik kettő a második javítási kör után.
-Az alábbiak anyanyelvi lektornak szóló, továbbra is nyitott kérdések.
+A könyvtárba helyezést ezzel engedélyezte, a szövegek benne vannak. Az alábbiak anyanyelvi lektornak szóló, továbbra is nyitott
+kérdések; amíg lektor nem látta a szövegeket, a könyvtárban és az olvasóban „Lektorálatlan” áll rajtuk.
 
 | Szöveg | Kérdés |
 |---|---|
@@ -132,7 +133,6 @@ ugyanazt mondja; a kávés mondatban nincs vessző.
 
 ## Megjelenítés
 
-A három szöveget az app mai, változatlan kódja jeleníti meg (`tests/reading-n5-new.test.js`, böngészőben a 3i csoport: telefon és
-asztali méret, sötét és világos téma, kandzsi és kana nézet, valódi offline próba leállított szerverrel). Ami még nem látszik az
-appban, mert a megjelenítés az 5. fázis feladata: az „Ismertető” műfajnév (a konbinis szöveg sorában a műfaj helye üres), a témakör,
-a „Lektorálatlan” felirat és a válasz magyarázata.
+A három szöveget az app könyvtára és olvasója jeleníti meg (`tests/reading-n5-new.test.js`, böngészőben a 3i csoport: telefon és
+asztali méret, sötét és világos téma, kandzsi és kana nézet, valódi offline próba leállított szerverrel). A tanulói
+integráció óta az „Ismertető” műfajnév, a „Lektorálatlan” felirat és a válasz magyarázata is látszik; a témakör csak az adatban van.

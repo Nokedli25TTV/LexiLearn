@@ -1,0 +1,576 @@
+{
+ "id": "n5-shuumatsu-umi-e",
+ "type": "story",
+ "jlpt": "N5",
+ "title": "しゅうまつ、うみへ",
+ "titleHu": "Hétvégén a tengerhez",
+ "lead": "Két barát, hideg víz, és mégis jó nap.",
+ "format": 2,
+ "topic": "travel",
+ "origin": "own",
+ "review": "none",
+ "chapters": [
+  {
+   "id": "c1",
+   "paras": [
+    {
+     "id": "p1",
+     "w": [
+      "どようび",
+      "の",
+      "あさ",
+      "、",
+      "そうた",
+      "さん",
+      "と",
+      "みお",
+      "さん",
+      "は",
+      "えき",
+      "で",
+      [
+       "あいました",
+       "あう"
+      ],
+      "。",
+      "「",
+      "今日[きょう]",
+      "は",
+      "うみ",
+      "へ",
+      [
+       "行[い]きましょう",
+       "いく"
+      ],
+      "。",
+      "」",
+      "と",
+      "みお",
+      "さん",
+      "が",
+      [
+       "いいました",
+       "いう"
+      ],
+      "。"
+     ],
+     "hu": "Szombat reggel Szóta és Mio az állomáson találkozott. „Menjünk ma a tengerhez” mondta Mio."
+    },
+    {
+     "id": "p2",
+     "w": [
+      "二人[ふたり]",
+      "は",
+      "電車[でんしゃ]",
+      "に",
+      [
+       "のりました",
+       "のる"
+      ],
+      "。",
+      "電車[でんしゃ]",
+      "の",
+      "中[なか]",
+      "で",
+      "、",
+      "おちゃ",
+      "を",
+      [
+       "のんだり",
+       "のむ"
+      ],
+      "、",
+      "まど",
+      "の",
+      "外[そと]",
+      "を",
+      [
+       "見[み]たり",
+       "みる"
+      ],
+      [
+       "しました",
+       "する"
+      ],
+      "。",
+      [
+       "一時間[いちじかん]",
+       "#"
+      ],
+      "で",
+      "うみ",
+      "に",
+      [
+       "つきました",
+       "つく"
+      ],
+      "。"
+     ],
+     "hu": "Felszálltak a vonatra. A vonaton teát ittak, és kinéztek az ablakon. Egy óra alatt a tengerhez értek."
+    },
+    {
+     "id": "p3",
+     "w": [
+      "天気[てんき]",
+      "は",
+      [
+       "よかった",
+       "よい"
+      ],
+      "です",
+      "が",
+      "、",
+      "かぜ",
+      "が",
+      [
+       "つよかった",
+       "つよい"
+      ],
+      "です",
+      "。",
+      "みお",
+      "さん",
+      "は",
+      "水[みず]",
+      "に",
+      "あし",
+      "を",
+      [
+       "入[い]れました",
+       "いれる"
+      ],
+      "。",
+      "「",
+      "つめたい",
+      "です",
+      "ね",
+      "。",
+      "」",
+      "と",
+      [
+       "いって",
+       "いう"
+      ],
+      "、",
+      [
+       "わらいました",
+       "わらう"
+      ],
+      "。",
+      "二人[ふたり]",
+      "は",
+      [
+       "およぎませんでした",
+       "およぐ"
+      ],
+      "。"
+     ],
+     "hu": "Szép idő volt, de erősen fújt a szél. Mio beletette a lábát a vízbe. „Jó hideg” mondta nevetve. Nem úsztak."
+    },
+    {
+     "id": "p4",
+     "w": [
+      "おべんとう",
+      "を",
+      [
+       "食[た]べる",
+       "たべる"
+      ],
+      "まえ",
+      "に",
+      "、",
+      "小[ちい]さい",
+      "ねこ",
+      "が",
+      [
+       "来[き]ました",
+       "くる"
+      ],
+      "。",
+      "そうた",
+      "さん",
+      "は",
+      "、",
+      "おべんとう",
+      "の",
+      "さかな",
+      "を",
+      "ねこ",
+      "に",
+      "すこし",
+      [
+       "あげました",
+       "あげる"
+      ],
+      "。",
+      [
+       "食[た]べた",
+       "たべる"
+      ],
+      "あと",
+      "で",
+      "、",
+      "しゃしん",
+      "を",
+      "たくさん",
+      [
+       "とりました",
+       "とる"
+      ],
+      "。"
+     ],
+     "hu": "Mielőtt megebédeltek volna, odajött egy kis macska. Szóta adott neki egy kevés halat az ebédjéből. Evés után sok fényképet készítettek."
+    },
+    {
+     "id": "p5",
+     "w": [
+      "かえり",
+      "の",
+      "電車[でんしゃ]",
+      "で",
+      "、",
+      "みお",
+      "さん",
+      "は",
+      [
+       "いいました",
+       "いう"
+      ],
+      "。",
+      "「",
+      "今日[きょう]",
+      "は",
+      [
+       "さむかった",
+       "さむい"
+      ],
+      "です",
+      "が",
+      "、",
+      [
+       "たのしかった",
+       "たのしい"
+      ],
+      "です",
+      "。",
+      "つぎ",
+      "は",
+      "なつ",
+      "に",
+      [
+       "行[い]きましょう",
+       "いく"
+      ],
+      "。",
+      "」"
+     ],
+     "hu": "A hazafelé tartó vonaton Mio azt mondta: „Ma hideg volt, de jól éreztem magam. Legközelebb nyáron menjünk.”"
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "そうた": "Szóta (férfinév)",
+  "みお": "Mio (női név)"
+ },
+ "names": [
+  "そうた",
+  "みお"
+ ],
+ "vocab": {
+  "words": {
+   "どようび": {
+    "l": 4,
+    "hu": "szombat"
+   },
+   "あさ": {
+    "l": 4,
+    "hu": "reggel"
+   },
+   "えき": {
+    "l": 3,
+    "hu": "állomás, pályaudvar"
+   },
+   "きょう": {
+    "l": 4,
+    "hu": "ma"
+   },
+   "うみ": {
+    "l": 10,
+    "hu": "tenger"
+   },
+   "いく": {
+    "l": 5,
+    "hu": "megy"
+   },
+   "いう": {
+    "l": 17,
+    "hu": "mond"
+   },
+   "ふたり": {
+    "l": 3,
+    "hu": "két ember"
+   },
+   "でんしゃ": {
+    "l": 5,
+    "hu": "(villany)vonat"
+   },
+   "のる": {
+    "l": 7,
+    "hu": "felszáll (járműre)"
+   },
+   "なか": {
+    "l": 3,
+    "hu": "bent, belül"
+   },
+   "おちゃ": {
+    "hu": "tea"
+   },
+   "まど": {
+    "l": 2,
+    "hu": "ablak"
+   },
+   "そと": {
+    "l": 3,
+    "hu": "kint, kívül"
+   },
+   "みる": {
+    "l": 6,
+    "hu": "néz, lát"
+   },
+   "する": {
+    "l": 6,
+    "hu": "csinál, tesz"
+   },
+   "てんき": {
+    "l": 8,
+    "hu": "időjárás"
+   },
+   "よい": {
+    "l": 6,
+    "hu": "jó"
+   },
+   "つよい": {
+    "l": 10,
+    "hu": "erős"
+   },
+   "みず": {
+    "hu": "víz"
+   },
+   "あし": {
+    "l": 11,
+    "hu": "láb"
+   },
+   "つめたい": {
+    "l": 11,
+    "hu": "hideg (tárgyakra)"
+   },
+   "わらう": {
+    "l": 11,
+    "hu": "nevet"
+   },
+   "およぐ": {
+    "l": 9,
+    "hu": "úszik"
+   },
+   "おべんとう": {
+    "hu": "bento / dobozos étel"
+   },
+   "たべる": {
+    "l": 6,
+    "hu": "eszik"
+   },
+   "まえ": {
+    "l": 3,
+    "hu": "előtt"
+   },
+   "ちいさい": {
+    "l": 8,
+    "hu": "kicsi"
+   },
+   "ねこ": {
+    "l": 3,
+    "hu": "macska"
+   },
+   "くる": {
+    "l": 5,
+    "hu": "jön"
+   },
+   "さかな": {
+    "l": 3,
+    "hu": "hal"
+   },
+   "すこし": {
+    "l": 8,
+    "hu": "kicsit"
+   },
+   "あと": {
+    "l": 14,
+    "hu": "után, azután"
+   },
+   "しゃしん": {
+    "l": 1,
+    "hu": "fénykép"
+   },
+   "たくさん": {
+    "l": 4,
+    "hu": "sok"
+   },
+   "かえり": {
+    "l": 18,
+    "hu": "visszatérés, hazaút"
+   },
+   "さむい": {
+    "l": 8,
+    "hu": "hideg (idő)"
+   },
+   "たのしい": {
+    "l": 9,
+    "hu": "kellemes, szórakoztató"
+   },
+   "つぎ": {
+    "l": 21,
+    "hu": "következő"
+   },
+   "なつ": {
+    "l": 8,
+    "hu": "nyár"
+   }
+  },
+  "senses": {
+   "*": {
+    "あう": {
+     "l": 6,
+     "hu": "találkozik"
+    },
+    "のむ": {
+     "l": 6,
+     "hu": "iszik"
+    },
+    "つく": {
+     "l": 19,
+     "hu": "érkezik, megérkezik"
+    },
+    "かぜ": {
+     "l": 18,
+     "hu": "szél"
+    },
+    "いれる": {
+     "l": 10,
+     "hu": "betesz",
+     "here": "beletesz (a vízbe)"
+    },
+    "あげる": {
+     "l": 13,
+     "hu": "ad"
+    },
+    "とる": {
+     "l": 7,
+     "hu": "fényképet készít"
+    }
+   }
+  }
+ },
+ "notes": {
+  "c1/p2": [
+   {
+    "title": "～たり～たりします: ezt is, azt is csinál",
+    "text": "Néhány cselekvést sorol fel példaként, sorrend nélkül: teáztak, kinéztek az ablakon, és közben mást is csinálhattak. Az időt a végén álló します mutatja, itt múltban: しました.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "l15",
+      "point": 2,
+      "title": "～たり～たりします"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "週末[しゅうまつ]は本[ほん]を読[よ]んだり、音楽[おんがく]を聞[き]いたりします。",
+      "hu": "Hétvégén olvasok, zenét hallgatok, ilyesmi.",
+      "src": {
+       "unit": "l15",
+       "point": 2,
+       "i": 0
+      }
+     }
+    ]
+   }
+  ],
+  "c1/p4": [
+   {
+    "title": "～るまえに, ～たあとで: előtte és utána",
+    "text": "A まえに előtt az ige mindig szótári alakban áll, akkor is, ha az egész múltban történt: 食[た]べるまえに. Az あとで előtt mindig た-alakban: 食[た]べたあとで.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "l14",
+      "point": 2,
+      "title": "～るまえに"
+     },
+     {
+      "role": "szerkezet",
+      "unit": "l14",
+      "point": 1,
+      "title": "～たあとで"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "日本[にほん]へ来[く]るまえに、日本語[にほんご]を勉強[べんきょう]しました。",
+      "hu": "Mielőtt Japánba jöttem, japánul tanultam.",
+      "src": {
+       "unit": "l14",
+       "point": 2,
+       "i": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "questions": {
+  "c1": [
+   {
+    "p": "p2",
+    "q": "Mit csináltak a vonaton?",
+    "a": [
+     "Teát ittak, és kinéztek az ablakon.",
+     "Megebédeltek, és zenét hallgattak.",
+     "Fényképeztek, és a tengerről beszélgettek."
+    ],
+    "why": "A szövegben ez áll: 「おちゃをのんだり、まどの外[そと]を見[み]たりしました」. Fényképezni csak később, a tengernél kezdtek."
+   },
+   {
+    "p": "p3",
+    "q": "Milyen idő volt a tengernél?",
+    "a": [
+     "Szép idő volt, de erősen fújt a szél.",
+     "Esett az eső, ezért végül nem úsztak.",
+     "Meleg volt, és nem fújt a szél."
+    ],
+    "why": "A mondat két fele ellentétes: 「天気[てんき]はよかったですが、かぜがつよかったです」. Az idő jó volt, a szél viszont erős."
+   },
+   {
+    "p": "p4",
+    "q": "Mi történt, mielőtt megebédeltek?",
+    "a": [
+     "Odajött hozzájuk egy kis macska.",
+     "Sok fényképet készítettek.",
+     "Vettek egy kis halat."
+    ],
+    "why": "A 「おべんとうを食[た]べるまえに」 után a macska jön: 「小[ちい]さいねこが来[き]ました」. A fényképek az evés után készültek."
+   },
+   {
+    "p": "p5",
+    "q": "Mit javasolt Mio a hazaúton?",
+    "a": [
+     "Hogy legközelebb nyáron menjenek.",
+     "Hogy legközelebb autóval menjenek.",
+     "Hogy a jövő hétvégén is menjenek el."
+    ],
+    "why": "Ezt mondta: 「つぎはなつに行[い]きましょう。」. A なつ nyarat jelent."
+   }
+  ]
+ }
+}

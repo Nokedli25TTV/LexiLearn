@@ -5,15 +5,12 @@
 //  - tulajdonnév, szám és nyelvtani elem soha nem jelölt; megtanult szó nélkül nincs se százalék, se jelölés;
 //  - a kapcsoló csak a saját beállítását írja, a szókártyákat, a haladást és a naplót nem.
 import { beforeAll, beforeEach, expect, it } from 'vitest';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { bootApp } from './harness/boot.js';
 import { makeRandom } from './harness/env.js';
 import { readSources } from '../tools/build-reading.mjs';
 import { wordKinds } from '../tools/reading-cards.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const TEXTS = [...new Map([...readSources(), ...readSources(path.join(ROOT, 'olvasmanyok-2/src'))].map(x => [x.t.id, x.t])).values()];
+const TEXTS = readSources().map(x => x.t);
 const OLD = ['n5-ame-no-hi', 'n5-pan-no-mise', 'n5-atarashii-tomodachi', 'n4-densha-no-tegami', 'n4-toshokan-yoru', 'n4-yama-no-ue-no-mise'];
 const TODAY = '2026-09-29';
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -34,7 +31,7 @@ const eachChapter = async (id, fn) => {
 };
 
 beforeAll(async () => {
-  ({ api, win } = await bootApp({ readingFixtures: 'olvasmanyok-2/src' }));
+  ({ api, win } = await bootApp());
   ja = win.appData.japanese;
   for (let i = 0; i < 200 && !ja.words.length; i++) await wait(10);
   api.setMode('reading');

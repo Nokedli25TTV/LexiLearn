@@ -1,0 +1,500 @@
+{
+ "id": "n5-nihon-no-konbini",
+ "type": "article",
+ "jlpt": "N5",
+ "title": "日本[にほん]のコンビニ",
+ "titleHu": "Japán konbinijei",
+ "lead": "Étel, jegy, csomag, és egy kérdés a pénztárnál.",
+ "format": 2,
+ "topic": "food",
+ "origin": "own",
+ "review": "none",
+ "chapters": [
+  {
+   "id": "c1",
+   "paras": [
+    {
+     "id": "p1",
+     "w": [
+      "日本[にほん]",
+      "に",
+      "は",
+      "コンビニ",
+      "が",
+      "たくさん",
+      [
+       "あります",
+       "ある"
+      ],
+      "。",
+      "大[おお]きい",
+      "まち",
+      "に",
+      "も",
+      "、",
+      "小[ちい]さい",
+      "まち",
+      "に",
+      "も",
+      [
+       "あります",
+       "ある"
+      ],
+      "。",
+      "よる",
+      "も",
+      [
+       "あいている",
+       "あく"
+      ],
+      "みせ",
+      "が",
+      "おおい",
+      "です",
+      "。"
+     ],
+     "hu": "Japánban sok a konbini (japán kényelmi üzlet). Nagyvárosokban is, kisvárosokban is van. Sok közülük éjjel is nyitva tart."
+    },
+    {
+     "id": "p2",
+     "w": [
+      "コンビニ",
+      "で",
+      "は",
+      "、",
+      "おにぎり",
+      "や",
+      "パン",
+      "や",
+      "のみもの",
+      "を",
+      "かう",
+      "こと",
+      "が",
+      [
+       "できます",
+       "できる"
+      ],
+      "。",
+      [
+       "あたたかくて",
+       "あたたかい"
+      ],
+      "おいしい",
+      "コーヒー",
+      "も",
+      [
+       "あります",
+       "ある"
+      ],
+      "。"
+     ],
+     "hu": "A konbiniben onigirit, péksüteményt és italt lehet venni. Forró, finom kávé is van."
+    },
+    {
+     "id": "p3",
+     "w": [
+      "でも",
+      "、",
+      "食[た]べもの",
+      "だけ",
+      "ではありません",
+      "。",
+      "コンビニ",
+      "から",
+      "にもつ",
+      "を",
+      "おくる",
+      "こと",
+      "も",
+      "、",
+      "コンサート",
+      "の",
+      "チケット",
+      "を",
+      "かう",
+      "こと",
+      "も",
+      [
+       "できます",
+       "できる"
+      ],
+      "。",
+      "とても",
+      "べんり",
+      "です",
+      "。"
+     ],
+     "hu": "De nem csak ennivaló van. A konbiniből csomagot is lehet küldeni, és koncertjegyet is lehet venni. Nagyon praktikus."
+    },
+    {
+     "id": "p4",
+     "w": [
+      "レジ",
+      "で",
+      "おべんとう",
+      "を",
+      "かう",
+      "とき",
+      "、",
+      "てんいん",
+      "が",
+      "「",
+      [
+       "あたためます",
+       "あたためる"
+      ],
+      "か",
+      "。",
+      "」",
+      "と",
+      [
+       "聞[き]きます",
+       "きく"
+      ],
+      "。",
+      "りゅうがくせい",
+      "の",
+      "リサ",
+      "さん",
+      "は",
+      "、",
+      "はじめ",
+      "は",
+      "、",
+      "この",
+      "ことば",
+      "が",
+      [
+       "わかりませんでした",
+       "わかる"
+      ],
+      "。"
+     ],
+     "hu": "Amikor valaki dobozos ételt vesz a pénztárnál, az eladó megkérdezi: „Megmelegítsem?” Lisa, aki külföldi diák, eleinte nem értette ezt a szót."
+    },
+    {
+     "id": "p5",
+     "w": [
+      "でも",
+      "、",
+      "今[いま]",
+      "は",
+      [
+       "わかります",
+       "わかる"
+      ],
+      "。",
+      "「",
+      "はい",
+      "、",
+      "おねがいします",
+      "。",
+      "」",
+      "と",
+      [
+       "いって",
+       "いう"
+      ],
+      "、",
+      "おべんとう",
+      "を",
+      [
+       "あたためて",
+       "あたためる"
+      ],
+      [
+       "もらいます",
+       "もらう"
+      ],
+      "。"
+     ],
+     "hu": "Most már érti. „Igen, kérem” mondja, és megmelegítteti az ételét."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "リサ": "Lisa (női név)",
+  "今": "most",
+  "あたためる": "megmelegít",
+  "おねがいします": "kérem"
+ },
+ "names": [
+  "リサ"
+ ],
+ "vocab": {
+  "words": {
+   "にほん": {
+    "l": 1,
+    "hu": "Japán"
+   },
+   "コンビニ": {
+    "l": 3,
+    "hu": "japán kényelmi üzlet"
+   },
+   "たくさん": {
+    "l": 4,
+    "hu": "sok"
+   },
+   "ある": {
+    "l": 3,
+    "hu": "van, létezik (tárgy, növény)"
+   },
+   "おおきい": {
+    "l": 8,
+    "hu": "nagy"
+   },
+   "まち": {
+    "l": 8,
+    "hu": "város"
+   },
+   "ちいさい": {
+    "l": 8,
+    "hu": "kicsi"
+   },
+   "よる": {
+    "l": 4,
+    "hu": "este, éjjel"
+   },
+   "みせ": {
+    "l": 3,
+    "hu": "üzlet"
+   },
+   "おおい": {
+    "l": 9,
+    "hu": "sok"
+   },
+   "おにぎり": {
+    "l": 10,
+    "hu": "rizsgombóc"
+   },
+   "パン": {
+    "l": 4,
+    "hu": "kenyér, péksütemény"
+   },
+   "のみもの": {
+    "l": 2,
+    "hu": "innivaló"
+   },
+   "こと": {
+    "l": 14,
+    "hu": "dolog, ügy"
+   },
+   "あたたかい": {
+    "l": 8,
+    "hu": "meleg"
+   },
+   "おいしい": {
+    "l": 4,
+    "hu": "finom"
+   },
+   "コーヒー": {
+    "l": 2,
+    "hu": "kávé"
+   },
+   "でも": {
+    "l": 4,
+    "hu": "de, viszont"
+   },
+   "たべもの": {
+    "l": 7,
+    "hu": "ennivaló"
+   },
+   "にもつ": {
+    "l": 8,
+    "hu": "csomag, poggyász"
+   },
+   "おくる": {
+    "l": 9,
+    "hu": "küld vmit"
+   },
+   "コンサート": {
+    "l": 7,
+    "hu": "koncert"
+   },
+   "チケット": {
+    "l": 13,
+    "hu": "jegy"
+   },
+   "とても": {
+    "l": 7,
+    "hu": "nagyon"
+   },
+   "べんり": {
+    "l": 9,
+    "hu": "kényelmes, praktikus"
+   },
+   "レジ": {
+    "l": 13,
+    "hu": "kassza, pénztár"
+   },
+   "おべんとう": {
+    "hu": "bento / dobozos étel"
+   },
+   "とき": {
+    "l": 17,
+    "hu": "akkor, amikor..."
+   },
+   "てんいん": {
+    "l": 4,
+    "hu": "eladó (bolti alkalmazott)"
+   },
+   "きく": {
+    "l": 6,
+    "hu": "hallgat, hall, kérdez"
+   },
+   "りゅうがくせい": {
+    "l": 14,
+    "hu": "külföldön tanuló diák"
+   },
+   "はじめ": {
+    "l": 9,
+    "hu": "kezdet, eleje"
+   },
+   "この": {
+    "l": 2,
+    "hu": "ez a"
+   },
+   "ことば": {
+    "l": 14,
+    "hu": "nyelv, szó"
+   },
+   "わかる": {
+    "l": 8,
+    "hu": "ért, tud"
+   },
+   "はい": {
+    "l": 1,
+    "hu": "igen"
+   },
+   "いう": {
+    "l": 17,
+    "hu": "mond"
+   }
+  },
+  "senses": {
+   "*": {
+    "あく": {
+     "l": 20,
+     "hu": "kinyílik",
+     "here": "nyitva van"
+    },
+    "かう": {
+     "l": 6,
+     "hu": "vesz, vásárol"
+    },
+    "できる": {
+     "l": 16,
+     "hu": "tud, képes vmire",
+     "here": "lehet, van rá mód"
+    },
+    "もらう": {
+     "l": 11,
+     "hu": "kap",
+     "here": "megkér valakit, hogy tegye meg (～てもらう)"
+    }
+   }
+  },
+  "linked": [
+   "あたためる"
+  ]
+ },
+ "notes": {
+  "c1/p3": [
+   {
+    "title": "～ことができます: lehet, meg lehet tenni",
+    "text": "A szótári alak után álló ことができます kétféle lehet: valaki képes valamire, vagy valahol mód van rá. Itt a második: a konbiniben lehet csomagot küldeni és jegyet venni. Két ilyen részt a ことも … ことも köt össze: ezt is lehet, azt is lehet.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "l16",
+      "point": 2,
+      "title": "～ことができます"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "ここでインターネットを使[つか]うことができます。",
+      "hu": "Itt lehet internetet használni.",
+      "src": {
+       "unit": "l16",
+       "point": 2,
+       "i": 1
+      }
+     }
+    ]
+   }
+  ],
+  "c1/p5": [
+   {
+    "title": "～てもらいます: megkér valakit, és az megteszi",
+    "text": "Az étel melegítését az eladó végzi, de a mondat alanya Lisa: ő kapja a szívességet. Magyarul gyakran műveltető igével fordítjuk: megmelegítteti.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "l22",
+      "point": 2,
+      "title": "～てもらいます"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "友[とも]だちに写真[しゃしん]を撮[と]ってもらいました。",
+      "hu": "Megkértem a barátomat, hogy fényképezzen le.",
+      "src": {
+       "unit": "l22",
+       "point": 2,
+       "i": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "questions": {
+  "c1": [
+   {
+    "p": "p1",
+    "q": "Mit ír a szöveg a konbinik nyitvatartásáról?",
+    "a": [
+     "Sok konbini éjjel is nyitva tart.",
+     "Minden konbini éjjel-nappal nyitva tart.",
+     "A legtöbb konbini este bezár."
+    ],
+    "why": "Ez áll a szövegben: 「よるもあいているみせがおおいです」. Az おおい azt jelenti, hogy sok ilyen üzlet van, nem azt, hogy mindegyik ilyen."
+   },
+   {
+    "p": "p3",
+    "q": "Mire jó még a konbini a szöveg szerint, az ennivalón és az italon kívül?",
+    "a": [
+     "Csomagot lehet küldeni, és koncertjegyet lehet venni.",
+     "Ruhát lehet tisztíttatni, és könyvet lehet kölcsönözni.",
+     "Pénzt lehet váltani, és buszjegyet lehet venni."
+    ],
+    "why": "Két dolgot sorol fel: 「にもつをおくること」, vagyis csomagot küldeni, és 「コンサートのチケットをかうこと」, vagyis koncertjegyet venni."
+   },
+   {
+    "p": "p4",
+    "q": "Mit kérdez az eladó, ha valaki dobozos ételt vesz?",
+    "a": [
+     "Megmelegítse-e az ételt.",
+     "Kér-e hozzá italt.",
+     "Elviszi-e az ételt."
+    ],
+    "why": "A kérdés 「あたためますか。」. Az あたためる jelentése: megmelegít."
+   },
+   {
+    "p": "p4",
+    "to": "p5",
+    "q": "Mi változott Lisánál?",
+    "a": [
+     "Eleinte nem értette az eladó kérdését, most már igen.",
+     "Eleinte félt megszólalni, most már ő kérdez először.",
+     "Eleinte nem ízlett neki az étel, most már szereti."
+    ],
+    "why": "Először 「このことばがわかりませんでした」: nem értette a szót. Utána viszont 「今[いま]はわかります」: most már érti, és válaszol is rá."
+   }
+  ]
+ }
+}

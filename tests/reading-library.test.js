@@ -1,6 +1,5 @@
-// Olvasmányok 2.0, integráció: a könyvtár képernyője (renderReadingHome) a teljes appban, mind a tizennyolc szöveggel: a
-// könyvtár tizenöt szövege és a három még be nem kötött N5-ös (olvasmanyok-2/src, az index végére fűzve). A valódi,
-// tizenöt szöveges könyvtár: tests/reading-area.test.js.
+// Olvasmányok 2.0, integráció: a könyvtár képernyője (renderReadingHome) a teljes appban, mind a tizennyolc szöveggel.
+// Az olvasás végigjátszva: tests/reading-area.test.js.
 //  - szintcsoportok a szövegek számával, szintszűrő, alcím; a szöveghez nem kötött mentett szint Mind;
 //  - a sorban a műfaj és a becsült idő, az ismert szavak aránya (csak ha van megtanult szó) és a Lektorálatlan jelölés;
 //  - a Lektorálatlan pontosan a review: none szövegeken áll, a hat lektorált szövegen soha;
@@ -22,7 +21,7 @@ const levelButtons = () => [...home().querySelectorAll('.rd-levels button')].map
 const learn = kanas => ja.words.forEach(w => { delete w.stats.practiceLearnedAt; if (kanas === 'all' || kanas.includes(w.en)) w.stats.practiceLearnedAt = TODAY; });
 
 beforeAll(async () => {
-  ({ api, win } = await bootApp({ readingFixtures: 'olvasmanyok-2/src' }));
+  ({ api, win } = await bootApp());
   ja = win.appData.japanese;
   for (let i = 0; i < 200 && !ja.words.length; i++) await wait(10);
   INDEX = win.LEXI_DATA.readingIndex;

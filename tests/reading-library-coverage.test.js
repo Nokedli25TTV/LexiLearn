@@ -6,8 +6,6 @@
 //  - a számítás és a szólap semmit nem ír;
 //  - a szólap állapotcímkéje pontosan a fedettségbe számító kártyás szavaknál áll, és a kártya állapotát mondja.
 import { beforeAll, describe, expect, it } from 'vitest';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { bootApp } from './harness/boot.js';
 import { makeRandom } from './harness/env.js';
 import { readSources, wordsEntry } from '../tools/build-reading.mjs';
@@ -15,8 +13,7 @@ import { OLD_NAMES, cardId, cardKana, contentWords, knownUpToLesson, wordKinds }
 import { coverage, knownIds } from '../tools/vocab-coverage.mjs';
 import { kanaView, lemmaOf } from '../js/reading/text.js';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const TEXTS = [...new Map([...readSources(), ...readSources(path.join(ROOT, 'olvasmanyok-2/src'))].map(x => [x.t.id, x.t])).values()];
+const TEXTS = readSources().map(x => x.t);
 const byId = id => TEXTS.find(t => t.id === id);
 const TODAY = '2026-09-29';
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -29,7 +26,7 @@ const cov = id => api.textCoverage(id);
 const byTool = t => coverage(contentWords(t), knownIds(ja.words, w => cardId(w.en), api.isLearnedWord));
 
 beforeAll(async () => {
-  ({ api, win } = await bootApp({ readingFixtures: 'olvasmanyok-2/src' }));
+  ({ api, win } = await bootApp());
   ja = win.appData.japanese;
   for (let i = 0; i < 200 && !ja.words.length; i++) await wait(10);
   fresh = JSON.stringify(ja.words);

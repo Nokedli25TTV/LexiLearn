@@ -20,7 +20,7 @@ import { isWord, kanaText, kanjiText, kanjiView, surf } from '../js/reading/text
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = f => readFileSync(path.join(ROOT, f), 'utf8');
-const all = readSources().filter(x => x.t.format === 2); // a könyvtár kilenc új szövege
+const all = readSources().filter(x => x.t.format === 2); // a könyvtár tizenkét új szövege
 const items = all.filter(x => x.t.id.startsWith('n3-'));
 const DOC = read('docs/OLVASMANYOK-ATNEZES-N3.md');
 const WORK = 'n3-nihon-no-hatarakikata', SNS = 'n3-sns-to-wakamono', TOWN = 'n3-machi-no-mirai', TOURISM = 'n3-kankouchi-no-henka', AI = 'n3-ai-to-watashitachi', STORY = 'n3-chiisana-ketsudan';
@@ -63,7 +63,7 @@ describe('a hat szöveg', () => {
   it('a könyvtárban van: az indexben lektorálatlan jelöléssel, a reading/ mappában a forrásból épített JSON-nal; az előtöltésben nincs', () => {
     const ctx = {}; vm.createContext(ctx);
     vm.runInContext(read('reading_index.js') + '\nthis.I = READING_INDEX;', ctx);
-    expect(ctx.I.length).toBe(15);
+    expect(ctx.I.length).toBe(18);
     for (const { t, text: json } of items) {
       expect(ctx.I.filter(x => x.id === t.id).map(x => [x.jlpt, x.review])).toEqual([['N3', 'none']]);
       expect(read(`reading/${t.id}.json`), t.id).toBe(json);
@@ -194,9 +194,9 @@ describe('az appban', () => {
     for (let k = 0; k < t.chapters.length; k++) { if (k) api.readingChapter(1); await fn(t.chapters[k], k); }
   };
 
-  it('a könyvtár tizenöt szövege között; minden fejezet teljes szövege látszik, kandzsival és kanával, a kérdésekkel', async () => {
+  it('a könyvtár tizennyolc szövege között; minden fejezet teljes szövege látszik, kandzsival és kanával, a kérdésekkel', async () => {
     win.setMode('reading');
-    expect(document.querySelectorAll('#reading-home .rd-row').length).toBe(15);
+    expect(document.querySelectorAll('#reading-home .rd-row').length).toBe(18);
     for (const { t } of items) await eachChapter(t, c => {
       for (const script of ['kanji', 'kana']) {
         win.setReadingScript(script);

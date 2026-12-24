@@ -158,6 +158,12 @@ A mostani ujjlenyomatot a `tests/reading-n5-new.test.js` őrzi: bármelyik szöv
 | 9 | fedettség | az „Egy napom” a 12. leckénél 86% (volt 85), minden más szám változatlan |
 | 10 | állapot | mind a három lektorálatlan (`@review none`) |
 
+### Könyvtárba helyezés
+
+A tíz lépés sikeres volt, ezért a felhasználó feltétele szerint a három szöveg bekerült a könyvtárba: a forrásuk a `reading-src/`-be
+költözött, betűre változatlanul (az ujjlenyomatok azonosak). A könyvtárban 18 szöveg van, szintenként hat. Mind a három lektorálatlan,
+ez a könyvtár sorában és az olvasó fejlécében is olvasható.
+
 ### Ami máshol maradt
 
 A 3., 24. és 34. lecke, a 4. és néhány további lecke olvasmánya, két szómagyarázat (おでん, たくはいびん) és hét, más szavakhoz tartozó

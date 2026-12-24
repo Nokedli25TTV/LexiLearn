@@ -5,16 +5,12 @@
 //    első szövegnél nincs, üres hely sincs; minden szöveg escHtml-en megy át;
 //  - az N3 nyelvtanra mutató hivatkozás a témakört írja ki; az ismertető műfajneve „Ismertető”.
 import { beforeAll, describe, expect, it } from 'vitest';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { bootApp } from './harness/boot.js';
 import { readSources } from '../tools/build-reading.mjs';
 import { fixedRuby, jaPart, rubyText } from '../js/reading/ja-html.js';
 import { RUBY, kanaText, kanaView, kanjiText, kanjiView, surf } from '../js/reading/text.js';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-// A tizenkét új szöveg: a könyvtár kilenc N4-es és N3-as, meg a három, még be nem kötött N5-ös
-const items = [...readSources(path.join(ROOT, 'olvasmanyok-2/src')), ...readSources().filter(x => x.t.format === 2)];
+const items = readSources().filter(x => x.t.format === 2); // a könyvtár tizenkét új szövege
 const n3 = items.filter(x => x.t.jlpt === 'N3').map(x => x.t);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const text = el => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
@@ -46,7 +42,7 @@ describe('ja-html.js', () => {
 describe('az olvasóban', () => {
   let api, win, $;
   beforeAll(async () => {
-    ({ api, win } = await bootApp({ readingFixtures: 'olvasmanyok-2/src' }));
+    ({ api, win } = await bootApp());
     $ = s => document.querySelector(s);
     for (let i = 0; i < 200 && !win.appData.japanese.words.length; i++) await wait(10);
   }, 30000);
@@ -85,7 +81,7 @@ describe('az olvasóban', () => {
   });
 
   it('az N5-ös, az N4-es és a hat első szövegben nincs furigana', async () => {
-    const rest = [...items.filter(x => x.t.jlpt !== 'N3').map(x => x.t), ...await Promise.all(win.LEXI_DATA.readingIndex.slice(0, 6).map(m => api.loadReadingText(m.id)))];
+    const rest = [...items.filter(x => x.t.jlpt !== 'N3').map(x => x.t), ...await Promise.all(win.LEXI_DATA.readingIndex.filter(m => m.review !== 'none').map(m => api.loadReadingText(m.id)))];
     expect(rest.length).toBe(12);
     for (const t of rest) await eachChapter(t, c => {
       win.setReadingScript('kanji');
@@ -120,7 +116,9 @@ describe('az olvasóban', () => {
   });
 
   it('a hat első szöveg kérdéseinél nincs magyarázat, és üres hely sincs', async () => {
-    for (const m of win.LEXI_DATA.readingIndex.slice(0, 6)) {
+    const six = win.LEXI_DATA.readingIndex.filter(m => m.review !== 'none');
+    expect(six.length).toBe(6);
+    for (const m of six) {
       const t = await api.loadReadingText(m.id);
       await eachChapter(t, c => {
         t.questions[c.id].forEach((q, i) => api.answerReadingQuiz(i, 0));

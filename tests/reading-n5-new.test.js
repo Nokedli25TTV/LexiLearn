@@ -1,9 +1,8 @@
-// Olvasmányok 2.0, 2. fázis, első adag: a három új, lektorálatlan N5-ös szöveg (olvasmanyok-2/src).
-//  - hibátlanok, lektorálatlannak jelöltek, és NINCSENEK a könyvtárban: a végleges tartalmi jóváhagyásuk külön döntés
-//    (2026-12-24); a kilenc N4-es és N3-as már a reading-src mappában van;
+// Olvasmányok 2.0, 2. fázis, első adag: a három új, lektorálatlan N5-ös szöveg (reading-src; a könyvtárban 2026-12-24 óta).
+//  - hibátlanok, a könyvtárban vannak, és mindenhol lektorálatlannak jelöltek;
 //  - a tartalmuk az, amit a docs/OLVASMANYOK-ATNEZES-N5.md jegyzőkönyve átnézett (ujjlenyomat);
 //  - a fedettségük a jegyzőkönyv táblázata, az ütköző szavak kártyája kézzel eldöntött;
-//  - az app megjeleníti őket (a próbában az index végére fűzve), és közben a szókártyák, az ismétlés és a régi szövegek haladása nem változik.
+//  - az app megjeleníti őket, és közben a szókártyák, az ismétlés és a régi szövegek haladása nem változik.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
@@ -19,7 +18,8 @@ import { kanaText, kanjiText } from '../js/reading/text.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = f => readFileSync(path.join(ROOT, f), 'utf8');
-const items = readSources(path.join(ROOT, 'olvasmanyok-2/src'));
+const all = readSources().filter(x => x.t.format === 2); // a könyvtár tizenkét új szövege
+const items = all.filter(x => x.t.id.startsWith('n5-'));
 const DOC = read('docs/OLVASMANYOK-ATNEZES-N5.md'), FIX = read('docs/OLVASMANYOK-N5-JAVITAS.md');
 const DAY = 'n5-watashi-no-ichinichi', KONBINI = 'n5-nihon-no-konbini', SEA = 'n5-shuumatsu-umi-e';
 const text = id => items.find(x => x.t.id === id).t;
@@ -65,15 +65,14 @@ describe('a három szöveg', () => {
     expect(len.filter(([a, b, c]) => a < Math.min(b, c)).length).toBe(3);
   });
 
-  it('nincs a könyvtárban: sem az indexben, sem a reading/ és a reading-src/ mappában, sem az előtöltésben', () => {
+  it('a könyvtárban van: az indexben lektorálatlan jelöléssel, a reading/ mappában a forrásból épített JSON-nal; az előtöltésben nincs', () => {
     const ctx = {}; vm.createContext(ctx);
     vm.runInContext(read('reading_index.js') + '\nthis.I = READING_INDEX;', ctx);
-    expect(ctx.I.length).toBe(15);
-    for (const { t, file } of items) {
-      expect(existsSync(path.join(ROOT, 'reading-src', file)), file).toBe(false);
-      expect(existsSync(path.join(ROOT, 'reading-src/extra', file)), file).toBe(false);
-      expect(ctx.I.some(x => x.id === t.id)).toBe(false);
-      expect(existsSync(path.join(ROOT, `reading/${t.id}.json`))).toBe(false);
+    expect(ctx.I.length).toBe(18);
+    for (const { t, text: json, file } of items) {
+      expect(ctx.I.filter(x => x.id === t.id).map(x => [x.jlpt, x.review])).toEqual([['N5', 'none']]);
+      expect(read(`reading/${t.id}.json`), t.id).toBe(json);
+      expect(existsSync(path.join(ROOT, 'olvasmanyok-2/src', file)), file).toBe(false);
       for (const f of ['sw.js', 'index.html']) expect(read(f).includes(t.id)).toBe(false);
     }
   });
@@ -106,18 +105,18 @@ describe('szókártyák és fedettség', () => {
   });
 });
 
-describe('az appban, próbaszövegként', () => {
+describe('az appban', () => {
   let api, win, $;
   beforeAll(async () => {
-    ({ api, win } = await bootApp({ readingFixtures: 'olvasmanyok-2/src' }));
+    ({ api, win } = await bootApp());
     $ = s => document.querySelector(s);
     for (let i = 0; i < 200 && !win.appData.japanese.words.length; i++) await wait(10);
   }, 30000);
   const open = async id => { win.setMode('reading'); await win.openReading(id); };
 
-  it('a könyvtár tizenöt szövege mellé téve; megnyitva a teljes szöveg, kandzsival és kanával', async () => {
+  it('a könyvtár tizennyolc szövege között; megnyitva a teljes szöveg, kandzsival és kanával', async () => {
     win.setMode('reading');
-    expect(document.querySelectorAll('#reading-home .rd-row').length).toBe(15 + items.length);
+    expect(document.querySelectorAll('#reading-home .rd-row').length).toBe(18);
     for (const { t } of items) {
       await open(t.id);
       for (const p of t.chapters[0].paras) {

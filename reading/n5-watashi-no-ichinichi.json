@@ -1,0 +1,550 @@
+{
+ "id": "n5-watashi-no-ichinichi",
+ "type": "story",
+ "jlpt": "N5",
+ "title": "わたしの一日[いちにち]",
+ "titleHu": "Egy napom",
+ "lead": "Korai kelés, busz és egy nagy, fehér kutya a parkban.",
+ "format": 2,
+ "topic": "daily",
+ "origin": "own",
+ "review": "none",
+ "chapters": [
+  {
+   "id": "c1",
+   "paras": [
+    {
+     "id": "p1",
+     "w": [
+      "わたし",
+      "は",
+      "高校生[こうこうせい]",
+      "です",
+      "。",
+      "学校[がっこう]",
+      "は",
+      "とおい",
+      "です",
+      "から",
+      "、",
+      "毎日[まいにち]",
+      [
+       "六時[ろくじ]",
+       "#"
+      ],
+      "に",
+      [
+       "おきます",
+       "おきる"
+      ],
+      "。"
+     ],
+     "hu": "Gimnazista vagyok. Az iskolám messze van, ezért mindennap hatkor kelek."
+    },
+    {
+     "id": "p2",
+     "w": [
+      "わたし",
+      "は",
+      "バス",
+      "で",
+      "学校[がっこう]",
+      "へ",
+      [
+       "行[い]きます",
+       "いく"
+      ],
+      "。",
+      "いつも",
+      "まど",
+      "の",
+      "ちかく",
+      "に",
+      [
+       "すわります",
+       "すわる"
+      ],
+      "。",
+      "まいあさ",
+      "、",
+      "まど",
+      "から",
+      "こうえん",
+      "を",
+      [
+       "見[み]ます",
+       "みる"
+      ],
+      "。",
+      [
+       "大[おお]きくて",
+       "おおきい"
+      ],
+      "白[しろ]い",
+      "いぬ",
+      "が",
+      [
+       "います",
+       "いる"
+      ],
+      "。",
+      "おじいさん",
+      "と",
+      "白[しろ]い",
+      "いぬ",
+      "が",
+      "いっしょに",
+      [
+       "さんぽしています",
+       "さんぽする"
+      ],
+      "。"
+     ],
+     "hu": "Busszal járok iskolába. Mindig az ablak közelében ülök. Minden reggel kinézek az ablakon a parkra. Van ott egy nagy, fehér kutya. Egy idős bácsi és a fehér kutya együtt sétál."
+    },
+    {
+     "id": "p3",
+     "w": [
+      "学校[がっこう]",
+      "は",
+      [
+       "八時半[はちじはん]",
+       "#"
+      ],
+      "から",
+      [
+       "三時[さんじ]",
+       "#"
+      ],
+      "まで",
+      "です",
+      "。",
+      "わたし",
+      "は",
+      "えいご",
+      "が",
+      "いちばん",
+      "すき",
+      "です",
+      "。",
+      "でも",
+      "、",
+      "まだ",
+      "へた",
+      "です",
+      "。"
+     ],
+     "hu": "Az iskola fél kilenctől háromig tart. Az angolt szeretem a legjobban. De még nem megy jól."
+    },
+    {
+     "id": "p4",
+     "w": [
+      "今日[きょう]",
+      "、",
+      "じゅぎょう",
+      "が",
+      [
+       "おわって",
+       "おわる"
+      ],
+      "から",
+      "、",
+      "友[とも]だち",
+      "と",
+      "こうえん",
+      "へ",
+      [
+       "行[い]きました",
+       "いく"
+      ],
+      "。",
+      "あの",
+      "白[しろ]い",
+      "いぬ",
+      "と",
+      "おじいさん",
+      "が",
+      [
+       "いました",
+       "いる"
+      ],
+      "。",
+      "「",
+      "名前[なまえ]",
+      "は",
+      "何[なん]",
+      "です",
+      "か",
+      "。",
+      "」",
+      "と",
+      "、",
+      "わたし",
+      "は",
+      "おじいさん",
+      "に",
+      [
+       "聞[き]きました",
+       "きく"
+      ],
+      "。",
+      "「",
+      "ゆき",
+      "です",
+      "よ",
+      "。",
+      "」",
+      "と",
+      "おじいさん",
+      "は",
+      [
+       "いいました",
+       "いう"
+      ],
+      "。"
+     ],
+     "hu": "Ma az órák után a barátommal elmentem a parkba. Ott volt az a fehér kutya és a bácsi. „Hogy hívják?” kérdeztem a bácsitól. „Jukinak” felelte."
+    },
+    {
+     "id": "p5",
+     "w": [
+      "よる",
+      "、",
+      "ねる",
+      "まえ",
+      "に",
+      "、",
+      "にっき",
+      "を",
+      [
+       "書[か]きました",
+       "かく"
+      ],
+      "。",
+      "「",
+      "いぬ",
+      "の",
+      "名前[なまえ]",
+      "が",
+      [
+       "わかりました",
+       "わかる"
+      ],
+      "。",
+      "あした",
+      "、",
+      "バス",
+      "の",
+      "中[なか]",
+      "から",
+      "『",
+      "おはよう",
+      "、",
+      "ゆき",
+      "』",
+      "と",
+      [
+       "いいます",
+       "いう"
+      ],
+      "。",
+      "」"
+     ],
+     "hu": "Este, lefekvés előtt naplót írtam. „Megtudtam a kutya nevét. Holnap a buszból azt mondom neki: Jó reggelt, Juki.”"
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "ゆき": "Juki (a kutya neve; jelentése: hó)",
+  "おはよう": "jó reggelt"
+ },
+ "names": [
+  "ゆき"
+ ],
+ "vocab": {
+  "words": {
+   "わたし": {
+    "l": 1,
+    "hu": "én"
+   },
+   "こうこうせい": {
+    "l": 1,
+    "hu": "középiskolás, gimnazista"
+   },
+   "がっこう": {
+    "l": 1,
+    "hu": "iskola"
+   },
+   "とおい": {
+    "l": 10,
+    "hu": "távoli, messzi"
+   },
+   "まいにち": {
+    "l": 6,
+    "hu": "mindennap"
+   },
+   "おきる": {
+    "l": 6,
+    "hu": "felébred, felkel"
+   },
+   "バス": {
+    "l": 5,
+    "hu": "busz"
+   },
+   "いく": {
+    "l": 5,
+    "hu": "megy"
+   },
+   "いつも": {
+    "l": 5,
+    "hu": "mindig"
+   },
+   "まど": {
+    "l": 2,
+    "hu": "ablak"
+   },
+   "ちかく": {
+    "l": 5,
+    "hu": "közel"
+   },
+   "すわる": {
+    "l": 11,
+    "hu": "leül"
+   },
+   "まいあさ": {
+    "l": 6,
+    "hu": "minden reggel"
+   },
+   "こうえん": {
+    "l": 3,
+    "hu": "park"
+   },
+   "みる": {
+    "l": 6,
+    "hu": "néz, lát"
+   },
+   "おおきい": {
+    "l": 8,
+    "hu": "nagy"
+   },
+   "しろい": {
+    "l": 8,
+    "hu": "fehér"
+   },
+   "いぬ": {
+    "l": 3,
+    "hu": "kutya"
+   },
+   "いっしょに": {
+    "l": 5,
+    "hu": "együtt"
+   },
+   "さんぽする": {
+    "l": 6,
+    "hu": "sétál"
+   },
+   "えいご": {
+    "l": 1,
+    "hu": "angol nyelv"
+   },
+   "いちばん": {
+    "l": 10,
+    "hu": "leg...bb (felsőfok)"
+   },
+   "すき": {
+    "l": 7,
+    "hu": "szeretett, kedvelt"
+   },
+   "でも": {
+    "l": 4,
+    "hu": "de, viszont"
+   },
+   "まだ": {
+    "l": 14,
+    "hu": "még (tagadással: még nem)"
+   },
+   "へた": {
+    "l": 12,
+    "hu": "ügyetlen (vmiben)"
+   },
+   "きょう": {
+    "l": 4,
+    "hu": "ma"
+   },
+   "じゅぎょう": {
+    "l": 5,
+    "hu": "tanóra (iskolai)"
+   },
+   "おわる": {
+    "l": 20,
+    "hu": "befejez, véget ér"
+   },
+   "ともだち": {
+    "l": 5,
+    "hu": "barát"
+   },
+   "あの": {
+    "l": 2,
+    "hu": "(am)az a..."
+   },
+   "なまえ": {
+    "l": 1,
+    "hu": "név"
+   },
+   "なん": {
+    "l": 1,
+    "hu": "mi?, micsoda?"
+   },
+   "きく": {
+    "l": 6,
+    "hu": "hallgat, hall, kérdez"
+   },
+   "いう": {
+    "l": 17,
+    "hu": "mond"
+   },
+   "よる": {
+    "l": 4,
+    "hu": "este, éjjel"
+   },
+   "ねる": {
+    "l": 6,
+    "hu": "alszik, lefekszik"
+   },
+   "まえ": {
+    "l": 3,
+    "hu": "előtt"
+   },
+   "にっき": {
+    "l": 6,
+    "hu": "napló"
+   },
+   "かく": {
+    "l": 6,
+    "hu": "ír / rajzol"
+   },
+   "わかる": {
+    "l": 8,
+    "hu": "ért, tud"
+   },
+   "あした": {
+    "l": 4,
+    "hu": "holnap"
+   },
+   "なか": {
+    "l": 3,
+    "hu": "bent, belül"
+   }
+  },
+  "senses": {
+   "*": {
+    "いる": {
+     "l": 3,
+     "hu": "van, létezik (élőlény)"
+    },
+    "おじいさん": {
+     "l": 13,
+     "hu": "nagypapa (másé)",
+     "here": "idős bácsi"
+    }
+   }
+  }
+ },
+ "notes": {
+  "c1/p3": [
+   {
+    "title": "～から～まで: mettől meddig",
+    "text": "A から a kezdetet, a まで a végét jelöli, időnél és helynél is. A két rész után egyszerűen です áll: a japán itt nem használ külön „tart” igét.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "l4",
+      "point": 6,
+      "title": "～から ～まで"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "ぎんこうは くじから さんじまでです。",
+      "hu": "A bank kilenctől háromig van nyitva.",
+      "src": {
+       "unit": "l4",
+       "point": 6,
+       "i": 0
+      }
+     }
+    ]
+   }
+  ],
+  "c1/p4": [
+   {
+    "title": "～てから: miután",
+    "text": "A て-alak után álló から azt mondja: előbb ez, csak utána a következő. じゅぎょうが おわってから: miután véget ért az óra. Az első bekezdésben a です után álló から más: ott okot jelöl (とおいですから: mert messze van).",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "l10",
+      "point": 5,
+      "title": "～てから"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "宿題[しゅくだい]をしてから、遊[あそ]びます。",
+      "hu": "Miután megcsináltam a leckét, játszom.",
+      "src": {
+       "unit": "l10",
+       "point": 5,
+       "i": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "questions": {
+  "c1": [
+   {
+    "p": "p2",
+    "q": "Kivel van a fehér kutya reggelente a parkban?",
+    "a": [
+     "Egy idős bácsival.",
+     "Egy gimnazistával.",
+     "Az elbeszélő barátjával."
+    ],
+    "why": "A szöveg szerint 「おじいさんと白[しろ]いいぬがいっしょにさんぽしています」: egy idős bácsi és a fehér kutya együtt sétál. Az elbeszélő ezt a busz ablakából látja."
+   },
+   {
+    "p": "p3",
+    "q": "Mit mond az elbeszélő az angolról?",
+    "a": [
+     "Ez a kedvence, de még nem megy jól.",
+     "Ebben a legjobb az egész osztályban.",
+     "Könnyű neki, de nem szereti."
+    ],
+    "why": "A 「えいごがいちばんすきです」 azt jelenti, hogy az angolt szereti a legjobban, a 「まだへたです」 pedig azt, hogy még nem ügyes benne."
+   },
+   {
+    "p": "p4",
+    "q": "Mit kérdezett az elbeszélő a bácsitól?",
+    "a": [
+     "Hogy mi a kutya neve.",
+     "Hogy hány éves a kutya.",
+     "Hogy megsimogathatja-e a kutyát."
+    ],
+    "why": "Ezt kérdezte: 「名前[なまえ]は何[なん]ですか。」. A válasz a kutya neve volt: 「ゆきですよ。」."
+   },
+   {
+    "p": "p5",
+    "q": "Mit tervez az elbeszélő másnapra?",
+    "a": [
+     "A buszból köszön a kutyának.",
+     "Iskola után megint a parkba megy.",
+     "A bácsival együtt sétáltatja a kutyát."
+    ],
+    "why": "A naplóban ez áll: 「あした、バスの中[なか]から『おはよう、ゆき』といいます。」. Vagyis holnap a buszból köszön neki."
+   }
+  ]
+ }
+}

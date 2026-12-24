@@ -1,7 +1,7 @@
 # Olvasmányok 2.0: a tanulói integráció terve és megvalósítása
 
-**Állapot (2026-12-24): a jóváhagyott rész elkészült a fejlesztői ágon, kiadás nem történt.** A könyvtárban 15 szöveg van: a hat
-lektorált és a kilenc új N4-es és N3-as. A három új N5-ös szöveg nincs benne. Az 1–8. pont a 2026-12-23-i terv, ahogy jóváhagyásra
+**Állapot (2026-12-24): a jóváhagyott rész elkészült a fejlesztői ágon, kiadás nem történt.** A könyvtárban 18 szöveg van: a hat
+lektorált és a tizenkét új. A három új N5-ös szöveg utolsóként, a felhasználó külön jóváhagyásával került be. Az 1–8. pont a 2026-12-23-i terv, ahogy jóváhagyásra
 került; ami a megvalósításban másképp lett, az a 9. pontban áll. A `main` (`162edd9`) és a kiadott app változatlan. A szövegek állapota: [OLVASMANYOK-AUDIT.md](OLVASMANYOK-AUDIT.md), a fedettség szabályai:
 [OLVASMANYOK-2.md](OLVASMANYOK-2.md) 7. pont.
 
@@ -196,12 +196,15 @@ Ha az I1-re „csak kilenc” a válasz, a terv ugyanaz, 18 helyett 15 szövegge
 | 3 | `cc5c9cc` | szólista az indexben, `coverage.js`, állapotcímke a szólapon |
 | 4 | `831e143` | könyvtár: szintcsoportok, N3 szűrő, becsült idő, ismert szavak aránya, Lektorálatlan |
 | 5 | `a9649af` | az olvasó fejléce, Ismeretlen szavak jelölése |
-| 6 | ez a commit | a kilenc szöveg bekötése, tesztek, leírások |
+| 6 | `fe75565` | a kilenc N4-es és N3-as szöveg bekötése, tesztek, leírások |
+| 7 | `c6d69a8` | a három N5-ös szöveg második javítása, a Szavak listában is „Itt:” pontosítás |
+| 8 | ez a commit | a három N5-ös szöveg bekötése: 18 szöveg, hat szintenként |
 
 ### Ami a tervtől eltér
 
-- **15 szöveg, nem 18.** Az alcím „15 szöveg · N5, N4 és N3”. A három N5-ös forrása az `olvasmanyok-2/src/`-ben maradt; teszt őrzi,
-  hogy sem az indexben, sem a `reading/`, sem a `reading-src/` mappában nincsenek.
+- **Két lépésben lett 18 szöveg.** Előbb a kilenc N4-es és N3-as került be, a három N5-ös a második javítása után, külön commitban.
+- **Sorrend:** szintenként elöl a lektorált szövegek állnak, utánuk az újak. Az „Olvasás” gomb így a három lektorált N5-ös után az új
+  N5-ösöket ajánlja, és csak utánuk az N4-et.
 - **A szólap állapotcímkéje** a 3. commitba került, mert a fedettség moduljára épül.
 - **A lenyitott mondat** más lett: „Megtanult szavaid a szövegben: 148 szóból 93, a különböző szavakat egyszer számolva 111 szóból 76. A
   nevek, a számok és a nyelvtani elemek nem számítanak bele, és a százalék a nyelvtan ismeretét nem méri.” Így megmondja azt is,
@@ -209,11 +212,13 @@ Ha az I1-re „csak kilenc” a válasz, a terv ugyanaz, 18 helyett 15 szövegge
 - **Megtanult szó nélkül** az olvasóban sincs sem százalék, sem jelölés: minden szó jelölve lenne, ami nem segít.
 - **A szűrt szint üzenete.** Ha egy szint minden szövege elolvasott, a mondat arról a szintről szól. Korábban ilyenkor is az összes
   szövegről szólt, ami nem volt igaz.
-- **Méret:** a kilenc új JSON 205 KB (tömörítve 60), a `reading_index.js` 3,7-ről 23,7 KB (tömörítve 1,8-ról 7,8).
+- **Méret:** a kilenc N4-es és N3-as JSON 205 KB (tömörítve 60), a három N5-ös 31 KB (tömörítve 8); a `reading_index.js` 3,7-ről
+  26,6 KB (tömörítve 1,8-ról 8,4).
 
 ### Ami nem változott
 
-A hat lektorált szöveg forrása, JSON-ja, indexsora és szólistája betűre ugyanaz az integráció előtt és után. (A `main`-hez képest
+A hat lektorált szöveg forrása, JSON-ja, indexsora és szólistája betűre ugyanaz az integráció előtt és után; a kilenc N4-es és N3-as
+szövegé is a három N5-ös bekötésekor. (A `main`-hez képest
 háromban van egy korábbi, 2026-12-22-i javítás, `f5dc71d`: a 今 és a 日 szómagyarázata; a szövegük ott sem változott.) A `js/srs/`, a
 `js/core/merge.js`, a `js/reading/attempts.js`, a leckék és a `pilot-v178/` fájljaihoz nem nyúltunk. Új tárolt adat egyetlen, az
 eszközön maradó kapcsoló állása (`mark`).
@@ -222,4 +227,4 @@ eszközön maradó kapcsoló állása (`mark`).
 
 - A becsült idő tempója feltételezés, nem mérés.
 - A százalék és a jelölés a megtanultnak számító kártyákból dolgozik; azt, hogy a tanuló tényleg érti-e a szöveget, nem méri.
-- A kilenc új szöveg lektorálatlan: a természetes megfogalmazást anyanyelvi lektor nem ellenőrizte.
+- A tizenkét új szöveg lektorálatlan: a természetes megfogalmazást anyanyelvi lektor nem ellenőrizte.

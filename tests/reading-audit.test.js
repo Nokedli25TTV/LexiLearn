@@ -10,8 +10,8 @@ import { ALL_WORDS } from '../tools/reading-lib.mjs';
 import { coverage } from '../tools/vocab-coverage.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-// A három N5-ös az olvasmanyok-2/src mappában várja a jóváhagyást, a kilenc N4-es és N3-as 2026-12-24 óta a könyvtárban van
-const items = [...readSources(path.join(ROOT, 'olvasmanyok-2/src')), ...readSources().filter(x => x.t.format === 2)];
+// A tizenkét új szöveg 2026-12-24 óta mind a könyvtárban van
+const items = readSources().filter(x => x.t.format === 2);
 const doc = readFileSync(path.join(ROOT, 'docs/OLVASMANYOK-AUDIT.md'), 'utf8');
 const TYPE = { story: 'történet', article: 'ismertető', diary: 'napló', news: 'fiktív hír', dialogue: 'párbeszéd', serial: 'folytatásos' };
 const every = new Set(ALL_WORDS.map(w => cardId(w.kana)));

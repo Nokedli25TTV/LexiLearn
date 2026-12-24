@@ -526,9 +526,8 @@ mérő `#re-count`, a hibák címe, a gombok). A Kezdőlap, a Modulok kártyája
 ### Olvasmányok (V13.176)
 
 A bővítés (N3 szint, személyes szókincsfedettség, új szövegek) terve és állása: `docs/OLVASMANYOK-2.md`, a tanulói
-integráció: `docs/OLVASMANYOK-INTEGRACIO.md`; lásd lent az Olvasmányok 2.0 részt. A könyvtárban 15 szöveg van: a hat
-lektorált és kilenc új (három N4, hat N3), ez utóbbiak lektorálatlanok. A három új N5-ös szöveg az `olvasmanyok-2/src/`
-mappában, a könyvtáron kívül várja a végleges tartalmi jóváhagyást.
+integráció: `docs/OLVASMANYOK-INTEGRACIO.md`; lásd lent az Olvasmányok 2.0 részt. A könyvtárban 18 szöveg van: a hat
+lektorált és tizenkét új (három N5, három N4, hat N3), ez utóbbiak lektorálatlanok.
 
 A japán nyelv hatodik területe (`MODES` nem tartalmazza, a `LANG_AREAS.japanese` igen; a fejlécben „Olvasás”, a
 terület oldalán „Olvasmányok”). Olvasmányok módban (`body.mode-reading`) a Kezdőlap a könyvtár (`#reading-home`), a
@@ -664,7 +663,7 @@ között); böngészőben a 3g csoport, offline a 4. kör.
 
 **Szövegek.** Az új szövegek forrása `@format 2` sorral jelzi az új formátumot (témakör, eredet, lektoráltság, nevek,
 nyelvtani elemek, szókártya-döntések, állandó furigana, válaszmagyarázat): `docs/OLVASMANYOK-2.md` 6. pont. A hat lektorált
-szöveg forrása, JSON-ja és indexsora betűre változatlan. Új szöveg előbb az `olvasmanyok-2/src/`-be kerül, onnan a
+szöveg forrása, JSON-ja és indexsora betűre változatlan. Új szöveg előbb az `olvasmanyok-2/src/`-be kerül (a mappa most üres, ezért nincs a repóban), onnan a
 `node tools/build-reading.mjs --check olvasmanyok-2/src` ellenőrzi; jóváhagyás után `git mv` a `reading-src/`-be, és
 `node tools/build-reading.mjs`.
 
@@ -680,8 +679,8 @@ nem szinkronizál. Egyezése a `tools/vocab-coverage.mjs`-sel teszttel védett.
 **Lektorálatlan.** Egyetlen forrása a szöveg `@review` sora (az indexben `review: 'none'`). Lektorálás után ezt az egy sort kell
 átírni és újraépíteni; a hat régi szövegben nincs ilyen mező.
 
-**Tesztek.** `tests/reading-n4-new.test.js`, `tests/reading-n3-new.test.js` (a könyvtár kilenc új szövege: ujjlenyomat,
-szókártyák, fedettség, megjelenítés), `tests/reading-n5-new.test.js` (a három be nem kötött: nincsenek a könyvtárban),
+**Tesztek.** `tests/reading-n5-new.test.js`, `tests/reading-n4-new.test.js`, `tests/reading-n3-new.test.js` (a könyvtár
+tizenkét új szövege: ujjlenyomat, szókártyák, fedettség, megjelenítés),
 `tests/reading-audit.test.js` (a `docs/OLVASMANYOK-AUDIT.md` táblái a forrásból), `tests/reading-format2.test.js` (az ellenőrző
 szabályai), `tests/reading-library.test.js` (a könyvtár képernyője), `tests/reading-library-coverage.test.js` (az app fedettsége az
 eszközével és egy külön számlálással összevetve), `tests/reading-reader-head.test.js` (fejléc, jelölés),

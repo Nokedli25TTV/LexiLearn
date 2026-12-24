@@ -8,9 +8,9 @@
 // végére három kulcsot ír; ezek nélkül a JSON betűre a jóváhagyott. Itt ellenőrizzük a réteg jóváhagyott tartalmát
 // (17 jelentésválasztás 18 előfordulásra, 7 megjegyzés, 27 kérdés), hogy minden koppintható szónak van jelentése, és
 // hogy az ellenőrzés jelzi a réteg hibáit (mutációs próba).
-// Olvasmányok 2.0 (2026-12-24): a könyvtár kilenc új, lektorálatlan szöveggel bővült (három N4, hat N3). A hat lektorált
-// szöveg rögzített értékei változatlanok (SIX); a teljes könyvtár külön sorban áll (library), az új szövegek saját próbái:
-// tests/reading-n4-new.test.js és tests/reading-n3-new.test.js.
+// Olvasmányok 2.0 (2026-12-24): a könyvtár tizenkét új, lektorálatlan szöveggel bővült (három N5, három N4, hat N3). A hat
+// lektorált szöveg rögzített értékei változatlanok (SIX); a teljes könyvtár külön sorban áll (library), az új szövegek saját
+// próbái: tests/reading-n5-new.test.js, tests/reading-n4-new.test.js és tests/reading-n3-new.test.js.
 import { describe, expect, it } from 'vitest';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -28,7 +28,9 @@ const sha = text => createHash('sha256').update(text).digest('hex');
 const library = readSources();
 // A hat lektorált szöveg: az itteni rögzített értékek rájuk vonatkoznak
 const SIX = ['n5-ame-no-hi', 'n5-pan-no-mise', 'n5-atarashii-tomodachi', 'n4-densha-no-tegami', 'n4-toshokan-yoru', 'n4-yama-no-ue-no-mise'];
-const NINE = ['n4-hajimete-no-arubaito', 'n4-nihon-no-shokuji', 'n4-ryokou-no-shippai', 'n3-nihon-no-hatarakikata', 'n3-sns-to-wakamono', 'n3-machi-no-mirai', 'n3-kankouchi-no-henka', 'n3-ai-to-watashitachi', 'n3-chiisana-ketsudan'];
+const TWELVE = ['n5-watashi-no-ichinichi', 'n5-nihon-no-konbini', 'n5-shuumatsu-umi-e', 'n4-hajimete-no-arubaito', 'n4-nihon-no-shokuji', 'n4-ryokou-no-shippai', 'n3-nihon-no-hatarakikata', 'n3-sns-to-wakamono', 'n3-machi-no-mirai', 'n3-kankouchi-no-henka', 'n3-ai-to-watashitachi', 'n3-chiisana-ketsudan'];
+// Az index szintenként, azon belül a forrás sorszáma szerint áll: minden szinten elöl a lektoráltak
+const ORDER = [...SIX.slice(0, 3), ...TWELVE.slice(0, 3), ...SIX.slice(3), ...TWELVE.slice(3)];
 const items = library.filter(x => SIX.includes(x.t.id));
 const ctx = {}; vm.createContext(ctx);
 vm.runInContext(readFileSync(INDEX_FILE, 'utf8') + '\nthis.READING_INDEX = READING_INDEX;', ctx);
@@ -89,18 +91,18 @@ const EXTRA_KEYS = ['vocab', 'notes', 'questions'];
 const stripExtra = text => { const t = JSON.parse(text); for (const k of EXTRA_KEYS) delete t[k]; return jsonText(t); };
 
 describe('olvasmányok: a szövegek', () => {
-  it('a könyvtár: elöl a hat lektorált, utána a kilenc új szöveg; a források, a JSON-ok és az index ugyanaz a tizenöt', () => {
-    expect(library.map(x => x.t.id)).toEqual([...SIX, ...NINE]);
-    expect(INDEX.map(m => m.id)).toEqual([...SIX, ...NINE]);
-    expect(readdirSync(path.join(ROOT, 'reading')).filter(f => f.endsWith('.json')).sort()).toEqual([...SIX, ...NINE].map(id => `${id}.json`).sort());
+  it('a könyvtár: szintenként elöl a lektorált, utána az új szövegek; a források, a JSON-ok és az index ugyanaz a tizennyolc', () => {
+    expect(library.map(x => x.t.id)).toEqual(ORDER);
+    expect(INDEX.map(m => m.id)).toEqual(ORDER);
+    expect(readdirSync(path.join(ROOT, 'reading')).filter(f => f.endsWith('.json')).sort()).toEqual(ORDER.map(id => `${id}.json`).sort());
     const files = dir => readdirSync(path.join(ROOT, dir)).filter(f => f.endsWith('.txt')).sort();
-    expect(files('reading-src')).toHaveLength(15);
+    expect(files('reading-src')).toHaveLength(18);
     expect(files('reading-src/extra')).toEqual(files('reading-src'));
   });
 
-  it('a lektoráltság: a hat régi szövegen nincs jelölés, a kilenc új mind lektorálatlan (review: none)', () => {
-    expect(INDEX.filter(m => 'review' in m).map(m => [m.id, m.review])).toEqual(NINE.map(id => [id, 'none']));
-    expect(library.filter(x => 'review' in x.t).map(x => [x.t.id, x.t.review])).toEqual(NINE.map(id => [id, 'none']));
+  it('a lektoráltság: a hat régi szövegen nincs jelölés, a tizenkét új mind lektorálatlan (review: none)', () => {
+    expect(INDEX.filter(m => 'review' in m).map(m => [m.id, m.review])).toEqual(TWELVE.map(id => [id, 'none']));
+    expect(library.filter(x => 'review' in x.t).map(x => [x.t.id, x.t.review])).toEqual(TWELVE.map(id => [id, 'none']));
   });
 
   it('a hat lektorált szöveg: három N5 és három N4, mindhárom műfajjal; az azonosítók egyediek', () => {
@@ -339,9 +341,9 @@ describe('olvasmányok: a kiegészítő réteg ellenőrzése jelzi a hibákat (V
   const baseText = name => textJson(parseNote(src(name)));
   const extra = name => parseExtra(src(`extra/${name}`));
   const run = (name, fn) => { const t = baseText(name); const x = extra(name); return extraJson(t, fn(x, t) || x).errors; };
-  it('a változatlan réteg hibátlan (a könyvtár mind a tizenöt szövege)', () => {
+  it('a változatlan réteg hibátlan (a könyvtár mind a tizennyolc szövege)', () => {
     const files = readdirSync(path.join(ROOT, 'reading-src/extra'));
-    expect(files).toHaveLength(15);
+    expect(files).toHaveLength(18);
     for (const f of files) expect(run(f, () => {}), f).toEqual([]);
   });
   const ame = '1-n5-ame.txt', tomo = '3-n5-tomo.txt', tosho = '5-n4-tosho.txt';

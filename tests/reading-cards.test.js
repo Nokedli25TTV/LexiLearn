@@ -4,8 +4,8 @@
 //  - kézzel kiszámolt fedettség a próbaszövegen (tests/fixtures/reading-2) többféle szókinccsel;
 //  - a partikula, a szám és a név nem számít; kerekítés lefelé; kártya nélkül mindig ismeretlen;
 //  - azonos kana, más szó: a 居間 (nappali), a 火 (tűz) és a többi más szó kártyája nem tesz ismertté semmit;
-//  - a hat lektorált szöveg számai a tervben rögzített értékek (mintatanulók leckék szerint); a kilenc új szövegéi a
-//    jegyzőkönyvekben (reading-n4-new, reading-n3-new), itt csak az, hogy minden szavuknak van fajtája.
+//  - a hat lektorált szöveg számai a tervben rögzített értékek (mintatanulók leckék szerint); a tizenkét új szövegéi a
+//    jegyzőkönyvekben (reading-n5-new, reading-n4-new, reading-n3-new), itt csak az, hogy minden szavuknak van fajtája.
 import { describe, expect, it } from 'vitest';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -105,9 +105,9 @@ describe('a hat lektorált szöveg', () => {
     expect(OLD.reduce((s, { t }) => s + wordKinds(t).length, 0)).toBe(948);
   });
 
-  it('a kilenc új szöveg minden szava besorolt: kártya, szómagyarázat, név, szám vagy nyelvtani elem; kártya nélküli, magyarázatlan szó nincs', () => {
+  it('a tizenkét új szöveg minden szava besorolt: kártya, szómagyarázat, név, szám vagy nyelvtani elem; kártya nélküli, magyarázatlan szó nincs', () => {
     const fresh = LIBRARY.filter(x => x.t.format === 2);
-    expect(fresh).toHaveLength(9);
+    expect(fresh).toHaveLength(12);
     for (const { t, check } of fresh) {
       const w = wordKinds(t);
       expect(w.length, t.id).toBe(check.words);

@@ -49,14 +49,14 @@ it('Olvasmányok: könyvtár, olvasó, nézetek, fordítás, fejezetek, Elolvast
   expect(doc.body.dataset.screen).toBe('home');
   globalThis.fetch = realFetch;
 
-  // Könyvtár: tizenöt szöveg (a hat lektorált és a kilenc új), az első olvasatlan a CTA; szint szerinti szűrés, ismeretlen
-  // szint nem kerül be. A Lektorálatlan pontosan a kilenc új szövegen áll, a be nem kötött N5-ösök nincsenek itt.
+  // Könyvtár: tizennyolc szöveg (a hat lektorált és a tizenkét új), szintenként elöl a lektoráltak; az első olvasatlan a CTA;
+  // szint szerinti szűrés, ismeretlen szint nem kerül be. A Lektorálatlan pontosan a tizenkét új szövegen áll.
   const rows = () => [...doc.querySelectorAll('#reading-home .rd-row')];
   const reviewed = ['n5-ame-no-hi', 'n5-pan-no-mise', 'n5-atarashii-tomodachi', 'n4-densha-no-tegami', 'n4-toshokan-yoru', 'n4-yama-no-ue-no-mise'];
-  const unreviewed = ['n4-hajimete-no-arubaito', 'n4-nihon-no-shokuji', 'n4-ryokou-no-shippai', 'n3-nihon-no-hatarakikata', 'n3-sns-to-wakamono', 'n3-machi-no-mirai', 'n3-kankouchi-no-henka', 'n3-ai-to-watashitachi', 'n3-chiisana-ketsudan'];
-  expect(rows().map(r => r.dataset.text)).toEqual([...reviewed, ...unreviewed]);
+  const unreviewed = ['n5-watashi-no-ichinichi', 'n5-nihon-no-konbini', 'n5-shuumatsu-umi-e', 'n4-hajimete-no-arubaito', 'n4-nihon-no-shokuji', 'n4-ryokou-no-shippai', 'n3-nihon-no-hatarakikata', 'n3-sns-to-wakamono', 'n3-machi-no-mirai', 'n3-kankouchi-no-henka', 'n3-ai-to-watashitachi', 'n3-chiisana-ketsudan'];
+  expect(rows().map(r => r.dataset.text)).toEqual([...reviewed.slice(0, 3), ...unreviewed.slice(0, 3), ...reviewed.slice(3), ...unreviewed.slice(3)]);
   expect(rows().filter(r => text(r).includes('Lektorálatlan')).map(r => r.dataset.text)).toEqual(unreviewed);
-  expect([...doc.querySelectorAll('#reading-home .rd-group-title')].map(text)).toEqual(['N5 3 szöveg', 'N4 6 szöveg', 'N3 6 szöveg']);
+  expect([...doc.querySelectorAll('#reading-home .rd-group-title')].map(text)).toEqual(['N5 6 szöveg', 'N4 6 szöveg', 'N3 6 szöveg']);
   expect(text(rows()[0])).toContain('雨の日');
   expect(text(rows()[0])).toContain('Esős nap');
   expect(text(rows()[0])).toContain('Történet · kb. 3 perc'); // Olvasmányok 2.0: a szint a csoport címében, a hossz időben
@@ -138,8 +138,8 @@ it('Olvasmányok: könyvtár, olvasó, nézetek, fordítás, fejezetek, Elolvast
   // Statisztika: KPI-k, szintenként, legutóbb olvasott
   api.showScreen('stats');
   const kpis = [...doc.querySelectorAll('#reading-stats .kpi')].map(k => [text(k.querySelector('.kpi-label')), text(k.querySelector('.kpi-value'))]);
-  expect(kpis).toEqual([['Elolvasva', '1/ 15'], ['Folyamatban', '0'], ['Elolvasott szavak', '334']]);
-  expect(text(doc.querySelector('#reading-stats'))).toContain('0 / 3 szöveg elolvasva');
+  expect(kpis).toEqual([['Elolvasva', '1/ 18'], ['Folyamatban', '0'], ['Elolvasott szavak', '334']]);
+  expect(text(doc.querySelector('#reading-stats'))).toContain('0 / 6 szöveg elolvasva');
   expect(text(doc.querySelector('#reading-stats'))).toContain('1 / 6 szöveg elolvasva');
   expect(text(doc.querySelector('#reading-stats .rd-list'))).toContain('Kis bolt a hegy tetején');
 
@@ -165,7 +165,7 @@ it('Olvasmányok: könyvtár, olvasó, nézetek, fordítás, fejezetek, Elolvast
   expect(api.textState('n4-jovobeli-szoveg')).toBeNull();
   expect(api.resumeTarget()).toBe('n4-yama-no-ue-no-mise'); // a legutóbb olvasott félbehagyott
   api.renderReadingHome();
-  expect(rows()).toHaveLength(15);
+  expect(rows()).toHaveLength(18);
   expect(text(doc.querySelector('#reading-home .rd-cta'))).toContain('Kis bolt a hegy tetején');
   await api.openReading('n5-ame-no-hi');
   expect(doc.querySelector('#rd-c1-p1')).not.toBeNull();
@@ -183,9 +183,9 @@ it('Olvasmányok: könyvtár, olvasó, nézetek, fordítás, fejezetek, Elolvast
   win.appData.japanese.practiceOptions.reading = { iq: false };
   expect(api.readingOpts().iq).toBe(false);
   win.appData.japanese.globalStats.reading = 'sérült';
-  expect(api.readingSummary()).toMatchObject({ total: 15, done: 0, progress: 0 });
+  expect(api.readingSummary()).toMatchObject({ total: 18, done: 0, progress: 0 });
   api.renderReadingHome();
-  expect(rows()).toHaveLength(15);
+  expect(rows()).toHaveLength(18);
 
   // A konzisztencia, a napi napló és a szavak érintetlenek
   expect(JSON.stringify(ja().globalStats.studyDays || {})).toBe(studyBefore);

@@ -2,11 +2,10 @@
 
 **Állapot (2026-12-24):** a tartalmi irány és a D1–D5 döntés jóváhagyva (8. pont). A 2. fázis mindhárom adagja elkészült a
 fejlesztői ágon: az ellenőrző bővítése, három N5-ös, három N4-es és hat N3-as szöveg. A 3–5. fázis (tanulói integráció) a
-felhasználó 2026-12-24-i jóváhagyásával elkészült: a kilenc N4-es és N3-as szöveg a könyvtárban van (15 szöveg), a három N5-ös
-nincs. Kiadás nem történt, arról külön döntés kell. Mind a 12 új szöveg lektorálatlan. Átnézési jegyzőkönyvek: [OLVASMANYOK-ATNEZES-N5.md](OLVASMANYOK-ATNEZES-N5.md),
-[OLVASMANYOK-ATNEZES-N4.md](OLVASMANYOK-ATNEZES-N4.md), [OLVASMANYOK-ATNEZES-N3.md](OLVASMANYOK-ATNEZES-N3.md). Az N5-ös szövegek
-technikai része elfogadva, két hibájuk 2026-12-24-én javítva ([OLVASMANYOK-N5-JAVITAS.md](OLVASMANYOK-N5-JAVITAS.md)), a végleges
-tartalmi jóváhagyásuk nyitott. Az N4-es adag fejlesztési szinten elfogadva, négy kért
+felhasználó 2026-12-24-i jóváhagyásával elkészült: előbb a kilenc N4-es és N3-as, a második N5-ös javítás után a három N5-ös szöveg is
+a könyvtárba került, így 18 szöveg van benne. Kiadás nem történt, arról külön döntés kell. Mind a 12 új szöveg lektorálatlan. Átnézési jegyzőkönyvek: [OLVASMANYOK-ATNEZES-N5.md](OLVASMANYOK-ATNEZES-N5.md),
+[OLVASMANYOK-ATNEZES-N4.md](OLVASMANYOK-ATNEZES-N4.md), [OLVASMANYOK-ATNEZES-N3.md](OLVASMANYOK-ATNEZES-N3.md). Az N5-ös adag
+könyvtárba helyezését a felhasználó 2026-12-24-én, két javítási kör után engedélyezte ([OLVASMANYOK-N5-JAVITAS.md](OLVASMANYOK-N5-JAVITAS.md)). Az N4-es adag fejlesztési szinten elfogadva, négy kért
 pontosítással (a jegyzőkönyvben). A lektorálás mind a 12-nél hátravan, de a fejlesztés nem vár rá. A 12 szöveg összesített
 ellenőrzése és a nyitott pontok: [OLVASMANYOK-AUDIT.md](OLVASMANYOK-AUDIT.md). A 3–5. fázis technikai terve és a
 megvalósítása: [OLVASMANYOK-INTEGRACIO.md](OLVASMANYOK-INTEGRACIO.md).
@@ -364,7 +363,7 @@ Mind az öt ajánlás jóváhagyva 2026-12-23-án, ezekkel a pontosításokkal:
 | 5. | könyvtár és olvasó: idő, százalék, jelölés, N3 (kész; témakör szerinti szűrő nem készült, a szintcsoportok mellett nem kell) | mobilon és asztalon, sötét és világos témában ellenőrizve |
 | 6. | teljes regresszió | egységteszt, böngészős, offline és biztonsági próba zöld, a CI is |
 
-A 2. fázis szövegei előbb a megjelent hattól külön készültek, az N4-es és N3-as kilenc az 5. fázissal került a könyvtárba. Állandó tesztek a régi részekre: a hat szöveg és a kérdéseik kivonata változatlan; a mentett olvasási
+A 2. fázis szövegei előbb a megjelent hattól külön készültek, az 5. fázissal kerültek a könyvtárba (az N4-es és N3-as kilenc előbb, a három N5-ös a jóváhagyásuk után). Állandó tesztek a régi részekre: a hat szöveg és a kérdéseik kivonata változatlan; a mentett olvasási
 haladás megmarad; a leckék olvasórésze és a `js/srs/` fájljai nem változnak.
 
 A spanyol az Olvasmányok 2.0 lezárása után következik.

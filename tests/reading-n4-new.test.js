@@ -18,7 +18,7 @@ import { kanaText, kanjiText } from '../js/reading/text.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = f => readFileSync(path.join(ROOT, f), 'utf8');
-const all = readSources().filter(x => x.t.format === 2); // a könyvtár kilenc új szövege
+const all = readSources().filter(x => x.t.format === 2); // a könyvtár tizenkét új szövege
 const items = all.filter(x => x.t.id.startsWith('n4-'));
 const DOC = read('docs/OLVASMANYOK-ATNEZES-N4.md');
 const JOB = 'n4-hajimete-no-arubaito', MEAL = 'n4-nihon-no-shokuji', TRIP = 'n4-ryokou-no-shippai';
@@ -47,7 +47,7 @@ describe('a három szöveg', () => {
   it('a könyvtárban van: az indexben lektorálatlan jelöléssel, a reading/ mappában a forrásból épített JSON-nal; az előtöltésben nincs', () => {
     const ctx = {}; vm.createContext(ctx);
     vm.runInContext(read('reading_index.js') + '\nthis.I = READING_INDEX;', ctx);
-    expect(ctx.I.length).toBe(15);
+    expect(ctx.I.length).toBe(18);
     for (const { t, text: json } of items) {
       expect(ctx.I.filter(x => x.id === t.id).map(x => [x.jlpt, x.review])).toEqual([['N4', 'none']]);
       expect(read(`reading/${t.id}.json`), t.id).toBe(json);
@@ -102,9 +102,9 @@ describe('az appban', () => {
   }, 30000);
   const open = async id => { win.setMode('reading'); await win.openReading(id); };
 
-  it('a könyvtár tizenöt szövege között; megnyitva a teljes szöveg, kandzsival és kanával, a végén minden kérdés', async () => {
+  it('a könyvtár tizennyolc szövege között; megnyitva a teljes szöveg, kandzsival és kanával, a végén minden kérdés', async () => {
     win.setMode('reading');
-    expect(document.querySelectorAll('#reading-home .rd-row').length).toBe(15);
+    expect(document.querySelectorAll('#reading-home .rd-row').length).toBe(18);
     for (const { t } of items) {
       await open(t.id);
       for (const p of t.chapters[0].paras) {
