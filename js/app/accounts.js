@@ -39,6 +39,16 @@ async function firstRecord(user, restored) {
   if (!owner && meta?.lastSyncAt) await setSharedPart({ words: await localforage.getItem(KEY.words), stats: await localforage.getItem(KEY.stats) }, '');
   return { active: '', owner, accounts: [], declined: {} };
 }
+// A gazda csak a közös csoportot egyeztethette a felhővel: a többi nyelvből itt most kezdődik (vagy a bejelentkezés visszajelzése előtt
+// kezdődött) minden, tehát külön szerzett haladás, az első szinkron ezt is összeadja a másik eszközével
+async function markExtraGroups() {
+  for (const name of openGroupNames().filter(n => n !== 'core')) {
+    const store = stores[name];
+    if (store.cloudMarks().words) continue;
+    store.markFresh();
+    if (await worthSaving(name) && !(await store.saveLocal('words', 'stats'))) throw new Error('A mentés nem sikerült');
+  }
+}
 
 /* ── Váltás ──────────────────────────────────────────────── */
 let channel = null;
@@ -94,7 +104,9 @@ async function settleAccount(user, { restored = false } = {}) {
     }
     return await withLock(LOCK, async () => {
       if (mine !== turn) return no;
-      const rec = { accounts: [], declined: {}, ...(await load()) };
+      const stored = await readProfiles();
+      const rec = { accounts: [], declined: {}, ...(stored || await firstRecord(user, restored)) };
+      if (!stored && rec.owner) await markExtraGroups();
       if (!user) return finish({ ...rec, active: guestSlot(rec) });
       const { uid } = user;
       rec.labels = { ...rec.labels, [uid]: user.email || user.displayName || '' };
