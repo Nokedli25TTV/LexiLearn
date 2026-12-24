@@ -1,13 +1,14 @@
 // LexiLearn – tools/build-es.mjs
 // A spanyol szókártyák adatfájlja. Csak akkor ír, ha az ellenőrzés hibátlan.
 //
-//   node tools/build-es.mjs            es-src/ → es/words.json és js/spanish/index.js
+//   node tools/build-es.mjs            es-src/ → es/words.json, es/verbs.json és js/spanish/index.js
 //   node tools/build-es.mjs --check    csak ellenőriz, nem ír
 // A docs/SPANYOL-ATNEZES-SZAVAK.md szótáblázatát is frissíti, így az átnézési példány mindig a kész adatot mutatja.
 //
 // Forrás: es-src/words/wNN.json (egy hét 72 szava, leckénként 12), es-src/topics.json (a témakörök neve) és es-src/small-words.json: a példamondatok funkciószavai
 // (function, a leckével, amelytől szerepelhetnek), a nyelvtani leckéből a szó kártyája előtt ismert alakok (grammar), a tulajdonnevek
 // (names), és a gyakori szavak, amelyek egy tanult szótól egy betűben térnek el (similar): ezeket a válaszellenőrzés nem veszi elírásnak.
+// es-src/verbs.json: az igék ragozási adatai (js/spanish/conjugate.js írja le a mezőket). Az appba csak a már szókártyával bíró igék kerülnek.
 // A kész szó mezői: docs/SPANYOL-SPECIFIKACIO.md, 8. pont. A base, az ipa, a diff és a review mezőt az építő teszi hozzá.
 // A js/spanish/index.js a tartalom kivonata: ebből tudja az app és a service worker, hogy új változat kell.
 import { createHash } from 'node:crypto';
@@ -15,11 +16,13 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { REGION_IN, editDistance, spanishForms, spanishText } from '../js/core/answer.js';
+import { PERSONS, conjugate } from '../js/spanish/conjugate.js';
 import { spanishIpa } from './es-ipa.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'es-src');
 export const WORDS_FILE = path.join(ROOT, 'es', 'words.json');
+export const VERBS_FILE = path.join(ROOT, 'es', 'verbs.json');
 export const INDEX_FILE = path.join(ROOT, 'js', 'spanish', 'index.js');
 export const REVIEW_FILE = path.join(ROOT, 'docs', 'SPANYOL-ATNEZES-SZAVAK.md');
 
@@ -35,7 +38,7 @@ const BAD_TEXT = /[–—!]|\p{Extended_Pictographic}|\s{2}|^\s|\s$/u;
 const json = file => JSON.parse(readFileSync(file, 'utf8'));
 export function readSource(dir = SRC) {
   const weeks = readdirSync(path.join(dir, 'words')).filter(f => /^w\d\d\.json$/.test(f)).sort().map(f => json(path.join(dir, 'words', f)));
-  return { weeks, small: json(path.join(dir, 'small-words.json')), topics: json(path.join(dir, 'topics.json')) };
+  return { weeks, small: json(path.join(dir, 'small-words.json')), topics: json(path.join(dir, 'topics.json')), verbs: json(path.join(dir, 'verbs.json')) };
 }
 
 const isNoun = w => w.pos === 'n';
@@ -50,7 +53,7 @@ const plain = s => s.normalize('NFD').replace(/[\u0300-\u0302\u0304-\u036f]/g, '
 const pluralOf = s => plain(/[aeiouáéó]$/.test(s) ? `${s}s` : /z$/.test(s) ? `${s.slice(0, -1)}ces` : `${s}es`);
 
 /** Az összes szabály. Üres tömb, ha minden rendben. */
-export function checkWords({ weeks, small, topics: names }) {
+export function checkWords({ weeks, small, topics: names, verbs }) {
   const errors = [];
   const words = weeks.flatMap(w => w.words);
   const say = (w, text) => errors.push(`${w.id || w.en}: ${text}`);
@@ -116,10 +119,13 @@ export function checkWords({ weeks, small, topics: names }) {
     }
     if (w.pos === 'v') {
       if (!w.verb || (w.forms || []).length !== 6) say(w, 'az igéhez ragozási minta és hat jelen idejű alak kell');
-      if (w.verb === 'ar' && !w.irregular && (w.forms || []).length === 6) {
-        const se = /arse$/.test(w.en), stem = w.en.replace(/ar(se)?$/, '');
-        const regular = ['o', 'as', 'a', 'amos', 'áis', 'an'].map((end, i) => `${se ? `${['me', 'te', 'se', 'nos', 'os', 'se'][i]} ` : ''}${stem}${end}`);
-        if (regular.join() !== w.forms.join()) say(w, `a szabályos alakok: ${regular.join(', ')}`);
+      const verb = verbs.find(v => v.inf === w.en);
+      if (!verb) say(w, 'az ige ragozási adata hiányzik (es-src/verbs.json)');
+      else {
+        const forms = PERSONS.map(p => conjugate(verb, 'pres', p));
+        if (forms.map(f => f.form).join() !== (w.forms || []).join()) say(w, `a ragozómotor alakjai: ${forms.map(f => f.form).join(', ')}`);
+        if (forms.some(f => f.irregular) !== !!w.irregular) say(w, 'a rendhagyó jelölés nem egyezik a ragozómotoréval');
+        if (!w.irregular && w.verb !== w.en.replace(/se$/, '').slice(-2)) say(w, `a ragozási minta nem ${w.verb}`);
       }
     }
     if (['phr', 'adv'].includes(w.pos) && !w.note) say(w, 'a kifejezéshez és a határozószóhoz használati megjegyzés kell');
@@ -175,15 +181,27 @@ export function buildData({ weeks, small, topics }) {
   return { topics, words, others };
 }
 
+/** Az appba kerülő igék: amelyiknek már van szókártyája. from: a nyelvtana korábbi leckében jön, mint a kártyája (ser). pluralFrom: a többes száma csak ettől a leckétől tananyag */
+export function buildVerbs({ weeks, verbs }) {
+  const cards = new Map(weeks.flatMap(w => w.words).filter(w => w.pos === 'v').map(w => [w.en, w]));
+  const lesson = v => v.from || cards.get(v.inf).lesson;
+  return verbs.filter(v => cards.has(v.inf)).sort((a, b) => lesson(a) - lesson(b)).map(({ inf, from, ...rest }) => {
+    const card = cards.get(inf);
+    return { inf, id: card.id, hu: card.hu, lesson: from || card.lesson, ...(card.verb === 'ar' && card.lesson < AR_PLURAL_FROM ? { pluralFrom: AR_PLURAL_FROM } : {}), ...rest };
+  });
+}
+export const verbsText = verbs => `{ "verbs": [\n${verbs.map(v => JSON.stringify(v)).join(',\n')}\n] }\n`;
+
 export const wordsText = data => `{\n"topics": ${JSON.stringify(data.topics)},\n"words": [\n${data.words.map(w => JSON.stringify(w)).join(',\n')}\n],\n"others": ${JSON.stringify(data.others)}\n}\n`;
 export const hashOf = text => createHash('sha1').update(text).digest('hex').slice(0, 10);
 
-export function indexSource(data) {
-  const text = wordsText(data);
+export function indexSource(data, verbs) {
+  const text = wordsText(data), verbText = verbsText(verbs);
   const lessons = [...new Set(data.words.map(w => w.lesson))].sort((a, b) => a - b);
   return `// LexiLearn – spanish/index.js (GENERÁLT FÁJL, ne szerkeszd kézzel; előállítja: node tools/build-es.mjs)
 // A spanyol tananyag indexe: mi tölthető le, és a tartalom kivonata. A szavak igény szerint jönnek az es/words.json-ból.
 export const SPANISH_WORDS = { file: 'es/words.json', hash: '${hashOf(text)}', count: ${data.words.length}, lessons: ${lessons.length}, bytes: ${Buffer.byteLength(text)} };
+export const SPANISH_VERBS = { file: 'es/verbs.json', hash: '${hashOf(verbText)}', count: ${verbs.length} };
 `;
 }
 
@@ -205,12 +223,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   errors.forEach(e => console.log(`HIBA  ${e}`));
   console.log(`${count} szó, ${errors.length} hiba`);
   if (errors.length) process.exit(1);
-  const data = buildData(source);
+  const data = buildData(source), verbs = buildVerbs(source);
   if (!process.argv.includes('--check')) {
     [WORDS_FILE, INDEX_FILE].forEach(f => mkdirSync(path.dirname(f), { recursive: true }));
     writeFileSync(WORDS_FILE, wordsText(data));
-    writeFileSync(INDEX_FILE, indexSource(data));
+    writeFileSync(VERBS_FILE, verbsText(verbs));
+    writeFileSync(INDEX_FILE, indexSource(data, verbs));
     writeFileSync(REVIEW_FILE, withTable(readFileSync(REVIEW_FILE, 'utf8'), data));
-    console.log(`→ es/words.json (${Buffer.byteLength(wordsText(data))} bájt), js/spanish/index.js, docs/SPANYOL-ATNEZES-SZAVAK.md`);
+    console.log(`→ es/words.json (${Buffer.byteLength(wordsText(data))} bájt), es/verbs.json (${verbs.length} ige), js/spanish/index.js, docs/SPANYOL-ATNEZES-SZAVAK.md`);
   }
 }

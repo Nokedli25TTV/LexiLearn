@@ -2,7 +2,7 @@
 // tényleg megfogja a hibákat, és minden szó végigmegy a válaszellenőrzésen.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { INDEX_FILE, REVIEW_FILE, WORDS_FILE, buildData, checkWords, indexSource, readSource, withTable, wordsText } from '../tools/build-es.mjs';
+import { INDEX_FILE, REVIEW_FILE, VERBS_FILE, WORDS_FILE, buildData, buildVerbs, checkWords, indexSource, readSource, verbsText, withTable, wordsText } from '../tools/build-es.mjs';
 import { spanishIpa } from '../tools/es-ipa.mjs';
 import { checkMeaning, checkSpanish, knownMeanings, spanishLexicon } from '../js/core/answer.js';
 
@@ -13,11 +13,18 @@ const lexicon = spanishLexicon(words, others);
 describe('a forrás és a kész fájl', () => {
   it('az ellenőrző nem talál hibát, és a kész fájlok frissek (különben: node tools/build-es.mjs)', () => {
     expect(checkWords(source)).toEqual([]);
-    const data = buildData(source);
+    const data = buildData(source), verbs = buildVerbs(source);
     expect(readFileSync(WORDS_FILE, 'utf8')).toBe(wordsText(data));
-    expect(readFileSync(INDEX_FILE, 'utf8')).toBe(indexSource(data));
+    expect(readFileSync(VERBS_FILE, 'utf8')).toBe(verbsText(verbs));
+    expect(readFileSync(INDEX_FILE, 'utf8')).toBe(indexSource(data, verbs));
     const review = readFileSync(REVIEW_FILE, 'utf8');
     expect(review).toBe(withTable(review, data));
+  });
+
+  it('az appba csak a szókártyával bíró igék kerülnek, a kártya jelentésével; a többes szám az -ar igéknél a 13. leckétől', () => {
+    const { verbs } = JSON.parse(readFileSync(VERBS_FILE, 'utf8'));
+    expect(verbs.map(v => `${v.inf} ${v.lesson}${v.pluralFrom ? ` (${v.pluralFrom})` : ''}`)).toEqual(['llamarse 1 (13)', 'ser 1', 'tener 7', 'hablar 9 (13)', 'trabajar 9 (13)', 'estudiar 9 (13)', 'llevar 10 (13)']);
+    verbs.forEach(v => expect(words.find(w => w.id === v.id), v.inf).toMatchObject({ en: v.inf, hu: v.hu, pos: 'v' }));
   });
 
   it('144 szó, 12 lecke, leckénként 12; minden szó lektorálatlan, teljes adattal', () => {
@@ -41,7 +48,9 @@ describe('az ellenőrző megfogja a hibát', () => {
     ['a névelő és a nem nem illik össze', w => { w('es_mesa').g = 'm'; }, /es_mesa: a névelő/],
     ['rossz többes szám', w => { w('es_nariz').pl = 'las narizes'; }, /es_nariz: a többes szám/],
     ['hiányzó nőnemű alak', w => { delete w('es_alto').fem; }, /es_alto: a nőnemű alak: alta/],
-    ['rossz igealak', w => { w('es_hablar').forms[1] = 'hables'; }, /es_hablar: a szabályos alakok/],
+    ['rossz igealak', w => { w('es_hablar').forms[1] = 'hables'; }, /es_hablar: a ragozómotor alakjai: hablo, hablas,/],
+    ['hiányzó ragozási adat', (w, c) => { c.verbs = c.verbs.filter(v => v.inf !== 'llevar'); }, /es_llevar: az ige ragozási adata hiányzik/],
+    ['rossz rendhagyó jelölés', w => { delete w('es_tener').irregular; }, /es_tener: a rendhagyó jelölés/],
     ['két szó ugyanazzal a jelentéssel', w => { w('es_silla').hu = 'asztal'; }, /es_silla: ugyanaz a jelentés/],
     ['a példamondatban későbbi szó', w => { w('es_hola').ex[0] = 'Hola, tengo una hermana.'; }, /es_hola: a példamondatban még nem tanult szó: „hermana” \(7\. lecke\)/],
     ['a példamondatban ismeretlen szó', w => { w('es_hola').ex[0] = 'Hola, soy el gato.'; }, /es_hola: a példamondatban még nem tanult szó: „gato”/],

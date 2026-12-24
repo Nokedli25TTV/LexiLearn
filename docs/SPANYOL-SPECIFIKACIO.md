@@ -441,8 +441,8 @@ készül. Ezen derül ki a lecke formájának és a tempónak a hibája, amikor 
 | 0. Audit és specifikáció | ez a három dokumentum | **kész:** a felhasználó jóváhagyta, a D1–D7 eldőlt (2026-12-24) |
 | 1a. Átalakítás | egyetlen módlista; a tároló paraméterezése; az „ami nem angol, az japán” elágazások rendezése | nincs látható változás, minden meglévő teszt sikeres; **elkészült**, az eredménye lent |
 | 1b. Nyelvi alap | spanyol adatkör, rejtett nyelvválasztó, mentés, szinkron, fiókok | a vegyes verziójú és a fióktesztek sikeresek; **elkészült**, az eredménye lent |
-| 2. Szókincs és ismétlés | az első két hét 144 szava, válaszellenőrzés, fordított kártya, hang | a napi adag, a gyakorlás és az ismétlés végigmegy két eszközön; **folyamatban**, a részei lent |
-| 3. Nyelvtan és ragozó | ragozómotor, nyelvtani modul, mondatépítés, hiányos mondatok | minden alak egyezik az átnézett listával |
+| 2. Szókincs és ismétlés | az első két hét 144 szava, válaszellenőrzés, fordított kártya, hang | a napi adag, a gyakorlás és az ismétlés végigmegy két eszközön; **elkészült**, az eredménye lent |
+| 3. Nyelvtan és ragozó | ragozómotor, nyelvtani modul, mondatépítés, hiányos mondatok | minden alak egyezik az átnézett listával; **folyamatban**, a részei lent |
 | 4a. Próbahét | az 1. hét hat leckéje és ellenőrzője teljes formában, az úttal | a felhasználó végigtanulta, és a formát elfogadta |
 | 4b. Tananyag | a többi hét, adagonként | minden adag átment a 15. pont kapuján |
 | 5. Olvasás és hallás | a két modul, előtte döntés a hangról (D3) | a 4. és 5. napi leckék feladatai a modulban is működnek |
@@ -563,6 +563,30 @@ két magyar kérdés közel áll egymáshoz (barát: el amigo, el novio); ezt a 
 teszt-felhővel: napi adag (12 szó), gyakorlás, három megtanult szó, ismétlés, fordított kártya. A végén a két eszköz szavai, napjai és számlálói
 megegyeznek, a japán és az angol helyi tár és felhődokumentumok betűre a régiek. A próba állandó (`tools/browser-check.mjs`, `spanish` szekció).
 Valódi Google-fiókkal a spanyol szinkront nem próbáltuk: ez a kiadása előtti feladat.
+
+### A 3. fázis határai
+
+A felhasználó 2026-12-24-én a 2. fázis elkészülte után hagyta jóvá. A spanyol továbbra is rejtett; egyetlen része sem kerül a `main` ágba
+vagy éles kiadásba, a kiadásához külön engedély kell.
+
+| Benne van | Nincs benne |
+|---|---|
+| ragozómotor a tanterv összes igeidejével, kézzel átnézett alaklistával | a condicional ragozása (D2) |
+| az 1–12. lecke 12 nyelvtani elemének magyarázata | a 3–16. hét nyelvtana: a 4b. fázis hetenkénti adagjaival jön |
+| négy gyakorlómodul: Igeragozás, Nyelvtani szerkezetek, Mondatépítés, Hiányos mondatok | az út, a lecke képernyője, a leckénkénti tíz feladat összeállítása, a szövegek és a heti ellenőrző (4a.) |
+| a feladatok hibajelzéssel, haladással, folytatható körrel, a spanyol saját adatcsoportjában | olvasás, hallásértés, beszéd és írás (5. és 6. fázis) |
+| Modulok menü és nyelvtani statisztika spanyolul | a japán és angol működés, tananyag, FSRS, haladás |
+
+| Rész | Tartalom | Állapot |
+|---|---|---|
+| 1 | ragozómotor, átnézett alaklista, pontos válaszellenőrzés, [átnézési jegyzőkönyv](SPANYOL-ATNEZES-NYELVTAN.md) | **kész** |
+| 2 | nyelvtani magyarázatok és feladatok az 1–12. leckéhez, építővel és gépi ellenőrzővel | folyamatban |
+| 3 | a négy modul az appban: képernyők, haladás, folytatás, mentés, szinkron | – |
+| 4 | statisztika, végigjátszás két eszközön, mobil és asztali próba, teljes regresszió | – |
+
+**Az 1. rész** tiszta számítás, képernyő nélkül (`js/spanish/conjugate.js`, `js/spanish/check.js`): 61 ige, hét igeidő, minden alakhoz
+magyarázat. A szókártyák hat jelen idejű alakját is a motorhoz mérjük. Az `es/verbs.json` csak a már szókártyával bíró igéket tartalmazza,
+most hetet.
 
 Minden fázis a `claude/exciting-hawking-7acai1` ágon, kisebb, önmagukban működő commitokban halad. Merge és kiadás csak külön jóváhagyással.
 

@@ -1,0 +1,9 @@
+{ "verbs": [
+{"inf":"llamarse","id":"es_llamarse","hu":"hívják (valahogy)","lesson":1,"pluralFrom":13},
+{"inf":"ser","id":"es_ser","hu":"van (valamilyen), lenni","lesson":1,"pres":["soy","eres","es","somos","sois","son"],"indef":["fui","fuiste","fue","fuimos","fuisteis","fueron"],"imperf":["era","eras","era","éramos","erais","eran"],"tu":"sé","usted":"sea"},
+{"inf":"tener","id":"es_tener","hu":"van (neki), van valamije, birtokol","lesson":7,"change":"e>ie","pres":{"1s":"tengo"},"pret":"tuv","tu":"ten"},
+{"inf":"hablar","id":"es_hablar","hu":"beszél, beszélget","lesson":9,"pluralFrom":13},
+{"inf":"trabajar","id":"es_trabajar","hu":"dolgozik","lesson":9,"pluralFrom":13},
+{"inf":"estudiar","id":"es_estudiar","hu":"tanul","lesson":9,"pluralFrom":13},
+{"inf":"llevar","id":"es_llevar","hu":"visel, hord, visz","lesson":10,"pluralFrom":13}
+] }

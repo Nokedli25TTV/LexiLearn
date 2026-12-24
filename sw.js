@@ -136,6 +136,8 @@ const STATIC_ASSETS = [
   './js/reading/coverage.js', // Olvasmányok 2.0: személyes szókincsfedettség
   './js/reading/ja-html.js', // Olvasmányok 2.0: a furiganás és vegyes szöveg közös megjelenítése
   './js/spanish/cards.js', // a spanyol szó a kártyákon, a szólapon és a válasz után
+  './js/spanish/check.js', // pontos válaszellenőrzés a ragozáshoz és a nyelvtani feladatokhoz
+  './js/spanish/conjugate.js', // a spanyol ragozómotor
   './js/spanish/index.js', // a spanyol tananyag indexe; maga a tananyag (es/) nincs előtöltve
   './js/spanish/words.js', // a spanyol szavak betöltése és beépítése
   './js/srs/fsrs.js',

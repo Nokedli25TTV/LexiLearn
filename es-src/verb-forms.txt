@@ -1,0 +1,430 @@
+# A ragozómotor átnézett alaklistája. KÉZZEL írt fájl: nem a motor készíti, hanem a motort mérjük hozzá (tests/unit/spanish-conjugate.test.js).
+# Sorrend: yo, tú, él/ella/usted, nosotros, vosotros, ellos/ustedes. Az imp sora: tú, usted, vosotros, ustedes. A part és a ger egy-egy alak.
+# Az összetett igeidők (he hablado, voy a hablar, estoy hablando) ezekből és a haber, ir, estar jelen idejéből állnak.
+[hablar]
+pres: hablo, hablas, habla, hablamos, habláis, hablan
+indef: hablé, hablaste, habló, hablamos, hablasteis, hablaron
+imperf: hablaba, hablabas, hablaba, hablábamos, hablabais, hablaban
+part: hablado
+ger: hablando
+imp: habla, hable, hablad, hablen
+[trabajar]
+pres: trabajo, trabajas, trabaja, trabajamos, trabajáis, trabajan
+indef: trabajé, trabajaste, trabajó, trabajamos, trabajasteis, trabajaron
+imperf: trabajaba, trabajabas, trabajaba, trabajábamos, trabajabais, trabajaban
+part: trabajado
+ger: trabajando
+imp: trabaja, trabaje, trabajad, trabajen
+[estudiar]
+pres: estudio, estudias, estudia, estudiamos, estudiáis, estudian
+indef: estudié, estudiaste, estudió, estudiamos, estudiasteis, estudiaron
+imperf: estudiaba, estudiabas, estudiaba, estudiábamos, estudiabais, estudiaban
+part: estudiado
+ger: estudiando
+imp: estudia, estudie, estudiad, estudien
+[llevar]
+pres: llevo, llevas, lleva, llevamos, lleváis, llevan
+indef: llevé, llevaste, llevó, llevamos, llevasteis, llevaron
+imperf: llevaba, llevabas, llevaba, llevábamos, llevabais, llevaban
+part: llevado
+ger: llevando
+imp: lleva, lleve, llevad, lleven
+[llamarse]
+pres: me llamo, te llamas, se llama, nos llamamos, os llamáis, se llaman
+indef: me llamé, te llamaste, se llamó, nos llamamos, os llamasteis, se llamaron
+imperf: me llamaba, te llamabas, se llamaba, nos llamábamos, os llamabais, se llamaban
+part: llamado
+ger: llamando
+imp: llámate, llámese, llamaos, llámense
+[desayunar]
+pres: desayuno, desayunas, desayuna, desayunamos, desayunáis, desayunan
+indef: desayuné, desayunaste, desayunó, desayunamos, desayunasteis, desayunaron
+imperf: desayunaba, desayunabas, desayunaba, desayunábamos, desayunabais, desayunaban
+part: desayunado
+ger: desayunando
+imp: desayuna, desayune, desayunad, desayunen
+[cenar]
+pres: ceno, cenas, cena, cenamos, cenáis, cenan
+indef: cené, cenaste, cenó, cenamos, cenasteis, cenaron
+imperf: cenaba, cenabas, cenaba, cenábamos, cenabais, cenaban
+part: cenado
+ger: cenando
+imp: cena, cene, cenad, cenen
+[comprar]
+pres: compro, compras, compra, compramos, compráis, compran
+indef: compré, compraste, compró, compramos, comprasteis, compraron
+imperf: compraba, comprabas, compraba, comprábamos, comprabais, compraban
+part: comprado
+ger: comprando
+imp: compra, compre, comprad, compren
+[viajar]
+pres: viajo, viajas, viaja, viajamos, viajáis, viajan
+indef: viajé, viajaste, viajó, viajamos, viajasteis, viajaron
+imperf: viajaba, viajabas, viajaba, viajábamos, viajabais, viajaban
+part: viajado
+ger: viajando
+imp: viaja, viaje, viajad, viajen
+[girar]
+pres: giro, giras, gira, giramos, giráis, giran
+indef: giré, giraste, giró, giramos, girasteis, giraron
+imperf: giraba, girabas, giraba, girábamos, girabais, giraban
+part: girado
+ger: girando
+imp: gira, gire, girad, giren
+[levantarse]
+pres: me levanto, te levantas, se levanta, nos levantamos, os levantáis, se levantan
+indef: me levanté, te levantaste, se levantó, nos levantamos, os levantasteis, se levantaron
+imperf: me levantaba, te levantabas, se levantaba, nos levantábamos, os levantabais, se levantaban
+part: levantado
+ger: levantando
+imp: levántate, levántese, levantaos, levántense
+[ducharse]
+pres: me ducho, te duchas, se ducha, nos duchamos, os ducháis, se duchan
+indef: me duché, te duchaste, se duchó, nos duchamos, os duchasteis, se ducharon
+imperf: me duchaba, te duchabas, se duchaba, nos duchábamos, os duchabais, se duchaban
+part: duchado
+ger: duchando
+imp: dúchate, dúchese, duchaos, dúchense
+[llegar]
+pres: llego, llegas, llega, llegamos, llegáis, llegan
+indef: llegué, llegaste, llegó, llegamos, llegasteis, llegaron
+imperf: llegaba, llegabas, llegaba, llegábamos, llegabais, llegaban
+part: llegado
+ger: llegando
+imp: llega, llegue, llegad, lleguen
+[buscar]
+pres: busco, buscas, busca, buscamos, buscáis, buscan
+indef: busqué, buscaste, buscó, buscamos, buscasteis, buscaron
+imperf: buscaba, buscabas, buscaba, buscábamos, buscabais, buscaban
+part: buscado
+ger: buscando
+imp: busca, busque, buscad, busquen
+[cruzar]
+pres: cruzo, cruzas, cruza, cruzamos, cruzáis, cruzan
+indef: crucé, cruzaste, cruzó, cruzamos, cruzasteis, cruzaron
+imperf: cruzaba, cruzabas, cruzaba, cruzábamos, cruzabais, cruzaban
+part: cruzado
+ger: cruzando
+imp: cruza, cruce, cruzad, crucen
+[explicar]
+pres: explico, explicas, explica, explicamos, explicáis, explican
+indef: expliqué, explicaste, explicó, explicamos, explicasteis, explicaron
+imperf: explicaba, explicabas, explicaba, explicábamos, explicabais, explicaban
+part: explicado
+ger: explicando
+imp: explica, explique, explicad, expliquen
+[enviar]
+pres: envío, envías, envía, enviamos, enviáis, envían
+indef: envié, enviaste, envió, enviamos, enviasteis, enviaron
+imperf: enviaba, enviabas, enviaba, enviábamos, enviabais, enviaban
+part: enviado
+ger: enviando
+imp: envía, envíe, enviad, envíen
+[empezar]
+pres: empiezo, empiezas, empieza, empezamos, empezáis, empiezan
+indef: empecé, empezaste, empezó, empezamos, empezasteis, empezaron
+imperf: empezaba, empezabas, empezaba, empezábamos, empezabais, empezaban
+part: empezado
+ger: empezando
+imp: empieza, empiece, empezad, empiecen
+[pensar]
+pres: pienso, piensas, piensa, pensamos, pensáis, piensan
+indef: pensé, pensaste, pensó, pensamos, pensasteis, pensaron
+imperf: pensaba, pensabas, pensaba, pensábamos, pensabais, pensaban
+part: pensado
+ger: pensando
+imp: piensa, piense, pensad, piensen
+[cerrar]
+pres: cierro, cierras, cierra, cerramos, cerráis, cierran
+indef: cerré, cerraste, cerró, cerramos, cerrasteis, cerraron
+imperf: cerraba, cerrabas, cerraba, cerrábamos, cerrabais, cerraban
+part: cerrado
+ger: cerrando
+imp: cierra, cierre, cerrad, cierren
+[jugar]
+pres: juego, juegas, juega, jugamos, jugáis, juegan
+indef: jugué, jugaste, jugó, jugamos, jugasteis, jugaron
+imperf: jugaba, jugabas, jugaba, jugábamos, jugabais, jugaban
+part: jugado
+ger: jugando
+imp: juega, juegue, jugad, jueguen
+[encontrar]
+pres: encuentro, encuentras, encuentra, encontramos, encontráis, encuentran
+indef: encontré, encontraste, encontró, encontramos, encontrasteis, encontraron
+imperf: encontraba, encontrabas, encontraba, encontrábamos, encontrabais, encontraban
+part: encontrado
+ger: encontrando
+imp: encuentra, encuentre, encontrad, encuentren
+[costar]
+pres: cuesto, cuestas, cuesta, costamos, costáis, cuestan
+indef: costé, costaste, costó, costamos, costasteis, costaron
+imperf: costaba, costabas, costaba, costábamos, costabais, costaban
+part: costado
+ger: costando
+imp: cuesta, cueste, costad, cuesten
+[acostarse]
+pres: me acuesto, te acuestas, se acuesta, nos acostamos, os acostáis, se acuestan
+indef: me acosté, te acostaste, se acostó, nos acostamos, os acostasteis, se acostaron
+imperf: me acostaba, te acostabas, se acostaba, nos acostábamos, os acostabais, se acostaban
+part: acostado
+ger: acostando
+imp: acuéstate, acuéstese, acostaos, acuéstense
+[despertarse]
+pres: me despierto, te despiertas, se despierta, nos despertamos, os despertáis, se despiertan
+indef: me desperté, te despertaste, se despertó, nos despertamos, os despertasteis, se despertaron
+imperf: me despertaba, te despertabas, se despertaba, nos despertábamos, os despertabais, se despertaban
+part: despertado
+ger: despertando
+imp: despiértate, despiértese, despertaos, despiértense
+[sentarse]
+pres: me siento, te sientas, se sienta, nos sentamos, os sentáis, se sientan
+indef: me senté, te sentaste, se sentó, nos sentamos, os sentasteis, se sentaron
+imperf: me sentaba, te sentabas, se sentaba, nos sentábamos, os sentabais, se sentaban
+part: sentado
+ger: sentando
+imp: siéntate, siéntese, sentaos, siéntense
+[comer]
+pres: como, comes, come, comemos, coméis, comen
+indef: comí, comiste, comió, comimos, comisteis, comieron
+imperf: comía, comías, comía, comíamos, comíais, comían
+part: comido
+ger: comiendo
+imp: come, coma, comed, coman
+[beber]
+pres: bebo, bebes, bebe, bebemos, bebéis, beben
+indef: bebí, bebiste, bebió, bebimos, bebisteis, bebieron
+imperf: bebía, bebías, bebía, bebíamos, bebíais, bebían
+part: bebido
+ger: bebiendo
+imp: bebe, beba, bebed, beban
+[deber]
+pres: debo, debes, debe, debemos, debéis, deben
+indef: debí, debiste, debió, debimos, debisteis, debieron
+imperf: debía, debías, debía, debíamos, debíais, debían
+part: debido
+ger: debiendo
+imp: debe, deba, debed, deban
+[leer]
+pres: leo, lees, lee, leemos, leéis, leen
+indef: leí, leíste, leyó, leímos, leísteis, leyeron
+imperf: leía, leías, leía, leíamos, leíais, leían
+part: leído
+ger: leyendo
+imp: lee, lea, leed, lean
+[creer]
+pres: creo, crees, cree, creemos, creéis, creen
+indef: creí, creíste, creyó, creímos, creísteis, creyeron
+imperf: creía, creías, creía, creíamos, creíais, creían
+part: creído
+ger: creyendo
+imp: cree, crea, creed, crean
+[conocer]
+pres: conozco, conoces, conoce, conocemos, conocéis, conocen
+indef: conocí, conociste, conoció, conocimos, conocisteis, conocieron
+imperf: conocía, conocías, conocía, conocíamos, conocíais, conocían
+part: conocido
+ger: conociendo
+imp: conoce, conozca, conoced, conozcan
+[parecer]
+pres: parezco, pareces, parece, parecemos, parecéis, parecen
+indef: parecí, pareciste, pareció, parecimos, parecisteis, parecieron
+imperf: parecía, parecías, parecía, parecíamos, parecíais, parecían
+part: parecido
+ger: pareciendo
+imp: parece, parezca, pareced, parezcan
+[querer]
+pres: quiero, quieres, quiere, queremos, queréis, quieren
+indef: quise, quisiste, quiso, quisimos, quisisteis, quisieron
+imperf: quería, querías, quería, queríamos, queríais, querían
+part: querido
+ger: queriendo
+imp: quiere, quiera, quered, quieran
+[poder]
+pres: puedo, puedes, puede, podemos, podéis, pueden
+indef: pude, pudiste, pudo, pudimos, pudisteis, pudieron
+imperf: podía, podías, podía, podíamos, podíais, podían
+part: podido
+ger: pudiendo
+imp: puede, pueda, poded, puedan
+[volver]
+pres: vuelvo, vuelves, vuelve, volvemos, volvéis, vuelven
+indef: volví, volviste, volvió, volvimos, volvisteis, volvieron
+imperf: volvía, volvías, volvía, volvíamos, volvíais, volvían
+part: vuelto
+ger: volviendo
+imp: vuelve, vuelva, volved, vuelvan
+[doler]
+pres: duelo, dueles, duele, dolemos, doléis, duelen
+indef: dolí, doliste, dolió, dolimos, dolisteis, dolieron
+imperf: dolía, dolías, dolía, dolíamos, dolíais, dolían
+part: dolido
+ger: doliendo
+imp: duele, duela, doled, duelan
+[vivir]
+pres: vivo, vives, vive, vivimos, vivís, viven
+indef: viví, viviste, vivió, vivimos, vivisteis, vivieron
+imperf: vivía, vivías, vivía, vivíamos, vivíais, vivían
+part: vivido
+ger: viviendo
+imp: vive, viva, vivid, vivan
+[escribir]
+pres: escribo, escribes, escribe, escribimos, escribís, escriben
+indef: escribí, escribiste, escribió, escribimos, escribisteis, escribieron
+imperf: escribía, escribías, escribía, escribíamos, escribíais, escribían
+part: escrito
+ger: escribiendo
+imp: escribe, escriba, escribid, escriban
+[abrir]
+pres: abro, abres, abre, abrimos, abrís, abren
+indef: abrí, abriste, abrió, abrimos, abristeis, abrieron
+imperf: abría, abrías, abría, abríamos, abríais, abrían
+part: abierto
+ger: abriendo
+imp: abre, abra, abrid, abran
+[subir]
+pres: subo, subes, sube, subimos, subís, suben
+indef: subí, subiste, subió, subimos, subisteis, subieron
+imperf: subía, subías, subía, subíamos, subíais, subían
+part: subido
+ger: subiendo
+imp: sube, suba, subid, suban
+[construir]
+pres: construyo, construyes, construye, construimos, construís, construyen
+indef: construí, construiste, construyó, construimos, construisteis, construyeron
+imperf: construía, construías, construía, construíamos, construíais, construían
+part: construido
+ger: construyendo
+imp: construye, construya, construid, construyan
+[pedir]
+pres: pido, pides, pide, pedimos, pedís, piden
+indef: pedí, pediste, pidió, pedimos, pedisteis, pidieron
+imperf: pedía, pedías, pedía, pedíamos, pedíais, pedían
+part: pedido
+ger: pidiendo
+imp: pide, pida, pedid, pidan
+[seguir]
+pres: sigo, sigues, sigue, seguimos, seguís, siguen
+indef: seguí, seguiste, siguió, seguimos, seguisteis, siguieron
+imperf: seguía, seguías, seguía, seguíamos, seguíais, seguían
+part: seguido
+ger: siguiendo
+imp: sigue, siga, seguid, sigan
+[vestirse]
+pres: me visto, te vistes, se viste, nos vestimos, os vestís, se visten
+indef: me vestí, te vestiste, se vistió, nos vestimos, os vestisteis, se vistieron
+imperf: me vestía, te vestías, se vestía, nos vestíamos, os vestíais, se vestían
+part: vestido
+ger: vistiendo
+imp: vístete, vístase, vestíos, vístanse
+[sentirse]
+pres: me siento, te sientes, se siente, nos sentimos, os sentís, se sienten
+indef: me sentí, te sentiste, se sintió, nos sentimos, os sentisteis, se sintieron
+imperf: me sentía, te sentías, se sentía, nos sentíamos, os sentíais, se sentían
+part: sentido
+ger: sintiendo
+imp: siéntete, siéntase, sentíos, siéntanse
+[preferir]
+pres: prefiero, prefieres, prefiere, preferimos, preferís, prefieren
+indef: preferí, preferiste, prefirió, preferimos, preferisteis, prefirieron
+imperf: prefería, preferías, prefería, preferíamos, preferíais, preferían
+part: preferido
+ger: prefiriendo
+imp: prefiere, prefiera, preferid, prefieran
+[dormir]
+pres: duermo, duermes, duerme, dormimos, dormís, duermen
+indef: dormí, dormiste, durmió, dormimos, dormisteis, durmieron
+imperf: dormía, dormías, dormía, dormíamos, dormíais, dormían
+part: dormido
+ger: durmiendo
+imp: duerme, duerma, dormid, duerman
+[ser]
+pres: soy, eres, es, somos, sois, son
+indef: fui, fuiste, fue, fuimos, fuisteis, fueron
+imperf: era, eras, era, éramos, erais, eran
+part: sido
+ger: siendo
+imp: sé, sea, sed, sean
+[estar]
+pres: estoy, estás, está, estamos, estáis, están
+indef: estuve, estuviste, estuvo, estuvimos, estuvisteis, estuvieron
+imperf: estaba, estabas, estaba, estábamos, estabais, estaban
+part: estado
+ger: estando
+imp: está, esté, estad, estén
+[ir]
+pres: voy, vas, va, vamos, vais, van
+indef: fui, fuiste, fue, fuimos, fuisteis, fueron
+imperf: iba, ibas, iba, íbamos, ibais, iban
+part: ido
+ger: yendo
+imp: ve, vaya, id, vayan
+[tener]
+pres: tengo, tienes, tiene, tenemos, tenéis, tienen
+indef: tuve, tuviste, tuvo, tuvimos, tuvisteis, tuvieron
+imperf: tenía, tenías, tenía, teníamos, teníais, tenían
+part: tenido
+ger: teniendo
+imp: ten, tenga, tened, tengan
+[venir]
+pres: vengo, vienes, viene, venimos, venís, vienen
+indef: vine, viniste, vino, vinimos, vinisteis, vinieron
+imperf: venía, venías, venía, veníamos, veníais, venían
+part: venido
+ger: viniendo
+imp: ven, venga, venid, vengan
+[hacer]
+pres: hago, haces, hace, hacemos, hacéis, hacen
+indef: hice, hiciste, hizo, hicimos, hicisteis, hicieron
+imperf: hacía, hacías, hacía, hacíamos, hacíais, hacían
+part: hecho
+ger: haciendo
+imp: haz, haga, haced, hagan
+[poner]
+pres: pongo, pones, pone, ponemos, ponéis, ponen
+indef: puse, pusiste, puso, pusimos, pusisteis, pusieron
+imperf: ponía, ponías, ponía, poníamos, poníais, ponían
+part: puesto
+ger: poniendo
+imp: pon, ponga, poned, pongan
+[salir]
+pres: salgo, sales, sale, salimos, salís, salen
+indef: salí, saliste, salió, salimos, salisteis, salieron
+imperf: salía, salías, salía, salíamos, salíais, salían
+part: salido
+ger: saliendo
+imp: sal, salga, salid, salgan
+[decir]
+pres: digo, dices, dice, decimos, decís, dicen
+indef: dije, dijiste, dijo, dijimos, dijisteis, dijeron
+imperf: decía, decías, decía, decíamos, decíais, decían
+part: dicho
+ger: diciendo
+imp: di, diga, decid, digan
+[ver]
+pres: veo, ves, ve, vemos, veis, ven
+indef: vi, viste, vio, vimos, visteis, vieron
+imperf: veía, veías, veía, veíamos, veíais, veían
+part: visto
+ger: viendo
+imp: ve, vea, ved, vean
+[dar]
+pres: doy, das, da, damos, dais, dan
+indef: di, diste, dio, dimos, disteis, dieron
+imperf: daba, dabas, daba, dábamos, dabais, daban
+part: dado
+ger: dando
+imp: da, dé, dad, den
+[saber]
+pres: sé, sabes, sabe, sabemos, sabéis, saben
+indef: supe, supiste, supo, supimos, supisteis, supieron
+imperf: sabía, sabías, sabía, sabíamos, sabíais, sabían
+part: sabido
+ger: sabiendo
+imp: sabe, sepa, sabed, sepan
+[traer]
+pres: traigo, traes, trae, traemos, traéis, traen
+indef: traje, trajiste, trajo, trajimos, trajisteis, trajeron
+imperf: traía, traías, traía, traíamos, traíais, traían
+part: traído
+ger: trayendo
+imp: trae, traiga, traed, traigan

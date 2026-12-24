@@ -273,4 +273,4 @@ function spanishVerdict(r) {
   return [say('Nem ez volt.')];
 }
 
-export { REGION_IN, checkJapanese, checkMeaning, checkSpanish, editDistance, foldKana, knownMeanings, normalizeRomaji, normalizeText, spanishForms, spanishLexicon, spanishText, spanishVerdict, splitArticle, typoLimit, variantsOf };
+export { REGION_IN, checkJapanese, checkMeaning, checkSpanish, editDistance, foldKana, foldSpanish, knownMeanings, normalizeRomaji, normalizeText, spanishForms, spanishLexicon, spanishText, spanishVerdict, splitArticle, typoLimit, variantsOf };
