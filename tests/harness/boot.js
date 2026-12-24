@@ -26,8 +26,9 @@ function listModules(dir) {
  * V13.178: readingFixtures: egy próbaszöveg-mappa (pl. 'tests/fixtures/reading-v178'). A szövegei a build
  * függvényeivel épülnek fel (tools/build-reading.mjs), az olvasmányok indexének végére kerülnek, a JSON-juk a
  * memóriából jön. Így a felület a valódi tartalom (reading-src/) érintése nélkül próbálható ki.
+ * before(win): az adatok betöltése után, az app indulása előtt fut (pl. egy korábban elmentett állapot a tárba).
  */
-export async function bootApp({ seed = 1, readingFixtures = null } = {}) {
+export async function bootApp({ seed = 1, readingFixtures = null, before = null } = {}) {
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(new Date(FIXED_NOW));
 
@@ -78,6 +79,7 @@ export async function bootApp({ seed = 1, readingFixtures = null } = {}) {
     return realFetch ? realFetch(url, ...rest) : Promise.reject(new Error('Nincs fetch'));
   };
 
+  if (before) await before(window);
   const modules = listModules('js').filter(f => f !== 'js/main.js');
   const api = {};
   for (const f of modules) Object.assign(api, await import(/* @vite-ignore */ pathToFileURL(abs(f)).href));
