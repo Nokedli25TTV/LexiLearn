@@ -385,6 +385,7 @@ beszéd a másik, csoportonként 50 pont, a határ 30. Az írás és a beszéd p
 
 ## 13. Offline és méret
 
+- Állapot: a szavakra ez a 2. fázisban elkészült; a leckékre a 4. fázisban jön.
 - Az `es/` fájlok a leckék mostani módján töltődnek: első használatkor, tartalom szerinti kivonattal, a verzióváltást túlélő
   gyorsítótárba. Az előtöltött fájlok közé csak az új kód és az index kerül, a tananyag nem, így a japán tanuló nem tölti le.
 - Beállítás: „Spanyol leckék letöltése offline használatra”, a méret kiírásával. A 96 lecke tömörítve kb. 1,3 MB.
@@ -534,12 +535,24 @@ A fázis öt részben készül, mindegyik után teljes tesztelés és leírásfr
 |---|---|---|
 | 1 | válaszellenőrzés és `es-ES` hang, szavak és felület nélkül | **kész** |
 | 2 | a 144 szó, az építője és a gépi ellenőrzője, [átnézési jegyzőkönyv](SPANYOL-ATNEZES-SZAVAK.md) | **kész** |
-| 3 | a szavak az appban: letöltés, offline, lista, napi adag, gyakorlás, ismétlés | következik |
-| 4 | fordított kártyák | |
+| 3 | a szavak az appban: letöltés, offline, lista, napi adag, gyakorlás, ismétlés | **kész** |
+| 4 | fordított kártyák | következik |
 | 5 | végigjátszás két eszközön, mobil és asztali próba, teljes regresszió | |
 
-Az 1. rész tiszta logika: a `checkSpanish` és a `spanishVerdict` elkészült és tesztelt, de képernyőhöz még nincs kötve (3. rész). A japán és az
-angol válaszellenőrzés kódja nem változott, a japán és az angol kiejtés kérése betűre a régi.
+Az 1. rész tiszta logika volt (`checkSpanish`, `spanishVerdict`), a 3. rész kötötte a képernyőkhöz. A japán és az angol válaszellenőrzés
+kódja nem változott, a japán és az angol kiejtés kérése betűre a régi.
+
+**A 3. rész eredménye** (a spanyol továbbra is rejtett):
+
+- **Letöltés:** a tananyagot csak a spanyol terület első megnyitása tölti le, utána kapcsolat nélkül is megvan. Aki nem nyitja meg, annál nem
+  indul letöltés. Sikertelen letöltésnél üzenet és Újra gomb látszik, a kapcsolat visszatérésekor magától újrapróbálja.
+- **Tanulás:** napi adag a leckék sorrendjében (alapból 12 új szó), szólista kereséssel (ékezet nélkül is talál), szűrőkkel; Klasszikus, Gépelős,
+  3D kártya és Hallás gyakorlás két irányban; ismétlés mind a négy módban. A megtanulás és az ismétlés szabályai a japánéval azonosak.
+- **Beírt válasz:** a mező fölött hét gomb (á é í ó ú ü ñ), legalább 44 px, a billentyűzet közben nyitva marad. A válasz után az app kiírja az
+  eltérést: ékezet, névelő, regionális alak, ragozott alak, másik szó. Az automatikus nagybetű és javítás ki van kapcsolva.
+- **Kártya és szólap:** IPA, nőnemű alak, többes szám, példamondat; a szólapon a használat, a hat jelen idejű alak és a regionális változat is.
+- **Mondatos gyakorlótípusok** (Mondatok, Mondatrakó) nincsenek: a 3. fázis nyelvtani részével jönnek.
+- **Szinkron:** a felhőbe csak a szó azonosítója, haladása és jelölései mennek, a szövege nem.
 
 Minden fázis a `claude/exciting-hawking-7acai1` ágon, kisebb, önmagukban működő commitokban halad. Merge és kiadás csak külön jóváhagyással.
 

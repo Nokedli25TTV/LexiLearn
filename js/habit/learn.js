@@ -2,7 +2,7 @@
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
 import { todayKey } from '../core/dates.js';
 import { kanjiLinksHtml, wordWriting } from '../features/kanji-links.js';
-import { appData, currentMode, isCharMode, state, unitOf } from '../core/state.js';
+import { appData, currentMode, isCharMode, srcLang, state, unitOf } from '../core/state.js';
 import { saveStats } from '../core/storage.js';
 import { az, escHtml, shuffle } from '../core/util.js';
 import { calcStreak } from '../features/streak.js';
@@ -18,6 +18,7 @@ import { renderHome } from './home.js';
 import { getExampleSentence, showQuestion, updatePracticeTop } from '../practice/engine.js';
 import { closePausedRun } from '../practice/resume.js';
 import { speakWord } from '../practice/tts.js';
+import { spanishBackHtml } from '../spanish/cards.js';
 import { launchConfetti } from '../ui/confetti.js';
 import { showScreen } from '../ui/screens.js';
 import { mountRomajiPeek, romajiPeekHtml } from '../ui/romaji-peek.js';
@@ -128,15 +129,16 @@ function showLearnCard() {
         <div class="learn-card-inner">
           <div class="learn-face learn-front">
             <span class="learn-pill ${isAgain ? 'is-again' : ''}">${isAgain ? 'Újra' : (isKanji ? 'Új kanji' : 'Új szó')}</span>
-            <div class="learn-word ${isKanji ? 'learn-word-kanji' : ''}">${escHtml(word.en)}</div>
+            <div class="learn-word ${isKanji ? 'learn-word-kanji' : ''}"${srcLang()}>${escHtml(word.en)}</div>
             ${frontReading ? romajiPeekHtml(frontReading) : ''}
             ${counterTagHtml(word)}
             <div class="learn-tap-hint">Koppints a jelentésért</div>
           </div>
           <div class="learn-face learn-back${strokes ? ' has-strokes' : ''}">
             ${infoButtonHtml(word)}
-            ${strokes || `<div class="learn-back-src">${escHtml(backSrc)}</div>`}
+            ${strokes || `<div class="learn-back-src"${srcLang()}>${escHtml(backSrc)}</div>`}
             <div class="learn-meaning">${escHtml(word.hu)}</div>
+            ${currentMode === 'spanish' ? spanishBackHtml(word) : ''}
             ${counterTagHtml(word)}
             ${watchLineHtml(word)}
             ${kanjiReadings}
@@ -239,7 +241,7 @@ function showLearnComplete() {
 
   const chips = p.learnedIds.map(id => {
     const w = state.words.find(x => x.id === id);
-    return w ? `<span class="word-chip">${escHtml(w.en)} <span>${escHtml(w.hu)}</span></span>` : '';
+    return w ? `<span class="word-chip"${srcLang()}>${escHtml(w.en)} <span${srcLang() && ' lang="hu"'}>${escHtml(w.hu)}</span></span>` : '';
   }).join('');
 
   const qArea = document.getElementById('question-area');

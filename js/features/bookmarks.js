@@ -1,5 +1,6 @@
 // LexiLearn – features/bookmarks.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
+import { hasText } from '../core/merge.js';
 import { langInfoOf } from '../core/modes.js';
 import { appData, currentMode, state } from '../core/state.js';
 import { saveWords } from '../core/storage.js';
@@ -17,7 +18,7 @@ import { showToast } from '../ui/toast.js';
    A Fókusz Lista virtuális (computed) playlist a dashboardon.
 ══════════════════════════════════════════════════════ */
 function getBookmarkedWords() {
-  return state.words.filter(w => w.bookmarked);
+  return state.words.filter(w => w.bookmarked && hasText(w));
 }
 
 function toggleBookmark(wordId) {

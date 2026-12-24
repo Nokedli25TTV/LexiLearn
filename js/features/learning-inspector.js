@@ -1,7 +1,8 @@
 // LexiLearn – tanulási állapot és ismétlési sor átlátható kezelése.
 import { fmtDay, fmtDayLong, fmtDuration, fmtNum, lastNDays, todayKey } from '../core/dates.js';
-import { langOfMode } from '../core/modes.js';
-import { appData, currentMode, state, unitOf } from '../core/state.js';
+import { hasText } from '../core/merge.js';
+import { langOfMode, modeInfo } from '../core/modes.js';
+import { appData, currentMode, srcLang, state, unitOf } from '../core/state.js';
 import { saveSettings, saveWords } from '../core/storage.js';
 import { escHtml, jsArg } from '../core/util.js';
 import { LEVELS, TARGETS, introducedDate, isLearnedWord, isLearningWord, isMatureWord, isPracticeLearned, isStartedWord, srsInterval } from '../goal/jlpt.js';
@@ -14,7 +15,8 @@ const modal = () => document.getElementById('learning-inspector-modal');
 const lessonText = w => {
   const lessons = (Array.isArray(w.lesson) ? w.lesson : [w.lesson])
     .map(Number).filter(n => Number.isFinite(n) && n >= 1).sort((a, b) => a - b);
-  return lessons.length ? `Dekiru ${lessons.join(', ')}. lecke` : 'Saját szó';
+  const course = langOfMode(currentMode) === 'japanese' ? 'Dekiru' : modeInfo(currentMode).lessonName;
+  return lessons.length ? `${course} ${lessons.join(', ')}. lecke` : 'Saját szó';
 };
 const sourceText = w => w.stats?.learnedAt
   ? `Napi tanulás · ${fmtDay(w.stats.learnedAt)}`
@@ -36,7 +38,7 @@ function showInspector(title, subtitle, html) {
 
 function wordIdentity(w, mode = currentMode) {
   const detail = mode === 'japanese' && w.romaji ? `${w.hu} · ${w.romaji}` : w.hu;
-  return `<span class="inspect-word"><b>${escHtml(w.en)}</b><small>${escHtml(detail)}</small></span>`;
+  return `<span class="inspect-word"><b${srcLang()}>${escHtml(w.en)}</b><small>${escHtml(detail)}</small></span>`;
 }
 
 function reviewWhen(w, today) {
@@ -72,9 +74,9 @@ function suspendedRow(w) {
 
 function openReviewQueue() {
   const today = todayKey();
-  const active = state.words.filter(w => w.stats?.srs)
+  const active = state.words.filter(w => w.stats?.srs && hasText(w))
     .sort((a, b) => a.stats.srs.due.localeCompare(b.stats.srs.due) || String(a.id).localeCompare(String(b.id)));
-  const suspended = state.words.filter(w => w.stats?.srsSuspended)
+  const suspended = state.words.filter(w => w.stats?.srsSuspended && hasText(w))
     .sort((a, b) => String(a.en).localeCompare(String(b.en), 'hu'));
   const due = active.filter(w => w.stats.srs.due <= today).length;
   const activeHtml = active.length
@@ -145,7 +147,7 @@ function openWordInspector(kind, mode = currentMode) {
   const byRecent = kind === 'practice' || kind === 'practiceJlpt';
   const isStreak = kind.startsWith('streak');
   const recency = w => (isStreak ? String(w.stats?.lastAttempt || 0).padStart(15, '0') : w.stats?.practiceLearnedAt || '');
-  const words = appData[selectedMode].words.filter(predicate).sort((a, b) =>
+  const words = appData[selectedMode].words.filter(w => hasText(w) && predicate(w)).sort((a, b) =>
     (byRecent || isStreak ? recency(b).localeCompare(recency(a)) : 0) || String(a.en).localeCompare(String(b.en), 'hu'));
   const shown = words.slice(0, 500);
   const rows = shown.map(w => {

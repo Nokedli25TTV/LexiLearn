@@ -70,4 +70,7 @@ function setCurrentMode(mode) {
   return true;
 }
 
-export { LANG_AREAS, MODES, MODE_LABELS, NEW_ITEMS, appData, createEmptyState, currentMode, diffOrder, isCharMode, langOf, lastArea, lastMode, rememberMode, setCurrentMode, setLastArea, state, unitOf };
+// A tanult nyelvű szó lang jelölése, ahol a szó önmagában áll. A japán és az angol képernyők a saját, régi jelölésüket tartják.
+const srcLang = () => (langOf() === 'spanish' ? ' lang="es"' : '');
+
+export { LANG_AREAS, MODES, MODE_LABELS, NEW_ITEMS, appData, createEmptyState, currentMode, diffOrder, isCharMode, langOf, lastArea, lastMode, rememberMode, setCurrentMode, setLastArea, srcLang, state, unitOf };

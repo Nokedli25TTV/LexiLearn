@@ -10,6 +10,7 @@ import { renderDashboard } from '../library/list.js';
 import { setMode } from '../ui/screens.js';
 import { dropLearningCards, seedMissing, seedPracticeBacklog, seedReverseCards } from '../srs/schedule.js';
 import { backfillPracticeLearned } from '../goal/jlpt.js';
+import { fillSpanishWords, loadSpanishWords, spanishContentState } from '../spanish/words.js';
 import { applyTheme } from '../ui/theme.js';
 import { renderStats } from '../stats/view.js';
 import { markFresh, readLocal, replaceLocal, snapshotOf, stores, withLock } from './local-store.js';
@@ -273,6 +274,8 @@ const pushAfter = async (kind, name = openGroupName()) => { await stores[name].s
 const saveWords = name => pushAfter('words', name);
 const saveStats = name => pushAfter('stats', name);
 const savePlaylists = name => pushAfter('playlists', name);
+// Ami a tanuló lépése nélkül keletkezik (a mai napi feladatok): egy megnyitott, de még nem használt nyelvnek ettől nem lesz tára
+const saveDaily = (name = openGroupName()) => (name === 'core' ? saveStats(name) : worthSaving(name).then(worth => (worth ? saveStats(name) : undefined)));
 async function saveSettings() { /* settings NEM sync-elt */
   try {
     // Egy rejtett nyelv beállításai nem változhattak: a helyükön maradnak
@@ -436,7 +439,7 @@ function settleLoaded(name) {
   const dropUnsaved = store.takeUnsaved();
   seedSrsAll(name);
   if (dropUnsaved) store.saveLocal(...KINDS).then(ok => { if (ok) dropUnsaved(); });
-  store.initLocalStore({ onExternal: renderExternal });
+  store.initLocalStore({ onExternal: () => { CONTENT[name]?.fill(); renderExternal(); } });
 }
 
 /* ══════════════════════════════════════════════════════
@@ -468,6 +471,23 @@ async function loadGroup(name, profiles, force) {
   if (settings?.open && modes.some(isShownMode)) leftOpen = modes.find(isShownMode);
   return true;
 }
+// A tananyag, amelyik nem az app része, hanem igény szerint töltődik le
+const CONTENT = { spanish: { load: loadSpanishWords, fill: fillSpanishWords, state: spanishContentState } };
+// Egy terület megnyitásakor (ui/screens.js): a tananyaga letöltődik, beépül, és a képernyők frissülnek. Az indulás erre nem vár.
+async function openContent(name) {
+  const content = CONTENT[name];
+  if (!content || !isGroupOpen(name) || content.state() === 'ready') return;
+  if (await content.load()) seedSrsAll(name);
+  renderExternal();
+}
+// Hol tart a nyitott terület tananyaga: 'ready' (vagy az app része), 'loading', 'failed'
+const contentState = () => CONTENT[openGroupName()]?.state() || 'ready';
+function retryContent() {
+  openContent(openGroupName());
+  renderExternal(); // a letöltés állapota azonnal látszik
+}
+if (typeof window !== 'undefined') window.addEventListener('online', () => { if (contentState() === 'failed') retryContent(); });
+
 async function openExtraGroups(profiles) {
   for (const name of EXTRA_GROUPS) await openGroup(name, profiles).catch(err => console.warn(`[LexiLearn] Betöltési hiba (${name}):`, err));
 }
@@ -536,6 +556,7 @@ function seedSrsAll(name) {
   return (name ? [name] : [...openGroups]).reduce((n, g) => n + seedGroup(g), 0);
 }
 function seedGroup(name) {
+  CONTENT[name]?.fill(); // a felhőből vagy egy átvételből most jött szavak szövege
   let seeded = 0, backlog = 0, backfilled = 0, reverse = 0, dropped = 0;
   DATA_GROUPS[name].modes.forEach(lang => {
     // V13.97: a még meg nem tanult (Tanulás alatt) szó nem lehet az ismétlésben; a régi "Tudom"-kártyák lekerülnek
@@ -566,7 +587,7 @@ function cleanTags(name = 'core') {
   DATA_GROUPS[name].modes.forEach(lang => {
     appData[lang].words.forEach(w => {
       let originalTags = JSON.stringify(w.tags);
-      w.tags = w.tags.map(t => {
+      w.tags = (w.tags || []).map(t => {
         let clean = t.trim().toLowerCase();
         if (clean === 'psziog' || clean === 'pszichológ') return 'pszichológia';
         if (clean === 'filosz') return 'filozófia';
@@ -837,4 +858,4 @@ function syncCustomLists() {
   });
 }
 
-export { UI_VERSION, _applyParsedData, _buildSaveObjects, _migrateMonolithToSplit, cleanTags, isGroupOpen, loadState, migrateToStableIds, openExtraGroups, renderStorageInfo, saveGroup, savePlaylists, saveSettings, saveState, saveStats, saveWords, stableWordId, syncCustomLists, syncNewWords, seedSrsAll, worthSaving, RENAMED_WORDS, migrateRenamedWords };
+export { UI_VERSION, _applyParsedData, _buildSaveObjects, _migrateMonolithToSplit, cleanTags, contentState, isGroupOpen, loadState, migrateToStableIds, openContent, openExtraGroups, renderStorageInfo, retryContent, saveDaily, saveGroup, savePlaylists, saveSettings, saveState, saveStats, saveWords, stableWordId, syncCustomLists, syncNewWords, seedSrsAll, worthSaving, RENAMED_WORDS, migrateRenamedWords };

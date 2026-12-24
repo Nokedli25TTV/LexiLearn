@@ -3,6 +3,7 @@
 // rögzített szavai) és a szokásos gyakorlás-beállításokkal (a dokkéval azonos jelölés), előre kitöltve.
 // Az Indítás a kiválasztott szavakkal a meglévő gyakorlást indítja; a Gyakorlás fül kijelölése utána
 // visszaáll, a fül szűrői nem változnak.
+import { hasText } from '../core/merge.js';
 import { currentMode, state, unitOf } from '../core/state.js';
 import { escHtml, jsArg } from '../core/util.js';
 import { isLearnedWord, isStartedWord } from '../goal/jlpt.js';
@@ -18,7 +19,7 @@ const modal = () => document.getElementById('quest-modal');
 
 // A feladat szavai a szűrők szerint, az állapot nélkül (az állapot-számlálóhoz)
 function basePool() {
-  let pool = state.words;
+  let pool = state.words.filter(hasText);
   if (_ql.fixedIds) { const ids = new Set(_ql.fixedIds); pool = pool.filter(w => ids.has(w.id)); }
   if (_ql.tags.length) pool = pool.filter(w => (w.tags || []).some(t => _ql.tags.includes(t)));
   if (_ql.lessons.length) pool = pool.filter(w => wordLessons(w).some(l => _ql.lessons.includes(l)));

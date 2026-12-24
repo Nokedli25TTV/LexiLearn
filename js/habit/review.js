@@ -16,7 +16,7 @@ import { updateQuestProgress } from '../features/quests.js';
 import { fillMissNote, infoButtonHtml, isWordInfoOpen } from '../features/word-info.js';
 import { kanjiLinksHtml, wordWriting } from '../features/kanji-links.js';
 import { byLang, langInfoOf, modeInfo } from '../core/modes.js';
-import { currentMode, isCharMode, NEW_ITEMS, state, unitOf } from '../core/state.js';
+import { currentMode, isCharMode, langOf, NEW_ITEMS, srcLang, state, unitOf } from '../core/state.js';
 import { saveStats, saveWords } from '../core/storage.js';
 import { escHtml, japaneseBackLine, optionAttrs, shuffle } from '../core/util.js';
 import { mountStrokes, playStrokes, stopStrokes, strokeFigureHtml } from '../features/strokes.js';
@@ -28,6 +28,8 @@ import { renderHome } from './home.js';
 import { milestoneNoteHtml, progressBaseline } from './learn.js';
 import { getExampleSentence, getSmartDistractors, updateKanaPreview, updatePracticeTop } from '../practice/engine.js';
 import { speakWord } from '../practice/tts.js';
+import { letterKeysHtml, spanishBackHtml, spanishVerdictHtml } from '../spanish/cards.js';
+import { checkSpanishMeaning, checkSpanishWord } from '../spanish/words.js';
 import { showScreen } from '../ui/screens.js';
 import { attachSwipe, flyOut } from '../ui/swipe.js';
 import { mountRomajiPeek, romajiPeekHtml } from '../ui/romaji-peek.js';
@@ -115,8 +117,9 @@ function controlsHtml(style, rev, preview) {
   const p = state.practice;
   const ask = style === 'type'
     ? `<form class="review-ask" onsubmit="submitReviewAnswer(); return false;" autocomplete="off">
+        ${rev && langOf() === 'spanish' ? letterKeysHtml() : ''}
         <input id="review-input" class="review-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"
-          ${rev && currentMode === 'japanese' ? 'lang="ja"' : ''} placeholder="${rev ? langInfoOf(currentMode).typeHint : 'Írd be a jelentését'}"
+          ${rev && currentMode === 'japanese' ? 'lang="ja"' : rev ? srcLang().trim() : ''} placeholder="${rev ? langInfoOf(currentMode).typeHint : 'Írd be a jelentését'}"
           aria-label="${rev ? `A szó ${langInfoOf(currentMode).adjective}ul` : 'A szó jelentése'}">
         ${rev && currentMode === 'japanese' ? '<div class="kana-preview" id="kana-preview" aria-live="polite"></div>' : ''}
         <div class="review-reveal-row">
@@ -127,7 +130,7 @@ function controlsHtml(style, rev, preview) {
       </form>`
     : `<div class="review-ask">
         <div class="options-grid review-options">
-          ${p.card.options.map((o, i) => `<button ${optionAttrs(o)} data-i="${i}" onclick="pickReviewOption(${i})">${escHtml(o)}</button>`).join('')}
+          ${p.card.options.map((o, i) => `<button ${optionAttrs(o, rev ? srcLang() : '')} data-i="${i}" onclick="pickReviewOption(${i})">${escHtml(o)}</button>`).join('')}
         </div>
         <button type="button" class="dont-know" onclick="pickReviewOption(-1)">Nem tudom</button>
       </div>`;
@@ -183,6 +186,7 @@ function showReviewCard() {
   const writing = wordWriting(word);
   const backSrc = japaneseBackLine(word, currentMode, writing);
   const links = kanjiLinksHtml(word, currentMode); // V13.18: kandzsi ↔ szó
+  const spanishBack = currentMode === 'spanish' ? spanishBackHtml(word) : ''; // kiejtés, nőnem, többes szám
   const strokes = isKanji ? strokeFigureHtml(word.en) : ''; // V13.9: vonássorrend a hátoldalon
   const kanjiReadings = isKanji
     ? `<div class="learn-readings">${currentMode === 'radicals' && word.romaji ? `${escHtml(word.romaji)} · ` : ''}On: ${escHtml(word.onyomi || '–')} · Kun: ${escHtml(word.kunyomi || '–')}</div>`
@@ -205,18 +209,18 @@ function showReviewCard() {
   // Fordított kártya: elöl a magyar jelentés, hátul a szó (írásmóddal, olvasattal)
   const front = rev
     ? `${pills}<div class="learn-meaning review-prompt">${escHtml(word.hu)}</div>${counterTagHtml(word)}${hint ? `<div class="learn-tap-hint">${hint}</div>` : ''}`
-    : `${pills}<div class="learn-word ${isKanji ? 'learn-word-kanji' : ''}">${escHtml(word.en)}</div>
+    : `${pills}<div class="learn-word ${isKanji ? 'learn-word-kanji' : ''}"${srcLang()}>${escHtml(word.en)}</div>
             ${frontReading ? romajiPeekHtml(frontReading) : ''}
             ${counterTagHtml(word)}
             ${hint ? `<div class="learn-tap-hint">${hint}</div>` : ''}`;
   const back = rev
     ? `<div class="learn-back-src">${escHtml(word.hu)}</div>
-            <div class="learn-word"${currentMode === 'japanese' ? ' lang="ja"' : ''}>${escHtml(word.en)}</div>
-            ${currentMode === 'japanese' ? `<div class="learn-reading">${escHtml([writing, word.romaji].filter(Boolean).join(' · '))}</div>` : ''}
+            <div class="learn-word"${currentMode === 'japanese' ? ' lang="ja"' : srcLang()}>${escHtml(word.en)}</div>
+            ${spanishBack}            ${currentMode === 'japanese' ? `<div class="learn-reading">${escHtml([writing, word.romaji].filter(Boolean).join(' · '))}</div>` : ''}
             ${counterTagHtml(word)}${links}${exampleHtml}`
-    : `${strokes || `<div class="learn-back-src">${escHtml(backSrc)}</div>`}
+    : `${strokes || `<div class="learn-back-src"${srcLang()}>${escHtml(backSrc)}</div>`}
             <div class="learn-meaning">${escHtml(word.hu)}</div>
-            ${counterTagHtml(word)}
+            ${spanishBack}            ${counterTagHtml(word)}
             ${kanjiReadings}
             ${links}${exampleHtml}`;
 
@@ -296,7 +300,7 @@ function flipReviewCard() {
   }
 }
 
-// A válasz eredménye: a kártya megfordul, alatta az értékelés (helyes) vagy a Tovább (hibás)
+// A válasz eredménye: a kártya megfordul, alatta az értékelés (helyes) vagy a Tovább (hibás). verdict: kész HTML
 function showAnswer(result, verdict, picked = null) {
   const p = state.practice;
   const card = document.getElementById('review-card');
@@ -307,7 +311,7 @@ function showAnswer(result, verdict, picked = null) {
   controls.classList.add('is-answered', result === 'pass' ? 'is-pass' : 'is-miss');
   controls.classList.toggle('is-revealed', result === 'pass');
   const v = document.getElementById('review-verdict');
-  if (v) { v.textContent = verdict; v.classList.toggle('is-pass', result === 'pass'); }
+  if (v) { v.innerHTML = verdict; v.classList.toggle('is-pass', result === 'pass'); }
   // V13.61: a szó egy koppintással a lecke fókusz listájába; V13.172.1: a válasz után mindig, a helyesnél is
   card.classList.add('show-flag');
   if (result === 'miss') {
@@ -331,12 +335,25 @@ function submitReviewAnswer(giveUp = false) {
   const typed = input.value.trim();
   if (!giveUp && !typed) { input.focus(); return; }
   if (giveUp) { showAnswer('miss', 'A helyes válasz a kártyán.'); return; }
+  if (langOf() === 'spanish') { showSpanishAnswer(typed, word, rev); return; }
   const result = !rev ? checkMeaning(typed, word.hu, 'hu') : byLang(currentMode, {
     japanese: () => checkJapanese(typed, { kana: word.en, writing: wordWriting(word), romaji: word.romaji }),
     english: () => checkMeaning(typed, word.en, 'en')
   })();
   if (result.ok) showAnswer('pass', result.exact ? 'Helyes.' : 'Majdnem pontos, elfogadva.');
   else showAnswer('miss', 'Nem ez volt. A helyes válasz a kártyán.');
+}
+
+// A spanyol válasznál az is látszik, mi volt az eltérés: ékezet, névelő, regionális változat, másik létező szó
+function showSpanishAnswer(typed, word, rev) {
+  if (!rev) {
+    const { ok, exact } = checkSpanishMeaning(typed, word);
+    showAnswer(ok ? 'pass' : 'miss', ok ? (exact ? 'Helyes.' : 'Majdnem pontos, elfogadva.') : 'Nem ez volt. A helyes válasz a kártyán.');
+    return;
+  }
+  const result = checkSpanishWord(typed, word);
+  const seeCard = result.kind === 'wrong' || result.kind === 'other' ? ' A helyes válasz a kártyán.' : '';
+  showAnswer(result.ok ? 'pass' : 'miss', spanishVerdictHtml(result) + seeCard);
 }
 
 // Választás: a rossz választás semleges jelölést kap (az Újra nem hiba, hanem a tanulás része), a helyes zöldet

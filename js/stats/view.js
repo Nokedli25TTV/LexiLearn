@@ -1,6 +1,7 @@
 // LexiLearn – stats/view.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
 import { HU_MONTHS, addDays, dateKey, fmtDay, fmtDayLong, fmtDuration, fmtNum, lastNDays, startOfWeek } from '../core/dates.js';
+import { hasText } from '../core/merge.js';
 import { langInfoOf, modeInfo } from '../core/modes.js';
 import { appData, currentMode, MODE_LABELS, state, unitOf } from '../core/state.js';
 import { renderKanaStats } from '../kana/views.js';
@@ -486,7 +487,7 @@ function perfRowsHtml(items) {
 }
 
 function renderStatsDetails() {
-  const words = state.words;
+  const words = state.words.filter(hasText);
   const dekiruBtn = document.getElementById('dekiru-tab-btn');
   if (dekiruBtn) dekiruBtn.style.display = currentMode === 'japanese' ? '' : 'none';
   // V13.165: a Dolgozatok fül is csak japán módban; más módban a japán fülről a témakörökre vált

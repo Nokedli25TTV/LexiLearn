@@ -7,6 +7,7 @@
 // "megtanult" pedig ugyanaz a szabály, mint mindenhol (isLearnedWord). Nincs jutalom és nincs
 // ítélet: a hét tényei, és ami belőlük a következő lépés.
 import { HU_MONTHS, addDays, dateKey, fmtDay, fmtDuration, fmtNum, keyToDate, startOfWeek, todayKey } from '../core/dates.js';
+import { hasText } from '../core/merge.js';
 import { WORD_MODES, langOfMode } from '../core/modes.js';
 import { isShownMode } from '../core/preview.js';
 import { appData, currentMode, langOf, MODE_LABELS, state, unitOf } from '../core/state.js';
@@ -83,6 +84,7 @@ function unsureWords(words, startKey, endKey) {
   const weight = w => (w.stats.totalWrong || 0) + ((w.stats.srs && w.stats.srs.lapses) || 0);
   return words.filter(w => {
     const s = w.stats || {};
+    if (!hasText(w)) return false;
     const quizMiss = (s.totalWrong || 0) > 0 && !(s.streak > 0) && !!s.lastAttempt && inWeek(dateKey(new Date(s.lastAttempt)));
     const reviewMiss = !!s.srs && (s.srs.lapses || 0) > 0 && inWeek(s.srs.last) && srsInterval(w) <= 1;
     return quizMiss || reviewMiss;

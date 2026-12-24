@@ -72,7 +72,7 @@ export async function bootApp({ seed = 1, readingFixtures = null, before = null 
     const u = String(url);
     const fx = fixtureTexts.get(u.split('?')[0]);
     if (fx) return { ok: true, status: 200, json: async () => JSON.parse(fx), text: async () => fx };
-    if (u.startsWith('course/') || u.startsWith('mondat/') || u.startsWith('reading/')) {
+    if (/^(course|mondat|reading|es)\//.test(u)) {
       const text = read(u.split('?')[0]);
       return { ok: true, status: 200, json: async () => JSON.parse(text), text: async () => text };
     }

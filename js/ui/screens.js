@@ -2,7 +2,7 @@
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
 import { currentMode, setCurrentMode, state } from '../core/state.js';
 import { groupOfMode } from '../core/modes.js';
-import { saveGroup, saveSettings } from '../core/storage.js';
+import { openContent, saveGroup, saveSettings } from '../core/storage.js';
 import { renderProfile } from '../features/profile.js';
 import { renderHome } from '../habit/home.js';
 import { validateDayFilter } from '../library/filters.js';
@@ -49,6 +49,7 @@ function applyMode(mode) {
   const searchInput = document.getElementById('search-input');
   if (searchInput) searchInput.value = state.filters.search || '';
   validateDayFilter();
+  openContent(groupOfMode(mode)); // az igény szerint letöltött tananyag (spanyol); a képernyők a megérkezésekor frissülnek
   return true;
 }
 

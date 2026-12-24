@@ -23,7 +23,7 @@ const CSS = read('style.css');
 
 // A korábban szövegnek látszó műveletek (V13.168 felmérés): mindnek keretes, halvány hátterű alapszabály kell
 const SOFT = ['.goal-back', '.wi-back', '.link-btn', '.review-queue-link', '.miss-more', '.gr-nav-btn', '.btn-quiet', '.dont-know',
-  '.lq-show', '.menu-link', '.tool-btn', '.btn-ghost', '.kq-dunno', '.cr-peek', '.card-link', '.pf-item', '.jl-track-open',
+  '.es-key', '.lq-show', '.menu-link', '.tool-btn', '.btn-ghost', '.kq-dunno', '.cr-peek', '.card-link', '.pf-item', '.jl-track-open',
   '.mat-legend li > button', '.viz-table summary', '.inspect-suspended summary'];
 
 // Az adott szelektor (egyedüli szelektorként álló) szabályainak törzse
@@ -183,7 +183,7 @@ describe('egységes gombkeret a stíluslapban', () => {
   });
 
   it('a 44 px-es érintési méret (a sorközi Fordítás és a kvízek Nem tudom gombja 40 px)', () => {
-    for (const sel of ['.goal-back', '.wi-back', '.link-btn', '.review-queue-link', '.miss-more', '.gr-nav-btn', '.dont-know', '.lq-show',
+    for (const sel of ['.goal-back', '.wi-back', '.link-btn', '.review-queue-link', '.miss-more', '.gr-nav-btn', '.dont-know', '.es-key', '.lq-show',
       '.menu-link', '.tool-btn', '.jl-track-open', '.mat-legend li > button', '.viz-table summary', '.inspect-suspended summary', 'button.logo']) {
       expect(rulesFor(sel).join('\n'), sel).toMatch(/min-height: 44px/);
     }
@@ -207,7 +207,7 @@ describe('egységes gombkeret a stíluslapban', () => {
     // A kiemelt dolgozat-gombok saját hover színe marad
     expect(block).toMatch(/\.btn-quiet:not\(\.exs-go, \.exs-again, \.ex-resume-go\)/);
     // A display beállítás nem írja felül a hidden attribútumot
-    expect(block).toMatch(/\.dont-know, \.lq-show, \.menu-link,\s*\.tool-btn, \.card-link, \.pf-item, \.jl-track-open\)\[hidden\] \{ display: none; \}/);
+    expect(block).toMatch(/\.dont-know, \.es-key, \.lq-show, \.menu-link,\s*\.tool-btn, \.card-link, \.pf-item, \.jl-track-open\)\[hidden\] \{ display: none; \}/);
   });
 
   it('a meglévő 3 px-es fókuszkeret a gombokon, a lenyílókon külön is', () => {

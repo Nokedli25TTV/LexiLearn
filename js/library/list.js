@@ -1,9 +1,9 @@
 // LexiLearn – library/list.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
 import { JAPANESE_SENTENCES, english_sentences2 } from '../core/data.js';
-import { byLang } from '../core/modes.js';
-import { appData, currentMode, diffOrder, isCharMode, langOf, state, unitOf } from '../core/state.js';
-import { saveSettings } from '../core/storage.js';
+import { byLang, langInfoOf } from '../core/modes.js';
+import { appData, currentMode, diffOrder, isCharMode, langOf, srcLang, state, unitOf } from '../core/state.js';
+import { contentState, saveSettings } from '../core/storage.js';
 import { escHtml, escRegex } from '../core/util.js';
 import { hasLessonFocus, lessonFocusTitle, toggleBookmark, toggleLessonFocus } from '../features/bookmarks.js';
 import { renderPracticeDock } from './dock.js';
@@ -15,6 +15,7 @@ import { renderLessonTools } from '../practice/lesson-test.js';
 import { renderPracticePanel } from '../features/practice-views.js';
 import { renderKanaPractice } from '../kana/views.js';
 import { renderPracticeResume } from '../practice/resume.js';
+import { spanishExample } from '../spanish/cards.js';
 
 /* ══════════════════════════════════════════════════════
    V13.1: GYAKORLÁS FÜL
@@ -40,14 +41,17 @@ let _knownWordsForSentences = [];
 const WORD_PAGE = 120;
 const SENTENCE_PAGE = 25;
 
+// Betűrendben a spanyol szó a névelője és a kezdő írásjele nélkül áll (el libro az l, a ¿cómo…? a c betűnél)
+const sortName = w => (w.base ? w.base.replace(/^[¿¡]/, '') : w.en);
+
 function applyFilters() {
   const searchInput = document.getElementById('search-input');
   if (searchInput) state.filters.search = searchInput.value.toLowerCase().trim();
 
   const filtered = state.words.filter(w => wordMatchesFilters(w));
   const sort = state.filters.sort;
-  if      (sort === 'az')        filtered.sort((a,b) => a.en.localeCompare(b.en));
-  else if (sort === 'za')        filtered.sort((a,b) => b.en.localeCompare(a.en));
+  if      (sort === 'az')        filtered.sort((a,b) => sortName(a).localeCompare(sortName(b)));
+  else if (sort === 'za')        filtered.sort((a,b) => sortName(b).localeCompare(sortName(a)));
   else if (sort === 'diff-asc')  filtered.sort((a,b) => diffOrder(a.diff) - diffOrder(b.diff));
   else if (sort === 'diff-desc') filtered.sort((a,b) => diffOrder(b.diff) - diffOrder(a.diff));
   else if (sort === 'unlearned') filtered.sort((a,b) => a.stats.streak - b.stats.streak);
@@ -66,6 +70,14 @@ function applyFilters() {
 
 // V13.23: a radikáloknak nincs példamondatuk, ott a Szavak / Mondatok váltó sem látszik
 const showsSentences = () => state.activeViewTab === 'sentences' && currentMode !== 'radicals';
+
+// Az igény szerint letöltött tananyag (spanyol), amíg nincs meg: a Kezdőlap és a szólista ugyanazt mondja
+function contentNote() {
+  const { adjective } = langInfoOf(currentMode);
+  return contentState() === 'failed'
+    ? { title: `A ${adjective} tananyag első letöltéséhez kapcsolat kell.`, sub: 'Utána kapcsolat nélkül is tanulhatsz.', retry: '<button type="button" class="menu-link" onclick="retryContent()">Újra</button>' }
+    : { title: `A ${adjective} tananyag betöltése`, sub: 'Az első megnyitáskor letöltődik erre az eszközre.', retry: '' };
+}
 
 // Csak az aktív nézetet rendereljük (a mondatos nézet sok regexet futtat)
 function renderActiveList() {
@@ -93,6 +105,16 @@ function renderActiveList() {
   }
 
   _listShown = 0;
+  if (_filteredWords.length === 0 && contentState() !== 'ready' && !hasActiveFilters() && !state.filters.search) {
+    const note = contentNote();
+    container.innerHTML = `
+      <div class="list-empty" role="status">
+        <p class="list-empty-title">${note.title}</p>
+        <p class="list-empty-sub">${note.sub}</p>
+        ${note.retry}
+      </div>`;
+    return;
+  }
   if (_filteredWords.length === 0) {
     container.innerHTML = `
       <div class="list-empty">
@@ -139,7 +161,7 @@ function wordRowHtml(w) {
       <button class="word-toggle" role="checkbox" aria-checked="${selected}">
         <span class="word-check" aria-hidden="true">${UI_ICONS.check}</span>
         <span class="word-main">
-          <span class="word-src ${isCharMode() ? 'is-kanji' : ''}">${escHtml(w.en)}</span>
+          <span class="word-src ${isCharMode() ? 'is-kanji' : ''}"${srcLang()}>${escHtml(w.en)}</span>
           <span class="word-sub">${escHtml(sub)}</span>
         </span>
         <span class="word-meta">
@@ -165,7 +187,7 @@ function sentenceCardHtml(w) {
       <span class="sent-hu">${escHtml(w.hu)}</span>
       <span class="sent-tags"><span class="diff-pill d${escHtml(w.diff)}">${escHtml(w.diff)}</span>${escHtml(w.tags.join(', '))}</span>
     </div>`;
-  const head = count => `<header class="sent-head"><span class="sent-word">${escHtml(w.en)}</span><span class="sent-count">${count} mondat</span></header>`;
+  const head = count => `<header class="sent-head"><span class="sent-word"${srcLang()}>${escHtml(w.en)}</span><span class="sent-count">${count} mondat</span></header>`;
   const missing = `<p class="sent-missing">Nincs még példamondat ehhez a szóhoz.</p>`;
 
   return byLang(currentMode, { english: englishSentenceCard, japanese: japaneseSentenceCard, spanish: spanishSentenceCard })(w, { head, missing, bottom });
@@ -211,8 +233,16 @@ function japaneseSentenceCard(w, { head, missing, bottom }) {
   return `<article class="sent-card">${head(sentences.length)}${romaji}${items}${bottom}</article>`;
 }
 
-// A spanyol példamondatok a leckékkel jönnek; addig a szó a jelentésével látszik
-const spanishSentenceCard = (w, { head, missing, bottom }) => `<article class="sent-card">${head(0)}${missing}${bottom}</article>`;
+// A spanyol példamondat a szóval együtt jön, szavanként egy
+function spanishSentenceCard(w, { head, missing, bottom }) {
+  const { html, hu } = spanishExample(w, 'hl-main');
+  if (!html) return `<article class="sent-card">${head(0)}${missing}${bottom}</article>`;
+  return `<article class="sent-card">${head(1)}
+      <div class="sent-item">
+        <div class="sent-text">${html}</div>
+        <div class="sent-tr">${escHtml(hu)}</div>
+      </div>${bottom}</article>`;
+}
 
 function switchViewTab(tab) {
   state.activeViewTab = tab;
@@ -298,4 +328,4 @@ function initLibraryEvents() {
   }, { passive: true });
 }
 
-export { SENTENCE_PAGE, WORD_PAGE, _filteredWords, _knownWordsForSentences, _listShown, allFilteredSelected, appendListPage, applyFilters, fillListViewport, initLibraryEvents, renderActiveList, renderDashboard, selectNone, sentenceCardHtml, setRowSelected, switchViewTab, toggleSelectAll, toggleWordSelection, updateSelectAllBtn, updateStartPanel, wordRowHtml };
+export { SENTENCE_PAGE, WORD_PAGE, _filteredWords, _knownWordsForSentences, _listShown, allFilteredSelected, appendListPage, applyFilters, contentNote, fillListViewport, initLibraryEvents, renderActiveList, renderDashboard, selectNone, sentenceCardHtml, setRowSelected, sortName, switchViewTab, toggleSelectAll, toggleWordSelection, updateSelectAllBtn, updateStartPanel, wordRowHtml };

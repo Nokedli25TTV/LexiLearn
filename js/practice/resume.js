@@ -12,8 +12,9 @@
 // részkörön belüli hely. Folytatáskor a helyi mentést a folyamattal egyeztetjük (lessonTestRunCheck).
 import { slotKey } from '../core/profile.js';
 import { dateKey, savedWhen } from '../core/dates.js';
+import { hasText } from '../core/merge.js';
 import { currentMode, state, unitOf } from '../core/state.js';
-import { saveStats, saveWords } from '../core/storage.js';
+import { contentState, saveStats, saveWords } from '../core/storage.js';
 import { PRACTICE_TYPES } from '../library/dock.js';
 import { closeLibraryOverlays } from '../library/menus.js';
 import { showScreen } from '../ui/screens.js';
@@ -106,12 +107,13 @@ function commitRun(run) {
 // 7 napnál régebbi, a kör lezárul (az előzmények közé kerül).
 function loadPracticeRun() {
   const run = readRun(currentMode);
-  if (!run) return null;
+  // A letöltött tananyag (spanyol) nélkül a kör szavai nem ellenőrizhetők: a mentett kör megmarad, és a letöltés után folytatható
+  if (!run || contentState() !== 'ready') return null;
   const p = run.p;
   const valid = run.v === RUN_VERSION && run.mode === currentMode && Number.isFinite(run.savedAt) && p
     && Array.isArray(p.roundWords) && Number.isInteger(p.currentIdx) && p.currentIdx >= 0;
   if (!valid) { clearPracticeRun(); return null; }
-  const ids = new Set(state.words.map(w => w.id));
+  const ids = new Set(state.words.filter(hasText).map(w => w.id));
   const kept = p.roundWords.filter(id => ids.has(id));
   if (kept.length !== p.roundWords.length) {
     p.currentIdx = p.roundWords.slice(0, p.currentIdx).filter(id => ids.has(id)).length;

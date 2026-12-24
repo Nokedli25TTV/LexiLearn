@@ -38,9 +38,10 @@ function az(n) {
 // V13.144: a válaszgomb osztálya és nyelve. A japán (kana, kandzsi) lehetőség lang="ja"-t kap (helyes betűkép,
 // nagyobb betű), az egyetlen írásjegyből álló még nagyobbat (kandzsi, radikál).
 const JA_TEXT = /[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]/;
-function optionAttrs(text) {
+// lang: a latin betűs lehetőség nyelve, ha jelölni kell (a spanyol szó)
+function optionAttrs(text, lang = '') {
   const s = String(text ?? '');
-  if (!JA_TEXT.test(s)) return 'class="opt-btn"';
+  if (!JA_TEXT.test(s)) return `class="opt-btn"${lang}`;
   return `class="opt-btn${[...s].length === 1 ? ' opt-char' : ''}" lang="ja"`;
 }
 

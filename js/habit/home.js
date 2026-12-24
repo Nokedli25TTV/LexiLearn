@@ -1,14 +1,15 @@
 // LexiLearn – habit/home.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
 import { todayKey } from '../core/dates.js';
-import { groupOfMode, langInfoOf } from '../core/modes.js';
+import { hasText } from '../core/merge.js';
+import { groupOfMode } from '../core/modes.js';
 import { currentMode, MODE_LABELS, NEW_ITEMS, state, unitOf } from '../core/state.js';
 import { az, escHtml } from '../core/util.js';
 import { checkDailyReset, renderDailyQuests } from '../features/quests.js';
 import { RESTORE_ICON, applyRestore, calcStreak, renderWeekTracker, restoreWindow, restoresLeft } from '../features/streak.js';
-import { saveStats } from '../core/storage.js';
+import { contentState, saveStats } from '../core/storage.js';
 import { describePoolSource, getCurrentLessonProgress, todayPlan } from './goal.js';
-import { applyFilters } from '../library/list.js';
+import { applyFilters, contentNote } from '../library/list.js';
 import { closeFilterMenu, renderFilterBar } from '../library/menus.js';
 import { showToast } from '../ui/toast.js';
 import { countTo, pulse } from '../ui/motion.js';
@@ -89,7 +90,7 @@ function renderHome() {
   setText('goal-total', total);
   setText('goal-unit', '');
   const goalSection = document.getElementById('home-goal');
-  if (goalSection) { goalSection.classList.toggle('is-done', done >= total); goalSection.hidden = !state.words.length; } // tananyag nélkül nincs napi cél
+  if (goalSection) { goalSection.classList.toggle('is-done', done >= total); goalSection.hidden = !state.words.some(hasText); } // tananyag nélkül nincs napi cél
   const bar = document.getElementById('goal-bar');
   if (bar) {
     bar.setAttribute('aria-valuemax', total);
@@ -129,14 +130,8 @@ function renderHome() {
           <p class="home-note-sub">Az új szavak holnap folytatódnak.</p>
         </div>
       </div>`;
-  } else if (!state.words.length) {
-    learnHtml = `<div class="home-note">
-       <span class="home-note-icon" aria-hidden="true">${ICON_BOOK}</span>
-       <div>
-         <p class="home-note-title">A ${langInfoOf(currentMode).adjective} tananyag még készül.</p>
-         <p class="home-note-sub">Addig a többi nyelven tanulhatsz tovább.</p>
-       </div>
-     </div>`;
+  } else if (pool.length === 0 && contentState() !== 'ready') {
+    learnHtml = contentNoteHtml();
   } else if (pool.length === 0) {
     const completed = currentMode === 'japanese' ? 'Minden Dekiru-szót elkezdtél.' : 'Ebben a módban minden szót elkezdtél.';
     learnHtml = `<div class="home-note">
@@ -168,6 +163,18 @@ function renderHome() {
 
   renderDailyQuests();
   renderHomeMore();
+}
+
+function contentNoteHtml() {
+  const note = contentNote();
+  return `<div class="home-note" role="status">
+       <span class="home-note-icon" aria-hidden="true">${ICON_BOOK}</span>
+       <div>
+         <p class="home-note-title">${note.title}</p>
+         <p class="home-note-sub">${note.sub}</p>
+         ${note.retry}
+       </div>
+     </div>`;
 }
 
 // ── Továbbiak: összecsukható; fejlécében a tartalma egy sorban (a napi feladatok állása elöl) ──

@@ -1,7 +1,7 @@
 // V13.178: két állapot háromutas összefésülése (js/core/merge.js): se friss ismétlés, se napi statisztika, se előzmény
 // nem veszhet el, semmi nem számolódik kétszer, és két eszköz egymás után egyeztetve ugyanoda jut.
 import { describe, expect, it } from 'vitest';
-import { cardOrder, mergeIntoAppData, mergePlaylists, mergeQuests, mergeStats, mergeWordStats, mergeWords, stableStringify } from '../../js/core/merge.js';
+import { cardOrder, hasText, mergeIntoAppData, mergePlaylists, mergeQuests, mergeStats, mergeWordStats, mergeWords, stableStringify } from '../../js/core/merge.js';
 
 const copy = v => JSON.parse(JSON.stringify(v));
 const card = (due, last, reps, more) => ({ due, s: 15, d: 5, last, reps, lapses: 0, ...more });
@@ -221,5 +221,11 @@ describe('ismeretlen beépített szó (keepUnknown)', () => {
     expect(mergeWords([], b, [built('2'), blank('3')], { keepUnknown: true })).toBe(1);
     expect(b.map(w => w.id)).toEqual(['1', '2']);
     expect(mergeWords([], b, [built('2')], { keepUnknown: true })).toBe(0); // másodszorra nem kerül be újra
+  });
+  it('szöveg nélkül kerül be, ép szóként (üres jelentés, címkék), és a hasText felismeri; a saját szónak mindig van szövege', () => {
+    const list = [];
+    mergeWords([], list, [built('2'), built('3', { hu: 'három', tags: ['szám'] }), built('4', { source: 'manual' })], { keepUnknown: true });
+    expect(list.map(w => [w.id, w.hu, w.tags, w.stats.totalCorrect, hasText(w)])).toEqual([
+      ['2', '', [], 2, false], ['3', 'három', ['szám'], 2, true], ['4', undefined, undefined, 2, true]]);
   });
 });

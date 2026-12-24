@@ -1,7 +1,6 @@
-// A bekapcsolt spanyol nyelv a futó appban (1b fázis: van nyelv és saját adatcsoport, tananyag még nincs): választható, minden
-// képernyője működik szavak nélkül is, a haladása, a konzisztenciája, a napi feladatai és a mentése külön él a többi nyelvétől.
+// A bekapcsolt spanyol nyelv a futó appban: választható, minden képernyője működik a letöltött tananyaggal, a haladása, a konzisztenciája, a napi feladatai és a mentése külön él a többi nyelvétől.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { bootSpanish, coreKeys, copy, esKeys, esStats, esWord, modeNow, until, wait } from './harness/spanish.js';
+import { WORDS, bootSpanish, coreKeys, copy, esKeys, esStats, esWord, modeNow, until, used, wait } from './harness/spanish.js';
 
 const DAY = '2026-09-29'; // a teszt mai napja
 const days = (...keys) => Object.fromEntries(keys.map(k => [k, true]));
@@ -16,7 +15,7 @@ beforeAll(async () => {
   dump = () => win.localforage.__dump();
 }, 60000);
 
-describe('választás és üres képernyők', () => {
+describe('választás és képernyők', () => {
   it('a nyelvválasztó harmadik sora, a saját zászlójával és területével', async () => {
     api.openLangSheet();
     const rows = [...doc.querySelectorAll('#lang-sheet-list .nav-lang')];
@@ -27,31 +26,43 @@ describe('választás és üres képernyők', () => {
     expect(await modeNow()).toBe('spanish');
     expect($('lang-pick').getAttribute('aria-label')).toBe('Nyelv: Spanyol. Nyelv választása');
     expect($('area-pick').dataset.area).toBe('spanish');
+    expect(await until(() => api.contentState() === 'ready', 3000)).toBe(true);
+    expect(es.words.map(w => w.id)).toEqual(WORDS.map(w => w.id));
   });
 
-  it('minden képernyő hiba nélkül megnyílik; a Kezdőlap elmondja, hogy a tananyag még készül', () => {
+  it('minden képernyő hiba nélkül megnyílik a spanyol szavakkal', () => {
     const errors = vi.spyOn(console, 'error');
     for (const screen of ['home', 'dashboard', 'modules', 'stats', 'profile', 'week', 'goal']) expect(() => win.showScreen(screen), screen).not.toThrow();
     win.showScreen('home');
-    expect(text($('home-actions'))).toBe('A spanyol tananyag még készül. Addig a többi nyelven tanulhatsz tovább.');
-    expect($('home-goal').hidden).toBe(true);
-    expect($('home-actions').querySelector('button')).toBeNull();
-    expect(doc.querySelectorAll('#quests-list .quest-card, #quests-list button')).toHaveLength(0);
+    expect(text($('home-actions'))).toMatch(/^Új szavak tanulása \d+ szó · kb\. \d+ perc · Spanyol 1\. lecke/);
+    expect($('home-goal').hidden).toBe(false);
     win.showScreen('dashboard');
-    expect(text($('word-list'))).toContain('Ebben a módban még nincs szó.');
+    expect(doc.querySelectorAll('#word-list .word-row')).toHaveLength(120); // az első lap a 144-ből
+    const names = [...doc.querySelectorAll('#word-list .word-src')].map(text);
+    expect(names.slice(0, 4)).toEqual(['el abogado', 'la abuela', 'el abuelo', 'el acento']); // betűrend a névelő és a ¿ jel nélkül
+    expect(names.indexOf('¿cómo se dice…?')).toBeGreaterThan(20);
+    expect(doc.querySelector('#word-list .word-src').getAttribute('lang')).toBe('es');
     expect([...doc.querySelectorAll('#dock-settings [aria-labelledby="dock-dir-label"] button')].map(text)).toEqual(['Spanyol → magyar', 'Magyar → spanyol']);
-    // A mondatnézet, a rendezés, a keresés és mind a négy gyakorlástípus is hiba nélkül kezeli az üres szótárt
+    // A mondatnézet a szó saját példáját mutatja, benne a szót kiemelve
     win.switchViewTab('sentences');
-    expect(text($('sentence-list'))).toContain('Ebben a módban még nincs szó.');
-    es.words.push(esWord('la casa'));
-    api.renderDashboard();
-    expect(text($('sentence-list'))).toContain('Nincs még példamondat ehhez a szóhoz.');
-    es.words.length = 0;
+    const card = [...doc.querySelectorAll('#sentence-list .sent-card')].find(c => text(c.querySelector('.sent-word')) === 'adiós');
+    expect(text(card.querySelector('.sent-count'))).toBe('1 mondat');
+    expect(text(card.querySelector('.sent-text [lang="es"] .hl-main')).toLowerCase()).toBe('adiós');
     win.switchViewTab('words');
-    for (const type of api.practiceTypesFor('spanish').map(t => t.value)) { es.practiceOptions.type = type; expect(() => win.startPractice(), type).not.toThrow(); }
-    expect(es.practice?.active).toBeFalsy();
-    win.startLearnSession();
-    win.startReviewSession();
+    // Csak az a négy gyakorlástípus látszik, amelyikhez van tananyag, és mind elindul
+    const types = api.practiceTypesFor('spanish').map(t => t.value);
+    expect(types).toEqual(['classic', 'hardcore', 'flashcard3d', 'listening']);
+    for (const type of types) {
+      es.selectedIds = new Set(es.words.slice(0, 5).map(w => w.id));
+      es.practiceOptions.type = type;
+      win.startPractice();
+      expect([es.practice.type, es.practice.roundWords.length], type).toEqual([type, 5]);
+      expect($('screen-practice').classList.contains('active'), type).toBe(true);
+      es.practice = null;
+    }
+    es.selectedIds = new Set();
+    win.startReviewSession(); // nincs esedékes kártya
+    win.showScreen('home');
     expect(errors).not.toHaveBeenCalled();
     // Más nyelven a napi cél és a gombok visszajönnek
     api.setMode('english');
@@ -61,12 +72,13 @@ describe('választás és üres képernyők', () => {
   });
 
   it('szót még nem lehet felvenni vagy importálni, és ezt érthetően kiírja', () => {
+    const before = es.words.length;
     win.openAddModal();
     expect(text($('toast'))).toBe('A spanyol szótár még készül: ide most nem lehet új szót felvenni.');
     win.openImportModal();
     expect(text($('toast'))).toBe('A spanyol szótár még készül: ide most nem lehet importálni.');
     expect([$('add-modal'), $('import-modal')].some(m => m.classList.contains('open'))).toBe(false);
-    expect(es.words).toEqual([]);
+    expect(es.words).toHaveLength(before);
   });
 
   it('a megnyitott, de nem használt nyelvnek csak beállítása van, haladás-kulcsa nincs; a következő megnyitás itt folytatja', async () => {
@@ -98,7 +110,8 @@ describe('saját tár', () => {
     await win.savePlaylists();
     expect(Object.fromEntries(Object.entries(coreKeys(win)).filter(([k]) => k !== 'lexi_settings'))).toEqual(Object.fromEntries(Object.entries(core).filter(([k]) => k !== 'lexi_settings')));
     expect(Object.keys(dump().lexi_es_words)).toEqual(['spanish']);
-    expect(dump().lexi_es_words.spanish.map(w => w.en)).toEqual(['la casa', 'el perro']);
+    expect(dump().lexi_es_words.spanish).toHaveLength(WORDS.length + 2);
+    expect(used(dump().lexi_es_words.spanish).map(w => w.en)).toEqual(['la casa', 'el perro']);
     const own = JSON.stringify([dump().lexi_es_words, dump().lexi_es_stats]);
     api.setMode('japanese');
     await wait(30);
@@ -112,13 +125,15 @@ describe('saját tár', () => {
 
   it('a spanyolról elváltva a még mentetlen spanyol haladás is a tárba kerül', async () => {
     api.setMode('spanish');
-    es.words[0].stats.totalCorrect = 42; // mentés nélkül
+    const saved = () => dump().lexi_es_words.spanish.find(w => w.en === 'la casa').stats.totalCorrect;
+    const casa = es.words.find(w => w.en === 'la casa');
+    casa.stats.totalCorrect = 42; // mentés nélkül
     api.setMode('kanji');
-    expect(await until(() => dump().lexi_es_words.spanish[0].stats.totalCorrect === 42, 2000)).toBe(true);
+    expect(await until(() => saved() === 42, 2000)).toBe(true);
     api.setMode('spanish');
-    es.words[0].stats.totalCorrect = 43;
+    casa.stats.totalCorrect = 43;
     api.openArea('english');
-    expect(await until(() => dump().lexi_es_words.spanish[0].stats.totalCorrect === 43, 2000)).toBe(true);
+    expect(await until(() => saved() === 43, 2000)).toBe(true);
   });
 
   it('egy másik ablak spanyol mentése összefésülődik, a japánhoz nem nyúl', async () => {
@@ -129,7 +144,8 @@ describe('saját tár', () => {
     await win.localforage.setItem('lexi_es_rev', { ...dump().lexi_es_rev, words: 'masik-ablak' });
     expect(await api.stores.core.refreshLocal()).toBe(false);
     expect(await api.stores.spanish.refreshLocal()).toBe(true);
-    expect(es.words.map(w => w.en)).toEqual(['la casa', 'el perro', 'el gato']);
+    expect(used(es.words).map(w => w.en)).toEqual(['la casa', 'el perro', 'el gato']);
+    expect(es.words).toHaveLength(WORDS.length + 3);
   });
 });
 

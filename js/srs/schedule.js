@@ -3,6 +3,7 @@
 //   word.stats.srs = { due: 'YYYY-MM-DD', s: stabilitás, d: nehézség, last: 'YYYY-MM-DD', reps, lapses }
 // A stats-szal együtt mentődik és szinkronizálódik (helyi tár + felhő), külön kezelés nélkül.
 import { addDays, dateKey, keyToDate, todayKey } from '../core/dates.js';
+import { hasText } from '../core/merge.js';
 import { isLearnedWord, isPracticeLearned } from '../goal/jlpt.js';
 import { AGAIN, W, intervalFor, previewAll, retrievability } from './fsrs.js';
 
@@ -26,7 +27,7 @@ const isFresh = card => !card || !(card.s > 0);
 // megtörtént, vagy ma még hátravan, a fordított legkorábban holnapi. A tárolt due nem változik (null: nincs kártya).
 function cardDue(word, rev = false, today = todayKey()) {
   const s = srsOf(word, rev);
-  if (!s) return null;
+  if (!s || !hasText(word)) return null; // amelyik szót ez a verzió még nem ismeri, az nem kérdezhető
   const fwd = rev && s.due <= today ? srsOf(word) : null;
   return fwd && (fwd.last === today || fwd.due <= today) ? shiftKey(today, 1) : s.due;
 }

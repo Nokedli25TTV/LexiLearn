@@ -4,6 +4,7 @@
 // • Szókincs növekedése: a megtanult szavak összesített száma az elmúlt 60 napban, vonallal;
 // • Legnehezebb szavak: a legtöbbször elrontottak, egy koppintással gyakorolhatók (indító lap).
 import { addDays, dateKey, fmtDay, fmtDayLong, fmtNum, keyToDate, lastNDays, todayKey } from '../core/dates.js';
+import { hasText } from '../core/merge.js';
 import { state, unitOf } from '../core/state.js';
 import { escHtml } from '../core/util.js';
 import { isLearnedWord } from '../goal/jlpt.js';
@@ -52,7 +53,7 @@ function computeGrowth(words = state.words, days = GROWTH_DAYS) {
 // A legtöbbször elrontott szavak (legalább kétszer), azonos hibaszámnál a gyengébb pontosság elöl
 function hardestWords(words = state.words, max = HARDEST_MAX) {
   const acc = w => { const c = w.stats.totalCorrect || 0, x = w.stats.totalWrong || 0; return c + x ? c / (c + x) : 1; };
-  return words.filter(w => (w.stats?.totalWrong || 0) >= 2)
+  return words.filter(w => (w.stats?.totalWrong || 0) >= 2 && hasText(w))
     .sort((a, b) => (b.stats.totalWrong - a.stats.totalWrong) || (acc(a) - acc(b)) || String(a.en).localeCompare(String(b.en), 'hu'))
     .slice(0, max);
 }

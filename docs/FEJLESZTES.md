@@ -10,7 +10,7 @@ a kérdések átnézése: [N3-ATNEZES-A.md](N3-ATNEZES-A.md) (szókincs), [N3-AT
 A fejlesztői ágon, kiadás előtt: az Olvasmányok bővítése és a személyes szókincsfedettség: [OLVASMANYOK-2.md](OLVASMANYOK-2.md), a
 megvalósítása: [OLVASMANYOK-INTEGRACIO.md](OLVASMANYOK-INTEGRACIO.md).
 A fejlesztői ágon, a tanulók elől rejtve: a spanyol A1–A2 tanulási út nyelvi alapja (nyelv, saját adatcsoport, szinkron), a válaszellenőrzése
-és az első két hét 144 szava; a szavak az appban még nem jelennek meg. Audit: [SPANYOL-AUDIT.md](SPANYOL-AUDIT.md), a 96 lecke:
+és az első két hét 144 szava, a napi adagban, a gyakorlásban és az ismétlésben is. Megnézni: `?spanyol=be` a cím végén. Audit: [SPANYOL-AUDIT.md](SPANYOL-AUDIT.md), a 96 lecke:
 [SPANYOL-TANTERV.md](SPANYOL-TANTERV.md), specifikáció és döntések: [SPANYOL-SPECIFIKACIO.md](SPANYOL-SPECIFIKACIO.md).
 
 ## Futtatás helyben
@@ -68,7 +68,8 @@ tiszta profillal. Négy kör:
    Kezdőlap, a Gyakorlás, a Statisztika (az alsó menüből) és a Profil (a fejléc fiókgombjáról; V13.174), japán
    szókincsnél a Modulok is, japánul a Tanulási út, a Dolgozatok, a Leckék, a Nyelvtan és A hét
    megjelenik; a tanulókártya hangja nem akasztja meg az appot; egy megtanult szó elmentődik, és újabb offline
-   újratöltés után is megvan; a még le nem töltött lecke helyett az olvasó hibaüzenete jön.
+   újratöltés után is megvan; a még le nem töltött lecke helyett az olvasó hibaüzenete jön, a spanyol tananyag helyett (a rejtett nyelvet a
+   próba erre az időre bekapcsolja) üzenet és Újra gomb, és a kapcsolat visszatérésekor magától letöltődik.
 3. **Újra online, a szokásos használat:** az első megnyitott lecke letölti mind az 57 leckét, a modulok a mondataikat
    (`mondat/*.json`), az első kandzsi kártya a vonássorrend minden szintjét, a Kana mód a kanákét.
 4. **Offline, a letöltött tartalommal:** a tanulási út lépései (lecke az olvasóban, Mondat-Mester, Nyelvtani minták,
@@ -139,7 +140,8 @@ mellett az 5b):
    haladás kérdése, két ablak.
 
    **3b6. Spanyol nyelv** (`ONLY=spanish`): a rejtett nyelv kapcsolója és a képernyői valódi kattintással, 360 és 1280 px-en, két témában; két
-   fiók és a vendég spanyol haladása, átvétel három ponton félbeszakítva, második eszköz, offline, a visszaállító lap. A szavak a próbáé.
+   fiók és a vendég spanyol haladása, átvétel három ponton félbeszakítva, második eszköz, offline, a visszaállító lap. Tanulás a letöltött szavakkal: napi adag, gépelés az
+   ékezetgombokkal, hibajelzés, szólap; mind a 144 szó tanuló és 3D kártyáján méri, hogy a szöveg elfér, és nem kerül a sarokban lévő gomb alá.
 
    **3b3. A haladás megőrzése** (V13.178), valódi koppintással, saját szerverrel és profillal próbánként. Gyors
    bezárás: a „Jó” után azonnal bezárt lap, rendes és hatszor lassabb gépen; beragadt tárolóval is (ami nem ért be az
@@ -226,7 +228,8 @@ ide is kerüljön egy lépés.
 | `kanjivg/n5.json` … `n1.json` | a kandzsik vonássorrendje (KanjiVG), JLPT-szintenként; a `tools/build-kanjivg.mjs` állítja elő |
 | `kanjivg/kana.json` | V13.140: a kanák vonássorrendje (KanjiVG r20250816): a 142 egyjegyű hiragana és katakana, és az összevont hangok kis ゃゅょ / ャュョ jele (46 KB); a `tools/build-kana-strokes.mjs` állítja elő |
 | `js/reading/` | V13.176: az Olvasmányok terület: a megjelenítés tiszta függvényei (`text.js`: kandzsi és kana nézet, a kana tagolása, terjedelem), a haladás és a beállítások ellenőrzött olvasása és mentése (`store.js`), a könyvtár, az olvasó és a statisztika (`views.js`); V13.177: a szólap és a Szavak lista (`words.js`), a szövegértési kérdések (`quiz.js`); Olvasmányok 2.0: az ismert szavak aránya és a jelölendő szavak (`coverage.js`, csak olvas), a japán szövegrészek HTML-je, furiganával (`ja-html.js`) |
-| `es-src/words/wNN.json`, `es-src/small-words.json`, `es/words.json`, `js/spanish/index.js`, `tools/build-es.mjs`, `tools/es-ipa.mjs` | A spanyol szókártyák (rejtett, a fejlesztői ágon). Az `es-src/` a szerkesztendő forrás: egy hét egy fájl, leckénként 12 szó; a `small-words.json` a példamondatok funkciószavai, nevei és a tanult szavakhoz hasonló gyakori szavak. A `node tools/build-es.mjs` ellenőriz, és csak hibátlan forrásból ír: a kiejtést a `tools/es-ipa.mjs` adja a helyesírásból (kivétel: a szó `ipa` mezője), és frissíti a `docs/SPANYOL-ATNEZES-SZAVAK.md` táblázatát is. Az `es/` nincs előtöltve, csak az index (fájl, kivonat, darabszám). Az `id` állandó, mert a haladás ehhez kötődik: szövegjavításnál sem változhat |
+| `es-src/words/wNN.json`, `es-src/small-words.json`, `es/words.json`, `js/spanish/index.js`, `tools/build-es.mjs`, `tools/es-ipa.mjs` | A spanyol szókártyák (rejtett, a fejlesztői ágon). Az `es-src/` a szerkesztendő forrás: egy hét egy fájl, leckénként 12 szó; a `topics.json` a témakörök neve; a `small-words.json` a példamondatok funkciószavai, nevei és a tanult szavakhoz hasonló gyakori szavak. A `node tools/build-es.mjs` ellenőriz, és csak hibátlan forrásból ír: a kiejtést a `tools/es-ipa.mjs` adja a helyesírásból (kivétel: a szó `ipa` mezője), és frissíti a `docs/SPANYOL-ATNEZES-SZAVAK.md` táblázatát is. Az `es/` nincs előtöltve, csak az index (fájl, kivonat, darabszám). Az `id` állandó, mert a haladás ehhez kötődik: szövegjavításnál sem változhat |
+| `js/spanish/words.js`, `js/spanish/cards.js` | A spanyol szavak az appban (rejtett, a fejlesztői ágon). `words.js`: a letöltés, a szavak beépítése a tanuló adataiba, a válaszellenőrzés szójegyzéke. `cards.js`: ami a kártyákon, a szólapon és a válasz után csak spanyolul van (IPA, nőnemű alak, többes szám, hat jelen idejű alak, regionális változat, hibajelzés, ékezetgombok) |
 | `reading-src/*.txt`, `reading/<id>.json`, `reading_index.js` | V13.176: az olvasmányok jegyzet-forrása (szerkesztendő), a belőle generált szövegek (az olvasó tölti le) és az indexük (indításkor töltődik, `READING_INDEX`, Olvasmányok 2.0: mellette a szövegek szólistája, `READING_WORDS`); a `tools/build-reading.mjs` állítja elő, a szintek ellenőrzése a `tools/reading-lib.mjs`; V13.177: a `reading-src/extra/*.txt` kiegészítő réteg (jelentésválasztás, nyelvtani megjegyzések, kérdések) |
 | `js/features/strokes.js` | vonássorrend a tanuló / ismétlő kártya hátoldalán (lusta betöltés, rajzolás, újrajátszás) |
 | `word_notes.js` | a japán szavak kézzel írt tudnivalói (`WORD_NOTES`, kana szerint: `pos`, `use`, `watch`, `rel`), klasszikus script, mind a 48 Dekiru-leckéhez (1. könyv: 1–24., 2. könyv: 25–48., tíz adagban) és az alapszótár szavaihoz, az N3 szókincshez témakörönként (1–2. adag: az összes ige, 3. adag: a melléknevek, 4. adag: a határozószók és kötőszók, 5. adag: a jövevényszavak, 6. adag: munka és gondolkodás, 7. adag: tárgyak és iskola, 8. adag: társadalom, gazdaság, kommunikáció, 9. adag: természet, időjárás, állatok, idő, 10. adag: ételek, egészség, testrészek, 11. adag: érzelmek, kapcsolatok, emberek, kultúra, 12. adag: helyek, közlekedés, utazás, irányok, 13. adag: mindennapi élet, bolt, szórakozás, sport, udvariasság, színek és a maradék; ezzel az N3 szókincs teljes); a `tests/word-notes.test.js` ellenőrzi |
@@ -296,8 +299,17 @@ mentési kulcs vagy egy felhődokumentum neve.
 - **Rejtett nyelv** (`core/preview.js`): amelyik nyelvnek a `LANG_INFO`-ban `preview` neve van, az csak a `?<név>=be` cím után látszik ezen az
   eszközön (`?<név>=ki` elrejti). Ami nyelveket vagy módokat sorol fel a felületen, az a `SHOWN_LANGS`, `isShownLang`, `isShownMode` alapján
   tegye. A spanyol neve `spanyol`.
-- **Szándékos kivételek:** a `recover.html` az apptól független, saját listái vannak; a gyakorlástípusok (`library/dock.js`) maguk írják
-  le, melyik módban van hozzájuk tananyag.
+- **Igény szerint letöltött tananyag** (`core/storage.js`: `CONTENT`, `openContent`, `contentState`). A spanyol szavak nincsenek az előtöltött
+  fájlok közt: a terület első megnyitása tölti le őket (`es/words.json`, tartalom szerinti `?v=` kivonattal), a service worker a verzióváltást
+  túlélő gyorsítótárba teszi. Az indulás nem vár rá. Amíg nincs meg, a Kezdőlap és a szólista ezt mondja, Újra gombbal; a kapcsolat
+  visszatérésekor magától újrapróbálja. Új változatnál, ha az nem érhető el, a már letöltött régebbi is jó. Az új nyelv tananyaga ide kerül be.
+- **A szó szövege a tananyagé, a haladása a tanulóé.** A felhőbe a szónak csak az azonosítója, a haladása és a jelölései mennek; a szövegét a
+  `fillSpanishWords` adja minden betöltés, szinkron és átvétel után. Ha egy szónak nincs szövege (egy frissebb verzió szava, vagy a tananyag még nem
+  töltődött le), a haladása megmarad, de sehol sem jelenik meg: ami szavakat sorol fel vagy számol, az a `hasText` szerint szűrjön
+  (`core/merge.js`). Haladás nélküli spanyolnak továbbra sincs tára és felhődokumentuma.
+- **Gyakorlástípusok:** a mód `practice` listája a `modes.js`-ben; ha nincs, a `library/dock.js` típusai mondják meg, melyik módban van
+  hozzájuk tananyag.
+- **Szándékos kivétel:** a `recover.html` az apptól független, saját listái vannak.
 
 ### Új függvény, amit HTML-ből hívsz
 
@@ -936,7 +948,9 @@ A stats-szal együtt mentődik és szinkronizálódik.
   jó válasz, de szól róla (`spelling`, `typo`, `article`); a rossz nemű névelő, a többes szám, a ragozott alak és a másik létező szó hibás, és
   megmondja, mi volt a baj. A szójegyzék (`spanishLexicon`) a tanult szavak alakjaiból és egy kézi listából áll. A kiírandó mondatokat a
   `spanishVerdict` adja; a spanyol alak külön mezőben jön, hogy `lang="es"` jelölést kaphasson. A teljes szabálytábla:
-  [SPANYOL-SPECIFIKACIO.md](SPANYOL-SPECIFIKACIO.md), 7. pont. A japán és az angol ellenőrzés nem változott.
+  [SPANYOL-SPECIFIKACIO.md](SPANYOL-SPECIFIKACIO.md), 7. pont. A japán és az angol ellenőrzés nem változott. Az appban a `checkSpanishWord` és a
+  `checkSpanishMeaning` (`js/spanish/words.js`) hívja, a letöltött szavak szójegyzékével. Válaszlehetőségnek nem kerül egymás mellé két szó,
+  amely ugyanazt jelenti (`sameAnswer`: el amigo és el novio, adiós és hasta luego).
 - **Fordított kártyák (V13.31):** `stats.srsRev`, saját FSRS-ütemezéssel; a sorban `r:<id>` kulccsal. Japán és angol módban, ha az eredeti kártya köze legalább 7 nap; módonként naponta legfeljebb 5 új (`seedReverseCards`, a napi számláló a `globalStats.reverseSeeded`-ben, így szinkronizálódik). Betöltéskor és az ismétlés indításakor jönnek. Fordított kártyát csak megtanult szó kap. **V13.178: legkorábban másnap.** Az új fordított kártya holnaptól esedékes, és egy meglévő sem jön azon a napon, amikor az eredetit értékelted vagy ma még esedékes: a `cardDue` ilyenkor holnapot ad (a tárolt `due` nem változik). Ezt használja a sor, a Kezdőlap száma és az előrejelzés; egy már futó sorból is kimarad, ha az eredetit közben másik ablakban vagy eszközön értékelted.
 - **Megtartási arány (V13.31):** egy kártya első mai értékelése a napi naplóba kerül (`globalStats.daily[nap].r / rp / rm / rmp`: összes, elsőre tudott, ugyanez a 21+ napos közű kártyákra). A Statisztika 30 napot mutat (`computeRetention`).
 - **Megtanult:** V13.97 óta csak a szabad gyakorlásból (lásd lent). A V13.27 és V13.97 között két egymás utáni sikeres ismétléssel megtanult szavak `stats.learnedAt` dátuma megmarad, ezek továbbra is megtanultak.
@@ -1060,8 +1074,12 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
   appban, és két, csak a tesztben létező adatcsoport, amelyek egymás és az app mentését, törlését, szinkronját nem érintik.
 - **`tests/spanish-hidden.test.js`, `tests/spanish-hidden-data.test.js`** – a rejtett spanyolnak nincs nyoma a felületen, a tárban, a
   felhőben és a mentésfájlban; a már meglévő haladás rejtve is megmarad és szinkronizál.
-- **`tests/spanish-app.test.js`, `tests/spanish-sync.test.js`** – a bekapcsolt spanyol: üres képernyők, saját tár, konzisztencia, napi feladatok,
-  mentésfájl; saját szinkronkör, két eszköz, egyik csoport hibája nem állítja meg a másikat.
+- **`tests/spanish-app.test.js`, `tests/spanish-sync.test.js`** – a bekapcsolt spanyol: képernyők, saját tár, konzisztencia, napi feladatok,
+  mentésfájl; saját szinkronkör, két eszköz, egyik csoport hibája nem állítja meg a másikat; a felhőbe a szó szövege nem kerül.
+- **`tests/spanish-content.test.js`** – a tananyag letöltése: csak a terület megnyitásakor, sikertelen letöltés és újrapróbálás, a szavak
+  beépítése a haladás mellé, a szöveg nélküli szó rejtve marad és megmarad, a félbehagyott kör megvárja a tananyagot.
+- **`tests/spanish-learn.test.js`** – tanulás spanyolul a teljes appal: napi adag, a négy gyakorlástípus két irányban, ékezetgombok, hibajelzések,
+  megtanulás, ismétlés, szólista, szólap, Anki-export; mind a 144 szó minden felületén nincs hiányzó vagy hibás szöveg.
 - **`tests/mixed-version.test.js`** – a kiadott verzió felhőkódja (`tests/fixtures/release-162edd9/`) ugyanazzal a fiókkal és eszközön: a külön
   jegyzék és a külön kulcsok nem veszítenek haladást.
 - **`tests/add-word-areas.test.js`** – új szó és importálás: a szótár nélküli területeken (Kana, Olvasmányok) és a rögzített

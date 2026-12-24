@@ -6,9 +6,10 @@
 // nyelvtan közvetlenül, a gyakorlós feladatok az indító lappal (features/quest-launcher.js), előre
 // kitöltött szűrőkkel. Az indítás az ablak függvényein át megy (nincs körkörös import).
 import { todayKey } from '../core/dates.js';
+import { hasText } from '../core/merge.js';
 import { DATA_GROUPS, groupOfMode } from '../core/modes.js';
 import { appData, currentMode, state, unitOf } from '../core/state.js';
-import { saveStats } from '../core/storage.js';
+import { saveDaily, saveStats } from '../core/storage.js';
 import { az, escHtml, jsArg, shuffle } from '../core/util.js';
 import { isStartedWord } from '../goal/jlpt.js';
 import { getCurrentLessonProgress, logActivity } from '../habit/goal.js';
@@ -52,7 +53,7 @@ const pickOne = list => (list.length ? shuffle(list)[0] : null);
 const quest = (type, target, label, params = {}) => ({ type, target, progress: 0, completed: false, label, params });
 
 function generateDailyQuests() {
-  const words = state.words;
+  const words = state.words.filter(hasText);
   if (!words.length) return { date: '', list: [] }; // tananyag nélkül nincs mit kérni; amint lesz, még aznap elkészül
   const today = todayKey();
   const mode = currentMode;
@@ -123,7 +124,7 @@ function checkDailyReset() {
   const isOldFormat = !state.dailyQuests || !state.dailyQuests.list; // régi formátum
   if (isOldFormat || state.dailyQuests.date !== today) {
     state.dailyQuests = generateDailyQuests();
-    if (state.dailyQuests.date) saveStats(); // napi reset csak statot érint
+    if (state.dailyQuests.date) saveDaily(); // napi reset csak statot érint
   }
 }
 

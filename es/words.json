@@ -1,4 +1,5 @@
 {
+"topics": {"1":"bemutatkozás, család, emberek","2":"napi rutin, idő, munka, tanulás","3":"város, otthon, közlekedés","4":"étkezés, vásárlás, szolgáltatások","5":"szabadidő, sport, kultúra","6":"utazás, szállás, turizmus","7":"egészség, test, érzések","8":"múlt, életrajz, események","9":"tervek, vélemény, kapcsolatok","10":"kötőszavak, határozók, funkcionális kifejezések"},
 "words": [
 {"id":"es_hola","en":"hola","base":"hola","hu":"szia, helló","pos":"phr","ipa":"/ˈo.la/","ex":{"es":"Hola, soy Ana.","hu":"Szia, Ana vagyok."},"lesson":1,"topic":1,"diff":"A1","note":"Napszaktól függetlenül, ismerősnek és ismeretlennek is.","review":"unreviewed"},
 {"id":"es_adios","en":"adiós","base":"adiós","hu":"viszontlátásra","pos":"phr","ipa":"/aˈdjos/","ex":{"es":"Adiós, Luis.","hu":"Viszontlátásra, Luis."},"lesson":1,"topic":1,"diff":"A1","alt":[{"w":"hasta luego"}],"note":"Hosszabb búcsúnál. Ha hamarosan találkoztok, a hasta luego a szokásos.","review":"unreviewed"},

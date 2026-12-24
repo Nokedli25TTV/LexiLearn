@@ -1,5 +1,7 @@
 // V13.178: a betöltött mentésfájl ellenőrzése (js/core/backup.js). Ami nem LexiLearn-mentés, az nem használható; a hibás
 // részek kimaradnak; az ép mentés viszont betűre ugyanaz marad.
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { LIMITS, backupLangs, readBackup } from '../../js/core/backup.js';
 
@@ -108,6 +110,18 @@ describe('a külön tárú nyelv (spanyol)', () => {
     const r = read(withEs({ words: [es, null, { en: 'x' }] }));
     expect([r.dropped, r.extra.spanish.words.spanish.length]).toEqual([2, 1]);
     expect('spanish' in r.data.settings).toBe(false);
+  });
+  it('a spanyol szó saját mezői: a tananyag mind a 144 szava betűre ugyanaz marad, a rossz alakú mező kimarad', () => {
+    const all = JSON.parse(readFileSync(path.join(import.meta.dirname, '../../es/words.json'), 'utf8')).words
+      .map(w => ({ ...w, tags: [], source: 'data_js', bookmarked: false, stats: { streak: 0, totalCorrect: 0, totalWrong: 0, lastAttempt: null } }));
+    const back = read(withEs({ words: all }));
+    expect([back.dropped, back.extra.spanish.words.spanish]).toEqual([0, all]);
+    const ok = { ex: { es: 'Hola.', hu: 'Szia.' }, forms: ['soy', 'eres'], alt: [{ w: 'la compu', where: 'amerikai' }, { w: 'x' }], ipa: 'ˈo.la', g: 'f' };
+    const broken = { ex: { es: 5, hu: 'x' }, forms: 'soy', alt: [{ w: 'x', where: {} }], ipa: ['x'], g: { toString: 1 }, note: 7, verb: null };
+    const [kept, dropped] = read(withEs({ words: [{ ...es, ...ok }, { ...es, id: 'es2', ...broken }] })).extra.spanish.words.spanish;
+    expect(kept).toMatchObject(ok);
+    expect(Object.keys(broken).filter(k => k in dropped)).toEqual([]);
+    expect([dropped.en, dropped.hu, dropped.stats.totalCorrect]).toEqual(['la casa', 'ház', 5]);
   });
   it('csak spanyolt tartalmazó fájl nem használható: a többi nyelv haladása nem veszhet el miatta', () => {
     const f = withEs();

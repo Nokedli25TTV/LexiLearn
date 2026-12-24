@@ -92,6 +92,9 @@ function pickField(b, l, r, known, keepLocal) {
 }
 
 const isBuiltIn = w => w.source === 'data_js' || w.source === 'dekiru';
+// A szövege is megvan-e. A felhőből és egy frissebb verzió tárából a beépített szónak csak a haladása jön (keepUnknown): amíg a jelentése
+// nincs meg, a haladását megtartjuk, de a tanuló sehol sem találkozik vele. A saját szónak mindig van szövege
+const hasText = w => !isBuiltIn(w) || !!w.hu;
 const FLAGS = ['bookmarked', 'lessonFocus'];
 const OWN_FIELDS = ['en', 'hu', 'tags', 'diff', 'syn', 'sentence', 'romaji', 'onyomi', 'kunyomi', 'lesson'];
 
@@ -133,7 +136,7 @@ function mergeWords(baseWords, localWords, remoteWords, { renamed = new Map(), t
   const ids = new Set(localWords.map(w => w.id)), ens = new Set(localWords.map(w => w.en));
   (remoteWords || []).forEach(r => {
     if ((isBuiltIn(r) && (!keepUnknown || isBlankWord(r))) || ids.has(r.id) || (r.en && ens.has(r.en))) return;
-    localWords.push(r);
+    localWords.push(isBuiltIn(r) ? { hu: '', tags: [], ...r } : r); // a beépített szónak csak a haladása jön: a szövegét az app adja
     if (adopt) FLAGS.forEach(k => { if (r[k] && !baseOf(r)?.[k]) adopt.took(r, k); });
     changed++;
   });
@@ -303,5 +306,5 @@ function mergeIntoAppData(appData, remote, base, { langs, trusted = true, keepLo
 }
 
 export {
-  cardOrder, finder, FLAGS, isBlankWord, isBuiltIn, mergeCard, mergeIntoAppData, mergePlaylists, mergeQuests, mergeStats, mergeWordStats, mergeWords, patchInPlace, stableStringify
+  cardOrder, finder, FLAGS, hasText, isBlankWord, isBuiltIn, mergeCard, mergeIntoAppData, mergePlaylists, mergeQuests, mergeStats, mergeWordStats, mergeWords, patchInPlace, stableStringify
 };

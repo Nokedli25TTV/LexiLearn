@@ -2,6 +2,7 @@
 // V13.18: Makacs szavak (az Ankiban "leech"): amik többször is kifogtak rajtad, és most sem
 // mennek stabilan. Az app magától veszi észre őket (a zászlós lecke-listát te töltöd, ezt ő),
 // és ha a szó később rendben megy, magától kikerül. Nincs külön mentett mező: az állapotból számol.
+import { hasText } from '../core/merge.js';
 import { state, unitOf } from '../core/state.js';
 import { MATURE_DAYS, srsInterval } from '../goal/jlpt.js';
 import { applyFilters, updateSelectAllBtn, updateStartPanel } from '../library/list.js';
@@ -24,7 +25,7 @@ function isLeech(w) {
 }
 
 function getLeeches(words = state.words) {
-  return words.filter(isLeech);
+  return words.filter(w => isLeech(w) && hasText(w));
 }
 
 // Kezdőlap: egy csendes sor, ha van makacs szó (a JLPT-sor stílusában)

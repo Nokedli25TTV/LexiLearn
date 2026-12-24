@@ -1,8 +1,9 @@
 // LexiLearn – library/filters.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
 import { TRAVEL_PLAN, TRAVEL_PLAN_KANJI } from '../core/data.js';
+import { hasText } from '../core/merge.js';
 import { langInfoOf, modeInfo } from '../core/modes.js';
-import { currentMode, state } from '../core/state.js';
+import { currentMode, langOf, state } from '../core/state.js';
 import { isLearnedWord, isStartedWord } from '../goal/jlpt.js';
 import { isNewWord } from '../habit/goal.js';
 import { isLeech } from '../features/leeches.js';
@@ -53,11 +54,15 @@ const STATUS_OPTIONS = [['all', 'Minden'], ['new', 'Még nem tanult'], ['learnin
 const wordStatus = w => (isLearnedWord(w) ? 'learned' : isStartedWord(w) ? 'learning' : 'new');
 const statusFilter = (f = state.filters) => (STATUS_OPTIONS.some(([v]) => v === f.status) ? f.status : 'all');
 
+// A spanyol szó ékezet nélkül is megtalálható (habitacion, espanol)
+const noAccents = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
 function wordMatchesFilters(w, { ignoreSearch = false, ignoreTags = false, ignoreStatus = false } = {}) {
+  if (!hasText(w)) return false;
   const f = state.filters;
   if (!ignoreSearch && f.search) {
     const s = f.search;
-    const matchEn = w.en.toLowerCase().includes(s);
+    const matchEn = w.en.toLowerCase().includes(s) || (langOf() === 'spanish' && noAccents(w.en).includes(noAccents(s)));
     const matchHu = w.hu.toLowerCase().includes(s);
     const matchRomaji = w.romaji ? w.romaji.toLowerCase().includes(s) : false;
     const matchOnyomi = w.onyomi ? w.onyomi.toLowerCase().includes(s) : false;

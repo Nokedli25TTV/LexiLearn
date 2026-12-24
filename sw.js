@@ -135,7 +135,9 @@ const STATIC_ASSETS = [
   './js/reading/attempts.js', // V13.178 (a félbehagyott szövegértési próbálkozás az eszközön)
   './js/reading/coverage.js', // Olvasmányok 2.0: személyes szókincsfedettség
   './js/reading/ja-html.js', // Olvasmányok 2.0: a furiganás és vegyes szöveg közös megjelenítése
+  './js/spanish/cards.js', // a spanyol szó a kártyákon, a szólapon és a válasz után
   './js/spanish/index.js', // a spanyol tananyag indexe; maga a tananyag (es/) nincs előtöltve
+  './js/spanish/words.js', // a spanyol szavak betöltése és beépítése
   './js/srs/fsrs.js',
   './js/srs/schedule.js',
   './js/stats/model.js',
@@ -271,14 +273,24 @@ self.addEventListener('fetch', event => {
 
   /* V13.148: leckék: cache-first a pontos URL-re (a kivonattal); új változatnál a régi kimegy.
      V13.157: a Mondat-Mester mondatai (mondat/sentences.json) ugyanígy; V13.158: a Hallás & Kiejtés mondatai
-     (mondat/listening.json) is; V13.159: a Nyelvtani minták (mondat/patterns.json) is; V13.176: az olvasmányok (reading/<id>.json) is */
-  if (url.origin === self.location.origin && (url.pathname.includes('/course/') || url.pathname.includes('/mondat/') || /\/reading\/[\w-]+\.json$/.test(url.pathname))) {
+     (mondat/listening.json) is; V13.159: a Nyelvtani minták (mondat/patterns.json) is; V13.176: az olvasmányok (reading/<id>.json) is.
+     A spanyol tananyag (es/*.json) is; ennek a már letöltött régebbi változata is jó, ha az új most nem érhető el: nélküle egy frissítés
+     után, kapcsolat nélkül az egész nyelv üres volna */
+  const isSpanish = /\/es\/[\w-]+\.json$/.test(url.pathname);
+  if (url.origin === self.location.origin && (isSpanish || url.pathname.includes('/course/') || url.pathname.includes('/mondat/') || /\/reading\/[\w-]+\.json$/.test(url.pathname))) {
     event.respondWith(
       caches.open(COURSE_CACHE).then(async cache => {
         const cached = await cache.match(event.request);
         if (cached) return cached;
-        const networkRes = await fetch(event.request);
-        if (networkRes && networkRes.ok) {
+        const older = () => (isSpanish ? cache.match(event.request, { ignoreSearch: true }) : undefined);
+        let networkRes;
+        try { networkRes = await fetch(event.request); } catch (err) {
+          const res = await older();
+          if (res) return res;
+          throw err;
+        }
+        if (networkRes && !networkRes.ok) networkRes = (await older()) || networkRes;
+        else if (networkRes) {
           await cache.put(event.request, networkRes.clone());
           const old = (await cache.keys()).filter(r => { const u = new URL(r.url); return u.pathname === url.pathname && u.search !== url.search; });
           await Promise.all(old.map(r => cache.delete(r)));

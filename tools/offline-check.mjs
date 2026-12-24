@@ -23,6 +23,8 @@
 //      (n5-pan-no-mise) offline újratöltés után ugyanazzal a válaszsorrenddel és a válaszokkal folytatódik, közben nincs
 //      eredmény, a befejezés egyszer számít, és a helyi mentés törlődik. Olvasmányok 2.0: offline mind a tizennyolc szöveg
 //      megnyílik, és egy N3-as napló végigolvasható: állandó furigana, Lektorálatlan, szólap, válaszmagyarázat.
+//   A spanyol (rejtett, fejlesztői kapcsolóval nyíló) tananyag nincs előtöltve: a 2. körben üzenet jön helyette, a kapcsolat
+//   visszatérésekor magától letöltődik, és a 4. körben kapcsolat nélkül is tanulható. A többi lépés rejtett spanyollal fut.
 //
 // A külső szolgáltatások (kiejtés: Google TTS; felhő: Firebase; betűk: Google Fonts) offline nem érhetők el. Ezeket a
 // jelentés külön sorolja, és nem számítanak hibának. A Firebase SDK három fájlja (www.gstatic.com) kivétel: az app
@@ -100,7 +102,7 @@ let step = '';
 let expectLocalFail = null; // a szándékosan offline kért, még le nem töltött fájl (a hibaüzenet ellenőrzése)
 // Az első offline körben a menet közben töltődő tartalom (leckék, a modulok mondatai, vonássorrend) még nincs meg: ha
 // az app a háttérben kéri, az nem hiba, csak feljegyezzük
-const ON_DEMAND = /^(?:course|mondat|kanjivg|reading)\//;
+const ON_DEMAND = /^(?:course|mondat|kanjivg|reading|es)\//;
 let onDemandMissing = null; // fájl → kérések száma (csak az első offline körben)
 
 function note(kind, text) {
@@ -249,6 +251,14 @@ async function main() {
     await wait(800);
     return { fromSw: !!res && res.fromServiceWorker(), status: res ? res.status() : null };
   };
+  // A rejtett spanyol nyelv fejlesztői kapcsolója; újratöltés után él
+  const showSpanish = async on => {
+    await P(v => { if (v) localStorage.setItem('lexi_preview_spanish', '1'); else localStorage.removeItem('lexi_preview_spanish'); }, on);
+    await page.reload({ waitUntil: 'load' });
+    await appReady();
+    await wait(800);
+  };
+  const esState = () => P(() => ({ words: window.appData.spanish.words.filter(w => w.hu).length, home: document.getElementById('screen-home').innerText.replace(/\s+/g, ' ') }));
 
   const AREAS = [
     { lang: 'english', area: 'english', label: 'Angol · Szókincs' },
@@ -387,6 +397,20 @@ async function main() {
     return { ok: st.screen === 'reader' && /még nincs letöltve/.test(st.msg) && back === 'home', detail: `${st.screen}: ${st.msg}; vissza: ${back}` };
   });
 
+  await check('a még le nem töltött spanyol tananyag: üzenet és Újra gomb, az app nem omlik össze', async () => {
+    await showSpanish(true);
+    await goLang('spanish');
+    const FAIL = 'A spanyol tananyag első letöltéséhez kapcsolat kell.';
+    const first = await esState();
+    await page.click('#screen-home .home-note .menu-link');
+    await wait(500);
+    const again = await esState();
+    for (const [screen] of mainOf('spanish')) { await goNav(screen); const v = screenOk(await view(), screen); if (!v.ok) return v; }
+    await goNav('home');
+    await snap('offline-spanish-missing');
+    return { ok: first.words === 0 && first.home.includes(FAIL) && again.home.includes(FAIL), detail: `${first.words} szó; ${FAIL}` };
+  });
+
   if (onDemandMissing.size) console.log(`  (még le nem töltött tartalom, a háttérben kérve: ${[...onDemandMissing.keys()].join(', ')})`);
   const pendingInfo = [...onDemandMissing.keys()];
   onDemandMissing = null;
@@ -395,9 +419,17 @@ async function main() {
   phase = '3. Újra online, a szokásos használat';
   console.log(`\n${phase}`);
   await goOnline();
-  await page.reload({ waitUntil: 'load' });
-  await appReady();
-  await wait(800);
+  await check('a kapcsolat visszatérésekor a nyitott spanyol terület magától letölti a tananyagát, és a gyorsítótárba kerül', async () => {
+    const ready = await until(() => window.appData.spanish.words.filter(w => w.hu).length === 144);
+    const es = await esState(), have = (await cacheKeys(COURSE_CACHE)).filter(u => /\/es\/[\w-]+\.json/.test(u)).map(u => u.split('/es/')[1].split('?')[0]);
+    await goLang('japanese');
+    await showSpanish(false);
+    await page.click('#lang-pick');
+    const langs = await page.locator('#lang-sheet-list .nav-lang').count();
+    await page.click('#lang-sheet-list .nav-lang[data-lang="japanese"]');
+    await wait(300);
+    return { ok: ready && /Új szavak tanulása/.test(es.home) && have.join() === 'words.json' && langs === 2, detail: `${es.words} szó, ${have.join()}; a kapcsoló nélkül ${langs} nyelv` };
+  });
   await check('az első megnyitott lecke után az összes lecke letöltődik (offline olvasáshoz)', async () => {
     await P(() => window.showScreen('path'));
     const opened = await P(() => window.startPathStep('l1-lesson')); // a tanulási út első leckéje az olvasóban
@@ -713,6 +745,37 @@ async function main() {
     const [n5, kana] = [await get('n5'), await get('kana')];
     return !!n5 && Array.isArray(n5['日']) && !!kana && Array.isArray(kana['あ']);
   }));
+  await check('a spanyol kapcsolat nélkül: a letöltött 144 szó, egy új szó elkezdése, gépelős kör hibajelzéssel; offline újratöltés után a haladás megvan', async () => {
+    await showSpanish(true);
+    await goLang('spanish');
+    await until(() => window.appData.spanish.words.filter(w => w.hu).length === 144);
+    const es = await esState();
+    await P(() => window.startLearnSession());
+    await wait(400);
+    await page.click(`#screen-practice [onclick="learnSwipe('right')"]`);
+    await wait(800);
+    await P(() => {
+      const d = window.appData.spanish;
+      d.practice = null;
+      d.direction = 'hu-en';
+      Object.assign(d.practiceOptions, { type: 'hardcore', count: 'all' });
+      d.selectedIds = new Set(d.words.filter(w => w.en === 'la mesa').map(w => w.id));
+      window.startPractice();
+    });
+    await until(() => document.activeElement?.id === 'hardcore-input');
+    await page.keyboard.type('la meza');
+    await page.keyboard.press('Enter');
+    await wait(800);
+    const feedback = await P(() => document.getElementById('hardcore-feedback').innerText.replace(/\s+/g, ' '));
+    await snap('offline-spanish');
+    await P(() => window.appData.spanish.practice && window.confirmQuit());
+    await wait(500);
+    const r = await reloadOffline();
+    const after = await P(() => window.appData.spanish.words.filter(w => w.stats.introducedAt || w.stats.totalCorrect + w.stats.totalWrong).map(w => `${w.en} ${w.stats.introducedAt ? 'elkezdve' : `${w.stats.totalCorrect}/${w.stats.totalWrong}`}`).sort().join(', '));
+    await goLang('japanese');
+    await showSpanish(false);
+    return { ok: es.words === 144 && r.fromSw && /la mesa/.test(feedback) && /hola elkezdve/.test(after) && /la mesa \d\/\d/.test(after), detail: `${es.words} szó; „${feedback.trim()}”; ${after}` };
+  });
   await snap('offline-end');
 
   await browser.close();

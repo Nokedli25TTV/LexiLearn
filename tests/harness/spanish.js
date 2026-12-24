@@ -1,5 +1,7 @@
-// A spanyol adatcsoport tesztjeinek közös részei. Az 1b fázisban még nincs spanyol szó az appban, ezért a haladás itt keletkezik,
-// pontosan olyan alakban, ahogy az app a többi nyelvét tárolja.
+// A spanyol adatcsoport tesztjeinek közös részei. A tananyag (es/words.json) a terület megnyitásakor töltődik le; a próbaszavak
+// (esWord) saját szavak, olyan alakban, ahogy az app a többi nyelvét tárolja.
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { bootApp } from './boot.js';
 import { createFakeFirestore } from '../fakes/firestore.js';
 
@@ -9,12 +11,18 @@ export const switchOn = () => localStorage.setItem('lexi_preview_spanish', '1');
 export const modeNow = async () => (await import('../../js/core/state.js')).currentMode; // az api a betöltéskori értéket adná
 export const copy = v => JSON.parse(JSON.stringify(v));
 
-// Egy szó haladással; built: beépített (a következő fázis szavai ilyenek lesznek)
+// Egy szó haladással; built: beépített, amelyet ez a tananyag nem ismer (egy frissebb verzió szava)
 export const esWord = (en, ok = 1, { built = false, at = 1790000000000, ...more } = {}) => ({
   id: `${built ? 'es' : 'es_man'}_${en}`, en, hu: `${en} (jelentés)`, tags: [], diff: 'A1', ...(built ? { source: 'data_js', lesson: 1 } : {}), bookmarked: false,
   stats: { streak: ok, totalCorrect: ok, totalWrong: 0, lastAttempt: at, introducedAt: '2026-09-28' }, ...more
 });
 export const esStats = (day = '2026-09-28', a = 4) => ({ totalSessions: 1, totalCorrect: a, totalWrong: 0, sessionHistory: [], studyDays: { [day]: true }, recordStreak: 1, daily: { [day]: { a, c: a, k: 0, g: 0, s: 60 } } });
+
+// A letöltött tananyag szavai, és csak azok, amelyekkel a tanulónak dolga volt
+export const WORDS = JSON.parse(readFileSync(path.join(import.meta.dirname, '../../es/words.json'), 'utf8')).words;
+export const used = words => words.filter(w => w.stats.totalCorrect + w.stats.totalWrong > 0);
+// A spanyol terület megnyitása, a tananyag megérkezéséig
+export const openSpanish = async api => { api.setMode('spanish'); return until(() => api.contentState() === 'ready', 3000); };
 
 // Minden spanyol nyom a helyi tárakban és a felhőben
 export const esKeys = win => [...Object.keys(win.localforage.__dump()), ...Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i))].filter(k => k.includes('_es_')).sort();

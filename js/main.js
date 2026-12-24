@@ -6,7 +6,7 @@ import { googleSignIn, manualCloudSync, signOutCloud } from './app/auth-ui.js';
 import { activateNewSW } from './app/sw.js';
 import './core/dates.js';
 import './core/state.js';
-import { loadState, savePlaylists, saveStats, saveWords } from './core/storage.js';
+import { loadState, retryContent, savePlaylists, saveStats, saveWords } from './core/storage.js';
 import { escHtml, jsArg } from './core/util.js';
 import { clearAllBookmarks, clearLessonFocus, toggleBookmark, toggleLessonFocus } from './features/bookmarks.js';
 import { openLeeches, practiceLessonHard } from './features/leeches.js';
@@ -16,6 +16,7 @@ import { setDailyGoal, setReviewBatch, setReviewStyle, tapVersion, toggleMixAudi
 import { downloadReminder, setReminderTime } from './features/reminder.js';
 import { replayStrokes } from './features/strokes.js';
 import { closeWordInfo, openWordInfo, wordInfoBack } from './features/word-info.js';
+import { typeSpanishLetter } from './spanish/cards.js';
 import { closeGrammar, discardLessonRound, grammarGo, grammarStep, openGrammar, resumeLessonRound, speakGrammar, startCourseRound, toggleGrammarToc } from './features/grammar.js';
 import { courseDialogueJp, courseDialoguePlay, courseLinePeek, courseQuickPick, courseSay } from './features/course-reader.js';
 import { toggleCourseRomaji } from './features/course-text.js';
@@ -270,6 +271,7 @@ Object.assign(window, {
   lexiRenamedWords: RENAMED_WORDS, // V13.18: a firebase-sync.js így a régi alakú felhőszót is párosítja
   showGoalScreen,
   openWordInfo, closeWordInfo, wordInfoBack,
+  retryContent, typeSpanishLetter, // a spanyol tananyag letöltése újra; ékezetes betű a válaszmezőbe
   practiceInspected,
   setGoalDate,
   setPathGoalDate,

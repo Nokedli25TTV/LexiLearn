@@ -265,12 +265,14 @@ function ankiRow(w, mode) {
     const writing = wordWriting(w);
     front = writing ? `${ankiField(writing)}<br>${ankiField(w.en)}` : ankiField(w.en);
     if (w.romaji) back += `<br>${ankiField(w.romaji)}`;
+  } else if (mode === 'spanish') {
+    if (w.ipa) back += `<br>${ankiField(w.ipa)}`;
   } else if (mode === 'kanji' || mode === 'radicals') {
     back += `<br>On: ${ankiField(w.onyomi || '–')} · Kun: ${ankiField(w.kunyomi || '–')}`;
     if (mode === 'radicals' && w.romaji) back += `<br>${ankiField(w.romaji)}`; // a busu-név
   }
   const lessons = (Array.isArray(w.lesson) ? w.lesson : [w.lesson]).filter(l => l !== undefined && l !== null && l !== '');
-  const prefix = mode === 'kanji' ? 'Kanji_lecke_' : mode === 'radicals' ? 'Radikal_vonas_' : 'Dekiru_';
+  const prefix = mode === 'kanji' ? 'Kanji_lecke_' : mode === 'radicals' ? 'Radikal_vonas_' : mode === 'spanish' ? 'Spanyol_lecke_' : 'Dekiru_';
   const tags = ['LexiLearn', `LexiLearn::${mode}`, w.diff, ...lessons.map(l => prefix + l), ...(w.tags || [])].filter(Boolean).map(ankiTag);
   return [front, back, [...new Set(tags)].join(' ')].join('\t');
 }

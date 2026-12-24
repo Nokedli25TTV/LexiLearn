@@ -30,7 +30,8 @@ const LANG_INFO = {
 // statisztikájában él (globalStats.kana, globalStats.reading), itt csak a választó és a feliratok miatt vannak.
 // unit: „12 szó”; newItems: „Új szavak tanulása”; char: egy írásjegyes mód (nagy jel, on/kun olvasat); column: az idegen
 // nyelvű oszlop neve a statisztikában; ask / answer: a kérdés iránya a gyakorlásban; idPrefix: a beépített szavak azonosítójának
-// eleje; reverse: van-e fordított ismétlőkártya; lessonName: a lecke neve; ownWords: false, ha saját szó még nem vehető fel; area: a területválasztó kártyája
+// eleje; reverse: van-e fordított ismétlőkártya; lessonName: a lecke neve; ownWords: false, ha saját szó még nem vehető fel;
+// practice: a gyakorlástípusok, ha még nem mindegyikhez van tananyag (library/dock.js); area: a területválasztó kártyája
 const MODE_INFO = {
   english: {
     lang: 'english', words: true, label: 'Angol', unit: 'szó', newItems: 'szavak',
@@ -63,10 +64,12 @@ const MODE_INFO = {
     lang: 'japanese', words: false, label: 'Olvasmányok', unit: 'szó', lessonName: 'Dekiru',
     area: { name: 'Olvasmányok', short: 'Olvasás', desc: 'Történetek és hírek', glyph: '本' }
   },
-  // A szavai, a válaszellenőrzése és a fordított kártyái a következő fázisé (docs/SPANYOL-SPECIFIKACIO.md, 17. pont)
+  // A szavai igény szerint töltődnek le (spanish/words.js). A Mondat-kiegészítő és a Mondatépítő a leckék mondataival jön
+  // (docs/SPANYOL-SPECIFIKACIO.md, 17. pont)
   spanish: {
     lang: 'spanish', words: true, label: 'Spanyol', unit: 'szó', newItems: 'szavak',
     column: 'Spanyol', ask: 'SPANYOL', answer: 'SPANYOL', idPrefix: 'es', reverse: false, lessonName: 'Spanyol', ownWords: false,
+    practice: ['classic', 'hardcore', 'flashcard3d', 'listening'],
     area: { name: 'Szókincs', desc: 'Szavak, ismétlés, FSRS', glyph: 'Ññ', book: true }
   }
 };

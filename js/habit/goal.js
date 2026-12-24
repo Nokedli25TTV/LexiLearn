@@ -1,6 +1,7 @@
 // LexiLearn – habit/goal.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
 import { todayKey } from '../core/dates.js';
+import { hasText } from '../core/merge.js';
 import { appData, currentMode, diffOrder, state } from '../core/state.js';
 import { saveStats, saveWords } from '../core/storage.js';
 import { introducedDate, isLearnedWord, isStartedWord } from '../goal/jlpt.js';
@@ -50,7 +51,7 @@ const lessonNum = w => {
 // A Gyakorlás fül szűrői és sorrendje a napi adagba nem szólnak bele.
 function getNewWordPool() {
   const order = new Map(state.words.map((w, i) => [w.id, i]));
-  let pool = state.words.filter(isNewWord);
+  let pool = state.words.filter(w => isNewWord(w) && hasText(w));
   if (currentMode === 'japanese') {
     // A lesson mező a biztos Dekiru-azonosító: néhány, másik szótárban is szereplő szó
     // forráscímkéje összevonáskor megváltozhat, a lecke-hozzárendelése viszont megmarad.

@@ -2,13 +2,15 @@
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
 import { JAPANESE_SENTENCES, english_sentences2 } from '../core/data.js';
 import { todayKey } from '../core/dates.js';
+import { hasText } from '../core/merge.js';
 import { byLang, modeInfo } from '../core/modes.js';
-import { currentMode, diffOrder, isCharMode, langOf, state, unitOf } from '../core/state.js';
+import { currentMode, diffOrder, isCharMode, langOf, srcLang, state, unitOf } from '../core/state.js';
 import { saveStats, saveWords } from '../core/storage.js';
 import { escHtml, escRegex, jsArg, jsStr, optionAttrs, shuffle } from '../core/util.js';
 import { checkDailyReset, renderDailyQuests, updateQuestProgress } from '../features/quests.js';
 import { getPracticeOptions, practiceTypesFor } from '../library/dock.js';
 import { statusFilter } from '../library/filters.js';
+import { sortName } from '../library/list.js';
 import { UI_ICONS, closeLibraryOverlays } from '../library/menus.js';
 import { hasLessonFocus, lessonFocusTitle } from '../features/bookmarks.js';
 import { markPracticeLearned } from '../goal/jlpt.js';
@@ -25,6 +27,8 @@ import { counterTagHtml } from '../core/counters.js';
 import { fillMissNote, infoButtonHtml } from '../features/word-info.js';
 import { applyLessonTestKind, finishLessonTestRound, lessonTestBadge, lessonTestSavedText, recordLessonTestAnswer } from './lesson-test.js';
 import { wordWriting } from '../features/kanji-links.js';
+import { letterKeysHtml, spanishExample, spanishVerdictHtml } from '../spanish/cards.js';
+import { checkSpanishMeaning, checkSpanishWord, sameAnswer } from '../spanish/words.js';
 import { showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
 import { GOOD, EASY, HARD } from '../srs/fsrs.js';
@@ -121,14 +125,14 @@ function renderLearnedNow(p) {
   const sub = document.getElementById('learned-sub');
   if (sub) sub.textContent = ratable.length
     ? `Mikor kérdezzem vissza? Ha nem választasz, ${fmtInterval(newCardPreview()[GOOD].days).replace(' n', ' nap')} múlva jön.`
-    : 'Bekerültek a megtanultak közé és a JLPT-haladásba.';
+    : `Bekerültek a megtanultak közé${langOf() === 'spanish' ? '' : ' és a JLPT-haladásba'}.`;
   list.innerHTML = ids.map((id, i) => {
     const w = state.words.find(x => x.id === id);
     if (!w) return '';
     const rate = ratable.includes(id) ? learnedRatingHtml(w, (p.learnedRatings || {})[id] || GOOD) : '';
     return `<li class="re-err re-learned-item${rate ? ' has-rate' : ''}" style="--i:${i}">
       <span class="re-learned-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-      <span class="re-err-word">${escHtml(w.en)}</span><span class="re-err-meaning">${escHtml(w.hu)}</span>${rate}</li>`;
+      <span class="re-err-word"${srcLang()}>${escHtml(w.en)}</span><span class="re-err-meaning">${escHtml(w.hu)}</span>${rate}</li>`;
   }).join('');
 }
 
@@ -147,7 +151,7 @@ function setLearnedRating(id, rating) {
 }
 
 function startPractice() {
-  const selectedWords = state.words.filter(w => state.selectedIds.has(w.id));
+  const selectedWords = state.words.filter(w => state.selectedIds.has(w.id) && hasText(w));
   if (selectedWords.length === 0) return;
   
   // V13.1: a beállítások a Gyakorlás dokkból (state.practiceOptions) jönnek
@@ -192,8 +196,8 @@ function startPractice() {
   }
 
   if (order === 'random') orderedWords = shuffle(orderedWords);
-  else if (order === 'az') orderedWords.sort((a,b) => a.en.localeCompare(b.en));
-  else if (order === 'za') orderedWords.sort((a,b) => b.en.localeCompare(a.en));
+  else if (order === 'az') orderedWords.sort((a,b) => sortName(a).localeCompare(sortName(b)));
+  else if (order === 'za') orderedWords.sort((a,b) => sortName(b).localeCompare(sortName(a)));
   else if (order === 'diff-asc') orderedWords.sort((a,b) => diffOrder(a.diff) - diffOrder(b.diff));
   else if (order === 'diff-desc') orderedWords.sort((a,b) => diffOrder(b.diff) - diffOrder(a.diff));
 
@@ -219,9 +223,17 @@ function startPractice() {
    Prioritás: 1) Azonos témakör (tags) → 2) Azonos nehézség → 3) Véletlen
 ══════════════════════════════════════════════════════ */
 function getSmartDistractors(targetWord, count, isEnHu, exclude = null) {
-  const allWords = state.words.filter(w => w.id !== targetWord.id && !(exclude && exclude(w)));
+  const isSpanish = langOf() === 'spanish';
+  const allWords = state.words.filter(w => w.id !== targetWord.id && hasText(w) && !(exclude && exclude(w)) && !(isSpanish && sameAnswer(targetWord, w)));
   const distractors = [];
   const usedIds = new Set();
+
+  // 0. Spanyolnál előbb az azonos szófaj, azon belül a közös témakör: egy névelős főnév három számnév közt elárulná a választ
+  if (isSpanish) {
+    const near = w => w.topic === targetWord.topic;
+    shuffle(allWords.filter(w => w.pos === targetWord.pos)).sort((a, b) => near(b) - near(a)).slice(0, count)
+      .forEach(w => { distractors.push(isEnHu ? w.hu : w.en); usedIds.add(w.id); });
+  }
 
   // 1. Elsődleges szűrés: azonos témakör/tag egyezés
   if (targetWord.tags && targetWord.tags.length > 0) {
@@ -297,6 +309,8 @@ function showQuestion() {
 
   const questionText = isEnHu ? word.en : word.hu;
   const correctText  = isEnHu ? word.hu : word.en;
+  // A tanult nyelvű szöveg jelölése a kérdésen, illetve a lehetőségeken
+  const askLang = isEnHu ? srcLang() : '', answerLang = isEnHu ? '' : srcLang();
   let contentHtml = '';
 
  if (p.type === 'sentenceFill') {
@@ -356,7 +370,7 @@ function showQuestion() {
     const options = shuffle([correctText, ...getSmartDistractors(word, 3, isEnHu)]);
 
     contentHtml = `
-      <div class="q-word ${isCharMode() && isEnHu ? 'kanji-display' : ''}">${escHtml(questionText)}</div>
+      <div class="q-word ${isCharMode() && isEnHu ? 'kanji-display' : ''}"${askLang}>${escHtml(questionText)}</div>
       ${isJapanMode && isEnHu ? '<div id="reveal-text" class="reveal-text"></div>' : ''}
       <div class="q-tools">
         ${isJapanMode && isEnHu ? `
@@ -367,7 +381,7 @@ function showQuestion() {
         </button>
       </div>
       <div class="options-grid">
-        ${options.map(opt => `<button ${optionAttrs(opt)} onclick="checkAnswer(this,${jsStr(opt)},${jsStr(correctText)})">${escHtml(opt)}</button>`).join('')}
+        ${options.map(opt => `<button ${optionAttrs(opt, answerLang)} onclick="checkAnswer(this,${jsStr(opt)},${jsStr(correctText)})">${escHtml(opt)}</button>`).join('')}
       </div>
       <button class="dont-know" onclick="checkAnswer(null,null,${jsStr(correctText)})">Nem tudom</button>
     `;
@@ -376,7 +390,7 @@ function showQuestion() {
     /* ══ V13.18: HALLÁS – a szót csak hallod, a jelentését választod ══ */
     hintText = `HALLÁS · ${SOURCE_LABEL === 'KANA' ? 'JAPÁN' : SOURCE_LABEL} &rarr; MAGYAR`;
     // Az azonos hangzású (vagy azonos jelentésű) szó nem lehet rossz válasz: hallásból nem dönthető el
-    const sound = w => (w.romaji || '').toLowerCase().replace(/[^a-z]/g, '');
+    const sound = w => w.ipa || (w.romaji || '').toLowerCase().replace(/[^a-z]/g, '');
     const sameSound = w => w.en === word.en || (!!sound(word) && sound(w) === sound(word)) || w.hu === word.hu;
     const options = shuffle([word.hu, ...getSmartDistractors(word, 3, true, sameSound)]);
     contentHtml = `
@@ -416,12 +430,14 @@ function showQuestion() {
     let frontReading = '';
     if (isEnHu && isCharMode()) frontReading = `On: ${word.onyomi || '–'} | Kun: ${word.kunyomi || '–'}`;
     else if (isEnHu && currentMode === 'japanese' && word.romaji) frontReading = word.romaji;
+    else if (isEnHu && word.ipa) frontReading = word.ipa;
 
     // Hátlap (cél)
     const backMain = isEnHu ? word.hu : word.en;
     let backReading = '';
     if (!isEnHu && isCharMode()) backReading = `On: ${word.onyomi || '–'} | Kun: ${word.kunyomi || '–'}`;
     else if (!isEnHu && currentMode === 'japanese' && word.romaji) backReading = word.romaji;
+    else if (!isEnHu && word.ipa) backReading = word.ipa;
 
     // Példamondat (highlight + magyar)
     const { html: exampleSentenceHTML, hu: exampleHU } = getExampleSentence(word);
@@ -439,7 +455,7 @@ function showQuestion() {
           <div class="flashcard-3d-front">
             <div class="fc-corner-hint">${isEnHu ? 'Forrás' : 'Magyar'}</div>
             <div class="fc-body">
-              <div class="fc-main ${frontClass}">${escHtml(frontMain)}</div>
+              <div class="fc-main ${frontClass}"${askLang}>${escHtml(frontMain)}</div>
               ${frontReading ? `<div class="fc-reading">${escHtml(frontReading)}</div>` : ''}
               ${counterTagHtml(word)}
             </div>
@@ -452,7 +468,7 @@ function showQuestion() {
             ${infoButtonHtml(word)}
             <div class="fc-corner-hint">${isEnHu ? 'Magyar' : 'Forrás'}</div>
             <div class="fc-body">
-              <div class="fc-main fc-main-back ${backClass}">${escHtml(backMain)}</div>
+              <div class="fc-main fc-main-back ${backClass}"${answerLang}>${escHtml(backMain)}</div>
               ${backReading ? `<div class="fc-reading">${escHtml(backReading)}</div>` : ''}
               ${counterTagHtml(word)}
               ${exampleSentenceHTML ? `
@@ -488,10 +504,14 @@ function showQuestion() {
     `;
   }
   else {
-    const placeholderText = isEnHu ? "Gépeld be magyarul..." : "Gépeld be japánul vagy romajival...";
+    const placeholderText = isEnHu ? 'Gépeld be magyarul...' : byLang(currentMode, {
+      english: 'Gépeld be angolul...', japanese: 'Gépeld be japánul vagy romajival...', spanish: 'Gépeld be spanyolul...'
+    });
+    const inSpanish = !isEnHu && langOf() === 'spanish';
     contentHtml = `
-      <div class="q-word" style="margin-bottom:26px;">${escHtml(questionText)}</div>
-      <div style="margin-bottom: 20px;"><input type="text" id="hardcore-input" class="search-input" placeholder="${placeholderText}" autocomplete="off" autocapitalize="off" spellcheck="false" style="text-align:center; font-size:18px; padding: 14px; border-width: 3px;">
+      <div class="q-word" style="margin-bottom:26px;"${askLang}>${escHtml(questionText)}</div>
+      ${inSpanish ? letterKeysHtml() : ''}
+      <div style="margin-bottom: 20px;"><input type="text" id="hardcore-input" class="search-input" placeholder="${placeholderText}" autocomplete="off" autocapitalize="off" spellcheck="false"${inSpanish ? ' autocorrect="off" lang="es"' : ''} style="text-align:center; font-size:18px; padding: 14px; border-width: 3px;">
         ${isJapanMode && !isEnHu ? '<div class="kana-preview" id="kana-preview" aria-live="polite"></div>' : ''}</div>
       <button class="btn btn-primary btn-lg" style="width:100%; justify-content:center; margin-bottom: 10px;" onclick="checkHardcoreAnswer(${jsStr(word.id)})">Ellenőrzés</button>
       <button class="dont-know" onclick="revealHardcoreAnswer(${jsStr(word.id)})">Nem tudom</button>
@@ -756,17 +776,23 @@ function checkHardcoreAnswer(wordId) {
   const userAnswer = inputEl.value.trim();
   if (userAnswer === '') return;
   inputEl.disabled = true;
+  document.querySelectorAll('.es-key').forEach(b => { b.disabled = true; });
 
   checkDailyReset();
   const isEnHu = practiceDir() === 'en-hu';
+  const answerLang = isEnHu ? '' : srcLang();
   const correctText = isEnHu ? word.hu : word.en;
   
   // V13.31: hibatűrő ellenőrzés (ékezet, írásjel, névelő, egy jelentés a többől, kis elírás; japánnál kana,
   // kandzsi vagy romaji, a hosszú magánhangzó mindegy)
-  const isCorrect = (isEnHu ? checkMeaning(userAnswer, word.hu, 'hu') : byLang(currentMode, {
-    english: () => checkMeaning(userAnswer, word.en, 'en'),
-    japanese: () => checkJapanese(userAnswer, { kana: word.en, writing: currentMode === 'japanese' ? wordWriting(word) : null, romaji: word.romaji })
-  })()).ok;
+  const result = byLang(currentMode, {
+    english: () => (isEnHu ? checkMeaning(userAnswer, word.hu, 'hu') : checkMeaning(userAnswer, word.en, 'en')),
+    spanish: () => (isEnHu ? checkSpanishMeaning(userAnswer, word) : checkSpanishWord(userAnswer, word)),
+    japanese: () => (isEnHu ? checkMeaning(userAnswer, word.hu, 'hu') : checkJapanese(userAnswer, { kana: word.en, writing: currentMode === 'japanese' ? wordWriting(word) : null, romaji: word.romaji }))
+  })();
+  const isCorrect = result.ok;
+  // Spanyolul azt is kiírja, mi volt az eltérés (ékezet, névelő, regionális alak, másik szó)
+  const verdict = langOf() === 'spanish' && !isEnHu && !result.exact && result.kind !== 'wrong' ? spanishVerdictHtml(result) : '';
 
   if (feedbackEl) feedbackEl.style.display = 'block';
   const romajiAdd = (!isEnHu && word.romaji) ? `(${word.romaji})` : '';
@@ -776,7 +802,8 @@ function checkHardcoreAnswer(wordId) {
     if (qCard) qCard.classList.add('bounce');
     if (feedbackEl) {
       feedbackEl.style.color = 'var(--success)';
-      feedbackEl.innerHTML = `Helyes <span style="font-weight:400; font-size:14px; display:block; color:var(--text-2); margin-top:4px;">${escHtml(correctText)} ${escHtml(romajiAdd)}</span>`;
+      const shown = verdict.includes(`>${escHtml(correctText)}</b>`); // a hibajelzés már kiírta a kártya alakját
+      feedbackEl.innerHTML = shown ? verdict : `${verdict || 'Helyes'} <span style="font-weight:400; font-size:14px; display:block; color:var(--text-2); margin-top:4px;"${answerLang}>${escHtml(correctText)} ${escHtml(romajiAdd)}</span>`;
     }
     inputEl.style.borderColor = 'var(--success)';
     inputEl.style.backgroundColor = 'var(--success-bg)';
@@ -784,7 +811,7 @@ function checkHardcoreAnswer(wordId) {
     if (qCard) qCard.classList.add('shake');
     if (feedbackEl) {
       feedbackEl.style.color = 'var(--error)';
-      feedbackEl.innerHTML = `A helyes válasz:<br><span style="font-size:22px; margin-top:6px; display:block;">${escHtml(correctText)}</span><span style="font-weight:400; font-size:14px; color:var(--text-2);">${escHtml(romajiAdd)}</span>`;
+      feedbackEl.innerHTML = `A helyes válasz:<br><span style="font-size:22px; margin-top:6px; display:block;"${answerLang}>${escHtml(correctText)}</span>${verdict ? `<span class="es-verdict">${verdict}</span>` : ''}<span style="font-weight:400; font-size:14px; color:var(--text-2);">${escHtml(romajiAdd)}</span>`;
     }
     inputEl.style.borderColor = 'var(--error)';
     inputEl.style.backgroundColor = 'var(--error-bg)';
@@ -877,7 +904,8 @@ function checkAnswer(btn, chosen, correct) {
   // Hallásnál a válasz után látszik, mit hallottál; hibánál még egyszer meg is szólal
   if (p.type === 'listening' && word) {
     const lw = document.getElementById('listen-word');
-    if (lw) lw.innerHTML = `<span class="listen-src">${escHtml(word.en)}</span>${word.romaji ? `<span class="listen-romaji">${escHtml(word.romaji)}</span>` : ''}`;
+    const reading = word.romaji || word.ipa;
+    if (lw) lw.innerHTML = `<span class="listen-src"${srcLang()}>${escHtml(word.en)}</span>${reading ? `<span class="listen-romaji">${escHtml(reading)}</span>` : ''}`;
     if (!isCorrect) speakWord(word.en, false);
   }
 
@@ -965,7 +993,7 @@ function showRoundEnd() {
   if (errList) {
     errList.innerHTML = p.errorList.map(id => {
       const w = state.words.find(x => x.id === id);
-      return w ? `<li class="re-err"><span class="re-err-word">${escHtml(w.en)}</span><span class="re-err-meaning">${escHtml(w.hu)}</span></li>` : '';
+      return w ? `<li class="re-err"><span class="re-err-word"${srcLang()}>${escHtml(w.en)}</span><span class="re-err-meaning">${escHtml(w.hu)}</span></li>` : '';
     }).join('');
   }
   if (errSec) errSec.hidden = p.errorList.length === 0;
@@ -1072,6 +1100,7 @@ function updatePracticeTop(label, done, total, errors = 0) {
 
 // Példamondat egy szóhoz (kiemelt HTML + magyar fordítás) – a 3D kártya és a tanuló kártya közös forrása
 function getExampleSentence(word) {
+  if (currentMode === 'spanish') return spanishExample(word);
   let html = '', hu = '';
   if (currentMode === 'english' && typeof english_sentences2 !== 'undefined') {
     const found = english_sentences2.find(s => s.baseWord === word.en);

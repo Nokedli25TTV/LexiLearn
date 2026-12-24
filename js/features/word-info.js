@@ -5,22 +5,23 @@
 // A kézzel írt jegyzetek a word_notes.js-ben vannak (kana szerint); ahol nincs, az automatikus
 // adatok akkor is megjelennek.
 import { KANJI_NOTES, WORD_NOTES } from '../core/data.js';
-import { currentMode, state } from '../core/state.js';
+import { currentMode, langOf, state } from '../core/state.js';
 import { escHtml, jsArg } from '../core/util.js';
 import { counterNote } from '../core/counters.js';
 import { wordWriting } from './kanji-links.js';
 import { getExampleSentence } from '../practice/engine.js';
+import { spanishSheetHtml } from '../spanish/cards.js';
 
 const POS_TAGS = { 'igék': 'Ige', 'melléknevek': 'Melléknév', 'határozószavak': 'Határozószó', 'számlálószavak': 'Számláló', 'kérdőszavak': 'Kérdőszó', 'jövevényszavak': 'Jövevényszó' };
 const CHEVRON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
 const BACK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>';
 const INFO_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="11" x2="12" y2="17"/><circle cx="12" cy="7" r="0.6" fill="currentColor"/></svg>';
 
-const hasWordInfo = word => !!word && currentMode === 'japanese';
-const noteOf = word => (hasWordInfo(word) && WORD_NOTES[word.en]) || null;
+const hasWordInfo = word => !!word && (currentMode === 'japanese' || currentMode === 'spanish');
+const noteOf = word => (word && currentMode === 'japanese' && WORD_NOTES[word.en]) || null;
 const wordByEn = en => state.words.find(w => w.en === en) || null;
 // V13.66: kandzsi módban is van lap (felépítés, olvasatok); a hibás válasz utáni sor és a Figyelj japán marad
-const hasInfoSheet = word => !!word && (currentMode === 'japanese' || currentMode === 'kanji');
+const hasInfoSheet = word => hasWordInfo(word) || (!!word && currentMode === 'kanji');
 const kanjiNoteOf = word => (word && currentMode === 'kanji' && KANJI_NOTES[word.en]) || null;
 
 function lessonLabel(word) {
@@ -45,7 +46,7 @@ const topicsOf = word => (word.tags || []).filter(t => !POS_TAGS[t]);
 function infoButtonHtml(word) {
   if (!hasInfoSheet(word)) return '';
   const kanji = currentMode === 'kanji';
-  const has = kanji ? !!kanjiNoteOf(word) : !!noteOf(word);
+  const has = kanji ? !!kanjiNoteOf(word) : currentMode === 'spanish' ? !!word.note : !!noteOf(word);
   return `<button type="button" class="info-btn${has ? ' has-note' : ''}" data-no-swipe
     onclick="event.stopPropagation(); openWordInfo(${jsArg(word.id)})"
     aria-label="${kanji ? 'Tudnivalók a kandzsiról' : `Tudnivalók a szóról${has ? '' : ' (témakör, szint, példa)'}`}">${INFO_ICON}</button>`;
@@ -78,7 +79,7 @@ function missNoteHtml(word, picked = null) {
   const lines = [];
   if (other) {
     const label = isRelated(word, other) ? 'Összekeverted' : 'Amit választottál';
-    lines.push(`<p class="miss-line"><span class="miss-label">${label}</span><b lang="ja">${escHtml(other.en)}</b> = ${escHtml(other.hu)}</p>`);
+    lines.push(`<p class="miss-line"><span class="miss-label">${label}</span><b lang="${langOf() === 'spanish' ? 'es' : 'ja'}">${escHtml(other.en)}</b> = ${escHtml(other.hu)}</p>`);
   }
   if (note && note.watch) lines.push(`<p class="miss-line"><span class="miss-label">Figyelj</span>${escHtml(note.watch)}</p>`);
   return `<div class="miss-note">
@@ -105,6 +106,7 @@ let _history = [];      // a lapon belül megnyitott kapcsolódó szavak (vissza
 let _returnFocus = null;
 
 const modal = () => document.getElementById('word-info-modal');
+const CLOSE_BTN = '<button type="button" class="inspector-close" onclick="closeWordInfo()" aria-label="Bezárás">×</button>';
 
 function sheetHtml(word) {
   const note = noteOf(word);
@@ -129,7 +131,7 @@ function sheetHtml(word) {
         <div class="wi-word" id="word-info-word" lang="ja">${escHtml(word.en)}</div>
         ${sub ? `<div class="wi-sub" lang="ja">${escHtml(sub)}</div>` : ''}
       </div>
-      <button type="button" class="inspector-close" onclick="closeWordInfo()" aria-label="Bezárás">×</button>
+      ${CLOSE_BTN}
     </div>
     <p class="wi-meaning">${escHtml(word.hu)}</p>
     ${chips.length ? `<div class="wi-chips">${chips.map(c => `<span class="wi-chip">${escHtml(c)}</span>`).join('')}</div>` : ''}
@@ -166,7 +168,7 @@ function kanjiSheetHtml(word) {
         <div class="wi-word wi-kanji" id="word-info-word" lang="ja">${escHtml(word.en)}</div>
         ${word.romaji ? `<div class="wi-sub">${escHtml(word.romaji)}</div>` : ''}
       </div>
-      <button type="button" class="inspector-close" onclick="closeWordInfo()" aria-label="Bezárás">×</button>
+      ${CLOSE_BTN}
     </div>
     <p class="wi-meaning">${escHtml(word.hu)}</p>
     ${chips.length ? `<div class="wi-chips">${chips.map(c => `<span class="wi-chip">${escHtml(c)}</span>`).join('')}</div>` : ''}
@@ -178,7 +180,7 @@ function kanjiSheetHtml(word) {
 function render(word) {
   const body = document.getElementById('word-info-body');
   if (!body) return;
-  body.innerHTML = currentMode === 'kanji' ? kanjiSheetHtml(word) : sheetHtml(word);
+  body.innerHTML = currentMode === 'kanji' ? kanjiSheetHtml(word) : currentMode === 'spanish' ? spanishSheetHtml(word, CLOSE_BTN) : sheetHtml(word);
   body.scrollTop = 0;
   const host = modal()?.querySelector('.modal');
   if (host) host.scrollTop = 0;

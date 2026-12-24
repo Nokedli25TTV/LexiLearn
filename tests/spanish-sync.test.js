@@ -1,7 +1,7 @@
 // A spanyol adatcsoport felhőszinkronja (firebase-sync.js, a sides): saját kör, saját jegyzék. Amíg nincs spanyol haladás, semmi
 // sem kerül a felhőbe; ha van, az angol és japán dokumentumok közben nem változnak; egyik csoport hibája sem állítja meg a másikat.
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { bootSpanish, coreDocs, device, esDocs, esKeys, esStats, esWord, loadFrom, until, wait } from './harness/spanish.js';
+import { WORDS, bootSpanish, coreDocs, device, esDocs, esKeys, esStats, esWord, loadFrom, openSpanish, until, used, wait } from './harness/spanish.js';
 
 const user = { uid: 'u1', email: 'teszt@example.com' };
 let api, win, f, es, ja, events;
@@ -26,7 +26,8 @@ describe('spanyol haladás nélkül', () => {
     expect(f.docs.has('users/u1/data/v2_manifest')).toBe(true);
     expect(status()).toEqual({ status: 'synced', groups: { core: 'synced', spanish: 'idle' } });
     // Megnyitva, kézi szinkronnal és mentéssel sem
-    api.setMode('spanish');
+    expect(await openSpanish(api)).toBe(true);
+    expect(es.words).toHaveLength(WORDS.length); // a letöltött, érintetlen tananyag nem haladás
     expect(await push()).toBe(true);
     await api.saveState();
     win.LexiFirebase.triggerPush('spanish');
@@ -78,9 +79,9 @@ describe('két eszköz', () => {
     await phone.save({ ...snap, updatedAt: Date.now() + 5000 });
     expect(await until(() => es.words.some(w => w.en === 'el perro'))).toBe(true);
     await push();
-    expect(es.words.map(w => w.en)).toEqual(['la casa', 'el perro']);
+    expect(used(es.words).map(w => w.en)).toEqual(['la casa', 'el perro']);
     expect(es.globalStats.daily['2026-09-28']).toMatchObject({ a: 10, c: 9 });
-    expect(win.localforage.__dump().lexi_es_words.spanish.map(w => w.en)).toEqual(['la casa', 'el perro']);
+    expect(used(win.localforage.__dump().lexi_es_words.spanish).map(w => w.en)).toEqual(['la casa', 'el perro']);
     expect(JSON.stringify(win.localforage.__dump().lexi_words)).not.toContain('el perro');
   });
 
@@ -108,14 +109,28 @@ describe('két eszköz', () => {
 
   it('egy frissebb verzió új beépített szava itt is megmarad, és a mi mentésünk után is a felhőben van', async () => {
     const phone = device(api, f), snap = await loadFrom(phone);
-    snap.words.spanish.push({ id: 'es_la mesa', en: 'la mesa', source: 'data_js', stats: esWord('x', 4).stats, bookmarked: true, lessonFocus: false });
+    snap.words.spanish.push({ id: 'es_holnapi', en: 'holnapi', source: 'data_js', stats: esWord('x', 4).stats, bookmarked: true, lessonFocus: false });
     await phone.save({ ...snap, updatedAt: Date.now() + 13000 });
-    expect(await until(() => es.words.some(w => w.id === 'es_la mesa'))).toBe(true);
+    expect(await until(() => es.words.some(w => w.id === 'es_holnapi'))).toBe(true);
+    expect(api.getBookmarkedWords().length).toBe(0); // szöveg nélkül sehol sem látszik
     es.words.find(w => w.en === 'el perro').stats.totalCorrect++;
     await saveEs();
     await push();
-    const mesa = (await loadFrom(device(api, f))).words.spanish.find(w => w.id === 'es_la mesa');
-    expect(mesa).toMatchObject({ bookmarked: true, stats: { totalCorrect: 4 } });
+    const later = (await loadFrom(device(api, f))).words.spanish.find(w => w.id === 'es_holnapi');
+    expect(later).toMatchObject({ bookmarked: true, stats: { totalCorrect: 4 } });
+  });
+
+  it('a tananyag szavának csak a haladása utazik; a szövegét mindkét oldalon a letöltött tananyag adja', async () => {
+    const phone = device(api, f), snap = await loadFrom(phone);
+    snap.words.spanish.push({ id: 'es_mesa', en: 'la mesa', source: 'data_js', stats: esWord('x', 2).stats, bookmarked: false, lessonFocus: false });
+    await phone.save({ ...snap, updatedAt: Date.now() + 17000 });
+    const mesa = () => es.words.find(w => w.id === 'es_mesa');
+    expect(await until(() => mesa().stats.totalCorrect === 2)).toBe(true);
+    expect(mesa()).toMatchObject({ hu: 'asztal', g: 'f', pl: 'las mesas' });
+    await push();
+    const sent = (await loadFrom(device(api, f))).words.spanish.find(w => w.id === 'es_mesa');
+    expect(sent.stats.totalCorrect).toBe(2);
+    expect(['hu', 'ipa', 'ex', 'pl'].filter(k => k in sent)).toEqual([]);
   });
 });
 
@@ -171,8 +186,8 @@ describe('üres eszköz', () => {
     await api.stores.spanish.readLocal();
     await win.localforage.setItem('lexi_profiles', { accounts: [], declined: {}, active: '', owner: 'u1' });
     await signIn();
-    expect(await until(() => es.words.length === cloud.words.spanish.length)).toBe(true);
-    expect(es.words.map(w => w.id).sort()).toEqual(cloud.words.spanish.map(w => w.id).sort());
+    expect(await until(() => used(es.words).length === used(cloud.words.spanish).length)).toBe(true);
+    expect(used(es.words).map(w => w.id).sort()).toEqual(used(cloud.words.spanish).map(w => w.id).sort());
     expect(es.globalStats.daily).toEqual(cloud.stats.spanish.globalStats.daily);
     const phone = device(api, f), snap = await loadFrom(phone);
     snap.words.spanish.push(esWord('el gato', 1));

@@ -5,7 +5,7 @@
 //   node tools/build-es.mjs --check    csak ellenőriz, nem ír
 // A docs/SPANYOL-ATNEZES-SZAVAK.md szótáblázatát is frissíti, így az átnézési példány mindig a kész adatot mutatja.
 //
-// Forrás: es-src/words/wNN.json (egy hét 72 szava, leckénként 12) és es-src/small-words.json: a példamondatok funkciószavai
+// Forrás: es-src/words/wNN.json (egy hét 72 szava, leckénként 12), es-src/topics.json (a témakörök neve) és es-src/small-words.json: a példamondatok funkciószavai
 // (function, a leckével, amelytől szerepelhetnek), a nyelvtani leckéből a szó kártyája előtt ismert alakok (grammar), a tulajdonnevek
 // (names), és a gyakori szavak, amelyek egy tanult szótól egy betűben térnek el (similar): ezeket a válaszellenőrzés nem veszi elírásnak.
 // A kész szó mezői: docs/SPANYOL-SPECIFIKACIO.md, 8. pont. A base, az ipa, a diff és a review mezőt az építő teszi hozzá.
@@ -35,7 +35,7 @@ const BAD_TEXT = /[–—!]|\p{Extended_Pictographic}|\s{2}|^\s|\s$/u;
 const json = file => JSON.parse(readFileSync(file, 'utf8'));
 export function readSource(dir = SRC) {
   const weeks = readdirSync(path.join(dir, 'words')).filter(f => /^w\d\d\.json$/.test(f)).sort().map(f => json(path.join(dir, 'words', f)));
-  return { weeks, small: json(path.join(dir, 'small-words.json')) };
+  return { weeks, small: json(path.join(dir, 'small-words.json')), topics: json(path.join(dir, 'topics.json')) };
 }
 
 const isNoun = w => w.pos === 'n';
@@ -50,7 +50,7 @@ const plain = s => s.normalize('NFD').replace(/[\u0300-\u0302\u0304-\u036f]/g, '
 const pluralOf = s => plain(/[aeiouáéó]$/.test(s) ? `${s}s` : /z$/.test(s) ? `${s.slice(0, -1)}ces` : `${s}es`);
 
 /** Az összes szabály. Üres tömb, ha minden rendben. */
-export function checkWords({ weeks, small }) {
+export function checkWords({ weeks, small, topics: names }) {
   const errors = [];
   const words = weeks.flatMap(w => w.words);
   const say = (w, text) => errors.push(`${w.id || w.en}: ${text}`);
@@ -63,6 +63,7 @@ export function checkWords({ weeks, small }) {
     const topics = {};
     list.forEach(w => { topics[w.topic] = (topics[w.topic] || 0) + 1; });
     if (JSON.stringify(topics) !== JSON.stringify(TOPICS[week])) errors.push(`${week}. hét témakörei: ${JSON.stringify(topics)}, a tanterv szerint ${JSON.stringify(TOPICS[week])}`);
+    Object.keys(topics).filter(t => !names[t] || BAD_TEXT.test(names[t]) || names[t] !== names[t].toLowerCase()).forEach(t => errors.push(`a(z) ${t}. témakör neve hiányzik vagy hibás`));
     if (list.some((w, i) => i && w.lesson < list[i - 1].lesson)) errors.push(`${week}. hét: a szavak nem leckesorrendben állnak`);
   });
 
@@ -155,8 +156,8 @@ export function checkWords({ weeks, small }) {
   return errors;
 }
 
-/** A kész adat: { words, others } – az others a funkciószavak és a hasonló szavak jelentése a válaszellenőrzéshez */
-export function buildData({ weeks, small }) {
+/** A kész adat: { topics, words, others } – a topics a témakörök neve, az others a funkciószavak és a hasonló szavak jelentése a válaszellenőrzéshez */
+export function buildData({ weeks, small, topics }) {
   const words = weeks.flatMap(w => w.words).map(w => {
     const base = baseOf(w.en, w);
     const out = { id: w.id, en: w.en, base, hu: w.hu, pos: w.pos };
@@ -171,10 +172,10 @@ export function buildData({ weeks, small }) {
   const others = {};
   small.function.forEach(f => f.w.forEach(t => { others[t] = f.hu; }));
   Object.assign(others, small.similar);
-  return { words, others };
+  return { topics, words, others };
 }
 
-export const wordsText = data => `{\n"words": [\n${data.words.map(w => JSON.stringify(w)).join(',\n')}\n],\n"others": ${JSON.stringify(data.others)}\n}\n`;
+export const wordsText = data => `{\n"topics": ${JSON.stringify(data.topics)},\n"words": [\n${data.words.map(w => JSON.stringify(w)).join(',\n')}\n],\n"others": ${JSON.stringify(data.others)}\n}\n`;
 export const hashOf = text => createHash('sha1').update(text).digest('hex').slice(0, 10);
 
 export function indexSource(data) {

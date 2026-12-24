@@ -52,7 +52,7 @@ function speakFlashcard3D() {
       if (found && (found.ttsSentence || found.fullSentenceHTML)) {
         exampleText = (found.ttsSentence || found.fullSentenceHTML.replace(/<rt>[^<]*<\/rt>/g, '').replace(/<[^>]+>/g, '')).trim();
       }
-    }
+    } else if (currentMode === 'spanish') exampleText = word.ex?.es || '';
     if (!exampleText && word.sentence) exampleText = String(word.sentence).replace(/<[^>]+>/g, '').trim();
     speakWord(exampleText || word.en, false);
   } else {

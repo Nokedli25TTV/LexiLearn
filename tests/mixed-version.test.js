@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { createCloudStore as releasedStore } from './fixtures/release-162edd9/cloud-store.js';
 import { createFakeFirestore } from './fakes/firestore.js';
-import { bootSpanish, copy, device, esDocs, esKeys, esStats, esWord, loadFrom, wait } from './harness/spanish.js';
+import { bootSpanish, copy, device, esDocs, esKeys, esStats, esWord, loadFrom, used, wait } from './harness/spanish.js';
 
 const FIXTURE = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'release-162edd9', 'cloud-store.js');
 const OLD_MODES = ['english', 'japanese', 'kanji', 'radicals'];
@@ -97,7 +97,7 @@ describe('a futó app és egy régi eszköz ugyanazzal a fiókkal', () => {
     }
     expect(await win.LexiFirebase.forcePush()).toBe(true);
     expect(esDocs(f).map(id => JSON.stringify(f.docs.get(`users/u1/data/${id}`)))).toEqual(docs);
-    expect(es.words.map(w => w.en)).toEqual(['la casa', 'el perro']);
+    expect(used(es.words).map(w => w.en)).toEqual(['la casa', 'el perro']);
     expect(win.appData.japanese.words.filter(w => w.hu === 'régi eszköz')).toHaveLength(5);
     const third = device(api, f, 'spanish', 'harmadik');
     expect((await loadFrom(third)).words.spanish.map(w => w.en).sort()).toEqual(['el perro', 'la casa']);
@@ -123,7 +123,7 @@ describe('ugyanazon az eszközön', () => {
     expect(before.map(([k]) => k)).toContain('lexi_es_words');
     for (let i = 0; i < 20; i++) await oldWindowSaves();
     expect(esKeys(win).map(k => [k, JSON.stringify(win.localforage.__dump()[k])])).toEqual(before);
-    expect((await api.stores.spanish.readLocal()).words.spanish.map(w => w.en)).toEqual(['la casa', 'el perro']);
+    expect(used((await api.stores.spanish.readLocal()).words.spanish).map(w => w.en)).toEqual(['la casa', 'el perro']);
   });
 
   it('a kiadott verzió az új mentésfájlból a saját nyelveit visszatölti, a spanyolt kihagyja', async () => {
@@ -136,7 +136,7 @@ describe('ugyanazon az eszközön', () => {
     // Az ő importálója a négy mezőt változtatás nélkül a négy kulcsba írja, a betöltője a négy módot olvassa, a mentője azt írja vissza
     const file = JSON.parse(files[0]);
     expect(file._format).toBe('lexilearn_v10_5');
-    expect(file.words.spanish.map(w => w.en)).toEqual(['la casa', 'el perro']);
+    expect(used(file.words.spanish).map(w => w.en)).toEqual(['la casa', 'el perro']);
     for (const m of OLD_MODES) {
       expect(Array.isArray(file.words[m]), m).toBe(true);
       expect(file.stats[m].globalStats, m).toBeTruthy();

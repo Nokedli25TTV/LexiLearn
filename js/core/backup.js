@@ -54,6 +54,14 @@ function cleanWordStats(raw) {
 
 const TEXTS = ['hu', 'romaji', 'onyomi', 'kunyomi', 'syn', 'sentence', 'kanji'];
 const FLAGS = ['bookmarked', 'lessonFocus'];
+// A spanyol szó mezői: a szövegek szövegek, a példa, az alakok és a más szavak a várt alakban; ami nem ilyen, kimarad
+const ES_TEXTS = ['base', 'pos', 'g', 'pl', 'fem', 'femHu', 'ipa', 'verb', 'rection', 'note', 'review'];
+const isText = x => typeof x === 'string';
+const ES_SHAPES = {
+  ex: x => isObj(x) && isText(x.es) && isText(x.hu),
+  forms: x => Array.isArray(x) && x.every(isText),
+  alt: x => Array.isArray(x) && x.every(a => isObj(a) && isText(a.w) && (a.where === undefined || isText(a.where)))
+};
 function cleanWord(raw) {
   if (!isObj(raw)) return null;
   const id = str(raw.id, LIMITS.name), en = str(raw.en, LIMITS.name);
@@ -62,6 +70,8 @@ function cleanWord(raw) {
   const w = { ...copy(rest, s => s.slice(0, LIMITS.text)), id, en, hu: str(raw.hu) };
   TEXTS.forEach(k => { if (k in w) w[k] = str(raw[k]); });
   FLAGS.forEach(k => { if (k in w) w[k] = w[k] === true; });
+  ES_TEXTS.forEach(k => { if (k in w && !isText(w[k])) delete w[k]; });
+  Object.entries(ES_SHAPES).forEach(([k, ok]) => { if (k in w && !ok(w[k])) delete w[k]; });
   w.tags = (Array.isArray(raw.tags) ? raw.tags : []).filter(t => typeof t === 'string').map(t => t.slice(0, LIMITS.name));
   if ('diff' in w) w.diff = /^[\p{L}\p{N}–-]{0,12}$/u.test(str(raw.diff)) ? str(raw.diff) : '';
   if ((w.lesson ?? null) !== null && !['string', 'number'].includes(typeof w.lesson) && !(Array.isArray(w.lesson) && w.lesson.every(x => ['string', 'number'].includes(typeof x)))) delete w.lesson;

@@ -2200,16 +2200,18 @@ async function main() {
     });
   }
 
-  /* ── 3b6. A rejtett spanyol nyelv (1b fázis) ─────────── */
-  if (section('spanish', '3b6. Spanyol nyelv: rejtett kapcsoló, saját adatcsoport, fiókok (1b fázis)')) {
+  /* ── 3b6. A rejtett spanyol nyelv ────────────────────── */
+  if (section('spanish', '3b6. Spanyol nyelv: rejtett kapcsoló, letöltött szavak, tanulás, saját adatcsoport, fiókok')) {
     const BE = { query: '?spanyol=be' };
-    // A próba szavai: n jó válasz ma a megadott szóra, a saját adatcsoportba mentve
+    // n jó válasz ma a tananyag megadott szavára, a saját adatcsoportba mentve
     const learn = (page, word, n) => page.evaluate(async ([en, k]) => {
       window.setMode('spanish');
       const es = window.appData.spanish, gs = es.globalStats, d = new Date();
+      // A tananyag a terület megnyitásakor töltődik le (kapcsolat nélkül a gyorsítótárból)
+      for (let i = 0; i < 100 && !es.words.some(x => x.en === en && x.hu); i++) await new Promise(ok => setTimeout(ok, 50));
       const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-      let w = es.words.find(x => x.en === en);
-      if (!w) es.words.push(w = { id: `es_${en}`, en, hu: 'próba', tags: [], diff: 'A1', source: 'data_js', bookmarked: false, stats: { streak: 0, totalCorrect: 0, totalWrong: 0, lastAttempt: null } });
+      const w = es.words.find(x => x.en === en && x.hu);
+      if (!w) throw new Error(`nincs meg a spanyol szó: ${en}`);
       Object.assign(w.stats, { totalCorrect: w.stats.totalCorrect + k, streak: w.stats.streak + k, lastAttempt: Date.now() });
       gs.daily = gs.daily || {};
       const day = gs.daily[today] = gs.daily[today] || { a: 0, c: 0, k: 0, g: 0, s: 0 };
@@ -2248,7 +2250,7 @@ async function main() {
             const v = await t.P(() => ({ screen: document.body.dataset.screen, over: document.documentElement.scrollWidth - innerWidth, text: document.querySelector('.screen.active').innerText }));
             if (v.screen !== screen || v.over > 0) bad.push(`${at} ${screen}: ${v.screen}, kilóg ${v.over} px`);
             if (/undefined|NaN|\[object/.test(v.text)) bad.push(`${at} ${screen}: hibás szöveg`);
-            if (screen === 'home' && !v.text.includes('A spanyol tananyag még készül.')) bad.push(`${at}: a Kezdőlap nem mondja el, hogy készül`);
+            if (screen === 'home' && !/Új szavak tanulása[\s\S]*Spanyol 1\. lecke/.test(v.text)) bad.push(`${at}: a Kezdőlapon nincs új szó`);
             await t.shot(`03b6-spanyol-${screen}-${width}-${theme}`);
           }
           if (await t.P(() => !!document.querySelector('#bottom-nav .nav-item[data-screen="modules"]:not([hidden])'))) bad.push(`${at}: van Modulok menüpont`);
@@ -2262,6 +2264,104 @@ async function main() {
       return done(bad, '360 és 1280 px, sötét és világos téma');
     });
 
+    await check('tanulás valódi kattintással: napi adag, gépelős gyakorlás az ékezetgombokkal, hibajelzés, szólap; minden szó minden kártyán elfér', async () => {
+      const bad = [];
+      await Promise.all([[360, 780, 'dark'], [1280, 800, 'light']].map(async ([width, height, theme]) => {
+        const t = await open({ width, height, reducedMotion: 'reduce', serviceWorkers: 'block' });
+        try {
+          const at = `${width} ${theme}`;
+          await t.goto();
+          await t.page.goto(`${t.page.url().split('?')[0]}?spanyol=be`, { waitUntil: 'load' });
+          await t.ready();
+          await t.wait(500);
+          await t.P(name => { if (document.documentElement.dataset.theme !== name) window.toggleTheme(); window.setMode('spanish'); window.showScreen('home'); }, theme);
+          if (!await t.until(() => window.appData.spanish.words.length === 144)) { bad.push(`${at}: nem jött meg a tananyag`); return; }
+          // Napi adag: a kártya megfordul, a Tudom elkezdi a szót
+          await click(t, '#home-actions .cta-learn', 500);
+          bad.push(same(await t.P(() => document.querySelector('.learn-front .learn-word').textContent), 'hola', `${at}: első kártya`));
+          await click(t, '#learn-card', 500);
+          await t.shot(`03b6-spanyol-uj-szo-${width}-${theme}`);
+          await click(t, '.swipe-btn-yes', 500);
+          bad.push(same(await t.P(() => window.appData.spanish.words.filter(w => w.stats.introducedAt).map(w => w.en).join()), 'hola', `${at}: elkezdve`));
+          // Gépelős gyakorlás magyarról spanyolra
+          await t.P(() => {
+            const es = window.appData.spanish;
+            es.practice = null;
+            es.direction = 'hu-en';
+            Object.assign(es.practiceOptions, { type: 'hardcore', count: 'all', order: 'az' });
+            es.selectedIds = new Set(es.words.filter(w => ['el bolígrafo', 'la mesa'].includes(w.en)).map(w => w.id));
+            window.startPractice();
+          });
+          await t.until(() => document.activeElement?.id === 'hardcore-input');
+          await t.page.keyboard.type('el bol');
+          await t.page.click('.es-key:nth-child(3)');
+          await t.page.keyboard.type('grafo');
+          const f = await t.P(() => {
+            const input = document.getElementById('hardcore-input'), box = input.getBoundingClientRect();
+            const keys = [...document.querySelectorAll('.es-key')].map(b => b.getBoundingClientRect());
+            return { value: input.value, focus: document.activeElement === input, n: keys.length, rows: [...new Set(keys.map(k => k.top))].map(y => keys.filter(k => k.top === y).length).join('+'), small: keys.filter(k => k.width < 44 || k.height < 44).length,
+              out: keys.filter(k => k.left < 0 || k.right > innerWidth).length, above: keys.every(k => k.bottom <= box.top), over: document.documentElement.scrollWidth - innerWidth };
+          });
+          bad.push(same(JSON.stringify(f), JSON.stringify({ value: 'el bolígrafo', focus: true, n: 7, rows: width < 420 ? '4+3' : '7', small: 0, out: 0, above: true, over: 0 }), `${at}: ékezetgombok`));
+          await t.shot(`03b6-spanyol-gepelos-${width}-${theme}`);
+          await t.page.keyboard.press('Enter');
+          await t.wait(150);
+          bad.push(same(await t.P(() => document.getElementById('hardcore-feedback').innerText.split('\n')[0].trim()), 'Helyes', `${at}: jó válasz`));
+          if (!await t.until(() => /asztal/.test(document.querySelector('.q-word').textContent))) bad.push(`${at}: nem jött a következő szó`);
+          await t.until(() => document.activeElement?.id === 'hardcore-input'); // a mező maga kap fókuszt, addig az Enter sem él
+          await t.page.keyboard.type('el mesa');
+          await t.page.keyboard.press('Enter');
+          await t.wait(700);
+          const wrong = await t.P(() => document.getElementById('hardcore-feedback').innerText);
+          if (!wrong.includes('A szó jó, a névelője la.')) bad.push(`${at}: hibajelzés: ${wrong}`);
+          await t.shot(`03b6-spanyol-hibas-valasz-${width}-${theme}`);
+          // Szólap
+          await t.P(() => window.openWordInfo('es_ser'));
+          await t.wait(400);
+          const sheet = await t.P(() => { const m = document.getElementById('word-info-modal'), b = m.getBoundingClientRect(); return { rows: m.querySelectorAll('.es-rows dd').length, over: m.scrollWidth - m.clientWidth, in: b.left >= 0 && b.right <= innerWidth }; });
+          bad.push(same(JSON.stringify(sheet), JSON.stringify({ rows: 6, over: 0, in: true }), `${at}: szólap`));
+          await t.shot(`03b6-spanyol-szolap-${width}-${theme}`);
+          await t.P(() => window.closeWordInfo());
+          // Minden szó hátlapja és 3D kártyája elfér: a szöveg nem lóg ki, és nem kerül a saroktól jobbra lévő gomb alá
+          const clipped = await t.P(async () => {
+            const { showLearnCard } = await import('./js/habit/learn.js');
+            const es = window.appData.spanish, out = [];
+            const fits = (face, name) => {
+              const box = face.getBoundingClientRect(), info = face.querySelector('.info-btn')?.getBoundingClientRect();
+              if (face.scrollHeight > face.clientHeight + 1 || face.scrollWidth > face.clientWidth + 1) out.push(`${name} görgetős`);
+              const walk = document.createTreeWalker(face, NodeFilter.SHOW_TEXT), range = document.createRange();
+              for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+                if (!n.textContent.trim() || n.parentElement.closest('button')) continue;
+                range.selectNodeContents(n);
+                for (const r of range.getClientRects()) {
+                  if (r.left < box.left || r.right > box.right) out.push(`${name} kilóg: ${n.textContent.trim()}`);
+                  if (info && r.right > info.left && r.left < info.right && r.top < info.bottom && r.bottom > info.top) out.push(`${name} a gomb alatt: ${n.textContent.trim()}`);
+                }
+              }
+            };
+            for (const w of es.words) {
+              es.practice = { type: 'learn', queue: [w.id], batchIds: [w.id], learnedIds: [], againIds: [] };
+              showLearnCard();
+              document.getElementById('learn-card').classList.add('flipped');
+              fits(document.querySelector('.learn-back'), w.en);
+              es.direction = 'en-hu';
+              es.practiceOptions.type = 'flashcard3d';
+              es.selectedIds = new Set([w.id]);
+              window.startPractice();
+              fits(document.querySelector('.flashcard-3d-front'), `${w.en} (3D elöl)`);
+              document.getElementById('flashcard-3d').classList.add('flipped');
+              fits(document.querySelector('.flashcard-3d-back'), `${w.en} (3D hátul)`);
+            }
+            es.practice = null;
+            window.showScreen('home');
+            return out;
+          });
+          if (clipped.length) bad.push(`${at}: ${clipped.length} hiba: ${clipped.slice(0, 6).join('; ')}`);
+        } finally { await t.ctx.close(); }
+      }));
+      return done(bad, '360 px sötét, 1280 px világos; 144 szó');
+    });
+
     await check('két fiók egy eszközön: a spanyol haladás is külön él, helyben és a felhőben; spanyol nélküli fióknak nincs spanyol dokumentuma', async () => {
       const cloud = createCloud();
       return world(async w => {
@@ -2269,8 +2369,8 @@ async function main() {
         bad.push(await rate(page, s.ids[0]));
         await eventually(() => inCloud(cloud, s, 0, 'proba'));
         bad.push(same(docsOf(cloud, 'proba'), 0, 'spanyol dokumentum haladás nélkül'));
-        await learn(page, 'la casa', 3);
-        if (!await eventually(() => above(cloud) === 'la casa 3; ma 3')) bad.push(`az első fiók felhője: ${above(cloud)}`);
+        await learn(page, 'la mesa', 3);
+        if (!await eventually(() => above(cloud) === 'la mesa 3; ma 3')) bad.push(`az első fiók felhője: ${above(cloud)}`);
         await signOut(page);
         bad.push(same(await spanish(page), NONE, 'kijelentkezve'));
         await signIn(page, B);
@@ -2279,31 +2379,31 @@ async function main() {
         bad.push(await rate(page, s.ids[1]));
         await eventually(() => inCloud(cloud, s, 1, 'masik'));
         bad.push(same(docsOf(cloud, 'masik'), 0, 'a második fiók spanyol dokumentuma'));
-        await learn(page, 'el perro', 2);
-        if (!await eventually(() => above(cloud, 'masik') === 'el perro 2; ma 2')) bad.push(`a második fiók felhője: ${above(cloud, 'masik')}`);
+        await learn(page, 'el libro', 2);
+        if (!await eventually(() => above(cloud, 'masik') === 'el libro 2; ma 2')) bad.push(`a második fiók felhője: ${above(cloud, 'masik')}`);
         await signOut(page);
         await signIn(page, A);
-        bad.push(same(await spanish(page), 'la casa 3; ma 3', 'vissza az első fiókba'), expectRated(await look2(page, s), [0], 1, 'a japán haladás'));
+        bad.push(same(await spanish(page), 'la mesa 3; ma 3', 'vissza az első fiókba'), expectRated(await look2(page, s), [0], 1, 'a japán haladás'));
         await page.waitForTimeout(3500);
-        bad.push(same(above(cloud), 'la casa 3; ma 3', 'az első fiók felhője a végén'), same(above(cloud, 'masik'), 'el perro 2; ma 2', 'a második fióké'));
+        bad.push(same(above(cloud), 'la mesa 3; ma 3', 'az első fiók felhője a végén'), same(above(cloud, 'masik'), 'el libro 2; ma 2', 'a második fióké'));
         if (cloud.denied) bad.push(`${cloud.denied} kérés más fiók mappájába`);
-        return done(bad, 'la casa 3 és el perro 2, külön');
+        return done(bad, 'la mesa 3 és el libro 2, külön');
       }, { cloud, ...BE });
     });
 
     await check('vendégként szerzett spanyol haladás: igen válasz után egyszer adódik a fiókéhoz, ismételt szinkron, újratöltés és egy második eszköz után is; nem válasznál a vendégé marad', async () => {
-      const cloud = createCloud(), want = 'el perro 1, la casa 5; ma 6';
+      const cloud = createCloud(), want = 'el libro 1, la mesa 5; ma 6';
       return world(async w => {
         const page = await w.tab(), bad = [];
-        await learn(page, 'la casa', 3);
-        await eventually(() => above(cloud) === 'la casa 3; ma 3');
+        await learn(page, 'la mesa', 3);
+        await eventually(() => above(cloud) === 'la mesa 3; ma 3');
         await signOut(page);
-        await learn(page, 'la casa', 2);
-        await learn(page, 'el perro', 1);
+        await learn(page, 'la mesa', 2);
+        await learn(page, 'el libro', 1);
         await signIn(page, B, 'nem');
         bad.push(same(await spanish(page), NONE, 'nem válasz után a második fiók'));
         await signOut(page);
-        bad.push(same(await spanish(page), 'el perro 1, la casa 2; ma 3', 'a vendégé megmaradt'));
+        bad.push(same(await spanish(page), 'el libro 1, la mesa 2; ma 3', 'a vendégé megmaradt'));
         await signIn(page, A, 'igen');
         bad.push(same(await spanish(page), want, 'összevonva'));
         await page.evaluate(async () => { for (let i = 0; i < 3; i++) await window.LexiFirebase.forcePull(); });
@@ -2332,15 +2432,15 @@ async function main() {
       const cloud = createCloud();
       return world(async w => {
         await breakable(w.ctx);
-        const page = await w.tab(), s = await seed(page), bad = [], want = 'el perro 1, la casa 5; ma 6';
+        const page = await w.tab(), s = await seed(page), bad = [], want = 'el libro 1, la mesa 5; ma 6';
         bad.push(await rateAll(page, s, [0, 1, 2]));
-        await learn(page, 'la casa', 3);
-        await eventually(() => above(cloud) === 'la casa 3; ma 3' && cloud.stats('japanese')?.daily?.[s.today]?.r === 3);
+        await learn(page, 'la mesa', 3);
+        await eventually(() => above(cloud) === 'la mesa 3; ma 3' && cloud.stats('japanese')?.daily?.[s.today]?.r === 3);
         await signOut(page);
         await seedGuest(page);
         bad.push(await rateAll(page, s, [2, 3]));
-        await learn(page, 'la casa', 2);
-        await learn(page, 'el perro', 1);
+        await learn(page, 'la mesa', 2);
+        await learn(page, 'el libro', 1);
         cloud.dbOffline = true;
         await page.evaluate(([k, q]) => { localStorage.setItem('proba_hiba', k); if (q) localStorage.setItem('proba_gyors', q); }, [broken, quick]);
         await signIn(page, A, 'igen');
@@ -2365,16 +2465,27 @@ async function main() {
         const bad = [];
         if (!await eventually(() => page.evaluate(() => !!navigator.serviceWorker.controller), 30000)) bad.push('nincs service worker');
         await page.waitForTimeout(1500);
+        const stored = () => page.evaluate(async () => { const all = []; for (const n of await caches.keys()) for (const r of await (await caches.open(n)).keys()) if (/\/es\/[\w-]+\.json/.test(r.url)) all.push(r.url.split('/es/')[1].split('?')[0]); return all.join(); });
+        bad.push(same(await stored(), '', 'a megnyitás előtt letöltve'));
+        // Az első megnyitás tölti le; utána kapcsolat nélkül is megvan
+        await page.evaluate(() => window.setMode('spanish'));
+        if (!await eventually(stored)) bad.push('a tananyag nem került a gyorsítótárba');
+        await page.evaluate(() => window.setMode('japanese'));
         await w.net(false);
-        await learn(page, 'la casa', 4);
+        await learn(page, 'la mesa', 4);
         await page.close();
         page = await w.tab();
-        bad.push(same(await spanish(page), 'la casa 4; ma 4', 'offline újranyitva'), same(docsOf(cloud, 'proba'), 0, 'offline a felhőben'));
+        bad.push(same(await spanish(page), 'la mesa 4; ma 4', 'offline újranyitva'), same(docsOf(cloud, 'proba'), 0, 'offline a felhőben'));
+        await page.evaluate(() => { window.setMode('spanish'); window.showScreen('home'); });
+        if (!await eventually(() => page.evaluate(() => /Új szavak tanulása[\s\S]*Spanyol 1\. lecke/.test(document.getElementById('screen-home').innerText)))) bad.push('offline nem indítható a napi adag');
+        await page.evaluate(() => window.startLearnSession());
+        bad.push(same(await page.evaluate(() => document.querySelector('.learn-front .learn-word')?.textContent), 'hola', 'az első kártya offline'));
+        await page.evaluate(() => window.setMode('japanese'));
         await w.net(true);
         await page.reload({ waitUntil: 'load' });
         await page.waitForTimeout(1500);
-        if (!await eventually(() => above(cloud) === 'la casa 4; ma 4')) bad.push(`a felhőben: ${above(cloud)}`);
-        return done(bad, 'la casa 4');
+        if (!await eventually(() => above(cloud) === 'la mesa 4; ma 4')) bad.push(`a felhőben: ${above(cloud)}`);
+        return done(bad, 'la mesa 4');
       }, { cloud, sw: true, ...BE });
     });
 
@@ -2398,24 +2509,24 @@ async function main() {
         const plain = await save(r);
         if (/lexi_es_(words|stats|playlists)/.test(plain)) bad.push('haladás nélkül is van spanyol haladás-kulcs a fájlban');
         await r.close();
-        await learn(page, 'la casa', 3);
+        await learn(page, 'la mesa', 3);
         r = await recover();
         const full = await save(r);
-        bad.push(same(summary(JSON.parse(full).lexi_es_words?.spanish || [], JSON.parse(full).lexi_es_stats?.spanish?.globalStats), 'la casa 3; ma 3', 'a mentésben'));
+        bad.push(same(summary((JSON.parse(full).lexi_es_words?.spanish || []).filter(x => x.stats.totalCorrect), JSON.parse(full).lexi_es_stats?.spanish?.globalStats), 'la mesa 3; ma 3', 'a mentésben'));
         await r.close();
-        await learn(page, 'la casa', 4);
+        await learn(page, 'la mesa', 4);
         await page.close();
         await load(plain, 'angol, japán');
         let p2 = await w.tab();
-        bad.push(same(await spanish(p2), 'la casa 7; ma 7', 'a régi, spanyol nélküli mentés után'));
+        bad.push(same(await spanish(p2), 'la mesa 7; ma 7', 'a régi, spanyol nélküli mentés után'));
         await p2.close();
         await load(full, 'angol, japán, spanyol');
         p2 = await w.tab();
-        bad.push(same(await spanish(p2), 'la casa 3; ma 3', 'a teljes mentés után'));
+        bad.push(same(await spanish(p2), 'la mesa 3; ma 3', 'a teljes mentés után'));
         const japanese = await p2.evaluate(ids => ids.map(id => window.appData.japanese.words.find(x => x.id === id).stats.totalCorrect).join(), s.ids);
         bad.push(same(japanese, '6,6,6,6', 'a japán haladás'));
         if (!(await keysOf(p2)).includes('lexi_es_words')) bad.push('a spanyol nem a saját kulcsában van');
-        return done(bad, 'la casa 3 → 7 → 3');
+        return done(bad, 'la mesa 3 → 7 → 3');
       }, BE);
     });
   }
