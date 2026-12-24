@@ -350,9 +350,9 @@ Az összetétel és az időbeosztás a tanterv 6. pontjában van. Működés:
 - Az ellenőrző csak mér: a szavak állapotát nem módosítja. Ugyanez a lecke-zárás mostani szabálya.
 - A mérföldkő és a felmérő félbehagyható és folytatható, részenként saját idővel.
 
-**A2 felmérő:** olvasás és írás egy csoport, hallás és beszéd a másik, csoportonként 50 pont, a határ 30. Az írás és a beszéd pontja
-önértékelés, ezért a végeredmény így szól: „Olvasás 21/25, hallás 18/25. Írás és beszéd: a saját értékelésed szerint 17/25 és 16/25. Ez az
-app felmérése, nem hivatalos szint.”
+**A2 felmérő:** a tanterv 4. pontjában felsorolt B1-es elemekre pontot érő kérdés nem épülhet. Olvasás és írás egy csoport, hallás és
+beszéd a másik, csoportonként 50 pont, a határ 30. Az írás és a beszéd pontja önértékelés, ezért a végeredmény így szól: „Olvasás
+21/25, hallás 18/25. Írás és beszéd: a saját értékelésed szerint 17/25 és 16/25. Ez az app felmérése, nem hivatalos szint.”
 
 ## 13. Offline és méret
 
@@ -378,8 +378,8 @@ A JLPT-kártya spanyolul nem látszik. A szintek A1 és A2.
 A tartalom hetenkénti adagokban készül (6 lecke, 72 szó, 60 feladat, egy ellenőrző). Egy adag akkor kerül be, ha:
 
 1. **Gépi ellenőrzés:** minden mondat csak tanult nyelvtani elemet és ismert vagy magyarázott szót használ; „kiegészítő” elemre nem
-   kérdez feladat vagy ellenőrző; minden feladatnak van
-   magyarázata; a ragozott alakok egyeznek a motoréval; nincs ismétlődő azonosító; a névelő, a nem és a többes szám összeillik.
+   kérdez feladat vagy ellenőrző; az A2 felmérő kérdései nem igényelnek a leltárban B1-es elemet; minden feladatnak van magyarázata; a
+   ragozott alakok egyeznek a motoréval; nincs ismétlődő azonosító; a névelő, a nem és a többes szám összeillik.
 2. **Kézi átnézés:** minden feladatot kulcs nélkül is megoldunk; van-e több jó válasz; nem árulja-e el a hossza vagy a helye.
 3. **Források:** rendhagyó alak, IPA és regionális változat két független forrásból.
 4. **Jegyzőkönyv:** adagonként egy átnézési dokumentum a nyitott kérdésekkel, mint az N3 és az Olvasmányok munkájánál.

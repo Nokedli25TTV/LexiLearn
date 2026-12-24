@@ -13,7 +13,8 @@ technikai háttér: [SPANYOL-AUDIT.md](SPANYOL-AUDIT.md). A spanyol címeket és
 - **Huszonegy kisebb nyelvtani elem hiányzott,** például az al és del, a személyes tárgy a-ja, a rendhagyó yo-alakok és a llegué, busqué írásmód.
 - **Két nagyobb szerkezet a hivatalos leltár szerint B1-es, ezért nem aktív anyag:** a condicional ragozása és a kettős névmás
   szabályrendszere. Az elsőből a me gustaría marad meg aktív fordulatként, a második csak felismerés.
-- **Néhány kisebb B1-es elem aktív marad,** például a pude, a puse és a pensar + főnévi igenév. A listájuk és a javaslat a 4. pontban van.
+- **Néhány kisebb B1-es elem aktív marad,** például a pude, a puse és a pensar + főnévi igenév. A listájuk és a rájuk vonatkozó szabály a
+  4. pontban van.
 - **Egy A2-es elem tudatosan marad ki: a futuro simple.** A jövőt a terv más eszközökkel fejezi ki (2. és 3. pont).
 - **Az állító felszólító mód a 79. és a 80. leckében van,** tú, usted és ustedes alakkal, szabályosan és rendhagyóan (4. pont).
 - **Minden lecke 12 új szót hoz,** így a napi penzum és a lecke ugyanaz az adag. A 15. héten fele ennyi, a 16. héten egy sem.
@@ -190,8 +191,11 @@ felismerés = érti, de nem kérjük tőle; kiegészítő = megmutatjuk, de fela
 | 75, 81 | ¿Y si…?; deber, lo mejor es, no se puede |
 
 A felhasználó terve nevezi meg vagy használja példamondatban: pensar, pude, vine, dije, finalmente, a két múlt idő együtt, vonatkozó donde,
-parecer, sentirse, deber. A többi a mi kiegészítésünk. Gyakoriak és egyenként kicsik, ezért az elvárásuk nem változott. **Javaslat:**
-maradjanak a leckékben, de az A2 szintfelmérő (E16) eredménye ne múljon rajtuk.
+parecer, sentirse, deber. A többi a mi kiegészítésünk. Gyakoriak és egyenként kicsik, ezért az elvárásuk nem változott.
+
+**Szabály (a felhasználó döntése, 2026-12-24):** ezek az elemek aktív anyagként maradnak a leckékben és a heti ellenőrzőkben, de az A2
+szintfelmérő (E16) eredménye nem múlik rajtuk: pontot érő kérdés nem kéri számon őket, és egyik sem
+szükséges a jó válasz megtalálásához.
 
 A ten, ven, ve alakot az A2-es leltár nem sorolja fel a di, haz, pon, sal mellett (a ven egy B1-es példában áll); ugyanaz a típus, ezért
 ezek is maradnak.
