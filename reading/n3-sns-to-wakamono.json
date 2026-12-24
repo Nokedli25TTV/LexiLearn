@@ -1,0 +1,1211 @@
+{
+ "id": "n3-sns-to-wakamono",
+ "type": "diary",
+ "jlpt": "N3",
+ "title": "SNSと若者[わかもの]",
+ "titleHu": "Közösségi média és fiatalok",
+ "lead": "Egy egyetemista egy hónapra leteszi a közösségi oldalakat, és feljegyzi, mi változik.",
+ "format": 2,
+ "topic": "society",
+ "origin": "own",
+ "review": "none",
+ "chapters": [
+  {
+   "id": "c1",
+   "title": "十月[じゅうがつ]一日[ついたち]",
+   "titleHu": "Október 1.",
+   "paras": [
+    {
+     "id": "p1",
+     "w": [
+      "今日[きょう]",
+      "から",
+      [
+       "一[いっ]か月[げつ]",
+       "#"
+      ],
+      "、",
+      "SNS",
+      "を",
+      [
+       "見[み]ない",
+       "みる"
+      ],
+      "こと",
+      "に",
+      [
+       "した",
+       "する"
+      ],
+      "。",
+      "スマホ",
+      "の",
+      "アプリ",
+      "も",
+      [
+       "消[け]した",
+       "けす"
+      ],
+      "。",
+      "きっかけ",
+      "は",
+      "、",
+      "昨日[きのう]",
+      "の",
+      "夜[よる]",
+      "の",
+      "こと",
+      "だ",
+      "。",
+      "寝[ね]る",
+      "前[まえ]",
+      "に",
+      [
+       "五分[ごふん]",
+       "#"
+      ],
+      "だけ",
+      "見[み]る",
+      "つもり",
+      "だった",
+      "のに",
+      "、",
+      [
+       "気[き]がついたら",
+       "きがつく"
+      ],
+      [
+       "二時[にじ]",
+       "#"
+      ],
+      "を",
+      [
+       "過[す]ぎていた",
+       "すぎる"
+      ],
+      "。",
+      "しかも",
+      "、",
+      "何[なに]",
+      "を",
+      [
+       "見[み]た",
+       "みる"
+      ],
+      "の",
+      "か",
+      "、",
+      "ほとんど",
+      [
+       "覚[おぼ]えていなかった",
+       "おぼえる"
+      ],
+      "。"
+     ],
+     "hu": "Mától egy hónapig nem nézek közösségi oldalakat. Az alkalmazásokat is letöröltem a telefonomról. A tegnap este adta meg a lökést. Lefekvés előtt csak öt percre akartam ránézni, és mire feleszméltem, már hajnali kettő is elmúlt. Ráadásul szinte semmire sem emlékeztem abból, amit láttam."
+    },
+    {
+     "id": "p2",
+     "w": [
+      "友[とも]だち",
+      "の",
+      "まい",
+      "に",
+      "話[はな]す",
+      "と",
+      "、",
+      "「",
+      "三日[みっか]",
+      "も",
+      [
+       "続[つづ]かない",
+       "つづく"
+      ],
+      "よ",
+      "」",
+      "と",
+      [
+       "笑[わら]われた",
+       "わらう"
+      ],
+      "。",
+      "そう",
+      "かもしれない",
+      "。",
+      "でも",
+      "、",
+      [
+       "やってみなければ",
+       "やる"
+      ],
+      "、",
+      [
+       "わからない",
+       "わかる"
+      ],
+      "。"
+     ],
+     "hu": "Amikor elmondtam a barátomnak, Mainak, kinevetett: „Három napig sem bírod.” Lehet, hogy így lesz. De amíg meg nem próbálom, nem derül ki."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "十月[じゅうがつ]四日[よっか]",
+   "titleHu": "Október 4.",
+   "paras": [
+    {
+     "id": "p1",
+     "w": [
+      "電車[でんしゃ]",
+      "の",
+      "中[なか]",
+      "で",
+      "、",
+      "手[て]",
+      "が",
+      "何度[なんど]",
+      "も",
+      "ポケット",
+      "の",
+      "スマホ",
+      "に",
+      "伸[の]びる",
+      "。",
+      "見[み]る",
+      "もの",
+      "は",
+      "何[なに]",
+      "も",
+      "ない",
+      "のに",
+      "、",
+      "画面[がめん]",
+      "を",
+      [
+       "見[み]ず",
+       "みる"
+      ],
+      "に",
+      "は",
+      [
+       "いられない",
+       "ずにはいられない"
+      ],
+      "。",
+      "そんな",
+      "自分[じぶん]",
+      "が",
+      "、",
+      "少[すこ]し",
+      [
+       "怖[こわ]く",
+       "こわい"
+      ],
+      [
+       "なった",
+       "なる"
+      ],
+      "。"
+     ],
+     "hu": "A vonaton a kezem újra meg újra a zsebemben lévő telefon után nyúl. Nincs is mit néznem rajta, mégsem tudom megállni, hogy rá ne pillantsak a képernyőre. Kicsit megijedtem magamtól."
+    },
+    {
+     "id": "p2",
+     "w": [
+      "サークル",
+      "の",
+      "集[あつ]まり",
+      "の",
+      "時間[じかん]",
+      "が",
+      [
+       "変[か]わった",
+       "かわる"
+      ],
+      "の",
+      "を",
+      "、",
+      "私[わたし]",
+      "だけ",
+      "が",
+      [
+       "知[し]らなかった",
+       "しる"
+      ],
+      "。",
+      "連絡[れんらく]",
+      "は",
+      "、",
+      "いつも",
+      "SNS",
+      "で",
+      "来[く]る",
+      "から",
+      "だ",
+      "。",
+      "だれ",
+      "も",
+      [
+       "悪[わる]くない",
+       "わるい"
+      ],
+      "。",
+      "それなのに",
+      "、",
+      "自分[じぶん]",
+      "だけ",
+      "仲間[なかま]",
+      "に",
+      [
+       "入[い]れてもらえなかった",
+       "いれる"
+      ],
+      [
+       "ような気[き]がした",
+       "ようなきがする"
+      ],
+      "。"
+     ],
+     "hu": "Megváltozott a szakkör összejövetelének az időpontja, és egyedül én nem tudtam róla. Az értesítés ugyanis mindig a közösségi oldalon érkezik. Senki sem hibás. Mégis úgy éreztem, mintha csak engem nem vettek volna be a társaságba."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "十月[じゅうがつ]十五日[じゅうごにち]",
+   "titleHu": "Október 15.",
+   "paras": [
+    {
+     "id": "p1",
+     "w": [
+      "駅[えき]",
+      "で",
+      "雨[あめ]",
+      "が",
+      "やむ",
+      "の",
+      "を",
+      [
+       "待[ま]っていたら",
+       "まつ"
+      ],
+      "、",
+      "隣[となり]",
+      "の",
+      "おばあさん",
+      "に",
+      [
+       "話[はな]しかけられた",
+       "はなしかける"
+      ],
+      "。",
+      "孫[まご]",
+      "が",
+      [
+       "遠[とお]く",
+       "とおい"
+      ],
+      "の",
+      "大学[だいがく]",
+      "に",
+      [
+       "入[はい]って",
+       "はいる"
+      ],
+      "、",
+      "さびしい",
+      "と",
+      [
+       "いう",
+       "という"
+      ],
+      "話[はなし]",
+      "だった",
+      "。",
+      "前[まえ]",
+      "の",
+      [
+       "私[わたし]なら",
+       "わたし"
+      ],
+      "、",
+      "スマホ",
+      "を",
+      [
+       "見[み]つめていて",
+       "みつめる"
+      ],
+      "、",
+      "隣[となり]",
+      "に",
+      "人[ひと]",
+      "が",
+      "いる",
+      "こと",
+      "に",
+      "も",
+      [
+       "気[き]がつかなかった",
+       "きがつく"
+      ],
+      "だろう",
+      "。"
+     ],
+     "hu": "Az állomáson vártam, hogy elálljon az eső, amikor megszólított egy mellettem álló idős asszony. Arról beszélt, hogy az unokája egy távoli egyetemre ment, és hiányzik neki. A régi énem biztosan a telefonját bámulta volna, és azt sem veszi észre, hogy van mellette valaki."
+    },
+    {
+     "id": "p2",
+     "w": [
+      "夜[よる]",
+      "、",
+      "まい",
+      "が",
+      "電話[でんわ]",
+      "を",
+      [
+       "くれた",
+       "くれる"
+      ],
+      "。",
+      "メッセージ",
+      "を",
+      "書[か]く",
+      "かわりに",
+      "、",
+      "声[こえ]",
+      "を",
+      [
+       "聞[き]きながら",
+       "きく"
+      ],
+      "、",
+      [
+       "一時間[いちじかん]",
+       "#"
+      ],
+      "も",
+      [
+       "話[はな]した",
+       "はなす"
+      ],
+      "。",
+      "「",
+      "いいね",
+      "」",
+      "を",
+      [
+       "百回[ひゃっかい]",
+       "#"
+      ],
+      "もらう",
+      "より",
+      "、",
+      "ずっと",
+      [
+       "うれしかった",
+       "うれしい"
+      ],
+      "。"
+     ],
+     "hu": "Este felhívott Mai. Üzenetek helyett egymás hangját hallgatva beszélgettünk, egy teljes órán át. Sokkal jobban örültem neki, mint száz „tetszik” jelölésnek."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": "十月[じゅうがつ]三十一日[さんじゅういちにち]",
+   "titleHu": "Október 31.",
+   "paras": [
+    {
+     "id": "p1",
+     "w": [
+      [
+       "約束[やくそく]",
+       "やくそくする"
+      ],
+      "の",
+      [
+       "一[いっ]か月[げつ]",
+       "#"
+      ],
+      "が",
+      [
+       "終[お]わった",
+       "おわる"
+      ],
+      "。",
+      "SNS",
+      "が",
+      [
+       "なくて",
+       "ない"
+      ],
+      "も",
+      "平気[へいき]",
+      "に",
+      [
+       "なった",
+       "なる"
+      ],
+      "から",
+      "と",
+      [
+       "いって",
+       "からといって"
+      ],
+      "、",
+      "もう",
+      [
+       "使[つか]わない",
+       "つかう"
+      ],
+      "と",
+      [
+       "いう",
+       "という"
+      ],
+      "わけではない",
+      "。",
+      "サークル",
+      "の",
+      "連絡[れんらく]",
+      "に",
+      "は",
+      "必要[ひつよう]",
+      "だ",
+      "し",
+      "、",
+      [
+       "遠[とお]く",
+       "とおい"
+      ],
+      "の",
+      "友[とも]だち",
+      "の",
+      "写真[しゃしん]",
+      "を",
+      "見[み]る",
+      "の",
+      "も",
+      "楽[たの]しい",
+      "。"
+     ],
+     "hu": "Letelt az egy hónap, amit megfogadtam. Attól, hogy már jól megvagyok közösségi oldalak nélkül, még nem mondok le róluk. A szakkör értesítéseihez szükségem van rájuk, és a távol élő barátaim képeit is jó nézni."
+    },
+    {
+     "id": "p2",
+     "w": [
+      "アプリ",
+      "を",
+      [
+       "もう一度[いちど]",
+       "もういちど"
+      ],
+      [
+       "入[い]れた",
+       "いれる"
+      ],
+      "が",
+      "、",
+      "お知[し]らせ",
+      "の",
+      "音[おと]",
+      "は",
+      [
+       "消[け]した",
+       "けす"
+      ],
+      "。",
+      "見[み]る",
+      "の",
+      "は",
+      "、",
+      [
+       "一日[いちにち]",
+       "#"
+      ],
+      "に",
+      [
+       "二回[にかい]",
+       "#"
+      ],
+      "だけ",
+      "に",
+      "する",
+      "。",
+      "寝[ね]る",
+      "前[まえ]",
+      "は",
+      "、",
+      "スマホ",
+      "を",
+      "かばん",
+      "に",
+      [
+       "入[い]れて",
+       "いれる"
+      ],
+      "、",
+      "本[ほん]",
+      "を",
+      "読[よ]む",
+      "つもり",
+      "だ",
+      "。",
+      "スマホ",
+      "に",
+      [
+       "使[つか]われる",
+       "つかう"
+      ],
+      "の",
+      [
+       "ではなく",
+       "ではない"
+      ],
+      "、",
+      "私[わたし]",
+      "が",
+      "スマホ",
+      "を",
+      [
+       "使[つか]いたい",
+       "つかう"
+      ],
+      "。"
+     ],
+     "hu": "Újra feltettem az alkalmazást, de az értesítések hangját kikapcsoltam. Naponta csak kétszer nézem meg. Lefekvés előtt a telefont a táskámba teszem, és könyvet olvasok. Nem azt akarom, hogy a telefon használjon engem, hanem hogy én használjam a telefont."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "まい": "Mai (női név), a naplóíró barátja",
+  "SNS": "közösségi média, közösségi oldalak",
+  "何度": "hányszor; 何度も: újra meg újra",
+  "いいね": "„tetszik” jelölés",
+  "かもしれない": "talán, lehet, hogy…",
+  "ずにはいられない": "nem tudom megállni, hogy ne…",
+  "それなのに": "és mégis, ennek ellenére",
+  "ようなきがする": "az az érzésem, hogy…",
+  "だろう": "valószínűleg, nyilván",
+  "からといって": "csak azért, mert… (még nem következik belőle)",
+  "わけではない": "nem egészen így van, nem mondható, hogy…",
+  "という": "hogy…, amely szerint… (a tartalmát vezeti be)",
+  "ではない": "nem (az)"
+ },
+ "names": [
+  "まい"
+ ],
+ "phrases": [
+  "かもしれない",
+  "ずにはいられない",
+  "それなのに",
+  "ようなきがする",
+  "だろう",
+  "からといって",
+  "わけではない",
+  "という",
+  "ではない"
+ ],
+ "ruby": [
+  "伸[の]",
+  "連絡[れんらく]",
+  "仲間[なかま]",
+  "隣[となり]",
+  "孫[まご]"
+ ],
+ "vocab": {
+  "words": {
+   "きょう": {
+    "l": 4,
+    "hu": "ma"
+   },
+   "みる": {
+    "l": 6,
+    "hu": "néz, lát"
+   },
+   "こと": {
+    "l": 14,
+    "hu": "dolog, ügy"
+   },
+   "する": {
+    "l": 6,
+    "hu": "csinál, tesz"
+   },
+   "スマホ": {
+    "hu": "okostelefon / telefon"
+   },
+   "アプリ": {
+    "hu": "alkalmazás (app)"
+   },
+   "けす": {
+    "l": 14,
+    "hu": "elolt, lekapcsol, letöröl"
+   },
+   "きのう": {
+    "l": 5,
+    "hu": "tegnap"
+   },
+   "よる": {
+    "l": 4,
+    "hu": "este, éjjel"
+   },
+   "ねる": {
+    "l": 6,
+    "hu": "alszik, lefekszik"
+   },
+   "まえ": {
+    "l": 3,
+    "hu": "előtt"
+   },
+   "つもり": {
+    "l": 14,
+    "hu": "szándék (～するつもり: szándékozik)"
+   },
+   "きがつく": {
+    "l": 27,
+    "hu": "észrevesz"
+   },
+   "しかも": {
+    "hu": "ráadásul"
+   },
+   "なに": {
+    "l": 1,
+    "hu": "mi?, micsoda?"
+   },
+   "ほとんど": {
+    "hu": "majdnem, szinte (mind)"
+   },
+   "おぼえる": {
+    "l": 14,
+    "hu": "megtanul, megjegyez, emlékezik"
+   },
+   "ともだち": {
+    "l": 5,
+    "hu": "barát"
+   },
+   "はなす": {
+    "l": 9,
+    "hu": "beszél"
+   },
+   "みっか": {
+    "l": 5,
+    "hu": "harmadika, három nap"
+   },
+   "つづく": {
+    "l": 33,
+    "hu": "folytatódik"
+   },
+   "わらう": {
+    "l": 11,
+    "hu": "nevet"
+   },
+   "そう": {
+    "l": 1,
+    "hu": "úgy"
+   },
+   "でも": {
+    "l": 4,
+    "hu": "de, viszont"
+   },
+   "やる": {
+    "l": 15,
+    "hu": "csinál, tesz"
+   },
+   "わかる": {
+    "l": 8,
+    "hu": "ért, tud"
+   },
+   "でんしゃ": {
+    "l": 5,
+    "hu": "(villany)vonat"
+   },
+   "なか": {
+    "l": 3,
+    "hu": "bent, belül"
+   },
+   "て": {
+    "l": 10,
+    "hu": "kéz"
+   },
+   "ポケット": {
+    "l": 20,
+    "hu": "zseb"
+   },
+   "のびる": {
+    "hu": "nyúlik, nő"
+   },
+   "もの": {
+    "hu": "dolog, tárgy"
+   },
+   "ない": {
+    "l": 11,
+    "hu": "nincs"
+   },
+   "がめん": {
+    "hu": "képernyő"
+   },
+   "そんな": {
+    "l": 4,
+    "hu": "olyan"
+   },
+   "じぶん": {
+    "l": 16,
+    "hu": "saját maga"
+   },
+   "すこし": {
+    "l": 8,
+    "hu": "kicsit"
+   },
+   "こわい": {
+    "l": 14,
+    "hu": "félelmetes"
+   },
+   "なる": {
+    "l": 18,
+    "hu": "válik vmivé, lesz"
+   },
+   "サークル": {
+    "l": 7,
+    "hu": "kör, szakkör"
+   },
+   "あつまり": {
+    "hu": "összejövetel"
+   },
+   "じかん": {
+    "l": 6,
+    "hu": "idő"
+   },
+   "わたし": {
+    "l": 1,
+    "hu": "én"
+   },
+   "しる": {
+    "l": 7,
+    "hu": "tud, ismer"
+   },
+   "れんらく": {
+    "hu": "kapcsolatfelvétel, értesítés"
+   },
+   "いつも": {
+    "l": 5,
+    "hu": "mindig"
+   },
+   "くる": {
+    "l": 5,
+    "hu": "jön"
+   },
+   "だれ": {
+    "l": 2,
+    "hu": "ki?, kicsoda?"
+   },
+   "わるい": {
+    "l": 11,
+    "hu": "rossz"
+   },
+   "なかま": {
+    "l": 26,
+    "hu": "társ, barát, haver"
+   },
+   "えき": {
+    "l": 3,
+    "hu": "állomás, pályaudvar"
+   },
+   "あめ": {
+    "l": 8,
+    "hu": "eső"
+   },
+   "やむ": {
+    "l": 25,
+    "hu": "eláll, abbamarad"
+   },
+   "まつ": {
+    "l": 10,
+    "hu": "vár"
+   },
+   "となり": {
+    "l": 3,
+    "hu": "mellett, szomszéd"
+   },
+   "はなしかける": {
+    "l": 39,
+    "hu": "szóba elegyedik vkivel, szól vkihez"
+   },
+   "まご": {
+    "l": 46,
+    "hu": "unoka"
+   },
+   "とおい": {
+    "l": 10,
+    "hu": "távoli, messzi"
+   },
+   "だいがく": {
+    "l": 1,
+    "hu": "egyetem, főiskola"
+   },
+   "さびしい": {
+    "l": 14,
+    "hu": "magányos"
+   },
+   "はなし": {
+    "l": 12,
+    "hu": "beszélgetés, beszéd, történet"
+   },
+   "みつめる": {
+    "hu": "bámul, fürkész"
+   },
+   "ひと": {
+    "l": 3,
+    "hu": "ember"
+   },
+   "でんわ": {
+    "l": 2,
+    "hu": "telefon"
+   },
+   "メッセージ": {
+    "l": 29,
+    "hu": "üzenet"
+   },
+   "かく": {
+    "l": 6,
+    "hu": "ír / rajzol"
+   },
+   "かわりに": {
+    "hu": "helyette, cserébe"
+   },
+   "こえ": {
+    "l": 15,
+    "hu": "hang (emberi)"
+   },
+   "きく": {
+    "l": 6,
+    "hu": "hallgat, hall, kérdez"
+   },
+   "もらう": {
+    "l": 11,
+    "hu": "kap"
+   },
+   "うれしい": {
+    "l": 14,
+    "hu": "boldog, örül vminek"
+   },
+   "やくそくする": {
+    "l": 15,
+    "hu": "ígéretet tesz"
+   },
+   "おわる": {
+    "l": 20,
+    "hu": "befejez, véget ér"
+   },
+   "へいき": {
+    "hu": "nyugodt, nem zavarja; semmi baj"
+   },
+   "もう": {
+    "l": 4,
+    "hu": "már / még"
+   },
+   "つかう": {
+    "l": 10,
+    "hu": "használ, (pénzt) költ"
+   },
+   "ひつよう": {
+    "l": 18,
+    "hu": "szükséges"
+   },
+   "しゃしん": {
+    "l": 1,
+    "hu": "fénykép"
+   },
+   "たのしい": {
+    "l": 9,
+    "hu": "kellemes, szórakoztató"
+   },
+   "もういちど": {
+    "l": 10,
+    "hu": "még egyszer"
+   },
+   "いれる": {
+    "l": 10,
+    "hu": "betesz"
+   },
+   "おしらせ": {
+    "l": 36,
+    "hu": "hirdetmény; értesítés"
+   },
+   "おと": {
+    "l": 18,
+    "hu": "hang, zaj, nesz"
+   },
+   "かばん": {
+    "l": 2,
+    "hu": "táska"
+   },
+   "ほん": {
+    "l": 1,
+    "hu": "könyv"
+   },
+   "よむ": {
+    "l": 6,
+    "hu": "olvas"
+   }
+  },
+  "senses": {
+   "*": {
+    "きっかけ": {
+     "l": 48,
+     "hu": "alkalom",
+     "here": "az, ami elindította a dolgot"
+    },
+    "すぎる": {
+     "l": 24,
+     "hu": "elmúlik, eltelik (idő)",
+     "here": "(időpontot) elhagy: 二時を過ぎる = elmúlik két óra"
+    },
+    "かわる": {
+     "l": 20,
+     "hu": "változik"
+    },
+    "おばあさん": {
+     "l": 13,
+     "hu": "nagymama (másé)",
+     "here": "idős asszony"
+    },
+    "いる": {
+     "l": 3,
+     "hu": "van, létezik (élőlény)"
+    },
+    "くれる": {
+     "l": 13,
+     "hu": "ad (vki nekem)",
+     "here": "電話をくれる: felhív (engem)"
+    },
+    "ずっと": {
+     "l": 12,
+     "hu": "végig, egyfolytában",
+     "here": "sokkal (összehasonlításnál)"
+    }
+   },
+   "c2/p2": {
+    "いれる": {
+     "l": 10,
+     "hu": "betesz",
+     "here": "仲間に入れる: bevesz a társaságba"
+    }
+   },
+   "c3/p1": {
+    "はいる": {
+     "l": 7,
+     "hu": "belép, bemegy",
+     "here": "大学に入る: bekerül az egyetemre"
+    }
+   },
+   "c4/p2": {
+    "けす": {
+     "l": 14,
+     "hu": "elolt, lekapcsol, letöröl",
+     "here": "音を消す: kikapcsolja a hangot"
+    }
+   }
+  }
+ },
+ "notes": {
+  "c2/p1": [
+   {
+    "title": "～ずにはいられない: nem tudja megállni",
+    "text": "A 見[み]ずに a 見[み]ないで írásosabb alakja. A 見[み]ずにはいられない azt mondja: tudom, hogy nincs miért, mégis megteszem, mert nem bírom ki nélküle. Ettől ijed meg kicsit a naplóíró.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "n3-erzes",
+      "point": 3,
+      "title": "～ずにはいられない"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "困[こま]って いる 人[ひと]を 見[み]ると、 助[たす]けずには いられない。",
+      "hu": "Ha bajban lévő embert látok, nem tudom megállni, hogy ne segítsek.",
+      "src": {
+       "unit": "n3-erzes",
+       "point": 3,
+       "i": 1
+      }
+     }
+    ]
+   }
+  ],
+  "c2/p2": [
+   {
+    "title": "～ような気[き]がする: ez csak az érzése, nem tény",
+    "text": "A naplóíró tudja, hogy senki sem akarta kihagyni. A ような気[き]がした ezt a különbséget őrzi meg: nem azt állítja, hogy nem vették be, hanem hogy olyan érzése támadt. A mondat elején a それなのに jelzi, hogy az érzés ellentmond az előző mondatnak.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "n3-latszat",
+      "point": 4,
+      "title": "～ような気[き]がする"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "どこかで 会[あ]った ような 気[き]が します。",
+      "hu": "Az az érzésem, hogy már találkoztunk valahol.",
+      "src": {
+       "unit": "n3-latszat",
+       "point": 4,
+       "i": 0
+      }
+     }
+    ]
+   }
+  ],
+  "c3/p2": [
+   {
+    "title": "～かわりに: az egyik helyett a másik",
+    "text": "A メッセージを書[か]くかわりに után az jön, amit valóban csinálnak: beszélgetnek. A 百回[ひゃっかい]もらうより, ずっと rész már összehasonlítás: a より előtt álló dolog a kevesebb.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "l35",
+      "point": 2,
+      "title": "ige + かわりに"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "電話[でんわ]するかわりに、メールを送[おく]りました。",
+      "hu": "Telefonálás helyett e-mailt küldtem.",
+      "src": {
+       "unit": "l35",
+       "point": 2,
+       "i": 0
+      }
+     }
+    ]
+   }
+  ],
+  "c4/p1": [
+   {
+    "title": "～からといって～わけではない: ebből még nem következik",
+    "text": "A két szerkezet gyakran együtt áll. A からといって megnevezi az okot, amelyből elhamarkodottan következtetnénk (jól megvan nélkülük), a わけではない pedig visszautasítja a következtetést (akkor többé nem is használja).",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "n3-ok",
+      "point": 7,
+      "title": "～からといって"
+     },
+     {
+      "role": "kapcsolodo",
+      "unit": "n3-wake",
+      "point": 1,
+      "title": "～わけではない"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "高[たか]い からと いって、 いい ものとは 限[かぎ]りません。",
+      "hu": "Attól, hogy drága, még nem biztos, hogy jó.",
+      "src": {
+       "unit": "n3-ok",
+       "point": 7,
+       "i": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "questions": {
+  "c1": [
+   {
+    "p": "p1",
+    "q": "Mi döbbentette rá a naplóírót, hogy változtatnia kell?",
+    "a": [
+     "Öt percet tervezett, és hajnali kettő után tette le.",
+     "Elaludt a telefonja mellett, és lekésett egy reggeli óráról.",
+     "Olvasott valamit, ami miatt egész éjjel nem tudott aludni."
+    ],
+    "why": "A terv és a valóság ütközik: 「五分[ごふん]だけ見[み]るつもりだったのに、気[き]がついたら二時[にじ]を過[す]ぎていた」. A しかも még egy okot tesz hozzá: alig emlékezett arra, amit látott."
+   },
+   {
+    "p": "p2",
+    "q": "Hogyan fogadja a naplóíró, hogy Mai nem hisz benne?",
+    "a": [
+     "Elismeri, hogy Mainak igaza lehet, de azért megpróbálja.",
+     "Megsértődik, és úgy dönt, nem beszél többet a tervéről.",
+     "Megígéri neki, hogy legalább három napig kitart."
+    ],
+    "why": "Előbb enged: 「そうかもしれない」, aztán jön az ellenkező irány: 「やってみなければ、わからない」, vagyis amíg nem próbálja ki, nem derül ki."
+   }
+  ],
+  "c2": [
+   {
+    "p": "p1",
+    "q": "Mi ijesztette meg a vonaton?",
+    "a": [
+     "Az, hogy ok nélkül is folyton a telefonért nyúl.",
+     "Az, hogy egy pillanatig nem találta a zsebében a telefont.",
+     "Az, hogy a többi utas mind a képernyőjét nézte."
+    ],
+    "why": "A のに szembeállítja a kettőt: 「見[み]るものは何[なに]もないのに、画面[がめん]を見[み]ずにはいられない」. Ezután a saját viselkedésére mondja: 「そんな自分[じぶん]が、少[すこ]し怖[こわ]くなった」."
+   },
+   {
+    "p": "p2",
+    "q": "Miért írja, hogy senki sem hibás?",
+    "a": [
+     "Mert az értesítés ott jött, ahová ő most nem néz be.",
+     "Mert a többiek sem tudták, hogy megváltozott az időpont.",
+     "Mert szóltak neki, csak ő elfelejtette, mit mondtak."
+    ],
+    "why": "Az okot a から adja meg: 「連絡[れんらく]は、いつもSNSで来[く]るからだ」. A közösségi oldalt ő maga tette le, a többiek a szokásos módon szóltak."
+   }
+  ],
+  "c3": [
+   {
+    "p": "p1",
+    "q": "Miért jegyzi fel az állomási beszélgetést?",
+    "a": [
+     "Mert régen észre sem vette volna az asszonyt.",
+     "Mert az asszony unokája vele egy egyetemre jár.",
+     "Mert megtudta, mikor áll el az eső."
+    ],
+    "why": "A 前[まえ]の私[わたし]なら elképzelt helyzetet vezet be: 「スマホを見[み]つめていて、隣[となり]に人[ひと]がいることにも気[き]がつかなかっただろう」. A beszélgetés tehát a változás jele."
+   },
+   {
+    "p": "p2",
+    "q": "Mit ír a naplóíró Mai hívásáról?",
+    "a": [
+     "Többet ért neki, mint a sok visszajelzés az oldalakon.",
+     "Meglepte, mert Mai a tervéről akarta lebeszélni.",
+     "Túl hosszú volt, mert lefekvés előtt már pihent volna."
+    ],
+    "why": "A より után áll, mi a több: 「もらうより、ずっとうれしかった」. A ずっと itt azt jelenti: sokkal."
+   }
+  ],
+  "c4": [
+   {
+    "p": "p1",
+    "q": "Mire jutott a hónap végén?",
+    "a": [
+     "Megvan nélkülük, de néhány dologra jók.",
+     "Ezután végleg lemond a közösségi oldalakról.",
+     "Belátta, hogy nélkülük elveszítené a barátait."
+    ],
+    "why": "A からといって és a わけではない együtt utasítja el a végletet: 「平気[へいき]になったからといって、もう使[つか]わないというわけではない」. Utána két hasznos dolgot sorol fel: a szakköri értesítéseket és a távoli barátok képeit."
+   },
+   {
+    "p": "p2",
+    "q": "Mi a közös célja az új szabályainak?",
+    "a": [
+     "Az, hogy ő irányítsa a telefont, és ne fordítva.",
+     "Az, hogy minden este végigolvasson egy könyvet.",
+     "Az, hogy a szakköri értesítéseket se kapja meg."
+    ],
+    "why": "A zárómondat foglalja össze: 「スマホに使[つか]われるのではなく、私[わたし]がスマホを使[つか]いたい」. Az elnémított értesítés, a napi két alkalom és az esti könyv mind ezt szolgálja."
+   }
+  ]
+ }
+}

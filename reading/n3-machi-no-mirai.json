@@ -1,0 +1,1191 @@
+{
+ "id": "n3-machi-no-mirai",
+ "type": "news",
+ "jlpt": "N3",
+ "title": "地方[ちほう]の町[まち]の未来[みらい]",
+ "titleHu": "A vidéki városok jövője",
+ "lead": "Egy bezárt iskola ajtaja újra kinyílt. A kérdés az, hogy a város is feléled-e vele.",
+ "format": 2,
+ "topic": "society",
+ "origin": "own",
+ "review": "none",
+ "chapters": [
+  {
+   "id": "c1",
+   "paras": [
+    {
+     "id": "p1",
+     "w": [
+      [
+       "五年[ごねん]",
+       "#"
+      ],
+      "前[まえ]",
+      "に",
+      [
+       "閉校[へいこう]した",
+       "へいこうする"
+      ],
+      "月野町[つきのまち]",
+      "の",
+      "小学校[しょうがっこう]",
+      "が",
+      "、",
+      "この",
+      "春[はる]",
+      "、",
+      "家具[かぐ]",
+      "の",
+      "工房[こうぼう]",
+      "と",
+      "カフェ",
+      "に",
+      [
+       "生[う]まれ変[か]わりました",
+       "うまれかわる"
+      ],
+      "。",
+      "開店[かいてん]",
+      "の",
+      "日[ひ]",
+      "に",
+      "は",
+      "、",
+      [
+       "約二百人[やくにひゃくにん]",
+       "#"
+      ],
+      "が",
+      [
+       "集[あつ]まり",
+       "あつまる"
+      ],
+      "、",
+      "昔[むかし]",
+      "の",
+      "教室[きょうしつ]",
+      "は",
+      "いっぱい",
+      "に",
+      [
+       "なりました",
+       "なる"
+      ],
+      "。"
+     ],
+     "hu": "Az öt éve bezárt cukinomacsi általános iskola idén tavasszal bútorműhellyé és kávézóvá alakult. A megnyitó napján mintegy kétszázan gyűltek össze, és a régi tantermek megteltek."
+    },
+    {
+     "id": "p2",
+     "w": [
+      "月野町[つきのまち]",
+      "の",
+      "人口[じんこう]",
+      "は",
+      "、",
+      [
+       "約三千人[やくさんぜんにん]",
+       "#"
+      ],
+      "です",
+      "。",
+      "高校[こうこう]",
+      "を",
+      [
+       "卒業[そつぎょう]する",
+       "そつぎょうする"
+      ],
+      "と",
+      "都会[とかい]",
+      "へ",
+      "出[で]る",
+      "若者[わかもの]",
+      "が",
+      [
+       "多[おお]く",
+       "おおい"
+      ],
+      "、",
+      "人口[じんこう]",
+      "が",
+      "減[へ]る",
+      "と",
+      [
+       "ともに",
+       "とともに"
+      ],
+      "、",
+      [
+       "閉[し]まった",
+       "しまる"
+      ],
+      "まま",
+      "の",
+      "店[みせ]",
+      "も",
+      [
+       "増[ふ]えてきました",
+       "ふえる"
+      ],
+      "。",
+      "小学校[しょうがっこう]",
+      "も",
+      "子[こ]ども",
+      "が",
+      [
+       "減[へ]って",
+       "へる"
+      ],
+      [
+       "閉校[へいこう]し",
+       "へいこうする"
+      ],
+      "、",
+      "校舎[こうしゃ]",
+      "を",
+      "どう",
+      "する",
+      "か",
+      "が",
+      "、",
+      "長[なが]い",
+      "間[あいだ]",
+      "問題[もんだい]",
+      "に",
+      [
+       "なっていました",
+       "なる"
+      ],
+      "。"
+     ],
+     "hu": "Cukinomacsi lakossága nagyjából háromezer fő. A gimnázium elvégzése után sok fiatal nagyvárosba megy, és ahogy fogynak a lakók, úgy lett egyre több a zárva maradt üzlet is. Az általános iskola is a kevés gyerek miatt szűnt meg, és hosszú időn át gondot okozott, mi legyen az épülettel."
+    },
+    {
+     "id": "p3",
+     "w": [
+      "変化[へんか]",
+      "の",
+      "きっかけ",
+      "は",
+      "、",
+      [
+       "三年[さんねん]",
+       "#"
+      ],
+      "前[まえ]",
+      "に",
+      "東京[とうきょう]",
+      "から",
+      [
+       "引[ひ]っ越[こ]してきた",
+       "ひっこす"
+      ],
+      "家具[かぐ]",
+      "職人[しょくにん]",
+      "の",
+      "森[もり]",
+      "さん",
+      "夫婦[ふうふ]",
+      "でした",
+      "。",
+      "はじめて",
+      "校舎[こうしゃ]",
+      "を",
+      [
+       "見[み]た",
+       "みる"
+      ],
+      "時[とき]",
+      "、",
+      [
+       "二人[ふたり]",
+       "#"
+      ],
+      "は",
+      "廊下[ろうか]",
+      "の",
+      "床[ゆか]",
+      "に",
+      [
+       "驚[おどろ]いた",
+       "おどろく"
+      ],
+      "そうです",
+      "。",
+      "「",
+      "今[いま]",
+      "で",
+      "は",
+      "なかなか",
+      "手[て]",
+      "に",
+      [
+       "入[はい]らない",
+       "はいる"
+      ],
+      "木[き]",
+      "です",
+      "。",
+      [
+       "壊[こわ]してしまう",
+       "こわす"
+      ],
+      "の",
+      "は",
+      "もったいない",
+      "と",
+      [
+       "思[おも]いました",
+       "おもう"
+      ],
+      "。",
+      "」",
+      "そして",
+      "、",
+      "校舎[こうしゃ]",
+      "を",
+      "工房[こうぼう]",
+      "と",
+      "カフェ",
+      "と",
+      [
+       "して",
+       "として"
+      ],
+      "使[つか]う",
+      "こと",
+      "を",
+      "、",
+      "町[まち]",
+      "に",
+      [
+       "提案[ていあん]しました",
+       "ていあん"
+      ],
+      "。"
+     ],
+     "hu": "A változást a Mori házaspár indította el, két bútorkészítő mester, akik három éve költöztek ide Tokióból. Amikor először látták az iskolaépületet, állítólag a folyosó padlóján ámultak el. „Olyan fa, amelyhez ma már alig lehet hozzájutni. Úgy gondoltuk, kár volna lebontani.” Azt javasolták a városnak, hogy az épületet műhelyként és kávézóként használják."
+    },
+    {
+     "id": "p4",
+     "w": [
+      [
+       "二人[ふたり]",
+       "#"
+      ],
+      "の",
+      "提案[ていあん]",
+      "を",
+      "きっかけ",
+      "に",
+      "、",
+      "町[まち]",
+      "の",
+      "人[ひと]",
+      "も",
+      [
+       "動[うご]き始[はじ]めました",
+       "うごく"
+      ],
+      "。",
+      "カフェ",
+      "で",
+      [
+       "働[はたら]いている",
+       "はたらく"
+      ],
+      "の",
+      "は",
+      "、",
+      "地元[じもと]",
+      "の",
+      "人[ひと]",
+      "です",
+      "。",
+      "入[い]り口[ぐち]",
+      "に",
+      "は",
+      "昔[むかし]",
+      "の",
+      "黒板[こくばん]",
+      "が",
+      "そのまま",
+      [
+       "残[のこ]され",
+       "のこす"
+      ],
+      "、",
+      "今[いま]",
+      "は",
+      "メニュー",
+      "が",
+      [
+       "書[か]いてあります",
+       "かく"
+      ],
+      "。",
+      "かつて",
+      "この",
+      "学校[がっこう]",
+      "に",
+      [
+       "通[かよ]っていた",
+       "かよう"
+      ],
+      [
+       "八十歳[はちじゅっさい]",
+       "#"
+      ],
+      "の",
+      "田中[たなか]",
+      "さん",
+      "は",
+      "、",
+      "「",
+      "孫[まご]",
+      "に",
+      "も",
+      "、",
+      "自分[じぶん]",
+      "が",
+      [
+       "勉強[べんきょう]した",
+       "べんきょうする"
+      ],
+      "教室[きょうしつ]",
+      "を",
+      "見[み]せる",
+      "こと",
+      "が",
+      [
+       "できました",
+       "できる"
+      ],
+      "」",
+      "と",
+      [
+       "話[はな]します",
+       "はなす"
+      ],
+      "。"
+     ],
+     "hu": "A javaslatuk nyomán a városiak is megmozdultak. A kávézóban helybeliek dolgoznak. A bejáratnál meghagyták a régi táblát, most az étlap olvasható rajta. A nyolcvanéves Tanaka, aki egykor ide járt iskolába, azt mondja: „Az unokámnak is meg tudtam mutatni a tantermet, ahol tanultam.”"
+    },
+    {
+     "id": "p5",
+     "w": [
+      "一方[いっぽう]",
+      "で",
+      "、",
+      [
+       "心配[しんぱい]する",
+       "しんぱいする"
+      ],
+      "声[こえ]",
+      "も",
+      [
+       "あります",
+       "ある"
+      ],
+      "。",
+      "近[ちか]く",
+      "に",
+      "住[す]む",
+      "女性[じょせい]",
+      "は",
+      "、",
+      "「",
+      "週末[しゅうまつ]",
+      "に",
+      "車[くるま]",
+      "が",
+      [
+       "増[ふ]えて",
+       "ふえる"
+      ],
+      "、",
+      "道[みち]",
+      "が",
+      [
+       "危[あぶ]なく",
+       "あぶない"
+      ],
+      [
+       "なった",
+       "なる"
+      ],
+      "」",
+      "と",
+      [
+       "言[い]います",
+       "いう"
+      ],
+      "。",
+      "「",
+      "店[みせ]",
+      "が",
+      "一[ひと]つ",
+      [
+       "増[ふ]えた",
+       "ふえる"
+      ],
+      "だけ",
+      "で",
+      "、",
+      "若者[わかもの]",
+      "が",
+      [
+       "戻[もど]ってくる",
+       "もどる"
+      ],
+      "わけではない",
+      "」",
+      "と",
+      [
+       "いう",
+       "という"
+      ],
+      "意見[いけん]",
+      "も",
+      [
+       "あります",
+       "ある"
+      ],
+      "。",
+      "この",
+      [
+       "ような",
+       "ようだ"
+      ],
+      "意見[いけん]",
+      "に",
+      [
+       "対[たい]して",
+       "にたいして"
+      ],
+      "、",
+      "森[もり]",
+      "さん",
+      "は",
+      "「",
+      "そのとおり",
+      "だ",
+      "と",
+      [
+       "思[おも]います",
+       "おもう"
+      ],
+      "。",
+      "だから",
+      "、",
+      "まず",
+      "続[つづ]ける",
+      "こと",
+      "が",
+      "大切[たいせつ]",
+      "な",
+      "んです",
+      "」",
+      "と",
+      [
+       "答[こた]えます",
+       "こたえる"
+      ],
+      "。"
+     ],
+     "hu": "Vannak aggódó hangok is. Egy közelben lakó nő azt mondja: „Hétvégente megnőtt az autóforgalom, veszélyesebb lett az út.” Olyan vélemény is akad, hogy ha eggyel több üzlet van, attól a fiatalok még nem térnek vissza. Az ilyen véleményekre Mori így felel: „Szerintem is pontosan így van. Éppen ezért az a fontos, hogy először is kitartsunk.”"
+    },
+    {
+     "id": "p6",
+     "w": [
+      "森[もり]",
+      "さん",
+      "は",
+      "、",
+      "来月[らいげつ]",
+      "から",
+      [
+       "週[しゅう]に一度[いちど]",
+       "#"
+      ],
+      "、",
+      "中学生[ちゅうがくせい]",
+      "に",
+      "家具[かぐ]",
+      "の",
+      "作[つく]り方[かた]",
+      "を",
+      "教[おし]える",
+      "予定[よてい]",
+      "です",
+      "。",
+      "町[まち]",
+      "の",
+      "人口[じんこう]",
+      "は",
+      "、",
+      "すぐに",
+      "は",
+      [
+       "増[ふ]えない",
+       "ふえる"
+      ],
+      [
+       "かもしれません",
+       "かもしれない"
+      ],
+      "。",
+      "それでも",
+      "、",
+      "夕方[ゆうがた]",
+      "に",
+      "なる",
+      "と",
+      "、",
+      "だれ",
+      "も",
+      [
+       "いなかった",
+       "いる"
+      ],
+      "校舎[こうしゃ]",
+      "の",
+      "窓[まど]",
+      "に",
+      "、",
+      "また",
+      "明[あ]かり",
+      "が",
+      [
+       "つくようになりました",
+       "つく"
+      ],
+      "。"
+     ],
+     "hu": "Mori a jövő hónaptól hetente egyszer felső tagozatosoknak tanítja majd a bútorkészítést. A város lakossága talán nem kezd el egyhamar nőni. De ha eljön az este, a sokáig üres iskola ablakaiban újra kigyullad a fény."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "月野町": "Cukinomacsi (kitalált kisváros)",
+  "森": "Mori (családnév)",
+  "田中": "Tanaka (családnév)",
+  "へいこうする": "(iskola) bezár, megszűnik",
+  "工房": "műhely (kézműves)",
+  "カフェ": "kávézó",
+  "うまれかわる": "újjászületik, átalakul",
+  "地元": "helyi, a környékről való",
+  "作り方": "a készítés módja",
+  "明かり": "fény, világosság",
+  "そのとおり": "pontosan így van",
+  "今": "most",
+  "日": "nap",
+  "とともに": "ahogy…, azzal együtt",
+  "まま": "úgy, ahogy van (változatlan állapotban)",
+  "として": "-ként",
+  "いっぽう": "másfelől, ugyanakkor",
+  "わけではない": "nem egészen így van, nem mondható, hogy…",
+  "という": "hogy…, amely szerint… (a tartalmát vezeti be)",
+  "ようだ": "ilyen, olyan (hasonló)",
+  "にたいして": "valamire, valamivel szemben",
+  "かもしれない": "talán, lehet, hogy…",
+  "それでも": "mégis, ennek ellenére"
+ },
+ "names": [
+  "月野町",
+  "森",
+  "田中"
+ ],
+ "phrases": [
+  "とともに",
+  "まま",
+  "として",
+  "いっぽう",
+  "わけではない",
+  "という",
+  "ようだ",
+  "にたいして",
+  "かもしれない",
+  "それでも"
+ ],
+ "ruby": [
+  "月野町[つきのまち]",
+  "工房[こうぼう]",
+  "卒業[そつぎょう]",
+  "減[へ]",
+  "校舎[こうしゃ]",
+  "森[もり]",
+  "廊下[ろうか]",
+  "床[ゆか]",
+  "驚[おどろ]",
+  "壊[こわ]",
+  "提案[ていあん]",
+  "黒板[こくばん]",
+  "田中[たなか]",
+  "孫[まご]"
+ ],
+ "vocab": {
+  "words": {
+   "まえ": {
+    "l": 3,
+    "hu": "előtt"
+   },
+   "しょうがっこう": {
+    "l": 1,
+    "hu": "általános iskola"
+   },
+   "この": {
+    "l": 2,
+    "hu": "ez a"
+   },
+   "かぐ": {
+    "hu": "bútor"
+   },
+   "かいてん": {
+    "hu": "nyitás (üzleté)"
+   },
+   "あつまる": {
+    "l": 20,
+    "hu": "gyülekezik, összegyűlik"
+   },
+   "むかし": {
+    "l": 17,
+    "hu": "régen"
+   },
+   "きょうしつ": {
+    "l": 2,
+    "hu": "tanterem"
+   },
+   "いっぱい": {
+    "l": 23,
+    "hu": "tele"
+   },
+   "なる": {
+    "l": 18,
+    "hu": "válik vmivé, lesz"
+   },
+   "じんこう": {
+    "l": 41,
+    "hu": "népesség, lakosság"
+   },
+   "こうこう": {
+    "l": 1,
+    "hu": "felső-középiskola, gimnázium"
+   },
+   "そつぎょうする": {
+    "l": 21,
+    "hu": "iskolát, egyetemet elvégez"
+   },
+   "とかい": {
+    "l": 10,
+    "hu": "nagyváros"
+   },
+   "でる": {
+    "l": 10,
+    "hu": "kijön, kimegy, elmegy"
+   },
+   "わかもの": {
+    "hu": "fiatal (ember), a fiatalok"
+   },
+   "おおい": {
+    "l": 9,
+    "hu": "sok"
+   },
+   "へる": {
+    "l": 39,
+    "hu": "csökken"
+   },
+   "しまる": {
+    "l": 20,
+    "hu": "(be)csukódik, záródik"
+   },
+   "みせ": {
+    "l": 3,
+    "hu": "üzlet"
+   },
+   "ふえる": {
+    "l": 39,
+    "hu": "sokasodik, nő"
+   },
+   "こども": {
+    "l": 18,
+    "hu": "gyermek"
+   },
+   "こうしゃ": {
+    "hu": "iskolaépület"
+   },
+   "する": {
+    "l": 6,
+    "hu": "csinál, tesz"
+   },
+   "ながい": {
+    "l": 12,
+    "hu": "hosszú"
+   },
+   "あいだ": {
+    "hu": "között; alatt (időben)"
+   },
+   "もんだい": {
+    "l": 22,
+    "hu": "probléma, feladat"
+   },
+   "へんか": {
+    "l": 35,
+    "hu": "változás"
+   },
+   "とうきょう": {
+    "l": 1,
+    "hu": "Tokió"
+   },
+   "ひっこす": {
+    "l": 26,
+    "hu": "elköltözik"
+   },
+   "しょくにん": {
+    "hu": "mesterember"
+   },
+   "ふうふ": {
+    "hu": "házaspár"
+   },
+   "はじめて": {
+    "l": 7,
+    "hu": "először (életében)"
+   },
+   "みる": {
+    "l": 6,
+    "hu": "néz, lát"
+   },
+   "とき": {
+    "l": 17,
+    "hu": "akkor, amikor..."
+   },
+   "ろうか": {
+    "l": 19,
+    "hu": "folyosó"
+   },
+   "ゆか": {
+    "l": 21,
+    "hu": "padló"
+   },
+   "おどろく": {
+    "l": 30,
+    "hu": "meglepődik vmin, megijed"
+   },
+   "なかなか": {
+    "hu": "meglehetősen; (tagadással) nemigen, alig"
+   },
+   "て": {
+    "l": 10,
+    "hu": "kéz"
+   },
+   "き": {
+    "l": 3,
+    "hu": "fa"
+   },
+   "もったいない": {
+    "hu": "kár érte, pazarlás"
+   },
+   "おもう": {
+    "l": 14,
+    "hu": "gondol, vél"
+   },
+   "そして": {
+    "l": 6,
+    "hu": "és"
+   },
+   "つかう": {
+    "l": 10,
+    "hu": "használ, (pénzt) költ"
+   },
+   "こと": {
+    "l": 14,
+    "hu": "dolog, ügy"
+   },
+   "まち": {
+    "l": 8,
+    "hu": "város"
+   },
+   "ていあん": {
+    "hu": "javaslat"
+   },
+   "ひと": {
+    "l": 3,
+    "hu": "ember"
+   },
+   "はたらく": {
+    "l": 16,
+    "hu": "dolgozik"
+   },
+   "いりぐち": {
+    "l": 19,
+    "hu": "bejárat"
+   },
+   "こくばん": {
+    "l": 2,
+    "hu": "iskolai tábla"
+   },
+   "そのまま": {
+    "hu": "úgy, ahogy van; változatlanul"
+   },
+   "のこす": {
+    "l": 33,
+    "hu": "otthagy, meghagy"
+   },
+   "メニュー": {
+    "l": 10,
+    "hu": "menü"
+   },
+   "かく": {
+    "l": 6,
+    "hu": "ír / rajzol"
+   },
+   "かつて": {
+    "hu": "egykor, valaha"
+   },
+   "がっこう": {
+    "l": 1,
+    "hu": "iskola"
+   },
+   "かよう": {
+    "l": 12,
+    "hu": "jár (iskolába)"
+   },
+   "まご": {
+    "l": 46,
+    "hu": "unoka"
+   },
+   "じぶん": {
+    "l": 16,
+    "hu": "saját maga"
+   },
+   "べんきょうする": {
+    "l": 6,
+    "hu": "tanul"
+   },
+   "みせる": {
+    "l": 11,
+    "hu": "megmutat"
+   },
+   "はなす": {
+    "l": 9,
+    "hu": "beszél"
+   },
+   "しんぱいする": {
+    "l": 11,
+    "hu": "aggódik"
+   },
+   "ある": {
+    "l": 3,
+    "hu": "van, létezik (tárgy, növény)"
+   },
+   "ちかく": {
+    "l": 5,
+    "hu": "közel"
+   },
+   "じょせい": {
+    "l": 26,
+    "hu": "nő, hölgy"
+   },
+   "しゅうまつ": {
+    "l": 5,
+    "hu": "hétvége"
+   },
+   "くるま": {
+    "l": 5,
+    "hu": "autó, kocsi, kerék"
+   },
+   "みち": {
+    "l": 3,
+    "hu": "út, utca"
+   },
+   "あぶない": {
+    "l": 11,
+    "hu": "veszélyes"
+   },
+   "いう": {
+    "l": 17,
+    "hu": "mond"
+   },
+   "ひとつ": {
+    "l": 4,
+    "hu": "egy"
+   },
+   "いけん": {
+    "l": 36,
+    "hu": "vélemény"
+   },
+   "だから": {
+    "l": 21,
+    "hu": "ezért"
+   },
+   "まず": {
+    "l": 8,
+    "hu": "először, elsőként"
+   },
+   "つづける": {
+    "l": 24,
+    "hu": "folytat"
+   },
+   "たいせつ": {
+    "l": 11,
+    "hu": "fontos, értékes"
+   },
+   "こたえる": {
+    "l": 22,
+    "hu": "válaszol, felel"
+   },
+   "らいげつ": {
+    "l": 5,
+    "hu": "jövő hónap"
+   },
+   "ちゅうがくせい": {
+    "hu": "középiskolás (felső tagozatos)"
+   },
+   "おしえる": {
+    "l": 10,
+    "hu": "tanít, tájékoztat"
+   },
+   "よてい": {
+    "l": 14,
+    "hu": "terv"
+   },
+   "すぐに": {
+    "l": 24,
+    "hu": "rögtön, azonnal"
+   },
+   "ゆうがた": {
+    "l": 6,
+    "hu": "késő délután, alkony"
+   },
+   "まど": {
+    "l": 2,
+    "hu": "ablak"
+   },
+   "また": {
+    "l": 4,
+    "hu": "megint, ismét"
+   }
+  },
+  "senses": {
+   "*": {
+    "はる": {
+     "l": 8,
+     "hu": "tavasz"
+    },
+    "どう": {
+     "l": 8,
+     "hu": "milyen?, hogyan?",
+     "here": "どうするか: mit kezdjenek vele"
+    },
+    "きっかけ": {
+     "l": 48,
+     "hu": "alkalom",
+     "here": "az, ami elindította a dolgot"
+    },
+    "はいる": {
+     "l": 7,
+     "hu": "belép, bemegy",
+     "here": "手に入る: hozzá lehet jutni"
+    },
+    "こわす": {
+     "l": 20,
+     "hu": "elront, tönkretesz",
+     "here": "(épületet) lebont"
+    },
+    "うごく": {
+     "l": 34,
+     "hu": "mozog, működik",
+     "here": "動き始める: megmozdul, tenni kezd valamit"
+    },
+    "できる": {
+     "l": 16,
+     "hu": "tud, képes vmire"
+    },
+    "すむ": {
+     "l": 14,
+     "hu": "lakik, él (vhol)"
+    },
+    "もどる": {
+     "l": 17,
+     "hu": "visszatér"
+    },
+    "だれ": {
+     "l": 2,
+     "hu": "ki?, kicsoda?",
+     "here": "だれも (tagadással): senki"
+    },
+    "いる": {
+     "l": 3,
+     "hu": "van, létezik (élőlény)"
+    },
+    "つく": {
+     "l": 20,
+     "hu": "felgyullad (lámpa)"
+    }
+   },
+   "c1/p5": {
+    "こえ": {
+     "l": 15,
+     "hu": "hang (emberi)",
+     "here": "vélemény, hang (a városban)"
+    }
+   }
+  }
+ },
+ "notes": {
+  "c1/p2": [
+   {
+    "title": "～とともに: két változás együtt halad",
+    "text": "A 人口[じんこう]が減[へ]るとともに itt nem azt jelenti, hogy „valakivel együtt”. Két folyamatot köt össze: fogynak a lakók, és ezzel párhuzamosan egyre több az üres üzlet. Újságcikkekben gyakori, beszédben ritkább.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "n3-valtozas",
+      "point": 2,
+      "title": "～とともに"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "技術[ぎじゅつ]の 進歩[しんぽ]と ともに、 生活[せいかつ]も 便利[べんり]に なりました。",
+      "hu": "A technika fejlődésével az élet is kényelmesebb lett.",
+      "src": {
+       "unit": "n3-valtozas",
+       "point": 2,
+       "i": 1
+      }
+     }
+    ]
+   },
+   {
+    "title": "～たまま: úgy maradt",
+    "text": "A 閉[し]まったままの店[みせ] olyan üzlet, amely bezárt, és azóta is zárva van. A まま a változatlanul maradó állapotot jelöli, a の pedig a főnévhez kapcsolja.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "l35",
+      "point": 4,
+      "title": "～まま"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "この町[まち]は昔[むかし]のままです。",
+      "hu": "Ez a város ugyanolyan, mint régen.",
+      "src": {
+       "unit": "l35",
+       "point": 4,
+       "i": 6
+      }
+     }
+    ]
+   }
+  ],
+  "c1/p4": [
+   {
+    "title": "～をきっかけに: innen indult el",
+    "text": "A 提案[ていあん]をきっかけに megmondja, mi adta a lökést ahhoz, hogy a városiak is tenni kezdjenek valamit. A harmadik bekezdésben a きっかけは夫婦[ふうふ]でした ugyanezt mondja ki az emberekről.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "l48",
+      "point": 0,
+      "title": "～をきっかけに"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "旅行[りょこう]をきっかけに、日本語[にほんご]の勉強[べんきょう]を始[はじ]めました。",
+      "hu": "Egy utazás hatására kezdtem japánul tanulni.",
+      "src": {
+       "unit": "l48",
+       "point": 0,
+       "i": 0
+      }
+     }
+    ]
+   }
+  ],
+  "c1/p5": [
+   {
+    "title": "～に対[たい]して: arra adott válasz",
+    "text": "A 意見[いけん]に対[たい]して itt azt jelöli, mire irányul a válasz: Mori ezekre a véleményekre felel. Ugyanez a szerkezet két dolgot is szembeállíthat, itt nem erről van szó.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "n3-viszony",
+      "point": 0,
+      "title": "～に対[たい]して／～に対[たい]する"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "先生[せんせい]に 対[たい]して 失礼[しつれい]な ことを 言[い]っては いけない。",
+      "hu": "A tanárral szemben nem szabad udvariatlanul beszélni.",
+      "src": {
+       "unit": "n3-viszony",
+       "point": 0,
+       "i": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "questions": {
+  "c1": [
+   {
+    "p": "p2",
+    "q": "Hogyan függ össze az iskola bezárása a fiatalok elköltözésével?",
+    "a": [
+     "Fogytak a lakók, így gyerek is kevesebb maradt.",
+     "A fiatalok azért mentek el, mert bezárt az iskola.",
+     "Az iskola helyére üzletek kellettek, ezért mentek el."
+    ],
+    "why": "A sorrend: 「都会[とかい]へ出[で]る若者[わかもの]が多[おお]く」, ezért fogy a lakosság, és végül 「小学校[しょうがっこう]も子[こ]どもが減[へ]って閉校[へいこう]し」. Az elköltözés az ok, a bezárás a következmény."
+   },
+   {
+    "p": "p3",
+    "q": "Miért tartották kárnak Moriék az épület lebontását?",
+    "a": [
+     "A padlója ma már alig kapható fából készült.",
+     "Gyerekkorukban ők is ebbe az iskolába jártak.",
+     "Drágább lett volna, mint egy új műhelyt építeni."
+    ],
+    "inline": true,
+    "why": "A folyosó padlójáról mondják: 「今[いま]ではなかなか手[て]に入[はい]らない木[き]です」. Ezért érezték úgy: 「壊[こわ]してしまうのはもったいないと思[おも]いました」. Ők maguk Tokióból költöztek ide."
+   },
+   {
+    "p": "p4",
+    "q": "Miért jelent sokat Tanakának az átalakított épület?",
+    "a": [
+     "Az unokájának is megmutathatta, hol tanult.",
+     "Nyolcvanévesen itt talált újra munkát magának.",
+     "Az ő javaslatára hagyták meg a régi táblát."
+    ],
+    "why": "A saját szavai: 「孫[まご]にも、自分[じぶん]が勉強[べんきょう]した教室[きょうしつ]を見[み]せることができました」. A かつて jelzi, hogy ő maga is ide járt."
+   },
+   {
+    "p": "p5",
+    "q": "Hogyan felel Mori azoknak, akik kételkednek?",
+    "a": [
+     "Egyetért velük, és ezért a kitartást tartja fontosnak.",
+     "Azzal érvel, hogy a fiatalok már kezdenek visszatérni.",
+     "Megígéri, hogy hétvégente kevesebb autó lesz az úton."
+    ],
+    "why": "Nem vitatkozik: 「そのとおりだと思[おも]います」. A だから ebből vonja le a tennivalót: 「まず続[つづ]けることが大切[たいせつ]なんです」."
+   },
+   {
+    "p": "p6",
+    "q": "Milyen hangon zárul a cikk?",
+    "a": [
+     "Óvatosan bizakodó: apró jele már van a változásnak.",
+     "Csalódott: az iskola ablakai este is sötétek maradnak.",
+     "Ünneplő: a városban végre nőni kezdett a lakosság."
+    ],
+    "why": "Előbb visszafogja a várakozást: 「すぐには増[ふ]えないかもしれません」. A それでも után mégis jó hír jön: 「校舎[こうしゃ]の窓[まど]に、また明[あ]かりがつくようになりました」."
+   }
+  ]
+ }
+}

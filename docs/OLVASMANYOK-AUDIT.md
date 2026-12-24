@@ -1,13 +1,14 @@
 # Olvasmányok 2.0: összesített audit a 12 új szövegről
 
-2026-12-23. Három N5-ös, három N4-es és hat N3-as szöveg, forrás: `olvasmanyok-2/src/` (12–23.). Az adagonkénti részletek a
+2026-12-23. Három N5-ös, három N4-es és hat N3-as szöveg. A forrásuk az audit idején az `olvasmanyok-2/src/` volt (12–23.); 2026-12-24
+óta a kilenc N4-es és N3-as a `reading-src/` mappában, az app könyvtárában van, betűre változatlanul. Az adagonkénti részletek a
 jegyzőkönyvekben vannak: [N5](OLVASMANYOK-ATNEZES-N5.md), [N4](OLVASMANYOK-ATNEZES-N4.md), [N3](OLVASMANYOK-ATNEZES-N3.md). Ez a
 dokumentum azt nézi, amit szövegenként nem lehet látni: egységes-e a 12 szöveg, és mi maradt nyitva. Az audit egyetlen szöveget
 sem módosított. A számok a 2026-12-24-i N5-ös javítás utániak ([OLVASMANYOK-N5-JAVITAS.md](OLVASMANYOK-N5-JAVITAS.md)).
 
 **Összefoglalva:** a gépi ellenőrzés mind a 12 szövegnél hibátlan, a szövegek, a kana változat, a szókincs, a kérdések és a
 magyarázatok egyeznek, a fedettség két külön számítással is ugyanaz. Mind a 12 lektorálatlan. Az audit két N5-ös hibát talált, mindkettő
-javítva. A három N5-ös szöveg könyvtárba helyezése a felhasználó későbbi döntése, az N4-es és az N3-as kilencé jóváhagyva.
+javítva. A három N5-ös szöveg könyvtárba helyezése a felhasználó későbbi döntése, az N4-es és az N3-as kilenc 2026-12-24 óta benne van.
 
 **Amit az audit nem igazol.** A szövegeket ugyanaz az AI írta és ellenőrizte. A természetes japán megfogalmazást és a kérdések
 nehézségét csak anyanyelvi lektor, illetve valódi tanuló tudja megítélni.
@@ -129,14 +130,15 @@ A többi nyolc szöveg kitalált történet, napló, hír vagy párbeszéd, elle
 
 ## Megjelenítés
 
-A böngészős próba 3i csoportja mind a 12 szöveget az app változatlan kódjával nyitja meg: telefonon és asztalon (360, 393, 768 és 1280
+A böngészős próba 3i csoportja mind a 12 szöveget az appban nyitja meg: telefonon és asztalon (360, 393, 768 és 1280
 képpont), sötét és világos témában, kandzsi és kana nézetben, minden fejezettel, beszélővel és kérdéssel. A szöveg betűre egyezik
 a forrással, semmi nem lóg ki, mind az 1492 koppintható szónak van jelentése, és leállított szerverrel, offline is minden olvasható
 és megválaszolható. A szókártyák tárolója közben nem változik.
 
-Ami az adatban megvan, de a képernyőn még nem látszik: az állandó furigana (56 jelölt rész az N3-ban), a válasz magyarázata, a
-„Lektorálatlan” állapot, a témakör, az „Ismertető” műfajnév, az N3 a szűrőben és az összesítésben, az N3 nyelvtani hivatkozás helye.
-Ezek terve: [OLVASMANYOK-INTEGRACIO.md](OLVASMANYOK-INTEGRACIO.md).
+Az audit idején az adatban már megvolt, de a képernyőn még nem látszott az állandó furigana (56 jelölt rész az N3-ban), a válasz
+magyarázata, a „Lektorálatlan” állapot, az „Ismertető” műfajnév, az N3 a szűrőben és az összesítésben, és az N3 nyelvtani hivatkozás
+helye. A tanulói integráció óta mind látszik; a témakör továbbra is csak az adatban van:
+[OLVASMANYOK-INTEGRACIO.md](OLVASMANYOK-INTEGRACIO.md).
 
 ## Nyitott pontok
 

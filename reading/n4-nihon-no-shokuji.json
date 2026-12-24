@@ -1,0 +1,762 @@
+{
+ "id": "n4-nihon-no-shokuji",
+ "type": "article",
+ "jlpt": "N4",
+ "title": "日本[にほん]の食事[しょくじ]",
+ "titleHu": "Étkezés Japánban",
+ "lead": "Szavak evés előtt és után, néhány szabály, és egy meglepett külföldi diák.",
+ "format": 2,
+ "topic": "food",
+ "origin": "own",
+ "review": "none",
+ "chapters": [
+  {
+   "id": "c1",
+   "paras": [
+    {
+     "id": "p1",
+     "w": [
+      "日本[にほん]",
+      "で",
+      "は",
+      "、",
+      [
+       "食[た]べる",
+       "たべる"
+      ],
+      "前[まえ]",
+      "に",
+      "「",
+      "いただきます",
+      "」",
+      "、",
+      [
+       "食[た]べた",
+       "たべる"
+      ],
+      "後[あと]",
+      "で",
+      "「",
+      "ごちそうさまでした",
+      "」",
+      "と",
+      [
+       "言[い]います",
+       "いう"
+      ],
+      "。",
+      "「",
+      "いただきます",
+      "」",
+      "は",
+      "食[た]べ物[もの]",
+      "に",
+      "、",
+      "「",
+      "ごちそうさまでした",
+      "」",
+      "は",
+      "料理[りょうり]",
+      "を",
+      [
+       "作[つく]った",
+       "つくる"
+      ],
+      "人[ひと]",
+      "など",
+      "に",
+      "、",
+      "ありがとう",
+      "の",
+      "きもち",
+      "を",
+      "つたえる",
+      "ことば",
+      "です",
+      "。"
+     ],
+     "hu": "Japánban evés előtt azt mondják: „itadakimaszu”, evés után pedig azt: „gocsiszószama desita”. Az elsővel az ételnek mondanak köszönetet, a másodikkal például annak, aki elkészítette."
+    },
+    {
+     "id": "p2",
+     "w": [
+      "ごはん",
+      "を",
+      [
+       "食[た]べる",
+       "たべる"
+      ],
+      "時[とき]",
+      "は",
+      "、",
+      "ちゃわん",
+      "を",
+      "手[て]",
+      "に",
+      [
+       "持[も]ちます",
+       "もつ"
+      ],
+      "。",
+      "みそしる",
+      "を",
+      [
+       "飲[の]む",
+       "のむ"
+      ],
+      "時[とき]",
+      "も",
+      "、",
+      [
+       "同[おな]じ",
+       "おなじ"
+      ],
+      "です",
+      "。",
+      "でも",
+      "、",
+      "大[おお]きい",
+      "おさら",
+      "は",
+      "、",
+      "手[て]",
+      "に",
+      [
+       "持[も]ちません",
+       "もつ"
+      ],
+      "。"
+     ],
+     "hu": "Rizsevéskor a tálkát kézbe veszik. A miszolevessel is így tesznek. A nagy tányért viszont nem veszik kézbe."
+    },
+    {
+     "id": "p3",
+     "w": [
+      "はし",
+      "を",
+      [
+       "使[つか]う",
+       "つかう"
+      ],
+      "時[とき]",
+      "に",
+      "も",
+      "、",
+      "きまり",
+      "が",
+      [
+       "あります",
+       "ある"
+      ],
+      "。",
+      "はし",
+      "を",
+      "ごはん",
+      "に",
+      [
+       "立[た]ててはいけません",
+       "たてる"
+      ],
+      "。",
+      "はし",
+      "から",
+      "はし",
+      "へ",
+      "食[た]べ物[もの]",
+      "を",
+      "わたす",
+      "の",
+      "も",
+      "、",
+      "だめ",
+      "です",
+      "。",
+      "それ",
+      "を",
+      [
+       "見[み]て",
+       "みる"
+      ],
+      "、",
+      "おそうしき",
+      "を",
+      [
+       "思[おも]い出[だ]す",
+       "おもいだす"
+      ],
+      "人[ひと]",
+      "が",
+      [
+       "多[おお]い",
+       "おおい"
+      ],
+      "から",
+      "です",
+      "。"
+     ],
+     "hu": "A pálcika használatának is vannak szabályai. A pálcikát nem szabad a rizsbe állítani. Pálcikáról pálcikára ételt átadni sem szabad. Sokaknak ugyanis a temetés jut eszükbe róla."
+    },
+    {
+     "id": "p4",
+     "w": [
+      "りゅうがくせい",
+      "の",
+      "マルコ",
+      "さん",
+      "は",
+      "、",
+      "はじめて",
+      "ラーメン",
+      "の",
+      "店[みせ]",
+      "に",
+      [
+       "入[はい]った",
+       "はいる"
+      ],
+      "時[とき]",
+      "、",
+      [
+       "びっくりしました",
+       "びっくりする"
+      ],
+      "。",
+      "みんな",
+      "が",
+      "音[おと]",
+      "を",
+      [
+       "立[た]てて",
+       "たてる"
+      ],
+      [
+       "食[た]べていた",
+       "たべる"
+      ],
+      "から",
+      "です",
+      "。",
+      "マルコ",
+      "さん",
+      "は",
+      "、",
+      [
+       "食[た]べる",
+       "たべる"
+      ],
+      "時[とき]",
+      "に",
+      "音[おと]",
+      "を",
+      [
+       "立[た]てないように",
+       "たてる"
+      ],
+      [
+       "していました",
+       "する"
+      ],
+      "。"
+     ],
+     "hu": "Marco, aki külföldi diák, meglepődött, amikor először ment be egy rámenezőbe. Mindenki hangosan evett. Marco viszont evés közben ügyelt rá, hogy ne adjon hangot."
+    },
+    {
+     "id": "p5",
+     "w": [
+      "日本[にほん]",
+      "で",
+      "も",
+      "、",
+      "ふつう",
+      "は",
+      "しずか",
+      "に",
+      [
+       "食[た]べます",
+       "たべる"
+      ],
+      "。",
+      "でも",
+      "、",
+      "ラーメン",
+      "や",
+      "うどん",
+      "は",
+      "、",
+      "音[おと]",
+      "を",
+      [
+       "立[た]てて",
+       "たてる"
+      ],
+      [
+       "食[た]べて",
+       "たべる"
+      ],
+      "も",
+      [
+       "かまいません",
+       "かまう"
+      ],
+      "。",
+      "もちろん",
+      "、",
+      "しずか",
+      "に",
+      [
+       "食[た]べて",
+       "たべる"
+      ],
+      "も",
+      "いい",
+      "です",
+      "。"
+     ],
+     "hu": "Általában Japánban is csendben esznek. A ráment és az udont azonban szabad hangosan is enni. Természetesen csendben is lehet."
+    },
+    {
+     "id": "p6",
+     "w": [
+      [
+       "食事[しょくじ]",
+       "しょくじする"
+      ],
+      "の",
+      "マナー",
+      "は",
+      "、",
+      "国[くに]",
+      "によって",
+      [
+       "ちがいます",
+       "ちがう"
+      ],
+      "。",
+      "マルコ",
+      "さん",
+      "は",
+      "、",
+      "今[いま]",
+      "も",
+      "ラーメン",
+      "を",
+      "しずか",
+      "に",
+      [
+       "食[た]べます",
+       "たべる"
+      ],
+      "。",
+      "でも",
+      "、",
+      [
+       "食[た]べた",
+       "たべる"
+      ],
+      "後[あと]",
+      "は",
+      "、",
+      "いつも",
+      "大[おお]きい",
+      "こえ",
+      "で",
+      "「",
+      "ごちそうさまでした",
+      "」",
+      "と",
+      [
+       "言[い]います",
+       "いう"
+      ],
+      "。"
+     ],
+     "hu": "Az étkezési szokások országonként mások. Marco ma is csendben eszi a ráment. Evés után viszont mindig hangosan mondja: „Gocsiszószama desita.”"
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "マルコ": "Marco (férfinév)",
+  "いただきます": "evés előtti köszönetmondás (az いただく, „kap” szerény alakja)",
+  "おそうしき": "temetés",
+  "たてる": "állít, beleállít; おとをたてる: hangot ad",
+  "によって": "-tól, -től függően",
+  "今": "most"
+ },
+ "names": [
+  "マルコ"
+ ],
+ "vocab": {
+  "words": {
+   "にほん": {
+    "l": 1,
+    "hu": "Japán"
+   },
+   "たべる": {
+    "l": 6,
+    "hu": "eszik"
+   },
+   "まえ": {
+    "l": 3,
+    "hu": "előtt"
+   },
+   "あと": {
+    "l": 14,
+    "hu": "után, azután"
+   },
+   "ごちそうさまでした": {
+    "hu": "köszönöm az ételt"
+   },
+   "いう": {
+    "l": 17,
+    "hu": "mond"
+   },
+   "たべもの": {
+    "l": 7,
+    "hu": "ennivaló"
+   },
+   "りょうり": {
+    "l": 1,
+    "hu": "étel, főzés"
+   },
+   "つくる": {
+    "l": 6,
+    "hu": "készít, gyárt"
+   },
+   "ひと": {
+    "l": 3,
+    "hu": "ember"
+   },
+   "ありがとう": {
+    "l": 1,
+    "hu": "köszönöm"
+   },
+   "きもち": {
+    "hu": "érzés, hangulat"
+   },
+   "とき": {
+    "l": 17,
+    "hu": "akkor, amikor..."
+   },
+   "て": {
+    "l": 10,
+    "hu": "kéz"
+   },
+   "もつ": {
+    "l": 8,
+    "hu": "kézben tart, fog"
+   },
+   "みそしる": {
+    "l": 33,
+    "hu": "miso-leves"
+   },
+   "おなじ": {
+    "l": 12,
+    "hu": "ugyanolyan, azonos"
+   },
+   "でも": {
+    "l": 4,
+    "hu": "de, viszont"
+   },
+   "おおきい": {
+    "l": 8,
+    "hu": "nagy"
+   },
+   "おさら": {
+    "l": 21,
+    "hu": "tányér"
+   },
+   "つかう": {
+    "l": 10,
+    "hu": "használ, (pénzt) költ"
+   },
+   "きまり": {
+    "l": 29,
+    "hu": "szabály"
+   },
+   "ある": {
+    "l": 3,
+    "hu": "van, létezik (tárgy, növény)"
+   },
+   "わたす": {
+    "l": 17,
+    "hu": "átad, átnyújt"
+   },
+   "それ": {
+    "l": 2,
+    "hu": "az"
+   },
+   "みる": {
+    "l": 6,
+    "hu": "néz, lát"
+   },
+   "おもいだす": {
+    "l": 31,
+    "hu": "visszaemlékszik, vmi eszébe jut"
+   },
+   "おおい": {
+    "l": 9,
+    "hu": "sok"
+   },
+   "りゅうがくせい": {
+    "l": 14,
+    "hu": "külföldön tanuló diák"
+   },
+   "はじめて": {
+    "l": 7,
+    "hu": "először (életében)"
+   },
+   "ラーメン": {
+    "l": 10,
+    "hu": "rámen (tésztaleves)"
+   },
+   "はいる": {
+    "l": 7,
+    "hu": "belép, bemegy"
+   },
+   "びっくりする": {
+    "l": 12,
+    "hu": "meglepődik, elcsodálkozik"
+   },
+   "みんな": {
+    "l": 13,
+    "hu": "mind, mindenki"
+   },
+   "おと": {
+    "l": 18,
+    "hu": "hang, zaj, nesz"
+   },
+   "する": {
+    "l": 6,
+    "hu": "csinál, tesz"
+   },
+   "しずか": {
+    "l": 8,
+    "hu": "csendes"
+   },
+   "うどん": {
+    "l": 10,
+    "hu": "udon (japán tészta)"
+   },
+   "かまう": {
+    "hu": "törődik vele (tagadással: nem baj, nem zavar)"
+   },
+   "もちろん": {
+    "hu": "természetesen"
+   },
+   "いい": {
+    "l": 6,
+    "hu": "jó"
+   },
+   "しょくじする": {
+    "l": 17,
+    "hu": "étkezik"
+   },
+   "マナー": {
+    "l": 33,
+    "hu": "illem, viselkedés"
+   },
+   "くに": {
+    "l": 5,
+    "hu": "ország"
+   },
+   "ちがう": {
+    "l": 19,
+    "hu": "különbözik, más, eltér"
+   },
+   "いつも": {
+    "l": 5,
+    "hu": "mindig"
+   },
+   "こえ": {
+    "l": 15,
+    "hu": "hang (emberi)"
+   }
+  },
+  "senses": {
+   "*": {
+    "つたえる": {
+     "l": 24,
+     "hu": "átad (üzenetet), továbbít (információt)",
+     "here": "kifejez (érzést, köszönetet)"
+    },
+    "ことば": {
+     "l": 14,
+     "hu": "nyelv, szó",
+     "here": "szó, kifejezés"
+    },
+    "ごはん": {
+     "l": 6,
+     "hu": "főtt rizs, étkezés",
+     "here": "főtt rizs"
+    },
+    "ちゃわん": {
+     "l": 33,
+     "hu": "csésze",
+     "here": "rizses tálka"
+    },
+    "のむ": {
+     "l": 6,
+     "hu": "iszik"
+    },
+    "はし": {
+     "l": 23,
+     "hu": "(evő)pálcika"
+    },
+    "だめ": {
+     "l": 7,
+     "hu": "rossz, nem megfelelő",
+     "here": "nem szabad"
+    },
+    "みせ": {
+     "l": 3,
+     "hu": "üzlet",
+     "here": "étterem"
+    },
+    "ふつう": {
+     "l": 17,
+     "hu": "általános, átlagos",
+     "here": "általában"
+    }
+   }
+  }
+ },
+ "notes": {
+  "c1/p3": [
+   {
+    "title": "～てはいけません: tilos, nem szabad",
+    "text": "A て-alak után a はいけません tiltást vagy szabályt mond ki: 立[た]ててはいけません = nem szabad beleállítani. A következő mondat だめです fordulata ugyanezt mondja, csak hétköznapibb szóval.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "l17",
+      "point": 2,
+      "title": "～てはいけません"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "図書館[としょかん]で大[おお]きい声[こえ]で話[はな]してはいけません。",
+      "hu": "A könyvtárban tilos hangosan beszélni.",
+      "src": {
+       "unit": "l17",
+       "point": 2,
+       "i": 3
+      }
+     }
+    ]
+   }
+  ],
+  "c1/p5": [
+   {
+    "title": "～てもかまいません: szabad, nem baj",
+    "text": "A harmadik bekezdés tiltásának az ellentéte. A 音[おと]を立[た]てて食[た]べてもかまいません nem azt jelenti, hogy hangosan kell enni, csak azt, hogy szabad. A bekezdés végi 食[た]べてもいいです is engedélyt ad.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "l30",
+      "point": 2,
+      "title": "～てもかまいません"
+     },
+     {
+      "role": "ellenpelda",
+      "unit": "l17",
+      "point": 2,
+      "title": "～てはいけません"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "辞書[じしょ]を使[つか]ってもかまいません。",
+      "hu": "Szótárt is használhat.",
+      "src": {
+       "unit": "l30",
+       "point": 2,
+       "i": 3
+      }
+     }
+    ]
+   }
+  ],
+  "c1/p6": [
+   {
+    "title": "～によって: valamitől függően más",
+    "text": "A によって előtt az áll, amitől a különbség függ. A mondat végén gyakori a ちがいます vagy a かわります: 国[くに]によってちがいます = országonként más.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "l30",
+      "point": 3,
+      "title": "～によって (különbség)"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "国[くに]によって習慣[しゅうかん]が違[ちが]います。",
+      "hu": "Országonként mások a szokások.",
+      "src": {
+       "unit": "l30",
+       "point": 3,
+       "i": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "questions": {
+  "c1": [
+   {
+    "p": "p1",
+    "q": "Miben különbözik a két kifejezés a szöveg szerint?",
+    "a": [
+     "Az evés előtti az ételnek szól, az evés utáni például annak, aki főzött.",
+     "Az evés előtti annak szól, aki főzött, az evés utáni pedig magának az ételnek.",
+     "Mind a kettő ugyanazt jelenti, csak az egyik udvariasabb a másiknál."
+    ],
+    "why": "A szöveg párba állítja őket: az いただきます a 「食[た]べ物[もの]に」, a ごちそうさまでした a 「料理[りょうり]を作[つく]った人[ひと]などに」 szól. A など azt jelzi, hogy nem csak a szakácsra gondolnak."
+   },
+   {
+    "p": "p2",
+    "q": "Mit nem vesznek kézbe evés közben?",
+    "a": [
+     "A nagy tányért.",
+     "A rizses tálkát.",
+     "A miszoleves edényét."
+    ],
+    "why": "A でも fordítja meg a sort: 「大[おお]きいおさらは、手[て]に持[も]ちません」. A rizses tálkát és a miszolevest viszont kézbe veszik."
+   },
+   {
+    "p": "p3",
+    "q": "Miért nem szabad a pálcikát a rizsbe állítani?",
+    "a": [
+     "Mert sokakat a temetésre emlékeztet.",
+     "Mert megsérti azt, aki főzött.",
+     "Mert azt jelzi, hogy valaki még kér."
+    ],
+    "why": "Az ok a bekezdés végén áll: 「おそうしきを思[おも]い出[だ]す人[ひと]が多[おお]いからです」, vagyis sokaknak a temetés jut eszükbe róla."
+   },
+   {
+    "p": "p4",
+    "to": "p5",
+    "q": "Mit ír a szöveg a hangos evésről Japánban?",
+    "a": [
+     "Általában csendben esznek, de a rámen és az udon lehet kivétel.",
+     "Minden ételt hangosan esznek, mert ezzel dicsérik meg.",
+     "A rámennél és az udonnál kötelező, csendben enni ott nem illik."
+    ],
+    "why": "Az általános szokás: 「ふつうはしずかに食[た]べます」. A két tésztás étel kivétel, de a 「音[おと]を立[た]てて食[た]べてもかまいません」 csak engedély: a szöveg szerint csendben is lehet enni."
+   },
+   {
+    "p": "p6",
+    "q": "Hogyan eszi ma Marco a ráment, és mit tesz utána?",
+    "a": [
+     "Csendben eszi, utána hangosan megköszöni az ételt.",
+     "Hangosan eszi, utána csendben elmegy.",
+     "Csendben eszi, és utána sem szólal meg."
+    ],
+    "why": "Evés közben csendes: 「今[いま]もラーメンをしずかに食[た]べます」. Utána viszont 「大[おお]きいこえで」 köszöni meg az ételt."
+   }
+  ]
+ }
+}

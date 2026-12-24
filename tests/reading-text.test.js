@@ -32,9 +32,9 @@ describe('kana nézet: kivételes és alapesetek', () => {
   it('nincs fölösleges bontás: いままでは egyben marad', () => {
     expect(spaced(units('今[いま] まで は 、 しずか でした 。'))).toBe('いままでは、しずかでした。');
   });
-  it('a hat szövegben pontosan két egyértelműsítés van (a ks tartalma)', () => {
+  it('a hat lektorált szövegben pontosan két egyértelműsítés van (a ks tartalma)', () => {
     const ks = {};
-    for (const t of texts) for (const c of t.chapters) for (const p of c.paras) {
+    for (const t of texts.filter(x => x.format !== 2)) for (const c of t.chapters) for (const p of c.paras) {
       const s = kanaSplits(p.w).map(x => x.i);
       if (s.length) (ks[t.id] ||= {})[`${c.id}/${p.id}`] = s;
     }

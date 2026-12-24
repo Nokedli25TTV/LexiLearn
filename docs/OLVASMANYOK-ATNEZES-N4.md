@@ -1,7 +1,8 @@
 # Olvasmányok 2.0, második adag (három N4-es szöveg): átnézési jegyzőkönyv
 
-2026-12-23. A szövegek forrása az `olvasmanyok-2/src/` mappában van. A lépések az [OLVASMANYOK-2.md](OLVASMANYOK-2.md) 6. pontjának
-minőségi kapuja szerint. Az app könyvtárában a három szöveg még nincs benne.
+2026-12-23. A szövegek forrása az átnézéskor az `olvasmanyok-2/src/` mappában volt, 2026-12-24 óta a `reading-src/`-ben, az app
+könyvtárában van, betűre változatlanul (az ujjlenyomatok azonosak). A lépések az [OLVASMANYOK-2.md](OLVASMANYOK-2.md) 6. pontjának
+minőségi kapuja szerint.
 
 **Amit ez a jegyzőkönyv nem igazol.** A szövegeket, a fordítást és a kérdéseket ugyanaz az AI írta és nézte át, anyanyelvi lektor
 nem látta őket. Ezért mind a három állapota lektorálatlan (`@review none`), és az is marad, amíg lektor nem ellenőrzi.
@@ -32,7 +33,7 @@ bármelyik változik, a `tests/reading-n4-new.test.js` jelez, és a szöveget ú
 
 | # | Lépés | Eredmény |
 |---|---|---|
-| 1 | gépi ellenőrzés (`node tools/build-reading.mjs --check olvasmanyok-2/src`) | 0 hiba |
+| 1 | gépi ellenőrzés (`node tools/build-reading.mjs --check`) | 0 hiba |
 | 2 | nyelvtan és írásmód, mondatonként | javítások lent |
 | 3 | kana, a teljes szövegen | egy független elemző (UniDic, fugashi) a 19 bekezdésből 16-ban ugyanazt az olvasatot adja; a három eltérés: 日本 kétszer (náluk にっぽん, nálunk にほん, mindkettő helyes) és 一週間後 (náluk いちしゅうかんご, a helyes a mi いっしゅうかんご alakunk) |
 | 4 | szótári alakok | 102 egységből 90 az elemzővel is egyezik. A másik 12-t az elemző bontja másképp: する nélkül (どきどきする, 注文する, びっくりする, 食事する, 旅行する), az お előtaggal (おきゃく), két szóra (もう一度, 書き方), vagy a ható alakot külön szónak veszi (運べる, とれる; nálunk 運ぶ, 撮る) |

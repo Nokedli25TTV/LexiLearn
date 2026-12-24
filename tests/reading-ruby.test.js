@@ -13,7 +13,8 @@ import { fixedRuby, jaPart, rubyText } from '../js/reading/ja-html.js';
 import { RUBY, kanaText, kanaView, kanjiText, kanjiView, surf } from '../js/reading/text.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const items = readSources(path.join(ROOT, 'olvasmanyok-2/src'));
+// A tizenkét új szöveg: a könyvtár kilenc N4-es és N3-as, meg a három, még be nem kötött N5-ös
+const items = [...readSources(path.join(ROOT, 'olvasmanyok-2/src')), ...readSources().filter(x => x.t.format === 2)];
 const n3 = items.filter(x => x.t.jlpt === 'N3').map(x => x.t);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const text = el => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');

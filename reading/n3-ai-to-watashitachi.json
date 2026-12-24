@@ -1,0 +1,1094 @@
+{
+ "id": "n3-ai-to-watashitachi",
+ "type": "dialogue",
+ "jlpt": "N3",
+ "title": "AIと私[わたし]たちの生活[せいかつ]",
+ "titleHu": "MI a mindennapokban",
+ "lead": "Két munkatárs egy tökéletesnek látszó levél fölött: mit érdemes gépre bízni, és mit nem?",
+ "format": 2,
+ "topic": "society",
+ "origin": "own",
+ "review": "none",
+ "chapters": [
+  {
+   "id": "c1",
+   "paras": [
+    {
+     "id": "p1",
+     "w": [
+      "昼休[ひるやす]み",
+      "、",
+      "会社[かいしゃ]",
+      "の",
+      "食堂[しょくどう]",
+      "で",
+      "、",
+      "佐藤[さとう]",
+      "さん",
+      "と",
+      "木村[きむら]",
+      "さん",
+      "が",
+      [
+       "話[はな]しています",
+       "はなす"
+      ],
+      "。"
+     ],
+     "hu": "Ebédszünetben Szató és Kimura a vállalati étkezdében beszélget."
+    },
+    {
+     "id": "p2",
+     "sp": "佐藤[さとう]",
+     "w": [
+      "さっき",
+      "、",
+      [
+       "お客[きゃく]",
+       "きゃく"
+      ],
+      "さん",
+      "へ",
+      "の",
+      "メール",
+      "を",
+      "AI",
+      "に",
+      [
+       "書[か]いてもらった",
+       "かく"
+      ],
+      "んだ",
+      "。",
+      [
+       "三十秒[さんじゅうびょう]",
+       "#"
+      ],
+      "で",
+      [
+       "できた",
+       "できる"
+      ],
+      "よ",
+      "。"
+     ],
+     "hu": "Az imént az MI-vel írattam meg egy e-mailt az egyik ügyfélnek. Harminc másodperc alatt elkészült."
+    },
+    {
+     "id": "p3",
+     "sp": "木村[きむら]",
+     "w": [
+      "ちょっと",
+      [
+       "見[み]せて",
+       "みせる"
+      ],
+      "。",
+      "文章[ぶんしょう]",
+      "は",
+      "きれい",
+      "だ",
+      "けど",
+      "、",
+      "佐藤[さとう]",
+      "さん",
+      [
+       "らしくない",
+       "らしい"
+      ],
+      "ね",
+      "。",
+      "しかも",
+      "、",
+      "「",
+      "お久[ひさ]しぶり",
+      "です",
+      "」",
+      "って",
+      [
+       "書[か]いてある",
+       "かく"
+      ],
+      "けど",
+      "、",
+      "この",
+      [
+       "お客[きゃく]",
+       "きゃく"
+      ],
+      "さん",
+      "に",
+      "は",
+      "、",
+      "先週[せんしゅう]",
+      [
+       "会[あ]った",
+       "あう"
+      ],
+      "ばかり",
+      "じゃない",
+      "？"
+     ],
+     "hu": "Mutasd csak. A szöveg szép, de nem rád vall. Ráadásul azt írja: „Régen találkoztunk.” Nem épp a múlt héten találkoztál ezzel az ügyféllel?"
+    },
+    {
+     "id": "p4",
+     "sp": "佐藤[さとう]",
+     "w": [
+      "あ",
+      "、",
+      "本当[ほんとう]",
+      "だ",
+      "。",
+      [
+       "気[き]がつかなかった",
+       "きがつく"
+      ],
+      "。",
+      "もう",
+      "少[すこ]し",
+      "で",
+      "、",
+      "そのまま",
+      "送[おく]る",
+      "ところ",
+      "だった",
+      "よ",
+      "。"
+     ],
+     "hu": "Ó, tényleg. Nem vettem észre. Kis híján így küldtem el."
+    },
+    {
+     "id": "p5",
+     "sp": "木村[きむら]",
+     "w": [
+      "AI",
+      "の",
+      "答[こた]え",
+      "が",
+      "、",
+      "いつも",
+      "正[ただ]しい",
+      "と",
+      "は",
+      [
+       "限[かぎ]らない",
+       "とはかぎらない"
+      ],
+      "よ",
+      "。"
+     ],
+     "hu": "Az MI válasza nem mindig helyes."
+    },
+    {
+     "id": "p6",
+     "sp": "佐藤[さとう]",
+     "w": [
+      "でも",
+      "、",
+      "それ",
+      "は",
+      "使[つか]い方[かた]",
+      "の",
+      "問題[もんだい]",
+      "だ",
+      "と",
+      "思[おも]う",
+      "。",
+      "簡単[かんたん]",
+      "な",
+      "仕事[しごと]",
+      "を",
+      "AI",
+      "に",
+      [
+       "任[まか]せれば",
+       "まかせる"
+      ],
+      "、",
+      [
+       "お客[きゃく]",
+       "きゃく"
+      ],
+      "さん",
+      "と",
+      "話[はな]す",
+      "時間[じかん]",
+      "が",
+      "増[ふ]える",
+      "んだ",
+      "から",
+      "。"
+     ],
+     "hu": "Szerintem viszont ez azon múlik, hogyan használjuk. Ha az egyszerű munkát az MI-re bízom, több időm marad az ügyfelekkel beszélni."
+    },
+    {
+     "id": "p7",
+     "sp": "木村[きむら]",
+     "w": [
+      "それ",
+      "は",
+      "わかる",
+      "。",
+      "でも",
+      "、",
+      "私[わたし]",
+      "が",
+      [
+       "心配[しんぱい]",
+       "しんぱいする"
+      ],
+      "な",
+      "の",
+      "は",
+      "、",
+      "間違[まちが]い",
+      "と",
+      [
+       "いうより",
+       "というより"
+      ],
+      "、",
+      "自分[じぶん]",
+      "で",
+      [
+       "考[かんが]えなく",
+       "かんがえる"
+      ],
+      "なる",
+      "こと",
+      "な",
+      "の",
+      "。",
+      [
+       "この間[あいだ]",
+       "このあいだ"
+      ],
+      "、",
+      "弟[おとうと]",
+      "は",
+      [
+       "旅行[りょこう]",
+       "りょこうする"
+      ],
+      "の",
+      "感想[かんそう]",
+      "まで",
+      "、",
+      "AI",
+      "に",
+      [
+       "書[か]いてもらっていた",
+       "かく"
+      ],
+      "の",
+      "。",
+      [
+       "行[い]った",
+       "いく"
+      ],
+      "の",
+      "は",
+      "自分[じぶん]",
+      "な",
+      "のに",
+      "、",
+      "変[へん]",
+      "でしょう",
+      "？"
+     ],
+     "hu": "Ezt értem. De én nem is annyira a hibáktól tartok, inkább attól, hogy leszokunk az önálló gondolkodásról. A napokban az öcsém még az úti élményeit is az MI-vel íratta meg. Pedig ő járt ott. Hát nem furcsa?"
+    },
+    {
+     "id": "p8",
+     "sp": "佐藤[さとう]",
+     "w": [
+      "それ",
+      "は",
+      "変[へん]",
+      "だ",
+      "ね",
+      "。",
+      "でも",
+      "、",
+      "便利[べんり]",
+      "な",
+      "道具[どうぐ]",
+      "を",
+      [
+       "使[つか]わない",
+       "つかう"
+      ],
+      "の",
+      "も",
+      "、",
+      "もったいない",
+      "よ",
+      "。"
+     ],
+     "hu": "Az furcsa. De az is kár, ha egy hasznos eszközt nem használunk."
+    },
+    {
+     "id": "p9",
+     "sp": "木村[きむら]",
+     "w": [
+      [
+       "使[つか]うな",
+       "つかう"
+      ],
+      "と",
+      "は",
+      [
+       "言[い]っていない",
+       "いう"
+      ],
+      "よ",
+      "。",
+      "ただ",
+      "、",
+      [
+       "頼[たよ]りすぎる",
+       "たよる"
+      ],
+      "と",
+      "、",
+      "自分[じぶん]",
+      "で",
+      "書[か]く",
+      "力[ちから]",
+      "が",
+      [
+       "弱[よわ]く",
+       "よわい"
+      ],
+      "なる",
+      "おそれがある",
+      "と",
+      "思[おも]う",
+      "。"
+     ],
+     "hu": "Nem azt mondom, hogy ne használd. Csak attól tartok, hogy ha túlságosan rátámaszkodunk, gyengülhet a saját íráskészségünk."
+    },
+    {
+     "id": "p10",
+     "sp": "佐藤[さとう]",
+     "w": [
+      "なるほど",
+      "。",
+      "じゃあ",
+      "、",
+      "最初[さいしょ]",
+      "の",
+      "アイデア",
+      "は",
+      "自分[じぶん]",
+      "で",
+      [
+       "考[かんが]えて",
+       "かんがえる"
+      ],
+      "、",
+      "その",
+      "あと",
+      "で",
+      "AI",
+      "に",
+      "意見[いけん]",
+      "を",
+      "聞[き]く",
+      "の",
+      "は",
+      "どう",
+      "？"
+     ],
+     "hu": "Értem. Akkor mit szólnál ahhoz, hogy az első ötletet magunk találjuk ki, és csak utána kérdezzük meg az MI véleményét?"
+    },
+    {
+     "id": "p11",
+     "sp": "木村[きむら]",
+     "w": [
+      "いい",
+      "ね",
+      "。",
+      "でも",
+      "、",
+      "最後[さいご]",
+      "に",
+      "決[き]める",
+      "の",
+      "は",
+      "人[ひと]",
+      "だ",
+      "よ",
+      "。",
+      "それから",
+      "、",
+      "謝[あやま]る",
+      "メール",
+      "だけ",
+      "は",
+      "、",
+      "最初[さいしょ]",
+      "から",
+      "最後[さいご]",
+      "まで",
+      "自分[じぶん]",
+      "で",
+      "書[か]く",
+      "べき",
+      "だ",
+      "と",
+      "思[おも]う",
+      "。",
+      "気持[きも]ち",
+      "は",
+      [
+       "任[まか]せられない",
+       "まかせる"
+      ],
+      "から",
+      "。"
+     ],
+     "hu": "Jó ötlet. De a végén ember döntsön. És szerintem a bocsánatkérő levelet az elejétől a végéig nekünk kell megírni. Az érzéseket ugyanis nem lehet másra bízni."
+    },
+    {
+     "id": "p12",
+     "sp": "佐藤[さとう]",
+     "w": [
+      "そう",
+      "だ",
+      "ね",
+      "。",
+      "この",
+      "メール",
+      "も",
+      "、",
+      "自分[じぶん]",
+      "の",
+      "言葉[ことば]",
+      "で",
+      "書[か]き直[なお]す",
+      "よ",
+      "。"
+     ],
+     "hu": "Igazad van. Ezt a levelet is újraírom a saját szavaimmal."
+    },
+    {
+     "id": "p13",
+     "w": [
+      "佐藤[さとう]",
+      "さん",
+      "は",
+      "、",
+      "画面[がめん]",
+      "の",
+      "文章[ぶんしょう]",
+      "を",
+      [
+       "消[け]しました",
+       "けす"
+      ],
+      "。",
+      "そして",
+      "、",
+      "少[すこ]し",
+      [
+       "考[かんが]えて",
+       "かんがえる"
+      ],
+      "から",
+      "、",
+      "「",
+      "先週[せんしゅう]",
+      "は",
+      "、",
+      [
+       "ありがとうございました",
+       "ありがとう"
+      ],
+      "」",
+      "と",
+      [
+       "書[か]き始[はじ]めました",
+       "かく"
+      ],
+      "。"
+     ],
+     "hu": "Szató kitörölte a szöveget a képernyőről. Aztán gondolkodott egy kicsit, és így kezdte: „Köszönöm a múlt heti találkozót.”"
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "佐藤": "Szató (családnév), férfi",
+  "木村": "Kimura (családnév), nő",
+  "AI": "mesterséges intelligencia",
+  "さっき": "az imént, nemrég",
+  "お久しぶり": "régen találkoztunk (köszönés)",
+  "使い方": "a használat módja",
+  "書き直す": "újraír",
+  "んだ": "magyarázó mondatzárás: tudod, ugyanis",
+  "らしい": "valakire, valamire jellemző",
+  "ばかり": "(～たばかり:) épp csak, nemrég",
+  "とはかぎらない": "nem biztos, hogy…; nem mindig",
+  "というより": "inkább, mint (nem annyira az egyik, mint a másik)",
+  "おそれがある": "fennáll a veszélye, hogy…",
+  "べき": "kell, helyénvaló (～べきだ: úgy helyes, ha…)",
+  "じゃあ": "akkor (hát)"
+ },
+ "cast": [
+  {
+   "name": "佐藤[さとう]",
+   "hu": "Szató"
+  },
+  {
+   "name": "木村[きむら]",
+   "hu": "Kimura"
+  }
+ ],
+ "names": [
+  "佐藤",
+  "木村"
+ ],
+ "phrases": [
+  "んだ",
+  "らしい",
+  "ばかり",
+  "とはかぎらない",
+  "というより",
+  "おそれがある",
+  "べき",
+  "じゃあ"
+ ],
+ "ruby": [
+  "佐藤[さとう]",
+  "木村[きむら]",
+  "三十秒[さんじゅうびょう]",
+  "文章[ぶんしょう]",
+  "久[ひさ]",
+  "簡単[かんたん]",
+  "弱[よわ]",
+  "謝[あやま]"
+ ],
+ "vocab": {
+  "words": {
+   "ひるやすみ": {
+    "l": 5,
+    "hu": "ebédszünet"
+   },
+   "かいしゃ": {
+    "l": 12,
+    "hu": "cég, vállalat"
+   },
+   "しょくどう": {
+    "hu": "étkezde, menza"
+   },
+   "はなす": {
+    "l": 9,
+    "hu": "beszél"
+   },
+   "メール": {
+    "l": 5,
+    "hu": "e-mail, sms"
+   },
+   "かく": {
+    "l": 6,
+    "hu": "ír / rajzol"
+   },
+   "ちょっと": {
+    "l": 3,
+    "hu": "egy kicsit"
+   },
+   "みせる": {
+    "l": 11,
+    "hu": "megmutat"
+   },
+   "ぶんしょう": {
+    "hu": "szöveg, írás"
+   },
+   "きれい": {
+    "l": 8,
+    "hu": "szép, tiszta"
+   },
+   "しかも": {
+    "hu": "ráadásul"
+   },
+   "この": {
+    "l": 2,
+    "hu": "ez a"
+   },
+   "せんしゅう": {
+    "l": 5,
+    "hu": "múlt hét"
+   },
+   "きがつく": {
+    "l": 27,
+    "hu": "észrevesz"
+   },
+   "すこし": {
+    "l": 8,
+    "hu": "kicsit"
+   },
+   "そのまま": {
+    "hu": "úgy, ahogy van; változatlanul"
+   },
+   "おくる": {
+    "l": 9,
+    "hu": "küld vmit"
+   },
+   "こたえ": {
+    "hu": "válasz"
+   },
+   "いつも": {
+    "l": 5,
+    "hu": "mindig"
+   },
+   "ただしい": {
+    "hu": "helyes, igaz"
+   },
+   "でも": {
+    "l": 4,
+    "hu": "de, viszont"
+   },
+   "それ": {
+    "l": 2,
+    "hu": "az"
+   },
+   "おもう": {
+    "l": 14,
+    "hu": "gondol, vél"
+   },
+   "かんたん": {
+    "l": 9,
+    "hu": "egyszerű"
+   },
+   "しごと": {
+    "l": 1,
+    "hu": "munka"
+   },
+   "まかせる": {
+    "hu": "rábíz"
+   },
+   "じかん": {
+    "l": 6,
+    "hu": "idő"
+   },
+   "ふえる": {
+    "l": 39,
+    "hu": "sokasodik, nő"
+   },
+   "わかる": {
+    "l": 8,
+    "hu": "ért, tud"
+   },
+   "わたし": {
+    "l": 1,
+    "hu": "én"
+   },
+   "しんぱいする": {
+    "l": 11,
+    "hu": "aggódik"
+   },
+   "まちがい": {
+    "l": 43,
+    "hu": "tévedés, hiba"
+   },
+   "じぶん": {
+    "l": 16,
+    "hu": "saját maga"
+   },
+   "かんがえる": {
+    "l": 24,
+    "hu": "gondol vmire, gondolkodik"
+   },
+   "なる": {
+    "l": 18,
+    "hu": "válik vmivé, lesz"
+   },
+   "こと": {
+    "l": 14,
+    "hu": "dolog, ügy"
+   },
+   "このあいだ": {
+    "l": 31,
+    "hu": "nemrég, a napokban"
+   },
+   "おとうと": {
+    "l": 3,
+    "hu": "öcsém"
+   },
+   "りょこうする": {
+    "l": 9,
+    "hu": "utazik"
+   },
+   "かんそう": {
+    "l": 30,
+    "hu": "benyomás"
+   },
+   "いく": {
+    "l": 5,
+    "hu": "megy"
+   },
+   "へん": {
+    "l": 18,
+    "hu": "furcsa"
+   },
+   "べんり": {
+    "l": 9,
+    "hu": "kényelmes, praktikus"
+   },
+   "どうぐ": {
+    "l": 23,
+    "hu": "eszköz, szerszám"
+   },
+   "つかう": {
+    "l": 10,
+    "hu": "használ, (pénzt) költ"
+   },
+   "もったいない": {
+    "hu": "kár érte, pazarlás"
+   },
+   "いう": {
+    "l": 17,
+    "hu": "mond"
+   },
+   "ただ": {
+    "hu": "csak, csupán; ingyen"
+   },
+   "たよる": {
+    "hu": "támaszkodik (valakire), számít rá"
+   },
+   "ちから": {
+    "l": 43,
+    "hu": "erő, képesség"
+   },
+   "よわい": {
+    "l": 10,
+    "hu": "gyenge"
+   },
+   "なるほど": {
+    "hu": "értem, valóban (így van)"
+   },
+   "さいしょ": {
+    "hu": "első, a kezdet"
+   },
+   "アイデア": {
+    "l": 34,
+    "hu": "ötlet"
+   },
+   "その": {
+    "l": 2,
+    "hu": "az a..."
+   },
+   "あと": {
+    "l": 14,
+    "hu": "után, azután"
+   },
+   "いけん": {
+    "l": 36,
+    "hu": "vélemény"
+   },
+   "きく": {
+    "l": 6,
+    "hu": "hallgat, hall, kérdez"
+   },
+   "いい": {
+    "l": 6,
+    "hu": "jó"
+   },
+   "さいご": {
+    "l": 10,
+    "hu": "utolsó, a vége"
+   },
+   "きめる": {
+    "l": 20,
+    "hu": "dönt, elhatároz"
+   },
+   "ひと": {
+    "l": 3,
+    "hu": "ember"
+   },
+   "あやまる": {
+    "l": 33,
+    "hu": "elnézést kér"
+   },
+   "きもち": {
+    "hu": "érzés, hangulat"
+   },
+   "そう": {
+    "l": 1,
+    "hu": "úgy"
+   },
+   "ことば": {
+    "l": 14,
+    "hu": "nyelv, szó"
+   },
+   "がめん": {
+    "hu": "képernyő"
+   },
+   "けす": {
+    "l": 14,
+    "hu": "elolt, lekapcsol, letöröl"
+   },
+   "そして": {
+    "l": 6,
+    "hu": "és"
+   },
+   "ありがとう": {
+    "l": 1,
+    "hu": "köszönöm"
+   }
+  },
+  "senses": {
+   "*": {
+    "きゃく": {
+     "l": 4,
+     "hu": "vendég, vásárló",
+     "here": "ügyfél"
+    },
+    "できる": {
+     "l": 21,
+     "hu": "elkészül, felépül, megépül"
+    },
+    "あう": {
+     "l": 6,
+     "hu": "találkozik"
+    },
+    "ほんとう": {
+     "l": 5,
+     "hu": "igazság, valóság",
+     "here": "本当だ: tényleg"
+    },
+    "ところ": {
+     "l": 8,
+     "hu": "hely",
+     "here": "～るところだった: majdnem megtörtént"
+    },
+    "もんだい": {
+     "l": 22,
+     "hu": "probléma, feladat",
+     "here": "～の問題だ: azon múlik"
+    },
+    "どう": {
+     "l": 8,
+     "hu": "milyen?, hogyan?"
+    },
+    "それから": {
+     "l": 6,
+     "hu": "azután, utána",
+     "here": "és még valami"
+    }
+   },
+   "c1/p4": {
+    "もう": {
+     "l": 4,
+     "hu": "már / még",
+     "here": "もう少しで: kis híján"
+    }
+   }
+  },
+  "linked": [
+   "つかいかた"
+  ]
+ },
+ "notes": {
+  "c1/p3": [
+   {
+    "title": "～らしくない: nem rá vall",
+    "text": "A 佐藤[さとう]さんらしい azt jelenti: olyan, amilyennek Szatót ismerjük. A らしくない ennek a tagadása: a levél szép, csak épp nem ő szól belőle. Ez más らしい, mint a hallomásból tudott „állítólag”.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "l26",
+      "point": 6,
+      "title": "főnév + らしい"
+     },
+     {
+      "role": "ellenpelda",
+      "unit": "l34",
+      "point": 3,
+      "title": "～らしいです"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "文句[もんく]を言[い]うのは、あなたらしくないですよ。",
+      "hu": "Nem vall rád, hogy panaszkodsz.",
+      "src": {
+       "unit": "l26",
+       "point": 6,
+       "i": 3
+      }
+     }
+    ]
+   }
+  ],
+  "c1/p4": [
+   {
+    "title": "もう少[すこ]しで～ところだった: majdnem megtörtént",
+    "text": "A 送[おく]るところだった nem azt jelenti, hogy elküldte. A もう少[すこ]しで és a ところだった együtt azt mondja: egy hajszálon múlt, de végül nem történt meg.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "l29",
+      "point": 0,
+      "title": "～るところです"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "もう少[すこ]しで電車[でんしゃ]に乗[の]り遅[おく]れるところでした。",
+      "hu": "Kis híján lekéstem a vonatot.",
+      "src": {
+       "unit": "l29",
+       "point": 0,
+       "i": 4
+      }
+     }
+    ]
+   }
+  ],
+  "c1/p5": [
+   {
+    "title": "～とは限[かぎ]らない: nem mindig igaz",
+    "text": "Az いつも正[ただ]しいとは限[かぎ]らない nem azt állítja, hogy a gép téved, csak azt, hogy a helyes válasz nem biztos. Az いつも gyakran áll előtte.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "n3-wake",
+      "point": 6,
+      "title": "～とは限[かぎ]らない"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "有名[ゆうめい]な 店[みせ]が おいしいとは 限[かぎ]らない。",
+      "hu": "A híres étterem nem feltétlenül finom.",
+      "src": {
+       "unit": "n3-wake",
+       "point": 6,
+       "i": 0
+      }
+     }
+    ]
+   }
+  ],
+  "c1/p7": [
+   {
+    "title": "～というより: nem annyira ez, inkább az",
+    "text": "Kimura pontosítja, mitől tart. A 間違[まちが]いというより azt mondja: nem is a hiba a fő baj. Az utána álló rész a valódi válasz, ezért arra kell figyelni.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "n3-beszelt",
+      "point": 6,
+      "title": "～というより"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "今日[きょう]は 涼[すず]しい と いうより、 寒[さむ]い。",
+      "hu": "Ma nem annyira hűvös, mint inkább hideg van.",
+      "src": {
+       "unit": "n3-beszelt",
+       "point": 6,
+       "i": 0
+      }
+     }
+    ]
+   }
+  ],
+  "c1/p9": [
+   {
+    "title": "～おそれがある: rossz következménytől tart",
+    "text": "A 弱[よわ]くなるおそれがある csak nem kívánt dologra használható. Hírekben, figyelmeztetésekben gyakori, ezért Kimura mondata itt komolyabban hangzik, mint a többi.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "n3-latszat",
+      "point": 1,
+      "title": "～おそれがある"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "この 薬[くすり]は 眠[ねむ]く なる 恐[おそ]れが ある。",
+      "hu": "Ez a gyógyszer álmosságot okozhat.",
+      "src": {
+       "unit": "n3-latszat",
+       "point": 1,
+       "i": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "questions": {
+  "c1": [
+   {
+    "p": "p3",
+    "q": "Miből derült ki, hogy a gép nem ismerte a valódi helyzetet?",
+    "a": [
+     "Úgy köszönt, mintha rég nem találkoztak volna.",
+     "Rossz néven szólította meg az ügyfelet.",
+     "Olyan megbeszélést említett, amely csak jövő héten lesz."
+    ],
+    "inline": true,
+    "why": "A gépi levél „régen találkoztunk” köszönéssel kezd, Kimura viszont emlékezteti Szatót: 「先週[せんしゅう]会[あ]ったばかりじゃない？」. A たばかり azt jelenti: épp csak nemrég."
+   },
+   {
+    "p": "p6",
+    "q": "Miért jó Szató szerint az MI-re bízni az egyszerű munkát?",
+    "a": [
+     "Mert így több idő marad az ügyfelekre.",
+     "Mert a gép udvariasabban ír, mint ő maga.",
+     "Mert így hamarabb haza tud menni."
+    ],
+    "why": "A ば feltétele után áll a haszon: 「お客[きゃく]さんと話[はな]す時間[じかん]が増[ふ]えるんだから」. Vagyis nem kevesebbet akar foglalkozni velük, hanem többet."
+   },
+   {
+    "p": "p7",
+    "q": "Mi aggasztja leginkább Kimurát?",
+    "a": [
+     "Az, hogy leszokunk az önálló gondolkodásról.",
+     "Az, hogy a gép sok hibát hagy a levélben.",
+     "Az, hogy az öccse nem mesélt neki az utazásáról."
+    ],
+    "inline": true,
+    "why": "A というより elveti az első választ, és utána jön a valódi: 「自分[じぶん]で考[かんが]えなくなることなの」. Az öccse példája ezt mutatja meg."
+   },
+   {
+    "p": "p10",
+    "to": "p11",
+    "q": "Miben egyeznek meg?",
+    "a": [
+     "Az ötlet és a döntés az emberé, a gép közben segíthet.",
+     "Az első változatot a gép írja, az ember csak ellenőrzi.",
+     "A fontos leveleket ezentúl mindig ketten írják meg."
+    ],
+    "why": "Szató javaslata: 「最初[さいしょ]のアイデアは自分[じぶん]で考[かんが]えて」, és csak utána jön a gép véleménye. Kimura hozzáteszi: 「最後[さいご]に決[き]めるのは人[ひと]だよ」."
+   },
+   {
+    "p": "p11",
+    "q": "Miért kivétel Kimura szerint a bocsánatkérő levél?",
+    "a": [
+     "Mert az érzéseket nem lehet másra bízni.",
+     "Mert a gép nem ismer elég udvarias kifejezéseket.",
+     "Mert az ilyen levélnek nagyon rövidnek kell lennie."
+    ],
+    "why": "Az okot az utolsó mondat から-ja adja: 「気持[きも]ちは任[まか]せられないから」. A べき azt fejezi ki, hogy szerinte ez így helyes."
+   },
+   {
+    "p": "p13",
+    "q": "Mit mutat Szató új levelének első mondata?",
+    "a": [
+     "Azt, hogy a valódi találkozásukból indul ki.",
+     "Azt, hogy a gép köszönését csak udvariasabbra cserélte.",
+     "Azt, hogy előbb bocsánatot kér a késői válaszért."
+    ],
+    "why": "A gép régi ismeretségre utalt, Szató viszont a múlt heti találkozót köszöni meg: 「先週[せんしゅう]は、ありがとうございました」. Ezt a gép nem tudhatta."
+   }
+  ]
+ }
+}

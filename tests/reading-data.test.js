@@ -8,6 +8,9 @@
 // végére három kulcsot ír; ezek nélkül a JSON betűre a jóváhagyott. Itt ellenőrizzük a réteg jóváhagyott tartalmát
 // (17 jelentésválasztás 18 előfordulásra, 7 megjegyzés, 27 kérdés), hogy minden koppintható szónak van jelentése, és
 // hogy az ellenőrzés jelzi a réteg hibáit (mutációs próba).
+// Olvasmányok 2.0 (2026-12-24): a könyvtár kilenc új, lektorálatlan szöveggel bővült (három N4, hat N3). A hat lektorált
+// szöveg rögzített értékei változatlanok (SIX); a teljes könyvtár külön sorban áll (library), az új szövegek saját próbái:
+// tests/reading-n4-new.test.js és tests/reading-n3-new.test.js.
 import { describe, expect, it } from 'vitest';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -22,7 +25,11 @@ import { senseList } from '../tools/reading-senses.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = f => readFileSync(path.join(ROOT, f), 'utf8');
 const sha = text => createHash('sha256').update(text).digest('hex');
-const items = readSources();
+const library = readSources();
+// A hat lektorált szöveg: az itteni rögzített értékek rájuk vonatkoznak
+const SIX = ['n5-ame-no-hi', 'n5-pan-no-mise', 'n5-atarashii-tomodachi', 'n4-densha-no-tegami', 'n4-toshokan-yoru', 'n4-yama-no-ue-no-mise'];
+const NINE = ['n4-hajimete-no-arubaito', 'n4-nihon-no-shokuji', 'n4-ryokou-no-shippai', 'n3-nihon-no-hatarakikata', 'n3-sns-to-wakamono', 'n3-machi-no-mirai', 'n3-kankouchi-no-henka', 'n3-ai-to-watashitachi', 'n3-chiisana-ketsudan'];
+const items = library.filter(x => SIX.includes(x.t.id));
 const ctx = {}; vm.createContext(ctx);
 vm.runInContext(readFileSync(INDEX_FILE, 'utf8') + '\nthis.READING_INDEX = READING_INDEX;', ctx);
 const INDEX = ctx.READING_INDEX;
@@ -82,19 +89,33 @@ const EXTRA_KEYS = ['vocab', 'notes', 'questions'];
 const stripExtra = text => { const t = JSON.parse(text); for (const k of EXTRA_KEYS) delete t[k]; return jsonText(t); };
 
 describe('olvasmányok: a szövegek', () => {
-  it('hat szöveg, három N5 és három N4, mindhárom műfajjal; az azonosítók egyediek', () => {
-    expect(items.map(x => x.t.id)).toEqual(['n5-ame-no-hi', 'n5-pan-no-mise', 'n5-atarashii-tomodachi', 'n4-densha-no-tegami', 'n4-toshokan-yoru', 'n4-yama-no-ue-no-mise']);
+  it('a könyvtár: elöl a hat lektorált, utána a kilenc új szöveg; a források, a JSON-ok és az index ugyanaz a tizenöt', () => {
+    expect(library.map(x => x.t.id)).toEqual([...SIX, ...NINE]);
+    expect(INDEX.map(m => m.id)).toEqual([...SIX, ...NINE]);
+    expect(readdirSync(path.join(ROOT, 'reading')).filter(f => f.endsWith('.json')).sort()).toEqual([...SIX, ...NINE].map(id => `${id}.json`).sort());
+    const files = dir => readdirSync(path.join(ROOT, dir)).filter(f => f.endsWith('.txt')).sort();
+    expect(files('reading-src')).toHaveLength(15);
+    expect(files('reading-src/extra')).toEqual(files('reading-src'));
+  });
+
+  it('a lektoráltság: a hat régi szövegen nincs jelölés, a kilenc új mind lektorálatlan (review: none)', () => {
+    expect(INDEX.filter(m => 'review' in m).map(m => [m.id, m.review])).toEqual(NINE.map(id => [id, 'none']));
+    expect(library.filter(x => 'review' in x.t).map(x => [x.t.id, x.t.review])).toEqual(NINE.map(id => [id, 'none']));
+  });
+
+  it('a hat lektorált szöveg: három N5 és három N4, mindhárom műfajjal; az azonosítók egyediek', () => {
+    expect(items.map(x => x.t.id)).toEqual(SIX);
     expect(items.map(x => x.t.jlpt)).toEqual(['N5', 'N5', 'N5', 'N4', 'N4', 'N4']);
     expect(new Set(items.map(x => x.t.type))).toEqual(new Set(['story', 'news', 'serial']));
   });
 
   it('minden szöveg átmegy az ellenőrzésen (kandzsi, olvasat, szókincs, jelentés, szómagyarázat-arány)', () => {
-    expect(Object.fromEntries(items.map(x => [x.t.id, x.check.errors]))).toEqual(Object.fromEntries(items.map(x => [x.t.id, []])));
+    expect(Object.fromEntries(library.map(x => [x.t.id, x.check.errors]))).toEqual(Object.fromEntries(library.map(x => [x.t.id, []])));
   });
 
   it('a jóváhagyott hat szöveg forrása betűre változatlan, a JSON-ja a kiegészítő réteg nélkül szintén', () => {
-    const files = [...readdirSync(path.join(ROOT, 'reading-src')).filter(f => f.endsWith('.txt')).map(f => `reading-src/${f}`),
-      ...readdirSync(path.join(ROOT, 'reading')).filter(f => f.endsWith('.json')).map(f => `reading/${f}`)].sort();
+    const files = Object.keys(APPROVED);
+    expect(files).toHaveLength(12);
     expect(Object.fromEntries(files.map(f => [f, sha(f.endsWith('.json') ? stripExtra(read(f)) : read(f))]))).toEqual(APPROVED);
     // a réteg a JSON végén áll, a szöveg kulcsai előtte a régi sorrendben
     for (const { t } of items) expect(Object.keys(t).slice(-3), t.id).toEqual(EXTRA_KEYS);
@@ -123,17 +144,18 @@ describe('olvasmányok: a szövegek', () => {
   });
 
   it('a kiegészítő réteg forrása a jóváhagyott (V13.177)', () => {
-    const files = readdirSync(path.join(ROOT, 'reading-src/extra')).filter(f => f.endsWith('.txt')).map(f => `reading-src/extra/${f}`).sort();
+    const files = Object.keys(APPROVED_EXTRA);
+    expect(files).toHaveLength(6);
     expect(Object.fromEntries(files.map(f => [f, sha(read(f))]))).toEqual(APPROVED_EXTRA);
   });
 
   it('a reading/<id>.json a forrásból generált, és friss', () => {
-    for (const { t, text } of items) expect(read(`reading/${t.id}.json`), t.id).toBe(text);
+    for (const { t, text } of library) expect(read(`reading/${t.id}.json`), t.id).toBe(text);
   });
 
   it('a reading_index.js friss (tools/build-reading.mjs), a kivonat a JSON-é', () => {
-    expect(read('reading_index.js')).toBe(indexSource(items));
-    for (const { t, text } of items) {
+    expect(read('reading_index.js')).toBe(indexSource(library));
+    for (const { t, text } of library) {
       const e = INDEX.find(x => x.id === t.id);
       expect(e.h).toBe(createHash('sha1').update(text).digest('hex').slice(0, 10));
       expect(e.ch.map(c => c.id)).toEqual(t.chapters.map(c => c.id));
@@ -143,13 +165,13 @@ describe('olvasmányok: a szövegek', () => {
     }
   });
 
-  it('az index: a kana nézet egyértelműsítése csak a yama két bekezdésében', () => {
-    expect(Object.fromEntries(INDEX.filter(e => e.ks).map(e => [e.id, e.ks]))).toEqual({ 'n4-yama-no-ue-no-mise': { 'c2/p1': [10], 'c3/p3': [2] } });
+  it('az index: a hat szövegben a kana nézet egyértelműsítése csak a yama két bekezdésében', () => {
+    expect(Object.fromEntries(INDEX.filter(e => e.ks && SIX.includes(e.id)).map(e => [e.id, e.ks]))).toEqual({ 'n4-yama-no-ue-no-mise': { 'c2/p1': [10], 'c3/p3': [2] } });
   });
 
-  it('a folytatásos szövegnek több fejezete van, címmel; a többi egy fejezet', () => {
-    for (const { t } of items) {
-      if (t.type === 'serial') {
+  it('a folytatásos szövegnek és a naplónak több fejezete van, címmel; a többi egy fejezet', () => {
+    for (const { t } of library) {
+      if (['serial', 'diary'].includes(t.type)) {
         expect(t.chapters.length, t.id).toBeGreaterThan(1);
         expect(t.chapters.every(c => c.title && c.titleHu), t.id).toBe(true);
       } else expect(t.chapters.length, t.id).toBe(1);
@@ -157,7 +179,7 @@ describe('olvasmányok: a szövegek', () => {
   });
 
   it('a magyar szövegekben nincs gondolatjel és felkiáltójel', () => {
-    for (const { t } of items) {
+    for (const { t } of library) {
       const hu = [t.titleHu, t.lead, ...t.chapters.flatMap(c => [c.titleHu || '', ...c.paras.map(p => p.hu)]), ...Object.values(t.gloss || {})];
       expect(hu.filter(s => /[—!]/.test(s)), t.id).toEqual([]);
     }
@@ -317,8 +339,10 @@ describe('olvasmányok: a kiegészítő réteg ellenőrzése jelzi a hibákat (V
   const baseText = name => textJson(parseNote(src(name)));
   const extra = name => parseExtra(src(`extra/${name}`));
   const run = (name, fn) => { const t = baseText(name); const x = extra(name); return extraJson(t, fn(x, t) || x).errors; };
-  it('a változatlan réteg hibátlan (mind a hat szöveg)', () => {
-    for (const f of readdirSync(path.join(ROOT, 'reading-src/extra'))) expect(run(f, () => {}), f).toEqual([]);
+  it('a változatlan réteg hibátlan (a könyvtár mind a tizenöt szövege)', () => {
+    const files = readdirSync(path.join(ROOT, 'reading-src/extra'));
+    expect(files).toHaveLength(15);
+    for (const f of files) expect(run(f, () => {}), f).toEqual([]);
   });
   const ame = '1-n5-ame.txt', tomo = '3-n5-tomo.txt', tosho = '5-n4-tosho.txt';
   const errorCases = {

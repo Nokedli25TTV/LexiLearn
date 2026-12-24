@@ -53,7 +53,7 @@ beforeEach(() => {
 describe('V13.178: könyvtár és meta sor', () => {
   it('a próbaszövegek a könyvtárban; az új műfajok neve, több fejezetnél a fejezetszám (a régi szövegeknél is)', () => {
     api.renderReadingHome();
-    expect(api.readingSummary().total).toBe(11);
+    expect(api.readingSummary().total).toBe(20); // a könyvtár tizenöt szövege és az öt próbaszöveg
     const meta = id => text(doc.querySelector(`[data-text="${id}"] small`));
     // Olvasmányok 2.0: a szint a csoport címében áll, a hossz helyén a becsült idő (N5: 40, N4: 50 szó percenként)
     const tail = id => { const m = api.textMeta(id); return `kb. ${Math.ceil(m.words / (m.jlpt === 'N5' ? 40 : 50))} perc`; };

@@ -4,7 +4,8 @@
 //  - kézzel kiszámolt fedettség a próbaszövegen (tests/fixtures/reading-2) többféle szókinccsel;
 //  - a partikula, a szám és a név nem számít; kerekítés lefelé; kártya nélkül mindig ismeretlen;
 //  - azonos kana, más szó: a 居間 (nappali), a 火 (tűz) és a többi más szó kártyája nem tesz ismertté semmit;
-//  - a hat megjelent szöveg számai a tervben rögzített értékek (mintatanulók leckék szerint).
+//  - a hat lektorált szöveg számai a tervben rögzített értékek (mintatanulók leckék szerint); a kilenc új szövegéi a
+//    jegyzőkönyvekben (reading-n4-new, reading-n3-new), itt csak az, hogy minden szavuknak van fajtája.
 import { describe, expect, it } from 'vitest';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,7 +16,7 @@ import { coverage, knownIds } from '../tools/vocab-coverage.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const [fixture] = readSources(path.join(ROOT, 'tests/fixtures/reading-2'));
-const OLD = readSources();
+const LIBRARY = readSources(), OLD = LIBRARY.filter(x => x.t.format !== 2); // a hat lektorált szöveg a régi formátumú
 const old = id => OLD.find(x => x.t.id === id).t;
 const ids = (...kana) => new Set(kana.map(cardId));
 const every = new Set(ALL_WORDS.map(w => cardId(w.kana)));
@@ -92,7 +93,7 @@ describe('a próbaszöveg, kézzel kiszámolva', () => {
   });
 });
 
-describe('a hat megjelent szöveg', () => {
+describe('a hat lektorált szöveg', () => {
   const kinds = k => OLD.reduce((s, { t }) => s + wordKinds(t).filter(w => w.kind === k).length, 0);
 
   it('948 szó: a terv összesítése (2. és 7. pont), és minden szónak van fajtája', () => {
@@ -102,6 +103,17 @@ describe('a hat megjelent szöveg', () => {
     expect(kinds('card') + kinds('gloss')).toBe(464);
     expect(kinds('card')).toBe(448);
     expect(OLD.reduce((s, { t }) => s + wordKinds(t).length, 0)).toBe(948);
+  });
+
+  it('a kilenc új szöveg minden szava besorolt: kártya, szómagyarázat, név, szám vagy nyelvtani elem; kártya nélküli, magyarázatlan szó nincs', () => {
+    const fresh = LIBRARY.filter(x => x.t.format === 2);
+    expect(fresh).toHaveLength(9);
+    for (const { t, check } of fresh) {
+      const w = wordKinds(t);
+      expect(w.length, t.id).toBe(check.words);
+      expect(w.filter(x => !['func', 'number', 'name', 'card', 'gloss'].includes(x.kind)).map(x => x.form), t.id).toEqual([]);
+      expect(w.filter(x => x.kind === 'name' && x.id), t.id).toEqual([]);
+    }
   });
 
   it('a kézi táblák élnek: minden név és minden összekötött szómagyarázat tényleg a szövegben van', () => {

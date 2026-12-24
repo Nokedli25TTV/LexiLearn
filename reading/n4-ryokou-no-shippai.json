@@ -1,0 +1,874 @@
+{
+ "id": "n4-ryokou-no-shippai",
+ "type": "story",
+ "jlpt": "N4",
+ "title": "旅行[りょこう]のしっぱい",
+ "titleHu": "Egy elrontott utazás",
+ "lead": "Egy gondosan megtervezett út, amely egészen máshol ér véget.",
+ "format": 2,
+ "topic": "travel",
+ "origin": "own",
+ "review": "none",
+ "chapters": [
+  {
+   "id": "c1",
+   "paras": [
+    {
+     "id": "p1",
+     "w": [
+      "去年[きょねん]",
+      "の",
+      "秋[あき]",
+      "、",
+      "みさき",
+      "さん",
+      "は",
+      "一人[ひとり]",
+      "で",
+      [
+       "旅行[りょこう]",
+       "りょこうする"
+      ],
+      "に",
+      [
+       "出[で]かけました",
+       "でかける"
+      ],
+      "。",
+      "山[やま]",
+      "の",
+      "中[なか]",
+      "の",
+      "古[ふる]い",
+      "おてら",
+      "を",
+      [
+       "見[み]に",
+       "みる"
+      ],
+      "行[い]く",
+      "つもり",
+      "でした",
+      "。",
+      "電車[でんしゃ]",
+      "の",
+      "時間[じかん]",
+      "も",
+      "、",
+      "おてら",
+      "まで",
+      "の",
+      "道[みち]",
+      "も",
+      [
+       "しらべました",
+       "しらべる"
+      ],
+      "。",
+      "これ",
+      "で",
+      [
+       "だいじょうぶな",
+       "だいじょうぶ"
+      ],
+      "はず",
+      "でした",
+      "。"
+     ],
+     "hu": "Tavaly ősszel Miszaki egyedül elutazott. Egy régi templomot akart megnézni a hegyek között. Megnézte a vonat indulását és a templomhoz vezető utat is. Elvileg mindennek rendben kellett volna lennie."
+    },
+    {
+     "id": "p2",
+     "w": [
+      "朝[あさ]",
+      "、",
+      "電車[でんしゃ]",
+      "に",
+      [
+       "のって",
+       "のる"
+      ],
+      "、",
+      "すぐに",
+      [
+       "ねてしまいました",
+       "ねる"
+      ],
+      "。",
+      "起[お]きる",
+      "と",
+      "、",
+      "まど",
+      "から",
+      "海[うみ]",
+      "が",
+      [
+       "見[み]えました",
+       "みえる"
+      ],
+      "。",
+      "「",
+      "おかしい",
+      "な",
+      "。",
+      "山[やま]",
+      "へ",
+      "行[い]く",
+      "はず",
+      "な",
+      "のに",
+      "、",
+      "どうして",
+      "海[うみ]",
+      "が",
+      "見[み]える",
+      "の",
+      "かな",
+      "。",
+      "」"
+     ],
+     "hu": "Reggel felszállt a vonatra, és hamar elaludt. Amikor felébredt, az ablakból a tenger látszott. „Furcsa. A hegyekbe kellene mennem, akkor miért látom a tengert?”"
+    },
+    {
+     "id": "p3",
+     "w": [
+      "はんたい",
+      "ほうこう",
+      "の",
+      "電車[でんしゃ]",
+      "に",
+      [
+       "のってしまった",
+       "のる"
+      ],
+      "の",
+      "です",
+      "。",
+      [
+       "しらべよう",
+       "しらべる"
+      ],
+      "と",
+      [
+       "しました",
+       "する"
+      ],
+      "が",
+      "、",
+      "スマホ",
+      "の",
+      "でんち",
+      "が",
+      [
+       "切[き]れていました",
+       "きれる"
+      ],
+      "。",
+      "つぎ",
+      "の",
+      "駅[えき]",
+      "で",
+      "おりる",
+      "と",
+      "、",
+      "そこ",
+      "は",
+      "名前[なまえ]",
+      "も",
+      [
+       "知[し]らない",
+       "しる"
+      ],
+      "小[ちい]さい",
+      "町[まち]",
+      "でした",
+      "。",
+      "もどる",
+      "電車[でんしゃ]",
+      "は",
+      "、",
+      "夜[よる]",
+      "まで",
+      [
+       "ありませんでした",
+       "ある"
+      ],
+      "。"
+     ],
+     "hu": "Az ellenkező irányba tartó vonatra szállt fel. Utána akart nézni, hol van, de a telefonja lemerült. A következő állomáson leszállt egy kisvárosban, amelynek a nevét sem ismerte. Visszafelé csak este ment vonat."
+    },
+    {
+     "id": "p4",
+     "w": [
+      "駅[えき]",
+      "の",
+      "前[まえ]",
+      "に",
+      "、",
+      "小[ちい]さい",
+      "食堂[しょくどう]",
+      "が",
+      [
+       "ありました",
+       "ある"
+      ],
+      "。",
+      "店[みせ]",
+      "の",
+      "人[ひと]",
+      "は",
+      "、",
+      "みさき",
+      "さん",
+      "の",
+      "話[はなし]",
+      "を",
+      [
+       "聞[き]いて",
+       "きく"
+      ],
+      "、",
+      [
+       "言[い]いました",
+       "いう"
+      ],
+      "。",
+      "「",
+      "それ",
+      "は",
+      "たいへん",
+      "でした",
+      "ね",
+      "。",
+      "でも",
+      "、",
+      "天気[てんき]",
+      "が",
+      [
+       "よければ",
+       "よい"
+      ],
+      "、",
+      "夕方[ゆうがた]",
+      "の",
+      "海[うみ]",
+      "は",
+      "きれい",
+      "です",
+      "よ",
+      "。",
+      "」",
+      "そして",
+      "、",
+      "あたたかい",
+      "魚[さかな]",
+      "の",
+      "スープ",
+      "を",
+      [
+       "作[つく]ってくれました",
+       "つくる"
+      ],
+      "。"
+     ],
+     "hu": "Az állomás előtt volt egy kis étkezde. Az ott dolgozó meghallgatta Miszakit, és azt mondta: „Hát ez nem volt könnyű. De ha jó az idő, késő délután szép a tenger.” Aztán meleg hallevest készített neki."
+    },
+    {
+     "id": "p5",
+     "w": [
+      "夕方[ゆうがた]",
+      "、",
+      "みさき",
+      "さん",
+      "は",
+      "海[うみ]",
+      "まで",
+      [
+       "歩[ある]きました",
+       "あるく"
+      ],
+      "。",
+      "空[そら]",
+      "も",
+      "海[うみ]",
+      "も",
+      "、",
+      "だんだん",
+      [
+       "赤[あか]く",
+       "あかい"
+      ],
+      [
+       "なりました",
+       "なる"
+      ],
+      "。",
+      "おてら",
+      "は",
+      [
+       "見[み]られなかった",
+       "みる"
+      ],
+      "のに",
+      "、",
+      "とても",
+      [
+       "うれしく",
+       "うれしい"
+      ],
+      [
+       "なりました",
+       "なる"
+      ],
+      "。",
+      "写真[しゃしん]",
+      "は",
+      [
+       "とれませんでした",
+       "とる"
+      ],
+      "が",
+      "、",
+      "ずっと",
+      [
+       "わすれない",
+       "わすれる"
+      ],
+      "と",
+      [
+       "思[おも]いました",
+       "おもう"
+      ],
+      "。"
+     ],
+     "hu": "Késő délután Miszaki lesétált a tengerhez. Az ég is, a tenger is lassan vörösre váltott. A templomot nem látta, mégis nagyon boldog lett. Fényképezni nem tudott, de úgy érezte, ezt sosem felejti el."
+    },
+    {
+     "id": "p6",
+     "w": [
+      "今[いま]",
+      "で",
+      "も",
+      "、",
+      [
+       "旅行[りょこう]",
+       "りょこうする"
+      ],
+      "の",
+      "話[はなし]",
+      "に",
+      "なる",
+      "と",
+      "、",
+      "みさき",
+      "さん",
+      "は",
+      "いつも",
+      "その",
+      "町[まち]",
+      "の",
+      "話[はなし]",
+      "を",
+      [
+       "します",
+       "する"
+      ],
+      "。",
+      "「",
+      "電車[でんしゃ]",
+      "を",
+      [
+       "まちがえなければ",
+       "まちがえる"
+      ],
+      "、",
+      "あの",
+      "海[うみ]",
+      "は",
+      [
+       "見[み]られなかった",
+       "みる"
+      ],
+      "でしょう",
+      "。",
+      "」"
+     ],
+     "hu": "Ha utazásról esik szó, Miszaki még ma is mindig arról a városról mesél. „Ha nem tévesztem el a vonatot, azt a tengert nem láttam volna.”"
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "みさき": "Miszaki (női név)",
+  "はず": "elvileg így kell lennie",
+  "ほうこう": "irány; はんたいほうこう: ellenkező irány",
+  "今": "most"
+ },
+ "names": [
+  "みさき"
+ ],
+ "vocab": {
+  "words": {
+   "きょねん": {
+    "l": 5,
+    "hu": "múlt év, tavaly"
+   },
+   "あき": {
+    "l": 8,
+    "hu": "ősz"
+   },
+   "りょこうする": {
+    "l": 9,
+    "hu": "utazik"
+   },
+   "やま": {
+    "l": 5,
+    "hu": "hegy"
+   },
+   "なか": {
+    "l": 3,
+    "hu": "bent, belül"
+   },
+   "ふるい": {
+    "l": 8,
+    "hu": "régi"
+   },
+   "おてら": {
+    "l": 8,
+    "hu": "buddhista templom"
+   },
+   "みる": {
+    "l": 6,
+    "hu": "néz, lát"
+   },
+   "いく": {
+    "l": 5,
+    "hu": "megy"
+   },
+   "つもり": {
+    "l": 14,
+    "hu": "szándék (～するつもり: szándékozik)"
+   },
+   "でんしゃ": {
+    "l": 5,
+    "hu": "(villany)vonat"
+   },
+   "じかん": {
+    "l": 6,
+    "hu": "idő"
+   },
+   "みち": {
+    "l": 3,
+    "hu": "út, utca"
+   },
+   "しらべる": {
+    "l": 17,
+    "hu": "utánanéz, megvizsgál"
+   },
+   "これ": {
+    "l": 2,
+    "hu": "ez"
+   },
+   "だいじょうぶ": {
+    "l": 7,
+    "hu": "rendben lévő"
+   },
+   "あさ": {
+    "l": 4,
+    "hu": "reggel"
+   },
+   "のる": {
+    "l": 7,
+    "hu": "felszáll (járműre)"
+   },
+   "すぐに": {
+    "l": 24,
+    "hu": "rögtön, azonnal"
+   },
+   "ねる": {
+    "l": 6,
+    "hu": "alszik, lefekszik"
+   },
+   "おきる": {
+    "l": 6,
+    "hu": "felébred, felkel"
+   },
+   "まど": {
+    "l": 2,
+    "hu": "ablak"
+   },
+   "うみ": {
+    "l": 10,
+    "hu": "tenger"
+   },
+   "みえる": {
+    "l": 31,
+    "hu": "látszik"
+   },
+   "おかしい": {
+    "hu": "furcsa; nevetséges"
+   },
+   "どうして": {
+    "l": 7,
+    "hu": "miért?"
+   },
+   "はんたい": {
+    "l": 33,
+    "hu": "ellenkező, ellentétes"
+   },
+   "する": {
+    "l": 6,
+    "hu": "csinál, tesz"
+   },
+   "スマホ": {
+    "hu": "okostelefon / telefon"
+   },
+   "でんち": {
+    "hu": "elem / akkumulátor"
+   },
+   "つぎ": {
+    "l": 21,
+    "hu": "következő"
+   },
+   "えき": {
+    "l": 3,
+    "hu": "állomás, pályaudvar"
+   },
+   "おりる": {
+    "l": 8,
+    "hu": "leszáll, lemegy"
+   },
+   "そこ": {
+    "l": 2,
+    "hu": "ott"
+   },
+   "なまえ": {
+    "l": 1,
+    "hu": "név"
+   },
+   "しる": {
+    "l": 7,
+    "hu": "tud, ismer"
+   },
+   "ちいさい": {
+    "l": 8,
+    "hu": "kicsi"
+   },
+   "まち": {
+    "l": 8,
+    "hu": "város"
+   },
+   "よる": {
+    "l": 4,
+    "hu": "este, éjjel"
+   },
+   "ある": {
+    "l": 3,
+    "hu": "van, létezik (tárgy, növény)"
+   },
+   "まえ": {
+    "l": 3,
+    "hu": "előtt"
+   },
+   "しょくどう": {
+    "hu": "étkezde, menza"
+   },
+   "ひと": {
+    "l": 3,
+    "hu": "ember"
+   },
+   "はなし": {
+    "l": 12,
+    "hu": "beszélgetés, beszéd, történet"
+   },
+   "きく": {
+    "l": 6,
+    "hu": "hallgat, hall, kérdez"
+   },
+   "いう": {
+    "l": 17,
+    "hu": "mond"
+   },
+   "それ": {
+    "l": 2,
+    "hu": "az"
+   },
+   "たいへん": {
+    "l": 11,
+    "hu": "nehéz, szörnyű"
+   },
+   "でも": {
+    "l": 4,
+    "hu": "de, viszont"
+   },
+   "てんき": {
+    "l": 8,
+    "hu": "időjárás"
+   },
+   "よい": {
+    "l": 6,
+    "hu": "jó"
+   },
+   "ゆうがた": {
+    "l": 6,
+    "hu": "késő délután, alkony"
+   },
+   "きれい": {
+    "l": 8,
+    "hu": "szép, tiszta"
+   },
+   "そして": {
+    "l": 6,
+    "hu": "és"
+   },
+   "あたたかい": {
+    "l": 8,
+    "hu": "meleg"
+   },
+   "さかな": {
+    "l": 3,
+    "hu": "hal"
+   },
+   "スープ": {
+    "hu": "leves"
+   },
+   "つくる": {
+    "l": 6,
+    "hu": "készít, gyárt"
+   },
+   "あるく": {
+    "l": 19,
+    "hu": "gyalogol, sétál"
+   },
+   "そら": {
+    "l": 18,
+    "hu": "égbolt"
+   },
+   "だんだん": {
+    "l": 24,
+    "hu": "fokozatosan, lassan"
+   },
+   "あかい": {
+    "l": 8,
+    "hu": "piros"
+   },
+   "なる": {
+    "l": 18,
+    "hu": "válik vmivé, lesz"
+   },
+   "とても": {
+    "l": 7,
+    "hu": "nagyon"
+   },
+   "うれしい": {
+    "l": 14,
+    "hu": "boldog, örül vminek"
+   },
+   "しゃしん": {
+    "l": 1,
+    "hu": "fénykép"
+   },
+   "ずっと": {
+    "l": 12,
+    "hu": "végig, egyfolytában"
+   },
+   "わすれる": {
+    "l": 11,
+    "hu": "elfelejt"
+   },
+   "おもう": {
+    "l": 14,
+    "hu": "gondol, vél"
+   },
+   "いつも": {
+    "l": 5,
+    "hu": "mindig"
+   },
+   "その": {
+    "l": 2,
+    "hu": "az a..."
+   },
+   "まちがえる": {
+    "l": 15,
+    "hu": "eltéveszt, elhibáz"
+   },
+   "あの": {
+    "l": 2,
+    "hu": "(am)az a..."
+   }
+  },
+  "senses": {
+   "*": {
+    "ひとり": {
+     "l": 3,
+     "hu": "egy ember",
+     "here": "egyedül (一人で)"
+    },
+    "でかける": {
+     "l": 9,
+     "hu": "elmegy (otthonról)",
+     "here": "elindul (utazni)"
+    },
+    "きれる": {
+     "l": 31,
+     "hu": "elszakad",
+     "here": "でんちがきれる: lemerül"
+    },
+    "もどる": {
+     "l": 17,
+     "hu": "visszatér"
+    },
+    "みせ": {
+     "l": 3,
+     "hu": "üzlet",
+     "here": "az étkezde"
+    },
+    "とる": {
+     "l": 7,
+     "hu": "fényképet készít"
+    }
+   }
+  },
+  "linked": [
+   "ほうこう"
+  ]
+ },
+ "notes": {
+  "c1/p2": [
+   {
+    "title": "～はずなのに: elvileg így volna, mégsem így van",
+    "text": "A はずです azt mondja, minek kellene lennie a beszélő tudása szerint. A なのに ehhez a meglepő valóságot kapcsolja: a hegyekbe kellene mennie, mégis a tenger látszik. Az első bekezdés végén a はずでした is ezt vetíti előre: elvileg mindennek rendben kellett volna lennie.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "l25",
+      "point": 1,
+      "title": "～はずです"
+     },
+     {
+      "role": "kapcsolodo",
+      "unit": "l30",
+      "point": 0,
+      "title": "～のに"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "バスは三時[さんじ]に来[く]るはずでしたが、まだ来[き]ません。",
+      "hu": "A busznak háromkor kellett volna jönnie, de még nincs itt.",
+      "src": {
+       "unit": "l25",
+       "point": 1,
+       "i": 5
+      }
+     }
+    ]
+   }
+  ],
+  "c1/p3": [
+   {
+    "title": "～ようとしましたが: megpróbálta volna, de nem ment",
+    "text": "A しらべよう a しらべる szándékot kifejező alakja. A ようとしました azt jelenti: hozzáfogott, vagy épp készült rá. Utána a が az akadályt vezeti be: lemerült a telefon.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "l45",
+      "point": 0,
+      "title": "～ようとします"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "窓[まど]を開[あ]けようとしましたが、開[あ]きませんでした。",
+      "hu": "Megpróbáltam kinyitni az ablakot, de nem nyílt.",
+      "src": {
+       "unit": "l45",
+       "point": 0,
+       "i": 1
+      }
+     }
+    ]
+   }
+  ],
+  "c1/p6": [
+   {
+    "title": "～ば: ha így van, illetve ha nem így lett volna",
+    "text": "A まちがえる tagadó alakjából まちがえなければ lesz: ha nem tévesztem el. A mondat végén álló 見[み]られなかったでしょう megmutatja, hogy ez csak elképzelt eset: valójában eltévesztette, ezért látta a tengert. A negyedik bekezdésben a よければ valódi feltétel: ha jó az idő.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "l28",
+      "point": 0,
+      "title": "～ば"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "天気[てんき]がよければ、散歩[さんぽ]します。",
+      "hu": "Ha jó az idő, sétálok.",
+      "src": {
+       "unit": "l28",
+       "point": 0,
+       "i": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "questions": {
+  "c1": [
+   {
+    "p": "p1",
+    "q": "Mi volt Miszaki eredeti terve?",
+    "a": [
+     "Megnézni egy régi templomot a hegyekben.",
+     "Halat enni egy tengerparti étkezdében.",
+     "Meglátogatni egy ismerősét egy tengerparti kisvárosban."
+    ],
+    "why": "A つもりでした a tervet mondja ki: 「山[やま]の中[なか]の古[ふる]いおてらを見[み]に行[い]くつもりでした」, vagyis egy hegyek közti régi templomot akart megnézni."
+   },
+   {
+    "p": "p2",
+    "to": "p3",
+    "q": "Miből derült ki, hogy valami nincs rendben?",
+    "a": [
+     "Az ablakból a tenger látszott.",
+     "A kalauz szólt, hogy rossz a jegye.",
+     "A vonat nem állt meg a templomnál."
+    ],
+    "why": "Ébredés után 「まどから海[うみ]が見[み]えました」: a tenger látszott, pedig a hegyek felé kellett volna mennie. A következő bekezdés mondja ki az okot: rossz irányba tartó vonatra szállt."
+   },
+   {
+    "p": "p3",
+    "q": "Miért nem tudott utánanézni a telefonján, hogy hol van?",
+    "a": [
+     "Lemerült a telefon.",
+     "Otthon felejtette a telefont.",
+     "Nem volt térerő."
+    ],
+    "why": "A が után áll az akadály: 「スマホのでんちが切[き]れていました」, vagyis a telefon le volt merülve."
+   },
+   {
+    "p": "p4",
+    "q": "Mit mondott az étkezde dolgozója a tengerről?",
+    "a": [
+     "Jó időben késő délután szép.",
+     "Estefelé veszélyes a parton sétálni.",
+     "Túl messze van ahhoz, hogy gyalog menjen."
+    ],
+    "why": "Ezt mondta: 「天気[てんき]がよければ、夕方[ゆうがた]の海[うみ]はきれいですよ」. A よければ a feltétel: ha jó az idő."
+   },
+   {
+    "p": "p6",
+    "q": "Mit mond ma Miszaki arról, hogy rossz vonatra szállt?",
+    "a": [
+     "A tévedés nélkül nem láthatta volna azt a tengert.",
+     "Jobban fel kellett volna készülnie az útra.",
+     "Kár, hogy azóta sem jutott el a templomhoz."
+    ],
+    "why": "Az utolsó mondat két fele együtt adja a választ: 「電車[でんしゃ]をまちがえなければ」, vagyis ha nem téveszti el a vonatot, 「あの海[うみ]は見[み]られなかったでしょう」, vagyis azt a tengert nem láthatta volna."
+   }
+  ]
+ }
+}

@@ -7,7 +7,8 @@ A bemutató a [README](../README.md)-ben van. Termék- és design-kontextus: [PR
 Készül, az app még nem használja: az N3 próbavizsga. A specifikációja és az adat-audit: [N3-PROBAVIZSGA.md](N3-PROBAVIZSGA.md),
 a kérdések átnézése: [N3-ATNEZES-A.md](N3-ATNEZES-A.md) (szókincs), [N3-ATNEZES-B.md](N3-ATNEZES-B.md) (nyelvtan),
 [N3-ATNEZES-C.md](N3-ATNEZES-C.md) (olvasás).
-Folyamatban, a fejlesztői ágon: az Olvasmányok bővítése és a személyes szókincsfedettség: [OLVASMANYOK-2.md](OLVASMANYOK-2.md).
+A fejlesztői ágon, kiadás előtt: az Olvasmányok bővítése és a személyes szókincsfedettség: [OLVASMANYOK-2.md](OLVASMANYOK-2.md), a
+megvalósítása: [OLVASMANYOK-INTEGRACIO.md](OLVASMANYOK-INTEGRACIO.md).
 
 ## Futtatás helyben
 
@@ -217,8 +218,8 @@ ide is kerüljön egy lépés.
 | `sw.js` | service worker (offline gyorsítótár) |
 | `kanjivg/n5.json` … `n1.json` | a kandzsik vonássorrendje (KanjiVG), JLPT-szintenként; a `tools/build-kanjivg.mjs` állítja elő |
 | `kanjivg/kana.json` | V13.140: a kanák vonássorrendje (KanjiVG r20250816): a 142 egyjegyű hiragana és katakana, és az összevont hangok kis ゃゅょ / ャュョ jele (46 KB); a `tools/build-kana-strokes.mjs` állítja elő |
-| `js/reading/` | V13.176: az Olvasmányok terület: a megjelenítés tiszta függvényei (`text.js`: kandzsi és kana nézet, a kana tagolása, terjedelem), a haladás és a beállítások ellenőrzött olvasása és mentése (`store.js`), a könyvtár, az olvasó és a statisztika (`views.js`); V13.177: a szólap és a Szavak lista (`words.js`), a szövegértési kérdések (`quiz.js`) |
-| `reading-src/*.txt`, `reading/<id>.json`, `reading_index.js` | V13.176: az olvasmányok jegyzet-forrása (szerkesztendő), a belőle generált szövegek (az olvasó tölti le) és az indexük (indításkor töltődik, `READING_INDEX`); a `tools/build-reading.mjs` állítja elő, a szintek ellenőrzése a `tools/reading-lib.mjs`; V13.177: a `reading-src/extra/*.txt` kiegészítő réteg (jelentésválasztás, nyelvtani megjegyzések, kérdések) |
+| `js/reading/` | V13.176: az Olvasmányok terület: a megjelenítés tiszta függvényei (`text.js`: kandzsi és kana nézet, a kana tagolása, terjedelem), a haladás és a beállítások ellenőrzött olvasása és mentése (`store.js`), a könyvtár, az olvasó és a statisztika (`views.js`); V13.177: a szólap és a Szavak lista (`words.js`), a szövegértési kérdések (`quiz.js`); Olvasmányok 2.0: az ismert szavak aránya és a jelölendő szavak (`coverage.js`, csak olvas), a japán szövegrészek HTML-je, furiganával (`ja-html.js`) |
+| `reading-src/*.txt`, `reading/<id>.json`, `reading_index.js` | V13.176: az olvasmányok jegyzet-forrása (szerkesztendő), a belőle generált szövegek (az olvasó tölti le) és az indexük (indításkor töltődik, `READING_INDEX`, Olvasmányok 2.0: mellette a szövegek szólistája, `READING_WORDS`); a `tools/build-reading.mjs` állítja elő, a szintek ellenőrzése a `tools/reading-lib.mjs`; V13.177: a `reading-src/extra/*.txt` kiegészítő réteg (jelentésválasztás, nyelvtani megjegyzések, kérdések) |
 | `js/features/strokes.js` | vonássorrend a tanuló / ismétlő kártya hátoldalán (lusta betöltés, rajzolás, újrajátszás) |
 | `word_notes.js` | a japán szavak kézzel írt tudnivalói (`WORD_NOTES`, kana szerint: `pos`, `use`, `watch`, `rel`), klasszikus script, mind a 48 Dekiru-leckéhez (1. könyv: 1–24., 2. könyv: 25–48., tíz adagban) és az alapszótár szavaihoz, az N3 szókincshez témakörönként (1–2. adag: az összes ige, 3. adag: a melléknevek, 4. adag: a határozószók és kötőszók, 5. adag: a jövevényszavak, 6. adag: munka és gondolkodás, 7. adag: tárgyak és iskola, 8. adag: társadalom, gazdaság, kommunikáció, 9. adag: természet, időjárás, állatok, idő, 10. adag: ételek, egészség, testrészek, 11. adag: érzelmek, kapcsolatok, emberek, kultúra, 12. adag: helyek, közlekedés, utazás, irányok, 13. adag: mindennapi élet, bolt, szórakozás, sport, udvariasság, színek és a maradék; ezzel az N3 szókincs teljes); a `tests/word-notes.test.js` ellenőrzi |
 | `js/features/word-info.js` | szómagyarázat: „i” gomb a kártyák hátoldalán, a Figyelj sor, a hibás válasz utáni magyarázat és az alulról nyíló lap (`openWordInfo`) |
@@ -524,10 +525,10 @@ mérő `#re-count`, a hibák címe, a gombok). A Kezdőlap, a Modulok kártyája
 
 ### Olvasmányok (V13.176)
 
-A bővítés (18 szöveg, N3 szint, személyes szókincsfedettség) terve és állása: `docs/OLVASMANYOK-2.md`. A fejlesztői ágon
-készül, az app még nem használja: az új szövegek az `olvasmanyok-2/src/` mappában, a könyvtáron kívül vannak, a
-szó és a kártya összekötése (`tools/reading-cards.mjs`) és a fedettség (`tools/vocab-coverage.mjs`) eszközként és
-tesztekkel él.
+A bővítés (N3 szint, személyes szókincsfedettség, új szövegek) terve és állása: `docs/OLVASMANYOK-2.md`, a tanulói
+integráció: `docs/OLVASMANYOK-INTEGRACIO.md`; lásd lent az Olvasmányok 2.0 részt. A könyvtárban 15 szöveg van: a hat
+lektorált és kilenc új (három N4, hat N3), ez utóbbiak lektorálatlanok. A három új N5-ös szöveg az `olvasmanyok-2/src/`
+mappában, a könyvtáron kívül várja a végleges tartalmi jóváhagyást.
 
 A japán nyelv hatodik területe (`MODES` nem tartalmazza, a `LANG_AREAS.japanese` igen; a fejlécben „Olvasás”, a
 terület oldalán „Olvasmányok”). Olvasmányok módban (`body.mode-reading`) a Kezdőlap a könyvtár (`#reading-home`), a
@@ -563,8 +564,9 @@ partikula és a segédszó a szóhoz tapad, írásjel és idézőjel mellett nin
 
 **Tárolás.** A haladás a japán `globalStats.reading`-ben (a felhővel szinkronizál, a konzisztenciát, a napi penzumot és
 a naplót nem érinti): `{ v: 1, texts: { id: { s: 'progress' | 'done', c, p, t, d?, n } }, last }`. A beállítások a
-`practiceOptions.reading`-ben (`script` kanji / kana, alapból kanji; `tr` a fordítás mindenhol; `level` all / N5 / N4;
-V13.177-től `tip`: a szóra koppintás tippjét már bezárta), nem szinkronizált. A kérdések eredménye (V13.177) a szöveg
+`practiceOptions.reading`-ben (`script` kanji / kana, alapból kanji; `tr` a fordítás mindenhol; `level` all / N5 / N4 / N3;
+V13.177-től `tip`: a szóra koppintás tippjét már bezárta; Olvasmányok 2.0: `mark`, az ismeretlen szavak jelölése, alapból
+ki), nem szinkronizált. A kérdések eredménye (V13.177) a szöveg
 `q` mezőjében, lásd lent. Olvasáskor minden ellenőrzött: ismeretlen szöveg nem jelenik meg, de nem törlődik; ismeretlen
 fejezetnél a szöveg, ismeretlen bekezdésnél a fejezet eleje jön; hibás nap, szám vagy állapot helyett az alapérték; a
 sérült `reading` objektum helyett üres. A mentett mód (`lastMode`) is ellenőrzött: csak ismert mód, különben angol. A
@@ -572,7 +574,7 @@ pozíció fejezetváltáskor, görgetés után (1 mp), a lap elhagyásakor és k
 befejezett marad, újranyitva az elejéről indul.
 
 **Offline.** A `reading_index.js` és a `js/reading/` az előtöltésben; a szövegek a leckék cache-first tárába
-(`COURSE_CACHE`) kerülnek a pontos URL-lel (`?v=h`). Online a könyvtár első megnyitása után mind a hat szöveg a
+(`COURSE_CACHE`) kerülnek a pontos URL-lel (`?v=h`). Online a könyvtár első megnyitása után minden szöveg a
 háttérben letöltődik; a még le nem töltött szöveg offline üzenetet és vissza gombot ad. Teszt:
 `tests/reading-text.test.js` (a kana tagolás 16 esete), `tests/reading-data.test.js` (ellenőrzés, frissesség, a
 jóváhagyott szövegek kivonata, a 13 + 3 mutációs eset), `tests/reading-area.test.js`; böngészőben a 3f csoport, offline
@@ -655,11 +657,35 @@ JSON-jában, így offline is megvannak. Teszt: `tests/reading-data.test.js` (a r
 `tests/reading-interactive.test.js` (szólap, Szavak, Nyelvtan, tipp, bezárás), `tests/reading-quiz.test.js` (kérdések,
 mentés, ellenőrzés, könyvtár, Statisztika), `tests/reading-focus.test.js` (a fókuszlista teljes útja: olvasó, mentés,
 Szókincs, gyakorlókártya, újratöltés), `tests/reading-cloud.test.js` (a jelölés és az eredmény a felhőn át két eszköz
-között); böngészőben a 3g csoport, offline a 4. kör. Az Olvasmányok 2.0 tizenkét, még kiadatlan szövege (`olvasmanyok-2/src/`, három
-N5, három N4 és hat N3): `tests/reading-n5-new.test.js`, `tests/reading-n4-new.test.js`, `tests/reading-n3-new.test.js`, együtt
-`tests/reading-audit.test.js` (a `docs/OLVASMANYOK-AUDIT.md` táblái a forrásból), böngészőben
-és offline a 3i csoport (külön helyi szerverrel, a könyvtárat a próba bővíti; minden fejezet, a beszélők és a szövegbeli
-kérdések is). Az ellenőrző N3-as szabályai: `docs/OLVASMANYOK-2.md` 6. pont, tesztjei a `tests/reading-format2.test.js`-ben.
+között); böngészőben a 3g csoport, offline a 4. kör.
+
+### Olvasmányok 2.0 (a fejlesztői ágon, kiadás előtt)
+
+**Szövegek.** Az új szövegek forrása `@format 2` sorral jelzi az új formátumot (témakör, eredet, lektoráltság, nevek,
+nyelvtani elemek, szókártya-döntések, állandó furigana, válaszmagyarázat): `docs/OLVASMANYOK-2.md` 6. pont. A hat lektorált
+szöveg forrása, JSON-ja és indexsora betűre változatlan. Új szöveg előbb az `olvasmanyok-2/src/`-be kerül, onnan a
+`node tools/build-reading.mjs --check olvasmanyok-2/src` ellenőrzi; jóváhagyás után `git mv` a `reading-src/`-be, és
+`node tools/build-reading.mjs`.
+
+**Szólista az indexben.** A `READING_WORDS` szövegenként a számolandó szavakat adja, előfordulás szerint: `w` a szókártya
+kanája, `g` a kártya nélküli vagy más szóéval ütköző szó (今, 日), amely sosem lehet ismert. A tulajdonnév, a szám, a partikula és a
+nyelvtani elem egyikben sincs, a ragozott alak a szótári alakjával szerepel. A szó és a kártya összekötését egyedül a build végzi
+(`tools/reading-cards.mjs`), az app nem találgat.
+
+**Fedettség** (`js/reading/coverage.js`). `textCoverage(id, cards)` a könyvtárnak és a fejlécnek, `unknownWords(id, cards)` a
+jelölésnek, ugyanabból a listából; a megtanultságot az `isLearnedWord` dönti el. Megnyitáskor számol, semmit nem ír, nem tárol és
+nem szinkronizál. Egyezése a `tools/vocab-coverage.mjs`-sel teszttel védett.
+
+**Lektorálatlan.** Egyetlen forrása a szöveg `@review` sora (az indexben `review: 'none'`). Lektorálás után ezt az egy sort kell
+átírni és újraépíteni; a hat régi szövegben nincs ilyen mező.
+
+**Tesztek.** `tests/reading-n4-new.test.js`, `tests/reading-n3-new.test.js` (a könyvtár kilenc új szövege: ujjlenyomat,
+szókártyák, fedettség, megjelenítés), `tests/reading-n5-new.test.js` (a három be nem kötött: nincsenek a könyvtárban),
+`tests/reading-audit.test.js` (a `docs/OLVASMANYOK-AUDIT.md` táblái a forrásból), `tests/reading-format2.test.js` (az ellenőrző
+szabályai), `tests/reading-library.test.js` (a könyvtár képernyője), `tests/reading-library-coverage.test.js` (az app fedettsége az
+eszközével és egy külön számlálással összevetve), `tests/reading-reader-head.test.js` (fejléc, jelölés),
+`tests/reading-ruby.test.js` (furigana, válaszmagyarázat); böngészőben a 3i (minden új szöveg teljes végigolvasása és valódi
+offline próba) és a 3j csoport (könyvtár, fejléc, jelölés, kontraszt; mobil és asztali külön), offline a 4. kör.
 
 ### Kiadás
 

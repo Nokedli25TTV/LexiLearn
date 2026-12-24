@@ -1,5 +1,6 @@
-// Olvasmányok 2.0, integráció: a könyvtár képernyője (renderReadingHome) a teljes appban, a hat megjelent és a tizenkét
-// új szöveggel (az olvasmanyok-2/src még be nem kötött szövegei az index végére kerülnek).
+// Olvasmányok 2.0, integráció: a könyvtár képernyője (renderReadingHome) a teljes appban, mind a tizennyolc szöveggel: a
+// könyvtár tizenöt szövege és a három még be nem kötött N5-ös (olvasmanyok-2/src, az index végére fűzve). A valódi,
+// tizenöt szöveges könyvtár: tests/reading-area.test.js.
 //  - szintcsoportok a szövegek számával, szintszűrő, alcím; a szöveghez nem kötött mentett szint Mind;
 //  - a sorban a műfaj és a becsült idő, az ismert szavak aránya (csak ha van megtanult szó) és a Lektorálatlan jelölés;
 //  - a Lektorálatlan pontosan a review: none szövegeken áll, a hat lektorált szövegen soha;
@@ -94,7 +95,7 @@ it('a sor: műfaj, fejezetszám és becsült idő; a szint és a szószám nincs
 
 it('Lektorálatlan: pontosan a tizenkét új szöveg sorában, a hat lektorált szövegében soha; a jelölés az adatból jön', () => {
   const marked = rows().filter(r => r.querySelector('.rd-unrev')).map(r => r.dataset.text);
-  expect(marked).toEqual(INDEX.filter(m => m.review === 'none').map(m => m.id));
+  expect([...marked].sort()).toEqual(INDEX.filter(m => m.review === 'none').map(m => m.id).sort()); // a sorok szintenként állnak, az index a források sorrendjében
   expect(marked.length).toBe(12);
   expect(marked.filter(id => OLD.includes(id))).toEqual([]);
   expect(INDEX.filter(m => !OLD.includes(m.id)).every(m => m.review === 'none')).toBe(true);

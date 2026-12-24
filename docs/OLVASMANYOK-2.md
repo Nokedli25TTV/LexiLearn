@@ -1,14 +1,15 @@
 # Olvasmányok 2.0: audit, tartalmi backlog és specifikáció
 
-**Állapot (2026-12-23):** a tartalmi irány és a D1–D5 döntés jóváhagyva (8. pont). A 2. fázis mindhárom adagja elkészült a
-fejlesztői ágon: az ellenőrző bővítése, három N5-ös, három N4-es és hat N3-as szöveg. Mind a 12 szöveg lektorálatlan, az app
-könyvtárában még nincsenek benne. Átnézési jegyzőkönyvek: [OLVASMANYOK-ATNEZES-N5.md](OLVASMANYOK-ATNEZES-N5.md),
+**Állapot (2026-12-24):** a tartalmi irány és a D1–D5 döntés jóváhagyva (8. pont). A 2. fázis mindhárom adagja elkészült a
+fejlesztői ágon: az ellenőrző bővítése, három N5-ös, három N4-es és hat N3-as szöveg. A 3–5. fázis (tanulói integráció) a
+felhasználó 2026-12-24-i jóváhagyásával elkészült: a kilenc N4-es és N3-as szöveg a könyvtárban van (15 szöveg), a három N5-ös
+nincs. Kiadás nem történt, arról külön döntés kell. Mind a 12 új szöveg lektorálatlan. Átnézési jegyzőkönyvek: [OLVASMANYOK-ATNEZES-N5.md](OLVASMANYOK-ATNEZES-N5.md),
 [OLVASMANYOK-ATNEZES-N4.md](OLVASMANYOK-ATNEZES-N4.md), [OLVASMANYOK-ATNEZES-N3.md](OLVASMANYOK-ATNEZES-N3.md). Az N5-ös szövegek
 technikai része elfogadva, két hibájuk 2026-12-24-én javítva ([OLVASMANYOK-N5-JAVITAS.md](OLVASMANYOK-N5-JAVITAS.md)), a végleges
 tartalmi jóváhagyásuk nyitott. Az N4-es adag fejlesztési szinten elfogadva, négy kért
 pontosítással (a jegyzőkönyvben). A lektorálás mind a 12-nél hátravan, de a fejlesztés nem vár rá. A 12 szöveg összesített
-ellenőrzése és a nyitott pontok: [OLVASMANYOK-AUDIT.md](OLVASMANYOK-AUDIT.md). A 3–5. fázis technikai terve, végrehajtás
-nélkül: [OLVASMANYOK-INTEGRACIO.md](OLVASMANYOK-INTEGRACIO.md).
+ellenőrzése és a nyitott pontok: [OLVASMANYOK-AUDIT.md](OLVASMANYOK-AUDIT.md). A 3–5. fázis technikai terve és a
+megvalósítása: [OLVASMANYOK-INTEGRACIO.md](OLVASMANYOK-INTEGRACIO.md).
 
 Készült: 2026-12-23, a fejlesztői ág `5be0d47` állapotán. A `main` (`162edd9`) változatlan. Az 1–5. pont az akkori felmérés és terv:
 az app kódja, a megjelent szövegek, a leckék és az adatfájlok nem változtak.
@@ -199,7 +200,8 @@ Elkészült, lektorálatlan ([jegyzőkönyv](OLVASMANYOK-ATNEZES-N3.md)). Az al�
 
 ## 6. Mit tartalmaz egy új szöveg
 
-Az új szövegek forrása az `olvasmanyok-2/src/` mappában készül (a megjelent hattól külön), és `@format 2` sorral jelzi az
+Az új szövegek forrása az `olvasmanyok-2/src/` mappában készül (a könyvtártól külön, jóváhagyás után onnan kerül a
+`reading-src/`-be), és `@format 2` sorral jelzi az
 új formátumot. A régi hat fájl betűre változatlan, rájuk a régi szabály érvényes. Ellenőrzés írás nélkül:
 `node tools/build-reading.mjs --check olvasmanyok-2/src`, a szavak és a kártyák:
 `node tools/reading-cards.mjs olvasmanyok-2/src`.
@@ -313,7 +315,7 @@ százalékot lefelé kerekítjük, hogy a 100% tényleg mindent jelentsen.
 | Szavanként tanulva egyik mutató sem csökken, és minden új szó pontosan az előfordulásaival növel | ugyanott |
 | A számítás semmit nem ír: a kártyák, az ismétlési beosztás, a haladás és a tároló betűre változatlan | ugyanott |
 | Az új formátum minden szabálya jelez, ha egy hibát ültetünk a szövegbe (36 beültetett hiba); külön az N3-as szabályok (szint, szókincs, állandó furigana, nyelvtani elemek) | `tests/reading-format2.test.js` |
-| A 12 új szöveg: rögzített tartalom, szókártyák, fedettség külön összeadással, kérdések és magyarázatok, megjelenítés az app változatlan kódjával | `tests/reading-n5-new.test.js`, `tests/reading-n4-new.test.js`, `tests/reading-n3-new.test.js` |
+| A 12 új szöveg: rögzített tartalom, szókártyák, fedettség külön összeadással, kérdések és magyarázatok, megjelenítés az appban | `tests/reading-n5-new.test.js`, `tests/reading-n4-new.test.js`, `tests/reading-n3-new.test.js` |
 | Az összesített audit táblái (tartalom, fedettség, válaszhossz) a forrásból újraszámolva | `tests/reading-audit.test.js` |
 
 ### Megjelenítés és számítás
@@ -357,13 +359,12 @@ Mind az öt ajánlás jóváhagyva 2026-12-23-án, ezekkel a pontosításokkal:
 | 0. | audit | ez a dokumentum (1–4. pont) |
 | 1. | tartalmi terv | az 5. pont és a döntések jóváhagyva |
 | 2. | 12 új szöveg, három adagban: az ellenőrző és a három N5 (kész); három N4 (kész); hat N3 az ellenőrző N3-as szabályaival (kész) | minden szöveg átmegy a gépi és a kézi kapun, jegyzőkönyvvel, adagonként külön commit |
-| 3. | szó és kártya összekötése a buildben (az eszköz és a tesztjei a 2. fázissal elkészültek; hátravan a szólista az indexben) | minden számolandó szó kártyához kötött vagy kimondottan ismeretlen; mutációs tesztek |
-| 4. | fedettségszámítás (a tiszta függvény és a tesztjei elkészültek; hátravan az appba kötés) | kézzel kiszámolt mintatanulók eredménye egyezik; az FSRS és a haladás a számítás előtt és után betűre azonos |
-| 5. | könyvtár és olvasó: témakör, idő, százalék, jelölés, N3 | mobilon és asztalon, sötét és világos témában ellenőrizve |
+| 3. | szó és kártya összekötése a buildben (kész: az eszköz és a tesztjei a 2. fázissal, a szólista az indexben az integrációval) | minden számolandó szó kártyához kötött vagy kimondottan ismeretlen; mutációs tesztek |
+| 4. | fedettségszámítás (kész: `js/reading/coverage.js`) | kézzel kiszámolt mintatanulók eredménye egyezik; az FSRS és a haladás a számítás előtt és után betűre azonos |
+| 5. | könyvtár és olvasó: idő, százalék, jelölés, N3 (kész; témakör szerinti szűrő nem készült, a szintcsoportok mellett nem kell) | mobilon és asztalon, sötét és világos témában ellenőrizve |
 | 6. | teljes regresszió | egységteszt, böngészős, offline és biztonsági próba zöld, a CI is |
 
-A 2. fázis szövegei előbb csak a fejlesztői ágon, a megjelent hattól külön készülnek, és az 5. fázisban kerülnek a
-könyvtárba. Állandó tesztek a régi részekre: a hat szöveg és a kérdéseik kivonata változatlan; a mentett olvasási
+A 2. fázis szövegei előbb a megjelent hattól külön készültek, az N4-es és N3-as kilenc az 5. fázissal került a könyvtárba. Állandó tesztek a régi részekre: a hat szöveg és a kérdéseik kivonata változatlan; a mentett olvasási
 haladás megmarad; a leckék olvasórésze és a `js/srs/` fájljai nem változnak.
 
 A spanyol az Olvasmányok 2.0 lezárása után következik.

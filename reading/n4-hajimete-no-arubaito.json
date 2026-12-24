@@ -1,0 +1,841 @@
+{
+ "id": "n4-hajimete-no-arubaito",
+ "type": "story",
+ "jlpt": "N4",
+ "title": "はじめてのアルバイト",
+ "titleHu": "Az első diákmunkám",
+ "lead": "Az első nap nem úgy sikerül, ahogy kellene. Egy hét múlva valaki más jár így.",
+ "format": 2,
+ "topic": "work",
+ "origin": "own",
+ "review": "none",
+ "chapters": [
+  {
+   "id": "c1",
+   "paras": [
+    {
+     "id": "p1",
+     "w": [
+      "夏休[なつやす]み",
+      "に",
+      "、",
+      "わたし",
+      "は",
+      "駅[えき]",
+      "の",
+      "近[ちか]く",
+      "の",
+      "レストラン",
+      "で",
+      "アルバイト",
+      "を",
+      [
+       "始[はじ]めました",
+       "はじめる"
+      ],
+      "。",
+      "はじめて",
+      "の",
+      "アルバイト",
+      "でした",
+      "。"
+     ],
+     "hu": "A nyári szünetben elkezdtem dolgozni egy étteremben, az állomás közelében. Ez volt az első diákmunkám."
+    },
+    {
+     "id": "p2",
+     "w": [
+      [
+       "一日目[いちにちめ]",
+       "#"
+      ],
+      "は",
+      "、",
+      "朝[あさ]",
+      "から",
+      [
+       "どきどきしていました",
+       "どきどきする"
+      ],
+      "。",
+      "昼[ひる]",
+      "に",
+      "なる",
+      "と",
+      "、",
+      "店[みせ]",
+      "は",
+      [
+       "おきゃく",
+       "きゃく"
+      ],
+      "さん",
+      "で",
+      "いっぱい",
+      "に",
+      [
+       "なりました",
+       "なる"
+      ],
+      "。"
+     ],
+     "hu": "Az első napon már reggel óta izgultam. Délre az étterem megtelt vendégekkel."
+    },
+    {
+     "id": "p3",
+     "w": [
+      "わたし",
+      "は",
+      "、",
+      "まど",
+      "の",
+      "近[ちか]く",
+      "の",
+      "テーブル",
+      "に",
+      "ピザ",
+      "を",
+      [
+       "運[はこ]びました",
+       "はこぶ"
+      ],
+      "。",
+      "すると",
+      "、",
+      [
+       "おきゃく",
+       "きゃく"
+      ],
+      "さん",
+      "が",
+      [
+       "言[い]いました",
+       "いう"
+      ],
+      "。",
+      "「",
+      "すみません",
+      "、",
+      "わたし",
+      "が",
+      [
+       "注文[ちゅうもん]した",
+       "ちゅうもんする"
+      ],
+      "の",
+      "は",
+      "サンドイッチ",
+      "です",
+      "。",
+      "」",
+      "わたし",
+      "は",
+      "、",
+      "テーブル",
+      "を",
+      [
+       "まちがえてしまった",
+       "まちがえる"
+      ],
+      "の",
+      "です",
+      "。",
+      "すぐに",
+      [
+       "あやまりました",
+       "あやまる"
+      ],
+      "。",
+      [
+       "はずかしくて",
+       "はずかしい"
+      ],
+      "、",
+      "かお",
+      "が",
+      [
+       "赤[あか]く",
+       "あかい"
+      ],
+      [
+       "なりました",
+       "なる"
+      ],
+      "。"
+     ],
+     "hu": "Kivittem egy pizzát az ablakhoz közeli asztalhoz. A vendég ekkor így szólt: „Elnézést, én szendvicset rendeltem.” Eltévesztettem az asztalt. Rögtön elnézést kértem. Szégyelltem magam, és elvörösödtem."
+    },
+    {
+     "id": "p4",
+     "w": [
+      "仕事[しごと]",
+      "の",
+      "後[あと]",
+      "で",
+      "、",
+      "店長[てんちょう]",
+      "に",
+      [
+       "よばれました",
+       "よぶ"
+      ],
+      "。",
+      [
+       "しかられる",
+       "しかる"
+      ],
+      "と",
+      [
+       "思[おも]いました",
+       "おもう"
+      ],
+      "。",
+      "でも",
+      "、",
+      "店長[てんちょう]",
+      "は",
+      "しずか",
+      "に",
+      [
+       "言[い]いました",
+       "いう"
+      ],
+      "。",
+      "「",
+      "はじめ",
+      "は",
+      "、",
+      "みんな",
+      [
+       "しっぱいする",
+       "しっぱい"
+      ],
+      "よ",
+      "。",
+      "メモ",
+      "に",
+      "テーブル",
+      "の",
+      "ばんごう",
+      "を",
+      [
+       "書[か]いて",
+       "かく"
+      ],
+      "、",
+      [
+       "運[はこ]ぶ",
+       "はこぶ"
+      ],
+      "前[まえ]",
+      "に",
+      [
+       "もう一度[いちど]",
+       "もういちど"
+      ],
+      "見[み]る",
+      "と",
+      "いい",
+      "よ",
+      "。",
+      "」",
+      "そして",
+      "、",
+      "メモ",
+      "の",
+      [
+       "書[か]き方[かた]",
+       "かきかた"
+      ],
+      "を",
+      [
+       "教[おし]えてくれました",
+       "おしえる"
+      ],
+      "。"
+     ],
+     "hu": "Munka után az üzletvezető magához hívott. Azt hittem, meg fog szidni. Ő azonban nyugodtan azt mondta: „Az elején mindenki hibázik. Írd fel az asztal számát, és nézd meg még egyszer, mielőtt kiviszed az ételt.” Aztán megmutatta, hogyan érdemes jegyzetelni."
+    },
+    {
+     "id": "p5",
+     "w": [
+      "それから",
+      "は",
+      "、",
+      "いつも",
+      "メモ",
+      "を",
+      [
+       "見[み]て",
+       "みる"
+      ],
+      "から",
+      "、",
+      "料理[りょうり]",
+      "を",
+      [
+       "運[はこ]びました",
+       "はこぶ"
+      ],
+      "。",
+      "少[すこ]し",
+      "ずつ",
+      "、",
+      [
+       "まちがえないで",
+       "まちがえる"
+      ],
+      [
+       "運[はこ]べるように",
+       "はこぶ"
+      ],
+      [
+       "なりました",
+       "なる"
+      ],
+      "。"
+     ],
+     "hu": "Attól kezdve mindig megnéztem a jegyzetemet, és csak utána vittem ki az ételt. Lassanként már tévedés nélkül ment a felszolgálás."
+    },
+    {
+     "id": "p6",
+     "w": [
+      [
+       "一週間後[いっしゅうかんご]",
+       "#"
+      ],
+      "、",
+      "店[みせ]",
+      "に",
+      "新[あたら]しい",
+      "人[ひと]",
+      "が",
+      [
+       "入[はい]りました",
+       "はいる"
+      ],
+      "。",
+      "大学生[だいがくせい]",
+      "の",
+      "たくや",
+      "さん",
+      "です",
+      "。",
+      "たくや",
+      "さん",
+      "は",
+      "、",
+      "コップ",
+      "を",
+      [
+       "おとして",
+       "おとす"
+      ],
+      "、",
+      [
+       "わってしまいました",
+       "わる"
+      ],
+      "。",
+      "そして",
+      "、",
+      "小[ちい]さい",
+      "こえ",
+      "で",
+      "「",
+      "すみません",
+      "」",
+      "と",
+      [
+       "言[い]いました",
+       "いう"
+      ],
+      "。"
+     ],
+     "hu": "Egy hét múlva új munkatárs érkezett: Takuja, egy egyetemista. Leejtett egy poharat, és az összetört. Halkan azt mondta: „Elnézést.”"
+    },
+    {
+     "id": "p7",
+     "w": [
+      "わたし",
+      "は",
+      "、",
+      "すぐに",
+      "かたづける",
+      "の",
+      "を",
+      [
+       "てつだいました",
+       "てつだう"
+      ],
+      "。",
+      "「",
+      "だいじょうぶ",
+      "です",
+      "よ",
+      "。",
+      "はじめ",
+      "は",
+      "、",
+      "みんな",
+      [
+       "しっぱいします",
+       "しっぱい"
+      ],
+      "。",
+      "」",
+      "そう",
+      [
+       "言[い]って",
+       "いう"
+      ],
+      "から",
+      "、",
+      "少[すこ]し",
+      [
+       "わらってしまいました",
+       "わらう"
+      ],
+      "。",
+      "店長[てんちょう]",
+      "と",
+      [
+       "同[おな]じ",
+       "おなじ"
+      ],
+      "こと",
+      "を",
+      [
+       "言[い]った",
+       "いう"
+      ],
+      "から",
+      "です",
+      "。"
+     ],
+     "hu": "Rögtön segítettem neki összeszedni. „Semmi baj. Az elején mindenki hibázik.” Miután ezt kimondtam, elnevettem magam egy kicsit. Mert ugyanazt mondtam, amit az üzletvezető."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "たくや": "Takuja (férfinév)",
+  "どきどきする": "izgul, hevesen dobog a szíve",
+  "書き方": "hogyan kell írni"
+ },
+ "names": [
+  "たくや"
+ ],
+ "vocab": {
+  "words": {
+   "なつやすみ": {
+    "l": 5,
+    "hu": "nyári szünet"
+   },
+   "わたし": {
+    "l": 1,
+    "hu": "én"
+   },
+   "えき": {
+    "l": 3,
+    "hu": "állomás, pályaudvar"
+   },
+   "ちかく": {
+    "l": 5,
+    "hu": "közel"
+   },
+   "レストラン": {
+    "l": 4,
+    "hu": "étterem, vendéglő"
+   },
+   "アルバイト": {
+    "l": 16,
+    "hu": "diákmunka, mellékállás"
+   },
+   "はじめる": {
+    "l": 16,
+    "hu": "elkezd"
+   },
+   "はじめて": {
+    "l": 7,
+    "hu": "először (életében)"
+   },
+   "あさ": {
+    "l": 4,
+    "hu": "reggel"
+   },
+   "なる": {
+    "l": 18,
+    "hu": "válik vmivé, lesz"
+   },
+   "きゃく": {
+    "l": 4,
+    "hu": "vendég, vásárló"
+   },
+   "いっぱい": {
+    "l": 23,
+    "hu": "tele"
+   },
+   "まど": {
+    "l": 2,
+    "hu": "ablak"
+   },
+   "テーブル": {
+    "l": 3,
+    "hu": "asztal"
+   },
+   "ピザ": {
+    "l": 4,
+    "hu": "pizza"
+   },
+   "はこぶ": {
+    "l": 27,
+    "hu": "szállít"
+   },
+   "すると": {
+    "l": 47,
+    "hu": "és akkor ..."
+   },
+   "いう": {
+    "l": 17,
+    "hu": "mond"
+   },
+   "すみません": {
+    "l": 1,
+    "hu": "elnézést / bocsánat"
+   },
+   "ちゅうもんする": {
+    "l": 22,
+    "hu": "megrendel"
+   },
+   "サンドイッチ": {
+    "l": 23,
+    "hu": "szendvics"
+   },
+   "まちがえる": {
+    "l": 15,
+    "hu": "eltéveszt, elhibáz"
+   },
+   "すぐに": {
+    "l": 24,
+    "hu": "rögtön, azonnal"
+   },
+   "あやまる": {
+    "l": 33,
+    "hu": "elnézést kér"
+   },
+   "はずかしい": {
+    "l": 14,
+    "hu": "szégyenlős, szégyelli magát"
+   },
+   "かお": {
+    "l": 10,
+    "hu": "arc"
+   },
+   "あかい": {
+    "l": 8,
+    "hu": "piros"
+   },
+   "しごと": {
+    "l": 1,
+    "hu": "munka"
+   },
+   "あと": {
+    "l": 14,
+    "hu": "után, azután"
+   },
+   "てんちょう": {
+    "hu": "üzletvezető"
+   },
+   "しかる": {
+    "l": 37,
+    "hu": "megszid"
+   },
+   "おもう": {
+    "l": 14,
+    "hu": "gondol, vél"
+   },
+   "でも": {
+    "l": 4,
+    "hu": "de, viszont"
+   },
+   "みんな": {
+    "l": 13,
+    "hu": "mind, mindenki"
+   },
+   "しっぱい": {
+    "hu": "kudarc, hiba"
+   },
+   "メモ": {
+    "l": 29,
+    "hu": "jegyzet, feljegyzés"
+   },
+   "ばんごう": {
+    "l": 4,
+    "hu": "szám"
+   },
+   "かく": {
+    "l": 6,
+    "hu": "ír / rajzol"
+   },
+   "まえ": {
+    "l": 3,
+    "hu": "előtt"
+   },
+   "もういちど": {
+    "l": 10,
+    "hu": "még egyszer"
+   },
+   "みる": {
+    "l": 6,
+    "hu": "néz, lát"
+   },
+   "いい": {
+    "l": 6,
+    "hu": "jó"
+   },
+   "そして": {
+    "l": 6,
+    "hu": "és"
+   },
+   "おしえる": {
+    "l": 10,
+    "hu": "tanít, tájékoztat"
+   },
+   "それから": {
+    "l": 6,
+    "hu": "azután, utána"
+   },
+   "いつも": {
+    "l": 5,
+    "hu": "mindig"
+   },
+   "りょうり": {
+    "l": 1,
+    "hu": "étel, főzés"
+   },
+   "すこし": {
+    "l": 8,
+    "hu": "kicsit"
+   },
+   "あたらしい": {
+    "l": 8,
+    "hu": "új"
+   },
+   "ひと": {
+    "l": 3,
+    "hu": "ember"
+   },
+   "だいがくせい": {
+    "l": 1,
+    "hu": "egyetemista, főiskolás"
+   },
+   "コップ": {
+    "l": 21,
+    "hu": "pohár"
+   },
+   "ちいさい": {
+    "l": 8,
+    "hu": "kicsi"
+   },
+   "こえ": {
+    "l": 15,
+    "hu": "hang (emberi)"
+   },
+   "かたづける": {
+    "l": 21,
+    "hu": "elrendez, rendet tesz"
+   },
+   "てつだう": {
+    "l": 22,
+    "hu": "segít (vmiben)"
+   },
+   "だいじょうぶ": {
+    "l": 7,
+    "hu": "rendben lévő"
+   },
+   "そう": {
+    "l": 1,
+    "hu": "úgy"
+   },
+   "わらう": {
+    "l": 11,
+    "hu": "nevet"
+   },
+   "おなじ": {
+    "l": 12,
+    "hu": "ugyanolyan, azonos"
+   },
+   "こと": {
+    "l": 14,
+    "hu": "dolog, ügy"
+   }
+  },
+  "senses": {
+   "*": {
+    "ひる": {
+     "l": 4,
+     "hu": "nappal",
+     "here": "dél, ebédidő"
+    },
+    "みせ": {
+     "l": 3,
+     "hu": "üzlet",
+     "here": "az étterem"
+    },
+    "よぶ": {
+     "l": 11,
+     "hu": "hív, meghív",
+     "here": "magához hív"
+    },
+    "しずか": {
+     "l": 8,
+     "hu": "csendes",
+     "here": "しずかに言う: nyugodt hangon mond"
+    },
+    "はじめ": {
+     "l": 9,
+     "hu": "kezdet, eleje",
+     "here": "はじめは: eleinte"
+    },
+    "はいる": {
+     "l": 7,
+     "hu": "belép, bemegy",
+     "here": "új munkatársként érkezik"
+    },
+    "おとす": {
+     "l": 15,
+     "hu": "leejt vmit, elveszít",
+     "here": "leejt"
+    },
+    "わる": {
+     "l": 20,
+     "hu": "eltör, széttör; eloszt (számot)",
+     "here": "eltör"
+    }
+   }
+  }
+ },
+ "notes": {
+  "c1/p2": [
+   {
+    "title": "～と、～ました: amikor ez megtörtént, akkor…",
+    "text": "A と a szótári alak után két egymásból következő dolgot köt össze: ha az egyik megvan, jön a másik. Ha a mondat végén múlt idő áll, magyarul inkább „amikor”: 昼[ひる]になると = amikor dél lett.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "l31",
+      "point": 0,
+      "title": "～と"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "春[はる]になると、暖[あたた]かくなります。",
+      "hu": "Tavasszal felmelegszik az idő.",
+      "src": {
+       "unit": "l31",
+       "point": 0,
+       "i": 1
+      }
+     }
+    ]
+   }
+  ],
+  "c1/p4": [
+   {
+    "title": "～てくれます: valaki megteszi nekem",
+    "text": "A megmutatást az üzletvezető végzi, és az elbeszélő kapja. A くれました ezt a szívességet jelöli, ezért nem kell külön kimondani, hogy „nekem”.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "l22",
+      "point": 1,
+      "title": "～てくれます"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "田中[たなか]さんが町[まち]を案内[あんない]してくれました。",
+      "hu": "Tanaka körbevezetett a városban.",
+      "src": {
+       "unit": "l22",
+       "point": 1,
+       "i": 3
+      }
+     }
+    ]
+   }
+  ],
+  "c1/p5": [
+   {
+    "title": "～ようになります: lassan eljut odáig",
+    "text": "A ható alak (運[はこ]べる = ki tudja vinni) után a ようになりました azt mondja: korábban nem ment, mostanra viszont megy. A 少[すこ]しずつ is ezt a lassú változást erősíti.",
+    "refs": [
+     {
+      "role": "szerkezet",
+      "unit": "l31",
+      "point": 5,
+      "title": "～ようになります"
+     }
+    ],
+    "ex": [
+     {
+      "ja": "日本語[にほんご]が話[はな]せるようになりました。",
+      "hu": "Már tudok japánul beszélni.",
+      "src": {
+       "unit": "l31",
+       "point": 5,
+       "i": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "questions": {
+  "c1": [
+   {
+    "p": "p3",
+    "q": "Miért kért elnézést az elbeszélő a vendégtől?",
+    "a": [
+     "Rossz asztalhoz vitte ki a pizzát.",
+     "Elfelejtette felírni a rendelést.",
+     "Kihűlt az étel, mire kivitte."
+    ],
+    "why": "Ezt írja: 「テーブルをまちがえてしまったのです」, vagyis eltévesztette az asztalt. A vendég nem pizzát, hanem szendvicset rendelt."
+   },
+   {
+    "p": "p4",
+    "q": "Mit tanácsolt az üzletvezető?",
+    "a": [
+     "Írja fel az asztal számát, és indulás előtt nézze meg.",
+     "Mielőtt viszi az ételt, kérdezze meg újra, ki mit rendelt.",
+     "Tanulja meg fejből az asztalok számát."
+    ],
+    "why": "A tanács két lépés: 「メモにテーブルのばんごうを書[か]いて」, vagyis felírni az asztal számát, majd 「運[はこ]ぶ前[まえ]にもう一度[いちど]見[み]る」, vagyis indulás előtt újra megnézni."
+   },
+   {
+    "p": "p5",
+    "q": "Hogyan ment a munka az első nap után?",
+    "a": [
+     "Lassanként már nem tévesztett asztalt.",
+     "Eleinte jól ment, aztán megint rossz asztalhoz vitt valamit.",
+     "Többé nem ő vitte ki az ételt."
+    ],
+    "why": "A változás lassú volt: 「少[すこ]しずつ、まちがえないで運[はこ]べるようになりました」, vagyis lassanként eljutott odáig, hogy tévedés nélkül ki tudja vinni az ételt."
+   },
+   {
+    "p": "p6",
+    "to": "p7",
+    "q": "Miért nevette el magát az elbeszélő a történet végén?",
+    "a": [
+     "Mert ugyanazt mondta, amit neki az üzletvezető.",
+     "Mert Takuja viccesen kért elnézést a pohár miatt.",
+     "Mert eszébe jutott, hogy az első napján ő is eltört egy poharat."
+    ],
+    "why": "Az utolsó mondat az ok: 「店長[てんちょう]と同[おな]じことを言[い]ったからです」, vagyis azért, mert ugyanazt mondta, mint az üzletvezető."
+   }
+  ]
+ }
+}

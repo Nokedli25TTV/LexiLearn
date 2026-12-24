@@ -118,7 +118,8 @@ describe('szókincsek', () => {
   const naive = t => {
     const list = wordKinds(t).filter(w => ['card', 'gloss', 'nocard'].includes(w.kind));
     const is = w => w.kind === 'card' && ja.words.some(c => cardId(c.en) === w.id && api.isLearnedWord(c));
-    const keyOf = w => w.id || `${w.lemma}|${w.kind === 'gloss' ? w.form : ''}`;
+    // a kártya nélküli szó ragozott alakjai (立てて, 立てない) egy szó, a külön írásmóddal magyarázott 今 és 日 külön szó
+    const keyOf = w => w.id || `${w.lemma}|${t.gloss?.[w.form] ? w.form : ''}`;
     const hit = list.filter(is);
     return { total: list.length, known: hit.length, unique: new Set(list.map(keyOf)).size, uniqueKnown: new Set(hit.map(keyOf)).size };
   };

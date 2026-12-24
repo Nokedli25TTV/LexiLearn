@@ -1,7 +1,8 @@
 # Olvasmányok 2.0, harmadik adag (hat N3-as szöveg): átnézési jegyzőkönyv
 
-2026-12-23. A szövegek forrása az `olvasmanyok-2/src/` mappában van (18–23.). A lépések az [OLVASMANYOK-2.md](OLVASMANYOK-2.md)
-6. pontjának minőségi kapuja szerint. Az app könyvtárában a hat szöveg még nincs benne.
+2026-12-23. A szövegek forrása az átnézéskor az `olvasmanyok-2/src/` mappában volt (18–23.), 2026-12-24 óta a `reading-src/`-ben, az app
+könyvtárában van, betűre változatlanul (az ujjlenyomatok azonosak). A lépések az [OLVASMANYOK-2.md](OLVASMANYOK-2.md) 6. pontjának
+minőségi kapuja szerint.
 
 **Amit ez a jegyzőkönyv nem igazol.** A szövegeket, a fordítást és a kérdéseket ugyanaz az AI írta és nézte át, anyanyelvi lektor
 nem látta őket. Ezért mind a hat állapota lektorálatlan (`@review none`), és az is marad, amíg lektor nem ellenőrzi.
@@ -42,7 +43,7 @@ bármelyik változik, a `tests/reading-n3-new.test.js` jelez, és a szöveget ú
 
 | # | Lépés | Eredmény |
 |---|---|---|
-| 1 | gépi ellenőrzés (`node tools/build-reading.mjs --check olvasmanyok-2/src`) | 0 hiba |
+| 1 | gépi ellenőrzés (`node tools/build-reading.mjs --check`) | 0 hiba |
 | 2 | nyelvtan és természetesség, mondatonként | javítások lent |
 | 3 | kana, a teljes szövegen | egy független elemző (UniDic, fugashi) a 49 bekezdésből 32-ben ugyanazt az olvasatot adja. A 17 eltérő bekezdés mindegyikében a mi alakunk a helyes vagy a megszokott: 日本 (náluk にっぽん), 水曜日, 日曜日 és 誕生日 (náluk ～ひ), 一日で (náluk ついたち), 一か月 (náluk いちかげつ), 百回, 八十歳, 何を és 何も (náluk なん～), 私 (náluk わたくし), この間 (náluk このかん), 大きな箱 (náluk ばこ), 兄さん (náluk あにさん) |
 | 4 | szótári alakok | 266 egységből 202 az elemzővel is egyezik. A másik 64-et az elemző bontja másképp: a ható alakot külön szónak veszi (帰れる, 選べる, 動ける), a する-igét és a két szóból álló alakokat szétszedi (卒業する, 気がつく, もう一度), a nyelvtani elemeket részekre bontja (につれて helyett 連れる), az お előtagot leválasztja (お客) |

@@ -1,8 +1,9 @@
 // Olvasmányok 2.0, 2. fázis, első adag: a három új, lektorálatlan N5-ös szöveg (olvasmanyok-2/src).
-//  - hibátlanok, lektorálatlannak jelöltek, és nincsenek a kiadott könyvtárban;
+//  - hibátlanok, lektorálatlannak jelöltek, és NINCSENEK a könyvtárban: a végleges tartalmi jóváhagyásuk külön döntés
+//    (2026-12-24); a kilenc N4-es és N3-as már a reading-src mappában van;
 //  - a tartalmuk az, amit a docs/OLVASMANYOK-ATNEZES-N5.md jegyzőkönyve átnézett (ujjlenyomat);
 //  - a fedettségük a jegyzőkönyv táblázata, az ütköző szavak kártyája kézzel eldöntött;
-//  - az app a mai kódjával megjeleníti őket, és közben a szókártyák, az ismétlés és a régi szövegek haladása nem változik.
+//  - az app megjeleníti őket (a próbában az index végére fűzve), és közben a szókártyák, az ismétlés és a régi szövegek haladása nem változik.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
@@ -18,8 +19,7 @@ import { kanaText, kanjiText } from '../js/reading/text.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = f => readFileSync(path.join(ROOT, f), 'utf8');
-const all = readSources(path.join(ROOT, 'olvasmanyok-2/src')); // a mappában a többi adag is itt van (N4: reading-n4-new.test.js)
-const items = all.filter(x => x.t.id.startsWith('n5-'));
+const items = readSources(path.join(ROOT, 'olvasmanyok-2/src'));
 const DOC = read('docs/OLVASMANYOK-ATNEZES-N5.md'), FIX = read('docs/OLVASMANYOK-N5-JAVITAS.md');
 const DAY = 'n5-watashi-no-ichinichi', KONBINI = 'n5-nihon-no-konbini', SEA = 'n5-shuumatsu-umi-e';
 const text = id => items.find(x => x.t.id === id).t;
@@ -53,11 +53,13 @@ describe('a három szöveg', () => {
     expect(len.filter(([a, b, c]) => a < Math.min(b, c)).length).toBe(3);
   });
 
-  it('nincs a kiadott könyvtárban: sem az indexben, sem a reading/ és a reading-src/ mappában, sem az előtöltésben', () => {
+  it('nincs a könyvtárban: sem az indexben, sem a reading/ és a reading-src/ mappában, sem az előtöltésben', () => {
     const ctx = {}; vm.createContext(ctx);
     vm.runInContext(read('reading_index.js') + '\nthis.I = READING_INDEX;', ctx);
-    expect(ctx.I.length).toBe(6);
-    for (const { t } of items) {
+    expect(ctx.I.length).toBe(15);
+    for (const { t, file } of items) {
+      expect(existsSync(path.join(ROOT, 'reading-src', file)), file).toBe(false);
+      expect(existsSync(path.join(ROOT, 'reading-src/extra', file)), file).toBe(false);
       expect(ctx.I.some(x => x.id === t.id)).toBe(false);
       expect(existsSync(path.join(ROOT, `reading/${t.id}.json`))).toBe(false);
       for (const f of ['sw.js', 'index.html']) expect(read(f).includes(t.id)).toBe(false);
@@ -92,7 +94,7 @@ describe('szókártyák és fedettség', () => {
   });
 });
 
-describe('az appban, a mai megjelenítővel', () => {
+describe('az appban, próbaszövegként', () => {
   let api, win, $;
   beforeAll(async () => {
     ({ api, win } = await bootApp({ readingFixtures: 'olvasmanyok-2/src' }));
@@ -101,9 +103,9 @@ describe('az appban, a mai megjelenítővel', () => {
   }, 30000);
   const open = async id => { win.setMode('reading'); await win.openReading(id); };
 
-  it('a könyvtárban a hat régi mellett az újak; megnyitva a teljes szöveg, kandzsival és kanával', async () => {
+  it('a könyvtár tizenöt szövege mellé téve; megnyitva a teljes szöveg, kandzsival és kanával', async () => {
     win.setMode('reading');
-    expect(document.querySelectorAll('#reading-home .rd-row').length).toBe(6 + all.length);
+    expect(document.querySelectorAll('#reading-home .rd-row').length).toBe(15 + items.length);
     for (const { t } of items) {
       await open(t.id);
       for (const p of t.chapters[0].paras) {

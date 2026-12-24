@@ -1,9 +1,9 @@
-// Olvasmányok 2.0, 2. fázis, harmadik adag: a hat új, lektorálatlan N3-as szöveg (olvasmanyok-2/src).
-//  - hibátlanok, lektorálatlannak jelöltek, és nincsenek a kiadott könyvtárban;
+// Olvasmányok 2.0, 2. fázis, harmadik adag: a hat új, lektorálatlan N3-as szöveg (reading-src; a könyvtárban 2026-12-24 óta).
+//  - hibátlanok, a könyvtárban vannak, és mindenhol lektorálatlannak jelöltek;
 //  - tényleg N3-asak: N3-as szókártyák, az N3 nyelvtan pontjai, a nehezebb kandzsi fölött állandó furigana (ruby lista);
 //  - a tartalmuk az, amit a docs/OLVASMANYOK-ATNEZES-N3.md jegyzőkönyve átnézett (ujjlenyomat), a fedettségük a táblázata;
 //  - a valódi szövegbe ültetett hibákat az ellenőrző jelzi;
-//  - az app a mai kódjával megjeleníti őket (fejezetek, beszélők, szövegbeli kérdések), és közben a szókártyák, az
+//  - az app megjeleníti őket (fejezetek, beszélők, szövegbeli kérdések), és közben a szókártyák, az
 //    ismétlés és a többi szöveg haladása nem változik.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { createHash } from 'node:crypto';
@@ -20,7 +20,7 @@ import { isWord, kanaText, kanjiText, kanjiView, surf } from '../js/reading/text
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = f => readFileSync(path.join(ROOT, f), 'utf8');
-const all = readSources(path.join(ROOT, 'olvasmanyok-2/src'));
+const all = readSources().filter(x => x.t.format === 2); // a könyvtár kilenc új szövege
 const items = all.filter(x => x.t.id.startsWith('n3-'));
 const DOC = read('docs/OLVASMANYOK-ATNEZES-N3.md');
 const WORK = 'n3-nihon-no-hatarakikata', SNS = 'n3-sns-to-wakamono', TOWN = 'n3-machi-no-mirai', TOURISM = 'n3-kankouchi-no-henka', AI = 'n3-ai-to-watashitachi', STORY = 'n3-chiisana-ketsudan';
@@ -60,13 +60,14 @@ describe('a hat szöveg', () => {
     expect(qs.filter(q => q.a.slice(1).every(a => a.length > q.a[0].length)).length).toBeLessThanOrEqual(qs.length / 3);
   });
 
-  it('nincs a kiadott könyvtárban: sem az indexben, sem a reading/ mappában, sem az előtöltésben', () => {
+  it('a könyvtárban van: az indexben lektorálatlan jelöléssel, a reading/ mappában a forrásból épített JSON-nal; az előtöltésben nincs', () => {
     const ctx = {}; vm.createContext(ctx);
     vm.runInContext(read('reading_index.js') + '\nthis.I = READING_INDEX;', ctx);
-    expect(ctx.I.length).toBe(6);
-    for (const { t } of items) {
-      expect(ctx.I.some(x => x.id === t.id)).toBe(false);
-      expect(existsSync(path.join(ROOT, `reading/${t.id}.json`))).toBe(false);
+    expect(ctx.I.length).toBe(15);
+    for (const { t, text: json } of items) {
+      expect(ctx.I.filter(x => x.id === t.id).map(x => [x.jlpt, x.review])).toEqual([['N3', 'none']]);
+      expect(read(`reading/${t.id}.json`), t.id).toBe(json);
+      expect(existsSync(path.join(ROOT, 'olvasmanyok-2/src', items.find(x => x.t === t).file)), t.id).toBe(false);
       for (const f of ['sw.js', 'index.html']) expect(read(f).includes(t.id)).toBe(false);
     }
   });
@@ -107,15 +108,15 @@ describe('állandó furigana (D3)', () => {
   });
 
   it('az N5-ös és N4-es szövegekben nincs ruby lista', () => {
-    for (const { t } of all.filter(x => !x.t.id.startsWith('n3-'))) expect(t).not.toHaveProperty('ruby');
+    for (const { t } of readSources().filter(x => !x.t.id.startsWith('n3-'))) expect(t).not.toHaveProperty('ruby');
   });
 });
 
 describe('a valódi szövegekbe ültetett hibák', () => {
   const problems = (id, edit = s => s, editExtra = s => s) => {
-    const t = textJson(parseNote(edit(read(`olvasmanyok-2/src/${FILES[id]}.txt`))));
+    const t = textJson(parseNote(edit(read(`reading-src/${FILES[id]}.txt`))));
     const errors = [...checkText(t).errors];
-    try { errors.push(...extraJson(t, parseExtra(editExtra(read(`olvasmanyok-2/src/extra/${FILES[id]}.txt`)))).errors); } catch (e) { errors.push(e.message); }
+    try { errors.push(...extraJson(t, parseExtra(editExtra(read(`reading-src/extra/${FILES[id]}.txt`)))).errors); } catch (e) { errors.push(e.message); }
     return errors.join('\n');
   };
   const swap = (from, to) => s => { expect(s.includes(from), `nincs a forrásban: ${from}`).toBe(true); return s.replace(from, to); };
@@ -135,7 +136,7 @@ describe('a valódi szövegekbe ültetett hibák', () => {
   });
 
   it('kevés kérdés egy fejezetben, téves idézet, eltérő példamondat', () => {
-    const extra = read(`olvasmanyok-2/src/extra/${FILES[STORY]}.txt`);
+    const extra = read(`reading-src/extra/${FILES[STORY]}.txt`);
     const block = extra.match(/^\?[>]? c1\/p2 \|[^]*?\n\n/m)[0];
     expect(problems(STORY, undefined, swap(block, ''))).toMatch(/a c1 fejezetnek 1 kérdése van \(2–6\)/);
     expect(problems(STORY, undefined, swap('何[なに]もしなければ', '何[なに]かしなければ'))).toMatch(/idéz/);
@@ -179,10 +180,10 @@ describe('szókártyák és fedettség', () => {
   });
 });
 
-describe('az appban, a mai megjelenítővel', () => {
+describe('az appban', () => {
   let api, win, $;
   beforeAll(async () => {
-    ({ api, win } = await bootApp({ readingFixtures: 'olvasmanyok-2/src' }));
+    ({ api, win } = await bootApp());
     $ = s => document.querySelector(s);
     for (let i = 0; i < 200 && !win.appData.japanese.words.length; i++) await wait(10);
   }, 30000);
@@ -193,9 +194,9 @@ describe('az appban, a mai megjelenítővel', () => {
     for (let k = 0; k < t.chapters.length; k++) { if (k) api.readingChapter(1); await fn(t.chapters[k], k); }
   };
 
-  it('a könyvtárban a hat régi mellett az újak; minden fejezet teljes szövege látszik, kandzsival és kanával, a kérdésekkel', async () => {
+  it('a könyvtár tizenöt szövege között; minden fejezet teljes szövege látszik, kandzsival és kanával, a kérdésekkel', async () => {
     win.setMode('reading');
-    expect(document.querySelectorAll('#reading-home .rd-row').length).toBe(6 + all.length);
+    expect(document.querySelectorAll('#reading-home .rd-row').length).toBe(15);
     for (const { t } of items) await eachChapter(t, c => {
       for (const script of ['kanji', 'kana']) {
         win.setReadingScript(script);

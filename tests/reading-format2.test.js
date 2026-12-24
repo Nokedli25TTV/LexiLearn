@@ -35,8 +35,11 @@ describe('a próbaszöveg', () => {
     expect(indexEntry(t, text)).toMatchObject({ topic: 'food', review: 'none', words: 86 });
   });
 
-  it('a megjelent hat szöveg a régi formátumú: egyik új mező sincs bennük', () => {
-    for (const { t, text } of readSources()) {
+  it('a hat lektorált szöveg a régi formátumú: egyik új mező sincs bennük; a kilenc új mind új formátumú', () => {
+    const all = readSources(), six = all.slice(0, 6);
+    expect(all.slice(6).map(x => [x.t.format, x.t.review])).toEqual(Array(9).fill([2, 'none']));
+    expect(six.map(x => x.t.id)).toEqual(['n5-ame-no-hi', 'n5-pan-no-mise', 'n5-atarashii-tomodachi', 'n4-densha-no-tegami', 'n4-toshokan-yoru', 'n4-yama-no-ue-no-mise']);
+    for (const { t, text } of six) {
       for (const k of ['format', 'topic', 'origin', 'review', 'names']) expect(t, `${t.id} ${k}`).not.toHaveProperty(k);
       expect(t.vocab).not.toHaveProperty('linked');
       expect(Object.values(t.questions).flat().some(q => 'why' in q)).toBe(false);
@@ -151,9 +154,11 @@ describe('a ragozott alak és a szótári alak egyezése', () => {
   it('a meglévő szövegek minden alakpárját elfogadja, és az idegen szótári alakot kiszűri', () => {
     const pairs = new Map();
     for (const d of ['reading-src', 'tests/fixtures/reading-v178']) for (const f of readdirSync(path.join(ROOT, d)).filter(x => x.endsWith('.txt'))) {
-      for (const c of parseNote(read(`${d}/${f}`)).chapters) for (const p of c.paras) for (const u of p.w) if (Array.isArray(u) && u[1] !== '#') pairs.set(kanaView(surf(u)), u[1]);
+      const t = textJson(parseNote(read(`${d}/${f}`)));
+      // az N3 nyelvtani elemeinek (@phrase) saját alaklistája van (PHRASES), a szótári alakjuk nem ragozási tő
+      for (const c of t.chapters) for (const p of c.paras) for (const u of p.w) if (Array.isArray(u) && u[1] !== '#' && !t.phrases?.includes(u[1])) pairs.set(kanaView(surf(u)), u[1]);
     }
-    expect(pairs.size).toBeGreaterThan(80);
+    expect(pairs.size).toBeGreaterThan(200);
     expect([...pairs].filter(([k, l]) => !fitsLemma(k, l))).toEqual([]);
     const lemmas = [...new Set(pairs.values())];
     let wrong = 0;
