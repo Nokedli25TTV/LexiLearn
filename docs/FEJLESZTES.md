@@ -1030,6 +1030,8 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
   elbukik, a már meglévő eszközök adata a kérdés, nem a golden fájl.
 - **`tests/unit/modes.test.js`, `tests/modes-app.test.js`, `tests/unit/data-groups.test.js`** – a módok leírása, az ismeretlen mód a futó
   appban, és két, csak a tesztben létező adatcsoport, amelyek egymás és az app mentését, törlését, szinkronját nem érintik.
+- **`tests/add-word-areas.test.js`** – új szó és importálás: a szótár nélküli területeken (Kana, Olvasmányok) és a rögzített
+  radikállistánál nincs hamis siker, az app megmondja, hova kell váltani; szavas módban a felvétel változatlan.
 - **`tests/unit/`** – egységtesztek a mag logikára (dátumok, napi napló, statisztika, új szavak) és a felhő
   tárolóra (felosztás, migráció, csak a változott rész írása, két eszköz, méret).
 - **`tests/data.test.js`** – az N3 szókincs ellenőrzése: minden mező kitöltve, a romaji egyezik a kanával

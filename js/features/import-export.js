@@ -1,6 +1,6 @@
 // LexiLearn – features/import-export.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
-import { DATA_GROUPS, WORD_MODES, byLang, langInfoOf } from '../core/modes.js';
+import { DATA_GROUPS, byLang, langInfoOf, modeInfo } from '../core/modes.js';
 import { currentMode, state } from '../core/state.js';
 import { LIMITS, readBackup } from '../core/backup.js';
 import { replaceLocal, setSharedPart, withoutMark } from '../core/local-store.js';
@@ -75,8 +75,18 @@ function importData(event) {
   event.target.value = '';
 }
 
+// Ahova nem vehető fel szó: a radikálok listája rögzített, a szótár nélküli területeken (Kana, Olvasmányok) pedig a felvett szó
+// nem mentődne el. Ilyenkor kiírja, mit tehet a tanuló, és true-t ad.
+function refuseNewWords(importing) {
+  const info = modeInfo(currentMode);
+  if (currentMode === 'radicals') showToast(`A 214 radikál rögzített lista, ide nem lehet ${importing ? 'importálni' : 'új elemet felvenni'}. Válts másik módra.`);
+  else if (!info.words) showToast(`${info.label}: itt nincs saját szótár. ${importing ? 'Az importáláshoz' : 'Új szóhoz'} válts a Szókincsre.`);
+  else return false;
+  return true;
+}
+
 function openImportModal() {
-  if (currentMode === 'radicals') { showToast('A 214 radikál rögzített lista, ide nem lehet importálni. Válts másik módra.'); return; }
+  if (refuseNewWords(true)) return;
   const ta = document.getElementById('import-textarea');
   const mod = document.getElementById('import-modal');
   if(ta && mod) {
@@ -88,6 +98,7 @@ function openImportModal() {
 }
 
 function doImport() {
+  if (refuseNewWords(true)) return;
   const text = document.getElementById('import-textarea').value.trim();
   if (!text) return;
   // V13.178: korlátos sorszám és hossz; a meglévő szavak halmazban (soronkénti keresésnél egy hosszú lista lefagyasztotta az appot)
@@ -123,7 +134,7 @@ function doImport() {
 }
 
 function openAddModal() {
-  if (currentMode === 'radicals') { showToast('A 214 radikál rögzített lista, ide nem lehet új elemet felvenni. Válts másik módra.'); return; }
+  if (refuseNewWords(false)) return;
   const addEn = document.getElementById('add-en');
   const addHu = document.getElementById('add-hu');
   const addTags = document.getElementById('add-tags');
@@ -141,7 +152,7 @@ function openAddModal() {
   const diffSelect = document.getElementById('add-diff');
   const title = document.getElementById('add-modal-title');
   const { levels, defaultLevel } = langInfoOf(currentMode);
-  if (diffSelect && WORD_MODES.includes(currentMode)) diffSelect.innerHTML = levels.map(l => `<option value="${l}"${l === defaultLevel ? ' selected' : ''}>${l}</option>`).join('');
+  if (diffSelect) diffSelect.innerHTML = levels.map(l => `<option value="${l}"${l === defaultLevel ? ' selected' : ''}>${l}</option>`).join('');
 
   if (currentMode === 'english') {
     if(title) title.innerText = 'Új angol szó';
@@ -162,6 +173,7 @@ function openAddModal() {
 }
 
 function doAddWord() {
+  if (refuseNewWords(false)) return;
   const enInput = document.getElementById('add-en');
   const huInput = document.getElementById('add-hu');
   const tagsInput = document.getElementById('add-tags');

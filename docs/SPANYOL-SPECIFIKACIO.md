@@ -453,8 +453,9 @@ Spanyol sehol nem szerepel benne. Az 1b-ben és utána ezek kérnek spanyol ága
 | `js/practice/engine.js`, `js/habit/review.js` | spanyol válaszellenőrzés (7. pont); ma szándékosan hibát dobna |
 | `js/ui/screens.js` | a Modulok lap a japáné |
 
-Az átalakítás közben talált, **nem javított** régi hiba: Kana és Olvasmányok területen a Profil „Új szó hozzáadása” és importáló gombja
-sikert ír ki, de a szó nem mentődik, mert ezeknek a területeknek nincs saját szótáruk. A kiadott verzióban is így van.
+Az átalakítás közben talált régi hiba azóta javítva, külön commitban: Kana és Olvasmányok területen a Profil „Új szó hozzáadása” és
+importáló gombja sikert írt ki, de a szó nem mentődött, mert ezeknek a területeknek nincs saját szótáruk. Most az app megmondja, hova kell
+váltani. A kiadott verzióban a hiba még benne van.
 
 Minden fázis a `claude/exciting-hawking-7acai1` ágon, kisebb, önmagukban működő commitokban halad. Merge és kiadás csak külön jóváhagyással.
 
