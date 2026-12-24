@@ -8,6 +8,8 @@
 //    (jelentés, kun és on olvasat), Meghallgatom és Megjelölöm. A szómagyarázatos szó a szómagyarázatot mutatja.
 //  - A jelentés a szöveg JSON-jának vocab kulcsából jön (a build oldja fel a leckék szólistáiból, lásd
 //    tools/reading-lib.mjs extraJson), így offline is megvan.
+//  - Olvasmányok 2.0: a szó tanulási állapota (Megtanult, Tanulás alatt, Még nem tanult), ha a szó számít a
+//    szókincsfedettségbe (coverage.js); a leckéhez nem tartozó szónál a lecke helyén a JLPT-szintje.
 //  - A Megjelölöm a japán szókártya lecke-fókusz jelölése (w.lessonFocus, a gyakorlókártya zászlójával azonos):
 //    a szó a leckéje fókusz listájába kerül, a Szókincs és a gyakorlás ugyanazt az állapotot látja, és a felhővel is
 //    szinkronizál. A kártyát a kana alapján keressük a japán szókincsben (a több alakú kártyánál, pl. いい/よい, az
@@ -20,6 +22,7 @@ import { toggleLessonFocus } from '../features/bookmarks.js';
 import { lessonFocusKeys, lessonFocusLabel, lessonLabel } from '../library/filters.js';
 import { UI_ICONS } from '../library/menus.js';
 import { speakWord } from '../practice/tts.js';
+import { textWordState } from './coverage.js';
 import { FUNC, PUNCT, RUBY, isWord, kanaView, kanjiView, lemmaOf, surf } from './text.js';
 
 const SPEAKER = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
@@ -72,14 +75,22 @@ function wordListHtml(t, where, units, script) {
 }
 
 /* ── A szó lapja ───────────────────────────────────────── */
-let _sheet = null; // { where, i, d, returnFocus }
+const STATE_LABEL = { learned: 'Megtanult', learning: 'Tanulás alatt', new: 'Még nem tanult' };
+let _sheet = null; // { id: a szöveg, where, i, d, returnFocus }
 const modal = () => document.getElementById('rd-word-modal');
 
-function sheetHtml(d) {
+// A lap címkéi: a lecke (vagy Szómagyarázat, vagy lecke nélkül a kártya JLPT-szintje) és a szó tanulási állapota
+function sheetChips(id, d) {
+  const card = cardOf(d.lemma), state = card && textWordState(id, card.en);
+  const from = d.gloss ? 'Szómagyarázat' : d.l ? lessonLabel(d.l) : state && /^N[1-5]$/.test(card.diff) ? `JLPT ${card.diff}` : '';
+  return [from, STATE_LABEL[state]].filter(Boolean);
+}
+
+function sheetHtml(id, d) {
   const card = d.gloss ? null : cardOf(d.lemma);
   const on = !!card?.lessonFocus;
   const kanji = [...new Set([...d.s.matchAll(RUBY)].flatMap(m => [...m[1]]))].map(kanjiOf).filter(Boolean);
-  const chips = [d.gloss ? 'Szómagyarázat' : d.l ? lessonLabel(d.l) : ''].filter(Boolean);
+  const chips = sheetChips(id, d);
   const kanjiRows = kanji.map(k => `
         <li><b lang="ja">${escHtml(k.kanji)}</b><span class="rd-kmean">${escHtml(k.meaning || '')}</span>
           <span class="rd-kread">${k.kunyomi ? `kun <span lang="ja">${escHtml(k.kunyomi)}</span>` : ''}${k.kunyomi && k.onyomi ? ' · ' : ''}${k.onyomi ? `on <span lang="ja">${escHtml(k.onyomi)}</span>` : ''}</span></li>`).join('');
@@ -105,7 +116,7 @@ function sheetHtml(d) {
 
 function renderSheet() {
   const body = document.getElementById('rd-word-body');
-  if (body && _sheet) body.innerHTML = sheetHtml(_sheet.d);
+  if (body && _sheet) body.innerHTML = sheetHtml(_sheet.id, _sheet.d);
 }
 
 // A koppintott szó kiemelése a szövegben, amíg a lap nyitva van
@@ -123,7 +134,7 @@ function openWordSheet(t, where, i) {
   const host = modal();
   if (!u || !isTappable(u) || !host) return false;
   const wasOpen = host.classList.contains('open');
-  _sheet = { where: `${c}/${p}`, i, d: wordData(t, `${c}/${p}`, u), returnFocus: wasOpen ? _sheet?.returnFocus || null : document.activeElement };
+  _sheet = { id: t.id, where: `${c}/${p}`, i, d: wordData(t, `${c}/${p}`, u), returnFocus: wasOpen ? _sheet?.returnFocus || null : document.activeElement };
   renderSheet();
   host.classList.add('open');
   host.setAttribute('aria-hidden', 'false');

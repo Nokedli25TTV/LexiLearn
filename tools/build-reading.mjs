@@ -19,12 +19,15 @@
 // ks: a kana nézet egyértelműsítő szóközei, { 'c3/p3': [2] } (bekezdés → a szóegységek indexei).
 // q, qh (V13.177): a fejezet szövegértési kérdéseinek száma és a kérdéssor kivonata; a mentett eredmény (legutóbbi,
 // legjobb) csak ugyanahhoz a kérdéssorhoz számít.
+// Olvasmányok 2.0: mellette READING_WORDS, a szövegek szólistája a személyes szókincsfedettséghez (js/reading/coverage.js):
+// szöveg → { w: { n: [a szókártya kanája, …] }, g: { n: [kártya nélküli szó, …] } }, n az előfordulások száma.
 // V13.178: a sorrend a fájl sorszáma szerint (a 10 a 9 után), a könyvtárban szintenként: előbb az N5, aztán az N4,
 // a szinten belül a sorszám rendjében (döntés: 2026-12-17).
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { cardKana, contentWords } from './reading-cards.mjs';
 import { KANA_JOIN_OK, checkText, extraJson, isV2, kanaSplits, parseExtra, parseNote, textJson, wordCount } from './reading-lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -63,6 +66,18 @@ export function indexEntry(t, text) {
   return e;
 }
 
+// A fedettség szólistája: a számolandó szavak (reading-cards.mjs contentWords) az előfordulásaik száma szerint csoportosítva.
+// w: a szókártya kanája, ahogy az app kártyáján áll (よい → いい/よい); g: a kártya nélküli szó a szótári alakjával. A név, a
+// szám és a nyelvtani elem kimarad. A hozzárendelést (@card, @other) így egyedül a build dönti el, az app nem találgat.
+export function wordsEntry(t) {
+  const e = { w: {}, g: {} };
+  for (const c of contentWords(t)) {
+    if (c.id) (e.w[c.n] ||= []).push(cardKana(c.key));
+    else (e.g[c.n] ||= []).push(c.key.split('|')[0]);
+  }
+  return e;
+}
+
 // A forrásfájlok sorrendje: a sorszám (a név eleje) számként, egyezésnél a név
 const fileNo = f => parseInt(f, 10);
 export const byFileNo = (a, b) => (fileNo(a) - fileNo(b)) || (a < b ? -1 : a > b ? 1 : 0);
@@ -90,15 +105,21 @@ export function readSources(dir = SRC, extraDir = path.join(dir, 'extra')) {
 
 export function indexSource(items) {
   const rows = items.map(({ t, text }) => `  ${JSON.stringify(indexEntry(t, text))}`);
+  const words = items.map(({ t }) => `  ${JSON.stringify(t.id)}: ${JSON.stringify(wordsEntry(t))}`);
   return `/* ─── V13.176: az olvasmányok indexe (GENERÁLT FÁJL, ne szerkeszd kézzel) ───
    Előállítja: node tools/build-reading.mjs (a reading-src/*.txt jegyzetekből). A teljes szöveg az olvasóban
    töltődik be a reading/<id>.json-ból; itt a könyvtárhoz és a haladás ellenőrzéséhez kellő rész van:
    { id, type, jlpt, title, titleHu, lead, words, kanji, h (a szöveg kivonata),
      ch: [{ id, title?, titleHu?, words, paras, q?, qh? (V13.177: a kérdések száma és a kérdéssor kivonata) }],
-     ks? (a kana nézet egyértelműsítő szóközei) } */
+     ks? (a kana nézet egyértelműsítő szóközei) }
+   READING_WORDS: a szövegek szólistája a szókincsfedettséghez (js/reading/coverage.js), az előfordulások száma szerint:
+   { w: { n: [a szókártya kanája, …] }, g: { n: [kártya nélküli szó, …] } } */
 const READING_INDEX = [
 ${rows.join(',\n')}
 ];
+const READING_WORDS = {
+${words.join(',\n')}
+};
 `;
 }
 

@@ -61,7 +61,7 @@ it('Olvasmányok: szólap, Szavak, Nyelvtan, tipp, Meghallgatom, Megjelölöm, e
   expect(text(sheet('.rd-lemma'))).toBe('Szótári alak: いる');
   expect(text(sheet('.wi-meaning'))).toBe('van, létezik (élőlény)');
   expect(sheet('.rd-here')).toBeNull();
-  expect(chips()).toEqual(['Dekiru 3. lecke']);
+  expect(chips()).toEqual(['Dekiru 3. lecke', 'Még nem tanult']); // Olvasmányok 2.0: a szó tanulási állapota
   expect(spans('p2')[3].classList.contains('is-active')).toBe(true);
   // a kártya két leckéhez tartozik (azonos kana): mindkét fókusz listába kerül
   expect(text(sheet('.rd-flag-note'))).toBe('A megjelölt szó a Dekiru 3. lecke, Dekiru 25. lecke · 2. könyv fókusz listáiba kerül (Szókincs, gyakorlás).');
@@ -94,7 +94,7 @@ it('Olvasmányok: szólap, Szavak, Nyelvtan, tipp, Meghallgatom, Megjelölöm, e
   expect(text(sheet('.wi-sub'))).toBe('あめ');
   expect(sheet('.rd-lemma')).toBeNull();
   expect(text(sheet('.wi-meaning'))).toBe('eső');
-  expect(chips()).toEqual(['Dekiru 8. lecke']);
+  expect(chips()).toEqual(['Dekiru 8. lecke', 'Még nem tanult']);
   const k = api.KANJI_DATA.find(x => x.kanji === '雨');
   expect([...doc.querySelectorAll('#rd-word-body .rd-kanji li b')].map(text)).toEqual(['雨']);
   expect(text(sheet('.rd-kmean'))).toBe(k.meaning);
@@ -133,7 +133,7 @@ it('Olvasmányok: szólap, Szavak, Nyelvtan, tipp, Meghallgatom, Megjelölöm, e
   // A leckéhez nem rendelt kártya (ありがとう): a Lecke nélkül listába kerül, ahogy a gyakorlásban is
   const thanks = t.chapters[0].paras[4].w.findIndex(u => api.lemmaOf(u) === 'ありがとう');
   api.openReadingWord('c1/p5', thanks);
-  expect(chips()).toEqual(['Dekiru 1. lecke']);
+  expect(chips()).toEqual(['Dekiru 1. lecke', 'Még nem tanult']);
   expect(text(sheet('.rd-flag-note'))).toBe('A megjelölt szó a Lecke nélkül fókusz listájába kerül (Szókincs, gyakorlás).');
   api.closeReadingWord();
   // a több alakú kártya (いい/よい) bármelyik alakkal megtalálható; ismeretlen szóhoz nincs kártya
@@ -242,7 +242,7 @@ it('Olvasmányok: szólap, Szavak, Nyelvtan, tipp, Meghallgatom, Megjelölöm, e
   expect(text($('rd-word-title'))).toBe('できます');
   expect(text(sheet('.wi-meaning'))).toBe('elkészül, felépül, megépül');
   expect(text(sheet('.rd-here'))).toBe('Itt: megnyílik (az új bolt)');
-  expect(chips()).toEqual(['Dekiru 21. lecke']);
+  expect(chips()).toEqual(['Dekiru 21. lecke', 'Még nem tanult']);
   expect(text(sheet('.rd-flag-note'))).toBe('A megjelölt szó a Dekiru 16. lecke, Dekiru 21. lecke fókusz listáiba kerül (Szókincs, gyakorlás).');
   api.readingBack();
 

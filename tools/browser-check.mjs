@@ -212,15 +212,15 @@ async function main() {
   // A könyvtáron kívüli olvasmányok (próbaszövegek, ki nem adott szövegek) a valódi appban: az index a végükkel bővül, a
   // JSON-juk a memóriából jön. withTexts: a kiszolgált index; textOpener: böngészőprofil nyitása velük (service worker
   // nélkül, hogy minden kérés a próbához jöjjön)
-  const withTexts = (index, items, indexEntry) => `${index}\n// böngészős próba: könyvtáron kívüli szövegek\nREADING_INDEX.push(...${JSON.stringify(items.map(x => indexEntry(x.t, x.text)))});\n`;
-  const textOpener = (items, indexEntry) => {
+  const withTexts = (index, items, { indexEntry, wordsEntry }) => `${index}\n// böngészős próba: könyvtáron kívüli szövegek\nREADING_INDEX.push(...${JSON.stringify(items.map(x => indexEntry(x.t, x.text)))});\nObject.assign(READING_WORDS, ${JSON.stringify(Object.fromEntries(items.map(x => [x.t.id, wordsEntry(x.t)])))});\n`;
+  const textOpener = (items, build) => {
     const json = new Map(items.map(x => [x.t.id, x.text]));
     const idOf = href => /\/reading\/([^/?]+)\.json/.exec(href)?.[1] || '';
     return async opts => {
       const t = await open({ ...opts, serviceWorkers: 'block' });
       await t.ctx.route(url => url.href.startsWith(BASE) && /\/reading_index\.js(\?|$)/.test(url.href), async route => {
         const res = await route.fetch();
-        await route.fulfill({ status: 200, contentType: 'text/javascript; charset=utf-8', body: withTexts(await res.text(), items, indexEntry) });
+        await route.fulfill({ status: 200, contentType: 'text/javascript; charset=utf-8', body: withTexts(await res.text(), items, build) });
       });
       await t.ctx.route(url => url.href.startsWith(BASE + 'reading/') && json.has(idOf(url.href)),
         route => route.fulfill({ status: 200, contentType: 'application/json; charset=utf-8', body: json.get(idOf(route.request().url())) }));
@@ -2822,7 +2822,7 @@ async function main() {
       const tipGone = await t.P(() => !document.querySelector('#reader-root .rd-tip') && window.appData.japanese.practiceOptions.reading.tip === true);
       const active = await t.P(() => document.querySelector('#rd-c1-p1 .rd-w[data-i="4"]').classList.contains('is-active'));
       await t.shot('03g-szolap');
-      return { ok: s.open && s.hidden === 'false' && !s.inert && s.title === '雨' && s.meaning === 'eső' && s.chips === 'Dekiru 8. lecke' && kanji === '雨'
+      return { ok: s.open && s.hidden === 'false' && !s.inert && s.title === '雨' && s.meaning === 'eső' && s.chips === 'Dekiru 8. lecke,Még nem tanult' && kanji === '雨'
         && s.pressed === 'false' && /inspector-close/.test(s.focus) && s.fits && tipGone && active && s.over <= 1, detail: `${s.title}: ${s.meaning}, ${s.chips}, ${kanji}; fókusz: ${s.focus}; belül: ${s.fits}` };
     });
     await check('Megjelölöm: a japán szókártya jelölése, értesítő, a lap jelzi; az Escape bezárja', async () => {
@@ -2982,12 +2982,12 @@ async function main() {
   if (section('reading3', '3h. Szövegbeli kérdések, félbehagyott próbálkozás, új műfajok (V13.178, próbaszövegekkel)')) {
     // A próbaszövegek a build függvényeivel épülnek; a böngésző az indexet a végükkel bővítve, a JSON-jukat a próba
     // válaszából kapja (service worker nélkül, hogy minden kérés ide jöjjön). A valódi fájlok nem változnak.
-    const { indexEntry, readSources } = await import('./build-reading.mjs');
+    const { readSources, ...build } = await import('./build-reading.mjs');
     const items = readSources(path.join(ROOT, 'tests/fixtures/reading-v178'));
     const FX_ERRORS = items.flatMap(x => x.check.errors.map(e => `${x.file}: ${e}`));
     const FX_IDS = items.map(x => x.t.id);
     const LONG = 'n5-proba-hosszu', KEY = 'lexi_reading_attempts_v1';
-    const openFx = textOpener(items, indexEntry);
+    const openFx = textOpener(items, build);
     const norm = s => String(s || '').replace(/\s+/g, ' ').trim();
     const t = await openFx({ width: 393, height: 852 });
     await t.goto();
@@ -3291,7 +3291,7 @@ async function main() {
 
   /* ── 3i. Az új N5-ös, N4-es és N3-as szövegek (Olvasmányok 2.0, 2. fázis), a könyvtáron kívülről ── */
   if (section('reading4', '3i. Új N5-ös, N4-es és N3-as szövegek, még kiadatlanul: mobil, asztali és offline (Olvasmányok 2.0)')) {
-    const { indexEntry, readSources } = await import('./build-reading.mjs');
+    const { readSources, ...build } = await import('./build-reading.mjs');
     const { kanaText, kanaView, kanjiText, kanjiView } = await import('../js/reading/text.js');
     const { wordKinds } = await import('./reading-cards.mjs');
     const items = readSources(path.join(ROOT, 'olvasmanyok-2/src'));
@@ -3301,7 +3301,7 @@ async function main() {
     // Koppintható szavak a forrás szerint: szókártya, szómagyarázat, név és az N3 nyelvtani elemei (@phrase)
     const TAPS = items.flatMap(x => wordKinds(x.t).filter(w => ['card', 'gloss', 'name'].includes(w.kind) || x.t.phrases?.includes(w.lemma))).length;
     const DONE = IDS.map(i => `done ${QUIZ[i].map(n => `${n}/${n}`).join(' ')}`);
-    const openNew = textOpener(items, indexEntry);
+    const openNew = textOpener(items, build);
     const flat = v => String(v || '').replace(/\s/g, '');
     // Az állandó furigana olvasatai nélkül (N3): a kandzsi nézet szövege; oldalanként egyszer kerül a lapra
     const plainFn = t => t.P(() => { window.__plain = el => { if (!el) return ''; const c = el.cloneNode(true); c.querySelectorAll('rt').forEach(x => x.remove()); return c.textContent; }; });
@@ -3450,7 +3450,7 @@ async function main() {
     // letölti mind a tizennyolcat, aztán a szerver leáll és a böngésző offline lesz.
     await check('offline (service worker, leállított szerver): mind a tizenkét új szöveg olvasható és megválaszolható; offline újratöltés után az eredmény megvan', async () => {
       const own = await startServer(0, {
-        transform: (rel, buf) => (rel === '/reading_index.js' ? withTexts(buf.toString('utf8'), items, indexEntry) : null),
+        transform: (rel, buf) => (rel === '/reading_index.js' ? withTexts(buf.toString('utf8'), items, build) : null),
         files: new Map(items.map(x => [`/reading/${x.t.id}.json`, x.text]))
       });
       const o = await open({ width: 393, height: 852, base: `http://127.0.0.1:${own.port}/` });

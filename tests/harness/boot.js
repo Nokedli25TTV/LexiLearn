@@ -56,11 +56,11 @@ export async function bootApp({ seed = 1, readingFixtures = null } = {}) {
   // V13.178: a próbaszövegek az index végére (hibás próbaszöveg esetén az indítás hibát dob)
   const fixtureTexts = new Map();
   if (readingFixtures) {
-    const { indexEntry, readSources } = await import('../../tools/build-reading.mjs');
-    const index = window.LEXI_DATA.readingIndex;
+    const { indexEntry, readSources, wordsEntry } = await import('../../tools/build-reading.mjs');
+    const index = window.LEXI_DATA.readingIndex, words = window.LEXI_DATA.readingWords;
     for (const x of readSources(abs(readingFixtures))) {
       if (x.check.errors.length) throw new Error(`Hibás próbaszöveg (${x.file}): ${x.check.errors.join('; ')}`);
-      if (!index.some(m => m.id === x.t.id)) index.push(indexEntry(x.t, x.text));
+      if (!index.some(m => m.id === x.t.id)) { index.push(indexEntry(x.t, x.text)); words[x.t.id] = wordsEntry(x.t); }
       fixtureTexts.set(`reading/${x.t.id}.json`, x.text);
     }
   }

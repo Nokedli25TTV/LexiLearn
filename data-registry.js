@@ -21,6 +21,8 @@ window.LEXI_DATA = {
   courseIndex:      typeof COURSE_INDEX !== 'undefined' ? COURSE_INDEX : [],
   // V13.176: az olvasmányok indexe (reading_index.js; a teljes szöveg a reading/<id>.json-ban)
   readingIndex:     typeof READING_INDEX !== 'undefined' ? READING_INDEX : [],
+  // Olvasmányok 2.0: a szövegek szólistája a szókincsfedettséghez (reading_index.js)
+  readingWords:     typeof READING_WORDS !== 'undefined' ? READING_WORDS : {},
   // V13.134: N3 nyelvtan témakörönként (grammar_n3.js)
   grammarN3:        typeof GRAMMAR_N3 !== 'undefined' ? GRAMMAR_N3 : [],
   // V13.66: a kandzsik kézzel írt jegyzetei (kanji_notes.js), kandzsi szerint
