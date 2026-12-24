@@ -5581,6 +5581,7 @@ body.mode-reading #screen-stats > .stats { display: none; }
 .rd-wrow b { font-size: 18px; font-weight: 700; line-height: 1.4; }
 .rd-wlemma { font-size: 14px; font-weight: 700; color: var(--text-2); }
 .rd-wmean { flex: 1 1 7em; min-width: 0; font-size: 14px; font-weight: 650; line-height: 1.45; color: var(--text-2); overflow-wrap: break-word; }
+.rd-whint { display: block; color: var(--text); }
 
 /* A bekezdés nyelvtani megjegyzése */
 .rd-notes { margin: 4px 0 6px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }

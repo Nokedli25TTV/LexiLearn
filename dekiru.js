@@ -159,7 +159,7 @@ const DEKIRU_L3 = [
   { kana: 'みち', romaji: 'michi', hu: 'út, utca', tags: ['helyek'], jlpt: 'N5', lesson: [3], source: 'dekiru' },
   { kana: 'こうえん', romaji: 'kouen', hu: 'park', tags: ['helyek'], jlpt: 'N5', lesson: [3], source: 'dekiru' },
   { kana: 'みせ', romaji: 'mise', hu: 'üzlet', tags: ['helyek'], jlpt: 'N5', lesson: [3], source: 'dekiru' },
-  { kana: 'コンビニ', romaji: 'konbini', hu: 'éjjel-nappali', tags: ['helyek'], jlpt: 'N5', lesson: [3], source: 'dekiru' },
+  { kana: 'コンビニ', romaji: 'konbini', hu: 'japán kényelmi üzlet', tags: ['helyek'], jlpt: 'N5', lesson: [3], source: 'dekiru' },
   { kana: 'ショッピングセンター', romaji: 'shoppingusentaa', hu: 'bevásárlóközpont', tags: ['helyek'], jlpt: 'N5', lesson: [3], source: 'dekiru' },
   { kana: 'ほんや', romaji: 'hon-ya', hu: 'könyvesbolt', tags: ['helyek'], jlpt: 'N5', lesson: [3], source: 'dekiru' },
   { kana: 'すしや', romaji: 'sushi-ya', hu: 'szusi étterem', tags: ['helyek'], jlpt: 'N5', lesson: [3], source: 'dekiru' },

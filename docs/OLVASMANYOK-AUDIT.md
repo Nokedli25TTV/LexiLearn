@@ -4,7 +4,7 @@
 óta a kilenc N4-es és N3-as a `reading-src/` mappában, az app könyvtárában van, betűre változatlanul. Az adagonkénti részletek a
 jegyzőkönyvekben vannak: [N5](OLVASMANYOK-ATNEZES-N5.md), [N4](OLVASMANYOK-ATNEZES-N4.md), [N3](OLVASMANYOK-ATNEZES-N3.md). Ez a
 dokumentum azt nézi, amit szövegenként nem lehet látni: egységes-e a 12 szöveg, és mi maradt nyitva. Az audit egyetlen szöveget
-sem módosított. A számok a 2026-12-24-i N5-ös javítás utániak ([OLVASMANYOK-N5-JAVITAS.md](OLVASMANYOK-N5-JAVITAS.md)).
+sem módosított. A számok a 2026-12-24-i két N5-ös javítás utániak ([OLVASMANYOK-N5-JAVITAS.md](OLVASMANYOK-N5-JAVITAS.md)).
 
 **Összefoglalva:** a gépi ellenőrzés mind a 12 szövegnél hibátlan, a szövegek, a kana változat, a szókincs, a kérdések és a
 magyarázatok egyeznek, a fedettség két külön számítással is ugyanaz. Mind a 12 lektorálatlan. Az audit két N5-ös hibát talált, mindkettő
@@ -19,8 +19,8 @@ A táblázat sorait a `tests/reading-audit.test.js` minden futáskor újraszámo
 
 | Szöveg | Szint | Műfaj | Ujjlenyomat | Szóegység | Tartalmi szó: előfordulás / különböző | Fejezet | Kérdés | Megjegyzés |
 |---|---|---|---|---|---|---|---|---|
-| Egy napom | N5 | történet | `63e66440ea9c` | 115 | 64 / 46 | 1 | 4 | 2 |
-| Japán kisboltjai | N5 | ismertető | `aa88fd630d58` | 98 | 58 / 44 | 1 | 4 | 2 |
+| Egy napom | N5 | történet | `faedcb27d29c` | 118 | 66 / 46 | 1 | 4 | 2 |
+| Japán konbinijei | N5 | ismertető | `3be608de5acd` | 98 | 58 / 44 | 1 | 4 | 2 |
 | Hétvégén a tengerhez | N5 | történet | `c9f2bd960456` | 118 | 58 / 47 | 1 | 4 | 2 |
 | Az első diákmunkám | N4 | történet | `9990a3f9ecca` | 182 | 104 / 71 | 1 | 4 | 3 |
 | Étkezés Japánban | N4 | ismertető | `ad0b6e743f01` | 177 | 100 / 61 | 1 | 5 | 3 |
@@ -32,7 +32,7 @@ A táblázat sorait a `tests/reading-audit.test.js` minden futáskor újraszámo
 | MI a mindennapokban | N3 | párbeszéd | `6cb1c75c0d6e` | 252 | 122 / 84 | 1 | 6 | 5 |
 | Egy apró döntés | N3 | folytatásos | `2df4dbfdb10f` | 303 | 162 / 112 | 3 | 7 | 5 |
 
-- **Hossz:** mind a 12 a szintje határai közt van (N5 80–130, N4 130–220, N3 200–350 szóegység). Összesen 2577 szóegység.
+- **Hossz:** mind a 12 a szintje határai közt van (N5 80–130, N4 130–220, N3 200–350 szóegység). Összesen 2580 szóegység.
 - **Kérdések:** összesen 64, szövegenként 4–8. A több fejezetes szövegeknél fejezetenként legalább kettő.
 - **Nyelvtani megjegyzések:** 41, mindegyik saját példamondattal. Nincs két azonos című megjegyzés. Két szerkezet tér vissza, más
   jelentéssel: a ～によって (N4: valamitől függően más; N3: ettől függ, hogyan alakul) és a ～たまま (úgy maradt; közben nem változik).
@@ -42,7 +42,7 @@ A táblázat sorait a `tests/reading-audit.test.js` minden futáskor újraszámo
 
 | | N5 (3 szöveg) | N4 (3 szöveg) | N3 (6 szöveg) |
 |---|---|---|---|
-| szóegység mondatonként | 6,1–7,0 | 6,7–9,8 | 7,8–13,2 |
+| szóegység mondatonként | 6,2–7,0 | 6,7–9,8 | 7,8–13,2 |
 | kandzsik aránya a japán jelek közt | 3–13% | 12–17% | 22–33% |
 | különböző tartalmi szó | 44–47 | 61–82 | 84–116 |
 | ismert szó a 24. lecke végén (N5) | 89–98% | 79–86% | 62–75% |
@@ -54,7 +54,7 @@ nem a mondathossz.
 
 ## Szókincs
 
-- A 12 szövegben 1391 tartalmi szóelőfordulás van, 509 különböző szókártyával: 275 N5-ös, 145 N4-es, 89 N3-as. A meglévő hat szövegben
+- A 12 szövegben 1393 tartalmi szóelőfordulás van, 509 különböző szókártyával: 275 N5-ös, 145 N4-es, 89 N3-as. A meglévő hat szövegben
   ezek közül 367 nem szerepel.
 - 35 különböző szónak nincs (megfelelő) kártyája, ez 65 előfordulás (4,7%). Mindegyik szómagyarázatot kap, és a fedettségben mindig
   ismeretlen. A lista: [SZOTARBOVITES.md](SZOTARBOVITES.md).
@@ -79,8 +79,8 @@ különböző szavaké:
 
 | Szöveg | 6. lecke | 12. lecke | 24. lecke | 48. lecke | minden kártya |
 |---|---|---|---|---|---|
-| Egy napom | 71 / 71 | 85 / 89 | 98 / 97 | 98 / 97 | 98 / 97 |
-| Japán kisboltjai | 39 / 36 | 68 / 70 | 89 / 90 | 93 / 93 | 96 / 95 |
+| Egy napom | 71 / 71 | 86 / 89 | 98 / 97 | 98 / 97 | 98 / 97 |
+| Japán konbinijei | 39 / 36 | 68 / 70 | 89 / 90 | 93 / 93 | 96 / 95 |
 | Hétvégén a tengerhez | 50 / 46 | 79 / 80 | 91 / 91 | 91 / 91 | 100 / 100 |
 | Az első diákmunkám | 35 / 36 | 50 / 56 | 80 / 84 | 90 / 91 | 98 / 97 |
 | Étkezés Japánban | 31 / 27 | 53 / 50 | 79 / 75 | 84 / 83 | 91 / 91 |
@@ -121,7 +121,7 @@ rövidítéseit (vmi, vhol) és a „leg...bb” jelölést nem ismerte. Gondola
 
 | Szöveg | Eredmény |
 |---|---|
-| Japán kisboltjai (N5) | hat teljes cikk; két állítás nem volt biztos („állomás előtt is van”, „olcsó”), mindkettő kikerült a szövegből |
+| Japán konbinijei (N5) | hat teljes cikk; két állítás nem volt biztos („állomás előtt is van”, „olcsó”), mindkettő kikerült a szövegből |
 | Étkezés Japánban (N4) | minden állítás alátámasztva, teljes szövegükben olvasott forrásokból |
 | Munkakultúra Japánban (N3) | alátámasztva; a „főnök előtt nehéz hazamenni” mondatra közvetett a forrás (munkahelyi légkör, elvárt bent maradás) |
 | Amikor sok a turista (N3) | alátámasztva; valódi városnév és számadat nincs a szövegben |
@@ -132,7 +132,7 @@ A többi nyolc szöveg kitalált történet, napló, hír vagy párbeszéd, elle
 
 A böngészős próba 3i csoportja mind a 12 szöveget az appban nyitja meg: telefonon és asztalon (360, 393, 768 és 1280
 képpont), sötét és világos témában, kandzsi és kana nézetben, minden fejezettel, beszélővel és kérdéssel. A szöveg betűre egyezik
-a forrással, semmi nem lóg ki, mind az 1492 koppintható szónak van jelentése, és leállított szerverrel, offline is minden olvasható
+a forrással, semmi nem lóg ki, mind az 1494 koppintható szónak van jelentése, és leállított szerverrel, offline is minden olvasható
 és megválaszolható. A szókártyák tárolója közben nem változik.
 
 Az audit idején az adatban már megvolt, de a képernyőn még nem látszott az állandó furigana (56 jelölt rész az N3-ban), a válasz

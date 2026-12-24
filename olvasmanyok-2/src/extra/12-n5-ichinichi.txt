@@ -3,7 +3,7 @@
 
 // Jelentésválasztás a több jelentésű szavaknál, és pontosítás, ahol a kártya mást emel ki
 @sense * いる 3
-@sense * おじいさん 13 | idős férfi, idős bácsi
+@sense * おじいさん 13 | idős bácsi
 
 // Szókártyák: a szó, ahogy itt értjük | a jelentés, ahogy a kártyán áll
 @card わたし = 私 | én
@@ -69,7 +69,7 @@ ex: l10 5 1 | 宿題[しゅくだい]をしてから、遊[あそ]びます。 =
 + Egy idős bácsival.
 - Egy gimnazistával.
 - Az elbeszélő barátjával.
-= A szöveg szerint 「おじいさんといっしょにさんぽしています」: egy idős bácsival együtt sétál. Az elbeszélő ezt a busz ablakából látja.
+= A szöveg szerint 「おじいさんと白[しろ]いいぬがいっしょにさんぽしています」: egy idős bácsi és a fehér kutya együtt sétál. Az elbeszélő ezt a busz ablakából látja.
 
 ? c1/p3 | Mit mond az elbeszélő az angolról?
 + Ez a kedvence, de még nem megy jól.

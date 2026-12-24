@@ -120,7 +120,7 @@ Elkészült, lektorálatlan ([jegyzőkönyv](OLVASMANYOK-ATNEZES-N5.md)). Az al�
 - Ne ismételje: Anna iskolai napja (5. lecke), Ken vasárnapja (6. lecke), az új barát egyetemi napja. Ezért más
   szereplő, és nem az osztály a középpont.
 
-**13. `n5-nihon-no-konbini` · 日本のコンビニ · Japán kisboltjai** (ismertető)
+**13. `n5-nihon-no-konbini` · 日本のコンビニ · Japán konbinijei** (ismertető)
 - Mindig nyitva van, sok kis dolgot el lehet intézni: étel, kávé, jegy, csomag. Egy rövid jelenet a pénztárnál.
 - Nyelvtan: ～ています, ～ことができます, ～てもらいます (12–22. lecke). Szókincs: 27 / 33, magyarázatot kér az
   „あたためますか”.

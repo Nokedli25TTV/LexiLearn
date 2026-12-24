@@ -630,7 +630,8 @@ a gyakorlásban is. A `lessonLabel` Olvasmányok módban is jelzi a 2. könyvet 
 **Szavak és Nyelvtan.** A bekezdés alatti eszközsorban (`.rd-para-tools`) a Fordítás (ha nincs mindenhol bekapcsolva), a
 Szavak és, ha van megjegyzés, a Nyelvtan gomb (`aria-expanded`, `aria-controls`); a panelek `#rd-words-c1-p1` és
 `#rd-notes-c1-p3` (`role="region"`), a nyitott panelek az olvasóban maradnak nyitva (nézetváltáskor is), új szövegnél
-csukva. A Szavak lista a bekezdés koppintható szavai, ismétlés nélkül. A megjegyzés: cím, magyarázat, példák, a leckék
+csukva. A Szavak lista a bekezdés koppintható szavai, ismétlés nélkül; az „Itt:” pontosítás ott is
+látszik. A megjegyzés: cím, magyarázat, példák, a leckék
 hivatkozásai („A mondatban”, „Kapcsolódó”, „Ellenpélda”, „A szó”, a lecke nevével); a japán részek `lang="ja"`-t
 kapnak, Kandzsi nézetben furiganával, Kana nézetben csak kanával. A nyelvtan képernyője nem nyílik meg az olvasóból.
 

@@ -1,6 +1,9 @@
 # Olvasmányok 2.0: a három N5-ös szöveg javítása, ellenőrzési jegyzőkönyv
 
-2026-12-24. A felhasználó két pont javítását kérte: a kérdések válaszhosszának kiegyensúlyozatlanságát és a „Japán kisboltjai” két
+**Két javítási kör volt, mindkettő 2026-12-24-én.** Az 1–5. pont az elsőé, a második a 6. pontban áll. A konbinis szöveg magyar címe az első
+körben még „Japán kisboltjai” volt.
+
+**Első kör.** A felhasználó két pont javítását kérte: a kérdések válaszhosszának kiegyensúlyozatlanságát és a „Japán kisboltjai” két
 vitatott állítását („olcsó”, „állomás előtt”). Az első átnézés jegyzőkönyve: [OLVASMANYOK-ATNEZES-N5.md](OLVASMANYOK-ATNEZES-N5.md).
 
 **Állapot:** a két kért pont javítva. A három szöveg továbbra is lektorálatlan (`@review none`), **nincs az app könyvtárában**, a
@@ -9,7 +12,7 @@ végleges tartalmi jóváhagyásuk a felhasználó későbbi döntése.
 **Amit ez a jegyzőkönyv nem igazol.** A javítást ugyanaz az AI írta és nézte át, anyanyelvi lektor nem látta. A javított japán mondatok
 természetessége lektori kérdés marad.
 
-## Az átnézett változat
+## Az első kör változata
 
 | Szöveg | Korábbi ujjlenyomat | Javított ujjlenyomat | Változott a japán szöveg? |
 |---|---|---|---|
@@ -17,7 +20,7 @@ természetessége lektori kérdés marad.
 | `n5-nihon-no-konbini` | `23dde1a9d286` | `aa88fd630d58` | igen, két helyen |
 | `n5-shuumatsu-umi-e` | `682a8f4d1803` | `c9f2bd960456` | nem, csak két kérdés három hibás válasza |
 
-A javított ujjlenyomatot a `tests/reading-n5-new.test.js` őrzi: bármelyik szöveg változása új átnézést kér.
+A mostani ujjlenyomatok a 6. pontban állnak.
 
 ## 1. A két állítás
 
@@ -91,9 +94,74 @@ Az ott megadott mintatanulók példák, nem garanciák.
 
 ## 5. Mi maradt nyitva
 
-- **A végleges tartalmi jóváhagyás** és a könyvtárba helyezés: a felhasználó döntése.
-- **Lektori kérdések:** az [első jegyzőkönyv](OLVASMANYOK-ATNEZES-N5.md) listájából tíz maradt. Új melléjük: あたたかくて、おいしいコーヒー
-  természetes-e így, vagy inkább あたたかくておいしいコーヒー vessző nélkül?
+Az első kör után nyitva maradt a végleges tartalmi jóváhagyás és egy új lektori kérdés (あたたかくて、おいしいコーヒー vesszővel vagy
+nélküle). Mindkettőt a felhasználó átnézése zárta le, lásd lent.
+
+## 6. Második kör: a felhasználó átnézése után
+
+A felhasználó elolvasta a három szöveget és ezt a jegyzőkönyvet. A „Hétvégén a tengerhez” mostani változatát elfogadta, a másik kettőhöz
+egy-egy pontosítást kért, és a könyvtárba helyezést ezek sikeres ellenőrzéséhez kötötte.
+
+| Szöveg | Az első kör után | Most | Változott a japán szöveg? |
+|---|---|---|---|
+| `n5-watashi-no-ichinichi` | `63e66440ea9c` | `faedcb27d29c` | igen, egy mondat |
+| `n5-nihon-no-konbini` | `aa88fd630d58` | `3be608de5acd` | igen, egy vessző |
+| `n5-shuumatsu-umi-e` | `c9f2bd960456` | `c9f2bd960456` | nem változott |
+
+A mostani ujjlenyomatot a `tests/reading-n5-new.test.js` őrzi: bármelyik szöveg változása új átnézést kér.
+
+### Egy napom: ki sétál?
+
+| | Előtte | Most |
+|---|---|---|
+| 2. bekezdés | おじいさんといっしょにさんぽしています。 | おじいさんと**白いいぬが**いっしょにさんぽしています。 |
+| fordítás | Egy idős bácsival sétál. | **Egy idős bácsi és a fehér kutya együtt sétál.** |
+
+- **いぬ kanával.** A javaslatban 白い犬 állt. A 犬 a LexiLearn kandzsiadatában N4-es, N5-ös szövegben tehát nem szerepelhet, és a szöveg többi
+  négy helyén is いぬ áll. Az olvasat és a jelentés ugyanaz.
+- **Az おじいさん jelentése.** A szókártyán „nagypapa (másé)” áll, mert a 13. lecke így tanítja. Ebben a szövegben a pontosítás mostantól
+  egyszerűen „idős bácsi”, és nemcsak a szó lapján olvasható, hanem a bekezdés Szavak listájában is („Itt: idős bácsi”). Eddig a listában csak
+  a „nagypapa (másé)” látszott. A sor minden szövegben megjelenik, ahol a szó mást jelent, mint a kártyán.
+- **A szókártya maga nem változott.** A jelentését a lektorált „A hegy tetején álló bolt” is átveszi, az pedig betűre rögzített.
+- **Az 1. kérdés magyarázata** az új mondatot idézi.
+
+### Japán konbinijei: mi a コンビニ?
+
+| Hol | Előtte | Most |
+|---|---|---|
+| magyar cím | Japán kisboltjai | **Japán konbinijei** |
+| szókártya (3. lecke) | éjjel-nappali | **japán kényelmi üzlet** |
+| 1. bekezdés fordítása | Japánban sok a kisbolt. | Japánban sok a **konbini (japán kényelmi üzlet)**. |
+| 2. és 3. bekezdés, a nyelvtani megjegyzés, az 1. és a 2. kérdés | kisbolt, bolt | **konbini** |
+| 2. bekezdés | あたたかくて、おいしいコーヒー | **あたたかくておいしい**コーヒー |
+
+- **Miért nincs a „konbini” a kártyán?** A két megadott változat közül a „japán kényelmi üzlet” került rá, mert a magyarról japánra kérdező
+  gyakorlásban a „konbini” szó elárulná a választ.
+- **A mentett szavak:** a régi jelentést a betöltés cseréli le (`MEANING_FIXES`), a szó haladása és ismétlése nem változik.
+- **A szókártya többi része:** a szómagyarázat és a szó két saját példamondata is a „kényelmi üzlet” jelentést használja („éjjel-nappali
+  kisbolt”, „éjjel-nappaliban” és „közért” helyett).
+- **A vessző.** Vessző nélkül jobb: a két melléknév ugyanazt a főnevet jellemzi, a vessző pedig mondathatárnak olvasható. Ugyanígy, vessző nélkül
+  áll a 大きくて白いいぬ az „Egy napom”-ban és a 赤くて小さい財布 a 37. leckében. Ezt a szabályt külső forrásban nem sikerült megtalálni.
+
+### Ellenőrzés
+
+| # | Lépés | Eredmény |
+|---|---|---|
+| 1 | gépi ellenőrzés (`node tools/build-reading.mjs --check`) | 0 hiba |
+| 2 | kana, a teljes szövegen, független elemzővel (UniDic, fugashi) | 15 bekezdésből 14 azonos; az egy eltérés a már ismert 日本 |
+| 3 | szótári alakok ugyanazzal az elemzővel | 52-ből 50 egyezik; a két eltérés a már ismert おきます és さんぽする |
+| 4 | fordítás | az érintett mondatok újra egyeztetve |
+| 5 | magyarázatok | mindegyik idézete szó szerint a szövegben áll (gépi ellenőrzés) |
+| 6 | a válaszok hossza | változatlan: 12-ből 3 a leghosszabb, 3 a legrövidebb |
+| 7 | magyar helyesírás (Hunspell) | elírás nincs; a „konbini” és ragozott alakjai új szavak a szótárának |
+| 8 | hossz | Egy napom: 118 szóegység (volt 115), Japán konbinijei: 98; az N5 határa 80–130 |
+| 9 | fedettség | az „Egy napom” a 12. leckénél 86% (volt 85), minden más szám változatlan |
+| 10 | állapot | mind a három lektorálatlan (`@review none`) |
+
+### Ami máshol maradt
+
+A 3., 24. és 34. lecke, a 4. és néhány további lecke olvasmánya, két szómagyarázat (おでん, たくはいびん) és hét, más szavakhoz tartozó
+példamondat továbbra is „kisbolt” vagy „éjjel-nappali” szóval fordítja a コンビニ-t. Ezekhez a kérés nem szólt, nem változtak.
 
 [nippon.com 1]: https://www.nippon.com/en/articles/-/19496
 [nippon.com 2]: https://www.nippon.com/en/articles/-/18706

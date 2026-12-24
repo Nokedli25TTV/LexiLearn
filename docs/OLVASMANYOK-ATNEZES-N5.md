@@ -3,8 +3,9 @@
 2026-12-23. A szövegek forrása az `olvasmanyok-2/src/` mappában van. A lépések az [OLVASMANYOK-2.md](OLVASMANYOK-2.md) 6. pontjának
 minőségi kapuja szerint. Az app könyvtárában a három szöveg még nincs benne.
 
-**2026-12-24-i javítás:** a válaszok hossza és a kisboltos szöveg két vitatott állítása a felhasználó kérésére javítva. Az ujjlenyomatok, az
-adattábla és a fedettség itt már a javított változaté; a részletek külön jegyzőkönyvben: [OLVASMANYOK-N5-JAVITAS.md](OLVASMANYOK-N5-JAVITAS.md).
+**2026-12-24-i javítások:** a felhasználó kérésére két körben. Előbb a válaszok hossza és a konbinis szöveg két vitatott állítása, utána
+az „Egy napom” sétáló mondata, a コンビニ jelentése és a kávés mondat. Az ujjlenyomatok, az adattábla és a fedettség itt már a mostani
+változaté; a részletek külön jegyzőkönyvben: [OLVASMANYOK-N5-JAVITAS.md](OLVASMANYOK-N5-JAVITAS.md).
 
 **Amit ez a jegyzőkönyv nem igazol.** A szövegeket, a fordítást és a kérdéseket ugyanaz az AI írta és nézte át, anyanyelvi lektor
 nem látta őket. Ezért mind a három állapota lektorálatlan (`@review none`), és az is marad, amíg lektor nem ellenőrzi.
@@ -16,15 +17,15 @@ bármelyik változik, a `tests/reading-n5-new.test.js` jelez, és a szöveget ú
 
 | Szöveg | Ujjlenyomat |
 |---|---|
-| `n5-watashi-no-ichinichi` | `63e66440ea9c` |
-| `n5-nihon-no-konbini` | `aa88fd630d58` |
+| `n5-watashi-no-ichinichi` | `faedcb27d29c` |
+| `n5-nihon-no-konbini` | `3be608de5acd` |
 | `n5-shuumatsu-umi-e` | `c9f2bd960456` |
 
-| | Egy napom | Japán kisboltjai | Hétvégén a tengerhez |
+| | Egy napom | Japán konbinijei | Hétvégén a tengerhez |
 |---|---|---|---|
 | műfaj, témakör | történet, mindennapok | ismertető, étkezés | történet, utazás |
-| szóegység (N5: 80–130) | 115 | 98 | 118 |
-| tartalmi szó: előfordulás / különböző | 64 / 46 | 58 / 44 | 58 / 47 |
+| szóegység (N5: 80–130) | 118 | 98 | 118 |
+| tartalmi szó: előfordulás / különböző | 66 / 46 | 58 / 44 | 58 / 47 |
 | szómagyarázat | おはよう | 今, あたためる, おねがいします | nincs |
 | tulajdonnév | ゆき (kutya) | リサ | そうた, みお |
 | lecke nélküli, kártyás szó | nincs | おべんとう (N4) | おちゃ, みず (N5), おべんとう (N4) |
@@ -43,7 +44,7 @@ bármelyik változik, a `tests/reading-n5-new.test.js` jelez, és a szöveget ú
 | 7 | kérdések kulcs nélkül, kevert válaszokkal | 12 / 12 egyezik a kulccsal |
 | 8 | kérdések a szöveg nélkül | egy kérdés kitalálható volt, kicseréltük (lent) |
 | 9 | magyarázatok | mindegyik idézi azt a mondatot, amelyikből a válasz kiderül; az idézetet a gép szó szerint ellenőrzi |
-| 10 | tényállítások (kisboltok) | hat teljes cikk alapján; két állítás nyitott (lent) |
+| 10 | tényállítások (konbinik) | hat teljes cikk alapján; két állítás nyitott (lent) |
 | 11 | szint, második listával | a 119 szóból 112 N5–N4 a második listán is; こと, 私, 明日: N5–N4 és egy ritkább olvasatuk magasabb; 温める: ott N3, itt szómagyarázatot kap; 一緒に, 散歩する, お弁当 nincs rajta ebben az alakban |
 
 ## Szókincsfedettség mintatanulókkal
@@ -54,11 +55,11 @@ kap (`tests/reading-coverage-app.test.js`).
 
 | Szöveg | 6. lecke | 12. lecke | 24. lecke | 48. lecke | minden kártya |
 |---|---|---|---|---|---|
-| Egy napom | 71 / 71 | 85 / 89 | 98 / 97 | 98 / 97 | 98 / 97 |
-| Japán kisboltjai | 39 / 36 | 68 / 70 | 89 / 90 | 93 / 93 | 96 / 95 |
+| Egy napom | 71 / 71 | 86 / 89 | 98 / 97 | 98 / 97 | 98 / 97 |
+| Japán konbinijei | 39 / 36 | 68 / 70 | 89 / 90 | 93 / 93 | 96 / 95 |
 | Hétvégén a tengerhez | 50 / 46 | 79 / 80 | 91 / 91 | 91 / 91 | 100 / 100 |
 
-A korábbi becslés (12. lecke végén 70–89%, 24. végén 95–97%) ezekre a szövegekre nem áll: a kisboltos a 12. leckénél 68%, a 24.
+A korábbi becslés (12. lecke végén 70–89%, 24. végén 95–97%) ezekre a szövegekre nem áll: a konbinis a 12. leckénél 68%, a 24.
 végén a három szöveg 89–98%.
 
 **Kézzel eldöntött ütközések.** 今 (most): a kanáján a 居間 (nappali) kártyája áll, ezért nem köthető össze, mindig ismeretlennek
@@ -77,11 +78,11 @@ számít. あたためる: szómagyarázatot is kap, de a kártyája ugyanaz a s
 | Hétvégén a tengerhez | nem derült ki, honnan van a hal | おべんとうのさかなを |
 | Hétvégén a tengerhez | a hazafelé tartó vonaton 来ましょう (jöjjünk) | 行きましょう (menjünk), a fordításban, a kérdésben és a magyarázatban is |
 | Hétvégén a tengerhez | a nyelvtani megjegyzés szerint a まえに előtt „mindig” szótári alak áll; főnévvel (えきのまえに) nem | „az ige mindig szótári alakban áll” |
-| Japán kisboltjai | az éjszakai nyitvatartás kérdése a szöveg nélkül is kitalálható | hol említ kisboltot a szöveg |
+| Japán konbinijei | az éjszakai nyitvatartás kérdése a szöveg nélkül is kitalálható | hol említ kisboltot a szöveg |
 
 Eltérés a tervtől: az „Egy napom” japánóra és esti lecke helyett a kutya köré épül; a szókincs így rövidebb, a történet kerekebb.
 
-## Források (Japán kisboltjai)
+## Források (Japán konbinijei)
 
 Az első ellenőrzés csak a kereső kivonatait látta. 2026-12-23-án hat cikk teljes szövegét végigolvastuk, a táblázat már ezekre
 épül. A szöveg általánosan fogalmaz („sok”, „lehet”), számot nem mond. A két nyitott állítás (állomás előtt, olcsó) a 2026-12-24-i
@@ -89,7 +90,7 @@ javítással kikerült a szövegből; a táblázat az első változaté.
 
 | Állítás a szövegben | Eredmény | Hol olvastuk |
 |---|---|---|
-| sok a kisbolt | alátámasztva | [nippon.com 1], [tsunagu Japan] |
+| sok a konbini | alátámasztva | [nippon.com 1], [tsunagu Japan] |
 | sok éjjel is nyitva van | alátámasztva; egyes boltok rövidítik a nyitvatartást, a „sok” ezzel együtt is igaz | [nippon.com 1], [JNTO], ellenpéldákkal [nippon.com 3] |
 | kisvárosokban is van | alátámasztva | [JNTO] (a vidéki helyek láncai), [nippon.com 3] (vidéki közösségek) |
 | az állomások előtt is van | **szó szerint egyik cikkben sincs** | [nippon.com 2]: „szinte mindenhol”, ahol gyalogosok vagy autók járnak |
@@ -112,27 +113,26 @@ a szövegben sem szerepel.
 
 ## Nyitott kérdések a végleges tartalmi jóváhagyáshoz
 
-A technikai rész elfogadva, a három szöveg tartalmi jóváhagyása még hátravan. Ezek anyanyelvi lektornak szóló kérdések.
+A felhasználó 2026-12-24-én átnézte a három szöveget: a „Hétvégén a tengerhez” elfogadva, a másik kettő a második javítási kör után.
+Az alábbiak anyanyelvi lektornak szóló, továbbra is nyitott kérdések.
 
 | Szöveg | Kérdés |
 |---|---|
-| Egy napom | おじいさん: idős bácsi vagy valakinek a nagypapája? A történetben idegen idős férfi, a fordítás „bácsi”, a kártyán viszont „nagypapa (másé)” áll. Egyértelmű-e így, vagy jobb volna más szó? |
 | Egy napom | あの白いいぬ: természetes-e az あの, vagyis a „már ismert” kutya? Az elbeszélő csak látta korábban, az olvasó a szövegből ismeri. |
-| Egy napom | A kutya felőli bemutatás: a mondat alanya a kutya („a bácsival sétál”), nem a bácsi. Természetes-e így, vagy a bácsi sétáltassa a kutyát? |
-| Egy napom | さんぽしています: ki az alany, a kutya, a bácsi vagy mindkettő? Egyértelmű-e, hogy rendszeres sétáról van szó, nem az éppen zajlóról? |
+| Egy napom | おじいさんと白いいぬがいっしょにさんぽしています: természetes-e, hogy a bácsi és a kutya együtt az alany, vagy inkább a bácsi sétáltassa a kutyát? Egyértelmű-e, hogy rendszeres sétáról van szó, nem az éppen zajlóról? |
 | Egy napom | A történet időviszonyai: az első három bekezdés a szokásos nap (jelen idő), a negyediktől a mai délután és este (múlt idő). Elég világos-e a váltás a 今日 szóval? |
 | Egy napom | いいます a napló végén jövő értelemben („holnap ezt mondom majd”): természetes-e? |
-| Japán kisboltjai | てんいんが vagy てんいんさんが: melyik illik egy ismertető szövegbe? |
-| Japán kisboltjai | A コンビニ kártyája „éjjel-nappali”, a fordítás „kisbolt”. Maradhat-e a kettő egymás mellett? |
+| Japán konbinijei | てんいんが vagy てんいんさんが: melyik illik egy ismertető szövegbe? |
 | Hétvégén a tengerhez | つめたいですね és わらいました egymás után: természetes-e a jelenet? |
 | Hétvégén a tengerhez | A macska az おべんとう halából kap: jól érthető-e, honnan van a hal? |
 
 Lezárt pontok (2026-12-24): やすくて és えきのまえ kikerült a szövegből; a 12 kérdésből már csak háromnál a helyes válasz a leghosszabb
-(korábban hétnél).
+(korábban hétnél); az „Egy napom” sétáló mondatának alanya egyértelmű; az おじいさん itt „idős bácsi”; a コンビニ kártyája és a fordítás
+ugyanazt mondja; a kávés mondatban nincs vessző.
 
 ## Megjelenítés
 
 A három szöveget az app mai, változatlan kódja jeleníti meg (`tests/reading-n5-new.test.js`, böngészőben a 3i csoport: telefon és
 asztali méret, sötét és világos téma, kandzsi és kana nézet, valódi offline próba leállított szerverrel). Ami még nem látszik az
-appban, mert a megjelenítés az 5. fázis feladata: az „Ismertető” műfajnév (a kisboltos szöveg sorában a műfaj helye üres), a témakör,
+appban, mert a megjelenítés az 5. fázis feladata: az „Ismertető” műfajnév (a konbinis szöveg sorában a műfaj helye üres), a témakör,
 a „Lektorálatlan” felirat és a válasz magyarázata.

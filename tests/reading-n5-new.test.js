@@ -37,13 +37,25 @@ describe('a három szöveg', () => {
     }
   });
 
-  it('a 2026-12-24-i javítás: a két vitatott állítás nincs a kisboltos szövegben, a jegyzőkönyv a mostani változaté', () => {
+  it('a 2026-12-24-i első javítás: a két vitatott állítás nincs a konbinis szövegben, a jegyzőkönyv a mostani változaté', () => {
     const paras = text(KONBINI).chapters[0].paras, ja = paras.map(p => kanaText(p.w, new Set()).replace(/ /g, '')).join(''), hu = paras.map(p => p.hu).join(' ');
     expect(ja).toContain('おおきいまちにも、ちいさいまちにもあります。');
     expect(ja).not.toMatch(/やす[いくか]|えき/);
     expect(hu).not.toMatch(/olcsó|állomás/i);
     expect(JSON.stringify(text(KONBINI).questions)).not.toMatch(/olcsó|állomás/i);
     for (const x of items) expect(FIX, x.t.id).toMatch(new RegExp(`\\| \`${x.t.id}\` \\| \`[0-9a-f]{12}\` \\| \`${createHash('sha256').update(x.text).digest('hex').slice(0, 12)}\` \\|`));
+  });
+
+  it('a második javítás: az „Egy napom” sétáló mondatának két alanya van; a コンビニ mindenhol japán kényelmi üzlet, nem kisbolt vagy éjjel-nappali', () => {
+    const day = text(DAY).chapters[0].paras.find(p => p.id === 'p2'), kon = text(KONBINI);
+    expect(kanjiText(day.w)).toContain('大きくて白いいぬがいます。おじいさんと白いいぬがいっしょにさんぽしています。');
+    expect(day.hu).toContain('Egy idős bácsi és a fehér kutya együtt sétál.');
+    expect(text(DAY).vocab.senses['*']['おじいさん']).toEqual({ l: 13, hu: 'nagypapa (másé)', here: 'idős bácsi' });
+    expect(kanjiText(kon.chapters[0].paras.find(p => p.id === 'p2').w)).toContain('あたたかくておいしいコーヒー');
+    expect(kon.titleHu).toBe('Japán konbinijei');
+    expect(kon.chapters[0].paras[0].hu).toContain('Japánban sok a konbini (japán kényelmi üzlet).');
+    expect(kon.vocab.words['コンビニ']).toEqual({ l: 3, hu: 'japán kényelmi üzlet' });
+    expect(JSON.stringify(kon)).not.toMatch(/kisbolt|közért|éjjel-nappali|[^a-zíűáéúőóüö]bolt[^i]/i);
   });
 
   it('a helyes válasz nem árulja el magát a hosszával: legfeljebb a kérdések harmadánál a leghosszabb, és ugyanennyinél a legrövidebb', () => {
@@ -85,7 +97,7 @@ describe('szókártyák és fedettség', () => {
     for (const { t } of items) expect(DOC, t.id).toContain(`| ${t.titleHu} | ${row(t).join(' | ')} |`);
   });
 
-  it('a 今 nem kapja meg a nappali kártyáját, a most ezért a kisboltos szövegben mindig ismeretlen', () => {
+  it('a 今 nem kapja meg a nappali kártyáját, a most ezért a konbinis szövegben mindig ismeretlen', () => {
     const now = wordKinds(text(KONBINI)).filter(w => w.lemma === 'いま');
     expect(now.map(w => [w.kind, w.id])).toEqual([['gloss', null]]);
     expect(items.flatMap(x => collisions(x.t).filter(c => c.kind === 'blocked').map(c => `${c.lemma}: ${c.hu.join()}`))).toEqual(['いま: nappali']);
@@ -143,6 +155,13 @@ describe('az appban, próbaszövegként', () => {
     expect(await meaning(SEA, 'p1', 'みお')).toContain('Mio (női név)');
     expect(await meaning(KONBINI, 'p5', '今')).toContain('most');
     expect(await meaning(KONBINI, 'p5', '今')).not.toContain('nappali');
+    expect(await meaning(KONBINI, 'p1', 'コンビニ')).toContain('japán kényelmi üzlet');
+    expect(await meaning(DAY, 'p2', 'おじいさん')).toContain('Itt: idős bácsi');
+    win.toggleReadingPanel('w', 'c1/p2');
+    // a bekezdés Szavak listája is a szövegbeli jelentést mondja, nem csak a kártyáét; ahol nincs eltérés, nincs „Itt:” sor
+    const rows = [...document.querySelectorAll('#rd-words-c1-p2 .rd-wrow')].map(r => [r.querySelector('b').textContent, r.querySelector('.rd-wmean').textContent]);
+    expect(rows.find(r => r[0] === 'おじいさん')).toEqual(['おじいさん', 'nagypapa (másé) Itt: idős bácsi']);
+    expect(rows.filter(r => r[1].includes('Itt:')).length).toBe(1);
   });
 
   it('végigolvasva és megválaszolva csak a saját eredményük mentődik: a kártyák, az ismétlés és a régi szövegek állása változatlan', async () => {

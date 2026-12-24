@@ -172,7 +172,10 @@ const MEANING_FIXES = {
   'たてなおす': { 'átépít, ujjáépít': 'átépít, újjáépít' },
   'トルコ': { 'Törökország, török': 'török' },
   'カフェテリア': { 'kávézó': 'önkiszolgáló étterem, menza' },
-  '(お)としより': { 'idős': 'idős ember' }
+  '(お)としより': { 'idős': 'idős ember' },
+  // Olvasmányok 2.0 (2026-12-24, a felhasználó javítása): a konbini nem feltétlenül éjjel-nappali. A „konbini” szó szándékosan
+  // nincs a jelentésben: a magyarról japánra kérdezésnél elárulná a választ.
+  'コンビニ': { 'éjjel-nappali': 'japán kényelmi üzlet' }
 };
 const fixMeaning = (kana, hu) => {
   const fixes = MEANING_FIXES[kana];

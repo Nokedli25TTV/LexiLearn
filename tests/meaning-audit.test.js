@@ -45,6 +45,7 @@ const SAVED = {
   'ライブ': ['live, élő (koncert)', 'élő koncert, élő fellépés'],
   '~さい': ['- éves', '...éves'],
   '(お)としより': ['idős', 'idős ember'],
+  'コンビニ': ['éjjel-nappali', 'japán kényelmi üzlet'],
   'かし': ['édesség/sütemény', 'édesség/sütemény'],
   // V13.109 (alapszótár, N3): ezek az adatfájlból jönnek; a Dekiru-szónál is az N3 jelentése látszik
   'うけつけ': ['recepciós', 'recepció / ügyfélfogadás'],

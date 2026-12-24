@@ -2,7 +2,7 @@
 // Az olvasó szóinformációja.
 //  - A szövegben koppintható minden tartalmi szó (a partikulák és toldalékok, az írásjelek, valamint a szám és
 //    számláló kivételével); a szavak nem fókuszálhatók, a billentyűzetes és képernyőolvasós út a bekezdés alatti
-//    Szavak lista, amely ugyanezt mutatja gombokként.
+//    Szavak lista, amely ugyanezt mutatja gombokként; ahol a szövegben mást jelent a szó, mint a kártyán, ott az „Itt:” sor is.
 //  - A szó lapja: a szó a szövegbeli alakjában, az olvasata és a szótári alakja, a jelentés a leckéből (a több
 //    jelentésű szavaknál a szöveghez választott jelentés, ahol kell, „Itt:” pontosítással), a lecke, a kandzsik
 //    (jelentés, kun és on olvasat), Meghallgatom és Megjelölöm. A szómagyarázatos szó a szómagyarázatot mutatja.
@@ -68,7 +68,7 @@ function wordListHtml(t, where, units, script) {
     const form = script === 'kana' ? d.kana : d.kanji;
     rows.push(`<li><button type="button" class="rd-wrow" onclick="openReadingWord(${jsArg(where)}, ${i})">
         <b lang="ja">${escHtml(form)}</b>${d.lemma !== form ? `<span class="rd-wlemma" lang="ja">${escHtml(d.lemma)}</span>` : ''}
-        <span class="rd-wmean">${escHtml(d.hu)}</span>
+        <span class="rd-wmean">${escHtml(d.hu)}${d.here ? ` <span class="rd-whint">Itt: ${escHtml(d.here)}</span>` : ''}</span>
       </button></li>`);
   });
   return rows.length ? `<ul class="rd-wlist" aria-label="A bekezdés szavai">${rows.join('')}</ul>` : '';

@@ -1,4 +1,4 @@
-// „Japán kisboltjai” (n5-nihon-no-konbini) kiegészítő rétege. Lektorálatlan; a formátum a tools/reading-lib.mjs parseExtra-jánál.
+// „Japán konbinijei” (n5-nihon-no-konbini) kiegészítő rétege. Lektorálatlan; a formátum a tools/reading-lib.mjs parseExtra-jánál.
 @text n5-nihon-no-konbini
 
 // Jelentésválasztás a több jelentésű szavaknál, és pontosítás, ahol a kártya mást emel ki
@@ -9,7 +9,7 @@
 
 // Szókártyák: a szó, ahogy itt értjük | a jelentés, ahogy a kártyán áll
 @card にほん = 日本 | Japán
-@card コンビニ = コンビニ | éjjel-nappali
+@card コンビニ = コンビニ | japán kényelmi üzlet
 @card たくさん = たくさん | sok
 @card ある = ある | van, létezik (tárgy, növény)
 @card おおきい = 大きい | nagy
@@ -54,7 +54,7 @@
 
 // Nyelvtani megjegyzések
 == c1/p3 | ～ことができます: lehet, meg lehet tenni
-text: A szótári alak után álló ことができます kétféle lehet: valaki képes valamire, vagy valahol mód van rá. Itt a második: a kisboltban lehet csomagot küldeni és jegyet venni.
+text: A szótári alak után álló ことができます kétféle lehet: valaki képes valamire, vagy valahol mód van rá. Itt a második: a konbiniben lehet csomagot küldeni és jegyet venni.
 text: Két ilyen részt a ことも … ことも köt össze: ezt is lehet, azt is lehet.
 ref: szerkezet l16 2 | ～ことができます
 ex: l16 2 1 | ここでインターネットを使[つか]うことができます。 = Itt lehet internetet használni.
@@ -65,13 +65,13 @@ ref: szerkezet l22 2 | ～てもらいます
 ex: l22 2 0 | 友[とも]だちに写真[しゃしん]を撮[と]ってもらいました。 = Megkértem a barátomat, hogy fényképezzen le.
 
 // Szövegértési kérdések
-? c1/p1 | Mit ír a szöveg a kisboltok nyitvatartásáról?
-+ Sok bolt éjjel is nyitva tart.
-- Minden bolt éjjel-nappal nyitva tart.
-- A legtöbb bolt este bezár.
-= Ez áll a szövegben: 「よるもあいているみせがおおいです」. Az おおい azt jelenti, hogy sok ilyen bolt van, nem azt, hogy mindegyik ilyen.
+? c1/p1 | Mit ír a szöveg a konbinik nyitvatartásáról?
++ Sok konbini éjjel is nyitva tart.
+- Minden konbini éjjel-nappal nyitva tart.
+- A legtöbb konbini este bezár.
+= Ez áll a szövegben: 「よるもあいているみせがおおいです」. Az おおい azt jelenti, hogy sok ilyen üzlet van, nem azt, hogy mindegyik ilyen.
 
-? c1/p3 | Mire jó még a bolt a szöveg szerint, az ennivalón és az italon kívül?
+? c1/p3 | Mire jó még a konbini a szöveg szerint, az ennivalón és az italon kívül?
 + Csomagot lehet küldeni, és koncertjegyet lehet venni.
 - Ruhát lehet tisztíttatni, és könyvet lehet kölcsönözni.
 - Pénzt lehet váltani, és buszjegyet lehet venni.

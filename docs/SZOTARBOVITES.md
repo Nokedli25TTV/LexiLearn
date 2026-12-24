@@ -23,7 +23,7 @@ szintje és a témaköre két forrásból ellenőrzött, és a kanája nem ütk�
 | 葬式 | おそうしき | temetés | az „Étkezés Japánban” szövegben szómagyarázattal; a szintje nincs ellenőrizve |
 | いただきます | いただきます | evés előtti köszönetmondás | köszönés; a ごちそうさまでした kártyája megvan |
 | ほか | ほか | más, egyéb | a ほかの kártyája megvan |
-| おはよう | おはよう | jó reggelt | köszönés; a kisbolt és az „Egy napom” szövegben szómagyarázattal |
+| おはよう | おはよう | jó reggelt | köszönés; a konbinis és az „Egy napom” szövegben szómagyarázattal |
 
 ## Más szó foglalja a kanáját
 

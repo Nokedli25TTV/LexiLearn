@@ -104,7 +104,7 @@ const WORD_NOTES = {
   // ─── Dekiru 3. lecke ─────────────────────────────
   'ある': { pos: 'u-ige (1. csoport)', use: 'Élettelen dolgok és növények létezése: つくえの うえに ほんが あります.', watch: 'Élőlényre (ember, állat) いる kell. Tagadása rendhagyó: ない (nem あらない).', rel: ['いる'] },
   'いる': { pos: 'ru-ige (2. csoport)', use: 'Élőlények létezése: にわに ねこが います.', watch: 'Tárgyra ある. A „szükség van” jelentés (要る) más ige: u-ige, いります, いりません.', rel: ['ある'] },
-  'コンビニ': { use: 'A コンビニエンスストア rövidítése: éjjel-nappali kisbolt, ahol számlát is fizetsz, csomagot is feladsz.' },
+  'コンビニ': { use: 'A コンビニエンスストア (kényelmi üzlet) rövidítése, magyarul konbini is. Sok közülük éjjel is nyitva; számlát is fizetsz, csomagot is feladsz.' },
   'ほんや': { use: 'Könyvesbolt. A -や (屋) bolt vagy annak gazdája: ほんや, やおや, すしや, パンや.', rel: ['ほん', 'やおや', 'すしや', 'とこや'] },
   'すしや': { use: 'Szusi étterem; a -や bolt, kisvendéglő.', rel: ['すし', 'ほんや'] },
   'とこや': { use: 'Férfifodrász, borbély. Megszólítva és udvariasan: とこやさん.', rel: ['ほんや'] },
