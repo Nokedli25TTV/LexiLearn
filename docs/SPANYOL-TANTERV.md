@@ -11,8 +11,9 @@ technikai háttér: [SPANYOL-AUDIT.md](SPANYOL-AUDIT.md). A spanyol címeket és
 - **A nyelvtani sorrenden kellett igazítani.** A terv 57 példamondata közül 12 olyan szerkezetet használt, amelyet a terv csak később
   vagy külön sehol nem tanít. A javított sorrendben ilyen nincs (gépi ellenőrzés).
 - **Huszonegy kisebb nyelvtani elem hiányzott,** például az al és del, a személyes tárgy a-ja, a rendhagyó yo-alakok és a llegué, busqué írásmód.
-- **Két elem a hivatalos leltár szerint nem A1–A2-es:** a condicional ragozása és a kettős névmás szabályrendszere. Az elsőből a me
-  gustaría marad meg aktív fordulatként, a második csak felismerés.
+- **Két nagyobb szerkezet a hivatalos leltár szerint B1-es, ezért nem aktív anyag:** a condicional ragozása és a kettős névmás
+  szabályrendszere. Az elsőből a me gustaría marad meg aktív fordulatként, a második csak felismerés.
+- **Néhány kisebb B1-es elem aktív marad,** például a pude, a puse és a pensar + főnévi igenév. A listájuk és a javaslat a 4. pontban van.
 - **Egy A2-es elem tudatosan marad ki: a futuro simple.** A jövőt a terv más eszközökkel fejezi ki (2. és 3. pont).
 - **Az állító felszólító mód a 79. és a 80. leckében van,** tú, usted és ustedes alakkal, szabályosan és rendhagyóan (4. pont).
 - **Minden lecke 12 új szót hoz,** így a napi penzum és a lecke ugyanaz az adag. A 15. héten fele ennyi, a 16. héten egy sem.
@@ -74,11 +75,11 @@ A heti három önálló beszédblokk megmarad (2., 4. és 6. nap). A 7. napon 25
 | helyek összehasonlítása (4. hét), a más … que a 12. héten | más, menos … que a 4. héten, a többi a 12.-en | a 4. heti feladat ezt kéri |
 | Estaba estudiando (10. hét), a gerundium a 12. héten | estar + gerundio a 10. héten, a 12.-en gyakorolva | az imperfecto háttere erre épül |
 | fui, tuve, hice, estuve, pude, vine, dije mind a 8. héten | fui, tuve, hice, estuve, vi, di a 8., pude, puse, vine, dije a 9. héten | egyszerre túl sok rendhagyó alak |
-| felsőfok a 14. héten | a 12. héten, felismerésként | az összehasonlítás része, a szintje bizonytalan |
+| felsőfok a 14. héten | a 12. héten, felismerésként | az összehasonlítás része, a leltárban B1-es |
 | condicional alapképzése (13. hét) | me gustaría + főnévi igenév aktív fordulat; ¿podrías…?, querría, sería kiegészítő, nem kérdezzük | D2 döntés; a teljes ragozás a B1–B2 leltárban van |
 | felszólító mód gyakori alakjai (14. hét) | tú, usted és ustedes, szabályos és rendhagyó alakok a 79. és 80. leckében | A2-es a leltárban, mind a három személlyel |
 | a teljes futuro simple kimarad | kimarad | a funkcióknál A2-es (El año que viene estudiaré ruso), a ragozási táblája B1-es; a jövő nélküle is kifejezhető, tudatos egyszerűsítés |
-| Te lo puedo explicar (11. hét) | felismerés | a terv is ezt írja, a szabályrendszer B1–B2 |
+| Te lo puedo explicar (11. hét) | felismerés | a terv is ezt írja, a szabályrendszer B1-es |
 | szókincs 15 perc | 25 perc | mérés szerint kevés |
 
 **Új elem a tervhez képest, a leckéjével:** al, del (15.); cuando + jelen idő (szokás) (15.); sorszámnevek 1–5 (la segunda planta) (20.);
@@ -188,8 +189,10 @@ felismerés = érti, de nem kérjük tőle; kiegészítő = megmutatjuk, de fela
 | 67, 68 | parecer, me parece que; sentirse, encontrarse |
 | 75, 81 | ¿Y si…?; deber, lo mejor es, no se puede |
 
-Nagyobb részük a felhasználó tervéből való; a llegué, a ya no, a vonatkozó donde és a me parece que a mi kiegészítésünk. Gyakoriak és egyenként
-kicsik, ezért az elvárásuk nem változott. **Javaslat:** maradjanak a leckékben, de az A2 szintfelmérő (E16) eredménye ne múljon rajtuk.
+A felhasználó terve nevezi meg vagy használja példamondatban: pensar, pude, vine, dije, finalmente, a két múlt idő együtt, vonatkozó donde,
+parecer, sentirse, deber. A többi a mi kiegészítésünk. Gyakoriak és egyenként kicsik, ezért az elvárásuk nem változott. **Javaslat:**
+maradjanak a leckékben, de az A2 szintfelmérő (E16) eredménye ne múljon rajtuk.
+
 A ten, ven, ve alakot az A2-es leltár nem sorolja fel a di, haz, pon, sal mellett (a ven egy B1-es példában áll); ugyanaz a típus, ezért
 ezek is maradnak.
 
