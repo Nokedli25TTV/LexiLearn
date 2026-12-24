@@ -143,6 +143,7 @@ const STATIC_ASSETS = [
   './js/spanish/modules.js', // a spanyol gyakorlómodulok oldalai és a nyelvtani magyarázatok
   './js/spanish/practice.js', // a spanyol modulok köre
   './js/spanish/progress.js', // a spanyol modulok haladása
+  './js/spanish/stats.js', // a spanyol nyelvtan és ragozás a Statisztikában
   './js/spanish/tasks.js', // a körök kérdései és lehetőségei
   './js/spanish/words.js', // a spanyol szavak betöltése és beépítése
   './js/srs/fsrs.js',

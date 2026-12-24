@@ -795,11 +795,13 @@ async function main() {
     const kept = await P(() => Object.values(window.appData.spanish.globalStats.conj?.items || {}).map(s => `${s.c}/${s.w}`).join());
     await P(() => window.openEsModule('conj'));
     const paused = await until(() => /1 \/ \d+ kérdés/.test(document.querySelector('#em-body .rr-resume')?.innerText || ''));
-    const modules = cards && /^Helyesen: .*Ez egy másik szó: hola \(szia/.test(conj) && point === 6 && kept === '0/1' && paused;
+    await P(() => window.showScreen('stats'));
+    const stats = await P(() => document.getElementById('grammar-stats').innerText.replace(/\s+/g, ' '));
+    const modules = cards && /Jelen idő 1 válasz 0% Leggyengébb alakok/i.test(stats) && /^Helyesen: .*Ez egy másik szó: hola \(szia/.test(conj) && point === 6 && kept === '0/1' && paused;
     const after = await P(() => window.appData.spanish.words.filter(w => w.stats.introducedAt || w.stats.totalCorrect + w.stats.totalWrong).map(w => `${w.en} ${w.stats.introducedAt ? 'elkezdve' : `${w.stats.totalCorrect}/${w.stats.totalWrong}`}`).sort().join(', '));
     await goLang('japanese');
     await showSpanish(false);
-    return { ok: modules && es.words === 144 && r.fromSw && /la mesa/.test(feedback) && /hola elkezdve/.test(after) && /la mesa \d\/\d/.test(after), detail: `${es.words} szó; „${feedback.trim()}”; ${after}; modulok: ${cards}, „${conj}”, ${point} sor, ${kept}, folytatható: ${paused}` };
+    return { ok: modules && es.words === 144 && r.fromSw && /la mesa/.test(feedback) && /hola elkezdve/.test(after) && /la mesa \d\/\d/.test(after), detail: `${es.words} szó; „${feedback.trim()}”; ${after}; modulok: ${cards}, „${conj}”, ${point} sor, ${kept}, folytatható: ${paused}; statisztika: ${stats.slice(0, 200)}` };
   });
   await snap('offline-end');
 

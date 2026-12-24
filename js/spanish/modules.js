@@ -88,10 +88,14 @@ function esQuizAgain() {
   if (!r) return false;
   return (r.point ? startEsPoint(r.point) : startEsModule(r.mod)) || (showScreen('esmodule'), false);
 }
-// Kör megadott elemekből és alakokból (a Statisztika „Gyakorlás ezekkel” gombja); a vége oda tér vissza
-function practiceEsItems(mod, ids) {
+// Kör megadott szerkezetekből vagy alakokból (a Statisztika „Gyakorlás ezekkel” gombjai); a vége oda tér vissza
+function practiceEsPoints(ids) {
+  const points = (spanishCourse()?.points || []).filter(p => ids.includes(p.id)), o = options();
+  return startSpanishRound({ mod: 'grammar', title: 'Leggyengébb szerkezetek', items: pickItems(points.flatMap(pointItems), statOf, o.size), input: o.input, origin: 'stats' });
+}
+function practiceEsForms(ids) {
   const items = spanishCourse() ? ids.map(itemOf).filter(Boolean) : [];
-  return startSpanishRound({ mod, title: MODULES[mod].title, items, input: options().input, origin: 'stats' });
+  return startSpanishRound({ mod: 'conj', title: 'Leggyengébb alakok', items, input: options().input, origin: 'stats' });
 }
 
 /* ── A Modulok képernyő kártyái ──────────────────────────── */
@@ -271,6 +275,6 @@ if (typeof document !== 'undefined') {
 }
 
 export {
-  courseNoteHtml, esGrammarBack, esModuleBack, esModuleCard, esQuizAgain, openEsGrammar, openEsModule, practiceEsItems, renderEsGrammar, renderEsModule,
+  courseNoteHtml, esGrammarBack, esModuleBack, esModuleCard, esQuizAgain, openEsGrammar, openEsModule, practiceEsForms, practiceEsPoints, renderEsGrammar, renderEsModule,
   setEsFilter, setEsInput, setEsScope, setEsSize, speakEsExample, startEsModule, startEsPoint, toggleVosotros
 };

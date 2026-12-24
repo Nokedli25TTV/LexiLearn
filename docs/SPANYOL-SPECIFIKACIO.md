@@ -581,7 +581,7 @@ vagy éles kiadásba, a kiadásához külön engedély kell.
 | 1 | ragozómotor, átnézett alaklista, pontos válaszellenőrzés, [átnézési jegyzőkönyv](SPANYOL-ATNEZES-NYELVTAN.md) | **kész** |
 | 2 | nyelvtani magyarázatok és feladatok az 1–12. leckéhez, építővel és gépi ellenőrzővel | **kész** |
 | 3 | a négy modul az appban: képernyők, haladás, folytatás, mentés, szinkron | **kész** |
-| 4 | statisztika, végigjátszás két eszközön, mobil és asztali próba, teljes regresszió | – |
+| 4 | statisztika, végigjátszás két eszközön, mobil és asztali próba, teljes regresszió | **kész** |
 
 **Az 1. rész** tiszta számítás, képernyő nélkül (`js/spanish/conjugate.js`, `js/spanish/check.js`): 61 ige, hét igeidő, minden alakhoz
 magyarázat. A szókártyák hat jelen idejű alakját is a motorhoz mérjük. Az `es/verbs.json` csak a már szókártyával bíró igéket tartalmazza,
@@ -605,6 +605,14 @@ válaszig benne maradó feladataiból áll össze.
   ha így másik szó lesz belőle; a mondatépítésnél a rossz csempe mindig hiba.
 - **Eltérés a 6. ponttól:** a „hét hibái” helyett egy folyamatos lista van, mert az út és a napi blokkok csak a 4a. fázisban jönnek.
 - A nyelvtan a szavak után, a háttérben töltődik le (15 fájl a szavakkal együtt); utána kapcsolat nélkül is működik.
+
+**A 4. rész** a Statisztika „Nyelvtan és ragozás” kártyája spanyolul (`js/spanish/stats.js`): a begyakorolt szerkezetek és alakok, a pontosság
+feladattípusonként és igeidőnként, a leggyengébb három szerkezet és alak, belőlük „Gyakorlás ezekkel” kör, amely a Statisztikába tér vissza.
+A leggyengébbek közt nincs olyan, amely azóta begyakorolt lett.
+
+A két eszközös próba talált egy hibát, amely az 1b fázis óta megvolt: ha a fiók mindkét eszközön már a frissítés előtt be volt jelentkezve,
+és mindkettőn elkezdték a spanyolt, mielőtt az egyik a másikét látta volna, az első szinkron az azonos szavak és napok számaiból a nagyobbat
+tartotta meg, nem az összegüket. Javítva, csak a spanyol adatcsoportra; a japán és az angol szabálya változatlan.
 
 Minden fázis a `claude/exciting-hawking-7acai1` ágon, kisebb, önmagukban működő commitokban halad. Merge és kiadás csak külön jóváhagyással.
 

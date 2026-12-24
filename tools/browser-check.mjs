@@ -2403,14 +2403,17 @@ async function main() {
           await t.ready();
           await t.wait(500);
           await t.P(name => { if (document.documentElement.dataset.theme !== name) window.toggleTheme(); window.setMode('spanish'); window.showScreen('home'); }, theme);
-          const look = async (what, name = '') => {
+          const look = async (what, name = '', part = '.screen.active') => {
             await t.wait(450); // a Tovább sáv beúszása után
-            const v = await t.P(() => {
-              const root = document.querySelector('.screen.active');
+            const v = await t.P(sel => {
+              const root = document.querySelector(sel);
               const cut = [...root.querySelectorAll('.module-desc, .btn-quiet, .cj-group-text, textarea')].filter(b => b.checkVisibility() && (b.scrollHeight > b.clientHeight + 1 || b.scrollWidth > b.clientWidth + 1)).map(b => (b.value || b.textContent).trim().slice(0, 30));
               const small = [...root.querySelectorAll('button, select, input, textarea')].filter(b => b.checkVisibility() && !b.disabled).map(b => [b, b.getBoundingClientRect()]).filter(([, r]) => r.height < 44 || r.width < 44).map(([b, r]) => `${b.className || b.id} ${Math.round(r.width)}×${Math.round(r.height)}`);
+              // Egy sorcímkében sem törik ketté szó
+              const label = (el, r = document.createRange()) => [...el.firstChild.textContent.matchAll(/\S+/g)].some(m => { r.setStart(el.firstChild, m.index); r.setEnd(el.firstChild, m.index + m[0].length); return new Set([...r.getClientRects()].map(b => Math.round(b.top))).size > 1; });
+              cut.push(...[...root.querySelectorAll('.perf-name')].filter(b => b.checkVisibility() && label(b)).map(b => b.firstChild.textContent));
               return { over: document.documentElement.scrollWidth - innerWidth, small, cut, id: root.id, wrong: /undefined|null|NaN|\[object|[{}]/.test(root.innerText) };
-            });
+            }, part);
             if (v.over > 0) bad.push(`${at} ${what}: kilóg ${v.over} px`);
             if (v.small.length) bad.push(`${at} ${what}: kicsi: ${v.small.slice(0, 3).join(', ')}`);
             if (v.cut.length) bad.push(`${at} ${what}: levágva: ${v.cut.slice(0, 3).join(', ')}`);
@@ -2477,6 +2480,14 @@ async function main() {
           await look('Modulok a Hibáimmal');
           await click(t, '.es-errors-card', 400);
           await look('Hibáim', 'hibaim');
+          await click(t, '#bottom-nav .nav-item[data-screen="stats"]', 500);
+          await t.P(() => document.getElementById('grammar-stats-card').scrollIntoView());
+          if (!/Leggyengébb szerkezetek[\s\S]*Leggyengébb alakok/.test(await t.P(() => document.getElementById('grammar-stats').innerText))) bad.push(`${at}: hiányos statisztika: ${await text('#grammar-stats')}`);
+          await look('Statisztika', 'statisztika', '#grammar-stats-card');
+          await click(t, '#grammar-stats [onclick="practiceWeakEsForms()"]', 400);
+          bad.push(same(await t.screen(), 'esquiz', `${at}: Gyakorlás ezekkel`));
+          await click(t, '.kq-close', 300);
+          bad.push(same(await t.screen(), 'stats', `${at}: a kör után`));
         } catch (e) { bad.push(`${at}: ${String(e.message).split('\n')[0]}`); } finally { await t.ctx.close(); }
       }));
       return done(bad, `${LOOKS.map(x => x.slice(0, 2).join('×')).join(', ')} px; ${texts} szöveg, a leggyengébb kontraszt ${min}`);
@@ -2651,6 +2662,69 @@ async function main() {
         bad.push(same(await core(pages[0]) === corePhone, true, 'a telefon japán és angol tára változatlan'), same(await core(pages[1]) === coreDesk, true, 'a gép japán és angol tára változatlan'), same(coreDocs() === docs0, true, 'a japán és angol dokumentumok változatlanok'));
       }, { cloud, ...BE }), { cloud, ...BE });
       return done(bad, '12 szó a napi adagból és 2 a gyakorlásból, 3 megtanult szó, 6 ismétlés, ebből 3 fordított');
+    });
+
+    await check('gyakorlómodulok két eszközön: külön végzett körök jó és rossz válaszai összeadódnak, a statisztika mindkettőn ugyanaz, a félbehagyott kör az eszközén marad, kapcsolat nélküli kör is feltöltődik; a szavak, a japán és az angol változatlan', async () => {
+      const cloud = createCloud(), bad = [];
+      const core = page => page.evaluate(async () => { const out = {}; for (const k of (await window.localforage.keys()).sort()) if (/^lexi_(words|stats|playlists)/.test(k)) out[k] = JSON.stringify(await window.localforage.getItem(k)); return JSON.stringify(out); });
+      const coreDocs = () => JSON.stringify([...cloud.docs].filter(([k]) => !/_es_|spanish/.test(k)).sort(([a], [b]) => (a < b ? -1 : 1)));
+      const start = async w => {
+        const page = await w.tab();
+        await page.evaluate(() => { window.setMode('spanish'); window.showScreen('home'); });
+        if (!await eventually(() => page.evaluate(async () => (await import('./js/spanish/lessons.js')).courseState() === 'ready'))) bad.push('nincs meg a nyelvtan');
+        await page.evaluate(() => window.LexiFirebase.forcePull());
+        return page;
+      };
+      // Egy kör a megadott kérdésekkel, választva; right: melyik válasz legyen jó
+      const play = (page, mod, ids, right, end = true) => page.evaluate(async ([m, list, ok, finish]) => {
+        const [q, { conjugate }] = await Promise.all([import('./js/spanish/practice.js'), import('./js/spanish/conjugate.js')]);
+        q.startSpanishRound({ mod: m, title: 'Próba', items: list.map(q.itemOf), input: 'choice' });
+        for (const good of ok) {
+          const { item, options } = q.esQuizState().cur, a = item.task ? item.task.a[0] : conjugate(item.verb, item.tense, item.person).form;
+          window.esQuizPick(options.findIndex(o => (o === a) === good));
+          window.esQuizNext();
+        }
+        if (finish) window.esQuizDone(); else window.quitEsQuiz();
+      }, [mod, ids, right, end]);
+      const progress = page => page.evaluate(() => { const gs = window.appData.spanish.globalStats; return JSON.stringify(['conj', 'grammar', 'tasks'].map(k => Object.entries(gs[k]?.items || {}).map(([id, s]) => `${id} ${s.c}/${s.w} ${s.s}`).sort()).concat(Object.values(gs.daily || {}).map(d => `${d.a} válasz, ${d.c} jó`))); });
+      const card = page => page.evaluate(() => { window.showScreen('stats'); return document.getElementById('grammar-stats').innerText.replace(/\s+/g, ' '); });
+      await world(phone => world(async desk => {
+        const [p, d] = [await start(phone), await start(desk)];
+        // A kiindulás: a két eszköz első közös köre lezajlott, a japán és az angol adat már nem mozog
+        for (const page of [d, p]) await page.evaluate(() => window.LexiFirebase.forcePull());
+        const all = async () => [await core(p), await core(d), coreDocs()];
+        let before = await all();
+        if (!await eventually(async () => { await p.waitForTimeout(900); const now = await all(), still = now.join() === before.join(); before = now; return still; })) bad.push('a kiindulás nem nyugodott meg');
+        const wordsOf = page => page.evaluate(() => JSON.stringify(window.appData.spanish.words)), words = [await wordsOf(p), await wordsOf(d)];
+        await play(p, 'conj', ['ser|pres|1s', 'ser|pres|2s'], [true, false]);
+        await play(p, 'grammar', ['es001-06', 'es001-07', 'es001-01'], [false, true], false); // félbehagyva
+        await p.evaluate(() => window.LexiFirebase.forcePush());
+        // A gépen közben, a telefon válaszai nélkül
+        await play(d, 'conj', ['ser|pres|1s', 'ser|pres|3s'], [true, true]);
+        await play(d, 'cloze', ['es001-06'], [true]);
+        for (const page of [d, p, d, p]) { await page.evaluate(() => window.LexiFirebase.forcePull()); await page.evaluate(() => window.LexiFirebase.forcePush()); }
+        const want = JSON.stringify([['ser|pres|1s 2/0 1', 'ser|pres|2s 0/1 0', 'ser|pres|3s 1/0 1'], ['nevmas 1/0 1', 'ser 1/1 0'], ['es001-06 1/1 0', 'es001-07 1/0 1'], '7 válasz, 5 jó']);
+        if (!await eventually(async () => await progress(p) === want && await progress(d) === want)) bad.push(`telefon: ${await progress(p)}; gép: ${await progress(d)}`);
+        const cards = [await card(p), await card(d)];
+        bad.push(same(cards[0] === cards[1] && /Leggyengébb/.test(cards[0]), true, `a statisztika egyezik: ${cards.join(' | ')}`));
+        const paused = page => page.evaluate(() => { window.openEsModule('grammar'); return document.querySelector('#em-body .rr-resume')?.innerText.replace(/\s+/g, ' ').match(/\d+ \/ \d+/)?.[0] || 'nincs'; });
+        bad.push(same(`${await paused(p)}, ${await paused(d)}`, '2 / 3, nincs', 'félbehagyott kör a telefonon és a gépen'));
+        // Kapcsolat nélkül a telefonon, aztán vissza
+        await phone.net(false);
+        await play(p, 'conj', ['ser|pres|2s'], [true]);
+        await phone.net(true);
+        await p.evaluate(() => window.LexiFirebase.forcePush());
+        await d.evaluate(() => window.LexiFirebase.forcePull());
+        if (!await eventually(async () => (await progress(d)).includes('ser|pres|2s 1/1 1'))) bad.push(`kapcsolat nélküli kör: ${await progress(d)}`);
+        const after = await all();
+        ['a telefon japán és angol tára', 'a gép japán és angol tára', 'a japán és angol dokumentumok'].forEach((name, i) => {
+          let k = 0;
+          while (k < after[i].length && after[i][k] === before[i][k]) k++;
+          if (after[i] !== before[i]) bad.push(`${name} változott: ${before[i].slice(Math.max(0, k - 60), k + 40)} → ${after[i].slice(Math.max(0, k - 60), k + 40)}`);
+        });
+        bad.push(same([await wordsOf(p), await wordsOf(d)].join() === words.join(), true, 'a spanyol szavak változatlanok'));
+      }, { cloud, ...BE }), { cloud, ...BE });
+      return done(bad, '8 válasz két eszközről, egyszer számolva');
     });
 
     await check('két fiók egy eszközön: a spanyol haladás is külön él, helyben és a felhőben; spanyol nélküli fióknak nincs spanyol dokumentuma', async () => {

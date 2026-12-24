@@ -535,6 +535,7 @@ A spanyol a meglévő kártyákat, válaszgombokat és a szómagyarázat lapját
 - **A letöltés állapota:** a Kezdőlapon és a szólista helyén egy csendes kártya egy mondattal; ha nincs kapcsolat, alatta „Újra” gomb.
 - **Gyakorlómodulok (3. fázis):** a Modulok képernyő, a modul oldala és a kör a Ragozás és a Mondat-Mester elemeiből áll, új szín nélkül. A kérdés mondata 22px 700, a hiányzó szó helyén levélzöld vonal, válasz után ugyanott a helyes szó. A válasz mezője, a csempék vagy a lehetőségek a kártya alatt; a visszajelzés a kártyán belül: „Helyesen: …”, alatta a hiba neve (15px, elsődleges szöveg), majd a szabály (másodlagos szöveg). Az ékezetgombok, a Nem tudom és az Ellenőrzés válasz után eltűnnek, hogy a magyarázatnak helye legyen.
 - **Nyelvtani magyarázat:** fent a minta zöld halvány sávban (18px 800), alatta a szabály (16px 600, legfeljebb 62 karakter széles), táblázat, példák meghallgatással, „Tipikus hiba” (Nem így, Hanem így). A vosotros sora halványabb. Lent Előző és Következő, a végén „Gyakorlás ezzel”: ez a gomb itt nem ragad az alsó sávhoz, mert az oldal olvasnivaló.
+- **Nyelvtani statisztika:** a japán „Nyelvtan és ragozás” kártya elemeiből, „Leggyengébb szerkezetek” és „Leggyengébb alakok” címmel, legfeljebb három sorral. A sorcímke oszlopa legalább 116px, hogy a leghosszabb feladatnév se törjön ketté.
 - **Nyelv jelölése:** minden spanyol szöveg `lang="es"`, az IPA `lang="es-fonipa"`, hogy a képernyőolvasó jól ejtse.
 
 ### Kandzsi jegyzet (V13.66)

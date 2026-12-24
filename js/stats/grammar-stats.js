@@ -3,12 +3,14 @@
 // Nyelvtan: N3 és Leckék (V13.148, korábban Dekiru) soronként (begyakorolt / gyakorolható szerkezet, a sáv a begyakorolt arány,
 // alatta a pontosság), a legtöbbet rontott szerkezetek. Ragozás: a begyakorolt alakok, csoportonként a
 // pontosság, a legtöbbet rontott ragozások. Mindkét listából „Gyakorlás ezekkel” kör indul, ami a
-// Statisztikába tér vissza. Más módban a kártya rejtve.
+// Statisztikába tér vissza. Spanyolul a tartalmát a spanish/stats.js adja; más módban a kártya rejtve.
 import { currentMode } from '../core/state.js';
+import { modeInfo } from '../core/modes.js';
 import { escHtml } from '../core/util.js';
 import { conjStatsSummary, practiceConjIds } from '../conj/practice.js';
 import { grammarStatsSummary, practiceGrammarIds } from '../features/grammar-practice.js';
 import { grammarTextHtml, patternHtml } from '../features/grammar.js';
+import { spanishGrammarStats } from '../spanish/stats.js';
 import { setText, vizEmpty } from './view.js';
 
 let _grammarIds = [];
@@ -61,8 +63,14 @@ function renderGrammarStatsCard() {
   const card = document.getElementById('grammar-stats-card');
   const host = document.getElementById('grammar-stats');
   if (!card || !host) return;
-  card.hidden = currentMode !== 'japanese';
+  card.hidden = !modeInfo(currentMode)?.modules;
   if (card.hidden) return;
+  if (currentMode === 'spanish') {
+    const es = spanishGrammarStats();
+    setText('viz-gram-note', es.note || '');
+    host.innerHTML = es.empty ? vizEmpty(es.empty) : es.html;
+    return;
+  }
   const g = grammarStatsSummary();
   const c = conjStatsSummary();
   if (!g.answers && !c.answers) {
@@ -80,5 +88,9 @@ function renderGrammarStatsCard() {
 
 function practiceHardestGrammar() { practiceGrammarIds(_grammarIds); }
 function practiceHardestConj() { practiceConjIds(_conjIds); }
+
+if (typeof document !== 'undefined') {
+  document.addEventListener('lexi:es-course', () => { if (document.body.dataset.screen === 'stats' && currentMode === 'spanish') renderGrammarStatsCard(); });
+}
 
 export { practiceHardestConj, practiceHardestGrammar, renderGrammarStatsCard };
