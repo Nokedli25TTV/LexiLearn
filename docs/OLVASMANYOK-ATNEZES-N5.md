@@ -3,6 +3,9 @@
 2026-12-23. A szövegek forrása az `olvasmanyok-2/src/` mappában van. A lépések az [OLVASMANYOK-2.md](OLVASMANYOK-2.md) 6. pontjának
 minőségi kapuja szerint. Az app könyvtárában a három szöveg még nincs benne.
 
+**2026-12-24-i javítás:** a válaszok hossza és a kisboltos szöveg két vitatott állítása a felhasználó kérésére javítva. Az ujjlenyomatok, az
+adattábla és a fedettség itt már a javított változaté; a részletek külön jegyzőkönyvben: [OLVASMANYOK-N5-JAVITAS.md](OLVASMANYOK-N5-JAVITAS.md).
+
 **Amit ez a jegyzőkönyv nem igazol.** A szövegeket, a fordítást és a kérdéseket ugyanaz az AI írta és nézte át, anyanyelvi lektor
 nem látta őket. Ezért mind a három állapota lektorálatlan (`@review none`), és az is marad, amíg lektor nem ellenőrzi.
 
@@ -13,15 +16,15 @@ bármelyik változik, a `tests/reading-n5-new.test.js` jelez, és a szöveget ú
 
 | Szöveg | Ujjlenyomat |
 |---|---|
-| `n5-watashi-no-ichinichi` | `2a3297c7000b` |
-| `n5-nihon-no-konbini` | `23dde1a9d286` |
-| `n5-shuumatsu-umi-e` | `682a8f4d1803` |
+| `n5-watashi-no-ichinichi` | `63e66440ea9c` |
+| `n5-nihon-no-konbini` | `aa88fd630d58` |
+| `n5-shuumatsu-umi-e` | `c9f2bd960456` |
 
 | | Egy napom | Japán kisboltjai | Hétvégén a tengerhez |
 |---|---|---|---|
 | műfaj, témakör | történet, mindennapok | ismertető, étkezés | történet, utazás |
-| szóegység (N5: 80–130) | 115 | 101 | 118 |
-| tartalmi szó: előfordulás / különböző | 64 / 46 | 59 / 46 | 58 / 47 |
+| szóegység (N5: 80–130) | 115 | 98 | 118 |
+| tartalmi szó: előfordulás / különböző | 64 / 46 | 58 / 44 | 58 / 47 |
 | szómagyarázat | おはよう | 今, あたためる, おねがいします | nincs |
 | tulajdonnév | ゆき (kutya) | リサ | そうた, みお |
 | lecke nélküli, kártyás szó | nincs | おべんとう (N4) | おちゃ, みず (N5), おべんとう (N4) |
@@ -36,7 +39,7 @@ bármelyik változik, a `tests/reading-n5-new.test.js` jelez, és a szöveget ú
 | 3 | kana, a teljes szövegen | egy független elemző (UniDic, fugashi) mind a 15 bekezdésben ugyanazt az olvasatot adja; egyetlen eltérés: 日本 náluk にっぽん, nálunk にほん, mindkettő helyes |
 | 4 | szótári alakok | az 52 ragozott alakból 50 az elemzővel is egyezik; a másik kettőt az elemző bontja másképp: a kanával írt おきます-t おく-ként (nálunk 起きる, felkel), a さんぽする-t csak さんぽ-ként |
 | 5 | fordítás, mondatonként | a javított mondatoké újra egyeztetve; a bevezető egyszer pontosítva (lent) |
-| 6 | szókártyák, egyenként (`@card`) | 119 különböző szó, mindegyik a szövegbeli jelentésével egyezik; a több jelentésűeknél kézi választás |
+| 6 | szókártyák, egyenként (`@card`) | 119 (a javítás óta 118) különböző szó, mindegyik a szövegbeli jelentésével egyezik; a több jelentésűeknél kézi választás |
 | 7 | kérdések kulcs nélkül, kevert válaszokkal | 12 / 12 egyezik a kulccsal |
 | 8 | kérdések a szöveg nélkül | egy kérdés kitalálható volt, kicseréltük (lent) |
 | 9 | magyarázatok | mindegyik idézi azt a mondatot, amelyikből a válasz kiderül; az idézetet a gép szó szerint ellenőrzi |
@@ -52,10 +55,10 @@ kap (`tests/reading-coverage-app.test.js`).
 | Szöveg | 6. lecke | 12. lecke | 24. lecke | 48. lecke | minden kártya |
 |---|---|---|---|---|---|
 | Egy napom | 71 / 71 | 85 / 89 | 98 / 97 | 98 / 97 | 98 / 97 |
-| Japán kisboltjai | 42 / 39 | 69 / 71 | 89 / 91 | 93 / 93 | 96 / 95 |
+| Japán kisboltjai | 39 / 36 | 68 / 70 | 89 / 90 | 93 / 93 | 96 / 95 |
 | Hétvégén a tengerhez | 50 / 46 | 79 / 80 | 91 / 91 | 91 / 91 | 100 / 100 |
 
-A korábbi becslés (12. lecke végén 70–89%, 24. végén 95–97%) ezekre a szövegekre nem áll: a kisboltos a 12. leckénél 69%, a 24.
+A korábbi becslés (12. lecke végén 70–89%, 24. végén 95–97%) ezekre a szövegekre nem áll: a kisboltos a 12. leckénél 68%, a 24.
 végén a három szöveg 89–98%.
 
 **Kézzel eldöntött ütközések.** 今 (most): a kanáján a 居間 (nappali) kártyája áll, ezért nem köthető össze, mindig ismeretlennek
@@ -81,8 +84,8 @@ Eltérés a tervtől: az „Egy napom” japánóra és esti lecke helyett a kut
 ## Források (Japán kisboltjai)
 
 Az első ellenőrzés csak a kereső kivonatait látta. 2026-12-23-án hat cikk teljes szövegét végigolvastuk, a táblázat már ezekre
-épül. A szöveg általánosan fogalmaz („sok”, „lehet”), számot nem mond. **A szöveg az ellenőrzés után sem változott:** ami nyitva
-maradt, arról a tartalmi jóváhagyáskor kell dönteni.
+épül. A szöveg általánosan fogalmaz („sok”, „lehet”), számot nem mond. A két nyitott állítás (állomás előtt, olcsó) a 2026-12-24-i
+javítással kikerült a szövegből; a táblázat az első változaté.
 
 | Állítás a szövegben | Eredmény | Hol olvastuk |
 |---|---|---|
@@ -109,8 +112,7 @@ a szövegben sem szerepel.
 
 ## Nyitott kérdések a végleges tartalmi jóváhagyáshoz
 
-A technikai rész elfogadva, a három szöveg tartalmi jóváhagyása még hátravan. Ezekre anyanyelvi lektor válaszát kérjük; a szövegek
-addig nem változnak.
+A technikai rész elfogadva, a három szöveg tartalmi jóváhagyása még hátravan. Ezek anyanyelvi lektornak szóló kérdések.
 
 | Szöveg | Kérdés |
 |---|---|
@@ -121,14 +123,12 @@ addig nem változnak.
 | Egy napom | A történet időviszonyai: az első három bekezdés a szokásos nap (jelen idő), a negyediktől a mai délután és este (múlt idő). Elég világos-e a váltás a 今日 szóval? |
 | Egy napom | いいます a napló végén jövő értelemben („holnap ezt mondom majd”): természetes-e? |
 | Japán kisboltjai | てんいんが vagy てんいんさんが: melyik illik egy ismertető szövegbe? |
-| Japán kisboltjai | やすくて: a források nem egyeznek. Javaslat: az „olcsó” elhagyása (あたたかいコーヒーもあります。おいしいです。), a fordításban is. |
-| Japán kisboltjai | えきのまえ: a fenti cikkek nem mondják ki. Maradhat általános ismeretként, vagy kerüljön a helyére más példa? |
 | Japán kisboltjai | A コンビニ kártyája „éjjel-nappali”, a fordítás „kisbolt”. Maradhat-e a kettő egymás mellett? |
 | Hétvégén a tengerhez | つめたいですね és わらいました egymás után: természetes-e a jelenet? |
 | Hétvégén a tengerhez | A macska az おべんとう halából kap: jól érthető-e, honnan van a hal? |
 
-Nem nyelvi kérdés, de a jóváhagyás előtt érdemes rendezni: a 12 kérdésből hétnél a helyes válasz a leghosszabb, ami támpontot adhat
-a találgatáshoz. Javaslat: a hibás válaszok hosszát hozzá igazítani; ez a szövegeket nem érinti, csak a kérdéseket.
+Lezárt pontok (2026-12-24): やすくて és えきのまえ kikerült a szövegből; a 12 kérdésből már csak háromnál a helyes válasz a leghosszabb
+(korábban hétnél).
 
 ## Megjelenítés
 

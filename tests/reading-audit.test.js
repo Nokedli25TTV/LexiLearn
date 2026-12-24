@@ -63,13 +63,13 @@ describe('a 12 új szöveg összesített auditja', () => {
     expect(same).toBe(120);
   });
 
-  it('a helyes válasz hossza szintenként: az N4 és az N3 kiegyenlített, az N5 nyitott pontként jelezve', () => {
+  it('a helyes válasz hossza szintenként kiegyenlített: legfeljebb a kérdések harmadánál a leghosszabb vagy a legrövidebb', () => {
     const of = lv => items.filter(x => x.t.jlpt === lv).flatMap(x => questions(x.t));
     const [n5, n4, n3] = ['N5', 'N4', 'N3'].map(of);
     expect(doc).toContain(`| kérdés | ${n5.length} | ${n4.length} | ${n3.length} | ${n5.length + n4.length + n3.length} |`);
-    expect(doc).toContain(`| a helyes válasz a leghosszabb | **${n5.filter(longest).length}** | ${n4.filter(longest).length} | ${n3.filter(longest).length} |`);
+    expect(doc).toContain(`| a helyes válasz a leghosszabb | ${n5.filter(longest).length} | ${n4.filter(longest).length} | ${n3.filter(longest).length} |`);
     expect(doc).toContain(`| a helyes válasz a legrövidebb | ${n5.filter(shortest).length} | ${n4.filter(shortest).length} | ${n3.filter(shortest).length} |`);
-    for (const qs of [n4, n3]) for (const kind of [longest, shortest]) expect(qs.filter(kind).length / qs.length).toBeLessThanOrEqual(1 / 3);
+    for (const qs of [n5, n4, n3]) for (const kind of [longest, shortest]) expect(qs.filter(kind).length / qs.length).toBeLessThanOrEqual(1 / 3);
   });
 
   it('ugyanaz a szó a 12 szövegben ugyanazzal a jelentéssel áll', () => {

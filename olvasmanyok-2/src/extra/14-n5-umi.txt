@@ -74,13 +74,13 @@ ex: l14 2 1 | 日本[にほん]へ来[く]るまえに、日本語[にほんご]
 // Szövegértési kérdések
 ? c1/p2 | Mit csináltak a vonaton?
 + Teát ittak, és kinéztek az ablakon.
-- Ettek, és zenét hallgattak.
-- Fényképeztek, és beszélgettek.
+- Megebédeltek, és zenét hallgattak.
+- Fényképeztek, és a tengerről beszélgettek.
 = A szövegben ez áll: 「おちゃをのんだり、まどの外[そと]を見[み]たりしました」. Fényképezni csak később, a tengernél kezdtek.
 
 ? c1/p3 | Milyen idő volt a tengernél?
 + Szép idő volt, de erősen fújt a szél.
-- Esett az eső, és hideg volt.
+- Esett az eső, ezért végül nem úsztak.
 - Meleg volt, és nem fújt a szél.
 = A mondat két fele ellentétes: 「天気[てんき]はよかったですが、かぜがつよかったです」. Az idő jó volt, a szél viszont erős.
 

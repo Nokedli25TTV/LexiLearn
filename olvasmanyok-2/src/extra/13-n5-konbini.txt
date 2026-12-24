@@ -12,8 +12,7 @@
 @card コンビニ = コンビニ | éjjel-nappali
 @card たくさん = たくさん | sok
 @card ある = ある | van, létezik (tárgy, növény)
-@card えき = 駅 | állomás
-@card まえ = 前 | előtt
+@card おおきい = 大きい | nagy
 @card ちいさい = 小さい | kicsi
 @card まち = 町 | város
 @card よる = 夜 | este, éjjel
@@ -28,7 +27,6 @@
 @card できる = できる | tud, képes vmire
 @card あたたかい = 温かい | meleg
 @card コーヒー = コーヒー | kávé
-@card やすい = 安い | olcsó
 @card おいしい = おいしい | finom
 @card でも = でも | de, viszont
 @card たべもの = 食べ物 | ennivaló
@@ -67,11 +65,11 @@ ref: szerkezet l22 2 | ～てもらいます
 ex: l22 2 0 | 友[とも]だちに写真[しゃしん]を撮[と]ってもらいました。 = Megkértem a barátomat, hogy fényképezzen le.
 
 // Szövegértési kérdések
-? c1/p1 | Hol említ kisboltot a szöveg?
-+ Az állomások előtt és a kisvárosokban.
-- A repülőtereken és a szállodákban.
-- Az iskolák és a kórházak mellett.
-= A szöveg két helyet nevez meg: 「えきのまえにも、小[ちい]さいまちにもあります」, vagyis az állomások előtt is, a kisvárosokban is van.
+? c1/p1 | Mit ír a szöveg a kisboltok nyitvatartásáról?
++ Sok bolt éjjel is nyitva tart.
+- Minden bolt éjjel-nappal nyitva tart.
+- A legtöbb bolt este bezár.
+= Ez áll a szövegben: 「よるもあいているみせがおおいです」. Az おおい azt jelenti, hogy sok ilyen bolt van, nem azt, hogy mindegyik ilyen.
 
 ? c1/p3 | Mire jó még a bolt a szöveg szerint, az ennivalón és az italon kívül?
 + Csomagot lehet küldeni, és koncertjegyet lehet venni.

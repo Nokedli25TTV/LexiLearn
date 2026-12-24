@@ -73,8 +73,8 @@ ex: l10 5 1 | 宿題[しゅくだい]をしてから、遊[あそ]びます。 =
 
 ? c1/p3 | Mit mond az elbeszélő az angolról?
 + Ez a kedvence, de még nem megy jól.
-- Ebben a legjobb az osztályban.
-- Nehéz, ezért nem szereti.
+- Ebben a legjobb az egész osztályban.
+- Könnyű neki, de nem szereti.
 = A 「えいごがいちばんすきです」 azt jelenti, hogy az angolt szereti a legjobban, a 「まだへたです」 pedig azt, hogy még nem ügyes benne.
 
 ? c1/p4 | Mit kérdezett az elbeszélő a bácsitól?

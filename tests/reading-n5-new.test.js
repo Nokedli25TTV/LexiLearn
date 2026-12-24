@@ -20,7 +20,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = f => readFileSync(path.join(ROOT, f), 'utf8');
 const all = readSources(path.join(ROOT, 'olvasmanyok-2/src')); // a mappában a többi adag is itt van (N4: reading-n4-new.test.js)
 const items = all.filter(x => x.t.id.startsWith('n5-'));
-const DOC = read('docs/OLVASMANYOK-ATNEZES-N5.md');
+const DOC = read('docs/OLVASMANYOK-ATNEZES-N5.md'), FIX = read('docs/OLVASMANYOK-N5-JAVITAS.md');
 const DAY = 'n5-watashi-no-ichinichi', KONBINI = 'n5-nihon-no-konbini', SEA = 'n5-shuumatsu-umi-e';
 const text = id => items.find(x => x.t.id === id).t;
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -35,6 +35,22 @@ describe('a három szöveg', () => {
       for (const q of qs) { expect(q.a.length).toBe(3); expect(new Set(q.a).size).toBe(3); expect(q.why).toMatch(/「.+」/); }
       expect(Object.values(t.notes).flat().length).toBe(2);
     }
+  });
+
+  it('a 2026-12-24-i javítás: a két vitatott állítás nincs a kisboltos szövegben, a jegyzőkönyv a mostani változaté', () => {
+    const paras = text(KONBINI).chapters[0].paras, ja = paras.map(p => kanaText(p.w, new Set()).replace(/ /g, '')).join(''), hu = paras.map(p => p.hu).join(' ');
+    expect(ja).toContain('おおきいまちにも、ちいさいまちにもあります。');
+    expect(ja).not.toMatch(/やす[いくか]|えき/);
+    expect(hu).not.toMatch(/olcsó|állomás/i);
+    expect(JSON.stringify(text(KONBINI).questions)).not.toMatch(/olcsó|állomás/i);
+    for (const x of items) expect(FIX, x.t.id).toMatch(new RegExp(`\\| \`${x.t.id}\` \\| \`[0-9a-f]{12}\` \\| \`${createHash('sha256').update(x.text).digest('hex').slice(0, 12)}\` \\|`));
+  });
+
+  it('a helyes válasz nem árulja el magát a hosszával: legfeljebb a kérdések harmadánál a leghosszabb, és ugyanennyinél a legrövidebb', () => {
+    const qs = items.flatMap(x => Object.values(x.t.questions).flat()), len = qs.map(q => q.a.map(a => a.length));
+    expect(qs.length).toBe(12);
+    expect(len.filter(([a, b, c]) => a > Math.max(b, c)).length).toBe(3);
+    expect(len.filter(([a, b, c]) => a < Math.min(b, c)).length).toBe(3);
   });
 
   it('nincs a kiadott könyvtárban: sem az indexben, sem a reading/ és a reading-src/ mappában, sem az előtöltésben', () => {

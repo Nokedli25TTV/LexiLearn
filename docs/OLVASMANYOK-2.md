@@ -4,7 +4,8 @@
 fejlesztői ágon: az ellenőrző bővítése, három N5-ös, három N4-es és hat N3-as szöveg. Mind a 12 szöveg lektorálatlan, az app
 könyvtárában még nincsenek benne. Átnézési jegyzőkönyvek: [OLVASMANYOK-ATNEZES-N5.md](OLVASMANYOK-ATNEZES-N5.md),
 [OLVASMANYOK-ATNEZES-N4.md](OLVASMANYOK-ATNEZES-N4.md), [OLVASMANYOK-ATNEZES-N3.md](OLVASMANYOK-ATNEZES-N3.md). Az N5-ös szövegek
-technikai része elfogadva, a végleges tartalmi jóváhagyásuk nyitott. Az N4-es adag fejlesztési szinten elfogadva, négy kért
+technikai része elfogadva, két hibájuk 2026-12-24-én javítva ([OLVASMANYOK-N5-JAVITAS.md](OLVASMANYOK-N5-JAVITAS.md)), a végleges
+tartalmi jóváhagyásuk nyitott. Az N4-es adag fejlesztési szinten elfogadva, négy kért
 pontosítással (a jegyzőkönyvben). A lektorálás mind a 12-nél hátravan, de a fejlesztés nem vár rá. A 12 szöveg összesített
 ellenőrzése és a nyitott pontok: [OLVASMANYOK-AUDIT.md](OLVASMANYOK-AUDIT.md). A 3–5. fázis technikai terve, végrehajtás
 nélkül: [OLVASMANYOK-INTEGRACIO.md](OLVASMANYOK-INTEGRACIO.md).
