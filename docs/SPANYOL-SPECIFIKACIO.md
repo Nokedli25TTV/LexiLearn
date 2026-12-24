@@ -23,7 +23,7 @@ felmérése: [SPANYOL-AUDIT.md](SPANYOL-AUDIT.md).
 | Benne van | Nincs benne |
 |---|---|
 | 96 lecke, 16 heti ellenőrző, köztük négy mérföldkő | B1 és magasabb szint, üzleti nyelv |
-| 1 044 szókártya, ismétléssel | subjuntivo, condicional ragozása, összetett feltételes mondat, passzív; a futuro simple A2-es, de tudatosan kimarad |
+| 1 044 szókártya, ismétléssel | subjuntivo, condicional ragozása, összetett feltételes mondat, passzív; a futuro simple (a funkcióknál A2-es) tudatosan kimarad |
 | igeragozó és hét további gyakorló | gépi pontozás beszédre és írásra |
 | spanyol statisztika, konzisztencia, napi penzum | 12 hetes gyorsított változat (később) |
 | offline tanulás a letöltött leckékkel | hivatalos szint vagy tanúsítvány |
@@ -46,7 +46,7 @@ funkciók, külön adatok. A többi kérdésről 2026-12-24-én döntött:
 | D4 | Hogyan értékeljük a beszédet? | felvétel a készüléken, minta, önértékelés; gépi pontozás nincs | a hang külső szolgáltatóhoz menne, és az eredménye bizonytalan |
 | D5 | Külön számoljon a konzisztencia és a visszaállítás? | igen, saját spanyol számláló | közös visszaállítással spanyol tanulás japán napot mentene, és fordítva |
 | D6 | Mennyi fordított kártya készülhet naponta spanyolul? | legfeljebb 8; a japán és az angol marad 5 | 5-tel a 16 hét végére kb. 520 aktív szó várható a 700–900 helyett |
-| D7 | Használhatók közvetlenül a Cervantes oldalai? | igen, a `cvc.cervantes.es` és az `examenes.cervantes.es` is | a tartalomgyártás előtt minden szintet ott ellenőrzünk |
+| D7 | Használhatók közvetlenül a Cervantes oldalai? | igen, a `cvc.cervantes.es` és az `examenes.cervantes.es` is | a nyelvtan szintjeit 2026-12-24-én ott ellenőriztük (tanterv, 4. és 9. pont); az `examenes` a DELE új oldalára irányít át |
 
 ## 3. Helye az alkalmazásban
 

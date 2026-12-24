@@ -77,7 +77,7 @@ A heti három önálló beszédblokk megmarad (2., 4. és 6. nap). A 7. napon 25
 | felsőfok a 14. héten | a 12. héten, felismerésként | az összehasonlítás része, a szintje bizonytalan |
 | condicional alapképzése (13. hét) | me gustaría + főnévi igenév aktív fordulat; ¿podrías…?, querría, sería kiegészítő, nem kérdezzük | D2 döntés; a teljes ragozás a B1–B2 leltárban van |
 | felszólító mód gyakori alakjai (14. hét) | tú, usted és ustedes, szabályos és rendhagyó alakok a 79. és 80. leckében | A2-es a leltárban, mind a három személlyel |
-| a teljes futuro simple kimarad | kimarad | A2-es, de a jövő nélküle is kifejezhető; tudatos egyszerűsítés |
+| a teljes futuro simple kimarad | kimarad | a funkcióknál A2-es (El año que viene estudiaré ruso), a ragozási táblája B1-es; a jövő nélküle is kifejezhető, tudatos egyszerűsítés |
 | Te lo puedo explicar (11. hét) | felismerés | a terv is ezt írja, a szabályrendszer B1–B2 |
 | szókincs 15 perc | 25 perc | mérés szerint kevés |
 
@@ -90,51 +90,51 @@ ustedes alakok: diga, haga, ponga, salga, tenga, venga, vaya (80.).
 
 ## 4. Nyelvtani sorrend
 
-**Szint:** a Cervantes Intézet tantervének (Plan curricular) A1–A2 leltára szerint, de keresési kivonatból, nem közvetlen lapolvasásból.
-Ahol a szint „–”, ott a kivonatból nem derült ki; ezek szokásos kezdő témák, a besorolásuk megerősítésre vár (9. pont).
+**Szint:** a Cervantes Intézet tantervének (Plan curricular) leltárai szerint, közvetlenül az oldalakon ellenőrizve (2026-12-24, 9. pont).
+Az a szint áll itt, ahol a szerkezet a nyelvtani, a funkció- vagy a fogalomleltárban először szerepel.
 **Elvárás:** aktív = a tanuló maga is használja; fordulat = egészben tanulja és használja, ragozás nélkül;
 felismerés = érti, de nem kérjük tőle; kiegészítő = megmutatjuk, de feladat és ellenőrző nem kérdezi.
 **Előfeltétel:** azok a korábbi leckék, amelyek nélkül az elem nem érthető.
 
 | Lecke | Nyelvtan | Elvárás | Szint | Előfeltétel |
 |---|---|---|---|---|
-| 1 | személyes névmások | aktív | – | – |
+| 1 | személyes névmások | aktív | A1 | – |
 | 1 | ser, jelen idő | aktív | A1 | – |
-| 1 | me llamo, te llamas, se llama | fordulat | – | – |
-| 2 | ser de + hely, nemzetiség | aktív | – | 1 |
-| 3 | főnevek neme és száma, névelők | aktív | – | – |
-| 3 | foglalkozás névelő nélkül (soy estudiante) | aktív | – | 1 |
-| 5 | Tengo … años | fordulat | – | – |
-| 7 | tener, jelen idő | aktív | – | 1 |
-| 8 | birtokos névmás: mi, tu, su, nuestro | aktív | – | 3 |
-| 8 | kérdőszavak: cuántos, cuál, dónde | aktív | – | 7 |
-| 9 | melléknév egyeztetése nemben és számban | aktív | – | 1, 3 |
+| 1 | me llamo, te llamas, se llama | fordulat | A1 | – |
+| 2 | ser de + hely, nemzetiség | aktív | A1 | 1 |
+| 3 | főnevek neme és száma, névelők | aktív | A1 | – |
+| 3 | foglalkozás névelő nélkül (soy estudiante) | aktív | A1 | 1 |
+| 5 | Tengo … años | fordulat | A1 | – |
+| 7 | tener, jelen idő | aktív | A1 | 1 |
+| 8 | birtokos névmás: mi, tu, su, nuestro | aktív | A1 | 3 |
+| 8 | kérdőszavak: cuántos, cuál, dónde | aktív | A1 | 7 |
+| 9 | melléknév egyeztetése nemben és számban | aktív | A1 | 1, 3 |
 | 9 | -ar igék egyes száma (trabajo, trabajas, trabaja) | aktív | A1 | 1 |
 | 13 | szabályos jelen idő: -ar, -er, -ir | aktív | A1 | 9 |
-| 13 | tagadás, az alany elhagyása | aktív | – | – |
-| 14 | óra, időpont (a las siete) | aktív | – | 1 |
-| 14 | visszaható igék: me levanto, te levantas | aktív | – | 1, 13 |
-| 15 | ir, hacer, estar, jelen idő | aktív | A1 (ir, estar) | 13 |
-| 15 | al, del | aktív | – | 3 |
-| 15 | cuando + jelen idő (szokás) | aktív | A1 | 13 |
+| 13 | tagadás, az alany elhagyása | aktív | A1 | – |
+| 14 | óra, időpont (a las siete) | aktív | A1 | 1 |
+| 14 | visszaható igék: me levanto, te levantas | aktív | A1 | 1, 13 |
+| 15 | ir, hacer, estar, jelen idő | aktív | A1 | 13 |
+| 15 | al, del | aktív | A1 | 3 |
+| 15 | cuando + jelen idő (szokás) | aktív | A2 | 13 |
 | 19 | ser, estar és hay | aktív | A1 | 1, 15 |
-| 20 | helyhatározók: cerca de, al lado de, detrás de | aktív | – | 15, 19 |
-| 20 | sorszámnevek 1–5 (la segunda planta) | aktív | – | 3 |
-| 21 | este, ese, aquel | aktív | – | 3 |
+| 20 | helyhatározók: cerca de, al lado de, detrás de | aktív | A1 (detrás de: A2) | 15, 19 |
+| 20 | sorszámnevek 1–5 (la segunda planta) | aktív | A1 | 3 |
+| 21 | este, ese, aquel | aktív | A1 | 3 |
 | 21 | más, menos + melléknév + que | aktív | A2 | 9 |
-| 25 | gustar, encantar, interesar; me, te, le, nos, les | aktív | – | 3 |
-| 25 | también, tampoco (A mí también) | aktív | – | – |
+| 25 | gustar, encantar, interesar; me, te, le, nos, les | aktív | A1 (me gusta), a többi A2 | 3 |
+| 25 | también, tampoco (A mí también) | aktív | A1 | – |
 | 25 | ¿por qué?, porque | aktív | A1 | 13 |
-| 26 | mucho, poco, bastante; algo, nada (no … nada) | aktív | – | 13 |
+| 26 | mucho, poco, bastante; algo, nada (no … nada) | aktív | A1 (algo, nada: A2) | 13 |
 | 27 | tőhangváltó igék: querer, poder, pedir; querer + főnévi igenév | aktív | A2 (quiero + igenév: A1) | 13 |
-| 31 | ir a és pensar + főnévi igenév | aktív | A2 | 15, 27 |
+| 31 | ir a és pensar + főnévi igenév | aktív | A2 (pensar: B1) | 15, 27 |
 | 31 | para + főnévi igenév | aktív | A1 | 13 |
 | 31 | a visszaható névmás helye (voy a ducharme) | aktív | A2 | 14 |
 | 32 | rendhagyó yo-alakok: salgo, pongo, veo, sé, conozco | aktív | A2 | 13 |
 | 32 | személyes tárgy: conozco a Ana | aktív | A2 | 15 |
-| 32 | saber és conocer | aktív | A2 | – |
+| 32 | saber és conocer | aktív | A1 | – |
 | 33 | tener que, hay que, poder, empezar a + főnévi igenév | aktív | A2 | 7, 27 |
-| 33 | si + jelen idő | aktív | A1 | 13 |
+| 33 | si + jelen idő | aktív | A2 | 13 |
 | 33 | me acuesto, me despierto, me visto | aktív | A2 | 14, 27 |
 | 37 | pretérito perfecto: haber + -ado, -ido | aktív | A2 | 13 |
 | 38 | ya, todavía no, alguna vez, nunca | aktív | A2 | 37 |
@@ -142,41 +142,56 @@ felismerés = érti, de nem kérjük tőle; kiegészítő = megmutatjuk, de fela
 | 39 | me he levantado | aktív | A2 | 14, 37 |
 | 39 | acabar de + főnévi igenév | felismerés | A2 | 13 |
 | 43 | pretérito indefinido, szabályos alakok | aktív | A2 | 13 |
-| 43 | helyesírási váltás: llegué, busqué, empecé | aktív | – | – |
+| 43 | helyesírási váltás: llegué, busqué, empecé | aktív | B1 | – |
 | 43 | ayer, anoche, la semana pasada | aktív | A2 | – |
-| 44 | dátum, évszám, nagy számok | aktív | – | 1 |
+| 44 | dátum, évszám, nagy számok | aktív | A2 (számok: A1) | 1 |
 | 44 | vonatkozó que | aktív | A1 | 13 |
 | 45 | fui, tuve, hice, estuve, vi, di | aktív | A2 | 43 |
 | 49 | perfecto és indefinido | aktív | A2 | 37, 38, 45 |
-| 50 | pude, puse, vine, dije (leyó, pidió, durmió: felismerés) | aktív | – | 45 |
-| 50 | hace dos años, desde 2020 | aktív | – | 43 |
-| 50 | primero, después, luego, finalmente | aktív | – | 43 |
-| 51 | tárgyas névmások: lo, la, los, las, me, te, nos | aktív | – | 3, 32 |
+| 50 | pude, puse, vine, dije (leyó, pidió, durmió: felismerés) | aktív | B1 | 45 |
+| 50 | hace dos años, desde 2020 | aktív | A2 | 43 |
+| 50 | primero, después, luego, finalmente | aktív | A2 (finalmente: B1) | 43 |
+| 51 | tárgyas névmások: lo, la, los, las, me, te, nos | aktív | A2 | 3, 32 |
 | 55 | pretérito imperfecto, ser, ir, ver | aktív | A2 | 13 |
 | 56 | estar + gerundio (leyendo, durmiendo) | aktív | A2 | 15 |
-| 56 | ya no, todavía | aktív | – | 38 |
-| 57 | indefinido és imperfecto a történetben | aktív | A2 | 45, 55 |
-| 57 | vonatkozó donde | aktív | – | 44 |
-| 61 | közvetett névmások: me, te, le, nos, les (le doy … a María) | aktív | – | 25, 51 |
-| 61 | dar és decir, jelen idő | aktív | A2 (dar) | 32 |
+| 56 | ya no, todavía | aktív | A2 (ya no: B1) | 38 |
+| 57 | indefinido és imperfecto a történetben | aktív | A2, együtt B1 | 45, 55 |
+| 57 | vonatkozó donde | aktív | B1–B2 | 44 |
+| 61 | közvetett névmások: me, te, le, nos, les (le doy … a María) | aktív | A2 | 25, 51 |
+| 61 | dar és decir, jelen idő | aktív | A2 | 32 |
 | 63 | a névmás helye igével, főnévi igenévvel, gerundiummal | aktív | A2 | 31, 51, 56, 61 |
-| 63 | kettős névmás: te lo, se lo | felismerés | B1–B2 | 51, 61 |
-| 67 | doler, parecer | aktív | – | 25 |
-| 67 | creo que, me parece que | aktív | A1 (creer que) | 25, 44 |
-| 68 | sentirse, encontrarse | aktív | – | 33 |
-| 68 | ser és estar: tulajdonság és állapot | aktív | – | 9, 19 |
-| 68 | soler + főnévi igenév | felismerés | B1–B2 | 27 |
+| 63 | kettős névmás: te lo, se lo | felismerés | A2 (se lo), a szabályai B1 | 51, 61 |
+| 67 | doler, parecer | aktív | A2 (parecer: B1) | 25 |
+| 67 | creo que, me parece que | aktív | A1 (me parece que: B1) | 25, 44 |
+| 68 | sentirse, encontrarse | aktív | B1 | 33 |
+| 68 | ser és estar: tulajdonság és állapot | aktív | A2 | 9, 19 |
+| 68 | soler + főnévi igenév | felismerés | B1 | 27 |
 | 69 | tan … como, mejor, peor, mayor, menor | aktív | A2 | 21 |
-| 69 | el más … de | felismerés | B1? | 21 |
+| 69 | el más … de | felismerés | B1 | 21 |
 | 73 | me gustaría + főnévi igenév | fordulat | A2 | 25, 33 |
-| 73 | ¿podrías…?, querría, sería buena idea | kiegészítő | B1–B2 | – |
-| 74 | a jövő kifejezései: ir a, pensar, querer, jelen idő | aktív | A2 | 31, 33 |
-| 75 | ¿Por qué no…?, ¿Y si…?, ¿Vamos a…? | aktív | – | 25, 31 |
+| 73 | ¿podrías…?, querría, sería buena idea | kiegészítő | B1 | – |
+| 74 | a jövő kifejezései: ir a, pensar, querer, jelen idő | aktív | A2 (pensar: B1) | 31, 33 |
+| 75 | ¿Por qué no…?, ¿Y si…?, ¿Vamos a…? | aktív | A2 (¿Y si…?: B1) | 25, 31 |
 | 79 | állító felszólítás: tú, usted, ustedes (gira, gire, giren); a névmás helye | aktív | A2 | 13, 63 |
-| 80 | rendhagyó tú alakok: di, haz, pon, sal, ten, ven, ve | aktív | A2 | 79 |
+| 80 | rendhagyó tú alakok: di, haz, pon, sal, ten, ven, ve | aktív | A2 (di, haz, pon, sal) | 79 |
 | 80 | rendhagyó usted, ustedes alakok: diga, haga, ponga, salga, tenga, venga, vaya | aktív | A2 | 32, 61, 79 |
-| 81 | por és para | aktív | – | 31 |
-| 81 | deber, lo mejor es, no se puede, está prohibido | aktív | A2 | 33 |
+| 81 | por és para | aktív | A1 (para), A2 (por) | 31 |
+| 81 | deber, lo mejor es, no se puede, está prohibido | aktív | A2 (está prohibido), a többi B1 | 33 |
+
+### Ami a leltárban B1-es, a terv mégis aktívan tanítja
+
+| Lecke | Elem |
+|---|---|
+| 31, 74 | pensar + főnévi igenév |
+| 43, 50 | llegué, busqué; pude, puse, vine, dije; finalmente |
+| 56, 57 | ya no; a két múlt idő együtt, egy történetben; vonatkozó donde |
+| 67, 68 | parecer, me parece que; sentirse, encontrarse |
+| 75, 81 | ¿Y si…?; deber, lo mejor es, no se puede |
+
+Nagyobb részük a felhasználó tervéből való; a llegué, a ya no, a vonatkozó donde és a me parece que a mi kiegészítésünk. Gyakoriak és egyenként
+kicsik, ezért az elvárásuk nem változott. **Javaslat:** maradjanak a leckékben, de az A2 szintfelmérő (E16) eredménye ne múljon rajtuk.
+A ten, ven, ve alakot az A2-es leltár nem sorolja fel a di, haz, pon, sal mellett (a ven egy B1-es példában áll); ugyanaz a típus, ezért
+ezek is maradnak.
 
 ### Az állító felszólító mód
 
@@ -525,21 +540,31 @@ hivatkozhat rájuk, a tartalmukat nem veszi át.
 
 ## 9. Források, és ami nincs igazolva
 
-A Cervantes Intézet oldalai ebből a környezetből közvetlenül nem nyíltak meg. A besorolás keresési kivonatokból készült, ezért a
-tartalomfejlesztés előtt közvetlenül is ellenőrizni kell. Kivétel, amit a felhasználó 2026-12-24-én maga nézett meg a Cervantes oldalán: a
-futuro simple az A2-es funkciók között áll; az állító felszólító mód A2-es, a rendhagyó, az usted és az ustedes alakokkal együtt; a teljes
-condicional simple a B1–B2 nyelvtani leltárban van, a me gustaría az A2-es funkciók közt.
+A 4. pont szintjeit 2026-12-24-én közvetlenül a Cervantes Intézet oldalain ellenőriztük; a korábbi besorolás keresési kivonatokból készült.
+Eredmény:
+
+- **Minden „–” jelű elem szintet kapott.** Két korábbi A1 tévedés volt: a cuando és a si + jelen idő A2-es. A saber és conocer viszont már A1.
+- **Futuro simple:** az A2-es funkciók között áll (3.10.), a ragozási táblája a B1-es nyelvtanban (9.1.4.). Mindkét állítás igaz.
+- **Állító felszólító mód:** A2 (9.3.), a szabályos alakokkal, a di, haz, pon, sal alakkal, az usted és az ustedes megszólítással.
+- **Condicional simple:** B1 (9.1.5.). A me gustaría és a ¿te gustaría…? + főnévi igenév az A2-es funkciók között van (3.7., 3.8.); a
+  ¿podrías…?, a querría és a sería az A1–A2 leltárakban egyszer sem fordul elő.
+- **Felsőfok (el más … de):** B1 (2.5.).
 
 | Forrás | Mire használtuk |
 |---|---|
 | [Plan curricular, nyelvtan, A1–A2](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/02_gramatica_inventario_a1-a2.htm) | igeidők, összehasonlítás, igés szerkezetek, állító felszólító mód (tú, usted, ustedes) |
 | [Plan curricular, funkciók, A1–A2](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/05_funciones_inventario_a1-a2.htm) | me gustaría + főnévi igenév A2, futuro simple A2, tanács, ízlés |
+| [Plan curricular, fogalmak, A1–A2](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/08_nociones_generales_inventario_a1-a2.htm) | hely, idő, dátum, sorrend |
+| [Plan curricular, funkciók, B1–B2](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/05_funciones_inventario_b1-b2.htm) | ¿Y si…?, pensar + főnévi igenév, me parece que, deber |
 | [Plan curricular, nyelvtan, B1–B2](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/02_gramatica_inventario_b1-b2.htm) | condicional, soler, kettős névmás |
 | [DELE A2 specifikáció, 2020](https://examenes.cervantes.es/sites/default/files/Especificaciones_DELE_A2_2020.pdf), [vizsgaútmutató](https://examenes.cervantes.es/sites/default/files/DELE_A2_v2020_Guia_de_examen.pdf) | a vizsga részei, ideje, pontozása |
 | [Budapesti Cervantes, kezdő minimumszint](https://budapest.cervantes.es/hu/tanfolyamok_spanyol/tanulok_spanyol/altalanos_tanfolyamok/szintek/altalanos_kezdo_minimumszint.htm) | 80 tanóra szintenként; a lap címében még 60 áll |
 | [Zaragozai Egyetem, A2 program](https://cursosdeespanol.unizar.es/sites/cursosdeespanol/files/archivos/programacion_general_de_a2_.pdf) | a két múlt idő, az imperfecto és a felszólítás A2-n |
 
-Nem igazolt: a „–” jelű elemek pontos szintje, a felsőfok szintje, és hogy a DELE hanganyaga hányszor hangzik el.
+A két DELE PDF címe 2026-12-24-én már a Cervantes [DELE-oldalára](https://cervantes.org/es/examenes/dele) irányít át, a fájlok új helyét nem
+ellenőriztük. A vizsga részeit és idejét ezért az A2 szintfelmérő megírása előtt újra meg kell nézni.
+
+Nem igazolt: hogy a DELE hanganyaga hányszor hangzik el.
 
 ## 10. Hogyan ellenőriztük
 
