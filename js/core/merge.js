@@ -37,9 +37,21 @@ function cardOrder(a, b) {
   return String(a.last || '').localeCompare(String(b.last || '')) || num(a.reps) - num(b.reps);
 }
 
-function mergeCard(b, l, r, known, keepLocal) {
+// A fordított kártyát (srsRev) az app magától osztja ki, a megnyitáskor, még a szinkron előtt. A kiosztás napja ezért nem ismétlés:
+// ami már értékelt, azt egy értékeletlen példány sosem előzi meg, bármilyen napú; két értékeletlenből a korábban kiosztott marad.
+const isRated = card => num(card.reps) > 0 || num(card.s) > 0;
+function reverseOrder(a, b) {
+  if (!a || !b || (isRated(a) && isRated(b))) return cardOrder(a, b);
+  if (isRated(a) || isRated(b)) return isRated(a) ? 1 : -1;
+  return String(b.last || '').localeCompare(String(a.last || '')) || String(b.due || '').localeCompare(String(a.due || ''));
+}
+const orderOf = field => (field === 'srsRev' ? reverseOrder : cardOrder);
+// Egészben átvett szóállapot (csak az egyik oldal változott): az értékelt fordított kártya ekkor is megmarad
+const keepRated = (stats, other) => (stats.srsRev && other.srsRev && !isRated(stats.srsRev) && isRated(other.srsRev) ? { ...stats, srsRev: other.srsRev } : stats);
+
+function mergeCard(b, l, r, known, keepLocal, cmp = cardOrder) {
   if (eq(l, r)) return l;
-  const order = cardOrder(l, r);
+  const order = cmp(l, r);
   if (order) return order > 0 ? l : r;
   if (known && eq(l, b)) return r; // azonos ismétlés, más esedékesség (halasztás, gyakorlásban rontott szó)
   return known || keepLocal ? l : r;
@@ -56,15 +68,15 @@ const isBlankWord = w => !w.bookmarked && !w.lessonFocus && isBlankStats(w.stats
 
 // r régebbi, mint amit már láttunk: egy elavult eszköz írta vissza
 const wentBack = (l, r) => num(r.lastAttempt) < num(l.lastAttempt)
-  || CARD_FIELDS.some(f => (r[f] || !r.srsSuspended) && cardOrder(l[f], r[f]) > 0);
+  || CARD_FIELDS.some(f => (r[f] || !r.srsSuspended) && orderOf(f)(l[f], r[f]) > 0);
 
 function mergeWordStats(b, l, r, { trusted = true, keepLocal = false, disjoint = false } = {}) {
   if (!r || (!disjoint && eq(l, r))) return l;
   if (!l || isBlankStats(l)) return r;
   let known = isObj(b) && !disjoint;
-  if (known && eq(r, b)) return l;
+  if (known && eq(r, b)) return keepRated(l, r);
   if (known && eq(l, b)) {
-    if (trusted || !wentBack(l, r)) return r;
+    if (trusted || !wentBack(l, r)) return keepRated(r, l);
     known = false;
   }
   const base = known || disjoint ? b || {} : {};
@@ -78,7 +90,7 @@ function mergeWordStats(b, l, r, { trusted = true, keepLocal = false, disjoint =
   const paused = known ? (!!l.srsSuspended === !!base.srsSuspended ? !!r.srsSuspended : !!l.srsSuspended) : !!(keepLocal ? l : r).srsSuspended;
   if (paused) out.srsSuspended = true; else delete out.srsSuspended;
   CARD_FIELDS.forEach(k => {
-    const card = k === 'srs' && paused ? null : mergeCard(base[k], l[k], r[k], known, keepLocal);
+    const card = k === 'srs' && paused ? null : mergeCard(base[k], l[k], r[k], known, keepLocal, orderOf(k));
     if (card) out[k] = card; else delete out[k];
   });
   return out;

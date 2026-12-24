@@ -70,10 +70,12 @@ function previewWord(word, today = todayKey(), rev = false) {
 function rateWord(word, rating, today = todayKey(), rev = false) {
   const prev = srsOf(word, rev);
   const p = previewWord(word, today, rev)[rating];
+  const from = rev && prev ? (isFresh(prev) ? prev.last : prev.from) : null; // a fordított kártya kiosztásának napja (trimReverseCards)
   word.stats[fieldOf(rev)] = {
     due: shiftKey(today, p.days), s: round4(p.s), d: round4(p.d), last: today,
     reps: (prev ? prev.reps || 0 : 0) + 1,
-    lapses: (prev ? prev.lapses || 0 : 0) + (!isFresh(prev) && rating === AGAIN ? 1 : 0)
+    lapses: (prev ? prev.lapses || 0 : 0) + (!isFresh(prev) && rating === AGAIN ? 1 : 0),
+    ...(from ? { from } : {})
   };
   return word.stats[fieldOf(rev)];
 }
@@ -89,6 +91,7 @@ function cardInterval(word, rev = false) {
    legfeljebb REVERSE_PER_DAY új, a legstabilabbal kezdve, hogy ne torlódjon az Ismétlés. A napi számláló a
    globalStats-ban van, így két eszközön sem jön kétszer annyi. V13.178: holnaptól esedékes, hogy az aznap értékelt
    szó ne jöjjön vissza még aznap a másik irányban. Melyik mód kap ilyet, azt a hívó dönti el. */
+const byStability = (a, b) => ((b.stats.srs?.s || 0) - (a.stats.srs?.s || 0)) || String(a.id).localeCompare(String(b.id));
 function seedReverseCards(words, gs, today = todayKey()) {
   if (!gs) return 0;
   const already = gs.reverseSeeded && gs.reverseSeeded.day === today ? gs.reverseSeeded.n : 0;
@@ -96,11 +99,29 @@ function seedReverseCards(words, gs, today = todayKey()) {
   if (room <= 0) return 0;
   const ready = words.filter(w => w.stats && w.stats.srs && !w.stats.srsRev && !w.stats.srsRevSuspended
       && isLearnedWord(w) && intervalFor(w.stats.srs.s) >= REVERSE_MIN_INTERVAL)
-    .sort((a, b) => (b.stats.srs.s - a.stats.srs.s) || String(a.id).localeCompare(String(b.id)))
+    .sort(byStability)
     .slice(0, room);
   ready.forEach(w => { w.stats.srsRev = { due: shiftKey(today, 1), s: 0, d: 0, last: today, reps: 0, lapses: 0 }; });
   if (ready.length) gs.reverseSeeded = { day: today, n: already + ready.length };
   return ready.length;
+}
+
+// Két eszköz a szinkron előtt más-más szavakhoz is kioszthatja a napi adagot, és az összefésülés mindkettőét megtartja. A ráadás
+// lekerül, és egy későbbi napon újra sorra kerülhet: kiosztási naponként a keret erejéig marad új kártya, a legstabilabb szavaké,
+// így mindkét eszköz ugyanazokat hagyja meg, akkor is, ha csak napok múlva találkoznak. Az értékelt kártya a saját kiosztási napja
+// keretét fogyasztja (from), de sosem kerül le; ha a napja nem ismert, nem számít bele. Haladás így nem vész el: a levett kártyákat
+// a tanuló még egyszer sem értékelte.
+function trimReverseCards(words, perDay = REVERSE_PER_DAY) {
+  const days = new Map();
+  words.forEach(w => {
+    const card = w.stats?.srsRev, given = card && (isFresh(card) ? card.last : card.from);
+    if (!given) return;
+    if (!days.has(given)) days.set(given, { room: perDay, fresh: [] });
+    if (isFresh(card)) days.get(given).fresh.push(w); else days.get(given).room--;
+  });
+  const extra = [...days.values()].flatMap(({ room, fresh }) => fresh.sort(byStability).slice(Math.max(0, room)));
+  extra.forEach(w => { delete w.stats.srsRev; });
+  return extra.length;
 }
 
 // V13.97: ismétlőkártyája csak megtanult szónak van. A napi tanulás "Tudom" gombja csak elkezdi a szót
@@ -202,5 +223,5 @@ function fmtInterval(days) {
   return `${(Math.round(days / 36.5) / 10).toLocaleString('hu-HU')} év`;
 }
 
-export { PRACTICE_BACKLOG_PER_DAY, REVERSE_MIN_INTERVAL, REVERSE_PER_DAY, REVIEW_BATCH_SIZE, cardDue, cardInterval, daysBetween, dropLearningCards, dueForecast, fmtInterval, getDueCards, getDueWords, hasHistory, isDue, newCardPreview, practiceLapse, seedReverseCards,
+export { PRACTICE_BACKLOG_PER_DAY, REVERSE_MIN_INTERVAL, REVERSE_PER_DAY, REVIEW_BATCH_SIZE, cardDue, cardInterval, daysBetween, dropLearningCards, dueForecast, fmtInterval, getDueCards, getDueWords, hasHistory, isDue, newCardPreview, practiceLapse, seedReverseCards, trimReverseCards,
   previewWord, rateWord, rescheduleNewCard, seedMissing, seedPracticeBacklog, shiftKey, srsOf };

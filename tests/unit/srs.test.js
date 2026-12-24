@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { AGAIN, HARD, GOOD, EASY, intervalFor, initDifficulty, nextState, previewAll, retrievability } from '../../js/srs/fsrs.js';
 import {
   cardInterval, dropLearningCards, dueForecast, fmtInterval, getDueCards, getDueWords, newCardPreview, practiceLapse, previewWord, rateWord, rescheduleNewCard, seedPracticeBacklog, seedReverseCards,
-  seedMissing
+  seedMissing, trimReverseCards
 } from '../../js/srs/schedule.js';
 
 const TODAY = '2026-09-29';
@@ -182,6 +182,36 @@ describe('fordított kártyák (V13.31)', () => {
     expect(words.find(w => w.id === 'b').stats.srsRev).toBeUndefined();
     expect(words.find(w => w.id === 'elkezdett').stats.srsRev).toBeUndefined();
     expect(words.find(w => w.id === 'szunet').stats.srsRev).toBeUndefined();
+  });
+  it('két eszköz kiosztása együtt: kiosztási naponként a keret erejéig marad új kártya, a legstabilabb szavaké; értékeltet sosem vesz le', () => {
+    const words = Array.from({ length: 16 }, (_, i) => stable(`w${String(i).padStart(2, '0')}`, 30 - i));
+    const YESTERDAY = '2026-09-28', fresh = (last, due) => ({ due, s: 0, d: 0, last, reps: 0, lapses: 0 }), done = more => ({ due: '2026-10-02', s: 3, d: 5, last: TODAY, reps: 1, lapses: 0, ...more });
+    words.slice(0, 7).forEach(w => { w.stats.srsRev = fresh(TODAY, '2026-09-30'); });            // ma hét új: kettő a ráadás
+    words.slice(7, 12).forEach(w => { w.stats.srsRev = fresh(YESTERDAY, TODAY); });              // tegnap öt új és két azóta értékelt
+    words.slice(12, 14).forEach(w => { w.stats.srsRev = done({ from: YESTERDAY }); });
+    words[14].stats.srsRev = done();                                                              // ismeretlen kiosztási nap: nem számít bele
+    delete words[8].stats.srs;                                                                    // szüneteltetett eredeti: a sor végén
+    const before = JSON.stringify(words.filter(w => !['w05', 'w06', 'w08', 'w11'].includes(w.id)));
+    expect(trimReverseCards(words)).toBe(4);
+    expect(words.filter(w => !w.stats.srsRev).map(w => w.id)).toEqual(['w05', 'w06', 'w08', 'w11', 'w15']);
+    expect(JSON.stringify(words.filter(w => !['w05', 'w06', 'w08', 'w11'].includes(w.id)))).toBe(before);
+    expect(trimReverseCards(words)).toBe(0);
+    // Csupa értékeltből akkor sem vesz le, ha a napjuk kerete betelt
+    words.forEach(w => { w.stats.srsRev = done({ from: YESTERDAY }); });
+    expect(trimReverseCards(words)).toBe(0);
+  });
+  it('az értékelés megjegyzi a fordított kártya kiosztásának napját, az ütemezése és az eredeti kártya alakja változatlan', () => {
+    const w = stable('x', 30), plain = stable('y', 30);
+    seedReverseCards([w], {}, TODAY);
+    const bare = { ...w.stats.srsRev };
+    rateWord(w, GOOD, '2026-09-30', true);
+    expect(w.stats.srsRev).toEqual({ due: '2026-10-03', s: 3.173, d: 5.2824, last: '2026-09-30', reps: 1, lapses: 0, from: TODAY });
+    rateWord(w, GOOD, '2026-10-03', true);
+    const next = previewAll({ s: 3.173, d: 5.2824 }, 3)[GOOD];
+    expect(w.stats.srsRev).toMatchObject({ s: Math.round(next.s * 10000) / 10000, last: '2026-10-03', reps: 2, from: TODAY });
+    expect(bare.from).toBeUndefined();
+    rateWord(plain, GOOD, TODAY);
+    expect(Object.keys(plain.stats.srs)).toEqual(['due', 's', 'd', 'last', 'reps', 'lapses']);
   });
   it('a fordított kártya saját ütemezéssel, új kártyaként indul, és a sorba is bekerül', () => {
     const w = stable('x', 30);

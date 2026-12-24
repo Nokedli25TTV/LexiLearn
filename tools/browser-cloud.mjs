@@ -2,7 +2,7 @@
 // dokumentumait a próba folyamatában tartja. Így egy valódi lap, két ablak vagy egy újranyitott lap ugyanazt a „felhőt”
 // látja, valódi hálózat és fiók nélkül. A tranzakció úgy viselkedik, mint a valódi: ha az olvasott dokumentumot közben
 // más írta, elölről fut. cloud.offline = true: minden kérés elbukik. cloud.block: a feltöltések nem jutnak el (a lap
-// bezárása a feltöltés előtt).
+// bezárása a feltöltés előtt). cloud.away: azok a böngészőprofilok (ctx), amelyek épp nem érik el a felhőt, miközben a többi igen.
 // Fiókok: a bejelentkezés a profil localStorage-ában él (proba_auth), minden ablak látja, és újratöltés után is megvan, mint
 // a valódi SDK-nál. A Google-ablak helyett a window.__nextUser lép be
 // (akit a felhasználó a fiókválasztóban kiválaszt). proba_google: az egyetlen fiók, amely a böngészőben a Google-nál be van
@@ -47,19 +47,19 @@ export function createCloud() {
   const docs = new Map(); // út → { rev, data }
   const get = p => docs.get(p) || { rev: 0, data: null };
   const cloud = {
-    docs, offline: false, dbOffline: false, block: false, commits: 0, denied: 0,
+    docs, away: new Set(), offline: false, dbOffline: false, block: false, commits: 0, denied: 0,
     of: uid => [...docs].filter(([p]) => p.startsWith(`users/${uid}/`)).map(([, x]) => x.data),
     word: (lang, id, uid = 'proba') => { for (const data of cloud.of(uid)) { const w = data.lang === lang && data.kind === 'words' && data.words.find(x => x.id === id); if (w) return w; } return null; },
     stats: (lang, uid = 'proba') => cloud.of(uid).find(x => x.lang === lang && x.kind === 'meta')?.stats.globalStats || null,
     async attach(ctx) {
       for (const [file, body] of Object.entries(SDK)) {
-        await ctx.route(url => url.href.includes('gstatic.com/firebasejs') && url.pathname.endsWith('/' + file), route => (cloud.offline
+        await ctx.route(url => url.href.includes('gstatic.com/firebasejs') && url.pathname.endsWith('/' + file), route => (cloud.offline || cloud.away.has(ctx)
           ? route.abort('internetdisconnected')
           : route.fulfill({ body, contentType: 'text/javascript; charset=utf-8', headers: { 'access-control-allow-origin': '*' } })));
       }
       await ctx.route(url => url.href.startsWith(URL_BASE), route => {
         const op = route.request().url().slice(URL_BASE.length);
-        if (cloud.offline || cloud.dbOffline || (cloud.block && op === 'commit')) return route.abort('internetdisconnected');
+        if (cloud.offline || cloud.away.has(ctx) || cloud.dbOffline || (cloud.block && op === 'commit')) return route.abort('internetdisconnected');
         const body = JSON.parse(route.request().postData());
         const reply = json => route.fulfill({ body: JSON.stringify(json), contentType: 'application/json', headers: { 'access-control-allow-origin': '*' } });
         const paths = op === 'get' ? [body.p] : [...body.reads, ...body.writes].map(x => x[0]);

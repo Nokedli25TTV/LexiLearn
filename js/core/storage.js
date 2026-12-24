@@ -5,7 +5,7 @@ import { LANG_AREAS, MODES, appData, createEmptyState, currentMode, lastArea, se
 import { renderHome } from '../habit/home.js';
 import { renderDashboard } from '../library/list.js';
 import { setMode } from '../ui/screens.js';
-import { dropLearningCards, seedMissing, seedPracticeBacklog, seedReverseCards } from '../srs/schedule.js';
+import { dropLearningCards, seedMissing, seedPracticeBacklog, seedReverseCards, trimReverseCards } from '../srs/schedule.js';
 import { backfillPracticeLearned } from '../goal/jlpt.js';
 import { applyTheme } from '../ui/theme.js';
 import { renderStats } from '../stats/view.js';
@@ -456,7 +456,7 @@ async function renderStorageInfo() {
 // V13.5: a már tanult, de még ütemezés nélküli szavak beosztása (az SRS bevezetésekor egyszer,
 // utána csak ha pl. régi eszközről szinkronizált szó érkezik)
 function seedSrsAll() {
-  let seeded = 0, backlog = 0, backfilled = 0, reverse = 0, dropped = 0;
+  let seeded = 0, backlog = 0, backfilled = 0, reverse = 0, dropped = 0, trimmed = 0;
   MODES.forEach(lang => {
     // V13.97: a még meg nem tanult (Tanulás alatt) szó nem lehet az ismétlésben; a régi "Tudom"-kártyák lekerülnek
     dropped += dropLearningCards(appData[lang].words);
@@ -470,13 +470,15 @@ function seedSrsAll() {
     seeded += seedMissing(appData[lang].words);
     backlog += seedPracticeBacklog(appData[lang].words); // V13.27: a régi, csak gyakorlásból megtanult szavak
     // V13.31: fordított kártyák a stabil szavakhoz (kandzsinál az Írás gyakorlás a fordított irány)
-    if ((lang === 'japanese' || lang === 'english') && gs) reverse += seedReverseCards(appData[lang].words, gs);
+    const hasReverse = lang === 'japanese' || lang === 'english';
+    if (hasReverse && gs) reverse += seedReverseCards(appData[lang].words, gs);
+    if (hasReverse) trimmed += trimReverseCards(appData[lang].words); // két eszköz kiosztása együtt sem több a napi keretnél
   });
   if (seeded > 0) console.log(`[LexiLearn] Ismétlésütemezés: ${seeded} napi tanulásból származó szó beosztva.`);
   if (backlog > 0) console.log(`[LexiLearn] Ismétlésütemezés: ${backlog} gyakorlásból megtanult szó beosztva, napi adagokban.`);
   if (backfilled > 0) console.log(`[LexiLearn] Átállás: ${backfilled} gyakorlásból már megtanult szó megtartva.`);
   if (dropped > 0) console.log(`[LexiLearn] Ismétlésütemezés: ${dropped} tanulás alatti szó kártyája levéve (megtanulás után kap újat).`);
-  if (seeded > 0 || backlog > 0 || backfilled > 0 || reverse > 0 || dropped > 0) saveWords();
+  if (seeded > 0 || backlog > 0 || backfilled > 0 || reverse > 0 || dropped > 0 || trimmed > 0) saveWords();
   if (backfilled > 0 || reverse > 0) saveStats();
   return seeded + backlog;
 }
