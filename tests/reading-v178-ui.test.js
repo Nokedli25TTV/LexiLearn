@@ -55,15 +55,16 @@ describe('V13.178: könyvtár és meta sor', () => {
     api.renderReadingHome();
     expect(api.readingSummary().total).toBe(11);
     const meta = id => text(doc.querySelector(`[data-text="${id}"] small`));
-    const tail = id => { const w = api.textMeta(id).words; return `${api.lengthLabel(w)}, ${w} szó`; };
-    expect(meta(DIALOGUE)).toBe(`N5 · Párbeszéd · ${tail(DIALOGUE)}`);
-    expect(meta(DIARY)).toBe(`N5 · Napló · 2 fejezet · ${tail(DIARY)}`);
-    expect(meta(LONG)).toBe(`N5 · Történet · ${tail(LONG)}`);
-    expect(meta(LETTER)).toBe(`N4 · Levél · 2 fejezet · ${tail(LETTER)}`);
-    expect(meta(NOTICE)).toBe(`N4 · Hirdetmény · ${tail(NOTICE)}`);
-    expect(meta('n4-yama-no-ue-no-mise')).toBe('N4 · Folytatásos · 3 fejezet · Hosszú, 334 szó');
-    expect(meta('n5-atarashii-tomodachi')).toBe(`N5 · Folytatásos · 2 fejezet · ${tail('n5-atarashii-tomodachi')}`);
-    expect(meta('n5-ame-no-hi')).toBe(`N5 · Történet · ${tail('n5-ame-no-hi')}`);
+    // Olvasmányok 2.0: a szint a csoport címében áll, a hossz helyén a becsült idő (N5: 40, N4: 50 szó percenként)
+    const tail = id => { const m = api.textMeta(id); return `kb. ${Math.ceil(m.words / (m.jlpt === 'N5' ? 40 : 50))} perc`; };
+    expect(meta(DIALOGUE)).toBe(`Párbeszéd · ${tail(DIALOGUE)}`);
+    expect(meta(DIARY)).toBe(`Napló, 2 fejezet · ${tail(DIARY)}`);
+    expect(meta(LONG)).toBe(`Történet · ${tail(LONG)}`);
+    expect(meta(LETTER)).toBe(`Levél, 2 fejezet · ${tail(LETTER)}`);
+    expect(meta(NOTICE)).toBe(`Hirdetmény · ${tail(NOTICE)}`);
+    expect(meta('n4-yama-no-ue-no-mise')).toBe('Folytatásos, 3 fejezet · kb. 7 perc');
+    expect(meta('n5-atarashii-tomodachi')).toBe(`Folytatásos, 2 fejezet · ${tail('n5-atarashii-tomodachi')}`);
+    expect(meta('n5-ame-no-hi')).toBe(`Történet · ${tail('n5-ame-no-hi')}`);
   });
 
   it('az olvasó fejlécében ugyanez a meta sor; a levél és a napló fejezetcímmel', async () => {

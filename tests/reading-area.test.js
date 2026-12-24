@@ -54,7 +54,7 @@ it('Olvasmányok: könyvtár, olvasó, nézetek, fordítás, fejezetek, Elolvast
   expect(rows().map(r => r.dataset.text)).toEqual(['n5-ame-no-hi', 'n5-pan-no-mise', 'n5-atarashii-tomodachi', 'n4-densha-no-tegami', 'n4-toshokan-yoru', 'n4-yama-no-ue-no-mise']);
   expect(text(rows()[0])).toContain('雨の日');
   expect(text(rows()[0])).toContain('Esős nap');
-  expect(text(rows()[0])).toContain('N5 · Történet · Rövid, 96 szó');
+  expect(text(rows()[0])).toContain('Történet · kb. 3 perc'); // Olvasmányok 2.0: a szint a csoport címében, a hossz időben
   expect(rows().every(r => text(r.querySelector('.rd-status')) === 'Új')).toBe(true);
   expect(text(doc.querySelector('#reading-home .rd-cta'))).toContain('Olvasás');
   expect(text(doc.querySelector('#reading-home .rd-cta'))).toContain('Esős nap');

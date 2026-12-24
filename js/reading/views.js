@@ -23,6 +23,8 @@
 // Olvasmányok 2.0 (docs/OLVASMANYOK-INTEGRACIO.md):
 //  - Állandó furigana: az N3-as szövegben a szint fölötti kandzsi és a nevek fölött mindig ott az olvasat (ja-html.js
 //    fixedRuby, a szöveg ruby listájából); a nyelvtani hivatkozás az N3 nyelvtan témakörére is mutathat; Ismertető műfaj.
+//  - A könyvtár szintenként csoportosít; a sorban a becsült olvasási idő, az ismert szavak aránya (coverage.js, csak ha
+//    már van megtanult szó) és a Lektorálatlan jelölés, ami egyedül az index review mezőjéből jön.
 import { fmtDay, fmtNum } from '../core/dates.js';
 import { GRAMMAR_N3, READING_INDEX } from '../core/data.js';
 import { currentMode } from '../core/state.js';
@@ -30,6 +32,7 @@ import { escHtml, jsArg } from '../core/util.js';
 import { courseLabel } from '../features/course.js';
 import { showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
+import { cardMap, hasLearned, textCoverage } from './coverage.js';
 import { answerQuiz, jumpInline, quizParts, resetQuiz, restartQuiz, toggleInline } from './quiz.js';
 import { fixedRuby, jaPart, rubyText } from './ja-html.js';
 import { FUNC, LINE, NO_SPACE_AFTER, PUNCT, kanaView, kanjiView, lemmaOf, lengthLabel, surf } from './text.js';
@@ -41,13 +44,21 @@ const CHEVRON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" str
 const BACK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>';
 const CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
 const TYPE_NAME = { story: 'Történet', news: 'Hír', serial: 'Folytatásos', letter: 'Levél', dialogue: 'Párbeszéd', notice: 'Hirdetmény', diary: 'Napló', article: 'Ismertető' };
-const LEVEL_NAME = { all: 'Mind', N5: 'N5', N4: 'N4' };
+const LEVEL_NAME = { all: 'Mind', N5: 'N5', N4: 'N4', N3: 'N3' };
+// A becsült olvasási idő tempója, szó percenként. Feltételezés, nem mérés: ezért áll előtte „kb.”
+const PACE = { N5: 40, N4: 50, N3: 60 };
+const minutes = m => Math.max(1, Math.ceil(m.words / (PACE[m.jlpt] || PACE.N5)));
 
 const setHtml = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
 const isReading = () => currentMode === 'reading';
 const jaTitle = (s, script) => escHtml(script === 'kana' ? kanaView(s) : kanjiView(s));
 // V13.178: a több fejezetes szövegnél a fejezetszám is („N4 · Folytatásos · 4 fejezet · Hosszú, 812 szó”)
 const metaLine = m => `${m.jlpt} · ${TYPE_NAME[m.type] || ''}${m.ch.length > 1 ? ` · ${m.ch.length} fejezet` : ''} · ${lengthLabel(m.words)}, ${fmtNum(m.words)} szó`;
+// A könyvtár sora: a szint a csoport címében áll („Folytatásos, 3 fejezet · kb. 7 perc”)
+const listLine = m => `${TYPE_NAME[m.type] || ''}${m.ch.length > 1 ? `, ${m.ch.length} fejezet` : ''} · kb. ${minutes(m)} perc`;
+// Lektorálatlan: anyanyelvi lektor még nem ellenőrizte. Egyetlen forrása az adat (a forrásfájl @review sora).
+const isUnreviewed = m => m.review === 'none';
+const joinAnd = list => (list.length > 1 ? `${list.slice(0, -1).join(', ')} és ${list.at(-1)}` : list.join(''));
 const chapterLabel = (m, c) => { const i = m.ch.findIndex(x => x.id === c); return m.ch.length > 1 ? `${i + 1}. fejezet` : ''; };
 
 /* ── A szövegek betöltése (reading/<id>.json, a kivonattal; a service worker cache-first tárolja) ── */
@@ -89,10 +100,11 @@ function statusHtml(m) {
 
 function renderReadingHome() {
   const o = readingOpts();
-  const list = READING_INDEX.filter(m => o.level === 'all' || m.jlpt === o.level);
-  const levels = [...new Set(READING_INDEX.map(m => m.jlpt))];
+  const levels = LEVELS.filter(l => READING_INDEX.some(m => m.jlpt === l));
+  const level = levels.includes(o.level) ? o.level : 'all'; // olyan mentett szint, amelyhez nincs szöveg: Mind
+  const list = READING_INDEX.filter(m => level === 'all' || m.jlpt === level);
   const resume = resumeTarget();
-  const firstNew = READING_INDEX.find(m => (o.level === 'all' || m.jlpt === o.level) && !textState(m.id));
+  const firstNew = list.find(m => !textState(m.id));
   let cta = '';
   if (resume) {
     const m = textMeta(resume), st = textState(resume);
@@ -109,32 +121,48 @@ function renderReadingHome() {
         <span class="cta-arrow" aria-hidden="true">${ARROW}</span>
       </button>`;
   }
-  const rows = list.map(m => {
+  const cards = cardMap(), any = hasLearned();
+  const rowHtml = m => {
+    const cov = any ? textCoverage(m.id, cards) : null;
+    const extra = [cov ? `<span class="rd-cov"><b>${cov.percent}%</b> ismert szó</span>` : '', isUnreviewed(m) ? '<span class="rd-unrev">Lektorálatlan</span>' : ''].join('');
     const ql = quizLatest(m.id); // V13.177: a legutóbbi eredmény, ha minden fejezet kérdéseire válaszolt
     return `
       <li><button type="button" class="rd-row" data-text="${escHtml(m.id)}" onclick="openReading(${jsArg(m.id)})">
         <span class="rd-main">
           <b lang="ja">${jaTitle(m.title, o.script)}</b>
           <span class="rd-hu">${escHtml(m.titleHu)}</span>
-          <small>${escHtml(metaLine(m))}${ql ? ` · <span class="rd-qtag">Kérdések ${ql.k}/${ql.n}</span>` : ''}</small>
+          <small>${escHtml(listLine(m))}${ql ? ` · <span class="rd-qtag">Kérdések ${ql.k}/${ql.n}</span>` : ''}</small>
+          ${extra ? `<small class="rd-extra">${extra}</small>` : ''}
         </span>
         ${statusHtml(m)}
         ${CHEVRON}
       </button></li>`;
+  };
+  const groups = levels.filter(l => level === 'all' || l === level).map(l => {
+    const texts = list.filter(m => m.jlpt === l);
+    return `
+      <section class="rd-group" aria-labelledby="rd-lv-${l}">
+        <h2 class="rd-group-title" id="rd-lv-${l}">${l} <span>${texts.length} szöveg</span></h2>
+        <ul class="lt-list rd-list">${texts.map(rowHtml).join('')}</ul>
+      </section>`;
   }).join('');
   const s = readingSummary();
+  const allRead = level === 'all' ? `Mind a ${READING_INDEX.length} szöveget elolvastad.` : `Az ${LEVEL_NAME[level]} szint minden szövegét elolvastad.`;
+  const notes = ['A szövegek a szint szavaira és kandzsijaira épülnek, a többi szó a fejezet végén szómagyarázatot kap. Az ismert szavak aránya csak a szókincset méri, a nyelvtant nem.'];
+  if (!any) notes.push('Az ismert szavak aránya akkor jelenik meg, amikor már van megtanult szavad.');
+  if (list.some(isUnreviewed)) notes.push('A Lektorálatlan jelölésű szöveget anyanyelvi lektor még nem ellenőrizte.');
   setHtml('reading-home', `
     <div class="rd-page">
       <header class="kana-head">
         <h1 class="page-title">Olvasmányok</h1>
-        <p class="kana-sub">${READING_INDEX.length} szöveg · ${levels.join(' és ')}${s.done ? ` · ${s.done} elolvasva` : ''}</p>
+        <p class="kana-sub">${READING_INDEX.length} szöveg · ${joinAnd(levels)}${s.done ? ` · ${s.done} elolvasva` : ''}</p>
       </header>
-      ${cta || (READING_INDEX.length ? `<p class="lt-note">Mind a ${READING_INDEX.length} szöveget elolvastad. Újraolvasáshoz válassz a listából.</p>` : '')}
+      ${cta || (READING_INDEX.length ? `<p class="lt-note">${allRead} Újraolvasáshoz válassz a listából.</p>` : '')}
       <div class="segmented segmented-sm rd-levels" role="group" aria-label="Szint">
-        ${LEVELS.map(l => `<button type="button" class="${o.level === l ? 'active' : ''}" aria-pressed="${o.level === l}" onclick="setReadingLevel(${jsArg(l)})">${LEVEL_NAME[l]}</button>`).join('')}
+        ${['all', ...levels].map(l => `<button type="button" class="${level === l ? 'active' : ''}" aria-pressed="${level === l}" onclick="setReadingLevel(${jsArg(l)})">${LEVEL_NAME[l]}</button>`).join('')}
       </div>
-      <ul class="lt-list rd-list">${rows}</ul>
-      <p class="lt-note">A szövegek a szint leckéiben tanult szavakra és kandzsikra épülnek; ami nem szerepelt, a fejezet végén szómagyarázatot kap.</p>
+      ${groups}
+      ${notes.map(n => `<p class="lt-note">${n}</p>`).join('')}
     </div>`);
   prefetchReading();
 }

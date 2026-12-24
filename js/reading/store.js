@@ -13,7 +13,7 @@
 //    A félbehagyott próbálkozás nem számít; az Újra új próbálkozást kezd. V13.178: a félbehagyott próbálkozás állása
 //    az eszközön marad (attempts.js, külön kulcson, 7 napig), ide csak a befejezett próbálkozás kerül, egyszer.
 //  - Beállítások: a japán mód gyakorlási beállításai közt (practiceOptions.reading), az eszközön:
-//    { script: 'kanji' | 'kana', tr: a fordítás mindenhol látszik, level: 'all' | 'N5' | 'N4',
+//    { script: 'kanji' | 'kana', tr: a fordítás mindenhol látszik, level: 'all' | 'N5' | 'N4' | 'N3',
 //      tip: a szóra koppintás tippjét már bezárta (V13.177),
 //      iq: a szövegbeli kérdések a szövegben állnak (V13.178; alapból igen, csak a false kapcsolja ki) }.
 // A mentett adatot olvasáskor mindig ellenőrizzük (a felhasználó szabálya): ismeretlen szöveg nem jelenik meg, de
@@ -25,7 +25,7 @@ import { saveSettings, saveStats } from '../core/storage.js';
 import { READING_INDEX } from '../core/data.js';
 
 const SCRIPTS = ['kanji', 'kana'];
-const LEVELS = ['all', 'N5', 'N4'];
+const LEVELS = ['all', 'N5', 'N4', 'N3'];
 const DEFAULT_OPTS = { script: 'kanji', tr: false, level: 'all', tip: false, iq: true };
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -173,7 +173,7 @@ function quizLatest(id) {
 
 // Összesítés a Statisztikához és a könyvtárhoz (csak az ismert szövegek)
 function readingSummary() {
-  const levels = { N5: { done: 0, total: 0 }, N4: { done: 0, total: 0 } };
+  const levels = Object.fromEntries(LEVELS.filter(l => l !== 'all').map(l => [l, { done: 0, total: 0 }]));
   let done = 0, progress = 0, words = 0;
   const recent = [];
   const quiz = { k: 0, n: 0 }; // V13.177: minden befejezett próbálkozás összesen

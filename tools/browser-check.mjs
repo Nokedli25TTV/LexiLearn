@@ -3006,9 +3006,9 @@ async function main() {
       }));
       await t.shot('03h-konyvtar');
       const m = s.meta;
-      return { ok: !FX_ERRORS.length && Object.keys(m).length === 11 && /^N5 · Párbeszéd · Rövid, \d+ szó$/.test(m['n5-proba-parbeszed']) && /^N5 · Napló · 2 fejezet · Rövid, \d+ szó$/.test(m['n5-proba-nikki'])
-        && /^N5 · Történet · Rövid, \d+ szó$/.test(m[LONG]) && /^N4 · Levél · 2 fejezet · Rövid, \d+ szó$/.test(m['n4-proba-level']) && /^N4 · Hirdetmény · Rövid, \d+ szó$/.test(m['n4-proba-hirdetmeny'])
-        && m['n4-yama-no-ue-no-mise'] === 'N4 · Folytatásos · 3 fejezet · Hosszú, 334 szó' && s.over <= 1,
+      return { ok: !FX_ERRORS.length && Object.keys(m).length === 11 && /^Párbeszéd · kb\. \d perc$/.test(m['n5-proba-parbeszed']) && /^Napló, 2 fejezet · kb\. \d perc$/.test(m['n5-proba-nikki'])
+        && /^Történet · kb\. \d perc$/.test(m[LONG]) && /^Levél, 2 fejezet · kb\. \d perc$/.test(m['n4-proba-level']) && /^Hirdetmény · kb\. \d perc$/.test(m['n4-proba-hirdetmeny'])
+        && m['n4-yama-no-ue-no-mise'] === 'Folytatásos, 3 fejezet · kb. 7 perc' && s.over <= 1,
       detail: `${FX_ERRORS.join('; ')}${Object.keys(m).length} sor; ${m['n4-proba-level']}; ${m['n4-yama-no-ue-no-mise']}` };
     });
     await check('a hosszú fejezet: két összecsukott, egysoros „Ellenőrző kérdés” a bekezdése után; koppintásra kinyílik a kérdés és a három válasz', async () => {
