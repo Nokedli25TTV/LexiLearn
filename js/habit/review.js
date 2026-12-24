@@ -60,8 +60,9 @@ function parseKey(key) {
 
 // A fordított kártyák napi adagja a mostani módban (a mai keret erejéig; a többi mód a betöltéskor kap)
 function seedReverseForMode() {
-  if (!modeInfo(currentMode).reverse) return 0;
-  const n = seedReverseCards(state.words, state.globalStats);
+  const { reverse, reversePerDay } = modeInfo(currentMode);
+  if (!reverse) return 0;
+  const n = seedReverseCards(state.words, state.globalStats, undefined, reversePerDay);
   if (n) { saveWords(); saveStats(); }
   return n;
 }

@@ -952,6 +952,9 @@ A stats-szal együtt mentődik és szinkronizálódik.
   `checkSpanishMeaning` (`js/spanish/words.js`) hívja, a letöltött szavak szójegyzékével. Válaszlehetőségnek nem kerül egymás mellé két szó,
   amely ugyanazt jelenti (`sameAnswer`: el amigo és el novio, adiós és hasta luego).
 - **Fordított kártyák (V13.31):** `stats.srsRev`, saját FSRS-ütemezéssel; a sorban `r:<id>` kulccsal. Japán és angol módban, ha az eredeti kártya köze legalább 7 nap; módonként naponta legfeljebb 5 új (`seedReverseCards`, a napi számláló a `globalStats.reverseSeeded`-ben, így szinkronizálódik). Betöltéskor és az ismétlés indításakor jönnek. Fordított kártyát csak megtanult szó kap. **V13.178: legkorábban másnap.** Az új fordított kártya holnaptól esedékes, és egy meglévő sem jön azon a napon, amikor az eredetit értékelted vagy ma még esedékes: a `cardDue` ilyenkor holnapot ad (a tárolt `due` nem változik). Ezt használja a sor, a Kezdőlap száma és az előrejelzés; egy már futó sorból is kimarad, ha az eredetit közben másik ablakban vagy eszközön értékelted.
+- **Fordított kártyák spanyolul (2. fázis, 4. rész):** a keret napi 8 (`modes.js`: `reversePerDay`; ahol nincs megadva, marad a szokásos 5), és szigorú: ha két
+  eszköz a szinkron előtt más-más szavakhoz osztotta ki a maga adagját, az összefésülés után a `trimReverseCards` a nyolc legstabilabb szóét hagyja meg.
+  A levett kártyával a tanuló még nem találkozott (holnaptól lett volna esedékes), és másnap újra sorra kerülhet. Japánul és angolul ez a lépés nem fut.
 - **Megtartási arány (V13.31):** egy kártya első mai értékelése a napi naplóba kerül (`globalStats.daily[nap].r / rp / rm / rmp`: összes, elsőre tudott, ugyanez a 21+ napos közű kártyákra). A Statisztika 30 napot mutat (`computeRetention`).
 - **Megtanult:** V13.97 óta csak a szabad gyakorlásból (lásd lent). A V13.27 és V13.97 között két egymás utáni sikeres ismétléssel megtanult szavak `stats.learnedAt` dátuma megmarad, ezek továbbra is megtanultak.
 - **Szabad gyakorlás:** az ötödik egymás utáni helyes kvíz- / gépelős / mondat- / hallás válasznál a szó megtanult (`stats.practiceLearnedAt`), bekerül a JLPT-haladásba, és Jó értékeléssel új ismétlőkártyát kap (a szüneteltetetthez nem nyúl). A kör végén Nehéz / Jó / Könnyű gombbal átállítható (`setLearnedRating()`, 1, 3 vagy 16 nap); ha nem választasz, marad a 3 nap. A szüneteltetett kártya nem jön vissza magától. Kártyás szónál a hibás válasz holnapra hozza az ismétlést; a helyes válasz nem tolja ki. Az 5 találat alatti próbálkozás nem hoz létre kártyát, így egy véletlenül kiválasztott, későbbi lecke szava nem kerül az ismétlésbe.
@@ -1119,6 +1122,8 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
   újratölt.
 - **`tests/unit/srs.test.js`, `tests/review.test.js`, `tests/learn-srs.test.js`** – FSRS számítások,
   ütemezés, beosztás; az ismétlés a Kezdőlaptól az összegzésig, és a "Tudom" (kártya nélkül) a teljes appal.
+- **`tests/spanish-reverse.test.js`** – a spanyol fordított kártyák: napi 8, két eszközön együtt is; a japán és az angol napi 5-je, tára és
+  felhődokumentumai változatlanok; a kártya másnap jön, és csak a saját ütemezését változtatja.
 - **`tests/spanish-words.test.js`** – a spanyol szókártyák tartalmi kapuja: a forrás hibátlan, az `es/words.json`, az index és az átnézési táblázat
   friss, az ellenőrző megfogja a szándékosan elrontott adatot, minden szó végigmegy a válaszellenőrzésen; a kiejtés szabályai.
 - **`tests/unit/answer-spanish.test.js`** – a spanyol válaszellenőrzés teljes szabálytáblája és a kiírt mondatok.

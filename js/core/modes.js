@@ -30,7 +30,8 @@ const LANG_INFO = {
 // statisztikájában él (globalStats.kana, globalStats.reading), itt csak a választó és a feliratok miatt vannak.
 // unit: „12 szó”; newItems: „Új szavak tanulása”; char: egy írásjegyes mód (nagy jel, on/kun olvasat); column: az idegen
 // nyelvű oszlop neve a statisztikában; ask / answer: a kérdés iránya a gyakorlásban; idPrefix: a beépített szavak azonosítójának
-// eleje; reverse: van-e fordított ismétlőkártya; lessonName: a lecke neve; ownWords: false, ha saját szó még nem vehető fel;
+// eleje; reverse: van-e fordított ismétlőkártya (srs/schedule.js), reversePerDay: naponta legfeljebb hány új, ha nem a szokásos 5;
+// lessonName: a lecke neve; ownWords: false, ha saját szó még nem vehető fel;
 // practice: a gyakorlástípusok, ha még nem mindegyikhez van tananyag (library/dock.js); area: a területválasztó kártyája
 const MODE_INFO = {
   english: {
@@ -68,7 +69,7 @@ const MODE_INFO = {
   // (docs/SPANYOL-SPECIFIKACIO.md, 17. pont)
   spanish: {
     lang: 'spanish', words: true, label: 'Spanyol', unit: 'szó', newItems: 'szavak',
-    column: 'Spanyol', ask: 'SPANYOL', answer: 'SPANYOL', idPrefix: 'es', reverse: false, lessonName: 'Spanyol', ownWords: false,
+    column: 'Spanyol', ask: 'SPANYOL', answer: 'SPANYOL', idPrefix: 'es', reverse: true, reversePerDay: 8, lessonName: 'Spanyol', ownWords: false,
     practice: ['classic', 'hardcore', 'flashcard3d', 'listening'],
     area: { name: 'Szókincs', desc: 'Szavak, ismétlés, FSRS', glyph: 'Ññ', book: true }
   }

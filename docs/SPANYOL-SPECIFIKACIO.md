@@ -536,8 +536,8 @@ A fázis öt részben készül, mindegyik után teljes tesztelés és leírásfr
 | 1 | válaszellenőrzés és `es-ES` hang, szavak és felület nélkül | **kész** |
 | 2 | a 144 szó, az építője és a gépi ellenőrzője, [átnézési jegyzőkönyv](SPANYOL-ATNEZES-SZAVAK.md) | **kész** |
 | 3 | a szavak az appban: letöltés, offline, lista, napi adag, gyakorlás, ismétlés | **kész** |
-| 4 | fordított kártyák | következik |
-| 5 | végigjátszás két eszközön, mobil és asztali próba, teljes regresszió | |
+| 4 | fordított kártyák | **kész** |
+| 5 | végigjátszás két eszközön, mobil és asztali próba, teljes regresszió | következik |
 
 Az 1. rész tiszta logika volt (`checkSpanish`, `spanishVerdict`), a 3. rész kötötte a képernyőkhöz. A japán és az angol válaszellenőrzés
 kódja nem változott, a japán és az angol kiejtés kérése betűre a régi.
@@ -554,6 +554,11 @@ kódja nem változott, a japán és az angol kiejtés kérése betűre a régi.
 - **Mondatos gyakorlótípusok** (Mondatok, Mondatrakó) nincsenek: a 3. fázis nyelvtani részével jönnek.
 - **Szinkron:** a felhőbe csak a szó azonosítója, haladása és jelölései mennek, a szövege nem.
 
+**A 4. rész eredménye:** a megtanult, legalább 7 napos közű szó magyar → spanyol kártyát is kap, saját ütemezéssel, legkorábban másnapra.
+Naponta legfeljebb 8 új készül (D6), a legstabilabb szavakkal kezdve. A keret két eszközön együtt is 8: ha a szinkron előtt mindkettő
+kiosztotta a maga adagját, a ráadás lekerül, és másnap újra sorra kerülhet. Japánul és angolul a napi 5 és a működés a régi. A 144 szó közt
+két magyar kérdés közel áll egymáshoz (barát: el amigo, el novio); ezt a jelentés zárójeles megjegyzése és a hibajelzés választja szét.
+
 Minden fázis a `claude/exciting-hawking-7acai1` ágon, kisebb, önmagukban működő commitokban halad. Merge és kiadás csak külön jóváhagyással.
 
 ## 18. Mit néznénk meg újra később
@@ -561,4 +566,7 @@ Minden fázis a `claude/exciting-hawking-7acai1` ágon, kisebb, önmagukban műk
 - A napi 12 szó és a 25 perc: az első két hét valódi adatai alapján.
 - A 60%-os küszöb: ha a mérföldkövek rendre gyengébbek, mint a leckék, a leckéknél magasabb kell.
 - A 12 hetes változat: csak a 16 hetes lezárása után.
+- A fordított kártya kiosztása két eszközön: ha a tanuló naponta váltva használja őket, a második eszköz a szinkron előtt ugyanazt a szót újra
+  kiosztja, és a kártya egy nappal később jön. A japánnál is így van, mert az összefésülés szabálya közös (`mergeCard`). A javítás a japánt is
+  érintené, ezért külön döntés kell hozzá.
 - Más hangforrás: ha az online hang megbízhatatlan vagy megszűnik, a D3 előrébb kerül.

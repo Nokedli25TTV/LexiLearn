@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { AGAIN, HARD, GOOD, EASY, intervalFor, initDifficulty, nextState, previewAll, retrievability } from '../../js/srs/fsrs.js';
 import {
   cardInterval, dropLearningCards, dueForecast, fmtInterval, getDueCards, getDueWords, newCardPreview, practiceLapse, previewWord, rateWord, rescheduleNewCard, seedPracticeBacklog, seedReverseCards,
-  seedMissing
+  seedMissing, trimReverseCards
 } from '../../js/srs/schedule.js';
 
 const TODAY = '2026-09-29';
@@ -182,6 +182,28 @@ describe('fordított kártyák (V13.31)', () => {
     expect(words.find(w => w.id === 'b').stats.srsRev).toBeUndefined();
     expect(words.find(w => w.id === 'elkezdett').stats.srsRev).toBeUndefined();
     expect(words.find(w => w.id === 'szunet').stats.srsRev).toBeUndefined();
+  });
+  it('a napi keret megadható (spanyol: 8); a szöveg nélküli szó nem kap kártyát és nem fogyasztja a keretet', () => {
+    const words = Array.from({ length: 12 }, (_, i) => stable(`w${String(i).padStart(2, '0')}`, 30 - i)), gs = {};
+    Object.assign(words[0], { source: 'data_js', hu: '' });
+    expect(seedReverseCards(words, gs, TODAY, 8)).toBe(8);
+    expect(words.filter(w => w.stats.srsRev).map(w => w.id)).toEqual(['w01', 'w02', 'w03', 'w04', 'w05', 'w06', 'w07', 'w08']);
+    expect(gs.reverseSeeded).toEqual({ day: TODAY, n: 8 });
+    expect(seedReverseCards(words, gs, TODAY, 8)).toBe(0);
+    expect(seedReverseCards(words, gs, '2026-09-30', 8)).toBe(3);
+  });
+  it('szigorú keret: a ma kapott új kártyákból a legstabilabb szavaké marad, a korábbi és a már értékelt kártyákhoz nem nyúl', () => {
+    const words = Array.from({ length: 12 }, (_, i) => stable(`w${String(i).padStart(2, '0')}`, 30 - i));
+    const fresh = { due: '2026-09-30', s: 0, d: 0, last: TODAY, reps: 0, lapses: 0 };
+    words.forEach(w => { w.stats.srsRev = { ...fresh }; });
+    words[10].stats.srsRev = { ...fresh, due: '2026-09-29', last: '2026-09-28' }; // tegnapi, még nem értékelt
+    words[11].stats.srsRev = { due: '2026-10-02', s: 3, d: 5, last: TODAY, reps: 1, lapses: 0 };
+    delete words[9].stats.srs; // szüneteltetett eredeti: a sor végén
+    const before = JSON.stringify(words.filter((_, i) => i < 8 || i > 9));
+    expect(trimReverseCards(words, 8, TODAY)).toBe(2);
+    expect(words.filter(w => !w.stats.srsRev).map(w => w.id)).toEqual(['w08', 'w09']);
+    expect(JSON.stringify(words.filter((_, i) => i < 8 || i > 9))).toBe(before);
+    expect(trimReverseCards(words, 8, TODAY)).toBe(0);
   });
   it('a fordított kártya saját ütemezéssel, új kártyaként indul, és a sorba is bekerül', () => {
     const w = stable('x', 30);

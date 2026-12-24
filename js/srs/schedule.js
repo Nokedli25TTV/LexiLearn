@@ -87,21 +87,32 @@ function cardInterval(word, rev = false) {
 
 /* ── V13.31: fordított kártyák (magyar → japán / angol) ──
    Csak a már stabil szó kap: ha az eredeti kártya köze legalább REVERSE_MIN_INTERVAL nap. Módonként naponta
-   legfeljebb REVERSE_PER_DAY új, a legstabilabbal kezdve, hogy ne torlódjon az Ismétlés. A napi számláló a
+   legfeljebb REVERSE_PER_DAY új (vagy amennyit a mód előír: modes.js, reversePerDay), a legstabilabbal kezdve, hogy ne torlódjon az
+   Ismétlés. A napi számláló a
    globalStats-ban van, így két eszközön sem jön kétszer annyi. V13.178: holnaptól esedékes, hogy az aznap értékelt
    szó ne jöjjön vissza még aznap a másik irányban. Melyik mód kap ilyet, azt a hívó dönti el. */
-function seedReverseCards(words, gs, today = todayKey()) {
+const byStability = (a, b) => ((b.stats.srs?.s || 0) - (a.stats.srs?.s || 0)) || String(a.id).localeCompare(String(b.id));
+function seedReverseCards(words, gs, today = todayKey(), perDay = REVERSE_PER_DAY) {
   if (!gs) return 0;
   const already = gs.reverseSeeded && gs.reverseSeeded.day === today ? gs.reverseSeeded.n : 0;
-  const room = REVERSE_PER_DAY - already;
+  const room = perDay - already;
   if (room <= 0) return 0;
   const ready = words.filter(w => w.stats && w.stats.srs && !w.stats.srsRev && !w.stats.srsRevSuspended
-      && isLearnedWord(w) && intervalFor(w.stats.srs.s) >= REVERSE_MIN_INTERVAL)
-    .sort((a, b) => (b.stats.srs.s - a.stats.srs.s) || String(a.id).localeCompare(String(b.id)))
+      && isLearnedWord(w) && hasText(w) && intervalFor(w.stats.srs.s) >= REVERSE_MIN_INTERVAL)
+    .sort(byStability)
     .slice(0, room);
   ready.forEach(w => { w.stats.srsRev = { due: shiftKey(today, 1), s: 0, d: 0, last: today, reps: 0, lapses: 0 }; });
   if (ready.length) gs.reverseSeeded = { day: today, n: already + ready.length };
   return ready.length;
+}
+
+// Két eszköz a szinkron előtt más-más szavakhoz is kioszthatja a mai adagot, és az összefésülés mindkettőét megtartja. Ahol a keret
+// szigorú, ott a ráadás lekerül, és holnap újra sorra kerülhet. Mindkét eszköz ugyanazokat hagyja meg. A tanuló ezekkel még nem
+// találkozott: a mai új kártya legkorábban holnap esedékes.
+function trimReverseCards(words, perDay, today = todayKey()) {
+  const extra = words.filter(w => w.stats?.srsRev && !w.stats.srsRev.reps && w.stats.srsRev.last === today).sort(byStability).slice(perDay);
+  extra.forEach(w => { delete w.stats.srsRev; });
+  return extra.length;
 }
 
 // V13.97: ismétlőkártyája csak megtanult szónak van. A napi tanulás "Tudom" gombja csak elkezdi a szót
@@ -204,4 +215,4 @@ function fmtInterval(days) {
 }
 
 export { PRACTICE_BACKLOG_PER_DAY, REVERSE_MIN_INTERVAL, REVERSE_PER_DAY, REVIEW_BATCH_SIZE, cardDue, cardInterval, daysBetween, dropLearningCards, dueForecast, fmtInterval, getDueCards, getDueWords, hasHistory, isDue, newCardPreview, practiceLapse, seedReverseCards,
-  previewWord, rateWord, rescheduleNewCard, seedMissing, seedPracticeBacklog, shiftKey, srsOf };
+  previewWord, rateWord, rescheduleNewCard, seedMissing, seedPracticeBacklog, shiftKey, srsOf, trimReverseCards };
