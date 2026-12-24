@@ -28,7 +28,8 @@ import { courseLabel } from '../features/course.js';
 import { showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
 import { answerQuiz, jumpInline, quizParts, resetQuiz, restartQuiz, toggleInline } from './quiz.js';
-import { FUNC, LINE, NO_SPACE_AFTER, PUNCT, RUBY, kanaView, kanjiView, lemmaOf, lengthLabel, surf } from './text.js';
+import { jaPart, rubyText } from './ja-html.js';
+import { FUNC, LINE, NO_SPACE_AFTER, PUNCT, kanaView, kanjiView, lemmaOf, lengthLabel, surf } from './text.js';
 import { LEVELS, markDone, quizLatest, readingOpts, readingSummary, resumeTarget, savePosition, setReadingOpts, textMeta, textState, validPos } from './store.js';
 import { closeWordSheet, isTappable, openWordSheet, speakSheetWord, toggleSheetFocus, wordListHtml } from './words.js';
 
@@ -177,20 +178,7 @@ function chapterGloss(t, ch, script) {
 }
 
 /* ── Nyelvtani megjegyzés (V13.177) ─────────────────────── */
-// A magyarázat japán része furiganával (漢字[かな]); a kana nézetben csak a kana. A vegyes (magyar és japán) szövegben
-// a japán szakaszok lang="ja" jelölést kapnak (felolvasó, betűválasztás): egy szakasz japán jelekből, olvasatokból és
-// japán jelek közti szóközökből áll.
-const rubyText = (s, script) => (script === 'kana' ? escHtml(kanaView(s)) : escHtml(s).replace(RUBY, '<ruby>$1<rt>$2</rt></ruby>'));
-const JC = '\\u3000-\\u30ff\\u3400-\\u9fff\\uff00-\\uffef';
-const JA_RUN = new RegExp(`[${JC}](?:[${JC}]|\\[[ぁ-ゖー]+\\]|[ ](?=[${JC}]))*`, 'g');
-function jaPart(s, script) {
-  let out = '', last = 0;
-  for (const m of String(s).matchAll(JA_RUN)) {
-    out += escHtml(s.slice(last, m.index)) + `<span lang="ja">${rubyText(m[0], script)}</span>`;
-    last = m.index + m[0].length;
-  }
-  return out + escHtml(String(s).slice(last));
-}
+// A magyarázat japán része furiganával (ja-html.js); a kana nézetben csak a kana.
 const REF_ROLE = { szerkezet: 'A mondatban', kapcsolodo: 'Kapcsolódó', ellenpelda: 'Ellenpélda', szo: 'A szó' };
 const refText = r => (r.role === 'szo' ? `${r.word} (${courseLabel(r.unit)} szólistája)` : `${r.title} (${courseLabel(r.unit)})`);
 function notesHtml(notes, script) {
