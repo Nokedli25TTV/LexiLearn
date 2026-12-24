@@ -1,0 +1,819 @@
+=== 1. régi állapot betöltve
+[IndexedDB lexi_playlists]
+english: []
+japanese: [{"id":"pl_1","name":"Saját lista","wordIds":["ja_わたし","ja_ハンガリー","jp_man_ぎゅうどん"]}]
+kanji: []
+radicals: []
+[IndexedDB lexi_rev]
+words: "<jel1>"
+stats: "<jel1>"
+playlists: "<jel1>"
+[IndexedDB lexi_settings]
+lastMode: "kanji"
+lastArea: {"english":"english","japanese":"kanji"}
+theme: "light"
+uiVersion: 13
+english: {"direction":"hu-en","filters":{"search":"","tags":[],"diff":["B2"],"lesson":"all","status":"all","day":"all","sort":"az","list":"all"},"selectedIds":["en_assessment"],"practiceOptions":{"type":"hardcore","count":10,"order":"az"}}
+japanese: {"direction":"en-hu","filters":{"search":"","tags":["ország"],"diff":[],"lesson":["3","4"],"status":"all","day":"all","sort":"az","list":"all"},"selectedIds":["ja_わたし"],"practiceOptions":{"type":"classic","count":20,"order":"random","kana":{"group":"base"}}}
+kanji: {"direction":"en-hu","filters":{"search":"","tags":[],"diff":[],"lesson":"all","status":"learned","day":"all","sort":"az","list":"all"},"selectedIds":[],"practiceOptions":{"type":"classic","count":20,"order":"random"}}
+radicals: {"direction":"en-hu","filters":{"search":"","tags":[],"diff":[],"lesson":"all","status":"all","day":"all","sort":"az","list":"all"},"selectedIds":[],"practiceOptions":{"type":"classic","count":20,"order":"random"}}
+[IndexedDB lexi_stats]
+english: {"globalStats":{"totalSessions":1,"totalCorrect":8,"totalWrong":1,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":1,"lastStudiedTopic":null,"dailyGoal":6,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"","list":[]}}
+japanese: {"globalStats":{"totalSessions":4,"totalCorrect":32,"totalWrong":4,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":4,"lastStudiedTopic":null,"dailyGoal":9,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"kana":{"items":{"あ":{"c":3,"w":0,"s":3}}},"streakRestores":1,"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"2026-09-28","list":[{"id":"q1","type":"DailyWord","target":1,"progress":0,"label":"A nap szava","params":{"wordId":"ja_わたし"}}]}}
+kanji: {"globalStats":{"totalSessions":2,"totalCorrect":16,"totalWrong":2,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":7,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"practiceStreakRule":true},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":20,"progress":0,"completed":false,"label":"Gyakorolj 20 kandzsit","params":{},"id":"q0"},{"type":"PracticeTime","target":900,"progress":0,"completed":false,"label":"Gyakorolj 15 percet","params":{},"id":"q1"},{"type":"WritingPractice","target":5,"progress":0,"completed":false,"label":"Írj le 5 kandzsit vonásonként","params":{},"id":"q2"}]}}
+radicals: {"globalStats":{"totalSessions":0,"totalCorrect":0,"totalWrong":0,"sessionHistory":[],"studyDays":{},"recordStreak":0,"lastStudiedTopic":null,"practiceStreakRule":true},"dailyQuests":{"date":"","list":[]}}
+[IndexedDB lexi_words]
+english mezők: id,en,hu,tags,diff,syn,sentence,source,bookmarked,stats
+english szó: {"id":"en_assessment","en":"assessment","hu":"…","tags":"…","diff":"…","syn":"…","sentence":"…","source":"data_js","bookmarked":true,"stats":{"streak":5,"totalCorrect":7,"totalWrong":1,"lastAttempt":1790000000000,"learnedAt":"2026-09-01","srs":{"s":30.544,"d":4.7,"last":"2026-09-21","due":"2026-10-22","reps":1,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}}}
+japanese mezők: id,en,hu,romaji,tags,diff,kanji,lesson,source,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,kanji,source,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,lesson,source,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,lesson,source,sentence,bookmarked,stats,kanji
+japanese mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats,lesson,source
+japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,lessonFocus,stats,lesson
+japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,stats,lesson
+japanese szó: {"id":"ja_わたし","en":"わたし","hu":"…","romaji":"…","tags":"…","diff":"…","source":"dekiru","sentence":"…","bookmarked":false,"lessonFocus":true,"stats":{"streak":6,"totalCorrect":9,"totalWrong":2,"lastAttempt":1790000000000,"learnedAt":"2026-08-20","srs":{"due":"2026-10-20","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}},"lesson":"…"}
+japanese szó: {"id":"ja_ハンガリー","en":"ハンガリー","hu":"…","romaji":"…","tags":"…","diff":"…","source":"dekiru","sentence":"…","bookmarked":true,"stats":{"streak":2,"totalCorrect":3,"totalWrong":1,"lastAttempt":1790000000000,"introducedAt":"2026-09-10"},"lesson":"…"}
+kanji mezők: id,en,hu,romaji,onyomi,kunyomi,tags,diff,source,sentence,bookmarked,stats,lesson
+kanji mezők: id,en,hu,romaji,onyomi,kunyomi,tags,lesson,diff,source,sentence,bookmarked,stats
+kanji szó: {"id":"kj_日","en":"日","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","tags":"…","diff":"…","source":"data_js","sentence":"…","bookmarked":false,"stats":{"streak":5,"totalCorrect":5,"totalWrong":0,"lastAttempt":1790000000000,"learnedAt":"2026-09-05","srs":{"due":"2026-09-29","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0}},"lesson":"…"}
+radicals mezők: id,en,hu,romaji,onyomi,kunyomi,diff,lesson,path,strokes,kangxi,tags,source,sentence,bookmarked,stats
+[localStorage lexi_theme]
+light
+=== 2. mentés minden módból
+[IndexedDB lexi_playlists]
+english: [{"id":"pl_2","name":"Angol lista","wordIds":["en_man_to_dither"]}]
+japanese: [{"id":"pl_1","name":"Saját lista","wordIds":["ja_わたし","ja_ハンガリー","jp_man_ぎゅうどん"]}]
+kanji: []
+radicals: []
+[IndexedDB lexi_settings]
+lastMode: "kana"
+lastArea: {"english":"english","japanese":"kana"}
+theme: "light"
+uiVersion: 13
+english: {"direction":"hu-en","filters":{"search":"","tags":[],"diff":["B2"],"lesson":"all","status":"all","day":"all","sort":"az","list":"all"},"selectedIds":["en_assessment"],"practiceOptions":{"type":"hardcore","count":10,"order":"az"}}
+japanese: {"direction":"en-hu","filters":{"search":"ta","tags":["ország"],"diff":["N5","N3"],"lesson":["3","4"],"status":"all","day":"all","sort":"az","list":"all"},"selectedIds":["ja_わたし"],"practiceOptions":{"type":"classic","count":20,"order":"random","kana":{"group":"base"}}}
+kanji: {"direction":"en-hu","filters":{"search":"","tags":[],"diff":[],"lesson":"all","status":"learned","day":"all","sort":"az","list":"all"},"selectedIds":[],"practiceOptions":{"type":"classic","count":20,"order":"random"}}
+radicals: {"direction":"en-hu","filters":{"search":"","tags":[],"diff":[],"lesson":"all","status":"all","day":"all","sort":"az","list":"all"},"selectedIds":[],"practiceOptions":{"type":"classic","count":20,"order":"random"}}
+[IndexedDB lexi_stats]
+english: {"globalStats":{"totalSessions":1,"totalCorrect":8,"totalWrong":1,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":6,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 szót","params":{},"id":"q0"},{"type":"Speed5in30","target":5,"progress":0,"completed":false,"label":"5 helyes válasz 30 mp alatt","params":{"windowStart":null},"id":"q1"},{"type":"DailyWord","target":1,"progress":0,"completed":false,"label":"Nap szava: „tempted”","params":{"wordId":"en_tempted","wordEn":"tempted","wordHu":"kísértésbe esett"},"id":"q2"}]}}
+japanese: {"globalStats":{"totalSessions":4,"totalCorrect":32,"totalWrong":4,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true,"2026-09-29":true},"recordStreak":4,"lastStudiedTopic":null,"dailyGoal":9,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"kana":{"items":{"あ":{"c":3,"w":0,"s":3}}},"streakRestores":1,"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 szót","params":{},"id":"q0"},{"type":"StrictPerfect","target":1,"progress":0,"completed":false,"label":"Teljesíts hibátlanul egy 10+ kérdéses kört","params":{},"id":"q1"},{"type":"KanjiPractice","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 kandzsit","params":{"mode":"kanji"},"id":"q2"}]}}
+kanji: {"globalStats":{"totalSessions":2,"totalCorrect":16,"totalWrong":2,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":7,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"practiceStreakRule":true},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":20,"progress":0,"completed":false,"label":"Gyakorolj 20 kandzsit","params":{},"id":"q0"},{"type":"PracticeTime","target":900,"progress":0,"completed":false,"label":"Gyakorolj 15 percet","params":{},"id":"q1"},{"type":"WritingPractice","target":5,"progress":0,"completed":false,"label":"Írj le 5 kandzsit vonásonként","params":{},"id":"q2"}]}}
+radicals: {"globalStats":{"totalSessions":0,"totalCorrect":0,"totalWrong":0,"sessionHistory":[],"studyDays":{},"recordStreak":0,"lastStudiedTopic":null,"practiceStreakRule":true,"radicalGoal":{"target":"80","date":"2027-03-29"},"dailyGoal":7},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":20,"progress":0,"completed":false,"label":"Gyakorolj 20 radikált","params":{},"id":"q0"},{"type":"Combo5","target":5,"progress":0,"completed":false,"label":"5 helyes válasz egymás után","params":{},"id":"q1"},{"type":"DailyWord","target":1,"progress":0,"completed":false,"label":"Nap szava: „幺”","params":{"wordId":"rad_幺","wordEn":"幺","wordHu":"parányi fonál"},"id":"q2"}]}}
+[IndexedDB lexi_words]
+english mezők: id,en,hu,tags,diff,syn,sentence,bookmarked,stats
+english mezők: id,en,hu,tags,diff,syn,sentence,source,bookmarked,stats
+english szó: {"id":"en_assessment","en":"assessment","hu":"…","tags":"…","diff":"…","syn":"…","sentence":"…","source":"data_js","bookmarked":true,"stats":{"streak":5,"totalCorrect":7,"totalWrong":1,"lastAttempt":1790000000000,"learnedAt":"2026-09-01","srs":{"s":30.544,"d":4.7,"last":"2026-09-21","due":"2026-10-22","reps":1,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}}}
+english szó: {"id":"en_man_to_dither","en":"to dither","hu":"habozik","tags":["próba","saját"],"diff":"B2","syn":"to hesitate","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+english szó: {"id":"en_imp_ad_hoc","en":"ad hoc","hu":"alkalmi","tags":["munka","iroda"],"diff":"C1","syn":"","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+japanese mezők: id,en,hu,romaji,tags,diff,kanji,lesson,source,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,kanji,source,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,lesson,source,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,lesson,source,sentence,bookmarked,stats,kanji
+japanese mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats,lesson,source
+japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,lessonFocus,stats,lesson
+japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,stats,lesson
+japanese szó: {"id":"ja_わたし","en":"わたし","hu":"…","romaji":"…","tags":"…","diff":"…","source":"dekiru","sentence":"…","bookmarked":false,"lessonFocus":true,"stats":{"streak":6,"totalCorrect":9,"totalWrong":2,"lastAttempt":1790000000000,"learnedAt":"2026-08-20","srs":{"due":"2026-10-20","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}},"lesson":"…"}
+japanese szó: {"id":"ja_ハンガリー","en":"ハンガリー","hu":"…","romaji":"…","tags":"…","diff":"…","source":"dekiru","sentence":"…","bookmarked":true,"stats":{"streak":2,"totalCorrect":3,"totalWrong":1,"lastAttempt":1790000000000,"introducedAt":"2026-09-10"},"lesson":"…"}
+japanese szó: {"id":"ja_がくせい","en":"がくせい","hu":"…","romaji":"…","tags":"…","diff":"…","lesson":"…","source":"dekiru","sentence":"…","bookmarked":true,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+japanese szó: {"id":"jp_man_てんぷらや","en":"てんぷらや","hu":"tempurás étterem","romaji":"tenpuraya","tags":["próba","saját"],"diff":"N5","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+japanese szó: {"id":"jp_imp_おこのみやきや","en":"おこのみやきや","hu":"okonomijakis","romaji":"okonomiyakiya","tags":["étel"],"diff":"N3","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+kanji mezők: id,en,hu,romaji,onyomi,kunyomi,tags,diff,source,sentence,bookmarked,stats,lesson
+kanji mezők: id,en,hu,romaji,onyomi,kunyomi,tags,lesson,diff,source,sentence,bookmarked,stats
+kanji mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats
+kanji szó: {"id":"kj_日","en":"日","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","tags":"…","diff":"…","source":"data_js","sentence":"…","bookmarked":false,"stats":{"streak":5,"totalCorrect":5,"totalWrong":0,"lastAttempt":1790000000000,"learnedAt":"2026-09-05","srs":{"due":"2026-09-29","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0}},"lesson":"…"}
+kanji szó: {"id":"jp_imp_鯖","en":"鯖","hu":"makréla","romaji":"saba","tags":["hal"],"diff":"N5","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+radicals mezők: id,en,hu,romaji,onyomi,kunyomi,diff,lesson,path,strokes,kangxi,tags,source,sentence,bookmarked,stats
+radicals mezők: id,en,hu,romaji,onyomi,kunyomi,diff,lesson,path,strokes,kangxi,tags,source,sentence,bookmarked,stats,lessonFocus
+radicals szó: {"id":"rad_一","en":"一","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","diff":"…","lesson":"…","path":"…","strokes":"…","kangxi":1,"tags":"…","source":"data_js","sentence":"…","bookmarked":false,"stats":{"streak":3,"totalCorrect":3,"totalWrong":0,"lastAttempt":1790000000000}}
+radicals szó: {"id":"rad_丨","en":"丨","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","diff":"…","lesson":"…","path":"…","strokes":"…","kangxi":2,"tags":"…","source":"data_js","sentence":"…","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":true}
+radicals szó: {"id":"rad_丶","en":"丶","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","diff":"…","lesson":"…","path":"…","strokes":"…","kangxi":3,"tags":"…","source":"data_js","sentence":"…","bookmarked":true,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+=== 3. gyors bezárás mentés közben
+[localStorage lexi_unsaved:<jel2>]
+seen: {"words":"<jel1>","stats":"<jel1>","playlists":"<jel1>"}
+marks: {"words":0,"stats":0,"playlists":0}
+fresh: {"words":false,"stats":false}
+adopted: {"words":"","stats":""}
+guest: null
+words kulcsok: japanese
+words.japanese mezők: id,en,source,stats,bookmarked,lessonFocus
+words.japanese szó: {"id":"ja_せんせい","en":"せんせい","source":"dekiru","stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"bookmarked":true,"lessonFocus":false}
+stats: {"english":{"globalStats":{"totalSessions":1,"totalCorrect":8,"totalWrong":1,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":6,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 szót","params":{},"id":"q0"},{"type":"Speed5in30","target":5,"progress":0,"completed":false,"label":"5 helyes válasz 30 mp alatt","params":{"windowStart":null},"id":"q1"},{"type":"DailyWord","target":1,"progress":0,"completed":false,"label":"Nap szava: „tempted”","params":{"wordId":"en_tempted","wordEn":"tempted","wordHu":"kísértésbe esett"},"id":"q2"}]}},"japanese":{"globalStats":{"totalSessions":4,"totalCorrect":32,"totalWrong":4,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true,"2026-09-29":true},"recordStreak":4,"lastStudiedTopic":null,"dailyGoal":9,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"kana":{"items":{"あ":{"c":3,"w":0,"s":3}}},"streakRestores":1,"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 szót","params":{},"id":"q0"},{"type":"StrictPerfect","target":1,"progress":0,"completed":false,"label":"Teljesíts hibátlanul egy 10+ kérdéses kört","params":{},"id":"q1"},{"type":"KanjiPractice","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 kandzsit","params":{"mode":"kanji"},"id":"q2"}]}},"kanji":{"globalStats":{"totalSessions":2,"totalCorrect":16,"totalWrong":2,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":7,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"practiceStreakRule":true},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":20,"progress":0,"completed":false,"label":"Gyakorolj 20 kandzsit","params":{},"id":"q0"},{"type":"PracticeTime","target":900,"progress":0,"completed":false,"label":"Gyakorolj 15 percet","params":{},"id":"q1"},{"type":"WritingPractice","target":5,"progress":0,"completed":false,"label":"Írj le 5 kandzsit vonásonként","params":{},"id":"q2"}]}},"radicals":{"globalStats":{"totalSessions":0,"totalCorrect":0,"totalWrong":0,"sessionHistory":[],"studyDays":{},"recordStreak":0,"lastStudiedTopic":null,"practiceStreakRule":true,"radicalGoal":{"target":"80","date":"2027-03-29"},"dailyGoal":7},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":20,"progress":0,"completed":false,"label":"Gyakorolj 20 radikált","params":{},"id":"q0"},{"type":"Combo5","target":5,"progress":0,"completed":false,"label":"5 helyes válasz egymás után","params":{},"id":"q1"},{"type":"DailyWord","target":1,"progress":0,"completed":false,"label":"Nap szava: „幺”","params":{"wordId":"rad_幺","wordEn":"幺","wordHu":"parányi fonál"},"id":"q2"}]}}}
+playlists: {"english":[{"id":"pl_2","name":"Angol lista","wordIds":["en_man_to_dither"]}],"japanese":[{"id":"pl_1","name":"Saját lista","wordIds":["ja_わたし","ja_ハンガリー","jp_man_ぎゅうどん"]}],"kanji":[],"radicals":[]}
+=== 4. a mentés beért, a gyorsmentés törölve
+[IndexedDB lexi_words]
+english mezők: id,en,hu,tags,diff,syn,sentence,bookmarked,stats
+english mezők: id,en,hu,tags,diff,syn,sentence,source,bookmarked,stats
+english szó: {"id":"en_assessment","en":"assessment","hu":"…","tags":"…","diff":"…","syn":"…","sentence":"…","source":"data_js","bookmarked":true,"stats":{"streak":5,"totalCorrect":7,"totalWrong":1,"lastAttempt":1790000000000,"learnedAt":"2026-09-01","srs":{"s":30.544,"d":4.7,"last":"2026-09-21","due":"2026-10-22","reps":1,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}}}
+english szó: {"id":"en_man_to_dither","en":"to dither","hu":"habozik","tags":["próba","saját"],"diff":"B2","syn":"to hesitate","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+english szó: {"id":"en_imp_ad_hoc","en":"ad hoc","hu":"alkalmi","tags":["munka","iroda"],"diff":"C1","syn":"","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+japanese mezők: id,en,hu,romaji,tags,diff,kanji,lesson,source,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,kanji,source,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,lesson,source,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,lesson,source,sentence,bookmarked,stats,kanji
+japanese mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats,lesson,source
+japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,lessonFocus,stats,lesson
+japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,stats,lesson
+japanese szó: {"id":"ja_わたし","en":"わたし","hu":"…","romaji":"…","tags":"…","diff":"…","source":"dekiru","sentence":"…","bookmarked":false,"lessonFocus":true,"stats":{"streak":6,"totalCorrect":9,"totalWrong":2,"lastAttempt":1790000000000,"learnedAt":"2026-08-20","srs":{"due":"2026-10-20","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}},"lesson":"…"}
+japanese szó: {"id":"ja_ハンガリー","en":"ハンガリー","hu":"…","romaji":"…","tags":"…","diff":"…","source":"dekiru","sentence":"…","bookmarked":true,"stats":{"streak":2,"totalCorrect":3,"totalWrong":1,"lastAttempt":1790000000000,"introducedAt":"2026-09-10"},"lesson":"…"}
+japanese szó: {"id":"ja_がくせい","en":"がくせい","hu":"…","romaji":"…","tags":"…","diff":"…","lesson":"…","source":"dekiru","sentence":"…","bookmarked":true,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+japanese szó: {"id":"ja_せんせい","en":"せんせい","hu":"…","romaji":"…","tags":"…","diff":"…","lesson":"…","source":"dekiru","sentence":"…","bookmarked":true,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+japanese szó: {"id":"jp_man_てんぷらや","en":"てんぷらや","hu":"tempurás étterem","romaji":"tenpuraya","tags":["próba","saját"],"diff":"N5","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+japanese szó: {"id":"jp_imp_おこのみやきや","en":"おこのみやきや","hu":"okonomijakis","romaji":"okonomiyakiya","tags":["étel"],"diff":"N3","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+kanji mezők: id,en,hu,romaji,onyomi,kunyomi,tags,diff,source,sentence,bookmarked,stats,lesson
+kanji mezők: id,en,hu,romaji,onyomi,kunyomi,tags,lesson,diff,source,sentence,bookmarked,stats
+kanji mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats
+kanji szó: {"id":"kj_日","en":"日","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","tags":"…","diff":"…","source":"data_js","sentence":"…","bookmarked":false,"stats":{"streak":5,"totalCorrect":5,"totalWrong":0,"lastAttempt":1790000000000,"learnedAt":"2026-09-05","srs":{"due":"2026-09-29","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0}},"lesson":"…"}
+kanji szó: {"id":"jp_imp_鯖","en":"鯖","hu":"makréla","romaji":"saba","tags":["hal"],"diff":"N5","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+radicals mezők: id,en,hu,romaji,onyomi,kunyomi,diff,lesson,path,strokes,kangxi,tags,source,sentence,bookmarked,stats
+radicals mezők: id,en,hu,romaji,onyomi,kunyomi,diff,lesson,path,strokes,kangxi,tags,source,sentence,bookmarked,stats,lessonFocus
+radicals szó: {"id":"rad_一","en":"一","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","diff":"…","lesson":"…","path":"…","strokes":"…","kangxi":1,"tags":"…","source":"data_js","sentence":"…","bookmarked":false,"stats":{"streak":3,"totalCorrect":3,"totalWrong":0,"lastAttempt":1790000000000}}
+radicals szó: {"id":"rad_丨","en":"丨","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","diff":"…","lesson":"…","path":"…","strokes":"…","kangxi":2,"tags":"…","source":"data_js","sentence":"…","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":true}
+radicals szó: {"id":"rad_丶","en":"丶","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","diff":"…","lesson":"…","path":"…","strokes":"…","kangxi":3,"tags":"…","source":"data_js","sentence":"…","bookmarked":true,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+[localStorage lexi_unsaved:<jel2>] eltűnt
+=== 5. a másik eszköz mentése a felhőben
+[felhő users/u1/data/v2_japanese_meta]
+lang: "japanese"
+kind: "meta"
+stats: {"globalStats":{"totalSessions":3,"totalCorrect":20,"totalWrong":2,"sessionHistory":[],"studyDays":{"2026-09-26":true},"recordStreak":2,"daily":{"2026-09-26":{"a":5,"c":5,"k":0,"g":0,"s":60}},"dailyGoal":12},"dailyQuests":{"date":"","list":[]}}
+playlists: []
+[felhő users/u1/data/v2_japanese_w0]
+lang: "japanese"
+kind: "words"
+words mezők: id,en,source,stats,bookmarked,lessonFocus
+words szó: {"id":"ja_せんせい","en":"せんせい","source":"dekiru","stats":{"streak":4,"totalCorrect":4,"totalWrong":0,"lastAttempt":1790000000000},"bookmarked":false,"lessonFocus":false}
+[felhő users/u1/data/v2_japanese_w1]
+lang: "japanese"
+kind: "words"
+words: []
+[felhő users/u1/data/v2_japanese_w2]
+lang: "japanese"
+kind: "words"
+words: []
+[felhő users/u1/data/v2_japanese_w3]
+lang: "japanese"
+kind: "words"
+words: []
+[felhő users/u1/data/v2_japanese_w4]
+lang: "japanese"
+kind: "words"
+words: []
+[felhő users/u1/data/v2_japanese_w5]
+lang: "japanese"
+kind: "words"
+words: []
+[felhő users/u1/data/v2_japanese_w6]
+lang: "japanese"
+kind: "words"
+words: []
+[felhő users/u1/data/v2_japanese_w7]
+lang: "japanese"
+kind: "words"
+words: []
+[felhő users/u1/data/v2_manifest]
+version: 2
+merge: 1
+updatedAt: 1790000000000
+parts: ["v2_japanese_meta","v2_japanese_w0","v2_japanese_w1","v2_japanese_w2","v2_japanese_w3","v2_japanese_w4","v2_japanese_w5","v2_japanese_w6","v2_japanese_w7"]
+writers: {"telefon":1790000000000}
+serverUpdatedAt: {"__serverTimestamp":true}
+=== 6. első szinkron
+[IndexedDB lexi_cloudsync_base]
+uid: "u1"
+device: "<jel1>"
+bases kulcsok: 0
+bases.0 kulcsok: epoch,at,snap
+bases.0.epoch: 1
+bases.0.at: "<most>"
+bases.0.snap kulcsok: words,stats,playlists,updatedAt
+bases.0.snap.words kulcsok: english,japanese,kanji,radicals
+bases.0.snap.words.english mezők: id,en,hu,tags,diff,syn,sentence,bookmarked,stats,lessonFocus
+bases.0.snap.words.english mezők: id,en,source,stats,bookmarked,lessonFocus
+bases.0.snap.words.english szó: {"id":"en_assessment","en":"assessment","source":"data_js","stats":{"streak":5,"totalCorrect":7,"totalWrong":1,"lastAttempt":1790000000000,"learnedAt":"2026-09-01","srs":{"s":30.544,"d":4.7,"last":"2026-09-21","due":"2026-10-22","reps":1,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}},"bookmarked":true,"lessonFocus":false}
+bases.0.snap.words.english szó: {"id":"en_man_to_dither","en":"to dither","hu":"habozik","tags":["próba","saját"],"diff":"B2","syn":"to hesitate","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+bases.0.snap.words.english szó: {"id":"en_imp_ad_hoc","en":"ad hoc","hu":"alkalmi","tags":["munka","iroda"],"diff":"C1","syn":"","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+bases.0.snap.words.japanese mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats,lessonFocus
+bases.0.snap.words.japanese mezők: id,en,source,stats,bookmarked,lessonFocus
+bases.0.snap.words.japanese szó: {"id":"ja_わたし","en":"わたし","source":"dekiru","stats":{"streak":6,"totalCorrect":9,"totalWrong":2,"lastAttempt":1790000000000,"learnedAt":"2026-08-20","srs":{"due":"2026-10-20","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}},"bookmarked":false,"lessonFocus":true}
+bases.0.snap.words.japanese szó: {"id":"ja_ハンガリー","en":"ハンガリー","source":"dekiru","stats":{"streak":2,"totalCorrect":3,"totalWrong":1,"lastAttempt":1790000000000,"introducedAt":"2026-09-10"},"bookmarked":true,"lessonFocus":false}
+bases.0.snap.words.japanese szó: {"id":"ja_がくせい","en":"がくせい","source":"dekiru","stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"bookmarked":true,"lessonFocus":false}
+bases.0.snap.words.japanese szó: {"id":"ja_せんせい","en":"せんせい","source":"dekiru","stats":{"lastAttempt":1790000000000,"totalWrong":0,"totalCorrect":4,"streak":4},"bookmarked":true,"lessonFocus":false}
+bases.0.snap.words.japanese szó: {"id":"jp_man_てんぷらや","en":"てんぷらや","hu":"tempurás étterem","romaji":"tenpuraya","tags":["próba","saját"],"diff":"N5","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+bases.0.snap.words.japanese szó: {"id":"jp_imp_おこのみやきや","en":"おこのみやきや","hu":"okonomijakis","romaji":"okonomiyakiya","tags":["étel"],"diff":"N3","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+bases.0.snap.words.kanji mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats,lessonFocus
+bases.0.snap.words.kanji mezők: id,en,source,stats,bookmarked,lessonFocus
+bases.0.snap.words.kanji szó: {"id":"kj_日","en":"日","source":"data_js","stats":{"streak":5,"totalCorrect":5,"totalWrong":0,"lastAttempt":1790000000000,"learnedAt":"2026-09-05","srs":{"due":"2026-09-29","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0}},"bookmarked":false,"lessonFocus":false}
+bases.0.snap.words.kanji szó: {"id":"jp_imp_鯖","en":"鯖","hu":"makréla","romaji":"saba","tags":["hal"],"diff":"N5","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+bases.0.snap.words.radicals mezők: id,en,source,stats,bookmarked,lessonFocus
+bases.0.snap.words.radicals szó: {"id":"rad_一","en":"一","source":"data_js","stats":{"streak":3,"totalCorrect":3,"totalWrong":0,"lastAttempt":1790000000000},"bookmarked":false,"lessonFocus":false}
+bases.0.snap.words.radicals szó: {"id":"rad_丨","en":"丨","source":"data_js","stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"bookmarked":false,"lessonFocus":true}
+bases.0.snap.words.radicals szó: {"id":"rad_丶","en":"丶","source":"data_js","stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"bookmarked":true,"lessonFocus":false}
+bases.0.snap.stats: {"english":{"globalStats":{"totalSessions":1,"totalCorrect":8,"totalWrong":1,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":6,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 szót","params":{},"id":"q0"},{"type":"Speed5in30","target":5,"progress":0,"completed":false,"label":"5 helyes válasz 30 mp alatt","params":{"windowStart":null},"id":"q1"},{"type":"DailyWord","target":1,"progress":0,"completed":false,"label":"Nap szava: „tempted”","params":{"wordId":"en_tempted","wordEn":"tempted","wordHu":"kísértésbe esett"},"id":"q2"}]}},"japanese":{"globalStats":{"totalSessions":7,"totalCorrect":52,"totalWrong":6,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true,"2026-09-29":true,"2026-09-26":true},"recordStreak":4,"lastStudiedTopic":null,"dailyGoal":12,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3},"2026-09-26":{"s":60,"g":0,"k":0,"c":5,"a":5}},"kana":{"items":{"あ":{"c":3,"w":0,"s":3}}},"streakRestores":1,"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 szót","params":{},"id":"q0"},{"type":"StrictPerfect","target":1,"progress":0,"completed":false,"label":"Teljesíts hibátlanul egy 10+ kérdéses kört","params":{},"id":"q1"},{"type":"KanjiPractice","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 kandzsit","params":{"mode":"kanji"},"id":"q2"}]}},"kanji":{"globalStats":{"totalSessions":2,"totalCorrect":16,"totalWrong":2,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":7,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"practiceStreakRule":true},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":20,"progress":0,"completed":false,"label":"Gyakorolj 20 kandzsit","params":{},"id":"q0"},{"type":"PracticeTime","target":900,"progress":0,"completed":false,"label":"Gyakorolj 15 percet","params":{},"id":"q1"},{"type":"WritingPractice","target":5,"progress":0,"completed":false,"label":"Írj le 5 kandzsit vonásonként","params":{},"id":"q2"}]}},"radicals":{"globalStats":{"totalSessions":0,"totalCorrect":0,"totalWrong":0,"sessionHistory":[],"studyDays":{},"recordStreak":0,"lastStudiedTopic":null,"practiceStreakRule":true,"radicalGoal":{"target":"80","date":"2027-03-29"},"dailyGoal":7},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":20,"progress":0,"completed":false,"label":"Gyakorolj 20 radikált","params":{},"id":"q0"},{"type":"Combo5","target":5,"progress":0,"completed":false,"label":"5 helyes válasz egymás után","params":{},"id":"q1"},{"type":"DailyWord","target":1,"progress":0,"completed":false,"label":"Nap szava: „幺”","params":{"wordId":"rad_幺","wordEn":"幺","wordHu":"parányi fonál"},"id":"q2"}]}}}
+bases.0.snap.playlists: {"english":[{"id":"pl_2","name":"Angol lista","wordIds":["en_man_to_dither"]}],"japanese":[{"id":"pl_1","name":"Saját lista","wordIds":["ja_わたし","ja_ハンガリー","jp_man_ぎゅうどん"]}],"kanji":[],"radicals":[]}
+bases.0.snap.updatedAt: "<most>"
+pending: []
+[IndexedDB lexi_cloudsync_meta]
+lastLocalChangeAt: 0
+lastSyncAt: "<most>"
+cloudV2Uid: "u1"
+[IndexedDB lexi_playlists]
+_cloud: 1
+english: [{"id":"pl_2","name":"Angol lista","wordIds":["en_man_to_dither"]}]
+japanese: [{"id":"pl_1","name":"Saját lista","wordIds":["ja_わたし","ja_ハンガリー","jp_man_ぎゅうどん"]}]
+kanji: []
+radicals: []
+[IndexedDB lexi_profiles]
+accounts: []
+declined: {}
+active: ""
+owner: "u1"
+labels: {"u1":"teszt@example.com"}
+[IndexedDB lexi_rev]
+words: "<jel2>"
+stats: "<jel2>"
+playlists: "<jel2>"
+[IndexedDB lexi_stats]
+_cloud: 1
+english: {"globalStats":{"totalSessions":1,"totalCorrect":8,"totalWrong":1,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":6,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 szót","params":{},"id":"q0"},{"type":"Speed5in30","target":5,"progress":0,"completed":false,"label":"5 helyes válasz 30 mp alatt","params":{"windowStart":null},"id":"q1"},{"type":"DailyWord","target":1,"progress":0,"completed":false,"label":"Nap szava: „tempted”","params":{"wordId":"en_tempted","wordEn":"tempted","wordHu":"kísértésbe esett"},"id":"q2"}]}}
+japanese: {"globalStats":{"totalSessions":7,"totalCorrect":52,"totalWrong":6,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true,"2026-09-29":true,"2026-09-26":true},"recordStreak":4,"lastStudiedTopic":null,"dailyGoal":12,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3},"2026-09-26":{"s":60,"g":0,"k":0,"c":5,"a":5}},"kana":{"items":{"あ":{"c":3,"w":0,"s":3}}},"streakRestores":1,"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 szót","params":{},"id":"q0"},{"type":"StrictPerfect","target":1,"progress":0,"completed":false,"label":"Teljesíts hibátlanul egy 10+ kérdéses kört","params":{},"id":"q1"},{"type":"KanjiPractice","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 kandzsit","params":{"mode":"kanji"},"id":"q2"}]}}
+kanji: {"globalStats":{"totalSessions":2,"totalCorrect":16,"totalWrong":2,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":7,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"practiceStreakRule":true},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":20,"progress":0,"completed":false,"label":"Gyakorolj 20 kandzsit","params":{},"id":"q0"},{"type":"PracticeTime","target":900,"progress":0,"completed":false,"label":"Gyakorolj 15 percet","params":{},"id":"q1"},{"type":"WritingPractice","target":5,"progress":0,"completed":false,"label":"Írj le 5 kandzsit vonásonként","params":{},"id":"q2"}]}}
+radicals: {"globalStats":{"totalSessions":0,"totalCorrect":0,"totalWrong":0,"sessionHistory":[],"studyDays":{},"recordStreak":0,"lastStudiedTopic":null,"practiceStreakRule":true,"radicalGoal":{"target":"80","date":"2027-03-29"},"dailyGoal":7},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":20,"progress":0,"completed":false,"label":"Gyakorolj 20 radikált","params":{},"id":"q0"},{"type":"Combo5","target":5,"progress":0,"completed":false,"label":"5 helyes válasz egymás után","params":{},"id":"q1"},{"type":"DailyWord","target":1,"progress":0,"completed":false,"label":"Nap szava: „幺”","params":{"wordId":"rad_幺","wordEn":"幺","wordHu":"parányi fonál"},"id":"q2"}]}}
+[IndexedDB lexi_words]
+_cloud: 1
+english mezők: id,en,hu,tags,diff,syn,sentence,bookmarked,stats
+english mezők: id,en,hu,tags,diff,syn,sentence,source,bookmarked,stats
+english szó: {"id":"en_assessment","en":"assessment","hu":"…","tags":"…","diff":"…","syn":"…","sentence":"…","source":"data_js","bookmarked":true,"stats":{"streak":5,"totalCorrect":7,"totalWrong":1,"lastAttempt":1790000000000,"learnedAt":"2026-09-01","srs":{"s":30.544,"d":4.7,"last":"2026-09-21","due":"2026-10-22","reps":1,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}}}
+english szó: {"id":"en_man_to_dither","en":"to dither","hu":"habozik","tags":["próba","saját"],"diff":"B2","syn":"to hesitate","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+english szó: {"id":"en_imp_ad_hoc","en":"ad hoc","hu":"alkalmi","tags":["munka","iroda"],"diff":"C1","syn":"","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+japanese mezők: id,en,hu,romaji,tags,diff,kanji,lesson,source,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,kanji,source,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,lesson,source,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,lesson,source,sentence,bookmarked,stats,kanji
+japanese mezők: id,en,hu,romaji,tags,diff,lesson,source,sentence,bookmarked,stats,lessonFocus
+japanese mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats,lesson,source
+japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,lessonFocus,stats,lesson
+japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,stats,lesson
+japanese szó: {"id":"ja_わたし","en":"わたし","hu":"…","romaji":"…","tags":"…","diff":"…","source":"dekiru","sentence":"…","bookmarked":false,"lessonFocus":true,"stats":{"streak":6,"totalCorrect":9,"totalWrong":2,"lastAttempt":1790000000000,"learnedAt":"2026-08-20","srs":{"due":"2026-10-20","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}},"lesson":"…"}
+japanese szó: {"id":"ja_ハンガリー","en":"ハンガリー","hu":"…","romaji":"…","tags":"…","diff":"…","source":"dekiru","sentence":"…","bookmarked":true,"stats":{"streak":2,"totalCorrect":3,"totalWrong":1,"lastAttempt":1790000000000,"introducedAt":"2026-09-10"},"lesson":"…"}
+japanese szó: {"id":"ja_がくせい","en":"がくせい","hu":"…","romaji":"…","tags":"…","diff":"…","lesson":"…","source":"dekiru","sentence":"…","bookmarked":true,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+japanese szó: {"id":"ja_せんせい","en":"せんせい","hu":"…","romaji":"…","tags":"…","diff":"…","lesson":"…","source":"dekiru","sentence":"…","bookmarked":true,"stats":{"lastAttempt":1790000000000,"totalWrong":0,"totalCorrect":4,"streak":4},"lessonFocus":false}
+japanese szó: {"id":"jp_man_てんぷらや","en":"てんぷらや","hu":"tempurás étterem","romaji":"tenpuraya","tags":["próba","saját"],"diff":"N5","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+japanese szó: {"id":"jp_imp_おこのみやきや","en":"おこのみやきや","hu":"okonomijakis","romaji":"okonomiyakiya","tags":["étel"],"diff":"N3","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+kanji mezők: id,en,hu,romaji,onyomi,kunyomi,tags,diff,source,sentence,bookmarked,stats,lesson
+kanji mezők: id,en,hu,romaji,onyomi,kunyomi,tags,lesson,diff,source,sentence,bookmarked,stats
+kanji mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats
+kanji szó: {"id":"kj_日","en":"日","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","tags":"…","diff":"…","source":"data_js","sentence":"…","bookmarked":false,"stats":{"streak":5,"totalCorrect":5,"totalWrong":0,"lastAttempt":1790000000000,"learnedAt":"2026-09-05","srs":{"due":"2026-09-29","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0}},"lesson":"…"}
+kanji szó: {"id":"jp_imp_鯖","en":"鯖","hu":"makréla","romaji":"saba","tags":["hal"],"diff":"N5","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+radicals mezők: id,en,hu,romaji,onyomi,kunyomi,diff,lesson,path,strokes,kangxi,tags,source,sentence,bookmarked,stats
+radicals mezők: id,en,hu,romaji,onyomi,kunyomi,diff,lesson,path,strokes,kangxi,tags,source,sentence,bookmarked,stats,lessonFocus
+radicals szó: {"id":"rad_一","en":"一","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","diff":"…","lesson":"…","path":"…","strokes":"…","kangxi":1,"tags":"…","source":"data_js","sentence":"…","bookmarked":false,"stats":{"streak":3,"totalCorrect":3,"totalWrong":0,"lastAttempt":1790000000000}}
+radicals szó: {"id":"rad_丨","en":"丨","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","diff":"…","lesson":"…","path":"…","strokes":"…","kangxi":2,"tags":"…","source":"data_js","sentence":"…","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":true}
+radicals szó: {"id":"rad_丶","en":"丶","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","diff":"…","lesson":"…","path":"…","strokes":"…","kangxi":3,"tags":"…","source":"data_js","sentence":"…","bookmarked":true,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+[felhő users/u1/data/v2_english_meta]
+lang: "english"
+kind: "meta"
+stats: {"globalStats":{"totalSessions":1,"totalCorrect":8,"totalWrong":1,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":6,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 szót","params":{},"id":"q0"},{"type":"Speed5in30","target":5,"progress":0,"completed":false,"label":"5 helyes válasz 30 mp alatt","params":{"windowStart":null},"id":"q1"},{"type":"DailyWord","target":1,"progress":0,"completed":false,"label":"Nap szava: „tempted”","params":{"wordId":"en_tempted","wordEn":"tempted","wordHu":"kísértésbe esett"},"id":"q2"}]}}
+playlists: [{"id":"pl_2","name":"Angol lista","wordIds":["en_man_to_dither"]}]
+[felhő users/u1/data/v2_english_w0]
+lang: "english"
+kind: "words"
+words mezők: id,en,hu,tags,diff,syn,sentence,bookmarked,stats,lessonFocus
+words szó: {"id":"en_man_to_dither","en":"to dither","hu":"habozik","tags":["próba","saját"],"diff":"B2","syn":"to hesitate","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+[felhő users/u1/data/v2_english_w1]
+lang: "english"
+kind: "words"
+words: []
+[felhő users/u1/data/v2_english_w2]
+lang: "english"
+kind: "words"
+words: []
+[felhő users/u1/data/v2_english_w3]
+lang: "english"
+kind: "words"
+words: []
+[felhő users/u1/data/v2_english_w4]
+lang: "english"
+kind: "words"
+words mezők: id,en,hu,tags,diff,syn,sentence,bookmarked,stats,lessonFocus
+words szó: {"id":"en_imp_ad_hoc","en":"ad hoc","hu":"alkalmi","tags":["munka","iroda"],"diff":"C1","syn":"","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+[felhő users/u1/data/v2_english_w5]
+lang: "english"
+kind: "words"
+words mezők: id,en,source,stats,bookmarked,lessonFocus
+words szó: {"id":"en_assessment","en":"assessment","source":"data_js","stats":{"streak":5,"totalCorrect":7,"totalWrong":1,"lastAttempt":1790000000000,"learnedAt":"2026-09-01","srs":{"s":30.544,"d":4.7,"last":"2026-09-21","due":"2026-10-22","reps":1,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}},"bookmarked":true,"lessonFocus":false}
+[felhő users/u1/data/v2_english_w6]
+lang: "english"
+kind: "words"
+words: []
+[felhő users/u1/data/v2_english_w7]
+lang: "english"
+kind: "words"
+words: []
+[felhő users/u1/data/v2_japanese_meta]
+lang: "japanese"
+kind: "meta"
+stats: {"globalStats":{"totalSessions":7,"totalCorrect":52,"totalWrong":6,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true,"2026-09-29":true,"2026-09-26":true},"recordStreak":4,"lastStudiedTopic":null,"dailyGoal":12,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3},"2026-09-26":{"s":60,"g":0,"k":0,"c":5,"a":5}},"kana":{"items":{"あ":{"c":3,"w":0,"s":3}}},"streakRestores":1,"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 szót","params":{},"id":"q0"},{"type":"StrictPerfect","target":1,"progress":0,"completed":false,"label":"Teljesíts hibátlanul egy 10+ kérdéses kört","params":{},"id":"q1"},{"type":"KanjiPractice","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 kandzsit","params":{"mode":"kanji"},"id":"q2"}]}}
+playlists: [{"id":"pl_1","name":"Saját lista","wordIds":["ja_わたし","ja_ハンガリー","jp_man_ぎゅうどん"]}]
+[felhő users/u1/data/v2_japanese_w0]
+lang: "japanese"
+kind: "words"
+words mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats,lessonFocus
+words mezők: id,en,source,stats,bookmarked,lessonFocus
+words szó: {"id":"ja_わたし","en":"わたし","source":"dekiru","stats":{"streak":6,"totalCorrect":9,"totalWrong":2,"lastAttempt":1790000000000,"learnedAt":"2026-08-20","srs":{"due":"2026-10-20","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}},"bookmarked":false,"lessonFocus":true}
+words szó: {"id":"ja_せんせい","en":"せんせい","source":"dekiru","stats":{"lastAttempt":1790000000000,"totalWrong":0,"totalCorrect":4,"streak":4},"bookmarked":true,"lessonFocus":false}
+words szó: {"id":"jp_imp_おこのみやきや","en":"おこのみやきや","hu":"okonomijakis","romaji":"okonomiyakiya","tags":["étel"],"diff":"N3","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+[felhő users/u1/data/v2_japanese_w2]
+lang: "japanese"
+kind: "words"
+words mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats,lessonFocus
+words szó: {"id":"jp_man_てんぷらや","en":"てんぷらや","hu":"tempurás étterem","romaji":"tenpuraya","tags":["próba","saját"],"diff":"N5","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+[felhő users/u1/data/v2_japanese_w3]
+lang: "japanese"
+kind: "words"
+words mezők: id,en,source,stats,bookmarked,lessonFocus
+words szó: {"id":"ja_ハンガリー","en":"ハンガリー","source":"dekiru","stats":{"streak":2,"totalCorrect":3,"totalWrong":1,"lastAttempt":1790000000000,"introducedAt":"2026-09-10"},"bookmarked":true,"lessonFocus":false}
+[felhő users/u1/data/v2_japanese_w7]
+lang: "japanese"
+kind: "words"
+words mezők: id,en,source,stats,bookmarked,lessonFocus
+words szó: {"id":"ja_がくせい","en":"がくせい","source":"dekiru","stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"bookmarked":true,"lessonFocus":false}
+[felhő users/u1/data/v2_kanji_meta]
+lang: "kanji"
+kind: "meta"
+stats: {"globalStats":{"totalSessions":2,"totalCorrect":16,"totalWrong":2,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":7,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"practiceStreakRule":true},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":20,"progress":0,"completed":false,"label":"Gyakorolj 20 kandzsit","params":{},"id":"q0"},{"type":"PracticeTime","target":900,"progress":0,"completed":false,"label":"Gyakorolj 15 percet","params":{},"id":"q1"},{"type":"WritingPractice","target":5,"progress":0,"completed":false,"label":"Írj le 5 kandzsit vonásonként","params":{},"id":"q2"}]}}
+playlists: []
+[felhő users/u1/data/v2_kanji_w0]
+lang: "kanji"
+kind: "words"
+words mezők: id,en,source,stats,bookmarked,lessonFocus
+words szó: {"id":"kj_日","en":"日","source":"data_js","stats":{"streak":5,"totalCorrect":5,"totalWrong":0,"lastAttempt":1790000000000,"learnedAt":"2026-09-05","srs":{"due":"2026-09-29","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0}},"bookmarked":false,"lessonFocus":false}
+[felhő users/u1/data/v2_kanji_w1]
+lang: "kanji"
+kind: "words"
+words: []
+[felhő users/u1/data/v2_kanji_w2]
+lang: "kanji"
+kind: "words"
+words: []
+[felhő users/u1/data/v2_kanji_w3]
+lang: "kanji"
+kind: "words"
+words: []
+[felhő users/u1/data/v2_kanji_w4]
+lang: "kanji"
+kind: "words"
+words: []
+[felhő users/u1/data/v2_kanji_w5]
+lang: "kanji"
+kind: "words"
+words: []
+[felhő users/u1/data/v2_kanji_w6]
+lang: "kanji"
+kind: "words"
+words: []
+[felhő users/u1/data/v2_kanji_w7]
+lang: "kanji"
+kind: "words"
+words mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats,lessonFocus
+words szó: {"id":"jp_imp_鯖","en":"鯖","hu":"makréla","romaji":"saba","tags":["hal"],"diff":"N5","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+[felhő users/u1/data/v2_manifest]
+version: 2
+merge: 1
+updatedAt: "<most>"
+parts: ["v2_english_meta","v2_english_w0","v2_english_w1","v2_english_w2","v2_english_w3","v2_english_w4","v2_english_w5","v2_english_w6","v2_english_w7","v2_japanese_meta","v2_japanese_w0","v2_japanese_w1","v2_japanese_w2","v2_japanese_w3","v2_japanese_w4","v2_japanese_w5","v2_japanese_w6","v2_japanese_w7","v2_kanji_meta","v2_kanji_w0","v2_kanji_w1","v2_kanji_w2","v2_kanji_w3","v2_kanji_w4","v2_kanji_w5","v2_kanji_w6","v2_kanji_w7","v2_radicals_meta","v2_radicals_w0","v2_radicals_w1","v2_radicals_w2","v2_radicals_w3","v2_radicals_w4","v2_radicals_w5","v2_radicals_w6","v2_radicals_w7"]
+writers: {"<jel1>":"<most>","telefon":1790000000000}
+serverUpdatedAt: {"__serverTimestamp":true}
+[felhő users/u1/data/v2_radicals_meta]
+lang: "radicals"
+kind: "meta"
+stats: {"globalStats":{"totalSessions":0,"totalCorrect":0,"totalWrong":0,"sessionHistory":[],"studyDays":{},"recordStreak":0,"lastStudiedTopic":null,"practiceStreakRule":true,"radicalGoal":{"target":"80","date":"2027-03-29"},"dailyGoal":7},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":20,"progress":0,"completed":false,"label":"Gyakorolj 20 radikált","params":{},"id":"q0"},{"type":"Combo5","target":5,"progress":0,"completed":false,"label":"5 helyes válasz egymás után","params":{},"id":"q1"},{"type":"DailyWord","target":1,"progress":0,"completed":false,"label":"Nap szava: „幺”","params":{"wordId":"rad_幺","wordEn":"幺","wordHu":"parányi fonál"},"id":"q2"}]}}
+playlists: []
+[felhő users/u1/data/v2_radicals_w0]
+lang: "radicals"
+kind: "words"
+words: []
+[felhő users/u1/data/v2_radicals_w1]
+lang: "radicals"
+kind: "words"
+words mezők: id,en,source,stats,bookmarked,lessonFocus
+words szó: {"id":"rad_丶","en":"丶","source":"data_js","stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"bookmarked":true,"lessonFocus":false}
+[felhő users/u1/data/v2_radicals_w2]
+lang: "radicals"
+kind: "words"
+words: []
+[felhő users/u1/data/v2_radicals_w3]
+lang: "radicals"
+kind: "words"
+words: []
+[felhő users/u1/data/v2_radicals_w4]
+lang: "radicals"
+kind: "words"
+words: []
+[felhő users/u1/data/v2_radicals_w5]
+lang: "radicals"
+kind: "words"
+words: []
+[felhő users/u1/data/v2_radicals_w6]
+lang: "radicals"
+kind: "words"
+words: []
+[felhő users/u1/data/v2_radicals_w7]
+lang: "radicals"
+kind: "words"
+words mezők: id,en,source,stats,bookmarked,lessonFocus
+words szó: {"id":"rad_一","en":"一","source":"data_js","stats":{"streak":3,"totalCorrect":3,"totalWrong":0,"lastAttempt":1790000000000},"bookmarked":false,"lessonFocus":false}
+words szó: {"id":"rad_丨","en":"丨","source":"data_js","stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"bookmarked":false,"lessonFocus":true}
+=== 7. két irányú szinkron
+[IndexedDB lexi_cloudsync_base]
+uid: "u1"
+device: "<jel1>"
+bases kulcsok: 0,1
+bases.0 kulcsok: epoch,at,snap
+bases.0.epoch: 1
+bases.0.at: "<most>"
+bases.0.snap kulcsok: words,stats,playlists,updatedAt
+bases.0.snap.words kulcsok: english,japanese,kanji,radicals
+bases.0.snap.words.english mezők: id,en,hu,tags,diff,syn,sentence,bookmarked,stats,lessonFocus
+bases.0.snap.words.english mezők: id,en,source,stats,bookmarked,lessonFocus
+bases.0.snap.words.english szó: {"id":"en_assessment","en":"assessment","source":"data_js","stats":{"streak":5,"totalCorrect":7,"totalWrong":1,"lastAttempt":1790000000000,"learnedAt":"2026-09-01","srs":{"s":30.544,"d":4.7,"last":"2026-09-21","due":"2026-10-22","reps":1,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}},"bookmarked":true,"lessonFocus":false}
+bases.0.snap.words.english szó: {"id":"en_man_to_dither","en":"to dither","hu":"habozik","tags":["próba","saját"],"diff":"B2","syn":"to hesitate","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+bases.0.snap.words.english szó: {"id":"en_imp_ad_hoc","en":"ad hoc","hu":"alkalmi","tags":["munka","iroda"],"diff":"C1","syn":"","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+bases.0.snap.words.japanese mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats,lessonFocus
+bases.0.snap.words.japanese mezők: id,en,source,stats,bookmarked,lessonFocus
+bases.0.snap.words.japanese szó: {"id":"ja_わたし","en":"わたし","source":"dekiru","stats":{"streak":6,"totalCorrect":9,"totalWrong":2,"lastAttempt":1790000000000,"learnedAt":"2026-08-20","srs":{"due":"2026-10-20","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}},"bookmarked":false,"lessonFocus":true}
+bases.0.snap.words.japanese szó: {"id":"ja_ハンガリー","en":"ハンガリー","source":"dekiru","stats":{"streak":2,"totalCorrect":3,"totalWrong":1,"lastAttempt":1790000000000,"introducedAt":"2026-09-10"},"bookmarked":true,"lessonFocus":false}
+bases.0.snap.words.japanese szó: {"id":"ja_がくせい","en":"がくせい","source":"dekiru","stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"bookmarked":true,"lessonFocus":false}
+bases.0.snap.words.japanese szó: {"id":"ja_せんせい","en":"せんせい","source":"dekiru","stats":{"lastAttempt":1790000000000,"totalWrong":0,"totalCorrect":4,"streak":4},"bookmarked":true,"lessonFocus":false}
+bases.0.snap.words.japanese szó: {"id":"jp_man_てんぷらや","en":"てんぷらや","hu":"tempurás étterem","romaji":"tenpuraya","tags":["próba","saját"],"diff":"N5","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+bases.0.snap.words.japanese szó: {"id":"jp_imp_おこのみやきや","en":"おこのみやきや","hu":"okonomijakis","romaji":"okonomiyakiya","tags":["étel"],"diff":"N3","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+bases.0.snap.words.kanji mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats,lessonFocus
+bases.0.snap.words.kanji mezők: id,en,source,stats,bookmarked,lessonFocus
+bases.0.snap.words.kanji szó: {"id":"kj_日","en":"日","source":"data_js","stats":{"streak":5,"totalCorrect":5,"totalWrong":0,"lastAttempt":1790000000000,"learnedAt":"2026-09-05","srs":{"due":"2026-09-29","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0}},"bookmarked":false,"lessonFocus":false}
+bases.0.snap.words.kanji szó: {"id":"jp_imp_鯖","en":"鯖","hu":"makréla","romaji":"saba","tags":["hal"],"diff":"N5","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+bases.0.snap.words.radicals mezők: id,en,source,stats,bookmarked,lessonFocus
+bases.0.snap.words.radicals szó: {"id":"rad_一","en":"一","source":"data_js","stats":{"streak":3,"totalCorrect":3,"totalWrong":0,"lastAttempt":1790000000000},"bookmarked":false,"lessonFocus":false}
+bases.0.snap.words.radicals szó: {"id":"rad_丨","en":"丨","source":"data_js","stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"bookmarked":false,"lessonFocus":true}
+bases.0.snap.words.radicals szó: {"id":"rad_丶","en":"丶","source":"data_js","stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"bookmarked":true,"lessonFocus":false}
+bases.0.snap.stats: {"english":{"globalStats":{"totalSessions":1,"totalCorrect":8,"totalWrong":1,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":6,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 szót","params":{},"id":"q0"},{"type":"Speed5in30","target":5,"progress":0,"completed":false,"label":"5 helyes válasz 30 mp alatt","params":{"windowStart":null},"id":"q1"},{"type":"DailyWord","target":1,"progress":0,"completed":false,"label":"Nap szava: „tempted”","params":{"wordId":"en_tempted","wordEn":"tempted","wordHu":"kísértésbe esett"},"id":"q2"}]}},"japanese":{"globalStats":{"totalSessions":7,"totalCorrect":52,"totalWrong":6,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true,"2026-09-29":true,"2026-09-26":true},"recordStreak":4,"lastStudiedTopic":null,"dailyGoal":12,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3},"2026-09-26":{"s":60,"g":0,"k":0,"c":5,"a":5}},"kana":{"items":{"あ":{"c":3,"w":0,"s":3}}},"streakRestores":1,"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 szót","params":{},"id":"q0"},{"type":"StrictPerfect","target":1,"progress":0,"completed":false,"label":"Teljesíts hibátlanul egy 10+ kérdéses kört","params":{},"id":"q1"},{"type":"KanjiPractice","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 kandzsit","params":{"mode":"kanji"},"id":"q2"}]}},"kanji":{"globalStats":{"totalSessions":2,"totalCorrect":16,"totalWrong":2,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":7,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"practiceStreakRule":true},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":20,"progress":0,"completed":false,"label":"Gyakorolj 20 kandzsit","params":{},"id":"q0"},{"type":"PracticeTime","target":900,"progress":0,"completed":false,"label":"Gyakorolj 15 percet","params":{},"id":"q1"},{"type":"WritingPractice","target":5,"progress":0,"completed":false,"label":"Írj le 5 kandzsit vonásonként","params":{},"id":"q2"}]}},"radicals":{"globalStats":{"totalSessions":0,"totalCorrect":0,"totalWrong":0,"sessionHistory":[],"studyDays":{},"recordStreak":0,"lastStudiedTopic":null,"practiceStreakRule":true,"radicalGoal":{"target":"80","date":"2027-03-29"},"dailyGoal":7},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":20,"progress":0,"completed":false,"label":"Gyakorolj 20 radikált","params":{},"id":"q0"},{"type":"Combo5","target":5,"progress":0,"completed":false,"label":"5 helyes válasz egymás után","params":{},"id":"q1"},{"type":"DailyWord","target":1,"progress":0,"completed":false,"label":"Nap szava: „幺”","params":{"wordId":"rad_幺","wordEn":"幺","wordHu":"parányi fonál"},"id":"q2"}]}}}
+bases.0.snap.playlists: {"english":[{"id":"pl_2","name":"Angol lista","wordIds":["en_man_to_dither"]}],"japanese":[{"id":"pl_1","name":"Saját lista","wordIds":["ja_わたし","ja_ハンガリー","jp_man_ぎゅうどん"]}],"kanji":[],"radicals":[]}
+bases.0.snap.updatedAt: "<most>"
+bases.1 kulcsok: epoch,at,snap
+bases.1.epoch: 2
+bases.1.at: "<most>"
+bases.1.snap kulcsok: words,stats,playlists,updatedAt
+bases.1.snap.words kulcsok: english,japanese,kanji,radicals
+bases.1.snap.words.english mezők: id,en,hu,tags,diff,syn,sentence,bookmarked,stats,lessonFocus
+bases.1.snap.words.english mezők: id,en,source,stats,bookmarked,lessonFocus
+bases.1.snap.words.english szó: {"id":"en_assessment","en":"assessment","source":"data_js","stats":{"streak":5,"totalCorrect":7,"totalWrong":1,"lastAttempt":1790000000000,"learnedAt":"2026-09-01","srs":{"s":30.544,"d":4.7,"last":"2026-09-21","due":"2026-10-22","reps":1,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}},"bookmarked":true,"lessonFocus":false}
+bases.1.snap.words.english szó: {"id":"en_man_to_dither","en":"to dither","hu":"habozik","tags":["próba","saját"],"diff":"B2","syn":"to hesitate","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+bases.1.snap.words.english szó: {"id":"en_imp_ad_hoc","en":"ad hoc","hu":"alkalmi","tags":["munka","iroda"],"diff":"C1","syn":"","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+bases.1.snap.words.japanese mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats,lessonFocus
+bases.1.snap.words.japanese mezők: id,en,source,stats,bookmarked,lessonFocus
+bases.1.snap.words.japanese szó: {"id":"ja_わたし","en":"わたし","source":"dekiru","stats":{"streak":6,"totalCorrect":9,"totalWrong":2,"lastAttempt":1790000000000,"learnedAt":"2026-08-20","srs":{"due":"2026-10-20","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}},"bookmarked":false,"lessonFocus":true}
+bases.1.snap.words.japanese szó: {"id":"ja_ハンガリー","en":"ハンガリー","source":"dekiru","stats":{"streak":2,"totalCorrect":3,"totalWrong":1,"lastAttempt":1790000000000,"introducedAt":"2026-09-10"},"bookmarked":true,"lessonFocus":false}
+bases.1.snap.words.japanese szó: {"id":"ja_がくせい","en":"がくせい","source":"dekiru","stats":{"lastAttempt":1790000000000,"totalWrong":0,"totalCorrect":1,"streak":1},"bookmarked":true,"lessonFocus":false}
+bases.1.snap.words.japanese szó: {"id":"ja_せんせい","en":"せんせい","source":"dekiru","stats":{"lastAttempt":1790000000000,"totalWrong":0,"totalCorrect":4,"streak":4},"bookmarked":true,"lessonFocus":false}
+bases.1.snap.words.japanese szó: {"id":"jp_man_てんぷらや","en":"てんぷらや","hu":"tempurás étterem","romaji":"tenpuraya","tags":["próba","saját"],"diff":"N5","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+bases.1.snap.words.japanese szó: {"id":"jp_imp_おこのみやきや","en":"おこのみやきや","hu":"okonomijakis","romaji":"okonomiyakiya","tags":["étel"],"diff":"N3","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+bases.1.snap.words.kanji mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats,lessonFocus
+bases.1.snap.words.kanji mezők: id,en,source,stats,bookmarked,lessonFocus
+bases.1.snap.words.kanji szó: {"id":"kj_日","en":"日","source":"data_js","stats":{"streak":5,"totalCorrect":6,"totalWrong":0,"lastAttempt":1790000000000,"learnedAt":"2026-09-05","srs":{"due":"2026-09-29","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0}},"bookmarked":false,"lessonFocus":false}
+bases.1.snap.words.kanji szó: {"id":"jp_imp_鯖","en":"鯖","hu":"makréla","romaji":"saba","tags":["hal"],"diff":"N5","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+bases.1.snap.words.radicals mezők: id,en,source,stats,bookmarked,lessonFocus
+bases.1.snap.words.radicals szó: {"id":"rad_一","en":"一","source":"data_js","stats":{"streak":3,"totalCorrect":3,"totalWrong":0,"lastAttempt":1790000000000},"bookmarked":false,"lessonFocus":false}
+bases.1.snap.words.radicals szó: {"id":"rad_丨","en":"丨","source":"data_js","stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"bookmarked":false,"lessonFocus":true}
+bases.1.snap.words.radicals szó: {"id":"rad_丶","en":"丶","source":"data_js","stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"bookmarked":true,"lessonFocus":false}
+bases.1.snap.stats: {"english":{"globalStats":{"totalSessions":1,"totalCorrect":8,"totalWrong":1,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":6,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 szót","params":{},"id":"q0"},{"type":"Speed5in30","target":5,"progress":0,"completed":false,"label":"5 helyes válasz 30 mp alatt","params":{"windowStart":null},"id":"q1"},{"type":"DailyWord","target":1,"progress":0,"completed":false,"label":"Nap szava: „tempted”","params":{"wordId":"en_tempted","wordEn":"tempted","wordHu":"kísértésbe esett"},"id":"q2"}]}},"japanese":{"globalStats":{"totalSessions":7,"totalCorrect":52,"totalWrong":6,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true,"2026-09-29":true,"2026-09-26":true},"recordStreak":4,"lastStudiedTopic":null,"dailyGoal":12,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3},"2026-09-26":{"s":60,"g":0,"k":0,"c":5,"a":5}},"kana":{"items":{"あ":{"c":3,"w":0,"s":3}}},"streakRestores":1,"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 szót","params":{},"id":"q0"},{"type":"StrictPerfect","target":1,"progress":0,"completed":false,"label":"Teljesíts hibátlanul egy 10+ kérdéses kört","params":{},"id":"q1"},{"type":"KanjiPractice","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 kandzsit","params":{"mode":"kanji"},"id":"q2"}]}},"kanji":{"globalStats":{"totalSessions":2,"totalCorrect":16,"totalWrong":2,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":7,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"practiceStreakRule":true},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":20,"progress":0,"completed":false,"label":"Gyakorolj 20 kandzsit","params":{},"id":"q0"},{"type":"PracticeTime","target":900,"progress":0,"completed":false,"label":"Gyakorolj 15 percet","params":{},"id":"q1"},{"type":"WritingPractice","target":5,"progress":0,"completed":false,"label":"Írj le 5 kandzsit vonásonként","params":{},"id":"q2"}]}},"radicals":{"globalStats":{"totalSessions":0,"totalCorrect":0,"totalWrong":0,"sessionHistory":[],"studyDays":{},"recordStreak":0,"lastStudiedTopic":null,"practiceStreakRule":true,"radicalGoal":{"target":"80","date":"2027-03-29"},"dailyGoal":7},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":20,"progress":0,"completed":false,"label":"Gyakorolj 20 radikált","params":{},"id":"q0"},{"type":"Combo5","target":5,"progress":0,"completed":false,"label":"5 helyes válasz egymás után","params":{},"id":"q1"},{"type":"DailyWord","target":1,"progress":0,"completed":false,"label":"Nap szava: „幺”","params":{"wordId":"rad_幺","wordEn":"幺","wordHu":"parányi fonál"},"id":"q2"}]}}}
+bases.1.snap.playlists: {"english":[{"id":"pl_2","name":"Angol lista","wordIds":["en_man_to_dither"]}],"japanese":[{"id":"pl_1","name":"Saját lista","wordIds":["ja_わたし","ja_ハンガリー","jp_man_ぎゅうどん"]}],"kanji":[],"radicals":[]}
+bases.1.snap.updatedAt: "<most>"
+pending: []
+[IndexedDB lexi_playlists]
+_cloud: 2
+english: [{"id":"pl_2","name":"Angol lista","wordIds":["en_man_to_dither"]}]
+japanese: [{"id":"pl_1","name":"Saját lista","wordIds":["ja_わたし","ja_ハンガリー","jp_man_ぎゅうどん"]}]
+kanji: []
+radicals: []
+[IndexedDB lexi_stats]
+_cloud: 2
+english: {"globalStats":{"totalSessions":1,"totalCorrect":8,"totalWrong":1,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":6,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 szót","params":{},"id":"q0"},{"type":"Speed5in30","target":5,"progress":0,"completed":false,"label":"5 helyes válasz 30 mp alatt","params":{"windowStart":null},"id":"q1"},{"type":"DailyWord","target":1,"progress":0,"completed":false,"label":"Nap szava: „tempted”","params":{"wordId":"en_tempted","wordEn":"tempted","wordHu":"kísértésbe esett"},"id":"q2"}]}}
+japanese: {"globalStats":{"totalSessions":7,"totalCorrect":52,"totalWrong":6,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true,"2026-09-29":true,"2026-09-26":true},"recordStreak":4,"lastStudiedTopic":null,"dailyGoal":12,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3},"2026-09-26":{"s":60,"g":0,"k":0,"c":5,"a":5}},"kana":{"items":{"あ":{"c":3,"w":0,"s":3}}},"streakRestores":1,"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 szót","params":{},"id":"q0"},{"type":"StrictPerfect","target":1,"progress":0,"completed":false,"label":"Teljesíts hibátlanul egy 10+ kérdéses kört","params":{},"id":"q1"},{"type":"KanjiPractice","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 kandzsit","params":{"mode":"kanji"},"id":"q2"}]}}
+kanji: {"globalStats":{"totalSessions":2,"totalCorrect":16,"totalWrong":2,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":7,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"practiceStreakRule":true},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":20,"progress":0,"completed":false,"label":"Gyakorolj 20 kandzsit","params":{},"id":"q0"},{"type":"PracticeTime","target":900,"progress":0,"completed":false,"label":"Gyakorolj 15 percet","params":{},"id":"q1"},{"type":"WritingPractice","target":5,"progress":0,"completed":false,"label":"Írj le 5 kandzsit vonásonként","params":{},"id":"q2"}]}}
+radicals: {"globalStats":{"totalSessions":0,"totalCorrect":0,"totalWrong":0,"sessionHistory":[],"studyDays":{},"recordStreak":0,"lastStudiedTopic":null,"practiceStreakRule":true,"radicalGoal":{"target":"80","date":"2027-03-29"},"dailyGoal":7},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":20,"progress":0,"completed":false,"label":"Gyakorolj 20 radikált","params":{},"id":"q0"},{"type":"Combo5","target":5,"progress":0,"completed":false,"label":"5 helyes válasz egymás után","params":{},"id":"q1"},{"type":"DailyWord","target":1,"progress":0,"completed":false,"label":"Nap szava: „幺”","params":{"wordId":"rad_幺","wordEn":"幺","wordHu":"parányi fonál"},"id":"q2"}]}}
+[IndexedDB lexi_words]
+_cloud: 2
+english mezők: id,en,hu,tags,diff,syn,sentence,bookmarked,stats,lessonFocus
+english mezők: id,en,hu,tags,diff,syn,sentence,source,bookmarked,stats
+english mezők: id,en,hu,tags,diff,syn,sentence,source,bookmarked,stats,lessonFocus
+english szó: {"id":"en_assessment","en":"assessment","hu":"…","tags":"…","diff":"…","syn":"…","sentence":"…","source":"data_js","bookmarked":true,"stats":{"streak":5,"totalCorrect":7,"totalWrong":1,"lastAttempt":1790000000000,"learnedAt":"2026-09-01","srs":{"s":30.544,"d":4.7,"last":"2026-09-21","due":"2026-10-22","reps":1,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}},"lessonFocus":false}
+english szó: {"id":"en_man_to_dither","en":"to dither","hu":"habozik","tags":["próba","saját"],"diff":"B2","syn":"to hesitate","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+english szó: {"id":"en_imp_ad_hoc","en":"ad hoc","hu":"alkalmi","tags":["munka","iroda"],"diff":"C1","syn":"","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+japanese mezők: id,en,hu,romaji,tags,diff,kanji,lesson,source,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,kanji,source,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,lesson,source,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,lesson,source,sentence,bookmarked,stats,kanji
+japanese mezők: id,en,hu,romaji,tags,diff,lesson,source,sentence,bookmarked,stats,lessonFocus
+japanese mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats,lesson,source
+japanese mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats,lessonFocus
+japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,lessonFocus,stats,lesson
+japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,stats,lesson,lessonFocus
+japanese szó: {"id":"ja_わたし","en":"わたし","hu":"…","romaji":"…","tags":"…","diff":"…","source":"dekiru","sentence":"…","bookmarked":false,"lessonFocus":true,"stats":{"streak":6,"totalCorrect":9,"totalWrong":2,"lastAttempt":1790000000000,"learnedAt":"2026-08-20","srs":{"due":"2026-10-20","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}},"lesson":"…"}
+japanese szó: {"id":"ja_ハンガリー","en":"ハンガリー","hu":"…","romaji":"…","tags":"…","diff":"…","source":"dekiru","sentence":"…","bookmarked":true,"stats":{"streak":2,"totalCorrect":3,"totalWrong":1,"lastAttempt":1790000000000,"introducedAt":"2026-09-10"},"lesson":"…","lessonFocus":false}
+japanese szó: {"id":"ja_がくせい","en":"がくせい","hu":"…","romaji":"…","tags":"…","diff":"…","lesson":"…","source":"dekiru","sentence":"…","bookmarked":true,"stats":{"lastAttempt":1790000000000,"totalWrong":0,"totalCorrect":1,"streak":1},"lessonFocus":false}
+japanese szó: {"id":"ja_せんせい","en":"せんせい","hu":"…","romaji":"…","tags":"…","diff":"…","lesson":"…","source":"dekiru","sentence":"…","bookmarked":true,"stats":{"lastAttempt":1790000000000,"totalWrong":0,"totalCorrect":4,"streak":4},"lessonFocus":false}
+japanese szó: {"id":"jp_man_てんぷらや","en":"てんぷらや","hu":"tempurás étterem","romaji":"tenpuraya","tags":["próba","saját"],"diff":"N5","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+japanese szó: {"id":"jp_imp_おこのみやきや","en":"おこのみやきや","hu":"okonomijakis","romaji":"okonomiyakiya","tags":["étel"],"diff":"N3","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+kanji mezők: id,en,hu,romaji,onyomi,kunyomi,tags,diff,source,sentence,bookmarked,stats,lesson,lessonFocus
+kanji mezők: id,en,hu,romaji,onyomi,kunyomi,tags,lesson,diff,source,sentence,bookmarked,stats
+kanji mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats,lessonFocus
+kanji szó: {"id":"kj_日","en":"日","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","tags":"…","diff":"…","source":"data_js","sentence":"…","bookmarked":false,"stats":{"streak":5,"totalCorrect":6,"totalWrong":0,"lastAttempt":1790000000000,"learnedAt":"2026-09-05","srs":{"due":"2026-09-29","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0}},"lesson":"…","lessonFocus":false}
+kanji szó: {"id":"jp_imp_鯖","en":"鯖","hu":"makréla","romaji":"saba","tags":["hal"],"diff":"N5","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+radicals mezők: id,en,hu,romaji,onyomi,kunyomi,diff,lesson,path,strokes,kangxi,tags,source,sentence,bookmarked,stats
+radicals mezők: id,en,hu,romaji,onyomi,kunyomi,diff,lesson,path,strokes,kangxi,tags,source,sentence,bookmarked,stats,lessonFocus
+radicals szó: {"id":"rad_一","en":"一","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","diff":"…","lesson":"…","path":"…","strokes":"…","kangxi":1,"tags":"…","source":"data_js","sentence":"…","bookmarked":false,"stats":{"streak":3,"totalCorrect":3,"totalWrong":0,"lastAttempt":1790000000000},"lessonFocus":false}
+radicals szó: {"id":"rad_丨","en":"丨","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","diff":"…","lesson":"…","path":"…","strokes":"…","kangxi":2,"tags":"…","source":"data_js","sentence":"…","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":true}
+radicals szó: {"id":"rad_丶","en":"丶","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","diff":"…","lesson":"…","path":"…","strokes":"…","kangxi":3,"tags":"…","source":"data_js","sentence":"…","bookmarked":true,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+[felhő users/u1/data/v2_japanese_w7]
+lang: "japanese"
+kind: "words"
+words mezők: id,en,source,stats,bookmarked,lessonFocus
+words szó: {"id":"ja_がくせい","en":"がくせい","source":"dekiru","stats":{"lastAttempt":1790000000000,"totalWrong":0,"totalCorrect":1,"streak":1},"bookmarked":true,"lessonFocus":false}
+[felhő users/u1/data/v2_kanji_w0]
+lang: "kanji"
+kind: "words"
+words mezők: id,en,source,stats,bookmarked,lessonFocus
+words szó: {"id":"kj_日","en":"日","source":"data_js","stats":{"streak":5,"totalCorrect":6,"totalWrong":0,"lastAttempt":1790000000000,"learnedAt":"2026-09-05","srs":{"due":"2026-09-29","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0}},"bookmarked":false,"lessonFocus":false}
+[felhő users/u1/data/v2_manifest]
+version: 2
+merge: 1
+updatedAt: "<most>"
+parts: ["v2_english_meta","v2_english_w0","v2_english_w1","v2_english_w2","v2_english_w3","v2_english_w4","v2_english_w5","v2_english_w6","v2_english_w7","v2_japanese_meta","v2_japanese_w0","v2_japanese_w1","v2_japanese_w2","v2_japanese_w3","v2_japanese_w4","v2_japanese_w5","v2_japanese_w6","v2_japanese_w7","v2_kanji_meta","v2_kanji_w0","v2_kanji_w1","v2_kanji_w2","v2_kanji_w3","v2_kanji_w4","v2_kanji_w5","v2_kanji_w6","v2_kanji_w7","v2_radicals_meta","v2_radicals_w0","v2_radicals_w1","v2_radicals_w2","v2_radicals_w3","v2_radicals_w4","v2_radicals_w5","v2_radicals_w6","v2_radicals_w7"]
+writers: {"<jel1>":"<most>","telefon":"<most>"}
+serverUpdatedAt: {"__serverTimestamp":true}
+=== 8. biztonsági mentés
+[fajl]
+_format: "lexilearn_v10_5"
+words kulcsok: english,japanese,kanji,radicals
+words.english mezők: id,en,hu,tags,diff,syn,sentence,bookmarked,stats,lessonFocus
+words.english mezők: id,en,hu,tags,diff,syn,sentence,source,bookmarked,stats
+words.english mezők: id,en,hu,tags,diff,syn,sentence,source,bookmarked,stats,lessonFocus
+words.english szó: {"id":"en_assessment","en":"assessment","hu":"…","tags":"…","diff":"…","syn":"…","sentence":"…","source":"data_js","bookmarked":true,"stats":{"streak":5,"totalCorrect":7,"totalWrong":1,"lastAttempt":1790000000000,"learnedAt":"2026-09-01","srs":{"s":30.544,"d":4.7,"last":"2026-09-21","due":"2026-10-22","reps":1,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}},"lessonFocus":false}
+words.english szó: {"id":"en_man_to_dither","en":"to dither","hu":"habozik","tags":["próba","saját"],"diff":"B2","syn":"to hesitate","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+words.english szó: {"id":"en_imp_ad_hoc","en":"ad hoc","hu":"alkalmi","tags":["munka","iroda"],"diff":"C1","syn":"","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+words.japanese mezők: id,en,hu,romaji,tags,diff,kanji,lesson,source,sentence,bookmarked,stats
+words.japanese mezők: id,en,hu,romaji,tags,diff,kanji,source,sentence,bookmarked,stats
+words.japanese mezők: id,en,hu,romaji,tags,diff,lesson,source,sentence,bookmarked,stats
+words.japanese mezők: id,en,hu,romaji,tags,diff,lesson,source,sentence,bookmarked,stats,kanji
+words.japanese mezők: id,en,hu,romaji,tags,diff,lesson,source,sentence,bookmarked,stats,lessonFocus
+words.japanese mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats,lesson,source
+words.japanese mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats,lessonFocus
+words.japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,lessonFocus,stats,lesson
+words.japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,stats
+words.japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,stats,lesson,lessonFocus
+words.japanese szó: {"id":"ja_わたし","en":"わたし","hu":"…","romaji":"…","tags":"…","diff":"…","source":"dekiru","sentence":"…","bookmarked":false,"lessonFocus":true,"stats":{"streak":6,"totalCorrect":9,"totalWrong":2,"lastAttempt":1790000000000,"learnedAt":"2026-08-20","srs":{"due":"2026-10-20","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}},"lesson":"…"}
+words.japanese szó: {"id":"ja_ハンガリー","en":"ハンガリー","hu":"…","romaji":"…","tags":"…","diff":"…","source":"dekiru","sentence":"…","bookmarked":true,"stats":{"streak":2,"totalCorrect":3,"totalWrong":1,"lastAttempt":1790000000000,"introducedAt":"2026-09-10"},"lesson":"…","lessonFocus":false}
+words.japanese szó: {"id":"ja_がくせい","en":"がくせい","hu":"…","romaji":"…","tags":"…","diff":"…","lesson":"…","source":"dekiru","sentence":"…","bookmarked":true,"stats":{"lastAttempt":1790000000000,"totalWrong":0,"totalCorrect":1,"streak":1},"lessonFocus":false}
+words.japanese szó: {"id":"ja_せんせい","en":"せんせい","hu":"…","romaji":"…","tags":"…","diff":"…","lesson":"…","source":"dekiru","sentence":"…","bookmarked":true,"stats":{"lastAttempt":1790000000000,"totalWrong":0,"totalCorrect":4,"streak":4},"lessonFocus":false}
+words.japanese szó: {"id":"jp_man_てんぷらや","en":"てんぷらや","hu":"tempurás étterem","romaji":"tenpuraya","tags":["próba","saját"],"diff":"N5","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+words.japanese szó: {"id":"jp_imp_おこのみやきや","en":"おこのみやきや","hu":"okonomijakis","romaji":"okonomiyakiya","tags":["étel"],"diff":"N3","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+words.kanji mezők: id,en,hu,romaji,onyomi,kunyomi,tags,diff,source,sentence,bookmarked,stats,lesson,lessonFocus
+words.kanji mezők: id,en,hu,romaji,onyomi,kunyomi,tags,lesson,diff,source,sentence,bookmarked,stats
+words.kanji mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats,lessonFocus
+words.kanji szó: {"id":"kj_日","en":"日","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","tags":"…","diff":"…","source":"data_js","sentence":"…","bookmarked":false,"stats":{"streak":5,"totalCorrect":6,"totalWrong":0,"lastAttempt":1790000000000,"learnedAt":"2026-09-05","srs":{"due":"2026-09-29","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0}},"lesson":"…","lessonFocus":false}
+words.kanji szó: {"id":"jp_imp_鯖","en":"鯖","hu":"makréla","romaji":"saba","tags":["hal"],"diff":"N5","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+words.radicals mezők: id,en,hu,romaji,onyomi,kunyomi,diff,lesson,path,strokes,kangxi,tags,source,sentence,bookmarked,stats
+words.radicals mezők: id,en,hu,romaji,onyomi,kunyomi,diff,lesson,path,strokes,kangxi,tags,source,sentence,bookmarked,stats,lessonFocus
+words.radicals szó: {"id":"rad_一","en":"一","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","diff":"…","lesson":"…","path":"…","strokes":"…","kangxi":1,"tags":"…","source":"data_js","sentence":"…","bookmarked":false,"stats":{"streak":3,"totalCorrect":3,"totalWrong":0,"lastAttempt":1790000000000},"lessonFocus":false}
+words.radicals szó: {"id":"rad_丨","en":"丨","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","diff":"…","lesson":"…","path":"…","strokes":"…","kangxi":2,"tags":"…","source":"data_js","sentence":"…","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":true}
+words.radicals szó: {"id":"rad_丶","en":"丶","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","diff":"…","lesson":"…","path":"…","strokes":"…","kangxi":3,"tags":"…","source":"data_js","sentence":"…","bookmarked":true,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+stats: {"english":{"globalStats":{"totalSessions":1,"totalCorrect":8,"totalWrong":1,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":6,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 szót","params":{},"id":"q0"},{"type":"Speed5in30","target":5,"progress":0,"completed":false,"label":"5 helyes válasz 30 mp alatt","params":{"windowStart":null},"id":"q1"},{"type":"DailyWord","target":1,"progress":0,"completed":false,"label":"Nap szava: „tempted”","params":{"wordId":"en_tempted","wordEn":"tempted","wordHu":"kísértésbe esett"},"id":"q2"}]}},"japanese":{"globalStats":{"totalSessions":7,"totalCorrect":52,"totalWrong":6,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true,"2026-09-29":true,"2026-09-26":true},"recordStreak":4,"lastStudiedTopic":null,"dailyGoal":12,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3},"2026-09-26":{"s":60,"g":0,"k":0,"c":5,"a":5}},"kana":{"items":{"あ":{"c":3,"w":0,"s":3}}},"streakRestores":1,"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 szót","params":{},"id":"q0"},{"type":"StrictPerfect","target":1,"progress":0,"completed":false,"label":"Teljesíts hibátlanul egy 10+ kérdéses kört","params":{},"id":"q1"},{"type":"KanjiPractice","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 kandzsit","params":{"mode":"kanji"},"id":"q2"}]}},"kanji":{"globalStats":{"totalSessions":2,"totalCorrect":16,"totalWrong":2,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":7,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"practiceStreakRule":true},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":20,"progress":0,"completed":false,"label":"Gyakorolj 20 kandzsit","params":{},"id":"q0"},{"type":"PracticeTime","target":900,"progress":0,"completed":false,"label":"Gyakorolj 15 percet","params":{},"id":"q1"},{"type":"WritingPractice","target":5,"progress":0,"completed":false,"label":"Írj le 5 kandzsit vonásonként","params":{},"id":"q2"}]}},"radicals":{"globalStats":{"totalSessions":0,"totalCorrect":0,"totalWrong":0,"sessionHistory":[],"studyDays":{},"recordStreak":0,"lastStudiedTopic":null,"practiceStreakRule":true,"radicalGoal":{"target":"80","date":"2027-03-29"},"dailyGoal":7},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":20,"progress":0,"completed":false,"label":"Gyakorolj 20 radikált","params":{},"id":"q0"},{"type":"Combo5","target":5,"progress":0,"completed":false,"label":"5 helyes válasz egymás után","params":{},"id":"q1"},{"type":"DailyWord","target":1,"progress":0,"completed":false,"label":"Nap szava: „幺”","params":{"wordId":"rad_幺","wordEn":"幺","wordHu":"parányi fonál"},"id":"q2"}]}}}
+playlists: {"english":[{"id":"pl_2","name":"Angol lista","wordIds":["en_man_to_dither"]}],"japanese":[{"id":"pl_1","name":"Saját lista","wordIds":["ja_わたし","ja_ハンガリー","jp_man_ぎゅうどん"]}],"kanji":[],"radicals":[]}
+settings: {"lastMode":"kana","lastArea":{"english":"english","japanese":"kana"},"theme":"light","uiVersion":13,"english":{"direction":"hu-en","filters":{"search":"","tags":[],"diff":["B2"],"lesson":"all","status":"all","day":"all","sort":"az","list":"all"},"selectedIds":["en_assessment"],"practiceOptions":{"type":"hardcore","count":10,"order":"az"}},"japanese":{"direction":"en-hu","filters":{"search":"ta","tags":["ország"],"diff":["N5","N3"],"lesson":["3","4"],"status":"all","day":"all","sort":"az","list":"all"},"selectedIds":["ja_わたし"],"practiceOptions":{"type":"classic","count":20,"order":"random","kana":{"group":"base"}}},"kanji":{"direction":"en-hu","filters":{"search":"","tags":[],"diff":[],"lesson":"all","status":"learned","day":"all","sort":"az","list":"all"},"selectedIds":[],"practiceOptions":{"type":"classic","count":20,"order":"random"}},"radicals":{"direction":"en-hu","filters":{"search":"","tags":[],"diff":[],"lesson":"all","status":"all","day":"all","sort":"az","list":"all"},"selectedIds":[],"practiceOptions":{"type":"classic","count":20,"order":"random"}}}
+[visszaolvasva]
+words kulcsok: english,japanese,kanji,radicals
+words.english mezők: id,en,hu,tags,diff,syn,sentence,bookmarked,lessonFocus,stats
+words.english mezők: id,en,hu,tags,diff,syn,sentence,source,bookmarked,lessonFocus,stats
+words.english mezők: id,en,hu,tags,diff,syn,sentence,source,bookmarked,stats
+words.english szó: {"id":"en_assessment","en":"assessment","hu":"…","tags":"…","diff":"…","syn":"…","sentence":"…","source":"data_js","bookmarked":true,"lessonFocus":false,"stats":{"streak":5,"totalCorrect":7,"totalWrong":1,"lastAttempt":1790000000000,"learnedAt":"2026-09-01","srs":{"s":30.544,"d":4.7,"last":"2026-09-21","due":"2026-10-22","reps":1,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}}}
+words.english szó: {"id":"en_man_to_dither","en":"to dither","hu":"habozik","tags":["próba","saját"],"diff":"B2","syn":"to hesitate","sentence":"","bookmarked":false,"lessonFocus":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+words.english szó: {"id":"en_imp_ad_hoc","en":"ad hoc","hu":"alkalmi","tags":["munka","iroda"],"diff":"C1","syn":"","sentence":"","bookmarked":false,"lessonFocus":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+words.japanese mezők: id,en,hu,romaji,tags,diff,kanji,lesson,source,sentence,bookmarked,stats
+words.japanese mezők: id,en,hu,romaji,tags,diff,kanji,source,sentence,bookmarked,stats
+words.japanese mezők: id,en,hu,romaji,tags,diff,lesson,source,sentence,bookmarked,kanji,stats
+words.japanese mezők: id,en,hu,romaji,tags,diff,lesson,source,sentence,bookmarked,lessonFocus,stats
+words.japanese mezők: id,en,hu,romaji,tags,diff,lesson,source,sentence,bookmarked,stats
+words.japanese mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,lesson,source,stats
+words.japanese mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,lessonFocus,stats
+words.japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,lesson,lessonFocus,stats
+words.japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,lessonFocus,lesson,stats
+words.japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,stats
+words.japanese szó: {"id":"ja_わたし","en":"わたし","hu":"…","romaji":"…","tags":"…","diff":"…","source":"dekiru","sentence":"…","bookmarked":false,"lessonFocus":true,"lesson":"…","stats":{"streak":6,"totalCorrect":9,"totalWrong":2,"lastAttempt":1790000000000,"learnedAt":"2026-08-20","srs":{"due":"2026-10-20","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}}}
+words.japanese szó: {"id":"ja_ハンガリー","en":"ハンガリー","hu":"…","romaji":"…","tags":"…","diff":"…","source":"dekiru","sentence":"…","bookmarked":true,"lesson":"…","lessonFocus":false,"stats":{"streak":2,"totalCorrect":3,"totalWrong":1,"lastAttempt":1790000000000,"introducedAt":"2026-09-10"}}
+words.japanese szó: {"id":"ja_がくせい","en":"がくせい","hu":"…","romaji":"…","tags":"…","diff":"…","lesson":"…","source":"dekiru","sentence":"…","bookmarked":true,"lessonFocus":false,"stats":{"lastAttempt":1790000000000,"totalWrong":0,"totalCorrect":1,"streak":1}}
+words.japanese szó: {"id":"ja_せんせい","en":"せんせい","hu":"…","romaji":"…","tags":"…","diff":"…","lesson":"…","source":"dekiru","sentence":"…","bookmarked":true,"lessonFocus":false,"stats":{"lastAttempt":1790000000000,"totalWrong":0,"totalCorrect":4,"streak":4}}
+words.japanese szó: {"id":"jp_man_てんぷらや","en":"てんぷらや","hu":"tempurás étterem","romaji":"tenpuraya","tags":["próba","saját"],"diff":"N5","sentence":"","bookmarked":false,"lessonFocus":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+words.japanese szó: {"id":"jp_imp_おこのみやきや","en":"おこのみやきや","hu":"okonomijakis","romaji":"okonomiyakiya","tags":["étel"],"diff":"N3","sentence":"","bookmarked":false,"lessonFocus":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+words.kanji mezők: id,en,hu,romaji,onyomi,kunyomi,tags,diff,source,sentence,bookmarked,lesson,lessonFocus,stats
+words.kanji mezők: id,en,hu,romaji,onyomi,kunyomi,tags,lesson,diff,source,sentence,bookmarked,stats
+words.kanji mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,lessonFocus,stats
+words.kanji szó: {"id":"kj_日","en":"日","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","tags":"…","diff":"…","source":"data_js","sentence":"…","bookmarked":false,"lesson":"…","lessonFocus":false,"stats":{"streak":5,"totalCorrect":6,"totalWrong":0,"lastAttempt":1790000000000,"learnedAt":"2026-09-05","srs":{"due":"2026-09-29","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0}}}
+words.kanji szó: {"id":"jp_imp_鯖","en":"鯖","hu":"makréla","romaji":"saba","tags":["hal"],"diff":"N5","sentence":"","bookmarked":false,"lessonFocus":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+words.radicals mezők: id,en,hu,romaji,onyomi,kunyomi,diff,lesson,path,strokes,kangxi,tags,source,sentence,bookmarked,lessonFocus,stats
+words.radicals mezők: id,en,hu,romaji,onyomi,kunyomi,diff,lesson,path,strokes,kangxi,tags,source,sentence,bookmarked,stats
+words.radicals szó: {"id":"rad_一","en":"一","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","diff":"…","lesson":"…","path":"…","strokes":"…","kangxi":1,"tags":"…","source":"data_js","sentence":"…","bookmarked":false,"lessonFocus":false,"stats":{"streak":3,"totalCorrect":3,"totalWrong":0,"lastAttempt":1790000000000}}
+words.radicals szó: {"id":"rad_丨","en":"丨","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","diff":"…","lesson":"…","path":"…","strokes":"…","kangxi":2,"tags":"…","source":"data_js","sentence":"…","bookmarked":false,"lessonFocus":true,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+words.radicals szó: {"id":"rad_丶","en":"丶","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","diff":"…","lesson":"…","path":"…","strokes":"…","kangxi":3,"tags":"…","source":"data_js","sentence":"…","bookmarked":true,"lessonFocus":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+stats: {"english":{"globalStats":{"totalSessions":1,"totalCorrect":8,"totalWrong":1,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":6,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 szót","params":{},"id":"q0"},{"type":"Speed5in30","target":5,"progress":0,"completed":false,"label":"5 helyes válasz 30 mp alatt","params":{"windowStart":null},"id":"q1"},{"type":"DailyWord","target":1,"progress":0,"completed":false,"label":"Nap szava: „tempted”","params":{"wordId":"en_tempted","wordEn":"tempted","wordHu":"kísértésbe esett"},"id":"q2"}]}},"japanese":{"globalStats":{"totalSessions":7,"totalCorrect":52,"totalWrong":6,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true,"2026-09-29":true,"2026-09-26":true},"recordStreak":4,"lastStudiedTopic":null,"dailyGoal":12,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3},"2026-09-26":{"s":60,"g":0,"k":0,"c":5,"a":5}},"kana":{"items":{"あ":{"c":3,"w":0,"s":3}}},"streakRestores":1,"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 szót","params":{},"id":"q0"},{"type":"StrictPerfect","target":1,"progress":0,"completed":false,"label":"Teljesíts hibátlanul egy 10+ kérdéses kört","params":{},"id":"q1"},{"type":"KanjiPractice","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 kandzsit","params":{"mode":"kanji"},"id":"q2"}]}},"kanji":{"globalStats":{"totalSessions":2,"totalCorrect":16,"totalWrong":2,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":7,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"practiceStreakRule":true},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":20,"progress":0,"completed":false,"label":"Gyakorolj 20 kandzsit","params":{},"id":"q0"},{"type":"PracticeTime","target":900,"progress":0,"completed":false,"label":"Gyakorolj 15 percet","params":{},"id":"q1"},{"type":"WritingPractice","target":5,"progress":0,"completed":false,"label":"Írj le 5 kandzsit vonásonként","params":{},"id":"q2"}]}},"radicals":{"globalStats":{"totalSessions":0,"totalCorrect":0,"totalWrong":0,"sessionHistory":[],"studyDays":{},"recordStreak":0,"lastStudiedTopic":null,"practiceStreakRule":true,"radicalGoal":{"target":"80","date":"2027-03-29"},"dailyGoal":7},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":20,"progress":0,"completed":false,"label":"Gyakorolj 20 radikált","params":{},"id":"q0"},{"type":"Combo5","target":5,"progress":0,"completed":false,"label":"5 helyes válasz egymás után","params":{},"id":"q1"},{"type":"DailyWord","target":1,"progress":0,"completed":false,"label":"Nap szava: „幺”","params":{"wordId":"rad_幺","wordEn":"幺","wordHu":"parányi fonál"},"id":"q2"}]}}}
+playlists: {"english":[{"id":"pl_2","name":"Angol lista","wordIds":["en_man_to_dither"]}],"japanese":[{"id":"pl_1","name":"Saját lista","wordIds":["ja_わたし","ja_ハンガリー","jp_man_ぎゅうどん"]}],"kanji":[],"radicals":[]}
+settings: {"lastMode":"kana","lastArea":{"english":"english","japanese":"kana"},"theme":"light","uiVersion":13,"english":{"direction":"hu-en","filters":{"search":"","tags":[],"diff":["B2"],"lesson":"all","status":"all","day":"all","sort":"az","list":"all"},"selectedIds":["en_assessment"],"practiceOptions":{"type":"hardcore","count":10,"order":"az"}},"japanese":{"direction":"en-hu","filters":{"search":"ta","tags":["ország"],"diff":["N5","N3"],"lesson":["3","4"],"status":"all","day":"all","sort":"az","list":"all"},"selectedIds":["ja_わたし"],"practiceOptions":{"type":"classic","count":20,"order":"random","kana":{"group":"base"}}},"kanji":{"direction":"en-hu","filters":{"search":"","tags":[],"diff":[],"lesson":"all","status":"learned","day":"all","sort":"az","list":"all"},"selectedIds":[],"practiceOptions":{"type":"classic","count":20,"order":"random"}},"radicals":{"direction":"en-hu","filters":{"search":"","tags":[],"diff":[],"lesson":"all","status":"all","day":"all","sort":"az","list":"all"},"selectedIds":[],"practiceOptions":{"type":"classic","count":20,"order":"random"}}}
+[kimaradt]
+0
+[formatum]
+split
+=== 9. visszaállítva
+[IndexedDB lexi_playlists]
+english: [{"id":"pl_2","name":"Angol lista","wordIds":["en_man_to_dither"]}]
+japanese: [{"id":"pl_1","name":"Saját lista","wordIds":["ja_わたし","ja_ハンガリー","jp_man_ぎゅうどん"]}]
+kanji: []
+radicals: []
+[IndexedDB lexi_shared]
+words kulcsok: english,japanese,kanji,radicals
+words.english mezők: id,en,hu,tags,diff,syn,sentence,bookmarked,lessonFocus,stats
+words.english mezők: id,en,source,stats,bookmarked,lessonFocus
+words.english szó: {"id":"en_assessment","en":"assessment","source":"data_js","stats":{"streak":5,"totalCorrect":7,"totalWrong":1,"lastAttempt":1790000000000,"learnedAt":"2026-09-01","srs":{"s":30.544,"d":4.7,"last":"2026-09-21","due":"2026-10-22","reps":1,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}},"bookmarked":true,"lessonFocus":false}
+words.english szó: {"id":"en_man_to_dither","en":"to dither","hu":"habozik","tags":["próba","saját"],"diff":"B2","syn":"to hesitate","sentence":"","bookmarked":false,"lessonFocus":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+words.english szó: {"id":"en_imp_ad_hoc","en":"ad hoc","hu":"alkalmi","tags":["munka","iroda"],"diff":"C1","syn":"","sentence":"","bookmarked":false,"lessonFocus":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+words.japanese mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,lessonFocus,stats
+words.japanese mezők: id,en,source,stats,bookmarked,lessonFocus
+words.japanese szó: {"id":"ja_わたし","en":"わたし","source":"dekiru","stats":{"streak":6,"totalCorrect":9,"totalWrong":2,"lastAttempt":1790000000000,"learnedAt":"2026-08-20","srs":{"due":"2026-10-20","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}},"bookmarked":false,"lessonFocus":true}
+words.japanese szó: {"id":"ja_ハンガリー","en":"ハンガリー","source":"dekiru","stats":{"streak":2,"totalCorrect":3,"totalWrong":1,"lastAttempt":1790000000000,"introducedAt":"2026-09-10"},"bookmarked":true,"lessonFocus":false}
+words.japanese szó: {"id":"ja_がくせい","en":"がくせい","source":"dekiru","stats":{"lastAttempt":1790000000000,"totalWrong":0,"totalCorrect":1,"streak":1},"bookmarked":true,"lessonFocus":false}
+words.japanese szó: {"id":"ja_せんせい","en":"せんせい","source":"dekiru","stats":{"lastAttempt":1790000000000,"totalWrong":0,"totalCorrect":4,"streak":4},"bookmarked":true,"lessonFocus":false}
+words.japanese szó: {"id":"jp_man_てんぷらや","en":"てんぷらや","hu":"tempurás étterem","romaji":"tenpuraya","tags":["próba","saját"],"diff":"N5","sentence":"","bookmarked":false,"lessonFocus":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+words.japanese szó: {"id":"jp_imp_おこのみやきや","en":"おこのみやきや","hu":"okonomijakis","romaji":"okonomiyakiya","tags":["étel"],"diff":"N3","sentence":"","bookmarked":false,"lessonFocus":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+words.kanji mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,lessonFocus,stats
+words.kanji mezők: id,en,source,stats,bookmarked,lessonFocus
+words.kanji szó: {"id":"kj_日","en":"日","source":"data_js","stats":{"streak":5,"totalCorrect":6,"totalWrong":0,"lastAttempt":1790000000000,"learnedAt":"2026-09-05","srs":{"due":"2026-09-29","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0}},"bookmarked":false,"lessonFocus":false}
+words.kanji szó: {"id":"jp_imp_鯖","en":"鯖","hu":"makréla","romaji":"saba","tags":["hal"],"diff":"N5","sentence":"","bookmarked":false,"lessonFocus":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+words.radicals mezők: id,en,source,stats,bookmarked,lessonFocus
+words.radicals szó: {"id":"rad_一","en":"一","source":"data_js","stats":{"streak":3,"totalCorrect":3,"totalWrong":0,"lastAttempt":1790000000000},"bookmarked":false,"lessonFocus":false}
+words.radicals szó: {"id":"rad_丨","en":"丨","source":"data_js","stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"bookmarked":false,"lessonFocus":true}
+words.radicals szó: {"id":"rad_丶","en":"丶","source":"data_js","stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"bookmarked":true,"lessonFocus":false}
+stats: {"english":{"globalStats":{"totalSessions":1,"totalCorrect":8,"totalWrong":1,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":6,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 szót","params":{},"id":"q0"},{"type":"Speed5in30","target":5,"progress":0,"completed":false,"label":"5 helyes válasz 30 mp alatt","params":{"windowStart":null},"id":"q1"},{"type":"DailyWord","target":1,"progress":0,"completed":false,"label":"Nap szava: „tempted”","params":{"wordId":"en_tempted","wordEn":"tempted","wordHu":"kísértésbe esett"},"id":"q2"}]}},"japanese":{"globalStats":{"totalSessions":7,"totalCorrect":52,"totalWrong":6,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true,"2026-09-29":true,"2026-09-26":true},"recordStreak":4,"lastStudiedTopic":null,"dailyGoal":12,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3},"2026-09-26":{"s":60,"g":0,"k":0,"c":5,"a":5}},"kana":{"items":{"あ":{"c":3,"w":0,"s":3}}},"streakRestores":1,"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 szót","params":{},"id":"q0"},{"type":"StrictPerfect","target":1,"progress":0,"completed":false,"label":"Teljesíts hibátlanul egy 10+ kérdéses kört","params":{},"id":"q1"},{"type":"KanjiPractice","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 kandzsit","params":{"mode":"kanji"},"id":"q2"}]}},"kanji":{"globalStats":{"totalSessions":2,"totalCorrect":16,"totalWrong":2,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":7,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"practiceStreakRule":true},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":20,"progress":0,"completed":false,"label":"Gyakorolj 20 kandzsit","params":{},"id":"q0"},{"type":"PracticeTime","target":900,"progress":0,"completed":false,"label":"Gyakorolj 15 percet","params":{},"id":"q1"},{"type":"WritingPractice","target":5,"progress":0,"completed":false,"label":"Írj le 5 kandzsit vonásonként","params":{},"id":"q2"}]}},"radicals":{"globalStats":{"totalSessions":0,"totalCorrect":0,"totalWrong":0,"sessionHistory":[],"studyDays":{},"recordStreak":0,"lastStudiedTopic":null,"practiceStreakRule":true,"radicalGoal":{"target":"80","date":"2027-03-29"},"dailyGoal":7},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":20,"progress":0,"completed":false,"label":"Gyakorolj 20 radikált","params":{},"id":"q0"},{"type":"Combo5","target":5,"progress":0,"completed":false,"label":"5 helyes válasz egymás után","params":{},"id":"q1"},{"type":"DailyWord","target":1,"progress":0,"completed":false,"label":"Nap szava: „幺”","params":{"wordId":"rad_幺","wordEn":"幺","wordHu":"parányi fonál"},"id":"q2"}]}}}
+backup: true
+[IndexedDB lexi_stats]
+english: {"globalStats":{"totalSessions":1,"totalCorrect":8,"totalWrong":1,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":6,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 szót","params":{},"id":"q0"},{"type":"Speed5in30","target":5,"progress":0,"completed":false,"label":"5 helyes válasz 30 mp alatt","params":{"windowStart":null},"id":"q1"},{"type":"DailyWord","target":1,"progress":0,"completed":false,"label":"Nap szava: „tempted”","params":{"wordId":"en_tempted","wordEn":"tempted","wordHu":"kísértésbe esett"},"id":"q2"}]}}
+japanese: {"globalStats":{"totalSessions":7,"totalCorrect":52,"totalWrong":6,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true,"2026-09-29":true,"2026-09-26":true},"recordStreak":4,"lastStudiedTopic":null,"dailyGoal":12,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3},"2026-09-26":{"s":60,"g":0,"k":0,"c":5,"a":5}},"kana":{"items":{"あ":{"c":3,"w":0,"s":3}}},"streakRestores":1,"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 szót","params":{},"id":"q0"},{"type":"StrictPerfect","target":1,"progress":0,"completed":false,"label":"Teljesíts hibátlanul egy 10+ kérdéses kört","params":{},"id":"q1"},{"type":"KanjiPractice","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 kandzsit","params":{"mode":"kanji"},"id":"q2"}]}}
+kanji: {"globalStats":{"totalSessions":2,"totalCorrect":16,"totalWrong":2,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":7,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"practiceStreakRule":true},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":20,"progress":0,"completed":false,"label":"Gyakorolj 20 kandzsit","params":{},"id":"q0"},{"type":"PracticeTime","target":900,"progress":0,"completed":false,"label":"Gyakorolj 15 percet","params":{},"id":"q1"},{"type":"WritingPractice","target":5,"progress":0,"completed":false,"label":"Írj le 5 kandzsit vonásonként","params":{},"id":"q2"}]}}
+radicals: {"globalStats":{"totalSessions":0,"totalCorrect":0,"totalWrong":0,"sessionHistory":[],"studyDays":{},"recordStreak":0,"lastStudiedTopic":null,"practiceStreakRule":true,"radicalGoal":{"target":"80","date":"2027-03-29"},"dailyGoal":7},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":20,"progress":0,"completed":false,"label":"Gyakorolj 20 radikált","params":{},"id":"q0"},{"type":"Combo5","target":5,"progress":0,"completed":false,"label":"5 helyes válasz egymás után","params":{},"id":"q1"},{"type":"DailyWord","target":1,"progress":0,"completed":false,"label":"Nap szava: „幺”","params":{"wordId":"rad_幺","wordEn":"幺","wordHu":"parányi fonál"},"id":"q2"}]}}
+[IndexedDB lexi_words]
+english mezők: id,en,hu,tags,diff,syn,sentence,bookmarked,lessonFocus,stats
+english mezők: id,en,hu,tags,diff,syn,sentence,source,bookmarked,lessonFocus,stats
+english mezők: id,en,hu,tags,diff,syn,sentence,source,bookmarked,stats
+english szó: {"id":"en_assessment","en":"assessment","hu":"…","tags":"…","diff":"…","syn":"…","sentence":"…","source":"data_js","bookmarked":true,"lessonFocus":false,"stats":{"streak":5,"totalCorrect":7,"totalWrong":1,"lastAttempt":1790000000000,"learnedAt":"2026-09-01","srs":{"s":30.544,"d":4.7,"last":"2026-09-21","due":"2026-10-22","reps":1,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}}}
+english szó: {"id":"en_man_to_dither","en":"to dither","hu":"habozik","tags":["próba","saját"],"diff":"B2","syn":"to hesitate","sentence":"","bookmarked":false,"lessonFocus":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+english szó: {"id":"en_imp_ad_hoc","en":"ad hoc","hu":"alkalmi","tags":["munka","iroda"],"diff":"C1","syn":"","sentence":"","bookmarked":false,"lessonFocus":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+japanese mezők: id,en,hu,romaji,tags,diff,kanji,lesson,source,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,kanji,source,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,lesson,source,sentence,bookmarked,kanji,stats
+japanese mezők: id,en,hu,romaji,tags,diff,lesson,source,sentence,bookmarked,lessonFocus,stats
+japanese mezők: id,en,hu,romaji,tags,diff,lesson,source,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,lesson,source,stats
+japanese mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,lessonFocus,stats
+japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,lesson,lessonFocus,stats
+japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,lessonFocus,lesson,stats
+japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,stats
+japanese szó: {"id":"ja_わたし","en":"わたし","hu":"…","romaji":"…","tags":"…","diff":"…","source":"dekiru","sentence":"…","bookmarked":false,"lessonFocus":true,"lesson":"…","stats":{"streak":6,"totalCorrect":9,"totalWrong":2,"lastAttempt":1790000000000,"learnedAt":"2026-08-20","srs":{"due":"2026-10-20","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}}}
+japanese szó: {"id":"ja_ハンガリー","en":"ハンガリー","hu":"…","romaji":"…","tags":"…","diff":"…","source":"dekiru","sentence":"…","bookmarked":true,"lesson":"…","lessonFocus":false,"stats":{"streak":2,"totalCorrect":3,"totalWrong":1,"lastAttempt":1790000000000,"introducedAt":"2026-09-10"}}
+japanese szó: {"id":"ja_がくせい","en":"がくせい","hu":"…","romaji":"…","tags":"…","diff":"…","lesson":"…","source":"dekiru","sentence":"…","bookmarked":true,"lessonFocus":false,"stats":{"lastAttempt":1790000000000,"totalWrong":0,"totalCorrect":1,"streak":1}}
+japanese szó: {"id":"ja_せんせい","en":"せんせい","hu":"…","romaji":"…","tags":"…","diff":"…","lesson":"…","source":"dekiru","sentence":"…","bookmarked":true,"lessonFocus":false,"stats":{"lastAttempt":1790000000000,"totalWrong":0,"totalCorrect":4,"streak":4}}
+japanese szó: {"id":"jp_man_てんぷらや","en":"てんぷらや","hu":"tempurás étterem","romaji":"tenpuraya","tags":["próba","saját"],"diff":"N5","sentence":"","bookmarked":false,"lessonFocus":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+japanese szó: {"id":"jp_imp_おこのみやきや","en":"おこのみやきや","hu":"okonomijakis","romaji":"okonomiyakiya","tags":["étel"],"diff":"N3","sentence":"","bookmarked":false,"lessonFocus":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+kanji mezők: id,en,hu,romaji,onyomi,kunyomi,tags,diff,source,sentence,bookmarked,lesson,lessonFocus,stats
+kanji mezők: id,en,hu,romaji,onyomi,kunyomi,tags,lesson,diff,source,sentence,bookmarked,stats
+kanji mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,lessonFocus,stats
+kanji szó: {"id":"kj_日","en":"日","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","tags":"…","diff":"…","source":"data_js","sentence":"…","bookmarked":false,"lesson":"…","lessonFocus":false,"stats":{"streak":5,"totalCorrect":6,"totalWrong":0,"lastAttempt":1790000000000,"learnedAt":"2026-09-05","srs":{"due":"2026-09-29","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0}}}
+kanji szó: {"id":"jp_imp_鯖","en":"鯖","hu":"makréla","romaji":"saba","tags":["hal"],"diff":"N5","sentence":"","bookmarked":false,"lessonFocus":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+radicals mezők: id,en,hu,romaji,onyomi,kunyomi,diff,lesson,path,strokes,kangxi,tags,source,sentence,bookmarked,lessonFocus,stats
+radicals mezők: id,en,hu,romaji,onyomi,kunyomi,diff,lesson,path,strokes,kangxi,tags,source,sentence,bookmarked,stats
+radicals szó: {"id":"rad_一","en":"一","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","diff":"…","lesson":"…","path":"…","strokes":"…","kangxi":1,"tags":"…","source":"data_js","sentence":"…","bookmarked":false,"lessonFocus":false,"stats":{"streak":3,"totalCorrect":3,"totalWrong":0,"lastAttempt":1790000000000}}
+radicals szó: {"id":"rad_丨","en":"丨","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","diff":"…","lesson":"…","path":"…","strokes":"…","kangxi":2,"tags":"…","source":"data_js","sentence":"…","bookmarked":false,"lessonFocus":true,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+radicals szó: {"id":"rad_丶","en":"丶","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","diff":"…","lesson":"…","path":"…","strokes":"…","kangxi":3,"tags":"…","source":"data_js","sentence":"…","bookmarked":true,"lessonFocus":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+=== 9b. vendég haladás átvéve
+[IndexedDB lexi_playlists]
+_cloud: 2
+english: [{"id":"pl_2","name":"Angol lista","wordIds":["en_man_to_dither"]}]
+japanese: [{"id":"pl_1","name":"Saját lista","wordIds":["ja_1_1717171717171","ja_ハンがリー","jp_man_ぎゅうどん"]}]
+kanji: []
+radicals: []
+[IndexedDB lexi_playlists@guest]
+english: []
+japanese: [{"id":"pl_1","name":"Saját lista","wordIds":["ja_1_1717171717171","ja_ハンがリー","jp_man_ぎゅうどん"]}]
+kanji: []
+[IndexedDB lexi_rev@guest]
+words: "v"
+stats: "v"
+playlists: "v"
+[IndexedDB lexi_settings@guest]
+lastMode: "english"
+[IndexedDB lexi_stats]
+_cloud: 2
+_adopted: "atvetel-1"
+english: {"globalStats":{"totalSessions":2,"totalCorrect":16,"totalWrong":2,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":6,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":24,"c":20,"k":2,"g":0,"s":600,"r":8,"rp":6}},"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 szót","params":{},"id":"q0"},{"type":"Speed5in30","target":5,"progress":0,"completed":false,"label":"5 helyes válasz 30 mp alatt","params":{"windowStart":null},"id":"q1"},{"type":"DailyWord","target":1,"progress":0,"completed":false,"label":"Nap szava: „tempted”","params":{"wordId":"en_tempted","wordEn":"tempted","wordHu":"kísértésbe esett"},"id":"q2"}]}}
+japanese: {"globalStats":{"totalSessions":11,"totalCorrect":84,"totalWrong":10,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true,"2026-09-29":true,"2026-09-26":true},"recordStreak":4,"lastStudiedTopic":null,"dailyGoal":12,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":24,"c":20,"k":2,"g":0,"s":600,"r":8,"rp":6},"2026-09-26":{"s":60,"g":0,"k":0,"c":5,"a":5}},"kana":{"items":{"あ":{"c":6,"w":0,"s":3}}},"streakRestores":1,"practiceStreakRule":true,"reverseSeeded":{"day":"2026-09-29","n":1}},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 szót","params":{},"id":"q0"},{"type":"StrictPerfect","target":1,"progress":0,"completed":false,"label":"Teljesíts hibátlanul egy 10+ kérdéses kört","params":{},"id":"q1"},{"type":"KanjiPractice","target":10,"progress":0,"completed":false,"label":"Gyakorolj 10 kandzsit","params":{"mode":"kanji"},"id":"q2"}]}}
+kanji: {"globalStats":{"totalSessions":4,"totalCorrect":32,"totalWrong":4,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":7,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":24,"c":20,"k":2,"g":0,"s":600,"r":8,"rp":6}},"practiceStreakRule":true},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":20,"progress":0,"completed":false,"label":"Gyakorolj 20 kandzsit","params":{},"id":"q0"},{"type":"PracticeTime","target":900,"progress":0,"completed":false,"label":"Gyakorolj 15 percet","params":{},"id":"q1"},{"type":"WritingPractice","target":5,"progress":0,"completed":false,"label":"Írj le 5 kandzsit vonásonként","params":{},"id":"q2"}]}}
+radicals: {"globalStats":{"totalSessions":0,"totalCorrect":0,"totalWrong":0,"sessionHistory":[],"studyDays":{},"recordStreak":0,"lastStudiedTopic":null,"practiceStreakRule":true,"radicalGoal":{"target":"80","date":"2027-03-29"},"dailyGoal":7},"dailyQuests":{"date":"2026-09-29","list":[{"type":"LearnWords","target":20,"progress":0,"completed":false,"label":"Gyakorolj 20 radikált","params":{},"id":"q0"},{"type":"Combo5","target":5,"progress":0,"completed":false,"label":"5 helyes válasz egymás után","params":{},"id":"q1"},{"type":"DailyWord","target":1,"progress":0,"completed":false,"label":"Nap szava: „幺”","params":{"wordId":"rad_幺","wordEn":"幺","wordHu":"parányi fonál"},"id":"q2"}]}}
+[IndexedDB lexi_stats@guest]
+english: {"globalStats":{"totalSessions":1,"totalCorrect":8,"totalWrong":1,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":1,"lastStudiedTopic":null,"dailyGoal":6,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}}},"dailyQuests":{"date":"","list":[]}}
+japanese: {"globalStats":{"totalSessions":4,"totalCorrect":32,"totalWrong":4,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":4,"lastStudiedTopic":null,"dailyGoal":9,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}},"kana":{"items":{"あ":{"c":3,"w":0,"s":3}}},"streakRestores":1},"dailyQuests":{"date":"2026-09-28","list":[{"id":"q1","type":"DailyWord","target":1,"progress":0,"label":"A nap szava","params":{"wordId":"ja_1_1717171717171"}}]}}
+kanji: {"globalStats":{"totalSessions":2,"totalCorrect":16,"totalWrong":2,"sessionHistory":[{"date":"2026. 09. 15. 18:10:00","correct":18,"wrong":2,"rounds":2,"duration":420}],"studyDays":{"2026-09-28":true,"2026-09-27":true},"recordStreak":2,"lastStudiedTopic":null,"dailyGoal":7,"dailySince":"2026-09-20","daily":{"2026-09-28":{"a":12,"c":10,"k":1,"g":0,"s":300,"r":4,"rp":3}}},"dailyQuests":{"date":"","list":[]}}
+[IndexedDB lexi_words]
+_cloud: 2
+_adopted: "atvetel-1"
+english mezők: id,en,hu,tags,diff,syn,sentence,bookmarked,stats
+english mezők: id,en,hu,tags,diff,syn,sentence,bookmarked,stats,lessonFocus
+english mezők: id,en,hu,tags,diff,syn,sentence,source,bookmarked,stats
+english mezők: id,en,hu,tags,diff,syn,sentence,source,bookmarked,stats,lessonFocus
+english szó: {"id":"en_assessment","en":"assessment","hu":"…","tags":"…","diff":"…","syn":"…","sentence":"…","source":"data_js","bookmarked":true,"stats":{"streak":5,"totalCorrect":7,"totalWrong":1,"lastAttempt":1790000000000,"learnedAt":"2026-09-01","srs":{"s":30.544,"d":4.7,"last":"2026-09-21","due":"2026-10-22","reps":1,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}},"lessonFocus":false}
+english szó: {"id":"en_man_to_dither","en":"to dither","hu":"habozik","tags":["próba","saját"],"diff":"B2","syn":"to hesitate","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+english szó: {"id":"en_imp_ad_hoc","en":"ad hoc","hu":"alkalmi","tags":["munka","iroda"],"diff":"C1","syn":"","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+english szó: {"id":"en_man_zebra-crossing","en":"zebra-crossing","hu":"zebra, gyalogátkelő","tags":["Közlekedés "],"diff":"B1","syn":"","sentence":"Use the zebra-crossing.","bookmarked":true,"stats":{"streak":1,"totalCorrect":1,"totalWrong":0,"lastAttempt":1790000000000}}
+japanese mezők: id,en,hu,romaji,tags,diff,kanji,lesson,source,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,kanji,source,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,lesson,source,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,lesson,source,sentence,bookmarked,stats,kanji
+japanese mezők: id,en,hu,romaji,tags,diff,lesson,source,sentence,bookmarked,stats,lessonFocus
+japanese mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats,lesson,source
+japanese mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats,lessonFocus
+japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,lessonFocus,stats,lesson
+japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,stats,lesson,lessonFocus
+japanese szó: {"id":"ja_わたし","en":"わたし","hu":"…","romaji":"…","tags":"…","diff":"…","source":"dekiru","sentence":"…","bookmarked":false,"lessonFocus":true,"stats":{"streak":6,"totalCorrect":18,"totalWrong":4,"lastAttempt":1790000000000,"learnedAt":"2026-08-20","srs":{"due":"2026-10-20","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0},"srsRev":{"due":"2026-09-30","s":0,"d":0,"last":"2026-09-29","reps":0,"lapses":0}},"lesson":"…"}
+japanese szó: {"id":"ja_ハンガリー","en":"ハンガリー","hu":"…","romaji":"…","tags":"…","diff":"…","source":"dekiru","sentence":"…","bookmarked":true,"stats":{"streak":2,"totalCorrect":3,"totalWrong":1,"lastAttempt":1790000000000,"introducedAt":"2026-09-10"},"lesson":"…","lessonFocus":false}
+japanese szó: {"id":"ja_がくせい","en":"がくせい","hu":"…","romaji":"…","tags":"…","diff":"…","lesson":"…","source":"dekiru","sentence":"…","bookmarked":true,"stats":{"lastAttempt":1790000000000,"totalWrong":0,"totalCorrect":1,"streak":1},"lessonFocus":false}
+japanese szó: {"id":"ja_せんせい","en":"せんせい","hu":"…","romaji":"…","tags":"…","diff":"…","lesson":"…","source":"dekiru","sentence":"…","bookmarked":true,"stats":{"lastAttempt":1790000000000,"totalWrong":0,"totalCorrect":4,"streak":4},"lessonFocus":false}
+japanese szó: {"id":"jp_man_てんぷらや","en":"てんぷらや","hu":"tempurás étterem","romaji":"tenpuraya","tags":["próba","saját"],"diff":"N5","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+japanese szó: {"id":"jp_imp_おこのみやきや","en":"おこのみやきや","hu":"okonomijakis","romaji":"okonomiyakiya","tags":["étel"],"diff":"N3","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+kanji mezők: id,en,hu,romaji,onyomi,kunyomi,tags,diff,source,sentence,bookmarked,stats,lesson,lessonFocus
+kanji mezők: id,en,hu,romaji,onyomi,kunyomi,tags,lesson,diff,source,sentence,bookmarked,stats
+kanji mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats,lessonFocus
+kanji szó: {"id":"kj_日","en":"日","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","tags":"…","diff":"…","source":"data_js","sentence":"…","bookmarked":false,"stats":{"streak":5,"totalCorrect":11,"totalWrong":0,"lastAttempt":1790000000000,"learnedAt":"2026-09-05","srs":{"due":"2026-09-29","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0}},"lesson":"…","lessonFocus":false}
+kanji szó: {"id":"jp_imp_鯖","en":"鯖","hu":"makréla","romaji":"saba","tags":["hal"],"diff":"N5","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+radicals mezők: id,en,hu,romaji,onyomi,kunyomi,diff,lesson,path,strokes,kangxi,tags,source,sentence,bookmarked,stats
+radicals mezők: id,en,hu,romaji,onyomi,kunyomi,diff,lesson,path,strokes,kangxi,tags,source,sentence,bookmarked,stats,lessonFocus
+radicals szó: {"id":"rad_一","en":"一","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","diff":"…","lesson":"…","path":"…","strokes":"…","kangxi":1,"tags":"…","source":"data_js","sentence":"…","bookmarked":false,"stats":{"streak":3,"totalCorrect":3,"totalWrong":0,"lastAttempt":1790000000000},"lessonFocus":false}
+radicals szó: {"id":"rad_丨","en":"丨","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","diff":"…","lesson":"…","path":"…","strokes":"…","kangxi":2,"tags":"…","source":"data_js","sentence":"…","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":true}
+radicals szó: {"id":"rad_丶","en":"丶","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","diff":"…","lesson":"…","path":"…","strokes":"…","kangxi":3,"tags":"…","source":"data_js","sentence":"…","bookmarked":true,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null},"lessonFocus":false}
+[IndexedDB lexi_words@guest]
+english mezők: id,en,hu,tags,diff,syn,sentence,bookmarked,stats
+english mezők: id,en,hu,tags,diff,syn,sentence,source,bookmarked,stats
+english szó: {"id":"en_3_1717171717171","en":"assesment","hu":"…","tags":"…","diff":"…","syn":"…","sentence":"…","source":"data_js","bookmarked":true,"stats":{"streak":5,"totalCorrect":7,"totalWrong":1,"lastAttempt":1790000000000,"learnedAt":"2026-09-01"}}
+english szó: {"id":"en_man_zebra-crossing","en":"zebra-crossing","hu":"zebra, gyalogátkelő","tags":["Közlekedés "],"diff":"B1","syn":"","sentence":"Use the zebra-crossing.","bookmarked":false,"stats":{"streak":1,"totalCorrect":1,"totalWrong":0,"lastAttempt":1790000000000}}
+japanese mezők: id,en,hu,romaji,tags,diff,sentence,bookmarked,stats
+japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,lessonFocus,stats
+japanese mezők: id,en,hu,romaji,tags,diff,source,sentence,bookmarked,stats
+japanese szó: {"id":"ja_1_1717171717171","en":"わたし","hu":"…","romaji":"…","tags":"…","diff":"…","source":"data_js","sentence":"…","bookmarked":false,"lessonFocus":true,"stats":{"streak":6,"totalCorrect":9,"totalWrong":2,"lastAttempt":1790000000000,"learnedAt":"2026-08-20","srs":{"due":"2026-10-20","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0}}}
+japanese szó: {"id":"ja_ハンがリー","en":"ハンがリー","hu":"…","romaji":"…","tags":"…","diff":"…","source":"dekiru","sentence":"…","bookmarked":true,"stats":{"streak":2,"totalCorrect":3,"totalWrong":1,"lastAttempt":1790000000000,"introducedAt":"2026-09-10"}}
+japanese szó: {"id":"jp_man_ぎゅうどん","en":"ぎゅうどん","hu":"marhahúsos rizstál","romaji":"gyuudon","tags":["étel"],"diff":"N4","sentence":"","bookmarked":false,"stats":{"streak":0,"totalCorrect":0,"totalWrong":0,"lastAttempt":null}}
+kanji mezők: id,en,hu,romaji,onyomi,kunyomi,tags,diff,source,sentence,bookmarked,stats
+kanji szó: {"id":"kj_1_1717171717171","en":"日","hu":"…","romaji":"…","onyomi":"…","kunyomi":"…","tags":"…","diff":"…","source":"data_js","sentence":"…","bookmarked":false,"stats":{"streak":5,"totalCorrect":5,"totalWrong":0,"lastAttempt":1790000000000,"learnedAt":"2026-09-05","srs":{"due":"2026-09-29","s":15,"d":5,"last":"2026-09-14","reps":3,"lapses":0}}}
+[localStorage lexi_unsaved@guest:ablak]
+seen: {"words":"v","stats":"v","playlists":"v"}
+words kulcsok: english
+words.english mezők: id,en,hu,tags,diff,syn,sentence,bookmarked,stats
+words.english szó: {"id":"en_man_zebra-crossing","en":"zebra-crossing","hu":"zebra, gyalogátkelő","tags":["Közlekedés "],"diff":"B1","syn":"","sentence":"Use the zebra-crossing.","bookmarked":true,"stats":{"streak":1,"totalCorrect":1,"totalWrong":0,"lastAttempt":1790000000000}}
+=== 9c. a vendég tára törölve
+[IndexedDB lexi_playlists@guest] eltűnt
+[IndexedDB lexi_rev@guest] eltűnt
+[IndexedDB lexi_settings@guest] eltűnt
+[IndexedDB lexi_stats@guest] eltűnt
+[IndexedDB lexi_words@guest] eltűnt
+[localStorage lexi_unsaved@guest:ablak] eltűnt
+=== 10. kijelentkezve
+[IndexedDB lexi_profiles]
+accounts: []
+declined: {}
+active: "guest"
+owner: "u1"
+labels: {"u1":"teszt@example.com"}
+=== az összefésülés jelei az írásokban
+lexi_words {"_fresh":true,"_guest":{"english":{"en_assessment":["bookmarked"]},"japanese":{"ja_わたし":["lessonFocus"],"ja_ハンガリー":["bookmarked"],"ja_がくせい":["bookmarked"],"ja_せんせい":["bookmarked"]},"radicals":{"rad_丨":["lessonFocus"],"rad_丶":["bookmarked"]}}}
+lexi_stats {"_fresh":true}
+lexi_words {"_cloud":1}
+lexi_stats {"_cloud":1}
+lexi_playlists {"_cloud":1}
+lexi_words {"_cloud":2}
+lexi_stats {"_cloud":2}
+lexi_playlists {"_cloud":2}
+lexi_words {"_cloud":2,"_adopted":"atvetel-1"}
+lexi_stats {"_cloud":2,"_adopted":"atvetel-1"}
+=== újratöltés
+1 alkalom
+=== hibaüzenetek
