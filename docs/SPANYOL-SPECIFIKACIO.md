@@ -1,8 +1,8 @@
 # LexiLearn: Spanyol A1–A2, termékspecifikáció
 
-**Állapot (2026-12-24): a D1–D7 eldőlt, az 1a fázis elkészült, a felhasználó átnézésére vár.** A `main` (`162edd9`) és a kiadott app változatlan. Ez a dokumentum azt
-írja le, mit kell megépíteni és hogyan ellenőrizzük. A 96 lecke tartalma: [SPANYOL-TANTERV.md](SPANYOL-TANTERV.md), a mérések és a kód
-felmérése: [SPANYOL-AUDIT.md](SPANYOL-AUDIT.md).
+**Állapot (2026-12-24): a D1–D7 eldőlt, az 1a és az 1b fázis elkészült a fejlesztői ágon, a tanulók elől rejtve.** A `main` (`162edd9`)
+és a kiadott app változatlan. Ez a dokumentum azt írja le, mit kell megépíteni és hogyan ellenőrizzük. A 96 lecke tartalma:
+[SPANYOL-TANTERV.md](SPANYOL-TANTERV.md), a mérések és a kód felmérése: [SPANYOL-AUDIT.md](SPANYOL-AUDIT.md).
 
 ## Röviden
 
@@ -13,7 +13,8 @@ felmérése: [SPANYOL-AUDIT.md](SPANYOL-AUDIT.md).
   igeragozó készít magának kérdést.
 - **Új válaszellenőrzés kell:** a ragozásnál az ékezet a válasz része, mert a „hablo” és a „habló” mást jelent.
 - **A beszédet és az írást az app nem pontozza.** Felvételt, mintát és önértékelést ad, és ezt az eredményben is külön mutatja.
-- **A hét nyitott kérdést a felhasználó 2026-12-24-én eldöntötte** (2. pont). Engedélyezve csak az 1a fázis volt, a határai és az eredménye a 17. pontban.
+- **A hét nyitott kérdést a felhasználó 2026-12-24-én eldöntötte** (2. pont). Eddig az 1a és az 1b fázist engedélyezte; a
+  határaik és az eredményük a 17. pontban. A 2. fázis külön engedélyt kér.
 
 ## 1. Cél és hatókör
 
@@ -287,8 +288,12 @@ eszközön egyszerre, ezért hetekig lehet régi és új verzió ugyanannál a t
 - **Fiókok:** a spanyol kulcsok ugyanúgy fiókonként különülnek el. Bekerülnek a fiókváltásba, a vendéghaladás átvételébe és a fiók
   törlésébe. Két felhasználó haladása itt sem keveredhet.
 - **Fölösleges forgalom nincs:** a spanyol jegyzéket csak az az eszköz figyeli, ahol van spanyol haladás vagy a felhőben már létezik.
+  Amíg a nyelv rejtett, és az eszközön nincs spanyol haladás, az app a spanyol jegyzéket meg sem nézi.
+- **Ismeretlen szó megmarad:** ha egy lemaradt verzió olyan beépített spanyol szó haladását kapja, amelyet még nem ismer, megőrzi és
+  vissza is tölti. Enélkül a tananyag bővülésekor minden régebbi verziójú eszköz törölné a felhőből az új szavak haladását.
 - **Mentésfájl:** a formátum neve marad, a spanyol a többi mód mellé kerül. Régi app a spanyolt kihagyja, a többit visszatölti. A
-  visszatöltés előtt az új app kiírja, melyik nyelv van a fájlban. A `recover.html` kulcslistája is bővül.
+  visszatöltés előtt az új app kiírja, melyik nyelv van a fájlban. Amelyik nyelv nincs benne, azé változatlan marad. A `recover.html`
+  ugyanígy működik.
 - **Firestore-szabály:** nem változik.
 - **Visszaállás:** ha az új verziót vissza kell vonni, a régi app a spanyol adatokat nem látja és nem törli. Újabb frissítés után megvannak.
 
@@ -390,8 +395,8 @@ A tartalom hetenkénti adagokban készül (6 lecke, 72 szó, 60 feladat, egy ell
 | Terület | Teszt |
 |---|---|
 | Átalakítás (1a) | a teljes meglévő tesztkészlet módosítás nélkül sikeres; a mentett és a felhőbe írt adat bájtra ugyanaz |
-| Vegyes verziók | a négy tárolási kísérlet állandó tesztként, a kiadott verzió kliensével is |
-| Fiókok | két fiók és vendég, spanyol haladással: váltás, átvétel, törlés; semmi nem keveredik |
+| Vegyes verziók | a négy tárolási kísérlet állandó tesztként, a kiadott verzió kliensével is; **kész** (`tests/mixed-version.test.js`) |
+| Fiókok | két fiók és vendég, spanyol haladással: váltás, átvétel, törlés; semmi nem keveredik; **kész** (`ONLY=spanish npm run check:browser`) |
 | Összefésülés | két eszköz offline halad ugyanabban a leckében, ellenőrzőben, szóban |
 | Ragozó | minden ige minden alakja egy kézzel átnézett listával szemben |
 | Válaszellenőrzés | a 7. pont táblázatának minden sora, legalább öt példával |
@@ -410,7 +415,7 @@ készül. Ezen derül ki a lecke formájának és a tempónak a hibája, amikor 
 |---|---|---|
 | 0. Audit és specifikáció | ez a három dokumentum | **kész:** a felhasználó jóváhagyta, a D1–D7 eldőlt (2026-12-24) |
 | 1a. Átalakítás | egyetlen módlista; a tároló paraméterezése; az „ami nem angol, az japán” elágazások rendezése | nincs látható változás, minden meglévő teszt sikeres; **elkészült**, az eredménye lent |
-| 1b. Nyelvi alap | spanyol adatkör, rejtett nyelvválasztó, mentés, szinkron, fiókok | a vegyes verziójú és a fióktesztek sikeresek |
+| 1b. Nyelvi alap | spanyol adatkör, rejtett nyelvválasztó, mentés, szinkron, fiókok | a vegyes verziójú és a fióktesztek sikeresek; **elkészült**, az eredménye lent |
 | 2. Szókincs és ismétlés | az első két hét 144 szava, válaszellenőrzés, fordított kártya, hang | a napi adag, a gyakorlás és az ismétlés végigmegy két eszközön |
 | 3. Nyelvtan és ragozó | ragozómotor, nyelvtani modul, mondatépítés, hiányos mondatok | minden alak egyezik az átnézett listával |
 | 4a. Próbahét | az 1. hét hat leckéje és ellenőrzője teljes formában, az úttal | a felhasználó végigtanulta, és a formát elfogadta |
@@ -440,22 +445,51 @@ A felhasználó 2026-12-24-én ezt hagyta jóvá. Minden más fázis külön eng
 - **Ellenőrzés:** a mentett és a felhőbe írt teljes tartalom bájtra ugyanaz, mint előtte; a felület hat módban, összesen több mint
   1 400 lépésben, HTML-re, feliratokra és hangkérésekre is azonos. Ezt teszt-felhővel mértük, valódi Google-fiókkal nem.
 
-Spanyol sehol nem szerepel benne. Az 1b-ben és utána ezek kérnek spanyol ágat vagy döntést:
+Spanyol sehol nem szerepelt benne. Ezek kértek vagy kérnek spanyol ágat, döntést:
 
-| Hely | Mi kell |
-|---|---|
-| `js/core/modes.js` | a spanyol nyelv, a módja és a saját adatcsoportja |
-| `firebase-sync.js` | az ütemezés ma egy csoportot futtat; a másodiknak saját kör kell |
-| `js/core/storage.js` | a beépített szavak felvétele (`syncNewWords`) és a mentés, betöltés nyelvenként kézzel írt |
-| `js/core/backup.js`, `recover.html` | a mentésfájl és a visszaállító lap csak a mostani csoportot ismeri |
-| `js/core/state.js` `diffOrder` | az A1 és az A2 helye a sorrendben |
-| `js/library/dock.js`, `js/habit/goal.js` | gyakorlástípusok, irányfeliratok, alap napi cél |
-| `js/practice/engine.js`, `js/habit/review.js` | spanyol válaszellenőrzés (7. pont); ma szándékosan hibát dobna |
-| `js/ui/screens.js` | a Modulok lap a japáné |
+| Hely | Mi kell | Állapot |
+|---|---|---|
+| `js/core/modes.js` | a spanyol nyelv, a módja és a saját adatcsoportja | kész (1b) |
+| `firebase-sync.js` | a második csoport saját köre | kész (1b) |
+| `js/core/storage.js` | mentés és betöltés csoportonként | kész (1b); a beépített szavak felvétele (`syncNewWords`) a szavakkal jön (2.) |
+| `js/core/backup.js`, `recover.html` | a mentésfájl és a visszaállító lap a spanyol csoporttal | kész (1b) |
+| `js/core/state.js` `diffOrder` | az A1 és az A2 helye a sorrendben | kész (1b) |
+| `js/library/dock.js`, `js/habit/goal.js` | irányfeliratok, alap napi cél (12 szó) | kész (1b); a gyakorlástípusok a 2. fázisban |
+| `js/practice/engine.js`, `js/habit/review.js` | spanyol válaszellenőrzés (7. pont); ma szándékosan hibát dobna | 2. fázis |
+| `js/ui/screens.js` | a Modulok lap a japáné; spanyolnál nincs ilyen menüpont | 2. fázistól |
 
 Az átalakítás közben talált régi hiba azóta javítva, külön commitban: Kana és Olvasmányok területen a Profil „Új szó hozzáadása” és
 importáló gombja sikert írt ki, de a szó nem mentődött, mert ezeknek a területeknek nincs saját szótáruk. Most az app megmondja, hova kell
 váltani. A kiadott verzióban a hiba még benne van.
+
+### Az 1b fázis határai
+
+A felhasználó 2026-12-24-én az 1a elkészülte után hagyta jóvá: a kód megkapja a spanyol nyelvet és a saját, elkülönített adatcsoportját.
+
+| Benne van | Nincs benne |
+|---|---|
+| spanyol nyelv és mód a regiszterben, a tanulók elől rejtve | spanyol szó, lecke, nyelvtan, hang |
+| saját helyi kulcsok, saját felhőjegyzék, saját szinkronkör | válaszellenőrzés, fordított kártya, gyakorlómodulok |
+| fiókváltás, vendéghaladás átvétele, mentésfájl, `recover.html` | saját szó felvétele és importálása spanyolul |
+| külön konzisztencia, visszaállítás és napi feladatok (D5) | az FSRS képletei, a japán és angol tananyag és haladás |
+| üres spanyol Kezdőlap, Gyakorlás, Statisztika, Profil | Firestore-szabály, adatmigráció, merge, kiadás |
+
+### Az 1b eredménye
+
+- **Rejtve:** a tanuló a spanyolból semmit sem lát, nem készül spanyol kulcs, dokumentum vagy mező a mentésfájlban. Az app címe
+  után írt `?spanyol=be` az adott eszközön megmutatja, a `?spanyol=ki` elrejti; a kapcsoló a készüléken megmarad, a címből eltűnik.
+- **Külön adatkör:** spanyol mentésnél a japán és angol kulcsok és felhődokumentumok betűre változatlanok, és fordítva. Az üres spanyolnak nincs
+  haladás-kulcsa és felhődokumentuma, akkor sem, ha a nyelv meg van nyitva.
+- **Két szinkronkör:** egyik csoport hibája nem állítja meg a másikat. A fejléc jelzője a rosszabb állapotot mutatja.
+- **Rejtve sem vész el:** ha egy eszközön már van spanyol haladás, és a kapcsolót kikapcsolják, a haladás a háttérben tovább mentődik,
+  szinkronizál és bekerül a mentésfájlba.
+- **Vegyes verziók:** a négy tárolási kísérlet állandó teszt, a kiadott verzió változatlan felhőkódjával. Közös jegyzékkel 20-ból 20 veszteség,
+  külön jegyzékkel 20-ból 0; a külön helyi kulcsokhoz 20 régi mentés sem nyúl. Egyszeri próbán a teljes kiadott app is futott ugyanazzal a
+  teszt-felhővel és ugyanazon az eszközön: 10 felváltott mentésből 0 veszteség, a visszaállás és az új mentésfájl is rendben.
+- **Fiókok:** valódi böngészőben, teszt-felhővel: két fiók és vendég, igen és nem válasz, félbeszakadt átvétel három ponton, második eszköz,
+  offline tanulás, visszaállító lap. Valódi Google-fiókkal nem próbáltuk; ez kiadás előtti feladat.
+- **Visszatöltés:** ha a mentésben vagy az eszközön van spanyol haladás, az app előbb kiírja, mely nyelveket cseréli le, és rákérdez.
+  A többi esetben a visszatöltés a régi, kérdés nélküli.
 
 Minden fázis a `claude/exciting-hawking-7acai1` ágon, kisebb, önmagukban működő commitokban halad. Merge és kiadás csak külön jóváhagyással.
 

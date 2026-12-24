@@ -1,7 +1,7 @@
 # LexiLearn: Spanyol A1–A2, technikai audit
 
 **Állapot (2026-12-24): audit, kódmódosítás nélkül.** A fejlesztői ág `b9f65eb` állapotán készült, a fájl- és sorszámok arra vonatkoznak.
-Az 1a fázis azóta a 2. pont helyeit egy közös leírásba vonta össze (lásd ott). A `main` (`162edd9`) és a kiadott app
+Az 1a fázis azóta a 2. pont helyeit egy közös leírásba vonta össze (lásd ott), az 1b pedig megépítette a külön adatkört (5. pont). A `main` (`162edd9`) és a kiadott app
 változatlan. A tanterv: [SPANYOL-TANTERV.md](SPANYOL-TANTERV.md), a termékspecifikáció és a döntések:
 [SPANYOL-SPECIFIKACIO.md](SPANYOL-SPECIFIKACIO.md).
 
@@ -149,6 +149,9 @@ ismeri. A két helyi kísérletben a régi ablak a fejlesztői ág kódja; a kia
 | Külön spanyol jegyzék (`v2_es_manifest`), ugyanazzal a felhőtár-kóddal | **0 veszteség**, 0 fölösleges írás; spanyol mentés után a japán és angol dokumentumok változatlanok |
 | Közös helyi kulcs (`lexi_words`, `lexi_stats`), egy új és egy régi ablak | a régi ablak mentése után a spanyol szavak **és** a spanyol statisztika eltűnt |
 | Külön helyi kulcsok (`lexi_es_words`, `lexi_es_stats`), egy régi ablak mellett | 20 mentésből **0 veszteség**; a régi verziók csak a saját, név szerint felsorolt kulcsaikat írják |
+
+A négy kísérlet az 1b fázis óta állandó teszt (`tests/mixed-version.test.js`), a kiadott verzió változatlan felhőkódjával
+(`tests/fixtures/release-162edd9/`).
 
 Ezért a javaslat: a memóriában közös modell, a mentésben külön adatkör. A döntés részletei: specifikáció, 9. pont.
 

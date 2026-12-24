@@ -9,7 +9,7 @@ a kérdések átnézése: [N3-ATNEZES-A.md](N3-ATNEZES-A.md) (szókincs), [N3-AT
 [N3-ATNEZES-C.md](N3-ATNEZES-C.md) (olvasás).
 A fejlesztői ágon, kiadás előtt: az Olvasmányok bővítése és a személyes szókincsfedettség: [OLVASMANYOK-2.md](OLVASMANYOK-2.md), a
 megvalósítása: [OLVASMANYOK-INTEGRACIO.md](OLVASMANYOK-INTEGRACIO.md).
-Terv, kód még nincs: a spanyol A1–A2 tanulási út. Audit: [SPANYOL-AUDIT.md](SPANYOL-AUDIT.md), a 96 lecke:
+A fejlesztői ágon, a tanulók elől rejtve: a spanyol A1–A2 tanulási út nyelvi alapja (nyelv, saját adatcsoport, szinkron), tananyag még nélkül. Audit: [SPANYOL-AUDIT.md](SPANYOL-AUDIT.md), a 96 lecke:
 [SPANYOL-TANTERV.md](SPANYOL-TANTERV.md), specifikáció és döntések: [SPANYOL-SPECIFIKACIO.md](SPANYOL-SPECIFIKACIO.md).
 
 ## Futtatás helyben
@@ -137,6 +137,9 @@ mellett az 5b):
    V13.177-ből maradt fel nem töltött haladás (bejelentkezve, és ha előbb a másik fiók lép be), a bejelentkezés nélküli
    haladás kérdése, két ablak.
 
+   **3b6. Spanyol nyelv** (`ONLY=spanish`): a rejtett nyelv kapcsolója és a képernyői valódi kattintással, 360 és 1280 px-en, két témában; két
+   fiók és a vendég spanyol haladása, átvétel három ponton félbeszakítva, második eszköz, offline, a visszaállító lap. A szavak a próbáé.
+
    **3b3. A haladás megőrzése** (V13.178), valódi koppintással, saját szerverrel és profillal próbánként. Gyors
    bezárás: a „Jó” után azonnal bezárt lap, rendes és hatszor lassabb gépen; beragadt tárolóval is (ami nem ért be az
    IndexedDB-be, a következő megnyitás visszahozza). Két ablak: egyszerre és felváltva értékelve, és egy befagyott,
@@ -195,7 +198,7 @@ mellett az 5b):
 A külső szolgáltatásokat (Google TTS, Firebase, Google Fonts) a próba letiltja, így helyben és a GitHub Actionsben
 ugyanaz fut. Hiba: kezeletlen kivétel, konzolhiba, a saját címről elbukott kérés, váratlan megerősítő ablak (`confirm`),
 vagy egy ellenőrzés, ami nem teljesül. Csak néhány csoport: `ONLY=resume,layout npm run check:browser` (a nevek:
-`betoltes`, `sw`, `practice`, `resume`, `rounds`, `kana`, `focus`, `status`, `lessontest`, `learn`, `nav`, `nav2`, `exam`, `layout`); képek az elrendezésről és a fő lépésekről:
+`betoltes`, `sw`, `practice`, `resume`, `rounds`, `kana`, `sync`, `accounts` … `accounts6`, `spanish`, `focus`, `status`, `lessontest`, `learn`, `nav`, `nav2`, `exam`, `layout`); képek az elrendezésről és a fő lépésekről:
 `SHOTS=<mappa>`; zárt hálózatban `LOCALFORAGE=<localforage.min.js>`. Új funkciónál, ami a felhasználó útját érinti,
 ide is kerüljön egy lépés.
 
@@ -274,17 +277,23 @@ mentési kulcs vagy egy felhődokumentum neve.
 |---|---|
 | `LANG_INFO` | nyelvenként: név, zászló, a kiejtés nyelve, szintek és az alapszint, vannak-e leckéi |
 | `MODE_INFO` | módonként: a nyelve, szavas mód-e, feliratok, a beépített szavak azonosítójának eleje, van-e fordított kártyája, a területválasztó kártyája |
-| `DATA_GROUPS` | egy együtt mentett és szinkronizált csoport: módok, helyi kulcsok, zár, felhőjegyzék. Ma egy van (`core`) |
+| `DATA_GROUPS` | egy együtt mentett és szinkronizált csoport: módok, helyi kulcsok, zár, felhőjegyzék. Kettő van: `core` (angol, japán, kandzsi, radikál) és `spanish` |
 
 - **Az ismeretlen mód nem japán.** A `langOf` és a `langInfoOf` ilyenkor `null`-t ad; a `setCurrentMode` és a `setMode` nem vált, a
   mostani mód marad; a betöltéskor talált ismeretlen utolsó mód helyett az angol nyílik.
 - **Nyelvhez kötött működés:** `byLang(mode, { english, japanese })`. Ha egy nyelvnek nincs ága, hibát dob, így egy új nyelv nem kap
   csendben más nyelvhez írt működést. Ne írj `currentMode === 'english' ? … : …` elágazást, amelynek a másik ága a japán.
 - **Tároló:** a `createLocalStore(group)` egy csoport helyi tárát adja, saját kulcsokkal, jelekkel és zárral; a `coreStore` a mostani. A
-  `createCloudStore({ group })` ugyanígy a csoport felhődokumentumait kezeli. A szinkron ütemezése (`firebase-sync.js`) ma csak a
-  `CORE` oldalt futtatja.
+  `createCloudStore({ group })` ugyanígy a csoport felhődokumentumait kezeli. A szinkron (`firebase-sync.js`) csoportonként
+  külön oldalt (`sides`) futtat, saját időzítőkkel és hibakezeléssel.
 - **A `DATA_GROUPS.core` nevei és a módok sorrendje a mentett adat része:** nem változhatnak, mert a meglévő eszközök és
   felhődokumentumok ezt ismerik. A `tests/storage-format*.test.js` a teljes mentett és felhőbe írt tartalmat őrzi.
+- **A külön csoport szabályai** (`core/storage.js`): a `saveWords()`, `saveStats()`, `savePlaylists()` a nyitott mód csoportját menti, név
+  megadásával egy másikat. A `core` mindig töltődik és mentődik; a többi csoport csak akkor nyílik meg, ha a nyelve látható, vagy van itt
+  haladása (`isGroupOpen`), és haladás nélkül nem készül tára (`worthSaving`). Módváltáskor az elhagyott csoport is mentődik.
+- **Rejtett nyelv** (`core/preview.js`): amelyik nyelvnek a `LANG_INFO`-ban `preview` neve van, az csak a `?<név>=be` cím után látszik ezen az
+  eszközön (`?<név>=ki` elrejti). Ami nyelveket vagy módokat sorol fel a felületen, az a `SHOWN_LANGS`, `isShownLang`, `isShownMode` alapján
+  tegye. A spanyol neve `spanyol`.
 - **Szándékos kivételek:** a `recover.html` az apptól független, saját listái vannak; a gyakorlástípusok (`library/dock.js`) maguk írják
   le, melyik módban van hozzájuk tananyag.
 
@@ -814,6 +823,11 @@ abból migrál.
 A manifest V13.178 óta két mezővel több: `merge: 1` (az utolsó író már összefésülve ír) és `writers` (eszközönként az
 utolsó beért mentés azonosítója). A régebbi verziók ezeket nem olvassák, a szerkezet nekik változatlan.
 
+A spanyol adatcsoport saját jegyzéket kap: `v2_es_manifest`, `v2_spanish_meta`, `v2_spanish_w0` … `w7`, ugyanazzal a kóddal. A kiadott verzió a
+`v2_manifest`-et mindig csak az általa ismert módokkal írja újra, ezért egy új nyelv közös jegyzékben elveszne (`tests/mixed-version.test.js`).
+Amíg a tanulónak nincs spanyol haladása, a külön oldal (`lazy`) semmit sem ír és nem figyel. A `keepUnknown` csoportnál egy még ismeretlen
+beépített szó haladása is megmarad, hogy egy lemaradt verzió ne törölje a frissebb verzió szavait.
+
 ## A haladás megőrzése: felhő, offline, két ablak (V13.178)
 
 V13.177-ig minden megnyitás és minden más eszközről jött változás a felhő állapotával írta felül a helyit, két ablak közül
@@ -900,6 +914,11 @@ localForage-kulcsot mindig a `slotKey()`-en át kell használni, és a `PERSONAL
 elkezdett (`introducedAt`) is. Ismétlőkártyája és ismétlési előzménye ettől nem lesz.
 
 A biztonsági mentés fájljába a `_cloud` jel nem kerül be; a betöltése a többi ablakot és a felhőt is összefésülve éri el.
+
+**Külön adatcsoport a mentésfájlban** (`js/core/backup.js`). A spanyol a `words`, `stats`, `playlists` és `settings` részben a többi mód mellett áll, csak ha
+van haladása; a fájl formátuma nem változott, egy régi verzió a spanyolt kihagyja. A `readBackup` külön adja vissza (`extra`), az app és a
+`recover.html` a saját kulcsaiba írja. Ha a fájlban vagy az eszközön van spanyol haladás, az app a visszatöltés előtt kiírja, mely nyelveket cseréli
+le (`#restore-modal`). Amelyik nyelv nincs a fájlban, azé változatlan marad. A kérdőablakok közös kezelője a `js/ui/ask.js`.
 
 ## Ismétlésütemezés (SRS)
 
@@ -1030,6 +1049,12 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
   elbukik, a már meglévő eszközök adata a kérdés, nem a golden fájl.
 - **`tests/unit/modes.test.js`, `tests/modes-app.test.js`, `tests/unit/data-groups.test.js`** – a módok leírása, az ismeretlen mód a futó
   appban, és két, csak a tesztben létező adatcsoport, amelyek egymás és az app mentését, törlését, szinkronját nem érintik.
+- **`tests/spanish-hidden.test.js`, `tests/spanish-hidden-data.test.js`** – a rejtett spanyolnak nincs nyoma a felületen, a tárban, a
+  felhőben és a mentésfájlban; a már meglévő haladás rejtve is megmarad és szinkronizál.
+- **`tests/spanish-app.test.js`, `tests/spanish-sync.test.js`** – a bekapcsolt spanyol: üres képernyők, saját tár, konzisztencia, napi feladatok,
+  mentésfájl; saját szinkronkör, két eszköz, egyik csoport hibája nem állítja meg a másikat.
+- **`tests/mixed-version.test.js`** – a kiadott verzió felhőkódja (`tests/fixtures/release-162edd9/`) ugyanazzal a fiókkal és eszközön: a külön
+  jegyzék és a külön kulcsok nem veszítenek haladást.
 - **`tests/add-word-areas.test.js`** – új szó és importálás: a szótár nélküli területeken (Kana, Olvasmányok) és a rögzített
   radikállistánál nincs hamis siker, az app megmondja, hova kell váltani; szavas módban a felvétel változatlan.
 - **`tests/unit/`** – egységtesztek a mag logikára (dátumok, napi napló, statisztika, új szavak) és a felhő
