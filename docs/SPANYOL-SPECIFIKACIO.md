@@ -13,8 +13,8 @@
   igeragozó készít magának kérdést.
 - **Új válaszellenőrzés kell:** a ragozásnál az ékezet a válasz része, mert a „hablo” és a „habló” mást jelent.
 - **A beszédet és az írást az app nem pontozza.** Felvételt, mintát és önértékelést ad, és ezt az eredményben is külön mutatja.
-- **A hét nyitott kérdést a felhasználó 2026-12-24-én eldöntötte** (2. pont). Eddig az 1a és az 1b fázist engedélyezte; a
-  határaik és az eredményük a 17. pontban. A 2. fázis külön engedélyt kér.
+- **A hét nyitott kérdést a felhasználó 2026-12-24-én eldöntötte** (2. pont). Eddig az 1a, az 1b és a 2. fázist engedélyezte;
+  a határaik és az eredményük a 17. pontban. A 3. fázis külön engedélyt kér.
 
 ## 1. Cél és hatókör
 
@@ -476,12 +476,12 @@ Spanyol sehol nem szerepelt benne. Ezek kértek vagy kérnek spanyol ágat, dön
 |---|---|---|
 | `js/core/modes.js` | a spanyol nyelv, a módja és a saját adatcsoportja | kész (1b) |
 | `firebase-sync.js` | a második csoport saját köre | kész (1b) |
-| `js/core/storage.js` | mentés és betöltés csoportonként | kész (1b); a beépített szavak felvétele (`syncNewWords`) a szavakkal jön (2.) |
+| `js/core/storage.js` | mentés és betöltés csoportonként | kész (1b); a tananyag igény szerinti letöltése kész (2.) |
 | `js/core/backup.js`, `recover.html` | a mentésfájl és a visszaállító lap a spanyol csoporttal | kész (1b) |
 | `js/core/state.js` `diffOrder` | az A1 és az A2 helye a sorrendben | kész (1b) |
-| `js/library/dock.js`, `js/habit/goal.js` | irányfeliratok, alap napi cél (12 szó) | kész (1b); a gyakorlástípusok a 2. fázisban |
-| `js/practice/engine.js`, `js/habit/review.js` | spanyol válaszellenőrzés (7. pont); ma szándékosan hibát dobna | 2. fázis |
-| `js/ui/screens.js` | a Modulok lap a japáné; spanyolnál nincs ilyen menüpont | 2. fázistól |
+| `js/library/dock.js`, `js/habit/goal.js` | irányfeliratok, alap napi cél (12 szó), gyakorlástípusok | kész (1b, 2.) |
+| `js/practice/engine.js`, `js/habit/review.js` | spanyol válaszellenőrzés (7. pont), ékezetgombok | kész (2.) |
+| `js/ui/screens.js` | a Modulok lap a japáné; spanyolnál nincs ilyen menüpont | a leckékkel, a 3. fázistól |
 
 Az átalakítás közben talált régi hiba azóta javítva, külön commitban: Kana és Olvasmányok területen a Profil „Új szó hozzáadása” és
 importáló gombja sikert írt ki, de a szó nem mentődött, mert ezeknek a területeknek nincs saját szótáruk. Most az app megmondja, hova kell
@@ -537,7 +537,7 @@ A fázis öt részben készül, mindegyik után teljes tesztelés és leírásfr
 | 2 | a 144 szó, az építője és a gépi ellenőrzője, [átnézési jegyzőkönyv](SPANYOL-ATNEZES-SZAVAK.md) | **kész** |
 | 3 | a szavak az appban: letöltés, offline, lista, napi adag, gyakorlás, ismétlés | **kész** |
 | 4 | fordított kártyák | **kész** |
-| 5 | végigjátszás két eszközön, mobil és asztali próba, teljes regresszió | következik |
+| 5 | végigjátszás két eszközön, mobil és asztali próba, teljes regresszió | **kész** |
 
 Az 1. rész tiszta logika volt (`checkSpanish`, `spanishVerdict`), a 3. rész kötötte a képernyőkhöz. A japán és az angol válaszellenőrzés
 kódja nem változott, a japán és az angol kiejtés kérése betűre a régi.
@@ -558,6 +558,11 @@ kódja nem változott, a japán és az angol kiejtés kérése betűre a régi.
 Naponta legfeljebb 8 új készül (D6), a legstabilabb szavakkal kezdve. A keret két eszközön együtt is 8: ha a szinkron előtt mindkettő
 kiosztotta a maga adagját, a ráadás lekerül, és másnap újra sorra kerülhet. Japánul és angolul a napi 5 és a működés a régi. A 144 szó közt
 két magyar kérdés közel áll egymáshoz (barát: el amigo, el novio); ezt a jelentés zárójeles megjegyzése és a hibajelzés választja szét.
+
+**Az 5. rész eredménye:** öt nap valódi böngészőben, valódi kattintásokkal, egy 360 px-es sötét és egy 1280 px-es világos eszközön, közös
+teszt-felhővel: napi adag (12 szó), gyakorlás, három megtanult szó, ismétlés, fordított kártya. A végén a két eszköz szavai, napjai és számlálói
+megegyeznek, a japán és az angol helyi tár és felhődokumentumok betűre a régiek. A próba állandó (`tools/browser-check.mjs`, `spanish` szekció).
+Valódi Google-fiókkal a spanyol szinkront nem próbáltuk: ez a kiadása előtti feladat.
 
 Minden fázis a `claude/exciting-hawking-7acai1` ágon, kisebb, önmagukban működő commitokban halad. Merge és kiadás csak külön jóváhagyással.
 

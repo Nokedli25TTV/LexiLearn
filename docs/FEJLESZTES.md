@@ -142,6 +142,8 @@ mellett az 5b):
    **3b6. Spanyol nyelv** (`ONLY=spanish`): a rejtett nyelv kapcsolója és a képernyői valódi kattintással, 360 és 1280 px-en, két témában; két
    fiók és a vendég spanyol haladása, átvétel három ponton félbeszakítva, második eszköz, offline, a visszaállító lap. Tanulás a letöltött szavakkal: napi adag, gépelés az
    ékezetgombokkal, hibajelzés, szólap; mind a 144 szó tanuló és 3D kártyáján méri, hogy a szöveg elfér, és nem kerül a sarokban lévő gomb alá.
+   Végigjátszás két eszközön, öt napon át, közös teszt-felhővel: napi adag a telefonon, gyakorlás a gépen, ismétlés mindkettőn, végül a fordított
+   kártyák; a két eszköz egyezik, a japán és az angol tár és felhődokumentumok betűre a régiek.
 
    **3b3. A haladás megőrzése** (V13.178), valódi koppintással, saját szerverrel és profillal próbánként. Gyors
    bezárás: a „Jó” után azonnal bezárt lap, rendes és hatszor lassabb gépen; beragadt tárolóval is (ami nem ért be az
