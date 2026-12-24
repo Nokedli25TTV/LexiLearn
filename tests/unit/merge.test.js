@@ -210,3 +210,16 @@ it('véletlen műveletek három eszközön, sorban egyeztetve: mind ugyanoda jut
   expect(cloud.words.ja.reduce((n, w) => n + w.stats.totalCorrect, 0)).toBe(answers);
   cloud.words.ja.forEach(w => expect(w.stats.srs.last).toBe(latest[w.id]));
 });
+
+describe('ismeretlen beépített szó (keepUnknown)', () => {
+  const built = (id, more) => ({ id, en: id, source: 'data_js', bookmarked: false, lessonFocus: false, stats: { streak: 1, totalCorrect: 2, totalWrong: 0, lastAttempt: 5 }, ...more });
+  const blank = id => built(id, { stats: {} });
+  it('alapból kimarad; keepUnknown mellett a haladással bíró megmarad, az érintetlen nem', () => {
+    const a = [blank('1')], b = [blank('1')];
+    expect(mergeWords([], a, [built('2'), blank('3')])).toBe(0);
+    expect(a.map(w => w.id)).toEqual(['1']);
+    expect(mergeWords([], b, [built('2'), blank('3')], { keepUnknown: true })).toBe(1);
+    expect(b.map(w => w.id)).toEqual(['1', '2']);
+    expect(mergeWords([], b, [built('2')], { keepUnknown: true })).toBe(0); // másodszorra nem kerül be újra
+  });
+});

@@ -3,10 +3,12 @@
 // V13.101: konzisztencia-visszaállítás. Ha egy nap kimarad, a következő napon (24 óra) egy visszaállítással
 // a kimaradt nap pótolható. A visszaállított nap (globalStats.restoredDays) a konzisztenciában úgy számít,
 // mint egy tanult nap, de a statisztikában (aktív napok, hőtérkép, heti összefoglaló) nem: ott csak a valódi
-// tanulás látszik. A visszaállítások közösek minden módban (a japán mód globalStats.streakRestores mezőjében,
-// mert csak a Dekiru-lecke lezárásával lehet szerezni). Kezdésnek egy jár.
+// tanulás látszik. A visszaállítások közösek az angol, japán, kandzsi és radikál módban (a japán mód globalStats.streakRestores
+// mezőjében, mert csak a Dekiru-lecke lezárásával lehet szerezni). Kezdésnek egy jár. A spanyol konzisztenciája és
+// visszaállításai különállók: egyik nyelv sem ment a másiknak napot, és nem fogyasztja a másikét.
 import { addDays, dateKey } from '../core/dates.js';
-import { MODES, appData, state } from '../core/state.js';
+import { DATA_GROUPS, groupOfMode } from '../core/modes.js';
+import { appData, currentMode, state } from '../core/state.js';
 
 const STARTER_RESTORES = 1;
 
@@ -35,7 +37,9 @@ function restoreWindow(gs = state.globalStats, now = new Date()) {
   return { day: dateKey(yesterday), lost: streakEndingAt(gs, before) };
 }
 
-const walletStats = () => appData.japanese && appData.japanese.globalStats;
+// Adatcsoportonként melyik mód statisztikájában áll a visszaállítások száma
+const WALLET = { core: 'japanese', spanish: 'spanish' };
+const walletStats = () => appData[WALLET[groupOfMode(currentMode)]]?.globalStats;
 
 function restoresLeft() {
   const gs = walletStats();
@@ -51,12 +55,12 @@ function grantRestore() {
   return gs.streakRestores;
 }
 
-// A kimaradt nap visszaállítása: minden módban, ahol ugyanez a nap szakította meg a konzisztenciát; egy alkalom fogy.
+// A kimaradt nap visszaállítása: az adatcsoport minden módjában, ahol ugyanez a nap szakította meg a konzisztenciát; egy alkalom fogy.
 // Ha most nem lehet (nincs ablak vagy nincs visszaállítás), null.
 function applyRestore(now = new Date()) {
   const own = restoreWindow(state.globalStats, now);
   if (!own || restoresLeft() < 1) return null;
-  MODES.forEach(mode => {
+  DATA_GROUPS[groupOfMode(currentMode)].modes.forEach(mode => {
     const gs = appData[mode] && appData[mode].globalStats;
     const w = gs && restoreWindow(gs, now);
     if (w && w.day === own.day) gs.restoredDays = { ...(gs.restoredDays || {}), [w.day]: true };

@@ -6,7 +6,8 @@
 // nyelvtan közvetlenül, a gyakorlós feladatok az indító lappal (features/quest-launcher.js), előre
 // kitöltött szűrőkkel. Az indítás az ablak függvényein át megy (nincs körkörös import).
 import { todayKey } from '../core/dates.js';
-import { MODES, appData, currentMode, state, unitOf } from '../core/state.js';
+import { DATA_GROUPS, groupOfMode } from '../core/modes.js';
+import { appData, currentMode, state, unitOf } from '../core/state.js';
 import { saveStats } from '../core/storage.js';
 import { az, escHtml, jsArg, shuffle } from '../core/util.js';
 import { isStartedWord } from '../goal/jlpt.js';
@@ -52,6 +53,7 @@ const quest = (type, target, label, params = {}) => ({ type, target, progress: 0
 
 function generateDailyQuests() {
   const words = state.words;
+  if (!words.length) return { date: '', list: [] }; // tananyag nélkül nincs mit kérni; amint lesz, még aznap elkészül
   const today = todayKey();
   const mode = currentMode;
   const unit = accUnit(mode);
@@ -121,16 +123,16 @@ function checkDailyReset() {
   const isOldFormat = !state.dailyQuests || !state.dailyQuests.list; // régi formátum
   if (isOldFormat || state.dailyQuests.date !== today) {
     state.dailyQuests = generateDailyQuests();
-    saveStats(); // napi reset csak statot érint
+    if (state.dailyQuests.date) saveStats(); // napi reset csak statot érint
   }
 }
 
 // A mostani esemény mely feladatokra hat: a mód saját listája (a más módba mutatók nélkül), és a
-// többi mód mai listájából azok, amelyek ide mutatnak (pl. japán módban „Gyakorolj 10 kandzsit”)
+// többi mód mai listájából azok, amelyek ide mutatnak (pl. japán módban „Gyakorolj 10 kandzsit”), a saját adatcsoporton belül
 function activeQuests() {
   const today = todayKey();
   const own = (state.dailyQuests?.list || []).filter(q => !q.params?.mode || q.params.mode === currentMode);
-  const cross = MODES.filter(m => m !== currentMode).flatMap(m => {
+  const cross = DATA_GROUPS[groupOfMode(currentMode)].modes.filter(m => m !== currentMode).flatMap(m => {
     const dq = appData[m]?.dailyQuests;
     return dq && dq.date === today && Array.isArray(dq.list) ? dq.list.filter(q => q.params?.mode === currentMode) : [];
   });

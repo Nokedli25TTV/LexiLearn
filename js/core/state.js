@@ -1,7 +1,8 @@
 // LexiLearn – core/state.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
 // V13.178: hogy milyen nyelv és mód van, azt a core/modes.js írja le; itt csak az állapotuk él
-import { ALL_MODES, DEFAULT_MODE, LANG_AREAS, LANG_INFO, MODE_INFO, WORD_MODES, isKnownMode, langOfMode, modeInfo } from './modes.js';
+import { ALL_MODES, DATA_GROUPS, DEFAULT_MODE, LANG_AREAS, MODE_INFO, WORD_MODES, groupOfMode, isKnownMode, langOfMode, modeInfo } from './modes.js';
+import { SHOWN_LANGS, isShownMode } from './preview.js';
 
 /* ══════════════════════════════════════════════════════
    MULTI-LANGUAGE ÁLLAPOTTÉR & KÜLDETÉSEK
@@ -31,7 +32,7 @@ let currentMode = DEFAULT_MODE;
 let state = appData[currentMode]; 
 
 function diffOrder(d) {
-  const map = {B1:1, B2:2, C1:3, C2:4, N5:1, N4:2, N3:3, N2:4, N1:5, '–':6}; // '–': JLPT-n kívüli radikál
+  const map = {A1:0.5, A2:0.8, B1:1, B2:2, C1:3, C2:4, N5:1, N4:2, N3:3, N2:4, N1:5, '–':6}; // '–': JLPT-n kívüli radikál
   return map[d] ?? 0;
 }
 const MODE_LABELS = Object.fromEntries(ALL_MODES.map(mode => [mode, MODE_INFO[mode].label]));
@@ -48,19 +49,25 @@ const NEW_ITEMS = Object.fromEntries(WORD_MODES.map(mode => [mode, MODE_INFO[mod
 // Az ismeretlen mód nyelve null, nem a japán
 const langOf = (mode = currentMode) => langOfMode(mode);
 // Nyelvenként az utoljára használt terület (a lexi_settings-ben mentődik, a tanulási adatokhoz nem nyúl); alapból az első
-const lastArea = Object.fromEntries(Object.keys(LANG_INFO).map(lang => [lang, LANG_AREAS[lang][0]]));
+const lastArea = Object.fromEntries(SHOWN_LANGS.map(lang => [lang, LANG_AREAS[lang][0]]));
 function setLastArea(src) {
-  Object.keys(LANG_AREAS).forEach(lang => { if (LANG_AREAS[lang].includes(src?.[lang])) lastArea[lang] = src[lang]; });
+  SHOWN_LANGS.forEach(lang => { if (LANG_AREAS[lang].includes(src?.[lang])) lastArea[lang] = src[lang]; });
 }
 
+// Adatcsoportonként az utoljára használt mód: a közös beállítások (lexi_settings) csak a saját csoportjuk módját tárolják
+const lastMode = Object.fromEntries(Object.entries(DATA_GROUPS).map(([name, g]) => [name, g.modes[0]]));
+const rememberMode = mode => { lastMode[groupOfMode(mode)] = mode; };
+
 // V13.3: a módváltás egyetlen helye (ES modulban a state/currentMode élő kötés, kívülről nem írható)
-// Ismeretlen módra nem vált: a mostani marad, és hamisat ad vissza.
+// Ismeretlen vagy rejtett (core/preview.js) módra nem vált: a mostani marad, és hamisat ad vissza.
 function setCurrentMode(mode) {
   if (!isKnownMode(mode)) { console.warn('[LexiLearn] Ismeretlen mód, a mostani marad:', mode); return false; }
+  if (!isShownMode(mode)) { console.warn('[LexiLearn] Rejtett mód, a mostani marad:', mode); return false; }
   currentMode = mode;
   state = appData[currentMode];
   lastArea[langOf(mode)] = mode; // V13.166
+  rememberMode(mode);
   return true;
 }
 
-export { LANG_AREAS, MODES, MODE_LABELS, NEW_ITEMS, appData, createEmptyState, currentMode, diffOrder, isCharMode, langOf, lastArea, setCurrentMode, setLastArea, state, unitOf };
+export { LANG_AREAS, MODES, MODE_LABELS, NEW_ITEMS, appData, createEmptyState, currentMode, diffOrder, isCharMode, langOf, lastArea, lastMode, rememberMode, setCurrentMode, setLastArea, state, unitOf };

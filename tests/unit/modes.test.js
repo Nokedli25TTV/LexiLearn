@@ -4,16 +4,17 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ALL_MODES, DATA_GROUPS, DEFAULT_MODE, LANG_AREAS, LANG_INFO, MODE_INFO, WORD_MODES, byLang, isKnownMode, langInfoOf, langOfMode, modeInfo } from '../../js/core/modes.js';
+import { ALL_MODES, DATA_GROUPS, DEFAULT_MODE, LANG_AREAS, LANG_INFO, MODE_INFO, WORD_MODES, byLang, groupOfLang, groupOfMode, isKnownMode, langInfoOf, langOfMode, modeInfo } from '../../js/core/modes.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
 describe('a leírás tartalma', () => {
-  it('két nyelv és hat terület van, a választó sorrendjében', () => {
-    expect(Object.keys(LANG_INFO)).toEqual(['english', 'japanese']);
-    expect(ALL_MODES).toEqual(['english', 'japanese', 'kanji', 'radicals', 'kana', 'reading']);
-    expect(WORD_MODES).toEqual(['english', 'japanese', 'kanji', 'radicals']);
-    expect(LANG_AREAS).toEqual({ english: ['english'], japanese: ['japanese', 'kanji', 'radicals', 'kana', 'reading'] });
+  it('három nyelv és hét terület van, a választó sorrendjében; a spanyol fejlesztés alatt áll', () => {
+    expect(Object.keys(LANG_INFO)).toEqual(['english', 'japanese', 'spanish']);
+    expect(ALL_MODES).toEqual(['english', 'japanese', 'kanji', 'radicals', 'kana', 'reading', 'spanish']);
+    expect(WORD_MODES).toEqual(['english', 'japanese', 'kanji', 'radicals', 'spanish']);
+    expect(LANG_AREAS).toEqual({ english: ['english'], japanese: ['japanese', 'kanji', 'radicals', 'kana', 'reading'], spanish: ['spanish'] });
+    expect(Object.keys(LANG_INFO).filter(lang => LANG_INFO[lang].preview)).toEqual(['spanish']);
     expect(DEFAULT_MODE).toBe('english');
   });
 
@@ -27,8 +28,29 @@ describe('a leírás tartalma', () => {
         },
         lock: 'lexi-store', cloudLock: 'lexi-cloud',
         cloud: { manifest: 'v2_manifest', legacy: 'snapshot', prefix: 'v2_' }
+      },
+      spanish: {
+        modes: ['spanish'],
+        keys: {
+          words: 'lexi_es_words', stats: 'lexi_es_stats', playlists: 'lexi_es_playlists', rev: 'lexi_es_rev', shared: 'lexi_es_shared', unsaved: 'lexi_es_unsaved',
+          settings: 'lexi_es_settings', syncBase: 'lexi_es_cloudsync_base', syncMeta: 'lexi_es_cloudsync_meta'
+        },
+        lock: 'lexi-es-store', cloudLock: 'lexi-es-cloud',
+        cloud: { manifest: 'v2_es_manifest', legacy: null, prefix: 'v2_' },
+        keepUnknown: true
       }
     });
+  });
+
+  it('két adatcsoportnak nincs közös kulcsa, zárja vagy felhődokumentuma', () => {
+    const names = Object.values(DATA_GROUPS).flatMap(g => [...Object.values(g.keys), g.lock, g.cloudLock, g.cloud.manifest, ...(g.cloud.legacy ? [g.cloud.legacy] : []), ...g.modes.map(m => g.cloud.prefix + m)]);
+    expect(new Set(names).size).toBe(names.length);
+  });
+
+  it('minden mód egy adatcsoporthoz tartozik, a nem szavas is a nyelvéhez; ismeretlen névhez nincs csoport', () => {
+    expect(Object.fromEntries(ALL_MODES.map(m => [m, groupOfMode(m)]))).toEqual({ english: 'core', japanese: 'core', kanji: 'core', radicals: 'core', kana: 'core', reading: 'core', spanish: 'spanish' });
+    expect(Object.keys(LANG_INFO).map(groupOfLang)).toEqual(['core', 'core', 'spanish']);
+    for (const x of ['german', '', null, undefined, 'constructor', '__proto__']) expect([groupOfMode(x), groupOfLang(x)]).toEqual([null, null]);
   });
 
   it('minden szavas mód pontosan egy adatcsoportban van, más mód egyikben sem', () => {
@@ -52,7 +74,7 @@ describe('a leírás tartalma', () => {
 });
 
 describe('ismeretlen mód és nyelv', () => {
-  it.each(['spanish', '', null, undefined, 42, 'constructor', '__proto__', 'toString'])('%s: nincs nyelve, és egyik nyelv ágát sem kapja', mode => {
+  it.each(['german', '', null, undefined, 42, 'constructor', '__proto__', 'toString'])('%s: nincs nyelve, és egyik nyelv ágát sem kapja', mode => {
     expect(isKnownMode(mode)).toBe(false);
     expect(modeInfo(mode)).toBeNull();
     expect(langOfMode(mode)).toBeNull();
@@ -64,6 +86,7 @@ describe('ismeretlen mód és nyelv', () => {
     expect(byLang('kanji', { english: 1, japanese: 2 })).toBe(2);
     expect(byLang('english', { english: 1, japanese: 2 })).toBe(1);
     expect(() => byLang('english', { japanese: 2 })).toThrow(/english/);
+    expect(() => byLang('spanish', { english: 1, japanese: 2 })).toThrow(/Nincs ág ehhez a nyelvhez: spanish/); // a spanyol sem kap angol vagy japán működést
   });
 });
 
@@ -89,7 +112,7 @@ describe('a kódban nincs másik nyelvi lista és rejtett japán ág', () => {
 
   it('a mentés és a felhő nevei csak a leírásban állnak', () => {
     // A recover.html (az apptól független visszaállító lap) nem tartozik ide: saját listát tart
-    expect(hits(/['"`]lexi_(words|stats|playlists|rev|shared|unsaved|cloudsync_base|cloudsync_meta)['"`]/)).toEqual([]);
-    expect(hits(/['"`](v2_manifest|v2_|snapshot|lexi-cloud)['"`]/)).toEqual([]);
+    expect(hits(/['"`]lexi_(es_)?(words|stats|playlists|rev|shared|unsaved|cloudsync_base|cloudsync_meta)['"`]/)).toEqual([]);
+    expect(hits(/['"`](v2_manifest|v2_es_manifest|v2_|snapshot|lexi-cloud|lexi-es-cloud)['"`]/)).toEqual([]);
   });
 });

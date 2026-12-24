@@ -3,8 +3,10 @@
 // jobbra a tanulási terület (külön oldal az adott nyelv területeinek kártyáival). A terület maga a mód
 // (english, japanese, kanji, radicals, kana): a váltás a meglévő módváltáson megy, a tanulási adatokhoz
 // nem nyúl. Nyelvenként az utoljára használt terület a lexi_settings-ben marad meg (core/state.js).
+// Fejlesztés alatt álló nyelv csak bekapcsolva választható (core/preview.js).
 // A panel és az oldal a böngésző előzményeibe is bekerül: a vissza gomb (Android, böngésző) előbb ezeket zárja.
 import { LANG_AREAS, LANG_INFO, MODE_INFO, langInfoOf } from '../core/modes.js';
+import { SHOWN_LANGS, isShownLang } from '../core/preview.js';
 import { currentMode, langOf, lastArea } from '../core/state.js';
 import { escHtml, jsArg } from '../core/util.js';
 import { openArea } from './screens.js';
@@ -55,8 +57,8 @@ function renderLangSheet() {
   const list = document.getElementById('lang-sheet-list');
   if (!list) return;
   const cur = langOf();
-  list.innerHTML = Object.entries(LANG_INFO).map(([lang, L]) => {
-    const on = lang === cur;
+  list.innerHTML = SHOWN_LANGS.map(lang => {
+    const L = LANG_INFO[lang], on = lang === cur;
     return `<li><button type="button" class="nav-lang${on ? ' is-active' : ''}" data-lang="${lang}"${on ? ' aria-current="true"' : ''} onclick="chooseLang(${jsArg(lang)})">
       ${flagHtml(L.flag)}
       <span class="nav-lang-text"><span class="nav-lang-name">${escHtml(L.name)}</span><span class="nav-lang-desc">${escHtml(L.desc)}</span></span>
@@ -159,7 +161,7 @@ function chooseArea(mode) {
 
 // Nyelv: másik nyelv → annak utoljára használt területe, a kezdőoldalán; ugyanaz → csak bezárul
 function chooseLang(lang) {
-  if (!LANG_AREAS[lang]) return;
+  if (!isShownLang(lang)) return;
   if (lang === langOf()) { closeLangSheet(); return; }
   closeNav('lang', { focus: false });
   openArea(lastArea[lang] || LANG_AREAS[lang][0]);

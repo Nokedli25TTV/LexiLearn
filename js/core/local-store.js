@@ -12,8 +12,8 @@
 // _cloud a mentett objektumokban: hányadik felhő-összefésülést tartalmazza az állapot (firebase-sync.js). Azért van az
 // adattal egy objektumban, hogy egy félbeszakadt mentés után is egyértelmű legyen, mi a közös alap a felhővel.
 //
-// Minden adatcsoportnak (core/modes.js: DATA_GROUPS) saját tára van: saját kulcsok, saját jelek, saját zár (createLocalStore). Ma
-// egy csoport van, az app a coreStore függvényeit használja; a fenti kulcsnevek az övéi.
+// Minden adatcsoportnak (core/modes.js: DATA_GROUPS) saját tára van: saját kulcsok, saját jelek, saját zár (createLocalStore,
+// stores). A fenti kulcsnevek az angol, japán, kandzsi és radikál mód közös csoportjáéi (coreStore).
 import { DATA_GROUPS } from './modes.js';
 import { appData } from './state.js';
 import { finder, FLAGS, isBlankWord, isBuiltIn, mergeIntoAppData, mergeStats, mergeWords, stableStringify } from './merge.js';
@@ -60,7 +60,7 @@ const dropKeys = keys => keys.forEach(k => { try { localStorage.removeItem(k); }
    összefésülése a másik kulcsaihoz, jeleihez és módjaihoz nem nyúl.
 ══════════════════════════════════════════════════════ */
 function createLocalStore(group) {
-  const { modes, keys: KEY, lock } = group;
+  const { modes, keys: KEY, lock, keepUnknown = false } = group;
   // Fiókonként külön kulcsok (profile.js): mindig slotKey-jel
   const DATA_KEY = { words: KEY.words, stats: KEY.stats, playlists: KEY.playlists };
   const unsavedPrefix = (of = currentSlot()) => slotKeyOf(KEY.unsaved, of) + ':';
@@ -114,7 +114,7 @@ function createLocalStore(group) {
       seen[k] = rev[k] || '';
       if (!data[i]) return;
       const next = compact(k, data[i]); // az összefésülés előtt: az átvett objektumokat az app később módosítja
-      if (mergeIntoAppData(appData, { [k]: data[i] }, base[k] && { [k]: JSON.parse(base[k]) }, { langs: modes })) changed = true;
+      if (mergeIntoAppData(appData, { [k]: data[i] }, base[k] && { [k]: JSON.parse(base[k]) }, { langs: modes, keepUnknown })) changed = true;
       base[k] = next;
       marks[k] = Math.max(marks[k], data[i]._cloud || 0);
       if (COUNTED.includes(k)) { fresh[k] = !marks[k] && (fresh[k] || !!data[i]._fresh); adopted[k] = data[i]._adopted || adopted[k]; }
@@ -244,7 +244,7 @@ function createLocalStore(group) {
         const kept = JSON.parse(localStorage.getItem(k));
         KINDS.forEach(kind => {
           const ahead = (kept.seen?.[kind] || '') === seen[kind];
-          mergeIntoAppData(appData, { [kind]: kept[kind] }, ahead ? { [kind]: JSON.parse(base[kind] || '{}') } : null, { langs: modes, keepLocal: true });
+          mergeIntoAppData(appData, { [kind]: kept[kind] }, ahead ? { [kind]: JSON.parse(base[kind] || '{}') } : null, { langs: modes, keepUnknown, keepLocal: true });
           // Ha a mentés már egy újabb felhő-összefésülést is tartalmazott, a közös alap is az: különben kétszer számolna
           marks[kind] = Math.max(marks[kind], kept.marks?.[kind] || 0);
         });
@@ -294,7 +294,7 @@ function createLocalStore(group) {
     const keys = unsavedKeys(from);
     const parts = [Object.fromEntries(KINDS.map((k, i) => [k, data[i]]))];
     keys.forEach(k => { try { parts.push(JSON.parse(localStorage.getItem(k))); } catch (e) { /* olvashatatlan gyorsmentés */ } });
-    const take = (part, base, opts) => mergeIntoAppData(appData, part, base, { langs: modes, keepLocal: true, renamed, ...opts });
+    const take = (part, base, opts) => mergeIntoAppData(appData, part, base, { langs: modes, keepUnknown, keepLocal: true, renamed, ...opts });
     // Egy visszatöltött mentés jelölése csak akkor kerül át, ha a fiókban nem vehették le: a fiók még üres, vagy itt még nem
     // találkozott a felhőjével (akkor majd az első szinkron dönt)
     const takeAll = isFresh('words') || modes.every(lang => appData[lang].words.every(w => isBuiltIn(w) && isBlankWord(w)));
@@ -328,6 +328,9 @@ function createLocalStore(group) {
     if (id) COUNTED.forEach(k => { adopted[k] = id; });
     return () => clearSlot(from);
   }
+
+  // Van-e mentett haladás a tárban (vagy félbeszakadt mentés mellette). Minden mentés a jelet is írja, ezért azt elég nézni
+  const hasData = async (of = currentSlot()) => unsavedKeys(of).length > 0 || !!(await localforage.getItem(slotKeyOf(KEY.rev, of)));
 
   async function clearSlot(of) {
     dropKeys(unsavedKeys(of));
@@ -411,16 +414,17 @@ function createLocalStore(group) {
   const _storeTest = { seen, base, marks, unsaved, keepUnsaved, compact };
 
   return {
-    absorbSlot, claimGuestFlags, clearSlot, cloudMarks, initLocalStore, isFresh, keepGuestFlags, markFresh, readLocal, refreshLocal,
+    absorbSlot, claimGuestFlags, clearSlot, cloudMarks, hasData, initLocalStore, isFresh, keepGuestFlags, markFresh, readLocal, refreshLocal,
     replaceLocal, saveLocal: trackedSave, setCloudMark, setSharedPart, sharedPart, snapshotOf, takeUnsaved, _storeTest
   };
 }
 
-// Az angol, japán, kandzsi és radikál mód tára
-const coreStore = createLocalStore(DATA_GROUPS.core);
+// Adatcsoportonként egy tár; a core az angol, japán, kandzsi és radikál módé
+const stores = Object.fromEntries(Object.entries(DATA_GROUPS).map(([name, group]) => [name, createLocalStore(group)]));
+const coreStore = stores.core;
 const {
   absorbSlot, claimGuestFlags, clearSlot, cloudMarks, initLocalStore, isFresh, keepGuestFlags, markFresh, readLocal, refreshLocal,
   replaceLocal, saveLocal, setCloudMark, setSharedPart, sharedPart, snapshotOf, takeUnsaved, _storeTest
 } = coreStore;
 
-export { absorbSlot, claimGuestFlags, clearSlot, cloudMarks, coreStore, createLocalStore, uid as storeId, initLocalStore, isFresh, keepGuestFlags, markFresh, readLocal, refreshLocal, replaceLocal, saveLocal, setCloudMark, setSharedPart, sharedPart, snapshotOf, takeUnsaved, withLock, withoutMark, _storeTest };
+export { absorbSlot, claimGuestFlags, clearSlot, cloudMarks, coreStore, createLocalStore, uid as storeId, initLocalStore, isFresh, keepGuestFlags, markFresh, readLocal, refreshLocal, replaceLocal, saveLocal, setCloudMark, setSharedPart, sharedPart, snapshotOf, stores, takeUnsaved, withLock, withoutMark, _storeTest };

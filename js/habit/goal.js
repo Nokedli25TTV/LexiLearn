@@ -16,7 +16,7 @@ import { REVIEW_BATCH_SIZE, dueForecast } from '../srs/schedule.js';
    - A napi cél módonként állítható (globalStats.dailyGoal, szinkronizált).
      Ha elérted, mára lezárjuk az új szavakat: holnap nagyobb kedvvel jössz vissza.
 ══════════════════════════════════════════════════════ */
-const DEFAULT_DAILY_GOAL = { english: 10, japanese: 10, kanji: 5, radicals: 5 };
+const DEFAULT_DAILY_GOAL = { english: 10, japanese: 10, kanji: 5, radicals: 5, spanish: 12 };
 const LEARN_BATCH_SIZE = 5;
 
 function getDailyGoal() {
@@ -124,6 +124,7 @@ function describePoolSource() {
     if (first && known.size > 0 && isKanjiReady(first.en, known)) return `Radikálokból kész · ${first.diff}`; // V13.26
     return first && Number.isFinite(lessonNum(first)) ? `Kanji ${lessonNum(first)}. lecke · sorrendben` : 'Kanji leckék · sorrendben';
   }
+  if (currentMode === 'spanish') return first && Number.isFinite(lessonNum(first)) ? `Spanyol ${lessonNum(first)}. lecke · sorrendben` : 'Spanyol leckék · sorrendben';
   return 'Teljes angol szótár · szint szerint';
 }
 

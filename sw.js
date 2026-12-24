@@ -36,6 +36,8 @@ const STATIC_ASSETS = [
   './js/core/round-runs.js',
   './js/core/state.js',
   './js/core/modes.js', // V13.178: a nyelvek, módok és adatcsoportok leírása
+  './js/core/preview.js', // V13.178: fejlesztés alatt álló nyelv kapcsolója
+  './js/core/progress.js', // V13.178: van-e saját haladás egy adatcsoportban
   './js/core/storage.js',
   './js/core/util.js',
   './js/core/romaji.js',
@@ -139,6 +141,7 @@ const STATIC_ASSETS = [
   './js/stats/view.js',
   './js/stats/insights.js',
   './js/stats/week.js',
+  './js/ui/ask.js', // V13.178: eldöntendő kérdés párbeszédablakban
   './js/ui/confetti.js',
   './js/ui/module-card.js', // V13.154
   './js/ui/motion.js',

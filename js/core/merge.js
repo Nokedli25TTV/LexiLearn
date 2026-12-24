@@ -122,17 +122,17 @@ function finder(words, renamed = new Map()) {
 
 // Szólista helyben frissítve; a változott szavak száma. renamed: Map (mai alak → régi alak), a még régi alakú szóhoz
 // Az alapban csak a haladással bíró szavak vannak: ha van alap, a belőle hiányzó szó akkor még érintetlen volt
-function mergeWords(baseWords, localWords, remoteWords, { renamed = new Map(), trusted = true, keepLocal = false, disjoint = false, adopt = null } = {}) {
+function mergeWords(baseWords, localWords, remoteWords, { renamed = new Map(), trusted = true, keepLocal = false, disjoint = false, adopt = null, keepUnknown = false } = {}) {
   const remoteOf = finder(remoteWords, renamed), baseOf = finder(baseWords, renamed);
   let changed = 0;
   localWords.forEach(local => {
     const r = remoteOf(local);
     if (r && mergeWord(baseOf(local) || (baseWords ? { stats: {} } : undefined), local, r, { trusted, keepLocal, disjoint, adopt })) changed++;
   });
-  // Csak a másik oldalon létező saját szavak (a beépítettek az app adataiból jönnek)
+  // Csak a másik oldalon létező saját szavak (a beépítettek az app adataiból jönnek; keepUnknown: ha van haladásuk, azok is)
   const ids = new Set(localWords.map(w => w.id)), ens = new Set(localWords.map(w => w.en));
   (remoteWords || []).forEach(r => {
-    if (isBuiltIn(r) || ids.has(r.id) || (r.en && ens.has(r.en))) return;
+    if ((isBuiltIn(r) && (!keepUnknown || isBlankWord(r))) || ids.has(r.id) || (r.en && ens.has(r.en))) return;
     localWords.push(r);
     if (adopt) FLAGS.forEach(k => { if (r[k] && !baseOf(r)?.[k]) adopt.took(r, k); });
     changed++;
@@ -276,12 +276,12 @@ function patchInPlace(target, value) {
  *                   keepLocal: alap nélkül, döntetlennél a helyi marad (egyébként a másik oldalé) }
  * @returns {boolean} változott-e a helyi állapot
  */
-function mergeIntoAppData(appData, remote, base, { langs, trusted = true, keepLocal = false, disjoint = false, renamed = {}, adopt = null } = {}) {
+function mergeIntoAppData(appData, remote, base, { langs, trusted = true, keepLocal = false, disjoint = false, renamed = {}, adopt = null, keepUnknown = false } = {}) {
   let changed = false;
   langs.forEach(lang => {
     const local = appData[lang];
     if (remote.words?.[lang]) {
-      if (mergeWords(base?.words?.[lang], local.words, remote.words[lang], { renamed: renamed[lang], trusted, keepLocal, disjoint, adopt })) changed = true;
+      if (mergeWords(base?.words?.[lang], local.words, remote.words[lang], { renamed: renamed[lang], trusted, keepLocal, disjoint, adopt, keepUnknown })) changed = true;
     }
     const known = !disjoint && !!base?.stats?.[lang];
     const rs = remote.stats?.[lang], bs = base?.stats?.[lang];

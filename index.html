@@ -1099,6 +1099,18 @@
   </div>
 </div>
 
+<!-- Mentésfájl visszatöltése: csak ha külön tárú nyelv is érintett (features/import-export.js) -->
+<div class="modal-overlay" id="restore-modal" aria-hidden="true" inert>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="restore-title" aria-describedby="restore-text">
+    <div class="modal-title" id="restore-title">Visszatöltöd ezt a mentést?</div>
+    <p class="pf-text" id="restore-text"></p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="restore-yes">Visszatöltés</button>
+      <button class="btn btn-outline" id="restore-no">Mégse</button>
+    </div>
+  </div>
+</div>
+
 <!-- Importálás modal -->
 <div class="modal-overlay" id="import-modal">
   <div class="modal">
@@ -1134,6 +1146,7 @@
 <!-- V13.166: zászlók (egyszer definiálva, a fejléc és a nyelvi panel használja) -->
 <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
   <symbol id="flag-jp" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></symbol>
+  <symbol id="flag-es" viewBox="0 0 30 20"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></symbol>
   <symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice">
     <clipPath id="flag-gb-clip"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath>
     <path d="M0,0 v30 h60 v-30 z" fill="#012169"/>
@@ -1251,7 +1264,9 @@
   "./js/core/local-store.js": "./js/core/local-store.js?v=13.177",
   "./js/core/merge.js": "./js/core/merge.js?v=13.177",
   "./js/core/modes.js": "./js/core/modes.js?v=13.177",
+  "./js/core/preview.js": "./js/core/preview.js?v=13.177",
   "./js/core/profile.js": "./js/core/profile.js?v=13.177",
+  "./js/core/progress.js": "./js/core/progress.js?v=13.177",
   "./js/core/romaji.js": "./js/core/romaji.js?v=13.177",
   "./js/core/round-runs.js": "./js/core/round-runs.js?v=13.177",
   "./js/core/state.js": "./js/core/state.js?v=13.177",
@@ -1350,6 +1365,7 @@
   "./js/stats/model.js": "./js/stats/model.js?v=13.177",
   "./js/stats/view.js": "./js/stats/view.js?v=13.177",
   "./js/stats/week.js": "./js/stats/week.js?v=13.177",
+  "./js/ui/ask.js": "./js/ui/ask.js?v=13.177",
   "./js/ui/confetti.js": "./js/ui/confetti.js?v=13.177",
   "./js/ui/module-card.js": "./js/ui/module-card.js?v=13.177",
   "./js/ui/motion.js": "./js/ui/motion.js?v=13.177",

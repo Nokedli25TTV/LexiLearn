@@ -84,5 +84,6 @@ export async function bootApp({ seed = 1, readingFixtures = null, before = null 
   const api = {};
   for (const f of modules) Object.assign(api, await import(/* @vite-ignore */ pathToFileURL(abs(f)).href));
   await import(/* @vite-ignore */ pathToFileURL(abs('js/main.js')).href);
+  await api.appLoaded; // a betöltés végéig várunk, ne a mikrofeladatok számán múljon, hogy kész-e a Kezdőlap
   return { api, reseed, win: window };
 }

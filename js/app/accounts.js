@@ -2,39 +2,31 @@
 // V13.178: fiókváltás ugyanazon az eszközön. Be- és kijelentkezéskor az app a fiók saját tárára vált (js/core/profile.js):
 // a mostani haladást elmenti a saját helyére, feljegyzi az új tárat, és újratölti az oldalt. Egyik fiók adatát sem törli
 // és nem írja a másikéba. A bejelentkezés nélkül szerzett haladás csak kérdés és igenlő válasz után kerül egy fiókhoz.
-import { DATA_GROUPS } from '../core/modes.js';
-import { appData } from '../core/state.js';
-import { claimGuestFlags, markFresh, refreshLocal, saveLocal, setSharedPart, storeId, withLock } from '../core/local-store.js';
-import { isBlankWord, isBuiltIn, stableStringify } from '../core/merge.js';
+import { DATA_GROUPS, WORD_MODES } from '../core/modes.js';
+import { setSharedPart, storeId, stores, withLock } from '../core/local-store.js';
+import { stableStringify } from '../core/merge.js';
+import { progressOf } from '../core/progress.js';
 import { accountSlot, appLoaded, currentSlot, guestSlot, readProfiles, writeProfiles } from '../core/profile.js';
-import { saveState } from '../core/storage.js';
+import { isGroupOpen, openExtraGroups, saveState, worthSaving } from '../core/storage.js';
 import { showToast } from '../ui/toast.js';
 import { askGuestProgress, dropGuestQuestion } from './auth-ui.js';
 
-const { modes: MODES, keys: KEY } = DATA_GROUPS.core;
+const KEY = DATA_GROUPS.core.keys;
+const openGroupNames = () => Object.keys(DATA_GROUPS).filter(isGroupOpen);
 const LOCK = 'lexi-profiles';
 const SAVE_WAIT_MS = 3000;
 const NOTICE_KEY = 'lexi_notice'; // sessionStorage: üzenet az újratöltés utánra
 const page = { reload: () => location.reload() }; // a tesztek cserélik
 
 /* ── Van-e haladás a nyitott tárban ──────────────────────── */
-const ACTIVITY = ['studyDays', 'daily', 'sessionHistory', 'grammarRead', 'courseContent', 'reading'];
-const filled = v => !!v && typeof v === 'object' && Object.keys(v).length > 0;
-
+// Minden nyelv haladása, a rejtetté is: a kérdésre adott válasz az egészre vonatkozik
 function ownProgress() {
-  const words = [], stats = [], lists = [];
-  MODES.forEach(lang => {
-    const d = appData[lang], gs = d.globalStats || {};
-    d.words.forEach(w => { if (!isBuiltIn(w) || !isBlankWord(w)) words.push([lang, w.id, w.stats, !!w.bookmarked, !!w.lessonFocus]); });
-    ACTIVITY.forEach(k => { if (filled(gs[k])) stats.push([lang, k, gs[k]]); });
-    (d.playlists || []).forEach(p => { if (p.source !== 'data_js') lists.push([lang, p]); });
-  });
-  const days = new Set(MODES.flatMap(lang => Object.keys(appData[lang].globalStats?.studyDays || {})));
+  const { words, stats, lists, days } = progressOf(WORD_MODES);
   // Ujjlenyomat: ugyanarra a haladásra ugyanattól a fióktól nem kérdezünk kétszer
   const text = stableStringify([words, stats, lists]);
   let h = 0x811c9dc5;
   for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193) >>> 0;
-  return { any: words.length + stats.length + lists.length > 0, words: words.length, days: days.size, stamp: `${text.length}-${h.toString(36)}` };
+  return { any: words.length + stats.length + lists.length > 0, words: words.length, days, stamp: `${text.length}-${h.toString(36)}` };
 }
 
 /* ── A nyilvántartás első kitöltése ──────────────────────── */
@@ -87,7 +79,8 @@ async function settleAccount(user, { restored = false } = {}) {
   dropGuestQuestion(); // egy korábbi belépés kérdése már nem érvényes
   await appLoaded;
   listen();
-  await refreshLocal();
+  await openExtraGroups(await readProfiles().catch(() => null)); // egy másik ablakban azóta kezdett nyelv is
+  await Promise.all(openGroupNames().map(name => stores[name].refreshLocal()));
   if (mine !== turn) return no;
   const load = async () => (await readProfiles()) || firstRecord(user, restored);
   const finish = async rec => ({ stay: await apply(rec, user), saved: !!rec.owner || rec.accounts.length > 0 });
@@ -109,9 +102,14 @@ async function settleAccount(user, { restored = false } = {}) {
       const inGuest = currentSlot() === guestSlot(rec);
       // A régi kulcsoknak nincs gazdája, és a fióknak még nincs tára: a haladás helyben a fiókhoz rendelhető
       if (inGuest && !currentSlot() && !rec.owner && !known && (answer === true || !progress.any)) {
-        markFresh(); // a fiók itt még nem találkozott a felhőjével: az első szinkron összeadja a számlálókat
-        await claimGuestFlags(); // és a vendégként adott csillagokat, zászlókat megtartja
-        if (!(await saveLocal('words', 'stats'))) throw new Error('A mentés nem sikerült');
+        for (const name of openGroupNames()) {
+          const store = stores[name];
+          store.markFresh(); // a fiók itt még nem találkozott a felhőjével: az első szinkron összeadja a számlálókat
+          await store.claimGuestFlags(); // és a vendégként adott csillagokat, zászlókat megtartja
+          // Egy megnyitott, de még üres nyelvnek nem készül tára: a következő megnyitás is új fiókénak látja (core/storage.js)
+          if (!(await worthSaving(name))) continue;
+          if (!(await store.saveLocal('words', 'stats'))) throw new Error('A mentés nem sikerült');
+        }
         return finish({ ...rec, active: '', owner: uid });
       }
       const next = { ...rec, active: accountSlot(rec, uid), accounts: known ? rec.accounts : [...rec.accounts, uid] };

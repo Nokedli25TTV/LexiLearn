@@ -1,7 +1,8 @@
 // LexiLearn – ui/screens.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
 import { currentMode, setCurrentMode, state } from '../core/state.js';
-import { saveSettings } from '../core/storage.js';
+import { groupOfMode } from '../core/modes.js';
+import { saveGroup, saveSettings } from '../core/storage.js';
 import { renderProfile } from '../features/profile.js';
 import { renderHome } from '../habit/home.js';
 import { validateDayFilter } from '../library/filters.js';
@@ -51,9 +52,16 @@ function applyMode(mode) {
   return true;
 }
 
+// Másik adatcsoportba (japánról spanyolra) váltva az eddigi haladása is a tárba kerül: a további mentések már az újnak szólnak
+function saveLeft(from) {
+  if (groupOfMode(from) !== groupOfMode(currentMode)) saveGroup(groupOfMode(from));
+}
+
 function setMode(mode, isInit = false) {
+  const from = currentMode;
   if (!applyMode(mode)) return;
   if (!isInit) {
+    saveLeft(from);
     saveSettings(); // Módváltás csak beállítást érint
     renderDashboard();
     renderModulesScreen(); // V13.174: más területen a kártyák helyett egy mondat (régi kártya nem marad a képernyőn)
@@ -217,7 +225,9 @@ function showScreen(name) {
 // Más módnál a mód vált (a mentett adatokhoz nem nyúl), az éppen látható képernyőt nem rajzolja újra fölöslegesen.
 function openArea(mode) {
   if (mode !== currentMode) {
-    applyMode(mode);
+    const from = currentMode;
+    if (!applyMode(mode)) return; // ismeretlen vagy rejtett terület: marad minden, ahogy volt
+    saveLeft(from);
     saveSettings();
     renderDashboard();
   }

@@ -7,9 +7,12 @@
 //   - __proto__, constructor és prototype nevű mező nem jut tovább;
 //   - a szövegek hossza korlátozott, a haladás szövegeiből (dátumok, azonosítók) a HTML-jelek kimaradnak.
 // A kiírás a képernyőkön ettől függetlenül is mindig védett (core/util.js: escHtml, jsArg, jsStr); ez a második vonal.
-import { DATA_GROUPS } from './modes.js';
+//   - a közös csoporton kívüli nyelvek (spanyol) a fájlban a többi mód mellett állnak, és külön kerülnek ki belőle (extra);
+//     egy korábbi verzió az ilyen módot kihagyja, és a többit betölti.
+import { DATA_GROUPS, LANG_INFO, WORD_MODES, langOfMode } from './modes.js';
 
 const { modes: MODES, keys: KEY } = DATA_GROUPS.core;
+const EXTRA_GROUPS = Object.entries(DATA_GROUPS).filter(([name]) => name !== 'core');
 const LIMITS = { file: 40 * 1024 * 1024, words: 50000, list: 20000, name: 300, text: 3000, rows: 20000, depth: 12 };
 const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
@@ -113,16 +116,16 @@ function cleanModeSettings(raw) {
 }
 function cleanSettings(raw) {
   if (!isObj(raw)) return null;
-  const out = copy(Object.fromEntries(Object.entries(raw).filter(([k]) => !MODES.includes(k) && k !== '__proto__')), plain);
+  const out = copy(Object.fromEntries(Object.entries(raw).filter(([k]) => !WORD_MODES.includes(k) && k !== '__proto__')), plain);
   MODES.forEach(m => { if (isObj(raw[m])) out[m] = cleanModeSettings(raw[m]); });
   return out;
 }
 
 /* ── A teljes mentés ─────────────────────────────────────── */
 // Módonként tisztít; null, ha nincs benne semmi, vagy ha egy meglévő mód adata nem a várt alakú
-const byMode = (src, ok, clean) => {
+const byMode = (src, ok, clean, of = MODES) => {
   if (!isObj(src)) return null;
-  const modes = MODES.filter(m => Object.hasOwn(src, m) && src[m] !== null);
+  const modes = of.filter(m => Object.hasOwn(src, m) && src[m] !== null);
   if (!modes.length || !modes.every(m => ok(src[m]))) return null;
   return Object.fromEntries(modes.map(m => [m, clean(src[m])]));
 };
@@ -143,6 +146,27 @@ function cleanSplit({ words, stats, playlists, settings }) {
   return out;
 }
 
+// A közös csoporton kívüli nyelvek: { spanish: { words, stats, playlists, settings } }, csak ami a fájlban van. null, ha
+// valamelyik szerepel, de használhatatlan (a cleanSplit szabálya szerint ettől az egész hibás).
+const PARTS = [['words', Array.isArray, cleanWords], ['stats', isObj, cleanStats], ['playlists', Array.isArray, cleanLists]];
+function cleanExtra(sourceOf) {
+  const extra = {};
+  for (const [name, { modes, keys }] of EXTRA_GROUPS) {
+    const src = sourceOf(keys), out = {};
+    for (const [part, ok, clean] of PARTS) {
+      const raw = src[part];
+      if (!isObj(raw) || !modes.some(m => Object.hasOwn(raw, m) && raw[m] !== null)) continue;
+      out[part] = byMode(raw, ok, clean, modes);
+      if (!out[part]) return null;
+    }
+    if (!Object.keys(out).length) continue;
+    const settings = isObj(src.settings) ? modes.filter(m => Object.hasOwn(src.settings, m) && isObj(src.settings[m])) : [];
+    if (settings.length) out.settings = Object.fromEntries(settings.map(m => [m, cleanModeSettings(src.settings[m])]));
+    extra[name] = out;
+  }
+  return extra;
+}
+
 // A régi, egy objektumos formátum (V10 előtt): módonként { words, playlists, globalStats, dailyQuests, … }
 function cleanMonolith(raw) {
   if (!isObj(raw)) return null;
@@ -159,7 +183,8 @@ function cleanMonolith(raw) {
 
 /**
  * @param text a fájl tartalma
- * @returns {{ format: 'split'|'monolith', data: object, account: string, dropped: number } | null} dropped: a kimaradt, hibás szavak száma; null: nem használható mentés, semmit sem szabad írni
+ * @returns {{ format: 'split'|'monolith', data: object, account: string, dropped: number, extra?: object } | null} dropped: a kimaradt,
+ *   hibás szavak száma; extra: a közös csoporton kívüli nyelvek, ha van ilyen; null: nem használható mentés, semmit sem szabad írni
  */
 function readBackup(text) {
   if (typeof text !== 'string' || text.length > LIMITS.file) return null;
@@ -167,14 +192,30 @@ function readBackup(text) {
   try { raw = JSON.parse(text); } catch (e) { return null; }
   if (!isObj(raw)) return null;
   const account = str(raw._account, LIMITS.name);
-  const split = src => { const data = cleanSplit(src); return data && { format: 'split', data, account, dropped: countWords(src.words) - countWords(data.words) }; };
+  const pick = (lists, ok) => (isObj(lists) ? Object.fromEntries(Object.entries(lists).filter(([k]) => ok(k))) : {});
+  const split = (src, extraOf) => {
+    const data = cleanSplit(src), extra = data && cleanExtra(extraOf);
+    if (!extra) return null;
+    const others = EXTRA_GROUPS.flatMap(([, { modes }]) => modes);
+    let dropped = countWords(pick(src.words, m => !others.includes(m))) - countWords(data.words);
+    EXTRA_GROUPS.forEach(([name, { modes, keys }]) => { if (extra[name]?.words) dropped += countWords(pick(extraOf(keys).words, m => modes.includes(m))) - countWords(extra[name].words); });
+    return { format: 'split', data, account, dropped, ...(Object.keys(extra).length ? { extra } : {}) };
+  };
   const old = src => { const data = cleanMonolith(src); const lists = o => Object.fromEntries(MODES.map(m => [m, o[m]?.words])); return data && { format: 'monolith', data, account, dropped: countWords(lists(src)) - countWords(lists(data)) }; };
-  if (raw._format === 'lexilearn_v10_5') return split(raw);
+  if (raw._format === 'lexilearn_v10_5') return split(raw, () => raw);
   if (raw._format === 'lexilearn_recovery') {
-    if (raw[KEY.words] && raw[KEY.stats]) return split({ words: raw[KEY.words], stats: raw[KEY.stats], playlists: raw[KEY.playlists], settings: raw[KEY.settings] });
+    if (raw[KEY.words] && raw[KEY.stats]) return split({ words: raw[KEY.words], stats: raw[KEY.stats], playlists: raw[KEY.playlists], settings: raw[KEY.settings] },
+      keys => ({ words: raw[keys.words], stats: raw[keys.stats], playlists: raw[keys.playlists], settings: raw[keys.settings] }));
     return old(raw.lexilearn_v5 || raw.localStorage_v5);
   }
   return old(raw);
 }
 
-export { LIMITS, readBackup };
+// Mely nyelvek haladása van a mentésben („angol”, „japán”, a nyelvválasztó sorrendjében)
+function backupLangs({ data, extra = {} }) {
+  const has = m => [data, ...Object.values(extra)].some(d => d.words?.[m]?.length || d[m]?.words?.length || d.stats?.[m]);
+  const langs = new Set(WORD_MODES.filter(has).map(langOfMode));
+  return Object.keys(LANG_INFO).filter(lang => langs.has(lang)).map(lang => LANG_INFO[lang].adjective);
+}
+
+export { LIMITS, backupLangs, readBackup };

@@ -27,7 +27,8 @@ const DIRECTION_LABELS = {
   english:  ['Angol → magyar', 'Magyar → angol'],
   japanese: ['Kana → magyar',  'Magyar → kana'],
   kanji:    ['Kanji → magyar', 'Magyar → kanji'],
-  radicals: ['Radikál → magyar', 'Magyar → radikál'] // V13.23
+  radicals: ['Radikál → magyar', 'Magyar → radikál'], // V13.23
+  spanish:  ['Spanyol → magyar', 'Magyar → spanyol']
 };
 
 function getPracticeOptions() {

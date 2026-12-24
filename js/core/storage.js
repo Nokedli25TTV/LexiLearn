@@ -1,8 +1,10 @@
 // LexiLearn – core/storage.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
 import { DEKIRU_LESSONS, JAPANESE_WORDS, KANJI_DATA, MY_CUSTOM_LISTS, RADICALS_DATA, SAMPLE_WORDS } from './data.js';
-import { DATA_GROUPS, DEFAULT_MODE, isKnownMode, modeInfo } from './modes.js';
-import { appData, createEmptyState, currentMode, lastArea, setLastArea } from './state.js';
+import { DATA_GROUPS, DEFAULT_MODE, groupOfLang, groupOfMode, modeInfo } from './modes.js';
+import { isShownMode } from './preview.js';
+import { hasProgress } from './progress.js';
+import { appData, createEmptyState, currentMode, lastArea, lastMode, rememberMode, setLastArea } from './state.js';
 import { renderHome } from '../habit/home.js';
 import { renderDashboard } from '../library/list.js';
 import { setMode } from '../ui/screens.js';
@@ -10,11 +12,14 @@ import { dropLearningCards, seedMissing, seedPracticeBacklog, seedReverseCards }
 import { backfillPracticeLearned } from '../goal/jlpt.js';
 import { applyTheme } from '../ui/theme.js';
 import { renderStats } from '../stats/view.js';
-import { absorbSlot, clearSlot, initLocalStore, markFresh, readLocal, replaceLocal, saveLocal, snapshotOf, takeUnsaved, withLock } from './local-store.js';
+import { markFresh, readLocal, replaceLocal, snapshotOf, stores, withLock } from './local-store.js';
 import { currentSlot, isGuestSlot, markLoaded, moveRuns, openProfile, readProfiles, slotKey, writeProfiles } from './profile.js';
 
-// Ez a modul az angol, japán, kandzsi és radikál mód adatait tölti be és menti (egy adatcsoport)
+// Az angol, japán, kandzsi és radikál mód közös adatcsoportja: ez minden megnyitáskor betöltődik, és a régi formátumok
+// átalakítása csak erre vonatkozik. A többi csoport (ma a spanyol) külön töltődik és külön mentődik (openGroup).
 const { modes: MODES, keys: KEY } = DATA_GROUPS.core;
+const EXTRA_GROUPS = Object.keys(DATA_GROUPS).filter(name => name !== 'core');
+const KINDS = ['words', 'stats', 'playlists'];
 
 /* ══════════════════════════════════════════════════════
    V12.4: STABIL SZÓ ID GENERÁTOR (cloud sync alapfeltétele)
@@ -243,18 +248,18 @@ function migrateRenamedWords() {
 const UI_VERSION = 13;
 
 // ── Belső segéd: a beállítások mentési objektuma ────────────────
+const _modeSettings = modes => Object.fromEntries(modes.map(lang => [lang, {
+  direction:   appData[lang].direction,
+  filters:     { ...appData[lang].filters, diff: Array.from(appData[lang].filters.diff) },
+  selectedIds: Array.from(appData[lang].selectedIds),
+  practiceOptions: appData[lang].practiceOptions
+}]));
 function _buildSettings() {
-  const settings = { lastMode: currentMode, lastArea: { ...lastArea }, theme: document.documentElement.getAttribute('data-theme') || 'dark', uiVersion: UI_VERSION };
-  MODES.forEach(lang => {
-    settings[lang] = {
-      direction:   appData[lang].direction,
-      filters:     { ...appData[lang].filters, diff: Array.from(appData[lang].filters.diff) },
-      selectedIds: Array.from(appData[lang].selectedIds),
-      practiceOptions: appData[lang].practiceOptions
-    };
-  });
-  return settings;
+  const areas = Object.fromEntries(Object.entries(lastArea).filter(([lang]) => groupOfLang(lang) === 'core'));
+  return { lastMode: lastMode.core, lastArea: areas, theme: document.documentElement.getAttribute('data-theme') || 'dark', uiVersion: UI_VERSION, ..._modeSettings(MODES) };
 }
+// Egy másik adatcsoporté: open, ha a tanuló éppen ezt használja (a következő megnyitás itt folytatja)
+const _buildGroupSettings = name => ({ open: groupOfMode(currentMode) === name, ..._modeSettings(DATA_GROUPS[name].modes) });
 
 // Az aktuális állapot a 4 mentési objektumként (a mentés részenként: local-store.js)
 const _buildSaveObjects = () => ({ words: snapshotOf('words'), stats: snapshotOf('stats'), playlists: snapshotOf('playlists'), settings: _buildSettings() });
@@ -262,21 +267,40 @@ const _buildSaveObjects = () => ({ words: snapshotOf('words'), stats: snapshotOf
 // ── Célzott mentő függvények (processzorkímélő) ──────────────────
 // V12: a sync-relevant mentések (words/stats/playlists) trigger-elik a felhő push-t
 // V13.178: a mentés a local-store.js-é: egy másik ablak közben mentett haladását nem írja felül
-const pushAfter = async kind => { await saveLocal(kind); if (window.LexiFirebase) window.LexiFirebase.triggerPush(); };
-const saveWords = () => pushAfter('words');
-const saveStats = () => pushAfter('stats');
-const savePlaylists = () => pushAfter('playlists');
-async function saveSettings()  { try { await localforage.setItem(slotKey(KEY.settings), _buildSettings()); } catch(e) { console.warn('[LexiLearn] saveSettings hiba:', e); } /* settings NEM sync-elt */ }
+// Mindig egy adatcsoportot mentenek: alapból a nyitott módét
+const openGroupName = () => groupOfMode(currentMode);
+const pushAfter = async (kind, name = openGroupName()) => { await stores[name].saveLocal(kind); if (window.LexiFirebase) window.LexiFirebase.triggerPush(name); };
+const saveWords = name => pushAfter('words', name);
+const saveStats = name => pushAfter('stats', name);
+const savePlaylists = name => pushAfter('playlists', name);
+async function saveSettings() { /* settings NEM sync-elt */
+  try {
+    // Egy rejtett nyelv beállításai nem változhattak: a helyükön maradnak
+    const others = EXTRA_GROUPS.filter(name => DATA_GROUPS[name].modes.some(isShownMode));
+    await Promise.all([localforage.setItem(slotKey(KEY.settings), _buildSettings()),
+      ...others.map(name => localforage.setItem(slotKey(DATA_GROUPS[name].keys.settings), _buildGroupSettings(name)))]);
+  } catch(e) { console.warn('[LexiLearn] saveSettings hiba:', e); }
+}
+
+// Egy megnyitott, de még nem használt nyelvnek ne legyen üres tára: a core mindig mentődik, a többi csak, ha van mit
+const worthSaving = async name => name === 'core' || hasProgress(DATA_GROUPS[name].modes) || stores[name].hasData();
+// Egy csoport minden része; a másik nyelvre váltáskor is (ui/screens.js): onnantól a mentések már annak a csoportnak szólnak
+async function saveGroup(name) {
+  if (!(await worthSaving(name))) return;
+  await stores[name].saveLocal(...KINDS);
+  if (window.LexiFirebase) window.LexiFirebase.triggerPush(name);
+}
 
 // ── Teljes mentés – pl. frissítés előtt ─────────────────────────
 async function saveState() {
-  await Promise.all([saveLocal('words', 'stats', 'playlists'), saveSettings()]);
+  const others = EXTRA_GROUPS.filter(isGroupOpen).map(async name => { if (await worthSaving(name)) await stores[name].saveLocal(...KINDS); });
+  await Promise.all([stores.core.saveLocal(...KINDS), saveSettings(), ...others]);
 }
 
 // ── Betöltő segéd: parsed objektumból appData feltöltése ────────
-function _applyParsedData(words, stats, playlists, settings) {
+function _applyParsedData(words, stats, playlists, settings, modes = MODES) {
   if (settings?.lastArea) setLastArea(settings.lastArea); // V13.166: nyelvenként az utolsó terület
-  MODES.forEach(lang => {
+  modes.forEach(lang => {
     if (words?.[lang])     appData[lang].words = words[lang];
     if (playlists?.[lang]) appData[lang].playlists = playlists[lang];
     if (stats?.[lang]) {
@@ -329,11 +353,12 @@ async function _migrateMonolithToSplit(monolit) {
 async function loadState() {
   let savedMode = DEFAULT_MODE;
   let savedTheme = 'dark';
-  let profiles = null;
+  let profiles = null, extras = null;
 
   try {
     // V13.178: melyik fiók tára van nyitva (profile.js); a régi formátumok csak az utótag nélküli tárban lehetnek
     profiles = await openProfile();
+    extras = openExtraGroups(profiles); // a közös csoporttal egyszerre, hogy az indulás ne legyen lassabb
     // ═══ 1. LÉPÉS: már split-DB-ben van? (V10.5 formátum) ═══════
     let lexiWords = await localforage.getItem(slotKey(KEY.words));
 
@@ -386,23 +411,65 @@ async function loadState() {
     syncCustomLists();
   }
 
-  cleanTags();
-  // V13.178: ha az előző bezárás félbeszakított egy mentést, a haladás innen kerül vissza
-  const dropUnsaved = takeUnsaved();
-  seedSrsAll();
-  if (dropUnsaved) saveLocal('words', 'stats', 'playlists').then(ok => { if (ok) dropUnsaved(); });
-  initLocalStore({ onExternal: renderExternal });
+  settleLoaded('core');
+  await (extras || openExtraGroups(profiles));
   if (profiles?.adopt) await adoptProgress().catch(err => console.warn('[LexiLearn] Átvétel:', err)); // a következő megnyitás újra megpróbálja
   applyTheme(savedTheme);
   // V13.176: a mentett módot ellenőrizzük (csak ismert mód; egy ismeretlen vagy sérült érték miatt ne álljon le az app)
-  if (!isKnownMode(savedMode)) savedMode = DEFAULT_MODE;
-  setMode(savedMode, true);
+  if (groupOfMode(savedMode) !== 'core') savedMode = DEFAULT_MODE;
+  rememberMode(savedMode);
+  setMode(leftOpen || savedMode, true);
   renderDashboard();
   renderHome();
   renderStorageInfo(); // Tárhely kijelző frissítése
   markLoaded();
   // Amit egy lemaradt ablak egy már átvett vendég tárba írt vissza
-  if (profiles) (profiles.spent || []).filter(s => isGuestSlot(s) && s !== currentSlot() && s !== profiles.adopt?.from).forEach(s => clearSlot(s).catch(() => {}));
+  if (profiles) (profiles.spent || []).filter(s => isGuestSlot(s) && s !== currentSlot() && s !== profiles.adopt?.from)
+    .forEach(s => Object.values(stores).forEach(store => store.clearSlot(s).catch(() => {})));
+}
+
+// Egy frissen beolvasott csoport rendbetétele
+function settleLoaded(name) {
+  const store = stores[name];
+  cleanTags(name);
+  // V13.178: ha az előző bezárás félbeszakított egy mentést, a haladás innen kerül vissza
+  const dropUnsaved = store.takeUnsaved();
+  seedSrsAll(name);
+  if (dropUnsaved) store.saveLocal(...KINDS).then(ok => { if (ok) dropUnsaved(); });
+  store.initLocalStore({ onExternal: renderExternal });
+}
+
+/* ══════════════════════════════════════════════════════
+   A TÖBBI ADATCSOPORT (ma a spanyol)
+   Csak ott töltődik be, ahol használatban van: a nyelv látható (core/preview.js), vagy a nyitott tárban már van haladása. Ahol
+   nincs használatban, egyetlen kulcsa és felhődokumentuma sem jön létre.
+══════════════════════════════════════════════════════ */
+const openGroups = new Set(['core']);
+const loading = new Map();
+let leftOpen = null; // a legutóbb nyitva hagyott, a közös csoporton kívüli mód
+const isGroupOpen = name => openGroups.has(name);
+
+// Igaz, ha a csoport nyitva van. force: akkor is, ha ebben a tárban még nincs haladása (egy átvétel most hozza ide)
+function openGroup(name, profiles, force = false) {
+  if (isGroupOpen(name)) return Promise.resolve(true);
+  if (!loading.has(name)) loading.set(name, loadGroup(name, profiles, force).finally(() => loading.delete(name)));
+  return loading.get(name);
+}
+async function loadGroup(name, profiles, force) {
+  const { modes, keys } = DATA_GROUPS[name], store = stores[name];
+  if (!force && !modes.some(isShownMode) && !(await store.hasData())) return false;
+  const [local, settings] = await Promise.all([store.readLocal(), localforage.getItem(slotKey(keys.settings))]);
+  _applyParsedData(local.words, local.stats, local.playlists, settings, modes);
+  // Egy fiók tárában, ahol ebből a nyelvből még nincs semmi: ami itt gyűlik, azt a fiók a felhőjével még nem egyeztette
+  const ofAccount = currentSlot() ? !isGuestSlot(currentSlot()) : !!profiles?.owner;
+  if (ofAccount && !local.words && !local.stats) store.markFresh();
+  openGroups.add(name);
+  settleLoaded(name);
+  if (settings?.open && modes.some(isShownMode)) leftOpen = modes.find(isShownMode);
+  return true;
+}
+async function openExtraGroups(profiles) {
+  for (const name of EXTRA_GROUPS) await openGroup(name, profiles).catch(err => console.warn(`[LexiLearn] Betöltési hiba (${name}):`, err));
 }
 
 const deviceTheme = () => { try { return localStorage.getItem('lexi_theme') === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; } };
@@ -413,11 +480,18 @@ const adoptProgress = () => withLock('lexi-profiles', async () => {
   const rec = await readProfiles();
   if (!rec?.adopt || rec.adopt.to !== currentSlot()) return;
   const { from, to, id } = rec.adopt;
-  const renamed = Object.fromEntries(MODES.map(lang => [lang, new Map(Object.entries(RENAMED_WORDS[lang] || {}).map(([was, now]) => [now, was]))]));
-  const clear = await absorbSlot(from, id, renamed);
-  seedSrsAll();
-  if (!(await saveLocal('words', 'stats', 'playlists'))) throw new Error('A mentés nem sikerült');
-  await clear();
+  // Minden csoport, amelyikben a vendégnek van haladása, a rejtett nyelvé is. Bármelyik hibájánál semmi sem törlődik, és a
+  // következő megnyitás az egészet megismétli; ami már átkerült, az nem számolódik kétszer (absorbSlot, id)
+  const names = ['core'];
+  for (const name of EXTRA_GROUPS) if (await stores[name].hasData(from)) { await openGroup(name, rec, true); names.push(name); }
+  const clears = [];
+  for (const name of names) {
+    const renamed = Object.fromEntries(DATA_GROUPS[name].modes.map(lang => [lang, new Map(Object.entries(RENAMED_WORDS[lang] || {}).map(([was, now]) => [now, was]))]));
+    clears.push(await stores[name].absorbSlot(from, id, renamed));
+    seedSrsAll(name);
+    if (!(await stores[name].saveLocal(...KINDS))) throw new Error('A mentés nem sikerült');
+  }
+  for (const clear of clears) await clear();
   moveRuns(from, to);
   const next = { ...rec, spent: [...(rec.spent || []), from].filter(isGuestSlot).slice(-5) };
   delete next.adopt;
@@ -457,9 +531,13 @@ async function renderStorageInfo() {
 
 // V13.5: a már tanult, de még ütemezés nélküli szavak beosztása (az SRS bevezetésekor egyszer,
 // utána csak ha pl. régi eszközről szinkronizált szó érkezik)
-function seedSrsAll() {
+// name: csak ez az adatcsoport; nélküle minden megnyitott. Mindegyik a saját tárába ment.
+function seedSrsAll(name) {
+  return (name ? [name] : [...openGroups]).reduce((n, g) => n + seedGroup(g), 0);
+}
+function seedGroup(name) {
   let seeded = 0, backlog = 0, backfilled = 0, reverse = 0, dropped = 0;
-  MODES.forEach(lang => {
+  DATA_GROUPS[name].modes.forEach(lang => {
     // V13.97: a még meg nem tanult (Tanulás alatt) szó nem lehet az ismétlésben; a régi "Tudom"-kártyák lekerülnek
     dropped += dropLearningCards(appData[lang].words);
     // V13.17: egyszeri átállás az egymás utáni 5 helyes válasz szabályára (a régi, összesítve
@@ -478,14 +556,14 @@ function seedSrsAll() {
   if (backlog > 0) console.log(`[LexiLearn] Ismétlésütemezés: ${backlog} gyakorlásból megtanult szó beosztva, napi adagokban.`);
   if (backfilled > 0) console.log(`[LexiLearn] Átállás: ${backfilled} gyakorlásból már megtanult szó megtartva.`);
   if (dropped > 0) console.log(`[LexiLearn] Ismétlésütemezés: ${dropped} tanulás alatti szó kártyája levéve (megtanulás után kap újat).`);
-  if (seeded > 0 || backlog > 0 || backfilled > 0 || reverse > 0 || dropped > 0) saveWords();
-  if (backfilled > 0 || reverse > 0) saveStats();
+  if (seeded > 0 || backlog > 0 || backfilled > 0 || reverse > 0 || dropped > 0) saveWords(name);
+  if (backfilled > 0 || reverse > 0) saveStats(name);
   return seeded + backlog;
 }
 
-function cleanTags() {
+function cleanTags(name = 'core') {
   let needsSave = false;
-  MODES.forEach(lang => {
+  DATA_GROUPS[name].modes.forEach(lang => {
     appData[lang].words.forEach(w => {
       let originalTags = JSON.stringify(w.tags);
       w.tags = w.tags.map(t => {
@@ -498,7 +576,7 @@ function cleanTags() {
       if (originalTags !== JSON.stringify(w.tags)) needsSave = true;
     });
   });
-  if (needsSave) saveWords();
+  if (needsSave) saveWords(name);
 }
 
 function syncNewWords() {
@@ -759,4 +837,4 @@ function syncCustomLists() {
   });
 }
 
-export { UI_VERSION, _applyParsedData, _buildSaveObjects, _migrateMonolithToSplit, cleanTags, loadState, migrateToStableIds, renderStorageInfo, savePlaylists, saveSettings, saveState, saveStats, saveWords, stableWordId, syncCustomLists, syncNewWords, seedSrsAll, RENAMED_WORDS, migrateRenamedWords };
+export { UI_VERSION, _applyParsedData, _buildSaveObjects, _migrateMonolithToSplit, cleanTags, isGroupOpen, loadState, migrateToStableIds, openExtraGroups, renderStorageInfo, saveGroup, savePlaylists, saveSettings, saveState, saveStats, saveWords, stableWordId, syncCustomLists, syncNewWords, seedSrsAll, worthSaving, RENAMED_WORDS, migrateRenamedWords };

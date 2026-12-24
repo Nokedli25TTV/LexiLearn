@@ -10,8 +10,10 @@
        marad, a számlálók összeadódnak; a friss helyi értékelést a felhő nem írja felül.
      - V13.178: minden fióknak saját helyi tára van (js/core/profile.js). Szinkron csak akkor indul, ha a lapon
        a bejelentkezett fiók tára van nyitva (js/app/accounts.js); másik fiókba lépéskor az oldal újratöltődik.
-     - V13.178: az adatcsoport (js/core/modes.js: DATA_GROUPS) adja meg a módokat, a helyi kulcsokat és a felhődokumentumokat;
-       a szinkronkör a CORE oldallal fut (angol, japán, kandzsi, radikál).
+     - V13.178: az adatcsoport (js/core/modes.js: DATA_GROUPS) adja meg a módokat, a helyi kulcsokat és a felhődokumentumokat.
+       Minden csoportnak saját oldala van (sides): külön kör, zár, figyelő, újrapróbálás és hiba; az egyik hibája a
+       másikat nem állítja meg. A core (angol, japán, kandzsi, radikál) mindig szinkronizál. A többi (spanyol) csak ott,
+       ahol használatban van, és csak akkor ír, ha itt vagy a felhőben már van haladása.
      - Egy kör (syncCycle): a felhő betöltése és összefésülése, majd mentés tranzakcióban. Ha közben
        más eszköz írt, a mentés nem ír, hanem a kör újraindul.
      - Mikor: bejelentkezéskor, helyi mentés után (3 s), háttérbe kerüléskor azonnal, a hálózat
@@ -42,9 +44,11 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
 import { createCloudStore } from "./js/app/cloud-store.js";
 import { DATA_GROUPS } from "./js/core/modes.js";
-import { coreStore, storeId, withLock } from "./js/core/local-store.js";
+import { storeId, stores, withLock } from "./js/core/local-store.js";
 import { isBlankWord, mergeIntoAppData } from "./js/core/merge.js";
 import { slotKey } from "./js/core/profile.js";
+import { hasProgress } from "./js/core/progress.js";
+import { isGroupOpen } from "./js/core/storage.js";
 import { settleAccount } from "./js/app/accounts.js";
 
 // ─── 3. ÁLLAPOT ───
@@ -53,27 +57,33 @@ let _auth        = null;
 let _db          = null;
 let _currentUser = null;
 let _isConfigured = false;
-let _pushDebounceTimer = null;
 let _authTurn = 0;               // V13.178: a bejelentkezési állapot hányadik változása
 let _signInAsked = false;        // ezen a lapon kértek-e bejelentkezést (különben a megnyitáskor talált állapot)
 
-// V12.2: race condition + real-time sync javítás
-let _dirty = false;              // V13.178: van helyi változás, ami még nem ért fel
-let _changes = 0;                // a helyi mentések száma (egy kör közben jött-e új)
-let _needLoad = true;            // a következő kör előbb töltse be a felhőt
-let _retryTimer = null;
-let _retryCount = 0;
-let _running = null;             // az éppen futó kör; az utána kértek összevonva, egy következő körben
-let _again = null;
-let _snapshotUnsubscribe = null; // Firestore real-time listener leiratkozási függvénye
-let _store = null;               // V13.4: a bejelentkezett felhasználó felhő tárolója (cloud-store.js)
+// Egy adatcsoport szinkronizálásának állapota. lazy: amíg itt nincs haladása, és a felhőben sincs jegyzéke, addig nem ír,
+// és nem figyel semmit
+const newSide = name => ({
+  name, lazy: name !== 'core',
+  group: DATA_GROUPS[name], local: stores[name], // a leírása (kulcsok, módok, felhődokumentumok) és a helyi tára
+  store: null,          // V13.4: a bejelentkezett felhasználó felhő tárolója (cloud-store.js)
+  dirty: false,         // V13.178: van helyi változás, ami még nem ért fel
+  changes: 0,           // a helyi mentések száma (egy kör közben jött-e új)
+  needLoad: true,       // a következő kör előbb töltse be a felhőt
+  pushTimer: null, retryTimer: null, retryCount: 0,
+  running: null,        // az éppen futó kör; az utána kértek összevonva, egy következő körben
+  again: null,
+  unsubscribe: null,    // Firestore real-time listener leiratkozási függvénye
+  lastStamp: 0,
+  status: 'idle'
+});
+const sides = Object.fromEntries(Object.keys(DATA_GROUPS).map(name => [name, newSide(name)]));
+const CORE = sides.core;
+const connected = () => Object.values(sides).filter(side => side.store);
 
 const PUSH_DEBOUNCE_MS = 3000;
 const CYCLE_LIMIT_MS = 30000;                 // ennyi után egy beragadt kör elengedi a zárat (a késve beérő mentést a writers jelzi)
 const RETRY_MS = [10000, 30000, 60000, 300000];
 const SIGN_OUT_WAIT_MS = 3000;
-// Mit szinkronizál egy kör: az adatcsoport leírása (kulcsok, módok, felhődokumentumok) és a helyi tára
-const CORE = { group: DATA_GROUPS.core, local: coreStore };
 
 // ─── 4. INIT ───
 function isConfigValid() {
@@ -102,10 +112,7 @@ function initFirebase() {
     onAuthStateChanged(_auth, async (user) => {
       const turn = ++_authTurn;
       _currentUser = null;      // a fiókváltás végéig nincs szinkron
-      stopCloudListener();      // előző listener leiratkozás (ha volt)
-      _store = null;
-      clearTimeout(_pushDebounceTimer);
-      clearTimeout(_retryTimer);
+      Object.values(sides).forEach(disconnect);
       // Csak a fiók saját tárával szabad továbbmenni; ha nem az van nyitva, az oldal újratöltődik
       const { stay, saved } = await settleAccount(user, { restored: turn === 1 && !_signInAsked });
       if (!stay || turn !== _authTurn) return;
@@ -114,16 +121,7 @@ function initFirebase() {
       if (user) {
         console.log('[FirebaseSync] Bejelentkezve:', user.email || user.displayName);
         window.dispatchEvent(new CustomEvent('lexi:authChanged', { detail: { user } }));
-        const store = createCloudStore({
-          fs: { doc, getDoc, runTransaction, serverTimestamp, onSnapshot }, db: _db, uid: user.uid, device: (await readBase(CORE)).device, group: CORE.group
-        });
-        if (_currentUser !== user) return; // közben kijelentkezett vagy fiókot váltott
-        _store = store;
-        // 1. Bejelentkezéskor: betöltés, összefésülés, feltöltés
-        await initialSyncFromCloud();
-        if (_currentUser !== user) return;
-        // 2. Real-time listener indítása a másik eszközökről érkező változásokhoz
-        startCloudListener();
+        await Promise.all(Object.values(sides).filter(side => isGroupOpen(side.name)).map(side => connect(side, user)));
       } else {
         console.log('[FirebaseSync] Kijelentkezve.');
         window.dispatchEvent(new CustomEvent('lexi:authChanged', { detail: { user: null, saved } }));
@@ -159,7 +157,8 @@ async function signInGoogle() {
 async function signOutUser() {
   if (!_auth) return;
   // Ami még nem ért fel, arra röviden várunk; ha nem sikerül (offline), a fiók tárában marad, és a következő belépés feltölti
-  if (_dirty && _store) await Promise.race([requestSync(), new Promise(ok => setTimeout(ok, SIGN_OUT_WAIT_MS))]);
+  const waiting = connected().filter(side => side.dirty);
+  if (waiting.length) await Promise.race([Promise.all(waiting.map(side => requestSync(side))), new Promise(ok => setTimeout(ok, SIGN_OUT_WAIT_MS))]);
   await signOut(_auth);
 }
 
@@ -186,8 +185,9 @@ async function readBase(side) {
   let rec = null;
   try { rec = await localforage.getItem(slotKey(side.group.keys.syncBase)); } catch (e) { console.warn(e); }
   if (rec?.device && Array.isArray(rec.bases)) return rec;
-  rec = { uid: null, device: storeId(), bases: [], pending: [] };
-  await writeBase(side, rec);
+  // Az eszköz neve minden csoportban ugyanaz; egy még nem használt csoportnak a tárában sem készül semmi, csak az első körében
+  rec = { uid: null, device: side.lazy ? (await readBase(CORE)).device : storeId(), bases: [], pending: [] };
+  if (!side.lazy) await writeBase(side, rec);
   return rec;
 }
 const writeBase = ({ group }, rec) => localforage.setItem(slotKey(group.keys.syncBase), rec);
@@ -205,8 +205,8 @@ const MAX_SESSION_HISTORY = 100;
 // V13.178: minden szó, aminek van bármilyen állapota; a csak „Tudom”-mal elkezdett (introducedAt) is
 const _isWordModified = w => !!w && !isBlankWord(w);
 
-let _lastStamp = 0;
-function buildCloudSnapshot({ group }) {
+function buildCloudSnapshot(side) {
+  const { group } = side;
   const appData = window.appData;
   if (!appData) return null;
 
@@ -214,7 +214,7 @@ function buildCloudSnapshot({ group }) {
     words: {},
     stats: {},
     playlists: {},
-    updatedAt: _lastStamp = Math.max(Date.now(), _lastStamp + 1)  // kliens timestamp: egyben a mentés azonosítója
+    updatedAt: side.lastStamp = Math.max(Date.now(), side.lastStamp + 1)  // kliens timestamp: egyben a mentés azonosítója
   };
 
   group.modes.forEach(lang => {
@@ -278,16 +278,16 @@ function mergeCloud({ group, local }, remote, bases, { trusted, shared, part }) 
   ['words', 'stats', 'playlists'].forEach(kind => {
     const disjoint = !bases[kind] && !!shared[kind];
     const base = disjoint ? shared : bases[kind];
-    if (mergeIntoAppData(window.appData, { [kind]: remote[kind] }, base && { [kind]: base[kind] }, { langs: group.modes, trusted, renamed, disjoint })) changed = true;
+    if (mergeIntoAppData(window.appData, { [kind]: remote[kind] }, base && { [kind]: base[kind] }, { langs: group.modes, keepUnknown: group.keepUnknown, trusted, renamed, disjoint })) changed = true;
   });
   if (settle()) changed = true;
   return changed;
 }
 
-async function persistMerged() {
+async function persistMerged({ name }) {
   // V13.5: régi verziójú eszközről jött, még ütemezés nélküli tanult szavak beosztása
-  if (window.seedSrsAll) window.seedSrsAll();
-  await Promise.all([window.saveWords?.(), window.saveStats?.(), window.savePlaylists?.()]);
+  if (window.seedSrsAll) window.seedSrsAll(name);
+  await Promise.all([window.saveWords?.(name), window.saveStats?.(name), window.savePlaylists?.(name)]);
 }
 
 function renderAfterMerge() {
@@ -301,6 +301,7 @@ function renderAfterMerge() {
 // ─── 9. EGY SZINKRONKÖR ───
 // 1. a másik ablak mentésének beolvasása, 2. a felhő betöltése, 3. összefésülés és helyi mentés, 4. feltöltés.
 // alive(): a kör még érvényes-e (nem váltott fiókot, nem futott ki az időből); minden várakozás után ellenőrizve.
+// Ha egy lazy oldalnak sehol sincs haladása: { idle: true }, írás nélkül.
 async function syncCycle(side, store, user, alive, load) {
   const { local } = side;
   const result = { source: null, changed: false, written: 0 };
@@ -317,7 +318,8 @@ async function syncCycle(side, store, user, alive, load) {
       const remote = await store.load({ firstOnThisDevice: meta.cloudV2Uid !== user.uid });
       if (!alive()) return null;
       result.source = result.source || remote.source;
-      _lastStamp = Math.max(_lastStamp, remote.snap?.updatedAt || 0); // az új mentés azonosítója ennél nagyobb legyen
+      if (side.lazy && remote.source === 'empty' && !rec.bases.length && !hasProgress(side.group.modes)) return { ...result, idle: true };
+      side.lastStamp = Math.max(side.lastStamp, remote.snap?.updatedAt || 0); // az új mentés azonosítója ennél nagyobb legyen
       rec.uid = user.uid;
 
       // Egy korábbi mentésünk, amelynek a beérkezését már nem láttuk: ha beért, az a közös alap
@@ -344,7 +346,7 @@ async function syncCycle(side, store, user, alive, load) {
         if (remote.snap && mergeCloud(side, remote.snap, { words: unwrap(bases.words), stats: unwrap(bases.stats), playlists: unwrap(bases.playlists) },
           { trusted: remote.trusted === true, shared, part })) result.changed = true;
         local.setCloudMark(epoch);
-        await persistMerged();
+        await persistMerged(side);
         if (result.changed) renderAfterMerge();
         if (!alive()) return null;
       } else if (landed) await writeBase(side, rec);
@@ -352,21 +354,21 @@ async function syncCycle(side, store, user, alive, load) {
     }
 
     // Feltöltés: csak az eltérő részek. Előbb helyben feljegyezve (pending), hogy egy félbeszakadás után is tudjuk, mi ment fel.
-    _dirty = false;
+    side.dirty = false;
     const snap = buildCloudSnapshot(side);
     const plan = store.diff(snap);
     if (plan.same) return result;
-    _dirty = true;
+    side.dirty = true;
     const epoch = local.cloudMarks().words;
     // Ami felmegy, az előbb a tárban is legyen meg: különben egy bezárás után a tár régebbi lenne a közös alapnál
     if (!(await local.saveLocal('words', 'stats', 'playlists'))) throw new Error('A helyi mentés nem sikerült');
     await writeBase(side, { ...rec, pending: [...rec.pending, { epoch, at: snap.updatedAt, snap }].slice(-2) });
     if (!alive()) return null;
-    const changedMeanwhile = _changes;
+    const changedMeanwhile = side.changes;
     const res = await store.save(snap, plan);
     if (res.conflict) { load = true; continue; }
     await writeBase(side, { ...rec, bases: [...rec.bases.filter(b => b.epoch !== epoch), { epoch, at: snap.updatedAt, snap }], pending: [] });
-    if (_changes === changedMeanwhile) _dirty = false;
+    if (side.changes === changedMeanwhile) side.dirty = false;
     console.log(`[FirebaseSync] Push kész: ${res.written} rész, ${(res.bytes / 1024).toFixed(1)} KB. updatedAt: ${snap.updatedAt}`);
     result.written += res.written;
     return result;
@@ -375,105 +377,141 @@ async function syncCycle(side, store, user, alive, load) {
 }
 
 // ─── 10. A KÖRÖK INDÍTÁSA ───
-// Egyszerre egy kör fut (ablakok között is: lexi-cloud zár). Ha közben új kérés jön, utána pontosan egy új kör indul,
-// így a feltöltés alatt adott értékelés is felmegy. Sikertelen kör után egyre ritkábban újra.
-function requestSync({ load = false } = {}) {
-  if (load) _needLoad = true;
-  if (!_currentUser || !_store) return Promise.resolve(null);
-  if (_running) return _again || (_again = _running.then(() => { _again = null; return requestSync(); }));
-  clearTimeout(_pushDebounceTimer);
-  _running = runSync().finally(() => { _running = null; });
-  return _running;
+// Oldalanként egyszerre egy kör fut (ablakok között is: a csoport cloudLock zárja). Ha közben új kérés jön, utána pontosan
+// egy új kör indul, így a feltöltés alatt adott értékelés is felmegy. Sikertelen kör után egyre ritkábban újra.
+function requestSync(side, { load = false } = {}) {
+  if (load) side.needLoad = true;
+  if (!_currentUser || !side.store) return Promise.resolve(null);
+  if (side.running) return side.again || (side.again = side.running.then(() => { side.again = null; return requestSync(side); }));
+  clearTimeout(side.pushTimer);
+  side.running = runSync(side).finally(() => { side.running = null; });
+  return side.running;
 }
 
-async function runSync() {
-  const store = _store, user = _currentUser, load = _needLoad;
-  const mine = () => store === _store && user === _currentUser;
+async function runSync(side) {
+  const store = side.store, user = _currentUser, load = side.needLoad;
+  const mine = () => store === side.store && user === _currentUser;
   let expired = false, timer = null;
-  _needLoad = false;
-  setSyncStatus('syncing');
+  side.needLoad = false;
+  setSyncStatus(side, 'syncing');
   try {
-    const result = await withLock(CORE.group.cloudLock, () => Promise.race([
-      syncCycle(CORE, store, user, () => !expired && mine(), load),
+    const result = await withLock(side.group.cloudLock, () => Promise.race([
+      syncCycle(side, store, user, () => !expired && mine(), load),
       new Promise((ok, fail) => { timer = setTimeout(() => { expired = true; fail(new Error('A szinkron nem fejeződött be időben')); }, CYCLE_LIMIT_MS); })
     ]), { waitMs: CYCLE_LIMIT_MS, force: false });
     if (!mine()) return null;
     if (!result) throw new Error('Egy másik ablak éppen szinkronizál');
-    clearTimeout(_retryTimer);
-    _retryCount = 0;
-    const meta = await getMeta(CORE);
+    clearTimeout(side.retryTimer);
+    side.retryCount = 0;
+    if (result.idle) { // a következő kör is a felhő megnézésével kezdődik
+      side.needLoad = true;
+      side.dirty = false;
+      setSyncStatus(side, 'idle');
+      return result;
+    }
+    const meta = await getMeta(side);
     meta.lastSyncAt = Date.now();
     if (load) meta.cloudV2Uid = user.uid;
-    await setMeta(CORE, meta);
-    setSyncStatus(_dirty ? 'pending' : 'synced');
+    await setMeta(side, meta);
+    setSyncStatus(side, side.dirty ? 'pending' : 'synced');
+    if (side.lazy && !side.unsubscribe && mine()) startCloudListener(side); // most kezdték használni
     return result;
   } catch (err) {
     if (!mine()) return null;
-    console.error('[FirebaseSync] Szinkron hiba:', err);
-    _needLoad = true;
-    _dirty = true;
-    setSyncStatus('error');
-    clearTimeout(_retryTimer);
-    _retryTimer = setTimeout(() => requestSync(), RETRY_MS[Math.min(_retryCount++, RETRY_MS.length - 1)]);
+    console.error(`[FirebaseSync] Szinkron hiba${side.lazy ? ` (${side.name})` : ''}:`, err);
+    side.needLoad = true;
+    side.dirty = true;
+    setSyncStatus(side, 'error');
+    clearTimeout(side.retryTimer);
+    side.retryTimer = setTimeout(() => requestSync(side), RETRY_MS[Math.min(side.retryCount++, RETRY_MS.length - 1)]);
     return null;
   } finally { clearTimeout(timer); }
 }
 
 // ─── 11. BEJELENTKEZÉS / KÉZI SZINKRON ───
+async function connect(side, user) {
+  const store = createCloudStore({
+    fs: { doc, getDoc, runTransaction, serverTimestamp, onSnapshot }, db: _db, uid: user.uid, device: (await readBase(side)).device, group: side.group
+  });
+  if (_currentUser !== user) return; // közben kijelentkezett vagy fiókot váltott
+  side.store = store;
+  // 1. Bejelentkezéskor: betöltés, összefésülés, feltöltés
+  await firstSync(side);
+  if (_currentUser !== user) return;
+  // 2. Real-time listener indítása a másik eszközökről érkező változásokhoz (a lazy oldalé az első valódi kör után indul)
+  if (!side.lazy) startCloudListener(side);
+}
+
+function disconnect(side) {
+  stopCloudListener(side); // előző listener leiratkozás (ha volt)
+  side.store = null;
+  side.status = 'idle';
+  clearTimeout(side.pushTimer);
+  clearTimeout(side.retryTimer);
+}
+
 // V13.4: az első V2 szinkron eszközönként egyszer a régi "snapshot" doc-ot is megnézi:
 // ha még nincs V2 adat, vagy egy régi verziójú eszköz frissebbet írt, onnan migrál.
-async function initialSyncFromCloud() {
-  const result = await requestSync({ load: true });
+async function firstSync(side) {
+  const result = await requestSync(side, { load: true });
   if (!result) return false;
-  if (result.source !== 'empty' && window.showToast) window.showToast('Felhőből szinkronizálva');
+  // Egy üzenet elég: ha egy másik csoportnak van felhőbeli haladása, akkor a core-nak is van
+  if (side === CORE && result.source !== 'empty' && window.showToast) window.showToast('Felhőből szinkronizálva');
   return true;
 }
 
-async function pushToCloud() {
-  return !!(await requestSync());
-}
+// Kézi szinkron: minden csoport; akkor sikeres, ha mindegyik az
+const syncAll = async run => { const all = connected(); return all.length > 0 && (await Promise.all(all.map(run))).every(Boolean); };
+const initialSyncFromCloud = () => syncAll(firstSync);
+const pushToCloud = () => syncAll(async side => !!(await requestSync(side)));
 
 // ─── 11.5. REAL-TIME LISTENER (másik eszközökről érkező változások) ───
-function startCloudListener() {
-  if (!_currentUser || !_store) return;
-  stopCloudListener();
+function startCloudListener(side) {
+  if (!_currentUser || !side.store) return;
+  stopCloudListener(side);
   // V13.4: csak a kis manifest doc-ot figyeljük; változáskor a store csak a módosult részeket tölti le
-  _snapshotUnsubscribe = _store.watch(async () => {
-    const result = await requestSync({ load: true });
+  side.unsubscribe = side.store.watch(async () => {
+    const result = await requestSync(side, { load: true });
     if (result?.changed && window.showToast) window.showToast('Frissítve a másik eszközről');
   }, (err) => {
     console.error('[FirebaseSync] Snapshot listener hiba:', err);
-    setSyncStatus('error');
+    setSyncStatus(side, 'error');
   });
 }
 
-function stopCloudListener() {
-  if (_snapshotUnsubscribe) {
-    _snapshotUnsubscribe();
-    _snapshotUnsubscribe = null;
+function stopCloudListener(side) {
+  if (side.unsubscribe) {
+    side.unsubscribe();
+    side.unsubscribe = null;
   }
 }
 
 // ─── 12. DEBOUNCED PUSH (a js/core/storage.js mentő függvényeiből hívva) ───
-function triggerCloudPush() {
-  _changes++;
-  _dirty = true;
-  if (!_currentUser || !_store) return;
-  clearTimeout(_pushDebounceTimer);
-  if (!_running) setSyncStatus('pending');
-  _pushDebounceTimer = setTimeout(() => { requestSync(); }, PUSH_DEBOUNCE_MS);
+function triggerCloudPush(name = 'core') {
+  const side = sides[name];
+  side.changes++;
+  side.dirty = true;
+  if (!_currentUser || !side.store) return;
+  clearTimeout(side.pushTimer);
+  if (!side.running) setSyncStatus(side, 'pending');
+  side.pushTimer = setTimeout(() => { requestSync(side); }, PUSH_DEBOUNCE_MS);
 }
 
 // V13.178: háttérbe kerüléskor és bezáráskor nem várunk a késleltetésre; ha mégsem ér be, a következő megnyitás pótolja
-const flushPush = () => { if (_dirty && _store) requestSync(); };
+const flushPush = () => { connected().forEach(side => { if (side.dirty) requestSync(side); }); };
 document.addEventListener('visibilitychange', flushPush);
 window.addEventListener('pagehide', flushPush);
-window.addEventListener('online', () => { requestSync({ load: true }); });
+window.addEventListener('online', () => { connected().forEach(side => requestSync(side, { load: true })); });
 
 // ─── 13. SYNC STÁTUSZ UI ESEMÉNY ───
-function setSyncStatus(status) {
-  // status: 'idle' | 'pending' | 'syncing' | 'synced' | 'error'
-  window.dispatchEvent(new CustomEvent('lexi:syncStatus', { detail: { status } }));
+// status: 'idle' | 'pending' | 'syncing' | 'synced' | 'error'. A felület egy jelzést mutat, a legfontosabbat: amíg bármelyik
+// csoport hibás, addig hiba látszik. groups: csoportonként a saját állapota.
+const BY_WEIGHT = ['error', 'syncing', 'pending', 'synced', 'idle'];
+function setSyncStatus(side, status) {
+  side.status = status;
+  const now = connected();
+  const shown = BY_WEIGHT.find(s => now.some(x => x.status === s)) || status;
+  window.dispatchEvent(new CustomEvent('lexi:syncStatus', { detail: { status: shown, groups: Object.fromEntries(now.map(x => [x.name, x.status])) } }));
 }
 
 // ─── 14. PUBLIC API (window-on keresztül elérhető a app.js-nek) ───

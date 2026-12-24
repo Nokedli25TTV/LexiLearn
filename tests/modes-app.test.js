@@ -13,7 +13,7 @@ it('ismeretlen mód a futó appban, és a leírás egyezése a szavakkal és a t
   win.setMode('kanji');
   const before = [doc.body.innerHTML, JSON.stringify(api._buildSaveObjects().settings)];
   const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-  const unknown = ['spanish', '', undefined, null, 'toString'];
+  const unknown = ['german', '', undefined, null, 'toString'];
   for (const m of unknown) {
     expect(() => win.setMode(m), String(m)).not.toThrow();
     expect(mode()).toBe('kanji');
@@ -21,8 +21,12 @@ it('ismeretlen mód a futó appban, és a leírás egyezése a szavakkal és a t
   }
   expect([doc.body.innerHTML, JSON.stringify(api._buildSaveObjects().settings)]).toEqual(before);
   expect(warn.mock.calls.filter(c => String(c[0]).includes('Ismeretlen mód'))).toHaveLength(unknown.length);
+  // A fejlesztés alatt álló nyelv kikapcsolva ugyanígy nem nyitható meg (tests/spanish-hidden.test.js)
+  expect(() => { win.setMode('spanish'); win.openArea?.('spanish'); win.chooseLang?.('spanish'); }).not.toThrow();
+  expect([doc.body.innerHTML, JSON.stringify(api._buildSaveObjects().settings)]).toEqual(before);
+  expect(warn.mock.calls.filter(c => String(c[0]).includes('Rejtett mód')).length).toBeGreaterThan(0);
   warn.mockRestore();
-  expect(api.langOf('spanish')).toBeNull();
+  expect(api.langOf('german')).toBeNull();
   expect(api.langOf('kana')).toBe('japanese');
   expect(api.unitOf('kanji')).toBe('kanji');
 
@@ -30,7 +34,7 @@ it('ismeretlen mód a futó appban, és a leírás egyezése a szavakkal és a t
   expect(Object.keys(win.appData)).toEqual(api.ALL_MODES);
 
   // A beépített szavak azonosítója a leírás előtagjával kezdődik, a szintjük a nyelv szintjei közül való
-  for (const m of api.WORD_MODES) {
+  for (const m of api.WORD_MODES.filter(x => x !== 'spanish')) { // a spanyol szavak a következő fázisban jönnek
     const builtIn = win.appData[m].words.filter(w => w.source === 'data_js' || w.source === 'dekiru');
     expect(builtIn.length, m).toBeGreaterThan(100);
     const prefix = api.modeInfo(m).idPrefix + '_';

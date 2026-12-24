@@ -1,34 +1,40 @@
 // LexiLearn – features/import-export.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
-import { DATA_GROUPS, byLang, langInfoOf, modeInfo } from '../core/modes.js';
+import { DATA_GROUPS, LANG_INFO, byLang, langInfoOf, langOfMode, modeInfo } from '../core/modes.js';
 import { currentMode, state } from '../core/state.js';
-import { LIMITS, readBackup } from '../core/backup.js';
-import { replaceLocal, setSharedPart, withoutMark } from '../core/local-store.js';
+import { LIMITS, backupLangs, readBackup } from '../core/backup.js';
+import { replaceLocal, setSharedPart, stores, withoutMark } from '../core/local-store.js';
 import { slotKey } from '../core/profile.js';
 import { _migrateMonolithToSplit, saveWords, stableWordId } from '../core/storage.js';
 import { applyFilters, renderDashboard } from '../library/list.js';
+import { askInModal } from '../ui/ask.js';
 import { closeModal, showToast } from '../ui/toast.js';
 import { downloadText, escHtml } from '../core/util.js';
 import { todayKey } from '../core/dates.js';
 import { wordWriting } from './kanji-links.js';
 
-const KEY = DATA_GROUPS.core.keys; // a mentésfájl ennek az adatcsoportnak a tartalma
+const KEY = DATA_GROUPS.core.keys; // a mentésfájl alapja ennek az adatcsoportnak a tartalma
+const EXTRA_GROUPS = Object.keys(DATA_GROUPS).filter(name => name !== 'core');
 
 /* ══════════════════════════════════════════════════════
    IMPORT / EXPORT
 ══════════════════════════════════════════════════════ */
+const PARTS = ['words', 'stats', 'playlists', 'settings'];
+const readParts = async keys => Object.fromEntries(await Promise.all(PARTS.map(async part => [part, await localforage.getItem(slotKey(keys[part]))])));
+
 async function exportData() {
   try {
     // Mind a 4 kulcs tartalmát összegyűjtjük, és egyetlen JSON-ba csomagoljuk
-    const [words, stats, playlists, settings] = await Promise.all([
-      localforage.getItem(slotKey(KEY.words)),
-      localforage.getItem(slotKey(KEY.stats)),
-      localforage.getItem(slotKey(KEY.playlists)),
-      localforage.getItem(slotKey(KEY.settings))
-    ]);
+    const { words, stats, playlists, settings } = await readParts(KEY);
     if (!words && !stats) { showToast('Nincs mit menteni.'); return; }
     // Visszafelé kompatibilis export formátum (egyetlen JSON)
     const exportObj = { _format: 'lexilearn_v10_5', words: withoutMark(words), stats: withoutMark(stats), playlists: withoutMark(playlists), settings };
+    // A külön tárú nyelvek (spanyol) a többi mód mellé kerülnek, ha van haladásuk; egy korábbi verzió ezeket kihagyja
+    for (const name of EXTRA_GROUPS) {
+      if (!(await stores[name].hasData())) continue;
+      const { modes, keys } = DATA_GROUPS[name], own = await readParts(keys);
+      PARTS.forEach(part => modes.forEach(m => { if (own[part]?.[m]) exportObj[part] = { ...exportObj[part], [m]: own[part][m] }; }));
+    }
     const blob = new Blob([JSON.stringify(exportObj)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -43,6 +49,20 @@ async function exportData() {
   }
 }
 
+// Ha a fájlban vagy ezen az eszközön külön tárú nyelv is van, előbb kiírjuk, mi van a fájlban, és mi cserélődik le
+const enumerate = list => list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} és ${list.at(-1)}`;
+async function confirmRestore(backup) {
+  const here = [];
+  for (const name of EXTRA_GROUPS) if (!backup.extra?.[name] && await stores[name].hasData()) here.push(name);
+  if (!backup.extra && !here.length) return true;
+  const text = document.getElementById('restore-text');
+  if (!text) return true;
+  const stays = here.map(name => LANG_INFO[langOfMode(DATA_GROUPS[name].modes[0])].adjective);
+  text.textContent = `Ezeknek a nyelveknek a haladása van benne: ${enumerate(backupLangs(backup))}. A visszatöltés az ezen az eszközön lévő haladásukat lecseréli.`
+    + (stays.length ? ` A ${enumerate(stays)} haladásod nincs a fájlban, ezért változatlan marad.` : '');
+  return askInModal('restore-modal', 'restore').answer;
+}
+
 function importData(event) {
   const file = event.target.files[0];
   if (!file) return;
@@ -52,13 +72,19 @@ function importData(event) {
       // V13.178: előbb az egész fájl ellenőrzése (core/backup.js); ami nem LexiLearn-mentés, az semmit sem ír felül
       const backup = readBackup(e.target.result);
       if (!backup) { showToast('Ez nem érvényes mentésfájl. A haladásod nem változott.'); return; }
+      if (!(await confirmRestore(backup))) { showToast('A visszatöltés elmaradt. A haladásod nem változott.'); return; }
       const parsed = backup.data;
       if (backup.format === 'split') {
         // Új split-formátum: közvetlen visszaírás a 4 kulcsba
         await Promise.all([
           replaceLocal(parsed),
           setSharedPart({ ...parsed, backup: true }), // a mentés egy fiókban is meglehet: ne adódjon hozzá újra
-          parsed.settings  ? localforage.setItem(slotKey(KEY.settings),  parsed.settings)  : Promise.resolve()
+          parsed.settings  ? localforage.setItem(slotKey(KEY.settings),  parsed.settings)  : Promise.resolve(),
+          ...Object.entries(backup.extra || {}).flatMap(([name, part]) => [
+            stores[name].replaceLocal(part),
+            stores[name].setSharedPart({ ...part, backup: true }),
+            part.settings ? localforage.setItem(slotKey(DATA_GROUPS[name].keys.settings), { open: false, ...part.settings }) : Promise.resolve()
+          ])
         ]);
       } else {
         // Régi monolit formátum: migráció menet közben
@@ -75,12 +101,13 @@ function importData(event) {
   event.target.value = '';
 }
 
-// Ahova nem vehető fel szó: a radikálok listája rögzített, a szótár nélküli területeken (Kana, Olvasmányok) pedig a felvett szó
-// nem mentődne el. Ilyenkor kiírja, mit tehet a tanuló, és true-t ad.
+// Ahova nem vehető fel szó: a radikálok listája rögzített, a spanyol szótár még készül, a szótár nélküli területeken (Kana,
+// Olvasmányok) pedig a felvett szó nem mentődne el. Ilyenkor kiírja, mit tehet a tanuló, és true-t ad.
 function refuseNewWords(importing) {
   const info = modeInfo(currentMode);
   if (currentMode === 'radicals') showToast(`A 214 radikál rögzített lista, ide nem lehet ${importing ? 'importálni' : 'új elemet felvenni'}. Válts másik módra.`);
   else if (!info.words) showToast(`${info.label}: itt nincs saját szótár. ${importing ? 'Az importáláshoz' : 'Új szóhoz'} válts a Szókincsre.`);
+  else if (info.ownWords === false) showToast(`A ${langInfoOf(currentMode).adjective} szótár még készül: ide most nem lehet ${importing ? 'importálni' : 'új szót felvenni'}.`);
   else return false;
   return true;
 }

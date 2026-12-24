@@ -1,6 +1,7 @@
 // LexiLearn – habit/home.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
 import { todayKey } from '../core/dates.js';
+import { groupOfMode, langInfoOf } from '../core/modes.js';
 import { currentMode, MODE_LABELS, NEW_ITEMS, state, unitOf } from '../core/state.js';
 import { az, escHtml } from '../core/util.js';
 import { checkDailyReset, renderDailyQuests } from '../features/quests.js';
@@ -88,7 +89,7 @@ function renderHome() {
   setText('goal-total', total);
   setText('goal-unit', '');
   const goalSection = document.getElementById('home-goal');
-  if (goalSection) goalSection.classList.toggle('is-done', done >= total);
+  if (goalSection) { goalSection.classList.toggle('is-done', done >= total); goalSection.hidden = !state.words.length; } // tananyag nélkül nincs napi cél
   const bar = document.getElementById('goal-bar');
   if (bar) {
     bar.setAttribute('aria-valuemax', total);
@@ -128,6 +129,14 @@ function renderHome() {
           <p class="home-note-sub">Az új szavak holnap folytatódnak.</p>
         </div>
       </div>`;
+  } else if (!state.words.length) {
+    learnHtml = `<div class="home-note">
+       <span class="home-note-icon" aria-hidden="true">${ICON_BOOK}</span>
+       <div>
+         <p class="home-note-title">A ${langInfoOf(currentMode).adjective} tananyag még készül.</p>
+         <p class="home-note-sub">Addig a többi nyelven tanulhatsz tovább.</p>
+       </div>
+     </div>`;
   } else if (pool.length === 0) {
     const completed = currentMode === 'japanese' ? 'Minden Dekiru-szót elkezdtél.' : 'Ebben a módban minden szót elkezdtél.';
     learnHtml = `<div class="home-note">
@@ -223,7 +232,7 @@ function streakRestoreHtml() {
     return `
     <div class="lesson-hard-btn restore-row is-empty" role="note">
       <span class="lesson-hard-main">Tegnap kimaradt</span>
-      <span class="lesson-hard-sub">${cap(lost)} egy visszaállítással menthető lenne, de most nincs. Egy Dekiru-lecke lezárásáért kapsz egyet.</span>
+      <span class="lesson-hard-sub">${cap(lost)} egy visszaállítással menthető lenne, de most nincs.${groupOfMode(currentMode) === 'core' ? ' Egy Dekiru-lecke lezárásáért kapsz egyet.' : ''}</span>
     </div>`;
   }
   return `

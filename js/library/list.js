@@ -168,7 +168,7 @@ function sentenceCardHtml(w) {
   const head = count => `<header class="sent-head"><span class="sent-word">${escHtml(w.en)}</span><span class="sent-count">${count} mondat</span></header>`;
   const missing = `<p class="sent-missing">Nincs még példamondat ehhez a szóhoz.</p>`;
 
-  return byLang(currentMode, { english: englishSentenceCard, japanese: japaneseSentenceCard })(w, { head, missing, bottom });
+  return byLang(currentMode, { english: englishSentenceCard, japanese: japaneseSentenceCard, spanish: spanishSentenceCard })(w, { head, missing, bottom });
 }
 
 function englishSentenceCard(w, { head, missing, bottom }) {
@@ -210,6 +210,9 @@ function japaneseSentenceCard(w, { head, missing, bottom }) {
   }).join('');
   return `<article class="sent-card">${head(sentences.length)}${romaji}${items}${bottom}</article>`;
 }
+
+// A spanyol példamondatok a leckékkel jönnek; addig a szó a jelentésével látszik
+const spanishSentenceCard = (w, { head, missing, bottom }) => `<article class="sent-card">${head(0)}${missing}${bottom}</article>`;
 
 function switchViewTab(tab) {
   state.activeViewTab = tab;

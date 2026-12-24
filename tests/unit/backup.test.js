@@ -1,7 +1,7 @@
 // V13.178: a betöltött mentésfájl ellenőrzése (js/core/backup.js). Ami nem LexiLearn-mentés, az nem használható; a hibás
 // részek kimaradnak; az ép mentés viszont betűre ugyanaz marad.
 import { describe, expect, it } from 'vitest';
-import { LIMITS, readBackup } from '../../js/core/backup.js';
+import { LIMITS, backupLangs, readBackup } from '../../js/core/backup.js';
 
 const card = { due: '2026-09-29', s: 5, d: 5, last: '2026-09-14', reps: 3, lapses: 1 };
 const word = (id, more) => ({ id, en: 'inu', hu: 'kutya', romaji: 'inu', tags: ['állat'], diff: 'N5', lesson: ['3', 4], bookmarked: true, stats: { streak: 2, totalCorrect: 5, totalWrong: 1, lastAttempt: 100, learnedAt: '2026-09-01', srs: card, srsRev: card }, ...more });
@@ -74,5 +74,44 @@ describe('hibás részek', () => {
     expect({}.polluted).toBeUndefined();
     const { _format, ...data } = file();
     expect(r.data).toEqual(data);
+  });
+});
+
+// V13.178, spanyol: a közös csoporton kívüli nyelv a fájlban a többi mód mellett áll, és külön (extra) kerül ki belőle
+describe('a külön tárú nyelv (spanyol)', () => {
+  const es = word('es1', { en: 'la casa', hu: 'ház', romaji: undefined, diff: 'A1' });
+  const parts = { words: [es], stats: { globalStats: { totalSessions: 1, sessionHistory: [], studyDays: { '2026-09-28': true } }, dailyQuests: { date: '', list: [] } }, playlists: [], settings: { direction: 'hu-en', filters: { search: '' }, selectedIds: [], practiceOptions: { type: 'classic' } } };
+  const withEs = (more = {}) => { const f = file(); Object.entries({ ...parts, ...more }).forEach(([k, v]) => { if (v !== undefined) f[k].spanish = v; }); return f; };
+  const clean = JSON.parse(JSON.stringify(parts));
+
+  it('külön kerül ki, a többi mód része ugyanaz, mint nélküle', () => {
+    const r = read(withEs()), { extra, ...rest } = r;
+    expect(rest).toEqual(read(file()));
+    expect(extra).toEqual({ spanish: { words: { spanish: clean.words }, stats: { spanish: clean.stats }, playlists: { spanish: [] }, settings: { spanish: clean.settings } } });
+    expect(backupLangs(r)).toEqual(['japán', 'spanyol']);
+    expect(backupLangs(read(file()))).toEqual(['japán']);
+  });
+  it('a visszaállító lap fájljából is, a saját kulcsaiból', () => {
+    const { words, stats, playlists, settings } = file();
+    const core = { _format: 'lexilearn_recovery', lexi_words: words, lexi_stats: stats, lexi_playlists: playlists, lexi_settings: settings };
+    const r = read({ ...core, lexi_es_words: { spanish: [es] }, lexi_es_stats: { spanish: parts.stats }, lexi_es_playlists: null, lexi_es_settings: { open: true, spanish: parts.settings } });
+    expect(r.extra).toEqual({ spanish: { words: { spanish: clean.words }, stats: { spanish: clean.stats }, settings: { spanish: clean.settings } } });
+    expect(read(core).extra).toBeUndefined();
+    expect(read({ ...core, lexi_es_words: null, lexi_es_stats: null }).extra).toBeUndefined();
+  });
+  it('ami szerepel, de használhatatlan, attól az egész fájl az', () => {
+    for (const bad of [{ words: 'abc' }, { stats: 'x' }, { stats: [] }, { playlists: 5 }]) expect(read(withEs(bad)), JSON.stringify(bad)).toBeNull();
+    // Csak beállítás haladás nélkül: nem számít spanyol résznek
+    expect(read(withEs({ words: undefined, stats: undefined, playlists: undefined })).extra).toBeUndefined();
+  });
+  it('a hibás spanyol szavak kimaradnak és beleszámítanak a kihagyottakba; a beállítás a közösbe nem kerül át', () => {
+    const r = read(withEs({ words: [es, null, { en: 'x' }] }));
+    expect([r.dropped, r.extra.spanish.words.spanish.length]).toEqual([2, 1]);
+    expect('spanish' in r.data.settings).toBe(false);
+  });
+  it('csak spanyolt tartalmazó fájl nem használható: a többi nyelv haladása nem veszhet el miatta', () => {
+    const f = withEs();
+    ['words', 'stats', 'playlists', 'settings'].forEach(k => { delete f[k].japanese; });
+    expect(read(f)).toBeNull();
   });
 });

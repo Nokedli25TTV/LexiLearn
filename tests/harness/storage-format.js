@@ -259,7 +259,6 @@ export async function runMonolithScenario() {
   const { lexi_words: w, lexi_stats: s, lexi_playlists: p, lexi_settings: o } = oldState();
   const mono = Object.fromEntries(['english', 'japanese', 'kanji'].map(m => [m, { words: w[m], playlists: p[m], ...s[m], direction: o[m].direction, filters: o[m].filters, selectedIds: o[m].selectedIds }]));
   const { api, win } = await bootApp({ before: async x => { await x.localforage.setItem('lexilearn_v5', { ...mono, lastMode: 'japanese', theme: 'light' }); } });
-  await api.appLoaded;
   const steps = { 'betöltve': dump(win) };
   const backup = api.readBackup(JSON.stringify({ ...mono, lastMode: 'japanese', theme: 'light' }));
   steps['régi fájl beolvasva'] = { fajl: JSON.stringify(backup.data), formatum: backup.format };

@@ -1,6 +1,7 @@
 // LexiLearn – app/auth-ui.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
-import { closeModal, showToast } from '../ui/toast.js';
+import { askInModal } from '../ui/ask.js';
+import { showToast } from '../ui/toast.js';
 
 /* V13.174: a fejléc fiókgombjának felirata (képernyőolvasónak) a bejelentkezést és a
    szinkron állapotát is kimondja. Az állapot csak az ismert értékek egyike lehet. */
@@ -73,40 +74,16 @@ async function manualCloudSync() {
 /* ── V13.178: a bejelentkezés nélküli haladás sorsa ──────── */
 // Bejelentkezéskor, ha az eszközön van fiókhoz nem kötött haladás. Igaz: a fiókhoz kerül; hamis: külön marad; null: a
 // kérdés tárgytalan lett (közben más lépett be vagy ki, és új kérdés jött, vagy az oldal újratöltődik).
-let _guestAnswer = null;
-const dropGuestQuestion = () => { if (_guestAnswer) _guestAnswer(null); };
+let _guestQuestion = null;
+const dropGuestQuestion = () => { _guestQuestion?.cancel(); _guestQuestion = null; };
 function askGuestProgress(user, { words, days }) {
   dropGuestQuestion();
-  const modal = document.getElementById('guest-modal');
-  if (!modal) return Promise.resolve(false);
+  const text = document.getElementById('guest-text');
+  if (!text) return Promise.resolve(false);
   const parts = [words && `${words} szó vagy jel`, days && `${days} tanulási nap`].filter(Boolean).join(', ');
-  document.getElementById('guest-text').textContent = `Ezen az eszközön van olyan haladás, amelyet bejelentkezés nélkül szereztek${parts ? ` (${parts})` : ''}. Hozzáadjuk ehhez a fiókhoz: ${user.email || user.displayName || 'a most bejelentkezett fiók'}?`;
-  const yes = document.getElementById('guest-yes'), no = document.getElementById('guest-no');
-  const back = document.activeElement;
-  modal.classList.add('open');
-  modal.removeAttribute('inert');
-  modal.setAttribute('aria-hidden', 'false');
-  no.focus();
-  return new Promise(resolve => {
-    const onKey = e => {
-      if (e.key === 'Escape') { e.preventDefault(); finish(false); }
-      if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === no ? yes : no).focus(); }
-    };
-    const finish = answer => {
-      _guestAnswer = null;
-      yes.onclick = no.onclick = null;
-      modal.removeEventListener('keydown', onKey);
-      closeModal('guest-modal');
-      modal.setAttribute('inert', '');
-      modal.setAttribute('aria-hidden', 'true');
-      if (back && back.isConnected) back.focus?.();
-      resolve(answer);
-    };
-    _guestAnswer = finish;
-    modal.addEventListener('keydown', onKey);
-    yes.onclick = () => finish(true);
-    no.onclick = () => finish(false);
-  });
+  text.textContent = `Ezen az eszközön van olyan haladás, amelyet bejelentkezés nélkül szereztek${parts ? ` (${parts})` : ''}. Hozzáadjuk ehhez a fiókhoz: ${user.email || user.displayName || 'a most bejelentkezett fiók'}?`;
+  const mine = _guestQuestion = askInModal('guest-modal', 'guest');
+  return mine.answer.finally(() => { if (_guestQuestion === mine) _guestQuestion = null; });
 }
 
 // Auth állapot változás (firebase-sync.js → custom event)

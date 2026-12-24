@@ -59,6 +59,13 @@
 
 <script>
 const KEYS = ['lexi_words','lexi_stats','lexi_playlists','lexi_settings','lexilearn_v5'];
+// A spanyol haladás saját kulcsokban él (js/core/modes.js: DATA_GROUPS). Csak ott jelenik meg, ahol van ilyen.
+const ES_KEYS = ['lexi_es_words','lexi_es_stats','lexi_es_playlists','lexi_es_settings'];
+async function keysHere() {
+  const es = [];
+  for (const key of ES_KEYS) if (await localforage.getItem(keyOf(key)).catch(() => null)) es.push(key);
+  return [...KEYS, ...es];
+}
 // V13.178: fiókonként külön tár (js/core/profile.js). Ez a lap mindig az éppen nyitott tárral dolgozik, a többi fiókéhoz nem nyúl.
 let slot = '';
 const keyOf = k => (slot && k !== 'lexilearn_v5' ? `${k}@${slot}` : k);
@@ -100,7 +107,7 @@ function bytesOf(obj) {
 function wordCount(obj, key) {
   try {
     let total = 0;
-    ['english','japanese','kanji'].forEach(lang => {
+    ['english','japanese','kanji','spanish'].forEach(lang => {
       if (obj[lang] && Array.isArray(obj[lang])) total += obj[lang].length;
       else if (obj[lang]?.[key]) total += obj[lang][key].length;
     });
@@ -135,7 +142,7 @@ async function runDiagnostic() {
   list.appendChild(lsRow);
 
   // IndexedDB kulcsok
-  for (const key of KEYS) {
+  for (const key of await keysHere()) {
     try {
       const val = await localforage.getItem(keyOf(key));
       const row = document.createElement('div');
@@ -145,26 +152,26 @@ async function runDiagnostic() {
         let info = bytesOf(val);
         let extra = '';
 
-        if (key === 'lexi_words') {
+        if (key === 'lexi_words' || key === 'lexi_es_words') {
           const wc = wordCount(val, null);
           extra = ` · ${wc} szó összesen`;
           // Ellenőrizzük van-e streak adat
           let hasStreak = false;
-          ['english','japanese','kanji'].forEach(lang => {
+          ['english','japanese','kanji','spanish'].forEach(lang => {
             if (val[lang]) val[lang].forEach(w => { if (w.stats?.streak > 0) hasStreak = true; });
           });
           extra += hasStreak ? ' · ✅ streak adatok megvannak' : ' · ⚠️ nincs streak adat';
-          addLog(`✅ lexi_words → ${info}${extra}`, 'ok');
+          addLog(`✅ ${key} → ${info}${extra}`, 'ok');
         }
-        if (key === 'lexi_stats') {
-          ['english','japanese','kanji'].forEach(lang => {
+        if (key === 'lexi_stats' || key === 'lexi_es_stats') {
+          ['english','japanese','kanji','spanish'].forEach(lang => {
             if (val[lang]) {
               const sessions = val[lang].globalStats?.sessionHistory?.length || 0;
               const days = Object.keys(val[lang].globalStats?.studyDays || {}).length;
               extra += ` [${lang}: ${sessions} session, ${days} tanult nap]`;
             }
           });
-          addLog(`✅ lexi_stats → ${info} ${extra}`, 'ok');
+          addLog(`✅ ${key} → ${info} ${extra}`, 'ok');
         }
         if (key === 'lexilearn_v5') {
           const wc = countWordsInMonolit(val);
@@ -201,7 +208,7 @@ async function exportAll() {
   addLog('Export indítása...', 'info');
   const out = { _format: 'lexilearn_recovery', _date: new Date().toISOString(), _account: account };
 
-  for (const key of KEYS) {
+  for (const key of await keysHere()) {
     try {
       const val = await localforage.getItem(keyOf(key));
       out[key] = clean(val);
@@ -229,11 +236,12 @@ async function importFromFile(event) {
   reader.onload = async (e) => {
     try {
       // V13.178: ugyanaz az ellenőrzés, mint az appban (js/core/backup.js): ami nem LexiLearn-mentés, az semmit sem ír felül
-      const { readBackup } = await import('./js/core/backup.js');
+      const { backupLangs, readBackup } = await import('./js/core/backup.js');
       const backup = readBackup(e.target.result);
       if (!backup) { addLog('❌ Ez nem érvényes LexiLearn-mentés. Semmi sem változott.', 'err'); return; }
       addLog(`A mentés rendben. Formátum: ${backup.format === 'split' ? 'mostani' : 'régi, átalakítással'}`, 'info');
       if (backup.dropped) addLog(`${backup.dropped} hibás szó kimarad.`, 'warn');
+      addLog(`A fájlban lévő haladás: ${backupLangs(backup).join(', ')}. Amelyik nyelv nincs benne, azé változatlan marad.`, 'info');
       await slotReady;
       // Más fiók mentése: csak kifejezett jóváhagyással, hogy két fiók haladása ne keveredjen
       if (backup.account && backup.account !== account && !confirm(`Ez a mentés egy másik fiókból való: ${backup.account}. Most ez van nyitva: ${who()}. A visszatöltés ennek a haladását cseréli le. Folytatod?`)) {
@@ -243,6 +251,8 @@ async function importFromFile(event) {
       const { words, stats, playlists, settings } = backup.data;
       if (backup.format === 'split') await writeSplitKeys(words, stats, playlists, settings);
       else await migrateAndWrite(backup.data);
+      const es = backup.extra?.spanish;
+      if (es) await writeSplitKeys(es.words, es.stats, es.playlists, es.settings && { open: false, ...es.settings }, 'lexi_es_');
 
       addLog('✅ Visszaállítás sikeres! Visszatérés az apphoz...', 'ok');
       setTimeout(() => { window.location.href = 'index.html'; }, 2000);
@@ -254,22 +264,23 @@ async function importFromFile(event) {
   event.target.value = '';
 }
 
-async function writeSplitKeys(words, stats, playlists, settings) {
+// prefix: melyik adatcsoport kulcsai
+async function writeSplitKeys(words, stats, playlists, settings, prefix = 'lexi_') {
   await slotReady;
   [words, stats, playlists] = [words, stats, playlists].map(clean);
   // Új jel az adat előtt: egy közben nyitva lévő app-ablak is észreveszi a cserét (js/core/local-store.js)
   const token = 'visszaallitas-' + Date.now().toString(36);
-  const rev = { ...(await localforage.getItem(keyOf('lexi_rev'))) };
+  const rev = { ...(await localforage.getItem(keyOf(prefix + 'rev'))) };
   if (words) rev.words = token; if (stats) rev.stats = token; if (playlists) rev.playlists = token;
-  const ops = [localforage.setItem(keyOf('lexi_rev'), rev)];
+  const ops = [localforage.setItem(keyOf(prefix + 'rev'), rev)];
   // Egy fiókban is meglehet: összevonáskor ne számítson kétszer
-  const shared = { ...(await localforage.getItem(keyOf('lexi_shared'))) };
+  const shared = { ...(await localforage.getItem(keyOf(prefix + 'shared'))) };
   if (words) { shared.words = words; shared.backup = true; } if (stats) shared.stats = stats;
-  ops.push(localforage.setItem(keyOf('lexi_shared'), shared));
-  if (words)     ops.push(localforage.setItem(keyOf('lexi_words'),    words));
-  if (stats)     ops.push(localforage.setItem(keyOf('lexi_stats'),    stats));
-  if (playlists) ops.push(localforage.setItem(keyOf('lexi_playlists'), playlists));
-  if (settings)  ops.push(localforage.setItem(keyOf('lexi_settings'), settings));
+  ops.push(localforage.setItem(keyOf(prefix + 'shared'), shared));
+  if (words)     ops.push(localforage.setItem(keyOf(prefix + 'words'),    words));
+  if (stats)     ops.push(localforage.setItem(keyOf(prefix + 'stats'),    stats));
+  if (playlists) ops.push(localforage.setItem(keyOf(prefix + 'playlists'), playlists));
+  if (settings)  ops.push(localforage.setItem(keyOf(prefix + 'settings'), settings));
   await Promise.all(ops);
   addLog(`✅ ${[words, stats, playlists, settings].filter(Boolean).length} kulcs visszaírva ide: ${who()}`, 'ok');
 }
