@@ -1,8 +1,9 @@
 // A spanyol szókártyák tartalmi kapuja (docs/SPANYOL-SPECIFIKACIO.md, 15. pont): a forrás hibátlan, a kész fájl friss, az ellenőrző
 // tényleg megfogja a hibákat, és minden szó végigmegy a válaszellenőrzésen.
 import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { INDEX_FILE, REVIEW_FILE, VERBS_FILE, WORDS_FILE, buildData, buildVerbs, checkWords, indexSource, readSource, verbsText, withTable, wordsText } from '../tools/build-es.mjs';
+import { VERBS_FILE, WORDS_FILE, buildFiles, checkWords, readSource } from '../tools/build-es.mjs';
 import { spanishIpa } from '../tools/es-ipa.mjs';
 import { checkMeaning, checkSpanish, knownMeanings, spanishLexicon } from '../js/core/answer.js';
 
@@ -13,12 +14,7 @@ const lexicon = spanishLexicon(words, others);
 describe('a forrás és a kész fájl', () => {
   it('az ellenőrző nem talál hibát, és a kész fájlok frissek (különben: node tools/build-es.mjs)', () => {
     expect(checkWords(source)).toEqual([]);
-    const data = buildData(source), verbs = buildVerbs(source);
-    expect(readFileSync(WORDS_FILE, 'utf8')).toBe(wordsText(data));
-    expect(readFileSync(VERBS_FILE, 'utf8')).toBe(verbsText(verbs));
-    expect(readFileSync(INDEX_FILE, 'utf8')).toBe(indexSource(data, verbs));
-    const review = readFileSync(REVIEW_FILE, 'utf8');
-    expect(review).toBe(withTable(review, data));
+    Object.entries(buildFiles(source)).forEach(([file, text]) => expect(readFileSync(file, 'utf8') === text, path.relative(process.cwd(), file)).toBe(true));
   });
 
   it('az appba csak a szókártyával bíró igék kerülnek, a kártya jelentésével; a többes szám az -ar igéknél a 13. leckétől', () => {

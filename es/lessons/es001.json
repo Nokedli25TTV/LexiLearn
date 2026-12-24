@@ -1,0 +1,15 @@
+{ "id":"es001","no":1,"week":1,"level":"A1","review":"unreviewed","title":"Hola, ¿cómo te llamas?","titleHu":"Szia, hogy hívnak?","goal":"Köszönsz, megmondod a neved, és megkérdezed a másikét.","grammar":["nevmas","ser","me-llamo"],"back":[], "tasks": [
+{"id":"es001-01","t":"mean","g":["me-llamo","nevmas"],"q":"Me llamo Carlos, ¿y tú?","a":["Carlosnak hívnak, és téged?"],"d":["Carlosnak hívják, és téged?","Carlosnak hívnak, és önt?","Te vagy Carlos?"],"why":"A {me llamo} a saját neved: így hívnak engem. Az {¿y tú?} azt kérdezi vissza, akit tegezünk."},
+{"id":"es001-02","t":"mean","g":["nevmas","ser"],"q":"¿Usted es Elena?","a":["Ön Elena?"],"d":["Ő Elena?","Te vagy Elena?","Én vagyok Elena?"],"why":"Az {usted} udvarias megszólítás: ön. Az ige ugyanaz az {es}, mint az {ella} mellett."},
+{"id":"es001-03","t":"cloze","g":["me-llamo"],"q":"Hola, ___ llamo Ana.","hu":"Szia, Anának hívnak.","a":["me"],"d":["te","se"],"why":"Rólam szól a mondat, ezért {me} áll az ige előtt: {me llamo}."},
+{"id":"es001-04","t":"cloze","g":["me-llamo"],"q":"¿Cómo ___ llamas?","hu":"Hogy hívnak?","a":["te"],"d":["me","se"],"why":"Akit tegezel, ahhoz {te} és {llamas} tartozik."},
+{"id":"es001-05","t":"cloze","g":["ser","nevmas"],"q":"Nosotros ___ Marta y José.","hu":"Mi Marta és José vagyunk.","a":["somos"],"d":["son","soy"],"why":"A {nosotros} (mi) alakja {somos}. A {son} az {ellos} és az {ustedes} mellett áll."},
+{"id":"es001-06","t":"choice","g":["ser"],"q":"Yo ___ Luis.","hu":"Én Luis vagyok.","a":["soy"],"d":["eres","es"],"why":"A {yo} (én) alakja {soy}."},
+{"id":"es001-07","t":"choice","g":["nevmas"],"q":"___ es Laura.","hu":"Ő Laura.","a":["Ella"],"d":["Él","Yo"],"why":"Nőre az {ella}, férfira az {él} való. A magyar „ő” mindkettő lehet."},
+{"id":"es001-08","t":"choice","g":["nevmas","me-llamo"],"q":"¿Cómo se llama ___?","hu":"Hogy hívják önt?","a":["usted"],"d":["tú","yo"],"why":"A {se llama} mellett {usted} állhat. A {tú} párja {te llamas}."},
+{"id":"es001-09","t":"order","g":["me-llamo","nevmas"],"hu":"Hogy hívják önt?","a":["¿Cómo se llama usted?","¿Usted cómo se llama?"],"why":"A {se} az ige elé kerül. Az {usted} a mondat végén és az elején is állhat.","tiles":["cómo","se","llama","usted","te"]},
+{"id":"es001-10","t":"order","g":["ser","nevmas"],"hu":"Ők Pablo és Eva.","a":["Ellos son Pablo y Eva.","Ellos son Eva y Pablo."],"why":"Vegyes társaságra az {ellos} való, és hozzá a {son} alak tartozik.","tiles":["ellos","son","Pablo","y","Eva","es"]},
+{"id":"es001-11","t":"order","g":["ser","nevmas"],"hu":"Luis vagyok, és te?","a":["Soy Luis, ¿y tú?"],"why":"Magamról {soy}. A visszakérdezés: {¿y tú?}","tiles":["soy","Luis","y","tú","es"]},
+{"id":"es001-12","t":"fix","g":["ser"],"q":"Yo es Carmen.","hu":"Én Carmen vagyok.","a":["Yo soy Carmen."],"d":["Yo eres Carmen.","Yo son Carmen."],"why":"A {yo} mellé {soy} kell. Az {es} másról szól: {ella es Carmen}."},
+{"id":"es001-13","t":"fix","g":["me-llamo"],"q":"Me llama Tom.","hu":"Tomnak hívnak.","a":["Me llamo Tom.","Yo me llamo Tom."],"d":["Se llama Tom.","Te llamas Tom."],"why":"Az én alakom végződése -o: {me llamo}. A {me llama Tom} mást jelent: Tom hív engem."}
+] }

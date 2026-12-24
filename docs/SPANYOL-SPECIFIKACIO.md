@@ -13,8 +13,8 @@
   igeragozó készít magának kérdést.
 - **Új válaszellenőrzés kell:** a ragozásnál az ékezet a válasz része, mert a „hablo” és a „habló” mást jelent.
 - **A beszédet és az írást az app nem pontozza.** Felvételt, mintát és önértékelést ad, és ezt az eredményben is külön mutatja.
-- **A hét nyitott kérdést a felhasználó 2026-12-24-én eldöntötte** (2. pont). Eddig az 1a, az 1b és a 2. fázist engedélyezte;
-  a határaik és az eredményük a 17. pontban. A 3. fázis külön engedélyt kér.
+- **A hét nyitott kérdést a felhasználó 2026-12-24-én eldöntötte** (2. pont). Eddig az 1a, az 1b, a 2. és a 3. fázist engedélyezte;
+  a határaik és az eredményük a 17. pontban. A 4. fázis külön engedélyt kér.
 
 ## 1. Cél és hatókör
 
@@ -236,7 +236,7 @@ Az `es-src/` forrásaiból egy építő szkript készíti az `es/` mappa fájlja
 | `es/grammar.json` | 79 nyelvtani elem magyarázata |
 | `es/lessons/es001.json` … `es096.json` | egy lecke szövegei és feladatai |
 | `es/checks/e01.json` … `e16.json` | heti ellenőrzők, mérföldkövek, A2 felmérő |
-| `es_index.js` | az út, címek, kivonatok; ez kerül az előtöltött fájlok közé |
+| `js/spanish/index.js` | a szavak, igék, nyelvtani elemek és leckék száma, címe és kivonata; ez kerül az előtöltött fájlok közé |
 
 **Egy szókártya:**
 
@@ -267,7 +267,6 @@ Minden az `appData.spanish` alatt él. A szavak állapota (`stats`, benne az FSR
 |---|---|---|
 | `path.steps[id]` | `{ best, done, t }` leckénként | a jobb eredmény, a kész marad, a korábbi nap |
 | `conj`, `grammar`, `tasks` | `{ items: { kulcs: { c, w, s, t } }, totals }` | a mostani, ezt az alakot ismerő szabály |
-| `mistakes` | a hibajavító lista feladatai és a jó válaszok száma | az utolsó válasz dönt |
 | `reading`, `listening` | utolsó hely, legjobb eredmény | mint az Olvasmányoknál |
 | `checks[id]` | részeredmények, kísérletek száma, legjobb | a jobb összeredmény |
 | `output[id]` | hányszor készült el, utolsó önértékelés | az utolsó |
@@ -580,13 +579,19 @@ vagy éles kiadásba, a kiadásához külön engedély kell.
 | Rész | Tartalom | Állapot |
 |---|---|---|
 | 1 | ragozómotor, átnézett alaklista, pontos válaszellenőrzés, [átnézési jegyzőkönyv](SPANYOL-ATNEZES-NYELVTAN.md) | **kész** |
-| 2 | nyelvtani magyarázatok és feladatok az 1–12. leckéhez, építővel és gépi ellenőrzővel | folyamatban |
-| 3 | a négy modul az appban: képernyők, haladás, folytatás, mentés, szinkron | – |
+| 2 | nyelvtani magyarázatok és feladatok az 1–12. leckéhez, építővel és gépi ellenőrzővel | **kész** |
+| 3 | a négy modul az appban: képernyők, haladás, folytatás, mentés, szinkron | folyamatban |
 | 4 | statisztika, végigjátszás két eszközön, mobil és asztali próba, teljes regresszió | – |
 
 **Az 1. rész** tiszta számítás, képernyő nélkül (`js/spanish/conjugate.js`, `js/spanish/check.js`): 61 ige, hét igeidő, minden alakhoz
 magyarázat. A szókártyák hat jelen idejű alakját is a motorhoz mérjük. Az `es/verbs.json` csak a már szókártyával bíró igéket tartalmazza,
 most hetet.
+
+**A 2. rész** a tanterv 1–12. leckéjének 12 nyelvtani eleme (szabály magyarul, táblázat, példák, tipikus hiba) és 139 feladat öt típusban:
+jelentés, választás, kiegészítés, mondatépítés, hibajavítás. Minden feladatnak állandó azonosítója és magyarázata van. A
+`node tools/build-es.mjs` a hibás forrásból nem épít: ellenőrzi, hogy csak tanult szó és nyelvtan szerepel, a jó mondatok egyeztetése
+hibátlan, és a jó válasz nem ismerhető fel a formájáról. A hibajavító lista nem külön tár: a `tasks.items` rontott, két egymás utáni jó
+válaszig benne maradó feladataiból áll össze.
 
 Minden fázis a `claude/exciting-hawking-7acai1` ágon, kisebb, önmagukban működő commitokban halad. Merge és kiadás csak külön jóváhagyással.
 

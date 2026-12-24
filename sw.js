@@ -278,7 +278,7 @@ self.addEventListener('fetch', event => {
      (mondat/listening.json) is; V13.159: a Nyelvtani minták (mondat/patterns.json) is; V13.176: az olvasmányok (reading/<id>.json) is.
      A spanyol tananyag (es/*.json) is; ennek a már letöltött régebbi változata is jó, ha az új most nem érhető el: nélküle egy frissítés
      után, kapcsolat nélkül az egész nyelv üres volna */
-  const isSpanish = /\/es\/[\w-]+\.json$/.test(url.pathname);
+  const isSpanish = /\/es\/(?:lessons\/)?[\w-]+\.json$/.test(url.pathname);
   if (url.origin === self.location.origin && (isSpanish || url.pathname.includes('/course/') || url.pathname.includes('/mondat/') || /\/reading\/[\w-]+\.json$/.test(url.pathname))) {
     event.respondWith(
       caches.open(COURSE_CACHE).then(async cache => {
