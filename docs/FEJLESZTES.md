@@ -12,6 +12,9 @@ megvalósítása: [OLVASMANYOK-INTEGRACIO.md](OLVASMANYOK-INTEGRACIO.md).
 A fejlesztői ágon, a tanulók elől rejtve: a spanyol A1–A2 tanulási út nyelvi alapja (nyelv, saját adatcsoport, szinkron), a válaszellenőrzése
 és az első két hét 144 szava, a napi adagban, a gyakorlásban és az ismétlésben is. Megnézni: `?spanyol=be` a cím végén. Audit: [SPANYOL-AUDIT.md](SPANYOL-AUDIT.md), a 96 lecke:
 [SPANYOL-TANTERV.md](SPANYOL-TANTERV.md), specifikáció és döntések: [SPANYOL-SPECIFIKACIO.md](SPANYOL-SPECIFIKACIO.md).
+Megvizsgált, de még nem javított hibák (mindkettő a japánt és az angolt is érinti, döntésre várnak): fordított kártyák két eszközön
+([HB-01](hibajegyek/HB-01-forditott-kartya-ket-eszkozon.md)), a magyar válaszok túl megengedő elfogadása
+([HB-02](hibajegyek/HB-02-magyar-valasz-elfogadasa.md)).
 
 ## Futtatás helyben
 
