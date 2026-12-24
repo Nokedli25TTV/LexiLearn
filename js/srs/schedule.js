@@ -71,10 +71,12 @@ function previewWord(word, today = todayKey(), rev = false) {
 function rateWord(word, rating, today = todayKey(), rev = false) {
   const prev = srsOf(word, rev);
   const p = previewWord(word, today, rev)[rating];
+  const from = rev && prev ? (isFresh(prev) ? prev.last : prev.from) : null; // a fordított kártya kiosztásának napja (trimReverseCards)
   word.stats[fieldOf(rev)] = {
     due: shiftKey(today, p.days), s: round4(p.s), d: round4(p.d), last: today,
     reps: (prev ? prev.reps || 0 : 0) + 1,
-    lapses: (prev ? prev.lapses || 0 : 0) + (!isFresh(prev) && rating === AGAIN ? 1 : 0)
+    lapses: (prev ? prev.lapses || 0 : 0) + (!isFresh(prev) && rating === AGAIN ? 1 : 0),
+    ...(from ? { from } : {})
   };
   return word.stats[fieldOf(rev)];
 }
@@ -106,11 +108,20 @@ function seedReverseCards(words, gs, today = todayKey(), perDay = REVERSE_PER_DA
   return ready.length;
 }
 
-// Két eszköz a szinkron előtt más-más szavakhoz is kioszthatja a mai adagot, és az összefésülés mindkettőét megtartja. Ahol a keret
-// szigorú, ott a ráadás lekerül, és holnap újra sorra kerülhet. Mindkét eszköz ugyanazokat hagyja meg. A tanuló ezekkel még nem
-// találkozott: a mai új kártya legkorábban holnap esedékes.
-function trimReverseCards(words, perDay, today = todayKey()) {
-  const extra = words.filter(w => w.stats?.srsRev && !w.stats.srsRev.reps && w.stats.srsRev.last === today).sort(byStability).slice(perDay);
+// Két eszköz a szinkron előtt más-más szavakhoz is kioszthatja a napi adagot, és az összefésülés mindkettőét megtartja. A ráadás
+// lekerül, és egy későbbi napon újra sorra kerülhet: kiosztási naponként a keret erejéig marad új kártya, a legstabilabb szavaké,
+// így mindkét eszköz ugyanazokat hagyja meg, akkor is, ha csak napok múlva találkoznak. Az értékelt kártya a saját kiosztási napja
+// keretét fogyasztja (from), de sosem kerül le; ha a napja nem ismert, nem számít bele. Haladás így nem vész el: a levett kártyákat
+// a tanuló még egyszer sem értékelte.
+function trimReverseCards(words, perDay = REVERSE_PER_DAY) {
+  const days = new Map();
+  words.forEach(w => {
+    const card = w.stats?.srsRev, given = card && (isFresh(card) ? card.last : card.from);
+    if (!given) return;
+    if (!days.has(given)) days.set(given, { room: perDay, fresh: [] });
+    if (isFresh(card)) days.get(given).fresh.push(w); else days.get(given).room--;
+  });
+  const extra = [...days.values()].flatMap(({ room, fresh }) => fresh.sort(byStability).slice(Math.max(0, room)));
   extra.forEach(w => { delete w.stats.srsRev; });
   return extra.length;
 }

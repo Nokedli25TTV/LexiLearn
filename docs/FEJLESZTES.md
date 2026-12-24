@@ -12,8 +12,8 @@ megvalósítása: [OLVASMANYOK-INTEGRACIO.md](OLVASMANYOK-INTEGRACIO.md).
 A fejlesztői ágon, a tanulók elől rejtve: a spanyol A1–A2 tanulási út nyelvi alapja (nyelv, saját adatcsoport, szinkron), a válaszellenőrzése
 és az első két hét 144 szava, a napi adagban, a gyakorlásban és az ismétlésben is, valamint az első két hét nyelvtana öt gyakorlómodullal. Megnézni: `?spanyol=be` a cím végén. Audit: [SPANYOL-AUDIT.md](SPANYOL-AUDIT.md), a 96 lecke:
 [SPANYOL-TANTERV.md](SPANYOL-TANTERV.md), specifikáció és döntések: [SPANYOL-SPECIFIKACIO.md](SPANYOL-SPECIFIKACIO.md).
-Megvizsgált, de még nem javított hibák (mindkettő a japánt és az angolt is érinti, döntésre várnak): fordított kártyák két eszközön
-([HB-01](hibajegyek/HB-01-forditott-kartya-ket-eszkozon.md)), a magyar válaszok túl megengedő elfogadása
+Hibajegyek (mindkettő a japánt és az angolt is érinti): fordított kártyák két eszközön, javítva
+([HB-01](hibajegyek/HB-01-forditott-kartya-ket-eszkozon.md)); a magyar válaszok túl megengedő elfogadása, megvizsgálva, döntésre vár
 ([HB-02](hibajegyek/HB-02-magyar-valasz-elfogadasa.md)).
 
 ## Futtatás helyben
@@ -150,6 +150,10 @@ mellett az 5b):
    kapcsolat nélküli kör, a számok mindkettőn összeadva; a szavak, a japán és az angol tár és dokumentumok betűre változatlanok.
    Végigjátszás két eszközön, öt napon át, közös teszt-felhővel: napi adag a telefonon, gyakorlás a gépen, ismétlés mindkettőn, végül a fordított
    kártyák; a két eszköz egyezik, a japán és az angol tár és felhődokumentumok betűre a régiek.
+
+   **3b7. Fordított kártyák két eszközön** (`ONLY=reverse`, HB-01): japánul, angolul és spanyolul külön, két böngészőprofil négy napon át, közös
+   teszt-felhővel. A gép két napig nem éri el a felhőt (`cloud.away`), a telefon közben valódi koppintásokkal értékel. A visszatérés után az
+   értékelt kártyák betűre a régiek, naponta egy adag új kártya marad, a gépen tanultak átérnek, a két eszköz, a tár és a felhő egyezik.
 
    **3b3. A haladás megőrzése** (V13.178), valódi koppintással, saját szerverrel és profillal próbánként. Gyors
    bezárás: a „Jó” után azonnal bezárt lap, rendes és hatszor lassabb gépen; beragadt tárolóval is (ami nem ért be az
@@ -872,6 +876,7 @@ Csak az egyik: az marad. Mindkettő:
 | Adat | Szabály |
 |---|---|
 | ismétlőkártya (`srs`, `srsRev`, külön) | egészben a frissebb: a későbbi `last`, azon belül a több `reps` |
+| fordított kártya (`srsRev`), ha valamelyik példányt még nem értékelték | az értékelt marad, bármilyen napú; két értékeletlenből a korábban kiosztott (HB-01) |
 | `totalCorrect`, `totalWrong`, napi napló, `totals`, `items` c / w | mindkét oldal növekménye hozzáadva az alaphoz |
 | egymás utáni találatok, utolsó próbálkozás | a későbbi válasz oldaláról |
 | megtanulás, kezdés napja | a korábbi |
@@ -881,7 +886,9 @@ Csak az egyik: az marad. Mindkettő:
 
 Közös alap nélkül (az első szinkron V13.177 után) a frissebb kártya és a nagyobb számláló
 marad, a beállítás a felhőé. Az ütemezéshez az összefésülés nem
-nyúl, a kártyákat egészben hagyja. Régi verziójú eszköz a felhőt még vakon írja felül: az új verzió ilyenkor (nincs
+nyúl, a kártyákat egészben hagyja. A fordított kártya külön szabálya azért kell, mert azt az app magától osztja ki, a megnyitáskor, még a
+szinkron előtt: a kiosztás napja nem ismétlés. Az értékelt kártya akkor is megmarad, ha az összefésülés szerint csak a másik oldal változott
+(`keepRated`). Régi verziójú eszköz a felhőt még vakon írja felül: az új verzió ilyenkor (nincs
 `merge` jel) a frissebb kártyát és a nagyobb napi értéket tartja meg, és visszatölti; a régi eszközön magán a régi hiba él.
 
 **A felhő** (`firebase-sync.js`). Egy kör: a másik ablak mentésének beolvasása, a felhő betöltése, összefésülés, helyi
@@ -972,9 +979,13 @@ A stats-szal együtt mentődik és szinkronizálódik.
   `checkSpanishMeaning` (`js/spanish/words.js`) hívja, a letöltött szavak szójegyzékével. Válaszlehetőségnek nem kerül egymás mellé két szó,
   amely ugyanazt jelenti (`sameAnswer`: el amigo és el novio, adiós és hasta luego).
 - **Fordított kártyák (V13.31):** `stats.srsRev`, saját FSRS-ütemezéssel; a sorban `r:<id>` kulccsal. Japán és angol módban, ha az eredeti kártya köze legalább 7 nap; módonként naponta legfeljebb 5 új (`seedReverseCards`, a napi számláló a `globalStats.reverseSeeded`-ben, így szinkronizálódik). Betöltéskor és az ismétlés indításakor jönnek. Fordított kártyát csak megtanult szó kap. **V13.178: legkorábban másnap.** Az új fordított kártya holnaptól esedékes, és egy meglévő sem jön azon a napon, amikor az eredetit értékelted vagy ma még esedékes: a `cardDue` ilyenkor holnapot ad (a tárolt `due` nem változik). Ezt használja a sor, a Kezdőlap száma és az előrejelzés; egy már futó sorból is kimarad, ha az eredetit közben másik ablakban vagy eszközön értékelted.
-- **Fordított kártyák spanyolul (2. fázis, 4. rész):** a keret napi 8 (`modes.js`: `reversePerDay`; ahol nincs megadva, marad a szokásos 5), és szigorú: ha két
-  eszköz a szinkron előtt más-más szavakhoz osztotta ki a maga adagját, az összefésülés után a `trimReverseCards` a nyolc legstabilabb szóét hagyja meg.
-  A levett kártyával a tanuló még nem találkozott (holnaptól lett volna esedékes), és másnap újra sorra kerülhet. Japánul és angolul ez a lépés nem fut.
+- **Fordított kártyák, napi keret két eszközön (HB-01):** a keret módonként japánul és angolul 5, spanyolul 8 (`modes.js`: `reversePerDay`; ahol nincs
+  megadva, a szokásos 5). Ha két eszköz a szinkron előtt más-más szavakhoz osztotta ki a maga adagját, az összefésülés után a `trimReverseCards`
+  kiosztási naponként a keret erejéig hagy meg új kártyát, a legstabilabb szavakét, akkor is, ha az eszközök csak napok múlva találkoznak. Csak
+  olyan kártyát vesz le, amelyet a tanuló még egyszer sem értékelt; a szó egy későbbi napon újra sorra kerülhet. Az értékelt kártya a saját
+  kiosztási napja keretét fogyasztja: ezt az első értékeléskor a `srsRev.from` jegyzi meg (a kártya többi mezője és az ütemezés változatlan). Ahol ez
+  a mező hiányzik (korábban értékelt kártya, régi verziójú eszköz), a kártya nem számít bele. Ha kapcsolat nélkül mindkét eszköz értékelte is a
+  maga adagját, mindkettő megmarad.
 - **Megtartási arány (V13.31):** egy kártya első mai értékelése a napi naplóba kerül (`globalStats.daily[nap].r / rp / rm / rmp`: összes, elsőre tudott, ugyanez a 21+ napos közű kártyákra). A Statisztika 30 napot mutat (`computeRetention`).
 - **Megtanult:** V13.97 óta csak a szabad gyakorlásból (lásd lent). A V13.27 és V13.97 között két egymás utáni sikeres ismétléssel megtanult szavak `stats.learnedAt` dátuma megmarad, ezek továbbra is megtanultak.
 - **Szabad gyakorlás:** az ötödik egymás utáni helyes kvíz- / gépelős / mondat- / hallás válasznál a szó megtanult (`stats.practiceLearnedAt`), bekerül a JLPT-haladásba, és Jó értékeléssel új ismétlőkártyát kap (a szüneteltetetthez nem nyúl). A kör végén Nehéz / Jó / Könnyű gombbal átállítható (`setLearnedRating()`, 1, 3 vagy 16 nap); ha nem választasz, marad a 3 nap. A szüneteltetett kártya nem jön vissza magától. Kártyás szónál a hibás válasz holnapra hozza az ismétlést; a helyes válasz nem tolja ki. Az 5 találat alatti próbálkozás nem hoz létre kártyát, így egy véletlenül kiválasztott, későbbi lecke szava nem kerül az ismétlésbe.
@@ -1146,6 +1157,10 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
   újratölt.
 - **`tests/unit/srs.test.js`, `tests/review.test.js`, `tests/learn-srs.test.js`** – FSRS számítások,
   ütemezés, beosztás; az ismétlés a Kezdőlaptól az összegzésig, és a "Tudom" (kártya nélkül) a teljes appal.
+- **`tests/unit/reverse-devices.test.js`, `tests/reverse-two-devices.test.js`** (HB-01) – fordított kártyák két eszközön, japánul, angolul és
+  spanyolul külön. Az első a tiszta modulokkal: minden ütközés minden úton (alappal, alap nélkül, vendég és fiók, vakon író régi eszköz), 2–30 napig
+  álló eszköz, hat hét véletlen használat. A második a teljes appal és a valódi `firebase-sync.js`-szel: értékelt és értékeletlen példány, két
+  értékeletlen, oda-vissza szinkron, két napig kapcsolat nélküli eszköz, a napi keret; közben a haladás többi része és a másik két nyelv betűre ugyanaz.
 - **`tests/spanish-reverse.test.js`** – a spanyol fordított kártyák: napi 8, két eszközön együtt is; a japán és az angol napi 5-je, tára és
   felhődokumentumai változatlanok; a kártya másnap jön, és csak a saját ütemezését változtatja.
 - **`tests/spanish-words.test.js`** – a spanyol szókártyák tartalmi kapuja: a forrás hibátlan, az `es/words.json`, az index és az átnézési táblázat

@@ -621,7 +621,7 @@ Minden fázis a `claude/exciting-hawking-7acai1` ágon, kisebb, önmagukban műk
 - A napi 12 szó és a 25 perc: az első két hét valódi adatai alapján.
 - A 60%-os küszöb: ha a mérföldkövek rendre gyengébbek, mint a leckék, a leckéknél magasabb kell.
 - A 12 hetes változat: csak a 16 hetes lezárása után.
-- A fordított kártya kiosztása két eszközön: a szinkron előtti újrakiosztás egy nappal későbbre tolhatja a kártyát, és egy több napja álló eszköz
-  megnyitása egy már értékelt fordított kártyát elölről indíthat. A szabály közös (`mergeCard`), a japánt és az angolt is érinti, ezért külön döntés
-  kell hozzá: [HB-01](hibajegyek/HB-01-forditott-kartya-ket-eszkozon.md).
+- A fordított kártya kiosztása két eszközön: a 2. fázisban talált hiba (egy több napja álló eszköz megnyitása egy már értékelt kártyát elölről
+  indíthatott) 2026-12-24-én mindhárom nyelvre javítva: [HB-01](hibajegyek/HB-01-forditott-kartya-ket-eszkozon.md). Ami maradt: ha a szinkron előtt
+  ugyanazokat a szavakat osztja ki a második eszköz is, aznap nem jön további új fordított kártya, csak a korábban kiosztottak vannak sorban.
 - Más hangforrás: ha az online hang megbízhatatlan vagy megszűnik, a D3 előrébb kerül.

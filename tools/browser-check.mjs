@@ -40,6 +40,8 @@
 //   3b6. A rejtett spanyol nyelv (1b fázis: van nyelv és saját adatcsoport, tananyag még nincs): a kapcsoló a címben, a nyelvválasztó és a
 //      képernyők valódi kattintással, 360 és 1280 px-en; két fiók spanyol haladása külön helyben és a felhőben; vendégként szerzett
 //      spanyol haladás átvétele, félbeszakítva is; offline; a visszaállító lap. A szavak a próbáé, az appban még nincs spanyol szó.
+//   3b7. Fordított kártyák két eszközön (HB-01), japánul, angolul és spanyolul: két böngészőprofil négy napon át, az egyik két napig
+//      nem éri el a felhőt; a visszatérése után a másikon értékelt kártyák sértetlenek, naponta egy adag új kártya marad.
 //   3c. Zászló és romaji (V13.172.1): az ismétlő kártya zászlója helyes válasz után is látszik és jelöl, a fókusz a Jó
 //      gombon marad (az Enter értékel), az ütemezés nem változik; a lecke körének Romaji gombja alapból rejtve, bekapcsolva
 //      a romaji látszik, és újratöltés után is bekapcsolva marad; 360 és 1280 px-en a kártya nem lóg ki.
@@ -2894,6 +2896,106 @@ async function main() {
         return done(bad, 'la mesa 3 → 7 → 3');
       }, BE);
     });
+  }
+
+  /* ── 3b7. Fordított kártyák két eszközön (HB-01) ───────── */
+  if (section('reverse', '3b7. Fordított kártyák két eszközön: két napig kapcsolat nélküli eszköz, napi keret (HB-01)')) {
+    // Két valódi böngészőprofil, négy nap. A gép az első szinkron után kapcsolat nélkül marad, és más szavakat ismétel;
+    // a telefon közben valódi koppintásokkal értékeli a maga fordított kártyáit. A 3. napon a gép visszatér.
+    const twoDevices = (name, lang, perDay, query = '') => check(`${name}: a két napig kapcsolat nélküli gép visszatérése után a telefonon értékelt kártyák sértetlenek, naponta ${perDay} új kártya marad a két eszközön együtt, a gépen tanultak átérnek`, async () => {
+      const cloud = createCloud(), bad = [], day = n => new Date(2026, 9, 5 + n, 10), key = n => `2026-10-0${5 + n}`, opts = { cloud, query };
+      const open = async (w, n) => {
+        await w.ctx.clock.setSystemTime(day(n));
+        const page = await w.tab();
+        await page.evaluate(l => { window.setMode(l); window.showScreen('home'); }, lang);
+        if (!await eventually(() => page.evaluate(l => window.appData[l].words.filter(x => x.hu).length > 60, lang))) bad.push(`${n}. nap: nincsenek szavak`);
+        return page;
+      };
+      const settle = async page => { await page.evaluate(() => window.LexiFirebase.forcePull()); await page.evaluate(() => window.LexiFirebase.forcePush()); };
+      // Rendezett kulcsokkal, hogy a két oldal betűre összevethető legyen
+      const read = (page, disk = false) => page.evaluate(async ([l, fromDisk]) => {
+        const sorted = v => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().filter(k => v[k] !== null && v[k] !== undefined).map(k => [k, sorted(v[k])])) : v);
+        const words = fromDisk ? (await window.localforage.getItem(l === 'spanish' ? 'lexi_es_words' : 'lexi_words'))[l] : window.appData[l].words;
+        const out = { rev: {}, rest: {} };
+        words.filter(w => w.stats.srs).forEach(w => { const { srsRev, ...rest } = w.stats; if (srsRev) out.rev[w.id] = JSON.stringify(sorted(srsRev)); out.rest[w.id] = JSON.stringify(sorted(rest)); });
+        return JSON.parse(JSON.stringify(sorted(out)));
+      }, [lang, disk]);
+      const perDays = rev => JSON.stringify(Object.values(rev).map(c => JSON.parse(c)).reduce((m, c) => { const d = (c.reps ? c.from : c.last) || 'ismeretlen nap'; m[d] = (m[d] || 0) + 1; return m; }, {}), ['ismeretlen nap', key(0), key(1), key(2), key(3)]);
+      const reviewAll = async page => {
+        await page.evaluate(() => window.showScreen('home'));
+        await page.locator('#home-actions .cta-learn').filter({ visible: true }).first().click();
+        let n = 0;
+        while (n < 30 && await page.evaluate(() => !!document.getElementById('review-card'))) {
+          await page.locator('.review-reveal').filter({ visible: true }).first().click();
+          await page.locator('.rate-btn.rate-3').filter({ visible: true }).first().click();
+          await page.waitForTimeout(400);
+          n++;
+        }
+        return n;
+      };
+
+      await world(phone => world(async desk => {
+        // 0. nap: hatvan stabil szó, fordított kártya még nincs; mindkét eszközön ez a kiindulás
+        let p = await open(phone, 0);
+        await p.evaluate(async ([l, today]) => {
+          const d = window.appData[l];
+          d.words.slice(0, 60).forEach((w, i) => { w.stats = { streak: 6, totalCorrect: 8, totalWrong: 1, lastAttempt: 1790000000000, learnedAt: '2026-08-01', srs: { due: '2027-06-01', s: 200 - i, d: 5, last: '2026-09-20', reps: 4, lapses: 0 } }; });
+          Object.assign(d.globalStats, { reviewStyle: 'self', reverseSeeded: { day: today, n: 99 }, daily: { '2026-10-04': { a: 12, c: 10, k: 0, g: 0, s: 300, r: 8, rp: 7 } }, studyDays: { '2026-10-04': true } });
+          await Promise.all([window.saveWords(), window.saveStats()]);
+        }, [lang, key(0)]);
+        await settle(p);
+        await p.close();
+        let d = await open(desk, 0);
+        await settle(d);
+        bad.push(same(Object.keys((await read(d)).rest).length, 60, 'a gépre átért szavak'));
+        // A gép innen két napig nem éri el a felhőt. Ma még egy napi adagnyi más szót ismétel, ezek lesznek a legstabilabbak: holnap ezeknek ad
+        // fordított kártyát (eltérő adag), a visszatéréskor pedig azoknak, amelyeket a telefon tegnap már értékelt (ütközés)
+        cloud.away.add(desk.ctx);
+        await d.evaluate(async ([l, today, at, n]) => {
+          window.appData[l].words.slice(30, 30 + n).forEach((w, i) => { Object.assign(w.stats, { totalCorrect: 9, streak: 7, lastAttempt: at, srs: { due: '2027-05-01', s: 400 - i, d: 5, last: today, reps: 5, lapses: 0 } }); });
+          await Promise.all([window.saveWords(), window.saveStats()]);
+        }, [lang, key(0), day(0).getTime(), perDay]);
+        await d.close();
+
+        // 1. nap: mindkettő kioszt, a telefon feltölt; 2–3. nap: a telefon értékeli az esedékeseket, a gép ki van kapcsolva
+        let done = {};
+        for (const n of [1, 2, 3]) {
+          p = await open(phone, n);
+          if (n > 1) bad.push(same(await reviewAll(p), perDay, `${n}. nap: a telefonon értékelt kártyák`));
+          await settle(p);
+          done = Object.fromEntries(Object.entries((await read(p)).rev).filter(([, c]) => JSON.parse(c).reps));
+          await p.close();
+          if (n > 1) continue;
+          d = await open(desk, n);
+          bad.push(same(Object.keys((await read(d)).rev).length, perDay, '1. nap: a gép saját kártyái'));
+          await d.close();
+        }
+        bad.push(same(Object.keys(done).length, 2 * perDay, 'a telefonon értékelt kártyák száma'));
+
+        // 3. nap: a gép visszatér. Megnyitáskor még a felhő nélkül kiosztja a mait is, utána jön a szinkron
+        cloud.away.delete(desk.ctx);
+        d = await open(desk, 3);
+        await settle(d);
+        p = await open(phone, 3);
+        for (const x of [p, d, p]) await settle(x);
+        const [mem, disk, other] = [await read(d), await read(d, true), await read(p)];
+        const lost = Object.entries(done).filter(([id, c]) => mem.rev[id] !== c);
+        if (lost.length) bad.push(`${lost.length} értékelt kártya változott, pl. ${lost[0][1]} → ${mem.rev[lost[0][0]]}`);
+        bad.push(same(perDays(mem.rev), JSON.stringify({ [key(1)]: perDay, [key(2)]: perDay, [key(3)]: perDay }), 'naponta kiosztott kártyák'));
+        bad.push(same(JSON.stringify(disk) === JSON.stringify(mem), true, 'a gép tára és az app egyezik'), same(JSON.stringify(other) === JSON.stringify(mem), true, 'a két eszköz egyezik'));
+        const inCloudNow = Object.keys(mem.rest).filter(id => { const s = cloud.word(lang, id)?.stats; return s && !!s.srsRev === !!mem.rev[id] && (!s.srsRev || (s.srsRev.reps === JSON.parse(mem.rev[id]).reps && s.srsRev.last === JSON.parse(mem.rev[id]).last)); }).length;
+        bad.push(same(inCloudNow, 60, 'a felhőben ugyanaz'));
+        // Ami a gépen kapcsolat nélkül történt, megvan; a többi szó és a napló a régi
+        const rest = Object.values(mem.rest).map(x => JSON.parse(x));
+        bad.push(same([rest.filter(x => x.srs.last === key(0) && x.srs.reps === 5 && x.totalCorrect === 9 && x.totalWrong === 1).length, rest.filter(x => x.srs.last === '2026-09-20' && x.srs.reps === 4 && x.totalCorrect === 8).length].join(), `${perDay},${60 - perDay}`, 'a gépen ismételt és az érintetlen szavak'));
+        const log = await d.evaluate(l => { const gs = window.appData[l].globalStats; return [gs.daily['2026-10-04'].a, Object.values(gs.daily).reduce((n, x) => n + (x.r || 0), 0), Object.keys(gs.studyDays).sort().join(' ')].join(); }, lang);
+        bad.push(same(log, `12,${8 + 2 * perDay},2026-10-04 ${key(2)} ${key(3)}`, 'a napi napló'));
+      }, opts), opts);
+      return done(bad, `${2 * perDay} értékelt kártya sértetlen, naponta ${perDay} új`);
+    });
+    await twoDevices('japán', 'japanese', 5);
+    await twoDevices('angol', 'english', 5);
+    await twoDevices('spanyol', 'spanish', 8, '?spanyol=be');
   }
 
   /* ── 3d. A lecke állapota ──────────────────────────── */

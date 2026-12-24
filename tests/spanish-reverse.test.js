@@ -1,5 +1,5 @@
 // Magyar → spanyol fordított kártyák: naponta legfeljebb 8 új, két eszközön együtt is; a japán és az angol napi 5-je, kártyái és
-// tára változatlan. A kártya csak a már stabil (legalább 7 napos közű), megtanult szóé, és legkorábban másnap jön.
+// tára változatlan (két eszközön: reverse-two-devices.test.js). A kártya csak a már stabil (legalább 7 napos közű), megtanult szóé, és legkorábban másnap jön.
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { bootSpanish, copy, coreDocs, coreKeys, device, loadFrom, openSpanish, until, wait } from './harness/spanish.js';
 
@@ -58,10 +58,15 @@ describe('a napi keret', () => {
     win.seedSrsAll();
     expect([es, ja, en, win.appData.kanji, win.appData.radicals].map(d => reversed(d.words).length)).toEqual([8, 5, 5, 0, 0]);
     expect([es, ja, en].map(d => d.globalStats.reverseSeeded.n)).toEqual([8, 5, 5]);
-    // A szigorú keret csak a spanyolé: a máshonnan érkezett japán kártyákhoz nem nyúl
+    // HB-01: a keret japánul és angolul is két eszközön együtt érvényes. A szinkronból érkezett ráadásból a legstabilabb öt szóé marad,
+    // a már értékelt és a korábbi napokon kiosztott kártyákhoz nem nyúl
+    const own = reversed(ja.words), rated = { due: '2026-10-20', s: 9, d: 5, last: '2026-09-25', reps: 2, lapses: 0 }, older = { due: '2026-09-28', s: 0, d: 0, last: '2026-09-27', reps: 0, lapses: 0 };
     ja.words.slice(5, 12).forEach(w => { w.stats.srsRev = copy(ja.words[0].stats.srsRev); });
+    ja.words[12].stats.srsRev = rated;
+    ja.words[13].stats.srsRev = older;
     win.seedSrsAll('core');
-    expect(reversed(ja.words)).toHaveLength(12);
+    expect(reversed(ja.words)).toEqual([...own, ja.words[12].id, ja.words[13].id].sort());
+    expect([ja.words[12].stats.srsRev, ja.words[13].stats.srsRev]).toEqual([rated, older]);
     [win.appData.kanji, win.appData.radicals].forEach(d => d.words.slice(0, 20).forEach(w => { w.stats = { streak: 0, totalCorrect: 0, totalWrong: 0, lastAttempt: null }; }));
   });
 });

@@ -578,7 +578,7 @@ function seedGroup(name) {
     // V13.31: fordított kártyák a stabil szavakhoz (kandzsinál az Írás gyakorlás a fordított irány)
     const { reverse: hasReverse, reversePerDay: perDay } = modeInfo(lang);
     if (hasReverse && gs) reverse += seedReverseCards(appData[lang].words, gs, undefined, perDay);
-    if (hasReverse && perDay) trimmed += trimReverseCards(appData[lang].words, perDay);
+    if (hasReverse) trimmed += trimReverseCards(appData[lang].words, perDay);
   });
   if (seeded > 0) console.log(`[LexiLearn] Ismétlésütemezés: ${seeded} napi tanulásból származó szó beosztva.`);
   if (backlog > 0) console.log(`[LexiLearn] Ismétlésütemezés: ${backlog} gyakorlásból megtanult szó beosztva, napi adagokban.`);

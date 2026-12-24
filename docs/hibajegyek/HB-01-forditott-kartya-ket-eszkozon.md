@@ -1,11 +1,13 @@
 # HB-01: Fordított kártyák újrakiosztása két eszközön
 
-- **Állapot:** megvizsgálva és dokumentálva, nincs javítva. A felhasználó kérésére (2026-12-24) a kiosztás és az FSRS most nem változik.
+- **Állapot:** javítva a fejlesztői ágon, 2026-12-24-én, a felhasználó jóváhagyása alapján: az A és a B lehetőség, és a napi keret két eszközön
+  (a C lehetőség pontosított változata). Az éles változatban még nincs benne. A javítás leírása a jegy végén.
 - **Érintett:** japán, angol és spanyol mód (minden mód, amelyiknek fordított, magyar → idegen nyelvű kártyája van). A kandzsi és a radikál nem.
 - **Hol:** a fejlesztői ág összefésülő szinkronja (`js/core/merge.js`, V13.178, a `cb20c5a` commit óta). Az éles változat (`162edd9`) szinkronja
   másképp működik (`merge.js` nélkül), azt ez a vizsgálat nem mérte.
-- **Súlyosság:** a kérdezett rész enyhe, a vizsgálat közben talált harmadik következmény viszont **adatvesztés**: érdemes még a V13.178 kiadása előtt
-  dönteni róla.
+- **Súlyosság:** a kérdezett rész enyhe, a vizsgálat közben talált harmadik következmény viszont **adatvesztés** volt.
+
+A következő öt szakasz a javítás előtti állapotot írja le.
 
 ## Rövid válasz
 
@@ -51,7 +53,7 @@ esedékes kártyák a megnyitás után mindhárom nyelvnél `reps: 0`, másnapi 
   nem a kiosztásból jönnek, és az összefésülésük nem ezen a szabályon múlik.
 - A keret túllépése legfeljebb 5 plusz kártya egy napon, amelyen a két eszköz a szinkron előtt eltért.
 
-## Javítási lehetőségek (döntésre vár, a japánt és az angolt is érintik)
+## Javítási lehetőségek (a vizsgálatkor)
 
 | Lehetőség | Mit old meg | Kockázat |
 |---|---|---|
@@ -60,4 +62,45 @@ esedékes kártyák a megnyitás után mindhárom nyelvnél `reps: 0`, másnapi 
 | C) A spanyol keretvágás japánul és angolul is | a napi 5 túllépését | közepes: egy régi verziójú eszközről érkezett kártyákat is levehet |
 | D) Bejelentkezve a kiosztás csak az első szinkron után fut | mindhármat | nagyobb: kapcsolat nélkül is ki kell osztani, ezért kell egy időkorlátos kivétel |
 
-Javaslat: A és B együtt, állandó tesztekkel; C és D csak akkor, ha a túllépés a gyakorlatban zavar.
+## A javítás
+
+| Mi változott | Hol |
+|---|---|
+| **A)** Egy értékelt fordított kártyát értékeletlen példány soha nem előz meg, bármilyen napú. Akkor sem, ha az összefésülés szerint csak az egyik oldal változott, és akkor sem, ha a másik eszköz még a régi, vakon író verziót futtatja | `js/core/merge.js`: `reverseOrder`, `keepRated` |
+| **B)** Két értékeletlen példányból a korábban kiosztott marad, mindkét eszközön ugyanaz | `js/core/merge.js`: `reverseOrder` |
+| **Napi keret:** kiosztási naponként a keret erejéig marad új kártya, japánul és angolul 5, spanyolul 8, akkor is, ha a két eszköz csak napok múlva találkozik | `js/srs/schedule.js`: `trimReverseCards`; `js/core/storage.js`: `seedGroup` |
+| Az első értékelés megjegyzi, melyik napon lett kiosztva a kártya (`srsRev.from`), hogy az értékelt kártya is beleszámítson a napja keretébe | `js/srs/schedule.js`: `rateWord` |
+
+Nem változott: az FSRS képletei, a kártyák ütemezése (`due`, `s`, `d`, `last`, `reps`, `lapses`), a kiosztás szabálya (`seedReverseCards`), a keretek
+értéke, az eredeti (idegen nyelv → magyar) kártyák összefésülése.
+
+**Mi kerülhet le.** Csak olyan fordított kártya, amelyet a tanuló még egyszer sem értékelt. Tanulási adat nincs benne, és a szó egy későbbi napon
+újra kap fordított kártyát. Értékelt kártyát a vágás soha nem vesz le, akkor sem, ha a napja kerete betelt.
+
+**A `from` mező.** Enélkül a két napig kapcsolat nélküli eszköz esete nem lenne pontos: a másikon már értékelt öt kártyáról nem látszana, hogy
+aznapra osztották ki, és mellettük az álló eszköz öt kártyája is megmaradna. A mező hozzáadás; a kiadott verzió figyelmen kívül hagyja, a
+korábban értékelt kártyákon hiányzik, és ezek nem számítanak bele egyik nap keretébe sem.
+
+## Tesztek
+
+| Kért eset | Hol |
+|---|---|
+| értékelt és értékeletlen példány ütközése | `tests/unit/reverse-devices.test.js` (minden összefésülési úton), `tests/reverse-two-devices.test.js` |
+| két értékeletlen példány ütközése | ugyanott |
+| oda-vissza szinkron két eszköz között | `tests/reverse-two-devices.test.js`; hat hét véletlen használat az egységtesztben |
+| legalább két napig kapcsolat nélküli eszköz visszatérése | mindkettő (2–30 nap), és két valódi böngészőprofil: `tools/browser-check.mjs`, 3b7 |
+| japán, angol és spanyol külön | mindhárom helyen mindhárom nyelv, a saját keretével |
+| a meglévő haladás változatlan | minden esetben: az eredeti kártyák, számlálók, napi napló, tanult napok és a másik két nyelv adatai |
+| a napi 5-ös keret két eszközön | ugyanazon a napon és napokkal később találkozva is |
+
+A teszteket a javítás előtti kódon is lefuttattuk: a teljes appos 15 esetből 11 bukott (a négy átmenő az oda-vissza szinkron, amely önmagában
+nem volt hibás, és a spanyol azonos napi keret, amelyet már addig is vágott), a böngészős próba mindhárom nyelven bukott, nyelvenként 5, 5 és 8
+elölről induló értékelt kártyával. A javítás után mind átmegy. A felhő minden próbában teszt-felhő, nem valódi Google-fiók.
+
+## Ami marad
+
+- Ha kapcsolat nélkül **mindkét** eszközön értékelted is a maga adagját, mindkettő megmarad: ez értékelt kártya, haladás, nem vehető el. Ezen a
+  napon így 5-nél több új kártyával találkoztál.
+- Ha a második eszköz a szinkron előtt ugyanazokat a szavakat osztja ki, amelyeket az első már korábban, akkor a korábbi kiosztás marad, és a mai
+  keret elhasználtnak számít: aznap nem jön további új fordított kártya. Kevesebb jöhet tehát, több nem. Ez a javítás előtt is így volt.
+- Az első szinkronra váró kiosztás (D lehetőség) nem készült el, a fentiek mellett nincs rá szükség.
