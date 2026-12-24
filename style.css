@@ -5510,6 +5510,9 @@ body.mode-reading #screen-stats > .stats { display: none; }
 .rd-para { scroll-margin-top: calc(76px + var(--safe-t)); }
 .rd-ja { margin: 0; font-size: 21px; font-weight: 500; line-height: 1.9; letter-spacing: 0.02em; color: var(--text); overflow-wrap: anywhere; }
 .rd-ja.is-kana { word-break: keep-all; }
+/* Olvasmányok 2.0: állandó furigana (N3); a sorköz az egész szövegben egyforma, hogy a furiganás sor ne ugorjon */
+.rd-body.has-ruby .rd-ja { line-height: 2.15; }
+.rd-ja rt { font-size: 0.5em; font-weight: 700; letter-spacing: 0; color: var(--text-2); }
 .rd-gl { text-decoration: underline dotted var(--primary-h); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 .rd-tr { margin: 6px 0 0; max-width: 62ch; font-size: 15px; font-weight: 600; line-height: 1.55; color: var(--text-2); }
 .rd-tr[hidden] { display: none; }
@@ -5595,6 +5598,9 @@ body.mode-reading #screen-stats > .stats { display: none; }
 .rd-q-text::before { content: counter(rdq) ". "; color: var(--text-3); font-variant-numeric: tabular-nums; }
 .rd-q-fb { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.45; color: var(--text); }
 .rd-q-fb:focus { outline: none; }
+.rd-q-why { margin: 0; max-width: 62ch; font-size: 15px; font-weight: 600; line-height: 1.65; color: var(--text-2); }
+.rd-q-why:has(ruby) { line-height: 2; }
+.rd-q-why rt { font-weight: 700; }
 .rd-quiz-result {
   display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 22px; padding: 16px;
   border-radius: 16px; background: var(--surface-2);

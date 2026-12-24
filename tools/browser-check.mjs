@@ -3303,6 +3303,8 @@ async function main() {
     const DONE = IDS.map(i => `done ${QUIZ[i].map(n => `${n}/${n}`).join(' ')}`);
     const openNew = textOpener(items, indexEntry);
     const flat = v => String(v || '').replace(/\s/g, '');
+    // Az állandó furigana olvasatai nélkül (N3): a kandzsi nézet szövege; oldalanként egyszer kerül a lapra
+    const plainFn = t => t.P(() => { window.__plain = el => { if (!el) return ''; const c = el.cloneNode(true); c.querySelectorAll('rt').forEach(x => x.remove()); return c.textContent; }; });
     // Megnyitás az első fejezetnél (a félbehagyott szöveg ott nyílna, ahol abbamaradt)
     const openFirst = (t, id, script = 'kanji') => t.P(async ([i, s]) => {
       window.setMode('reading'); await window.openReading(i); window.setReadingScript(s);
@@ -3311,6 +3313,7 @@ async function main() {
     // Az olvasóban látható szöveg fejezetenként és bekezdésenként, a forrásból számolttal összevetve; a párbeszédben a beszélő is
     const wrongText = async (t, script) => {
       const bad = [];
+      await plainFn(t);
       for (const { t: x } of items) {
         await openFirst(t, x.id, script);
         await t.wait(150);
@@ -3318,7 +3321,7 @@ async function main() {
           const out = [];
           for (let k = 0; k < n; k++) {
             if (k) window.readingChapter(1);
-            out.push(Object.fromEntries([...document.querySelectorAll('#reader-root .rd-para')].map(e => [e.id, { sp: e.querySelector('.rd-sp')?.textContent || '', all: e.querySelector('.rd-ja').textContent }])));
+            out.push(Object.fromEntries([...document.querySelectorAll('#reader-root .rd-para')].map(e => [e.id, { sp: window.__plain(e.querySelector('.rd-sp')), all: window.__plain(e.querySelector('.rd-ja')) }])));
           }
           return out;
         }, x.chapters.length));
@@ -3364,6 +3367,7 @@ async function main() {
     await check('telefonon minden szóra koppintva a szólap a képernyőn belül, van jelentés; 水: víz (lecke nélküli kártya), 今: most, nem nappali, 立てる: beleállít, nem épít', async () => {
       const bad = [], got = {};
       let n = 0;
+      await plainFn(t);
       for (const id of IDS) for (let k = 0; k < QUIZ[id].length; k++) {
         if (k) await t.P(() => window.readingChapter(1)); else await openFirst(t, id);
         await t.wait(300);
@@ -3373,7 +3377,7 @@ async function main() {
             el.click();
             await new Promise(ok => setTimeout(ok, 15));
             const m = document.getElementById('rd-word-modal'), b = m.querySelector('.rd-word-sheet').getBoundingClientRect();
-            out.push([el.textContent.replace(/\s/g, ''), m.querySelector('.wi-meaning')?.textContent.trim() || '', m.classList.contains('open') && b.left >= 0 && b.right <= innerWidth + 1 && document.documentElement.scrollWidth <= innerWidth + 1]);
+            out.push([window.__plain(el).replace(/\s/g, ''), m.querySelector('.wi-meaning')?.textContent.trim() || '', m.classList.contains('open') && b.left >= 0 && b.right <= innerWidth + 1 && document.documentElement.scrollWidth <= innerWidth + 1]);
             window.closeReadingWord();
           }
           return out;

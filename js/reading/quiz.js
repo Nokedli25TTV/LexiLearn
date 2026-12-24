@@ -3,6 +3,7 @@
 //  - A kérdések a fejezet végén, a bekezdések sorrendjében; mindegyiknek három válasza van, próbálkozásonként keverve.
 //  - Válasz után visszajelzés (helyes, vagy a helyes válasz), és Megnézem a szövegben: a válasz bekezdéséhez ugrik
 //    (több bekezdésnél mindet kiemeli).
+//    Olvasmányok 2.0: ha a kérdésnek van magyarázata (why), a visszajelzés alatt az is; a hat első szövegnél nincs.
 //  - Ha a fejezet minden kérdésére válaszolt, a próbálkozás eredménye mentődik (store.js recordQuiz: legutóbbi,
 //    legjobb, összesítés), egyszer. A félbehagyott próbálkozás nem számít; az Újra új próbálkozást kezd.
 //  - Az Elolvastam ettől független: a szöveg a kérdések nélkül is befejezhető.
@@ -21,6 +22,7 @@
 import { escHtml, jsArg } from '../core/util.js';
 import { shuffle } from '../features/course-text.js';
 import { clearAttempt, loadAttempt, saveAttempt } from './attempts.js';
+import { jaPart } from './ja-html.js';
 import { quizState, readingOpts, recordQuiz } from './store.js';
 
 const CHEVRON = '<svg class="rd-iq-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>';
@@ -57,7 +59,8 @@ function questionHtml(q, qi, tag = 'li') {
       <${tag} class="rd-q${done ? (picked === 0 ? ' is-right' : ' is-wrong') : ''}" id="rd-q-${qi}">
         <p class="rd-q-text" id="rd-q-text-${qi}">${escHtml(q.q)}</p>
         <div class="gq-options rd-opts" role="group" aria-labelledby="rd-q-text-${qi}">${opts}</div>
-        ${done ? `<p class="rd-q-fb" tabindex="-1">${escHtml(fb)}</p>
+        ${done ? `<p class="rd-q-fb" tabindex="-1">${escHtml(fb)}</p>${q.why ? `
+        <p class="rd-q-why">${jaPart(q.why, readingOpts().script)}</p>` : ''}
         <button type="button" class="gq-fb-open rd-q-ref" onclick="readingJump(${jsArg(_q.c)}, ${jsArg(q.p)}, ${jsArg(q.to || q.p)})">Megnézem a szövegben</button>` : ''}
       </${tag}>`;
 }

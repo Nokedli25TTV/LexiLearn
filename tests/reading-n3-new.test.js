@@ -30,6 +30,8 @@ const questions = t => Object.values(t.questions).flat();
 const notes = t => Object.values(t.notes).flat();
 const paras = t => t.chapters.flatMap(c => c.paras.map(p => ({ c: c.id, ...p })));
 const wait = ms => new Promise(r => setTimeout(r, ms));
+// Az elem szövege az állandó furigana olvasatai nélkül (üres, ha nincs ilyen elem)
+const plain = el => { if (!el) return ''; const c = el.cloneNode(true); c.querySelectorAll('rt').forEach(x => x.remove()); return c.textContent.replace(/\s/g, ''); };
 
 describe('a hat szöveg', () => {
   it('hibátlan, N3-as, saját, lektorálatlan; a műfaj, a fejezetek, a kérdések és a megjegyzések száma', () => {
@@ -198,9 +200,9 @@ describe('az appban, a mai megjelenítővel', () => {
       for (const script of ['kanji', 'kana']) {
         win.setReadingScript(script);
         for (const p of c.paras) {
-          const el = $(`#rd-${c.id}-${p.id} .rd-ja`), sp = el.querySelector('.rd-sp')?.textContent || '';
+          const el = $(`#rd-${c.id}-${p.id} .rd-ja`), sp = plain(el.querySelector('.rd-sp'));
           const want = script === 'kana' ? kanaText(p.w, new Set()).replace(/ /g, '') : kanjiText(p.w);
-          expect(el.textContent.replace(/\s/g, '').slice(sp.length), `${t.id} ${c.id}/${p.id} ${script}`).toBe(want);
+          expect(plain(el).slice(sp.length), `${t.id} ${c.id}/${p.id} ${script}`).toBe(want);
         }
       }
       win.setReadingScript('kanji');
@@ -212,7 +214,7 @@ describe('az appban, a mai megjelenítővel', () => {
 
   it('a párbeszédben minden megszólalás előtt a beszélő áll, a keretszövegnél senki', async () => {
     await open(AI);
-    const got = text(AI).chapters[0].paras.map(p => $(`#rd-c1-${p.id} .rd-sp`)?.textContent || '-');
+    const got = text(AI).chapters[0].paras.map(p => plain($(`#rd-c1-${p.id} .rd-sp`)) || '-');
     expect(got).toEqual(['-', '佐藤：', '木村：', '佐藤：', '木村：', '佐藤：', '木村：', '佐藤：', '木村：', '佐藤：', '木村：', '佐藤：', '-']);
     expect($('#rd-c1-p2 .rd-sp-hu').textContent).toContain('Szató');
   });
@@ -236,7 +238,7 @@ describe('az appban, a mai megjelenítővel', () => {
       await open(id);
       while ($('.rd-prev')) api.readingChapter(-1);
       for (let k = 1; k < Number(c.slice(1)); k++) api.readingChapter(1);
-      [...document.querySelectorAll(`#rd-${c}-${p} .rd-w`)].find(e => e.textContent.replace(/\s/g, '') === word).click();
+      [...document.querySelectorAll(`#rd-${c}-${p} .rd-w`)].find(e => plain(e) === word).click();
       const s = $(part).textContent.replace(/\s+/g, ' ');
       win.closeReadingWord();
       return s;
