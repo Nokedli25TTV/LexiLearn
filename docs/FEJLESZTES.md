@@ -9,7 +9,8 @@ a kérdések átnézése: [N3-ATNEZES-A.md](N3-ATNEZES-A.md) (szókincs), [N3-AT
 [N3-ATNEZES-C.md](N3-ATNEZES-C.md) (olvasás).
 A fejlesztői ágon, kiadás előtt: az Olvasmányok bővítése és a személyes szókincsfedettség: [OLVASMANYOK-2.md](OLVASMANYOK-2.md), a
 megvalósítása: [OLVASMANYOK-INTEGRACIO.md](OLVASMANYOK-INTEGRACIO.md).
-A fejlesztői ágon, a tanulók elől rejtve: a spanyol A1–A2 tanulási út nyelvi alapja (nyelv, saját adatcsoport, szinkron), tananyag még nélkül. Audit: [SPANYOL-AUDIT.md](SPANYOL-AUDIT.md), a 96 lecke:
+A fejlesztői ágon, a tanulók elől rejtve: a spanyol A1–A2 tanulási út nyelvi alapja (nyelv, saját adatcsoport, szinkron), a válaszellenőrzése
+és az első két hét 144 szava; a szavak az appban még nem jelennek meg. Audit: [SPANYOL-AUDIT.md](SPANYOL-AUDIT.md), a 96 lecke:
 [SPANYOL-TANTERV.md](SPANYOL-TANTERV.md), specifikáció és döntések: [SPANYOL-SPECIFIKACIO.md](SPANYOL-SPECIFIKACIO.md).
 
 ## Futtatás helyben
@@ -225,6 +226,7 @@ ide is kerüljön egy lépés.
 | `kanjivg/n5.json` … `n1.json` | a kandzsik vonássorrendje (KanjiVG), JLPT-szintenként; a `tools/build-kanjivg.mjs` állítja elő |
 | `kanjivg/kana.json` | V13.140: a kanák vonássorrendje (KanjiVG r20250816): a 142 egyjegyű hiragana és katakana, és az összevont hangok kis ゃゅょ / ャュョ jele (46 KB); a `tools/build-kana-strokes.mjs` állítja elő |
 | `js/reading/` | V13.176: az Olvasmányok terület: a megjelenítés tiszta függvényei (`text.js`: kandzsi és kana nézet, a kana tagolása, terjedelem), a haladás és a beállítások ellenőrzött olvasása és mentése (`store.js`), a könyvtár, az olvasó és a statisztika (`views.js`); V13.177: a szólap és a Szavak lista (`words.js`), a szövegértési kérdések (`quiz.js`); Olvasmányok 2.0: az ismert szavak aránya és a jelölendő szavak (`coverage.js`, csak olvas), a japán szövegrészek HTML-je, furiganával (`ja-html.js`) |
+| `es-src/words/wNN.json`, `es-src/small-words.json`, `es/words.json`, `js/spanish/index.js`, `tools/build-es.mjs`, `tools/es-ipa.mjs` | A spanyol szókártyák (rejtett, a fejlesztői ágon). Az `es-src/` a szerkesztendő forrás: egy hét egy fájl, leckénként 12 szó; a `small-words.json` a példamondatok funkciószavai, nevei és a tanult szavakhoz hasonló gyakori szavak. A `node tools/build-es.mjs` ellenőriz, és csak hibátlan forrásból ír: a kiejtést a `tools/es-ipa.mjs` adja a helyesírásból (kivétel: a szó `ipa` mezője), és frissíti a `docs/SPANYOL-ATNEZES-SZAVAK.md` táblázatát is. Az `es/` nincs előtöltve, csak az index (fájl, kivonat, darabszám). Az `id` állandó, mert a haladás ehhez kötődik: szövegjavításnál sem változhat |
 | `reading-src/*.txt`, `reading/<id>.json`, `reading_index.js` | V13.176: az olvasmányok jegyzet-forrása (szerkesztendő), a belőle generált szövegek (az olvasó tölti le) és az indexük (indításkor töltődik, `READING_INDEX`, Olvasmányok 2.0: mellette a szövegek szólistája, `READING_WORDS`); a `tools/build-reading.mjs` állítja elő, a szintek ellenőrzése a `tools/reading-lib.mjs`; V13.177: a `reading-src/extra/*.txt` kiegészítő réteg (jelentésválasztás, nyelvtani megjegyzések, kérdések) |
 | `js/features/strokes.js` | vonássorrend a tanuló / ismétlő kártya hátoldalán (lusta betöltés, rajzolás, újrajátszás) |
 | `word_notes.js` | a japán szavak kézzel írt tudnivalói (`WORD_NOTES`, kana szerint: `pos`, `use`, `watch`, `rel`), klasszikus script, mind a 48 Dekiru-leckéhez (1. könyv: 1–24., 2. könyv: 25–48., tíz adagban) és az alapszótár szavaihoz, az N3 szókincshez témakörönként (1–2. adag: az összes ige, 3. adag: a melléknevek, 4. adag: a határozószók és kötőszók, 5. adag: a jövevényszavak, 6. adag: munka és gondolkodás, 7. adag: tárgyak és iskola, 8. adag: társadalom, gazdaság, kommunikáció, 9. adag: természet, időjárás, állatok, idő, 10. adag: ételek, egészség, testrészek, 11. adag: érzelmek, kapcsolatok, emberek, kultúra, 12. adag: helyek, közlekedés, utazás, irányok, 13. adag: mindennapi élet, bolt, szórakozás, sport, udvariasság, színek és a maradék; ezzel az N3 szókincs teljes); a `tests/word-notes.test.js` ellenőrzi |
@@ -1099,6 +1101,8 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
   újratölt.
 - **`tests/unit/srs.test.js`, `tests/review.test.js`, `tests/learn-srs.test.js`** – FSRS számítások,
   ütemezés, beosztás; az ismétlés a Kezdőlaptól az összegzésig, és a "Tudom" (kártya nélkül) a teljes appal.
+- **`tests/spanish-words.test.js`** – a spanyol szókártyák tartalmi kapuja: a forrás hibátlan, az `es/words.json`, az index és az átnézési táblázat
+  friss, az ellenőrző megfogja a szándékosan elrontott adatot, minden szó végigmegy a válaszellenőrzésen; a kiejtés szabályai.
 - **`tests/unit/answer-spanish.test.js`** – a spanyol válaszellenőrzés teljes szabálytáblája és a kiírt mondatok.
 - **`tests/spanish-voice.test.js`** – a spanyol hang `es-ES`, más spanyol hang nem szól helyette; a japán és angol hangkérés változatlan.
 - **`tests/unit/answer.test.js`, `tests/review-typed.test.js`** – a hibatűrő ellenőrző; gépelős, választós, vegyes és fordított ismétlés a teljes appal, a megtartási arány számolása.

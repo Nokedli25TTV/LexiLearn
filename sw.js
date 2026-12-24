@@ -135,6 +135,7 @@ const STATIC_ASSETS = [
   './js/reading/attempts.js', // V13.178 (a félbehagyott szövegértési próbálkozás az eszközön)
   './js/reading/coverage.js', // Olvasmányok 2.0: személyes szókincsfedettség
   './js/reading/ja-html.js', // Olvasmányok 2.0: a furiganás és vegyes szöveg közös megjelenítése
+  './js/spanish/index.js', // a spanyol tananyag indexe; maga a tananyag (es/) nincs előtöltve
   './js/srs/fsrs.js',
   './js/srs/schedule.js',
   './js/stats/model.js',

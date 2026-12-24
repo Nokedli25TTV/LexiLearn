@@ -198,6 +198,9 @@ alakok közt szerepel. Az „Elírás volt, tudtam” gomb megmarad az ismétlé
 | több beírt alak vesszővel | akkor jó, ha mindegyik jó; két névelőt nem lehet végigpróbálni |
 | két- és hárombetűs szó | nincs elírástűrés (sol, sal) |
 
+A spanyolról magyarra kérdező irányban ami egy másik tanult szó jelentése, az nem elírás (édesanya az édesapa helyett, tizenegy a
+tizennégy helyett). A japán és az angol ellenőrzés e nélkül a szabály nélkül, a régi módon megy.
+
 Másik létező szó az is, ami egy kézi jegyzékben áll: a tanult szavaktól egy betűben vagy ékezetben eltérő gyakori szavak, a jelentésükkel
 (ano, pero, papa, cosa). Így a hibajelzés azt is megmondja, mit írt be a tanuló.
 
@@ -247,8 +250,10 @@ Az `es-src/` forrásaiból egy építő szkript készíti az `es/` mappa fájlja
 | `ipa` | `/a.bi.taˈθjon/` | spanyolországi minta |
 | `ex` | `{ es, hu }` | példamondat |
 | `lesson`, `topic`, `diff` | `20`, `3`, `A1` | lecke, témakör (1–10), szint |
+| `fem`, `femHu` | `la médica`; `la señora`, `hölgy, asszony` | nőnemű alak; `femHu`, ha magyarul más szó, ekkor nem jó válasz a kártyára |
 | `alt` | `[{ w: "la computadora", where: "Latin-Amerika" }]` | elfogadott változatok |
-| `verb`, `rection` | `pensar`, `pensar en` | igénél: ragozási adat, vonzat |
+| `verb`, `irregular`, `forms`, `rection` | `ar`, `true`, `["hablo", …]`, `trabajar en + hely` | igénél: ragozási minta, rendhagyó-e, a hat jelen idejű alak, vonzat |
+| `note` | `Egészen ebédig, nem csak kora reggel.` | használati megjegyzés; kifejezésnél és határozószónál kötelező |
 | `review` | `unreviewed` | lektori állapot |
 
 Az ékezetes betűk egy jelként (NFC) szerepelnek, az építő ezt ellenőrzi. Más alakban ugyanaz a szó két különböző azonosítót és hibás
@@ -528,8 +533,8 @@ A fázis öt részben készül, mindegyik után teljes tesztelés és leírásfr
 | Rész | Tartalom | Állapot |
 |---|---|---|
 | 1 | válaszellenőrzés és `es-ES` hang, szavak és felület nélkül | **kész** |
-| 2 | a 144 szó, az építője és a gépi ellenőrzője, átnézési jegyzőkönyv | következik |
-| 3 | a szavak az appban: letöltés, offline, lista, napi adag, gyakorlás, ismétlés | |
+| 2 | a 144 szó, az építője és a gépi ellenőrzője, [átnézési jegyzőkönyv](SPANYOL-ATNEZES-SZAVAK.md) | **kész** |
+| 3 | a szavak az appban: letöltés, offline, lista, napi adag, gyakorlás, ismétlés | következik |
 | 4 | fordított kártyák | |
 | 5 | végigjátszás két eszközön, mobil és asztali próba, teljes regresszió | |
 

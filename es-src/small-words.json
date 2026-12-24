@@ -1,0 +1,43 @@
+{
+  "function": [
+    { "from": 1, "hu": "én", "w": ["yo"] }, { "from": 1, "hu": "te", "w": ["tú"] }, { "from": 1, "hu": "ő (férfi)", "w": ["él"] }, { "from": 1, "hu": "ő (nő)", "w": ["ella"] },
+    { "from": 1, "hu": "ön", "w": ["usted"] }, { "from": 1, "hu": "mi", "w": ["nosotros", "nosotras"] }, { "from": 1, "hu": "ti", "w": ["vosotros", "vosotras"] },
+    { "from": 1, "hu": "ők", "w": ["ellos", "ellas"] }, { "from": 1, "hu": "önök", "w": ["ustedes"] },
+    { "from": 1, "hu": "engem, magamat", "w": ["me"] }, { "from": 1, "hu": "téged, magadat", "w": ["te"] }, { "from": 1, "hu": "magát", "w": ["se"] },
+    { "from": 1, "hu": "és", "w": ["y"] }, { "from": 1, "hu": "hogyan?", "w": ["cómo"] },
+    { "from": 2, "hu": "-ból, -ről, valaminek a", "w": ["de"] }, { "from": 2, "hu": "hol?", "w": ["dónde"] }, { "from": 2, "hu": "mi? melyik?", "w": ["qué"] },
+    { "from": 3, "hu": "a, az (hímnemű)", "w": ["el", "los"] }, { "from": 3, "hu": "a, az (nőnemű)", "w": ["la", "las"] },
+    { "from": 3, "hu": "egy (hímnemű főnév előtt)", "w": ["un"] }, { "from": 3, "hu": "egy (nőnemű főnév előtt)", "w": ["una"] }, { "from": 3, "hu": "néhány", "w": ["unos", "unas"] },
+    { "from": 3, "hu": "vagy", "w": ["o"] },
+    { "from": 5, "hu": "-val, -vel", "w": ["con"] },
+    { "from": 6, "hu": "-ban, -on, -nál", "w": ["en"] },
+    { "from": 8, "hu": "az én …m", "w": ["mi", "mis"] }, { "from": 8, "hu": "a te …d", "w": ["tu", "tus"] }, { "from": 8, "hu": "az ő …je, az ön …je", "w": ["su", "sus"] },
+    { "from": 8, "hu": "a mi …nk", "w": ["nuestro", "nuestra", "nuestros", "nuestras"] },
+    { "from": 8, "hu": "hány?", "w": ["cuántos", "cuántas"] }, { "from": 8, "hu": "melyik? mi?", "w": ["cuál", "cuáles"] },
+    { "from": 11, "hu": "ki? kik?", "w": ["quién", "quiénes"] }
+  ],
+  "grammar": [
+    { "from": 1, "w": ["soy", "eres", "es", "somos", "sois", "son"] }, { "from": 5, "w": ["tengo"] }, { "from": 5, "w": ["ñ"] }
+  ],
+  "names": ["Ana", "Budapest", "Carlos", "Carmen", "Elena", "Eva", "García", "José", "Laura", "Luis", "Marta", "Pablo", "Sevilla", "Sophie", "Tom"],
+  "similar": {
+    "si": "ha", "pero": "de", "para": "számára, -ért", "algo": "valami", "cada": "minden egyes", "esa": "az a (nőnemű)", "creo": "azt hiszem", "casa": "ház",
+    "nuevo": "új", "nueva": "új (nőnemű)", "dice": "azt mondja", "dijo": "azt mondta", "hizo": "csinálta", "buen": "jó (hímnemű főnév előtt)", "hora": "óra (idő)", "falta": "hiány", "tras": "után",
+    "llegar": "megérkezik", "mes": "hónap", "libre": "szabad", "mayo": "május", "cargo": "tisztség", "sola": "egyedül (nőnemű)", "puerto": "kikötő", "corte": "vágás", "costa": "tengerpart",
+    "carta": "levél", "auto": "autó", "abajo": "lent", "cine": "mozi", "peso": "súly", "alma": "lélek", "ganas": "kedv", "cuarto": "szoba, negyedik", "acto": "cselekedet", "hambre": "éhség",
+    "cama": "ágy", "voto": "szavazat", "siente": "érzi", "caja": "doboz", "baño": "fürdőszoba", "clave": "kulcs, kód", "villa": "villa", "carga": "teher", "parís": "Párizs",
+    "familiar": "családi, családtag", "clara": "világos (nőnemű)", "tren": "vonat", "preguntar": "kérdez", "pregunto": "kérdezek", "costo": "költség", "foro": "fórum", "gracia": "báj, kegyelem",
+    "masa": "tészta, tömeg", "bajar": "lemegy", "cola": "sor, farok", "cuadro": "festmény", "ventaja": "előny", "meta": "cél", "puesta": "felvéve (nőnemű)", "ingeniería": "mérnöki tudomány",
+    "lago": "tó", "cura": "pap, gyógymód", "bola": "golyó", "rara": "furcsa (nőnemű)", "nieve": "hó", "caro": "drága", "salto": "ugrás", "palo": "bot", "paja": "szalma", "mueve": "mozgatja",
+    "caza": "vadászat", "dieta": "diéta", "cortar": "vág", "hoja": "lap, levél", "capa": "köpeny, réteg", "cerro": "domb", "hilo": "fonal", "espada": "kard", "moto": "motor",
+    "fijo": "rögzített", "fija": "rögzített (nőnemű)", "echo": "dobok", "barra": "rúd, pult", "ala": "szárny", "acero": "acél", "crece": "növekszik", "roto": "törött", "muerta": "halott (nőnemű)",
+    "llenar": "megtölt", "rabia": "düh", "niega": "tagadja", "niego": "tagadok", "misa": "mise", "ola": "hullám", "caen": "esnek", "hombro": "váll", "coro": "kórus", "circo": "cirkusz",
+    "cuero": "bőr (anyag)", "prisa": "sietség", "pares": "párok", "bala": "golyó", "cerdo": "disznó", "ordenado": "rendezett", "tiende": "kiteríti", "polo": "sark", "caña": "nád",
+    "acepto": "elfogadom", "foco": "fókusz", "pesa": "nyom valamennyit", "atento": "figyelmes", "marino": "tengerész, tengeri", "lata": "konzervdoboz", "torta": "torta", "temer": "fél valamitől",
+    "nido": "fészek", "hallar": "talál", "viña": "szőlőskert", "libra": "font", "elevar": "felemel", "velo": "fátyol", "piña": "ananász", "cabra": "kecske", "huerta": "veteményeskert",
+    "ano": "végbélnyílás", "ajo": "fokhagyma", "cera": "viasz", "barca": "csónak", "ocio": "szabadidő", "litro": "liter", "neto": "nettó", "vencedor": "győztes", "apto": "alkalmas",
+    "novena": "kilencedik (nőnemű)", "milla": "mérföld", "encantador": "elbűvölő", "feto": "magzat", "río": "folyó", "mío": "enyém", "día": "nap",
+    "gasto": "kiadás", "mucha": "sok (nőnemű)", "muchos": "sok (többes szám)", "buenos": "jó (hímnemű, többes szám)", "buenas": "jó (nőnemű, többes szám)", "espacio": "tér, hely",
+    "poca": "kevés (nőnemű)", "loco": "bolond", "coches": "autók", "juego": "játék", "fuego": "tűz", "voz": "hang", "entiende": "érti", "enfermería": "ápolás, betegszoba"
+  }
+}

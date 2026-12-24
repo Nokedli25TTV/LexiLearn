@@ -1,7 +1,7 @@
 // Spanyol 2. fázis: a magyar → spanyol irány ellenőrzése. A sorok a docs/SPANYOL-SPECIFIKACIO.md 7. pontjának táblázatát követik,
 // mindegyikhez legalább öt példával. A hibás és a jelzéssel elfogadott válasz szövege is itt van rögzítve.
 import { describe, expect, it } from 'vitest';
-import { checkMeaning, checkSpanish, spanishForms, spanishLexicon, spanishVerdict } from '../../js/core/answer.js';
+import { checkMeaning, checkSpanish, knownMeanings, spanishForms, spanishLexicon, spanishVerdict } from '../../js/core/answer.js';
 
 const noun = (en, pl, hu, more = {}) => ({ id: en, en, pos: 'n', pl, hu, ...more });
 const W = {
@@ -156,6 +156,35 @@ describe('szójegyzék', () => {
     expect(check('la habitación'.normalize('NFD'), 'habitacion')).toMatchObject({ ok: true, exact: true });
     expect(check('el año'.normalize('NFD'), 'ano')).toMatchObject({ ok: true, exact: true });
   });
+});
+
+describe('a nőnemű pár', () => {
+  const same = { id: 'estudiante', en: 'el estudiante', pos: 'n', pl: 'los estudiantes', fem: 'la estudiante', hu: 'diák' };
+  const senor = { id: 'senor', en: 'el señor', pos: 'n', pl: 'los señores', fem: 'la señora', femHu: 'hölgy', hu: 'úr' };
+  const lex = spanishLexicon([same, senor]);
+
+  it('ha a két alak csak a névelőben tér el, a la is jó', () => {
+    expect(checkSpanish('la estudiante', same, lex)).toMatchObject({ ok: true, how: 'fem' });
+    expect(line(checkSpanish('la estudiante', same, lex))).toBe('Helyes, ez a nőnemű alak. A kártyán: el estudiante.');
+    expect(checkSpanish('una estudiante', same, lex)).toMatchObject({ ok: true, how: 'fem' });
+    expect(checkSpanish('los estudiante', same, lex)).toMatchObject({ ok: false, kind: 'article' });
+  });
+
+  it('ha a nőnemű alak magyarul mást jelent (femHu), másik szónak számít', () => {
+    expect(line(checkSpanish('la señora', senor, lex))).toBe('Másik szó: señora. Jelentése: hölgy.');
+    expect(line(checkSpanish('las señoras', senor, lex))).toBe('Másik szó: señoras. Jelentése: hölgy (többes szám).');
+    expect(checkSpanish('el senor', senor, lex)).toMatchObject({ ok: true, kind: 'spelling' });
+  });
+});
+
+it('magyar válasz: egy másik tanult szó jelentése nem elírás, a valódi elírás igen', () => {
+  const known = knownMeanings([{ hu: 'anya, édesanya' }, { hu: 'apa, édesapa' }, { hu: 'tizenegy' }, { hu: 'tizennégy' }]);
+  expect(checkMeaning('édesanya', 'apa, édesapa', 'hu', known).ok).toBe(false);
+  expect(checkMeaning('tizenegy', 'tizennégy', 'hu', known).ok).toBe(false);
+  expect(checkMeaning('tizennégyy', 'tizennégy', 'hu', known)).toEqual({ ok: true, exact: false });
+  expect(checkMeaning('apa', 'apa, édesapa', 'hu', known)).toEqual({ ok: true, exact: true });
+  // jegyzék nélkül (japán, angol) minden a régi
+  expect(checkMeaning('édesanya', 'apa, édesapa')).toEqual({ ok: true, exact: false });
 });
 
 it('a spanyolról magyarra irány a meglévő ellenőrzővel megy', () => {

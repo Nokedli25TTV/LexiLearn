@@ -63,9 +63,11 @@ function editDistance(a, b, max = Infinity) {
 
 /**
  * Magyar (vagy angol) jelentés ellenőrzése.
+ * @param {Set<string>} [known] más tanult szavak jelentései (knownMeanings): ami köztük betűre megvan, az nem elírás, hanem másik szó.
+ *   A spanyol használja (édesanya / édesapa, tizenegy / tizennégy); nélküle az elírástűrés a régi.
  * @returns {{ ok: boolean, exact: boolean }} exact: betűre (a normalizálás után) egyezik, nem elírással
  */
-function checkMeaning(input, meaning, lang = 'hu') {
+function checkMeaning(input, meaning, lang = 'hu', known = null) {
   const answers = variantsOf(input, lang);
   const targets = variantsOf(meaning, lang);
   let close = false;
@@ -74,12 +76,15 @@ function checkMeaning(input, meaning, lang = 'hu') {
     for (const t of targets) {
       const tc = t.replace(/ /g, '');
       if (a === t || ac === tc) return { ok: true, exact: true };
-      const limit = typoLimit(tc.length);
+      const limit = known?.has(ac) ? 0 : typoLimit(tc.length);
       if (limit && editDistance(ac, tc, limit) <= limit) close = true;
     }
   }
   return { ok: close, exact: false };
 }
+
+// Egy szólista összes jelentése a checkMeaning known paraméteréhez (normalizálva, szóköz nélkül)
+const knownMeanings = (words, lang = 'hu') => new Set(words.flatMap(w => variantsOf(w.hu, lang)).map(v => v.replace(/ /g, '')));
 
 function normalizeRomaji(str) {
   if (!str) return "";
@@ -123,12 +128,13 @@ function checkJapanese(input, { kana, writing, romaji } = {}) {
 }
 
 /* ── Spanyol válasz (magyar → spanyol) ───────────────────────
-   Egy szó: { en: 'la habitación', pos: 'n', pl: 'las habitaciones', fem, forms, alt: [{ w, where }], hu }. A szójegyzék (lexicon)
+   Egy szó: { en: 'la habitación', pos: 'n', pl: 'las habitaciones', fem, femHu, forms, alt: [{ w, where }], hu }. A femHu a nőnemű alak
+   jelentése, ha más, mint a kártyáé (el señor: úr, la señora: hölgy): az ilyen nőnemű alak nem jó válasz, hanem másik szó. A szójegyzék (lexicon)
    egy Map: a kisbetűs, ékezetes alak → a jelentése. Ami benne van és nem a kérdezett szó alakja, az másik létező szó: olyankor sem
    az ékezet hiánya, sem az egybetűs eltérés nem elírás (hablo / habló, ano / año, pero / perro). */
 const INDEFINITE = { el: 'un', la: 'una', los: 'unos', las: 'unas' };
 const SPANISH_ARTICLES = [...Object.keys(INDEFINITE), ...Object.values(INDEFINITE)];
-const REGION_IN = { 'Latin-Amerika': 'Latin-Amerikában', 'Mexikó': 'Mexikóban', 'Argentína': 'Argentínában' };
+const REGION_IN = { 'Latin-Amerika': 'Latin-Amerikában', 'Mexikó': 'Mexikóban', 'Argentína': 'Argentínában', 'Chile, Kolumbia': 'Chilében és Kolumbiában' };
 const CONJUGATED = /(?:o|as?|es?|an|en|mos|is)$/; // egy ige beírt alakja ilyen végződéssel nem elírt főnévi igenév
 
 const spanishText = s => dropNotes(s).normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -147,7 +153,7 @@ function spanishForms(word) {
   const base = s => splitArticle(spanishText(s), word.pos === 'n').base;
   const forms = [{ form: base(word.en), kind: 'main' }];
   if (word.pl) forms.push({ form: base(word.pl), kind: 'plural' });
-  if (word.fem) forms.push({ form: base(word.fem), kind: 'fem' }, { form: `${base(word.fem)}s`, kind: 'plural' });
+  if (word.fem) forms.push({ form: base(word.fem), kind: word.femHu ? 'pair' : 'fem' }, { form: `${base(word.fem)}s`, kind: word.femHu ? 'pairs' : 'plural' });
   (word.forms || []).forEach(f => forms.push({ form: spanishText(f), kind: 'conjugated' }));
   return forms;
 }
@@ -155,7 +161,10 @@ function spanishForms(word) {
 // A tanult szavak alakjai és a kézi jegyzék (others: { alak: jelentés }): gyakori szavak, amelyek egy tanult szótól egy betűben térnek el
 function spanishLexicon(words, others = {}) {
   const lexicon = new Map();
-  words.forEach(w => spanishForms(w).forEach(({ form, kind }) => { if (!lexicon.has(form)) lexicon.set(form, kind === 'plural' ? `${w.hu} (többes szám)` : w.hu); }));
+  words.forEach(w => spanishForms(w).forEach(({ form, kind }) => {
+    const hu = kind === 'pair' || kind === 'pairs' ? w.femHu : w.hu;
+    if (!lexicon.has(form)) lexicon.set(form, kind === 'plural' || kind === 'pairs' ? `${hu} (többes szám)` : hu);
+  }));
   Object.entries(others).forEach(([form, hu]) => { const key = spanishText(form); if (!lexicon.has(key)) lexicon.set(key, hu); });
   return lexicon;
 }
@@ -181,10 +190,10 @@ function checkSpanishPart(text, word, lexicon) {
   const isNoun = word.pos === 'n';
   const typed = splitArticle(text, isNoun);
   const targets = [
-    { full: word.en, how: '' }, ...(word.fem ? [{ full: word.fem, how: 'fem' }] : []),
+    { full: word.en, how: '' }, ...(word.fem && !word.femHu ? [{ full: word.fem, how: 'fem' }] : []),
     ...(word.alt || []).map(a => ({ full: a.w, how: a.where ? 'region' : 'same', where: a.where || '' }))
   ].map(t => ({ ...t, ...splitArticle(spanishText(t.full), isNoun) }));
-  const own = spanishForms(word);
+  const own = spanishForms(word).filter(f => f.kind !== 'pair' && f.kind !== 'pairs');
   const result = (ok, kind, target = targets[0], more = {}) =>
     ({ ok, exact: false, kind, how: target.how, where: target.where || '', form: target.full, main: word.en, article: target.article, typed: text, spelling: [], ...more });
   const otherWord = (form, more) => result(false, 'other', targets[0], { other: form, hu: lexicon.get(form), ...more });
@@ -204,7 +213,10 @@ function checkSpanishPart(text, word, lexicon) {
 
   const folded = foldSpanish(typed.base);
   if (!folded) return result(false, 'wrong');
-  const target = targets.find(t => t.base === typed.base) || targets.find(t => foldSpanish(t.base) === folded);
+  // Azonos alaknál a névelő választ: la estudiante, la policía a nőnemű pár, nem rossz névelő
+  const fits = t => !typed.article || !t.article || [t.article, INDEFINITE[t.article]].includes(typed.article);
+  const pick = same => targets.find(t => same(t) && fits(t)) || targets.find(same);
+  const target = pick(t => t.base === typed.base) || pick(t => foldSpanish(t.base) === folded);
   if (target) {
     const spelling = [];
     if (foldEnye(typed.base) !== foldEnye(target.base)) spelling.push(foldAccents(target.base) === target.base ? 'noAccent' : foldAccents(typed.base) === typed.base ? 'accent' : 'accentPlace');
@@ -261,4 +273,4 @@ function spanishVerdict(r) {
   return [say('Nem ez volt.')];
 }
 
-export { REGION_IN, checkJapanese, checkMeaning, checkSpanish, editDistance, foldKana, normalizeRomaji, normalizeText, spanishForms, spanishLexicon, spanishText, spanishVerdict, splitArticle, typoLimit, variantsOf };
+export { REGION_IN, checkJapanese, checkMeaning, checkSpanish, editDistance, foldKana, knownMeanings, normalizeRomaji, normalizeText, spanishForms, spanishLexicon, spanishText, spanishVerdict, splitArticle, typoLimit, variantsOf };
