@@ -14,7 +14,7 @@ export const PRIORITY = { magas: 'Magas', kozepes: 'Közepes', alacsony: 'Alacso
 export const RESULT = { sikeres: 'sikeres', bukott: 'elbukott', megszakitva: 'megszakítva', fut: 'fut' };
 
 export const short = sha => String(sha || '').slice(0, 7);
-export const isDocsOnly = files => files.length > 0 && files.every(f => /^docs\//.test(f) || /\.md$/.test(f));
+export const isDocsOnly = files => files.length > 0 && files.every(f => /^(docs|admin\/data)\//.test(f) || /\.md$/.test(f));
 
 // A commit üzenetének két sora: "Feladat: LL-001, HB-01" és "Átvezetve: d93afe9"
 export function parseTrailers(message) {

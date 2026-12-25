@@ -303,5 +303,14 @@
       "A központ elszigetelt keretben fut, a tanulói adatokhoz nem fér hozzá.",
       "Hátravan a szabály élesítése a Firebase Console-ban és a próba két tesztfiókkal."
     ]
+  },
+  {
+    "date": "2026-12-25",
+    "task": "LL-047",
+    "summary": [
+      "A HB-03 javítása a df302ce-re építve, két commitban: fed5741 és a814cd7.",
+      "Frissítés V13.178-ról: a helyi tár és a felhő haladása változatlan, a felülírás már egy frissült eszköznél leáll.",
+      "A main előretekerve az a814cd7-re, az éles app a V13.178.1-et szolgálja ki."
+    ]
   }
 ]

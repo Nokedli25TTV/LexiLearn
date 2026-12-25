@@ -24,6 +24,8 @@ describe('commit és feladat kapcsolata', () => {
   it('csak leírás: minden fájl a docs alatt van, vagy md', () => {
     expect(isDocsOnly(['docs/a.txt', 'README.md'])).toBe(true);
     expect(isDocsOnly(['docs/a.md', 'js/a.js'])).toBe(false);
+    expect(isDocsOnly(['admin/data/tasks.json', 'docs/a.md'])).toBe(true); // egy hiba rögzítése nem kiadandó kód
+    expect(isDocsOnly(['admin/data/tasks.json', 'admin/js/derive.js'])).toBe(false);
     expect(isDocsOnly([])).toBe(false);
   });
 });

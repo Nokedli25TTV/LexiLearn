@@ -78,6 +78,38 @@
           "HB-01"
         ]
       }
+    },
+    {
+      "id": "V13.178.1",
+      "allow": [
+        "japan",
+        "kozos"
+      ],
+      "base": "df302ce",
+      "candidate": "a814cd7",
+      "candidateNote": "A release/v13.178.1 ágon ellenőrizve, a main ugyanerre a commitra mutat.",
+      "ported": {
+        "fed5741": "9ce7129"
+      },
+      "own": [
+        "a814cd7"
+      ],
+      "approval": {
+        "date": "2026-12-25",
+        "scope": "Kizárólag a HB-03 javítása, a fejlesztői központ, a spanyol és a pilot nélkül."
+      },
+      "started": "2026-12-25",
+      "rollback": "df302ce",
+      "guard": {
+        "at": "2026-12-25T20:01:19.774Z",
+        "candidate": "a814cd7",
+        "commits": 2,
+        "ok": true,
+        "problems": [],
+        "tasks": [
+          "HB-03"
+        ]
+      }
     }
   ]
 }

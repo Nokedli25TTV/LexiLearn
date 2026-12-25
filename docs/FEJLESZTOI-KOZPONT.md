@@ -3,7 +3,7 @@
 **Állapot (2026-12-25): az 1. és a 2. fázis kész, a 3. és a 4. még nem kezdődött el.** Működik az Áttekintés, a Roadmap, a Munkanapló és a Feladatok
 oldal; a Kiadások, a Statisztikák és a Technika még csak váz. A tanulói appból nyíló rejtett belépés (12. pont) a fejlesztői ágon készült el, élesben
 nincs; a `main` ágon a központból semmi nincs. A japán
-V13.178 2026-12-25-én élesbe került (`df302ce`). Az 1. pont számai a tervezés napjáé (2026-12-24).
+V13.178 (`df302ce`) és a HB-03 javító kiadása, a V13.178.1 (`a814cd7`) 2026-12-25-én élesbe került. Az 1. pont számai a tervezés napjáé (2026-12-24).
 
 ## Használat
 

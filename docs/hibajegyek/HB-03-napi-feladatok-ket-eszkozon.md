@@ -1,6 +1,7 @@
 # HB-03: Két eszköz eltérő témájú napi feladatai vég nélkül felülírják egymást a felhőben
 
-- **Állapot:** kijavítva a fejlesztői ágon a felhasználó engedélyével (2026-12-25). Az éles V13.178-ban még benne van; a kiadásáról külön döntés lesz.
+- **Állapot:** kijavítva a fejlesztői ágon a felhasználó engedélyével (2026-12-25), és a V13.178.1-gyel élesben is (`a814cd7`).
+  Valódi Google-fiókkal két eszközön még nincs kipróbálva (LL-046).
 - **Érintett:** az angol, japán, kandzsi, radikál és spanyol napi feladatok, ha a tanuló két eszközt használ ugyanazzal a fiókkal.
 - **Hol:** `mergeQuests` és `mergeQuest` (`js/core/merge.js`).
 - **Súlyosság:** közepes. Szóhaladás, ismétlés és statisztika nem veszett el; a két eszköz más napi feladatot mutatott, és feleslegesen sokat írt a felhőbe.

@@ -1517,7 +1517,7 @@
       "angol"
     ],
     "title": "Eltérő témájú napi feladatok két eszközön: vég nélküli felülírás a felhőben",
-    "why": "Az összefésülés nem nézte a feladat témáját, ezért mindkét eszköz a sajátját írta vissza. Az éles V13.178-ban még benne van.",
+    "why": "Az összefésülés nem nézte a feladat témáját, ezért mindkét eszköz a sajátját írta vissza. A V13.178-ban még benne volt, a V13.178.1 javítja.",
     "status": "kesz",
     "priority": "magas",
     "release": "kiadhato",
@@ -1588,8 +1588,7 @@
       "docs/hibajegyek/HB-03-napi-feladatok-ket-eszkozon.md"
     ],
     "limits": [
-      "A valódi Firebase-en az írások száma nincs mérve.",
-      "Az éles kiadásáról külön döntés lesz."
+      "A valódi Firebase-en az írások száma nincs mérve, a valódi fiókos próba külön feladat: LL-046."
     ]
   },
   {
@@ -2206,9 +2205,7 @@
     "commits": [],
     "tests": [],
     "docs": [],
-    "limits": [
-      "A HB-03 rögzítő commitja (8964947) csak leírást és nyilvántartást tartalmaz, a számítás mégis app-commitnak veszi. Az éles kiadása után ezért „Részben éles” látszana; a kiadás előtt javítandó."
-    ]
+    "limits": []
   },
   {
     "id": "LL-046",
@@ -2218,8 +2215,8 @@
       "japan",
       "angol"
     ],
-    "title": "Valódi Google-fiókos próba: fordított kártyák két eszközön, vendég és fiók összevonása",
-    "why": "A két későbbi szinkronjavítás eddig csak teszt-felhővel futott. A kiadást nem tartotta vissza, de valódi fiókkal is ellenőrizni kell.",
+    "title": "Valódi Google-fiókos próba: fordított kártyák és napi feladatok két eszközön, vendég és fiók összevonása",
+    "why": "A szinkronjavítások eddig csak teszt-felhővel futottak. A kiadásokat nem tartotta vissza, de valódi fiókkal is ellenőrizni kell.",
     "status": "tervezett",
     "priority": "magas",
     "release": "kiadhato",
@@ -2243,6 +2240,10 @@
         "done": false
       },
       {
+        "title": "Eltérő témájú napi feladatok két eszközön (HB-03, V13.178.1)",
+        "done": false
+      },
+      {
         "title": "A jegyzőkönyv átnézése, utána a tesztadatok törlése",
         "done": false
       }
@@ -2250,7 +2251,8 @@
     "commits": [],
     "tests": [],
     "docs": [
-      "docs/hibajegyek/HB-01-forditott-kartya-ket-eszkozon.md"
+      "docs/hibajegyek/HB-01-forditott-kartya-ket-eszkozon.md",
+      "docs/hibajegyek/HB-03-napi-feladatok-ket-eszkozon.md"
     ],
     "limits": [
       "Csak erre a célra létrehozott tesztfiókkal végezhető.",
@@ -2342,6 +2344,112 @@
       "Eddig csak teszt-felhővel és a hivatalos emulátorral futott, valódi Firebase-en még nem.",
       "A központ adata nem frissül magától, új adatfájlt kell feltölteni.",
       "A nyilvántartás a GitHubon továbbra is nyilvánosan olvasható."
+    ]
+  },
+  {
+    "id": "LL-047",
+    "type": "kiadas",
+    "project": "kozos",
+    "affects": [
+      "japan",
+      "angol"
+    ],
+    "title": "Javító kiadás: HB-03, V13.178.1",
+    "why": "A napi feladatok vég nélküli felülírása az éles appban is megszűnjön, minden más fejlesztés nélkül.",
+    "status": "kesz",
+    "priority": "magas",
+    "release": "kiadhato",
+    "milestone": null,
+    "dependsOn": [
+      "HB-03"
+    ],
+    "opened": "2026-12-25",
+    "closed": "2026-12-25",
+    "subtasks": [
+      {
+        "title": "A javítás és a tesztjei a df302ce-re építve",
+        "done": true
+      },
+      {
+        "title": "Verzió, leírások és kiadási jegyzet",
+        "done": true
+      },
+      {
+        "title": "Frissítési és visszaállási próba, belépés nélkül és két eszközön",
+        "done": true
+      },
+      {
+        "title": "Teljes CI a release/v13.178.1 ágon",
+        "done": true
+      },
+      {
+        "title": "A main előretekerése a jelöltre",
+        "done": true
+      },
+      {
+        "title": "Az éles app és a kiszolgált fájlok ellenőrzése",
+        "done": true
+      },
+      {
+        "title": "A main CI-je zöld",
+        "done": true
+      }
+    ],
+    "commits": [],
+    "tests": [
+      {
+        "source": "helyi",
+        "date": "2026-12-25",
+        "name": "Az a814cd7 jelölt teljes ellenőrzése",
+        "vitest": [
+          1686,
+          0,
+          0
+        ],
+        "browser": [
+          203,
+          0,
+          0
+        ],
+        "offline": [
+          71,
+          0,
+          0
+        ],
+        "security": [
+          43,
+          0,
+          0
+        ],
+        "rules": [
+          23,
+          0,
+          0
+        ]
+      },
+      {
+        "source": "ci",
+        "commit": "a814cd7"
+      },
+      {
+        "source": "kezi",
+        "name": "Gépi próba teszt-felhővel: két bejelentkezett eszköz, vegyes verziók, frissítés és visszaállás",
+        "date": "2026-12-25",
+        "result": "160 szó haladása bájtra azonos"
+      },
+      {
+        "source": "kezi",
+        "name": "Gépi próba az éles appon, belépés nélkül: verzió, 540 fájl összevetése, offline indítás",
+        "date": "2026-12-25",
+        "result": "nincs eltérés"
+      }
+    ],
+    "docs": [
+      "docs/hibajegyek/HB-03-napi-feladatok-ket-eszkozon.md"
+    ],
+    "limits": [
+      "A release ág CI-jében a böngészős feladat elsőre elbukott (201/203), változatlan commiton újrafuttatva zöld. Ok: a Frissítés gomb legfeljebb 1,5 másodpercet vár a mentésre, és a futtató gép tárolója lassabb volt. A V13.178-ban is így van, nincs javítva.",
+      "A kéteszközös próba teszt-felhővel futott, valódi Google-fiókkal nem: LL-046."
     ]
   }
 ]
