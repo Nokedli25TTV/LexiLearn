@@ -375,7 +375,9 @@ A gombok felirata kissé eltérhet. Az új szabály csak hozzáad egy útvonalat
 ```
 
 3. **Publish.** Előtte nézd meg, hogy a `users` rész változatlan.
-4. **A jogosult fiók UID-ja.** Authentication, Users lap: az első tesztfiók sorából másold ki a User UID értéket. A próbáig a saját fiókodat ne vedd fel.
+4. **A jogosult fiók UID-ja.** Authentication, Users lap: az első tesztfiók sorából másold ki a User UID értéket. Ha a fiók nincs a listában, előbb
+   lépj be vele egyszer a helyben futó appba (3. lépés, 1. pont). Egy korábban törölt fiók új UID-ot kap, a régi nem használható. A saját fiókodat
+   csak a sikeres próba után vedd fel.
 5. **Felvétel.** Firestore Database, Data lap, Start collection: a gyűjtemény neve `admins`, a Document ID a kimásolt UID. Egy mező kell bele, például
    `megjegyzes` (string), `fejleszto`. A mező tartalma nem számít, neve vagy e-mail-cím ne kerüljön bele.
 6. **Ellenőrzés az app nélkül.** A Rules lap Rules Playground részében egy `get` kérés a `/dev/registry` útra: a felvett UID-dal engedélyezett, más UID-dal és
@@ -389,6 +391,7 @@ A gombok felirata kissé eltérhet. Az új szabály csak hozzáad egy útvonalat
 2. A nem jogosult tesztfiókkal: öt koppintás, Központ megnyitása. A várt válasz: „Ennek a fióknak nincs fejlesztői jogosultsága.”
 3. A jogosult tesztfiókkal: a panel adatfájlt kér. Az `admin/export/lexilearn-kozpont-adat.json` feltöltése után megnyílik a központ.
 4. Kijelentkezéskor a központ bezárul, és a másik fiókkal belépve újra elutasítás jön.
+5. Takarítás: az `admins` alól a tesztfiók dokumentumának törlése, majd a két tesztfiók `users` alatti adatainak törlése. Más UID-hoz ne nyúlj.
 
 Az adat nem frissül magától: friss adathoz új fájl kell, a központ Frissítés gombjával.
 
