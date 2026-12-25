@@ -7,6 +7,7 @@ A bemutató a [README](../README.md)-ben van. Termék- és design-kontextus: [PR
 Készül, az app még nem használja: az N3 próbavizsga. A specifikációja és az adat-audit: [N3-PROBAVIZSGA.md](N3-PROBAVIZSGA.md),
 a kérdések átnézése: [N3-ATNEZES-A.md](N3-ATNEZES-A.md) (szókincs), [N3-ATNEZES-B.md](N3-ATNEZES-B.md) (nyelvtan),
 [N3-ATNEZES-C.md](N3-ATNEZES-C.md) (olvasás).
+A kiadási jegyzetek: [KIADASOK.md](KIADASOK.md).
 Az Olvasmányok bővítése és a személyes szókincsfedettség: [OLVASMANYOK-2.md](OLVASMANYOK-2.md), a
 megvalósítása: [OLVASMANYOK-INTEGRACIO.md](OLVASMANYOK-INTEGRACIO.md).
 
@@ -147,6 +148,10 @@ mellett az 5b):
    teszt-felhővel. A gép két napig nem éri el a felhőt (`cloud.away`), a telefon közben valódi koppintásokkal értékel. A visszatérés után az
    értékelt kártyák betűre a régiek, naponta egy adag új kártya marad, a gépen tanultak átérnek, a két eszköz, a tár és a felhő egyezik.
 
+   **3b7. Napi feladatok két eszközön** (V13.178.1; `ONLY=quests`, HB-03): két egyszerre nyitott böngészőprofil közös teszt-felhővel, angolul és
+   japánul. A szinkron előtt azonos típusú, de eltérő témájú feladatokat kapnak. A szinkron nyugalomba jut (két egymás utáni csendes szakasz), a két
+   eszköz, a felhő és a Kezdőlap ugyanazt mutatja, és egy új haladás magától átér.
+
    **3c. Zászló és romaji** (V13.172.1): az ismétlő kártya (gépelés) helyes válasza után a zászló látszik (előtte
    rejtve), valódi kattintással jelöl, a szó ütemezése nem változik, a fókusz a Jó gombon marad, és az Enter értékel;
    a lecke ellenőrző körében a Romaji gomb a romajis kártyán, alapból rejtve, bekapcsolva a romaji látszik, és
@@ -197,7 +202,7 @@ mellett az 5b):
 A külső szolgáltatásokat (Google TTS, Firebase, Google Fonts) a próba letiltja, így helyben és a GitHub Actionsben
 ugyanaz fut. Hiba: kezeletlen kivétel, konzolhiba, a saját címről elbukott kérés, váratlan megerősítő ablak (`confirm`),
 vagy egy ellenőrzés, ami nem teljesül. Csak néhány csoport: `ONLY=resume,layout npm run check:browser` (a nevek:
-`betoltes`, `sw`, `practice`, `resume`, `rounds`, `kana`, `focus`, `status`, `lessontest`, `learn`, `nav`, `nav2`, `exam`, `layout`); képek az elrendezésről és a fő lépésekről:
+`betoltes`, `sw`, `practice`, `resume`, `rounds`, `kana`, `focus`, `status`, `lessontest`, `learn`, `nav`, `nav2`, `exam`, `layout`, `reverse`, `quests`); képek az elrendezésről és a fő lépésekről:
 `SHOTS=<mappa>`; zárt hálózatban `LOCALFORAGE=<localforage.min.js>`. Új funkciónál, ami a felhasználó útját érinti,
 ide is kerüljön egy lépés.
 
@@ -809,6 +814,7 @@ Csak az egyik: az marad. Mindkettő:
 | megtanulás, kezdés napja | a korábbi |
 | tanult napok, napi napló napjai, tananyag, elolvasott leckék | unió, sosem fogy |
 | előzmények, körök, vizsgák | unió; a helyi, 100-nál hosszabb előzményt a felhő nem rövidíti |
+| napi feladat (azonos nap, típus, célszám) | egészben a haladottabb, a saját témájával; egyenlőnél a felhőé, ha az az alap óta változott (HB-03, V13.178.1) |
 | egyéb beállítás | aki változtatta; ha mindkettő, a helyi |
 
 Közös alap nélkül (az első szinkron V13.177 után) a frissebb kártya és a nagyobb számláló
@@ -1050,6 +1056,10 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
   angolul külön. Az első a tiszta modulokkal: minden ütközés minden úton (alappal, alap nélkül, vendég és fiók, vakon író régi eszköz), 2–30 napig
   álló eszköz, hat hét véletlen használat. A második a teljes appal és a valódi `firebase-sync.js`-szel: értékelt és értékeletlen példány, két
   értékeletlen, oda-vissza szinkron, két napig kapcsolat nélküli eszköz, a napi keret; közben a haladás többi része és a másik nyelv betűre ugyanaz.
+- **`tests/unit/quest-devices.test.js`, `tests/quests-two-devices.test.js`** (HB-03, V13.178.1) – napi feladatok két eszközön, eltérő témával, elrontott
+  szavakkal vagy máskor indult 30 másodperccel. Az első a tiszta modullal: mindkét sorrend, V13.178-as eszközzel vegyesen, és három eszköz 300 véletlen
+  napja. A második a teljes appal és a valódi `firebase-sync.js`-szel, angolul, japánul és kandzsival: a feltöltések elhallgatnak, a két eszköz, a tár és a
+  felhő egyezik.
 - **`tests/unit/srs.test.js`, `tests/review.test.js`, `tests/learn-srs.test.js`** – FSRS számítások,
   ütemezés, beosztás; az ismétlés a Kezdőlaptól az összegzésig, és a "Tudom" (kártya nélkül) a teljes appal.
 - **`tests/unit/answer.test.js`, `tests/review-typed.test.js`** – a hibatűrő ellenőrző; gépelős, választós, vegyes és fordított ismétlés a teljes appal, a megtartási arány számolása.
