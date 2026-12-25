@@ -737,7 +737,7 @@ mentés, ellenőrzés, könyvtár, Statisztika), `tests/reading-focus.test.js` (
 Szókincs, gyakorlókártya, újratöltés), `tests/reading-cloud.test.js` (a jelölés és az eredmény a felhőn át két eszköz
 között); böngészőben a 3g csoport, offline a 4. kör.
 
-### Olvasmányok 2.0 (a fejlesztői ágon, kiadás előtt)
+### Olvasmányok 2.0 (V13.178)
 
 **Szövegek.** Az új szövegek forrása `@format 2` sorral jelzi az új formátumot (témakör, eredet, lektoráltság, nevek,
 nyelvtani elemek, szókártya-döntések, állandó furigana, válaszmagyarázat): `docs/OLVASMANYOK-2.md` 6. pont. A hat lektorált

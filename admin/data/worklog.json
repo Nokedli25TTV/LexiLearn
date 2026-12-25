@@ -251,7 +251,17 @@
     "date": "2026-12-25",
     "task": "LL-040",
     "summary": [
-      "A pilot fájljai kikerültek a jelöltből."
+      "A pilot fájljai kikerültek a jelöltből.",
+      "A df302ce a release/v13.178 ágon, a teljes CI zöld.",
+      "A main előretekerve a df302ce-re, az éles app a V13.178-at szolgálja ki.",
+      "Az éles appban az értékelés azonnali bezárás után és offline is megmarad."
+    ]
+  },
+  {
+    "date": "2026-12-25",
+    "task": "LL-046",
+    "summary": [
+      "A két szinkronjavítás valódi próbája külön feladat lett, a kiadást nem tartja vissza."
     ]
   },
   {

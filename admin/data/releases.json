@@ -20,7 +20,7 @@
       ],
       "base": "162edd9",
       "candidate": "df302ce",
-      "candidateNote": "Csak helyben létezik, nincs feltöltve.",
+      "candidateNote": "A release/v13.178 ágon ellenőrizve, a main ugyanerre a commitra mutat.",
       "ported": {
         "420767e": "4c05d44",
         "1a52a40": "2b2c6dc",
@@ -34,7 +34,7 @@
         "date": "2026-12-25",
         "scope": "Minden elkészült, ellenőrzött japán fejlesztés, a spanyol teljes kizárásával, a pilot nélkül."
       },
-      "started": null,
+      "started": "2026-12-25",
       "rollback": "162edd9",
       "guard": {
         "at": "2026-12-25T03:33:09.089Z",

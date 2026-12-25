@@ -1,7 +1,7 @@
 # LexiLearn: Fejlesztői központ
 
-**Állapot (2026-12-25): az 1. fázis elkészült, a 2. fázis fejlesztése folyamatban van a fejlesztői ágon.** A 2. fázis Roadmap, Munkanapló és Feladatok oldala elkészült első változatban; a tesztelés még hátravan. A `main`
-(`162edd9`), az éles app és a tanulói kód változatlan. Az 1. pont számai a tervezés napjáé (2026-12-24).
+**Állapot (2026-12-25): az 1. fázis elkészült, a 2. fázis fejlesztése folyamatban van a fejlesztői ágon.** A 2. fázis Roadmap, Munkanapló és Feladatok oldala elkészült első változatban; a tesztelés még hátravan. A központ a tanulói kódot nem érinti, és a
+`main` ágon nincs rajta. A japán V13.178 2026-12-25-én élesbe került (`df302ce`). Az 1. pont számai a tervezés napjáé (2026-12-24).
 
 ## Használat
 
@@ -191,7 +191,7 @@ A commitokat, a teszteket és a nap lezártságát a gép teszi mellé. A nap a 
     "ported": { "420767e": "4c05d44", "1a52a40": "2b2c6dc", "36c32b6": "d93afe9" },
     "own": ["f9f0883", "df302ce"],
     "approval": { "date": "2026-12-25", "scope": "Minden elkészült, ellenőrzött japán fejlesztés, a spanyol teljes kizárásával, a pilot nélkül." },
-    "started": null,
+    "started": "2026-12-25",
     "rollback": "162edd9"
   }]
 }

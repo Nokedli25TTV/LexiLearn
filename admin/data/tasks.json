@@ -1766,13 +1766,13 @@
     ],
     "title": "Japán kiadás előkészítése és élesítése, V13.178",
     "why": "Az elkészült japán és közös fejlesztések az éles appban, spanyol és pilot nélkül.",
-    "status": "folyamatban",
+    "status": "kesz",
     "priority": "magas",
     "release": "kiadhato",
     "milestone": "kiadas-13178",
     "dependsOn": [],
     "opened": "2026-12-24",
-    "closed": null,
+    "closed": "2026-12-25",
     "subtasks": [
       {
         "title": "A jelölt összeállítása a 162edd9 állapotból",
@@ -1795,16 +1795,16 @@
         "done": true
       },
       {
-        "title": "CI a jelöltön",
-        "done": false
+        "title": "A teljes CI a release/v13.178 ágon",
+        "done": true
       },
       {
         "title": "A main előretekerése a jelöltre",
-        "done": false
+        "done": true
       },
       {
         "title": "Az éles app ellenőrzése",
-        "done": false
+        "done": true
       }
     ],
     "commits": [],
@@ -1838,13 +1838,27 @@
           0,
           0
         ]
+      },
+      {
+        "source": "ci",
+        "commit": "df302ce"
+      },
+      {
+        "source": "kezi",
+        "name": "Gépi próba böngészőben: frissítés V13.177-ről mentett haladással, online és offline",
+        "date": "2026-12-25",
+        "result": "18 / 18 kártya megmaradt"
+      },
+      {
+        "source": "kezi",
+        "name": "Gépi próba az éles appon, belépés nélkül: verzió, 237 fájl összevetése, ismétlés mentése azonnali bezárással és offline",
+        "date": "2026-12-25",
+        "result": "nincs eltérés"
       }
     ],
     "docs": [],
     "limits": [
-      "A jelölt csak helyben létezik, nincs feltöltve.",
-      "A GitHub Pages a main változására azonnal élesít, a CI-t nem várja meg.",
-      "A HB-01 és a vendég–fiók összevonás valódi Google-fiókkal nincs kipróbálva."
+      "A HB-01 és a vendég–fiók összevonás valódi Google-fiókkal nincs kipróbálva, ez külön feladat: LL-046."
     ]
   },
   {
@@ -2072,5 +2086,52 @@
     "tests": [],
     "docs": [],
     "limits": []
+  },
+  {
+    "id": "LL-046",
+    "type": "teszt",
+    "project": "kozos",
+    "affects": [
+      "japan",
+      "angol"
+    ],
+    "title": "Valódi Google-fiókos próba: fordított kártyák két eszközön, vendég és fiók összevonása",
+    "why": "A két későbbi szinkronjavítás eddig csak teszt-felhővel futott. A kiadást nem tartotta vissza, de valódi fiókkal is ellenőrizni kell.",
+    "status": "tervezett",
+    "priority": "magas",
+    "release": "kiadhato",
+    "milestone": "alap",
+    "dependsOn": [
+      "LL-040"
+    ],
+    "opened": "2026-12-25",
+    "closed": null,
+    "subtasks": [
+      {
+        "title": "Próbalap gépi összevetéssel",
+        "done": true
+      },
+      {
+        "title": "Fordított kártyák két eszköz között",
+        "done": false
+      },
+      {
+        "title": "Vendégadatok és meglévő fiók összevonása",
+        "done": false
+      },
+      {
+        "title": "A jegyzőkönyv átnézése, utána a tesztadatok törlése",
+        "done": false
+      }
+    ],
+    "commits": [],
+    "tests": [],
+    "docs": [
+      "docs/hibajegyek/HB-01-forditott-kartya-ket-eszkozon.md"
+    ],
+    "limits": [
+      "Csak erre a célra létrehozott tesztfiókkal végezhető.",
+      "Teszt-felhő eredménye nem írható a valódi próba helyére."
+    ]
   }
 ]

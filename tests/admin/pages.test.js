@@ -4,6 +4,7 @@ import { readData } from '../../tools/admin-git.mjs';
 import { roadmap } from '../../admin/js/roadmap.js';
 import { worklog } from '../../admin/js/worklog.js';
 import { tasksPage } from '../../admin/js/tasks.js';
+import { releaseState, RELEASE_STATE } from '../../admin/js/derive.js';
 const data = readData();
 const snapshot = { commits: [
  { sha: 'abcdef1234567', message: 'Olvasó fejlesztés\n\nFeladat: LL-002', subject: 'Olvasó fejlesztés' },
@@ -35,7 +36,12 @@ describe('Munkanapló', () => {
 describe('Feladatok', () => {
  it('a teljes feladatlistát mutatja, részletekkel és kiadási állapottal', () => {
   const page=tasksPage(data,snapshot); expect(page.querySelectorAll('.task-card')).toHaveLength(data.tasks.length);
-  expect(page.textContent).toContain('Részfeladatok'); expect(page.textContent).toContain('Kiadásra vár');
+  expect(page.textContent).toContain('Részfeladatok');
+  // a felirat a nyilvántartásból számolt állapot, nem egy adott napon érvényes szöveg
+  for(const task of data.tasks) {
+   const card=[...page.querySelectorAll('.task-card')].find(c=>c.querySelector('.task-title .muted').textContent.startsWith(task.id+' '));
+   expect(card.querySelector('.task-badges').textContent, task.id).toContain(RELEASE_STATE[releaseState(task,{releases:data.releases.releases,snapshot})]);
+  }
  });
  it('azonosító és projekt alapján szűr, és az üres eredményt jelzi', () => {
   const page=tasksPage(data,snapshot), search=page.querySelector('[data-filter="query"]'), project=page.querySelector('[data-filter="project"]');
