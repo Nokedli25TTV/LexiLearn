@@ -281,5 +281,13 @@
       "A napok kinyithatók, a napló az aznapi teszteket és commitokat is mutatja, a feladatok prioritásra is szűrhetők.",
       "Javítva: a telefonos pillanatkép az új oldalakkal üres lapot adott."
     ]
+  },
+  {
+    "date": "2026-12-25",
+    "task": "HB-03",
+    "summary": [
+      "Az a3b3905 CI-je egy kéteszközös próbán elbukott; az ok egy korábbi szinkronhiba a napi feladatoknál, nem a fejlesztői központ.",
+      "A hiba ismételhető próbával és méréssel rögzítve, a javítása döntésre vár."
+    ]
   }
 ]

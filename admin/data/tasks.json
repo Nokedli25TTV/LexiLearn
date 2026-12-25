@@ -1509,6 +1509,47 @@
     "limits": []
   },
   {
+    "id": "HB-03",
+    "type": "hiba",
+    "project": "kozos",
+    "affects": [
+      "japan",
+      "angol"
+    ],
+    "title": "Eltérő témájú napi feladatok két eszközön: vég nélküli felülírás a felhőben",
+    "why": "Az összefésülés nem nézi a feladat témáját, ezért mindkét eszköz a sajátját írja vissza. Az éles V13.178-ban is így van.",
+    "status": "blokkolt",
+    "blocker": "A javítás a tanulói alkalmazást érinti, ezért külön engedélyt kér.",
+    "priority": "magas",
+    "release": "kiadhato",
+    "milestone": null,
+    "dependsOn": [],
+    "opened": "2026-12-25",
+    "closed": null,
+    "subtasks": [
+      {
+        "title": "Az ok megkeresése, ismételhető próba és mérés",
+        "done": true
+      },
+      {
+        "title": "Döntés a javításról",
+        "done": false
+      },
+      {
+        "title": "Javítás állandó teszttel",
+        "done": false
+      }
+    ],
+    "commits": [],
+    "tests": [],
+    "docs": [
+      "docs/hibajegyek/HB-03-napi-feladatok-ket-eszkozon.md"
+    ],
+    "limits": [
+      "A valódi Firebase-en az írások száma nincs mérve."
+    ]
+  },
+  {
     "id": "LL-030",
     "type": "tananyag",
     "project": "spanyol",

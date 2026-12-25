@@ -14,7 +14,8 @@ A fejlesztői ágon, a tanulók elől rejtve: a spanyol A1–A2 tanulási út ny
 [SPANYOL-TANTERV.md](SPANYOL-TANTERV.md), specifikáció és döntések: [SPANYOL-SPECIFIKACIO.md](SPANYOL-SPECIFIKACIO.md).
 Hibajegyek (mindkettő a japánt és az angolt is érinti): fordított kártyák két eszközön, javítva
 ([HB-01](hibajegyek/HB-01-forditott-kartya-ket-eszkozon.md)); a magyar válaszok túl megengedő elfogadása, megvizsgálva, döntésre vár
-([HB-02](hibajegyek/HB-02-magyar-valasz-elfogadasa.md)).
+([HB-02](hibajegyek/HB-02-magyar-valasz-elfogadasa.md)); a napi feladatok vég nélküli felülírása két eszközön, döntésre vár
+([HB-03](hibajegyek/HB-03-napi-feladatok-ket-eszkozon.md)).
 
 ## Futtatás helyben
 
