@@ -44,6 +44,10 @@
 //      nem éri el a felhőt; a visszatérése után a másikon értékelt kártyák sértetlenek, naponta egy adag új kártya marad.
 //   3b8. Napi feladatok két eszközön (HB-03): két egyszerre nyitott böngészőprofil, azonos típusú, de eltérő témájú feladatokkal,
 //      angolul és japánul; a két eszköz ugyanazt mutatja, és a szinkron nyugalomba jut, nem írnak vég nélkül a felhőbe.
+//   3b9. Fejlesztői belépés (LL-048): öt valódi koppintás a verziószámon, a diagnosztika kapcsolója; a jogosultság nélküli fiók semmit nem
+//      kap, és a központ kódját sem kéri le; az engedélyezett feltölti az adatfájlt, és a központ elszigetelt keretben nyílik meg (az app
+//      táraihoz és ablakához nem fér hozzá), 360, 393 és 1280 px-en, két témában; vissza gomb, Escape, kijelentkezés, fiókváltás, offline;
+//      a lap közvetlenül megnyitva, adat nélkül; a tanulói adat közben betűre változatlan.
 //   3c. Zászló és romaji (V13.172.1): az ismétlő kártya zászlója helyes válasz után is látszik és jelöl, a fókusz a Jó
 //      gombon marad (az Enter értékel), az ütemezés nem változik; a lecke körének Romaji gombja alapból rejtve, bekapcsolva
 //      a romaji látszik, és újratöltés után is bekapcsolva marad; 360 és 1280 px-en a kártya nem lóg ki.
@@ -101,13 +105,15 @@
 // kivétel, konzolhiba, a saját címről elbukott kérés, váratlan megerősítő ablak, vagy egy ellenőrzés, ami nem teljesül.
 //
 // Csak néhány csoport: ONLY=practice,resume (betoltes, sw, practice, resume, rounds, sync, accounts, accounts2, accounts3, accounts4, accounts5, accounts6, spanish, focus, status, lessontest, reading, reading2, reading3, reading4, reading5, learn, nav,
-// nav2, exam, layout, reverse, quests). Képek az elrendezésről és a fő lépésekről: SHOTS=<mappa>. Kell hozzá a Playwright és a Chromium
+// nav2, exam, layout, reverse, quests, dev). Képek az elrendezésről és a fő lépésekről: SHOTS=<mappa>. Kell hozzá a Playwright és a Chromium
 // (npm ci, majd npx playwright install chromium).
 // Kilépési kód: 0, ha minden rendben, 1, ha valami nem, 2, ha nincs Playwright.
 import { mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { LF_URL, ROOT, externalOf, loadPlaywright, startServer } from './browser-lib.mjs';
 import { createCloud } from './browser-cloud.mjs';
+import { buildPack } from './admin-export.mjs';
+import { readData } from './admin-git.mjs';
 
 const LOCALFORAGE = process.env.LOCALFORAGE ? path.resolve(process.env.LOCALFORAGE) : null;
 const SHOTS = process.env.SHOTS ? path.resolve(process.env.SHOTS) : null;
@@ -1131,6 +1137,8 @@ async function main() {
 
   /* ── 3b3. A haladás megőrzése (V13.178) ─────────────── */
   // Saját szerver (leállítható) és saját profil próbánként; a lapokon négy ma esedékes kártya
+  // Letiltott service workernél a Playwright szkriptje az elszigetelt keretben (fejlesztői központ) is a navigator.serviceWorkerhez nyúl, és elbukik: nem az app hibája
+  const TOOL_NOISE = /Failed to read the 'serviceWorker' property from 'Navigator'.*sandboxed/;
   const world = async (fn, { cloud = null, sw = false, query = '' } = {}) => {
     let server = await startServer();
     const port = server.port, url = `http://127.0.0.1:${port}/index.html${query}`;
@@ -1143,7 +1151,7 @@ async function main() {
       ctx,
       tab: async () => {
         const page = await ctx.newPage();
-        page.on('pageerror', e => { const text = String(e && e.message || e); if (!externalOf(text)) note('kivétel', text); });
+        page.on('pageerror', e => { const text = String(e && e.message || e); if (!externalOf(text) && (sw || !TOOL_NOISE.test(text))) note('kivétel', text); });
         await page.goto(url, { waitUntil: 'load' });
         await page.waitForFunction(() => window.appData?.japanese?.words?.length > 0 && !!document.body.dataset.screen && typeof window.startReviewSession === 'function', null, { timeout: 45000 });
         await page.waitForTimeout(cloud ? 1500 : 500);
@@ -3046,6 +3054,178 @@ async function main() {
         bad.push(same(JSON.parse(await held(d)).map(q => q[0][1]).join(), '5,5', 'a haladás a gépen'));
       }, { cloud }), { cloud });
       return done(bad, `${writes} feltöltés után csend`);
+    });
+  }
+
+  /* ── 3b9. Fejlesztői belépés (LL-048) ──────────────── */
+  if (section('dev', '3b9. Fejlesztői belépés: öt koppintás, jogosultság, elszigetelt központ (LL-048)')) {
+    const shot = async (page, name) => { if (SHOTS) { mkdirSync(SHOTS, { recursive: true }); await page.waitForTimeout(500); await page.screenshot({ path: path.join(SHOTS, `03b9-${name}.png`) }); } };
+    const ADMIN = '/admin/', pack = { name: 'lexilearn-kozpont-adat.json', mimeType: 'application/json', buffer: Buffer.from(buildPack(readData(), null)) };
+    const toPanel = async page => { await page.locator('#account-btn').click(); for (let i = 0; i < 5; i++) await page.locator('#pf-version').click(); await page.locator('#dev-sheet.open').waitFor(); };
+    const text = page => page.locator('#dev-text').innerText();
+    const open = async page => { await page.locator('#dev-open').click(); await page.waitForFunction(() => !document.getElementById('dev-open').disabled || document.getElementById('dev-center').classList.contains('open')); };
+    const frameOf = async page => { await page.locator('#dev-center.open iframe').waitFor(); const f = await (await page.locator('#dev-center iframe').elementHandle()).contentFrame(); await f.locator('#tartalom h1').waitFor(); return f; };
+    const centerOpen = page => page.evaluate(() => [document.getElementById('dev-center').classList.contains('open'), document.querySelectorAll('#dev-center iframe').length].join());
+    const learner = page => page.evaluate(async () => JSON.stringify([window.appData, await window.localforage.getItem('lexi_words')]).length + ':' + JSON.stringify(window.appData.japanese.words.slice(0, 40)));
+    // A lekért központi fájlok, a böngésző összes keretéből
+    const watch = ctx => { const seen = []; ctx.on('request', r => { const u = new URL(r.url()); if (u.pathname.startsWith(ADMIN)) seen.push(u.pathname); }); return seen; };
+
+    await check('négy koppintás semmi, öt megnyitja; a diagnosztika kapcsolója működik; bejelentkezés nélkül és más fiókkal a központ zárva, a kódja sem töltődik le', async () => {
+      const cloud = createCloud(), bad = [];
+      cloud.docs.set('dev/registry', { rev: 1, data: { at: 'x', json: pack.buffer.toString() } });
+      return world(async w => {
+        const page = await w.tab(), seen = watch(w.ctx);
+        await page.locator('#account-btn').click();
+        for (let i = 0; i < 4; i++) await page.locator('#pf-version').click();
+        if (await page.locator('#dev-sheet.open').count()) bad.push('négy koppintásra is megnyílt');
+        await page.waitForTimeout(1600);
+        await toPanel(page);
+        await page.locator('#dev-diag').click();
+        if (await page.locator('.vv-debug').count() !== 1) bad.push('a diagnosztika nem kapcsolt be');
+        await shot(page, 'panel-diagnosztika');
+        await page.locator('#dev-diag').click();
+        if (await page.locator('.vv-debug').count()) bad.push('a diagnosztika nem kapcsolt ki');
+        const denied = cloud.denied;
+        await open(page);
+        bad.push(same(await text(page), 'Ennek a fióknak nincs fejlesztői jogosultsága.', 'más fiók'), same(cloud.denied - denied, 1, 'elutasított kérések'), same(await centerOpen(page), 'false,0', 'a központ'));
+        const small = await page.evaluate(() => [...document.querySelectorAll('#dev-sheet button')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 44).map(b => b.id || b.className).join());
+        bad.push(same(small, '', '44 px-nél alacsonyabb gombok'));
+        await shot(page, 'panel-elutasitva');
+        await page.keyboard.press('Escape');
+        if (await page.locator('#dev-sheet.open').count()) bad.push('az Escape nem zárta be a panelt');
+        await signOut(page);
+        await toPanel(page);
+        if (await page.locator('#dev-open').isVisible()) bad.push('kijelentkezve is van megnyitó gomb');
+        await shot(page, 'panel-kijelentkezve');
+        await page.locator('#dev-login').click();
+        if (!await page.locator('#auth-login-block button').first().evaluate(b => b === document.activeElement)) bad.push('a gomb nem a bejelentkezéshez visz');
+        bad.push(same(seen.join(), '', 'lekért központi fájlok'));
+        return done(bad, 'egyetlen központi fájl sem töltődött le');
+      }, { cloud });
+    });
+
+    await check('engedélyezett fiók: feltöltés, a központ elszigetelt keretben, oldalváltás, vissza gomb, Escape; a tanulói adat változatlan', async () => {
+      const cloud = createCloud(), bad = [];
+      cloud.devs.add('proba');
+      return world(async w => {
+        const page = await w.tab(), seen = watch(w.ctx);
+        await seed(page);
+        const users = () => [...cloud.docs].filter(([p]) => p.startsWith('users/')).map(([p, x]) => `${p}#${x.rev}`).join();
+        await eventually(() => cloud.of('proba').length > 0);
+        await page.evaluate(() => window.LexiFirebase.forcePush()); // a tanulói szinkron nyugalomban: innen semmi nem írhatja a felhőt
+        await page.waitForTimeout(1500);
+        const mine = users();
+        const before = await learner(page);
+        await toPanel(page);
+        await open(page);
+        bad.push(same(await text(page), 'A jogosultság rendben van, de még nincs feltöltött adat.', 'üres központ'));
+        await shot(page, 'panel-ures');
+        const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.locator('#dev-upload').click()]);
+        await chooser.setFiles(pack);
+        let f = await frameOf(page);
+        bad.push(same(await f.locator('#tartalom h1').innerText(), 'Áttekintés', 'első oldal'), same(await f.locator('#menu a').count(), 7, 'menüpontok'), same(await f.locator('.brand').isVisible(), false, 'a keret saját fejléce'));
+        // Frissítés a megnyitott központból: új keret, ugyanott
+        const [again] = await Promise.all([page.waitForEvent('filechooser'), page.locator('#dev-center .dev-bar .btn').click()]);
+        await again.setFiles(pack);
+        await eventually(() => cloud.docs.get('dev/registry')?.rev === 2);
+        await page.waitForTimeout(500);
+        f = await frameOf(page);
+        // Az elszigetelés: a keret nem éri el az app ablakát és tárait
+        const reach = await f.evaluate(async () => { const t = fn => { try { return String(fn()); } catch (e) { return e.name; } };
+          return [t(() => window.parent.appData), t(() => window.localStorage.length), t(() => document.cookie), await new Promise(ok => { try { const r = indexedDB.open('LexiLearn'); r.onsuccess = () => ok('nyitva'); r.onerror = () => ok('SecurityError'); } catch (e) { ok(e.name); } })].join(); });
+        bad.push(same(reach, 'SecurityError,SecurityError,SecurityError,SecurityError', 'amit a keret elér'));
+        if (seen.some(p => /\/admin\/data/.test(p))) bad.push('a központ adatfájlja a hálózatról jött');
+        const theme = () => f.evaluate(() => document.documentElement.dataset.theme);
+        bad.push(same(await theme(), await page.evaluate(() => document.documentElement.getAttribute('data-theme')), 'téma'));
+        await f.locator('#menu a', { hasText: 'Feladatok' }).click();
+        await f.waitForFunction(() => document.querySelector('#tartalom h1')?.textContent === 'Feladatok');
+        if (await f.locator('#tartalom details').count() < 20) bad.push('a feladatok nem látszanak');
+        // A vissza gomb a központot zárja be, nem a benne lévő oldalt lépteti
+        await page.goBack();
+        await page.waitForTimeout(300);
+        bad.push(same(await centerOpen(page), 'false,0', 'a vissza gomb után'), same(await page.evaluate(() => document.body.dataset.screen), 'profile', 'a képernyő a vissza gomb után'));
+        await toPanel(page); await open(page); f = await frameOf(page);
+        await f.locator('#menu a').first().focus();
+        await page.keyboard.press('Escape');
+        if (!await eventually(async () => await centerOpen(page) === 'false,0', 3000)) bad.push('a keretben nyomott Escape nem zárta be');
+        // Kilógás, két témában, három szélességen, mind a hét oldalon
+        for (const t of ['light', 'dark']) {
+          await page.evaluate(x => { if (document.documentElement.getAttribute('data-theme') !== x) window.toggleTheme(); }, t);
+          await toPanel(page); await open(page); f = await frameOf(page);
+          bad.push(same(await theme(), t, 'a keret témája'));
+          for (const [width, height] of [[360, 740], [393, 852], [1280, 800]]) {
+            await page.setViewportSize({ width, height });
+            for (const id of ['attekintes', 'roadmap', 'naplo', 'feladatok', 'kiadasok', 'statisztikak', 'technika']) {
+              await f.evaluate(x => location.replace('#/' + x), id);
+              await page.waitForTimeout(60);
+              const over = await f.evaluate(() => document.documentElement.scrollWidth - innerWidth) + await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+              if (over > 0) bad.push(`${t}, ${width} px, ${id}: ${over} px kilóg`);
+              if (SHOTS && ['attekintes', 'feladatok'].includes(id)) await shot(page, `kozpont-${t}-${width}-${id}`);
+            }
+          }
+          await page.setViewportSize({ width: 393, height: 852 });
+          await page.locator('#dev-center .area-back').click();
+          await page.waitForTimeout(200);
+        }
+        await page.waitForTimeout(1500);
+        bad.push(same(await learner(page) === before, true, 'a tanulói adat a gépen változatlan'), same(users().split(',').filter(x => !mine.split(',').includes(x)).join(), '', 'megváltozott tanulói dokumentumok a felhőben'));
+        const stored = await page.evaluate(async () => JSON.stringify(await Promise.all((await window.localforage.keys()).map(k => window.localforage.getItem(k)))) + JSON.stringify({ ...localStorage }));
+        if (stored.includes('lexilearn_kozpont_1') || stored.includes('LL-048')) bad.push('a központ adata a készülék tárában maradt');
+        return done(bad, 'hét oldal, két téma, három szélesség');
+      }, { cloud });
+    });
+
+    await check('fiókváltás, kijelentkezés és hálózat nélküli megnyitás: a központ bezárul, a másik fiók nem kap adatot', async () => {
+      const cloud = createCloud(), bad = [];
+      cloud.devs.add('proba');
+      cloud.docs.set('dev/registry', { rev: 1, data: { at: 'x', json: pack.buffer.toString() } });
+      return world(async w => {
+        const page = await w.tab();
+        await toPanel(page); await open(page); await frameOf(page);
+        // Kijelentkezés egy másik ablakban: itt azonnal bezárul
+        const other = await w.tab();
+        await other.evaluate(() => localStorage.setItem('proba_auth', 'null'));
+        if (!await eventually(async () => await centerOpen(page).catch(() => '') === 'false,0', 8000)) bad.push('a kijelentkezés után nyitva maradt');
+        await other.close();
+        await page.waitForTimeout(1500);
+        await page.reload({ waitUntil: 'load' });
+        await page.waitForFunction(() => typeof window.startReviewSession === 'function' && !!window.LexiFirebase && !!document.body.dataset.screen, null, { timeout: 45000 });
+        await page.waitForTimeout(1200);
+        await signIn(page, B);
+        await toPanel(page); await open(page);
+        bad.push(same(await text(page), 'Ennek a fióknak nincs fejlesztői jogosultsága.', 'a másik fiók'), same(await centerOpen(page), 'false,0', 'a másik fióknál a központ'));
+        await page.keyboard.press('Escape');
+        await signOut(page);
+        await signIn(page, A);
+        cloud.dbOffline = true;
+        await toPanel(page); await open(page);
+        bad.push(same(await text(page), 'Az ellenőrzés nem sikerült. Internetkapcsolat kell hozzá. Próbáld újra.', 'hálózat nélkül'), same(await centerOpen(page), 'false,0', 'hálózat nélkül a központ'));
+        cloud.dbOffline = false;
+        await open(page); await frameOf(page);
+        return done(bad, `${B.email} elutasítva, ${A.email} újra megnyitotta`);
+      }, { cloud });
+    });
+
+    await check('service workerrel is megnyílik, a gyorsítótárba nem kerül; a lap közvetlenül megnyitva, adatfájlok nélkül semmit nem mutat', async () => {
+      const cloud = createCloud(), bad = [];
+      cloud.devs.add('proba');
+      cloud.docs.set('dev/registry', { rev: 1, data: { at: 'x', json: pack.buffer.toString() } });
+      return world(async w => {
+        const page = await w.tab();
+        await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 30000 });
+        await toPanel(page); await open(page);
+        const f = await frameOf(page);
+        bad.push(same(await f.locator('#tartalom h1').innerText(), 'Áttekintés', 'első oldal'));
+        const direct = await w.ctx.newPage(), base = new URL(page.url()).origin;
+        await direct.route(u => u.pathname.startsWith('/admin/data/'), r => r.fulfill({ status: 404, body: '' })); // a kiadott appban nincs adatfájl
+        await direct.goto(`${base}/admin/index.html`, { waitUntil: 'load' });
+        await direct.locator('#tartalom h1').waitFor();
+        const alone = await direct.locator('#tartalom').innerText();
+        if (!alone.includes('Az adatok nem töltődtek be') || /LL-\d/.test(alone)) bad.push(`közvetlenül megnyitva: ${alone.slice(0, 120)}`);
+        const cached = await page.evaluate(async () => { const out = []; for (const k of await caches.keys()) for (const r of await (await caches.open(k)).keys()) if (new URL(r.url).pathname.includes('/admin/')) out.push(r.url); return out.join(); });
+        bad.push(same(cached, '', 'a gyorsítótárban'));
+        return done(bad, 'adat csak az engedélyezett fióknak');
+      }, { cloud, sw: true });
     });
   }
 

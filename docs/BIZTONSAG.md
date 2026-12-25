@@ -102,7 +102,13 @@ Console → Firestore Database → Rules szövegét egy fájlba másolni, és az
 RULES=eles.rules npm run check:rules
 ```
 
-A próba négy szándékosan hibás szabályon is lefut, és ellenőrzi, hogy azokat észreveszi.
+A próba nyolc szándékosan hibás szabályon is lefut, és ellenőrzi, hogy azokat észreveszi. Csak az számít észrevételnek, ha a hibás
+szabály olyat enged, amit el kellene utasítania.
+
+**Fejlesztői központ (LL-048, csak a fejlesztői ágon).** A fájlban van egy új rész: a `dev/registry` csak az `admins` gyűjteményben szereplő UID-nak
+olvasható és írható. Az `admins` az appból nem érhető el. A 24 új próba szerint más bejelentkezett fiók (azonos e-mail-címmel is), a bejelentkezés
+nélküli kérés és a magának jogot adó felhasználó is elutasítást kap, és a fejlesztő sem fér más tanuló adatához. Az éles szabályban ez még nincs
+benne, a beállítás lépései: [FEJLESZTOI-KOZPONT.md](FEJLESZTOI-KOZPONT.md), 12. pont.
 
 A szabály a saját mappán belül nem korlátozza a mezőket és a méretet. Így egy felhasználó a saját adatát el tudja rontani, a másét
 nem. Szigorítani lehet (dokumentumnevek, mezők), de a régebbi appverziók írásait előbb ki kellene próbálni.

@@ -1,7 +1,8 @@
 # LexiLearn: Fejlesztői központ
 
 **Állapot (2026-12-25): az 1. és a 2. fázis kész, a 3. és a 4. még nem kezdődött el.** Működik az Áttekintés, a Roadmap, a Munkanapló és a Feladatok
-oldal; a Kiadások, a Statisztikák és a Technika még csak váz. A központ a tanulói kódot nem érinti, és a `main` ágon nincs rajta. A japán
+oldal; a Kiadások, a Statisztikák és a Technika még csak váz. A tanulói appból nyíló rejtett belépés (12. pont) a fejlesztői ágon készült el, élesben
+nincs; a `main` ágon a központból semmi nincs. A japán
 V13.178 2026-12-25-én élesbe került (`df302ce`). Az 1. pont számai a tervezés napjáé (2026-12-24).
 
 ## Használat
@@ -13,13 +14,14 @@ V13.178 2026-12-25-én élesbe került (`df302ce`). Az 1. pont számai a tervez�
 | `npm run release:guard` | megnézi a kiadás jelöltjét; `-- --ref <commit>` bármely commitra, `-- --write` elteszi az eredményt, `-- --strict` hibakóddal áll meg |
 | `npm run admin:sync` | GitHub-adat, és az új CI-futások tesztszámai a `tests.json`-ba |
 | `npm run admin:export` | egyetlen, csak olvasható HTML-fájl telefonra: `admin/export/lexilearn-kozpont.html` |
+| `npm run admin:data` | ugyanez az adat az app fejlesztői paneljének, feltöltésre (12. pont): `admin/export/lexilearn-kozpont-adat.json` |
 
 **Minden munka végén:** a feladat a `tasks.json`-ban (állapot, részfeladatok, teszt), egy sor a `worklog.json`-ban, a commit üzenetében
 `Feladat: LL-042`, átvezetésnél `Átvezetve: d93afe9` is; utána `npm run admin:check`.
 
 ## Röviden
 
-- **Külön felület az `admin/` mappában,** hét oldallal. Saját szerverrel, a saját gépen fut, a tanulói app nem tud róla.
+- **Külön felület az `admin/` mappában,** hét oldallal. Saját szerverrel, a saját gépen fut. A tanulói appból csak a jogosult fiók nyithatja meg (12. pont).
 - **A feladatnyilvántartás az elsődleges forrás.** A commit, a CI és az éles állapot a GitHubról jön, a jelentésüket a nyilvántartás adja.
 - **Ami kiszámolható, azt senki nem írja be kézzel:** a készültségi arány, az „éles” állapot, a napi commitlista.
 - **A kiadási őr engedélyező listával dolgozik.** Csak az mehet ki, aminek engedélyezett projekthez tartozó feladata van. A feladat nélküli commit is megállítja.
@@ -51,9 +53,9 @@ V13.178 2026-12-25-én élesbe került (`df302ce`). Az 1. pont számai a tervez�
 | Benne van | Nincs benne |
 |---|---|
 | hét oldal, csak olvasható felület | szerkesztés a böngészőből (első változat) |
-| nyilvántartás, ellenőrző, kiadási őr | tanulói adatok, Firestore, bejelentkezés |
+| nyilvántartás, ellenőrző, kiadási őr | tanulói adatok |
 | GitHub-adatok: ágak, commitok, CI, élesítés | írás a GitHubra, kiadás indítása gombbal |
-| japán, közös, spanyol és eszköz projekt | a tanulói app bármilyen módosítása |
+| japán, közös, spanyol és eszköz projekt | a tanulói app módosítása, a rejtett belépést kivéve (12. pont) |
 
 **Mikor mondjuk késznek:** minden szám mellett ott a forrása és a frissítés ideje; a hiányzó adat hiányzónak látszik; a felület nem állít
 élesnek olyat, ami nincs élesben.
@@ -270,6 +272,7 @@ két színt.
   kérést elutasítja.
 - **A commit üzenete idegen szöveg.** Mindig szövegként jelenik meg, soha nem HTML-ként; a lap szigorú tartalomszabállyal (CSP) fut.
 - **A letöltés kidobja a szerzők nevét és e-mail-címét.**
+- **A tanulói appban a hozzáférésről a Firestore szabálya dönt,** nem a rejtett koppintás és nem a böngészőben futó kód (12. pont).
 - **Az ellenőrző megállítja a commitot,** ha a nyilvántartásban e-mail-cím vagy kulcsnak látszó szöveg van.
 
 ## 9. Fázisok
@@ -285,7 +288,8 @@ leghasznosabb.
 | 4. Kiadás | Kiadások oldal, jóváhagyások, automatikus napló, biztonsági próba, GitHub-védelem (D4) | egy szándékosan rossz jelölt minden rétegen fennakad |
 
 **Minden fázisban kötelező:** a tanulói app fájljai változatlanok, kivéve a `package.json` új parancsait és a lint hatókörét; a teljes
-regresszió és a CI sikeres; állandó teszt őrzi, hogy az app és a service worker nem hivatkozik az `admin/` mappára.
+regresszió és a CI sikeres; állandó teszt őrzi, hogy az appban csak a fejlesztői panel nyithatja meg a központot, és az `admin/data` fájljaira semmi
+nem hivatkozik.
 
 **Automatikus napló:** a commitlista, a CI és az éles állapot magától frissül. A feladat leírását és a napi összefoglalót a munka lezárásakor
 én írom meg. Az `npm run admin:check` hibát ad, ha egy commitnak nincs feladata, így a napló nem maradhat el észrevétlenül.
@@ -317,3 +321,78 @@ Mindhárom oldal csak olvas. A számítás a `derive.js`-ben van, a közös elem
 - **GitHub-adat nélkül** a commitok és az éles állapot hiányoznak; a Munkanapló és a Feladatok oldal ezt kimondja.
 - **Telefonos pillanatkép:** új modult az `admin-export.mjs` `MODULES` listájába is fel kell venni. Állandó teszt elindítja a pillanatképet, és
   minden oldalát megnyitja.
+
+## 12. Rejtett belépés a tanulói appból (LL-048)
+
+**Állapot (2026-12-25): az 1. lépés kész a fejlesztői ágon.** Élesben nincs, a kiadásához külön engedély kell.
+
+| Lépés | Ki végzi | Állapot |
+|---|---|---|
+| 1. Panel, szabály, tesztek a fejlesztői ágon | fejlesztés | kész |
+| 2. Az új szabály élesítése és a jogosult fiók felvétele | a felhasználó, a Firebase Console-ban | hátravan |
+| 3. Próba két tesztfiókkal: egy jogosult, egy nem | a felhasználó | hátravan |
+| 4. Kiadás | külön engedéllyel | hátravan |
+
+### Hogyan működik
+
+1. **Öt gyors koppintás** a Profil alján a verziószámra: megnyílik a Fejlesztői panel. Benne a Képernyő-diagnosztika kapcsolója, mint eddig.
+2. **Központ megnyitása:** az app a Firestore `dev/registry` dokumentumát kéri. A kérésről a szabály dönt a kiszolgálón.
+3. **Jogosult fióknál** megnyílik a központ, egy teljes képernyős keretben. Más fióknál a panel csak annyit ír ki, hogy nincs jogosultság.
+
+| Ki próbálja | Mit kap |
+|---|---|
+| bejelentkezés nélkül | a bejelentkezéshez vezető gombot |
+| más bejelentkezett fiók | elutasítást; a központ adatát és kódját sem tölti le az app |
+| jogosult fiók, hálózat nélkül | nem nyílik meg, mert a jogot nem lehet ellenőrizni |
+| jogosult fiók | a központot és az adatfájl feltöltését |
+
+### Mi védi
+
+- **A `firestore.rules` szabálya.** A `dev/registry` csak annak a fióknak olvasható és írható, amelynek az UID-ja szerepel az `admins` gyűjteményben. Az
+  `admins` az appból nem olvasható és nem írható, ezért senki sem adhat jogot magának. PIN nincs, mert a böngészőben ellenőrzött PIN nem védene.
+- **A UID nem kerül a repóba.** Csak a Firebase Console-ban szerepel, mert a repó nyilvános.
+- **A központ elszigetelt keretben fut** (`sandbox`, `allow-same-origin` nélkül): a tanulói adatokat, a bejelentkezést és az app ablakát a böngésző sem engedi elérni.
+- **Az adat csak a memóriában van.** Bezáráskor, kijelentkezéskor és fiókváltáskor eltűnik, a készülék tárába és az app gyorsítótárába nem kerül.
+- **Amit nem véd:** a központ kódja nem titok, és a nyilvántartás a GitHubon ma is nyilvános. Ezért továbbra sem kerülhet bele személyes adat vagy kulcs.
+
+### 2. lépés: teendők a Firebase Console-ban
+
+A gombok felirata kissé eltérhet. Az új szabály csak hozzáad egy útvonalat, a tanulók mostani hozzáférését nem szűkíti.
+
+1. **Másolat a mostani szabályról.** Firestore Database, Rules lap: a teljes szöveget mentsd el egy fájlba. Így bármikor vissza lehet állítani.
+2. **Az új rész beillesztése.** A meglévő szabályt ne cseréld le. A `match /databases/{database}/documents {` sor után tedd be ezt:
+
+```
+    function isDev() {
+      return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    match /dev/registry {
+      allow get: if isDev();
+      allow create, update: if isDev()
+        && request.resource.data.keys().hasAll(['at', 'json']) && request.resource.data.keys().hasOnly(['at', 'json'])
+        && request.resource.data.at is string && request.resource.data.json is string && request.resource.data.json.size() < 1000000;
+    }
+```
+
+3. **Publish.** Előtte nézd meg, hogy a `users` rész változatlan.
+4. **A jogosult fiók UID-ja.** Authentication, Users lap: az első tesztfiók sorából másold ki a User UID értéket. A próbáig a saját fiókodat ne vedd fel.
+5. **Felvétel.** Firestore Database, Data lap, Start collection: a gyűjtemény neve `admins`, a Document ID a kimásolt UID. Egy mező kell bele, például
+   `megjegyzes` (string), `fejleszto`. A mező tartalma nem számít, neve vagy e-mail-cím ne kerüljön bele.
+6. **Ellenőrzés az app nélkül.** A Rules lap Rules Playground részében egy `get` kérés a `/dev/registry` útra: a felvett UID-dal engedélyezett, más UID-dal és
+   bejelentkezés nélkül elutasított.
+
+**Visszavonás:** az `admins` alatti dokumentum törlése azonnal megszünteti a jogot. A már nyitott központ a bezárásáig látszik.
+
+### 3. lépés: próba
+
+1. A fejlesztői ágon `npm run admin:data`, majd `npm run serve`, és az app a `http://localhost:5599` címen.
+2. A nem jogosult tesztfiókkal: öt koppintás, Központ megnyitása. A várt válasz: „Ennek a fióknak nincs fejlesztői jogosultsága.”
+3. A jogosult tesztfiókkal: a panel adatfájlt kér. Az `admin/export/lexilearn-kozpont-adat.json` feltöltése után megnyílik a központ.
+4. Kijelentkezéskor a központ bezárul, és a másik fiókkal belépve újra elutasítás jön.
+
+Az adat nem frissül magától: friss adathoz új fájl kell, a központ Frissítés gombjával.
+
+### A kiadás előtt eldöntendő
+
+- **A központ kódja** (`admin/index.html`, `admin/js`, `admin/css`) a tanulói appal együtt kerülne ki, különben a keret üres. Az `admin/data` kizárva marad.
+- **A kiadási őr ma mindezt megállítja:** az `admin/` útvonal és a panel is tiltott (`belepes` zárolás a `releases.json`-ban). A feloldás a kiadás engedélyével jár együtt.

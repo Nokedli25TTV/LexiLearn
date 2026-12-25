@@ -1228,6 +1228,41 @@
   </div>
 </div>
 
+<!-- Fejlesztői panel: a Profil verziószámára öt koppintással nyílik (js/app/dev-panel.js). A rejtés nem védelem: a központ
+     adatait a Firestore szabálya csak a felvett fióknak adja ki. A keret csak engedélyezett fióknál jön létre. -->
+<div class="modal-overlay nav-sheet-overlay" id="dev-sheet" aria-hidden="true">
+  <div class="modal nav-sheet" role="dialog" aria-modal="true" aria-labelledby="dev-sheet-title">
+    <span class="nav-sheet-handle" aria-hidden="true"></span>
+    <div class="nav-sheet-head">
+      <h2 class="nav-sheet-title" id="dev-sheet-title">Fejlesztői panel</h2>
+      <button type="button" class="inspector-close" onclick="closeDevPanel()" aria-label="Bezárás">×</button>
+    </div>
+    <button type="button" class="pf-toggle" id="dev-diag" role="switch" aria-checked="false" onclick="toggleDevDiag()">
+      <span>Képernyő-diagnosztika</span>
+      <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+    </button>
+    <section class="dev-access" aria-labelledby="dev-access-title">
+      <h3 class="pf-title" id="dev-access-title">Fejlesztői központ</h3>
+      <p class="pf-text" id="dev-text" role="status"></p>
+      <button type="button" class="btn btn-outline" id="dev-login" onclick="goToSignIn()" hidden>Ugrás a bejelentkezéshez</button>
+      <button type="button" class="btn btn-primary" id="dev-open" onclick="openDevCenter()">Központ megnyitása</button>
+      <button type="button" class="btn btn-primary" id="dev-upload" onclick="this.nextElementSibling.click()" hidden>Adatfájl feltöltése</button>
+      <input type="file" accept=".json,application/json" onchange="uploadDevData(event)" hidden>
+    </section>
+  </div>
+</div>
+<div class="dev-center" id="dev-center" role="dialog" aria-modal="true" aria-labelledby="dev-center-title" aria-hidden="true">
+  <div class="dev-bar">
+    <button type="button" class="area-back" onclick="closeDevCenter()" aria-label="Vissza a Profilra">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="dev-bar-text"><h2 id="dev-center-title">Fejlesztői központ</h2><p id="dev-center-at"></p></div>
+    <button type="button" class="btn btn-outline" onclick="this.nextElementSibling.click()">Frissítés</button>
+    <input type="file" accept=".json,application/json" onchange="uploadDevData(event)" hidden>
+  </div>
+  <div class="dev-center-body" id="dev-center-body"></div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <!-- Statikus szótár-adatok (klasszikus scriptek, kézzel szerkeszthetők) -->
@@ -1295,6 +1330,7 @@
   "./js/app/accounts.js": "./js/app/accounts.js?v=13.177",
   "./js/app/auth-ui.js": "./js/app/auth-ui.js?v=13.177",
   "./js/app/cloud-store.js": "./js/app/cloud-store.js?v=13.177",
+  "./js/app/dev-panel.js": "./js/app/dev-panel.js?v=13.177",
   "./js/app/sw.js": "./js/app/sw.js?v=13.177",
   "./js/conj/adjectives.js": "./js/conj/adjectives.js?v=13.177",
   "./js/conj/engine.js": "./js/conj/engine.js?v=13.177",

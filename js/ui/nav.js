@@ -24,8 +24,15 @@ let _inerted = [];
 // különben a gyors bezárás és újranyitás összekeverné a vissza gomb sorrendjét
 let _pendingBack = 0;
 let _deferPush = null;
-const host = kind => document.getElementById(kind === 'lang' ? 'lang-sheet' : 'area-page');
-const pickBtn = kind => document.getElementById(kind === 'lang' ? 'lang-pick' : 'area-pick');
+// A panelek és oldalak: host: az elem; btn: a nyitó gomb (ide megy vissza a fókusz); first: mi kapja a fókuszt; sheet: a mögötte
+// lévő sötétített háttérre koppintva bezárul. Más modul az addOverlay-jel vehet fel újat (app/dev-panel.js)
+const OVERLAYS = {
+  lang: { host: 'lang-sheet', btn: 'lang-pick', first: '.nav-lang.is-active', sheet: true, onOpen: renderLangSheet },
+  area: { host: 'area-page', btn: 'area-pick', first: '.area-card.is-active', onOpen: renderAreaPage }
+};
+const addOverlay = (kind, spec) => { OVERLAYS[kind] = spec; };
+const host = kind => document.getElementById(OVERLAYS[kind].host);
+const pickBtn = kind => (OVERLAYS[kind].btn ? document.getElementById(OVERLAYS[kind].btn) : null);
 const navOverlay = () => _open;
 
 /* ── Fejléc: a két választó az aktuális állapotot mutatja ── */
@@ -112,13 +119,13 @@ function openNav(kind) {
   const el = host(kind);
   if (!el) return;
   _open = kind;
-  if (kind === 'lang') renderLangSheet(); else renderAreaPage();
+  OVERLAYS[kind].onOpen?.();
   el.classList.add('open');
   el.removeAttribute('aria-hidden');
   pickBtn(kind)?.setAttribute('aria-expanded', 'true');
   lockBackground(el);
   pushEntry(kind);
-  const first = el.querySelector(kind === 'lang' ? '.nav-lang.is-active' : '.area-card.is-active') || el.querySelector('button');
+  const first = (OVERLAYS[kind].first && el.querySelector(OVERLAYS[kind].first)) || el.querySelector('button');
   first?.focus({ preventScroll: true });
 }
 
@@ -130,6 +137,7 @@ function closeNav(kind, { fromHistory = false, focus = true } = {}) {
   el?.setAttribute('aria-hidden', 'true');
   pickBtn(kind)?.setAttribute('aria-expanded', 'false');
   unlockBackground();
+  OVERLAYS[kind].onClose?.();
   if (!fromHistory) popEntry(kind);
   if (focus) pickBtn(kind)?.focus({ preventScroll: true });
 }
@@ -185,8 +193,8 @@ if (typeof window !== 'undefined') {
   });
   // A panel mögötti sötétített háttérre koppintva bezárul
   document.addEventListener('click', e => {
-    if (_open === 'lang' && e.target === host('lang')) closeLangSheet();
+    if (_open && OVERLAYS[_open].sheet && e.target === host(_open)) closeNav(_open);
   });
 }
 
-export { chooseArea, chooseLang, closeAreaPicker, closeLangSheet, navOverlay, openAreaPicker, openLangSheet, renderNavPickers };
+export { addOverlay, chooseArea, chooseLang, closeAreaPicker, closeLangSheet, closeNav, navOverlay, openAreaPicker, openLangSheet, openNav, renderNavPickers };

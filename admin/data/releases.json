@@ -9,6 +9,17 @@
       ],
       "since": "2026-12-25",
       "reason": "Külön döntésig minden kiadási jelöltből ki van zárva."
+    },
+    {
+      "id": "belepes",
+      "title": "Rejtett fejlesztői belépés",
+      "task": "LL-048",
+      "paths": [
+        "^js/app/dev-panel\\.js$",
+        "^tests/dev-panel\\.test\\.js$"
+      ],
+      "since": "2026-12-25",
+      "reason": "A Firebase-beállítás, a tesztfiókos próba és a külön kiadási engedély előtt nem adható ki."
     }
   ],
   "releases": [

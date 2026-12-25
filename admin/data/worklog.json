@@ -293,5 +293,15 @@
       "Azonos sorsolásnál is előfordult, ha a 30 másodperces feladat máskor indult; ez is javítva.",
       "A teljes regresszió és a CI zöld. Az éles V13.178-ban a hiba még benne van, a kiadásáról külön döntés lesz."
     ]
+  },
+  {
+    "date": "2026-12-25",
+    "task": "LL-048",
+    "summary": [
+      "A Profil verziószámára öt koppintás a Fejlesztői panelt nyitja; a képernyő-diagnosztika kapcsolója ide került.",
+      "A központ csak akkor nyílik meg, ha a Firestore szabálya kiadja az adatát. Más fiók és a bejelentkezés nélküli kérés elutasítást kap.",
+      "A központ elszigetelt keretben fut, a tanulói adatokhoz nem fér hozzá.",
+      "Hátravan a szabály élesítése a Firebase Console-ban és a próba két tesztfiókkal."
+    ]
   }
 ]

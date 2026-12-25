@@ -1,11 +1,13 @@
 // Telefonra való, csak olvasható pillanatkép: egyetlen HTML-fájl, benne az adat, a stílus és a kód.
 // Használat: npm run admin:export [-- <fájl>] (alapból admin/export/lexilearn-kozpont.html)
+// npm run admin:data: ugyanez az adat az app fejlesztői paneljének, feltöltésre (admin/export/lexilearn-kozpont-adat.json)
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, readData } from './admin-git.mjs';
 import { sync, readSnapshot } from './admin-sync.mjs';
+import { checkData } from './admin-check.mjs';
 
 export const MODULES = ['derive', 'dom', 'parts', 'overview', 'roadmap', 'worklog', 'tasks', 'dashboard']; // függőségi sorrendben
 const read = f => readFileSync(`${ROOT}admin/${f}`, 'utf8');
@@ -27,10 +29,18 @@ export function buildExport(data, snapshot) {
     .replace('</body>', () => `<script type="application/json" id="adat">${json({ data, snapshot })}</script>\n<script>${code}</script>\n</body>`);
 }
 
+// Az app fejlesztői panelje ezt a fájlt tölti fel (js/app/dev-panel.js). Hibás vagy magánadatot tartalmazó nyilvántartásból nem készül
+export const PACK_FORMAT = 'lexilearn_kozpont_1';
+export function buildPack(data, snapshot, now = new Date()) {
+  const errors = checkData(data);
+  if (errors.length) throw new Error(`A nyilvántartás hibás, az adatfájl nem készült el: ${errors.slice(0, 5).join('; ')}`);
+  return JSON.stringify({ _format: PACK_FORMAT, at: now.toISOString(), data, snapshot });
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const args = process.argv.slice(2).filter(a => !a.startsWith('--')), out = resolve(args[0] || ROOT + 'admin/export/lexilearn-kozpont.html');
+  const args = process.argv.slice(2).filter(a => !a.startsWith('--')), pack = process.argv.includes('--adat'), out = resolve(args[0] || ROOT + `admin/export/lexilearn-kozpont${pack ? '-adat.json' : '.html'}`);
   if (!process.argv.includes('--no-sync')) await sync().catch(e => console.error(`A GitHub-adat nem frissült (${e.message}).`));
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, buildExport(readData(), readSnapshot()));
-  console.log(`Pillanatkép: ${out}`);
+  writeFileSync(out, (pack ? buildPack : buildExport)(readData(), readSnapshot()));
+  console.log(`${pack ? 'Adatfájl a fejlesztői panelnek' : 'Pillanatkép'}: ${out}`);
 }

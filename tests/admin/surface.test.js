@@ -74,9 +74,20 @@ describe('telefonos pillanatkép', () => {
 });
 
 describe('elkülönítés', () => {
-  it('a tanulói app egyik fájlja sem hivatkozik a központra', () => {
-    const js = readdirSync(ROOT + 'js', { recursive: true }).filter(f => f.endsWith('.js')).map(f => 'js/' + f.replaceAll('\\', '/'));
-    for (const f of ['index.html', 'sw.js', 'firebase-sync.js', 'recover.html', 'manifest.json', 'style.css', ...js]) expect(read(f), f).not.toMatch(/admin\/|fejlesztői központ|5610/i);
+  // A rejtett belépés (LL-048) óta egyetlen modul nyithatja meg a központot, és csak a lapját: az adatát (admin/data) az app sosem kéri le
+  const js = readdirSync(ROOT + 'js', { recursive: true }).filter(f => f.endsWith('.js')).map(f => 'js/' + f.replaceAll('\\', '/'));
+  const APP = ['index.html', 'sw.js', 'firebase-sync.js', 'recover.html', 'manifest.json', 'style.css', ...js], PANEL = 'js/app/dev-panel.js';
+  it('a tanulói app csak a fejlesztői panelből nyitja meg a központot, és az adatfájljaira sehol nem hivatkozik', () => {
+    for (const f of APP) expect(read(f), f).not.toMatch(/admin\/(data|export)|5610/i);
+    const code = f => read(f).replace(/^\s*\/\/.*$/gm, '').replace(/ \/\/ .*$/gm, '');
+    for (const f of APP.filter(f => f !== PANEL && f !== 'sw.js')) expect(code(f), f).not.toMatch(/admin\//i);
+    expect(code(PANEL).match(/admin\/[\w./-]*/g)).toEqual(['admin/']);
+    expect(code(PANEL)).not.toMatch(/^import .*admin/m);
+  });
+  it('a központ nincs az app előtöltött fájljai között, és a service worker nem nyúl hozzá', () => {
+    const list = /const STATIC_ASSETS = \[([\s\S]*?)\n\];/.exec(read('sw.js'))[1];
+    expect(list).not.toMatch(/admin\//);
+    expect(read('sw.js')).toContain("url.pathname.includes('/admin/'))) return;");
   });
   it('a központ nem nyúl a tanulói adatokhoz, és a böngészőben nem hív külső címet', () => {
     for (const f of readdirSync(ROOT + 'admin/js')) expect(read('admin/js/' + f), f).not.toMatch(/localforage|indexedDB|firebase|lexi_|api\.github|token|innerHTML|https?:\/\/(?!www\.w3\.org)/i);

@@ -30,6 +30,7 @@ const STATIC_ASSETS = [
   './js/app/accounts.js', // V13.178
   './js/app/auth-ui.js',
   './js/app/cloud-store.js',
+  './js/app/dev-panel.js', // a fejlesztői panel; a központ kódja szándékosan nincs itt
   './js/app/sw.js',
   './js/core/data.js',
   './js/core/dates.js',
@@ -262,6 +263,8 @@ self.addEventListener('fetch', event => {
   // service workeren átadott, nem részleges (200) választ nem mindig játssza le. A kiejtés kérése így közvetlen.
   if (event.request.headers.has('range') || event.request.destination === 'audio' || event.request.destination === 'video') return;
   if (url.origin !== self.location.origin && !CACHEABLE_HOSTS.has(url.hostname)) return;
+  // A fejlesztői központ a tanulói app gyorsítótárába nem kerül be, és offline sem az app lapja jön helyette (js/app/dev-panel.js)
+  if (event.request.destination === 'iframe' || (url.origin === self.location.origin && url.pathname.includes('/admin/'))) return;
 
   const isNavigation = event.request.mode === 'navigate' || event.request.destination === 'document';
 

@@ -87,6 +87,7 @@ const SDK_STUB = {
   'firebase-firestore.js': 'export function getFirestore(app) { return { app }; }\nexport function doc() { return {}; }\n'
     + 'export async function getDoc() { return { exists: () => false, data: () => null }; }\n'
     + 'export async function runTransaction() {}\n'
+    + 'export async function getDocFromServer() {}\n'
     + 'export function serverTimestamp() { return null; }\nexport function onSnapshot() { return () => {}; }'
 };
 

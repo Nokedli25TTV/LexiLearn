@@ -16,9 +16,22 @@ export const PAGES = [
   { id: 'technika', title: 'Technika', phase: 3, about: 'Ágak, CI-futások, tesztszámok és verziók.' }
 ];
 
+// Az appban elszigetelt keretben fut: az adatot az app adja át, miután a szabály kiadta neki (js/app/dev-panel.js)
+const framed = window.parent !== window && !document.getElementById('adat');
+const tell = tipus => window.parent.postMessage({ tipus }, '*');
+const fromApp = () => new Promise(ok => {
+  addEventListener('message', function take(e) {
+    if (e.source !== window.parent || e.data?.tipus !== 'kozpont:adat') return;
+    removeEventListener('message', take);
+    ok({ data: e.data.data, snapshot: e.data.snapshot });
+  });
+  tell('kozpont:kesz');
+});
+
 async function load() {
   const embedded = document.getElementById('adat');
   if (embedded) return JSON.parse(embedded.textContent);
+  if (framed) return fromApp();
   const get = async name => { const res = await fetch(`data/${name}.json`); if (!res.ok) throw new Error(`${name}.json: ${res.status}`); return res.json(); };
   const data = Object.fromEntries(await Promise.all(FILES.map(async n => [n, await get(n)])));
   // a GitHub-pillanatkép hiányozhat: az Áttekintés ezt kimondja
@@ -59,7 +72,18 @@ function theme() {
   paint();
 }
 
+// A keretben az oldalváltás nem kerül az előzményekbe, így a vissza gomb a központot zárja be. A téma az appé
+function framedLinks() {
+  document.documentElement.dataset.keret = '';
+  document.addEventListener('click', e => {
+    const a = e.target.closest?.('a[href^="#/"]');
+    if (a) { e.preventDefault(); location.replace(a.getAttribute('href')); }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') tell('kozpont:bezar'); });
+}
+
 export async function start() {
+  if (framed) framedLinks();
   document.getElementById('menu').replaceChildren(...PAGES.map(p => h('a', { href: `#/${p.id}`, 'data-page': p.id }, icon(p.id), p.title)));
   theme();
   const main = document.getElementById('tartalom');
@@ -68,7 +92,7 @@ export async function start() {
     show(state)?.scrollIntoView?.({ block: 'start' });
     addEventListener('hashchange', () => go(state));
   } catch (e) {
-    main.replaceChildren(h('div', { class: 'page' }, h('h1', null, 'Az adatok nem töltődtek be'), h('p', null, `${e.message}. Indítsd újra: npm run admin.`)));
+    main.replaceChildren(h('div', { class: 'page' }, h('h1', null, 'Az adatok nem töltődtek be'), h('p', null, `${e.message}. A saját gépen: npm run admin. Az appban a Profil fejlesztői paneljéről nyílik.`)));
   }
 }
 

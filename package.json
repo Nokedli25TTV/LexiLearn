@@ -13,11 +13,12 @@
     "check:browser": "node tools/browser-check.mjs",
     "check:security": "node tools/security-check.mjs",
     "check:rules": "node tools/rules-check.mjs",
-    "serve": "npx -y serve -l 5599 .",
+    "serve": "npx -y serve -C -l 5599 .",
     "admin": "node tools/admin-serve.mjs",
     "admin:sync": "node tools/admin-sync.mjs --tests",
     "admin:check": "node tools/admin-check.mjs",
     "admin:export": "node tools/admin-export.mjs",
+    "admin:data": "node tools/admin-export.mjs --adat",
     "release:guard": "node tools/release-guard.mjs"
   },
   "devDependencies": {

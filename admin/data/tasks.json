@@ -2256,5 +2256,92 @@
       "Csak erre a célra létrehozott tesztfiókkal végezhető.",
       "Teszt-felhő eredménye nem írható a valódi próba helyére."
     ]
+  },
+  {
+    "id": "LL-048",
+    "type": "fejlesztes",
+    "project": "kozos",
+    "affects": [
+      "japan",
+      "angol"
+    ],
+    "title": "Rejtett fejlesztői belépés a tanulói appból",
+    "why": "A fejlesztői központ telefonról is megnyitható legyen, de csak a jogosult Firebase-fióknak.",
+    "status": "folyamatban",
+    "priority": "magas",
+    "release": "kulon-dontes",
+    "milestone": null,
+    "dependsOn": [
+      "LL-043"
+    ],
+    "opened": "2026-12-25",
+    "closed": null,
+    "subtasks": [
+      {
+        "title": "Fejlesztői panel öt koppintásra, a képernyő-diagnosztika megtartásával",
+        "done": true
+      },
+      {
+        "title": "Firestore-szabály és emulátoros próbák: más fiók semmit nem kap",
+        "done": true
+      },
+      {
+        "title": "A központ elszigetelt keretben, állandó és böngészős tesztekkel",
+        "done": true
+      },
+      {
+        "title": "Az új szabály élesítése és a jogosult fiók felvétele a Firebase Console-ban",
+        "done": false
+      },
+      {
+        "title": "Próba két tesztfiókkal: egy jogosult, egy nem",
+        "done": false
+      },
+      {
+        "title": "Döntés a kiadásról és a központ kódjának kiadásáról",
+        "done": false
+      }
+    ],
+    "commits": [],
+    "tests": [
+      {
+        "source": "helyi",
+        "date": "2026-12-25",
+        "name": "Teljes ellenőrzés a feltöltés előtt",
+        "vitest": [
+          2227,
+          0,
+          0
+        ],
+        "browser": [
+          221,
+          0,
+          0
+        ],
+        "offline": [
+          74,
+          0,
+          0
+        ],
+        "security": [
+          43,
+          0,
+          0
+        ],
+        "rules": [
+          55,
+          0,
+          0
+        ]
+      }
+    ],
+    "docs": [
+      "docs/FEJLESZTOI-KOZPONT.md"
+    ],
+    "limits": [
+      "Eddig csak teszt-felhővel és a hivatalos emulátorral futott, valódi Firebase-en még nem.",
+      "A központ adata nem frissül magától, új adatfájlt kell feltölteni.",
+      "A nyilvántartás a GitHubon továbbra is nyilvánosan olvasható."
+    ]
   }
 ]

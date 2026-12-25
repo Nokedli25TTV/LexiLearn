@@ -17,7 +17,7 @@ export function createFakeFirestore() {
   const stats = { reads: 0, writes: 0, commits: 0, byDoc: {} }; // byDoc: írások dokumentumonként
   const net = { offline: false, gate: null, denied: null }; // denied: (útvonal) => igaz, ha arra a dokumentumra minden kérés elbukik
   const online = () => { if (net.offline) throw new Error('Failed to get document because the client is offline.'); };
-  const allowed = path => { if (net.denied?.(path)) throw new Error(`Missing or insufficient permissions: ${path}`); };
+  const allowed = path => { if (net.denied?.(path)) throw Object.assign(new Error(`Missing or insufficient permissions: ${path}`), { code: 'permission-denied' }); };
   const tell = path => { if (!net.offline) (listeners.get(path) || []).forEach(cb => cb(snapOf(path))); };
 
   const snapOf = path => ({

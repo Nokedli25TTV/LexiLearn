@@ -1,6 +1,6 @@
 // V13.168: a kattintható elemek egységes gombos megjelenítése.
 // - Művelet csak valódi <button> (vagy summary, input) lehet: nincs onclick-es div/span/p, és nincs href="#" link.
-//   Két tudatos kivétel: a rejtett verzió-koppintás (pf-version, 5 koppintásra diagnosztika) és a szólista sötét
+//   Két tudatos kivétel: a rejtett verzió-koppintás (pf-version, 5 koppintásra a fejlesztői panel) és a szólista sötét
 //   háttere (lib-scrim, mellette bezáró gomb van).
 // - A logó gomb, a frissítési értesítő Frissítés gombja kattintható (a toast maga pointer-events: none).
 // - A párbeszéd "Csak japánul" módjában soronként Fordítás gomb; a sorra koppintás is működik.
