@@ -22,6 +22,7 @@ describe('a felhasználó kérései a valódi adatokon', () => {
   it('a pilot külön döntésre vár, és egyetlen kiadás sem engedi ki', () => {
     expect(d.releases.holds.find(h => h.id === 'pilot-v178')).toMatchObject({ task: 'LL-001', paths: ['^pilot-v178/'] });
     expect(d.tasks.find(t => t.id === 'LL-001')).toMatchObject({ status: 'felretett', release: 'kulon-dontes' });
+    for (const r of d.releases.releases) expect(r.exceptions?.holds || [], r.id).not.toContain('pilot-v178');
   });
 });
 
@@ -46,6 +47,12 @@ describe('az elrontott adat megakad', () => {
     'kész, napló nélkül': [d => { d.worklog = d.worklog.filter(w => w.task !== 'LL-003'); }, 'nincs róla napló'],
     'spanyol az engedélyezettek között': [d => { d.releases.releases[0].allow.push('spanyol'); }, 'nem kiadható projekt'],
     'elindított kiadás jóváhagyás nélkül': [d => { d.releases.releases[0].approval = null; d.releases.releases[0].started = '2026-12-25'; }, 'jóváhagyás nélkül'],
+    'mappára adott kivétel': [d => { d.releases.releases.at(-1).exceptions = { files: ['admin/js'], reason: 'x' }; }, 'nem pontos fájlnév'],
+    'mintával adott kivétel': [d => { d.releases.releases.at(-1).exceptions = { files: ['admin/js/.*'], reason: 'x' }; }, 'nem pontos fájlnév'],
+    'a nyilvántartásra adott kivétel': [d => { d.releases.releases.at(-1).exceptions = { files: ['admin/data/tasks.json'], reason: 'x' }; }, 'nem adható kivétel'],
+    'spanyol szóra adott kivétel': [d => { d.releases.releases.at(-1).exceptions = { files: ['index.html'], words: ['spanyol'], reason: 'x' }; }, 'szóra nem adható'],
+    'ismeretlen zárolásra adott kivétel': [d => { d.releases.releases.at(-1).exceptions = { files: ['index.html'], holds: ['nincs-ilyen'], reason: 'x' }; }, 'ismeretlen zárolás'],
+    'kivétel ok nélkül': [d => { d.releases.releases.at(-1).exceptions = { files: ['index.html'] }; }, 'fájlnevek és ok kell'],
     'e-mail-cím': [(d, t) => { t('LL-003').why = 'írj a valaki@pelda.hu címre'; }, 'e-mail-cím'],
     'kulcs': [d => { d.worklog[0].summary.push('ghp_' + 'a'.repeat(36)); }, 'kulcsnak látszó']
   };

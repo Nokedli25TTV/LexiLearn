@@ -60,6 +60,46 @@ describe('2. és 3. réteg: útvonal és szöveg', () => {
   });
 });
 
+describe('szűk kivétel egy kiadásra', () => {
+  // LL-006: zárolt feladat; a kivétel a panelt, a központ egy fájlját és egy szót enged
+  const d = { ...data, tasks: [...data.tasks, T('LL-006', 'kozos', ['fffffff'], { release: 'kulon-dontes' })], releases: { holds: [...data.releases.holds, { id: 'belepes', title: 'belépés', task: 'LL-006', paths: ['^js/app/dev-panel\\.js$'] }] } };
+  const exceptions = { files: ['admin/js/dom.js', 'js/app/dev-panel.js', 'index.html'], words: ['fejlesztői központ'], holds: ['belepes'], reason: 'próba' };
+  const files = ['index.html', 'admin/js/dom.js', 'js/app/dev-panel.js'], commits = [C('fffffff', { files: ['js/app/dev-panel.js', 'js/main.js', 'admin/js/dom.js'] })];
+  const go = (o = {}) => evaluateGuard({ commits, files, grep: w => (w.includes('fejlesztői központ') ? ['index.html'] : []), release: { ...release, exceptions }, data: d, ...o });
+  const withEx = change => ({ release: { ...release, exceptions: { ...exceptions, ...change } } });
+
+  it('a megnevezett fájlok és a feloldott zárolás feladata átmegy, a feladat késznek számít', () => {
+    expect(go()).toMatchObject({ ok: true, problems: [], tasks: ['LL-006'] });
+  });
+  it('kivétel nélkül, vagyis minden más kiadásban, ugyanez megáll', () => {
+    expect(kinds(go({ release }))).toEqual(['zarolt-commit fffffff', 'tiltott-fajl admin/js/dom.js', 'zarolt-fajl js/app/dev-panel.js', 'tiltott-szoveg index.html']);
+  });
+  it('a meg nem nevezett központi fájl megáll, akkor is, ha ugyanabban a mappában van', () => {
+    expect(kinds(go({ files: [...files, 'admin/js/uj.js', 'tools/admin-sync.mjs', 'tests/admin/guard.test.js', 'docs/FEJLESZTOI-KOZPONT.md'] }))).toEqual(['admin/js/uj.js', 'tools/admin-sync.mjs', 'tests/admin/guard.test.js', 'docs/FEJLESZTOI-KOZPONT.md'].map(f => `tiltott-fajl ${f}`));
+  });
+  it('a nyilvántartás adata, az eszközök és az admin tesztek név szerint sem engedhetők ki', () => {
+    const bad = ['admin/data/tasks.json', 'admin/data/github.json', 'admin/export/lexilearn-kozpont.html', 'admin/js/adat.json', 'tools/release-guard.mjs', 'tests/admin/guard.test.js'];
+    const r = go({ files: [...files, ...bad], ...withEx({ files: [...exceptions.files, ...bad] }) });
+    expect(r.problems.filter(p => p.kind === 'tiltott-fajl').map(p => p.item)).toEqual(bad);
+  });
+  it('a spanyolra és a pilotra nem hat: sem a fájljukra, sem a szövegükre, sem a commitjukra', () => {
+    const r = go({ commits: [...commits, C('bbbbbbb'), C('ppppppp')], files: [...files, 'es/words.json', 'pilot-v178/a.txt'], ...withEx({ files: [...exceptions.files, 'es/words.json', 'pilot-v178/a.txt'], words: ['fejlesztői központ', 'spanyol'] }),
+      grep: w => (w.some(x => ['spanyol', 'fejlesztői központ'].includes(x)) ? ['index.html'] : []) });
+    expect(kinds(r)).toEqual(['tiltott-projekt bbbbbbb', 'zarolt-commit ppppppp', 'tiltott-fajl es/words.json', 'zarolt-fajl pilot-v178/a.txt', 'tiltott-szoveg index.html', 'folosleges-kivetel es/words.json', 'folosleges-kivetel pilot-v178/a.txt']);
+  });
+  it('a nyilvántartásra mutató hivatkozás a megnevezett fájlban is megáll', () => {
+    expect(kinds(go({ grep: w => (w.includes('admin/data') ? ['index.html'] : []), ...withEx({ words: ['fejlesztői központ', 'admin/data'] }) }))).toEqual(['tiltott-szoveg index.html', 'folosleges-kivetel index.html']);
+    expect(kinds(go({ grep: w => (w.includes('fejlesztői központ') ? ['index.html', 'js/main.js'] : []) }))).toEqual(['tiltott-szoveg js/main.js']);
+  });
+  it('a le nem zárt feladat a feloldott zárolással sem mehet ki', () => {
+    expect(kinds(go({ data: { ...d, tasks: d.tasks.map(t => (t.id === 'LL-006' ? { ...t, status: 'folyamatban' } : t)) } }))).toEqual(['befejezetlen fffffff']);
+  });
+  it('a fölösleges kivétel hiba, mappa és minta nem ad kivételt', () => {
+    expect(kinds(go(withEx({ files: [...exceptions.files, 'js/main.js'] })))).toEqual(['folosleges-kivetel js/main.js']);
+    expect(kinds(go(withEx({ files: ['admin/', 'admin/js/.*', 'js/app/dev-panel.js', 'index.html'] })))).toEqual(['tiltott-fajl admin/js/dom.js', 'folosleges-kivetel admin/', 'folosleges-kivetel admin/js/.*']);
+  });
+});
+
 it('késznek azt a feladatot veszi, amelynek minden app-commitja a jelöltben van', () => {
   expect(run({ commits: [C('aaaaaaa'), C('eeeeeee')] }).tasks).toEqual(['LL-001']);
   expect(run({ commits: [C('aaaaaaa'), C('eeeeeee'), C('ddddddd')] }).tasks).toEqual(['LL-001', 'LL-003']);

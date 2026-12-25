@@ -8,9 +8,16 @@ import { ROOT, readData, hasCommit, isAncestor, commitsBetween, filesAt, grepAt 
 
 const matches = (file, patterns) => patterns.some(p => new RegExp(p, 'i').test(file));
 
+// Egy kiadás szűk kivétele (release.exceptions): { files, words, holds, reason }. Csak a név szerint felsorolt fájlokra hat, és csak
+// a fejlesztői eszköz meg a megnevezett zárolás tiltását oldja fel. Más projektet és a nyilvántartás adatát semmilyen kivétel nem engedi ki.
+export const EXCEPTION_PROJECT = 'eszkoz', NEVER = /^(admin\/(?!(index\.html|css\/.+\.css|js\/.+\.js)$)|tools\/|tests\/admin\/)/, NEVER_WORD = 'admin/data';
+
 export function evaluateGuard({ commits, files, grep, release, data }) {
   const { tasks, projects, releases } = data, allow = new Set(release.allow), own = new Set(release.own || []), problems = [];
-  const held = new Set(releases.holds.map(h => h.task)), holdPaths = releases.holds.flatMap(h => h.paths);
+  const ex = { files: [], words: [], holds: [], ...release.exceptions }, used = new Set();
+  const named = f => ex.files.includes(f) && !NEVER.test(f) && !!used.add(f);
+  // a feloldott zárolás feladata a többihez hasonlóan csak lezárva mehet ki
+  const kept = releases.holds.filter(h => !ex.holds.includes(h.id)), held = new Set(kept.map(h => h.task)), holdPaths = kept.flatMap(h => h.paths);
   const add = (kind, item, text) => problems.push({ kind, item, text });
   // 1. nyilvántartás
   for (const c of commits) {
@@ -26,10 +33,15 @@ export function evaluateGuard({ commits, files, grep, release, data }) {
     if (!other.length && unfinished.length && !isDocsOnly(c.files)) add('befejezetlen', c.sha, `${unfinished.map(t => t.id).join(', ')}: ${c.subject}`);
   }
   // 2. útvonal
-  for (const p of projects.filter(p => !allow.has(p.id))) for (const f of files) if (matches(f, p.paths)) add('tiltott-fajl', f, p.name);
-  for (const h of releases.holds) for (const f of files) if (matches(f, h.paths)) add('zarolt-fajl', f, h.title);
+  for (const p of projects.filter(p => !allow.has(p.id))) for (const f of files) if (matches(f, p.paths) && !(p.id === EXCEPTION_PROJECT && named(f))) add('tiltott-fajl', f, p.name);
+  for (const h of releases.holds) for (const f of files) if (matches(f, h.paths) && !(ex.holds.includes(h.id) && named(f))) add('zarolt-fajl', f, h.title);
   // 3. szöveg az app fájljaiban
-  for (const p of projects.filter(p => !allow.has(p.id))) for (const f of grep(p.words)) add('tiltott-szoveg', f, p.name);
+  for (const p of projects.filter(p => !allow.has(p.id))) {
+    const words = p.words.filter(w => w === NEVER_WORD || !ex.words.includes(w)), free = p.id === EXCEPTION_PROJECT && words.length < p.words.length;
+    const still = free ? new Set(grep(words)) : null;
+    for (const f of grep(p.words)) if (!(free && !still.has(f) && named(f))) add('tiltott-szoveg', f, p.name);
+  }
+  for (const f of ex.files) if (!used.has(f)) add('folosleges-kivetel', f, 'erre a fájlra nem kell vagy nem adható kivétel');
   const shas = new Set(commits.map(c => c.sha));
   const covered = tasks.filter(t => allow.has(t.project) && !held.has(t.id) && t.status === 'kesz').filter(t => {
     const list = commitsOfTask(t, commits).filter(s => !data.docsOnly?.has(s));
@@ -49,7 +61,8 @@ export function runGuard(data, release, ref = release.candidate) {
 
 export const KIND = {
   'feladat-nelkul': 'Nincs feladata', 'tiltott-projekt': 'Tiltott projekt commitja', 'zarolt-commit': 'Zárolt munka más fájlt is érint', befejezetlen: 'Le nem zárt feladat commitja',
-  'tiltott-fajl': 'Tiltott projekt fájlja', 'zarolt-fajl': 'Külön döntésre váró fájl', 'tiltott-szoveg': 'Tiltott projekt szövege az app-kódban', 'nem-eloretekerheto': 'Nem tekerhető előre'
+  'tiltott-fajl': 'Tiltott projekt fájlja', 'zarolt-fajl': 'Külön döntésre váró fájl', 'tiltott-szoveg': 'Tiltott projekt szövege az app-kódban', 'nem-eloretekerheto': 'Nem tekerhető előre',
+  'folosleges-kivetel': 'Érvénytelen vagy fölösleges kivétel'
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -66,6 +79,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     for (const p of list.slice(0, 8)) console.log(`    ${p.item}  ${p.text}`);
     if (list.length > 8) console.log(`    és még ${list.length - 8}`);
   }
+  if (release.exceptions) console.log(`  Kivétel ebben a kiadásban, név szerint: ${release.exceptions.files.length} fájl. ${release.exceptions.reason}`);
   console.log(r.ok ? `Rendben: ${r.tasks.length} kész feladat van benne, tiltott vagy zárolt tartalom nincs.` : `Figyelem: ${r.problems.length} tétel miatt nem adható ki.`);
   if (process.argv.includes('--write')) {
     if (r.candidate !== release.candidate) { console.error('A --write csak a nyilvántartott jelöltre használható.'); process.exit(2); }

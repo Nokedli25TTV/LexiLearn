@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { STATUS, RELEASE_CLASS, TYPE, parseTrailers, tasksOfCommit, commitsOfTask } from '../admin/js/derive.js';
 import { ROOT, readData, hasCommit, isAncestor, commitsBetween } from './admin-git.mjs';
+import { EXCEPTION_PROJECT, NEVER, NEVER_WORD } from './release-guard.mjs';
 
 const ID = /^(LL-\d{3,}|HB-\d{2,})$/, DAY = /^\d{4}-\d{2}-\d{2}$/, SHA = /^[0-9a-f]{7}$/;
 const PRIVATE = [[/[\w.+-]+@[\w-]+\.[a-z]{2,}/i, 'e-mail-cím'], [/gh[pousr]_[A-Za-z0-9]{16,}|github_pat_\w+|AIza[\w-]{20,}|sk-[\w-]{16,}|-----BEGIN|eyJ[\w-]{10,}\.[\w-]+\./, 'kulcsnak látszó szöveg']];
@@ -70,6 +71,15 @@ export function checkData(data, { fileExists = () => true } = {}) {
     for (const c of [r.base, r.candidate, r.rollback, ...Object.entries(r.ported).flat(), ...r.own]) if (c && !SHA.test(c)) err(r.id, `hibás commitazonosító: ${c}`);
     if (r.approval && (!DAY.test(r.approval.date) || !r.approval.scope)) err(r.id, 'a jóváhagyásnak nap és hatókör kell');
     if (r.started && !r.approval) err(r.id, 'jóváhagyás nélkül indult el');
+    if (r.exceptions) checkException(r.id, r.exceptions);
+  }
+  // A kiadási őr kivétele: csak pontos fájlnevek, csak a fejlesztői eszköz szavai, létező zárolás
+  function checkException(id, { files = [], words = [], holds = [], reason }) {
+    if (!files.length || !reason) err(id, 'a kivételhez fájlnevek és ok kell');
+    for (const f of files) if (!/^([\w-][\w.-]*\/)*[\w-][\w.-]*\.\w+$/.test(f)) err(id, `a kivétel nem pontos fájlnév: ${f}`); else if (NEVER.test(f)) err(id, `erre nem adható kivétel: ${f}`);
+    dup(files, f => f, id);
+    for (const w of words) if (w === NEVER_WORD || !project.get(EXCEPTION_PROJECT)?.words.includes(w)) err(id, `erre a szóra nem adható kivétel: ${w}`);
+    for (const h of holds) if (!releases.holds.some(x => x.id === h)) err(id, `ismeretlen zárolás a kivételben: ${h}`);
   }
   const scan = (value, where) => {
     if (typeof value === 'string') { for (const [re, name] of PRIVATE) if (re.test(value)) err(where, `${name} van benne`); }
