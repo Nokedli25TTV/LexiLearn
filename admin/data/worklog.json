@@ -301,7 +301,9 @@
       "A Profil verziószámára öt koppintás a Fejlesztői panelt nyitja; a képernyő-diagnosztika kapcsolója ide került.",
       "A központ csak akkor nyílik meg, ha a Firestore szabálya kiadja az adatát. Más fiók és a bejelentkezés nélküli kérés elutasítást kap.",
       "A központ elszigetelt keretben fut, a tanulói adatokhoz nem fér hozzá.",
-      "Hátravan a szabály élesítése a Firebase Console-ban és a próba két tesztfiókkal."
+      "Az új Firestore-szabály élesben van: 9 hozzáadott sor, a users rész változatlan, a korábbi szabály elmentve.",
+      "Valódi Firebase-en, két tesztfiókkal mind a hét próba a várt eredményt adta. A nem jogosult fiók elutasítást kapott.",
+      "A tesztadatok törölve, az admins üres. Hátravan a kiadási döntés és a saját fiók felvétele."
     ]
   },
   {

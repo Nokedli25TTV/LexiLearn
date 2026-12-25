@@ -2293,11 +2293,11 @@
       },
       {
         "title": "Az új szabály élesítése és a jogosult fiók felvétele a Firebase Console-ban",
-        "done": false
+        "done": true
       },
       {
         "title": "Próba két tesztfiókkal: egy jogosult, egy nem",
-        "done": false
+        "done": true
       },
       {
         "title": "Döntés a kiadásról és a központ kódjának kiadásáról",
@@ -2335,13 +2335,26 @@
           0,
           0
         ]
+      },
+      {
+        "source": "kezi",
+        "name": "Valódi Firebase, két tesztfiókkal, a ccd8f64 commiton: a szabály élesítése, Rules Playground és hét próba",
+        "date": "2026-12-25",
+        "result": "mind a várt eredményt adta"
+      },
+      {
+        "source": "kezi",
+        "name": "npm run check a helyi gépen, a ccd8f64 commiton",
+        "date": "2026-12-25",
+        "result": "2227 tesztből 2226 sikeres, 1 időtúllépés (reading-coverage-app); a fájl külön futtatva 26/26"
       }
     ],
     "docs": [
       "docs/FEJLESZTOI-KOZPONT.md"
     ],
     "limits": [
-      "Eddig csak teszt-felhővel és a hivatalos emulátorral futott, valódi Firebase-en még nem.",
+      "Az admins gyűjtemény üres: a próba után egyetlen fióknak sincs jogosultsága.",
+      "A valódi próba asztali böngészőben, a helyben futó appal történt, telefonon még nem.",
       "A központ adata nem frissül magától, új adatfájlt kell feltölteni.",
       "A nyilvántartás a GitHubon továbbra is nyilvánosan olvasható."
     ]

@@ -324,13 +324,14 @@ Mindhárom oldal csak olvas. A számítás a `derive.js`-ben van, a közös elem
 
 ## 12. Rejtett belépés a tanulói appból (LL-048)
 
-**Állapot (2026-12-25): az 1. lépés kész a fejlesztői ágon.** Élesben nincs, a kiadásához külön engedély kell.
+**Állapot (2026-12-25): az 1–3. lépés kész.** Az új szabály a Firebase-ben él, az app kódja viszont csak a fejlesztői ágon van. A kiadásához külön
+engedély kell. Az `admins` gyűjtemény üres, ezért most egyetlen fiók sem nyithatja meg a központot.
 
 | Lépés | Ki végzi | Állapot |
 |---|---|---|
 | 1. Panel, szabály, tesztek a fejlesztői ágon | fejlesztés | kész |
-| 2. Az új szabály élesítése és a jogosult fiók felvétele | a felhasználó, a Firebase Console-ban | hátravan |
-| 3. Próba két tesztfiókkal: egy jogosult, egy nem | a felhasználó | hátravan |
+| 2. Az új szabály élesítése és a jogosult fiók felvétele | a felhasználó, a Firebase Console-ban | kész, a tesztfiók a próba után törölve |
+| 3. Próba két tesztfiókkal: egy jogosult, egy nem | a felhasználó | kész, mind a hét próba a várt eredményt adta |
 | 4. Kiadás | külön engedéllyel | hátravan |
 
 ### Hogyan működik
@@ -394,6 +395,20 @@ A gombok felirata kissé eltérhet. Az új szabály csak hozzáad egy útvonalat
 5. Takarítás: az `admins` alól a tesztfiók dokumentumának törlése, majd a két tesztfiók `users` alatti adatainak törlése. Más UID-hoz ne nyúlj.
 
 Az adat nem frissül magától: friss adathoz új fájl kell, a központ Frissítés gombjával.
+
+### A próba eredménye (2026-12-25, valódi Firebase, `ccd8f64`)
+
+| Próba | Eredmény |
+|---|---|
+| Rules Playground, `get /dev/registry` | a jogosult fiók engedélyezett; a másik fiók és a bejelentkezés nélküli kérés elutasított |
+| Nem jogosult fiók | elutasítás, a központ nem nyílt meg |
+| Jogosult fiók | feltöltés után mind a hét oldal megnyílt, újranyitáskor is, új feltöltés nélkül |
+| Kijelentkezés, majd a másik fiók | a nyitott központ bezárult, utána elutasítás |
+| Kikapcsolt böngészőhálózat | nem nyílt meg, a panel internetkapcsolatot kért |
+| Tanulói szinkron | egy szó haladása újratöltés után és a felhőben is megvan |
+| Képernyő-diagnosztika | be- és kikapcsolható |
+
+Nem ellenőrzött: telefonon és az éles címen a belépés még nem futott.
 
 ### A kiadás előtt eldöntendő
 

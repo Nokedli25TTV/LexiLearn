@@ -19,7 +19,7 @@
         "^tests/dev-panel\\.test\\.js$"
       ],
       "since": "2026-12-25",
-      "reason": "A Firebase-beállítás, a tesztfiókos próba és a külön kiadási engedély előtt nem adható ki."
+      "reason": "A Firebase-beállítás és a tesztfiókos próba kész, de a külön kiadási engedély előtt nem adható ki."
     }
   ],
   "releases": [
