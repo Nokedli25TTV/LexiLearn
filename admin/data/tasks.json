@@ -1518,13 +1518,13 @@
     ],
     "title": "Eltérő témájú napi feladatok két eszközön: vég nélküli felülírás a felhőben",
     "why": "Az összefésülés nem nézte a feladat témáját, ezért mindkét eszköz a sajátját írta vissza. Az éles V13.178-ban még benne van.",
-    "status": "folyamatban",
+    "status": "kesz",
     "priority": "magas",
     "release": "kiadhato",
     "milestone": null,
     "dependsOn": [],
     "opened": "2026-12-25",
-    "closed": null,
+    "closed": "2026-12-25",
     "subtasks": [
       {
         "title": "Az ok megkeresése, ismételhető próba és mérés",
@@ -1544,11 +1544,46 @@
       },
       {
         "title": "Teljes regresszió és zöld CI",
-        "done": false
+        "done": true
       }
     ],
     "commits": [],
-    "tests": [],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "9ce7129"
+      },
+      {
+        "source": "helyi",
+        "date": "2026-12-25",
+        "name": "Teljes ellenőrzés a javítással",
+        "vitest": [
+          2216,
+          0,
+          0
+        ],
+        "browser": [
+          217,
+          0,
+          0
+        ],
+        "offline": [
+          74,
+          0,
+          0
+        ],
+        "security": [
+          43,
+          0,
+          0
+        ],
+        "rules": [
+          27,
+          0,
+          0
+        ]
+      }
+    ],
     "docs": [
       "docs/hibajegyek/HB-03-napi-feladatok-ket-eszkozon.md"
     ],
@@ -2054,7 +2089,7 @@
     "affects": [],
     "title": "Fejlesztői központ, 2. fázis: nyilvántartás",
     "why": "Roadmap, Feladatok és Munkanapló oldal.",
-    "status": "folyamatban",
+    "status": "kesz",
     "priority": "kozepes",
     "release": "kizart",
     "milestone": "fejlesztoi-kozpont",
@@ -2062,7 +2097,7 @@
       "LL-042"
     ],
     "opened": "2026-12-25",
-    "closed": null,
+    "closed": "2026-12-25",
     "subtasks": [
       {
         "title": "Roadmap: mérföldkövek, részfeladatok, függőségek, készültség",
@@ -2086,11 +2121,42 @@
       },
       {
         "title": "Teljes regresszió és zöld CI",
-        "done": false
+        "done": true
       }
     ],
     "commits": [],
-    "tests": [],
+    "tests": [
+      {
+        "source": "helyi",
+        "date": "2026-12-25",
+        "name": "Teljes ellenőrzés a lezárás előtt (9ce7129)",
+        "vitest": [
+          2216,
+          0,
+          0
+        ],
+        "browser": [
+          217,
+          0,
+          0
+        ],
+        "offline": [
+          74,
+          0,
+          0
+        ],
+        "security": [
+          43,
+          0,
+          0
+        ],
+        "rules": [
+          27,
+          0,
+          0
+        ]
+      }
+    ],
     "docs": [
       "docs/FEJLESZTOI-KOZPONT.md"
     ],
@@ -2140,7 +2206,9 @@
     "commits": [],
     "tests": [],
     "docs": [],
-    "limits": []
+    "limits": [
+      "A HB-03 rögzítő commitja (8964947) csak leírást és nyilvántartást tartalmaz, a számítás mégis app-commitnak veszi. Az éles kiadása után ezért „Részben éles” látszana; a kiadás előtt javítandó."
+    ]
   },
   {
     "id": "LL-046",

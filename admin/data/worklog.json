@@ -279,7 +279,8 @@
     "summary": [
       "Elkészült a Roadmap, a napi Munkanapló és a kereshető Feladatok oldal első változata.",
       "A napok kinyithatók, a napló az aznapi teszteket és commitokat is mutatja, a feladatok prioritásra is szűrhetők.",
-      "Javítva: a telefonos pillanatkép az új oldalakkal üres lapot adott."
+      "Javítva: a telefonos pillanatkép az új oldalakkal üres lapot adott.",
+      "A 2. fázis lezárva: a teljes regresszió és a CI zöld, a készültségi arányok és a napi darabszámok a nyers adatból külön újraszámolva egyeznek."
     ]
   },
   {
@@ -289,7 +290,8 @@
       "Az a3b3905 CI-je egy kéteszközös próbán elbukott; az ok egy korábbi szinkronhiba a napi feladatoknál, nem a fejlesztői központ.",
       "A hiba ismételhető próbával és méréssel rögzítve.",
       "Javítva: eltérő témájú napi feladatoknál a két eszköz közös állapotra jut, a vég nélküli felülírás megszűnt.",
-      "Azonos sorsolásnál is előfordult, ha a 30 másodperces feladat máskor indult; ez is javítva."
+      "Azonos sorsolásnál is előfordult, ha a 30 másodperces feladat máskor indult; ez is javítva.",
+      "A teljes regresszió és a CI zöld. Az éles V13.178-ban a hiba még benne van, a kiadásáról külön döntés lesz."
     ]
   }
 ]

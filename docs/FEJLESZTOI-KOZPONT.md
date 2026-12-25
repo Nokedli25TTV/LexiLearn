@@ -1,6 +1,6 @@
 # LexiLearn: Fejlesztői központ
 
-**Állapot (2026-12-25): az 1. fázis kész, a 2. fázis felülete elkészült, a lezárása a teljes CI eredményére vár.** Működik az Áttekintés, a Roadmap, a Munkanapló és a Feladatok
+**Állapot (2026-12-25): az 1. és a 2. fázis kész, a 3. és a 4. még nem kezdődött el.** Működik az Áttekintés, a Roadmap, a Munkanapló és a Feladatok
 oldal; a Kiadások, a Statisztikák és a Technika még csak váz. A központ a tanulói kódot nem érinti, és a `main` ágon nincs rajta. A japán
 V13.178 2026-12-25-én élesbe került (`df302ce`). Az 1. pont számai a tervezés napjáé (2026-12-24).
 
@@ -280,7 +280,7 @@ leghasznosabb.
 | Fázis | Tartalom | Kész, ha |
 |---|---|---|
 | 1. Alap (kész) | adatfájlok, visszatöltés, ellenőrző, kiadási őr, váz, navigáció, Áttekintés | mind a 73 commitnak van feladata; az őr a 6. pont eredményeit adja; elrontott adatot az ellenőrző megfog |
-| 2. Nyilvántartás | Roadmap, Feladatok, Munkanapló | bármely nap és feladat kattintással kibontható; a készültségi arányok kézzel utánaszámolva egyeznek |
+| 2. Nyilvántartás (kész) | Roadmap, Feladatok, Munkanapló | bármely nap és feladat kattintással kibontható; a készültségi arányok kézzel utánaszámolva egyeznek |
 | 3. GitHub | letöltő, CI-adatok, Statisztikák, Technika | hálózat nélkül a legutóbbi adat látszik az idejével; a tesztszámok egyeznek a CI naplójával |
 | 4. Kiadás | Kiadások oldal, jóváhagyások, automatikus napló, biztonsági próba, GitHub-védelem (D4) | egy szándékosan rossz jelölt minden rétegen fennakad |
 
