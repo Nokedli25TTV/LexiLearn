@@ -80,6 +80,7 @@ import { discardRound, resumeRound, settleRounds } from './core/round-runs.js';
 import './ui/swipe.js';
 import { initV6Features, toggleTheme } from './ui/theme.js';
 import { initViewportFix } from './ui/viewport-fix.js';
+import { closeDevCenter, closeDevPanel, goToSignIn, openDevCenter, toggleDevDiag, uploadDevData } from './app/dev-panel.js';
 import { closeModal, showToast } from './ui/toast.js';
 
 // Az inline HTML eseménykezelők globális függvényeket várnak
@@ -157,6 +158,7 @@ Object.assign(window, {
   setReviewBatch,
   setReviewStyle,
   tapVersion,
+  closeDevCenter, closeDevPanel, goToSignIn, openDevCenter, toggleDevDiag, uploadDevData, // a fejlesztői panel
   toggleMixAudio,
   toggleHomeMore, // V13.156: a Kezdőlap Továbbiak szekciója
   downloadReminder,

@@ -57,6 +57,7 @@ function renderViewportDebug() {
     ...ttsDiagnostics() // V13.28
   ].join('\n');
 }
+const isViewportDebug = () => !!_debugEl;
 function toggleViewportDebug() {
   if (_debugEl) { clearInterval(_debugTimer); _debugEl.remove(); _debugEl = null; return false; }
   _debugEl = document.createElement('pre');
@@ -85,4 +86,4 @@ function initViewportFix() {
   return true;
 }
 
-export { initViewportFix, syncViewportShift, toggleViewportDebug, viewportShift };
+export { initViewportFix, isViewportDebug, syncViewportShift, toggleViewportDebug, viewportShift };

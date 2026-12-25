@@ -42,12 +42,13 @@ it('csak a nyugalmihoz képesti eltolódást ellensúlyozza, nyugalomban és nyi
   expect(win.document.documentElement.style.getPropertyValue('--vv-shift')).toBe('0px');
   expect(typeof listeners.scroll).toBe('function');
 
-  // Profil: verziószám, ötszöri koppintásra a képernyő-diagnosztika
+  // Profil: verziószám, ötszöri koppintásra a fejlesztői panel, benne a képernyő-diagnosztika kapcsolója (tests/dev-panel.test.js)
   api.showScreen('profile');
   expect(win.document.getElementById('pf-version').textContent).toContain('LexiLearn');
   for (let i = 0; i < 5; i++) api.tapVersion();
+  api.toggleDevDiag();
   expect(win.document.querySelector('.vv-debug').textContent).toContain('vv: top 54');
-  for (let i = 0; i < 5; i++) api.tapVersion();
+  api.toggleDevDiag();
   expect(win.document.querySelector('.vv-debug')).toBeNull();
 
   // Safariban (nem standalone) nem kapcsol be

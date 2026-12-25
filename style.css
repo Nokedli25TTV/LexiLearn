@@ -5386,6 +5386,24 @@ body.nav-locked { overflow: hidden; }
   .area-card.is-active { padding: 17px 21px 17px 17px; }
 }
 
+/* Fejlesztői panel és központ (js/app/dev-panel.js). A központ egy teljes képernyős keretben fut, a saját stílusával. */
+#dev-sheet [hidden] { display: none; }
+.dev-access { margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--border); }
+.dev-access .pf-text { min-height: 2.9em; }
+.dev-access .btn { width: 100%; min-height: 48px; margin-top: 12px; justify-content: center; }
+.dev-center {
+  position: fixed; inset: 0; z-index: 260; display: flex; flex-direction: column; background: var(--bg);
+  padding: var(--safe-t) 0 var(--safe-b); visibility: hidden; opacity: 0; transition: opacity 160ms var(--ease-out), visibility 0s linear 160ms;
+}
+.dev-center.open { visibility: visible; opacity: 1; transition: opacity 160ms var(--ease-out), visibility 0s; }
+.dev-bar { flex: none; display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-bottom: 1px solid var(--border); background: var(--surface); }
+.dev-bar-text { flex: 1; min-width: 0; }
+.dev-bar .btn { min-height: 44px; }
+.dev-bar h2 { font-size: 17px; font-weight: 900; line-height: 1.25; color: var(--text); }
+.dev-bar p { font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--text-2); }
+.dev-center-body { flex: 1; min-height: 0; }
+.dev-center-body iframe { display: block; width: 100%; height: 100%; border: 0; }
+
 /* A választás után a terület kezdőoldala finoman úszik be */
 @keyframes navEnter { from { opacity: 0; transform: translateY(8px); } }
 .screen.nav-enter { animation: navEnter 280ms var(--ease-out); }

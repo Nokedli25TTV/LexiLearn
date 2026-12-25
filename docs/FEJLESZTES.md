@@ -136,6 +136,11 @@ mellett az 5b):
    V13.177-ből maradt fel nem töltött haladás (bejelentkezve, és ha előbb a másik fiók lép be), a bejelentkezés nélküli
    haladás kérdése, két ablak.
 
+   **3b9. Fejlesztői belépés** (`ONLY=dev`, LL-048): öt valódi koppintás a verziószámon, a diagnosztika kapcsolója. Más fióknál és bejelentkezés nélkül a
+   központ zárva marad, és egyetlen fájlja sem töltődik le. A jogosult fiók feltölti a kitalált mintaadatot (`tests/fakes/dev-pack.js`), a központ elszigetelt keretben nyílik meg (az app
+   ablakához és táraihoz nem fér hozzá). Vissza gomb, Escape, kijelentkezés másik ablakban, fiókváltás, hálózat nélkül, service workerrel is. 360, 393 és
+   1280 px-en, két témában egyik oldal sem lóg ki, és a tanulói adat közben változatlan.
+
    **3b3. A haladás megőrzése** (V13.178), valódi koppintással, saját szerverrel és profillal próbánként. Gyors
    bezárás: a „Jó” után azonnal bezárt lap, rendes és hatszor lassabb gépen; beragadt tárolóval is (ami nem ért be az
    IndexedDB-be, a következő megnyitás visszahozza). Két ablak: egyszerre és felváltva értékelve, és egy befagyott,
@@ -202,7 +207,7 @@ mellett az 5b):
 A külső szolgáltatásokat (Google TTS, Firebase, Google Fonts) a próba letiltja, így helyben és a GitHub Actionsben
 ugyanaz fut. Hiba: kezeletlen kivétel, konzolhiba, a saját címről elbukott kérés, váratlan megerősítő ablak (`confirm`),
 vagy egy ellenőrzés, ami nem teljesül. Csak néhány csoport: `ONLY=resume,layout npm run check:browser` (a nevek:
-`betoltes`, `sw`, `practice`, `resume`, `rounds`, `kana`, `focus`, `status`, `lessontest`, `learn`, `nav`, `nav2`, `exam`, `layout`, `reverse`, `quests`); képek az elrendezésről és a fő lépésekről:
+`betoltes`, `sw`, `practice`, `resume`, `rounds`, `kana`, `focus`, `status`, `lessontest`, `learn`, `nav`, `nav2`, `exam`, `layout`, `reverse`, `quests`, `dev`); képek az elrendezésről és a fő lépésekről:
 `SHOTS=<mappa>`; zárt hálózatban `LOCALFORAGE=<localforage.min.js>`. Új funkciónál, ami a felhasználó útját érinti,
 ide is kerüljön egy lépés.
 
@@ -224,6 +229,8 @@ ide is kerüljön egy lépés.
 | `js/features/`, `js/ui/`, `js/app/` | feladatok, sorozat, könyvjelzők, profil, import/export; képernyők, téma, toast, húzás, konfetti, a romaji szem gombja (`romaji-peek.js`, V13.142: az ismétlő és a tanuló kártya előoldalán); service worker, bejelentkezés |
 | `firebase-sync.js` | Google bejelentkezés + felhő szinkron (Firestore), V13.178: háromutas összefésüléssel (lásd „A haladás megőrzése”) |
 | `js/app/cloud-store.js` | a felhő adat felosztása több Firestore dokumentumra (lásd lent) |
+| `js/app/dev-panel.js` | A Fejlesztői panel (`#dev-sheet`, öt koppintás a verziószámon): a képernyő-diagnosztika kapcsolója és a fejlesztői központ. A jogról a Firestore szabálya dönt (`LexiFirebase.readDev`, `writeDev`), a központ elszigetelt keretben fut (`#dev-center`). Leírása: [BIZTONSAG.md](BIZTONSAG.md), Fejlesztői központ |
+| `admin/` | V13.179: a fejlesztői központ felülete (`index.html`, `css/`, `js/`), csak olvas. Az adata nincs a repóban a `main` ágon: a jogosult fióknak a Firestore adja ki. A nyilvántartás és az eszközei a fejlesztői ágon vannak |
 | `sw.js` | service worker (offline gyorsítótár) |
 | `kanjivg/n5.json` … `n1.json` | a kandzsik vonássorrendje (KanjiVG), JLPT-szintenként; a `tools/build-kanjivg.mjs` állítja elő |
 | `kanjivg/kana.json` | V13.140: a kanák vonássorrendje (KanjiVG r20250816): a 142 egyjegyű hiragana és katakana, és az összevont hangok kis ゃゅょ / ャュョ jele (46 KB); a `tools/build-kana-strokes.mjs` állítja elő |
@@ -279,7 +286,7 @@ Ha egy `onclick="valami()"` új függvényt hív, tedd ki a `window`-ra a `js/ma
 
 Ami műveletet indít, az `<button type="button">` (lenyílónál `summary`), nem `onclick`-es `div` / `span` / `p`,
 és nem `href="#"` link; a valódi navigáció (külső hivatkozás) marad `<a>`. Két tudatos kivétel: a Profil alján a
-verziószám (`#pf-version`, 5 koppintásra képernyő-diagnosztika, rejtett fejlesztői mozdulat) és a szólista sötét
+verziószám (`#pf-version`, 5 koppintásra a Fejlesztői panel, rejtett fejlesztői mozdulat) és a szólista sötét
 háttere (`#lib-scrim`). A `tests/clickable-buttons.test.js` elbukik, ha új kattintható nem gomb elem kerül a kódba.
 
 A gomb ne nézzen ki sima szövegnek. A másodlagos műveletek közös formája a `style.css` `:root`-jának tokenjeiből:
@@ -919,7 +926,7 @@ A stats-szal együtt mentődik és szinkronizálódik.
 - **Tartalék:** hiba (0,3 mp szünettel) vagy 2,5 mp csend után egyszer újrapróbálja, utána a készülék beszédmotorja jön, de csak akkor, ha van a nyelvhez hangja (különben csend és egy egyszeri értesítés). Elutasított lejátszásnál és kapcsolat nélkül nincs újrapróbálás.
 - **Hangkimenet (nem iOS):** szünet után a kimenet ébredése elnyelné a szó elejét, ezért egy AudioContext -100 dB-es jele nyitva tartja, és ha aludt, az indítás 250 ms-ot vár. 30 mp tétlenség vagy háttérbe kerülés után elalszik. iOS-en nem fut: ott a némító kapcsoló és a Zene mellett beállítás miatt más a helyzet, és a kiejtés jól működik.
 - **Tempó (V13.158):** `speakWord(szöveg, false, { speed, onError })`. Megadott `speed`-nél a japán Google-hang a természetes tempójú változat (a szavaké `ttsspeed=0.85`), és az `<audio>` `playbackRate`-je adja a sebességet (a beszédmotor tartalékánál a `rate`, 0,5–1,2 között); az `onError` akkor hívódik, ha végül semmi nem szól (a Hallás & Kiejtés ilyenkor kiírja a szöveget). Sebesség nélkül minden a régi.
-- **Hibakeresés a készüléken:** a Profil alján ötször a verziószámra koppintva a diagnosztika a kiejtést is mutatja: online-e, a hangkimenet állapota, nyelvenként hány hang van, és az utolsó kimondások (melyik hang szólt, hány ms alatt, miért váltott).
+- **Hibakeresés a készüléken:** a Profil alján ötször a verziószámra koppintva, a Fejlesztői panelen bekapcsolva a Képernyő-diagnosztika a kiejtést is mutatja: online-e, a hangkimenet állapota, nyelvenként hány hang van, és az utolsó kimondások (melyik hang szólt, hány ms alatt, miért váltott).
 
 ## JLPT haladás
 
@@ -1143,3 +1150,7 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
 - **`tests/review-reverse-day.test.js`** (V13.178) – a fordított kártya legkorábban másnap; az eredeti ütemezése változatlan.
 - **`tests/cloud-sync.test.js`** – a valódi `firebase-sync.js` a teljes appal, memóriabeli Firestore-ral
   (`tests/fakes/`; a `vitest.config.js` a Firebase CDN importokat ezekre cseréli).
+- **`tests/dev-panel.test.js`** (LL-048) – a Fejlesztői panel a teljes appal és a valódi `firebase-sync.js`-sel: a diagnosztika megmaradt; kijelentkezve, más fiókkal
+  és hálózat nélkül semmi nem nyílik meg; fiókváltáskor azonnal bezárul; csak a saját adatfájlt fogadja el; az adat nem kerül a készülék tárába.
+- **`tests/dev-center.test.js`** (LL-048) – a központ kiadott kódja: az `admin/` mappában csak a felület fájljai vannak, adat és eszköz nincs; az app csak a panelből nyitja meg;
+  a tanulói adatokhoz nem nyúl; a négy kész oldal a kitalált mintával kirajzolódik, az idegen szöveg szövegként jelenik meg.

@@ -15,8 +15,9 @@ export function createFakeFirestore() {
   const docs = new Map();      // path → data
   const listeners = new Map(); // path → Set(cb)
   const stats = { reads: 0, writes: 0, commits: 0 };
-  const net = { offline: false, gate: null };
+  const net = { offline: false, gate: null, denied: null }; // denied: (útvonal) => igaz, ha arra a dokumentumra minden kérés elbukik
   const online = () => { if (net.offline) throw new Error('Failed to get document because the client is offline.'); };
+  const allowed = path => { if (net.denied?.(path)) throw Object.assign(new Error(`Missing or insufficient permissions: ${path}`), { code: 'permission-denied' }); };
   const tell = path => { if (!net.offline) (listeners.get(path) || []).forEach(cb => cb(snapOf(path))); };
 
   const snapOf = path => ({
@@ -28,7 +29,7 @@ export function createFakeFirestore() {
   const fs = {
     doc: (_db, ...segments) => segments.join('/'),
     serverTimestamp: () => ({ __serverTimestamp: true }),
-    async getDoc(path) { online(); stats.reads++; return snapOf(path); },
+    async getDoc(path) { online(); allowed(path); stats.reads++; return snapOf(path); },
     writeBatch() {
       const ops = [];
       return {
@@ -37,6 +38,7 @@ export function createFakeFirestore() {
           if (net.gate) await net.gate;
           online();
           for (const [path, data] of ops) {
+            allowed(path);
             if (JSON.stringify(data).length > 1024 * 1024) throw new Error(`Dokumentum túl nagy: ${path}`);
           }
           ops.forEach(([path, data]) => docs.set(path, data));
@@ -53,7 +55,7 @@ export function createFakeFirestore() {
         const seen = new Map();
         const batch = fs.writeBatch(db);
         const result = await fn({
-          async get(path) { online(); stats.reads++; seen.set(path, JSON.stringify(docs.get(path))); return snapOf(path); },
+          async get(path) { online(); allowed(path); stats.reads++; seen.set(path, JSON.stringify(docs.get(path))); return snapOf(path); },
           set(path, data) { batch.set(path, data); return this; }
         });
         if (net.gate) await net.gate;

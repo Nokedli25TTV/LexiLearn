@@ -1,11 +1,11 @@
 // LexiLearn – features/profile.js
 // (V13.3: az egykori app.js-ből bontva; a kód változatlan, csak az import/export sorok újak)
+import { openDevPanel } from '../app/dev-panel.js';
 import { currentMode, MODE_LABELS, state, unitOf } from '../core/state.js';
 import { renderStorageInfo, saveStats } from '../core/storage.js';
 import { REVIEW_BATCH_OPTIONS, REVIEW_STYLES, getDailyGoal, getReviewBatch, getReviewStyle } from '../habit/goal.js';
 import { canMixWithMusic, isMixWithMusic, setMixWithMusic } from '../practice/tts.js';
 import { renderReminder } from './reminder.js';
-import { toggleViewportDebug } from '../ui/viewport-fix.js';
 import { showToast } from '../ui/toast.js';
 
 /* ── PROFIL ───────────────────────────────────────────── */
@@ -46,7 +46,7 @@ const APP_VERSION = (() => {
   return v ? `v${v}` : 'fejlesztői változat';
 })();
 
-// Ötször egymás után a verziószámra koppintva: a képernyő-diagnosztika be/ki (hibakereséshez)
+// Ötször egymás után a verziószámra koppintva: a fejlesztői panel (képernyő-diagnosztika, fejlesztői központ)
 let _versionTaps = 0, _versionTapTimer = null;
 function tapVersion() {
   _versionTaps++;
@@ -54,7 +54,7 @@ function tapVersion() {
   _versionTapTimer = setTimeout(() => { _versionTaps = 0; }, 1500);
   if (_versionTaps < 5) return;
   _versionTaps = 0;
-  showToast(toggleViewportDebug() ? 'Képernyő-diagnosztika bekapcsolva' : 'Képernyő-diagnosztika kikapcsolva');
+  openDevPanel();
 }
 
 // V13.18: egy ismétlési alkalom mérete (módonként, szinkronizált)

@@ -56,7 +56,10 @@ async function withRules(jar, file, fn) {
 }
 
 const A = { uid: 'uid-a', email: 'kozos@example.com' }, B = { uid: 'uid-b', email: 'kozos@example.com' }; // azonos e-mail, más UID
+const D = { uid: 'uid-fejleszto', email: 'kozos@example.com' }; // az admins gyűjteményben szerepel; az e-mailje A-éval azonos
 const doc = text => ({ fields: { kind: { stringValue: text } } });
+const pack = (json = '{}', more = {}) => ({ fields: { at: { stringValue: '2026-12-25T10:00:00Z' }, json: { stringValue: json }, ...more } });
+const REG = '/dev/registry';
 const NAME = p => `projects/${PROJECT}/databases/(default)/documents${p}`;
 const OK = 200, DENIED = 403;
 // [név, várt állapot, kérés]
@@ -79,10 +82,35 @@ const CASES = [
   ['a felhasználók listáját kéri', DENIED, c => c(A, 'GET', '/users')],
   ['a saját users/<uid> dokumentumát írja (az app nem használja)', DENIED, c => c(A, 'PATCH', '/users/uid-a', doc('x'))],
   ['más gyűjteménybe ír', DENIED, c => c(A, 'PATCH', '/config/app', doc('x'))],
-  ['más gyűjteményből olvas', DENIED, c => c(A, 'GET', '/config/app')]
+  ['más gyűjteményből olvas', DENIED, c => c(A, 'GET', '/config/app')],
+  // Fejlesztői központ: csak az admins gyűjteményben szereplő UID, és csak ezt az egy dokumentumot
+  ['fejlesztő: a központ adatát olvassa', OK, c => c(D, 'GET', REG)],
+  ['fejlesztő: a központ adatát frissíti', OK, c => c(D, 'PATCH', REG, pack('{"uj":1}'))],
+  ['fejlesztő: az első feltöltés', OK, async c => { await c('owner', 'DELETE', REG); return c(D, 'PATCH', REG, pack()); }],
+  ['fejlesztő: a központ adatát törli', DENIED, c => c(D, 'DELETE', REG)],
+  ['fejlesztő: idegen mezőt is ír', DENIED, c => c(D, 'PATCH', REG, pack('{}', { mas: { stringValue: 'x' } }))],
+  ['fejlesztő: hiányos adatot ír', DENIED, c => c(D, 'PATCH', REG, { fields: { json: { stringValue: '{}' } } })],
+  ['fejlesztő: szöveg helyett számot ír', DENIED, c => c(D, 'PATCH', REG, { fields: { at: { stringValue: 'x' }, json: { integerValue: '1' } } })],
+  ['fejlesztő: túl nagy adatot ír', DENIED, c => c(D, 'PATCH', REG, pack('x'.repeat(1000000)))],
+  ['fejlesztő: a dev gyűjteményt listázza', DENIED, c => c(D, 'GET', '/dev')],
+  ['fejlesztő: a dev gyűjteménybe mást ír', DENIED, c => c(D, 'PATCH', '/dev/mas', pack())],
+  ['fejlesztő: más tanuló haladását olvassa', DENIED, c => c(D, 'GET', '/users/uid-a/data/v2_manifest')],
+  ['fejlesztő: más tanuló haladását felülírja', DENIED, c => c(D, 'PATCH', '/users/uid-a/data/v2_manifest', doc('idegen'))],
+  ['fejlesztő: a fejlesztők listáját kéri', DENIED, c => c(D, 'GET', '/admins')],
+  ['fejlesztő: másnak ad jogot', DENIED, c => c(D, 'PATCH', '/admins/uid-a', doc('x'))],
+  ['más fiók (azonos e-mail): a központ adatát olvassa', DENIED, c => c(A, 'GET', REG)],
+  ['más fiók: a központ adatát felülírja', DENIED, c => c(A, 'PATCH', REG, pack())],
+  ['más fiók: a központ adatát létrehozza', DENIED, async c => { await c('owner', 'DELETE', REG); const got = await c(A, 'PATCH', REG, pack()); await c('owner', 'PATCH', REG, pack()); return got; }],
+  ['más fiók: magának ad jogot', DENIED, c => c(A, 'PATCH', '/admins/uid-a', doc('x'))],
+  ['más fiók: egy tranzakcióban ad jogot magának, és ír', DENIED, c => c(A, 'POST', ':commit', { writes: [{ update: { name: NAME('/admins/uid-a'), ...doc('x') } }, { update: { name: NAME(REG), ...pack() } }] })],
+  ['más fiók: megnézi, szerepel-e a fejlesztők közt', DENIED, c => c(A, 'GET', '/admins/uid-a')],
+  ['más fiók: a fejlesztőt törli a listáról', DENIED, c => c(A, 'DELETE', '/admins/uid-fejleszto')],
+  ['bejelentkezés nélkül: a központ adatát olvassa', DENIED, c => c(null, 'GET', REG)],
+  ['bejelentkezés nélkül: a központ adatát írja', DENIED, c => c(null, 'PATCH', REG, pack())],
+  ['bejelentkezés nélkül: jogot ad', DENIED, c => c(null, 'PATCH', '/admins/uid-a', doc('x'))]
 ];
 const runCases = (jar, file) => withRules(jar, file, async call => {
-  if (await call('owner', 'PATCH', '/users/uid-a/data/v2_manifest', doc('eredeti')) !== OK) throw new Error('az előkészítés nem sikerült');
+  for (const [url, body] of [['/users/uid-a/data/v2_manifest', doc('eredeti')], ['/admins/uid-fejleszto', doc('fejleszto')], [REG, pack()]]) if (await call('owner', 'PATCH', url, body) !== OK) throw new Error('az előkészítés nem sikerült');
   const out = [];
   for (const [name, want, fn] of CASES) { const got = await fn(call); out.push({ name, want, got, ok: got === want }); }
   return out;
@@ -95,7 +123,11 @@ const LOOSE = {
   'bárki, aki be van jelentkezve': 'match /users/{userId}/data/{docId} { allow read, write: if request.auth != null; }',
   'olvasás mindenkinek': 'match /users/{userId}/data/{docId} { allow read; allow write: if request.auth.uid == userId; }',
   'e-mail alapú azonosítás': "match /users/{userId}/data/{docId} { allow read, write: if request.auth.token.email == 'kozos@example.com'; }",
-  'minden más út is nyitva': 'match /users/{userId}/data/{docId} { allow read, write: if request.auth.uid == userId; } match /{path=**} { allow read, write: if request.auth != null; }'
+  'minden más út is nyitva': 'match /users/{userId}/data/{docId} { allow read, write: if request.auth.uid == userId; } match /{path=**} { allow read, write: if request.auth != null; }',
+  'a központ minden bejelentkezettnek': 'match /dev/registry { allow read, write: if request.auth != null; }',
+  'a központ e-mail alapján': "match /dev/registry { allow read, write: if request.auth.token.email == 'kozos@example.com'; }",
+  'bárki fejlesztővé teheti magát': 'match /admins/{uid} { allow read, write: if request.auth.uid == uid; }',
+  'a fejlesztő mindenhez hozzáfér': 'match /{path=**} { allow read, write: if request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }'
 };
 let failed = 0;
 try {
@@ -105,7 +137,7 @@ try {
   own.forEach(r => { if (!r.ok) failed++; console.log(`  ${r.ok ? 'rendben' : 'HIBA   '}  ${r.name}: ${r.want === OK ? 'engedélyezve' : 'elutasítva'}${r.ok ? '' : ` kellene, a válasz ${r.got}`}`); });
   console.log('\n  Önellenőrzés: szándékosan hibás szabályok');
   for (const [name, file] of loose) {
-    const caught = (await runCases(jar, file)).filter(r => !r.ok).length;
+    const caught = (await runCases(jar, file)).filter(r => r.want === DENIED && !r.ok).length; // csak az számít, amit elutasítani kellett volna
     if (!caught) failed++;
     console.log(`  ${caught ? 'rendben' : 'HIBA   '}  „${name}”: ${caught ? `${caught} próba jelzi` : 'egyik próba sem jelzi'}`);
   }

@@ -102,7 +102,23 @@ Console → Firestore Database → Rules szövegét egy fájlba másolni, és az
 RULES=eles.rules npm run check:rules
 ```
 
-A próba négy szándékosan hibás szabályon is lefut, és ellenőrzi, hogy azokat észreveszi.
+A próba nyolc szándékosan hibás szabályon is lefut, és ellenőrzi, hogy azokat észreveszi. Csak az számít észrevételnek, ha a hibás
+szabály olyat enged, amit el kellene utasítania.
+
+### Fejlesztői központ (V13.179)
+
+A Profil verziószámára öt gyors koppintás a Fejlesztői panelt nyitja. A koppintás csak elrejt, nem véd: a központ adatát (`dev/registry`) a szabály csak
+az `admins` gyűjteményben szereplő UID-nak adja ki. Az `admins` az appból nem olvasható és nem írható, így senki sem adhat jogot magának. PIN nincs, mert
+a böngészőben ellenőrzött PIN nem védene.
+
+- **Emulátoros próba:** 24 eset. Más bejelentkezett fiók (azonos e-mail-címmel is), a bejelentkezés nélküli kérés és a magának jogot adó felhasználó
+  elutasítást kap, és a fejlesztő sem fér más tanuló adatához.
+- **Valódi Firebase, két tesztfiókkal (2026-12-25):** a szabály él, a nem jogosult fiókot elutasítja, a jogosultat beengedi.
+- **Elszigetelés:** a központ `sandbox` keretben fut, `allow-same-origin` nélkül. A tanulói adatokat, a bejelentkezést és az app ablakát nem éri el.
+- **Az adat csak a memóriában van.** Bezáráskor, kijelentkezéskor és fiókváltáskor eltűnik, a készülék tárába és a gyorsítótárba nem kerül.
+- **Amit nem véd:** a központ kódja (`admin/`) nyilvánosan letölthető. Ezért kulcs, személyes adat és adatfájl nem lehet benne; ezt teszt őrzi.
+- **Jog adása:** Firebase Console, Firestore Database, `admins` gyűjtemény, a dokumentum azonosítója a fiók UID-ja, egy tetszőleges mezővel. Név és
+  e-mail-cím ne kerüljön bele. **Visszavonás:** a dokumentum törlése; a már nyitott központ a bezárásáig látszik.
 
 A szabály a saját mappán belül nem korlátozza a mezőket és a méretet. Így egy felhasználó a saját adatát el tudja rontani, a másét
 nem. Szigorítani lehet (dokumentumnevek, mezők), de a régebbi appverziók írásait előbb ki kellene próbálni.

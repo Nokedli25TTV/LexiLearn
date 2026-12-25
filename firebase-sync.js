@@ -36,7 +36,7 @@ import {
   getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
 import {
-  getFirestore, doc, getDoc, runTransaction, serverTimestamp, onSnapshot
+  getFirestore, doc, getDoc, getDocFromServer, runTransaction, serverTimestamp, onSnapshot
 } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
 import { createCloudStore } from "./js/app/cloud-store.js";
 import { cloudMarks, isFresh, keepGuestFlags, refreshLocal, saveLocal, setCloudMark, sharedPart, storeId, withLock } from "./js/core/local-store.js";
@@ -100,6 +100,7 @@ function initFirebase() {
     onAuthStateChanged(_auth, async (user) => {
       const turn = ++_authTurn;
       _currentUser = null;      // a fiókváltás végéig nincs szinkron
+      window.dispatchEvent(new CustomEvent('lexi:authChanging')); // a fejlesztői központ azonnal bezárul, nem csak az esetleges újratöltéskor
       stopCloudListener();      // előző listener leiratkozás (ha volt)
       _store = null;
       clearTimeout(_pushDebounceTimer);
@@ -466,6 +467,19 @@ document.addEventListener('visibilitychange', flushPush);
 window.addEventListener('pagehide', flushPush);
 window.addEventListener('online', () => { requestSync({ load: true }); });
 
+// ─── 12b. FEJLESZTŐI KÖZPONT ───
+// A nyilvántartás másolata (dev/registry). A hozzáférésről a Firestore szabálya dönt (firestore.rules): az app csak kér, és a
+// választ adja tovább. Mindig a kiszolgálótól kérdez, és a kapott adatot nem teszi el. A tanulói szinkronhoz nincs köze.
+async function devCall(run) {
+  const user = _currentUser;
+  if (!user) throw Object.assign(new Error('Nincs bejelentkezett fiók'), { code: 'unauthenticated' });
+  const out = await run(doc(_db, 'dev', 'registry'));
+  if (_currentUser !== user) throw Object.assign(new Error('Közben más fiók lépett be'), { code: 'cancelled' });
+  return out;
+}
+const readDev = () => devCall(async ref => { const snap = await getDocFromServer(ref); return snap.exists() ? snap.data() : null; });
+const writeDev = record => devCall(ref => runTransaction(_db, async tx => { await tx.get(ref); tx.set(ref, record); }));
+
 // ─── 13. SYNC STÁTUSZ UI ESEMÉNY ───
 function setSyncStatus(status) {
   // status: 'idle' | 'pending' | 'syncing' | 'synced' | 'error'
@@ -481,7 +495,9 @@ window.LexiFirebase = {
   triggerPush:    triggerCloudPush,
   forcePull:      initialSyncFromCloud,
   forcePush:      pushToCloud,
-  isConfigured:   () => isConfigValid()
+  isConfigured:   () => isConfigValid(),
+  readDev,
+  writeDev
 };
 
 // ─── 15. AUTOMATIKUS INIT (ha config valid) ───

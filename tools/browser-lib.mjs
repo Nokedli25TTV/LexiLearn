@@ -36,7 +36,7 @@ export function startServer(port = 0, { transform = null } = {}) {
     readFile(file, (err, buf) => {
       if (err) { res.writeHead(404).end(); return; }
       const out = transform ? transform(rel, buf) : null;
-      res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
+      res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache', 'Access-Control-Allow-Origin': '*' }); // mint a GitHub Pages
       res.end(out == null ? buf : out);
     });
   });
