@@ -242,8 +242,19 @@ function mergeStats(b, l, r, { known = false, trusted = true, keepLocal = false,
   return mergeValue(known || disjoint ? b || {} : undefined, l, r, { known: known && !disjoint, trusted, keepLocal, disjoint }, []);
 }
 
-// Napi feladatok: a későbbi nap listája; azonos listánál feladatonként a nagyobb haladás; ha a két eszköz külön sorsolt,
-// az, amelyikben több haladás van (egyenlőnél a felhőé, így mindenhol ugyanaz lesz)
+// Egy napi feladat: egészben a haladottabb marad, a saját témájával együtt. HB-03: azonos típusnál és célszámnál is eltérhet a téma
+// (címke, szavak) vagy a futó 30 másodperc kezdete, mert minden eszköz maga sorsol. Egyenlő haladásnál ezért a másik oldalé marad,
+// hacsak az a közös alap óta nem változott: ha mindkét eszköz a sajátját tartaná meg, vég nélkül írnák felül egymást a felhőben.
+const questOrder = (a, b) => (a.completed ? 1 : 0) - (b.completed ? 1 : 0) || num(a.progress) - num(b.progress);
+function mergeQuest(b, l, r, known) {
+  if (eq(l, r)) return l;
+  const order = questOrder(l, r);
+  if (order) return order > 0 ? l : r;
+  return known && eq(r, b) ? l : r;
+}
+
+// Napi feladatok: a későbbi nap listája; azonos típusoknál és célszámoknál feladatonként (mergeQuest); ha a két eszköz mást
+// sorsolt, az a lista, amelyikben több haladás van (egyenlőnél a felhőé, így mindenhol ugyanaz lesz)
 const questScore = q => q.list.reduce((n, x) => n + (x.completed ? 1 : Math.min(0.99, num(x.progress) / (num(x.target) || 1))), 0);
 function mergeQuests(b, l, r, { known = false } = {}) {
   if (!isObj(r) || !Array.isArray(r.list) || eq(l, r)) return l;
@@ -251,7 +262,7 @@ function mergeQuests(b, l, r, { known = false } = {}) {
   if (l.date !== r.date) return String(l.date || '') > String(r.date || '') ? l : r;
   const id = q => stableStringify([q.id, q.type, q.target]);
   if (l.list.length !== r.list.length || l.list.some((q, i) => id(q) !== id(r.list[i]))) return !(known && eq(l, b)) && questScore(l) > questScore(r) ? l : r;
-  return { ...l, list: l.list.map((q, i) => (r.list[i].completed || num(r.list[i].progress) > num(q.progress) ? (q.completed ? q : r.list[i]) : q)) };
+  return { ...l, list: l.list.map((q, i) => mergeQuest(b?.list?.[i], q, r.list[i], known)) };
 }
 
 // Saját listák azonosító szerint; a data.js-ből jövők mindig a helyiek

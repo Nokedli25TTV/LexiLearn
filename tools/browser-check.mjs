@@ -42,6 +42,8 @@
 //      spanyol haladás átvétele, félbeszakítva is; offline; a visszaállító lap. A szavak a próbáé, az appban még nincs spanyol szó.
 //   3b7. Fordított kártyák két eszközön (HB-01), japánul, angolul és spanyolul: két böngészőprofil négy napon át, az egyik két napig
 //      nem éri el a felhőt; a visszatérése után a másikon értékelt kártyák sértetlenek, naponta egy adag új kártya marad.
+//   3b8. Napi feladatok két eszközön (HB-03): két egyszerre nyitott böngészőprofil, azonos típusú, de eltérő témájú feladatokkal,
+//      angolul és japánul; a két eszköz ugyanazt mutatja, és a szinkron nyugalomba jut, nem írnak vég nélkül a felhőbe.
 //   3c. Zászló és romaji (V13.172.1): az ismétlő kártya zászlója helyes válasz után is látszik és jelöl, a fókusz a Jó
 //      gombon marad (az Enter értékel), az ütemezés nem változik; a lecke körének Romaji gombja alapból rejtve, bekapcsolva
 //      a romaji látszik, és újratöltés után is bekapcsolva marad; 360 és 1280 px-en a kártya nem lóg ki.
@@ -99,7 +101,7 @@
 // kivétel, konzolhiba, a saját címről elbukott kérés, váratlan megerősítő ablak, vagy egy ellenőrzés, ami nem teljesül.
 //
 // Csak néhány csoport: ONLY=practice,resume (betoltes, sw, practice, resume, rounds, sync, accounts, accounts2, accounts3, accounts4, accounts5, accounts6, spanish, focus, status, lessontest, reading, reading2, reading3, reading4, reading5, learn, nav,
-// nav2, exam, layout). Képek az elrendezésről és a fő lépésekről: SHOTS=<mappa>. Kell hozzá a Playwright és a Chromium
+// nav2, exam, layout, reverse, quests). Képek az elrendezésről és a fő lépésekről: SHOTS=<mappa>. Kell hozzá a Playwright és a Chromium
 // (npm ci, majd npx playwright install chromium).
 // Kilépési kód: 0, ha minden rendben, 1, ha valami nem, 2, ha nincs Playwright.
 import { mkdirSync, readFileSync } from 'node:fs';
@@ -2996,6 +2998,55 @@ async function main() {
     await twoDevices('japán', 'japanese', 5);
     await twoDevices('angol', 'english', 5);
     await twoDevices('spanyol', 'spanish', 8, '?spanyol=be');
+  }
+
+  /* ── 3b8. Napi feladatok két eszközön (HB-03) ──────────── */
+  if (section('quests', '3b8. Napi feladatok két egyszerre nyitott eszközön: eltérő téma, nincs vég nélküli felülírás (HB-03)')) {
+    await check('azonos típusú, eltérő témájú napi feladatok angolul és japánul: a szinkron nyugalomba jut, a két eszköz és a felhő ugyanazt mutatja, és egy új haladás is átér', async () => {
+      const cloud = createCloud(), bad = [], at = new Date(2026, 9, 5, 10), LANGS = ['english', 'japanese'];
+      // Mindkét eszköz a szinkron előtt sorsolt; a kör kezdete (windowStart) is eltér
+      const put = (page, tag, theme, start) => page.evaluate(async ([langs, t, n, ms]) => {
+        const d = new Date(), date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        langs.forEach(l => {
+          window.appData[l].dailyQuests = { date, list: [
+            { id: 'q0', type: 'TagMaster', target: 10, progress: n, completed: false, label: `Tematikus nap: „${t}”`, params: { tag: t } },
+            { id: 'q1', type: 'Speed5in30', target: 5, progress: 1, completed: false, label: '5 helyes válasz 30 mp alatt', params: { windowStart: ms } },
+            { id: 'q2', type: 'PerfectRound', target: 1, progress: 0, completed: false, label: 'Csinálj egy hibátlan kört', params: {} }] };
+        });
+        await window.saveStats();
+      }, [LANGS, tag, theme, start]);
+      const shown = page => page.evaluate(langs => langs.map(l => { window.setMode(l); window.showScreen('home'); return document.getElementById('daily-quests-container').innerText.replace(/\s+/g, ' ').trim(); }).join(' | '), LANGS);
+      const held = page => page.evaluate(langs => JSON.stringify(langs.map(l => window.appData[l].dailyQuests.list.map(q => [q.label, q.progress, q.params.windowStart || 0]))), LANGS);
+      const inCloud = () => JSON.stringify(LANGS.map(l => cloud.of('proba').find(x => x.lang === l && x.kind === 'meta')?.stats.dailyQuests.list.map(q => [q.label, q.progress, q.params.windowStart || 0])));
+      // A feltöltések száma másfél másodpercenként, amíg két egymás utáni szakasz csendes nem lesz (legfeljebb 12 másodperc)
+      const quiet = async (page, what) => {
+        const out = [];
+        while (out.length < 8 && !(out.length > 1 && !out.at(-1) && !out.at(-2))) { const n = cloud.commits; await page.waitForTimeout(1500); out.push(cloud.commits - n); }
+        if (out.at(-1) || out.at(-2)) bad.push(`${what}: a két eszköz folyamatosan ír a felhőbe, másfél másodpercenként ${out.join(', ')}`);
+      };
+      let writes = 0;
+      await world(phone => world(async desk => {
+        for (const w of [phone, desk]) await w.ctx.clock.setSystemTime(at);
+        cloud.dbOffline = true; // a két eszköz még nem látja egymást
+        const p = await phone.tab(), d = await desk.tab();
+        await put(p, 'étel', 2, at.getTime() - 9000);
+        await put(d, 'utazás', 2, at.getTime() - 2000);
+        cloud.dbOffline = false;
+        for (const x of [p, d]) await x.evaluate(() => window.dispatchEvent(new Event('online')));
+        if (!await eventually(() => cloud.commits > 0)) bad.push('semmi nem ért a felhőbe');
+        await quiet(p, 'az első szinkron után');
+        writes = cloud.commits;
+        const [a, b] = [await held(p), await held(d)];
+        bad.push(same(b, a, 'a gép és a telefon feladatai'), same(inCloud(), a, 'a felhő feladatai'), same(await shown(d), await shown(p), 'a Kezdőlap feladatkártyája'));
+        if (!/„(étel|utazás)”/.test(await shown(p))) bad.push(`a Kezdőlapon: ${await shown(p)}`);
+        // Új haladás a telefonon: a gépre magától átér, és utána megint csend van
+        await p.evaluate(async langs => { langs.forEach(l => { window.appData[l].dailyQuests.list[0].progress = 5; }); await window.saveStats(); await window.LexiFirebase.forcePush(); }, LANGS);
+        if (!await eventually(async () => await held(d) === await held(p))) bad.push(`az új haladás nem ért át: ${await held(d)}`);
+        await quiet(p, 'az új haladás után');
+        bad.push(same(JSON.parse(await held(d)).map(q => q[0][1]).join(), '5,5', 'a haladás a gépen'));
+      }, { cloud }), { cloud });
+      return done(bad, `${writes} feltöltés után csend`);
+    });
   }
 
   /* ── 3d. A lecke állapota ──────────────────────────── */

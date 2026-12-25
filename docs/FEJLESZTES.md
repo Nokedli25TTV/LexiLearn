@@ -14,8 +14,8 @@ A fejlesztői ágon, a tanulók elől rejtve: a spanyol A1–A2 tanulási út ny
 [SPANYOL-TANTERV.md](SPANYOL-TANTERV.md), specifikáció és döntések: [SPANYOL-SPECIFIKACIO.md](SPANYOL-SPECIFIKACIO.md).
 Hibajegyek (mindkettő a japánt és az angolt is érinti): fordított kártyák két eszközön, javítva
 ([HB-01](hibajegyek/HB-01-forditott-kartya-ket-eszkozon.md)); a magyar válaszok túl megengedő elfogadása, megvizsgálva, döntésre vár
-([HB-02](hibajegyek/HB-02-magyar-valasz-elfogadasa.md)); a napi feladatok vég nélküli felülírása két eszközön, döntésre vár
-([HB-03](hibajegyek/HB-03-napi-feladatok-ket-eszkozon.md)).
+([HB-02](hibajegyek/HB-02-magyar-valasz-elfogadasa.md)); a napi feladatok vég nélküli felülírása két eszközön, kijavítva, az éles
+kiadása külön döntés ([HB-03](hibajegyek/HB-03-napi-feladatok-ket-eszkozon.md)).
 
 ## Futtatás helyben
 
@@ -161,6 +161,10 @@ mellett az 5b):
    teszt-felhővel. A gép két napig nem éri el a felhőt (`cloud.away`), a telefon közben valódi koppintásokkal értékel. A visszatérés után az
    értékelt kártyák betűre a régiek, naponta egy adag új kártya marad, a gépen tanultak átérnek, a két eszköz, a tár és a felhő egyezik.
 
+   **3b8. Napi feladatok két eszközön** (`ONLY=quests`, HB-03): két egyszerre nyitott böngészőprofil közös teszt-felhővel, angolul és japánul. A szinkron
+   előtt azonos típusú, de eltérő témájú feladatokat kapnak. A szinkron nyugalomba jut (két egymás utáni csendes szakasz), a két eszköz, a felhő és a
+   Kezdőlap ugyanazt mutatja, és egy új haladás magától átér.
+
    **3b3. A haladás megőrzése** (V13.178), valódi koppintással, saját szerverrel és profillal próbánként. Gyors
    bezárás: a „Jó” után azonnal bezárt lap, rendes és hatszor lassabb gépen; beragadt tárolóval is (ami nem ért be az
    IndexedDB-be, a következő megnyitás visszahozza). Két ablak: egyszerre és felváltva értékelve, és egy befagyott,
@@ -219,7 +223,7 @@ mellett az 5b):
 A külső szolgáltatásokat (Google TTS, Firebase, Google Fonts) a próba letiltja, így helyben és a GitHub Actionsben
 ugyanaz fut. Hiba: kezeletlen kivétel, konzolhiba, a saját címről elbukott kérés, váratlan megerősítő ablak (`confirm`),
 vagy egy ellenőrzés, ami nem teljesül. Csak néhány csoport: `ONLY=resume,layout npm run check:browser` (a nevek:
-`betoltes`, `sw`, `practice`, `resume`, `rounds`, `kana`, `sync`, `accounts` … `accounts6`, `spanish`, `focus`, `status`, `lessontest`, `learn`, `nav`, `nav2`, `exam`, `layout`); képek az elrendezésről és a fő lépésekről:
+`betoltes`, `sw`, `practice`, `resume`, `rounds`, `kana`, `sync`, `accounts` … `accounts6`, `spanish`, `focus`, `status`, `lessontest`, `learn`, `nav`, `nav2`, `exam`, `layout`, `reverse`, `quests`); képek az elrendezésről és a fő lépésekről:
 `SHOTS=<mappa>`; zárt hálózatban `LOCALFORAGE=<localforage.min.js>`. Új funkciónál, ami a felhasználó útját érinti,
 ide is kerüljön egy lépés.
 
@@ -889,6 +893,7 @@ Csak az egyik: az marad. Mindkettő:
 | megtanulás, kezdés napja | a korábbi |
 | tanult napok, napi napló napjai, tananyag, elolvasott leckék | unió, sosem fogy |
 | előzmények, körök, vizsgák | unió; a helyi, 100-nál hosszabb előzményt a felhő nem rövidíti |
+| napi feladat (azonos nap, típus, célszám) | egészben a haladottabb, a saját témájával; egyenlőnél a felhőé, ha az az alap óta változott (HB-03) |
 | egyéb beállítás | aki változtatta; ha mindkettő, a helyi |
 
 Közös alap nélkül (az első szinkron V13.177 után) a frissebb kártya és a nagyobb számláló
@@ -1168,6 +1173,10 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
   spanyolul külön. Az első a tiszta modulokkal: minden ütközés minden úton (alappal, alap nélkül, vendég és fiók, vakon író régi eszköz), 2–30 napig
   álló eszköz, hat hét véletlen használat. A második a teljes appal és a valódi `firebase-sync.js`-szel: értékelt és értékeletlen példány, két
   értékeletlen, oda-vissza szinkron, két napig kapcsolat nélküli eszköz, a napi keret; közben a haladás többi része és a másik két nyelv betűre ugyanaz.
+- **`tests/unit/quest-devices.test.js`, `tests/quests-two-devices.test.js`** (HB-03) – napi feladatok két eszközön, eltérő témával, elrontott szavakkal
+  vagy máskor indult 30 másodperccel. Az első a tiszta modullal: mindkét sorrend, V13.178-as eszközzel vegyesen, és három eszköz 300 véletlen napja. A
+  második a teljes appal és a valódi `firebase-sync.js`-szel, angolul, japánul, kandzsival és spanyolul: a feltöltések elhallgatnak, a két eszköz, a tár és
+  a felhő egyezik. A javítás nélküli kódon húsz teszt bukik.
 - **`tests/spanish-reverse.test.js`** – a spanyol fordított kártyák: napi 8, két eszközön együtt is; a japán és az angol napi 5-je, tára és
   felhődokumentumai változatlanok; a kártya másnap jön, és csak a saját ütemezését változtatja.
 - **`tests/spanish-words.test.js`** – a spanyol szókártyák tartalmi kapuja: a forrás hibátlan, az `es/words.json`, az index és az átnézési táblázat

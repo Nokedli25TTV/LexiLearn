@@ -287,7 +287,9 @@
     "task": "HB-03",
     "summary": [
       "Az a3b3905 CI-je egy kéteszközös próbán elbukott; az ok egy korábbi szinkronhiba a napi feladatoknál, nem a fejlesztői központ.",
-      "A hiba ismételhető próbával és méréssel rögzítve, a javítása döntésre vár."
+      "A hiba ismételhető próbával és méréssel rögzítve.",
+      "Javítva: eltérő témájú napi feladatoknál a két eszköz közös állapotra jut, a vég nélküli felülírás megszűnt.",
+      "Azonos sorsolásnál is előfordult, ha a 30 másodperces feladat máskor indult; ez is javítva."
     ]
   }
 ]

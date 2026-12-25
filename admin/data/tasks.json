@@ -1517,9 +1517,8 @@
       "angol"
     ],
     "title": "Eltérő témájú napi feladatok két eszközön: vég nélküli felülírás a felhőben",
-    "why": "Az összefésülés nem nézi a feladat témáját, ezért mindkét eszköz a sajátját írja vissza. Az éles V13.178-ban is így van.",
-    "status": "blokkolt",
-    "blocker": "A javítás a tanulói alkalmazást érinti, ezért külön engedélyt kér.",
+    "why": "Az összefésülés nem nézte a feladat témáját, ezért mindkét eszköz a sajátját írta vissza. Az éles V13.178-ban még benne van.",
+    "status": "folyamatban",
     "priority": "magas",
     "release": "kiadhato",
     "milestone": null,
@@ -1532,11 +1531,19 @@
         "done": true
       },
       {
-        "title": "Döntés a javításról",
-        "done": false
+        "title": "Döntés a javításról: a fejlesztői ágon engedélyezve",
+        "done": true
       },
       {
-        "title": "Javítás állandó teszttel",
+        "title": "Az összefésülés a téma eltérését is kezeli",
+        "done": true
+      },
+      {
+        "title": "Állandó tesztek: tiszta modul, teljes app, két böngésző",
+        "done": true
+      },
+      {
+        "title": "Teljes regresszió és zöld CI",
         "done": false
       }
     ],
@@ -1546,7 +1553,8 @@
       "docs/hibajegyek/HB-03-napi-feladatok-ket-eszkozon.md"
     ],
     "limits": [
-      "A valódi Firebase-en az írások száma nincs mérve."
+      "A valódi Firebase-en az írások száma nincs mérve.",
+      "Az éles kiadásáról külön döntés lesz."
     ]
   },
   {
