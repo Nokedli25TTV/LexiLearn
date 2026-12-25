@@ -1,8 +1,8 @@
 # LexiLearn: Fejlesztői központ
 
 **Állapot (2026-12-25): az 1. és a 2. fázis kész, a 3. és a 4. még nem kezdődött el.** Működik az Áttekintés, a Roadmap, a Munkanapló és a Feladatok
-oldal; a Kiadások, a Statisztikák és a Technika még csak váz. A tanulói appból nyíló rejtett belépés (12. pont) a fejlesztői ágon készült el, élesben
-nincs; a `main` ágon a központból semmi nincs. A japán
+oldal; a Kiadások, a Statisztikák és a Technika még csak váz. A tanulói appból nyíló rejtett belépés (12. pont) kiadása a `release/v13.179` ágon elő van
+készítve, élesben nincs; a `main` ágon a központból semmi nincs. A japán
 V13.178 (`df302ce`) és a HB-03 javító kiadása, a V13.178.1 (`a814cd7`) 2026-12-25-én élesbe került. Az 1. pont számai a tervezés napjáé (2026-12-24).
 
 ## Használat
@@ -202,6 +202,8 @@ A commitokat, a teszteket és a nap lezártságát a gép teszi mellé. A nap a 
 
 - **`holds`:** zárolt fájlok. A zárolás minden kiadásra érvényes, és csak külön döntéssel, látható committal oldható fel.
 - **`own`:** a kiadás saját commitjai (verzióemelés, a pilot kivétele).
+- **`exceptions`** (nem kötelező): az őr szűk kivétele, csak erre az egy kiadásra. Részei: `files` (pontos fájlnevek), `words` (melyik tiltott szó
+  maradhat ezekben a fájlokban), `holds` (melyik zárolást oldja fel) és `reason`. Részletek a 6. pontban.
 - **`approval` és `started` két külön dolog.** A hatókör jóváhagyása nem indítja el a kiadást.
 - **`guard`:** az őr legutóbbi eredménye. Csak akkor érvényes, ha pontosan a mostani jelöltről szól.
 
@@ -239,6 +241,15 @@ Az őr eredménye a valódi előzményen (2026-12-25):
 
 Jelöletlen vagy kézzel átvett commit is megállítja; ezt és az összes réteget állandó teszt őrzi (`tests/admin/guard.test.js`). Az őr most csak
 figyelmeztet, a pushot nem akadályozza meg.
+
+**Szűk kivétel egy kiadásra** (`exceptions`, először a V13.179-ben, a rejtett belépéshez):
+
+- **Csak pontos fájlnévre adható.** Mappára és mintára nem. Ami nincs a listán, megáll, akkor is, ha ugyanabban a mappában van.
+- **Csak abban a kiadásban él, amelyikbe beírták.** A következő jelöltnél a központ kódja újra megáll, amíg a kivételt oda is be nem írjuk.
+- **Csak a fejlesztői eszközre és a megnevezett zárolásra hat.** A spanyolra és a pilotra nem, a fájljukra, a szövegükre és a commitjukra sem.
+- **A nyilvántartásra soha nem adható:** az `admin/data`, az `admin/export`, a `tools/` és a `tests/admin/` fájljai, és az `admin/data`-ra mutató
+  hivatkozás név szerint megadva is megáll.
+- **A fölösleges kivétel is hiba,** és a feloldott zárolás feladata csak lezárva mehet ki.
 
 A tiltás nem örök: ha a spanyol kiadását külön engedélyezed, a projekt `releasable` értéke és a kiadás `allow` listája változik, látható
 committal.
@@ -324,15 +335,16 @@ Mindhárom oldal csak olvas. A számítás a `derive.js`-ben van, a közös elem
 
 ## 12. Rejtett belépés a tanulói appból (LL-048)
 
-**Állapot (2026-12-25): az 1–3. lépés kész.** Az új szabály a Firebase-ben él, az app kódja viszont csak a fejlesztői ágon van. A kiadásához külön
-engedély kell. Az `admins` gyűjtemény üres, ezért most egyetlen fiók sem nyithatja meg a központot.
+**Állapot (2026-12-25): az 1–3. lépés kész, a kiadás elő van készítve.** Az új szabály a Firebase-ben él. Az app és a központ felületének kódja a
+`release/v13.179` ágon van, a `main` ágra tételéhez külön engedély kell. Az `admins` gyűjtemény üres, ezért most egyetlen fiók sem nyithatja meg a központot.
 
 | Lépés | Ki végzi | Állapot |
 |---|---|---|
 | 1. Panel, szabály, tesztek a fejlesztői ágon | fejlesztés | kész |
 | 2. Az új szabály élesítése és a jogosult fiók felvétele | a felhasználó, a Firebase Console-ban | kész, a tesztfiók a próba után törölve |
 | 3. Próba két tesztfiókkal: egy jogosult, egy nem | a felhasználó | kész, mind a hét próba a várt eredményt adta |
-| 4. Kiadás | külön engedéllyel | hátravan |
+| 4. Kiadás (V13.179, LL-049) | fejlesztés, a `main` ágra tétel külön engedéllyel | előkészítve |
+| 5. A saját fiók felvétele az `admins` alá | a felhasználó, külön döntéssel | hátravan |
 
 ### Hogyan működik
 
@@ -410,7 +422,9 @@ Az adat nem frissül magától: friss adathoz új fájl kell, a központ Frissí
 
 Nem ellenőrzött: telefonon és az éles címen a belépés még nem futott.
 
-### A kiadás előtt eldöntendő
+### Mi kerül a kiadásba (V13.179)
 
-- **A központ kódja** (`admin/index.html`, `admin/js`, `admin/css`) a tanulói appal együtt kerülne ki, különben a keret üres. Az `admin/data` kizárva marad.
-- **A kiadási őr ma mindezt megállítja:** az `admin/` útvonal és a panel is tiltott (`belepes` zárolás a `releases.json`-ban). A feloldás a kiadás engedélyével jár együtt.
+- **A központból csak a felület 11 fájlja:** `admin/index.html`, `admin/css/dashboard.css` és kilenc fájl az `admin/js` mappából. Nélkülük a keret üres volna.
+- **Kimarad:** a nyilvántartás (`admin/data`), a szerver, az ellenőrző, az őr, a hozzájuk tartozó tesztek és ez a leírás. A kiadott tesztek kitalált
+  mintaadattal futnak (`tests/fakes/dev-pack.js`), és őrzik, hogy az `admin/` mappában más fájl ne lehessen.
+- **Az őr név szerinti kivétellel engedi át** (6. pont). A `belepes` zárolás a listában marad, amíg a kiadás nem történt meg.

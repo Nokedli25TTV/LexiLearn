@@ -303,7 +303,7 @@
       "A központ elszigetelt keretben fut, a tanulói adatokhoz nem fér hozzá.",
       "Az új Firestore-szabály élesben van: 9 hozzáadott sor, a users rész változatlan, a korábbi szabály elmentve.",
       "Valódi Firebase-en, két tesztfiókkal mind a hét próba a várt eredményt adta. A nem jogosult fiók elutasítást kapott.",
-      "A tesztadatok törölve, az admins üres. Hátravan a kiadási döntés és a saját fiók felvétele."
+      "A tesztadatok törölve, az admins üres. A kiadás külön feladat lett: LL-049."
     ]
   },
   {
@@ -313,6 +313,23 @@
       "A HB-03 javítása a df302ce-re építve, két commitban: fed5741 és a814cd7.",
       "Frissítés V13.178-ról: a helyi tár és a felhő haladása változatlan, a felülírás már egy frissült eszköznél leáll.",
       "A main előretekerve az a814cd7-re, az éles app a V13.178.1-et szolgálja ki."
+    ]
+  },
+  {
+    "date": "2026-12-25",
+    "task": "LL-050",
+    "summary": [
+      "Az őr egy kiadásban, név szerint megadott fájlokra kivételt kaphat.",
+      "A nyilvántartásra, a spanyolra, a pilotra, mappára és mintára nem adható; a fölösleges kivétel is hiba."
+    ]
+  },
+  {
+    "date": "2026-12-25",
+    "task": "LL-049",
+    "summary": [
+      "A V13.179 jelöltje a V13.178.1-re építve, két commitban: 762d116 és 67e81f8. A központból csak a felület 11 fájlja van benne.",
+      "Frissítés V13.178.1-ről és vissza: a haladás, a statisztikák és a listák változatlanok.",
+      "A main változatlan, a rá tételhez külön jóváhagyás kell."
     ]
   }
 ]

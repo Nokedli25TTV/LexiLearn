@@ -38,7 +38,7 @@
     "id": "eszkoz",
     "name": "Fejlesztői eszköz",
     "releasable": false,
-    "note": "Maga a fejlesztői központ. Nem kerülhet a main ágra, mert a GitHub Pages nyilvánosan kiszolgálná.",
+    "note": "Maga a fejlesztői központ. A main ágra csak a felületének név szerint engedett fájljai kerülhetnek, mert a GitHub Pages nyilvánosan kiszolgálja őket.",
     "paths": [
       "^admin/",
       "^tools/(admin-|release-guard)",

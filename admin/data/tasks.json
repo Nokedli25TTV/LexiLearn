@@ -2269,7 +2269,7 @@
     ],
     "title": "Rejtett fejlesztői belépés a tanulói appból",
     "why": "A fejlesztői központ telefonról is megnyitható legyen, de csak a jogosult Firebase-fióknak.",
-    "status": "folyamatban",
+    "status": "kesz",
     "priority": "magas",
     "release": "kulon-dontes",
     "milestone": null,
@@ -2277,7 +2277,7 @@
       "LL-043"
     ],
     "opened": "2026-12-25",
-    "closed": null,
+    "closed": "2026-12-25",
     "subtasks": [
       {
         "title": "Fejlesztői panel öt koppintásra, a képernyő-diagnosztika megtartásával",
@@ -2300,8 +2300,8 @@
         "done": true
       },
       {
-        "title": "Döntés a kiadásról és a központ kódjának kiadásáról",
-        "done": false
+        "title": "Döntés: a kiadás külön feladat (LL-049), és a központból csak a felület kódja kerül bele",
+        "done": true
       }
     ],
     "commits": [],
@@ -2465,6 +2465,166 @@
     "limits": [
       "A release ág CI-jében a böngészős feladat elsőre elbukott (201/203), változatlan commiton újrafuttatva zöld. Ok: a Frissítés gomb legfeljebb 1,5 másodpercet vár a mentésre, és a futtató gép tárolója lassabb volt. A V13.178-ban is így van, nincs javítva.",
       "A kéteszközös próba teszt-felhővel futott, valódi Google-fiókkal nem: LL-046."
+    ]
+  },
+  {
+    "id": "LL-049",
+    "type": "kiadas",
+    "project": "kozos",
+    "affects": [
+      "japan",
+      "angol"
+    ],
+    "title": "Kiadás: rejtett fejlesztői belépés, V13.179",
+    "why": "A fejlesztői központ a jogosult fióknak az éles appból, telefonról is megnyitható legyen.",
+    "status": "folyamatban",
+    "priority": "magas",
+    "release": "kiadhato",
+    "milestone": null,
+    "dependsOn": [
+      "LL-048"
+    ],
+    "opened": "2026-12-25",
+    "closed": null,
+    "subtasks": [
+      {
+        "title": "Az LL-048 átvétele az a814cd7-re, a nyilvántartás, a spanyol és a pilot nélkül",
+        "done": true
+      },
+      {
+        "title": "Verzió, leírások és kiadási jegyzet",
+        "done": true
+      },
+      {
+        "title": "Teljes helyi ellenőrzés, frissítés és visszaállás V13.178.1-ről",
+        "done": true
+      },
+      {
+        "title": "Teljes CI a release/v13.179 ágon",
+        "done": false
+      },
+      {
+        "title": "A main előretekerése a jelöltre, külön jóváhagyással",
+        "done": false
+      },
+      {
+        "title": "Az éles app ellenőrzése és a main CI-je",
+        "done": false
+      },
+      {
+        "title": "A saját fiók jogosultsága, külön jóváhagyással, majd belépés telefonon",
+        "done": false
+      }
+    ],
+    "commits": [],
+    "tests": [
+      {
+        "source": "helyi",
+        "date": "2026-12-25",
+        "name": "A 67e81f8 jelölt teljes ellenőrzése",
+        "vitest": [
+          1702,
+          0,
+          0
+        ],
+        "browser": [
+          207,
+          0,
+          0
+        ],
+        "offline": [
+          71,
+          0,
+          0
+        ],
+        "security": [
+          43,
+          0,
+          0
+        ],
+        "rules": [
+          51,
+          0,
+          0
+        ]
+      },
+      {
+        "source": "kezi",
+        "name": "Gépi próba teszt-felhővel: frissítés a V13.178.1-ről és visszaállás, belépés nélkül és bejelentkezve",
+        "date": "2026-12-25",
+        "result": "941 kártya haladása, a statisztikák és a listák változatlanok"
+      },
+      {
+        "source": "kezi",
+        "name": "Gépi próba a GitHub Pages felállásában (almappa, frissített service worker), mintaadattal",
+        "date": "2026-12-25",
+        "result": "a jogosult fióknak megnyílik; a másik fiók elutasítást kap, központi fájl nem töltődik le neki"
+      }
+    ],
+    "docs": [
+      "docs/FEJLESZTOI-KOZPONT.md"
+    ],
+    "limits": [
+      "Az admins gyűjtemény üres: a kiadás után a jog külön megadásáig senki sem nyithatja meg a központot."
+    ]
+  },
+  {
+    "id": "LL-050",
+    "type": "eszkoz",
+    "project": "eszkoz",
+    "affects": [],
+    "title": "Kiadási őr: név szerinti kivétel egyetlen kiadásra",
+    "why": "A központ felületének fájljai kimehessenek a V13.179-ben úgy, hogy minden más tiltás érvényben marad.",
+    "status": "kesz",
+    "priority": "magas",
+    "release": "kizart",
+    "milestone": "fejlesztoi-kozpont",
+    "dependsOn": [
+      "LL-042"
+    ],
+    "opened": "2026-12-25",
+    "closed": "2026-12-25",
+    "subtasks": [
+      {
+        "title": "Kivétel csak pontos fájlnévre, csak az adott kiadásban",
+        "done": true
+      },
+      {
+        "title": "A nyilvántartásra, a spanyolra és a pilotra nem adható",
+        "done": true
+      },
+      {
+        "title": "A fölösleges és a hibás kivétel megállítja az őrt vagy az ellenőrzőt",
+        "done": true
+      },
+      {
+        "title": "Állandó tesztek",
+        "done": true
+      }
+    ],
+    "commits": [],
+    "tests": [
+      {
+        "source": "helyi",
+        "date": "2026-12-25",
+        "name": "A fejlesztői ág minden egységtesztje az új őrrel",
+        "vitest": [
+          2241,
+          0,
+          0
+        ],
+        "rules": [
+          55,
+          0,
+          0
+        ]
+      }
+    ],
+    "docs": [
+      "docs/FEJLESZTOI-KOZPONT.md"
+    ],
+    "limits": [
+      "A kivétel a következő kiadásra nem öröklődik: oda újra be kell írni."
     ]
   }
 ]

@@ -19,7 +19,7 @@
         "^tests/dev-panel\\.test\\.js$"
       ],
       "since": "2026-12-25",
-      "reason": "A Firebase-beállítás és a tesztfiókos próba kész, de a külön kiadási engedély előtt nem adható ki."
+      "reason": "Csak a V13.179 jelöltjében lehet benne, név szerinti kivétellel. A main ágra tételhez külön engedély kell."
     }
   ],
   "releases": [
@@ -108,6 +108,63 @@
         "problems": [],
         "tasks": [
           "HB-03"
+        ]
+      }
+    },
+    {
+      "id": "V13.179",
+      "allow": [
+        "japan",
+        "kozos"
+      ],
+      "base": "a814cd7",
+      "candidate": "67e81f8",
+      "candidateNote": "A release/v13.179 ágon. Eddig csak az előkészítés van jóváhagyva: a main ágra tétel és a saját fiók jogosultsága külön-külön jóváhagyást igényel.",
+      "ported": {
+        "762d116": "a7775b1"
+      },
+      "own": [
+        "67e81f8"
+      ],
+      "exceptions": {
+        "files": [
+          "admin/index.html",
+          "admin/css/dashboard.css",
+          "admin/js/dashboard.js",
+          "admin/js/derive.js",
+          "admin/js/dom.js",
+          "admin/js/overview.js",
+          "admin/js/parts.js",
+          "admin/js/roadmap.js",
+          "admin/js/tasks.js",
+          "admin/js/theme.js",
+          "admin/js/worklog.js",
+          "js/app/dev-panel.js",
+          "tests/dev-panel.test.js",
+          "index.html",
+          "sw.js",
+          "firebase-sync.js",
+          "js/features/profile.js"
+        ],
+        "words": [
+          "fejlesztői központ"
+        ],
+        "holds": [
+          "belepes"
+        ],
+        "reason": "A rejtett belépéshez (LL-048) a panel és a központ felületének kódja kell. A nyilvántartás adata nem."
+      },
+      "approval": null,
+      "started": null,
+      "rollback": "a814cd7",
+      "guard": {
+        "at": "2026-12-25T22:35:08.915Z",
+        "candidate": "67e81f8",
+        "commits": 2,
+        "ok": true,
+        "problems": [],
+        "tasks": [
+          "LL-048"
         ]
       }
     }
