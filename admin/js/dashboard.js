@@ -9,7 +9,7 @@ const FILES = ['settings', 'projects', 'roadmap', 'tasks', 'worklog', 'releases'
 export const PAGES = [
   { id: 'attekintes', title: 'Áttekintés', render: overview },
   { id: 'roadmap', title: 'Roadmap', render: roadmap },
-  { id: 'naplo', title: 'Munkanapló', phase: 2, about: 'Naponként az elkészült munka, a tesztek és a commitok.' },
+  { id: 'naplo', title: 'Munkanapló', render: worklog },
   { id: 'feladatok', title: 'Feladatok', render: tasksPage },
   { id: 'kiadasok', title: 'Kiadások', phase: 4, about: 'Mi vár kiadásra, mi van élesben, mi van kizárva, és mit talált a kiadási őr.' },
   { id: 'statisztikak', title: 'Statisztikák', phase: 3, about: 'Aktivitás, feladatállapotok, átfutás és teszteredmények időben.' },
