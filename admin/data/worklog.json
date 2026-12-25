@@ -329,6 +329,7 @@
     "summary": [
       "A V13.179 jelöltje a V13.178.1-re építve, két commitban: 762d116 és 67e81f8. A központból csak a felület 11 fájlja van benne.",
       "Frissítés V13.178.1-ről és vissza: a haladás, a statisztikák és a listák változatlanok.",
+      "A release ág teljes CI-je zöld.",
       "A main változatlan, a rá tételhez külön jóváhagyás kell."
     ]
   }

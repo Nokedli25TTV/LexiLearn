@@ -99,5 +99,8 @@
   {"commit":"a814cd7","source":"ci","run":51835723161,"date":"2026-12-25T19:21:42Z","branch":"main","result":"sikeres","vitest":[1686,0,0],"browser":[203,0,0],"offline":[71,0,0],"security":[43,0,0],"rules":[23,0,0]},
   {"commit":"65e9c46","source":"ci","run":51840418651,"date":"2026-12-25T20:01:46Z","branch":"claude/exciting-hawking-7acai1","result":"megszakitva"},
   {"commit":"4f19ec4","source":"ci","run":51840534906,"date":"2026-12-25T20:02:46Z","branch":"claude/exciting-hawking-7acai1","result":"sikeres","security":[43,0,0],"rules":[55,0,0],"browser":[221,0,0],"offline":[74,0,0],"vitest":[2227,0,0]},
-  {"commit":"ccd8f64","source":"ci","run":51844162764,"date":"2026-12-25T20:33:17Z","branch":"claude/exciting-hawking-7acai1","result":"sikeres","vitest":[2227,0,0],"browser":[221,0,0],"offline":[74,0,0],"security":[43,0,0],"rules":[55,0,0]}
+  {"commit":"ccd8f64","source":"ci","run":51844162764,"date":"2026-12-25T20:33:17Z","branch":"claude/exciting-hawking-7acai1","result":"sikeres","vitest":[2227,0,0],"browser":[221,0,0],"offline":[74,0,0],"security":[43,0,0],"rules":[55,0,0]},
+  {"commit":"d0f6efd","source":"ci","run":51854901282,"date":"2026-12-25T22:05:44Z","branch":"claude/exciting-hawking-7acai1","result":"sikeres","browser":[221,0,0],"offline":[74,0,0],"security":[43,0,0],"rules":[55,0,0],"vitest":[2227,0,0]},
+  {"commit":"67e81f8","source":"ci","run":51857815464,"date":"2026-12-25T22:31:05Z","branch":"release/v13.179","result":"sikeres","vitest":[1702,0,0],"security":[43,0,0],"rules":[51,0,0],"browser":[207,0,0],"offline":[71,0,0]},
+  {"commit":"94117f3","source":"ci","run":51858587801,"date":"2026-12-25T22:37:50Z","branch":"claude/exciting-hawking-7acai1","result":"sikeres","browser":[221,0,0],"offline":[74,0,0],"security":[43,0,0],"rules":[55,0,0],"vitest":[2241,0,0]}
 ]

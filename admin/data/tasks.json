@@ -2501,7 +2501,7 @@
       },
       {
         "title": "Teljes CI a release/v13.179 ágon",
-        "done": false
+        "done": true
       },
       {
         "title": "A main előretekerése a jelöltre, külön jóváhagyással",
@@ -2547,6 +2547,12 @@
           0,
           0
         ]
+      },
+      {
+        "source": "kezi",
+        "name": "GitHub CI a 67e81f8 jelölten, release/v13.179 (51857815464)",
+        "date": "2026-12-25",
+        "result": "mindhárom feladat elsőre sikeres"
       },
       {
         "source": "kezi",
@@ -2618,6 +2624,10 @@
           0,
           0
         ]
+      },
+      {
+        "source": "ci",
+        "commit": "94117f3"
       }
     ],
     "docs": [
