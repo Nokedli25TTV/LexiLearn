@@ -5,7 +5,7 @@ import globals from 'globals';
 
 export default [
   {
-    files: ['js/**/*.js', 'firebase-sync.js'],
+    files: ['js/**/*.js', 'admin/js/**/*.js', 'firebase-sync.js'],
     languageOptions: {
       ecmaVersion: 2024,
       sourceType: 'module',

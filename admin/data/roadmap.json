@@ -1,0 +1,59 @@
+[
+  {
+    "id": "olvasmanyok-2",
+    "project": "japan",
+    "title": "Olvasmányok 2.0",
+    "order": 1,
+    "dependsOn": [],
+    "spec": "docs/OLVASMANYOK-2.md",
+    "goal": "18 olvasmány a könyvtárban, szintekkel és személyes szókincsfedettséggel."
+  },
+  {
+    "id": "alap",
+    "project": "kozos",
+    "title": "Szinkron, fiókok, biztonság",
+    "order": 2,
+    "dependsOn": [],
+    "spec": "docs/BIZTONSAG.md",
+    "goal": "A haladás több eszközön, több fiókkal és kapcsolat nélkül sem vész el."
+  },
+  {
+    "id": "kiadas-13178",
+    "project": "japan",
+    "title": "Japán kiadás, V13.178",
+    "order": 3,
+    "dependsOn": [
+      "olvasmanyok-2",
+      "alap"
+    ],
+    "spec": null,
+    "goal": "Minden elkészült, ellenőrzött japán és közös fejlesztés az éles appban, spanyol és pilot nélkül."
+  },
+  {
+    "id": "spanyol-a1a2",
+    "project": "spanyol",
+    "title": "Spanyol A1–A2",
+    "order": 4,
+    "dependsOn": [],
+    "spec": "docs/SPANYOL-SPECIFIKACIO.md",
+    "goal": "16 hét, 96 lecke, saját tanulási úttal. Minden fázis külön engedélyt kér."
+  },
+  {
+    "id": "n3-probavizsga",
+    "project": "japan",
+    "title": "N3 próbavizsga",
+    "order": 5,
+    "dependsOn": [],
+    "spec": "docs/N3-PROBAVIZSGA.md",
+    "goal": "102 kérdéses próbavizsga három részben, a mostani dolgozatok mellett."
+  },
+  {
+    "id": "fejlesztoi-kozpont",
+    "project": "eszkoz",
+    "title": "Fejlesztői központ",
+    "order": 6,
+    "dependsOn": [],
+    "spec": "docs/FEJLESZTOI-KOZPONT.md",
+    "goal": "A fejlesztés központi nyilvántartása hét oldalon."
+  }
+]

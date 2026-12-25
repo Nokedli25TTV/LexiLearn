@@ -1,0 +1,72 @@
+{
+  "holds": [
+    {
+      "id": "pilot-v178",
+      "title": "V13.178 pilot: öt lektorálatlan olvasmány",
+      "task": "LL-001",
+      "paths": [
+        "^pilot-v178/"
+      ],
+      "since": "2026-12-25",
+      "reason": "Külön döntésig minden kiadási jelöltből ki van zárva."
+    }
+  ],
+  "releases": [
+    {
+      "id": "V13.178",
+      "allow": [
+        "japan",
+        "kozos"
+      ],
+      "base": "162edd9",
+      "candidate": "df302ce",
+      "candidateNote": "Csak helyben létezik, nincs feltöltve.",
+      "ported": {
+        "420767e": "4c05d44",
+        "1a52a40": "2b2c6dc",
+        "36c32b6": "d93afe9"
+      },
+      "own": [
+        "f9f0883",
+        "df302ce"
+      ],
+      "approval": {
+        "date": "2026-12-25",
+        "scope": "Minden elkészült, ellenőrzött japán fejlesztés, a spanyol teljes kizárásával, a pilot nélkül."
+      },
+      "started": null,
+      "rollback": "162edd9",
+      "guard": {
+        "at": "2026-12-25T03:33:09.089Z",
+        "candidate": "df302ce",
+        "commits": 55,
+        "ok": true,
+        "problems": [],
+        "tasks": [
+          "LL-002",
+          "LL-003",
+          "LL-004",
+          "LL-005",
+          "LL-006",
+          "LL-007",
+          "LL-008",
+          "LL-009",
+          "LL-010",
+          "LL-012",
+          "LL-013",
+          "LL-014",
+          "LL-015",
+          "LL-017",
+          "LL-018",
+          "LL-019",
+          "LL-020",
+          "LL-021",
+          "LL-022",
+          "LL-024",
+          "LL-026",
+          "HB-01"
+        ]
+      }
+    }
+  ]
+}

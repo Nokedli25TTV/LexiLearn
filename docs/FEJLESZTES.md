@@ -37,7 +37,12 @@ npm run check:browser  # a fő folyamatok valódi böngészőben, valódi kattin
 npm run check:security # kártékony mentések és bemenetek a valódi appban (tools/security-check.mjs)
 npm run check:rules    # a Firestore-szabályok az emulátorban, Java 21 kell hozzá (tools/rules-check.mjs)
 node tools/check-n3.mjs # az N3 kérdésbank szabályai (az npm test is futtatja); --feladatlap: a kérdések kulcs nélkül
+npm run admin:check    # a feladatnyilvántartás, és hogy minden commitnak van feladata (tools/admin-check.mjs)
+npm run release:guard  # a kiadás jelöltje: spanyol, fejlesztői eszköz és zárolt fájl nem lehet benne (tools/release-guard.mjs)
 ```
+
+**Minden commit üzenetében kell egy `Feladat: LL-042` alakú sor** (2026-12-25-től), és a feladatnak szerepelnie kell az
+`admin/data/tasks.json`-ban. A fejlesztői központ leírása: [FEJLESZTOI-KOZPONT.md](FEJLESZTOI-KOZPONT.md).
 
 A biztonsági próbák, a leletek és az új funkciókra vonatkozó szabályok: [BIZTONSAG.md](BIZTONSAG.md).
 
@@ -285,6 +290,7 @@ ide is kerüljön egy lépés.
 | `js/app/auth-ui.js` (V13.174) | A fiókgomb felirata: `accountLabel(signedIn, status)` („Profil és beállítások”, „…, nincs bejelentkezve”, „…, bejelentkezve”, utána a szinkron állapota: mentésre vár, szinkronizál, szinkronizálva, hiba a szinkronizálás során). A `lexi:authChanged` és a `lexi:syncStatus` esemény frissíti (`aria-label`); csak ismert állapot kerülhet bele, bejelentkezés-váltáskor törlődik, kijelentkezve nem számít |
 | `js/stats/grammar-stats.js` | V13.146: a japán Statisztika „Nyelvtan és ragozás” kártyája (`#grammar-stats-card`; spanyolul a tartalmát a `js/spanish/stats.js` adja, más módban rejtve). A japán adatai a `grammarStatsSummary()` (features/grammar-practice.js: gyűjteményenként gyakorolható, begyakorolt, helyes, hibás; a legtöbbet rontott szerkezetek) és a `conjStatsSummary()` (conj/practice.js: begyakorolt alakok, `totals` csoportonként, a legtöbbet rontott ragozások). A „Gyakorlás ezekkel” a `practiceGrammarIds()` / `practiceConjIds()` körét indítja `origin: 'stats'`-szal |
 | `js/features/grammar-screen.js` | V13.134: a Nyelvtan képernyő (`#screen-grammar`, a Gyakorlás alatt): N3 / Dekiru fül (`practiceOptions.grammarTab`), a sorok az olvasót nyitják; az eseményre frissül a lista és a Gyakorlás fül sora |
+| `admin/`, `tools/admin-*.mjs`, `tools/release-guard.mjs` | A fejlesztői központ (csak a fejlesztői ágon): feladatnyilvántartás (`admin/data/`), felület (`npm run admin`, `http://localhost:5610`), ellenőrző, kiadási őr, telefonos pillanatkép. Az app nem hivatkozik rá, és nem kerülhet a `main`-re, mert a GitHub Pages kiszolgálná. Leírás: `docs/FEJLESZTOI-KOZPONT.md` |
 | `tools/` | fejlesztői eszközök, az app nem tölti be őket: KanjiVG feldolgozás, demó, a README képei, az azonos kanájú szavak listája (`homographs.mjs`, lásd lent), V13.167: az offline ellenőrzés (`offline-check.mjs`, lásd fent) |
 
 ### Nyelvek, módok és adatcsoportok (V13.178)
@@ -1257,3 +1263,6 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
 - **`tests/review-reverse-day.test.js`** (V13.178) – a fordított kártya legkorábban másnap; az eredeti ütemezése változatlan.
 - **`tests/cloud-sync.test.js`** – a valódi `firebase-sync.js` a teljes appal, memóriabeli Firestore-ral
   (`tests/fakes/`; a `vitest.config.js` a Firebase CDN importokat ezekre cseréli).
+- **`tests/admin/*.test.js`** – a fejlesztői központ. `derive`: kiadási állapot, készültség, figyelmeztetések; `guard`: a kiadási
+  őr három rétege; `data`: a valódi nyilvántartás hibátlan, és 21 szándékosan elrontott adat mindegyikét a várt hiba jelzi;
+  `surface`: az Áttekintés, a helyi szerver határai, a telefonos pillanatkép, és hogy a tanulói app nem hivatkozik a központra.

@@ -1,0 +1,2053 @@
+[
+  {
+    "id": "LL-001",
+    "type": "tananyag",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "V13.178 pilot: öt új olvasmány",
+    "why": "Új műfajú szövegek (levél, párbeszéd, hirdetmény, napló) négy minőségi kapuval.",
+    "status": "felretett",
+    "priority": "kozepes",
+    "release": "kulon-dontes",
+    "milestone": null,
+    "dependsOn": [],
+    "opened": "2026-12-17",
+    "closed": null,
+    "subtasks": [
+      {
+        "title": "Az öt szöveg és a kiegészítő rétegük",
+        "done": true
+      },
+      {
+        "title": "1. kapu: technikai ellenőrzés",
+        "done": true
+      },
+      {
+        "title": "2. kapu: anyanyelvi lektorálás",
+        "done": false
+      },
+      {
+        "title": "3. kapu: tanulói próba",
+        "done": false
+      },
+      {
+        "title": "4. kapu: végleges tartalmi jóváhagyás",
+        "done": false
+      }
+    ],
+    "commits": [
+      "27423fe",
+      "609a56e",
+      "3468b69",
+      "a55f542"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "a55f542"
+      }
+    ],
+    "docs": [
+      "pilot-v178/allapot.md"
+    ],
+    "limits": [
+      "A lektorálás 2026-12-22 óta szünetel, a kapuk nincsenek lezárva.",
+      "A fájlok külön döntésig minden kiadási jelöltből ki vannak zárva."
+    ]
+  },
+  {
+    "id": "LL-002",
+    "type": "fejlesztes",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "Olvasó: új műfajok, szövegközi kérdések, félbehagyott próbálkozás",
+    "why": "A hosszabb szövegekhez olvasás közbeni kérdés és folytatható szövegértés kellett.",
+    "status": "kesz",
+    "priority": "kozepes",
+    "release": "kiadhato",
+    "milestone": "olvasmanyok-2",
+    "dependsOn": [],
+    "opened": "2026-12-17",
+    "closed": "2026-12-17",
+    "subtasks": [
+      {
+        "title": "A szövegbuild új műfajai és szabályai",
+        "done": true
+      },
+      {
+        "title": "Szövegközi kérdések és a kapcsolójuk",
+        "done": true
+      },
+      {
+        "title": "Félbehagyott próbálkozás folytatása",
+        "done": true
+      },
+      {
+        "title": "Próba élő szövegen, böngészőben és offline",
+        "done": true
+      }
+    ],
+    "commits": [
+      "016bccd",
+      "c80afa6",
+      "bcb69af"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "bcb69af"
+      }
+    ],
+    "docs": [],
+    "limits": []
+  },
+  {
+    "id": "LL-003",
+    "type": "hiba",
+    "project": "kozos",
+    "affects": [
+      "japan",
+      "angol"
+    ],
+    "title": "Service worker: magától újratöltő app, hibás offline indulás",
+    "why": "Az első telepítés után az app magától újratöltött, és kapcsolat nélkül nem indult el.",
+    "status": "kesz",
+    "priority": "magas",
+    "release": "kiadhato",
+    "milestone": "alap",
+    "dependsOn": [],
+    "opened": "2026-12-18",
+    "closed": "2026-12-18",
+    "subtasks": [
+      {
+        "title": "Az első átvétel csendes",
+        "done": true
+      },
+      {
+        "title": "Frissítés csak értesítővel, mentés után",
+        "done": true
+      },
+      {
+        "title": "Offline indulás az előtöltött fájlokból",
+        "done": true
+      }
+    ],
+    "commits": [
+      "9594451"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "9594451"
+      }
+    ],
+    "docs": [],
+    "limits": []
+  },
+  {
+    "id": "LL-004",
+    "type": "hiba",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "Olvasmányok: a 今 és a 日 hibás jelentése",
+    "why": "A szólap a kana alapján keresett, ezért három régi szövegben, öt helyen más szó jelentése jelent meg.",
+    "status": "kesz",
+    "priority": "kozepes",
+    "release": "kiadhato",
+    "milestone": "olvasmanyok-2",
+    "dependsOn": [],
+    "opened": "2026-12-17",
+    "closed": "2026-12-22",
+    "subtasks": [
+      {
+        "title": "Szómagyarázat az öt helyen",
+        "done": true
+      },
+      {
+        "title": "A mentett eredmények érvényesek maradnak",
+        "done": true
+      }
+    ],
+    "commits": [
+      "f5dc71d"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "f5dc71d"
+      }
+    ],
+    "docs": [],
+    "limits": []
+  },
+  {
+    "id": "LL-005",
+    "type": "fejlesztes",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "Kana kör telefonon",
+    "why": "A válaszgombok aprók voltak, és a sorozat száma a válasz előtt is látszott.",
+    "status": "kesz",
+    "priority": "kozepes",
+    "release": "kiadhato",
+    "milestone": null,
+    "dependsOn": [],
+    "opened": "2026-12-22",
+    "closed": "2026-12-22",
+    "subtasks": [
+      {
+        "title": "A négy válaszgomb kitölti az alsó részt",
+        "done": true
+      },
+      {
+        "title": "A sorozat csak a válasz után látszik",
+        "done": true
+      }
+    ],
+    "commits": [
+      "9b87b01"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "9b87b01"
+      }
+    ],
+    "docs": [],
+    "limits": []
+  },
+  {
+    "id": "LL-006",
+    "type": "hiba",
+    "project": "kozos",
+    "affects": [
+      "japan",
+      "angol"
+    ],
+    "title": "Szinkron: a friss ismétlés nem vész el",
+    "why": "Két eszköz, két ablak vagy gyors bezárás mellett a régebbi állapot felülírhatta a frisset.",
+    "status": "kesz",
+    "priority": "magas",
+    "release": "kiadhato",
+    "milestone": "alap",
+    "dependsOn": [],
+    "opened": "2026-12-22",
+    "closed": "2026-12-22",
+    "subtasks": [
+      {
+        "title": "Háromutas összefésülés szavanként és kártyánként",
+        "done": true
+      },
+      {
+        "title": "Feltöltés tranzakcióban, újrapróbával",
+        "done": true
+      },
+      {
+        "title": "Két ablak nem írja felül egymást",
+        "done": true
+      },
+      {
+        "title": "Fordított kártya legkorábban másnap",
+        "done": true
+      }
+    ],
+    "commits": [
+      "cb20c5a"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "cb20c5a"
+      },
+      {
+        "source": "kezi",
+        "name": "Valódi Google-fiókos próba két eszközön",
+        "date": "2026-12-22",
+        "result": "36 / 36",
+        "commit": "a90e908"
+      }
+    ],
+    "docs": [],
+    "limits": []
+  },
+  {
+    "id": "LL-007",
+    "type": "fejlesztes",
+    "project": "kozos",
+    "affects": [
+      "japan",
+      "angol"
+    ],
+    "title": "Fiókonként külön helyi haladás",
+    "why": "Közös eszközön két felhasználó haladása keveredhetett.",
+    "status": "kesz",
+    "priority": "magas",
+    "release": "kiadhato",
+    "milestone": "alap",
+    "dependsOn": [
+      "LL-006"
+    ],
+    "opened": "2026-12-22",
+    "closed": "2026-12-22",
+    "subtasks": [
+      {
+        "title": "Minden fióknak saját tára van",
+        "done": true
+      },
+      {
+        "title": "A vendég haladása csak kérdés után kerül fiókhoz",
+        "done": true
+      },
+      {
+        "title": "A „Tudom” állapot is szinkronizálódik",
+        "done": true
+      },
+      {
+        "title": "A visszaállító lap a nyitott fiókkal dolgozik",
+        "done": true
+      }
+    ],
+    "commits": [
+      "046c78f",
+      "a90e908"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "a90e908"
+      },
+      {
+        "source": "kezi",
+        "name": "Valódi Google-fiókos próba két eszközön",
+        "date": "2026-12-22",
+        "result": "36 / 36",
+        "commit": "a90e908"
+      }
+    ],
+    "docs": [],
+    "limits": []
+  },
+  {
+    "id": "LL-008",
+    "type": "hiba",
+    "project": "kozos",
+    "affects": [
+      "japan",
+      "angol"
+    ],
+    "title": "Google fiókválasztó belépéskor",
+    "why": "Egyetlen bejelentkezett Google-fióknál nem lehetett másik fiókot választani.",
+    "status": "kesz",
+    "priority": "kozepes",
+    "release": "kiadhato",
+    "milestone": "alap",
+    "dependsOn": [],
+    "opened": "2026-12-22",
+    "closed": "2026-12-22",
+    "subtasks": [
+      {
+        "title": "A Google mindig megkérdezi a fiókot",
+        "done": true
+      }
+    ],
+    "commits": [
+      "0e9cdcf"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "0e9cdcf"
+      },
+      {
+        "source": "kezi",
+        "name": "Valódi Google-fiókos próba",
+        "date": "2026-12-22",
+        "result": "sikeres",
+        "commit": "0e9cdcf"
+      }
+    ],
+    "docs": [],
+    "limits": []
+  },
+  {
+    "id": "LL-009",
+    "type": "fejlesztes",
+    "project": "kozos",
+    "affects": [
+      "japan",
+      "angol"
+    ],
+    "title": "Vendég és fiók összevonása számvesztés nélkül",
+    "why": "Összevonáskor a szavankénti találatok és a vendég jelölései elvesztek.",
+    "status": "kesz",
+    "priority": "magas",
+    "release": "kiadhato",
+    "milestone": "alap",
+    "dependsOn": [
+      "LL-007"
+    ],
+    "opened": "2026-12-22",
+    "closed": "2026-12-22",
+    "subtasks": [
+      {
+        "title": "A szavankénti találatok összeadódnak",
+        "done": true
+      },
+      {
+        "title": "A félbeszakadt összevonás nem számol kétszer",
+        "done": true
+      },
+      {
+        "title": "A csillagok és zászlók átkerülnek",
+        "done": true
+      }
+    ],
+    "commits": [
+      "981697a",
+      "4adbfbf"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "4adbfbf"
+      }
+    ],
+    "docs": [],
+    "limits": [
+      "Csak teszt-felhővel ellenőrizve, valódi Google-fiókkal nem."
+    ]
+  },
+  {
+    "id": "LL-010",
+    "type": "fejlesztes",
+    "project": "kozos",
+    "affects": [
+      "japan",
+      "angol"
+    ],
+    "title": "Biztonsági audit és az igazolt hibák javítása",
+    "why": "Kiadás előtt a mentésfájlok, a szövegbeillesztés és a felhőszabályok ellenőrzése.",
+    "status": "kesz",
+    "priority": "magas",
+    "release": "kiadhato",
+    "milestone": "alap",
+    "dependsOn": [],
+    "opened": "2026-12-22",
+    "closed": "2026-12-22",
+    "subtasks": [
+      {
+        "title": "Mentésfájl ellenőrzése betöltés előtt",
+        "done": true
+      },
+      {
+        "title": "Kártékony szöveg nem futtathat kódot",
+        "done": true
+      },
+      {
+        "title": "Állandó biztonsági és szabálypróbák a CI-ben",
+        "done": true
+      }
+    ],
+    "commits": [
+      "0347231",
+      "c3571f3"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "c3571f3"
+      }
+    ],
+    "docs": [
+      "docs/BIZTONSAG.md"
+    ],
+    "limits": []
+  },
+  {
+    "id": "LL-011",
+    "type": "terv",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "N3 próbavizsga, V1: specifikáció és adat-audit",
+    "why": "A vizsga szerkezete, a meglévő adatok és a hiányzó tananyag felmérése.",
+    "status": "kesz",
+    "priority": "kozepes",
+    "release": "csak-leiras",
+    "milestone": "n3-probavizsga",
+    "dependsOn": [],
+    "opened": "2026-12-22",
+    "closed": "2026-12-22",
+    "subtasks": [
+      {
+        "title": "Szerkezet: 3 rész, 17 feladattípus, 102 kérdés",
+        "done": true
+      },
+      {
+        "title": "Lefedettségi táblázat",
+        "done": true
+      },
+      {
+        "title": "Minőségi kapu és elfogadási tesztek",
+        "done": true
+      }
+    ],
+    "commits": [
+      "4484277",
+      "ab18806",
+      "65af3ee"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "65af3ee"
+      }
+    ],
+    "docs": [
+      "docs/N3-PROBAVIZSGA.md"
+    ],
+    "limits": [
+      "A hallásfeladatok válaszszáma hivatalos forrásból még nincs megerősítve."
+    ]
+  },
+  {
+    "id": "LL-012",
+    "type": "hiba",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "Dolgozatok: négy hiba a folytatásban és az eredményben",
+    "why": "A félbehagyott dolgozat szöveg nélkül folytatódhatott, felülíródhatott, vagy elveszett az eredménye.",
+    "status": "kesz",
+    "priority": "magas",
+    "release": "kiadhato",
+    "milestone": null,
+    "dependsOn": [],
+    "opened": "2026-12-22",
+    "closed": "2026-12-22",
+    "subtasks": [
+      {
+        "title": "A Folytatom megvárja a szövegeket",
+        "done": true
+      },
+      {
+        "title": "Dolgozatonként külön mentés",
+        "done": true
+      },
+      {
+        "title": "A kitöltések időrendben",
+        "done": true
+      },
+      {
+        "title": "Az utolsó magyarázatnál kilépve megmarad az eredmény",
+        "done": true
+      }
+    ],
+    "commits": [
+      "72e0502",
+      "a4a835a"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "65af3ee"
+      }
+    ],
+    "docs": [],
+    "limits": []
+  },
+  {
+    "id": "LL-013",
+    "type": "tananyag",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "N3 próbavizsga, V2/A: 35 szókincskérdés",
+    "why": "Az első öt feladattípus kérdései gépi ellenőrzővel.",
+    "status": "kesz",
+    "priority": "kozepes",
+    "release": "kiadhato",
+    "milestone": "n3-probavizsga",
+    "dependsOn": [
+      "LL-011"
+    ],
+    "opened": "2026-12-22",
+    "closed": "2026-12-22",
+    "subtasks": [
+      {
+        "title": "35 kérdés fordítással és indoklással",
+        "done": true
+      },
+      {
+        "title": "Gépi ellenőrző elrontott mintákkal",
+        "done": true
+      },
+      {
+        "title": "Átnézési jegyzőkönyv",
+        "done": true
+      }
+    ],
+    "commits": [
+      "77094ae"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "77094ae"
+      }
+    ],
+    "docs": [
+      "docs/N3-ATNEZES-A.md"
+    ],
+    "limits": [
+      "Lektorálatlan: anyanyelvi lektor nem nézte át.",
+      "Az app még nem tölti be a kérdésbankot (V3)."
+    ]
+  },
+  {
+    "id": "LL-014",
+    "type": "tananyag",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "N3 próbavizsga, V2/B: 23 nyelvtani kérdés",
+    "why": "A három nyelvtani feladattípus kérdései.",
+    "status": "kesz",
+    "priority": "kozepes",
+    "release": "kiadhato",
+    "milestone": "n3-probavizsga",
+    "dependsOn": [
+      "LL-013"
+    ],
+    "opened": "2026-12-22",
+    "closed": "2026-12-23",
+    "subtasks": [
+      {
+        "title": "23 kérdés fordítással és indoklással",
+        "done": true
+      },
+      {
+        "title": "Szerkezetek szintje két forrásból",
+        "done": true
+      },
+      {
+        "title": "Átnézési jegyzőkönyv",
+        "done": true
+      }
+    ],
+    "commits": [
+      "6ee9845"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "6ee9845"
+      }
+    ],
+    "docs": [
+      "docs/N3-ATNEZES-B.md"
+    ],
+    "limits": [
+      "Lektorálatlan: anyanyelvi lektor nem nézte át.",
+      "Az app még nem tölti be a kérdésbankot (V3)."
+    ]
+  },
+  {
+    "id": "LL-015",
+    "type": "tananyag",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "N3 próbavizsga, V2/C: 16 olvasási kérdés",
+    "why": "Nyolc szöveg a négy olvasási feladattípushoz.",
+    "status": "kesz",
+    "priority": "kozepes",
+    "release": "kiadhato",
+    "milestone": "n3-probavizsga",
+    "dependsOn": [
+      "LL-014"
+    ],
+    "opened": "2026-12-23",
+    "closed": "2026-12-23",
+    "subtasks": [
+      {
+        "title": "Nyolc szöveg és 16 kérdés",
+        "done": true
+      },
+      {
+        "title": "A bizonyíték helye kérdésenként",
+        "done": true
+      },
+      {
+        "title": "Átnézési jegyzőkönyv",
+        "done": true
+      }
+    ],
+    "commits": [
+      "5be0d47"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "5be0d47"
+      }
+    ],
+    "docs": [
+      "docs/N3-ATNEZES-C.md"
+    ],
+    "limits": [
+      "Lektorálatlan: anyanyelvi lektor nem nézte át.",
+      "Az app még nem tölti be a kérdésbankot (V3)."
+    ]
+  },
+  {
+    "id": "LL-016",
+    "type": "terv",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "Olvasmányok 2.0: audit, tartalmi terv, specifikáció",
+    "why": "A hat szöveges könyvtár bővítése 18-ra, személyes szókincsfedettséggel.",
+    "status": "kesz",
+    "priority": "kozepes",
+    "release": "csak-leiras",
+    "milestone": "olvasmanyok-2",
+    "dependsOn": [],
+    "opened": "2026-12-23",
+    "closed": "2026-12-23",
+    "subtasks": [
+      {
+        "title": "A modul és az adatok auditja",
+        "done": true
+      },
+      {
+        "title": "A 12 új szöveg terve",
+        "done": true
+      },
+      {
+        "title": "A fedettség szabályai próbaszámítással",
+        "done": true
+      }
+    ],
+    "commits": [
+      "bf5b564"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "bf5b564"
+      }
+    ],
+    "docs": [
+      "docs/OLVASMANYOK-2.md"
+    ],
+    "limits": []
+  },
+  {
+    "id": "LL-017",
+    "type": "fejlesztes",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "Olvasmányok 2.0: szövegellenőrző és szókincsfedettség",
+    "why": "Az új szövegekhez szigorúbb gépi ellenőrzés és megbízható szó–szókártya kapcsolat kellett.",
+    "status": "kesz",
+    "priority": "kozepes",
+    "release": "kiadhato",
+    "milestone": "olvasmanyok-2",
+    "dependsOn": [
+      "LL-016"
+    ],
+    "opened": "2026-12-23",
+    "closed": "2026-12-23",
+    "subtasks": [
+      {
+        "title": "Új szövegformátum ellenőrzővel",
+        "done": true
+      },
+      {
+        "title": "A szó és a szókártya összekötése",
+        "done": true
+      },
+      {
+        "title": "A ragozott alakok egy szónak számítanak",
+        "done": true
+      },
+      {
+        "title": "N3-as szabályok és állandó furigana",
+        "done": true
+      }
+    ],
+    "commits": [
+      "dd9b0d3",
+      "11b1380",
+      "7400483"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "7400483"
+      }
+    ],
+    "docs": [
+      "docs/SZOTARBOVITES.md"
+    ],
+    "limits": []
+  },
+  {
+    "id": "LL-018",
+    "type": "tananyag",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "Olvasmányok 2.0: három N5-ös szöveg",
+    "why": "Egy napom, Japán konbinijei, Hétvégén a tengerhez.",
+    "status": "kesz",
+    "priority": "kozepes",
+    "release": "kiadhato",
+    "milestone": "olvasmanyok-2",
+    "dependsOn": [
+      "LL-017"
+    ],
+    "opened": "2026-12-23",
+    "closed": "2026-12-24",
+    "subtasks": [
+      {
+        "title": "A három szöveg teljes csomaggal",
+        "done": true
+      },
+      {
+        "title": "Válaszhossz és két vitatott állítás javítása",
+        "done": true
+      },
+      {
+        "title": "Két pontosítás az átnézés után",
+        "done": true
+      },
+      {
+        "title": "A szövegek a könyvtárban",
+        "done": true
+      }
+    ],
+    "commits": [
+      "03566cf",
+      "52771a1",
+      "65b782d",
+      "4887f9e",
+      "c6d69a8",
+      "809c0e3",
+      "b9f65eb"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "b9f65eb"
+      }
+    ],
+    "docs": [
+      "docs/OLVASMANYOK-ATNEZES-N5.md",
+      "docs/OLVASMANYOK-N5-JAVITAS.md"
+    ],
+    "limits": [
+      "Lektorálatlan: anyanyelvi lektor nem nézte át."
+    ]
+  },
+  {
+    "id": "LL-019",
+    "type": "hiba",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "Ragozás: a かわいい hibás alakjai",
+    "why": "A gyakorló a helyes かわいくない alakot hibásnak vette.",
+    "status": "kesz",
+    "priority": "magas",
+    "release": "kiadhato",
+    "milestone": null,
+    "dependsOn": [],
+    "opened": "2026-12-23",
+    "closed": "2026-12-23",
+    "subtasks": [
+      {
+        "title": "A kivétel csak az いい-ből képzett szavakra",
+        "done": true
+      },
+      {
+        "title": "Minden いい végű melléknévről kézi döntés",
+        "done": true
+      }
+    ],
+    "commits": [
+      "dce6469"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "dce6469"
+      }
+    ],
+    "docs": [],
+    "limits": []
+  },
+  {
+    "id": "LL-020",
+    "type": "tananyag",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "Olvasmányok 2.0: három N4-es szöveg",
+    "why": "Az első diákmunkám, Étkezés Japánban, Egy elrontott utazás.",
+    "status": "kesz",
+    "priority": "kozepes",
+    "release": "kiadhato",
+    "milestone": "olvasmanyok-2",
+    "dependsOn": [
+      "LL-017"
+    ],
+    "opened": "2026-12-23",
+    "closed": "2026-12-23",
+    "subtasks": [
+      {
+        "title": "A három szöveg teljes csomaggal",
+        "done": true
+      },
+      {
+        "title": "Négy kért pontosítás",
+        "done": true
+      }
+    ],
+    "commits": [
+      "01d516f",
+      "616f5ad"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "616f5ad"
+      }
+    ],
+    "docs": [
+      "docs/OLVASMANYOK-ATNEZES-N4.md"
+    ],
+    "limits": [
+      "Lektorálatlan: anyanyelvi lektor nem nézte át."
+    ]
+  },
+  {
+    "id": "LL-021",
+    "type": "tananyag",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "Olvasmányok 2.0: hat N3-as szöveg",
+    "why": "Munkakultúra, közösségi média, vidéki városok, turizmus, MI, egy apró döntés.",
+    "status": "kesz",
+    "priority": "kozepes",
+    "release": "kiadhato",
+    "milestone": "olvasmanyok-2",
+    "dependsOn": [
+      "LL-017"
+    ],
+    "opened": "2026-12-23",
+    "closed": "2026-12-23",
+    "subtasks": [
+      {
+        "title": "A hat szöveg teljes csomaggal",
+        "done": true
+      },
+      {
+        "title": "A 12 új szöveg összesített auditja",
+        "done": true
+      },
+      {
+        "title": "A szólap-próba szövegenként",
+        "done": true
+      }
+    ],
+    "commits": [
+      "6442bd7",
+      "8f3ab52",
+      "8560ce7"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "3a9c6e3"
+      }
+    ],
+    "docs": [
+      "docs/OLVASMANYOK-ATNEZES-N3.md",
+      "docs/OLVASMANYOK-AUDIT.md"
+    ],
+    "limits": [
+      "Lektorálatlan: anyanyelvi lektor nem nézte át."
+    ]
+  },
+  {
+    "id": "LL-022",
+    "type": "fejlesztes",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "Olvasmányok 2.0: tanulói integráció",
+    "why": "Az új szövegek és a szókincsfedettség megjelenítése az appban.",
+    "status": "kesz",
+    "priority": "kozepes",
+    "release": "kiadhato",
+    "milestone": "olvasmanyok-2",
+    "dependsOn": [
+      "LL-020",
+      "LL-021"
+    ],
+    "opened": "2026-12-23",
+    "closed": "2026-12-24",
+    "subtasks": [
+      {
+        "title": "Technikai terv",
+        "done": true
+      },
+      {
+        "title": "Közös japán szövegmegjelenítés",
+        "done": true
+      },
+      {
+        "title": "Állandó furigana és válaszmagyarázat",
+        "done": true
+      },
+      {
+        "title": "Szólista és személyes fedettség",
+        "done": true
+      },
+      {
+        "title": "Könyvtár szintcsoportokkal",
+        "done": true
+      },
+      {
+        "title": "Az olvasó fejléce",
+        "done": true
+      },
+      {
+        "title": "A kilenc N4-es és N3-as szöveg bekötése",
+        "done": true
+      }
+    ],
+    "commits": [
+      "3a9c6e3",
+      "3806122",
+      "ad9103b",
+      "cc5c9cc",
+      "831e143",
+      "a9649af",
+      "fe75565"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "fe75565"
+      }
+    ],
+    "docs": [
+      "docs/OLVASMANYOK-INTEGRACIO.md"
+    ],
+    "limits": []
+  },
+  {
+    "id": "LL-023",
+    "type": "terv",
+    "project": "spanyol",
+    "affects": [
+      "spanyol"
+    ],
+    "title": "Spanyol 0. fázis: audit, tanterv, specifikáció",
+    "why": "Az A1–A2 tanulási rendszer terve, saját adatokkal, a japán rendszer átalakítása nélkül.",
+    "status": "kesz",
+    "priority": "kozepes",
+    "release": "kizart",
+    "milestone": "spanyol-a1a2",
+    "dependsOn": [],
+    "opened": "2026-12-24",
+    "closed": "2026-12-24",
+    "subtasks": [
+      {
+        "title": "Technikai audit és négy tárolási kísérlet",
+        "done": true
+      },
+      {
+        "title": "16 hetes, 96 leckés tanterv",
+        "done": true
+      },
+      {
+        "title": "A D1–D7 döntések",
+        "done": true
+      },
+      {
+        "title": "A nyelvtani szintek a Cervantes oldalain ellenőrizve",
+        "done": true
+      }
+    ],
+    "commits": [
+      "292c7fd",
+      "0b870fd",
+      "0471291",
+      "321f6b7",
+      "8cc9567"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "4c05d44"
+      }
+    ],
+    "docs": [
+      "docs/SPANYOL-AUDIT.md",
+      "docs/SPANYOL-TANTERV.md",
+      "docs/SPANYOL-SPECIFIKACIO.md"
+    ],
+    "limits": []
+  },
+  {
+    "id": "LL-024",
+    "type": "teszt",
+    "project": "kozos",
+    "affects": [
+      "japan",
+      "angol"
+    ],
+    "title": "A mentett és a felhőadatok formátumának őre",
+    "why": "A tároló átalakítása közben egyetlen mentett kulcs vagy mező sem változhat.",
+    "status": "kesz",
+    "priority": "kozepes",
+    "release": "kiadhato",
+    "milestone": "alap",
+    "dependsOn": [],
+    "opened": "2026-12-24",
+    "closed": "2026-12-24",
+    "subtasks": [
+      {
+        "title": "Egy teljes életút minden mentett adata rögzítve",
+        "done": true
+      },
+      {
+        "title": "A legrégebbi, egy kulcsos formátum is",
+        "done": true
+      }
+    ],
+    "commits": [
+      "2b2c6dc"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "321f6b7"
+      }
+    ],
+    "docs": [],
+    "limits": []
+  },
+  {
+    "id": "LL-025",
+    "type": "fejlesztes",
+    "project": "spanyol",
+    "affects": [
+      "spanyol"
+    ],
+    "title": "Spanyol 1a fázis: közös nyelvi és módleírás",
+    "why": "Az „ami nem angol, az japán” elágazások helyett kimondott nyelvi leírás.",
+    "status": "kesz",
+    "priority": "kozepes",
+    "release": "kizart",
+    "milestone": "spanyol-a1a2",
+    "dependsOn": [
+      "LL-023"
+    ],
+    "opened": "2026-12-24",
+    "closed": "2026-12-24",
+    "subtasks": [
+      {
+        "title": "Egyetlen központi módregiszter",
+        "done": true
+      },
+      {
+        "title": "A tároló és a felhő adatcsoportonként",
+        "done": true
+      }
+    ],
+    "commits": [
+      "e130e64"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "321f6b7"
+      }
+    ],
+    "docs": [],
+    "limits": [
+      "Közös fájlokat módosít, de spanyol szó nincs benne: a kiadási őr csak a nyilvántartásból ismeri fel."
+    ]
+  },
+  {
+    "id": "LL-026",
+    "type": "hiba",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "Kana és Olvasmányok: az „Új szó” hamis sikert írt ki",
+    "why": "Ezeknek a területeknek nincs szótáruk, a felvett szó elveszett.",
+    "status": "kesz",
+    "priority": "kozepes",
+    "release": "kiadhato",
+    "milestone": null,
+    "dependsOn": [],
+    "opened": "2026-12-24",
+    "closed": "2026-12-24",
+    "subtasks": [
+      {
+        "title": "Érthető üzenet a mentés helyett",
+        "done": true
+      },
+      {
+        "title": "Az importálásnál is",
+        "done": true
+      }
+    ],
+    "commits": [
+      "4c05d44"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "4c05d44"
+      }
+    ],
+    "docs": [],
+    "limits": []
+  },
+  {
+    "id": "LL-027",
+    "type": "fejlesztes",
+    "project": "spanyol",
+    "affects": [
+      "spanyol"
+    ],
+    "title": "Spanyol 1b fázis: saját adatcsoport, rejtve",
+    "why": "A spanyol haladás saját helyi kulcsokban és saját felhőjegyzékben él.",
+    "status": "kesz",
+    "priority": "kozepes",
+    "release": "kizart",
+    "milestone": "spanyol-a1a2",
+    "dependsOn": [
+      "LL-025"
+    ],
+    "opened": "2026-12-24",
+    "closed": "2026-12-24",
+    "subtasks": [
+      {
+        "title": "Saját helyi kulcsok és felhőjegyzék",
+        "done": true
+      },
+      {
+        "title": "Fiókváltás, mentésfájl, visszaállító lap",
+        "done": true
+      },
+      {
+        "title": "Vegyes verziójú eszközök próbája",
+        "done": true
+      }
+    ],
+    "commits": [
+      "5a12b38",
+      "5e83e99",
+      "da24d27"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "da24d27"
+      }
+    ],
+    "docs": [
+      "docs/SPANYOL-SPECIFIKACIO.md"
+    ],
+    "limits": [
+      "Csak teszt-felhővel ellenőrizve, valódi Google-fiókkal nem."
+    ]
+  },
+  {
+    "id": "LL-028",
+    "type": "fejlesztes",
+    "project": "spanyol",
+    "affects": [
+      "spanyol"
+    ],
+    "title": "Spanyol 2. fázis: szókincs és ismétlés",
+    "why": "Az első két hét 144 szava válaszellenőrzéssel, hanggal és fordított kártyákkal.",
+    "status": "kesz",
+    "priority": "kozepes",
+    "release": "kizart",
+    "milestone": "spanyol-a1a2",
+    "dependsOn": [
+      "LL-027"
+    ],
+    "opened": "2026-12-24",
+    "closed": "2026-12-24",
+    "subtasks": [
+      {
+        "title": "Válaszellenőrzés és es-ES hang",
+        "done": true
+      },
+      {
+        "title": "144 szó gépi ellenőrzővel",
+        "done": true
+      },
+      {
+        "title": "A szavak az appban",
+        "done": true
+      },
+      {
+        "title": "Fordított kártyák, napi 8",
+        "done": true
+      },
+      {
+        "title": "Végigjátszás két eszközön",
+        "done": true
+      }
+    ],
+    "commits": [
+      "40e4ea4",
+      "2099c9e",
+      "c81e754",
+      "aeca7ab",
+      "72373be"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "72373be"
+      }
+    ],
+    "docs": [
+      "docs/SPANYOL-ATNEZES-SZAVAK.md"
+    ],
+    "limits": [
+      "Csak teszt-felhővel ellenőrizve, valódi Google-fiókkal nem."
+    ]
+  },
+  {
+    "id": "LL-029",
+    "type": "fejlesztes",
+    "project": "spanyol",
+    "affects": [
+      "spanyol"
+    ],
+    "title": "Spanyol 3. fázis: nyelvtan és ragozó",
+    "why": "Nyelvtani magyarázatok, mondatos gyakorlás és igeragozás az 1–12. leckéhez.",
+    "status": "kesz",
+    "priority": "kozepes",
+    "release": "kizart",
+    "milestone": "spanyol-a1a2",
+    "dependsOn": [
+      "LL-028"
+    ],
+    "opened": "2026-12-24",
+    "closed": "2026-12-24",
+    "subtasks": [
+      {
+        "title": "Ragozómotor kézzel átnézett alaklistával",
+        "done": true
+      },
+      {
+        "title": "12 magyarázat és 139 feladat",
+        "done": true
+      },
+      {
+        "title": "Gyakorlómodulok az appban",
+        "done": true
+      },
+      {
+        "title": "Az első szinkron számai összeadódnak",
+        "done": true
+      },
+      {
+        "title": "Statisztika és két eszközös próba",
+        "done": true
+      }
+    ],
+    "commits": [
+      "e371399",
+      "05608ba",
+      "6698c14",
+      "7243895",
+      "660daac"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "660daac"
+      }
+    ],
+    "docs": [
+      "docs/SPANYOL-ATNEZES-NYELVTAN.md"
+    ],
+    "limits": [
+      "Csak teszt-felhővel ellenőrizve, valódi Google-fiókkal nem."
+    ]
+  },
+  {
+    "id": "HB-01",
+    "type": "hiba",
+    "project": "kozos",
+    "affects": [
+      "japan",
+      "angol",
+      "spanyol"
+    ],
+    "title": "Fordított kártya két eszközön",
+    "why": "Két eszköz külön osztotta ki a fordított kártyákat: az értékelt kártya elölről indulhatott, a napi 5-ből 10 lehetett.",
+    "status": "kesz",
+    "priority": "magas",
+    "release": "kiadhato",
+    "milestone": "alap",
+    "dependsOn": [],
+    "opened": "2026-12-24",
+    "closed": "2026-12-24",
+    "subtasks": [
+      {
+        "title": "Az értékelt kártyát nem írja felül értékeletlen",
+        "done": true
+      },
+      {
+        "title": "Két értékeletlenből a korábban kiosztott marad",
+        "done": true
+      },
+      {
+        "title": "A napi keret két eszközön együtt is a keret",
+        "done": true
+      },
+      {
+        "title": "Két napig offline eszköz próbája mindhárom nyelven",
+        "done": true
+      }
+    ],
+    "commits": [
+      "66ce608",
+      "d93afe9"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "d93afe9"
+      }
+    ],
+    "docs": [
+      "docs/hibajegyek/HB-01-forditott-kartya-ket-eszkozon.md"
+    ],
+    "limits": [
+      "Csak teszt-felhővel ellenőrizve, valódi Google-fiókkal nem."
+    ]
+  },
+  {
+    "id": "HB-02",
+    "type": "hiba",
+    "project": "kozos",
+    "affects": [
+      "japan",
+      "angol"
+    ],
+    "title": "Az elírástűrés egy másik szó jelentését is elfogadja",
+    "why": "Az „édesanya” az „édesapa” kérdésnél is jó válasznak számít.",
+    "status": "blokkolt",
+    "blocker": "Az elfogadási szabály csak külön engedéllyel változhat.",
+    "priority": "kozepes",
+    "release": "kiadhato",
+    "milestone": null,
+    "dependsOn": [],
+    "opened": "2026-12-24",
+    "closed": null,
+    "subtasks": [
+      {
+        "title": "A jelenség leírása és mérése",
+        "done": true
+      },
+      {
+        "title": "Döntés a szabályról",
+        "done": false
+      },
+      {
+        "title": "Javítás állandó teszttel",
+        "done": false
+      }
+    ],
+    "commits": [
+      "66ce608"
+    ],
+    "tests": [],
+    "docs": [
+      "docs/hibajegyek/HB-02-magyar-valasz-elfogadasa.md"
+    ],
+    "limits": []
+  },
+  {
+    "id": "LL-030",
+    "type": "tananyag",
+    "project": "spanyol",
+    "affects": [
+      "spanyol"
+    ],
+    "title": "Spanyol 4a fázis: próbahét",
+    "why": "Az 1. hét hat leckéje és ellenőrzője teljes formában, mielőtt a többi elkészül.",
+    "status": "tervezett",
+    "priority": "kozepes",
+    "release": "kizart",
+    "milestone": "spanyol-a1a2",
+    "dependsOn": [
+      "LL-029"
+    ],
+    "opened": "2026-12-24",
+    "closed": null,
+    "subtasks": [],
+    "commits": [],
+    "tests": [],
+    "docs": [],
+    "limits": [
+      "Külön engedéllyel kezdhető el."
+    ]
+  },
+  {
+    "id": "LL-031",
+    "type": "tananyag",
+    "project": "spanyol",
+    "affects": [
+      "spanyol"
+    ],
+    "title": "Spanyol 4b fázis: a többi hét",
+    "why": "A tanterv tananyaga adagonként.",
+    "status": "tervezett",
+    "priority": "kozepes",
+    "release": "kizart",
+    "milestone": "spanyol-a1a2",
+    "dependsOn": [
+      "LL-030"
+    ],
+    "opened": "2026-12-24",
+    "closed": null,
+    "subtasks": [],
+    "commits": [],
+    "tests": [],
+    "docs": [],
+    "limits": []
+  },
+  {
+    "id": "LL-032",
+    "type": "fejlesztes",
+    "project": "spanyol",
+    "affects": [
+      "spanyol"
+    ],
+    "title": "Spanyol 5. fázis: olvasás és hallás",
+    "why": "Két új modul; előtte döntés a hangról.",
+    "status": "tervezett",
+    "priority": "kozepes",
+    "release": "kizart",
+    "milestone": "spanyol-a1a2",
+    "dependsOn": [
+      "LL-030"
+    ],
+    "opened": "2026-12-24",
+    "closed": null,
+    "subtasks": [],
+    "commits": [],
+    "tests": [],
+    "docs": [],
+    "limits": []
+  },
+  {
+    "id": "LL-033",
+    "type": "fejlesztes",
+    "project": "spanyol",
+    "affects": [
+      "spanyol"
+    ],
+    "title": "Spanyol 6. fázis: beszéd és írás",
+    "why": "Felvétel a készüléken, minta, önértékelés, gépi pontozás nélkül.",
+    "status": "tervezett",
+    "priority": "kozepes",
+    "release": "kizart",
+    "milestone": "spanyol-a1a2",
+    "dependsOn": [
+      "LL-030"
+    ],
+    "opened": "2026-12-24",
+    "closed": null,
+    "subtasks": [],
+    "commits": [],
+    "tests": [],
+    "docs": [],
+    "limits": []
+  },
+  {
+    "id": "LL-034",
+    "type": "teszt",
+    "project": "spanyol",
+    "affects": [
+      "spanyol"
+    ],
+    "title": "Spanyol 7. fázis: zárás",
+    "why": "Mérföldkövek, A2 felmérő, teljes regresszió, valódi kétfiókos próba.",
+    "status": "tervezett",
+    "priority": "kozepes",
+    "release": "kizart",
+    "milestone": "spanyol-a1a2",
+    "dependsOn": [
+      "LL-031",
+      "LL-032",
+      "LL-033"
+    ],
+    "opened": "2026-12-24",
+    "closed": null,
+    "subtasks": [],
+    "commits": [],
+    "tests": [],
+    "docs": [],
+    "limits": []
+  },
+  {
+    "id": "LL-035",
+    "type": "tananyag",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "N3 próbavizsga, V2/D: hallás",
+    "why": "28 hallásfeladat a kérdésbankba.",
+    "status": "tervezett",
+    "priority": "kozepes",
+    "release": "kiadhato",
+    "milestone": "n3-probavizsga",
+    "dependsOn": [
+      "LL-015"
+    ],
+    "opened": "2026-12-22",
+    "closed": null,
+    "subtasks": [],
+    "commits": [],
+    "tests": [],
+    "docs": [],
+    "limits": [
+      "Előtte a hallásfeladatok hivatalos válaszszámát meg kell erősíteni."
+    ]
+  },
+  {
+    "id": "LL-036",
+    "type": "fejlesztes",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "N3 próbavizsga, V3: vizsgamotor",
+    "why": "A bank betöltése, összeállítás, három rész, mentés, folytatás, offline.",
+    "status": "tervezett",
+    "priority": "kozepes",
+    "release": "kiadhato",
+    "milestone": "n3-probavizsga",
+    "dependsOn": [
+      "LL-035"
+    ],
+    "opened": "2026-12-22",
+    "closed": null,
+    "subtasks": [],
+    "commits": [],
+    "tests": [],
+    "docs": [],
+    "limits": []
+  },
+  {
+    "id": "LL-037",
+    "type": "fejlesztes",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "N3 próbavizsga, V4: eredmény és felkészültség",
+    "why": "A területek számítása és a kitöltések szinkronja.",
+    "status": "tervezett",
+    "priority": "kozepes",
+    "release": "kiadhato",
+    "milestone": "n3-probavizsga",
+    "dependsOn": [
+      "LL-036"
+    ],
+    "opened": "2026-12-22",
+    "closed": null,
+    "subtasks": [],
+    "commits": [],
+    "tests": [],
+    "docs": [],
+    "limits": []
+  },
+  {
+    "id": "LL-038",
+    "type": "teszt",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "N3 próbavizsga, V5: teljes próba",
+    "why": "Végigírt vizsga mobilon és asztalon, teljes ellenőrzés.",
+    "status": "tervezett",
+    "priority": "kozepes",
+    "release": "kiadhato",
+    "milestone": "n3-probavizsga",
+    "dependsOn": [
+      "LL-037"
+    ],
+    "opened": "2026-12-22",
+    "closed": null,
+    "subtasks": [],
+    "commits": [],
+    "tests": [],
+    "docs": [],
+    "limits": []
+  },
+  {
+    "id": "LL-039",
+    "type": "tananyag",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "A コンビニ maradék fordításai",
+    "why": "Néhány helyen még a régi magyar megfelelő áll.",
+    "status": "felretett",
+    "priority": "alacsony",
+    "release": "kiadhato",
+    "milestone": null,
+    "dependsOn": [],
+    "opened": "2026-12-24",
+    "closed": null,
+    "subtasks": [],
+    "commits": [],
+    "tests": [],
+    "docs": [
+      "docs/OLVASMANYOK-ATNEZES-N5.md"
+    ],
+    "limits": [
+      "A felhasználó félretette."
+    ]
+  },
+  {
+    "id": "LL-040",
+    "type": "kiadas",
+    "project": "japan",
+    "affects": [
+      "japan",
+      "angol"
+    ],
+    "title": "Japán kiadás előkészítése és élesítése, V13.178",
+    "why": "Az elkészült japán és közös fejlesztések az éles appban, spanyol és pilot nélkül.",
+    "status": "folyamatban",
+    "priority": "magas",
+    "release": "kiadhato",
+    "milestone": "kiadas-13178",
+    "dependsOn": [],
+    "opened": "2026-12-24",
+    "closed": null,
+    "subtasks": [
+      {
+        "title": "A jelölt összeállítása a 162edd9 állapotból",
+        "done": true
+      },
+      {
+        "title": "Verzió és leírások",
+        "done": true
+      },
+      {
+        "title": "Frissítési és visszaállási próba valódi böngészőben",
+        "done": true
+      },
+      {
+        "title": "A pilot fájljainak kizárása",
+        "done": true
+      },
+      {
+        "title": "Teljes ellenőrzés helyben a df302ce jelöltön",
+        "done": true
+      },
+      {
+        "title": "CI a jelöltön",
+        "done": false
+      },
+      {
+        "title": "A main előretekerése a jelöltre",
+        "done": false
+      },
+      {
+        "title": "Az éles app ellenőrzése",
+        "done": false
+      }
+    ],
+    "commits": [],
+    "tests": [
+      {
+        "source": "helyi",
+        "date": "2026-12-25",
+        "name": "A df302ce jelölt teljes ellenőrzése",
+        "vitest": [
+          1663,
+          0,
+          0
+        ],
+        "browser": [
+          202,
+          0,
+          0
+        ],
+        "security": [
+          43,
+          0,
+          0
+        ],
+        "rules": [
+          23,
+          0,
+          0
+        ],
+        "offline": [
+          71,
+          0,
+          0
+        ]
+      }
+    ],
+    "docs": [],
+    "limits": [
+      "A jelölt csak helyben létezik, nincs feltöltve.",
+      "A GitHub Pages a main változására azonnal élesít, a CI-t nem várja meg.",
+      "A HB-01 és a vendég–fiók összevonás valódi Google-fiókkal nincs kipróbálva."
+    ]
+  },
+  {
+    "id": "LL-041",
+    "type": "terv",
+    "project": "eszkoz",
+    "affects": [],
+    "title": "Fejlesztői központ: terv és adatmodell",
+    "why": "A fejlesztés központi nyilvántartása, külön japán és spanyol kiadási állapottal.",
+    "status": "kesz",
+    "priority": "kozepes",
+    "release": "kizart",
+    "milestone": "fejlesztoi-kozpont",
+    "dependsOn": [],
+    "opened": "2026-12-24",
+    "closed": "2026-12-24",
+    "subtasks": [
+      {
+        "title": "Felmérés a valódi repón",
+        "done": true
+      },
+      {
+        "title": "Adatmodell és kiadási őr próbája",
+        "done": true
+      },
+      {
+        "title": "Öt döntés",
+        "done": true
+      }
+    ],
+    "commits": [
+      "a6e884c"
+    ],
+    "tests": [
+      {
+        "source": "ci",
+        "commit": "a6e884c"
+      }
+    ],
+    "docs": [
+      "docs/FEJLESZTOI-KOZPONT.md"
+    ],
+    "limits": []
+  },
+  {
+    "id": "LL-042",
+    "type": "eszkoz",
+    "project": "eszkoz",
+    "affects": [],
+    "title": "Fejlesztői központ, 1. fázis: alap",
+    "why": "Adatfájlok, visszatöltés, ellenőrző, kiadási őr, a felület váza és az Áttekintés.",
+    "status": "kesz",
+    "priority": "magas",
+    "release": "kizart",
+    "milestone": "fejlesztoi-kozpont",
+    "dependsOn": [
+      "LL-041"
+    ],
+    "opened": "2026-12-25",
+    "closed": "2026-12-25",
+    "subtasks": [
+      {
+        "title": "A 73 commit visszatöltése feladatokba",
+        "done": true
+      },
+      {
+        "title": "A korábbi 186 verzió összesítve",
+        "done": true
+      },
+      {
+        "title": "Adatellenőrző",
+        "done": true
+      },
+      {
+        "title": "Kiadási őr három réteggel",
+        "done": true
+      },
+      {
+        "title": "Helyi szerver és frissítés",
+        "done": true
+      },
+      {
+        "title": "A felület váza hét oldallal",
+        "done": true
+      },
+      {
+        "title": "Áttekintés",
+        "done": true
+      },
+      {
+        "title": "Telefonos pillanatkép",
+        "done": true
+      },
+      {
+        "title": "A pilot fájljainak zárolása és felsorolása",
+        "done": true
+      }
+    ],
+    "commits": [],
+    "tests": [
+      {
+        "source": "helyi",
+        "date": "2026-12-25",
+        "name": "Teljes ellenőrzés a feltöltés előtt",
+        "vitest": [
+          2175,
+          0,
+          0
+        ],
+        "browser": [
+          216,
+          0,
+          0
+        ],
+        "offline": [
+          74,
+          0,
+          0
+        ],
+        "security": [
+          43,
+          0,
+          0
+        ],
+        "rules": [
+          27,
+          0,
+          0
+        ]
+      }
+    ],
+    "docs": [
+      "docs/FEJLESZTOI-KOZPONT.md"
+    ],
+    "limits": [
+      "Hat oldal még csak váz, a 2–4. fázisban készül el.",
+      "A kiadási őr csak figyelmeztet, a pushot nem akadályozza meg."
+    ]
+  },
+  {
+    "id": "LL-043",
+    "type": "eszkoz",
+    "project": "eszkoz",
+    "affects": [],
+    "title": "Fejlesztői központ, 2. fázis: nyilvántartás",
+    "why": "Roadmap, Feladatok és Munkanapló oldal.",
+    "status": "tervezett",
+    "priority": "kozepes",
+    "release": "kizart",
+    "milestone": "fejlesztoi-kozpont",
+    "dependsOn": [
+      "LL-042"
+    ],
+    "opened": "2026-12-24",
+    "closed": null,
+    "subtasks": [],
+    "commits": [],
+    "tests": [],
+    "docs": [],
+    "limits": []
+  },
+  {
+    "id": "LL-044",
+    "type": "eszkoz",
+    "project": "eszkoz",
+    "affects": [],
+    "title": "Fejlesztői központ, 3. fázis: GitHub-adatok",
+    "why": "CI-adatok, Statisztikák és Technika oldal.",
+    "status": "tervezett",
+    "priority": "kozepes",
+    "release": "kizart",
+    "milestone": "fejlesztoi-kozpont",
+    "dependsOn": [
+      "LL-043"
+    ],
+    "opened": "2026-12-24",
+    "closed": null,
+    "subtasks": [],
+    "commits": [],
+    "tests": [],
+    "docs": [],
+    "limits": []
+  },
+  {
+    "id": "LL-045",
+    "type": "eszkoz",
+    "project": "eszkoz",
+    "affects": [],
+    "title": "Fejlesztői központ, 4. fázis: kiadás",
+    "why": "Kiadások oldal, automatikus napló, a main védelme.",
+    "status": "tervezett",
+    "priority": "kozepes",
+    "release": "kizart",
+    "milestone": "fejlesztoi-kozpont",
+    "dependsOn": [
+      "LL-044"
+    ],
+    "opened": "2026-12-24",
+    "closed": null,
+    "subtasks": [],
+    "commits": [],
+    "tests": [],
+    "docs": [],
+    "limits": []
+  }
+]

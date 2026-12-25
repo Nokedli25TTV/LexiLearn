@@ -1,0 +1,61 @@
+// A központ váza: adatok betöltése, menü, oldalváltás, téma
+import { h, icon } from './dom.js';
+import { overview } from './overview.js';
+
+const FILES = ['settings', 'projects', 'roadmap', 'tasks', 'worklog', 'releases', 'tests', 'history'];
+export const PAGES = [
+  { id: 'attekintes', title: 'Áttekintés', render: overview },
+  { id: 'roadmap', title: 'Roadmap', phase: 2, about: 'A mérföldkövek, a függőségeik és a hátralévő feladatok.' },
+  { id: 'naplo', title: 'Munkanapló', phase: 2, about: 'Naponként az elkészült munka, a tesztek és a commitok.' },
+  { id: 'feladatok', title: 'Feladatok', phase: 2, about: 'Minden feladat részfeladatokkal, tesztekkel, commitokkal és kiadási állapottal.' },
+  { id: 'kiadasok', title: 'Kiadások', phase: 4, about: 'Mi vár kiadásra, mi van élesben, mi van kizárva, és mit talált a kiadási őr.' },
+  { id: 'statisztikak', title: 'Statisztikák', phase: 3, about: 'Aktivitás, feladatállapotok, átfutás és teszteredmények időben.' },
+  { id: 'technika', title: 'Technika', phase: 3, about: 'Ágak, CI-futások, tesztszámok és verziók.' }
+];
+
+async function load() {
+  const embedded = document.getElementById('adat');
+  if (embedded) return JSON.parse(embedded.textContent);
+  const get = async name => { const res = await fetch(`data/${name}.json`); if (!res.ok) throw new Error(`${name}.json: ${res.status}`); return res.json(); };
+  const data = Object.fromEntries(await Promise.all(FILES.map(async n => [n, await get(n)])));
+  // a GitHub-pillanatkép hiányozhat: az Áttekintés ezt kimondja
+  return { data, snapshot: await get('github').catch(() => null) };
+}
+
+const planned = page => h('div', { class: 'page' }, h('div', { class: 'page-head' }, h('h1', null, page.title)),
+  h('section', { class: 'panel' }, h('p', null, page.about), h('p', { class: 'muted' }, `Ez az oldal a ${page.phase}. fázisban készül el. Az adatai már a nyilvántartásban vannak.`)));
+
+function show(state) {
+  const id = location.hash.replace(/^#\/?/, '') || 'attekintes', page = PAGES.find(p => p.id === id) || PAGES[0], main = document.getElementById('tartalom');
+  main.replaceChildren(page.render ? page.render(state.data, state.snapshot) : planned(page));
+  document.title = `${page.title} · LexiLearn fejlesztői központ`;
+  for (const a of document.querySelectorAll('#menu a')) {
+    if (a.dataset.page === page.id) { a.setAttribute('aria-current', 'page'); a.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }); } else a.removeAttribute('aria-current');
+  }
+}
+
+function theme() {
+  const root = document.documentElement, button = document.getElementById('tema');
+  const paint = () => { button.textContent = root.dataset.theme === 'dark' ? 'Világos téma' : 'Sötét téma'; };
+  button.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('kozpont_tema', root.dataset.theme); } catch { /* a tárhely tiltva: csak erre a megnyitásra szól */ }
+    paint();
+  });
+  paint();
+}
+
+export async function start() {
+  document.getElementById('menu').replaceChildren(...PAGES.map(p => h('a', { href: `#/${p.id}`, 'data-page': p.id }, icon(p.id), p.title)));
+  theme();
+  const main = document.getElementById('tartalom');
+  try {
+    const state = await load();
+    show(state);
+    addEventListener('hashchange', () => { show(state); main.focus({ preventScroll: true }); scrollTo(0, 0); });
+  } catch (e) {
+    main.replaceChildren(h('div', { class: 'page' }, h('h1', null, 'Az adatok nem töltődtek be'), h('p', null, `${e.message}. Indítsd újra: npm run admin.`)));
+  }
+}
+
+start();

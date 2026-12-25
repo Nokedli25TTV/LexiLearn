@@ -7,3 +7,7 @@ tmp/
 
 # A böngészős ellenőrzés képei (SHOTS=shots/browser, a GitHub Actionsben)
 shots/
+
+# A fejlesztői központ letöltött GitHub-adata és a telefonos pillanatkép
+admin/data/github.json
+admin/export/

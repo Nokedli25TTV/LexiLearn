@@ -7,13 +7,18 @@
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "eslint js firebase-sync.js",
+    "lint": "eslint js firebase-sync.js admin/js",
     "check": "npm run lint && npm test",
     "check:offline": "node tools/offline-check.mjs",
     "check:browser": "node tools/browser-check.mjs",
     "check:security": "node tools/security-check.mjs",
     "check:rules": "node tools/rules-check.mjs",
-    "serve": "npx -y serve -l 5599 ."
+    "serve": "npx -y serve -l 5599 .",
+    "admin": "node tools/admin-serve.mjs",
+    "admin:sync": "node tools/admin-sync.mjs --tests",
+    "admin:check": "node tools/admin-check.mjs",
+    "admin:export": "node tools/admin-export.mjs",
+    "release:guard": "node tools/release-guard.mjs"
   },
   "devDependencies": {
     "eslint": "^10.15.0",

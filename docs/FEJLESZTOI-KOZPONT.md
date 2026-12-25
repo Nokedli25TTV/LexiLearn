@@ -1,16 +1,28 @@
-# LexiLearn: Fejlesztői központ, terv és adatmodell
+# LexiLearn: Fejlesztői központ
 
-**Állapot (2026-12-24): terv, jóváhagyásra vár. Kód még nem készült.** A `main` (`162edd9`), az éles app és a tanulói kód változatlan.
-A számok a valódi repóból és a GitHubról valók, aznapi állapot szerint. Az adatmodellt és a kiadási őrt eldobható próbakóddal
-ellenőriztem az éles verzió óta készült mind a 73 commiton.
+**Állapot (2026-12-25): a terv elfogadva, az 1. fázis elkészült a fejlesztői ágon.** A 2–4. fázis még nem kezdődött el. A `main`
+(`162edd9`), az éles app és a tanulói kód változatlan. Az 1. pont számai a tervezés napjáé (2026-12-24).
+
+## Használat
+
+| Parancs | Mit csinál |
+|---|---|
+| `npm run admin` | letölti a friss GitHub-adatot, és elindítja a központot: `http://localhost:5610` |
+| `npm run admin:check` | ellenőrzi a nyilvántartást, és hogy minden commitnak van feladata |
+| `npm run release:guard` | megnézi a kiadás jelöltjét; `-- --ref <commit>` bármely commitra, `-- --write` elteszi az eredményt, `-- --strict` hibakóddal áll meg |
+| `npm run admin:sync` | GitHub-adat, és az új CI-futások tesztszámai a `tests.json`-ba |
+| `npm run admin:export` | egyetlen, csak olvasható HTML-fájl telefonra: `admin/export/lexilearn-kozpont.html` |
+
+**Minden munka végén:** a feladat a `tasks.json`-ban (állapot, részfeladatok, teszt), egy sor a `worklog.json`-ban, a commit üzenetében
+`Feladat: LL-042`, átvezetésnél `Átvezetve: d93afe9` is; utána `npm run admin:check`.
 
 ## Röviden
 
 - **Külön felület az `admin/` mappában,** hét oldallal. Saját szerverrel, a saját gépen fut, a tanulói app nem tud róla.
 - **A feladatnyilvántartás az elsődleges forrás.** A commit, a CI és az éles állapot a GitHubról jön, a jelentésüket a nyilvántartás adja.
 - **Ami kiszámolható, azt senki nem írja be kézzel:** a készültségi arány, az „éles” állapot, a napi commitlista.
-- **A kiadási őr engedélyező listával dolgozik.** Csak az mehet ki, aminek engedélyezett sávú feladata van. A feladat nélküli commit is megállítja.
-- **Öt döntés kell az induláshoz** (10. pont), mindegyikhez van javaslat.
+- **A kiadási őr engedélyező listával dolgozik.** Csak az mehet ki, aminek engedélyezett projekthez tartozó feladata van. A feladat nélküli commit is megállítja.
+- **A `pilot-v178/` külön döntésig minden kiadási jelöltből ki van zárva.** A fájljai az Áttekintésen felsorolva látszanak.
 
 ## 1. Mit mértem, és mi következik belőle
 
@@ -30,8 +42,8 @@ ellenőriztem az éles verzió óta készült mind a 73 commiton.
 - **A commit azonosítója nem mutatja meg, mi került élesbe.** A japán kiadás jelöltjébe három javítást új committal kellett átvezetni. Az
   azonosító szerint mindhárom hiányzik, és a tartalmi összevetés is csak egyet ismer fel. Ezért az átvezetést a nyilvántartás
   rögzíti (`ported`).
-- **A sáv nem olvasható ki biztosan a fájlokból.** 73 commitból 3 nyúl spanyol fájlhoz is, pedig japán vagy közös munka: `4c05d44`, `66ce608`,
-  `d93afe9`. A gép ezért csak javasol, a feladat sávja dönt.
+- **A projekt nem olvasható ki biztosan a fájlokból.** 73 commitból 3 nyúl spanyol fájlhoz is, pedig japán vagy közös munka: `4c05d44`, `66ce608`,
+  `d93afe9`. A gép ezért nem találgat, a feladat `project` mezője dönt.
 
 ## 2. Hatókör
 
@@ -40,7 +52,7 @@ ellenőriztem az éles verzió óta készült mind a 73 commiton.
 | hét oldal, csak olvasható felület | szerkesztés a böngészőből (első változat) |
 | nyilvántartás, ellenőrző, kiadási őr | tanulói adatok, Firestore, bejelentkezés |
 | GitHub-adatok: ágak, commitok, CI, élesítés | írás a GitHubra, kiadás indítása gombbal |
-| japán, közös, spanyol és eszköz sáv | a tanulói app bármilyen módosítása |
+| japán, közös, spanyol és eszköz projekt | a tanulói app bármilyen módosítása |
 
 **Mikor mondjuk késznek:** minden szám mellett ott a forrása és a frissítés ideje; a hiányzó adat hiányzónak látszik; a felület nem állít
 élesnek olyat, ami nincs élesben.
@@ -49,16 +61,16 @@ ellenőriztem az éles verzió óta készült mind a 73 commiton.
 
 | Oldal | Melyik kérdésre válaszol | Tartalom |
 |---|---|---|
-| Áttekintés | Hol tartunk, és van-e teendőm? | éles verzió, ágak, utolsó CI, sávonkénti állapot, döntésre váró pontok, figyelmeztetések |
+| Áttekintés | Hol tartunk, és van-e teendőm? | éles verzió, ágak, utolsó CI, projektenkénti állapot, döntésre váró pontok, figyelmeztetések |
 | Roadmap | Mi van hátra, és mi függ mitől? | mérföldkövek fázisokkal, lezárt feladatok aránya, függőségek |
 | Munkanapló | Mit csináltunk ezen a napon? | naponként a feladatok, rövid összefoglaló, tesztek, commitok |
-| Feladatok | Mi ennek a munkának a története? | szűrés sávra, állapotra, típusra; részfeladatok, döntések, tesztek, commitok, kiadás |
+| Feladatok | Mi ennek a munkának a története? | szűrés projektre, állapotra, típusra; részfeladatok, döntések, tesztek, commitok, kiadás |
 | Kiadások | Mi mehet ki, mi nem, és miért? | öt oszlop (4. pont), az őr eredménye, jóváhagyások, kiadási előzmények |
 | Statisztikák | Merre tart a munka? | a 7. pont ábrái |
 | Technika | Rendben van-e a repó? | ágak és eltérésük, CI-futások feladatonként, tesztszámok, verziók, adatformátum-változások |
 
-**Figyelmeztetés, ha:** a CI elbukott; commitnak nincs feladata; félretett munka van a kiadás jelöltjében; a kiadást jóváhagyták, de az
-őr megállította; a GitHub-adat 24 óránál régebbi.
+**Figyelmeztetés, ha:** a CI elbukott; commitnak nincs feladata; a jelöltet az őr megállította vagy még nem nézte; feladat döntésre vár; a
+GitHub-adat hiányzik vagy 24 óránál régebbi.
 
 **Megjelenés:** a LexiLearn mostani színei és betűi, világos és sötét téma, emodzsi nélkül. Asztali gépre készül, de telefonon is
 olvasható: a menü felülre kerül, a táblázatok kártyákká törnek.
@@ -73,10 +85,11 @@ A feladat és a kiadás állapota két külön dolog. Az elsőt a nyilvántartá
 |---|---|
 | nincs kiadandó | minden commitja csak leírást érint (`docs/`, `*.md`) |
 | tesztelésre vár | app-kódot érint, de a feladat még nem kész |
-| kiadásra vár | kész, a sávja kiadható, és még nincs jóváhagyott kiadásban |
+| kiadásra vár | kész, a besorolása kiadható, és még nincs jóváhagyott kiadásban |
 | jóváhagyva | olyan kiadásban van, amelynek van rögzített jóváhagyása, és az őr átengedte |
 | éles | minden app-commitja, közvetlenül vagy átvezetve, benne van a GitHub szerint sikeresen élesített commitban |
-| kizárt | a sávja nem kiadható (most a spanyol és az eszköz) |
+| kizárt | a projektje nem kiadható (most a spanyol és az eszköz) |
+| külön döntésre vár | a fájljai zárolva vannak (most a pilot) |
 
 - **Az „éles” állapotot kézzel nem lehet beírni.** Ha egy commit hiányzik az éles verzióból, „részben éles” látszik, a hiányzóval együtt.
 - **A jóváhagyásnak dátuma és hatóköre van.** Egy fázis fejlesztésének engedélye nem kiadási engedély, a kettő külön típus.
@@ -87,34 +100,27 @@ A feladat és a kiadás állapota két külön dolog. Az elsőt a nyilvántartá
 admin/
 ├── index.html
 ├── css/dashboard.css
-├── js/        dashboard.js, roadmap.js, worklog.js, tasks.js, releases.js, statistics.js, tech.js, derive.js
+├── js/        dashboard.js (váz), overview.js (Áttekintés), dom.js, theme.js, derive.js (közös számítás)
 └── data/
-    ├── projects.json    sávok: név, kiadható-e
+    ├── settings.json    a repó, a két ág, a visszatöltés kezdete
+    ├── projects.json    projektek: név, kiadható-e, fájlminták és szavak az őrnek
     ├── roadmap.json     mérföldkövek, sorrend, függőségek
     ├── tasks.json       feladatok és hibajegyek, a nyilvántartás magja
     ├── worklog.json     napi összefoglalók
-    ├── releases.json    kiadások, jóváhagyások, átvezetések
+    ├── releases.json    kiadások, jóváhagyások, átvezetések, zárolt fájlok
     ├── tests.json       eltett teszteredmények
+    ├── history.json     a korábbi 186 verzió, feladatbontás nélkül
     └── github.json      a legutóbbi letöltés, nem kerül a repóba
-tools/admin-sync.mjs, admin-serve.mjs, admin-check.mjs, release-guard.mjs
+tools/  admin-sync.mjs, admin-serve.mjs, admin-check.mjs, admin-export.mjs, release-guard.mjs, admin-git.mjs
+tests/admin/
 ```
 
-A te felosztásodhoz képest négy fájl új. A `tasks.js` és a `tech.js` a két hiányzó oldalé, a `derive.js` a közös, tesztelhető
-számítás, a `tests.json` pedig azért kell, mert a CI naplója nem marad meg örökre.
+A többi oldal modulja (`roadmap.js`, `worklog.js`, `tasks.js`, `releases.js`, `statistics.js`, `tech.js`) a 2–4. fázisban készül el.
 
-### Sáv (`projects.json`)
+### Projekt (`projects.json`)
 
-```json
-[
-  { "id": "japan", "name": "Japán", "releasable": true },
-  { "id": "kozos", "name": "Közös alap", "releasable": true },
-  { "id": "spanyol", "name": "Spanyol", "releasable": false },
-  { "id": "eszkoz", "name": "Fejlesztői eszköz", "releasable": false }
-]
-```
-
-A közös sáv a két nyelvet egyszerre érintő munkáé (szinkron, fiókok, biztonság), az angol is ide tartozik. Az eszköz sáv magáé a
-központé, így az sem kerülhet ki véletlenül.
+Négy projekt van: **japán** és **közös alap** (kiadható), **spanyol** és **fejlesztői eszköz** (nem kiadható). A közös a két nyelvet egyszerre érintő
+munkáé (szinkron, fiókok, biztonság), az angol is ide tartozik. Az eszköz maga a központ, így az sem kerülhet ki véletlenül.
 
 ### Feladat (`tasks.json`)
 
@@ -122,13 +128,14 @@ központé, így az sem kerülhet ki véletlenül.
 {
   "id": "HB-01",
   "type": "hiba",
-  "track": "kozos",
-  "languages": ["ja", "en", "es"],
+  "project": "kozos",
+  "affects": ["japan", "angol", "spanyol"],
   "title": "Fordított kártya két eszközön",
   "why": "Két eszköz külön osztotta ki a fordított kártyákat, és az értékelt kártya elölről indulhatott.",
   "status": "kesz",
   "priority": "magas",
-  "milestone": null,
+  "release": "kiadhato",
+  "milestone": "alap",
   "dependsOn": [],
   "opened": "2026-12-24",
   "closed": "2026-12-24",
@@ -137,21 +144,28 @@ központé, így az sem kerülhet ki véletlenül.
     { "title": "A napi keret két eszközön együtt is a keret", "done": true }
   ],
   "commits": ["66ce608", "d93afe9"],
+  "tests": [{ "source": "ci", "commit": "d93afe9" }],
   "docs": ["docs/hibajegyek/HB-01-forditott-kartya-ket-eszkozon.md"],
   "limits": ["Csak teszt-felhővel ellenőrizve, valódi Google-fiókkal nem."]
 }
 ```
 
-- **Azonosító:** új munka `LL-001`-től, hibajegy a mostani `HB-` sorral. Egy azonosító soha nem használható újra.
-- **Típus:** fejlesztés, hiba, tananyag, terv, teszt, eszköz, kiadás.
-- **A `limits` kötelező, ha valami nem teljesen ellenőrzött.** Kész feladat mellett is látszik.
-- **Új commitnál a kötés a commit üzenetében van** (`Feladat: HB-01`), mert a commit a saját azonosítóját nem ismerheti. A `commits` mező a
-  régieké.
+| Mező | Szabály, amelyet az ellenőrző megkövetel |
+|---|---|
+| `id` | új munka `LL-001`-től, hibajegy a `HB-` sorral; egy azonosító soha nem használható újra |
+| `type` | fejlesztés, hiba, tananyag, terv, teszt, eszköz, kiadás |
+| `project`, `affects` | melyik projekt munkája, és melyik nyelvet érinti |
+| `subtasks` | kész feladatban nem maradhat nyitott részfeladat |
+| `status` | készhez lezárási nap, napló és teszteredmény kell, és a függőségeinek is késznek kell lenniük; blokkolthoz ok |
+| `release` | `kiadhato`, `csak-leiras`, `kizart`, `kulon-dontes`; spanyol és eszköz feladat csak `kizart` lehet, zárolt fájlú csak `kulon-dontes` |
+| `tests` | `ci`: sikeres futás, amely a feladat minden commitját tartalmazza; `kezi`: név, nap, eredmény; `helyi`: nap és tesztszámok |
+| `limits` | ami nem teljesen ellenőrzött; kész feladatnál is megmarad |
+| `commits` | csak a régieké. Új commitnál a kötés az üzenetben van (`Feladat: HB-01`), mert a commit a saját azonosítóját nem ismerheti |
 
 ### Mérföldkő (`roadmap.json`)
 
 ```json
-{ "id": "es-a1a2", "track": "spanyol", "title": "Spanyol A1–A2", "order": 3, "dependsOn": [], "approval": "fazisonkent", "spec": "docs/SPANYOL-SPECIFIKACIO.md" }
+{ "id": "spanyol-a1a2", "project": "spanyol", "title": "Spanyol A1–A2", "order": 4, "dependsOn": [], "spec": "docs/SPANYOL-SPECIFIKACIO.md" }
 ```
 
 Készültséget nem tárol: a lezárt feladatok száma osztva az összessel. Feladat nélküli mérföldkőnél „nincs felbontva” áll, nem 0%.
@@ -159,7 +173,7 @@ Készültséget nem tárol: a lezárt feladatok száma osztva az összessel. Fel
 ### Napló (`worklog.json`)
 
 ```json
-{ "date": "2026-12-24", "task": "HB-01", "summary": ["Az ütköző értékelt és értékeletlen kártyák kezelése.", "Két napig kapcsolat nélküli eszköz próbája."], "decisions": [] }
+{ "date": "2026-12-24", "task": "HB-01", "summary": ["Az értékelt fordított kártya nem indul elölről."] }
 ```
 
 A commitokat, a teszteket és a nap lezártságát a gép teszi mellé. A nap a magyar idő szerint vált.
@@ -168,27 +182,36 @@ A commitokat, a teszteket és a nap lezártságát a gép teszi mellé. A nap a 
 
 ```json
 {
-  "id": "V13.178",
-  "allow": ["japan", "kozos"],
-  "base": "162edd9",
-  "candidate": "f9f0883",
-  "ported": { "420767e": "4c05d44", "1a52a40": "2b2c6dc", "36c32b6": "d93afe9" },
-  "own": ["f9f0883"],
-  "approval": null,
-  "rollback": "162edd9"
+  "holds": [{ "id": "pilot-v178", "task": "LL-001", "paths": ["^pilot-v178/"], "since": "2026-12-25", "reason": "Külön döntésig minden kiadási jelöltből ki van zárva." }],
+  "releases": [{
+    "id": "V13.178",
+    "allow": ["japan", "kozos"],
+    "base": "162edd9",
+    "candidate": "df302ce",
+    "ported": { "420767e": "4c05d44", "1a52a40": "2b2c6dc", "36c32b6": "d93afe9" },
+    "own": ["f9f0883", "df302ce"],
+    "approval": { "date": "2026-12-25", "scope": "Minden elkészült, ellenőrzött japán fejlesztés, a spanyol teljes kizárásával, a pilot nélkül." },
+    "started": null,
+    "rollback": "162edd9"
+  }]
 }
 ```
 
-Az `own` a kiadás saját commitja (verzióemelés). Az `approval` értéke `{ "date": "…", "scope": "…" }` lesz, ha a kiadást jóváhagytad. Új
-átvezetésnél a commit üzenete is megmondja az eredetit (`Átvezetve: d93afe9`).
+- **`holds`:** zárolt fájlok. A zárolás minden kiadásra érvényes, és csak külön döntéssel, látható committal oldható fel.
+- **`own`:** a kiadás saját commitjai (verzióemelés, a pilot kivétele).
+- **`approval` és `started` két külön dolog.** A hatókör jóváhagyása nem indítja el a kiadást.
+- **`guard`:** az őr legutóbbi eredménye. Csak akkor érvényes, ha pontosan a mostani jelöltről szól.
+
+**Figyelem a kiadás után:** a jelölt törli a `pilot-v178/` mappát. Ha a `main` később visszakerül a fejlesztői ágba, a törlést is hozná; a
+mappát a fejlesztői ágon ilyenkor vissza kell állítani.
 
 ### Teszteredmény (`tests.json`)
 
 ```json
-{ "commit": "d93afe9", "source": "ci", "run": 51656212326, "vitest": [2110, 0, 0], "browser": [216, 0], "offline": [74, 0], "security": [43, 0], "rules": [27, 0] }
+{ "commit": "d93afe9", "source": "ci", "run": 51656212326, "result": "sikeres", "vitest": [2110, 0, 0], "browser": [216, 0, 0], "offline": [74, 0, 0], "security": [43, 0, 0], "rules": [27, 0, 0] }
 ```
 
-A sorrend: sikeres, sikertelen, kihagyott. A helyben futtatott teszt forrása `local`, és a felületen is így látszik.
+A sorrend: sikeres, sikertelen, kihagyott.
 
 ## 6. A kiadási őr
 
@@ -196,20 +219,25 @@ A sorrend: sikeres, sikertelen, kihagyott. A helyben futtatott teszt forrása `l
 
 | Réteg | Mit néz | Mit fog meg |
 |---|---|---|
-| 1. Nyilvántartás | az éles és a jelölt között minden commitnak van feladata, és annak sávja szerepel a kiadás `allow` listáján | spanyol commitot akkor is, ha nincs benne spanyol szó; jelöletlen átvezetést |
-| 2. Útvonal | nincs `es/`, `es-src/`, `js/spanish/`, `admin/` és más zárt fájl | rossz feladathoz kötött fájlt |
+| 1. Nyilvántartás | az éles és a jelölt között minden commitnak van lezárt feladata, és annak projektje szerepel a kiadás `allow` listáján | spanyol commitot akkor is, ha nincs benne spanyol szó; jelöletlen átvezetést; félkész munkát |
+| 2. Útvonal | a jelölt fájljai között nincs `es/`, `es-src/`, `js/spanish/`, `admin/` és zárolt fájl (`pilot-v178/`) | rossz feladathoz kötött fájlt, külön döntésre váró anyagot |
 | 3. Szöveg | az app-fájlokban nincs spanyol kód vagy tárolókulcs | közös fájlba átcsúszott részletet |
 
 **Miért kell az első réteg:** a spanyol 1a fázis 30 fájlt módosított, de az app-kódjában egyetlen „spanyol” szó sincs. A 3. réteg
 átengedte volna, és ha a leírásai nélkül vezetik át, a 2. is.
 
-| Próba | Commit | Rendben | Tiltott sáv | Feladat nélkül |
-|---|---|---|---|---|
-| a japán kiadás jelöltje | 54 | 54 | 0 | 0 |
-| a teljes fejlesztői ág | 73 | 54 | 19 | 0 |
-| a jelölt és egy jelöletlen, kézzel átvett commit | 55 | 54 | 0 | 1 |
+Az őr eredménye a valódi előzményen (2026-12-25):
 
-A tiltás nem örök: ha a spanyol kiadását külön engedélyezed, a sáv `releasable` értéke és a kiadás `allow` listája változik, látható
+| Mit nézett | Commit | Eredmény |
+|---|---|---|
+| a japán kiadás jelöltje, `df302ce` | 55 | rendben, 22 kész feladat |
+| ugyanez a pilot kivétele előtt, `f9f0883` | 54 | megállt: 24 zárolt fájl |
+| a fejlesztői ág, `d93afe9` | 73 | megállt: 19 spanyol commit, 60 spanyol és 24 zárolt fájl, 40 app-fájlban spanyol szöveg |
+
+Jelöletlen vagy kézzel átvett commit is megállítja; ezt és az összes réteget állandó teszt őrzi (`tests/admin/guard.test.js`). Az őr most csak
+figyelmeztet, a pushot nem akadályozza meg.
+
+A tiltás nem örök: ha a spanyol kiadását külön engedélyezed, a projekt `releasable` értéke és a kiadás `allow` listája változik, látható
 committal.
 
 ## 7. Statisztikák
@@ -220,7 +248,7 @@ két színt.
 | Ábra | Forma | Forrás és korlát |
 |---|---|---|
 | Aktivitás | napi oszlopok; a commit és a lezárt feladat két külön ábra | GitHub 2026-03-24-től, feladat a visszatöltés kezdetétől |
-| Feladatok állapota | vízszintes sávok állapotonként, sávra szűrve | nyilvántartás |
+| Feladatok állapota | vízszintes sávok állapotonként, projektre szűrve | nyilvántartás |
 | Hibák | lista; vonal a nyitott hibák számáról csak 8 hibajegy fölött | most két hibajegy van, abból nem lesz értelmes görbe |
 | Átfutás | kiadásonként az első committól az élesítésig eltelt idő | 141 verziónál pontos |
 | Tesztek | vonal a sikeres tesztek számáról; a bukott és kihagyott külön szám, ikonnal | CI-napló 2026-12-10-től |
@@ -245,12 +273,12 @@ két színt.
 
 ## 9. Fázisok
 
-A te négy fázisod marad. Két javaslat: az adatmodell és a visszatöltés az 1. fázisba kerüljön, mert az Áttekintés nélküle üres; és ide
-kerüljön az őr is, mert a japán kiadás előtt ez a leghasznosabb rész.
+Az adatmodell, a visszatöltés és az őr is az 1. fázisban van: az Áttekintés adat nélkül üres volna, az őr pedig a japán kiadás előtt a
+leghasznosabb.
 
 | Fázis | Tartalom | Kész, ha |
 |---|---|---|
-| 1. Alap | adatfájlok, visszatöltés, ellenőrző, kiadási őr, váz, navigáció, Áttekintés | mind a 73 commitnak van feladata; az őr a 6. pont három próbáját adja; elrontott adatot az ellenőrző megfog |
+| 1. Alap (kész) | adatfájlok, visszatöltés, ellenőrző, kiadási őr, váz, navigáció, Áttekintés | mind a 73 commitnak van feladata; az őr a 6. pont eredményeit adja; elrontott adatot az ellenőrző megfog |
 | 2. Nyilvántartás | Roadmap, Feladatok, Munkanapló | bármely nap és feladat kattintással kibontható; a készültségi arányok kézzel utánaszámolva egyeznek |
 | 3. GitHub | letöltő, CI-adatok, Statisztikák, Technika | hálózat nélkül a legutóbbi adat látszik az idejével; a tesztszámok egyeznek a CI naplójával |
 | 4. Kiadás | Kiadások oldal, jóváhagyások, automatikus napló, biztonsági próba, GitHub-védelem (D4) | egy szándékosan rossz jelölt minden rétegen fennakad |
@@ -261,24 +289,11 @@ regresszió és a CI sikeres; állandó teszt őrzi, hogy az app és a service w
 **Automatikus napló:** a commitlista, a CI és az éles állapot magától frissül. A feladat leírását és a napi összefoglalót a munka lezárásakor
 én írom meg. Az `npm run admin:check` hibát ad, ha egy commitnak nincs feladata, így a napló nem maradhat el észrevétlenül.
 
-### Mit mutatna ma a központ
-
-A próbabontás 37 feladatot adott; a végleges bontás az 1. fázisban készül, ezért ezek a számok még változhatnak.
-
-| Mutató | Érték |
-|---|---|
-| Éles verzió | V13.177, `162edd9`, 2026-12-17 óta |
-| Elkészült feladat | 26: japán 14, közös 7, spanyol 5 |
-| Kiadásra vár | 19 japán és közös feladat, mind benne van a jelöltben; további 2 japán csak leírás |
-| Jóváhagyott kiadás | nincs |
-| Kizárt | 4 kész spanyol fázis; a spanyol terv csak leírás |
-| Nyitott hiba | 1: HB-02 |
-| Roadmap | Olvasmányok 2.0 6 / 6, N3 próbavizsga 2 / 6, Spanyol A1–A2 5 / 10 |
-| Figyelmeztetés | félretett munka a jelöltben: a `pilot-v178/` 24 fájlja. A könyvtárban nem látszik, de a repóval kikerülne. |
-
 ## 10. Döntések
 
-| # | Kérdés | Javaslat | Miért |
+Mind az öt elfogadva 2026-12-25-én.
+
+| # | Kérdés | Döntés | Miért |
 |---|---|---|---|
 | D1 | Hol fusson? | a saját gépen, `npm run admin`; telefonra egyetlen fájlba mentett, csak olvasható pillanatkép | nem kell hozzá bejelentkezés és szolgáltató |
 | D2 | Hol legyen a nyilvántartás? | ebben a repóban, a fejlesztői ágon, magánadat nélkül | együtt változik a kóddal, és visszakereshető; cserébe nyilvánosan olvasható |

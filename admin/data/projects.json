@@ -1,0 +1,53 @@
+[
+  {
+    "id": "japan",
+    "name": "Japán",
+    "releasable": true,
+    "note": "A japán tananyag és gyakorlás. Kiadható.",
+    "paths": [],
+    "words": []
+  },
+  {
+    "id": "kozos",
+    "name": "Közös alap",
+    "releasable": true,
+    "note": "Szinkron, fiókok, biztonság, közös motorok; a japánt és az angolt is érinti.",
+    "paths": [],
+    "words": []
+  },
+  {
+    "id": "spanyol",
+    "name": "Spanyol",
+    "releasable": false,
+    "note": "Csak a fejlesztői ágon, rejtve. A kiadásához külön engedély kell.",
+    "paths": [
+      "^es/",
+      "^es-src/",
+      "^js/spanish/",
+      "^docs/SPANYOL-",
+      "^tools/(es-|build-es)",
+      "^tests/(.*/)?(answer-)?spanish"
+    ],
+    "words": [
+      "spanish",
+      "spanyol",
+      "lexi_es_"
+    ]
+  },
+  {
+    "id": "eszkoz",
+    "name": "Fejlesztői eszköz",
+    "releasable": false,
+    "note": "Maga a fejlesztői központ. Nem kerülhet a main ágra, mert a GitHub Pages nyilvánosan kiszolgálná.",
+    "paths": [
+      "^admin/",
+      "^tools/(admin-|release-guard)",
+      "^tests/admin/",
+      "^docs/FEJLESZTOI-KOZPONT"
+    ],
+    "words": [
+      "admin/data",
+      "fejlesztői központ"
+    ]
+  }
+]
