@@ -278,7 +278,8 @@
     "task": "LL-043",
     "summary": [
       "Elkészült a Roadmap, a napi Munkanapló és a kereshető Feladatok oldal első változata.",
-      "A tesztek és a CI ellenőrzése még hátravan."
+      "A napok kinyithatók, a napló az aznapi teszteket és commitokat is mutatja, a feladatok prioritásra is szűrhetők.",
+      "Javítva: a telefonos pillanatkép az új oldalakkal üres lapot adott."
     ]
   }
 ]

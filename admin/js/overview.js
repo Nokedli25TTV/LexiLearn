@@ -1,6 +1,7 @@
 // Áttekintés: hol tart a fejlesztés, mi vár kiadásra, és van-e teendő
 import { summarize, recentWork, timeOf, dayOf, STATUS, short } from './derive.js';
 import { h, icon, badge, code } from './dom.js';
+import { meter, fillMeters, suiteText } from './parts.js';
 
 const CI = { sikeres: ['ok', 'rendben', 'CI sikeres'], bukott: ['bad', 'hiba', 'CI elbukott'], megszakitva: ['calm', 'var', 'CI megszakítva'], fut: ['calm', 'var', 'CI fut'] };
 const ciBadge = ci => (ci ? badge(...(CI[ci.result] || ['calm', 'var', `CI: ${ci.result}`])) : badge('calm', 'var', 'Nincs CI-adat'));
@@ -15,8 +16,6 @@ function kpi(s) {
     cell('Folyamatban', k.active.length, null, k.active.map(t => t.id).join(', ') || 'Nincs megkezdett feladat'),
     cell('Nyitott hibajegy', k.bugs.length, null, k.bugs.map(t => t.id).join(', ') || 'Nincs nyitott hiba'));
 }
-
-const meter = (done, total, label) => h('div', { class: 'meter', role: 'img', 'aria-label': `${label}: ${done} / ${total} feladat kész` }, h('span', { 'data-w': total ? Math.round((done / total) * 100) : 0 }));
 
 function projectTable(s) {
   const release = p => {
@@ -58,11 +57,10 @@ function releasePanel(s, data, snap) {
 }
 
 // A tesztszámok a nyilvántartásból valók: a CI naplójából átvett eredmény
-const SUITES = [['vitest', 'egységteszt'], ['browser', 'böngészős'], ['offline', 'offline'], ['security', 'biztonsági'], ['rules', 'Firestore-szabály']];
 function testLine(tests, commit) {
   const row = tests.findLast(t => t.commit === commit && t.vitest);
   if (!row) return h('span', { class: 'muted' }, 'A tesztek száma ehhez a commithoz még nincs átvéve.');
-  return h('span', { class: 'muted' }, SUITES.filter(([k]) => row[k]).map(([k, name]) => `${row[k][0]} ${name}${row[k][1] ? `, ${row[k][1]} sikertelen` : ''}`).join(', '));
+  return h('span', { class: 'muted' }, suiteText(row));
 }
 
 function branchPanel(snap, tests) {
@@ -82,14 +80,12 @@ const ALERT = { hiba: 'Hiba', figyelem: 'Figyelem', dontes: 'Döntésre vár' };
 
 export function overview(data, snap, now = new Date()) {
   const s = summarize(data, snap, now);
-  const root = h('div', { class: 'page' },
+  return fillMeters(h('div', { class: 'page' },
     h('div', { class: 'page-head' }, h('h1', null, 'Áttekintés'), h('p', { class: 'muted' }, snap ? `GitHub-adat: ${timeOf(snap.at)}` : 'GitHub-adat: nincs')),
     s.alerts.length ? h('ul', { class: 'alerts', 'aria-label': 'Teendők és figyelmeztetések' }, ...s.alerts.map(a => h('li', { class: a.level }, icon(a.level), h('p', null, h('strong', null, `${ALERT[a.level]}: `), a.text)))) : null,
     kpi(s),
     section('Projektek', 'A készültség a lezárt feladatok aránya, nem becslés.', projectTable(s)),
     h('div', { class: 'columns' },
       h('div', null, section('Kiadás', null, releasePanel(s, data, snap)), section('Legutóbbi munkák', null, recent(data))),
-      h('div', null, section('Mérföldkövek', null, milestoneList(s)), section('Ágak és tesztek', null, branchPanel(snap, data.tests)))));
-  for (const el of root.querySelectorAll('[data-w]')) el.style.setProperty('--w', el.dataset.w + '%');
-  return root;
+      h('div', null, section('Mérföldkövek', null, milestoneList(s)), section('Ágak és tesztek', null, branchPanel(snap, data.tests))))));
 }

@@ -1,44 +1,45 @@
-// Napi munkanapló: a dátum és a feladat a nyilvántartásból, a commitok a GitHub-pillanatképből jönnek.
-import { STATUS, commitsOfTask, short } from './derive.js';
+// Munkanapló: naponként a munkák fajtánként, az aznapi tesztek és commitok. Minden nap kinyitható.
+import { workDays, dayName, RESULT } from './derive.js';
 import { h, badge, code } from './dom.js';
-const taskBadge = status => badge(status === 'kesz' ? 'ok' : status === 'blokkolt' ? 'bad' : 'calm',
-  status === 'kesz' ? 'rendben' : status === 'blokkolt' ? 'hiba' : 'var', STATUS[status] || status);
-function entry(item, task, data, snapshot) {
-  if (!task) return h('article', { class: 'log-entry' }, h('p', null, item.summary.join(' ')));
-  const commits = commitsOfTask(task, snapshot?.commits || []);
-  const project = data.projects.find(p => p.id === task.project)?.name || task.project;
-  return h('article', { class: 'log-entry' },
-    h('div', { class: 'log-entry-head' }, h('div', null, h('strong', null, task.title), h('p', { class: 'muted' }, task.id + ' · ' + project)), taskBadge(task.status)),
-    h('ul', { class: 'log-summary' }, ...item.summary.map(s => h('li', null, s))),
-    commits.length ? h('p', { class: 'muted log-commits' }, 'Kapcsolódó commitok: ', ...commits.map((sha, i) => [i ? ' ' : '', code(short(sha))])) : null);
+import { statusBadge, suiteText, taskLink, chevron, field, choice, clearButton, bindFilters } from './parts.js';
+
+const KINDS = [['Fejlesztések', ['fejlesztes', 'eszkoz']], ['Javítások', ['hiba']], ['Tananyag', ['tananyag']], ['Ellenőrzések', ['teszt']], ['Tervek', ['terv']], ['Kiadás', ['kiadas']]];
+const RESULT_LOOK = { sikeres: ['ok', 'rendben'], bukott: ['bad', 'hiba'] };
+
+const block = (title, className, items) => items.length > 0 && h('section', { class: 'block' }, h('h3', null, title), h('ul', { class: className }, ...items));
+
+const work = ({ task, summary }, projects) => h('li', null,
+  h('div', { class: 'work-head' }, h('div', null, taskLink(task), h('p', { class: 'muted' }, `${task.id}, ${projects.get(task.project)}`)), statusBadge(task.status)),
+  h('ul', { class: 'bullets' }, ...summary.map(s => h('li', null, s))));
+
+const ciRow = r => h('li', null, h('div', { class: 'test-head' }, code(r.commit), badge(...(RESULT_LOOK[r.result] || ['calm', 'var']), `CI ${RESULT[r.result] || r.result}`)), suiteText(r) && h('p', { class: 'muted' }, suiteText(r)));
+const ownRow = ({ task, test }) => h('li', null, h('div', null, test.name || 'Helyi futás', ' (', taskLink(task, task.id), ')'), h('p', { class: 'muted' }, test.result || suiteText(test)));
+const commitRow = ({ sha, subject, tasks }) => h('li', null, code(sha), h('span', null, subject, tasks.length ? ' (' : null, ...tasks.flatMap((t, i) => [i ? ', ' : null, taskLink(t, t.id)]), tasks.length ? ')' : null));
+
+function day(d, open, projects, hasGit) {
+  const counts = [d.work.length && `${d.work.length} munka`, d.ci.length + d.own.length && `${d.ci.length + d.own.length} teszt`, d.commits.length && `${d.commits.length} commit`].filter(Boolean);
+  return h('details', { class: 'panel day', 'data-key': d.date, open },
+    h('summary', null, h('span', { class: 'line-title' }, h('strong', null, dayName(d.date)), h('span', { class: 'muted' }, counts.join(', '))), chevron()),
+    h('div', { class: 'day-body' },
+      !d.work.length && h('p', { class: 'muted' }, 'Ehhez a naphoz nincs összefoglaló.'),
+      ...KINDS.map(([title, types]) => block(title, 'works', d.work.filter(w => types.includes(w.task.type)).map(w => work(w, projects)))),
+      block('Tesztek', 'tests', [...d.own.map(ownRow), ...d.ci.map(ciRow)]),
+      block('Commitok', 'commits', d.commits.map(commitRow)),
+      !hasGit && h('p', { class: 'muted' }, 'A commitokhoz GitHub-adat kell. A frissítés: npm run admin.')));
 }
-function renderEntries(host, data, snapshot, selectedDay, selectedProject) {
-  const tasks = new Map(data.tasks.map(t => [t.id, t]));
-  const filtered = data.worklog.filter(w => (!selectedDay || w.date === selectedDay) &&
-    (!selectedProject || tasks.get(w.task)?.project === selectedProject)).slice().sort((a, b) => b.date.localeCompare(a.date));
-  host.replaceChildren();
-  if (!filtered.length) { host.append(h('section', { class: 'panel empty-state' }, 'Nincs bejegyzés a kiválasztott szűrőkkel.')); return; }
-  const groups = new Map();
-  for (const item of filtered) { if (!groups.has(item.date)) groups.set(item.date, []); groups.get(item.date).push(item); }
-  for (const [date, items] of groups) {
-    const group = h('section', { class: 'panel log-day' }, h('div', { class: 'log-day-head' },
-      h('h2', null, date), badge('calm', 'var', items.length + ' bejegyzés')));
-    for (const item of items) group.append(entry(item, tasks.get(item.task), data, snapshot));
-    host.append(group);
-  }
-}
+
 export function worklog(data, snapshot = null) {
-  const project = h('select', { 'aria-label': 'Projekt szűrése', 'data-filter': 'project' },
-    h('option', { value: '' }, 'Minden projekt'), ...data.projects.map(p => h('option', { value: p.id }, p.name)));
-  const date = h('input', { type: 'date', 'aria-label': 'Nap szűrése', 'data-filter': 'day' });
-  const clear = h('button', { type: 'button', class: 'quiet-button' }, 'Szűrők törlése');
-  const list = h('div', { class: 'log-list', 'aria-live': 'polite' });
+  const projects = new Map(data.projects.map(p => [p.id, p.name])), all = workDays(data, snapshot);
+  const list = h('div', { class: 'stack' }), count = h('p', { class: 'muted', 'aria-live': 'polite' });
   const root = h('div', { class: 'page' },
-    h('div', { class: 'page-head' }, h('h1', null, 'Munkanapló'), h('p', { class: 'muted' }, 'Napi bontásban minden rögzített fejlesztés, javítás és ellenőrzés.')),
-    h('section', { class: 'panel filters' }, h('label', null, 'Dátum', date), h('label', null, 'Projekt', project), clear), list);
-  const update = () => renderEntries(list, data, snapshot, date.value, project.value);
-  date.addEventListener('change', update); project.addEventListener('change', update);
-  clear.addEventListener('click', () => { date.value = ''; project.value = ''; update(); });
-  update();
+    h('div', { class: 'page-head' }, h('h1', null, 'Munkanapló'), count),
+    h('section', { class: 'panel filters', 'aria-label': 'Szűrők' },
+      field('Nap', 'day', choice(all.map(d => [d.date, dayName(d.date)]))),
+      field('Projekt', 'project', choice(data.projects.map(p => [p.id, p.name]))), clearButton()), list);
+  bindFilters(root, f => {
+    const days = workDays(data, snapshot, f.project).filter(d => !f.day || d.date === f.day);
+    count.textContent = `${days.length} / ${all.length} nap`;
+    list.replaceChildren(...(days.length ? days.map((d, i) => day(d, i === 0, projects, !!snapshot)) : [h('p', { class: 'panel' }, 'Nincs a szűrésnek megfelelő nap.')]));
+  });
   return root;
 }

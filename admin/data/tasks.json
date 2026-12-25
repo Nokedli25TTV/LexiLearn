@@ -2016,29 +2016,35 @@
     "closed": null,
     "subtasks": [
       {
-        "title": "Roadmap oldal: mérföldkövek, függőségek és készültség",
+        "title": "Roadmap: mérföldkövek, részfeladatok, függőségek, készültség",
         "done": true
       },
       {
-        "title": "Munkanapló oldal: napi csoportosítás és szűrés",
+        "title": "Munkanapló: kinyitható napok fejlesztésekkel, javításokkal, tesztekkel és commitokkal",
         "done": true
       },
       {
-        "title": "Feladatok oldal: keresés, szűrés és részletek",
+        "title": "Feladatok: keresés, szűrés státuszra és prioritásra is, közvetlen cím",
         "done": true
       },
       {
-        "title": "Böngészős és regressziós tesztek",
-        "done": false
+        "title": "A telefonos pillanatkép javítása: az új oldalakkal üres lapot adott",
+        "done": true
       },
       {
-        "title": "CI-eredmény rögzítése és nyilvántartás ellenőrzése",
+        "title": "Állandó tesztek és böngészős ellenőrzés három méretben, két témában",
+        "done": true
+      },
+      {
+        "title": "Teljes regresszió és zöld CI",
         "done": false
       }
     ],
     "commits": [],
     "tests": [],
-    "docs": [],
+    "docs": [
+      "docs/FEJLESZTOI-KOZPONT.md"
+    ],
     "limits": [
       "A 2. fázis fejlesztői központja nem kerülhet a tanulói appba vagy a main ágra."
     ]

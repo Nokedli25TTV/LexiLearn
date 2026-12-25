@@ -10,6 +10,8 @@ export const RELEASE_STATE = {
   'reszben-eles': 'Részben éles', eles: 'Éles', kizart: 'Kizárt', 'kulon-dontes': 'Külön döntésre vár'
 };
 export const TYPE = { fejlesztes: 'Fejlesztés', hiba: 'Hiba', tananyag: 'Tananyag', terv: 'Terv', teszt: 'Teszt', eszkoz: 'Eszköz', kiadas: 'Kiadás' };
+export const PRIORITY = { magas: 'Magas', kozepes: 'Közepes', alacsony: 'Alacsony' };
+export const RESULT = { sikeres: 'sikeres', bukott: 'elbukott', megszakitva: 'megszakítva', fut: 'fut' };
 
 export const short = sha => String(sha || '').slice(0, 7);
 export const isDocsOnly = files => files.length > 0 && files.every(f => /^docs\//.test(f) || /\.md$/.test(f));
@@ -64,8 +66,29 @@ export function progress(tasks) {
   return { done: count(tasks, t => t.status === 'kesz'), total: tasks.length };
 }
 
+// Lefelé kerekít: 100% csak akkor látszik, ha minden feladat kész
+export const percent = (done, total) => (total ? Math.floor((done / total) * 100) : 0);
+
+// A mérföldkövek sorrendben: a feladataik, a készültségük, mire épülnek, és mi vár rájuk
+export function milestones({ roadmap, tasks }) {
+  const parents = m => m.dependsOn || [], list = [...roadmap].sort((a, b) => a.order - b.order).map(m => { const own = tasks.filter(t => t.milestone === m.id), p = progress(own); return { ...m, tasks: own, ...p, complete: p.total > 0 && p.done === p.total }; });
+  return list.map(m => ({ ...m, needs: list.filter(x => parents(m).includes(x.id)), unlocks: list.filter(x => parents(x).includes(m.id)) }));
+}
+
+// Ékezet és kisbetű nélkül hasonlít, így az „osszevonas” is megtalálja az összevonást
+const plain = text => String(text).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const STATUS_ORDER = ['blokkolt', 'folyamatban', 'teszteles', 'tervezett', 'kesz', 'felretett'], PRIORITY_ORDER = Object.keys(PRIORITY);
+
+// Szűrés és sorrend: előbb ami dolgozik vagy elakadt, azon belül a fontosabb, majd a frissebb. A keresés minden szava kell.
+export function filterTasks(tasks, { query = '', project = '', type = '', status = '', priority = '', release = '' } = {}, { state = new Map(), commits = [] } = {}) {
+  const words = plain(query).split(/\s+/).filter(Boolean);
+  const hit = t => { if (!words.length) return true; const text = plain([t.id, t.title, t.why, ...t.subtasks.map(s => s.title), ...t.limits, ...commitsOfTask(t, commits)].join(' ')); return words.every(w => text.includes(w)); };
+  return tasks.filter(t => (!project || t.project === project) && (!type || t.type === type) && (!status || t.status === status) && (!priority || t.priority === priority) && (!release || state.get(t.id) === release) && hit(t))
+    .sort((a, b) => STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status) || PRIORITY_ORDER.indexOf(a.priority) - PRIORITY_ORDER.indexOf(b.priority) || b.opened.localeCompare(a.opened) || a.id.localeCompare(b.id));
+}
+
 export function summarize(data, snapshot = null, now = new Date()) {
-  const { tasks, projects, roadmap, releases } = data, ctx = { releases: releases.releases, snapshot };
+  const { tasks, projects, releases } = data, ctx = { releases: releases.releases, snapshot };
   const state = new Map(tasks.map(t => [t.id, releaseState(t, ctx)]));
   const waiting = tasks.filter(t => ['kiadasra-var', 'jovahagyva', 'reszben-eles'].includes(state.get(t.id)));
   const release = releases.releases.at(-1) || null;
@@ -82,7 +105,7 @@ export function summarize(data, snapshot = null, now = new Date()) {
       return { ...p, ...progress(own), byStatus: Object.fromEntries(Object.keys(STATUS).map(s => [s, count(own, t => t.status === s)])),
         waiting: count(own, t => waiting.includes(t)), live: count(own, t => state.get(t.id) === 'eles') };
     }),
-    milestones: [...roadmap].sort((a, b) => a.order - b.order).map(m => ({ ...m, ...progress(tasks.filter(t => t.milestone === m.id)) })),
+    milestones: milestones(data),
     release,
     alerts: alerts(data, snapshot, release, now)
   };
@@ -113,4 +136,19 @@ export function recentWork(worklog, tasks, limit = 6) {
   const byId = new Map(tasks.map(t => [t.id, t]));
   return worklog.map((w, i) => ({ ...w, i, title: byId.get(w.task)?.title || '', project: byId.get(w.task)?.project || '' }))
     .sort((a, b) => (a.date === b.date ? b.i - a.i : a.date < b.date ? 1 : -1)).slice(0, limit);
+}
+
+// A nap neve kiírva. Délben számol, így az időzóna nem viheti át a szomszéd napra.
+export const dayName = date => new Intl.DateTimeFormat('hu-HU', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' }).format(new Date(`${date}T12:00:00Z`));
+
+// Naponként, a legfrissebbel kezdve: a napló munkái, a tesztek és a commitok. Az a nap is szerepel, amelyről nincs összefoglaló.
+export function workDays({ tasks, worklog, tests }, snapshot = null, project = '') {
+  const byId = new Map(tasks.map(t => [t.id, t])), days = new Map(), mine = list => !project || list.some(t => t.project === project);
+  const add = (date, key, value) => { if (!days.has(date)) days.set(date, { date, work: [], own: [], ci: [], commits: [] }); days.get(date)[key].push(value); };
+  const commits = (snapshot?.commits || []).map(c => ({ sha: short(c.sha), subject: c.subject, date: c.date, tasks: tasksOfCommit(c, tasks) })), owner = new Map(commits.map(c => [c.sha, c.tasks]));
+  for (const w of worklog) if (byId.has(w.task) && mine([byId.get(w.task)])) add(w.date, 'work', { task: byId.get(w.task), summary: w.summary });
+  for (const t of tasks) for (const test of t.tests) if (test.source !== 'ci' && mine([t])) add(test.date, 'own', { task: t, test });
+  for (const r of tests) if (mine(owner.get(r.commit) || [])) add(dayOf(r.date), 'ci', r);
+  for (const c of commits) if (mine(c.tasks)) add(dayOf(c.date), 'commits', c);
+  return [...days.values()].sort((a, b) => b.date.localeCompare(a.date));
 }

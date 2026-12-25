@@ -1,7 +1,8 @@
 # LexiLearn: Fejlesztői központ
 
-**Állapot (2026-12-25): az 1. fázis elkészült, a 2. fázis fejlesztése folyamatban van a fejlesztői ágon.** A 2. fázis Roadmap, Munkanapló és Feladatok oldala elkészült első változatban; a tesztelés még hátravan. A központ a tanulói kódot nem érinti, és a
-`main` ágon nincs rajta. A japán V13.178 2026-12-25-én élesbe került (`df302ce`). Az 1. pont számai a tervezés napjáé (2026-12-24).
+**Állapot (2026-12-25): az 1. fázis kész, a 2. fázis felülete elkészült, a lezárása a teljes CI eredményére vár.** Működik az Áttekintés, a Roadmap, a Munkanapló és a Feladatok
+oldal; a Kiadások, a Statisztikák és a Technika még csak váz. A központ a tanulói kódot nem érinti, és a `main` ágon nincs rajta. A japán
+V13.178 2026-12-25-én élesbe került (`df302ce`). Az 1. pont számai a tervezés napjáé (2026-12-24).
 
 ## Használat
 
@@ -301,11 +302,18 @@ Mind az öt elfogadva 2026-12-25-én.
 | D4 | Tiltson is az őr, vagy csak jelezzen? | először jelez, a 4. fázisban a `main` védelme és a CI utáni élesítés is | a védelem a repó beállítása, azt neked kell bekapcsolnod |
 | D5 | Kapjon minden új commit `Feladat:` sort? | igen, az 1. fázistól | enélkül a napló nem tud magától frissülni |
 
+## 11. A 2. fázis oldalai
 
-## 8. 2. fázis: nyilvántartási oldalak
+Mindhárom oldal csak olvas. A számítás a `derive.js`-ben van, a közös elemek a `parts.js`-ben.
 
-- **Roadmap:** mérföldkövek, célok, specifikációs hivatkozások, függőségek és a hozzárendelt feladatokból számolt készültség.
-- **Munkanapló:** nap szerinti csoportosítás, dátum- és projekt szűrő, feladathoz kötött összefoglalók és kapcsolódó commitok.
-- **Feladatok:** szöveges keresés, projekt- és állapotszűrő, részfeladatok, függőségek, teszteredmények, commitok és számított kiadási állapot.
-- Minden megjelenített szöveg DOM-szövegként kerül be, nem HTML-ként; a nézetek nem írják a nyilvántartást.
-- A 2. fázis csak akkor zárható le, ha a felület- és adatellenőrző tesztek, valamint a GitHub CI sikeresek.
+| Oldal | Mit mutat | Szabály |
+|---|---|---|
+| Roadmap | mérföldkövek sorrendben; feladatok és részfeladatok kinyitva; mire épül és mi épül rá; mérföldkő nélküli feladatok külön | a százalék lefelé kerekít, így 100% csak akkor látszik, ha minden feladat kész |
+| Munkanapló | naponként a munkák fajtánként (fejlesztés, javítás, tananyag, ellenőrzés, terv, kiadás), az aznapi tesztek és commitok | a nap budapesti idő szerinti; az a nap is szerepel, amelyről nincs összefoglaló |
+| Feladatok | keresés ékezet nélkül is, azonosítóra és commitra is; szűrés projektre, típusra, státuszra, prioritásra, kiadási állapotra | elöl az áll, ami elakadt vagy folyamatban van, azon belül a fontosabb |
+
+- **Közvetlen cím:** `#/feladatok/LL-006`, `#/naplo/2026-12-25`, `#/roadmap/alap`. A megnevezett elem kinyitva jelenik meg.
+- **Projektre szűrt napló:** az a CI-futás marad benne, amelynek a commitja a projekt valamelyik feladatához tartozik.
+- **GitHub-adat nélkül** a commitok és az éles állapot hiányoznak; a Munkanapló és a Feladatok oldal ezt kimondja.
+- **Telefonos pillanatkép:** új modult az `admin-export.mjs` `MODULES` listájába is fel kell venni. Állandó teszt elindítja a pillanatképet, és
+  minden oldalát megnyitja.

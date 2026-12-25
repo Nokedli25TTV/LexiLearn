@@ -32,7 +32,7 @@ describe('Áttekintés', () => {
   });
   it('GitHub-adat nélkül is kirajzolódik, és szól róla', () => { expect(overview(readData(), null, NOW).textContent).toContain('Nincs letöltött GitHub-adat'); });
   it('a felület szövegében nincs gondolatjel, felkiáltójel és emodzsi', () => {
-    const own = ['js/overview.js', 'js/dashboard.js', 'js/derive.js', 'index.html'].map(f => read('admin/' + f)).join('\n');
+    const own = [...readdirSync(ROOT + 'admin/js').map(f => 'js/' + f), 'index.html'].map(f => read('admin/' + f)).join('\n');
     const strings = [...own.replace(/^\s*\/\/.*$/gm, '').matchAll(/'([^'\n]*)'|`([^`]*)`/g)].map(m => m[1] ?? m[2].replace(/\$\{[^}]*\}/g, ''));
     for (const s of strings) if (/[a-záéíóöőúüű]{3}/i.test(s) && !/^[a-z./#-]+$/i.test(s)) expect(s).not.toMatch(/ [–—] |—|[a-záéíóöőúüű]!|\p{Extended_Pictographic}/u);
   });

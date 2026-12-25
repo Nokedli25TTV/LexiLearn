@@ -29,12 +29,23 @@ const planned = page => h('div', { class: 'page' }, h('div', { class: 'page-head
   h('section', { class: 'panel' }, h('p', null, page.about), h('p', { class: 'muted' }, `Ez az oldal a ${page.phase}. fázisban készül el. Az adatai már a nyilvántartásban vannak.`)));
 
 function show(state) {
-  const id = location.hash.replace(/^#\/?/, '') || 'attekintes', page = PAGES.find(p => p.id === id) || PAGES[0], main = document.getElementById('tartalom');
+  // #/oldal vagy #/oldal/elem: a feladat, a nap és a mérföldkő közvetlenül is megnyitható
+  const [id, key] = location.hash.replace(/^#\/?/, '').split('/'), page = PAGES.find(p => p.id === id) || PAGES[0], main = document.getElementById('tartalom');
   main.replaceChildren(page.render ? page.render(state.data, state.snapshot) : planned(page));
   document.title = `${page.title} · LexiLearn fejlesztői központ`;
   for (const a of document.querySelectorAll('#menu a')) {
     if (a.dataset.page === page.id) { a.setAttribute('aria-current', 'page'); a.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }); } else a.removeAttribute('aria-current');
   }
+  const target = key && [...main.querySelectorAll('[data-key]')].find(el => el.dataset.key === key);
+  if (target?.tagName === 'DETAILS') target.open = true;
+  return target || null;
+}
+
+function go(state) {
+  const target = show(state);
+  if (!target) { document.getElementById('tartalom').focus({ preventScroll: true }); scrollTo(0, 0); return; }
+  target.scrollIntoView?.({ block: 'start' });
+  target.querySelector('summary')?.focus({ preventScroll: true });
 }
 
 function theme() {
@@ -54,8 +65,8 @@ export async function start() {
   const main = document.getElementById('tartalom');
   try {
     const state = await load();
-    show(state);
-    addEventListener('hashchange', () => { show(state); main.focus({ preventScroll: true }); scrollTo(0, 0); });
+    show(state)?.scrollIntoView?.({ block: 'start' });
+    addEventListener('hashchange', () => go(state));
   } catch (e) {
     main.replaceChildren(h('div', { class: 'page' }, h('h1', null, 'Az adatok nem töltődtek be'), h('p', null, `${e.message}. Indítsd újra: npm run admin.`)));
   }

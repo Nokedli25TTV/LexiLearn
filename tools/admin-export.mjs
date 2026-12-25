@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { ROOT, readData } from './admin-git.mjs';
 import { sync, readSnapshot } from './admin-sync.mjs';
 
-const MODULES = ['derive', 'dom', 'overview', 'dashboard']; // függőségi sorrendben
+export const MODULES = ['derive', 'dom', 'parts', 'overview', 'roadmap', 'worklog', 'tasks', 'dashboard']; // függőségi sorrendben
 const read = f => readFileSync(`${ROOT}admin/${f}`, 'utf8');
 const hash = text => `'sha256-${createHash('sha256').update(text).digest('base64')}'`;
 // a </script> és a <!-- a JSON-ban sem zárhatja le a blokkot
