@@ -1991,20 +1991,43 @@
     "affects": [],
     "title": "Fejlesztői központ, 2. fázis: nyilvántartás",
     "why": "Roadmap, Feladatok és Munkanapló oldal.",
-    "status": "tervezett",
+    "status": "folyamatban",
     "priority": "kozepes",
     "release": "kizart",
     "milestone": "fejlesztoi-kozpont",
     "dependsOn": [
       "LL-042"
     ],
-    "opened": "2026-12-24",
+    "opened": "2026-12-25",
     "closed": null,
-    "subtasks": [],
+    "subtasks": [
+      {
+        "title": "Roadmap oldal: mérföldkövek, függőségek és készültség",
+        "done": true
+      },
+      {
+        "title": "Munkanapló oldal: napi csoportosítás és szűrés",
+        "done": true
+      },
+      {
+        "title": "Feladatok oldal: keresés, szűrés és részletek",
+        "done": true
+      },
+      {
+        "title": "Böngészős és regressziós tesztek",
+        "done": false
+      },
+      {
+        "title": "CI-eredmény rögzítése és nyilvántartás ellenőrzése",
+        "done": false
+      }
+    ],
     "commits": [],
     "tests": [],
     "docs": [],
-    "limits": []
+    "limits": [
+      "A 2. fázis fejlesztői központja nem kerülhet a tanulói appba vagy a main ágra."
+    ]
   },
   {
     "id": "LL-044",

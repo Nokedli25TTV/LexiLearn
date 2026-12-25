@@ -1,6 +1,6 @@
 # LexiLearn: Fejlesztői központ
 
-**Állapot (2026-12-25): a terv elfogadva, az 1. fázis elkészült a fejlesztői ágon.** A 2–4. fázis még nem kezdődött el. A `main`
+**Állapot (2026-12-25): az 1. fázis elkészült, a 2. fázis fejlesztése folyamatban van a fejlesztői ágon.** A 2. fázis Roadmap, Munkanapló és Feladatok oldala elkészült első változatban; a tesztelés még hátravan. A `main`
 (`162edd9`), az éles app és a tanulói kód változatlan. Az 1. pont számai a tervezés napjáé (2026-12-24).
 
 ## Használat
@@ -300,3 +300,12 @@ Mind az öt elfogadva 2026-12-25-én.
 | D3 | Meddig menjünk vissza? | részletes feladatok az éles verzió óta (73 commit); a korábbi 186 verzió automatikusan, feladatbontás nélkül | a régi commitokból utólag csak kitalálni lehetne, melyik feladathoz tartoztak |
 | D4 | Tiltson is az őr, vagy csak jelezzen? | először jelez, a 4. fázisban a `main` védelme és a CI utáni élesítés is | a védelem a repó beállítása, azt neked kell bekapcsolnod |
 | D5 | Kapjon minden új commit `Feladat:` sort? | igen, az 1. fázistól | enélkül a napló nem tud magától frissülni |
+
+
+## 8. 2. fázis: nyilvántartási oldalak
+
+- **Roadmap:** mérföldkövek, célok, specifikációs hivatkozások, függőségek és a hozzárendelt feladatokból számolt készültség.
+- **Munkanapló:** nap szerinti csoportosítás, dátum- és projekt szűrő, feladathoz kötött összefoglalók és kapcsolódó commitok.
+- **Feladatok:** szöveges keresés, projekt- és állapotszűrő, részfeladatok, függőségek, teszteredmények, commitok és számított kiadási állapot.
+- Minden megjelenített szöveg DOM-szövegként kerül be, nem HTML-ként; a nézetek nem írják a nyilvántartást.
+- A 2. fázis csak akkor zárható le, ha a felület- és adatellenőrző tesztek, valamint a GitHub CI sikeresek.
