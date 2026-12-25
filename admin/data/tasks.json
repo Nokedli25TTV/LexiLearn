@@ -2428,8 +2428,10 @@
         ]
       },
       {
-        "source": "ci",
-        "commit": "a814cd7"
+        "source": "kezi",
+        "name": "GitHub CI az a814cd7 kiadott kódon: release/v13.178.1 (51829029627, második futás) és main (51835723161)",
+        "date": "2026-12-25",
+        "result": "mindhárom feladat sikeres"
       },
       {
         "source": "kezi",
