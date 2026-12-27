@@ -2170,7 +2170,7 @@
     "affects": [],
     "title": "Fejlesztői központ, 3. fázis: GitHub-adatok",
     "why": "CI-adatok, Statisztikák és Technika oldal.",
-    "status": "folyamatban",
+    "status": "kesz",
     "priority": "kozepes",
     "release": "kizart",
     "milestone": "fejlesztoi-kozpont",
@@ -2178,7 +2178,7 @@
       "LL-043"
     ],
     "opened": "2026-12-24",
-    "closed": null,
+    "closed": "2026-12-27",
     "subtasks": [
       {
         "title": "A letöltő bővítése: minden ág eltérése, kiadási commitok, adattárolást érintő változások",
@@ -2206,11 +2206,48 @@
       },
       {
         "title": "Teljes regresszió és zöld CI",
-        "done": false
+        "done": true
       }
     ],
     "commits": [],
-    "tests": [],
+    "tests": [
+      {
+        "source": "helyi",
+        "date": "2026-12-27",
+        "name": "Teljes ellenőrzés a lezárás előtt",
+        "vitest": [
+          2270,
+          0,
+          0
+        ],
+        "browser": [
+          221,
+          0,
+          0
+        ],
+        "offline": [
+          74,
+          0,
+          0
+        ],
+        "security": [
+          43,
+          0,
+          0
+        ],
+        "rules": [
+          55,
+          0,
+          0
+        ]
+      },
+      {
+        "source": "kezi",
+        "name": "GitHub CI az a19f155 commiton (52100409707)",
+        "date": "2026-12-27",
+        "result": "mindhárom feladat elsőre sikeres"
+      }
+    ],
     "docs": [
       "docs/FEJLESZTOI-KOZPONT.md"
     ],

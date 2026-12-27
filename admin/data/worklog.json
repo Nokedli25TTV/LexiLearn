@@ -344,5 +344,16 @@
       "A Firestore dev gyűjteménye véletlenül törlődött, és a nyilvántartásból új feltöltéssel újraépült; mentésre nem volt szükség.",
       "A jogosult fiókkal telefonon is megnyílik a központ, újranyitáskor feltöltés nélkül is. A V13.179 kiadása ezzel lezárva."
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "task": "LL-044",
+    "summary": [
+      "Elkészült a Statisztikák és a Technika oldal; minden ábrához táblázat, forrás és időpont tartozik.",
+      "A letöltő minden ág eltérését, a kiadási commitokat és az adattárolást érintő változásokat is lekéri; hálózat nélkül a legutóbbi adat marad meg.",
+      "Javítva: a csak a központot érintő kész feladat (LL-047) tévesen kiadásra várónak látszott.",
+      "Az éles központ az új adatfájlt is megnyitja; az új oldalak a telefonon csak egy későbbi, külön jóváhagyott kiadással jelennek meg.",
+      "A 3. fázis lezárva: a teljes regresszió és a CI zöld."
+    ]
   }
 ]
