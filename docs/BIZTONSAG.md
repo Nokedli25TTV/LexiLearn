@@ -105,7 +105,7 @@ RULES=eles.rules npm run check:rules
 A próba nyolc szándékosan hibás szabályon is lefut, és ellenőrzi, hogy azokat észreveszi. Csak az számít észrevételnek, ha a hibás
 szabály olyat enged, amit el kellene utasítania.
 
-**Fejlesztői központ (LL-048, csak a fejlesztői ágon).** A fájlban van egy új rész: a `dev/registry` csak az `admins` gyűjteményben szereplő UID-nak
+**Fejlesztői központ (LL-048, a V13.179 óta éles).** A fájlban van egy új rész: a `dev/registry` csak az `admins` gyűjteményben szereplő UID-nak
 olvasható és írható. Az `admins` az appból nem érhető el. A 24 új próba szerint más bejelentkezett fiók (azonos e-mail-címmel is), a bejelentkezés
 nélküli kérés és a magának jogot adó felhasználó is elutasítást kap, és a fejlesztő sem fér más tanuló adatához. Az éles szabályban
 2026-12-25 óta benne van, és két tesztfiókkal a valódi Firebase-en is a várt eredményt adta. A lépések és az eredmények: [FEJLESZTOI-KOZPONT.md](FEJLESZTOI-KOZPONT.md), 12. pont.

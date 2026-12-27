@@ -2271,7 +2271,7 @@
     "why": "A fejlesztői központ telefonról is megnyitható legyen, de csak a jogosult Firebase-fióknak.",
     "status": "kesz",
     "priority": "magas",
-    "release": "kulon-dontes",
+    "release": "kiadhato",
     "milestone": null,
     "dependsOn": [
       "LL-043"
@@ -2505,10 +2505,14 @@
       },
       {
         "title": "A main előretekerése a jelöltre, külön jóváhagyással",
-        "done": false
+        "done": true
       },
       {
-        "title": "Az éles app ellenőrzése és a main CI-je",
+        "title": "Az éles app és a kiszolgált fájlok ellenőrzése, belépés nélkül",
+        "done": true
+      },
+      {
+        "title": "A main CI-je zöld",
         "done": false
       },
       {
@@ -2565,13 +2569,20 @@
         "name": "Gépi próba a GitHub Pages felállásában (almappa, frissített service worker), mintaadattal",
         "date": "2026-12-25",
         "result": "a jogosult fióknak megnyílik; a másik fiók elutasítást kap, központi fájl nem töltődik le neki"
+      },
+      {
+        "source": "kezi",
+        "name": "Gépi próba az éles appon, belépés nélkül, telefonméretben: verzió, panel, diagnosztika, offline indítás, a kiszolgált fájlok összevetése",
+        "date": "2026-12-27",
+        "result": "az app fájljai bájtra azonosak a 67e81f8 commitéval; a nyilvántartás, a spanyol és a pilot címe 404"
       }
     ],
     "docs": [
       "docs/FEJLESZTOI-KOZPONT.md"
     ],
     "limits": [
-      "Az admins gyűjtemény üres: a kiadás után a jog külön megadásáig senki sem nyithatja meg a központot."
+      "A kiadáskor az admins gyűjtemény a felhasználó közlése szerint üres: a jog külön megadásáig senki sem nyithatja meg a központot.",
+      "Az éles appban a bejelentkezett út (elutasítás és megnyitás) és a valódi telefon még nincs kipróbálva."
     ]
   },
   {

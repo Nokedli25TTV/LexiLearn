@@ -9,17 +9,6 @@
       ],
       "since": "2026-12-25",
       "reason": "Külön döntésig minden kiadási jelöltből ki van zárva."
-    },
-    {
-      "id": "belepes",
-      "title": "Rejtett fejlesztői belépés",
-      "task": "LL-048",
-      "paths": [
-        "^js/app/dev-panel\\.js$",
-        "^tests/dev-panel\\.test\\.js$"
-      ],
-      "since": "2026-12-25",
-      "reason": "Csak a V13.179 jelöltjében lehet benne, név szerinti kivétellel. A main ágra tételhez külön engedély kell."
     }
   ],
   "releases": [
@@ -119,7 +108,7 @@
       ],
       "base": "a814cd7",
       "candidate": "67e81f8",
-      "candidateNote": "A release/v13.179 ágon. Eddig csak az előkészítés van jóváhagyva: a main ágra tétel és a saját fiók jogosultsága külön-külön jóváhagyást igényel.",
+      "candidateNote": "A main 2026-12-27-én erre a commitra lépett. A kiadáskor a kivétel 17 fájlra szólt, és a belepes zárolást is feloldotta. A zárolás a kiadással megszűnt, ezért a csak miatta felsorolt tests/dev-panel.test.js kikerült a listából.",
       "ported": {
         "762d116": "a7775b1"
       },
@@ -140,7 +129,6 @@
           "admin/js/theme.js",
           "admin/js/worklog.js",
           "js/app/dev-panel.js",
-          "tests/dev-panel.test.js",
           "index.html",
           "sw.js",
           "firebase-sync.js",
@@ -149,13 +137,13 @@
         "words": [
           "fejlesztői központ"
         ],
-        "holds": [
-          "belepes"
-        ],
         "reason": "A rejtett belépéshez (LL-048) a panel és a központ felületének kódja kell. A nyilvántartás adata nem."
       },
-      "approval": null,
-      "started": null,
+      "approval": {
+        "date": "2026-12-27",
+        "scope": "A rejtett fejlesztői belépés a központ felületével, a nyilvántartás, a spanyol és a pilot nélkül. A saját fiók jogosultsága nincs benne, az külön jóváhagyást igényel."
+      },
+      "started": "2026-12-27",
       "rollback": "a814cd7",
       "guard": {
         "at": "2026-12-25T22:35:08.915Z",

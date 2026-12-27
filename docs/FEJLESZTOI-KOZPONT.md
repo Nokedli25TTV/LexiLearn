@@ -1,9 +1,9 @@
 # LexiLearn: Fejlesztői központ
 
-**Állapot (2026-12-25): az 1. és a 2. fázis kész, a 3. és a 4. még nem kezdődött el.** Működik az Áttekintés, a Roadmap, a Munkanapló és a Feladatok
-oldal; a Kiadások, a Statisztikák és a Technika még csak váz. A tanulói appból nyíló rejtett belépés (12. pont) kiadása a `release/v13.179` ágon elő van
-készítve, élesben nincs; a `main` ágon a központból semmi nincs. A japán
-V13.178 (`df302ce`) és a HB-03 javító kiadása, a V13.178.1 (`a814cd7`) 2026-12-25-én élesbe került. Az 1. pont számai a tervezés napjáé (2026-12-24).
+**Állapot (2026-12-27): az 1. és a 2. fázis kész, a 3. és a 4. még nem kezdődött el.** Működik az Áttekintés, a Roadmap, a Munkanapló és a Feladatok
+oldal; a Kiadások, a Statisztikák és a Technika még csak váz. A tanulói appból nyíló rejtett belépés (12. pont) a V13.179-cel
+(`67e81f8`) 2026-12-27-én élesbe került; a `main` ágon a központból csak a felület 11 fájlja van, adat nélkül. A japán
+V13.178 (`df302ce`) és a HB-03 javító kiadása, a V13.178.1 (`a814cd7`) 2026-12-25 óta éles. Az 1. pont számai a tervezés napjáé (2026-12-24).
 
 ## Használat
 
@@ -343,7 +343,7 @@ Mindhárom oldal csak olvas. A számítás a `derive.js`-ben van, a közös elem
 | 1. Panel, szabály, tesztek a fejlesztői ágon | fejlesztés | kész |
 | 2. Az új szabály élesítése és a jogosult fiók felvétele | a felhasználó, a Firebase Console-ban | kész, a tesztfiók a próba után törölve |
 | 3. Próba két tesztfiókkal: egy jogosult, egy nem | a felhasználó | kész, mind a hét próba a várt eredményt adta |
-| 4. Kiadás (V13.179, LL-049) | fejlesztés, a `main` ágra tétel külön engedéllyel | előkészítve |
+| 4. Kiadás (V13.179, LL-049) | fejlesztés, a `main` ágra tétel külön engedéllyel | kész, 2026-12-27 óta éles |
 | 5. A saját fiók felvétele az `admins` alá | a felhasználó, külön döntéssel | hátravan |
 
 ### Hogyan működik
@@ -420,11 +420,13 @@ Az adat nem frissül magától: friss adathoz új fájl kell, a központ Frissí
 | Tanulói szinkron | egy szó haladása újratöltés után és a felhőben is megvan |
 | Képernyő-diagnosztika | be- és kikapcsolható |
 
-Nem ellenőrzött: telefonon és az éles címen a belépés még nem futott.
+Nem ellenőrzött: valódi telefonon és az éles címen a bejelentkezett út még nem futott. Az éles címen belépés nélkül a panel és a diagnosztika
+működik (2026-12-27).
 
 ### Mi kerül a kiadásba (V13.179)
 
 - **A központból csak a felület 11 fájlja:** `admin/index.html`, `admin/css/dashboard.css` és kilenc fájl az `admin/js` mappából. Nélkülük a keret üres volna.
 - **Kimarad:** a nyilvántartás (`admin/data`), a szerver, az ellenőrző, az őr, a hozzájuk tartozó tesztek és ez a leírás. A kiadott tesztek kitalált
   mintaadattal futnak (`tests/fakes/dev-pack.js`), és őrzik, hogy az `admin/` mappában más fájl ne lehessen.
-- **Az őr név szerinti kivétellel engedi át** (6. pont). A `belepes` zárolás a listában marad, amíg a kiadás nem történt meg.
+- **Az őr név szerinti kivétellel engedi át** (6. pont). A `belepes` zárolás a kiadással megszűnt. A felület fájljait
+  a következő kiadásokban is név szerint kell engedélyezni.

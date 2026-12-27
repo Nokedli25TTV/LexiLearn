@@ -332,5 +332,15 @@
       "A release ág teljes CI-je zöld.",
       "A main változatlan, a rá tételhez külön jóváhagyás kell."
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "task": "LL-049",
+    "summary": [
+      "A main a 67e81f8 commitra lépett, az éles app a V13.179-et szolgálja ki.",
+      "Az éles appban öt koppintásra megnyílik a Fejlesztői panel, a képernyő-diagnosztika működik, az app hálózat nélkül is elindul.",
+      "A nyilvántartás, a spanyol és a pilot nem érhető el az éles címen.",
+      "Hátravan a saját fiók jogosultsága, külön jóváhagyással, és a belépés próbája telefonon."
+    ]
   }
 ]
