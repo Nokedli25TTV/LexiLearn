@@ -1,5 +1,26 @@
 # LexiLearn: kiadási jegyzetek
 
+## V13.180 (kiadásra előkészítve: 2026-12-27)
+
+A fejlesztői központ három új oldala. A tanulói alkalmazásban csak a verziószám változik.
+
+### A tanulóknak
+
+- **Nincs teendőd,** az app magától frissül. A tanulás menete, a szavaid, az ismétléseid, a konzisztenciád és a statisztikáid ugyanazok maradnak.
+
+### Technikai részletek (LL-044, LL-045)
+
+- **Kiadások:** a következő kiadás feltételei lépésenként, a feladatok öt oszlopban, az őr eredménye, a jóváhagyások és az előzmények. Csak mutat.
+- **Statisztikák és Technika:** aktivitás, átfutás, tesztszámok, ágak, CI-futások, verziók. Minden ábrának van táblázata.
+- **Munkanapló:** az engedélyek, a jóváhagyások és az élesítések maguktól megjelennek.
+- **A feltöltött másolat azonosítója** a Technika oldal alján áll. Ha egyezik az adatfájléval, a felhőben lévő nyilvántartás teljes és friss.
+- **Fájlok:** az `admin/` mappában hat új és hét módosult fájl, összesen 17. A nyilvántartás és az eszközei továbbra sincsenek a kiadásban.
+- **Kiadás után a jogosult fiókkal** egy friss adatfájlt kell feltölteni. A korábban feltöltött is megnyílik, de az új oldalak egy részén adat helyett üzenet áll.
+- **A megnyitott központ** a böngésző gyorsítótára miatt legfeljebb tíz percig a régi fájlokat is használhatja. Ha hibásan nyílik meg, elég később újra megnyitni.
+- **Adatok:** a tanulói adatok formátuma a gépen és a felhőben változatlan, átalakítás nem fut. A V13.179-re adatvesztés nélkül vissza lehet állni.
+- **Firestore-szabály:** nem változott, a Console-ban nincs teendő.
+- **Nem ellenőrzött:** az új oldalak valódi telefonon és az éles címen. A próba asztali böngészőben, a helyben futó appal és teszt-felhővel történt.
+
 ## V13.179 (kiadásra előkészítve: 2026-12-25)
 
 Egyetlen új funkció: rejtett fejlesztői belépés. A tanulás menetében semmi nem változik.
