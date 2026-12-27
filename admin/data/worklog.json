@@ -338,6 +338,7 @@
     "task": "LL-049",
     "summary": [
       "A main a 67e81f8 commitra lépett, az éles app a V13.179-et szolgálja ki.",
+      "A main teljes CI-je zöld.",
       "Az éles appban öt koppintásra megnyílik a Fejlesztői panel, a képernyő-diagnosztika működik, az app hálózat nélkül is elindul.",
       "A nyilvántartás, a spanyol és a pilot nem érhető el az éles címen.",
       "Hátravan a saját fiók jogosultsága, külön jóváhagyással, és a belépés próbája telefonon."

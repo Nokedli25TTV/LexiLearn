@@ -2513,7 +2513,7 @@
       },
       {
         "title": "A main CI-je zöld",
-        "done": false
+        "done": true
       },
       {
         "title": "A saját fiók jogosultsága, külön jóváhagyással, majd belépés telefonon",
@@ -2575,6 +2575,12 @@
         "name": "Gépi próba az éles appon, belépés nélkül, telefonméretben: verzió, panel, diagnosztika, offline indítás, a kiszolgált fájlok összevetése",
         "date": "2026-12-27",
         "result": "az app fájljai bájtra azonosak a 67e81f8 commitéval; a nyilvántartás, a spanyol és a pilot címe 404"
+      },
+      {
+        "source": "kezi",
+        "name": "GitHub CI a kiadott 67e81f8 kódon, main (52088604602)",
+        "date": "2026-12-27",
+        "result": "mindhárom feladat elsőre sikeres"
       }
     ],
     "docs": [
