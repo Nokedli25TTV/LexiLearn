@@ -2262,7 +2262,7 @@
     "affects": [],
     "title": "Fejlesztői központ, 4. fázis: kiadás",
     "why": "Kiadások oldal, automatikus napló, a main védelme.",
-    "status": "folyamatban",
+    "status": "kesz",
     "priority": "kozepes",
     "release": "kizart",
     "milestone": "fejlesztoi-kozpont",
@@ -2270,7 +2270,7 @@
       "LL-044"
     ],
     "opened": "2026-12-24",
-    "closed": null,
+    "closed": "2026-12-27",
     "subtasks": [
       {
         "title": "Jóváhagyási folyamat: a jóváhagyás pontosan egy commitra szól, a fejlesztési engedély külön típus",
@@ -2302,11 +2302,60 @@
       },
       {
         "title": "Teljes regresszió és zöld CI",
-        "done": false
+        "done": true
       }
     ],
     "commits": [],
-    "tests": [],
+    "tests": [
+      {
+        "source": "helyi",
+        "date": "2026-12-27",
+        "name": "Teljes ellenőrzés a lezárás előtt",
+        "vitest": [
+          2335,
+          0,
+          0
+        ],
+        "browser": [
+          222,
+          0,
+          0
+        ],
+        "offline": [
+          74,
+          0,
+          0
+        ],
+        "security": [
+          43,
+          0,
+          0
+        ],
+        "rules": [
+          57,
+          0,
+          0
+        ]
+      },
+      {
+        "source": "kezi",
+        "name": "GitHub CI a 98bea93 commiton (52109881315)",
+        "date": "2026-12-27",
+        "result": "mindhárom feladat elsőre sikeres"
+      },
+      {
+        "source": "kezi",
+        "name": "A Kiadási őr munkafolyamat első futása a GitHubon (52109881323)",
+        "date": "2026-12-27",
+        "result": "sikeres; élesítésre váró jelölt nélkül semmit nem írt"
+      },
+      {
+        "source": "kezi",
+        "name": "Szándékos hibák a kapu és az őr programjában",
+        "date": "2026-12-27",
+        "result": "15 / 15 hibát jeleztek a tesztek"
+      }
+    ],
     "docs": [
       "docs/FEJLESZTOI-KOZPONT.md"
     ],

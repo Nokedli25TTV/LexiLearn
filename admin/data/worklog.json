@@ -365,7 +365,8 @@
       "A release:gate a main előtti kapu: az őrt újra lefuttatja, a GitHubon lévő ágakat nézi, és csak teljes CI-vel és érvényes jóváhagyással nyit.",
       "Szándékosan rossz jelöltek egy valódi, ideiglenes git-tárolón: a kapu mindegyiket megállította, akkor is, ha az elmentett eredmény rendben volt.",
       "A törölt dev/registry újraépítése teszt-felhővel ellenőrizve: az adat betűre azonos, a tanulói adat érintetlen, a hiányos másolat az azonosítójából kiderül.",
-      "A main GitHub-védelme előkészítve, de nincs bekapcsolva: az a repó tulajdonosának döntése."
+      "A main GitHub-védelme előkészítve, de nincs bekapcsolva: az a repó tulajdonosának döntése.",
+      "A 4. fázis lezárva: a teljes regresszió és a CI zöld. A 3. és a 4. fázis kiadása külön jóváhagyásra vár."
     ]
   }
 ]
