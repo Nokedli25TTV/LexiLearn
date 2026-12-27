@@ -166,7 +166,7 @@ munkáé (szinkron, fiókok, biztonság), az angol is ide tartozik. Az eszköz m
 | `release` | `kiadhato`, `csak-leiras`, `kizart`, `kulon-dontes`; spanyol és eszköz feladat csak `kizart` lehet, zárolt fájlú csak `kulon-dontes` |
 | `tests` | `ci`: sikeres futás, amely a feladat minden commitját tartalmazza; `kezi`: név, nap, eredmény; `helyi`: nap és tesztszámok |
 | `limits` | ami nem teljesen ellenőrzött; kész feladatnál is megmarad |
-| `commits` | csak a régieké. Új commitnál a kötés az üzenetben van (`Feladat: HB-01`), mert a commit a saját azonosítóját nem ismerheti |
+| `commits` | csak a régieké. Új commitnál a kötés az üzenetben van (`Feladat: HB-01`), mert a commit a saját azonosítóját nem ismerheti. Kivétel: ami csak a kiadási ágon létezik (például `LL-051`), azt itt is fel kell sorolni, és a kiadás `ported` vagy `own` mezőjében is szerepelnie kell; enélkül a Kiadások oldal nem tudja élesként mutatni |
 
 ### Mérföldkő (`roadmap.json`)
 

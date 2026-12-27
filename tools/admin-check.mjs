@@ -116,12 +116,16 @@ export function checkCommits(data, commits, ancestor = isAncestor) {
     // ami nem puszta leírás, arról aznap naplóbejegyzés is kell, így a napló nem maradhat el
     if (!c.docsOnly && c.date) for (const t of tasksOfCommit(c, data.tasks)) if (!data.worklog.some(w => w.task === t.id && w.date === dayOf(c.date))) errors.push(`${c.sha}: a(z) ${t.id} feladatnak nincs naplója ezen a napon: ${dayOf(c.date)}`);
   });
+  // a csak kiadási ágon létező commit is ismert, ha a kiadás bejegyzése név szerint felsorolja
+  const released = new Set(data.releases.releases.flatMap(r => [...Object.keys(r.ported), ...r.own]));
   for (const t of data.tasks) {
-    for (const s of t.commits) if (!bySha.has(s)) errors.push(`${t.id}: ismeretlen commit: ${s}`);
+    for (const s of t.commits) if (!bySha.has(s) && !released.has(s)) errors.push(`${t.id}: ismeretlen commit: ${s}`);
     const list = commitsOfTask(t, commits).filter(s => bySha.has(s)), docs = list.length && list.every(s => bySha.get(s).docsOnly);
     if (t.status === 'kesz' && list.length && t.release !== 'kizart' && docs !== (t.release === 'csak-leiras')) errors.push(`${t.id}: a besorolása ${t.release}, de a commitjai ${docs ? 'csak leírást' : 'nem csak leírást'} érintenek`);
     for (const r of t.tests.filter(r => r.source === 'ci')) for (const s of list) if (!ancestor(s, r.commit)) errors.push(`${t.id}: a(z) ${r.commit} CI-eredménye nem tartalmazza ezt: ${s}`);
   }
+  // commit nélkül a kiadott feladat nem látszana élesnek
+  for (const r of data.releases.releases) if (r.started) for (const t of data.tasks) if (r.guard?.tasks?.includes(t.id) && !commitsOfTask(t, commits).length) errors.push(`${t.id}: a ${r.id} kiadásban van, de egy commitja sincs felsorolva`);
   return errors;
 }
 

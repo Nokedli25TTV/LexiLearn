@@ -304,8 +304,12 @@
       "base": "67e81f8",
       "candidate": "0d7182c",
       "candidateNote": "A main 2026-12-27-én erre a commitra lépett. A központ 3. és 4. fázisa; a tanulói appban csak a verziószám változott.",
-      "ported": {},
-      "own": [],
+      "ported": {
+        "9c688fc": "98bea93"
+      },
+      "own": [
+        "0d7182c"
+      ],
       "exceptions": {
         "files": [
           "admin/index.html",

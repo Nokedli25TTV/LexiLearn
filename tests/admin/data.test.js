@@ -74,7 +74,7 @@ describe('az elrontott adat megakad', () => {
 });
 
 describe('commitok', () => {
-  const d = { settings: { trailersFrom: 'aaaaaaa' }, tasks: [{ id: 'LL-001', status: 'kesz', release: 'kiadhato', commits: ['aaaaaaa'], tests: [{ source: 'ci', commit: 'aaaaaaa' }] }] };
+  const d = { settings: { trailersFrom: 'aaaaaaa' }, releases: { releases: [] }, tasks: [{ id: 'LL-001', status: 'kesz', release: 'kiadhato', commits: ['aaaaaaa'], tests: [{ source: 'ci', commit: 'aaaaaaa' }] }] };
   const c = (sha, message = '', docsOnly = false) => ({ sha, subject: sha, message, docsOnly }), yes = () => true;
   it('a kezdőpont után minden commitnak kell Feladat: sor, létező feladattal', () => {
     expect(checkCommits(d, [c('aaaaaaa'), c('bbbbbbb', 'x\n\nFeladat: LL-001')], yes)).toEqual([]);
@@ -91,6 +91,14 @@ describe('commitok', () => {
   it('a besorolásnak és a CI-eredménynek a commitokhoz kell illenie', () => {
     expect(checkCommits(d, [c('aaaaaaa', '', true)], yes).join()).toContain('csak leírást érintenek');
     expect(checkCommits(d, [c('aaaaaaa')], () => false).join()).toContain('nem tartalmazza ezt');
+  });
+  it('a csak kiadási ágon létező commit a kiadás bejegyzésével ismert; a kiadott feladat commit nélkül hiba', () => {
+    const task = commits => ({ id: 'LL-002', status: 'kesz', release: 'kiadhato', commits, tests: [] }), release = { id: 'V1', started: '2026-01-02', ported: { ccccccc: 'aaaaaaa' }, own: ['ddddddd'], guard: { tasks: ['LL-002'] } };
+    const run = (commits, r = release) => checkCommits({ ...d, tasks: [...d.tasks, task(commits)], releases: { releases: [r] } }, [c('aaaaaaa')], yes).join();
+    expect(run(['ccccccc'])).toBe(''); expect(run(['ddddddd'])).toBe('');
+    expect(run(['ccccccc'], { ...release, ported: {} })).toContain('LL-002: ismeretlen commit: ccccccc');
+    expect(run([])).toContain('LL-002: a V1 kiadásban van, de egy commitja sincs felsorolva');
+    expect(run([], { ...release, started: null })).toBe('');
   });
 });
 
