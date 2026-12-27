@@ -341,8 +341,8 @@
       "A main teljes CI-je zöld.",
       "Az éles appban öt koppintásra megnyílik a Fejlesztői panel, a képernyő-diagnosztika működik, az app hálózat nélkül is elindul.",
       "A nyilvántartás, a spanyol és a pilot nem érhető el az éles címen.",
-      "Hátravan a saját fiók jogosultsága, külön jóváhagyással, és a belépés próbája telefonon.",
-      "A Firestore dev gyűjteménye véletlenül törlődött. Egyetlen dokumentuma a nyilvántartás másolata, ezért mentés nélkül, új feltöltéssel újraépíthető; a lépések a leírásban vannak."
+      "A Firestore dev gyűjteménye véletlenül törlődött, és a nyilvántartásból új feltöltéssel újraépült; mentésre nem volt szükség.",
+      "A jogosult fiókkal telefonon is megnyílik a központ, újranyitáskor feltöltés nélkül is. A V13.179 kiadása ezzel lezárva."
     ]
   }
 ]

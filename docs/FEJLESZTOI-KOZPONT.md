@@ -335,8 +335,8 @@ Mindhárom oldal csak olvas. A számítás a `derive.js`-ben van, a közös elem
 
 ## 12. Rejtett belépés a tanulói appból (LL-048)
 
-**Állapot (2026-12-27): az 1–4. lépés kész, a belépés a V13.179-cel éles.** Az új szabály 2026-12-25 óta él a Firebase-ben. A központot csak az a fiók
-nyithatja meg, amelynek az UID-ja szerepel az `admins` gyűjteményben. A próba után ez a gyűjtemény üres volt.
+**Állapot (2026-12-27): minden lépés kész, a belépés a V13.179-cel éles.** Az új szabály 2026-12-25 óta él a Firebase-ben. A központot csak az a fiók
+nyithatja meg, amelynek az UID-ja szerepel az `admins` gyűjteményben.
 
 | Lépés | Ki végzi | Állapot |
 |---|---|---|
@@ -344,7 +344,7 @@ nyithatja meg, amelynek az UID-ja szerepel az `admins` gyűjteményben. A próba
 | 2. Az új szabály élesítése és a jogosult fiók felvétele | a felhasználó, a Firebase Console-ban | kész, a tesztfiók a próba után törölve |
 | 3. Próba két tesztfiókkal: egy jogosult, egy nem | a felhasználó | kész, mind a hét próba a várt eredményt adta |
 | 4. Kiadás (V13.179, LL-049) | fejlesztés, a `main` ágra tétel külön engedéllyel | kész, 2026-12-27 óta éles |
-| 5. A saját fiók felvétele az `admins` alá | a felhasználó, külön döntéssel | hátravan |
+| 5. A saját fiók felvétele az `admins` alá | a felhasználó, külön döntéssel | kész, 2026-12-27 |
 
 ### Hogyan működik
 
@@ -437,8 +437,7 @@ A `users` (tanulói haladás), az `admins` és a szabály a `dev` gyűjteményt�
 | Tanulói szinkron | egy szó haladása újratöltés után és a felhőben is megvan |
 | Képernyő-diagnosztika | be- és kikapcsolható |
 
-Nem ellenőrzött: valódi telefonon és az éles címen a bejelentkezett út még nem futott. Az éles címen belépés nélkül a panel és a diagnosztika
-működik (2026-12-27).
+Az éles címen, valódi telefonon (2026-12-27): a jogosult fiókkal az adatfájl feltöltése után megnyílt a központ, és újranyitáskor feltöltés nélkül is.
 
 ### Mi kerül a kiadásba (V13.179)
 
