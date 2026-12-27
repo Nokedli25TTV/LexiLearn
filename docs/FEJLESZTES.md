@@ -139,7 +139,8 @@ mellett az 5b):
    **3b9. Fejlesztői belépés** (`ONLY=dev`, LL-048): öt valódi koppintás a verziószámon, a diagnosztika kapcsolója. Más fióknál és bejelentkezés nélkül a
    központ zárva marad, és egyetlen fájlja sem töltődik le. A jogosult fiók feltölti a kitalált mintaadatot (`tests/fakes/dev-pack.js`), a központ elszigetelt keretben nyílik meg (az app
    ablakához és táraihoz nem fér hozzá). Vissza gomb, Escape, kijelentkezés másik ablakban, fiókváltás, hálózat nélkül, service workerrel is. 360, 393 és
-   1280 px-en, két témában egyik oldal sem lóg ki, és a tanulói adat közben változatlan.
+   1280 px-en, két témában egyik oldal sem lóg ki, és a tanulói adat közben változatlan. A V13.179-cel feltöltött, régebbi alakú adat is megnyílik, és a felhőből törölt
+   `dev/registry` az adatfájlból újraépül: új megnyitáskor az azonosítója az adatfájléval egyezik, a hiányos másolaté nem (V13.180).
 
    **3b3. A haladás megőrzése** (V13.178), valódi koppintással, saját szerverrel és profillal próbánként. Gyors
    bezárás: a „Jó” után azonnal bezárt lap, rendes és hatszor lassabb gépen; beragadt tárolóval is (ami nem ért be az
@@ -230,7 +231,7 @@ ide is kerüljön egy lépés.
 | `firebase-sync.js` | Google bejelentkezés + felhő szinkron (Firestore), V13.178: háromutas összefésüléssel (lásd „A haladás megőrzése”) |
 | `js/app/cloud-store.js` | a felhő adat felosztása több Firestore dokumentumra (lásd lent) |
 | `js/app/dev-panel.js` | A Fejlesztői panel (`#dev-sheet`, öt koppintás a verziószámon): a képernyő-diagnosztika kapcsolója és a fejlesztői központ. A jogról a Firestore szabálya dönt (`LexiFirebase.readDev`, `writeDev`), a központ elszigetelt keretben fut (`#dev-center`). Leírása: [BIZTONSAG.md](BIZTONSAG.md), Fejlesztői központ |
-| `admin/` | V13.179: a fejlesztői központ felülete (`index.html`, `css/`, `js/`), csak olvas. Az adata nincs a repóban a `main` ágon: a jogosult fióknak a Firestore adja ki. A nyilvántartás és az eszközei a fejlesztői ágon vannak |
+| `admin/` | V13.179: a fejlesztői központ felülete (`index.html`, `css/`, `js/`), csak olvas. Hét oldal; a Kiadások, a Statisztikák és a Technika a V13.180-tól. Az adata nincs a repóban a `main` ágon: a jogosult fióknak a Firestore adja ki. A nyilvántartás és az eszközei a fejlesztői ágon vannak |
 | `sw.js` | service worker (offline gyorsítótár) |
 | `kanjivg/n5.json` … `n1.json` | a kandzsik vonássorrendje (KanjiVG), JLPT-szintenként; a `tools/build-kanjivg.mjs` állítja elő |
 | `kanjivg/kana.json` | V13.140: a kanák vonássorrendje (KanjiVG r20250816): a 142 egyjegyű hiragana és katakana, és az összevont hangok kis ゃゅょ / ャュョ jele (46 KB); a `tools/build-kana-strokes.mjs` állítja elő |
@@ -1153,4 +1154,6 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
 - **`tests/dev-panel.test.js`** (LL-048) – a Fejlesztői panel a teljes appal és a valódi `firebase-sync.js`-sel: a diagnosztika megmaradt; kijelentkezve, más fiókkal
   és hálózat nélkül semmi nem nyílik meg; fiókváltáskor azonnal bezárul; csak a saját adatfájlt fogadja el; az adat nem kerül a készülék tárába.
 - **`tests/dev-center.test.js`** (LL-048) – a központ kiadott kódja: az `admin/` mappában csak a felület fájljai vannak, adat és eszköz nincs; az app csak a panelből nyitja meg;
-  a tanulói adatokhoz nem nyúl; a négy kész oldal a kitalált mintával kirajzolódik, az idegen szöveg szövegként jelenik meg.
+  a tanulói adatokhoz nem nyúl; mind a hét oldal kirajzolódik a kitalált mintával, GitHub-adat nélkül és a V13.179-cel feltöltött adatfájllal is; az idegen szöveg szövegként jelenik meg.
+- **`tests/dev-center-numbers.test.js`** (V13.180) – a központ kiadott számításai fejben ellenőrizhető adaton: a kiadás öt feltétele, a commitra szóló jóváhagyás, a statisztikák, az ábrák,
+  az automatikus napló és a feltöltött másolat azonosítója.

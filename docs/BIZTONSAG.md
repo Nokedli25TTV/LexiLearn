@@ -115,6 +115,7 @@ a böngészőben ellenőrzött PIN nem védene.
   elutasítást kap, és a fejlesztő sem fér más tanuló adatához.
 - **Valódi Firebase, két tesztfiókkal (2026-12-25):** a szabály él, a nem jogosult fiókot elutasítja, a jogosultat beengedi.
 - **Elszigetelés:** a központ `sandbox` keretben fut, `allow-same-origin` nélkül. A tanulói adatokat, a bejelentkezést és az app ablakát nem éri el.
+- **A Kiadások oldal csak mutat** (V13.180): nincs rajta gomb, amely kiadna vagy jóváhagyna, és a központ a GitHubot sem hívja.
 - **Az adat csak a memóriában van.** Bezáráskor, kijelentkezéskor és fiókváltáskor eltűnik, a készülék tárába és a gyorsítótárba nem kerül.
 - **Amit nem véd:** a központ kódja (`admin/`) nyilvánosan letölthető. Ezért kulcs, személyes adat és adatfájl nem lehet benne; ezt teszt őrzi.
 - **Jog adása:** Firebase Console, Firestore Database, `admins` gyűjtemény, a dokumentum azonosítója a fiók UID-ja, egy tetszőleges mezővel. Név és

@@ -1,19 +1,22 @@
 // A központ váza: adatok betöltése, menü, oldalváltás, téma
+import { DATA_FILES } from './derive.js';
 import { h, icon } from './dom.js';
 import { overview } from './overview.js';
 import { roadmap } from './roadmap.js';
 import { worklog } from './worklog.js';
 import { tasksPage } from './tasks.js';
+import { releasesPage } from './releases.js';
+import { statistics } from './statistics.js';
+import { tech } from './tech.js';
 
-const FILES = ['settings', 'projects', 'roadmap', 'tasks', 'worklog', 'releases', 'tests', 'history'];
 export const PAGES = [
   { id: 'attekintes', title: 'Áttekintés', render: overview },
   { id: 'roadmap', title: 'Roadmap', render: roadmap },
   { id: 'naplo', title: 'Munkanapló', render: worklog },
   { id: 'feladatok', title: 'Feladatok', render: tasksPage },
-  { id: 'kiadasok', title: 'Kiadások', phase: 4, about: 'Mi vár kiadásra, mi van élesben, mi van kizárva, és mit talált a kiadási őr.' },
-  { id: 'statisztikak', title: 'Statisztikák', phase: 3, about: 'Aktivitás, feladatállapotok, átfutás és teszteredmények időben.' },
-  { id: 'technika', title: 'Technika', phase: 3, about: 'Ágak, CI-futások, tesztszámok és verziók.' }
+  { id: 'kiadasok', title: 'Kiadások', render: releasesPage },
+  { id: 'statisztikak', title: 'Statisztikák', render: statistics },
+  { id: 'technika', title: 'Technika', render: tech }
 ];
 
 // Az appban elszigetelt keretben fut: az adatot az app adja át, miután a szabály kiadta neki (js/app/dev-panel.js)
@@ -33,18 +36,15 @@ async function load() {
   if (embedded) return JSON.parse(embedded.textContent);
   if (framed) return fromApp();
   const get = async name => { const res = await fetch(`data/${name}.json`); if (!res.ok) throw new Error(`${name}.json: ${res.status}`); return res.json(); };
-  const data = Object.fromEntries(await Promise.all(FILES.map(async n => [n, await get(n)])));
+  const data = Object.fromEntries(await Promise.all(DATA_FILES.map(async n => [n, await get(n)])));
   // a GitHub-pillanatkép hiányozhat: az Áttekintés ezt kimondja
   return { data, snapshot: await get('github').catch(() => null) };
 }
 
-const planned = page => h('div', { class: 'page' }, h('div', { class: 'page-head' }, h('h1', null, page.title)),
-  h('section', { class: 'panel' }, h('p', null, page.about), h('p', { class: 'muted' }, `Ez az oldal a ${page.phase}. fázisban készül el. Az adatai már a nyilvántartásban vannak.`)));
-
 function show(state) {
   // #/oldal vagy #/oldal/elem: a feladat, a nap és a mérföldkő közvetlenül is megnyitható
   const [id, key] = location.hash.replace(/^#\/?/, '').split('/'), page = PAGES.find(p => p.id === id) || PAGES[0], main = document.getElementById('tartalom');
-  main.replaceChildren(page.render ? page.render(state.data, state.snapshot) : planned(page));
+  main.replaceChildren(page.render(state.data, state.snapshot));
   document.title = `${page.title} · LexiLearn fejlesztői központ`;
   for (const a of document.querySelectorAll('#menu a')) {
     if (a.dataset.page === page.id) { a.setAttribute('aria-current', 'page'); a.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }); } else a.removeAttribute('aria-current');
