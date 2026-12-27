@@ -114,5 +114,7 @@
   {"commit":"98bea93","source":"ci","run":52109881315,"date":"2026-12-27T12:39:46Z","branch":"claude/exciting-hawking-7acai1","result":"sikeres","vitest":[2335,0,0],"security":[43,0,0],"rules":[57,0,0],"browser":[222,0,0],"offline":[74,0,0]},
   {"commit":"f99dc37","source":"ci","run":52113586041,"date":"2026-12-27T13:11:13Z","branch":"claude/exciting-hawking-7acai1","result":"megszakitva"},
   {"commit":"090ecf6","source":"ci","run":52113621367,"date":"2026-12-27T13:11:30Z","branch":"claude/exciting-hawking-7acai1","result":"sikeres","vitest":[2335,0,0],"security":[43,0,0],"rules":[57,0,0],"browser":[222,0,0],"offline":[74,0,0]},
-  {"commit":"0d7182c","source":"ci","run":52121530440,"date":"2026-12-27T14:17:43Z","branch":"release/v13.180","result":"sikeres","security":[43,0,0],"rules":[51,0,0],"vitest":[1717,0,0],"browser":[208,0,0],"offline":[71,0,0]}
+  {"commit":"0d7182c","source":"ci","run":52121530440,"date":"2026-12-27T14:17:43Z","branch":"release/v13.180","result":"sikeres","security":[43,0,0],"rules":[51,0,0],"vitest":[1717,0,0],"browser":[208,0,0],"offline":[71,0,0]},
+  {"commit":"c6cb3cc","source":"ci","run":52127699298,"date":"2026-12-27T15:08:06Z","branch":"claude/exciting-hawking-7acai1","result":"sikeres","security":[43,0,0],"rules":[57,0,0],"browser":[222,0,0],"offline":[74,0,0],"vitest":[2335,0,0]},
+  {"commit":"0d7182c","source":"ci","run":52127810883,"date":"2026-12-27T15:09:01Z","branch":"main","result":"sikeres","browser":[208,0,0],"offline":[71,0,0],"security":[43,0,0],"rules":[51,0,0],"vitest":[1717,0,0]}
 ]

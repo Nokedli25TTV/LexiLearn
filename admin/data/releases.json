@@ -303,7 +303,7 @@
       ],
       "base": "67e81f8",
       "candidate": "0d7182c",
-      "candidateNote": "A központ 3. és 4. fázisa az éles 67e81f8-ra építve. A tanulói appban csak a verziószám változik.",
+      "candidateNote": "A main 2026-12-27-én erre a commitra lépett. A központ 3. és 4. fázisa; a tanulói appban csak a verziószám változott.",
       "ported": {},
       "own": [],
       "exceptions": {
@@ -341,7 +341,7 @@
         "commit": "0d7182c",
         "scope": "A központ Kiadások, Statisztikák és Technika oldala, a nyilvántartás, a spanyol és a pilot nélkül."
       },
-      "started": null,
+      "started": "2026-12-27",
       "rollback": "67e81f8",
       "guard": {
         "at": "2026-12-27T15:06:56.342Z",

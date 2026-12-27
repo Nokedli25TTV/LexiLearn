@@ -382,7 +382,10 @@
     "summary": [
       "A V13.180 jelöltje a release/v13.180 ágon, az éles 67e81f8-ra építve, két commitban: 9c688fc és 0d7182c.",
       "Frissítés V13.179-ről és vissza: a haladás, a statisztikák és a listák változatlanok.",
-      "A felhasználó a 0d7182c kiadását jóváhagyta."
+      "A felhasználó a 0d7182c kiadását jóváhagyta.",
+      "A main a 0d7182c commitra lépett, az éles app a V13.180-at szolgálja ki. A main teljes CI-je zöld.",
+      "A nyilvántartás, a spanyol és a pilot nem érhető el az éles címen.",
+      "Hátravan a friss adatfájl feltöltése és az azonosító összevetése telefonon."
     ]
   }
 ]

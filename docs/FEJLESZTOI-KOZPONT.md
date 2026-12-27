@@ -1,8 +1,8 @@
 # LexiLearn: Fejlesztői központ
 
-**Állapot (2026-12-27): mind a négy fázis kész a fejlesztői ágon, a hét oldal mindegyike működik.** A Statisztikák, a Technika (13. pont) és a
-Kiadások (14. pont) az éles központban még váz. A `main` GitHub-védelme elő van készítve, de nincs bekapcsolva (14. pont). A tanulói appból nyíló rejtett belépés (12. pont) a V13.179-cel
-(`67e81f8`) 2026-12-27-én élesbe került; a `main` ágon a központból csak a felület 11 fájlja van, adat nélkül. A japán
+**Állapot (2026-12-27): mind a négy fázis kész, és a V13.180-nal (`0d7182c`) mind a hét oldal éles.** A Statisztikák, a Technika (13. pont) és a
+Kiadások (14. pont) telefonon a friss adatfájl feltöltése után mutat teljes adatot. A `main` GitHub-védelme elő van készítve, de nincs bekapcsolva (14. pont). A tanulói appból nyíló rejtett belépés (12. pont) a V13.179-cel
+(`67e81f8`) 2026-12-27-én élesbe került; a `main` ágon a központból csak a felület 17 fájlja van, adat nélkül. A japán
 V13.178 (`df302ce`) és a HB-03 javító kiadása, a V13.178.1 (`a814cd7`) 2026-12-25 óta éles. Az 1. pont számai a tervezés napjáé (2026-12-24).
 
 ## Használat
@@ -436,7 +436,7 @@ A `dev` gyűjteményben egyetlen dokumentum van, a `registry`, két szöveges me
 2. A telefonon zárd be az appot, nyisd meg újra, és nyisd meg a központot **feltöltés nélkül**. Amit így mutat, az csak a Firestore-ból jöhet.
 3. A Technika oldal alján, „A nyilvántartás ezen a képernyőn” részben ugyanannak az azonosítónak kell állnia. Egyetlen betű eltérésénél is más.
 
-A V13.179-es éles központban ez a rész még nincs meg. Ott a fejléc „Adatok:” ideje és az Áttekintés számai vethetők össze az adatfájléval.
+Ez a rész a V13.180 óta van meg az éles központban.
 
 A visszaépítést három próba őrzi: az emulátorban a törölt dokumentum helyére feltöltött adat betűre azonos, és más dokumentum nem változik; a böngészőben a
 törlés, a feltöltés és az újranyitás után az azonosító egyezik; a hiányos másolat azonosítója eltér. Ezek teszt-felhővel futnak, az éles Firestore-t nem érik el.
@@ -457,9 +457,9 @@ A `users` (tanulói haladás), az `admins` és a szabály a `dev` gyűjteményt�
 
 Az éles címen, valódi telefonon (2026-12-27): a jogosult fiókkal az adatfájl feltöltése után megnyílt a központ, és újranyitáskor feltöltés nélkül is.
 
-### Mi kerül a kiadásba (V13.179)
+### Mi kerül a kiadásba (V13.179 óta)
 
-- **A központból csak a felület 11 fájlja:** `admin/index.html`, `admin/css/dashboard.css` és kilenc fájl az `admin/js` mappából. Nélkülük a keret üres volna.
+- **A központból csak a felület fájljai:** `admin/index.html`, `admin/css/dashboard.css` és az `admin/js` mappa (V13.179: kilenc, V13.180: tizenöt fájl). Nélkülük a keret üres volna.
 - **Kimarad:** a nyilvántartás (`admin/data`), a szerver, az ellenőrző, az őr, a hozzájuk tartozó tesztek és ez a leírás. A kiadott tesztek kitalált
   mintaadattal futnak (`tests/fakes/dev-pack.js`), és őrzik, hogy az `admin/` mappában más fájl ne lehessen.
 - **Az őr név szerinti kivétellel engedi át** (6. pont). A `belepes` zárolás a kiadással megszűnt. A felület fájljait
