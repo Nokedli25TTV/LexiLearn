@@ -49,11 +49,13 @@ describe('kiadási állapot', () => {
     expect(releaseState(t, { snapshot: snap(commits.map(c => ({ ...c, toolOnly: true }))) })).toBe('nincs-kiadando');
     expect(releaseState(t, { snapshot: snap([commit('aaaaaaa'), commit('bbbbbbb', { toolOnly: true })]) })).toBe('kiadasra-var');
   });
-  it('jóváhagyott csak akkor, ha van jóváhagyás, és az őr pontosan ezt a jelöltet engedte át', () => {
-    const guard = { ok: true, candidate: 'ccccccc', tasks: ['LL-001'] }, approval = { date: '2026-12-25', scope: 'x' };
+  it('jóváhagyott csak akkor, ha a jóváhagyás és az őr is pontosan erre a jelöltre szól', () => {
+    const guard = { ok: true, candidate: 'ccccccc', tasks: ['LL-001'] }, approval = { date: '2026-12-25', commit: 'ccccccc', scope: 'x' };
     const state = r => releaseState(t, { releases: [release(r)], snapshot: snap(commits) });
     expect(state({ approval, guard })).toBe('jovahagyva');
     expect(state({ approval: null, guard })).toBe('kiadasra-var');
+    expect(state({ approval: { ...approval, commit: 'eeeeeee' }, guard })).toBe('kiadasra-var');
+    expect(state({ approval: { date: '2026-12-25', scope: 'commit nélkül' }, guard })).toBe('kiadasra-var');
     expect(state({ approval, guard: null })).toBe('kiadasra-var');
     expect(state({ approval, guard: { ...guard, ok: false } })).toBe('kiadasra-var');
     expect(state({ approval, guard: { ...guard, candidate: 'eeeeeee' } })).toBe('kiadasra-var');
@@ -93,7 +95,18 @@ describe('áttekintés', () => {
     expect(texts(w(null), s)).toContain('még nem ellenőrizte');
     expect(texts(w({ candidate: 'eeeeeee', ok: true, tasks: [], problems: [] }), s)).toContain('még nem ellenőrizte');
     expect(texts(w({ candidate: 'ccccccc', ok: false, tasks: [], problems: [1, 2] }), s)).toContain('2 tétel');
-    expect(texts(w({ candidate: 'ccccccc', ok: true, tasks: [], problems: [] }), s)).toBe('dontes: HB-01: HB-01. Döntés kell.');
+    const good = w({ candidate: 'ccccccc', ok: true, tasks: [], problems: [] }), approve = commit => ({ ...good, releases: { holds: [], releases: [release({ guard: good.releases.releases[0].guard, approval: { date: '2026-12-25', commit, scope: 'x' } })] } });
+    expect(texts(good, s)).toBe('dontes: V1: a(z) ccccccc commit kiadási jóváhagyásra vár.\ndontes: HB-01: HB-01. Döntés kell.');
+    expect(texts(approve('eeeeeee'), s)).toContain('kiadási jóváhagyásra vár');
+    expect(texts(approve('ccccccc'), s)).toBe('dontes: HB-01: HB-01. Döntés kell.');
+  });
+  it('szól, ha a main védelméből bármi hiányzik; ha a GitHub nem adott adatot, nem állít semmit', () => {
+    const d = { ...data, settings: { requiredChecks: ['Tesztek', 'Kiadási őr'] } }, with_ = protection => texts(d, { ...s, protection });
+    expect(with_({ rules: [], checks: [] })).toContain('A main ág védelme nincs teljesen bekapcsolva');
+    expect(with_({ rules: ['deletion'], checks: ['Tesztek'] })).toContain('nincs teljesen bekapcsolva');
+    expect(with_({ rules: ['deletion'], checks: ['Tesztek', 'Kiadási őr'] })).toContain('nincs teljesen bekapcsolva');
+    expect(with_({ rules: ['deletion', 'non_fast_forward', 'required_status_checks'], checks: ['Tesztek', 'Kiadási őr'] })).not.toContain('védelme');
+    expect(with_(null)).not.toContain('védelme');
   });
   it('a legutóbbi munkák időrendben, a legfrissebb elöl', () => {
     const log = [['2026-12-24', 'LL-001'], ['2026-12-25', 'LL-002'], ['2026-12-25', 'LL-003']].map(([date, t]) => ({ date, task: t, summary: ['x'] }));

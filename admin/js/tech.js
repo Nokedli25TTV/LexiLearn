@@ -1,14 +1,9 @@
 // Technika: rendben van-e a repó. Ágak és eltérésük, tesztszámok, CI-futások feladatonként, verziók, az adattárolást érintő commitok
-import { RESULT, timeOf, dayOf, short } from './derive.js';
+import { RESULT, timeOf, dayOf, short, contents, fingerprint } from './derive.js';
 import { ciByTask, runTotals, lastFullRun, leadTimes, durationText, storageChanges, SUITE_KEYS } from './stats.js';
-import { table, fold } from './charts.js';
+import { NEED, capped, fold, panel, table } from './charts.js';
 import { h, badge, code } from './dom.js';
 import { ciBadge, taskLink, taskLinks, stamp, SUITES } from './parts.js';
-
-const NEED = 'Ehhez GitHub-adat kell. A frissítés: npm run admin.';
-const panel = (title, note, ...body) => h('section', { class: 'panel stack' }, h('div', null, h('h2', null, title), note && h('p', { class: 'muted' }, note)), ...body);
-// Az első néhány sor látszik, a többi egy kattintásra
-const capped = (head, rows, noun, limit = 5) => [table(head, rows.slice(0, limit), 'tight'), rows.length > limit && fold(`További ${rows.length - limit} ${noun}`, table(head, rows.slice(limit), 'tight'))];
 
 // A fejlesztői ágról hiányzó commitok vagy átvezetett példányok, vagy a kiadási ágon készültek: elveszett munkát nem jelentenek
 function devDistance({ ahead, behind }, main, snapshot) {
@@ -63,8 +58,12 @@ function storage(data, snapshot) {
     ...(rows.length ? capped(['Commit', 'Mit érint', 'Feladat', 'Hol van'], rows.map(r => [[r.subject, h('p', { class: 'muted' }, code(short(r.sha)), ` ${dayOf(r.date)}`)], r.kinds.join(', '), r.tasks.length ? taskLinks(r.tasks) : 'nincs', r.live ? badge('ok', 'rendben', 'Éles') : badge('calm', 'var', 'Fejlesztői ág')]), 'commit') : [h('p', null, 'Nincs ilyen commit.')]));
 }
 
+// Ugyanez az azonosító áll az npm run admin:data kimenetében: így ellenőrizhető, hogy a feltöltött másolat teljes és friss
+const copy = (data, snapshot) => panel('A nyilvántartás ezen a képernyőn', 'Két másolat akkor azonos, ha az azonosítójuk egyezik. Feltöltés után ezt vesd össze az adatfájléval.',
+  h('dl', { class: 'facts' }, ...[['Azonosító', h('strong', { class: 'num' }, fingerprint(data))], ['Tartalma', contents(data)], ['GitHub-adat', snapshot ? `${timeOf(snapshot.at)}, ${snapshot.commits.length} commit` : 'nincs']].map(([k, v]) => h('div', null, h('dt', null, k), h('dd', null, v)))));
+
 export function tech(data, snapshot = null) {
   return h('div', { class: 'page' },
     h('div', { class: 'page-head' }, h('h1', null, 'Technika'), h('p', { class: 'muted' }, snapshot ? `GitHub-adat: ${timeOf(snapshot.at)}` : 'GitHub-adat: nincs')),
-    branches(data, snapshot), suites(data), runs(data, snapshot), versions(data, snapshot), storage(data, snapshot));
+    branches(data, snapshot), suites(data), runs(data, snapshot), versions(data, snapshot), storage(data, snapshot), copy(data, snapshot));
 }

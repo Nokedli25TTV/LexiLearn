@@ -355,5 +355,17 @@
       "Az éles központ az új adatfájlt is megnyitja; az új oldalak a telefonon csak egy későbbi, külön jóváhagyott kiadással jelennek meg.",
       "A 3. fázis lezárva: a teljes regresszió és a CI zöld."
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "task": "LL-045",
+    "summary": [
+      "Elkészült a Kiadások oldal: a következő kiadás hét lépése, az öt oszlop, az őr rétegei, a jóváhagyások, az előzmények és a main védelme.",
+      "A kiadási jóváhagyás pontosan egy commitra szól; ha a jelölt változik, új kell. A fejlesztési engedély külön típus, kiadást nem enged.",
+      "A release:gate a main előtti kapu: az őrt újra lefuttatja, a GitHubon lévő ágakat nézi, és csak teljes CI-vel és érvényes jóváhagyással nyit.",
+      "Szándékosan rossz jelöltek egy valódi, ideiglenes git-tárolón: a kapu mindegyiket megállította, akkor is, ha az elmentett eredmény rendben volt.",
+      "A törölt dev/registry újraépítése teszt-felhővel ellenőrizve: az adat betűre azonos, a tanulói adat érintetlen, a hiányos másolat az azonosítójából kiderül.",
+      "A main GitHub-védelme előkészítve, de nincs bekapcsolva: az a repó tulajdonosának döntése."
+    ]
   }
 ]

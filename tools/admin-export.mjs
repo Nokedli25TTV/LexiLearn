@@ -5,11 +5,12 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { contents, fingerprint } from '../admin/js/derive.js';
 import { ROOT, readData } from './admin-git.mjs';
 import { sync, readSnapshot } from './admin-sync.mjs';
 import { checkData } from './admin-check.mjs';
 
-export const MODULES = ['derive', 'dom', 'parts', 'overview', 'roadmap', 'worklog', 'tasks', 'stats', 'charts', 'statistics', 'tech', 'dashboard']; // függőségi sorrendben
+export const MODULES = ['derive', 'dom', 'parts', 'overview', 'roadmap', 'worklog', 'tasks', 'stats', 'charts', 'gate', 'releases', 'statistics', 'tech', 'dashboard']; // függőségi sorrendben
 const read = f => readFileSync(`${ROOT}admin/${f}`, 'utf8');
 const hash = text => `'sha256-${createHash('sha256').update(text).digest('base64')}'`;
 // a </script> és a <!-- a JSON-ban sem zárhatja le a blokkot
@@ -41,6 +42,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const args = process.argv.slice(2).filter(a => !a.startsWith('--')), pack = process.argv.includes('--adat'), out = resolve(args[0] || ROOT + `admin/export/lexilearn-kozpont${pack ? '-adat.json' : '.html'}`);
   if (!process.argv.includes('--no-sync')) await sync().catch(e => console.error(`A GitHub-adat nem frissült (${e.message}).`));
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, (pack ? buildPack : buildExport)(readData(), readSnapshot()));
-  console.log(`${pack ? 'Adatfájl a fejlesztői panelnek' : 'Pillanatkép'}: ${out}`);
+  const data = readData();
+  writeFileSync(out, (pack ? buildPack : buildExport)(data, readSnapshot()));
+  console.log(`${pack ? 'Adatfájl a fejlesztői panelnek' : 'Pillanatkép'}: ${out}\nAzonosító: ${fingerprint(data)}\nTartalma: ${contents(data)}`);
 }

@@ -1,7 +1,7 @@
 # LexiLearn: Fejlesztői központ
 
-**Állapot (2026-12-27): az 1., a 2. és a 3. fázis kész, a 4. még nem kezdődött el.** A hét oldalból hat működik, a Kiadások még csak váz. A
-Statisztikák és a Technika (13. pont) csak a fejlesztői ágon van kész, az éles központban még váz. A tanulói appból nyíló rejtett belépés (12. pont) a V13.179-cel
+**Állapot (2026-12-27): mind a négy fázis kész a fejlesztői ágon, a hét oldal mindegyike működik.** A Statisztikák, a Technika (13. pont) és a
+Kiadások (14. pont) az éles központban még váz. A `main` GitHub-védelme elő van készítve, de nincs bekapcsolva (14. pont). A tanulói appból nyíló rejtett belépés (12. pont) a V13.179-cel
 (`67e81f8`) 2026-12-27-én élesbe került; a `main` ágon a központból csak a felület 11 fájlja van, adat nélkül. A japán
 V13.178 (`df302ce`) és a HB-03 javító kiadása, a V13.178.1 (`a814cd7`) 2026-12-25 óta éles. Az 1. pont számai a tervezés napjáé (2026-12-24).
 
@@ -12,11 +12,12 @@ V13.178 (`df302ce`) és a HB-03 javító kiadása, a V13.178.1 (`a814cd7`) 2026-
 | `npm run admin` | letölti a friss GitHub-adatot, és elindítja a központot: `http://localhost:5610` |
 | `npm run admin:check` | ellenőrzi a nyilvántartást, és hogy minden commitnak van feladata |
 | `npm run release:guard` | megnézi a kiadás jelöltjét; `-- --ref <commit>` bármely commitra, `-- --write` elteszi az eredményt, `-- --strict` hibakóddal áll meg |
+| `npm run release:gate` | megmondja, élesíthető-e a jelölt, és ha nem, mi hiányzik; `-- --files` a módosított fájlokkal. Hibakóddal áll meg |
 | `npm run admin:sync` | GitHub-adat, és az új CI-futások tesztszámai a `tests.json`-ba |
 | `npm run admin:export` | egyetlen, csak olvasható HTML-fájl telefonra: `admin/export/lexilearn-kozpont.html` |
 | `npm run admin:data` | ugyanez az adat az app fejlesztői paneljének, feltöltésre (12. pont): `admin/export/lexilearn-kozpont-adat.json` |
 
-**Minden munka végén:** a feladat a `tasks.json`-ban (állapot, részfeladatok, teszt), egy sor a `worklog.json`-ban, a commit üzenetében
+**Minden munka végén:** a feladat a `tasks.json`-ban (állapot, részfeladatok, teszt), aznapi bejegyzés a `worklog.json`-ban, a commit üzenetében
 `Feladat: LL-042`, átvezetésnél `Átvezetve: d93afe9` is; utána `npm run admin:check`.
 
 ## Röviden
@@ -66,14 +67,14 @@ V13.178 (`df302ce`) és a HB-03 javító kiadása, a V13.178.1 (`a814cd7`) 2026-
 |---|---|---|
 | Áttekintés | Hol tartunk, és van-e teendőm? | éles verzió, ágak, utolsó CI, projektenkénti állapot, döntésre váró pontok, figyelmeztetések |
 | Roadmap | Mi van hátra, és mi függ mitől? | mérföldkövek fázisokkal, lezárt feladatok aránya, függőségek |
-| Munkanapló | Mit csináltunk ezen a napon? | naponként a feladatok, rövid összefoglaló, tesztek, commitok |
+| Munkanapló | Mit csináltunk ezen a napon? | naponként a feladatok, rövid összefoglaló, engedélyek és kiadások, tesztek, commitok |
 | Feladatok | Mi ennek a munkának a története? | szűrés projektre, állapotra, típusra; részfeladatok, döntések, tesztek, commitok, kiadás |
-| Kiadások | Mi mehet ki, mi nem, és miért? | öt oszlop (4. pont), az őr eredménye, jóváhagyások, kiadási előzmények |
+| Kiadások | Mi mehet ki, mi nem, és miért? | a következő kiadás lépései, öt oszlop, az őr eredménye, a `main` védelme, jóváhagyások, kiadási előzmények (14. pont) |
 | Statisztikák | Merre tart a munka? | a 7. pont ábrái |
 | Technika | Rendben van-e a repó? | ágak és eltérésük, CI-futások feladatonként, tesztszámok, verziók, adatformátum-változások |
 
-**Figyelmeztetés, ha:** a CI elbukott; commitnak nincs feladata; a jelöltet az őr megállította vagy még nem nézte; feladat döntésre vár; a
-GitHub-adat hiányzik vagy 24 óránál régebbi.
+**Figyelmeztetés, ha:** a CI elbukott; commitnak nincs feladata; a jelöltet az őr megállította vagy még nem nézte; a jelölt jóváhagyásra vár;
+a `main` védelméből valami hiányzik; feladat döntésre vár; a GitHub-adat hiányzik vagy 24 óránál régebbi.
 
 **Megjelenés:** a LexiLearn mostani színei és betűi, világos és sötét téma, emodzsi nélkül. Asztali gépre készül, de telefonon is
 olvasható: a menü felülre kerül, a táblázatok kártyákká törnek.
@@ -89,13 +90,14 @@ A feladat és a kiadás állapota két külön dolog. Az elsőt a nyilvántartá
 | nincs kiadandó | minden commitja csak leírást érint (`docs/`, `*.md`) |
 | tesztelésre vár | app-kódot érint, de a feladat még nem kész |
 | kiadásra vár | kész, a besorolása kiadható, és még nincs jóváhagyott kiadásban |
-| jóváhagyva | olyan kiadásban van, amelynek van rögzített jóváhagyása, és az őr átengedte |
+| jóváhagyva | olyan kiadásban van, amelynek a jóváhagyása és az őr engedélye is pontosan a mostani jelölt commitjára szól |
 | éles | minden app-commitja, közvetlenül vagy átvezetve, benne van a GitHub szerint sikeresen élesített commitban |
 | kizárt | a projektje nem kiadható (most a spanyol és az eszköz) |
 | külön döntésre vár | a fájljai zárolva vannak (most a pilot) |
 
 - **Az „éles” állapotot kézzel nem lehet beírni.** Ha egy commit hiányzik az éles verzióból, „részben éles” látszik, a hiányzóval együtt.
-- **A jóváhagyásnak dátuma és hatóköre van.** Egy fázis fejlesztésének engedélye nem kiadási engedély, a kettő külön típus.
+- **A jóváhagyás egyetlen commitra szól,** nappal és hatókörrel. Ha a jelölt változik, a jóváhagyás érvényét veszti.
+- **A fejlesztési engedély külön típus** (`permits`). Feladatra szól, commitot és kiadást nem nevezhet meg, és kiadást soha nem enged.
 
 ## 5. Adatmodell
 
@@ -103,24 +105,23 @@ A feladat és a kiadás állapota két külön dolog. Az elsőt a nyilvántartá
 admin/
 ├── index.html
 ├── css/dashboard.css
-├── js/        dashboard.js (váz), oldalak: overview.js, roadmap.js, worklog.js, tasks.js, statistics.js, tech.js
-│              közös elemek: dom.js, parts.js, charts.js, theme.js; számítás: derive.js, stats.js
+├── js/        dashboard.js (váz), oldalak: overview.js, roadmap.js, worklog.js, tasks.js, releases.js, statistics.js, tech.js
+│              közös elemek: dom.js, parts.js, charts.js, theme.js; számítás: derive.js, stats.js, gate.js
 └── data/
-    ├── settings.json    a repó, a két ág, a visszatöltés kezdete
+    ├── settings.json    a repó, a két ág, a visszatöltés kezdete, a `main` kötelező ellenőrzései
     ├── projects.json    projektek: név, kiadható-e, fájlminták és szavak az őrnek
     ├── roadmap.json     mérföldkövek, sorrend, függőségek
     ├── tasks.json       feladatok és hibajegyek, a nyilvántartás magja
     ├── worklog.json     napi összefoglalók
-    ├── releases.json    kiadások, jóváhagyások, átvezetések, zárolt fájlok
+    ├── releases.json    kiadások, jóváhagyások, fejlesztési engedélyek, átvezetések, zárolt fájlok
     ├── tests.json       eltett teszteredmények
     ├── history.json     a korábbi 186 verzió, feladatbontás nélkül, az első commit és az élesítés idejével
     ├── activity.json    a commitok napi száma az első naptól a feladatnyilvántartás kezdetéig
     └── github.json      a legutóbbi letöltés, nem kerül a repóba
-tools/  admin-sync.mjs, admin-serve.mjs, admin-check.mjs, admin-export.mjs, release-guard.mjs, admin-git.mjs
+tools/  admin-sync.mjs, admin-serve.mjs, admin-check.mjs, admin-export.mjs, release-guard.mjs, release-gate.mjs, admin-git.mjs
 tests/admin/
+.github/  workflows/kiadasi-or.yml, main-vedelem.json (14. pont)
 ```
-
-A Kiadások oldal modulja (`releases.js`) a 4. fázisban készül el.
 
 ### Projekt (`projects.json`)
 
@@ -188,14 +189,16 @@ A commitokat, a teszteket és a nap lezártságát a gép teszi mellé. A nap a 
 ```json
 {
   "holds": [{ "id": "pilot-v178", "task": "LL-001", "paths": ["^pilot-v178/"], "since": "2026-12-25", "reason": "Külön döntésig minden kiadási jelöltből ki van zárva." }],
+  "permits": [{ "date": "2026-12-27", "tasks": ["LL-045"], "scope": "Fejlesztői központ: a 4. fázis, a fejlesztői ágon." }],
   "releases": [{
     "id": "V13.178",
+    "branch": "release/v13.178",
     "allow": ["japan", "kozos"],
     "base": "162edd9",
     "candidate": "df302ce",
     "ported": { "420767e": "4c05d44", "1a52a40": "2b2c6dc", "36c32b6": "d93afe9" },
     "own": ["f9f0883", "df302ce"],
-    "approval": { "date": "2026-12-25", "scope": "Minden elkészült, ellenőrzött japán fejlesztés, a spanyol teljes kizárásával, a pilot nélkül." },
+    "approval": { "date": "2026-12-25", "commit": "df302ce", "scope": "Minden elkészült, ellenőrzött japán fejlesztés, a spanyol teljes kizárásával, a pilot nélkül." },
     "started": "2026-12-25",
     "rollback": "162edd9"
   }]
@@ -206,7 +209,8 @@ A commitokat, a teszteket és a nap lezártságát a gép teszi mellé. A nap a 
 - **`own`:** a kiadás saját commitjai (verzióemelés, a pilot kivétele).
 - **`exceptions`** (nem kötelező): az őr szűk kivétele, csak erre az egy kiadásra. Részei: `files` (pontos fájlnevek), `words` (melyik tiltott szó
   maradhat ezekben a fájlokban), `holds` (melyik zárolást oldja fel) és `reason`. Részletek a 6. pontban.
-- **`approval` és `started` két külön dolog.** A hatókör jóváhagyása nem indítja el a kiadást.
+- **`approval` és `started` két külön dolog.** A jóváhagyás a `candidate` commitjára szól, de nem indítja el a kiadást.
+- **`permits`:** fejlesztési engedélyek, feladatonként. A Kiadások oldalon a kiadási jóváhagyásoktól külön táblában állnak.
 - **`guard`:** az őr legutóbbi eredménye. Csak akkor érvényes, ha pontosan a mostani jelöltről szól.
 
 **Figyelem a kiadás után:** a jelölt törli a `pilot-v178/` mappát. Ha a `main` később visszakerül a fejlesztői ágba, a törlést is hozná; a
@@ -241,15 +245,15 @@ Az őr eredménye a valódi előzményen (2026-12-25):
 | ugyanez a pilot kivétele előtt, `f9f0883` | 54 | megállt: 24 zárolt fájl |
 | a fejlesztői ág, `d93afe9` | 73 | megállt: 19 spanyol commit, 60 spanyol és 24 zárolt fájl, 40 app-fájlban spanyol szöveg |
 
-Jelöletlen vagy kézzel átvett commit is megállítja; ezt és az összes réteget állandó teszt őrzi (`tests/admin/guard.test.js`). Az őr most csak
-figyelmeztet, a pushot nem akadályozza meg.
+Jelöletlen vagy kézzel átvett commit is megállítja; ezt és az összes réteget állandó teszt őrzi (`tests/admin/guard.test.js`,
+`gate-git.test.js`). Az őr magában csak figyelmeztet. A tiltást a kapu és a `main` védelme adja (14. pont).
 
 **Szűk kivétel egy kiadásra** (`exceptions`, először a V13.179-ben, a rejtett belépéshez):
 
 - **Csak pontos fájlnévre adható.** Mappára és mintára nem. Ami nincs a listán, megáll, akkor is, ha ugyanabban a mappában van.
 - **Csak abban a kiadásban él, amelyikbe beírták.** A következő jelöltnél a központ kódja újra megáll, amíg a kivételt oda is be nem írjuk.
 - **Csak a fejlesztői eszközre és a megnevezett zárolásra hat.** A spanyolra és a pilotra nem, a fájljukra, a szövegükre és a commitjukra sem.
-- **A nyilvántartásra soha nem adható:** az `admin/data`, az `admin/export`, a `tools/` és a `tests/admin/` fájljai, és az `admin/data`-ra mutató
+- **A nyilvántartásra soha nem adható:** az `admin/data`, az `admin/export`, a `tools/`, a `tests/admin/` és a `.github/` fájljai, és az `admin/data`-ra mutató
   hivatkozás név szerint megadva is megáll.
 - **A fölösleges kivétel is hiba,** és a feloldott zárolás feladata csak lezárva mehet ki.
 
@@ -298,14 +302,15 @@ leghasznosabb.
 | 1. Alap (kész) | adatfájlok, visszatöltés, ellenőrző, kiadási őr, váz, navigáció, Áttekintés | mind a 73 commitnak van feladata; az őr a 6. pont eredményeit adja; elrontott adatot az ellenőrző megfog |
 | 2. Nyilvántartás (kész) | Roadmap, Feladatok, Munkanapló | bármely nap és feladat kattintással kibontható; a készültségi arányok kézzel utánaszámolva egyeznek |
 | 3. GitHub (kész) | letöltő, CI-adatok, Statisztikák, Technika | hálózat nélkül a legutóbbi adat látszik az idejével; a tesztszámok egyeznek a CI naplójával |
-| 4. Kiadás | Kiadások oldal, jóváhagyások, automatikus napló, biztonsági próba, GitHub-védelem (D4) | egy szándékosan rossz jelölt minden rétegen fennakad |
+| 4. Kiadás (kész, a védelem bekapcsolása hátravan) | Kiadások oldal, jóváhagyások, automatikus napló, biztonsági próba, GitHub-védelem (D4) | egy szándékosan rossz jelölt minden rétegen fennakad |
 
 **Minden fázisban kötelező:** a tanulói app fájljai változatlanok, kivéve a `package.json` új parancsait és a lint hatókörét; a teljes
 regresszió és a CI sikeres; állandó teszt őrzi, hogy az appban csak a fejlesztői panel nyithatja meg a központot, és az `admin/data` fájljaira semmi
 nem hivatkozik.
 
-**Automatikus napló:** a commitlista, a CI és az éles állapot magától frissül. A feladat leírását és a napi összefoglalót a munka lezárásakor
-én írom meg. Az `npm run admin:check` hibát ad, ha egy commitnak nincs feladata, így a napló nem maradhat el észrevétlenül.
+**Automatikus napló:** a commitlista, a CI, az engedélyek, a jóváhagyások és az élesítések maguktól megjelennek a saját napjukon. A feladat leírását
+és a napi összefoglalót a munka lezárásakor én írom meg. Az `npm run admin:check` hibát ad, ha egy commitnak nincs feladata, vagy ha egy nem csak
+leírást érintő commit napján nincs a feladatáról bejegyzés, így a napló nem maradhat el észrevétlenül.
 
 ## 10. Döntések
 
@@ -316,7 +321,7 @@ Mind az öt elfogadva 2026-12-25-én.
 | D1 | Hol fusson? | a saját gépen, `npm run admin`; telefonra egyetlen fájlba mentett, csak olvasható pillanatkép | nem kell hozzá bejelentkezés és szolgáltató |
 | D2 | Hol legyen a nyilvántartás? | ebben a repóban, a fejlesztői ágon, magánadat nélkül | együtt változik a kóddal, és visszakereshető; cserébe nyilvánosan olvasható |
 | D3 | Meddig menjünk vissza? | részletes feladatok az éles verzió óta (73 commit); a korábbi 186 verzió automatikusan, feladatbontás nélkül | a régi commitokból utólag csak kitalálni lehetne, melyik feladathoz tartoztak |
-| D4 | Tiltson is az őr, vagy csak jelezzen? | először jelez, a 4. fázisban a `main` védelme és a CI utáni élesítés is | a védelem a repó beállítása, azt neked kell bekapcsolnod |
+| D4 | Tiltson is az őr, vagy csak jelezzen? | először jelez, a 4. fázisban a `main` védelme és a CI utáni élesítés is | a védelem a repó beállítása, azt neked kell bekapcsolnod (14. pont). Így a `main` csak olyan commitra léphet, amelyen a CI már zöld, ezért a Pages forrását nem kell átállítani |
 | D5 | Kapjon minden új commit `Feladat:` sort? | igen, az 1. fázistól | enélkül a napló nem tud magától frissülni |
 
 ## 11. A 2. fázis oldalai
@@ -425,6 +430,17 @@ A `dev` gyűjteményben egyetlen dokumentum van, a `registry`, két szöveges me
 2. A jogosult fiókkal: öt koppintás, Központ megnyitása. A panel azt írja, hogy a jogosultság rendben van, de még nincs feltöltött adat.
 3. Az adatfájl kiválasztása. Az app létrehozza a `dev/registry` dokumentumot, és megnyitja a központot. A Console-ban kézzel semmit nem kell létrehozni.
 
+**Honnan tudni, hogy tényleg helyreállt?** A fejlesztői ág frissítése a Firestore-t nem érinti, ezért a felhőben lévő másolatot külön kell megnézni.
+
+1. Az `npm run admin:data` a végén kiír egy azonosítót (`XXXX-XXXX-XXXX-XXXX`) és a darabszámokat.
+2. A telefonon zárd be az appot, nyisd meg újra, és nyisd meg a központot **feltöltés nélkül**. Amit így mutat, az csak a Firestore-ból jöhet.
+3. A Technika oldal alján, „A nyilvántartás ezen a képernyőn” részben ugyanannak az azonosítónak kell állnia. Egyetlen betű eltérésénél is más.
+
+A V13.179-es éles központban ez a rész még nincs meg. Ott a fejléc „Adatok:” ideje és az Áttekintés számai vethetők össze az adatfájléval.
+
+A visszaépítést három próba őrzi: az emulátorban a törölt dokumentum helyére feltöltött adat betűre azonos, és más dokumentum nem változik; a böngészőben a
+törlés, a feltöltés és az újranyitás után az azonosító egyezik; a hiányos másolat azonosítója eltér. Ezek teszt-felhővel futnak, az éles Firestore-t nem érik el.
+
 A `users` (tanulói haladás), az `admins` és a szabály a `dev` gyűjteménytől független. Ha az `admins` is törlődött, előbb a 2. lépés 4. és 5. pontja kell.
 
 ### A próba eredménye (2026-12-25, valódi Firebase, `ccd8f64`)
@@ -474,5 +490,70 @@ A számítás a `stats.js`-ben van, külön a rajzolástól (`charts.js`), ezér
 ### Ha az éles központ is megkapja
 
 Az adatfájl és a kód külön frissül. Az éles központ megnyitja az új adatfájlt, és a két oldalon továbbra is a vázat mutatja; az új kód a régi adatfájlt is
-megnyitja, a hiányzó mezők helyén „nincs adat” áll. A kiadáshoz a név szerinti kivételbe (6. pont) négy új fájl kell: `stats.js`, `charts.js`,
-`statistics.js` és `tech.js`.
+megnyitja, a hiányzó mezők helyén „nincs adat” áll. A kiadáshoz a név szerinti kivételbe (6. pont) hat új fájl kell: `stats.js`, `charts.js`,
+`statistics.js`, `tech.js`, és a 4. fázisból `gate.js` és `releases.js`.
+
+## 14. A 4. fázis: Kiadások és a `main` előtti kapu (LL-045)
+
+### A kiadás útja
+
+| # | Lépés | Ki végzi | Mikor teljesül |
+|---|---|---|---|
+| 1 | Jelölt | én, külön `release/v…` ágon, a te kérésedre | a kijelölt commit a GitHubon az ág vége |
+| 2 | Az éles verzióra épül | gép | a jelölt alapja a mostani `main` |
+| 3 | Kiadási őr | gép | a jelöltön most lefuttatva nincs tiltott vagy zárolt tartalom |
+| 4 | Teljes CI | GitHub | pontosan ezen a commiton mind az öt tesztcsoport sikeres |
+| 5 | Jóváhagyás | te | a jóváhagyásod pontosan ezt a commitot nevezi meg |
+| 6 | Élesben | én, a jóváhagyásod után | a `main` tartalmazza a jelöltet |
+| 7 | Ellenőrzés élesítés után | GitHub és én | a `main` saját CI-je is sikeres |
+
+- **Az első öt lépés a kapu.** A `npm run release:gate` csak akkor ad engedélyt, ha mind teljesül. A Kiadások oldal ugyanezzel a számítással dolgozik.
+- **A kapu nem hisz a feljegyzett eredménynek.** Az őrt újra lefuttatja, a `main` és a kiadási ág végét pedig a GitHubtól kérdezi meg. Ha a GitHub nem
+  érhető el, zárva marad.
+- **A kapu csak olvas.** A `main` ágat nem lépteti, jóváhagyást nem ír, és az oldalon sincs ilyen gomb.
+
+### Kiadások oldal
+
+- **Következő kiadás:** a hét lépés állapota és a módosított fájlok. Ha nincs jelölt, azt mondja meg, mennyi kész feladat vár.
+- **Mi mehet ki, és mi nem:** Tesztelésre vár, Kiadásra vár, Jóváhagyva, Éles, Kizárt. Minden feladat egy oszlopban áll, indokkal.
+- **A kiadási őr** rétegenként, a tételekkel, a név szerinti kivételekkel és a zárolt fájlokkal.
+- **Jóváhagyások:** külön a kiadásra, külön a fejlesztésre szólók. **Kiadási előzmények:** lépések, visszaállási pont, feladatok.
+
+### A `main` védelme: ezt neked kell bekapcsolnod
+
+A GitHubon most semmi nem akadályozza meg, hogy ellenőrizetlen commit kerüljön a `main` ágra. A szabály elkészült, a repó beállítását viszont csak te
+módosítod.
+
+1. Töltsd le a [`.github/main-vedelem.json`](../.github/main-vedelem.json) fájlt a fejlesztői ágról.
+2. A GitHubon: Settings, Rules, Rulesets, New ruleset, Import a ruleset, majd válaszd ki a fájlt.
+3. Nézd meg, hogy az Enforcement status Active, a célág az alapértelmezett ág, és négy kötelező ellenőrzés látszik. Utána Create.
+4. A következő `npm run admin` után a Kiadások oldalon „Bekapcsolva” áll.
+
+| Szabály | Mit jelent |
+|---|---|
+| Az előzmény nem írható át | nincs force push a `main` ágra |
+| Az ág nem törölhető | |
+| Négy kötelező ellenőrzés | a `main` csak olyan commitra léphet, amelyen a három CI-feladat és a „Kiadási őr” is zöld |
+
+- **A „Kiadási őr” ellenőrzést a `kiadasi-or.yml` írja a jelölt commitjára,** a fejlesztői ágra érkező minden push után. Csak akkor zöld, ha a kapu nyitott.
+  Ha nincs élesítésre váró jelölt, semmit nem ír. Kódot és ágat nem módosít, titkot nem kap.
+- **Kivétel nincs beállítva,** így rád és rám is érvényes. Vészhelyzetben a szabályt a Rulesets oldalon lehet kikapcsolni.
+- **Visszaállás a védelem mellett:** a `main` nem léptethető vissza, ezért a korábbi állapotot új commit hozza vissza, ugyanezen az úton.
+- **Amit nem tudtam kipróbálni:** a szabály betöltését és a tiltást valódi GitHubon. A fájl és a munkafolyamatok egyezését teszt őrzi.
+
+### A szándékosan rossz jelöltek próbája
+
+Az `tests/admin/gate-git.test.js` egy ideiglenes, valódi git-tárolóban, a kapu igazi programjával építi fel a rossz jelölteket. Az elmentett őr-eredmény
+mindegyiknél „rendben”, a kapu mégis megállítja őket.
+
+| Réteg | Mivel próbálja kijátszani |
+|---|---|
+| Nyilvántartás | feladat nélküli commit, nem létező feladat, spanyol feladat commitja, le nem zárt feladat, később törölt spanyol fájl |
+| Útvonal | spanyol fájl japán feladat alatt, pilotfájl, a nyilvántartás adata, kivétel spanyol fájlra |
+| Szöveg | spanyol szöveg egy közös fájlban |
+| Előzmény | nem az éles verzióra épül, nem az alapja folytatása |
+| CI | nem futott, elbukott, hiányos, egy korábbi commité |
+| Jóváhagyás | hiányzik, másik commitra szól, nem nevez meg commitot, csak fejlesztési engedély van, utána új commit került az ágra |
+| Környezet | az ág nincs a GitHubon, a GitHub nem érhető el, hibás nyilvántartás |
+
+A tesztek élességét 15 szándékos programhiba igazolja: mindegyikre legalább egy teszt elbukott.

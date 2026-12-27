@@ -39,12 +39,15 @@ async function withRules(jar, file, fn) {
   [child.stdout, child.stderr].forEach(s => s.on('data', d => { log += d; }));
   const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
   const token = u => `${b64({ alg: 'none', typ: 'JWT' })}.${b64({ sub: u.uid, user_id: u.uid, email: u.email, email_verified: true, aud: PROJECT, iss: `https://securetoken.google.com/${PROJECT}`, iat: 1, exp: 4102444800, firebase: { sign_in_provider: 'google.com', identities: {} } })}.`;
-  const call = async (user, method, url, body) => {
+  // a read a szövegmezőket is visszaadja, így nemcsak az látszik, hogy a kérés átment, hanem az is, hogy mi áll a felhőben
+  const send = async (user, method, url, body) => {
     const headers = { 'content-type': 'application/json' };
     if (user) headers.authorization = `Bearer ${user === 'owner' ? 'owner' : token(user)}`;
     const res = await fetch(base + url, { method, headers, body: body && JSON.stringify(body) });
-    return res.status;
+    return { status: res.status, body: await res.json().catch(() => ({})) };
   };
+  const call = async (...a) => (await send(...a)).status;
+  call.read = async (user, url) => { const { status, body } = await send(user, 'GET', url); return { status, json: body.fields?.json?.stringValue, at: body.fields?.at?.stringValue, kind: body.fields?.kind?.stringValue }; };
   try {
     const until = Date.now() + 40000;
     while (!await fetch(`http://127.0.0.1:${port}/`).then(r => r.ok, () => false)) {
@@ -61,7 +64,9 @@ const doc = text => ({ fields: { kind: { stringValue: text } } });
 const pack = (json = '{}', more = {}) => ({ fields: { at: { stringValue: '2026-12-25T10:00:00Z' }, json: { stringValue: json }, ...more } });
 const REG = '/dev/registry';
 const NAME = p => `projects/${PROJECT}/databases/(default)/documents${p}`;
-const OK = 200, DENIED = 403;
+const OK = 200, DENIED = 403, MISSING = 404, WRONG = 0;
+// Akkora és olyan szöveg, mint a valódi nyilvántartás: ékezet, idézőjel, sortörés, japán írás
+const REAL = JSON.stringify({ _format: 'lexilearn_kozpont_1', at: '2026-12-27T10:00:00.000Z', data: { tasks: Array.from({ length: 2500 }, (_, i) => ({ id: `LL-${i}`, title: `„Őrült ütvefúró” \\ "idézet" ${i}`, why: '日本語の語彙\nmásodik sor, 🗾 jel' })) } });
 // [név, várt állapot, kérés]
 const CASES = [
   ['a saját adatát olvassa', OK, c => c(A, 'GET', '/users/uid-a/data/v2_manifest')],
@@ -92,6 +97,16 @@ const CASES = [
   ['fejlesztő: a központ adatát olvassa', OK, c => c(D, 'GET', REG)],
   ['fejlesztő: a központ adatát frissíti', OK, c => c(D, 'PATCH', REG, pack('{"uj":1}'))],
   ['fejlesztő: az első feltöltés', OK, async c => { await c('owner', 'DELETE', REG); return c(D, 'PATCH', REG, pack()); }],
+  // A Console-ban kézzel törölt dokumentum helyreállítása: a törlés után üres választ ad (nem elutasítást), az első feltöltés pontosan azt
+  // az adatot teszi vissza, amit az adatfájl tartalmaz, és sem a tanulók haladásához, sem a fejlesztők listájához nem nyúl
+  ['fejlesztő: a törölt központ olvasása üres, nem elutasított', MISSING, async c => { await c('owner', 'DELETE', REG); const got = await c(D, 'GET', REG); await c('owner', 'PATCH', REG, pack()); return got; }],
+  ['fejlesztő: a törölt központ újraépítése után az adat betűre azonos, más dokumentum nem változott', OK, async c => {
+    const others = async () => JSON.stringify([await c.read('owner', '/users/uid-a/data/v2_manifest'), await c.read('owner', '/admins/uid-fejleszto')]), before = await others();
+    await c('owner', 'DELETE', REG);
+    if (await c(D, 'PATCH', REG, pack(REAL)) !== OK) return WRONG;
+    const got = await c.read(D, REG);
+    return got.json === REAL && got.at === pack().fields.at.stringValue && await others() === before ? got.status : WRONG;
+  }],
   ['fejlesztő: a központ adatát törli', DENIED, c => c(D, 'DELETE', REG)],
   ['fejlesztő: idegen mezőt is ír', DENIED, c => c(D, 'PATCH', REG, pack('{}', { mas: { stringValue: 'x' } }))],
   ['fejlesztő: hiányos adatot ír', DENIED, c => c(D, 'PATCH', REG, { fields: { json: { stringValue: '{}' } } })],
@@ -139,7 +154,7 @@ try {
   console.log(`Firestore-szabályok próbája: ${path.relative(ROOT, RULES)}\n`);
   const loose = Object.entries(LOOSE).map(([name, body], i) => { const file = path.join(dir, `${i}.rules`); writeFileSync(file, `rules_version = '2';\nservice cloud.firestore { match /databases/{database}/documents { ${body} } }\n`); return [name, file]; });
   const own = await runCases(jar, RULES);
-  own.forEach(r => { if (!r.ok) failed++; console.log(`  ${r.ok ? 'rendben' : 'HIBA   '}  ${r.name}: ${r.want === OK ? 'engedélyezve' : 'elutasítva'}${r.ok ? '' : ` kellene, a válasz ${r.got}`}`); });
+  own.forEach(r => { if (!r.ok) failed++; console.log(`  ${r.ok ? 'rendben' : 'HIBA   '}  ${r.name}: ${r.want === OK ? 'engedélyezve' : r.want === MISSING ? 'nincs ilyen dokumentum' : 'elutasítva'}${r.ok ? '' : ` kellene, a válasz ${r.got}`}`); });
   console.log('\n  Önellenőrzés: szándékosan hibás szabályok');
   for (const [name, file] of loose) {
     const caught = (await runCases(jar, file)).filter(r => r.want === DENIED && !r.ok).length; // csak az számít, amit elutasítani kellett volna

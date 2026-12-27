@@ -2262,7 +2262,7 @@
     "affects": [],
     "title": "Fejlesztői központ, 4. fázis: kiadás",
     "why": "Kiadások oldal, automatikus napló, a main védelme.",
-    "status": "tervezett",
+    "status": "folyamatban",
     "priority": "kozepes",
     "release": "kizart",
     "milestone": "fejlesztoi-kozpont",
@@ -2271,11 +2271,50 @@
     ],
     "opened": "2026-12-24",
     "closed": null,
-    "subtasks": [],
+    "subtasks": [
+      {
+        "title": "Jóváhagyási folyamat: a jóváhagyás pontosan egy commitra szól, a fejlesztési engedély külön típus",
+        "done": true
+      },
+      {
+        "title": "Kapu a main előtt (release:gate): friss őrfuttatás, éles alap, teljes CI, jóváhagyás",
+        "done": true
+      },
+      {
+        "title": "Kiadások oldal: a kiadás lépései, öt oszlop, őr, jóváhagyások, előzmények, a main védelme",
+        "done": true
+      },
+      {
+        "title": "Automatikus napló: engedélyek, jóváhagyások és élesítések; hiányzó napi bejegyzésnél hiba",
+        "done": true
+      },
+      {
+        "title": "A törölt dev/registry újraépítésének ellenőrzése, azonosítóval, teszt-felhővel",
+        "done": true
+      },
+      {
+        "title": "Szándékosan rossz jelöltek próbája valódi git-tárolón, minden rétegen",
+        "done": true
+      },
+      {
+        "title": "A main GitHub-védelmének előkészítése: betölthető szabály és a Kiadási őr munkafolyamata",
+        "done": true
+      },
+      {
+        "title": "Teljes regresszió és zöld CI",
+        "done": false
+      }
+    ],
     "commits": [],
     "tests": [],
-    "docs": [],
-    "limits": []
+    "docs": [
+      "docs/FEJLESZTOI-KOZPONT.md"
+    ],
+    "limits": [
+      "A main védelme a repó beállítása: a szabályt a tulajdonosnak kell betöltenie, valódi GitHubon még nincs kipróbálva.",
+      "A telefonon csak egy későbbi, külön jóváhagyott kiadással jelenik meg.",
+      "Az éles Firestore-ban lévő másolat azonosítóját csak a jogosult fiókkal lehet megnézni."
+    ]
   },
   {
     "id": "LL-046",

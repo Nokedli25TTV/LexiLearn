@@ -2,7 +2,7 @@
 // commitnak van feladata. Használat: npm run admin:check
 import { existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { STATUS, RELEASE_CLASS, TYPE, parseTrailers, tasksOfCommit, commitsOfTask } from '../admin/js/derive.js';
+import { STATUS, RELEASE_CLASS, TYPE, parseTrailers, tasksOfCommit, commitsOfTask, approvalValid, guardValid, dayOf } from '../admin/js/derive.js';
 import { ROOT, readData, hasCommit, isAncestor, commitsBetween } from './admin-git.mjs';
 import { EXCEPTION_PROJECT, NEVER, NEVER_WORD } from './release-guard.mjs';
 
@@ -68,11 +68,25 @@ export function checkData(data, { fileExists = () => true } = {}) {
   }
   for (const t of tasks) if (t.status === 'kesz' && !worklog.some(w => w.task === t.id)) err(t.id, 'kész, de nincs róla napló');
   for (const h of releases.holds) if (!task.has(h.task) || !h.paths.length || !h.reason) err(`zárolás ${h.id}`, 'feladat, útvonal és ok kell');
+  dup(releases.releases, r => r.id, 'kiadások');
+  // A fejlesztési engedély külön típus: feladatra szól, commitra és kiadásra soha
+  for (const p of releases.permits) {
+    const where = `engedély ${p.date} ${p.tasks?.join(', ')}`;
+    if (!DAY.test(p.date) || !p.tasks?.length || !p.scope) err(where, 'nap, feladat és hatókör kell');
+    for (const id of p.tasks || []) if (!task.has(id)) err(where, `ismeretlen feladat: ${id}`);
+    if (['commit', 'release', 'candidate'].some(k => k in p)) err(where, 'a fejlesztési engedély nem szólhat kiadásra');
+  }
   for (const r of releases.releases) {
     for (const p of r.allow) if (!project.get(p)?.releasable) err(r.id, `nem kiadható projekt az engedélyezettek között: ${p}`);
     for (const c of [r.base, r.candidate, r.rollback, ...Object.entries(r.ported).flat(), ...r.own]) if (c && !SHA.test(c)) err(r.id, `hibás commitazonosító: ${c}`);
-    if (r.approval && (!DAY.test(r.approval.date) || !r.approval.scope)) err(r.id, 'a jóváhagyásnak nap és hatókör kell');
+    if (!/^V\d+(\.\d+)+$/.test(r.id)) err(r.id, 'a kiadás neve V és a verziószám');
+    if (!/^release\/[\w.-]+$/.test(r.branch || '')) err(r.id, 'a kiadásnak saját release/ ága van, a neve kell');
+    if (r.approval && (!DAY.test(r.approval.date) || !r.approval.scope || !SHA.test(r.approval.commit))) err(r.id, 'a jóváhagyásnak nap, commit és hatókör kell');
     if (r.started && !r.approval) err(r.id, 'jóváhagyás nélkül indult el');
+    // indulás előtt a felület és a kapu szól; elindított kiadásnál már maga a nyilvántartás hibás
+    else if (r.started && !approvalValid(r)) err(r.id, 'más commit jóváhagyásával indult el');
+    else if (r.started && r.approval.date > r.started) err(r.id, 'a jóváhagyása előtt indult el');
+    if (r.started && !guardValid(r)) err(r.id, 'a kiadási őr engedélye nélkül indult el');
     if (r.exceptions) checkException(r.id, r.exceptions);
   }
   // A kiadási őr kivétele: csak pontos fájlnevek, csak a fejlesztői eszköz szavai, létező zárolás
@@ -99,6 +113,8 @@ export function checkCommits(data, commits, ancestor = isAncestor) {
     for (const id of ids) if (!data.tasks.some(t => t.id === id)) errors.push(`${c.sha}: ismeretlen feladatra hivatkozik: ${id}`);
     if (from >= 0 && i > from && !ids.length) errors.push(`${c.sha}: nincs „Feladat:” sora`);
     else if (!tasksOfCommit(c, data.tasks).length) errors.push(`${c.sha}: nincs feladata (${c.subject})`);
+    // ami nem puszta leírás, arról aznap naplóbejegyzés is kell, így a napló nem maradhat el
+    if (!c.docsOnly && c.date) for (const t of tasksOfCommit(c, data.tasks)) if (!data.worklog.some(w => w.task === t.id && w.date === dayOf(c.date))) errors.push(`${c.sha}: a(z) ${t.id} feladatnak nincs naplója ezen a napon: ${dayOf(c.date)}`);
   });
   for (const t of data.tasks) {
     for (const s of t.commits) if (!bySha.has(s)) errors.push(`${t.id}: ismeretlen commit: ${s}`);

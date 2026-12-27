@@ -11,9 +11,134 @@
       "reason": "Külön döntésig minden kiadási jelöltből ki van zárva."
     }
   ],
+  "permits": [
+    {
+      "date": "2026-12-22",
+      "tasks": [
+        "LL-006",
+        "LL-007"
+      ],
+      "scope": "A „Tudom” állapot szinkronja és a fiókok helyi haladásának elkülönítése, a fejlesztői ágon."
+    },
+    {
+      "date": "2026-12-22",
+      "tasks": [
+        "LL-009"
+      ],
+      "scope": "A napi ismétlésszámok összeadása vendég és fiók összevonásakor, az előzmények megőrzésével."
+    },
+    {
+      "date": "2026-12-22",
+      "tasks": [
+        "LL-012",
+        "LL-013"
+      ],
+      "scope": "N3 próbavizsga: a talált vizsgahibák javítása, majd a 35 ellenőrzött szókincskérdés."
+    },
+    {
+      "date": "2026-12-23",
+      "tasks": [
+        "LL-014"
+      ],
+      "scope": "N3 próbavizsga: 23 nyelvtani kérdés, a fejlesztői ágon."
+    },
+    {
+      "date": "2026-12-24",
+      "tasks": [
+        "LL-022"
+      ],
+      "scope": "Olvasmányok 2.0: a tanulói integráció, a fejlesztői ágon."
+    },
+    {
+      "date": "2026-12-24",
+      "tasks": [
+        "LL-025"
+      ],
+      "scope": "Spanyol 1a fázis: technikai előkészítés, látható spanyol nélkül. Kiadás nem engedélyezett."
+    },
+    {
+      "date": "2026-12-24",
+      "tasks": [
+        "LL-027"
+      ],
+      "scope": "Spanyol 1b fázis: saját adatcsoport, a tanulók elől rejtve. Kiadás nem engedélyezett."
+    },
+    {
+      "date": "2026-12-24",
+      "tasks": [
+        "LL-028"
+      ],
+      "scope": "Spanyol 2. fázis: szókincs és ismétlés, a fejlesztői ágon. Kiadás nem engedélyezett."
+    },
+    {
+      "date": "2026-12-24",
+      "tasks": [
+        "LL-029"
+      ],
+      "scope": "Spanyol 3. fázis: nyelvtan és mondatos gyakorlás, a fejlesztői ágon. Kiadás nem engedélyezett."
+    },
+    {
+      "date": "2026-12-24",
+      "tasks": [
+        "HB-01"
+      ],
+      "scope": "A fordított kártyák két eszközös hibájának A és B pontja. Az FSRS és a napi keretek nem változnak."
+    },
+    {
+      "date": "2026-12-25",
+      "tasks": [
+        "LL-042",
+        "LL-043"
+      ],
+      "scope": "Fejlesztői központ: az 1. és a 2. fázis, kizárólag a fejlesztői ágon."
+    },
+    {
+      "date": "2026-12-25",
+      "tasks": [
+        "HB-03"
+      ],
+      "scope": "Az eltérő témájú napi feladatok javítása, kizárólag a fejlesztői ágon."
+    },
+    {
+      "date": "2026-12-25",
+      "tasks": [
+        "LL-047"
+      ],
+      "scope": "A V13.178.1 előkészítése külön kiadási ágon, a main érintése nélkül."
+    },
+    {
+      "date": "2026-12-25",
+      "tasks": [
+        "LL-048"
+      ],
+      "scope": "Rejtett fejlesztői belépés, PIN nélkül, a fejlesztői ágon. Az éles alkalmazás érintetlen."
+    },
+    {
+      "date": "2026-12-25",
+      "tasks": [
+        "LL-049"
+      ],
+      "scope": "A V13.179 előkészítése külön kiadási ágon. Az előkészítés nem élesítés."
+    },
+    {
+      "date": "2026-12-27",
+      "tasks": [
+        "LL-044"
+      ],
+      "scope": "Fejlesztői központ: a 3. fázis, a fejlesztői ágon."
+    },
+    {
+      "date": "2026-12-27",
+      "tasks": [
+        "LL-045"
+      ],
+      "scope": "Fejlesztői központ: a 4. fázis, utána teljes ellenőrzés és egyetlen, külön jóváhagyott kiadás. A main addig változatlan."
+    }
+  ],
   "releases": [
     {
       "id": "V13.178",
+      "branch": "release/v13.178",
       "allow": [
         "japan",
         "kozos"
@@ -32,6 +157,7 @@
       ],
       "approval": {
         "date": "2026-12-25",
+        "commit": "df302ce",
         "scope": "Minden elkészült, ellenőrzött japán fejlesztés, a spanyol teljes kizárásával, a pilot nélkül."
       },
       "started": "2026-12-25",
@@ -70,6 +196,7 @@
     },
     {
       "id": "V13.178.1",
+      "branch": "release/v13.178.1",
       "allow": [
         "japan",
         "kozos"
@@ -85,6 +212,7 @@
       ],
       "approval": {
         "date": "2026-12-25",
+        "commit": "a814cd7",
         "scope": "Kizárólag a HB-03 javítása, a fejlesztői központ, a spanyol és a pilot nélkül."
       },
       "started": "2026-12-25",
@@ -102,6 +230,7 @@
     },
     {
       "id": "V13.179",
+      "branch": "release/v13.179",
       "allow": [
         "japan",
         "kozos"
@@ -141,6 +270,7 @@
       },
       "approval": {
         "date": "2026-12-27",
+        "commit": "67e81f8",
         "scope": "A rejtett fejlesztői belépés a központ felületével, a nyilvántartás, a spanyol és a pilot nélkül. A saját fiók jogosultsága nincs benne, az külön jóváhagyást igényel."
       },
       "started": "2026-12-27",

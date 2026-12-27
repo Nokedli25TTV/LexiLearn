@@ -104,6 +104,11 @@ export const table = (head, rows, cls = '') => h('table', { class: `grid ${cls}`
   h('tbody', null, ...rows.map(cells => h('tr', null, ...cells.map((c, i) => (i ? h('td', { 'data-label': head[i] }, cell(c)) : h('th', { scope: 'row' }, cell(c))))))));
 export const fold = (title, ...body) => h('details', { class: 'fold' }, h('summary', null, title, icon('lenyit', 'icon chevron')), h('div', { class: 'fold-body' }, ...body));
 
+export const NEED = 'Ehhez GitHub-adat kell. A frissítés: npm run admin.';
+export const panel = (title, note, ...body) => h('section', { class: 'panel stack' }, h('div', null, h('h2', null, title), note && h('p', { class: 'muted' }, note)), ...body);
+// Az első néhány sor látszik, a többi egy kattintásra
+export const capped = (head, rows, noun, limit = 5) => [table(head, rows.slice(0, limit), 'tight'), rows.length > limit && fold(`További ${rows.length - limit} ${noun}`, table(head, rows.slice(limit), 'tight'))];
+
 // Egy ábra a címével, egy kiemelt számmal, a táblázatos párjával és a forrásával
 export function figure({ title, value = null, unit = '', note = null, body, data = null, source, wide = false }) {
   return h('section', { class: `panel figure${wide ? ' wide' : ''}` },

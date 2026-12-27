@@ -41,9 +41,10 @@
     "note": "Maga a fejlesztői központ. A main ágra csak a felületének név szerint engedett fájljai kerülhetnek, mert a GitHub Pages nyilvánosan kiszolgálja őket.",
     "paths": [
       "^admin/",
-      "^tools/(admin-|release-guard)",
+      "^tools/(admin-|release-(guard|gate))",
       "^tests/admin/",
-      "^docs/FEJLESZTOI-KOZPONT"
+      "^docs/FEJLESZTOI-KOZPONT",
+      "^\\.github/(main-vedelem|workflows/kiadasi-or)"
     ],
     "words": [
       "admin/data",

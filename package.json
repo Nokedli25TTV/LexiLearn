@@ -19,7 +19,8 @@
     "admin:check": "node tools/admin-check.mjs",
     "admin:export": "node tools/admin-export.mjs",
     "admin:data": "node tools/admin-export.mjs --adat",
-    "release:guard": "node tools/release-guard.mjs"
+    "release:guard": "node tools/release-guard.mjs",
+    "release:gate": "node tools/release-gate.mjs"
   },
   "devDependencies": {
     "eslint": "^10.15.0",

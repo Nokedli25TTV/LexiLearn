@@ -1,6 +1,6 @@
 // Az oldalak közös elemei: állapotjelölések, készültségi sáv, tesztszámok, részfeladatok, hivatkozás egy feladatra
 import { STATUS, RELEASE_STATE, percent, timeOf } from './derive.js';
-import { h, icon, badge } from './dom.js';
+import { h, icon, badge, code } from './dom.js';
 
 const STATUS_LOOK = { kesz: ['ok', 'rendben'], blokkolt: ['bad', 'hiba'], felretett: ['calm', 'zarva'] };
 export const statusBadge = status => badge(...(STATUS_LOOK[status] || ['calm', 'var']), STATUS[status] || status);
@@ -26,6 +26,13 @@ export const subtaskList = subtasks => h('ul', { class: 'subtasks' }, ...subtask
 // Időpont, amely nem törik két sorba
 export const stamp = iso => h('span', { class: 'nowrap' }, iso ? timeOf(iso) : 'nincs adat');
 export const chevron = () => icon('lenyit', 'icon chevron');
+
+// Zárolt munkák: az ok, és a fájljaik kinyitva
+export const holdFolds = (holds, snapshot) => holds.map(x => {
+  const files = snapshot?.holds?.find(f => f.id === x.id)?.files || [];
+  return h('details', null, h('summary', null, icon('zarva'), h('span', null, `${x.title}, ${files.length} fájl`), icon('lenyit', 'icon chevron')),
+    h('p', { class: 'muted' }, `${x.reason} (${x.since}, ${x.task})`), h('ul', { class: 'files' }, ...files.map(f => h('li', null, code(f)))));
+});
 
 // Szűrőmező; a neve a data-filter, ezen éri el az oldal
 export const field = (label, name, control) => { control.setAttribute('data-filter', name); return h('label', null, h('span', null, label), control); };

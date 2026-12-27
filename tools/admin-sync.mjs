@@ -49,6 +49,19 @@ export async function branchList(get, main, prev = null, dates = new Map()) {
   return { base: main.commit, list: list.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.name.localeCompare(b.name))) };
 }
 
+// A main védelme: a rá érvényes szabályok és a kötelező ellenőrzések neve. A hibás válasz null, nem „nincs védelem”
+export async function protectionAt(get, name) {
+  const rules = await get(`rules/branches/${encodeURIComponent(name)}`).catch(() => null);
+  if (!Array.isArray(rules)) return null;
+  return { rules: [...new Set(rules.map(r => r.type))], checks: [...new Set(rules.filter(r => r.type === 'required_status_checks').flatMap(r => r.parameters?.required_status_checks || []).map(c => c.context))] };
+}
+// Mit változtat a legutóbbi kiadás az alapjához képest: ezt kell látni a jóváhagyás előtt
+function changesOf(r) {
+  if (!r?.candidate || !hasCommit(r.base) || !hasCommit(r.candidate)) return null;
+  const list = git('-c', 'core.quotepath=off', 'diff', '--name-status', '--no-renames', r.base, r.candidate).split('\n').filter(Boolean).map(l => l.split('\t'));
+  return { id: r.id, candidate: r.candidate, total: list.length, files: list.slice(0, 200).map(([kind, file]) => ({ kind, file })) };
+}
+
 export async function buildSnapshot(data, api, { now = new Date(), prev = null } = {}) {
   const { settings: s, tasks, releases, projects } = data;
   const get = async path => JSON.parse(await api(path)), enc = encodeURIComponent;
@@ -79,6 +92,8 @@ export async function buildSnapshot(data, api, { now = new Date(), prev = null }
     // a kiadási ágakon született, a fejlesztői ágon nem szereplő commitok; az átvezetett példány nem új munka
     releaseCommits: history && hasCommit(liveSha) ? commitsBetween(s.start, liveSha).filter(c => !ours.has(c.sha) && !ports.has(c.sha)).map(slim) : [],
     shipped: releases.releases.map(shipped),
+    changes: changesOf(releases.releases.at(-1)),
+    protection: await protectionAt(get, s.liveBranch),
     refs: await branchList(get, live, prev, new Map([[dev.commit, dev.date]])),
     unlinked: head.filter(c => !tasksOfCommit(c, tasks).length).map(({ sha, subject }) => ({ sha, subject })),
     holds: releases.holds.map(h => ({ id: h.id, files: filesAt('HEAD').filter(f => h.paths.some(p => new RegExp(p).test(f))) }))

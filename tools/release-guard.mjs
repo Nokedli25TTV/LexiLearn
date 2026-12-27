@@ -4,13 +4,14 @@
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { tasksOfCommit, commitsOfTask, contains, isDocsOnly, short } from '../admin/js/derive.js';
+import { KIND } from '../admin/js/gate.js';
 import { ROOT, readData, hasCommit, isAncestor, commitsBetween, filesAt, grepAt } from './admin-git.mjs';
 
 const matches = (file, patterns) => patterns.some(p => new RegExp(p, 'i').test(file));
 
 // Egy kiadás szűk kivétele (release.exceptions): { files, words, holds, reason }. Csak a név szerint felsorolt fájlokra hat, és csak
 // a fejlesztői eszköz meg a megnevezett zárolás tiltását oldja fel. Más projektet és a nyilvántartás adatát semmilyen kivétel nem engedi ki.
-export const EXCEPTION_PROJECT = 'eszkoz', NEVER = /^(admin\/(?!(index\.html|css\/.+\.css|js\/.+\.js)$)|tools\/|tests\/admin\/)/, NEVER_WORD = 'admin/data';
+export const EXCEPTION_PROJECT = 'eszkoz', NEVER = /^(admin\/(?!(index\.html|css\/.+\.css|js\/.+\.js)$)|tools\/|tests\/admin\/|\.github\/)/, NEVER_WORD = 'admin/data';
 
 export function evaluateGuard({ commits, files, grep, release, data }) {
   const { tasks, projects, releases } = data, allow = new Set(release.allow), own = new Set(release.own || []), problems = [];
@@ -58,12 +59,6 @@ export function runGuard(data, release, ref = release.candidate) {
   if (!isAncestor(release.base, ref)) { result.ok = false; result.problems.unshift({ kind: 'nem-eloretekerheto', item: short(ref), text: `nem a(z) ${release.base} folytatása` }); }
   return { ...result, candidate: short(ref) };
 }
-
-export const KIND = {
-  'feladat-nelkul': 'Nincs feladata', 'tiltott-projekt': 'Tiltott projekt commitja', 'zarolt-commit': 'Zárolt munka más fájlt is érint', befejezetlen: 'Le nem zárt feladat commitja',
-  'tiltott-fajl': 'Tiltott projekt fájlja', 'zarolt-fajl': 'Külön döntésre váró fájl', 'tiltott-szoveg': 'Tiltott projekt szövege az app-kódban', 'nem-eloretekerheto': 'Nem tekerhető előre',
-  'folosleges-kivetel': 'Érvénytelen vagy fölösleges kivétel'
-};
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const arg = n => { const i = process.argv.indexOf(n); return i < 0 ? null : process.argv[i + 1]; };

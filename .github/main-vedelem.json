@@ -1,0 +1,48 @@
+{
+  "name": "A main védelme",
+  "target": "branch",
+  "source_type": "Repository",
+  "source": "Nokedli25TTV/LexiLearn",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": {
+      "exclude": [],
+      "include": [
+        "~DEFAULT_BRANCH"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "type": "deletion"
+    },
+    {
+      "type": "non_fast_forward"
+    },
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "Lint és tesztek",
+            "integration_id": 15368
+          },
+          {
+            "context": "Böngészős és offline próba",
+            "integration_id": 15368
+          },
+          {
+            "context": "Biztonsági próba",
+            "integration_id": 15368
+          },
+          {
+            "context": "Kiadási őr"
+          }
+        ]
+      }
+    }
+  ],
+  "bypass_actors": []
+}

@@ -47,6 +47,16 @@ describe('az elrontott adat megakad', () => {
     'kész, napló nélkül': [d => { d.worklog = d.worklog.filter(w => w.task !== 'LL-003'); }, 'nincs róla napló'],
     'spanyol az engedélyezettek között': [d => { d.releases.releases[0].allow.push('spanyol'); }, 'nem kiadható projekt'],
     'elindított kiadás jóváhagyás nélkül': [d => { d.releases.releases[0].approval = null; d.releases.releases[0].started = '2026-12-25'; }, 'jóváhagyás nélkül'],
+    'más commit jóváhagyásával elindított kiadás': [d => { d.releases.releases.at(-1).approval.commit = 'aaaaaaa'; }, 'más commit jóváhagyásával'],
+    'commit nélküli jóváhagyás': [d => { delete d.releases.releases.at(-1).approval.commit; }, 'commit és hatókör kell'],
+    'a jóváhagyása előtt elindított kiadás': [d => { d.releases.releases.at(-1).approval.date = '2027-01-01'; }, 'a jóváhagyása előtt'],
+    'az őr engedélye nélkül elindított kiadás': [d => { d.releases.releases.at(-1).guard.ok = false; }, 'a kiadási őr engedélye nélkül'],
+    'kiadás a main ágáról': [d => { d.releases.releases.at(-1).branch = 'main'; }, 'saját release/ ága'],
+    'hibás kiadásnév': [d => { d.releases.releases.at(-1).id = 'V1\nstate=success'; }, 'a kiadás neve'],
+    'kétszer felvett kiadás': [d => { d.releases.releases.push(d.releases.releases[0]); }, 'kétszer szerepel: V13.178'],
+    'kiadásra szóló fejlesztési engedély': [d => { d.releases.permits[0].commit = 'aaaaaaa'; }, 'nem szólhat kiadásra'],
+    'engedély hatókör nélkül': [d => { d.releases.permits[0].scope = ''; }, 'hatókör kell'],
+    'engedély ismeretlen feladatra': [d => { d.releases.permits[0].tasks = ['LL-999']; }, 'ismeretlen feladat: LL-999'],
     'mappára adott kivétel': [d => { d.releases.releases.at(-1).exceptions = { files: ['admin/js'], reason: 'x' }; }, 'nem pontos fájlnév'],
     'mintával adott kivétel': [d => { d.releases.releases.at(-1).exceptions = { files: ['admin/js/.*'], reason: 'x' }; }, 'nem pontos fájlnév'],
     'a nyilvántartásra adott kivétel': [d => { d.releases.releases.at(-1).exceptions = { files: ['admin/data/tasks.json'], reason: 'x' }; }, 'nem adható kivétel'],
@@ -70,6 +80,12 @@ describe('commitok', () => {
     expect(checkCommits(d, [c('aaaaaaa'), c('bbbbbbb', 'x')], yes).join()).toContain('nincs „Feladat:” sora');
     expect(checkCommits(d, [c('aaaaaaa'), c('bbbbbbb', 'x\n\nFeladat: LL-777')], yes).join()).toContain('ismeretlen feladatra');
     expect(checkCommits(d, [c('0000000'), c('aaaaaaa')], yes).join()).toContain('nincs feladata');
+  });
+  it('a nem csak leírást érintő commithoz aznapi napló kell, budapesti idő szerint', () => {
+    const at = (date, docsOnly) => ({ ...c('aaaaaaa', '', docsOnly), date }), log = day => ({ ...d, worklog: [{ task: 'LL-001', date: day, summary: ['x'] }] });
+    expect(checkCommits(log('2026-01-02'), [at('2026-01-01T23:30:00Z')], yes)).toEqual([]);
+    expect(checkCommits(log('2026-01-01'), [at('2026-01-01T23:30:00Z')], yes).join()).toContain('nincs naplója ezen a napon: 2026-01-02');
+    expect(checkCommits({ ...log('2026-01-05'), tasks: [{ ...d.tasks[0], release: 'csak-leiras' }] }, [at('2026-01-01T10:00:00Z', true)], yes)).toEqual([]);
   });
   it('a besorolásnak és a CI-eredménynek a commitokhoz kell illenie', () => {
     expect(checkCommits(d, [c('aaaaaaa', '', true)], yes).join()).toContain('csak leírást érintenek');

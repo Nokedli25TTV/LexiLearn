@@ -3,5 +3,11 @@
   "liveBranch": "main",
   "devBranch": "claude/exciting-hawking-7acai1",
   "start": "162edd9",
-  "trailersFrom": "a6e884c"
+  "trailersFrom": "a6e884c",
+  "requiredChecks": [
+    "Lint és tesztek",
+    "Böngészős és offline próba",
+    "Biztonsági próba",
+    "Kiadási őr"
+  ]
 }

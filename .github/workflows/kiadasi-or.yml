@@ -1,0 +1,54 @@
+# LexiLearn: a kiadási őr a GitHubon. A nyilvántartás és az őr csak a fejlesztői ágon van meg, ezért innen fut, és az eredményt
+# „Kiadási őr” néven a kiadási jelölt commitjához írja. Ha a main védelme be van kapcsolva (.github/main-vedelem.json,
+# docs/FEJLESZTOI-KOZPONT.md, 14. pont), a main csak olyan commitra léphet, amelyen ez és a teljes CI is zöld.
+#   - Teljes git-előzménnyel fut, így a commitok feladatát és naplóját is ellenőrzi (npm run admin:check).
+#   - Ha nincs élesítésre váró jelölt, semmit nem ír a GitHubra. Kódot, ágat és kiadást soha nem módosít.
+name: Kiadási őr
+
+on:
+  push:
+    branches: [claude/exciting-hawking-7acai1]
+
+permissions:
+  contents: read
+  statuses: write
+
+concurrency:
+  group: kiadasi-or
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    name: Nyilvántartás és kapu
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Kód letöltése, minden ág előzményével
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Node.js 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: A nyilvántartás ellenőrzése
+        run: npm run -s admin:check
+
+      # hibás nyilvántartásnál is lefut: a jelöltön nem maradhat ott egy korábbi zöld eredmény
+      - name: A jelölt feltételei
+        id: gate
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: node tools/release-gate.mjs --ci | tee -a "$GITHUB_OUTPUT"
+
+      # A nyilvántartásból jövő szöveg környezeti változóban utazik, így a parancs része nem lehet
+      - name: Az eredmény a jelölt commitján
+        if: ${{ !cancelled() && steps.gate.outputs.commit && steps.gate.outputs.state != 'skip' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.gate.outputs.commit }}
+          STATE: ${{ steps.gate.outputs.state }}
+          TEXT: ${{ steps.gate.outputs.text }}
+        run: gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state="$STATE" -f context="Kiadási őr" -f description="$TEXT" --silent

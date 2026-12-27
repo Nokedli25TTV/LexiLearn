@@ -114,6 +114,7 @@ import { LF_URL, ROOT, externalOf, loadPlaywright, startServer } from './browser
 import { createCloud } from './browser-cloud.mjs';
 import { buildPack } from './admin-export.mjs';
 import { readData } from './admin-git.mjs';
+import { contents, fingerprint } from '../admin/js/derive.js';
 
 const LOCALFORAGE = process.env.LOCALFORAGE ? path.resolve(process.env.LOCALFORAGE) : null;
 const SHOTS = process.env.SHOTS ? path.resolve(process.env.SHOTS) : null;
@@ -3172,6 +3173,54 @@ async function main() {
         const stored = await page.evaluate(async () => JSON.stringify(await Promise.all((await window.localforage.keys()).map(k => window.localforage.getItem(k)))) + JSON.stringify({ ...localStorage }));
         if (stored.includes('lexilearn_kozpont_1') || stored.includes('LL-048')) bad.push('a központ adata a készülék tárában maradt');
         return done(bad, 'hét oldal, két téma, három szélesség');
+      }, { cloud });
+    });
+
+    await check('a felhőből törölt dev/registry újraépítése: üres állapot, feltöltés, új megnyitás feltöltés nélkül; az azonosító az adatfájléval egyezik, a tanulói adat érintetlen', async () => {
+      const cloud = createCloud(), bad = [], own = readData(), idOf = f => f.locator('#tartalom').innerText().then(t => /([0-9A-F]{4}-){3}[0-9A-F]{4}/.exec(t)?.[0]);
+      const technika = async page => { const f = await frameOf(page); await f.evaluate(() => location.replace('#/technika')); await f.waitForFunction(() => document.querySelector('#tartalom h1')?.textContent === 'Technika'); return f; };
+      cloud.devs.add('proba');
+      cloud.docs.set('dev/registry', { rev: 1, data: { at: 'x', json: pack.buffer.toString() } });
+      return world(async w => {
+        const page = await w.tab();
+        await seed(page);
+        const users = () => [...cloud.docs].filter(([p]) => p !== 'dev/registry').map(([p, x]) => `${p}#${x.rev}`).sort().join();
+        await eventually(() => cloud.of('proba').length > 0);
+        await page.evaluate(() => window.LexiFirebase.forcePush());
+        await page.waitForTimeout(1500);
+        const restart = async () => {
+          await page.reload({ waitUntil: 'load' });
+          await page.waitForFunction(() => typeof window.startReviewSession === 'function' && !!window.LexiFirebase && !!document.body.dataset.screen, null, { timeout: 45000 });
+          await page.waitForTimeout(1200);
+        };
+        await restart(); // az app az első újranyitáskor a próbaadatból a rekordját is kiszámolja és feltölti: ez még az alap része
+        await page.evaluate(() => window.LexiFirebase.forcePush());
+        await page.waitForTimeout(1500);
+        const mine = users(), before = await learner(page);
+        await toPanel(page); await open(page); await frameOf(page);
+        await page.locator('#dev-center .area-back').click();
+        cloud.docs.delete('dev/registry'); // a Console-ban kézzel törölve
+        await toPanel(page); await open(page);
+        bad.push(same(await text(page), 'A jogosultság rendben van, de még nincs feltöltött adat.', 'törlés után'), same(await centerOpen(page), 'false,0', 'törlés után a központ'));
+        const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.locator('#dev-upload').click()]);
+        await chooser.setFiles(pack);
+        await frameOf(page);
+        bad.push(same(cloud.docs.get('dev/registry')?.data.json === pack.buffer.toString(), true, 'a felhőben lévő adat az adatfájl'));
+        // Új oldalbetöltés, feltöltés nélkül: amit most mutat, az csak a felhőből jöhet
+        await restart();
+        await toPanel(page); await open(page);
+        const f = await technika(page);
+        bad.push(same(await idOf(f), fingerprint(own), 'azonosító'), same((await f.locator('#tartalom').innerText()).includes(contents(own)), true, 'darabszámok'));
+        await shot(page, 'ujraepitve');
+        // Egy hiányos adatfájl azonosítója eltér: a hibás visszaállítás észrevehető
+        const part = { ...own, worklog: own.worklog.slice(1) };
+        cloud.docs.set('dev/registry', { rev: 9, data: { at: 'x', json: JSON.stringify({ ...JSON.parse(pack.buffer.toString()), data: part }) } });
+        await page.locator('#dev-center .area-back').click();
+        await toPanel(page); await open(page);
+        if (await idOf(await technika(page)) === fingerprint(own)) bad.push('a hiányos másolat azonosítója is egyezik');
+        await page.waitForTimeout(1500);
+        bad.push(same(users(), mine, 'a többi dokumentum a felhőben'), same(await learner(page) === before, true, 'a tanulói adat a gépen változatlan'));
+        return done(bad, `azonosító: ${fingerprint(own)}`);
       }, { cloud });
     });
 

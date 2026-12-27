@@ -1,7 +1,7 @@
 // Áttekintés: hol tart a fejlesztés, mi vár kiadásra, és van-e teendő
 import { summarize, recentWork, timeOf, dayOf, STATUS, short } from './derive.js';
 import { h, icon, badge, code } from './dom.js';
-import { meter, fillMeters, suiteText, ciBadge, milestoneList } from './parts.js';
+import { meter, fillMeters, suiteText, ciBadge, holdFolds, milestoneList } from './parts.js';
 
 const section = (title, note, ...body) => h('section', { class: 'panel' }, h('div', { class: 'panel-head' }, h('h2', null, title), note && h('p', { class: 'muted' }, note)), ...body);
 
@@ -35,18 +35,13 @@ const row = (label, ...value) => h('div', { class: 'row' }, h('dt', null, label)
 
 function releasePanel(s, data, snap) {
   const r = s.release, live = snap?.live;
-  const holds = data.releases.holds.map(x => {
-    const files = snap?.holds?.find(f => f.id === x.id)?.files || [];
-    return h('details', null, h('summary', null, icon('zarva'), h('span', null, `${x.title}, ${files.length} fájl`), icon('lenyit', 'icon chevron')),
-      h('p', { class: 'muted' }, `${x.reason} (${x.since}, ${x.task})`), h('ul', { class: 'files' }, ...files.map(f => h('li', null, code(f)))));
-  });
   const guard = !r?.guard || r.guard.candidate !== r.candidate ? badge('calm', 'var', 'Az őr még nem nézte') : r.guard.ok ? badge('ok', 'rendben', 'Az őr átengedte') : badge('bad', 'hiba', `Az őr megállította, ${r.guard.problems.length} tétel`);
   return h('dl', { class: 'rows' },
     row('Éles', live ? [h('strong', null, `V${live.version || '?'}`), ' ', code(live.commit), live.date && h('span', { class: 'muted' }, ` ${dayOf(live.date)} óta`)] : 'nincs adat'),
     r && row('Jelölt', h('strong', null, r.id), ' ', code(short(r.candidate)), ' ', guard, h('p', { class: 'muted' }, `${r.guard?.commits ?? '?'} commit. ${r.candidateNote}`)),
     r && row('Jóváhagyás', r.approval ? [`${r.approval.date}. ${r.approval.scope}`] : 'nincs'),
     r && row('Indítás', r.started ? `Elindítva: ${r.started}` : 'Még nem indult el. A main és az éles app változatlan.'),
-    row('Kizárva', h('p', null, `Projektek: ${data.projects.filter(p => !p.releasable).map(p => p.name).join(', ')}`), ...holds));
+    row('Kizárva', h('p', null, `Projektek: ${data.projects.filter(p => !p.releasable).map(p => p.name).join(', ')}`), ...holdFolds(data.releases.holds, snap)));
 }
 
 // A tesztszámok a nyilvántartásból valók: a CI naplójából átvett eredmény

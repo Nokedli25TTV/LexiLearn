@@ -41,6 +41,7 @@ node tools/check-n3.mjs # az N3 kérdésbank szabályai (az npm test is futtatja
 npm run admin:check    # a feladatnyilvántartás, és hogy minden commitnak van feladata (tools/admin-check.mjs)
 npm run admin:data     # a fejlesztői központ adatfájlja az app paneljének (tools/admin-export.mjs --adat)
 npm run release:guard  # a kiadás jelöltje: spanyol, fejlesztői eszköz és zárolt fájl nem lehet benne (tools/release-guard.mjs)
+npm run release:gate   # a main előtti kapu: őr, teljes CI, éles alap és jóváhagyás a jelölt commitjára (tools/release-gate.mjs)
 ```
 
 **Minden commit üzenetében kell egy `Feladat: LL-042` alakú sor** (2026-12-25-től), és a feladatnak szerepelnie kell az
@@ -302,7 +303,7 @@ ide is kerüljön egy lépés.
 | `js/app/auth-ui.js` (V13.174) | A fiókgomb felirata: `accountLabel(signedIn, status)` („Profil és beállítások”, „…, nincs bejelentkezve”, „…, bejelentkezve”, utána a szinkron állapota: mentésre vár, szinkronizál, szinkronizálva, hiba a szinkronizálás során). A `lexi:authChanged` és a `lexi:syncStatus` esemény frissíti (`aria-label`); csak ismert állapot kerülhet bele, bejelentkezés-váltáskor törlődik, kijelentkezve nem számít |
 | `js/stats/grammar-stats.js` | V13.146: a japán Statisztika „Nyelvtan és ragozás” kártyája (`#grammar-stats-card`; spanyolul a tartalmát a `js/spanish/stats.js` adja, más módban rejtve). A japán adatai a `grammarStatsSummary()` (features/grammar-practice.js: gyűjteményenként gyakorolható, begyakorolt, helyes, hibás; a legtöbbet rontott szerkezetek) és a `conjStatsSummary()` (conj/practice.js: begyakorolt alakok, `totals` csoportonként, a legtöbbet rontott ragozások). A „Gyakorlás ezekkel” a `practiceGrammarIds()` / `practiceConjIds()` körét indítja `origin: 'stats'`-szal |
 | `js/features/grammar-screen.js` | V13.134: a Nyelvtan képernyő (`#screen-grammar`, a Gyakorlás alatt): N3 / Dekiru fül (`practiceOptions.grammarTab`), a sorok az olvasót nyitják; az eseményre frissül a lista és a Gyakorlás fül sora |
-| `admin/`, `tools/admin-*.mjs`, `tools/release-guard.mjs` | A fejlesztői központ: feladatnyilvántartás (`admin/data/`), felület (`npm run admin`, `http://localhost:5610`), ellenőrző, kiadási őr, telefonos pillanatkép. Az appból csak a Fejlesztői panel nyitja meg. A `main` ágon csak a felülete van (V13.179); ezen kívül semmi nem kerülhet oda, mert a GitHub Pages kiszolgálná; a felület fájljait is csak név szerinti kivétellel engedi ki az őr. Leírás: `docs/FEJLESZTOI-KOZPONT.md` |
+| `admin/`, `tools/admin-*.mjs`, `tools/release-guard.mjs`, `tools/release-gate.mjs`, `.github/main-vedelem.json`, `.github/workflows/kiadasi-or.yml` | A fejlesztői központ: feladatnyilvántartás (`admin/data/`), felület (`npm run admin`, `http://localhost:5610`), ellenőrző, kiadási őr, a `main` előtti kapu és GitHub-védelem, telefonos pillanatkép. Az appból csak a Fejlesztői panel nyitja meg. A `main` ágon csak a felülete van (V13.179); ezen kívül semmi nem kerülhet oda, mert a GitHub Pages kiszolgálná; a felület fájljait is csak név szerinti kivétellel engedi ki az őr. Leírás: `docs/FEJLESZTOI-KOZPONT.md` |
 | `tools/` | fejlesztői eszközök, az app nem tölti be őket: KanjiVG feldolgozás, demó, a README képei, az azonos kanájú szavak listája (`homographs.mjs`, lásd lent), V13.167: az offline ellenőrzés (`offline-check.mjs`, lásd fent) |
 
 ### Nyelvek, módok és adatcsoportok (V13.178)
@@ -823,7 +824,8 @@ Actions fülről három feladat fut párhuzamosan (Node 22, Ubuntu, UTC-s gép):
 `npm run check:offline`). Ha a böngészős próba elbukik, a képei (`SHOTS=shots/browser`) a futás oldalán 7 napig
 letölthetők (`bongeszos-kepek`). A commit mellett zöld pipa vagy piros kereszt jelzi az eredményt, a README jelvénye a
 main állapotát mutatja. A munkafolyamat csak olvas (`permissions: contents: read`). Ha az Actions piros, a mainre nem
-kerül a változás.
+kerül a változás. A fejlesztői ágon egy második munkafolyamat is fut (`kiadasi-or.yml`): ellenőrzi a nyilvántartást, és ha van élesítésre
+váró jelölt, a „Kiadási őr” eredményét a jelölt commitjára írja ([FEJLESZTOI-KOZPONT.md](FEJLESZTOI-KOZPONT.md), 14. pont).
 
 ## Azonos kanájú szavak (homográfok)
 
@@ -1283,6 +1285,8 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
 - **`tests/dev-panel.test.js`** (LL-048) – a Fejlesztői panel a teljes appal és a valódi `firebase-sync.js`-sel: a diagnosztika megmaradt; kijelentkezve, más fiókkal
   és hálózat nélkül semmi nem nyílik meg; fiókváltáskor azonnal bezárul; csak a saját adatfájlt fogadja el; az adat nem kerül a készülék tárába.
 - **`tests/admin/*.test.js`** – a fejlesztői központ. `derive`: kiadási állapot, készültség, figyelmeztetések; `guard`: a kiadási
-  őr három rétege; `data`: a valódi nyilvántartás hibátlan, és 30 szándékosan elrontott adat mindegyikét a várt hiba jelzi;
+  őr három rétege; `data`: a valódi nyilvántartás hibátlan, és 40 szándékosan elrontott adat mindegyikét a várt hiba jelzi;
+  `releases`: a kapu öt feltétele, a Kiadások oldal, az automatikus napló, a másolat azonosítója, a `main` védelmének fájljai;
+  `gate-git`: szándékosan rossz kiadási jelöltek egy ideiglenes, valódi git-tárolón, a kapu igazi programjával;
   `stats`: a Statisztikák és a Technika oldal számai kézzel ellenőrizhető adaton és a valódi nyilvántartáson, az ábrák, a szűrők, a letöltő hálózat nélkül;
   `surface`: az Áttekintés, a helyi szerver határai, a telefonos pillanatkép, és hogy a tanulói appban csak a Fejlesztői panel nyitja meg a központot, az adatfájljaira semmi nem hivatkozik.
