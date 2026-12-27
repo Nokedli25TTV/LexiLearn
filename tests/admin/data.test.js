@@ -39,7 +39,7 @@ describe('az elrontott adat megakad', () => {
     'kész lezárási nap nélkül': [(d, t) => { t('LL-003').closed = null; }, 'nincs lezárási napja'],
     'sikertelen CI-re hivatkozó kész feladat': [(d, t) => { d.tests.find(x => x.commit === t('LL-003').tests[0].commit).result = 'bukott'; }, 'nincs sikeres CI-eredmény'],
     'megszakított CI': [(d, t) => { d.tests.find(x => x.commit === t('LL-003').tests[0].commit).result = 'megszakitva'; }, 'nincs sikeres CI-eredmény'],
-    'kész, a függősége nem': [(d, t) => { t('LL-003').dependsOn = ['LL-045']; }, 'a függősége nem'],
+    'kész, a függősége nem': [(d, t) => { t('LL-003').dependsOn = ['HB-02']; t('HB-02').status = 'tervezett'; delete t('HB-02').blocker; }, 'a függősége nem'],
     'körbe érő függőség': [(d, t) => { t('LL-043').dependsOn = ['LL-045']; }, 'körbe érő függőség'],
     'blokkolt ok nélkül': [(d, t) => { delete t('HB-02').blocker; }, 'ok kell'],
     'hiányzó leírás': [(d, t) => { t('LL-010').docs = ['docs/NINCS.md']; }, 'nincs ilyen fájl'],
