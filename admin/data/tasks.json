@@ -2815,5 +2815,159 @@
     "limits": [
       "A kivétel a következő kiadásra nem öröklődik: oda újra be kell írni."
     ]
+  },
+  {
+    "id": "LL-051",
+    "type": "fejlesztes",
+    "project": "kozos",
+    "affects": [
+      "japan",
+      "angol"
+    ],
+    "title": "A központ Kiadások, Statisztikák és Technika oldala az éles appból",
+    "why": "A telefonról megnyitott központban is mind a hét oldal elérhető legyen.",
+    "status": "kesz",
+    "priority": "magas",
+    "release": "kiadhato",
+    "milestone": null,
+    "dependsOn": [
+      "LL-044",
+      "LL-045",
+      "LL-048"
+    ],
+    "opened": "2026-12-27",
+    "closed": "2026-12-27",
+    "subtasks": [
+      {
+        "title": "A felület hat új és hét módosult fájlja az éles V13.179-re építve",
+        "done": true
+      },
+      {
+        "title": "Tesztek kitalált mintaadattal, a régebbi adatfájllal is",
+        "done": true
+      },
+      {
+        "title": "A törölt dev/registry újraépítésének próbája a kiadott kódon",
+        "done": true
+      }
+    ],
+    "commits": [],
+    "tests": [
+      {
+        "source": "kezi",
+        "date": "2026-12-27",
+        "name": "A böngészős próba fejlesztői belépés része a jelöltön",
+        "result": "5 / 5"
+      }
+    ],
+    "docs": [
+      "docs/FEJLESZTOI-KOZPONT.md"
+    ],
+    "limits": [
+      "Az új oldalak valódi telefonon és az éles címen még nincsenek kipróbálva."
+    ]
+  },
+  {
+    "id": "LL-052",
+    "type": "kiadas",
+    "project": "kozos",
+    "affects": [
+      "japan",
+      "angol"
+    ],
+    "title": "Kiadás: a központ három új oldala, V13.180",
+    "why": "A 3. és a 4. fázis egyetlen kiadásban jusson el a telefonra.",
+    "status": "folyamatban",
+    "priority": "magas",
+    "release": "csak-leiras",
+    "milestone": null,
+    "dependsOn": [
+      "LL-051"
+    ],
+    "opened": "2026-12-27",
+    "closed": null,
+    "subtasks": [
+      {
+        "title": "A jelölt a 67e81f8-ra építve, két commitban",
+        "done": true
+      },
+      {
+        "title": "Teljes helyi ellenőrzés, frissítés és visszaállás V13.179-ről",
+        "done": true
+      },
+      {
+        "title": "Teljes CI a release/v13.180 ágon",
+        "done": true
+      },
+      {
+        "title": "A main előretekerése a jelöltre, külön jóváhagyással",
+        "done": false
+      },
+      {
+        "title": "Az éles app ellenőrzése és a main CI-je",
+        "done": false
+      },
+      {
+        "title": "Friss adatfájl feltöltése és az azonosító összevetése telefonon",
+        "done": false
+      }
+    ],
+    "commits": [],
+    "tests": [
+      {
+        "source": "helyi",
+        "date": "2026-12-27",
+        "name": "A 0d7182c jelölt teljes ellenőrzése",
+        "vitest": [
+          1717,
+          0,
+          0
+        ],
+        "browser": [
+          208,
+          0,
+          0
+        ],
+        "offline": [
+          71,
+          0,
+          0
+        ],
+        "security": [
+          43,
+          0,
+          0
+        ],
+        "rules": [
+          51,
+          0,
+          0
+        ]
+      },
+      {
+        "source": "kezi",
+        "name": "GitHub CI a 0d7182c jelölten, release/v13.180 (52121530440)",
+        "date": "2026-12-27",
+        "result": "mindhárom feladat elsőre sikeres"
+      },
+      {
+        "source": "kezi",
+        "name": "Gépi próba teszt-felhővel: frissítés a V13.179-ről és visszaállás, belépés nélkül és bejelentkezve",
+        "date": "2026-12-27",
+        "result": "941 kártya haladása, a statisztikák és a listák változatlanok"
+      },
+      {
+        "source": "kezi",
+        "name": "Az őr próbája a jelölthöz adott spanyol, pilot, nyilvántartási és eszközfájllal",
+        "date": "2026-12-27",
+        "result": "mindegyiket megállította, kivétellel is"
+      }
+    ],
+    "docs": [
+      "docs/FEJLESZTOI-KOZPONT.md"
+    ],
+    "limits": [
+      "Az új oldalak valódi telefonon és az éles címen a kiadás előtt nem voltak kipróbálva."
+    ]
   }
 ]

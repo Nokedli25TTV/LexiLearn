@@ -27,6 +27,7 @@ describe('a felhasználó kérései a valódi adatokon', () => {
 });
 
 describe('az elrontott adat megakad', () => {
+  const shipped = d => d.releases.releases.findLast(r => r.started); // a legutóbbi elindított kiadás; a lista végén jóváhagyásra váró jelölt is állhat
   const cases = {
     'kétszer kiadott azonosító': [d => { d.tasks[1].id = d.tasks[0].id; }, 'kétszer szerepel'],
     'hibás azonosító': [(d, t) => { t('LL-045').id = 'X-1'; }, 'hibás azonosító'],
@@ -47,10 +48,10 @@ describe('az elrontott adat megakad', () => {
     'kész, napló nélkül': [d => { d.worklog = d.worklog.filter(w => w.task !== 'LL-003'); }, 'nincs róla napló'],
     'spanyol az engedélyezettek között': [d => { d.releases.releases[0].allow.push('spanyol'); }, 'nem kiadható projekt'],
     'elindított kiadás jóváhagyás nélkül': [d => { d.releases.releases[0].approval = null; d.releases.releases[0].started = '2026-12-25'; }, 'jóváhagyás nélkül'],
-    'más commit jóváhagyásával elindított kiadás': [d => { d.releases.releases.at(-1).approval.commit = 'aaaaaaa'; }, 'más commit jóváhagyásával'],
+    'más commit jóváhagyásával elindított kiadás': [d => { shipped(d).approval.commit = 'aaaaaaa'; }, 'más commit jóváhagyásával'],
     'commit nélküli jóváhagyás': [d => { delete d.releases.releases.at(-1).approval.commit; }, 'commit és hatókör kell'],
-    'a jóváhagyása előtt elindított kiadás': [d => { d.releases.releases.at(-1).approval.date = '2027-01-01'; }, 'a jóváhagyása előtt'],
-    'az őr engedélye nélkül elindított kiadás': [d => { d.releases.releases.at(-1).guard.ok = false; }, 'a kiadási őr engedélye nélkül'],
+    'a jóváhagyása előtt elindított kiadás': [d => { shipped(d).approval.date = '2027-01-01'; }, 'a jóváhagyása előtt'],
+    'az őr engedélye nélkül elindított kiadás': [d => { shipped(d).guard.ok = false; }, 'a kiadási őr engedélye nélkül'],
     'kiadás a main ágáról': [d => { d.releases.releases.at(-1).branch = 'main'; }, 'saját release/ ága'],
     'hibás kiadásnév': [d => { d.releases.releases.at(-1).id = 'V1\nstate=success'; }, 'a kiadás neve'],
     'kétszer felvett kiadás': [d => { d.releases.releases.push(d.releases.releases[0]); }, 'kétszer szerepel: V13.178'],

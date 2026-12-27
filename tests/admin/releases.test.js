@@ -124,10 +124,10 @@ describe('automatikus napló', () => {
     const [, up] = releaseEvents({ releases: { releases: [{ ...release, started: '2026-01-03' }] } }, { shipped: [{ version: '2.0', deployed: '2026-01-03T23:30:00Z' }] });
     expect(up).toMatchObject({ date: '2026-01-04', text: expect.stringContaining('2026-01-04 00:30') });
   });
-  it('a Munkanaplóban minden kiadás mindkét eseménye és minden engedély pontosan egyszer szerepel, a projektszűrő rájuk is hat', () => {
+  it('a Munkanaplóban minden jóváhagyás, élesítés és engedély pontosan egyszer szerepel, a projektszűrő rájuk is hat', () => {
     const events = releaseEvents(data), days = workDays(data).flatMap(d => d.events);
     expect(days).toHaveLength(events.length);
-    expect(events).toHaveLength(data.releases.permits.length + data.releases.releases.length * 2);
+    expect(events).toHaveLength(data.releases.permits.length + data.releases.releases.reduce((n, r) => n + !!r.approval + !!r.started, 0));
     expect(worklog(data, null).textContent).toContain('V13.179: élesben');
     expect(workDays(data, null, 'spanyol').flatMap(d => d.events).every(e => e.tasks.some(id => data.tasks.find(t => t.id === id).project === 'spanyol'))).toBe(true);
   });

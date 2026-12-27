@@ -368,5 +368,21 @@
       "A main GitHub-védelme előkészítve, de nincs bekapcsolva: az a repó tulajdonosának döntése.",
       "A 4. fázis lezárva: a teljes regresszió és a CI zöld. A 3. és a 4. fázis kiadása külön jóváhagyásra vár."
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "task": "LL-051",
+    "summary": [
+      "A központ három új oldala a kiadott kódra építve, a nyilvántartás és az eszközök nélkül."
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "task": "LL-052",
+    "summary": [
+      "A V13.180 jelöltje a release/v13.180 ágon, az éles 67e81f8-ra építve, két commitban: 9c688fc és 0d7182c.",
+      "Frissítés V13.179-ről és vissza: a haladás, a statisztikák és a listák változatlanok.",
+      "A felhasználó a 0d7182c kiadását jóváhagyta."
+    ]
   }
 ]

@@ -133,6 +133,14 @@
         "LL-045"
       ],
       "scope": "Fejlesztői központ: a 4. fázis, utána teljes ellenőrzés és egyetlen, külön jóváhagyott kiadás. A main addig változatlan."
+    },
+    {
+      "date": "2026-12-27",
+      "tasks": [
+        "LL-051",
+        "LL-052"
+      ],
+      "scope": "A release/v13.180 ág létrehozása és feltöltése az éles 67e81f8-ból. A main és a fejlesztői ág változatlan, a kiadás nincs engedélyezve."
     }
   ],
   "releases": [
@@ -283,6 +291,66 @@
         "problems": [],
         "tasks": [
           "LL-048"
+        ]
+      }
+    },
+    {
+      "id": "V13.180",
+      "branch": "release/v13.180",
+      "allow": [
+        "japan",
+        "kozos"
+      ],
+      "base": "67e81f8",
+      "candidate": "0d7182c",
+      "candidateNote": "A központ 3. és 4. fázisa az éles 67e81f8-ra építve. A tanulói appban csak a verziószám változik.",
+      "ported": {},
+      "own": [],
+      "exceptions": {
+        "files": [
+          "admin/index.html",
+          "admin/css/dashboard.css",
+          "admin/js/charts.js",
+          "admin/js/dashboard.js",
+          "admin/js/derive.js",
+          "admin/js/dom.js",
+          "admin/js/gate.js",
+          "admin/js/overview.js",
+          "admin/js/parts.js",
+          "admin/js/releases.js",
+          "admin/js/roadmap.js",
+          "admin/js/statistics.js",
+          "admin/js/stats.js",
+          "admin/js/tasks.js",
+          "admin/js/tech.js",
+          "admin/js/theme.js",
+          "admin/js/worklog.js",
+          "js/app/dev-panel.js",
+          "index.html",
+          "sw.js",
+          "firebase-sync.js",
+          "js/features/profile.js"
+        ],
+        "words": [
+          "fejlesztői központ"
+        ],
+        "reason": "A telefonról megnyitható központ (LL-048, LL-051) felületének kódja. A nyilvántartás adata és az eszközök nem."
+      },
+      "approval": {
+        "date": "2026-12-27",
+        "commit": "0d7182c",
+        "scope": "A központ Kiadások, Statisztikák és Technika oldala, a nyilvántartás, a spanyol és a pilot nélkül."
+      },
+      "started": null,
+      "rollback": "67e81f8",
+      "guard": {
+        "at": "2026-12-27T15:06:56.342Z",
+        "candidate": "0d7182c",
+        "commits": 2,
+        "ok": true,
+        "problems": [],
+        "tasks": [
+          "LL-051"
         ]
       }
     }
