@@ -335,8 +335,8 @@ Mindhárom oldal csak olvas. A számítás a `derive.js`-ben van, a közös elem
 
 ## 12. Rejtett belépés a tanulói appból (LL-048)
 
-**Állapot (2026-12-25): az 1–3. lépés kész, a kiadás elő van készítve.** Az új szabály a Firebase-ben él. Az app és a központ felületének kódja a
-`release/v13.179` ágon van, a `main` ágra tételéhez külön engedély kell. Az `admins` gyűjtemény üres, ezért most egyetlen fiók sem nyithatja meg a központot.
+**Állapot (2026-12-27): az 1–4. lépés kész, a belépés a V13.179-cel éles.** Az új szabály 2026-12-25 óta él a Firebase-ben. A központot csak az a fiók
+nyithatja meg, amelynek az UID-ja szerepel az `admins` gyűjteményben. A próba után ez a gyűjtemény üres volt.
 
 | Lépés | Ki végzi | Állapot |
 |---|---|---|
@@ -407,6 +407,23 @@ A gombok felirata kissé eltérhet. Az új szabály csak hozzáad egy útvonalat
 5. Takarítás: az `admins` alól a tesztfiók dokumentumának törlése, majd a két tesztfiók `users` alatti adatainak törlése. Más UID-hoz ne nyúlj.
 
 Az adat nem frissül magától: friss adathoz új fájl kell, a központ Frissítés gombjával.
+
+### Ha a `dev` gyűjtemény törlődik
+
+A `dev` gyűjteményben egyetlen dokumentum van, a `registry`, két szöveges mezővel. Mindkettő a nyilvántartás másolata, ezért biztonsági mentés nélkül is
+újraépíthető. A központ felülete nem ír semmit, így csak a Firestore-ban lévő adat nem veszhet el vele.
+
+| Mező | Tartalma | Miből készül |
+|---|---|---|
+| `at` | a másolat készítésének ideje | az `npm run admin:data` írja bele |
+| `json`, `data` rész | a nyolc adatfájl: `settings`, `projects`, `roadmap`, `tasks`, `worklog`, `releases`, `tests`, `history` | `admin/data/` a fejlesztői ágon |
+| `json`, `snapshot` rész | az ágak, a commitok, a CI és az éles verzió állapota | git és a GitHub nyilvános adatai |
+
+1. A fejlesztői ágon `npm run admin:data`. Elkészül az `admin/export/lexilearn-kozpont-adat.json`.
+2. A jogosult fiókkal: öt koppintás, Központ megnyitása. A panel azt írja, hogy a jogosultság rendben van, de még nincs feltöltött adat.
+3. Az adatfájl kiválasztása. Az app létrehozza a `dev/registry` dokumentumot, és megnyitja a központot. A Console-ban kézzel semmit nem kell létrehozni.
+
+A `users` (tanulói haladás), az `admins` és a szabály a `dev` gyűjteménytől független. Ha az `admins` is törlődött, előbb a 2. lépés 4. és 5. pontja kell.
 
 ### A próba eredménye (2026-12-25, valódi Firebase, `ccd8f64`)
 
