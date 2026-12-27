@@ -4,16 +4,18 @@ import { overview } from './overview.js';
 import { roadmap } from './roadmap.js';
 import { worklog } from './worklog.js';
 import { tasksPage } from './tasks.js';
+import { statistics } from './statistics.js';
+import { tech } from './tech.js';
 
-const FILES = ['settings', 'projects', 'roadmap', 'tasks', 'worklog', 'releases', 'tests', 'history'];
+const FILES = ['settings', 'projects', 'roadmap', 'tasks', 'worklog', 'releases', 'tests', 'history', 'activity'];
 export const PAGES = [
   { id: 'attekintes', title: 'Áttekintés', render: overview },
   { id: 'roadmap', title: 'Roadmap', render: roadmap },
   { id: 'naplo', title: 'Munkanapló', render: worklog },
   { id: 'feladatok', title: 'Feladatok', render: tasksPage },
   { id: 'kiadasok', title: 'Kiadások', phase: 4, about: 'Mi vár kiadásra, mi van élesben, mi van kizárva, és mit talált a kiadási őr.' },
-  { id: 'statisztikak', title: 'Statisztikák', phase: 3, about: 'Aktivitás, feladatállapotok, átfutás és teszteredmények időben.' },
-  { id: 'technika', title: 'Technika', phase: 3, about: 'Ágak, CI-futások, tesztszámok és verziók.' }
+  { id: 'statisztikak', title: 'Statisztikák', render: statistics },
+  { id: 'technika', title: 'Technika', render: tech }
 ];
 
 // Az appban elszigetelt keretben fut: az adatot az app adja át, miután a szabály kiadta neki (js/app/dev-panel.js)

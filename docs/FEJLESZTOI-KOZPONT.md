@@ -1,7 +1,7 @@
 # LexiLearn: Fejlesztői központ
 
-**Állapot (2026-12-27): az 1. és a 2. fázis kész, a 3. és a 4. még nem kezdődött el.** Működik az Áttekintés, a Roadmap, a Munkanapló és a Feladatok
-oldal; a Kiadások, a Statisztikák és a Technika még csak váz. A tanulói appból nyíló rejtett belépés (12. pont) a V13.179-cel
+**Állapot (2026-12-27): az 1., a 2. és a 3. fázis kész, a 4. még nem kezdődött el.** A hét oldalból hat működik, a Kiadások még csak váz. A
+Statisztikák és a Technika (13. pont) csak a fejlesztői ágon van kész, az éles központban még váz. A tanulói appból nyíló rejtett belépés (12. pont) a V13.179-cel
 (`67e81f8`) 2026-12-27-én élesbe került; a `main` ágon a központból csak a felület 11 fájlja van, adat nélkül. A japán
 V13.178 (`df302ce`) és a HB-03 javító kiadása, a V13.178.1 (`a814cd7`) 2026-12-25 óta éles. Az 1. pont számai a tervezés napjáé (2026-12-24).
 
@@ -103,7 +103,8 @@ A feladat és a kiadás állapota két külön dolog. Az elsőt a nyilvántartá
 admin/
 ├── index.html
 ├── css/dashboard.css
-├── js/        dashboard.js (váz), overview.js (Áttekintés), dom.js, theme.js, derive.js (közös számítás)
+├── js/        dashboard.js (váz), oldalak: overview.js, roadmap.js, worklog.js, tasks.js, statistics.js, tech.js
+│              közös elemek: dom.js, parts.js, charts.js, theme.js; számítás: derive.js, stats.js
 └── data/
     ├── settings.json    a repó, a két ág, a visszatöltés kezdete
     ├── projects.json    projektek: név, kiadható-e, fájlminták és szavak az őrnek
@@ -112,13 +113,14 @@ admin/
     ├── worklog.json     napi összefoglalók
     ├── releases.json    kiadások, jóváhagyások, átvezetések, zárolt fájlok
     ├── tests.json       eltett teszteredmények
-    ├── history.json     a korábbi 186 verzió, feladatbontás nélkül
+    ├── history.json     a korábbi 186 verzió, feladatbontás nélkül, az első commit és az élesítés idejével
+    ├── activity.json    a commitok napi száma az első naptól a feladatnyilvántartás kezdetéig
     └── github.json      a legutóbbi letöltés, nem kerül a repóba
 tools/  admin-sync.mjs, admin-serve.mjs, admin-check.mjs, admin-export.mjs, release-guard.mjs, admin-git.mjs
 tests/admin/
 ```
 
-A többi oldal modulja (`roadmap.js`, `worklog.js`, `tasks.js`, `releases.js`, `statistics.js`, `tech.js`) a 2–4. fázisban készül el.
+A Kiadások oldal modulja (`releases.js`) a 4. fázisban készül el.
 
 ### Projekt (`projects.json`)
 
@@ -261,11 +263,11 @@ két színt.
 
 | Ábra | Forma | Forrás és korlát |
 |---|---|---|
-| Aktivitás | napi oszlopok; a commit és a lezárt feladat két külön ábra | GitHub 2026-03-24-től, feladat a visszatöltés kezdetétől |
+| Aktivitás | napi oszlopok, 45 nap fölött hetiek; a commit és a lezárt feladat két külön ábra | GitHub 2026-03-24-től, feladat a visszatöltés kezdetétől |
 | Feladatok állapota | vízszintes sávok állapotonként, projektre szűrve | nyilvántartás |
-| Hibák | lista; vonal a nyitott hibák számáról csak 8 hibajegy fölött | most két hibajegy van, abból nem lesz értelmes görbe |
-| Átfutás | kiadásonként az első committól az élesítésig eltelt idő | 141 verziónál pontos |
-| Tesztek | vonal a sikeres tesztek számáról; a bukott és kihagyott külön szám, ikonnal | CI-napló 2026-12-10-től |
+| Hibák | lista; vonal a nyitott hibák számáról csak 8 hibajegy fölött | most három HB-jegy van, abból nem lesz értelmes görbe |
+| Átfutás | időtartam-sávok (15 perc alatt … 1 napnál több) és a középső érték | az első committól az élesítésig; a korábbi 186 verzióból 141-nél van adat |
+| Tesztek | lépcsős vonal a sikeres egységtesztek számáról, a fejlesztői és az éles ágon külön ábrán, közös skálán; a bukott és kihagyott külön szám, ikonnal | CI-napló 2026-12-10-től |
 | Roadmap | mérföldkövenként egy sáv, mellette „5 / 10” | nyilvántartás |
 
 - **Zöld és piros együtt nem kerül ábrára.** Az app két színe színtévesztőnek éjszakai témában nem válik el (mért eltérés 3,4, a cél
@@ -295,7 +297,7 @@ leghasznosabb.
 |---|---|---|
 | 1. Alap (kész) | adatfájlok, visszatöltés, ellenőrző, kiadási őr, váz, navigáció, Áttekintés | mind a 73 commitnak van feladata; az őr a 6. pont eredményeit adja; elrontott adatot az ellenőrző megfog |
 | 2. Nyilvántartás (kész) | Roadmap, Feladatok, Munkanapló | bármely nap és feladat kattintással kibontható; a készültségi arányok kézzel utánaszámolva egyeznek |
-| 3. GitHub | letöltő, CI-adatok, Statisztikák, Technika | hálózat nélkül a legutóbbi adat látszik az idejével; a tesztszámok egyeznek a CI naplójával |
+| 3. GitHub (kész) | letöltő, CI-adatok, Statisztikák, Technika | hálózat nélkül a legutóbbi adat látszik az idejével; a tesztszámok egyeznek a CI naplójával |
 | 4. Kiadás | Kiadások oldal, jóváhagyások, automatikus napló, biztonsági próba, GitHub-védelem (D4) | egy szándékosan rossz jelölt minden rétegen fennakad |
 
 **Minden fázisban kötelező:** a tanulói app fájljai változatlanok, kivéve a `package.json` új parancsait és a lint hatókörét; a teljes
@@ -416,7 +418,7 @@ A `dev` gyűjteményben egyetlen dokumentum van, a `registry`, két szöveges me
 | Mező | Tartalma | Miből készül |
 |---|---|---|
 | `at` | a másolat készítésének ideje | az `npm run admin:data` írja bele |
-| `json`, `data` rész | a nyolc adatfájl: `settings`, `projects`, `roadmap`, `tasks`, `worklog`, `releases`, `tests`, `history` | `admin/data/` a fejlesztői ágon |
+| `json`, `data` rész | a kilenc adatfájl: `settings`, `projects`, `roadmap`, `tasks`, `worklog`, `releases`, `tests`, `history`, `activity` | `admin/data/` a fejlesztői ágon |
 | `json`, `snapshot` rész | az ágak, a commitok, a CI és az éles verzió állapota | git és a GitHub nyilvános adatai |
 
 1. A fejlesztői ágon `npm run admin:data`. Elkészül az `admin/export/lexilearn-kozpont-adat.json`.
@@ -446,3 +448,31 @@ Az éles címen, valódi telefonon (2026-12-27): a jogosult fiókkal az adatfáj
   mintaadattal futnak (`tests/fakes/dev-pack.js`), és őrzik, hogy az `admin/` mappában más fájl ne lehessen.
 - **Az őr név szerinti kivétellel engedi át** (6. pont). A `belepes` zárolás a kiadással megszűnt. A felület fájljait
   a következő kiadásokban is név szerint kell engedélyezni.
+
+## 13. A 3. fázis oldalai (LL-044)
+
+A számítás a `stats.js`-ben van, külön a rajzolástól (`charts.js`), ezért kézzel ellenőrizhető adattal tesztelhető.
+
+| Oldal | Mit mutat | Szabály |
+|---|---|---|
+| Statisztikák | Aktivitás, Lezárt feladatok, Tesztek, Átfutás, Feladatok állapota, Mérföldkövek, Hibák | szűrés időszakra és projektre; amelyik ábrára a szűrő nem hat, ott ez ki van írva |
+| Technika | ágak és eltérésük a `main` ágtól, tesztszámok az éles és a fejlesztői ágon, CI-futások feladatonként, verziók, adattárolást érintő változások | a hosszú listákból az első öt sor látszik, a többi kinyitható |
+
+- **Minden ábra ugyanabból áll:** kiemelt szám, egy mondat arról, mit jelent, az ábra, „Adatok táblázatban”, a forrás és az ideje.
+- **Az értékek billentyűzettel is elérhetők:** az ábrára lépve a nyilak, a Home és az End léptet, az Escape bezárja a buborékot.
+- **Átvezetett commit:** a kiadáshoz új commitként átvitt javítást a Technika oldal kimondja, így nem látszik hiányzó munkának.
+- **Adattárolást érintő változás:** a mentést, a szinkront, a mentésfájlt és a Firestore-szabályt kezelő fájlok módosítása. Az érintettség a fájlnévből
+  látszik, nem jelenti, hogy a mentett adat formája is változott.
+
+### A letöltő
+
+- **Csak sikeres letöltés írja felül a `github.json`-t.** Hálózat nélkül a legutóbbi adat marad, a saját idejével.
+- **Az ágak eltérését a GitHub számolja.** Ami nem változott az előző letöltés óta, azt nem kéri le újra: az első futás kb. 4, a további 2 másodperc.
+- **A központ saját kódja nem kiadandó.** Az a kész feladat, amelynek minden commitja csak ezt vagy leírást érint, „nincs kiadandó”. Korábban az LL-047
+  emiatt tévesen „kiadásra vár” állapotban állt.
+
+### Ha az éles központ is megkapja
+
+Az adatfájl és a kód külön frissül. Az éles központ megnyitja az új adatfájlt, és a két oldalon továbbra is a vázat mutatja; az új kód a régi adatfájlt is
+megnyitja, a hiányzó mezők helyén „nincs adat” áll. A kiadáshoz a név szerinti kivételbe (6. pont) négy új fájl kell: `stats.js`, `charts.js`,
+`statistics.js` és `tech.js`.

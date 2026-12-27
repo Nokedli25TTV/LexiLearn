@@ -5,7 +5,8 @@ import { execFile } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { promisify } from 'node:util';
 import { pathToFileURL } from 'node:url';
-import { short, tasksOfCommit } from '../admin/js/derive.js';
+import { short, tasksOfCommit, isDocsOnly } from '../admin/js/derive.js';
+import { EXCEPTION_PROJECT as TOOL } from './release-guard.mjs';
 import { ROOT, readData, git, tryGit, hasCommit, commitsBetween, filesAt } from './admin-git.mjs';
 
 const run = promisify(execFile), OUT = ROOT + 'admin/data/github.json';
@@ -26,26 +27,59 @@ export function client(repo) {
 const ciOf = r => r && { run: r.id, commit: short(r.head_sha), result: r.status === 'completed' ? RESULT[r.conclusion] || r.conclusion : 'fut', date: r.created_at };
 const versionAt = ref => { const text = tryGit('show', `${ref}:package.json`); return text ? JSON.parse(text).version : null; };
 
-export async function buildSnapshot(data, api, now = new Date()) {
-  const { settings: s, tasks, releases } = data;
+// A mentett adat formájához tartozó fájlok, fajtánként (Technika oldal)
+const STORAGE = [['helyi mentés', /^js\/core\/(storage|local-store)\.js$/], ['felhő és összefésülés', /^(js\/app\/cloud-store\.js|js\/core\/merge\.js|firebase-sync\.js)$/], ['mentésfájl', /^(js\/core\/backup\.js|recover\.html)$/], ['Firestore-szabály', /^firestore\.rules$/]];
+export const storageKinds = files => STORAGE.filter(([, re]) => files.some(f => re.test(f))).map(([name]) => name);
+
+// Hatosával: a GitHub egyszerre indított sok kérést visszautasíthat
+async function inParts(list, fn, size = 6) { const out = []; for (let i = 0; i < list.length; i += size) out.push(...await Promise.all(list.slice(i, i + size).map(fn))); return out; }
+
+// Minden ág, és hogy a fő ághoz képest hány commit van csak rajta, illetve hány hiányzik róla. Ami az előző letöltés óta
+// nem változott, azt nem kéri le újra: bejelentkezés nélkül a GitHub óránként 60 kérést enged.
+export async function branchList(get, main, prev = null, dates = new Map()) {
+  const old = new Map((prev?.refs?.base === main.commit ? prev.refs.list : []).map(r => [`${r.name} ${r.commit}`, r]));
+  const list = await inParts((await get('branches?per_page=100')).filter(b => b.name !== main.name), async b => {
+    const commit = short(b.commit.sha), same = old.get(`${b.name} ${commit}`);
+    if (same) return same;
+    const c = await get(`compare/${encodeURIComponent(main.name)}...${encodeURIComponent(b.name)}?per_page=1`);
+    // ha nincs rajta új commit, a közös pont maga az ág vége
+    const date = dates.get(commit) || (c.ahead_by ? (await get(`commits/${b.commit.sha}`)).commit : c.merge_base_commit.commit).committer?.date || dates.get(commit);
+    return { name: b.name, commit, date, ahead: c.ahead_by, behind: c.behind_by };
+  });
+  return { base: main.commit, list: list.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.name.localeCompare(b.name))) };
+}
+
+export async function buildSnapshot(data, api, { now = new Date(), prev = null } = {}) {
+  const { settings: s, tasks, releases, projects } = data;
   const get = async path => JSON.parse(await api(path)), enc = encodeURIComponent;
   const branch = async (name, label) => {
     const [b, runs] = await Promise.all([get(`branches/${enc(name)}`), get(`actions/runs?branch=${enc(name)}&per_page=20`)]);
     const own = runs.workflow_runs.filter(r => r.path?.endsWith('check.yml'));
     return { label, name, commit: short(b.commit.sha), date: b.commit.commit.committer.date, version: versionAt(short(b.commit.sha)), ci: ciOf(own[0]) || null };
   };
-  const [live, dev, deployments] = await Promise.all([branch(s.liveBranch, 'Éles'), branch(s.devBranch, 'Fejlesztői'), get('deployments?environment=github-pages&per_page=5')]);
+  const [live, dev, deployments] = await Promise.all([branch(s.liveBranch, 'Éles'), branch(s.devBranch, 'Fejlesztői'), get('deployments?environment=github-pages&per_page=100')]);
   // élesnek az számít, amit a GitHub Pages sikeresen kiszolgált, nem az ág vége
   let deployed = null;
   for (const d of deployments) { const st = await get(`deployments/${d.id}/statuses?per_page=1`); if (st[0]?.state === 'success') { deployed = d; break; } }
   const liveSha = deployed ? short(deployed.sha) : live.commit, history = hasCommit(s.start);
-  const head = history ? commitsBetween(s.start, 'HEAD') : [];
+  const head = history ? commitsBetween(s.start, 'HEAD') : [], ours = new Set(head.map(c => c.sha)), ports = new Set(releases.releases.flatMap(r => Object.keys(r.ported)));
+  const tool = (projects.find(p => p.id === TOOL)?.paths || []).map(p => new RegExp(p)), toolOnly = files => files.length > 0 && files.every(f => isDocsOnly([f]) || tool.some(re => re.test(f)));
+  const slim = ({ sha, date, subject, message, files, docsOnly }) => ({ sha, date, subject, message: message.split('\n').filter(l => /^(Feladat|Átvezetve):/.test(l)).join('\n'), docsOnly, ...(!docsOnly && toolOnly(files) ? { toolOnly: true } : {}), ...(storageKinds(files).length ? { storage: storageKinds(files) } : {}) });
+  // a nyilvántartott kiadások átfutásához: az első commitjuk és az élesítésük ideje
+  const shipped = r => {
+    const own = r.candidate && hasCommit(r.base) && hasCommit(r.candidate) ? commitsBetween(r.base, r.candidate) : [], up = deployments.filter(d => short(d.sha) === r.candidate).at(-1);
+    return { version: r.id.replace(/^V/, ''), commits: own.length, first: own.map(c => new Date(c.date).toISOString()).sort()[0] || null, deployed: up?.created_at || null };
+  };
   return {
     at: now.toISOString(),
     live: { commit: liveSha, version: versionAt(liveSha), date: deployed?.created_at || null, commits: history && hasCommit(liveSha) ? git('rev-list', '--abbrev-commit', '--abbrev=7', `${s.start}..${liveSha}`).split('\n').filter(Boolean) : [] },
     branches: [live, dev],
     local: { commit: short(git('rev-parse', 'HEAD')), unpushed: history && hasCommit(dev.commit) ? commitsBetween(dev.commit, 'HEAD').length : null },
-    commits: head.map(({ sha, date, subject, message, docsOnly }) => ({ sha, date, subject, message: message.split('\n').filter(l => /^(Feladat|Átvezetve):/.test(l)).join('\n'), docsOnly })),
+    commits: head.map(slim),
+    // a kiadási ágakon született, a fejlesztői ágon nem szereplő commitok; az átvezetett példány nem új munka
+    releaseCommits: history && hasCommit(liveSha) ? commitsBetween(s.start, liveSha).filter(c => !ours.has(c.sha) && !ports.has(c.sha)).map(slim) : [],
+    shipped: releases.releases.map(shipped),
+    refs: await branchList(get, live, prev, new Map([[dev.commit, dev.date]])),
     unlinked: head.filter(c => !tasksOfCommit(c, tasks).length).map(({ sha, subject }) => ({ sha, subject })),
     holds: releases.holds.map(h => ({ id: h.id, files: filesAt('HEAD').filter(f => h.paths.some(p => new RegExp(p).test(f))) }))
   };
@@ -74,13 +108,13 @@ export async function newTests(data, api) {
   return rows.sort((a, b) => (a.date < b.date ? -1 : 1));
 }
 
-export async function sync() {
-  const data = readData();
-  const snapshot = await buildSnapshot(data, client(data.settings.repo));
-  writeFileSync(OUT, JSON.stringify(snapshot) + '\n');
+export const readSnapshot = (file = OUT) => { try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return null; } };
+// Csak a teljes, sikeres letöltés írja felül a fájlt: hálózat nélkül a legutóbbi adat marad, a saját idejével
+export async function sync({ data = readData(), api = client(data.settings.repo), file = OUT } = {}) {
+  const snapshot = await buildSnapshot(data, api, { prev: readSnapshot(file) });
+  writeFileSync(file, JSON.stringify(snapshot) + '\n');
   return snapshot;
 }
-export const readSnapshot = () => { try { return JSON.parse(readFileSync(OUT, 'utf8')); } catch { return null; } };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {

@@ -8,6 +8,14 @@ export function h(tag, attrs, ...children) {
   return el;
 }
 
+// SVG-elem ábrákhoz, ugyanígy: attribútumok és szöveg, HTML nélkül
+export function s(tag, attrs, ...children) {
+  const el = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs || {})) if (v !== null && v !== undefined) el.setAttribute(k, v);
+  el.append(...children);
+  return el;
+}
+
 const ICONS = {
   attekintes: ['M4 5h7v6H4z', 'M13 5h7v4h-7z', 'M13 11h7v8h-7z', 'M4 13h7v6H4z'],
   roadmap: ['M5 19V5', 'M5 6h11l-2.5 3L16 12H5'],
@@ -26,10 +34,7 @@ const ICONS = {
 };
 
 export function icon(name, cls = 'icon') {
-  const svg = document.createElementNS(SVG, 'svg');
-  for (const [k, v] of Object.entries({ viewBox: '0 0 24 24', class: cls, 'aria-hidden': 'true', focusable: 'false' })) svg.setAttribute(k, v);
-  for (const d of ICONS[name] || []) { const p = document.createElementNS(SVG, 'path'); p.setAttribute('d', d); svg.append(p); }
-  return svg;
+  return s('svg', { viewBox: '0 0 24 24', class: cls, 'aria-hidden': 'true', focusable: 'false' }, ...(ICONS[name] || []).map(d => s('path', { d })));
 }
 
 export const badge = (kind, iconName, text) => h('span', { class: `badge ${kind}` }, icon(iconName), text);

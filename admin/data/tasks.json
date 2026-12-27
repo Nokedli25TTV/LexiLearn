@@ -2170,7 +2170,7 @@
     "affects": [],
     "title": "Fejlesztői központ, 3. fázis: GitHub-adatok",
     "why": "CI-adatok, Statisztikák és Technika oldal.",
-    "status": "tervezett",
+    "status": "folyamatban",
     "priority": "kozepes",
     "release": "kizart",
     "milestone": "fejlesztoi-kozpont",
@@ -2179,11 +2179,44 @@
     ],
     "opened": "2026-12-24",
     "closed": null,
-    "subtasks": [],
+    "subtasks": [
+      {
+        "title": "A letöltő bővítése: minden ág eltérése, kiadási commitok, adattárolást érintő változások",
+        "done": true
+      },
+      {
+        "title": "A korábbi verziók első commitja és a napi aktivitás visszatöltve",
+        "done": true
+      },
+      {
+        "title": "Statisztikák: hét ábra, szűrés időszakra és projektre, mindenhez táblázat",
+        "done": true
+      },
+      {
+        "title": "Technika: ágak, tesztszámok, CI feladatonként, verziók, adattárolás",
+        "done": true
+      },
+      {
+        "title": "A téves „kiadásra vár” állapot javítása a csak a központot érintő feladatoknál",
+        "done": true
+      },
+      {
+        "title": "Állandó tesztek és böngészős ellenőrzés három méretben, két témában",
+        "done": true
+      },
+      {
+        "title": "Teljes regresszió és zöld CI",
+        "done": false
+      }
+    ],
     "commits": [],
     "tests": [],
-    "docs": [],
-    "limits": []
+    "docs": [
+      "docs/FEJLESZTOI-KOZPONT.md"
+    ],
+    "limits": [
+      "A telefonon csak egy későbbi, külön jóváhagyott kiadással jelenik meg."
+    ]
   },
   {
     "id": "LL-045",

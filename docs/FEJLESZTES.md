@@ -1283,5 +1283,6 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
 - **`tests/dev-panel.test.js`** (LL-048) – a Fejlesztői panel a teljes appal és a valódi `firebase-sync.js`-sel: a diagnosztika megmaradt; kijelentkezve, más fiókkal
   és hálózat nélkül semmi nem nyílik meg; fiókváltáskor azonnal bezárul; csak a saját adatfájlt fogadja el; az adat nem kerül a készülék tárába.
 - **`tests/admin/*.test.js`** – a fejlesztői központ. `derive`: kiadási állapot, készültség, figyelmeztetések; `guard`: a kiadási
-  őr három rétege; `data`: a valódi nyilvántartás hibátlan, és 27 szándékosan elrontott adat mindegyikét a várt hiba jelzi;
+  őr három rétege; `data`: a valódi nyilvántartás hibátlan, és 30 szándékosan elrontott adat mindegyikét a várt hiba jelzi;
+  `stats`: a Statisztikák és a Technika oldal számai kézzel ellenőrizhető adaton és a valódi nyilvántartáson, az ábrák, a szűrők, a letöltő hálózat nélkül;
   `surface`: az Áttekintés, a helyi szerver határai, a telefonos pillanatkép, és hogy a tanulói appban csak a Fejlesztői panel nyitja meg a központot, az adatfájljaira semmi nem hivatkozik.

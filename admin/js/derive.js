@@ -48,7 +48,8 @@ export function releaseState(task, { releases = [], snapshot = null } = {}) {
   if (task.release === 'kizart' || task.release === 'kulon-dontes') return task.release;
   if (task.release === 'csak-leiras') return 'nincs-kiadando';
   const known = new Map((snapshot?.commits || []).map(c => [short(c.sha), c]));
-  const app = commitsOfTask(task, snapshot?.commits).filter(sha => !known.get(sha)?.docsOnly);
+  // a leírás, a nyilvántartás és a központ saját kódja nem az app része: azon nincs mit kiadni
+  const app = commitsOfTask(task, snapshot?.commits).filter(sha => !known.get(sha)?.docsOnly && !known.get(sha)?.toolOnly);
   if (task.status !== 'kesz') return app.length ? 'nem-kesz' : 'nincs-kiadando';
   if (!app.length) return 'nincs-kiadando';
   const live = new Set((snapshot?.live?.commits || []).map(short));

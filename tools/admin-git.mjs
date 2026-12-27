@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { isDocsOnly } from '../admin/js/derive.js';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..') + sep;
-export const DATA_FILES = ['settings', 'projects', 'roadmap', 'tasks', 'worklog', 'releases', 'tests', 'history'];
+export const DATA_FILES = ['settings', 'projects', 'roadmap', 'tasks', 'worklog', 'releases', 'tests', 'history', 'activity'];
 export const APP_FILES = ['js', 'index.html', 'sw.js', 'firebase-sync.js', 'style.css', 'recover.html', 'manifest.json', 'data-registry.js'];
 
 export const readData = (dir = ROOT + 'admin/data/') => Object.fromEntries(DATA_FILES.map(n => [n, JSON.parse(readFileSync(`${dir}${n}.json`, 'utf8'))]));

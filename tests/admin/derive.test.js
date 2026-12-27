@@ -45,6 +45,10 @@ describe('kiadási állapot', () => {
     expect(releaseState(t, { snapshot: snap([commit('aaaaaaa'), commit('bbbbbbb', { docsOnly: true })], ['aaaaaaa']) })).toBe('eles');
     expect(releaseState(t, { snapshot: snap(commits.map(c => ({ ...c, docsOnly: true }))) })).toBe('nincs-kiadando');
   });
+  it('a központ saját kódja nem kiadandó, ezért az ezt is érintő kész feladat nem áll kiadásra várva', () => {
+    expect(releaseState(t, { snapshot: snap(commits.map(c => ({ ...c, toolOnly: true }))) })).toBe('nincs-kiadando');
+    expect(releaseState(t, { snapshot: snap([commit('aaaaaaa'), commit('bbbbbbb', { toolOnly: true })]) })).toBe('kiadasra-var');
+  });
   it('jóváhagyott csak akkor, ha van jóváhagyás, és az őr pontosan ezt a jelöltet engedte át', () => {
     const guard = { ok: true, candidate: 'ccccccc', tasks: ['LL-001'] }, approval = { date: '2026-12-25', scope: 'x' };
     const state = r => releaseState(t, { releases: [release(r)], snapshot: snap(commits) });

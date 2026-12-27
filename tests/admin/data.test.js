@@ -53,6 +53,9 @@ describe('az elrontott adat megakad', () => {
     'spanyol szóra adott kivétel': [d => { d.releases.releases.at(-1).exceptions = { files: ['index.html'], words: ['spanyol'], reason: 'x' }; }, 'szóra nem adható'],
     'ismeretlen zárolásra adott kivétel': [d => { d.releases.releases.at(-1).exceptions = { files: ['index.html'], holds: ['nincs-ilyen'], reason: 'x' }; }, 'ismeretlen zárolás'],
     'kivétel ok nélkül': [d => { d.releases.releases.at(-1).exceptions = { files: ['index.html'] }; }, 'fájlnevek és ok kell'],
+    'élesítés az első commit előtt': [d => { d.history[5].first = '2027-01-01T00:00:00Z'; }, 'az első commit nem lehet későbbi'],
+    'negatív aktivitás': [d => { d.activity[0].commits = -1; }, 'nap és pozitív darabszám'],
+    'kétszer szereplő nap': [d => { d.activity.push(d.activity[0]); }, 'kétszer szerepel'],
     'e-mail-cím': [(d, t) => { t('LL-003').why = 'írj a valaki@pelda.hu címre'; }, 'e-mail-cím'],
     'kulcs': [d => { d.worklog[0].summary.push('ghp_' + 'a'.repeat(36)); }, 'kulcsnak látszó']
   };

@@ -12,11 +12,13 @@ const LANGS = ['japan', 'angol', 'spanyol'], PRIORITY = ['magas', 'kozepes', 'al
 
 export function checkData(data, { fileExists = () => true } = {}) {
   const errors = [], err = (where, text) => errors.push(`${where}: ${text}`);
-  const { projects, roadmap, tasks, worklog, releases, tests, history } = data;
+  const { projects, roadmap, tasks, worklog, releases, tests, history, activity } = data;
   const dup = (list, key, where) => { const seen = new Set(); for (const x of list) { const k = key(x); if (seen.has(k)) err(where, `kétszer szerepel: ${k}`); seen.add(k); } };
   const project = new Map(projects.map(p => [p.id, p])), task = new Map(tasks.map(t => [t.id, t])), milestone = new Map(roadmap.map(m => [m.id, m]));
   const passed = new Set(tests.filter(t => t.result === 'sikeres').map(t => t.commit)), held = new Set(releases.holds.map(h => h.task));
-  dup(projects, p => p.id, 'projects'); dup(roadmap, m => m.id, 'roadmap'); dup(tasks, t => t.id, 'tasks'); dup(history, h => h.version, 'history'); dup(worklog, w => `${w.date} ${w.task}`, 'worklog'); dup(tests, t => t.run, 'tests');
+  dup(projects, p => p.id, 'projects'); dup(roadmap, m => m.id, 'roadmap'); dup(tasks, t => t.id, 'tasks'); dup(history, h => h.version, 'history'); dup(worklog, w => `${w.date} ${w.task}`, 'worklog'); dup(tests, t => t.run, 'tests'); dup(activity, a => a.date, 'activity');
+  for (const h of history) if (!h.first || h.first > h.date || (h.deployed && h.first > h.deployed)) err(`verzió ${h.version}`, 'az első commit nem lehet későbbi az utolsónál vagy az élesítésnél');
+  for (const a of activity) if (!DAY.test(a.date) || !Number.isInteger(a.commits) || a.commits < 1) err(`aktivitás ${a.date}`, 'nap és pozitív darabszám kell');
 
   for (const m of roadmap) {
     if (!project.has(m.project)) err(m.id, `ismeretlen projekt: ${m.project}`);

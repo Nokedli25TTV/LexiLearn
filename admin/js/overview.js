@@ -1,10 +1,8 @@
 // Áttekintés: hol tart a fejlesztés, mi vár kiadásra, és van-e teendő
 import { summarize, recentWork, timeOf, dayOf, STATUS, short } from './derive.js';
 import { h, icon, badge, code } from './dom.js';
-import { meter, fillMeters, suiteText } from './parts.js';
+import { meter, fillMeters, suiteText, ciBadge, milestoneList } from './parts.js';
 
-const CI = { sikeres: ['ok', 'rendben', 'CI sikeres'], bukott: ['bad', 'hiba', 'CI elbukott'], megszakitva: ['calm', 'var', 'CI megszakítva'], fut: ['calm', 'var', 'CI fut'] };
-const ciBadge = ci => (ci ? badge(...(CI[ci.result] || ['calm', 'var', `CI: ${ci.result}`])) : badge('calm', 'var', 'Nincs CI-adat'));
 const section = (title, note, ...body) => h('section', { class: 'panel' }, h('div', { class: 'panel-head' }, h('h2', null, title), note && h('p', { class: 'muted' }, note)), ...body);
 
 function kpi(s) {
@@ -31,11 +29,6 @@ function projectTable(s) {
       h('td', { 'data-label': 'Elkészült' }, h('div', { class: 'with-meter' }, meter(p.done, p.total, p.name), h('span', { class: 'num' }, `${p.done} / ${p.total}`))),
       h('td', { 'data-label': 'Hátravan' }, rest(p)),
       h('td', { 'data-label': 'Kiadás' }, release(p))))));
-}
-
-function milestoneList(s) {
-  return h('ul', { class: 'milestones' }, ...s.milestones.map(m => h('li', null,
-    h('span', { class: 'name' }, m.title), meter(m.done, m.total, m.title), h('span', { class: 'num' }, m.total ? `${m.done} / ${m.total}` : 'nincs felbontva'))));
 }
 
 const row = (label, ...value) => h('div', { class: 'row' }, h('dt', null, label), h('dd', null, ...value));
@@ -87,5 +80,5 @@ export function overview(data, snap, now = new Date()) {
     section('Projektek', 'A készültség a lezárt feladatok aránya, nem becslés.', projectTable(s)),
     h('div', { class: 'columns' },
       h('div', null, section('Kiadás', null, releasePanel(s, data, snap)), section('Legutóbbi munkák', null, recent(data))),
-      h('div', null, section('Mérföldkövek', null, milestoneList(s)), section('Ágak és tesztek', null, branchPanel(snap, data.tests))))));
+      h('div', null, section('Mérföldkövek', null, milestoneList(s.milestones)), section('Ágak és tesztek', null, branchPanel(snap, data.tests))))));
 }

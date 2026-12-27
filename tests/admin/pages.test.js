@@ -1,6 +1,6 @@
 // A Roadmap, a Munkanapló és a Feladatok oldal: a valódi nyilvántartással, és kézzel kiszámolt kis adattal
 import { describe, it, expect } from 'vitest';
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { ROOT, readData } from '../../tools/admin-git.mjs';
 import { buildExport, MODULES } from '../../tools/admin-export.mjs';
 import { filterTasks, milestones, percent, workDays, releaseState, RELEASE_STATE } from '../../admin/js/derive.js';
@@ -119,6 +119,10 @@ describe('mindhárom oldal', () => {
     for (const render of [roadmap, worklog, tasksPage]) { const page = render(altered, snapshot); expect(page.querySelector('img, script')).toBeNull(); expect(page.textContent).toContain(EVIL); }
     expect(JSON.stringify(altered)).toBe(before);
   });
+  it('az egybefűzött kódban egyetlen név sem szerepel két modulban: a függvényeknél a későbbi csendben felülírná a korábbit', () => {
+    const names = MODULES.flatMap(m => [...readFileSync(`${ROOT}admin/js/${m}.js`, 'utf8').matchAll(/^(?:export )?(?:async )?(?:const|let|function) (\w+)/gm)].map(x => x[1]));
+    expect(names.filter((n, i) => names.indexOf(n) !== i)).toEqual([]);
+  });
   it('a telefonos pillanatkép elindul, minden oldala kirajzolódik, és a feladat közvetlenül megnyílik', async () => {
     expect([...MODULES, 'theme'].sort()).toEqual(readdirSync(ROOT + 'admin/js').map(f => f.replace('.js', '')).sort());
     const html = buildExport(data, snapshot), doc = new DOMParser().parseFromString(html, 'text/html'), code = /<script>(\(\(\) => \{[\s\S]*?\}\)\(\);)<\/script>/.exec(html)[1];
@@ -130,6 +134,7 @@ describe('mindhárom oldal', () => {
     expect(main.querySelector('[data-key="LL-006"]').open).toBe(true);
     expect(all(main, 'details.task[open]')).toHaveLength(1);
     expect(document.querySelector('#menu [aria-current]').textContent).toBe('Feladatok');
+    await title('#/statisztikak', 'Statisztikák'); expect(all(main, 'svg.plot-svg').length).toBeGreaterThan(2); await title('#/technika', 'Technika');
     await title('#/feladatok/%3Cimg%3E', 'Feladatok'); await title('#/kiadasok', 'Kiadások'); await title('#/nincs-ilyen', 'Áttekintés');
   });
 });
