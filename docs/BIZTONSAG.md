@@ -12,7 +12,8 @@ megismételhető támadó próba, utána csak annak a javítása, amit a próba 
 | Az éles Firestore-szabályok | **nem ellenőrzött** (a szövegük csak a Firebase Console-ban van meg) |
 | Valódi Google-fiókos próba | **hátravan** a `0e9cdcf` utáni változásokra, lásd lent |
 
-Az audit ezért nem teljesen lezárt; a többi fejlesztést ez nem akadályozza. Kiadás előtt valódi tesztfiókkal kipróbálandó (a
+**2026-12-28:** a táblázat az audit napjának állapota. A javítások a V13.178 óta élesben vannak; a kiadást a felhasználó döntése szerint a valódi fiókos próba
+nem tartotta vissza, az külön feladat (LL-046). Valódi tesztfiókkal kipróbálandó (a
 korábbi, 36 lépéses próba az `a90e908` kódon futott, a fiókválasztóé a `0e9cdcf`-en):
 
 - a szavankénti találatszámok összeadása összevonáskor;

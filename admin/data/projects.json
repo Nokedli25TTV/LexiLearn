@@ -44,7 +44,9 @@
       "^tools/(admin-|release-(guard|gate))",
       "^tests/admin/",
       "^docs/FEJLESZTOI-KOZPONT",
-      "^\\.github/(main-vedelem|workflows/kiadasi-or)"
+      "^\\.github/(main-vedelem|workflows/kiadasi-or)",
+      "^CLAUDE\\.md$",
+      "^\\.claude/rules/"
     ],
     "words": [
       "admin/data",

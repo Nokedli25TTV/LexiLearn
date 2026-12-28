@@ -4,18 +4,21 @@ Offline is működő, felhőben szinkronizált szótanuló PWA (japán a JLPT N3
 Élő verzió: https://nokedli25ttv.github.io/LexiLearn/ (GitHub Pages, a `main` ágból, build lépés nélkül).
 
 A bemutató a [README](../README.md)-ben van. Termék- és design-kontextus: [PRODUCT.md](../PRODUCT.md), [DESIGN.md](../DESIGN.md).
+A munka szabályai Claude Code-hoz: [CLAUDE.md](../CLAUDE.md) (rövid belépési pont) és a `.claude/rules/` fájljai. A `security.md` és a `release.md` mindig betöltődik, a
+többi csak akkor, amikor a munka a fejlécében megadott útvonalakhoz nyúl. Ha egy ott megnevezett fájl, parancs, fejezet vagy függvény megszűnik, a
+`tests/admin/instructions.test.js` elbukik. Ez a leírás a részletek helye; ami minden munkánál szabály, az ott áll.
 Készül, az app még nem használja: az N3 próbavizsga. A specifikációja és az adat-audit: [N3-PROBAVIZSGA.md](N3-PROBAVIZSGA.md),
 a kérdések átnézése: [N3-ATNEZES-A.md](N3-ATNEZES-A.md) (szókincs), [N3-ATNEZES-B.md](N3-ATNEZES-B.md) (nyelvtan),
 [N3-ATNEZES-C.md](N3-ATNEZES-C.md) (olvasás).
-A fejlesztői ágon, kiadás előtt: az Olvasmányok bővítése és a személyes szókincsfedettség: [OLVASMANYOK-2.md](OLVASMANYOK-2.md), a
+Az Olvasmányok bővítése és a személyes szókincsfedettség (V13.178, éles): [OLVASMANYOK-2.md](OLVASMANYOK-2.md), a
 megvalósítása: [OLVASMANYOK-INTEGRACIO.md](OLVASMANYOK-INTEGRACIO.md).
 A fejlesztői ágon, a tanulók elől rejtve: a spanyol A1–A2 tanulási út nyelvi alapja (nyelv, saját adatcsoport, szinkron), a válaszellenőrzése
 és az első két hét 144 szava, a napi adagban, a gyakorlásban és az ismétlésben is, valamint az első két hét nyelvtana öt gyakorlómodullal. Megnézni: `?spanyol=be` a cím végén. Audit: [SPANYOL-AUDIT.md](SPANYOL-AUDIT.md), a 96 lecke:
 [SPANYOL-TANTERV.md](SPANYOL-TANTERV.md), specifikáció és döntések: [SPANYOL-SPECIFIKACIO.md](SPANYOL-SPECIFIKACIO.md).
-Hibajegyek (mindkettő a japánt és az angolt is érinti): fordított kártyák két eszközön, javítva
+Hibajegyek (mind a japánt és az angolt is érinti): fordított kártyák két eszközön, javítva, a V13.178 óta élesben
 ([HB-01](hibajegyek/HB-01-forditott-kartya-ket-eszkozon.md)); a magyar válaszok túl megengedő elfogadása, megvizsgálva, döntésre vár
-([HB-02](hibajegyek/HB-02-magyar-valasz-elfogadasa.md)); a napi feladatok vég nélküli felülírása két eszközön, kijavítva, az éles
-kiadása külön döntés ([HB-03](hibajegyek/HB-03-napi-feladatok-ket-eszkozon.md)).
+([HB-02](hibajegyek/HB-02-magyar-valasz-elfogadasa.md)); a napi feladatok vég nélküli felülírása két eszközön, kijavítva, a
+V13.178.1 óta élesben ([HB-03](hibajegyek/HB-03-napi-feladatok-ket-eszkozon.md)).
 
 ## Futtatás helyben
 
@@ -1289,4 +1292,5 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
   `releases`: a kapu öt feltétele, a Kiadások oldal, az automatikus napló, a másolat azonosítója, a `main` védelmének fájljai;
   `gate-git`: szándékosan rossz kiadási jelöltek egy ideiglenes, valódi git-tárolón, a kapu igazi programjával;
   `stats`: a Statisztikák és a Technika oldal számai kézzel ellenőrizhető adaton és a valódi nyilvántartáson, az ábrák, a szűrők, a letöltő hálózat nélkül;
-  `surface`: az Áttekintés, a helyi szerver határai, a telefonos pillanatkép, és hogy a tanulói appban csak a Fejlesztői panel nyitja meg a központot, az adatfájljaira semmi nem hivatkozik.
+  `surface`: az Áttekintés, a helyi szerver határai, a telefonos pillanatkép, és hogy a tanulói appban csak a Fejlesztői panel nyitja meg a központot, az adatfájljaira semmi nem hivatkozik;
+  `instructions` (LL-053): a `CLAUDE.md` és a `.claude/rules/` rövid, minden hivatkozása él, minden kódfájlhoz tartozik szabály, a várt területé, és egy szabály csak egy helyen áll.

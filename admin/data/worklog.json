@@ -387,5 +387,14 @@
       "A nyilvántartás, a spanyol és a pilot nem érhető el az éles címen.",
       "Hátravan a friss adatfájl feltöltése és az azonosító összevetése telefonon."
     ]
+  },
+  {
+    "date": "2026-12-28",
+    "task": "LL-053",
+    "summary": [
+      "Rövid CLAUDE.md és tizenegy szabályfájl: kettő mindig betöltődik, kilenc csak a saját területén.",
+      "Az útvonal szerinti betöltődés valódi munkamenetben kipróbálva.",
+      "Hat leírás elavult állapotmondata javítva: ami a V13.178 óta élesben van, azt a leírás is így mondja."
+    ]
   }
 ]

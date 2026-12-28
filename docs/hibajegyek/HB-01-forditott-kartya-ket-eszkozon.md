@@ -1,7 +1,7 @@
 # HB-01: Fordított kártyák újrakiosztása két eszközön
 
 - **Állapot:** javítva a fejlesztői ágon, 2026-12-24-én, a felhasználó jóváhagyása alapján: az A és a B lehetőség, és a napi keret két eszközön
-  (a C lehetőség pontosított változata). Az éles változatban még nincs benne. A javítás leírása a jegy végén.
+  (a C lehetőség pontosított változata). A V13.178 (`df302ce`) óta élesben is benne van; valódi Google-fiókkal még nincs kipróbálva (LL-046). A javítás leírása a jegy végén.
 - **Érintett:** japán, angol és spanyol mód (minden mód, amelyiknek fordított, magyar → idegen nyelvű kártyája van). A kandzsi és a radikál nem.
 - **Hol:** a fejlesztői ág összefésülő szinkronja (`js/core/merge.js`, V13.178, a `cb20c5a` commit óta). Az éles változat (`162edd9`) szinkronja
   másképp működik (`merge.js` nélkül), azt ez a vizsgálat nem mérte.

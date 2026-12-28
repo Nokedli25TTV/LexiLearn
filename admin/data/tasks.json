@@ -2989,5 +2989,90 @@
     "limits": [
       "Az új oldalak valódi telefonon még nincsenek kipróbálva: ehhez a jogosult fiókkal friss adatfájlt kell feltölteni."
     ]
+  },
+  {
+    "id": "LL-053",
+    "type": "eszkoz",
+    "project": "eszkoz",
+    "affects": [],
+    "title": "Claude Code instrukciórendszer: rövid CLAUDE.md és területenkénti szabályfájlok",
+    "why": "Minden munkánál csak a hozzá szükséges szabály töltődjön be, ne az összes leírás; a biztonsági és a kiadási szabály viszont mindig.",
+    "status": "folyamatban",
+    "priority": "magas",
+    "release": "kizart",
+    "milestone": null,
+    "dependsOn": [],
+    "opened": "2026-12-28",
+    "closed": null,
+    "subtasks": [
+      {
+        "title": "A leírások és a tényleges szabályok átnézése, az elavult állapotmondatok javítása",
+        "done": true
+      },
+      {
+        "title": "CLAUDE.md, benne a parancsok, a felépítés és a mindig érvényes szabályok",
+        "done": true
+      },
+      {
+        "title": "Biztonsági és kiadási szabály minden munkához, kilenc útvonalhoz kötött szabályfájl",
+        "done": true
+      },
+      {
+        "title": "Állandó teszt: méret, élő hivatkozások, lefedettség, ismétlés nélkül",
+        "done": true
+      },
+      {
+        "title": "Teljes helyi ellenőrzés és CI",
+        "done": false
+      }
+    ],
+    "commits": [],
+    "tests": [
+      {
+        "source": "helyi",
+        "date": "2026-12-28",
+        "name": "Teljes ellenőrzés a feltöltés előtt",
+        "vitest": [
+          2382,
+          0,
+          0
+        ],
+        "browser": [
+          222,
+          0,
+          0
+        ],
+        "offline": [
+          74,
+          0,
+          0
+        ],
+        "security": [
+          43,
+          0,
+          0
+        ],
+        "rules": [
+          57,
+          0,
+          0
+        ]
+      },
+      {
+        "source": "kezi",
+        "date": "2026-12-28",
+        "name": "Valódi munkamenetben: fájlolvasás után a várt szabályfájlok töltődtek be",
+        "result": "js/reading/ja-html.js: kódszerkezet és olvasmányok; data.js: szókincs; a tesztfájlhoz a tesztelés és a nyilvántartás"
+      }
+    ],
+    "docs": [
+      "CLAUDE.md",
+      "docs/FEJLESZTES.md"
+    ],
+    "limits": [
+      "Csak a fejlesztői ágon él: a main ágról induló munka nem látja, amíg oda külön engedéllyel be nem kerül.",
+      "Az útvonalhoz kötött szabály fájlolvasáskor és szerkesztéskor töltődik be, parancssorból végzett módosításnál nem; ezt a CLAUDE.md is kimondja.",
+      "Útmutatás, nem zár: a tiltásokat az őr, a CI és a tesztek tartatják be."
+    ]
   }
 ]
