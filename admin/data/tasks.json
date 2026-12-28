@@ -2997,13 +2997,13 @@
     "affects": [],
     "title": "Claude Code instrukciórendszer: rövid CLAUDE.md és területenkénti szabályfájlok",
     "why": "Minden munkánál csak a hozzá szükséges szabály töltődjön be, ne az összes leírás; a biztonsági és a kiadási szabály viszont mindig.",
-    "status": "folyamatban",
+    "status": "kesz",
     "priority": "magas",
     "release": "kizart",
     "milestone": null,
     "dependsOn": [],
     "opened": "2026-12-28",
-    "closed": null,
+    "closed": "2026-12-28",
     "subtasks": [
       {
         "title": "A leírások és a tényleges szabályok átnézése, az elavult állapotmondatok javítása",
@@ -3023,7 +3023,7 @@
       },
       {
         "title": "Teljes helyi ellenőrzés és CI",
-        "done": false
+        "done": true
       }
     ],
     "commits": [],
@@ -3063,6 +3063,12 @@
         "date": "2026-12-28",
         "name": "Valódi munkamenetben: fájlolvasás után a várt szabályfájlok töltődtek be",
         "result": "js/reading/ja-html.js: kódszerkezet és olvasmányok; data.js: szókincs; a tesztfájlhoz a tesztelés és a nyilvántartás"
+      },
+      {
+        "source": "kezi",
+        "name": "GitHub CI a b359284 commiton (52326194380)",
+        "date": "2026-12-28",
+        "result": "mindhárom feladat elsőre sikeres, a Kiadási őr is (52326194515)"
       }
     ],
     "docs": [
