@@ -46,9 +46,10 @@ A sikeres vizsgához összesen legalább 95 pont kell a 180-ból. A hivatalos po
   darabszáma: szókincs 8, 6, 11, 5, 5; nyelvtan 13, 5, 5; olvasás 4, 6, 4, 2; hallás 6, 6, 3, 4, 9. A hivatalos útmutató
   szerint ezek hozzávetőleges számok, vizsgánként eltérhetnek. Hivatalos a szövegek hossza is (5. fejezet), és az, hogy a
   発話表現-hoz kép tartozik, a 概要理解-nál a füzetben semmi nincs nyomtatva, a 即時応答 válaszai pedig csak elhangzanak.
-- **Hivatalosan még nincs megerősítve:** hány válasz van a hallás feladataiban (nálunk 4, illetve 3), és hogy a hanganyag
-  egyszer szól. Nem hivatalos források ezt egybehangzóan így írják. A hivatalos mintafeladatok hallásfüzetéből olvasható ki;
-  a D adag (hallás) előtt kell ellenőrizni.
+- **A hallás válaszszáma 2026-12-28 óta hivatalos forrásból való** (a 2018-as mintafüzet, 12. fejezet): 13–15. típus 4, 16–17. típus 3
+  válasz. A füzet szerint a 13.-nál a kérdés a szöveg előtt hangzik el, a 14.-nél a kérdés után idő van a leírt válaszok elolvasására, a
+  15.-nél nincs előzetes kérdés, a 16.-hoz kép tartozik, a 15. és a 17. a füzetben semmit nem nyomtat.
+- **Hivatalosan még nincs megerősítve,** hogy a hanganyag egyszer szól: a mintafüzet ezt nem mondja ki. Nem hivatalos források egybehangzóan így írják.
 - **Nem ellenőrizhető:** hivatalos N3-as szó-, kandzsi- és nyelvtanlista 2010 óta nincs. Az „N3-as” ezért nálunk mindenhol
   közelítés: a repó szintjelölése, amely nem hivatalos listákon alapul.
 
@@ -373,6 +374,9 @@ Ezért:
 |---|---|---|
 | V2 | `tests/n3-bank.test.js` és a gépi ellenőrző | minden kérdés átmegy a 6. fejezet szabályain; típusonként megvan a kellő darab; szándékosan elrontott kérdésekkel az is, hogy az ellenőrző jelez |
 | V2 | kulcs nélküli újramegoldás jegyzőkönyve | kérdésenként egyezik a kulccsal, és a kérdés mostani szövegéről szól; a javítások látszanak |
+| V2/D | a hanganyag szabályai a gépi ellenőrzőben | 28 feladat, típusonként 6, 6, 3, 4, 9; a válaszok száma 4 vagy 3 a típus szerint; a megszólalások száma és hossza az 5. fejezet határain belül; minden sornak van beszélője, japán szövege és fordítása; beültetett hibákat jelez |
+| V2/D | hallás utáni újramegoldás | a jegyzőkönyvben kérdésenként, a leírt szöveg elolvasása nélkül is egyértelmű a kulcs; a jó válasz nem ismerhető fel a hosszából |
+| V2/D | felolvasás | a mostani hang minden sort helyesen olvas; ahol téved, kanás felolvasó szöveg áll mellette |
 | V3 | **N5/N4 rögzített kép**, az első változtatás **előtt** | mind a 14 dolgozat ugyanazzal a véletlennel ugyanazokat a kérdéseket adja, hanggal és hang nélkül |
 | V3 | a bank betöltése | a `?v=` kivonat a fájlé; lassú és hibás betöltésnél a vizsga nem indul el hiányosan |
 | V3 | meglévő tesztek | amíg az N3 rejtett, egyetlen meglévő tesztet sem kell átírni |
@@ -428,9 +432,8 @@ A V3-ban erre épül az N3: a mentett kör már a saját kulcsán van, és a 6�
 ## 12. Források
 
 A `www.jlpt.jp` 2026-12-22-én és 23-án karbantartás alatt állt, ezért az itt felsorolt hivatalos oldalak tartalmát a kereső kivonataiból
-ellenőriztük, az összesített számokat (idők, kérdésszámok, ponthatárok) külön, második olvasatban is. Ha az oldal visszatér, a
-hallásfeladatokról (1. fejezet) még a mintafeladatok füzetét kell elolvasni, és az A, a B és a C adag nehézségét is össze kell
-vetni a mintafüzetekkel.
+ellenőriztük, az összesített számokat (idők, kérdésszámok, ponthatárok) külön, második olvasatban is. 2026-12-28-án a hallás
+mintafüzete már letölthető volt, az utasításait elolvastuk (1. fejezet). Az A, a B és a C adag nehézségét még össze kell vetni a mintafüzetekkel.
 
 - **A vizsga szerkezete és darabszámai:** [N3 összefoglaló](https://www.jlpt.jp/guideline/pdf/n3.pdf)
   ([angolul](https://www.jlpt.jp/e/guideline/pdf/n3_e.pdf)),

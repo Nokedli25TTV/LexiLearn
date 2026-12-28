@@ -10,6 +10,7 @@ többi csak akkor, amikor a munka a fejlécében megadott útvonalakhoz nyúl. H
 Készül, az app még nem használja: az N3 próbavizsga. A specifikációja és az adat-audit: [N3-PROBAVIZSGA.md](N3-PROBAVIZSGA.md),
 a kérdések átnézése: [N3-ATNEZES-A.md](N3-ATNEZES-A.md) (szókincs), [N3-ATNEZES-B.md](N3-ATNEZES-B.md) (nyelvtan),
 [N3-ATNEZES-C.md](N3-ATNEZES-C.md) (olvasás).
+A japán fejlesztés következő blokkjai, elfogadási feltételekkel (terv, fejlesztési engedély nélkül): [JAPAN-ROADMAP.md](JAPAN-ROADMAP.md).
 Az Olvasmányok bővítése és a személyes szókincsfedettség (V13.178, éles): [OLVASMANYOK-2.md](OLVASMANYOK-2.md), a
 megvalósítása: [OLVASMANYOK-INTEGRACIO.md](OLVASMANYOK-INTEGRACIO.md).
 A fejlesztői ágon, a tanulók elől rejtve: a spanyol A1–A2 tanulási út nyelvi alapja (nyelv, saját adatcsoport, szinkron), a válaszellenőrzése

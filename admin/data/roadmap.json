@@ -30,13 +30,13 @@
     "goal": "Minden elkészült, ellenőrzött japán és közös fejlesztés az éles appban, spanyol és pilot nélkül."
   },
   {
-    "id": "spanyol-a1a2",
-    "project": "spanyol",
-    "title": "Spanyol A1–A2",
+    "id": "fejlesztoi-kozpont",
+    "project": "eszkoz",
+    "title": "Fejlesztői központ",
     "order": 4,
     "dependsOn": [],
-    "spec": "docs/SPANYOL-SPECIFIKACIO.md",
-    "goal": "16 hét, 96 lecke, saját tanulási úttal. Minden fázis külön engedélyt kér."
+    "spec": "docs/FEJLESZTOI-KOZPONT.md",
+    "goal": "A fejlesztés központi nyilvántartása hét oldalon."
   },
   {
     "id": "n3-probavizsga",
@@ -48,12 +48,64 @@
     "goal": "102 kérdéses próbavizsga három részben, a mostani dolgozatok mellett."
   },
   {
-    "id": "fejlesztoi-kozpont",
-    "project": "eszkoz",
-    "title": "Fejlesztői központ",
+    "id": "szoveg-szokincs",
+    "project": "japan",
+    "title": "Lecke- és olvasmányalapú szókincs",
     "order": 6,
+    "dependsOn": [
+      "olvasmanyok-2"
+    ],
+    "spec": "docs/JAPAN-ROADMAP.md",
+    "goal": "A leckék és a 18 olvasmány szavai állapot szerint kiemelve, kattinthatóan, leckénkénti gyakorlással."
+  },
+  {
+    "id": "szokincsfedettseg",
+    "project": "japan",
+    "title": "Személyes szókincsfedettség",
+    "order": 7,
+    "dependsOn": [
+      "szoveg-szokincs"
+    ],
+    "spec": "docs/JAPAN-ROADMAP.md",
+    "goal": "Ismeretlen szavak listája, gyakorlása és a szövegek összehasonlítása a már éles százalék mellé."
+  },
+  {
+    "id": "asztali-felulet",
+    "project": "kozos",
+    "title": "Asztali felület",
+    "order": 8,
     "dependsOn": [],
-    "spec": "docs/FEJLESZTOI-KOZPONT.md",
-    "goal": "A fejlesztés központi nyilvántartása hét oldalon."
+    "spec": "docs/JAPAN-ROADMAP.md",
+    "goal": "Önálló elrendezés számítógépre és táblagépre, változatlan mobilos megjelenéssel."
+  },
+  {
+    "id": "adaptiv-gyakorlas",
+    "project": "japan",
+    "title": "Adaptív gyakorlás",
+    "order": 9,
+    "dependsOn": [],
+    "spec": "docs/JAPAN-ROADMAP.md",
+    "goal": "Célzott kör a gyenge szavakból és szerkezetekből, az FSRS változtatása nélkül."
+  },
+  {
+    "id": "tanulasi-statisztikak",
+    "project": "japan",
+    "title": "Tanulási statisztikák",
+    "order": 10,
+    "dependsOn": [
+      "n3-probavizsga",
+      "szokincsfedettseg"
+    ],
+    "spec": "docs/JAPAN-ROADMAP.md",
+    "goal": "Havi jelentés, olvasási és hallásértési fejlődés, hosszabb távú görbék."
+  },
+  {
+    "id": "spanyol-a1a2",
+    "project": "spanyol",
+    "title": "Spanyol A1–A2",
+    "order": 11,
+    "dependsOn": [],
+    "spec": "docs/SPANYOL-SPECIFIKACIO.md",
+    "goal": "16 hét, 96 lecke, saját tanulási úttal. Minden fázis külön engedélyt kér."
   }
 ]

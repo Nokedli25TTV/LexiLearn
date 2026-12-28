@@ -396,5 +396,21 @@
       "Az útvonal szerinti betöltődés valódi munkamenetben kipróbálva.",
       "Hat leírás elavult állapotmondata javítva: ami a V13.178 óta élesben van, azt a leírás is így mondja."
     ]
+  },
+  {
+    "date": "2026-12-28",
+    "task": "LL-059",
+    "summary": [
+      "A felhasználó japán roadmapje a nyilvántartásban: hét blokk sorrendben, öt új feladattal (LL-054–058).",
+      "Kiderült, hogy a szókincsfedettség nagyobb része már éles, a leckék szövege viszont nincs szavakra bontva.",
+      "Az LL-035–038 elfogadási feltételekkel és részfeladatokkal bővült; fejlesztés nem indult."
+    ]
+  },
+  {
+    "date": "2026-12-28",
+    "task": "LL-035",
+    "summary": [
+      "A hallásfeladatok válaszszáma a hivatalos mintafüzetből megerősítve."
+    ]
   }
 ]

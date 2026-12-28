@@ -1733,12 +1733,41 @@
     ],
     "opened": "2026-12-22",
     "closed": null,
-    "subtasks": [],
+    "subtasks": [
+      {
+        "title": "A válaszok hivatalos száma megerősítve: 4, 4, 4, 3, 3",
+        "done": true
+      },
+      {
+        "title": "A hanganyag formátuma és szabályai a gépi ellenőrzőben, beültetett hibákkal",
+        "done": false
+      },
+      {
+        "title": "28 feladat megírása: 6, 6, 3, 4 és 9",
+        "done": false
+      },
+      {
+        "title": "Minőségi kapu és átnézési jegyzőkönyv",
+        "done": false
+      },
+      {
+        "title": "Felolvasási próba minden sorral",
+        "done": false
+      },
+      {
+        "title": "Teljes ellenőrzés és CI",
+        "done": false
+      }
+    ],
     "commits": [],
     "tests": [],
-    "docs": [],
+    "docs": [
+      "docs/N3-PROBAVIZSGA.md",
+      "docs/JAPAN-ROADMAP.md"
+    ],
     "limits": [
-      "Előtte a hallásfeladatok hivatalos válaszszámát meg kell erősíteni."
+      "Hivatalosan nincs megerősítve, hogy a hanganyag egyszer szól.",
+      "Anyanyelvi lektorálás nélkül készül, a kérdések lektorálatlan jelzést kapnak."
     ]
   },
   {
@@ -1759,10 +1788,42 @@
     ],
     "opened": "2026-12-22",
     "closed": null,
-    "subtasks": [],
+    "subtasks": [
+      {
+        "title": "A nyitott döntések (hang, kép, visszalépés, láthatóság, felirat)",
+        "done": false
+      },
+      {
+        "title": "Az N5 és N4 dolgozatok kérdéssorának rögzítése a változtatás előtt",
+        "done": false
+      },
+      {
+        "title": "A bank betöltése és a 102 kérdés összeállítása",
+        "done": false
+      },
+      {
+        "title": "Új nézetek: aláhúzás, csillagos hely, számozott hiány, táblázat, párbeszéd",
+        "done": false
+      },
+      {
+        "title": "Soronkénti hanglejátszó, hangpróba, egyszeri lejátszás vizsga-módban",
+        "done": false
+      },
+      {
+        "title": "Visszalépés részen belül, időmérő és lejárat részenként",
+        "done": false
+      },
+      {
+        "title": "Mentés és folytatás minden részből és szünetből, hálózat nélkül is",
+        "done": false
+      }
+    ],
     "commits": [],
     "tests": [],
-    "docs": [],
+    "docs": [
+      "docs/N3-PROBAVIZSGA.md",
+      "docs/JAPAN-ROADMAP.md"
+    ],
     "limits": []
   },
   {
@@ -1783,10 +1844,30 @@
     ],
     "opened": "2026-12-22",
     "closed": null,
-    "subtasks": [],
+    "subtasks": [
+      {
+        "title": "Három terület számítása, egy közös szabály a sikerességre",
+        "done": false
+      },
+      {
+        "title": "Becsült felkészültség három fokozatban, JLPT-pontszám nélkül",
+        "done": false
+      },
+      {
+        "title": "Gyenge szavak és szerkezetek listája, korábbi kitöltések összevetése",
+        "done": false
+      },
+      {
+        "title": "A kitöltések tömör tárolása és szinkronja két eszközön",
+        "done": false
+      }
+    ],
     "commits": [],
     "tests": [],
-    "docs": [],
+    "docs": [
+      "docs/N3-PROBAVIZSGA.md",
+      "docs/JAPAN-ROADMAP.md"
+    ],
     "limits": []
   },
   {
@@ -1807,10 +1888,26 @@
     ],
     "opened": "2026-12-22",
     "closed": null,
-    "subtasks": [],
+    "subtasks": [
+      {
+        "title": "Végigírt vizsga telefonon és asztali gépen, egérrel és billentyűzettel",
+        "done": false
+      },
+      {
+        "title": "Az N3 láthatóvá tétele, az öt érintett teszt szándékos változásával",
+        "done": false
+      },
+      {
+        "title": "Teljes ellenőrzés, leírások, CI",
+        "done": false
+      }
+    ],
     "commits": [],
     "tests": [],
-    "docs": [],
+    "docs": [
+      "docs/N3-PROBAVIZSGA.md",
+      "docs/JAPAN-ROADMAP.md"
+    ],
     "limits": []
   },
   {
@@ -3079,6 +3176,292 @@
       "Csak a fejlesztői ágon él: a main ágról induló munka nem látja, amíg oda külön engedéllyel be nem kerül.",
       "Az útvonalhoz kötött szabály fájlolvasáskor és szerkesztéskor töltődik be, parancssorból végzett módosításnál nem; ezt a CLAUDE.md is kimondja.",
       "Útmutatás, nem zár: a tiltásokat az őr, a CI és a tesztek tartatják be."
+    ]
+  },
+  {
+    "id": "LL-054",
+    "type": "fejlesztes",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "Lecke- és olvasmányalapú szókincs",
+    "why": "A tanuló a szövegben lássa, melyik szót tudja, és onnan gyakorolhassa. A küldött tervben LL-039.",
+    "status": "tervezett",
+    "priority": "kozepes",
+    "release": "kiadhato",
+    "milestone": "szoveg-szokincs",
+    "dependsOn": [],
+    "opened": "2026-12-28",
+    "closed": null,
+    "subtasks": [
+      {
+        "title": "Döntések: alapállapot, érintett leckerészek, adagok",
+        "done": false
+      },
+      {
+        "title": "Gépi szóbontás találati aránya kézzel ellenőrzött mintán",
+        "done": false
+      },
+      {
+        "title": "A leckék szavakra bontása építéskor, kártyához kötve, adagonként ellenőrizve",
+        "done": false
+      },
+      {
+        "title": "Közös állapotszámítás a leckéknek és az olvasmányoknak",
+        "done": false
+      },
+      {
+        "title": "Kiemelés négy állapottal, színnel és más jellel is",
+        "done": false
+      },
+      {
+        "title": "Szólap: szófaj, a kártya megnyitása, hozzáadás",
+        "done": false
+      },
+      {
+        "title": "Leckéből indított gyakorlás öt módban, a meglévő kártyákkal",
+        "done": false
+      }
+    ],
+    "commits": [],
+    "tests": [],
+    "docs": [
+      "docs/JAPAN-ROADMAP.md"
+    ],
+    "limits": [
+      "Csak terv: a fejlesztés külön engedélyt kér.",
+      "A leckék 4083 mondata és fordulata nincs szavakra bontva; ez a legnagyobb és legbizonytalanabb rész."
+    ]
+  },
+  {
+    "id": "LL-055",
+    "type": "fejlesztes",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "Személyes szókincsfedettség: lista, gyakorlás, összehasonlítás",
+    "why": "A százalék mellé a teendő is látszódjon. A küldött tervben LL-040.",
+    "status": "tervezett",
+    "priority": "kozepes",
+    "release": "kiadhato",
+    "milestone": "szokincsfedettseg",
+    "dependsOn": [
+      "LL-054"
+    ],
+    "opened": "2026-12-28",
+    "closed": null,
+    "subtasks": [
+      {
+        "title": "Ismeretlen szavak listája szövegenként",
+        "done": false
+      },
+      {
+        "title": "Gyakorlás közvetlenül ezekkel a szavakkal",
+        "done": false
+      },
+      {
+        "title": "A szövegek rendezése és összehasonlítása fedettség szerint",
+        "done": false
+      }
+    ],
+    "commits": [],
+    "tests": [],
+    "docs": [
+      "docs/JAPAN-ROADMAP.md"
+    ],
+    "limits": [
+      "Csak terv: a fejlesztés külön engedélyt kér.",
+      "A százalék, a különböző szavak aránya és a ragozott alakok kezelése a V13.178 óta élesben van."
+    ]
+  },
+  {
+    "id": "LL-056",
+    "type": "fejlesztes",
+    "project": "kozos",
+    "affects": [
+      "japan",
+      "angol"
+    ],
+    "title": "Asztali felület",
+    "why": "Számítógépen a telefonos elrendezés kihasználatlanul hagyja a helyet. A küldött tervben LL-041.",
+    "status": "tervezett",
+    "priority": "kozepes",
+    "release": "kiadhato",
+    "milestone": "asztali-felulet",
+    "dependsOn": [],
+    "opened": "2026-12-28",
+    "closed": null,
+    "subtasks": [
+      {
+        "title": "Képernyőterv három oldalról, jóváhagyásra",
+        "done": false
+      },
+      {
+        "title": "A mobilos képernyők rögzítése a változtatás előtt",
+        "done": false
+      },
+      {
+        "title": "Bal oldali navigáció és táblagépes elrendezés",
+        "done": false
+      },
+      {
+        "title": "Szókincs, kandzsi, lecke és olvasó több panellel",
+        "done": false
+      },
+      {
+        "title": "Gyakorlás asztali méretben, billentyűzettel is",
+        "done": false
+      },
+      {
+        "title": "Mobilos egyezés képpontra, leírások, teljes ellenőrzés",
+        "done": false
+      }
+    ],
+    "commits": [],
+    "tests": [],
+    "docs": [
+      "docs/JAPAN-ROADMAP.md"
+    ],
+    "limits": [
+      "Csak terv: a fejlesztés külön engedélyt kér."
+    ]
+  },
+  {
+    "id": "LL-057",
+    "type": "fejlesztes",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "Adaptív gyakorlás",
+    "why": "A gyakori hibák célzottan kerüljenek elő. A küldött tervben LL-042.",
+    "status": "tervezett",
+    "priority": "kozepes",
+    "release": "kiadhato",
+    "milestone": "adaptiv-gyakorlas",
+    "dependsOn": [],
+    "opened": "2026-12-28",
+    "closed": null,
+    "subtasks": [
+      {
+        "title": "A gyenge szavak és szerkezetek kiválasztási szabálya, tiszta számításként",
+        "done": false
+      },
+      {
+        "title": "Ajánlott kör, indoklással",
+        "done": false
+      },
+      {
+        "title": "A kérdés módjának igazítása a teljesítményhez",
+        "done": false
+      },
+      {
+        "title": "A mentett ütemezés és az FSRS változatlanságának próbája",
+        "done": false
+      }
+    ],
+    "commits": [],
+    "tests": [],
+    "docs": [
+      "docs/JAPAN-ROADMAP.md"
+    ],
+    "limits": [
+      "Csak terv: a fejlesztés külön engedélyt kér."
+    ]
+  },
+  {
+    "id": "LL-058",
+    "type": "fejlesztes",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "Tanulási statisztikák bővítése",
+    "why": "Hosszabb távon is látszódjon a fejlődés. A küldött tervben LL-043.",
+    "status": "tervezett",
+    "priority": "kozepes",
+    "release": "kiadhato",
+    "milestone": "tanulasi-statisztikak",
+    "dependsOn": [
+      "LL-037",
+      "LL-055"
+    ],
+    "opened": "2026-12-28",
+    "closed": null,
+    "subtasks": [
+      {
+        "title": "Döntés: becsült vagy tárolt fedettségi előzmény",
+        "done": false
+      },
+      {
+        "title": "Havi jelentés",
+        "done": false
+      },
+      {
+        "title": "Olvasási fedettség és hallásértés alakulása",
+        "done": false
+      },
+      {
+        "title": "Hosszabb távú görbék, táblázatos párral",
+        "done": false
+      }
+    ],
+    "commits": [],
+    "tests": [],
+    "docs": [
+      "docs/JAPAN-ROADMAP.md"
+    ],
+    "limits": [
+      "Csak terv: a fejlesztés külön engedélyt kér."
+    ]
+  },
+  {
+    "id": "LL-059",
+    "type": "terv",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "Japán fejlesztési roadmap: specifikáció és nyilvántartás",
+    "why": "A felhasználó véglegesített terve egy helyen legyen, a meglévő kódhoz és azonosítókhoz igazítva.",
+    "status": "kesz",
+    "priority": "magas",
+    "release": "csak-leiras",
+    "milestone": null,
+    "dependsOn": [],
+    "opened": "2026-12-28",
+    "closed": "2026-12-28",
+    "subtasks": [
+      {
+        "title": "A terv összevetése a meglévő funkciókkal",
+        "done": true
+      },
+      {
+        "title": "Specifikáció elfogadási feltételekkel, döntési kérdésekkel és ötlettárral",
+        "done": true
+      },
+      {
+        "title": "Öt új mérföldkő és feladat, az LL-035–038 részletezése",
+        "done": true
+      }
+    ],
+    "commits": [],
+    "tests": [
+      {
+        "source": "kezi",
+        "date": "2026-12-28",
+        "name": "Az N3-as hallás hivatalos mintafüzete (2018)",
+        "result": "a válaszok száma feladattípusonként 4, 4, 4, 3 és 3"
+      }
+    ],
+    "docs": [
+      "docs/JAPAN-ROADMAP.md",
+      "docs/N3-PROBAVIZSGA.md"
+    ],
+    "limits": [
+      "Fejlesztési engedélyt nem ad egyik blokkra sem."
     ]
   }
 ]
