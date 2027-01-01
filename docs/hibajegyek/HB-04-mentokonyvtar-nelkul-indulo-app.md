@@ -101,6 +101,10 @@ a hibás indulás után egy csillagozás következik. Kapcsolat nélkül ugyanez
 | a szavak, a statisztika vagy a fiókok listája egyszer nem olvasható | 0 szóval indul, az adat ebben a mérésben végül megmaradt | hibaképernyő, minden változatlan |
 | a szinkron alapja nem olvasható | 40 szóval indul, nincs veszteség | ugyanaz |
 
+**Az éles V13.180-on a veszteséghez a tanulónak semmit sem kell tennie** (külön mérés, 2027-01-01, belépve, teszt-felhővel, 12 tanult szóval): a beállítások
+egyetlen olvasási hibája után az app 0 szóval indult, és 12 másodpercen belül, érintés nélkül, a helyi tár és a felhő is 0 szóra váltott; újranyitva sem jött
+vissza. Ugyanez a szavak és a statisztika egyszeri hibájánál nem veszített adatot. A javított kiadásig ezért csak a letöltött mentésfájl véd.
+
 ### Frissítés, visszaállás, mentésfájl (a jelölt kódján)
 
 Mezőről mezőre összevetve, valódi böngészőben:

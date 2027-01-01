@@ -140,7 +140,7 @@ javítás. Kihagyható: a hiba teszt-felhővel és 29 bukó teszttel már igazol
 | # | Lépés (a kiszolgáló a `../lexi-regi` mappával fut) | Várt | Eredmény |
 |---|---|---|---|
 | 8.1 | P1: kijelentkezés, belépés a **B fiókkal**, a vendég kérdésére Maradjon külön | 6 kártya | |
-| 8.2 | P1: `index.html?hiba=beallitas` | hibaüzenet nincs, az app 0 kártyával indul | |
+| 8.2 | P1: `index.html?hiba=beallitas` | hibaüzenet nincs, az app 0 kártyával indul; a B sora már ekkor, érintés nélkül is nullára válthat | |
 | 8.3 | P1: egy tetszőleges japán szó csillagozása, 10 mp várakozás | a B sorában 0 kártya és 0 jó válasz, 1 csillag: a haladás felülíródott | |
 
 ## 9. Jelentés és takarítás
