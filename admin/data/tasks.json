@@ -3747,8 +3747,8 @@
       "docs/hibajegyek/HB-04-firebase-proba.md"
     ],
     "limits": [
-      "A main ágra tétel külön jóváhagyást igényel; az éles appban a hiba addig megvan.",
-      "Telefonon nincs kipróbálva."
+      "A felhasználó 2027-01-01-én jóváhagyta a main előretekerését a dff0aa4 jelöltre; a művelet még nem történt meg.",
+      "Telefonos éles ellenőrzés a kiadás és a main CI-je után szükséges."
     ]
   },
   {
