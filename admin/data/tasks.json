@@ -1602,13 +1602,13 @@
     ],
     "title": "A mentést végző könyvtár nélkül az app üres haladással indul",
     "why": "Ha a LocalForage vagy a tár nem érhető el, az app üres haladással indul: az akkori gyakorlás elvész, és a tár egyes hibáinál a korábbi haladás is sérülhet.",
-    "status": "folyamatban",
+    "status": "kesz",
     "priority": "kozepes",
     "release": "kiadhato",
     "milestone": null,
     "dependsOn": [],
     "opened": "2026-12-28",
-    "closed": null,
+    "closed": "2027-01-01",
     "subtasks": [
       {
         "title": "Bukó tesztek: hiányzó könyvtár, hálózati hiba, offline indulás",
@@ -1636,7 +1636,7 @@
       },
       {
         "title": "Offline és hálózati hibás állandó tesztek, teljes ellenőrzés",
-        "done": false
+        "done": true
       }
     ],
     "commits": [],
@@ -1682,6 +1682,12 @@
         "date": "2027-01-01",
         "name": "Frissítés az éles V13.180-ról és vissza, valódi böngészőben, cdnjs nélkül",
         "result": "40 szó, 1020 jó válasz, 7 csillag, angol haladás, saját lista és napi napló hiánytalan; offline is"
+      },
+      {
+        "source": "kezi",
+        "name": "GitHub CI a 4b9d120 commiton (53161597450)",
+        "date": "2027-01-01",
+        "result": "minden feladat elsőre sikeres, a Kiadási őr is (53161597379); a számok a helyivel egyeznek"
       }
     ],
     "docs": [

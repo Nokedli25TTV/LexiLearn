@@ -1,7 +1,7 @@
 # HB-04: Ha a mentést végző könyvtár nem töltődik le, az app üres haladással indul
 
 - **Állapot:** kijavítva a fejlesztői ágon a felhasználó engedélyével (2027-01-01). **Kiadásra nincs engedélye, az éles appban a hiba még megvan.**
-  A javítás teszt-felhővel van ellenőrizve, valódi Firebase-szel nincs.
+  A teljes helyi ellenőrzés és a CI zöld (`4b9d120`). A javítás teszt-felhővel van ellenőrizve, valódi Firebase-szel nincs.
 - **Érintett:** minden nyelv, mert a haladást mindenhol a LocalForage írja és olvassa.
 - **Hol:** `index.html` és `recover.html` (a könyvtár a cdnjs-ről jött), `sw.js` (`STATIC_ASSETS`), `loadState` (`js/core/storage.js`), `firebase-sync.js`.
 - **Súlyosság:** a felvételkor közepes, a mérés után magas. Ritka, de a tár egyes hibáinál a korábbi haladás is sérülhetett, helyben és a felhőben is.
