@@ -20,7 +20,7 @@ Hibajegyek (mind a japánt és az angolt is érinti): fordított kártyák két 
 ([HB-01](hibajegyek/HB-01-forditott-kartya-ket-eszkozon.md)); a magyar válaszok túl megengedő elfogadása, megvizsgálva, döntésre vár
 ([HB-02](hibajegyek/HB-02-magyar-valasz-elfogadasa.md)); a napi feladatok vég nélküli felülírása két eszközön, kijavítva, a
 V13.178.1 óta élesben ([HB-03](hibajegyek/HB-03-napi-feladatok-ket-eszkozon.md)); a mentést végző könyvtár nélkül üres haladással induló app,
-kijavítva, a V13.180.1 jelöltje élesítésre vár ([HB-04](hibajegyek/HB-04-mentokonyvtar-nelkul-indulo-app.md), a valódi Firebase-próba:
+kijavítva, a V13.180.1 óta éles ([HB-04](hibajegyek/HB-04-mentokonyvtar-nelkul-indulo-app.md), a valódi Firebase-próba:
 [HB-04-firebase-proba.md](hibajegyek/HB-04-firebase-proba.md)).
 
 ## Futtatás helyben

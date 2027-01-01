@@ -1695,8 +1695,8 @@
       "docs/hibajegyek/HB-04-firebase-proba.md"
     ],
     "limits": [
-      "A javítás a fejlesztői ágon és a release/v13.180.1 jelöltjén van; élesítése nincs engedélyezve, az éles appban a hiba még megvan (LL-060).",
-      "A fejlesztői ág változata csak teszt-felhővel van ellenőrizve; valódi Firebase-szel a V13.180.1 jelöltje van kipróbálva, telefonon egyik sem.",
+      "A V13.180.1 óta éles (dff0aa4, 2027-01-01). A korábban elveszett haladást nem hozza vissza.",
+      "A fejlesztői ág változata csak teszt-felhővel van ellenőrizve; valódi Firebase-szel a V13.180.1 van kipróbálva, telefonon egyik sem.",
       "Ha a tár tartósan sérült, az app azon a böngészőn nem indul el; a kiút a visszaállító lap mentésfájlból, vagy másik eszköz a felhőből.",
       "A használat közben betelő tárhely jelzése nem része a feladatnak."
     ]
@@ -3666,7 +3666,7 @@
       },
       {
         "title": "A main előretekerése a jelöltre, külön jóváhagyással",
-        "done": false
+        "done": true
       },
       {
         "title": "Az éles app ellenőrzése és a main CI-je",
@@ -3744,6 +3744,12 @@
         "date": "2027-01-01",
         "name": "Valódi Firebase-próba a dff0aa4 jelölttel, két tesztfiók, két Chrome-profil (a felhasználó jegyzőkönyve)",
         "result": "mind a 30 sor a várt értéket adta: mentés, szinkron két eszközön és internet nélkül, fiókváltás, hat tárolóhiba, visszaállás V13.180-ra"
+      },
+      {
+        "source": "kezi",
+        "date": "2027-01-01",
+        "name": "Az éles cím gépi ellenőrzése a léptetés után, belépés nélkül",
+        "result": "175 kiszolgált appfájl bájtra azonos a jelölttel; V13.180.1; mentés visszatöltése, újratöltés, hálózat nélküli indulás és szándékos tárolóhiba után a haladás azonos; spanyol, pilot és nyilvántartás nincs kint"
       }
     ],
     "docs": [
@@ -3751,8 +3757,8 @@
       "docs/hibajegyek/HB-04-firebase-proba.md"
     ],
     "limits": [
-      "A felhasználó 2027-01-01-én jóváhagyta a main előretekerését a dff0aa4 jelöltre; a művelet még nem történt meg.",
-      "Telefonos éles ellenőrzés a kiadás és a main CI-je után szükséges."
+      "Az éles app belépve és valódi telefonon még nincs kipróbálva; a felhasználó ellenőrzi.",
+      "A main ág CI-je a léptetés után fut."
     ]
   },
   {

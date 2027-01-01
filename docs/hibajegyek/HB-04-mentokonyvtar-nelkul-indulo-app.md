@@ -1,8 +1,8 @@
 # HB-04: Ha a mentést végző könyvtár nem töltődik le, az app üres haladással indul
 
 - **Állapot:** kijavítva a fejlesztői ágon a felhasználó engedélyével (2027-01-01, `4b9d120`). A javító kiadás jelöltje elkészült a
-  `release/v13.180.1` ágon (`dff0aa4`, lásd „Átültetés az éles kódra”). **A `main` változatlan, az éles appban a hiba még megvan**, az élesítés külön
-  jóváhagyást kér. A valódi Firebase-próba 2027-01-01-jén mind a 30 sorban a várt értéket adta: [HB-04-firebase-proba.md](HB-04-firebase-proba.md).
+  `release/v13.180.1` ágon (`dff0aa4`, lásd „Átültetés az éles kódra”). **A V13.180.1-gyel 2027-01-01 óta éles.**
+  A valódi Firebase-próba mind a 30 sorban a várt értéket adta: [HB-04-firebase-proba.md](HB-04-firebase-proba.md).
 - **Érintett:** minden nyelv, mert a haladást mindenhol a LocalForage írja és olvassa.
 - **Hol:** `index.html` és `recover.html` (a könyvtár a cdnjs-ről jött), `sw.js` (`STATIC_ASSETS`), `loadState` (`js/core/storage.js`), `firebase-sync.js`.
 - **Súlyosság:** a felvételkor közepes, a mérés után magas. Ritka, de a tár egyes hibáinál a korábbi haladás is sérülhetett, helyben és a felhőben is.
@@ -93,7 +93,7 @@ belépés újrapróbálása nélkül 1, a mentési zár nélkül 10, a szavak ut
 Valódi böngészőben, valódi IndexedDB-vel és teszt-felhővel, belépve. Kiinduló állapot helyben és a felhőben is: 40 tanult szó, 10 csillag, 20 nap, 3 kör;
 a hibás indulás után egy csillagozás következik. Kapcsolat nélkül ugyanez az eredmény.
 
-| Az indulás hibája | V13.180 (éles) | V13.180.1 (jelölt) |
+| Az indulás hibája | V13.180 | V13.180.1 |
 |---|---|---|
 | a könyvtár nem töltődik le | 0 szóval indul, az új csillag elvész | hibaképernyő, minden változatlan |
 | az adatbázis nem nyílik meg | 0 szóval indul | hibaképernyő, minden változatlan |
@@ -101,9 +101,9 @@ a hibás indulás után egy csillagozás következik. Kapcsolat nélkül ugyanez
 | a szavak, a statisztika vagy a fiókok listája egyszer nem olvasható | 0 szóval indul, az adat ebben a mérésben végül megmaradt | hibaképernyő, minden változatlan |
 | a szinkron alapja nem olvasható | 40 szóval indul, nincs veszteség | ugyanaz |
 
-**Az éles V13.180-on a veszteséghez a tanulónak semmit sem kell tennie** (külön mérés, 2027-01-01, belépve, teszt-felhővel, 12 tanult szóval): a beállítások
+**A V13.180-on a veszteséghez a tanulónak semmit sem kell tennie** (külön mérés, 2027-01-01, belépve, teszt-felhővel, 12 tanult szóval): a beállítások
 egyetlen olvasási hibája után az app 0 szóval indult, és 12 másodpercen belül, érintés nélkül, a helyi tár és a felhő is 0 szóra váltott; újranyitva sem jött
-vissza. Ugyanez a szavak és a statisztika egyszeri hibájánál nem veszített adatot. A javított kiadásig ezért csak a letöltött mentésfájl véd.
+vissza. Ugyanez a szavak és a statisztika egyszeri hibájánál nem veszített adatot. A V13.180.1 előtt ezért csak a letöltött mentésfájl védett.
 
 ### Frissítés, visszaállás, mentésfájl (a jelölt kódján)
 
@@ -122,5 +122,5 @@ Mezőről mezőre összevetve, valódi böngészőben:
 - Valódi Firebase-szel két tesztfiókkal, asztali Chrome-ban van kipróbálva ([HB-04-firebase-proba.md](HB-04-firebase-proba.md)).
 - Telefonon nincs kipróbálva, csak asztali böngészőben, telefonméretben is.
 - Ha a tár tartósan sérült, az app azon a böngészőn nem indul el. A kiút a visszaállító lap mentésfájlból, vagy egy másik böngésző vagy eszköz a felhőből.
-- Az éles V13.180-on a hiba a V13.180.1 kiadásáig megmarad; az addig már elveszett haladást a javítás nem hozza vissza.
+- A V13.180-ig a hiba az éles appban megvolt; az addig elveszett haladást a javítás nem hozza vissza.
 - A használat közben betelő tárhely (kvóta) jelzése nem része ennek a hibajegynek.

@@ -389,7 +389,7 @@
       ],
       "base": "0d7182c",
       "candidate": "dff0aa4",
-      "candidateNote": "A HB-04 javítása az éles kódra átültetve; a felhasználó 2027-01-01-én jóváhagyta a V13.180.1 élesítését.",
+      "candidateNote": "A main 2027-01-01-jén erre a commitra lépett. A HB-04 javítása az éles kódra átültetve: olvashatatlan haladással az app nem indul el.",
       "ported": {
         "f4ff980": "4b9d120"
       },
