@@ -2,7 +2,7 @@
 
 - **Állapot:** kijavítva a fejlesztői ágon a felhasználó engedélyével (2027-01-01, `4b9d120`). A javító kiadás jelöltje elkészült a
   `release/v13.180.1` ágon (`dff0aa4`, lásd „Átültetés az éles kódra”). **A `main` változatlan, az éles appban a hiba még megvan**, az élesítés külön
-  jóváhagyást kér. Valódi Firebase-szel nincs kipróbálva; a próba forgatókönyve: [HB-04-firebase-proba.md](HB-04-firebase-proba.md).
+  jóváhagyást kér. A valódi Firebase-próba 2027-01-01-jén mind a 30 sorban a várt értéket adta: [HB-04-firebase-proba.md](HB-04-firebase-proba.md).
 - **Érintett:** minden nyelv, mert a haladást mindenhol a LocalForage írja és olvassa.
 - **Hol:** `index.html` és `recover.html` (a könyvtár a cdnjs-ről jött), `sw.js` (`STATIC_ASSETS`), `loadState` (`js/core/storage.js`), `firebase-sync.js`.
 - **Súlyosság:** a felvételkor közepes, a mérés után magas. Ritka, de a tár egyes hibáinál a korábbi haladás is sérülhetett, helyben és a felhőben is.
@@ -119,8 +119,8 @@ Mezőről mezőre összevetve, valódi böngészőben:
 
 ## Korlátok
 
-- Valódi Firebase-szel és valódi fiókkal nincs kipróbálva, csak teszt-felhővel. A forgatókönyv kész: [HB-04-firebase-proba.md](HB-04-firebase-proba.md).
-- Telefonon nincs kipróbálva, csak asztali Chromiumban, telefonméretben.
+- Valódi Firebase-szel két tesztfiókkal, asztali Chrome-ban van kipróbálva ([HB-04-firebase-proba.md](HB-04-firebase-proba.md)).
+- Telefonon nincs kipróbálva, csak asztali böngészőben, telefonméretben is.
 - Ha a tár tartósan sérült, az app azon a böngészőn nem indul el. A kiút a visszaállító lap mentésfájlból, vagy egy másik böngésző vagy eszköz a felhőből.
 - Az éles V13.180-on a hiba a V13.180.1 kiadásáig megmarad; az addig már elveszett haladást a javítás nem hozza vissza.
 - A használat közben betelő tárhely (kvóta) jelzése nem része ennek a hibajegynek.

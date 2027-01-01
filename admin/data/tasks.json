@@ -1696,7 +1696,7 @@
     ],
     "limits": [
       "A javítás a fejlesztői ágon és a release/v13.180.1 jelöltjén van; élesítése nincs engedélyezve, az éles appban a hiba még megvan (LL-060).",
-      "A szinkron teszt-felhővel van ellenőrizve, valódi Firebase-szel és valódi fiókkal nincs.",
+      "A fejlesztői ág változata csak teszt-felhővel van ellenőrizve; valódi Firebase-szel a V13.180.1 jelöltje van kipróbálva, telefonon egyik sem.",
       "Ha a tár tartósan sérült, az app azon a böngészőn nem indul el; a kiút a visszaállító lap mentésfájlból, vagy másik eszköz a felhőből.",
       "A használat közben betelő tárhely jelzése nem része a feladatnak."
     ]
@@ -3662,7 +3662,7 @@
       },
       {
         "title": "Valódi Firebase-próba két tesztfiókkal",
-        "done": false
+        "done": true
       },
       {
         "title": "A main előretekerése a jelöltre, külön jóváhagyással",
@@ -3734,6 +3734,12 @@
         "date": "2027-01-01",
         "name": "GitHub CI a dff0aa4 jelölten, release/v13.180.1 (53177338225)",
         "result": "mindhárom feladat elsőre sikeres; 1753 egységteszt, 215 böngészős, 72 offline, 44 biztonsági és 51 szabálypróba"
+      },
+      {
+        "source": "kezi",
+        "date": "2027-01-01",
+        "name": "Valódi Firebase-próba a dff0aa4 jelölttel, két tesztfiók, két Chrome-profil (a felhasználó jegyzőkönyve)",
+        "result": "mind a 30 sor a várt értéket adta: mentés, szinkron két eszközön és internet nélkül, fiókváltás, hat tárolóhiba, visszaállás V13.180-ra"
       }
     ],
     "docs": [
@@ -3742,7 +3748,7 @@
     ],
     "limits": [
       "A main ágra tétel külön jóváhagyást igényel; az éles appban a hiba addig megvan.",
-      "Valódi Firebase-szel és telefonon nincs kipróbálva."
+      "Telefonon nincs kipróbálva."
     ]
   },
   {
@@ -3792,6 +3798,12 @@
         "date": "2027-01-01",
         "name": "Végigjátszás a forgatókönyv szerint, teszt-felhővel",
         "result": "a hat hibából öt hibaképernyőt ad, a szinkron alapjáé magától helyreáll"
+      },
+      {
+        "source": "kezi",
+        "date": "2027-01-01",
+        "name": "Használat a valódi Firebase-próbában",
+        "result": "mind a hat tárolóhibát előidézte, a számok és az ujjlenyomatok végig olvashatók voltak"
       }
     ],
     "docs": [
