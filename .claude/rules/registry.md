@@ -16,7 +16,8 @@ Adatmodell, az őr három rétege, a kapu hét lépése és a rejtett belépés:
 - **Új munka a következő szabad `LL-` azonosítót kapja** (hibajegy: `HB-`). Azonosító soha nem használható újra, és más forrásból hozott számozás sem írhatja felül.
 - Spanyol és `eszkoz` projektű feladat `release` mezője csak `kizart`, zárolt fájlt érintőé csak `kulon-dontes` lehet.
 - Kész feladat: lezárt részfeladatok és függőségek, lezárási nap, napló, teszteredmény. Ami nem teljesen ellenőrzött, a `limits` mezőben áll.
-- Ami kiszámolható (készültség, éles állapot, napi commitlista), azt nem írjuk be kézzel. A `commits` mező csak a régi vagy a csak kiadási ágon létező commitoké.
+- Ami kiszámolható (készültség, éles állapot, napi commitlista), azt nem írjuk be kézzel. A `commits` mező csak a régi, a csak kiadási ágon
+  létező és a `NO_TRAILER` listán álló három commité; ez a lista nem bővül (`tools/admin-check.mjs`).
 - Átvezetésnél az azonosító nem mutatja meg, mi van élesben: a kiadás `ported` és `own` mezője rögzíti.
 - Az `admin/data/github.json` és az `admin/export/` helyi, letöltött adat, nem kerül a tárolóba.
 

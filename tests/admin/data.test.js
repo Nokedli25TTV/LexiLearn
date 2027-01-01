@@ -1,7 +1,7 @@
 // A valódi nyilvántartás hibátlan, és az ellenőrző a szándékosan elrontott adatot megfogja
 import { describe, it, expect } from 'vitest';
 import { existsSync } from 'node:fs';
-import { checkData, checkCommits } from '../../tools/admin-check.mjs';
+import { checkData, checkCommits, NO_TRAILER } from '../../tools/admin-check.mjs';
 import { ROOT, readData } from '../../tools/admin-git.mjs';
 import { parseLog } from '../../tools/admin-sync.mjs';
 
@@ -50,7 +50,7 @@ describe('az elrontott adat megakad', () => {
     'elindított kiadás jóváhagyás nélkül': [d => { d.releases.releases[0].approval = null; d.releases.releases[0].started = '2026-12-25'; }, 'jóváhagyás nélkül'],
     'más commit jóváhagyásával elindított kiadás': [d => { shipped(d).approval.commit = 'aaaaaaa'; }, 'más commit jóváhagyásával'],
     'commit nélküli jóváhagyás': [d => { delete shipped(d).approval.commit; }, 'commit és hatókör kell'],
-    'a jóváhagyása előtt elindított kiadás': [d => { shipped(d).approval.date = '2027-01-01'; }, 'a jóváhagyása előtt'],
+    'a jóváhagyása előtt elindított kiadás': [d => { const r = shipped(d); r.approval.date = r.started.replace(/^\d+/, y => +y + 1); }, 'a jóváhagyása előtt'],
     'az őr engedélye nélkül elindított kiadás': [d => { shipped(d).guard.ok = false; }, 'a kiadási őr engedélye nélkül'],
     'kiadás a main ágáról': [d => { d.releases.releases.at(-1).branch = 'main'; }, 'saját release/ ága'],
     'hibás kiadásnév': [d => { d.releases.releases.at(-1).id = 'V1\nstate=success'; }, 'a kiadás neve'],
@@ -81,6 +81,15 @@ describe('commitok', () => {
     expect(checkCommits(d, [c('aaaaaaa'), c('bbbbbbb', 'x')], yes).join()).toContain('nincs „Feladat:” sora');
     expect(checkCommits(d, [c('aaaaaaa'), c('bbbbbbb', 'x\n\nFeladat: LL-777')], yes).join()).toContain('ismeretlen feladatra');
     expect(checkCommits(d, [c('0000000'), c('aaaaaaa')], yes).join()).toContain('nincs feladata');
+  });
+  it('a „Feladat:” sor alól név szerint három commit mentesül, és azoknak is kell feladat a nyilvántartásban', () => {
+    expect(NO_TRAILER).toEqual(['7a94a58', '56f7617', 'bda1eeb']);
+    const bound = commits => ({ ...d, tasks: [{ ...d.tasks[0], tests: [], commits: ['aaaaaaa', ...commits] }] });
+    for (const sha of NO_TRAILER) {
+      expect(checkCommits(bound([sha]), [c('aaaaaaa'), c(sha, 'x')], yes)).toEqual([]);
+      expect(checkCommits(d, [c('aaaaaaa'), c(sha, 'x')], yes).join()).toContain(`${sha}: nincs feladata`);
+    }
+    expect(checkCommits(bound(['bbbbbbb']), [c('aaaaaaa'), c('bbbbbbb', 'x')], yes).join()).toContain('bbbbbbb: nincs „Feladat:” sora');
   });
   it('a nem csak leírást érintő commithoz aznapi napló kell, budapesti idő szerint', () => {
     const at = (date, docsOnly) => ({ ...c('aaaaaaa', '', docsOnly), date }), log = day => ({ ...d, worklog: [{ task: 'LL-001', date: day, summary: ['x'] }] });

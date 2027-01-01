@@ -8,6 +8,9 @@ import { EXCEPTION_PROJECT, NEVER, NEVER_WORD } from './release-guard.mjs';
 
 const ID = /^(LL-\d{3,}|HB-\d{2,})$/, DAY = /^\d{4}-\d{2}-\d{2}$/, SHA = /^[0-9a-f]{7}$/;
 const PRIVATE = [[/[\w.+-]+@[\w-]+\.[a-z]{2,}/i, 'e-mail-cím'], [/gh[pousr]_[A-Za-z0-9]{16,}|github_pat_\w+|AIza[\w-]{20,}|sk-[\w-]{16,}|-----BEGIN|eyJ[\w-]{10,}\.[\w-]+\./, 'kulcsnak látszó szöveg']];
+// Ebből a három commitból kimaradt a „Feladat:” sor. Feltöltött előzményt nem írunk át, ezért a felhasználó 2027-01-01-i döntése szerint
+// név szerint csak ezek mentesülnek; a feladatukat a nyilvántartás `commits` mezője adja. Más commit nem kerülhet ide.
+export const NO_TRAILER = ['7a94a58', '56f7617', 'bda1eeb'];
 const LANGS = ['japan', 'angol', 'spanyol'], PRIORITY = ['magas', 'kozepes', 'alacsony'];
 
 export function checkData(data, { fileExists = () => true } = {}) {
@@ -111,7 +114,7 @@ export function checkCommits(data, commits, ancestor = isAncestor) {
   commits.forEach((c, i) => {
     const ids = parseTrailers(c.message).tasks;
     for (const id of ids) if (!data.tasks.some(t => t.id === id)) errors.push(`${c.sha}: ismeretlen feladatra hivatkozik: ${id}`);
-    if (from >= 0 && i > from && !ids.length) errors.push(`${c.sha}: nincs „Feladat:” sora`);
+    if (from >= 0 && i > from && !ids.length && !NO_TRAILER.includes(c.sha)) errors.push(`${c.sha}: nincs „Feladat:” sora`);
     else if (!tasksOfCommit(c, data.tasks).length) errors.push(`${c.sha}: nincs feladata (${c.subject})`);
     // ami nem puszta leírás, arról aznap naplóbejegyzés is kell, így a napló nem maradhat el
     if (!c.docsOnly && c.date) for (const t of tasksOfCommit(c, data.tasks)) if (!data.worklog.some(w => w.task === t.id && w.date === dayOf(c.date))) errors.push(`${c.sha}: a(z) ${t.id} feladatnak nincs naplója ezen a napon: ${dayOf(c.date)}`);

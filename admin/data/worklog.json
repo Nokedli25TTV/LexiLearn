@@ -461,5 +461,12 @@
     "summary": [
       "Helyi kiszolgáló a valódi Firebase-próbához: egyszeri tárolóhiba, próbamentések, és a tárolt haladás számai ujjlenyomattal."
     ]
+  },
+  {
+    "date": "2027-01-01",
+    "task": "LL-062",
+    "summary": [
+      "A nyilvántartás ellenőrzője név szerint elfogad három „Feladat:” sor nélküli commitot, mert a feltöltött előzményt nem írjuk át. A szabály minden másra változatlan."
+    ]
   }
 ]

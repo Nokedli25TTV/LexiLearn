@@ -3673,7 +3673,11 @@
         "done": false
       }
     ],
-    "commits": [],
+    "commits": [
+      "7a94a58",
+      "56f7617",
+      "bda1eeb"
+    ],
     "tests": [
       {
         "source": "helyi",
@@ -3811,6 +3815,54 @@
     ],
     "limits": [
       "Csak localhoston, próbához. A kiadásba nem kerül."
+    ]
+  },
+  {
+    "id": "LL-062",
+    "type": "eszkoz",
+    "project": "eszkoz",
+    "affects": [],
+    "title": "Három „Feladat:” sor nélküli commit név szerinti kivétele",
+    "why": "A V13.180.1 jóváhagyását egy másik munkamenet három commitban rögzítette a kötelező sor nélkül. Feltöltött előzményt nem írunk át, ezért az ellenőrzés piros maradt volna.",
+    "status": "kesz",
+    "priority": "kozepes",
+    "release": "kizart",
+    "milestone": null,
+    "dependsOn": [],
+    "opened": "2027-01-01",
+    "closed": "2027-01-01",
+    "subtasks": [
+      {
+        "title": "Név szerinti kivétel a 7a94a58, az 56f7617 és a bda1eeb commitnak, a felhasználó jóváhagyásával",
+        "done": true
+      },
+      {
+        "title": "A három commit az LL-060 feladathoz kötve",
+        "done": true
+      },
+      {
+        "title": "Állandó teszt: a lista pontosan három elemű, feladat nélkül azok is hibásak",
+        "done": true
+      },
+      {
+        "title": "A kiadás dátumát vizsgáló teszt ne függjön a naptártól",
+        "done": true
+      }
+    ],
+    "commits": [],
+    "tests": [
+      {
+        "source": "kezi",
+        "date": "2027-01-01",
+        "name": "tests/admin",
+        "result": "238 / 238"
+      }
+    ],
+    "docs": [
+      "docs/FEJLESZTOI-KOZPONT.md"
+    ],
+    "limits": [
+      "Minden más commitnál változatlanul kötelező a „Feladat:” sor."
     ]
   }
 ]
