@@ -4,7 +4,8 @@ Offline is működő, felhőben szinkronizált szótanuló PWA (japán a JLPT N3
 Élő verzió: https://nokedli25ttv.github.io/LexiLearn/ (GitHub Pages, a `main` ágból, build lépés nélkül).
 
 A bemutató a [README](../README.md)-ben van. Termék- és design-kontextus: [PRODUCT.md](../PRODUCT.md), [DESIGN.md](../DESIGN.md).
-A munka szabályai Claude Code-hoz: [CLAUDE.md](../CLAUDE.md) (rövid belépési pont) és a `.claude/rules/` fájljai. A `security.md` és a `release.md` mindig betöltődik, a
+A munka szabályai Claude Code-hoz: [CLAUDE.md](../CLAUDE.md) (rövid belépési pont) és a `.claude/rules/` fájljai. Az MI-eszközök jogosultságai és a
+jóváhagyás szabályai: [AGENTS.md](../AGENTS.md), ezt a `CLAUDE.md` is betölti. A `security.md` és a `release.md` mindig betöltődik, a
 többi csak akkor, amikor a munka a fejlécében megadott útvonalakhoz nyúl. Ha egy ott megnevezett fájl, parancs, fejezet vagy függvény megszűnik, a
 `tests/admin/instructions.test.js` elbukik. Ez a leírás a részletek helye; ami minden munkánál szabály, az ott áll.
 Készül, az app még nem használja: az N3 próbavizsga. A specifikációja és az adat-audit: [N3-PROBAVIZSGA.md](N3-PROBAVIZSGA.md),
@@ -1329,4 +1330,4 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
   `gate-git`: szándékosan rossz kiadási jelöltek egy ideiglenes, valódi git-tárolón, a kapu igazi programjával;
   `stats`: a Statisztikák és a Technika oldal számai kézzel ellenőrizhető adaton és a valódi nyilvántartáson, az ábrák, a szűrők, a letöltő hálózat nélkül;
   `surface`: az Áttekintés, a helyi szerver határai, a telefonos pillanatkép, és hogy a tanulói appban csak a Fejlesztői panel nyitja meg a központot, az adatfájljaira semmi nem hivatkozik;
-  `instructions` (LL-053): a `CLAUDE.md` és a `.claude/rules/` rövid, minden hivatkozása él, minden kódfájlhoz tartozik szabály, a várt területé, és egy szabály csak egy helyen áll.
+  `instructions` (LL-053, LL-063): a `CLAUDE.md`, az `AGENTS.md` és a `.claude/rules/` rövid, minden hivatkozása él, minden kódfájlhoz tartozik szabály, a várt területé, és egy szabály csak egy helyen áll.

@@ -163,6 +163,13 @@
         "LL-060"
       ],
       "scope": "A release/v13.180.1 ág létrehozása és feltöltése az éles 0d7182c-ből, a HB-04 átültetésével. A main változatlan, a kiadás nincs engedélyezve."
+    },
+    {
+      "date": "2027-01-01",
+      "tasks": [
+        "LL-063"
+      ],
+      "scope": "Az AGENTS.md elkészítése és összehangolása a CLAUDE.md-vel, kizárólag a fejlesztői ágon. A main és az éles app változatlan."
     }
   ],
   "releases": [

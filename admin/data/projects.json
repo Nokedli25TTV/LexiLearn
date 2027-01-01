@@ -46,6 +46,7 @@
       "^docs/FEJLESZTOI-KOZPONT",
       "^\\.github/(main-vedelem|workflows/kiadasi-or)",
       "^CLAUDE\\.md$",
+      "^AGENTS\\.md$",
       "^\\.claude/rules/"
     ],
     "words": [

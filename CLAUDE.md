@@ -37,7 +37,12 @@ npm run admin:check                             # a feladatnyilvántartás és a
 
 ## Mindig érvényes
 
-A biztonsági (`.claude/rules/security.md`) és a kiadási szabályok (`.claude/rules/release.md`) minden munkánál betöltődnek. Mellettük:
+A biztonsági (`.claude/rules/security.md`) és a kiadási szabályok (`.claude/rules/release.md`) minden munkánál betöltődnek.
+Hogy melyik eszköz mit tehet a tárolóban, és mikor érvényes egy jóváhagyás, azt egyetlen, szintén mindig betöltött fájl mondja ki:
+
+@AGENTS.md
+
+Mellettük:
 
 1. **A meglévő tanulási adat semmilyen körülmények között nem veszhet el**, és két felhasználó haladása nem keveredhet. Ami a mentést, a
    szinkront vagy a tárolt adat alakját érinti, ahhoz előbb bukó teszt készül, utána javítás.

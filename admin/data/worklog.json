@@ -470,5 +470,13 @@
     "summary": [
       "A nyilvántartás ellenőrzője név szerint elfogad három „Feladat:” sor nélküli commitot, mert a feltöltött előzményt nem írjuk át. A szabály minden másra változatlan."
     ]
+  },
+  {
+    "date": "2027-01-01",
+    "task": "LL-063",
+    "summary": [
+      "Elkészült az AGENTS.md: a ChatGPT csak olvashat, a Claude Code engedéllyel fejleszthet, és három külön engedélyfajta van.",
+      "A CLAUDE.md betölti, a kiadási szabály hivatkozik rá; állandó teszt őrzi, hogy ne mondjanak ellent egymásnak."
+    ]
   }
 ]

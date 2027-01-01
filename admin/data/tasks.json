@@ -3882,5 +3882,63 @@
     "limits": [
       "Minden más commitnál változatlanul kötelező a „Feladat:” sor."
     ]
+  },
+  {
+    "id": "LL-063",
+    "type": "eszkoz",
+    "project": "eszkoz",
+    "affects": [],
+    "title": "AGENTS.md: az MI-eszközök jogosultságai és a jóváhagyás szabályai",
+    "why": "Egy másik eszköz engedély nélkül írt a fejlesztői ágra, és kiadási jóváhagyást rögzített a felhasználó nevében. Minden eszköznek egy helyen kell látnia, mit tehet.",
+    "status": "kesz",
+    "priority": "magas",
+    "release": "kizart",
+    "milestone": null,
+    "dependsOn": [
+      "LL-053"
+    ],
+    "opened": "2027-01-01",
+    "closed": "2027-01-01",
+    "subtasks": [
+      {
+        "title": "ChatGPT: csak olvasás; Claude Code: fejlesztés engedéllyel",
+        "done": true
+      },
+      {
+        "title": "A fejlesztési engedély, a release-előkészítési engedély és az élesítési jóváhagyás szétválasztása",
+        "done": true
+      },
+      {
+        "title": "A CLAUDE.md betölti, a közös szabályokat egyik fájl sem ismétli",
+        "done": true
+      },
+      {
+        "title": "A kiadási szabály összehangolása: a spanyol és a pilot a külön engedélyig kizárva",
+        "done": true
+      },
+      {
+        "title": "Állandó teszt a tartalomra, a hivatkozásokra és az ismétlésekre",
+        "done": true
+      }
+    ],
+    "commits": [],
+    "tests": [
+      {
+        "source": "kezi",
+        "date": "2027-01-01",
+        "name": "tests/admin",
+        "result": "244 / 244"
+      }
+    ],
+    "docs": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "docs/FEJLESZTES.md"
+    ],
+    "limits": [
+      "Útmutatás, nem zár: a feltöltési jogot csak a felhasználó veheti el az eszköztől.",
+      "Csak a fejlesztői ágon él: a main ágról induló eszköz nem látja, amíg oda külön engedéllyel be nem kerül.",
+      "Nincs kipróbálva, hogy a ChatGPT valóban betartja."
+    ]
   }
 ]

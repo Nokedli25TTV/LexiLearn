@@ -5,7 +5,7 @@ A folyamat részletei: `docs/FEJLESZTOI-KOZPONT.md` → „A kiadási őr”, �
 ## Ágak
 
 - A munka a fejlesztői ágon folyik (`admin/data/settings.json`, `devBranch`). Új ág találomra nem jön létre.
-- A `main` maga az éles app. A `main` és a `release/…` ágak csak a felhasználó külön engedélyével változhatnak. Pull request csak kérésre.
+- A `main` maga az éles app. A `main` és a `release/…` ágakhoz szükséges engedélyek: `AGENTS.md`. Pull request csak kérésre.
 - Nincs force push, rebase és átírt előzmény. Feltöltés előtt a tesztek eredménye legyen meg.
 
 ## Commitok
@@ -18,10 +18,10 @@ A folyamat részletei: `docs/FEJLESZTOI-KOZPONT.md` → „A kiadási őr”, �
 
 1. Külön kérésre új `release/v…` ág készül az éles `main`-ből, csak a szükséges app-kóddal.
 2. `npm run release:guard`, a teljes helyi ellenőrzés és a teljes CI a jelölt commitján.
-3. **A `main` módosítása előtt megállás:** a pontos commit, a fájllista és a CI eredménye a felhasználó elé kerül. A jóváhagyás egyetlen
-   commitra szól; egy fejlesztési engedély nem kiadási engedély.
+3. **A `main` módosítása előtt megállás:** a pontos commit, a fájllista és a CI eredménye a felhasználó elé kerül. Ami jóváhagyásnak
+   számít: `AGENTS.md`.
 4. A `main` csak előretekeréssel lép a jóváhagyott commitra, utána az éles app és a `main` CI-je is ellenőrzendő.
 
-**Élesbe soha nem kerül:** a spanyol, a `pilot-v178/`, az `admin/data/` nyilvántartás és a fejlesztői eszközök. Az őr kivételt csak pontos
+**Élesbe nem kerül:** a spanyol és a `pilot-v178/` a felhasználó külön engedélyéig, az `admin/data/` nyilvántartás és a fejlesztői eszközök soha. Az őr kivételt csak pontos
 fájlnévre, egyetlen kiadásra kaphat. A verziószám csak a kiadási ágon változik, minden helyen
 egyszerre (`tests/version.test.js`); a fejlesztői ág `package.json` verziója ezért elmaradhat az élestől.

@@ -1,4 +1,4 @@
-// A Claude Code szabályfájljai (CLAUDE.md, .claude/rules/*.md): rövidek maradnak, minden hivatkozásuk él, és a terület
+// Az MI-eszközök szabályfájljai (CLAUDE.md, AGENTS.md, .claude/rules/*.md): rövidek maradnak, minden hivatkozásuk él, és a terület
 // fájljaihoz tényleg a hozzájuk tartozó szabály töltődik be. Ha egy fájl, fejezet, parancs vagy függvény neve megváltozik, ez a
 // teszt jelzi, hogy a szabály elavult. A paths minták jelentése: https://code.claude.com/docs/en/memory
 import { describe, it, expect } from 'vitest';
@@ -8,7 +8,7 @@ import { ROOT } from '../../tools/admin-git.mjs';
 
 const read = f => readFileSync(ROOT + f, 'utf8');
 const files = execFileSync('git', ['-c', 'core.quotepath=off', 'ls-files', '-co', '--exclude-standard'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 }).split('\n').filter(Boolean);
-const MAIN = 'CLAUDE.md', DIR = '.claude/rules/', RULES = files.filter(f => f.startsWith(DIR) && f.endsWith('.md'));
+const MAIN = 'CLAUDE.md', AGENTS = 'AGENTS.md', DIR = '.claude/rules/', RULES = files.filter(f => f.startsWith(DIR) && f.endsWith('.md'));
 const ALWAYS = ['release.md', 'security.md'];          // paths nélkül: minden munkánál betöltődnek
 const OUTSIDE = ['Co-Authored-By'];                      // nem a mi kódunk neve
 const LOCAL = ['admin/data/github.json', 'admin/export/', 'olvasmanyok-2/src']; // helyben keletkeznek, nincsenek a tárolóban
@@ -56,7 +56,7 @@ function deadLinks(text) {
   for (const [, file, list] of flat.matchAll(/`(docs\/[\w-]+\.md)` → ((?:„[^”]+”(?:, | és )?)+)/g)) {
     for (const [, title] of list.matchAll(/„([^”]+)”/g)) if (!files.includes(file) || !headings(file).some(h => h.includes(title))) out.push(`${file} → ${title}`);
   }
-  for (const [, ref] of prose.replace(/`[^`\n]*`/g, '').matchAll(/(?:^|\s)(@[\w~./-]+)/gm)) out.push(ref);
+  for (const [, ref] of prose.replace(/`[^`\n]*`/g, '').matchAll(/(?:^|\s)(@[\w~./-]+)/gm)) if (ref !== `@${AGENTS}`) out.push(ref); // az egyetlen megengedett betöltő hivatkozás
   return out;
 }
 
@@ -69,11 +69,31 @@ describe('CLAUDE.md: a rövid belépési pont', () => {
     expect(text.startsWith('# CLAUDE.md\n\nThis file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.\n')).toBe(true);
   });
   it('ami minden munkánál betöltődik, együtt is legfeljebb 200 sor és 16 KB', () => {
-    const all = [text, ...ALWAYS.map(n => rules[n].body)];
+    const all = [text, read(AGENTS), ...ALWAYS.map(n => rules[n].body)];
     expect(all.reduce((n, t) => n + lines(t), 0)).toBeLessThanOrEqual(200);
     expect(all.reduce((n, t) => n + Buffer.byteLength(t), 0)).toBeLessThanOrEqual(16384);
   });
+  it('az AGENTS.md-t külön sorban álló hivatkozással tölti be', () => { expect(text.split('\n').filter(l => l.includes('@'))).toEqual([`@${AGENTS}`]); });
   it('minden szabályfájlt megnevez', () => { for (const f of RULES) expect(text).toContain(`\`${f}\``); });
+});
+
+describe('AGENTS.md: ki mit tehet, és mi számít jóváhagyásnak', () => {
+  const text = read(AGENTS), part = title => text.split(/^## /m).find(p => p.startsWith(title)) || '';
+  it('a ChatGPT csak olvashat, és nem írhat jóváhagyást', () => {
+    expect(part('ChatGPT')).toMatch(/^ChatGPT: csak olvasás\n/);
+    for (const s of ['Nem hozhat létre, nem módosíthat és nem törölhet', 'Nem készíthet', 'Nem rögzíthet jóváhagyást', 'ami nem olvasás, az tilos']) expect(part('ChatGPT')).toContain(s);
+  });
+  it('a Claude Code a main ághoz, a release ághoz és a fejlesztéshez külön engedélyt kér', () => {
+    for (const s of ['kifejezetten engedélyezett feladatokat', 'kifejezett előkészítési engedéllyel', 'külön, konkrét kiadási jóváhagyással', 'nem feltételezhet és nem találhat ki']) expect(part('Claude Code')).toContain(s);
+  });
+  it('a három engedély külön áll, és a jóváhagyás pontos commitra szól', () => {
+    expect([...part('Jóváhagyás').matchAll(/^\| ([^|]+) \| [^|]+ \| [^|]+ \|$/gm)].map(m => m[1])).toEqual(['Fajta', 'Fejlesztési engedély', 'Release-előkészítési engedély', 'Élesítési jóváhagyás']);
+    expect(part('Jóváhagyás')).toContain('mindig pontos commitra és konkrét műveletre');
+  });
+  it('a közös szabályokra hivatkozik, és a többi fájl sem mond mást a spanyolról és a pilotról', () => {
+    for (const f of ['CLAUDE.md', '.claude/rules/release.md', '.claude/rules/security.md']) expect(text).toContain(f);
+    expect(read(DIR + 'release.md')).toMatch(/a spanyol és a `pilot-v178\/` a felhasználó külön engedélyéig/);
+  });
 });
 
 describe('.claude/rules', () => {
@@ -119,7 +139,7 @@ describe('.claude/rules', () => {
   it('a szabályfájlok a fejlesztői eszközhöz tartoznak, ezért kiadásba nem kerülnek', () => {
     const tool = JSON.parse(read('admin/data/projects.json')).find(p => p.id === 'eszkoz');
     expect(tool.releasable).toBe(false);
-    for (const f of [MAIN, ...RULES]) expect(tool.paths.some(p => new RegExp(p).test(f)), f).toBe(true);
+    for (const f of [MAIN, AGENTS, ...RULES]) expect(tool.paths.some(p => new RegExp(p).test(f)), f).toBe(true);
   });
   it('az app minden kódfájljához tartozik szabály', () => {
     expect(files.filter(f => /^(js|admin|tools|tests)\/.+\.m?js$|^[\w-]+\.(js|html|css)$/.test(f) && !loadedFor(f).length)).toEqual([]);
@@ -127,14 +147,14 @@ describe('.claude/rules', () => {
 });
 
 describe('a hivatkozások és az ismétlések', () => {
-  it.each([MAIN, ...RULES])('%s: minden megnevezett fájl, parancs, fejezet és függvény létezik', f => { expect(deadLinks(read(f))).toEqual([]); });
+  it.each([MAIN, AGENTS, ...RULES])('%s: minden megnevezett fájl, parancs, fejezet és függvény létezik', f => { expect(deadLinks(read(f))).toEqual([]); });
   it('a próba észreveszi az elavult hivatkozást', () => {
     expect(deadLinks('Lásd `js/nincs/ilyen.js`, `npm run nincsilyen`, `nemLetezoNev()`, `docs/BIZTONSAG.md` → „Nincs ilyen fejezet”, @docs/BIZTONSAG.md'))
       .toEqual(['js/nincs/ilyen.js', 'npm run nincsilyen', 'nemLetezoNev()', 'docs/BIZTONSAG.md → Nincs ilyen fejezet', '@docs/BIZTONSAG.md']);
   });
   it('ugyanaz a mondat nem áll két fájlban, és személyes cím egyikben sincs', () => {
     const seen = new Map();
-    for (const f of [MAIN, ...RULES]) {
+    for (const f of [MAIN, AGENTS, ...RULES]) {
       const text = parseRule(read(f)).body;
       expect(text, f).not.toMatch(/[\w.+-]+@[\w-]+\.\w{2,}/);
       for (const s of text.replace(/\s+/g, ' ').split(/(?<=[.:;])\s/).filter(x => x.length > 45)) {
