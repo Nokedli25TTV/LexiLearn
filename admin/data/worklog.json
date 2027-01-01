@@ -451,7 +451,8 @@
       "A frissítés, a visszaállás, a mentésfájlok és a régi formátumok próbája minden lépésben betűre azonos haladást adott.",
       "Elkészült a valódi Firebase-próba forgatókönyve két tesztfiókra; a várt számok teszt-felhővel mért értékek.",
       "A jelölt teljes CI-je elsőre zöld, a kiadási őr rendben. A munka itt megállt: a main léptetése külön jóváhagyásra vár.",
-      "A valódi Firebase-próba két tesztfiókkal mind a 30 sorban a várt értéket adta, a tárolóhibáknál és a visszaállásnál is. A main léptetése jóváhagyásra vár."
+      "A valódi Firebase-próba két tesztfiókkal mind a 30 sorban a várt értéket adta, a tárolóhibáknál és a visszaállásnál is. A main léptetése jóváhagyásra vár.",
+      "A felhasználó 2027-01-01-én jóváhagyta a V13.180.1 élesítését a dff0aa4 commitra. A jóváhagyás a releases.json-ban rögzítve; a main léptetése még nem történt meg."
     ]
   },
   {
