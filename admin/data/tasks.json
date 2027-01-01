@@ -1592,6 +1592,64 @@
     ]
   },
   {
+    "id": "HB-04",
+    "type": "hiba",
+    "project": "kozos",
+    "affects": [
+      "japan",
+      "angol",
+      "spanyol"
+    ],
+    "title": "A mentést végző könyvtár nélkül az app üres haladással indul",
+    "why": "Ha a LocalForage nem töltődik le, az akkori gyakorlás elvész, és az üzenet félrevezető.",
+    "status": "tervezett",
+    "priority": "kozepes",
+    "release": "kiadhato",
+    "milestone": null,
+    "dependsOn": [],
+    "opened": "2026-12-28",
+    "closed": null,
+    "subtasks": [
+      {
+        "title": "Bukó tesztek: hiányzó könyvtár, hálózati hiba, offline indulás",
+        "done": false
+      },
+      {
+        "title": "Saját, verziózott LocalForage-példány CDN nélkül, a recover.html-ben is",
+        "done": false
+      },
+      {
+        "title": "Sikertelen betöltéskor nem indul el üres haladással",
+        "done": false
+      },
+      {
+        "title": "Egyértelmű hibaüzenet és újrapróbálkozás",
+        "done": false
+      },
+      {
+        "title": "A szinkron érvénytelen helyi állapotból nem ír",
+        "done": false
+      },
+      {
+        "title": "A meglévő tanulói adatok megőrzésének ellenőrzése",
+        "done": false
+      },
+      {
+        "title": "Offline és hálózati hibás állandó tesztek, teljes ellenőrzés",
+        "done": false
+      }
+    ],
+    "commits": [],
+    "tests": [],
+    "docs": [
+      "docs/hibajegyek/HB-04-mentokonyvtar-nelkul-indulo-app.md"
+    ],
+    "limits": [
+      "Csak a felvétele jóváhagyott, a javítás nem kezdődött el.",
+      "Nem bejelentkezett tanulóval és valódi Firebase-szel nincs kipróbálva."
+    ]
+  },
+  {
     "id": "LL-030",
     "type": "tananyag",
     "project": "spanyol",
@@ -1724,8 +1782,8 @@
     ],
     "title": "N3 próbavizsga, V2/D: hallás",
     "why": "28 hallásfeladat a kérdésbankba.",
-    "status": "tervezett",
-    "priority": "kozepes",
+    "status": "folyamatban",
+    "priority": "magas",
     "release": "kiadhato",
     "milestone": "n3-probavizsga",
     "dependsOn": [

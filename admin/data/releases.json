@@ -141,6 +141,13 @@
         "LL-052"
       ],
       "scope": "A release/v13.180 ág létrehozása és feltöltése az éles 67e81f8-ból. A main és a fejlesztői ág változatlan, a kiadás nincs engedélyezve."
+    },
+    {
+      "date": "2027-01-01",
+      "tasks": [
+        "LL-035"
+      ],
+      "scope": "N3 próbavizsga: a 28 hallásfeladat elkészítése és ellenőrzése, a fejlesztői ágon. A hanganyag előállításának módja később dől el."
     }
   ],
   "releases": [

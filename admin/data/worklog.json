@@ -412,5 +412,19 @@
     "summary": [
       "A hallásfeladatok válaszszáma a hivatalos mintafüzetből megerősítve."
     ]
+  },
+  {
+    "date": "2027-01-01",
+    "task": "HB-04",
+    "summary": [
+      "Külön, későbbi feladatként felvéve: a LocalForage letöltésének hibája, hat elfogadási feltétellel. Javítás még nem indult."
+    ]
+  },
+  {
+    "date": "2027-01-01",
+    "task": "LL-035",
+    "summary": [
+      "A felhasználó jóváhagyta a 28 hallásfeladat elkészítését a fejlesztői ágon; a munka elkezdődött."
+    ]
   }
 ]
