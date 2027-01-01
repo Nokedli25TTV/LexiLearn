@@ -1798,19 +1798,19 @@
       },
       {
         "title": "A hanganyag formátuma és szabályai a gépi ellenőrzőben, beültetett hibákkal",
-        "done": false
+        "done": true
       },
       {
         "title": "28 feladat megírása: 6, 6, 3, 4 és 9",
-        "done": false
+        "done": true
       },
       {
         "title": "Minőségi kapu és átnézési jegyzőkönyv",
-        "done": false
+        "done": true
       },
       {
-        "title": "Felolvasási próba minden sorral",
-        "done": false
+        "title": "Minden sor olvasata szótári elemzővel átnézve, a kétes olvasatok listája a későbbi hanghoz",
+        "done": true
       },
       {
         "title": "Teljes ellenőrzés és CI",
@@ -1818,14 +1818,54 @@
       }
     ],
     "commits": [],
-    "tests": [],
+    "tests": [
+      {
+        "source": "helyi",
+        "date": "2027-01-01",
+        "name": "Teljes ellenőrzés a feltöltés előtt",
+        "vitest": [
+          2447,
+          0,
+          0
+        ],
+        "browser": [
+          222,
+          0,
+          0
+        ],
+        "offline": [
+          74,
+          0,
+          0
+        ],
+        "security": [
+          43,
+          0,
+          0
+        ],
+        "rules": [
+          57,
+          0,
+          0
+        ]
+      },
+      {
+        "source": "kezi",
+        "date": "2027-01-01",
+        "name": "Kulcs nélküli újramegoldás az átiratból",
+        "result": "28 / 28 egyezik, a 71 rossz válasz mind kizárva; kérdésenként a docs/N3-ATNEZES-D.md-ben"
+      }
+    ],
     "docs": [
+      "docs/N3-ATNEZES-D.md",
       "docs/N3-PROBAVIZSGA.md",
       "docs/JAPAN-ROADMAP.md"
     ],
     "limits": [
+      "Lektorálatlan: anyanyelvi lektor nem nézte át.",
+      "Hanganyag még nincs, az újramegoldás az átiratból történt; a felolvasás és a hallás utáni próba a hang módjának eldöntése után, az LL-036-ban következik.",
       "Hivatalosan nincs megerősítve, hogy a hanganyag egyszer szól.",
-      "Anyanyelvi lektorálás nélkül készül, a kérdések lektorálatlan jelzést kapnak."
+      "Az app még nem tölti be a kérdésbankot (V3)."
     ]
   },
   {
@@ -1865,6 +1905,10 @@
       },
       {
         "title": "Soronkénti hanglejátszó, hangpróba, egyszeri lejátszás vizsga-módban",
+        "done": false
+      },
+      {
+        "title": "A 28 hallásfeladat felolvasásának ellenőrzése soronként, és hallás utáni újramegoldás",
         "done": false
       },
       {

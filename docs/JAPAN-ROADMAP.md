@@ -10,7 +10,7 @@ számokat kapta. Az LL-035–038 ugyanaz a négy feladat, mint a tervben.
 
 | Sor | Blokk | A tervben | Nyilvántartás | Mire épül |
 |---|---|---|---|---|
-| 1 | N3 próbavizsga: hallás, motor, eredmény, teljes próba | LL-035–038 | **LL-035–038** | az elkészült 74 kérdésre |
+| 1 | N3 próbavizsga: hallás, motor, eredmény, teljes próba | LL-035–038 | **LL-035–038** | az elkészült 74 kérdésre; az LL-035 (28 hallásfeladat, átirat) 2027-01-01-jén elkészült, ezzel a 102 kérdéses sor teljes |
 | 2 | Lecke- és olvasmányalapú szókincs | LL-039 | **LL-054** | az Olvasmányok 2.0 szólistáira |
 | 3 | Személyes szókincsfedettség | LL-040 | **LL-055** | LL-054 |
 | 4 | Asztali felület | LL-041 | **LL-056** | önálló |

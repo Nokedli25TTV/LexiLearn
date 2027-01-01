@@ -424,7 +424,11 @@
     "date": "2027-01-01",
     "task": "LL-035",
     "summary": [
-      "A felhasználó jóváhagyta a 28 hallásfeladat elkészítését a fejlesztői ágon; a munka elkezdődött."
+      "A felhasználó jóváhagyta a 28 hallásfeladat elkészítését a fejlesztői ágon; a munka elkezdődött.",
+      "Elkészült a 28 hallásfeladat (6, 6, 3, 4, 9) átirattal, fordítással és magyarázattal; ezzel a 102 kérdéses sor teljes.",
+      "A gépi ellenőrző ismeri az öt hallástípust: 31 elrontott kérdésből és 26 elrontott hanganyagból mindet jelzi.",
+      "Kulcs nélkül újra megoldva 28 / 28. Egy kétértelmű válasz és egy, a hivatalos mintára túlságosan hasonlító részlet kicserélve.",
+      "A forma és a hossz a hivatalos 2018-as szövegkönyvhöz mérve, a kétes olvasatok listája a jegyzőkönyvben."
     ]
   }
 ]

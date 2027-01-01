@@ -7,11 +7,11 @@
 //   node tools/check-n3.mjs --feladatlap   a kérdések kulcs nélkül, kevert válaszokkal (az újramegoldáshoz)
 //
 // Amit gép nem tud eldönteni (jó-e a mondat, tényleg csak egy jó válasz van-e), azt a kézi átnézés dönti el; annak a
-// jegyzőkönyve adagonként egy fájl (docs/N3-ATNEZES-A.md, -B.md, -C.md). Az ujjlenyomat köti össze a kettőt: ha egy
+// jegyzőkönyve adagonként egy fájl (docs/N3-ATNEZES-A.md, -B.md, -C.md, -D.md). Az ujjlenyomat köti össze a kettőt: ha egy
 // kérdés szövege változik, a régi átnézése érvényét veszti, és a teszt jelez.
 //
-// Most az A adag (szókincs) öt, a B adag (nyelvtan) három és a C adag (olvasás) négy feladattípusát ismeri. Más típusú
-// kérdés és minden hanganyag hiba, amíg a szabályai nincsenek itt: így ellenőrizetlen adag nem kerülhet a bankba.
+// Az A adag (szókincs) öt, a B adag (nyelvtan) három, a C adag (olvasás) négy és a D adag (hallás) öt feladattípusát
+// ismeri. Más típusú kérdés hiba, amíg a szabálya nincs itt: így ellenőrizetlen adag nem kerülhet a bankba.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -38,6 +38,20 @@ const TEXTS = {
   rl: { n: 4, len: [500, 600], focus: ['reference', 'reason', 'gist'] },
   ri: { n: 2, len: [550, 650], focus: ['conditions'], lines: true, rows: true }
 };
+// A hanganyagok az azonosítójuk betűjele szerint; mindegyikhez egy kérdés jár. keys: a mezői; scene: a helyzet hossza;
+// lines: hány megszólalás, két beszélővel felváltva; sentences: hány mondat; len: a megszólalások hossza együtt, jelben
+// (a hivatalos 2018-as szövegkönyv méretei alapján, docs/N3-ATNEZES-D.md)
+const AUDIO = {
+  lt: { keys: 'id,scene,sceneHu,lines', scene: [10, 50], lines: [6, 10], len: [200, 360] },
+  lp: { keys: 'id,scene,sceneHu,lines', scene: [10, 50], lines: [6, 10], len: [220, 360] },
+  lg: { keys: 'id,scene,sceneHu,lines', scene: [10, 50], sentences: [5, 8], len: [180, 260] },
+  ls: { keys: 'id,scene,sceneHu', scene: [15, 60] },
+  lr: { keys: 'id,lines', lines: [1, 1], len: [8, 40] }
+};
+const audioKind = id => String(id).match(/^n3-(lt|lp|lg|ls|lr)-\d{3}$/)?.[1];
+export const REPLY_ASK = 'どの返事が一番いいですか。'; // a 即時応答-nál nincs külön kérdés, ez áll a helyén
+const WHO = { f: '女', m: '男', n: '声' }; // nő, férfi, narrátor
+const WHY_MIN = 80; // a hallás indoklása legalább ennyi jel: a szöveg itt nem olvasható vissza a vizsgán
 const textKind = id => String(id).match(/^n3-(gt|rs|rm|rl|ri)-\d{3}$/)?.[1];
 export const FOCUS = ['detail', 'reason', 'reference', 'gist', 'conditions']; // részlet, ok, utalás, mondanivaló, több feltétel
 const DIALOG = /^A「[^「」]+[。？]」 B「[^「」]+[。？]」$/; // két megszólalás
@@ -80,7 +94,11 @@ export const N3_READINGS = {
   '間違[まちが]': '間違える: a 間 olvasata itt is ま',
   '日本人[にほんじん]': 'a 日 olvasata itt に, mint a 日本 szóban',
   '棚[たな]': 'a 棚 nincs a kandzsiadatban',
-  '先輩[せんぱい]': 'a 輩 nincs a kandzsiadatban'
+  '先輩[せんぱい]': 'a 輩 nincs a kandzsiadatban',
+  '大丈夫[だいじょうぶ]': 'a 丈 nincs a kandzsiadatban',
+  '暑[あつ]': 'a 暑 nincs a kandzsiadatban',
+  '畑[はたけ]': 'a 畑 nincs a kandzsiadatban',
+  '泊[と]': '泊まる: a kandzsiadatban a teljes とまる áll, és a まる végződés két kana'
 };
 const readable = (kanji, reading, next) => {
   const key = `${kanji}[${reading}]`;
@@ -104,6 +122,7 @@ export const plain = s => kanjiView(s).replace(/[{}]/g, ''); // furigana és al�
 const gapNo = q => Number(q.id.at(-1)); // n3-gt-001-3: a szöveg harmadik hiánya, illetve kérdése
 const strOf = p => (p.rows ? p.rows.flat() : [p.jp]); // a szöveg egy eleme: mondat, sor vagy táblázat
 const textJp = t => t.text.flatMap(strOf).join('');
+const spokenOf = t => [t?.scene, ...(Array.isArray(t?.lines) ? t.lines.map(l => l?.jp) : [])].filter(Boolean); // ami a hanganyagban elhangzik
 // A kérdés mondatai a jó válasszal kitöltve (a szöveg kérdéséhez a hiány mondata a szövegben van)
 export function sentencesOf(q) {
   if (q.type === 'usage') return optionsOf(q);
@@ -112,11 +131,13 @@ export function sentencesOf(q) {
 }
 const underlined = q => { const m = [...q.jp.matchAll(/\{([^{}]*)\}/g)]; return m.length === 1 ? m[0][1] : null; };
 // A látható tartalom ujjlenyomata: az átnézési jegyzőkönyv ezzel azonosítja, melyik szövegre vonatkozik. A szöveg
-// kérdéséhez a cím és az egész szöveg is hozzátartozik, a mondat-összeállításhoz a sorrend, az olvasáshoz a kérdés.
-export function fingerprint(q, texts = []) {
+// kérdéséhez a cím és az egész szöveg is hozzátartozik, a mondat-összeállításhoz a sorrend, az olvasáshoz a kérdés, a
+// halláshoz a helyzet, a megszólalások a beszélőjükkel, és hogy kinek a hangján szólnak a válaszok.
+export function fingerprint(q, texts = [], audio = []) {
   const t = q.text && texts.find(x => x.id === q.text);
-  const shown = t ? [t.title, ...t.text.map(p => p.rows || p.jp)] : q.jp;
-  return sha(JSON.stringify([q.type, shown, q.a, q.wrong, ...[q.order, q.q].filter(Boolean)])).slice(0, 8);
+  const s = q.audio && audio.find(x => x.id === q.audio);
+  const shown = t ? [t.title, ...t.text.map(p => p.rows || p.jp)] : s ? [s.scene || '', ...(s.lines || []).map(l => [l.who, l.jp])] : q.jp;
+  return sha(JSON.stringify([q.type, shown, q.a, q.wrong, ...[q.order, q.q, q.voice].filter(Boolean)])).slice(0, 8);
 }
 // A válaszok sorrendje a feladatlapon: állandó, de nem a bank sorrendje (ott a jó válasz az első)
 export const sheetOptions = q => optionsOf(q).map(o => [sha(q.id + o), o]).sort((x, y) => (x[0] < y[0] ? -1 : 1)).map(x => x[1]);
@@ -223,14 +244,50 @@ function reading(q, err, texts) {
   if (q.type !== 'read_info' && plain(textJp(t)).includes(plain(q.a))) err(`a jó válasz szó szerint áll a szövegben: ${q.a}`);
 }
 
+// 聴解: kérdés egy hanganyagról. A from itt is a bizonyíték: hányadik megszólalásból derül ki a válasz.
+// Az indoklás japán idézeteinek szó szerint el kell hangzaniuk, így egy átírt sor után nem maradhat régi idézet.
+const QUOTE = /「([^「」]+)」/g;
+const MARKED = /[{}（）()「」A-Za-zＡ-Ｚａ-ｚ]/; // felolvasva nem egyértelmű jelek
+function listening(q, err, texts, audio) {
+  const kind = TYPES[q.type].pre, t = audio.find(x => x?.id === q.audio);
+  if (!t) err(`nincs ilyen hanganyag: ${q.audio}`);
+  else if (!q.id.startsWith(`${q.audio}-`)) err(`az azonosító nem a hanganyagé: ${q.audio}`);
+  if (q.level !== 'N3') err(`a hallás szintje csak N3 lehet: ${q.level}`);
+  if (!q.q.endsWith('か。')) err(`a kérdés vége か。 legyen: ${q.q}`);
+  if (kind === 'lr' && q.q !== REPLY_ASK) err(`az azonnali válasz kérdése kötött: ${REPLY_ASK}`);
+  if (kind === 'ls' && !q.q.endsWith('何と言いますか。')) err(`a helyzet kérdése 何と言いますか。 végű: ${q.q}`);
+  if (q.voice && !(kind === 'lg' ? ['n'] : ['f', 'm']).includes(q.voice)) err(`a válaszok hangja ${kind === 'lg' ? 'n' : 'f vagy m'}: ${q.voice}`);
+  const sentence = kind === 'ls' || kind === 'lr'; // itt a válasz egy megszólalás, máshol mondatvég nélküli
+  for (const o of optionsOf(q)) {
+    if (SENTENCE_END.test(o) !== sentence) err(sentence ? `a válasz nem 。 vagy ？ jellel zárul: ${o}` : `a válasz mondatvég nélkül álljon: ${o}`);
+    if (MARKED.test(o)) err(`felolvasva nem egyértelmű jel: ${o}`);
+  }
+  const [a, ...wrong] = optionsOf(q).map(o => plain(o).length);
+  const [low, high] = [Math.min(...wrong), Math.max(...wrong)];
+  if ((a > high * 1.25 && a > high + 2) || (a < low * 0.75 && a < low - 2)) err(`a jó válasz hossza (${a} jel) elárulja: ${wrong.join(', ')}`);
+  if (q.why.length < WHY_MIN) err(`az indoklás túl rövid: ${q.why.length} jel, legalább ${WHY_MIN} kell`);
+  if (!t) return;
+  const heard = [...spokenOf(t), q.q, ...optionsOf(q)].map(plain);
+  for (const s of [q.why, ...q.whyNot]) for (const [, part] of s.matchAll(QUOTE)) if (!heard.some(h => h.includes(plain(part)))) err(`az idézet nem hangzik el: ${part}`);
+  if (!q.from) return;
+  const n = t.lines?.length || 0;
+  if (!q.from.length || q.from.some((x, i) => !Number.isInteger(x) || x < 1 || x > n || (i && x <= q.from[i - 1]))) err(`a bizonyíték (from) a megszólalások növekvő sorszáma, 1–${n}: ${q.from.join(', ')}`);
+  if (![...q.why.matchAll(QUOTE)].length) err('az indoklás idézzen a hanganyagból: 「…」');
+  if (plain(q.a).length > 8 && heard.slice(0, spokenOf(t).length).some(h => h.includes(plain(q.a)))) err(`a jó válasz szó szerint elhangzik: ${q.a}`);
+}
+
 // A nyelvtani kérdések mezői: a sorrendnél plusz order, a szövegnél text van a mondat és a fordítás helyett
 const ORDER_FIELDS = FIELDS.flatMap(f => (f === 'wrong' ? [f, 'order'] : [f]));
 const TEXT_FIELDS = FIELDS.flatMap(f => (f === 'jp' ? ['text'] : f === 'hu' ? [] : [f]));
 // Az olvasás kérdései: a szöveg, a kérdés és a fordítása, végül mire kérdez, és hol a bizonyíték
 const READ_FIELDS = ['id', 'type', 'text', 'q', 'hu', 'a', 'wrong', 'why', 'whyNot', 'focus', 'from', 'level', 'status'];
+// A hallás kérdései: a hanganyag, a kérdés és a fordítása; voice: a csak elhangzó válaszok hangja; from: a bizonyíték
+const LISTEN_FIELDS = ['id', 'type', 'audio', 'q', 'hu', 'a', 'wrong', 'why', 'whyNot', 'from', 'level', 'status'];
+const withVoice = fields => fields.flatMap(f => (f === 'a' ? ['voice', f] : [f]));
+const SAY_FIELDS = withVoice(LISTEN_FIELDS).filter(f => f !== 'from');
 
 // pre: az azonosító betűjele; n: ennyi kell egy vizsgához; len: a mondat hossza jelben, a jó válasszal kitöltve;
-// grammar: a célja szerkezet, nem szó
+// grammar: a célja szerkezet, nem szó; wrong: a rossz válaszok száma, ha nem három
 export const TYPES = {
   kanji_read: { pre: 'kr', n: 8, len: [15, 35], check: kanjiRead },
   orthography: { pre: 'or', n: 6, len: [15, 35], check: orthography },
@@ -243,8 +300,14 @@ export const TYPES = {
   read_short: { pre: 'rs', n: 4, check: reading, fields: READ_FIELDS },
   read_medium: { pre: 'rm', n: 6, check: reading, fields: READ_FIELDS },
   read_long: { pre: 'rl', n: 4, check: reading, fields: READ_FIELDS },
-  read_info: { pre: 'ri', n: 2, check: reading, fields: READ_FIELDS }
+  read_info: { pre: 'ri', n: 2, check: reading, fields: READ_FIELDS },
+  listen_task: { pre: 'lt', n: 6, check: listening, fields: LISTEN_FIELDS },
+  listen_point: { pre: 'lp', n: 6, check: listening, fields: LISTEN_FIELDS },
+  listen_gist: { pre: 'lg', n: 3, check: listening, fields: withVoice(LISTEN_FIELDS) },
+  listen_say: { pre: 'ls', n: 4, check: listening, fields: SAY_FIELDS, wrong: 2 },
+  listen_reply: { pre: 'lr', n: 9, check: listening, fields: SAY_FIELDS, wrong: 2 }
 };
+const wrongCount = q => TYPES[q.type].wrong || 3;
 
 /* ── Közös szabályok ───────────────────────────────────── */
 // A furigana levezethető; a japán kérdésszövegben csak ott áll, ahol N3 fölötti kandzsi kéri
@@ -269,7 +332,7 @@ function shape(q, err) {
   if (!Object.hasOwn(TYPES, q.type)) { err(`ismeretlen feladattípus: ${q.type}`); return false; }
   const fields = TYPES[q.type].fields || FIELDS;
   if (Object.keys(q).join() !== fields.join()) { err(`a mezők sora nem ${fields.join(', ')}: ${Object.keys(q).join(', ')}`); return false; }
-  for (const k of ['wrong', 'whyNot']) if (!Array.isArray(q[k]) || q[k].length !== 3) { err(`pontosan három elem kell: ${k}`); return false; }
+  for (const k of ['wrong', 'whyNot']) if (!Array.isArray(q[k]) || q[k].length !== wrongCount(q)) { err(`pontosan ${wrongCount(q) === 2 ? 'két' : 'három'} elem kell: ${k}`); return false; }
   if (q.order && (!Array.isArray(q.order) || q.order.length !== 4)) { err('pontosan négy darab kell: order'); return false; }
   if (q.from !== undefined && !Array.isArray(q.from)) { err('lista kell: from'); return false; }
   const strings = fields.filter(k => k !== 'from').flatMap(k => [].concat(q[k]).map(s => [k, s]));
@@ -301,12 +364,12 @@ const translation = (s, err) => { if (!HU_START.test(s) || JP.test(s)) err(`a fo
 
 function common(q, err, texts) {
   const t = TYPES[q.type];
-  const tail = q.text ? `-[1-${TEXTS[t.pre].n}]` : '';
-  if (!new RegExp(`^n3-${t.pre}-\\d{3}${tail}$`).test(q.id)) err(`az azonosító nem n3-${t.pre}-000${q.text ? '-1' : ''} alakú`);
+  const tail = q.text ? `-[1-${TEXTS[t.pre].n}]` : q.audio ? '-1' : '';
+  if (!new RegExp(`^n3-${t.pre}-\\d{3}${tail}$`).test(q.id)) err(`az azonosító nem n3-${t.pre}-000${tail && '-1'} alakú`);
   if (!STATUSES.includes(q.status)) err(`ismeretlen állapot: ${q.status}`);
   if (t.grammar) targetPattern(q, err, texts); else if (q.src) targetWord(q, err);
-  if (new Set(optionsOf(q).map(kanjiView)).size !== 4) err('ismétlődő válasz');
-  if (new Set(q.whyNot).size !== 3) err('ismétlődő indoklás');
+  if (new Set(optionsOf(q).map(kanjiView)).size !== wrongCount(q) + 1) err('ismétlődő válasz');
+  if (new Set(q.whyNot).size !== wrongCount(q)) err('ismétlődő indoklás');
   if (/[{}（）]/.test(optionsOf(q).join(''))) err('a válaszban nem állhat aláhúzás vagy hiány');
 
   // Japán szöveg: szint, furigana, hossz. Az írásmód rossz válaszaiban N3 fölötti kandzsi is állhat, de ismert legyen.
@@ -376,10 +439,43 @@ function checkText(t, items, err) {
   if (n < kind.len[0] || n > kind.len[1]) err(`a szöveg hossza ${n} jel, ${kind.len.join('–')} kell`);
 }
 
+/* ── Hanganyagok ───────────────────────────────────────── */
+const between = (n, [low, high]) => n >= low && n <= high;
+function checkAudio(t, items, err) {
+  const kind = t && typeof t === 'object' && AUDIO[audioKind(t.id)];
+  if (!kind) return err('ilyen hanganyaghoz még nincs ellenőrző szabály');
+  if (Object.keys(t).join() !== kind.keys) return err(`a hanganyag mezőinek sora nem ${kind.keys.replaceAll(',', ', ')}`);
+  const lines = t.lines || [];
+  if (!Array.isArray(lines) || lines.some(l => Object.keys(l || {}).join() !== 'who,jp,hu' || !filled(l.jp) || !filled(l.hu))) return err('egy megszólalás mezői: who, jp, hu');
+  if (kind.scene && ![t.scene, t.sceneHu].every(filled)) return err('üres helyzetleírás');
+  const own = items.filter(q => q.audio === t.id);
+  if (own.length !== 1) err(`a hanganyagnak pontosan egy kérdése legyen: ${own.map(q => q.id).join(', ') || 'nincs'}`);
+
+  for (const s of spokenOf(t)) {
+    furigana(s, err, true); kanjiLevel(s, err);
+    if (!SENTENCE_END.test(s)) err(`a mondat nem 。 vagy ？ jellel zárul: ${s}`);
+    if (MARKED.test(s)) err(`felolvasva nem egyértelmű jel: ${s}`);
+  }
+  for (const s of [t.sceneHu, ...lines.map(l => l.hu)].filter(Boolean)) { huText(s, err); translation(s, err); }
+  if (kind.scene && !between(plain(t.scene).length, kind.scene)) err(`a helyzet hossza ${plain(t.scene).length} jel, ${kind.scene.join('–')} kell`);
+  if (!kind.len) return;
+
+  if (lines.some(l => !['f', 'm'].includes(l.who))) err('a beszélő f vagy m');
+  const speakers = new Set(lines.map(l => l.who)).size;
+  const turns = lines.every((l, i) => !i || l.who !== lines[i - 1].who);
+  if (kind.sentences ? speakers > 1 && !turns : !turns) err('a két beszélő felváltva szólal meg');
+  if (kind.lines && !between(lines.length, kind.lines)) err(`${lines.length} megszólalás, ${kind.lines.join('–')} kell`);
+  const whole = lines.map(l => plain(l.jp)).join('');
+  const sentences = (whole.match(/[。？]/g) || []).length;
+  if (kind.sentences && !between(sentences, kind.sentences)) err(`${sentences} mondat, ${kind.sentences.join('–')} kell`);
+  if (!between(whole.length, kind.len)) err(`a hanganyag hossza ${whole.length} jel, ${kind.len.join('–')} kell`);
+  if (kind === AUDIO.lr && own[0] && own[0].voice === lines[0]?.who) err('a válasz a másik beszélő hangján szóljon');
+}
+
 /* ── Az egész bank ─────────────────────────────────────── */
 // Az olvasat-kérdés szavának olvasata, illetve az írásmód-kérdés szavának kandzsis alakja más kérdésben nem látszhat
-function leaks(items, texts, err) {
-  const visible = q => [...(q.text ? texts.find(t => t?.id === q.text)?.text?.flatMap?.(strOf) || [] : [q.jp]), q.q, ...optionsOf(q)].filter(Boolean);
+function leaks(items, texts, audio, err) {
+  const visible = q => [...(q.text ? texts.find(t => t?.id === q.text)?.text?.flatMap?.(strOf) || [] : q.audio ? spokenOf(audio.find(t => t?.id === q.audio)) : [q.jp]), q.q, ...optionsOf(q)].filter(Boolean);
   for (const q of items) {
     const u = q.type === 'kanji_read' ? underlined(q) : null;
     if (q.type === 'kanji_read' && u) {
@@ -405,7 +501,6 @@ export function checkBank(bank) {
     err('bank', 'a felső szint három lista: items, texts, audio');
     return { errors, counts };
   }
-  if (bank.audio.length) err('bank', 'hanganyaghoz még nincs ellenőrző szabály');
 
   const good = [];
   const ids = new Set(), seen = new Map(), srcs = new Map();
@@ -417,7 +512,7 @@ export function checkBank(bank) {
     good.push(q);
     counts[q.type]++;
     common(q, m => err(id, m), bank.texts);
-    TYPES[q.type].check(q, m => err(id, m), bank.texts);
+    TYPES[q.type].check(q, m => err(id, m), bank.texts, bank.audio);
     for (const s of sentencesOf(q).map(plain)) { if (seen.has(s)) err(id, `ismétlődő mondat (${seen.get(s)}): ${s}`); seen.set(s, id); }
     if (!q.src) return;
     // Egy szó feladattípusonként, egy szerkezet a három nyelvtani típusban együtt is csak egyszer lehet cél
@@ -432,15 +527,24 @@ export function checkBank(bank) {
     ids.add(id);
     checkText(t, good, m => err(id, m));
   });
+  const heard = new Map(); // ugyanaz a megszólalás vagy helyzet két hanganyagban
+  bank.audio.forEach((t, i) => {
+    const id = t?.id || `${i + 1}. hanganyag`;
+    if (ids.has(id)) err(id, 'ismétlődő azonosító');
+    ids.add(id);
+    checkAudio(t, good, m => err(id, m));
+    for (const s of spokenOf(t).map(x => plain(String(x)))) { if (s.length > 12 && heard.has(s)) err(id, `ismétlődő megszólalás (${heard.get(s)}): ${s}`); heard.set(s, id); }
+  });
   for (const t of Object.keys(TYPES)) {
     const n4 = good.filter(q => q.type === t && q.level === 'N4').length;
     if (n4 * 5 > counts[t]) err('bank', `túl sok N4-es célszó (${t}): ${n4} / ${counts[t]}, legfeljebb minden ötödik lehet`);
   }
-  // Az olvasás jó válasza ne legyen rendszeresen a leghosszabb
-  const read = good.filter(q => q.focus);
-  const longest = read.filter(q => q.wrong.every(w => plain(w).length < plain(q.a).length)).length;
-  if (longest * 2 > read.length) err('bank', `az olvasás kérdéseiben túl gyakran a jó válasz a leghosszabb: ${longest} / ${read.length}, legfeljebb minden második lehet`);
-  leaks(good, bank.texts, err);
+  // Az olvasás és a hallás jó válasza ne legyen rendszeresen a leghosszabb
+  for (const [name, list] of [['az olvasás', good.filter(q => q.focus)], ['a hallás', good.filter(q => q.audio)]]) {
+    const longest = list.filter(q => q.wrong.every(w => plain(w).length < plain(q.a).length)).length;
+    if (longest * 2 > list.length) err('bank', `${name} kérdéseiben túl gyakran a jó válasz a leghosszabb: ${longest} / ${list.length}, legfeljebb minden második lehet`);
+  }
+  leaks(good, bank.texts, bank.audio, err);
   return { errors, counts };
 }
 
@@ -450,11 +554,16 @@ export const loadBank = (file = BANK_FILE) => JSON.parse(readFileSync(file, 'utf
 const listText = (name, list) => `"${name}": [${list.length ? `\n${list.map(x => JSON.stringify(x)).join(',\n')}\n` : ''}]`;
 export const bankText = bank => `{\n${['items', 'texts', 'audio'].map(k => listText(k, bank[k])).join(',\n')}\n}\n`;
 
-// A kérdések kulcs nélkül: az aláhúzott rész 【…】, a furigana 漢字[かな]; a szöveg az első kérdése előtt áll
+// A kérdések kulcs nélkül: az aláhúzott rész 【…】, a furigana 漢字[かな]; a szöveg az első kérdése előtt áll. A hallásnál a
+// leírt hanganyag a vizsga sorrendjében: ahol a válaszok le vannak írva, a kérdés a párbeszéd előtt is elhangzik.
 const mark = s => s.replaceAll('{', '【').replaceAll('}', '】');
-export function sheet({ items, texts }) {
+export function sheet({ items, texts, audio = [] }) {
   const shown = new Set();
   const head = q => {
+    if (q.audio) {
+      const t = audio.find(x => x.id === q.audio);
+      return [q.id, t.scene, !q.voice && q.q, ...(t.lines || []).map(l => `${WHO[l.who]}：${l.jp}`), q.q].filter(Boolean).join('\n');
+    }
     if (!q.text) return `${q.id}  ${mark(q.jp)}`;
     const t = texts.find(x => x.id === q.text), first = !shown.has(q.text);
     shown.add(q.text);
