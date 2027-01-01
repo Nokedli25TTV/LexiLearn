@@ -20,7 +20,8 @@ Hibajegyek (mind a japánt és az angolt is érinti): fordított kártyák két 
 ([HB-01](hibajegyek/HB-01-forditott-kartya-ket-eszkozon.md)); a magyar válaszok túl megengedő elfogadása, megvizsgálva, döntésre vár
 ([HB-02](hibajegyek/HB-02-magyar-valasz-elfogadasa.md)); a napi feladatok vég nélküli felülírása két eszközön, kijavítva, a
 V13.178.1 óta élesben ([HB-03](hibajegyek/HB-03-napi-feladatok-ket-eszkozon.md)); a mentést végző könyvtár nélkül üres haladással induló app,
-kijavítva, kiadásra nincs engedélye ([HB-04](hibajegyek/HB-04-mentokonyvtar-nelkul-indulo-app.md)).
+kijavítva, a V13.180.1 jelöltje élesítésre vár ([HB-04](hibajegyek/HB-04-mentokonyvtar-nelkul-indulo-app.md), a valódi Firebase-próba:
+[HB-04-firebase-proba.md](hibajegyek/HB-04-firebase-proba.md)).
 
 ## Futtatás helyben
 
@@ -1175,6 +1176,8 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
 - **`tests/store-failure.test.js`, `tests/store-start.test.js`, `tests/vendor.test.js`** (HB-04) – ha a könyvtár, a tár vagy egy adat nem érhető el, a teljes app
   nem indul el, a tár és a felhő betűre változatlan, és a hiba elmúltával minden megvan; sérült adat, régi formátumok megszakadt átalakítása, lassú betöltés, a
   szinkron közben elbukó olvasás; a saját könyvtár bájtra a kiadott példány. A javítás nélküli kódon az első kettő 33 tesztjéből 29 bukik.
+- **`tests/store-fault-serve.test.js`** (HB-04) – a valódi Firebase-próba helyi kiszolgálója (`tools/store-fault-serve.mjs`): a próbamentések számai a
+  forgatókönyv táblázatának felelnek meg, a hibát kiváltó szkript `?hiba=` nélkül semmit sem módosít, és csak a megadott mappa érhető el.
 - **`tests/mixed-version.test.js`** – a kiadott verzió felhőkódja (`tests/fixtures/release-162edd9/`) ugyanazzal a fiókkal és eszközön: a külön
   jegyzék és a külön kulcsok nem veszítenek haladást.
 - **`tests/add-word-areas.test.js`** – új szó és importálás: a szótár nélküli területeken (Kana, Olvasmányok) és a rögzített

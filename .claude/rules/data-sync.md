@@ -5,6 +5,7 @@ paths:
   - "/firebase-sync.js"
   - "/firestore.rules"
   - "/recover.html"
+  - "tools/store-fault-serve.mjs"
   - "tests/fakes/**"
   - "tests/storage-format*.test.js"
   - "tests/cloud-sync.test.js"

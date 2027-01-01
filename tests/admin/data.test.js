@@ -49,7 +49,7 @@ describe('az elrontott adat megakad', () => {
     'spanyol az engedélyezettek között': [d => { d.releases.releases[0].allow.push('spanyol'); }, 'nem kiadható projekt'],
     'elindított kiadás jóváhagyás nélkül': [d => { d.releases.releases[0].approval = null; d.releases.releases[0].started = '2026-12-25'; }, 'jóváhagyás nélkül'],
     'más commit jóváhagyásával elindított kiadás': [d => { shipped(d).approval.commit = 'aaaaaaa'; }, 'más commit jóváhagyásával'],
-    'commit nélküli jóváhagyás': [d => { delete d.releases.releases.at(-1).approval.commit; }, 'commit és hatókör kell'],
+    'commit nélküli jóváhagyás': [d => { delete shipped(d).approval.commit; }, 'commit és hatókör kell'],
     'a jóváhagyása előtt elindított kiadás': [d => { shipped(d).approval.date = '2027-01-01'; }, 'a jóváhagyása előtt'],
     'az őr engedélye nélkül elindított kiadás': [d => { shipped(d).guard.ok = false; }, 'a kiadási őr engedélye nélkül'],
     'kiadás a main ágáról': [d => { d.releases.releases.at(-1).branch = 'main'; }, 'saját release/ ága'],
