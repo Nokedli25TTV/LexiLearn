@@ -26,7 +26,7 @@
     html = html.replace(pattern, replacement);
   };
   swap(/<head>/, '<head><base href="../"><script src="tools/demo-storage.js"><\/script>');
-  swap(/<script src="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/localforage[^"]*"><\/script>/, '');
+  swap(/<script src="vendor\/localforage[^"]*"><\/script>/, '');
   swap(/<script type="module" src="firebase-sync\.js[^"]*"><\/script>/, '');
   // ?shot=… a README képeinek egy-egy jelenetét állítja be (tools/demo-shots.js)
   const shots = new URLSearchParams(location.search).has('shot') ? '<script type="module" src="tools/demo-shots.js"><\/script>' : '';

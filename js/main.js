@@ -80,6 +80,7 @@ import { discardRound, resumeRound, settleRounds } from './core/round-runs.js';
 import './ui/swipe.js';
 import { initV6Features, toggleTheme } from './ui/theme.js';
 import { initViewportFix } from './ui/viewport-fix.js';
+import { guardStart } from './ui/store-error.js';
 import { closeDevCenter, closeDevPanel, goToSignIn, openDevCenter, toggleDevDiag, uploadDevData } from './app/dev-panel.js';
 import { closeModal, showToast } from './ui/toast.js';
 
@@ -307,6 +308,7 @@ initLibraryEvents();
    INIT
 ══════════════════════════════════════════════════════ */
 (async () => {
-  await loadState();
+  // HB-04: ha a mentett haladás nem olvasható be, hibaképernyő jön, és semmi más nem indul el
+  if (!(await guardStart(loadState))) return;
   settleRounds(); // V13.171: a modulok le nem zárt, nem folytatható vagy lejárt köre a körök közé kerül
 })();

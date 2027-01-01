@@ -113,16 +113,7 @@ function initFirebase() {
       if (user) {
         console.log('[FirebaseSync] Bejelentkezve:', user.email || user.displayName);
         window.dispatchEvent(new CustomEvent('lexi:authChanged', { detail: { user } }));
-        const store = createCloudStore({
-          fs: { doc, getDoc, runTransaction, serverTimestamp, onSnapshot }, db: _db, uid: user.uid, device: (await readBase()).device
-        });
-        if (_currentUser !== user) return; // közben kijelentkezett vagy fiókot váltott
-        _store = store;
-        // 1. Bejelentkezéskor: betöltés, összefésülés, feltöltés
-        await initialSyncFromCloud();
-        if (_currentUser !== user) return;
-        // 2. Real-time listener indítása a másik eszközökről érkező változásokhoz
-        startCloudListener();
+        await connect(user);
       } else {
         console.log('[FirebaseSync] Kijelentkezve.');
         window.dispatchEvent(new CustomEvent('lexi:authChanged', { detail: { user: null, saved } }));
@@ -167,11 +158,10 @@ function getCurrentUser() {
 }
 
 // ─── 6. META (utolsó sync timestamp) ───
+// HB-04: az olvasás hibája (itt és a readBase-ben) a kört sikertelenné teszi. Az „ismeretlen” nem „még nincs”: üres alappal
+// az összefésülés nem tudná, mi változott melyik oldalon, és a rossz eredmény menne fel a felhőbe.
 async function getMeta() {
-  try {
-    const m = await localforage.getItem(slotKey(META_KEY));
-    return m || { lastLocalChangeAt: 0, lastSyncAt: 0 };
-  } catch { return { lastLocalChangeAt: 0, lastSyncAt: 0 }; }
+  return (await localforage.getItem(slotKey(META_KEY))) || { lastLocalChangeAt: 0, lastSyncAt: 0 };
 }
 
 async function setMeta(meta) {
@@ -181,8 +171,7 @@ async function setMeta(meta) {
 // V13.178: az utoljára egyeztetett állapot. Az epoch a felhő-összefésülések sorszáma; a mentett haladásban lévő _cloud
 // jel (js/core/local-store.js) mondja meg, melyik alap tartozik hozzá, akkor is, ha a mentés félbeszakadt.
 async function readBase() {
-  let rec = null;
-  try { rec = await localforage.getItem(slotKey(BASE_KEY)); } catch (e) { console.warn(e); }
+  let rec = await localforage.getItem(slotKey(BASE_KEY));
   if (rec?.device && Array.isArray(rec.bases)) return rec;
   rec = { uid: null, device: storeId(), bases: [], pending: [] };
   await writeBase(rec);
@@ -417,6 +406,26 @@ async function runSync() {
 }
 
 // ─── 11. BEJELENTKEZÉS / KÉZI SZINKRON ───
+// HB-04: ha az egyeztetés helyi adata most nem olvasható be, a belépés szinkronja később magától újraindul; új, üres alap nem jön létre
+async function connect(user) {
+  let device;
+  try { ({ device } = await readBase()); } catch (err) {
+    if (_currentUser !== user) return;
+    console.error('[FirebaseSync] A helyi egyeztetési adat nem olvasható:', err);
+    setSyncStatus('error');
+    _retryTimer = setTimeout(() => { if (_currentUser === user) connect(user); }, RETRY_MS[Math.min(_retryCount++, RETRY_MS.length - 1)]);
+    return;
+  }
+  const store = createCloudStore({ fs: { doc, getDoc, runTransaction, serverTimestamp, onSnapshot }, db: _db, uid: user.uid, device });
+  if (_currentUser !== user) return; // közben kijelentkezett vagy fiókot váltott
+  _store = store;
+  // 1. Bejelentkezéskor: betöltés, összefésülés, feltöltés
+  await initialSyncFromCloud();
+  if (_currentUser !== user) return;
+  // 2. Real-time listener indítása a másik eszközökről érkező változásokhoz
+  startCloudListener();
+}
+
 // V13.4: az első V2 szinkron eszközönként egyszer a régi "snapshot" doc-ot is megnézi:
 // ha még nincs V2 adat, vagy egy régi verziójú eszköz frissebbet írt, onnan migrál.
 async function initialSyncFromCloud() {

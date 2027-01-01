@@ -11,7 +11,7 @@ export default [
       sourceType: 'module',
       globals: {
         ...globals.browser,
-        localforage: 'readonly' // CDN-ről töltött könyvtár (index.html)
+        localforage: 'readonly' // vendor/localforage-1.10.0.min.js (index.html)
       }
     },
     rules: {

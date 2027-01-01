@@ -30,17 +30,15 @@
 // firebase-sync.js által használt nevekkel), így a próba nem függ a Google elérhetőségétől; offline a kérésük elbukik,
 // tehát csak a service worker gyorsítótárából jöhetnek. Az app saját hibája: kezeletlen kivétel, konzolhiba, a saját
 // címéről elbukott kérés, egy képernyő, ami nem jelent meg, vagy egy hiányzó fájl a gyorsítótárban. A tárolót adó
-// localforage a cdnjs-ről jön, de az app része: offline a service worker adja.
+// localforage a tárolóból jön (vendor/, HB-04): offline a service worker adja, a cdnjs-hez menő kérés hiba.
 //
-// Kell hozzá a Playwright (fejlesztői függőség: npm ci) és a Chromium (npx playwright install chromium). Ha a cdnjs nem
-// érhető el (zárt hálózat), a localforage egy helyi példánya adható meg: LOCALFORAGE=<localforage.min.js útvonala>.
+// Kell hozzá a Playwright (fejlesztői függőség: npm ci) és a Chromium (npx playwright install chromium).
 // Képek a lépésekről: SHOTS=<mappa>. Kilépési kód: 0, ha az app saját offline működése rendben van, különben 1.
 /* global localforage, COURSE_INDEX, READING_INDEX -- a lapon belül futó kódban (page.evaluate): az app globálisai */
 import { mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { LF_URL, ROOT, externalOf, loadPlaywright, startServer } from './browser-lib.mjs';
+import { ROOT, externalOf, isOldCdn, loadPlaywright, startServer } from './browser-lib.mjs';
 
-const LOCALFORAGE = process.env.LOCALFORAGE ? path.resolve(process.env.LOCALFORAGE) : null;
 const SHOTS = process.env.SHOTS ? path.resolve(process.env.SHOTS) : null;
 
 // A service worker gyorsítótárai és az előtöltési lista, ahogy a sw.js-ben áll
@@ -142,11 +140,8 @@ async function main() {
 
   const browser = await pw.chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 393, height: 852 }, serviceWorkers: 'allow' });
-  if (LOCALFORAGE) {
-    await ctx.route(LF_URL, route => (online
-      ? route.fulfill({ path: LOCALFORAGE, contentType: 'text/javascript; charset=utf-8', headers: { 'access-control-allow-origin': '*' } })
-      : route.abort('internetdisconnected')));
-  }
+  // HB-04: a tárolást végző könyvtár a tárolóból jön, a cdnjs az egész próba alatt elérhetetlen
+  await ctx.route(url => isOldCdn(url.href), route => { note('kérés a cdnjs-hez', route.request().url()); return route.abort('internetdisconnected'); });
   // V13.178: a Firebase SDK online a helyi csonk, offline elérhetetlen (lásd fent)
   for (const url of EXT_IMPORTS) {
     const stub = SDK_STUB[url.split('/').pop()];
@@ -181,7 +176,7 @@ async function main() {
     const local = isLocal(url) ? url.slice(BASE.length) : null;
     if (local && expectLocalFail && expectLocalFail.test(local)) return;
     if (local && onDemandMissing && ON_DEMAND.test(local)) { const f = local.split('?')[0]; onDemandMissing.set(f, (onDemandMissing.get(f) || 0) + 1); return; }
-    if (isLocal(url) || url === LF_URL) note('elbukott kérés', `${url.replace(BASE, '/')} (${req.failure()?.errorText})`);
+    if (isLocal(url)) note('elbukott kérés', `${url.replace(BASE, '/')} (${req.failure()?.errorText})`);
     else if (!online) external.set('Egyéb külső cím', (external.get('Egyéb külső cím') || 0) + 1);
   });
   page.on('response', res => {
@@ -314,6 +309,10 @@ async function main() {
     const r = await P(() => ({ api: typeof window.LexiFirebase?.triggerPush === 'function' }));
     return { ok: r.api, detail: `LexiFirebase: ${r.api}` };
   });
+  await check('a tárolást végző könyvtár a tárolóból jön, offline is, és nincs hibaképernyő (HB-04)', () => P(() => {
+    const got = performance.getEntriesByType('resource').map(r => r.name).filter(n => /localforage/.test(n));
+    return got.length === 1 && got[0] === `${location.origin}/vendor/localforage-1.10.0.min.js` && !document.getElementById('store-error');
+  }));
   await check('a tároló offline is működik', () => P(async () => typeof localforage !== 'undefined' && localforage.driver() === 'asyncStorage' && Array.isArray(await localforage.keys())));
   await snap('offline-start');
 

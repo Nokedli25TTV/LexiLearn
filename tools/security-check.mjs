@@ -4,10 +4,9 @@
 import { readFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import path from 'node:path';
-import { LF_URL, ROOT, externalOf, loadPlaywright, startServer } from './browser-lib.mjs';
+import { ROOT, externalOf, isOldCdn, loadPlaywright, startServer } from './browser-lib.mjs';
 import { createCloud } from './browser-cloud.mjs';
 
-const LOCALFORAGE = process.env.LOCALFORAGE ? path.resolve(process.env.LOCALFORAGE) : null;
 const ONLY = process.env.ONLY ? new Set(process.env.ONLY.split(',')) : null;
 const CACHE_NAME = /const CACHE_NAME = '([^']+)'/.exec(readFileSync(path.join(ROOT, 'sw.js'), 'utf8'))[1];
 const MODES = ['english', 'japanese', 'kanji', 'radicals'];
@@ -76,7 +75,7 @@ async function main() {
   async function world(fn, { sw = false, cloud = null } = {}) {
     const ctx = await browser.newContext({ viewport: { width: 393, height: 852 }, reducedMotion: 'reduce', serviceWorkers: sw ? 'allow' : 'block' });
     await ctx.route(u => !!externalOf(u.href), r => r.abort('blockedbyclient'));
-    if (LOCALFORAGE) await ctx.route(LF_URL, r => r.fulfill({ path: LOCALFORAGE, contentType: 'text/javascript; charset=utf-8', headers: { 'access-control-allow-origin': '*' } }));
+    await ctx.route(u => isOldCdn(u.href), r => r.abort('blockedbyclient')); // HB-04: a könyvtár a tárolóból jön
     if (cloud) await cloud.attach(ctx);
     await ctx.addInitScript(watcher);
     const errors = [];
@@ -180,6 +179,24 @@ async function main() {
   const M = mark('szam'), info = (l, i) => ({ id: mark('id') + i, diff: mark('diff'), lesson: mark('lesson'), tags: [mark('tag')], kanji: mark('kanji') });
   const sets = { 'saját szavak szöveges mezői': { word: text }, 'szóazonosító, szint, lecke, címke': { word: info } };
   for (const [name, make] of Object.entries(sets)) for (const lang of MODES) check('stored', `${name}, ${lang}`, () => stored(make, [lang]));
+  // HB-04: ami nem olvasható ki a tárból, attól az app nem indul el; a hibaképernyő és a visszaállító lap sem írhatja ki nyersen
+  check('stored', 'sérült tár: a hibaképernyő és a visszaállító lap sem futtatja a tárolt szöveget, és semmit sem ír felül', () => world(async ({ ctx, tab, errors }) => {
+    const out = [], bad = mark('serult');
+    for (const [key, value] of [['lexi_words', bad], ['lexi_words', { japanese: bad }], ['lexi_stats', { japanese: bad }], ['lexi_playlists', { english: bad }], ['lexi_words', { japanese: [bad, null, { id: bad }] }]]) {
+      const p = await tab('recover.html');
+      await p.evaluate(async ([k, v]) => { await localforage.clear(); await localforage.setItem(k, v); if (k !== 'lexi_words') await localforage.setItem('lexi_words', { japanese: [] }); window.runDiagnostic(); }, [key, value]);
+      await p.waitForTimeout(300);
+      out.push(...(await hits(p)).map(h => `visszaállító lap: ${h}`));
+      const page = await ctx.newPage();
+      await page.goto(BASE + 'index.html', { waitUntil: 'load' });
+      const shown = await page.locator('#store-error').waitFor({ timeout: 8000 }).then(() => true, () => false);
+      if (!shown) out.push(`${key}: az app elindult a sérült adattal (${JSON.stringify(value).slice(0, 40)})`);
+      out.push(...(await hits(page)).map(h => `hibaképernyő: ${h}`));
+      if (JSON.stringify(await p.evaluate(k => localforage.getItem(k), key)) !== JSON.stringify(value)) out.push(`${key}: a tárolt adat megváltozott`);
+      await p.close(); await page.close();
+    }
+    return [...out, ...errors];
+  }));
   for (const [group, go] of [['xss', attack], ['stored', stored]]) check(group, 'szöveg a szavak számai és dátumai helyén', () => go({ word: () => ({ stats: { streak: M, totalCorrect: M, totalWrong: M, lastAttempt: M, learnedAt: M, introducedAt: M, practiceLearnedAt: M, srs: { due: day(-1), s: M, d: M, last: M, reps: M, lapses: M } } }) }));
   for (const [group, go] of [['xss', attack], ['stored', stored]]) check(group, 'szöveg a statisztika számai és dátumai helyén', () => go({ stats: () => ({
     totalSessions: M, totalCorrect: M, totalWrong: M, recordStreak: M, dailyGoal: M, reviewBatch: M, reviewStyle: M, streakRestores: M, weekSeen: M, lastStudiedTopic: M, radicalGoal: M,
@@ -318,7 +335,7 @@ async function main() {
     await page.evaluate(async () => { for (const u of ['https://firestore.googleapis.com/v1/projects/p/databases/x/documents/users/u/data/v2_manifest', 'https://identitytoolkit.googleapis.com/v1/accounts:lookup', 'https://translate.googleapis.com/x', './nincs-ilyen.js', './js/main.js?v=0.0.1']) await fetch(u).catch(() => {}); window.showScreen('stats'); });
     await page.waitForTimeout(500);
     const seen = await page.evaluate(async () => { const out = []; for (const name of await caches.keys()) { const c = await caches.open(name); for (const r of await c.keys()) { const res = await c.match(r); out.push({ name, url: r.url, status: res.status, secret: /\.(js|json|html)(\?|$)/.test(r.url) ? /TITKOS-/.test(await res.text()) : false }); } } return out; });
-    const okHost = u => u.startsWith(BASE) || /^https:\/\/(cdnjs\.cloudflare\.com|www\.gstatic\.com|fonts\.(googleapis|gstatic)\.com)\//.test(u);
+    const okHost = u => u.startsWith(BASE) || /^https:\/\/(www\.gstatic\.com|fonts\.(googleapis|gstatic)\.com)\//.test(u);
     return [served ? '' : 'a felhőkérés nem történt meg, a próba nem érvényes', seen.length > 100 ? '' : `csak ${seen.length} fájl van a tárban`,
       ...seen.filter(x => !okHost(x.url)).map(x => `idegen hoszt: ${x.url}`), ...seen.filter(x => x.secret).map(x => `felhasználói adat: ${x.url}`), ...seen.filter(x => x.status !== 200).map(x => `hibás válasz tárolva: ${x.url}`),
       ...seen.filter(x => /[?&]v=0\.0\.1/.test(x.url)).map(x => `más verzió: ${x.url}`), ...[...new Set(seen.map(x => x.name))].filter(n => n !== CACHE_NAME && !/^lexilearn-(kanjivg|course)-/.test(n)).map(n => `ismeretlen tár: ${n}`)];

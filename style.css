@@ -5404,6 +5404,31 @@ body.nav-locked { overflow: hidden; }
 .dev-center-body { flex: 1; min-height: 0; }
 .dev-center-body iframe { display: block; width: 100%; height: 100%; border: 0; }
 
+/* HB-04: az indulás hibaképernyője (js/ui/store-error.js): minden fölött, mert alatta nincs betöltött haladás */
+.store-error { position: fixed; inset: 0; z-index: 950; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); color: var(--text); }
+.se-inner {
+  min-height: 100%; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column;
+  padding: calc(20px + var(--safe-t)) 24px calc(24px + var(--safe-b));
+}
+.se-brand { font-family: 'Lora', serif; font-size: 20px; font-weight: 700; color: var(--primary); }
+.se-text { margin: auto 0; padding: 16px 0 24px; }
+.se-text h1 { font-size: 26px; font-weight: 900; line-height: 1.2; text-wrap: balance; }
+.se-text p { margin-top: 12px; font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
+.se-text .se-safe { margin-top: 20px; font-weight: 700; color: var(--text); }
+.se-actions { display: grid; gap: 12px; }
+.se-retry {
+  min-height: 60px; padding: 0 24px; border: none; border-radius: 22px; background: var(--cta); color: var(--cta-ink);
+  font-family: 'Nunito', sans-serif; font-size: 18px; font-weight: 900; cursor: pointer; transition: transform 160ms var(--ease-out), background-color 0.2s;
+}
+.se-retry:active { transform: scale(0.98); }
+@media (hover: hover) { .se-retry:hover { background: var(--cta-h); } }
+.se-actions .btn-quiet { text-decoration: none; }
+@media (min-width: 681px) {
+  .se-inner { justify-content: center; }
+  .se-text { margin: 24px 0 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .se-retry { transition: none; } .se-retry:active { transform: none; } }
+
 /* A választás után a terület kezdőoldala finoman úszik be */
 @keyframes navEnter { from { opacity: 0; transform: translateY(8px); } }
 .screen.nav-enter { animation: navEnter 280ms var(--ease-out); }

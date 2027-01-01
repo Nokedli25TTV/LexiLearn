@@ -312,6 +312,13 @@ Csoportosított lista, 62px-es sorok: kerek pipa, szó (17px, kanji 24px) + jele
 - Gyakorlás közben a "Tovább" (hibás válasz után) a képernyő aljára rögzül: teljes szélesség, 56px, korall.
 - A kör vége képernyő gombjai és a modálok műveletei mobilon a lap aljára ragadnak (sticky), így kis kijelzőn sem kerülnek a képernyő alá. A modálok mobilon is lebegnek (V13.62): 10px rés körben, minden sarok 28px-es, a hüvelykujj közelében a biztonsági sáv fölött; megjelenéskor 18px-et emelkednek és beúsznak (280 ms), csökkentett mozgásnál csak áttűnnek. A képernyő aljából kinövő lap a felhasználónak nem tetszett.
 
+### Indulási hibaképernyő (HB-04)
+Ha a mentett haladás nem olvasható be, az app nem indul el. Ez az egyetlen képernyő, amely az egész appot letakarja (`.store-error`, a többi rész inert); ablak vagy értesítő itt nem elég, mert alatta nincs betöltött haladás.
+- **Elrendezés:** az oldal hátterén, 480px-es oszlop. Felül a név (Lora 700, 20px, egyszínű), középen a cím (Nunito 900, 26px) és két vagy három rövid bekezdés (16px, 600, másodlagos szín), alul a gombok a hüvelykujj alatt. 681px-től a szöveg és a gomb együtt középen áll. Ikon, piros szín és rajz nincs: a hiba nem a tanulóé.
+- **Szöveg:** mi történt és mit tehetsz, utána kiemelve (700, elsődleges szín), hogy semmi sem törlődött, végül, hogy a böngésző adatait ne töröld. Műszaki kifejezés (IndexedDB, könyvtár) nincs benne.
+- **Gombok:** egyetlen korall fő gomb, „Újrapróbálom” (60px, 22px lekerekítés), ez kapja a fókuszt. Olvasási hibánál alatta csendes hivatkozás: „Mentett adatok ellenőrzése” (`recover.html`).
+- **Lassú betöltés:** 10 mp után ugyanez a képernyő várakozást kér, és magától eltűnik, amint a haladás megérkezett.
+
 ### Kör vége (V13.8)
 A tanulás / ismétlés vége képernyők családja, közös komponensekből, egyedi stílus nélkül:
 - **Cím és alcím:** Nunito 900, 26px ("1. kör vége", "Hibátlan kör"), alatta egy mondat 15px-en ("Stabil tudás.").

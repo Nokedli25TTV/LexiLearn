@@ -264,7 +264,10 @@ async function replaceLocal(data) {
     const rev = { ...(await readRev()) }, token = uid();
     const kinds = KINDS.filter(k => data[k]);
     kinds.forEach(k => { rev[k] = token; });
-    await Promise.all([localforage.setItem(slotKey(REV_KEY), rev), ...kinds.map(k => localforage.setItem(slotKey(DATA_KEY[k]), withoutMark(data[k])))]);
+    const write = k => localforage.setItem(slotKey(DATA_KEY[k]), withoutMark(data[k]));
+    await Promise.all([localforage.setItem(slotKey(REV_KEY), rev), ...kinds.filter(k => k !== 'words').map(write)]);
+    // HB-04: a szavak utoljára: a meglétük jelzi egy régi mentés kész átalakítását (storage.js)
+    if (data.words) await write('words');
   });
   announce();
 }

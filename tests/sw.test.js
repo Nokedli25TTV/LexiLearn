@@ -52,12 +52,14 @@ it('a kiejtés hangját és a külső kéréseket a service worker nem veszi át
   expect(handled(`${app}js/main.js`, { range: true })).toBe(false);
   expect(handled(`${app}js/main.js`)).toBe(true);
   expect(handled(`${app}index.html`, { destination: 'document', mode: 'navigate' })).toBe(true);
-  expect(handled('https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js')).toBe(true);
+  // HB-04: a tárolást végző könyvtár az app saját fájlja, a cdnjs-hez már nincs közünk
+  expect(handled(`${app}vendor/localforage-1.10.0.min.js`)).toBe(true);
+  expect(handled('https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js')).toBe(false);
   expect(handled('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js')).toBe(true);
 });
 
-// V13.167: a telepítés a külső fájlt (localforage) CORS-kéréssel tölti a cache-be. A korábbi no-cors kérés átlátszatlan
-// (0-s állapotú) választ adott, amit a cache.add() mindig elutasít: a tároló így sosem került a cache-be, és offline csak
+// V13.167: a telepítés a külső fájlt CORS-kéréssel tölti a cache-be. A korábbi no-cors kérés átlátszatlan
+// (0-s állapotú) választ adott, amit a cache.add() mindig elutasít: a fájl így sosem került a cache-be, és offline csak
 // a böngésző saját gyorsítótára adhatta (a valódi böngészős ellenőrzés: tools/offline-check.mjs).
 it('a telepítés a külső fájlt CORS-kéréssel teszi a cache-be, a helyieket a böngésző gyorsítótárát megkerülve', async () => {
   const vm = await import('node:vm');
@@ -82,7 +84,6 @@ it('a telepítés a külső fájlt CORS-kéréssel teszi a cache-be, a helyieket
   await installing;
   // V13.178: a Firebase SDK is (a firebase-sync.js importjai), ugyanúgy CORS-szal: újratöltés nélkül is offline elérhető
   expect(added.map(r => [r.url, r.mode, r.credentials])).toEqual([
-    ['https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js', 'cors', 'omit'],
     ['https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js', 'cors', 'omit'],
     ['https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js', 'cors', 'omit'],
     ['https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js', 'cors', 'omit']
