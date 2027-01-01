@@ -1,5 +1,34 @@
 # LexiLearn: kiadási jegyzetek
 
+## V13.180.1 (kiadásra előkészítve: 2027-01-01)
+
+Javító kiadás, egyetlen hibajavítással: az app a mentett haladás nélkül többé nem indul el. Új funkció nincs benne.
+
+### A tanulóknak
+
+- **A haladásod biztonságban marad, ha a tárhely hibázik:** ha az app nem tudja beolvasni a mentett adataidat, nem indul el üresen, hanem megmondja, mi
+  történt, és újra lehet próbálni. Korábban ilyenkor üres haladás látszott, és egy ritka hibánál ez a jó adat helyére is kerülhetett.
+- **A haladásod változatlan:** a szavaid, az ismétléseid, a konzisztenciád és a statisztikáid ugyanazok maradnak. Az app magától frissül.
+- **Javaslat frissítés előtt:** tölts le egy biztonsági mentést minden eszközödön (Profil, Adatok, Biztonsági mentés, Mentés letöltése).
+- **Ha mégis a hibaképernyőt látod:** koppints az Újrapróbálom gombra. A böngésző adatait ne töröld, és az appot ne telepítsd újra.
+
+### Technikai részletek (HB-04)
+
+- **Hiba:** a `loadState` elnyelte az olvasás hibáját, és az app az alapszókinccsel, haladás nélkül indult. Ha a tár közben írható maradt, a következő mentés a
+  jó adat helyére írt. Mérve a V13.180-on, teszt-felhővel: egyetlen elbukott olvasás (`lexi_settings`) után a 40 tanult szóból helyben és a felhőben is 0
+  maradt.
+- **Saját könyvtár:** a localForage 1.10.0 a `vendor/` mappából jön, nem a cdnjs-ről. Bájtra ugyanaz a fájl, mint eddig, a tár helye és formátuma nem változik.
+- **Ellenőrzés az első olvasás előtt:** `js/core/store-check.js`. Hibánál hibaképernyő jön (`js/ui/store-error.js`), és semmi sem írható: sem helyi mentés, sem
+  fiókváltás, sem szinkron.
+- **Szinkron:** ha az egyeztetés helyi adata nem olvasható, a kör elbukik, és később újrapróbálkozik. Korábban üres alappal fésült össze.
+- **Régi mentésformátumok:** az átalakítás a szavakat írja utoljára, a régi példányt csak a végén törli. Megszakadás után elölről kezdhető.
+- **Visszaállító lap:** ugyanezzel az ellenőrzéssel dolgozik. Hibás tárnál nem ír üres állapotot, és letiltja a letöltést és a visszaállítást.
+- **Adatok:** a tárolt és a felhőbe írt adatok formátuma nem változott, átalakítás nem fut. A V13.180-ra adatvesztés nélkül vissza lehet állni, a két verzió
+  mentésfájljai egymásban is visszatölthetők.
+- **Nem változott:** az ismétlés ütemezése (FSRS), a napi keretek, a tananyag, a fejlesztői központ és a Firestore szabálya.
+- **Korlát:** ha a tár tartósan sérült, az app azon a böngészőn nem indul el. A kiút egy mentésfájl a visszaállító lapon, vagy egy másik eszköz a felhőből.
+- **Nem ellenőrzött:** valódi Firebase-szel és valódi telefonon. A próbák helyben futó appal, valódi böngésző-tárhellyel és teszt-felhővel történtek.
+
 ## V13.180 (kiadásra előkészítve: 2026-12-27)
 
 A fejlesztői központ három új oldala. A tanulói alkalmazásban csak a verziószám változik.
