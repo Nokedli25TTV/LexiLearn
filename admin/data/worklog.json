@@ -449,7 +449,8 @@
       "Mérés az éles kódon: a beállítások egyetlen olvasási hibája után 40 szó haladása veszett el helyben és a felhőben is. A jelölt ugyanitt hibaképernyőt ad, és semmit sem ír.",
       "A teljes ellenőrzés egy lépése elbukott, mert az éles ágon a kontrasztmérő a próba egy másik részében volt. Áthelyezve, a csoport 7 / 7.",
       "A frissítés, a visszaállás, a mentésfájlok és a régi formátumok próbája minden lépésben betűre azonos haladást adott.",
-      "Elkészült a valódi Firebase-próba forgatókönyve két tesztfiókra; a várt számok teszt-felhővel mért értékek."
+      "Elkészült a valódi Firebase-próba forgatókönyve két tesztfiókra; a várt számok teszt-felhővel mért értékek.",
+      "A jelölt teljes CI-je elsőre zöld, a kiadási őr rendben. A munka itt megállt: a main léptetése külön jóváhagyásra vár."
     ]
   },
   {

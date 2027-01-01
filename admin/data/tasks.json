@@ -3658,7 +3658,7 @@
       },
       {
         "title": "Teljes CI a release/v13.180.1 ágon",
-        "done": false
+        "done": true
       },
       {
         "title": "Valódi Firebase-próba két tesztfiókkal",
@@ -3728,6 +3728,12 @@
         "date": "2027-01-01",
         "name": "A valódi Firebase-próba forgatókönyvének főpróbája teszt-felhővel, két böngészőprofillal",
         "result": "minden lépés a várt értéket adta"
+      },
+      {
+        "source": "kezi",
+        "date": "2027-01-01",
+        "name": "GitHub CI a dff0aa4 jelölten, release/v13.180.1 (53177338225)",
+        "result": "mindhárom feladat elsőre sikeres; 1753 egységteszt, 215 böngészős, 72 offline, 44 biztonsági és 51 szabálypróba"
       }
     ],
     "docs": [
