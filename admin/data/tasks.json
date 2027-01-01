@@ -1645,7 +1645,7 @@
       "docs/hibajegyek/HB-04-mentokonyvtar-nelkul-indulo-app.md"
     ],
     "limits": [
-      "Csak a felvétele jóváhagyott, a javítás nem kezdődött el.",
+      "A javítás jóváhagyva a fejlesztői ágra; kiadása nincs engedélyezve.",
       "Nem bejelentkezett tanulóval és valódi Firebase-szel nincs kipróbálva."
     ]
   },

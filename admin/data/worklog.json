@@ -417,7 +417,8 @@
     "date": "2027-01-01",
     "task": "HB-04",
     "summary": [
-      "Külön, későbbi feladatként felvéve: a LocalForage letöltésének hibája, hat elfogadási feltétellel. Javítás még nem indult."
+      "Külön, későbbi feladatként felvéve: a LocalForage letöltésének hibája, hat elfogadási feltétellel. Javítás még nem indult.",
+      "A javítás jóváhagyva a fejlesztői ágra; kiadása nincs engedélyezve."
     ]
   },
   {
@@ -429,7 +430,8 @@
       "A gépi ellenőrző ismeri az öt hallástípust: 31 elrontott kérdésből és 26 elrontott hanganyagból mindet jelzi.",
       "Kulcs nélkül újra megoldva 28 / 28. Egy kétértelmű válasz és egy, a hivatalos mintára túlságosan hasonlító részlet kicserélve.",
       "A forma és a hossz a hivatalos 2018-as szövegkönyvhöz mérve, a kétes olvasatok listája a jegyzőkönyvben.",
-      "A feladat lezárva: a teljes helyi ellenőrzés és a CI zöld."
+      "A feladat lezárva: a teljes helyi ellenőrzés és a CI zöld.",
+      "A Roadmap egyeztetve: minden állapot a tervnek felel meg, és a tizenegy mérföldkő készültsége a lezárt feladatokból számolódik."
     ]
   }
 ]
