@@ -3634,7 +3634,7 @@
     ],
     "title": "Kiadás: az olvashatatlan haladás javítása (HB-04), V13.180.1",
     "why": "Az éles appban egy olvasási hiba után a haladás helyben és a felhőben is elveszhet.",
-    "status": "folyamatban",
+    "status": "kesz",
     "priority": "magas",
     "release": "csak-leiras",
     "milestone": null,
@@ -3642,7 +3642,7 @@
       "HB-04"
     ],
     "opened": "2027-01-01",
-    "closed": null,
+    "closed": "2027-01-01",
     "subtasks": [
       {
         "title": "A javítás átültetése a 0d7182c-re, minden eltérés leírva",
@@ -3670,7 +3670,7 @@
       },
       {
         "title": "Az éles app ellenőrzése és a main CI-je",
-        "done": false
+        "done": true
       }
     ],
     "commits": [
@@ -3750,6 +3750,18 @@
         "date": "2027-01-01",
         "name": "Az éles cím gépi ellenőrzése a léptetés után, belépés nélkül",
         "result": "175 kiszolgált appfájl bájtra azonos a jelölttel; V13.180.1; mentés visszatöltése, újratöltés, hálózat nélküli indulás és szándékos tárolóhiba után a haladás azonos; spanyol, pilot és nyilvántartás nincs kint"
+      },
+      {
+        "source": "kezi",
+        "date": "2027-01-01",
+        "name": "GitHub CI a main ágon, dff0aa4 (53199669941)",
+        "result": "mindhárom feladat elsőre sikeres; 1753 egységteszt, 215 böngészős, 72 offline, 44 biztonsági és 51 szabálypróba"
+      },
+      {
+        "source": "kezi",
+        "date": "2027-01-01",
+        "name": "A felhasználó visszajelzése az éles verzió kiadása után",
+        "result": "„minden jó”"
       }
     ],
     "docs": [
@@ -3757,8 +3769,8 @@
       "docs/hibajegyek/HB-04-firebase-proba.md"
     ],
     "limits": [
-      "Az éles app belépve és valódi telefonon még nincs kipróbálva; a felhasználó ellenőrzi.",
-      "A main ág CI-je a léptetés után fut."
+      "Az éles app belépett, telefonos ellenőrzéséről a felhasználó rövid visszajelzése van meg, soronkénti jegyzőkönyv nincs.",
+      "A kiadási őr a beírt jóváhagyást fogadja el; azt nem tudja megállapítani, hogy ki írta be."
     ]
   },
   {

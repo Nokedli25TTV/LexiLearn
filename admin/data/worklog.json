@@ -453,7 +453,8 @@
       "A jelölt teljes CI-je elsőre zöld, a kiadási őr rendben. A munka itt megállt: a main léptetése külön jóváhagyásra vár.",
       "A valódi Firebase-próba két tesztfiókkal mind a 30 sorban a várt értéket adta, a tárolóhibáknál és a visszaállásnál is. A main léptetése jóváhagyásra vár.",
       "A felhasználó 2027-01-01-én jóváhagyta a V13.180.1 élesítését a dff0aa4 commitra. A jóváhagyás a releases.json-ban rögzítve; a main léptetése még nem történt meg.",
-      "A main a jóváhagyott dff0aa4 commitra lépett, előretekeréssel; a V13.180.1 éles, a kiszolgált fájlok bájtra azonosak a jelölttel."
+      "A main a jóváhagyott dff0aa4 commitra lépett, előretekeréssel; a V13.180.1 éles, a kiszolgált fájlok bájtra azonosak a jelölttel.",
+      "A main CI-je a dff0aa4 commiton elsőre teljesen zöld, a kiadás lezárva. A visszaállási pont a 0d7182c."
     ]
   },
   {
