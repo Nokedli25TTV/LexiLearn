@@ -439,5 +439,24 @@
       "A feladat lezárva: a teljes helyi ellenőrzés és a CI zöld.",
       "A Roadmap egyeztetve: minden állapot a tervnek felel meg, és a tizenegy mérföldkő készültsége a lezárt feladatokból számolódik."
     ]
+  },
+  {
+    "date": "2027-01-01",
+    "task": "LL-060",
+    "summary": [
+      "Az előkészítés jóváhagyva: release/v13.180.1 ág az éles 0d7182c-ből. Élesítés nincs engedélyezve, a main változatlan.",
+      "A HB-04 javítása az éles kód szerkezetére átültetve, a spanyol adatcsoport nélkül; minden eltérés a hibajegyben van felsorolva.",
+      "Mérés az éles kódon: a beállítások egyetlen olvasási hibája után 40 szó haladása veszett el helyben és a felhőben is. A jelölt ugyanitt hibaképernyőt ad, és semmit sem ír.",
+      "A teljes ellenőrzés egy lépése elbukott, mert az éles ágon a kontrasztmérő a próba egy másik részében volt. Áthelyezve, a csoport 7 / 7.",
+      "A frissítés, a visszaállás, a mentésfájlok és a régi formátumok próbája minden lépésben betűre azonos haladást adott.",
+      "Elkészült a valódi Firebase-próba forgatókönyve két tesztfiókra; a várt számok teszt-felhővel mért értékek."
+    ]
+  },
+  {
+    "date": "2027-01-01",
+    "task": "LL-061",
+    "summary": [
+      "Helyi kiszolgáló a valódi Firebase-próbához: egyszeri tárolóhiba, próbamentések, és a tárolt haladás számai ujjlenyomattal."
+    ]
   }
 ]

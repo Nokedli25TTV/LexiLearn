@@ -1691,10 +1691,11 @@
       }
     ],
     "docs": [
-      "docs/hibajegyek/HB-04-mentokonyvtar-nelkul-indulo-app.md"
+      "docs/hibajegyek/HB-04-mentokonyvtar-nelkul-indulo-app.md",
+      "docs/hibajegyek/HB-04-firebase-proba.md"
     ],
     "limits": [
-      "A javítás a fejlesztői ágon van; kiadása nincs engedélyezve, az éles appban a hiba még megvan.",
+      "A javítás a fejlesztői ágon és a release/v13.180.1 jelöltjén van; élesítése nincs engedélyezve, az éles appban a hiba még megvan (LL-060).",
       "A szinkron teszt-felhővel van ellenőrizve, valódi Firebase-szel és valódi fiókkal nincs.",
       "Ha a tár tartósan sérült, az app azon a böngészőn nem indul el; a kiút a visszaállító lap mentésfájlból, vagy másik eszköz a felhőből.",
       "A használat közben betelő tárhely jelzése nem része a feladatnak."
@@ -3621,6 +3622,177 @@
     ],
     "limits": [
       "Fejlesztési engedélyt nem ad egyik blokkra sem."
+    ]
+  },
+  {
+    "id": "LL-060",
+    "type": "kiadas",
+    "project": "kozos",
+    "affects": [
+      "japan",
+      "angol"
+    ],
+    "title": "Kiadás: az olvashatatlan haladás javítása (HB-04), V13.180.1",
+    "why": "Az éles appban egy olvasási hiba után a haladás helyben és a felhőben is elveszhet.",
+    "status": "folyamatban",
+    "priority": "magas",
+    "release": "csak-leiras",
+    "milestone": null,
+    "dependsOn": [
+      "HB-04"
+    ],
+    "opened": "2027-01-01",
+    "closed": null,
+    "subtasks": [
+      {
+        "title": "A javítás átültetése a 0d7182c-re, minden eltérés leírva",
+        "done": true
+      },
+      {
+        "title": "A hiba bizonyítása az érintetlen éles kódon",
+        "done": true
+      },
+      {
+        "title": "Teljes helyi ellenőrzés, frissítés, visszaállás és mentésfájlok",
+        "done": true
+      },
+      {
+        "title": "Teljes CI a release/v13.180.1 ágon",
+        "done": false
+      },
+      {
+        "title": "Valódi Firebase-próba két tesztfiókkal",
+        "done": false
+      },
+      {
+        "title": "A main előretekerése a jelöltre, külön jóváhagyással",
+        "done": false
+      },
+      {
+        "title": "Az éles app ellenőrzése és a main CI-je",
+        "done": false
+      }
+    ],
+    "commits": [],
+    "tests": [
+      {
+        "source": "helyi",
+        "date": "2027-01-01",
+        "name": "A dff0aa4 jelölt teljes ellenőrzése (az egységtesztek a commit tiszta példányán, a böngészős próba öt részben)",
+        "vitest": [
+          1753,
+          0,
+          0
+        ],
+        "browser": [
+          215,
+          0,
+          0
+        ],
+        "offline": [
+          72,
+          0,
+          0
+        ],
+        "security": [
+          44,
+          0,
+          0
+        ],
+        "rules": [
+          51,
+          0,
+          0
+        ]
+      },
+      {
+        "source": "kezi",
+        "date": "2027-01-01",
+        "name": "A 33 új indulási teszt az érintetlen 0d7182c kódon",
+        "result": "29 bukik, a jelöltön mind zöld"
+      },
+      {
+        "source": "kezi",
+        "date": "2027-01-01",
+        "name": "Régi és javított kód hat indulási hibával, valódi böngészőben, teszt-felhővel",
+        "result": "a régi kód egy olvasási hiba után helyben és a felhőben is 40 szó haladását vesztette el; a jelölt egyiknél sem írt"
+      },
+      {
+        "source": "kezi",
+        "date": "2027-01-01",
+        "name": "Frissítés V13.180-ról és visszaállás: vendég, két fiók, megszakadó letöltés, offline, mentésfájlok és régi formátumok",
+        "result": "a tanulási adat minden lépésben betűre azonos"
+      },
+      {
+        "source": "kezi",
+        "date": "2027-01-01",
+        "name": "A valódi Firebase-próba forgatókönyvének főpróbája teszt-felhővel, két böngészőprofillal",
+        "result": "minden lépés a várt értéket adta"
+      }
+    ],
+    "docs": [
+      "docs/hibajegyek/HB-04-mentokonyvtar-nelkul-indulo-app.md",
+      "docs/hibajegyek/HB-04-firebase-proba.md"
+    ],
+    "limits": [
+      "A main ágra tétel külön jóváhagyást igényel; az éles appban a hiba addig megvan.",
+      "Valódi Firebase-szel és telefonon nincs kipróbálva."
+    ]
+  },
+  {
+    "id": "LL-061",
+    "type": "eszkoz",
+    "project": "eszkoz",
+    "affects": [],
+    "title": "Helyi kiszolgáló a tárolóhibák valódi Firebase-próbájához",
+    "why": "A tároló hibáit kézzel nem lehet megbízhatóan előidézni, és a haladás egyezését szemmel nem lehet megállapítani.",
+    "status": "kesz",
+    "priority": "kozepes",
+    "release": "kizart",
+    "milestone": null,
+    "dependsOn": [
+      "HB-04"
+    ],
+    "opened": "2027-01-01",
+    "closed": "2027-01-01",
+    "subtasks": [
+      {
+        "title": "Egyszeri tárolóhiba a cím végén megadott névvel, az app fájljainak módosítása nélkül",
+        "done": true
+      },
+      {
+        "title": "Próbamentések előre ismert számokkal",
+        "done": true
+      },
+      {
+        "title": "A tárolt haladás számai és ujjlenyomata, csak olvasva",
+        "done": true
+      },
+      {
+        "title": "Állandó teszt",
+        "done": true
+      }
+    ],
+    "commits": [],
+    "tests": [
+      {
+        "source": "kezi",
+        "date": "2027-01-01",
+        "name": "tests/store-fault-serve.test.js",
+        "result": "6 / 6"
+      },
+      {
+        "source": "kezi",
+        "date": "2027-01-01",
+        "name": "Végigjátszás a forgatókönyv szerint, teszt-felhővel",
+        "result": "a hat hibából öt hibaképernyőt ad, a szinkron alapjáé magától helyreáll"
+      }
+    ],
+    "docs": [
+      "docs/hibajegyek/HB-04-firebase-proba.md"
+    ],
+    "limits": [
+      "Csak localhoston, próbához. A kiadásba nem kerül."
     ]
   }
 ]

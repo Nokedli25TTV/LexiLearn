@@ -155,6 +155,14 @@
         "HB-04"
       ],
       "scope": "A mentést végző könyvtár hibájának javítása, kizárólag a fejlesztői ágon. Kiadás nincs engedélyezve."
+    },
+    {
+      "date": "2027-01-01",
+      "tasks": [
+        "HB-04",
+        "LL-060"
+      ],
+      "scope": "A release/v13.180.1 ág létrehozása és feltöltése az éles 0d7182c-ből, a HB-04 átültetésével. A main változatlan, a kiadás nincs engedélyezve."
     }
   ],
   "releases": [
@@ -369,6 +377,66 @@
         "problems": [],
         "tasks": [
           "LL-051"
+        ]
+      }
+    },
+    {
+      "id": "V13.180.1",
+      "branch": "release/v13.180.1",
+      "allow": [
+        "japan",
+        "kozos"
+      ],
+      "base": "0d7182c",
+      "candidate": "dff0aa4",
+      "candidateNote": "A HB-04 javítása az éles kódra átültetve. Eddig csak az előkészítés van jóváhagyva.",
+      "ported": {
+        "f4ff980": "4b9d120"
+      },
+      "own": [
+        "dff0aa4"
+      ],
+      "exceptions": {
+        "files": [
+          "admin/index.html",
+          "admin/css/dashboard.css",
+          "admin/js/charts.js",
+          "admin/js/dashboard.js",
+          "admin/js/derive.js",
+          "admin/js/dom.js",
+          "admin/js/gate.js",
+          "admin/js/overview.js",
+          "admin/js/parts.js",
+          "admin/js/releases.js",
+          "admin/js/roadmap.js",
+          "admin/js/statistics.js",
+          "admin/js/stats.js",
+          "admin/js/tasks.js",
+          "admin/js/tech.js",
+          "admin/js/theme.js",
+          "admin/js/worklog.js",
+          "js/app/dev-panel.js",
+          "index.html",
+          "sw.js",
+          "firebase-sync.js",
+          "js/features/profile.js"
+        ],
+        "words": [
+          "fejlesztői központ"
+        ],
+        "reason": "A telefonról megnyitható központ (LL-048, LL-051) felületének kódja. A nyilvántartás adata és az eszközök nem."
+      },
+      "approval": null,
+      "started": null,
+      "rollback": "0d7182c",
+      "guard": {
+        "at": "2027-01-01T18:03:54.819Z",
+        "candidate": "dff0aa4",
+        "commits": 2,
+        "ok": true,
+        "problems": [],
+        "tasks": [
+          "HB-04"
         ]
       }
     }
