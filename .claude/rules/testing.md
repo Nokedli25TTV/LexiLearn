@@ -26,7 +26,7 @@ Mit őriznek az egyes tesztek: `docs/FEJLESZTES.md` → „Tesztek”; a böngé
 
 - Munka közben az érintett tesztek, a feltöltés előtt a teljes készlet: `npm run check`, `check:browser`, `check:offline`, `check:security`, `check:rules`.
   Az egymástól független részek mehetnek párhuzamosan, de két teljes böngészős futás egyszerre nem, mert a lassú gép időtúllépést okoz.
-- Zárt hálózaton: `LOCALFORAGE=<localforage.min.js helye>`. Képek: `SHOTS=<mappa>`.
+- Képek: `SHOTS=<mappa>`. A cdnjs-t a próbák letiltják: az app onnan semmit sem kérhet.
 - A `check:browser` csoportjai (`ONLY=`) a `tools/browser-check.mjs` fejlécében vannak felsorolva.
 - **CI** (`.github/workflows/check.yml`): három feladat minden pushra. Új push ugyanarra az ágra megszakítja a futót; a megszakított futás nem hiba,
   de nem is siker. Időtúllépésnél előbb meg kell nézni, hogy a gép volt-e lassú, és csak azután újrafuttatni.
@@ -34,4 +34,5 @@ Mit őriznek az egyes tesztek: `docs/FEJLESZTES.md` → „Tesztek”; a böngé
 ## Csomagok
 
 Csak legalább két hete megjelent változat kerülhet be, a lockfile-t npm 11 írja, utána `npm ci` és a teljes készlet; a pontos parancsok:
-`docs/FEJLESZTES.md` → „Ellenőrzés”. Az app futásidejű függősége csak a CDN-ről jövő localforage és Firebase SDK.
+`docs/FEJLESZTES.md` → „Ellenőrzés”. Az app futásidejű függősége csak a saját localforage (`vendor/`, kézzel nem
+módosítható) és a CDN-ről jövő Firebase SDK.

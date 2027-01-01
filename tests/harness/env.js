@@ -15,6 +15,12 @@ export const ENV_SETUP_CODE = `
       setItem: async (k, v) => { store.set(k, clone(v)); return v; },
       removeItem: async k => { store.delete(k); },
       clear: async () => store.clear(),
+      keys: async () => [...store.keys()],
+      // HB-04: az app indulás előtt megnézi, hogy a könyvtár valóban az IndexedDB-vel dolgozik-e (js/core/store-check.js)
+      INDEXEDDB: 'asyncStorage',
+      ready: async () => {},
+      driver: () => 'asyncStorage',
+      supports: () => true,
       __dump: () => Object.fromEntries(store)
     };
     window.speechSynthesis = { speak() {}, cancel() {}, getVoices: () => [], speaking: false, onvoiceschanged: null };

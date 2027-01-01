@@ -89,7 +89,8 @@ async function settleAccount(user, { restored = false } = {}) {
   dropGuestQuestion(); // egy korábbi belépés kérdése már nem érvényes
   await appLoaded;
   listen();
-  await openExtraGroups(await readProfiles().catch(() => null)); // egy másik ablakban azóta kezdett nyelv is
+  // egy másik ablakban azóta kezdett nyelv is; ha most nem olvasható be, zárva marad: nem szinkronizál, és nem ír
+  await openExtraGroups(await readProfiles().catch(() => null)).catch(err => console.warn('[LexiLearn] Betöltési hiba:', err));
   await Promise.all(openGroupNames().map(name => stores[name].refreshLocal()));
   if (mine !== turn) return no;
   const load = async () => (await readProfiles()) || firstRecord(user, restored);

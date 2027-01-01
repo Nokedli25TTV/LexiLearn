@@ -142,7 +142,8 @@ Források: [reCAPTCHA Enterprise szolgáltató](https://firebase.google.com/docs
 Ezekre nem készült sikeres támadás, ezért nem változtak. Külön döntés kérdése, hogy kellenek-e.
 
 - Nincs Content Security Policy. A sok inline `onclick` miatt ma csak gyenge szabály férne be.
-- A cdnjs-ről jövő localforage szkriptnek nincs `integrity` ellenőrző összege, így a hoszt épségében bízunk.
+
+Azóta megoldva: a localforage nem a cdnjs-ről jön, hanem saját példány a tárolóban (HB-04). Az ellenőrző összegét a `tests/vendor.test.js` rögzíti.
 
 ## Új funkciónál
 

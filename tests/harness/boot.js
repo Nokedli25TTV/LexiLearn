@@ -27,8 +27,11 @@ function listModules(dir) {
  * függvényeivel épülnek fel (tools/build-reading.mjs), az olvasmányok indexének végére kerülnek, a JSON-juk a
  * memóriából jön. Így a felület a valódi tartalom (reading-src/) érintése nélkül próbálható ki.
  * before(win): az adatok betöltése után, az app indulása előtt fut (pl. egy korábban elmentett állapot a tárba).
+ * HB-04: mayFail: az indulás szándékosan elbukhat (hibás tár): ekkor a hibaképernyő megjelenéséig vár (started: false).
+ * beforeStart(api): a modulok betöltése után, az indulás (js/main.js) előtt. Ugyanabban a tesztfájlban egy vi.resetModules()
+ * után az app újra indítható, mint egy újratöltésnél; az adatszkriptek ilyenkor már bent vannak.
  */
-export async function bootApp({ seed = 1, readingFixtures = null, before = null } = {}) {
+export async function bootApp({ seed = 1, readingFixtures = null, before = null, beforeStart = null, mayFail = false } = {}) {
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(new Date(FIXED_NOW));
 
@@ -53,7 +56,7 @@ export async function bootApp({ seed = 1, readingFixtures = null, before = null 
       get length() { return mem.size; } } });
   }
   if (typeof globalThis.requestAnimationFrame !== 'function') globalThis.requestAnimationFrame = cb => setTimeout(cb, 16);
-  for (const f of DATA_FILES) vm.runInThisContext(read(f), { filename: f });
+  if (!window.LEXI_DATA) for (const f of DATA_FILES) vm.runInThisContext(read(f), { filename: f });
   // V13.178: a próbaszövegek az index végére (hibás próbaszöveg esetén az indítás hibát dob)
   const fixtureTexts = new Map();
   if (readingFixtures) {
@@ -83,7 +86,15 @@ export async function bootApp({ seed = 1, readingFixtures = null, before = null 
   const modules = listModules('js').filter(f => f !== 'js/main.js');
   const api = {};
   for (const f of modules) Object.assign(api, await import(/* @vite-ignore */ pathToFileURL(abs(f)).href));
+  if (beforeStart) await beforeStart(api);
   await import(/* @vite-ignore */ pathToFileURL(abs('js/main.js')).href);
-  await api.appLoaded; // a betöltés végéig várunk, ne a mikrofeladatok számán múljon, hogy kész-e a Kezdőlap
-  return { api, reseed, win: window };
+  // a betöltés végéig várunk, ne a mikrofeladatok számán múljon, hogy kész-e a Kezdőlap
+  let started = true;
+  if (mayFail) {
+    started = await new Promise(ok => {
+      const timer = setInterval(() => { if (document.getElementById('store-error')) { clearInterval(timer); ok(false); } }, 20);
+      api.appLoaded.then(() => { clearInterval(timer); ok(true); });
+    });
+  } else await api.appLoaded;
+  return { api, reseed, win: window, started };
 }

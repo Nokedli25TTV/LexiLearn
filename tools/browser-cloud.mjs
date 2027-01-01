@@ -16,7 +16,9 @@ const SDK = {
     const read = () => { const v = localStorage.getItem(KEY); return v === null ? { uid: 'proba', email: 'proba@example.com' } : JSON.parse(v); };
     let user = read();
     const auth = window.__auth = { get currentUser() { return user; } };
-    const set = next => { user = next; cbs.forEach(cb => setTimeout(() => cb(user), 0)); };
+    // Az értesítés még ugyanabban a lépésben megy ki, mint a fiók váltása: a kettő közé így nem eshet a régi fiók figyelőjének lekérdezése.
+    // Amelyik figyelőt az app nem állítja le, annak a következő kérését a cloud.denied továbbra is számolja.
+    const set = next => { user = next; cbs.forEach(cb => queueMicrotask(() => cb(user))); };
     window.addEventListener('storage', e => { if (e.key === KEY) set(read()); });
     export const getAuth = () => auth; export class GoogleAuthProvider { params = {}; setCustomParameters(p) { this.params = p; return this; } }
     export async function signInWithPopup(a, provider) { const only = JSON.parse(localStorage.getItem('proba_google') || 'null'), next = only && provider?.params?.prompt !== 'select_account' ? only : window.__nextUser; if (!next) throw new Error('próba'); localStorage.setItem(KEY, JSON.stringify(next)); set(next); return { user: next }; }

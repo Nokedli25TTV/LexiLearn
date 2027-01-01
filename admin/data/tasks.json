@@ -1601,8 +1601,8 @@
       "spanyol"
     ],
     "title": "A mentést végző könyvtár nélkül az app üres haladással indul",
-    "why": "Ha a LocalForage nem töltődik le, az akkori gyakorlás elvész, és az üzenet félrevezető.",
-    "status": "tervezett",
+    "why": "Ha a LocalForage vagy a tár nem érhető el, az app üres haladással indul: az akkori gyakorlás elvész, és a tár egyes hibáinál a korábbi haladás is sérülhet.",
+    "status": "folyamatban",
     "priority": "kozepes",
     "release": "kiadhato",
     "milestone": null,
@@ -1612,27 +1612,27 @@
     "subtasks": [
       {
         "title": "Bukó tesztek: hiányzó könyvtár, hálózati hiba, offline indulás",
-        "done": false
+        "done": true
       },
       {
         "title": "Saját, verziózott LocalForage-példány CDN nélkül, a recover.html-ben is",
-        "done": false
+        "done": true
       },
       {
         "title": "Sikertelen betöltéskor nem indul el üres haladással",
-        "done": false
+        "done": true
       },
       {
         "title": "Egyértelmű hibaüzenet és újrapróbálkozás",
-        "done": false
+        "done": true
       },
       {
         "title": "A szinkron érvénytelen helyi állapotból nem ír",
-        "done": false
+        "done": true
       },
       {
         "title": "A meglévő tanulói adatok megőrzésének ellenőrzése",
-        "done": false
+        "done": true
       },
       {
         "title": "Offline és hálózati hibás állandó tesztek, teljes ellenőrzés",
@@ -1640,13 +1640,58 @@
       }
     ],
     "commits": [],
-    "tests": [],
+    "tests": [
+      {
+        "source": "helyi",
+        "date": "2027-01-01",
+        "name": "Teljes ellenőrzés a feltöltés előtt (a teszt-felhőt használó csoportok a csonk javítása után újrafuttatva)",
+        "vitest": [
+          2483,
+          0,
+          0
+        ],
+        "browser": [
+          229,
+          0,
+          0
+        ],
+        "offline": [
+          75,
+          0,
+          0
+        ],
+        "security": [
+          44,
+          0,
+          0
+        ],
+        "rules": [
+          57,
+          0,
+          0
+        ]
+      },
+      {
+        "source": "kezi",
+        "date": "2027-01-01",
+        "name": "A 33 új indulási teszt a javítás nélküli kódon",
+        "result": "29 bukik, a javítással mind zöld"
+      },
+      {
+        "source": "kezi",
+        "date": "2027-01-01",
+        "name": "Frissítés az éles V13.180-ról és vissza, valódi böngészőben, cdnjs nélkül",
+        "result": "40 szó, 1020 jó válasz, 7 csillag, angol haladás, saját lista és napi napló hiánytalan; offline is"
+      }
+    ],
     "docs": [
       "docs/hibajegyek/HB-04-mentokonyvtar-nelkul-indulo-app.md"
     ],
     "limits": [
-      "A javítás jóváhagyva a fejlesztői ágra; kiadása nincs engedélyezve.",
-      "Nem bejelentkezett tanulóval és valódi Firebase-szel nincs kipróbálva."
+      "A javítás a fejlesztői ágon van; kiadása nincs engedélyezve, az éles appban a hiba még megvan.",
+      "A szinkron teszt-felhővel van ellenőrizve, valódi Firebase-szel és valódi fiókkal nincs.",
+      "Ha a tár tartósan sérült, az app azon a böngészőn nem indul el; a kiút a visszaállító lap mentésfájlból, vagy másik eszköz a felhőből.",
+      "A használat közben betelő tárhely jelzése nem része a feladatnak."
     ]
   },
   {

@@ -16,6 +16,7 @@ import { applyTheme } from '../ui/theme.js';
 import { renderStats } from '../stats/view.js';
 import { markFresh, readLocal, replaceLocal, snapshotOf, stores, withLock } from './local-store.js';
 import { currentSlot, isGuestSlot, markLoaded, moveRuns, openProfile, readProfiles, slotKey, writeProfiles } from './profile.js';
+import { checkShape, openStore, reading } from './store-check.js';
 
 // Az angol, japán, kandzsi és radikál mód közös adatcsoportja: ez minden megnyitáskor betöltődik, és a régi formátumok
 // átalakítása csak erre vonatkozik. A többi csoport (ma a spanyol) külön töltődik és külön mentődik (openGroup).
@@ -271,13 +272,17 @@ const _buildSaveObjects = () => ({ words: snapshotOf('words'), stats: snapshotOf
 // V13.178: a mentés a local-store.js-é: egy másik ablak közben mentett haladását nem írja felül
 // Mindig egy adatcsoportot mentenek: alapból a nyitott módét
 const openGroupName = () => groupOfMode(currentMode);
-const pushAfter = async (kind, name = openGroupName()) => { await stores[name].saveLocal(kind); if (window.LexiFirebase) window.LexiFirebase.triggerPush(name); };
+// HB-04: amíg a mentett haladás nincs beolvasva, a memóriában nem az van: semmi sem írható ki. Hibás indulás után sosem igaz.
+let loaded = false;
+const canSave = name => loaded || (name !== 'core' && openGroups.has(name));
+const pushAfter = async (kind, name = openGroupName()) => { if (!canSave(name)) return; await stores[name].saveLocal(kind); if (window.LexiFirebase) window.LexiFirebase.triggerPush(name); };
 const saveWords = name => pushAfter('words', name);
 const saveStats = name => pushAfter('stats', name);
 const savePlaylists = name => pushAfter('playlists', name);
 // Ami a tanuló lépése nélkül keletkezik (a mai napi feladatok): egy megnyitott, de még nem használt nyelvnek ettől nem lesz tára
 const saveDaily = (name = openGroupName()) => (name === 'core' ? saveStats(name) : worthSaving(name).then(worth => (worth ? saveStats(name) : undefined)));
 async function saveSettings() { /* settings NEM sync-elt */
+  if (!loaded) return;
   try {
     // Egy rejtett nyelv beállításai nem változhattak: a helyükön maradnak
     const others = EXTRA_GROUPS.filter(name => DATA_GROUPS[name].modes.some(isShownMode));
@@ -290,13 +295,14 @@ async function saveSettings() { /* settings NEM sync-elt */
 const worthSaving = async name => name === 'core' || hasProgress(DATA_GROUPS[name].modes) || stores[name].hasData();
 // Egy csoport minden része; a másik nyelvre váltáskor is (ui/screens.js): onnantól a mentések már annak a csoportnak szólnak
 async function saveGroup(name) {
-  if (!(await worthSaving(name))) return;
+  if (!canSave(name) || !(await worthSaving(name))) return;
   await stores[name].saveLocal(...KINDS);
   if (window.LexiFirebase) window.LexiFirebase.triggerPush(name);
 }
 
 // ── Teljes mentés – pl. frissítés előtt ─────────────────────────
 async function saveState() {
+  if (!loaded) return;
   const others = EXTRA_GROUPS.filter(isGroupOpen).map(async name => { if (await worthSaving(name)) await stores[name].saveLocal(...KINDS); });
   await Promise.all([stores.core.saveLocal(...KINDS), saveSettings(), ...others]);
 }
@@ -346,7 +352,10 @@ async function _migrateMonolithToSplit(monolit) {
       selectedIds: d.selectedIds || []
     };
   });
-  await Promise.all([replaceLocal({ words, stats, playlists }), localforage.setItem(slotKey(KEY.settings), settings)]);
+  // HB-04: a szavak utoljára (a replaceLocal így írja). A szavak megléte jelzi a kész átalakítást: ha előbb bármelyik írás
+  // elbukik, a következő indulás a még meglévő régi mentésből elölről kezdi, és nem marad el a statisztika vagy egy lista
+  await localforage.setItem(slotKey(KEY.settings), settings);
+  await replaceLocal({ words, stats, playlists });
   // Régi monolit kulcs törlése
   await localforage.removeItem('lexilearn_v5');
   console.log('[LexiLearn] Migráció kész, lexilearn_v5 törölve.');
@@ -354,69 +363,43 @@ async function _migrateMonolithToSplit(monolit) {
 }
 
 // ── Fő betöltő ──────────────────────────────────────────────────
+// HB-04: ha a mentett haladás nem olvasható be, kivételt dob (StoreError, core/store-check.js), és semmit sem ír. Az app ilyenkor nem
+// indul el: az appLoaded nem teljesül, így fiókváltás és szinkron sincs (js/main.js, ui/store-error.js).
 async function loadState() {
+  try { await openSaved(); } catch (err) {
+    loaded = false; // a feldolgozás közben elakadt állapot sem menthető
+    openGroups.clear();
+    throw err;
+  }
+}
+async function openSaved() {
+  await openStore();
+  // V13.178: melyik fiók tára van nyitva (profile.js); a régi formátumok csak az utótag nélküli tárban lehetnek
+  const profiles = await reading(openProfile);
+  const core = reading(readCore);
+  const extras = openExtraGroups(profiles, core); // a közös csoporttal egyszerre, hogy az indulás ne legyen lassabb
+  const [saved] = await Promise.all([core, extras]);
+  loaded = true; // innentől a memóriában a tár tartalma van
+
   let savedMode = DEFAULT_MODE;
   let savedTheme = 'dark';
-  let profiles = null, extras = null;
-
-  try {
-    // V13.178: melyik fiók tára van nyitva (profile.js); a régi formátumok csak az utótag nélküli tárban lehetnek
-    profiles = await openProfile();
-    extras = openExtraGroups(profiles); // a közös csoporttal egyszerre, hogy az indulás ne legyen lassabb
-    // ═══ 1. LÉPÉS: már split-DB-ben van? (V10.5 formátum) ═══════
-    let lexiWords = await localforage.getItem(slotKey(KEY.words));
-
-    if (!lexiWords && !currentSlot()) {
-      // ═══ 2. LÉPÉS: V10 monolit localForage kulcs? ═══════════
-      const monolitIDB = await localforage.getItem('lexilearn_v5');
-      if (monolitIDB) {
-        const split = await _migrateMonolithToSplit(monolitIDB);
-        lexiWords = split.words;
-      } else {
-        // ═══ 3. LÉPÉS: V9 localStorage JSON? ═══════════════════
-        const monolitLS = localStorage.getItem('lexilearn_v5');
-        if (monolitLS) {
-          console.log('[LexiLearn] Migráció: localStorage (V9) → split IndexedDB...');
-          try {
-            const oldParsed = JSON.parse(monolitLS);
-            const split = await _migrateMonolithToSplit(oldParsed);
-            lexiWords = split.words;
-            localStorage.removeItem('lexilearn_v5');
-            console.log('[LexiLearn] localStorage törölve.');
-          } catch(migErr) {
-            console.warn('[LexiLearn] V9 migrációs hiba:', migErr);
-          }
-        }
-      }
-    }
-
-    // ═══ ADATOK BETÖLTÉSE (ha van mit) ══════════════════════════
-    if (lexiWords) {
-      const [local, lexiSettings] = await Promise.all([readLocal(), localforage.getItem(slotKey(KEY.settings))]);
-      savedMode  = lexiSettings?.lastMode || DEFAULT_MODE;
-      savedTheme = (lexiSettings?.uiVersion || 0) < UI_VERSION ? 'dark' : (lexiSettings?.theme || 'dark');
-      _applyParsedData(local.words, local.stats, local.playlists, lexiSettings);
-    } else if (currentSlot()) {
-      savedTheme = deviceTheme(); // egy fiók első megnyitása: a téma az eszközé marad
-      if (!isGuestSlot(currentSlot())) markFresh();
-    }
-
-    // V12.4: stabil ID migráció ELŐSZÖR (mielőtt a syncNewWords új szavakat ad hozzá)
-    const migrated = migrateToStableIds();
-    const renamed = migrateRenamedWords(); // V13.18: a syncNewWords előtt, különben a régi alakot törölné
-    syncNewWords();
-    syncCustomLists();
-    if (migrated || renamed) await saveWords(); // mentsük a migrált ID-ket
-  } catch(e) {
-    console.warn('[LexiLearn] Betöltési hiba:', e);
-    migrateToStableIds();
-    migrateRenamedWords();
-    syncNewWords();
-    syncCustomLists();
+  if (saved) {
+    savedMode  = saved.settings?.lastMode || DEFAULT_MODE;
+    savedTheme = (saved.settings?.uiVersion || 0) < UI_VERSION ? 'dark' : (saved.settings?.theme || 'dark');
+    _applyParsedData(saved.words, saved.stats, saved.playlists, saved.settings);
+  } else if (currentSlot()) {
+    savedTheme = deviceTheme(); // egy fiók első megnyitása: a téma az eszközé marad
+    if (!isGuestSlot(currentSlot())) markFresh();
   }
 
+  // V12.4: stabil ID migráció ELŐSZÖR (mielőtt a syncNewWords új szavakat ad hozzá)
+  const migrated = migrateToStableIds();
+  const renamed = migrateRenamedWords(); // V13.18: a syncNewWords előtt, különben a régi alakot törölné
+  syncNewWords();
+  syncCustomLists();
+  if (migrated || renamed) await saveWords(); // mentsük a migrált ID-ket
+
   settleLoaded('core');
-  await (extras || openExtraGroups(profiles));
   if (profiles?.adopt) await adoptProgress().catch(err => console.warn('[LexiLearn] Átvétel:', err)); // a következő megnyitás újra megpróbálja
   applyTheme(savedTheme);
   // V13.176: a mentett módot ellenőrizzük (csak ismert mód; egy ismeretlen vagy sérült érték miatt ne álljon le az app)
@@ -430,6 +413,34 @@ async function loadState() {
   // Amit egy lemaradt ablak egy már átvett vendég tárba írt vissza
   if (profiles) (profiles.spent || []).filter(s => isGuestSlot(s) && s !== currentSlot() && s !== profiles.adopt?.from)
     .forEach(s => Object.values(stores).forEach(store => store.clearSlot(s).catch(() => {})));
+}
+
+// A közös csoport a tárból: { words, stats, playlists, settings }, vagy null, ha itt még nincs mentett haladás. Az appData-hoz nem nyúl.
+async function readCore() {
+  // ═══ 1. LÉPÉS: már split-DB-ben van? (V10.5 formátum) ═══════
+  if (!(await localforage.getItem(slotKey(KEY.words))) && !(await migrateOldSave())) return null;
+  const [local, settings] = await Promise.all([readLocal(), localforage.getItem(slotKey(KEY.settings))]);
+  checkShape(local, MODES);
+  return { ...local, settings };
+}
+
+// A régi, egyetlen objektumos mentés átalakítása. Igaz, ha volt ilyen. A régi példány csak a kész átalakítás után törlődik.
+async function migrateOldSave() {
+  if (currentSlot()) return false;
+  // ═══ 2. LÉPÉS: V10 monolit localForage kulcs? ═══════════
+  const monolitIDB = await localforage.getItem('lexilearn_v5');
+  if (monolitIDB) { await _migrateMonolithToSplit(monolitIDB); return true; }
+  // ═══ 3. LÉPÉS: V9 localStorage JSON? ═══════════════════
+  let old = null;
+  try { old = JSON.parse(localStorage.getItem('lexilearn_v5') || 'null'); } catch (err) {
+    console.warn('[LexiLearn] V9 mentés: olvashatatlan, a helyén marad:', err); // a recover.html megmutatja
+  }
+  if (!old || typeof old !== 'object') return false;
+  console.log('[LexiLearn] Migráció: localStorage (V9) → split IndexedDB...');
+  await _migrateMonolithToSplit(old);
+  localStorage.removeItem('lexilearn_v5');
+  console.log('[LexiLearn] localStorage törölve.');
+  return true;
 }
 
 // Egy frissen beolvasott csoport rendbetétele
@@ -451,18 +462,23 @@ function settleLoaded(name) {
 const openGroups = new Set(['core']);
 const loading = new Map();
 let leftOpen = null; // a legutóbb nyitva hagyott, a közös csoporton kívüli mód
-const isGroupOpen = name => openGroups.has(name);
+const isGroupOpen = name => loaded && openGroups.has(name); // HB-04: egy be nem töltött tár csoportjával sem fiókváltás, sem szinkron nincs
 
 // Igaz, ha a csoport nyitva van. force: akkor is, ha ebben a tárban még nincs haladása (egy átvétel most hozza ide)
-function openGroup(name, profiles, force = false) {
-  if (isGroupOpen(name)) return Promise.resolve(true);
-  if (!loading.has(name)) loading.set(name, loadGroup(name, profiles, force).finally(() => loading.delete(name)));
+function openGroup(name, profiles, { force = false, after = null } = {}) {
+  if (openGroups.has(name)) return Promise.resolve(true);
+  if (!loading.has(name)) loading.set(name, loadGroup(name, profiles, force, after).finally(() => loading.delete(name)));
   return loading.get(name);
 }
-async function loadGroup(name, profiles, force) {
+async function loadGroup(name, profiles, force, after) {
   const { modes, keys } = DATA_GROUPS[name], store = stores[name];
-  if (!force && !modes.some(isShownMode) && !(await store.hasData())) return false;
-  const [local, settings] = await Promise.all([store.readLocal(), localforage.getItem(slotKey(keys.settings))]);
+  const [local, settings] = await reading(async () => {
+    if (!force && !modes.some(isShownMode) && !(await store.hasData())) return [];
+    return Promise.all([store.readLocal(), localforage.getItem(slotKey(keys.settings))]);
+  });
+  await after; // induláskor a közös csoport beolvasása: ha az elbukik, ez sem kerül az appba, és nem ír
+  if (!local) return false;
+  checkShape(local, modes);
   _applyParsedData(local.words, local.stats, local.playlists, settings, modes);
   // Egy fiók tárában, ahol ebből a nyelvből még nincs semmi: ami itt gyűlik, azt a fiók a felhőjével még nem egyeztette
   const ofAccount = currentSlot() ? !isGuestSlot(currentSlot()) : !!profiles?.owner;
@@ -493,8 +509,9 @@ function retryContent() {
 }
 if (typeof window !== 'undefined') window.addEventListener('online', () => { if (contentState() === 'failed') retryContent(); else CONTENT[openGroupName()]?.more?.(); });
 
-async function openExtraGroups(profiles) {
-  for (const name of EXTRA_GROUPS) await openGroup(name, profiles).catch(err => console.warn(`[LexiLearn] Betöltési hiba (${name}):`, err));
+// HB-04: a hibája induláskor az egész indulást megállítja, mint a közös csoporté: egy nyelv haladása sem tűnhet üresnek
+async function openExtraGroups(profiles, after = null) {
+  for (const name of EXTRA_GROUPS) await openGroup(name, profiles, { after });
 }
 
 const deviceTheme = () => { try { return localStorage.getItem('lexi_theme') === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; } };
@@ -508,7 +525,7 @@ const adoptProgress = () => withLock('lexi-profiles', async () => {
   // Minden csoport, amelyikben a vendégnek van haladása, a rejtett nyelvé is. Bármelyik hibájánál semmi sem törlődik, és a
   // következő megnyitás az egészet megismétli; ami már átkerült, az nem számolódik kétszer (absorbSlot, id)
   const names = ['core'];
-  for (const name of EXTRA_GROUPS) if (await stores[name].hasData(from)) { await openGroup(name, rec, true); names.push(name); }
+  for (const name of EXTRA_GROUPS) if (await stores[name].hasData(from)) { await openGroup(name, rec, { force: true }); names.push(name); }
   const clears = [];
   for (const name of names) {
     const renamed = Object.fromEntries(DATA_GROUPS[name].modes.map(lang => [lang, new Map(Object.entries(RENAMED_WORDS[lang] || {}).map(([was, now]) => [now, was]))]));

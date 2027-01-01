@@ -41,6 +41,7 @@ Az Apple iOS natív érzetének (lebegő, üvegszerű vezérlők, finom mozgás)
 4. **Gyorsaság a flow-ban.** Kártyák, húzás, azonnali visszajelzés; semmi nem várakoztat.
 5. **Hatékonyság sallang nélkül.** Ahol lehet, a meglévő szűrők, listák és adatok újrahasznosulnak; nincs kétféle módja ugyanannak.
 6. **Valódi tudást mérj.** A statisztika a befektetett munkát és a rögzült tudást mutatja (konzisztencia-hőtérkép, tudás-érettség, pontosság, fókuszált idő), nem hiúsági számokat. A kihagyott nap nem büntetés, csak tény.
+7. **A haladás szent.** Ami egyszer mentve van, az nem tűnhet el, és nem is látszhat úgy, mintha eltűnt volna. Ha az app nem éri el a mentett adatokat, inkább nem indul el, és megmondja, mi történt.
 
 ## Accessibility & Inclusion
 

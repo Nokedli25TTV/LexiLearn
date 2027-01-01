@@ -19,7 +19,8 @@ A fejlesztői ágon, a tanulók elől rejtve: a spanyol A1–A2 tanulási út ny
 Hibajegyek (mind a japánt és az angolt is érinti): fordított kártyák két eszközön, javítva, a V13.178 óta élesben
 ([HB-01](hibajegyek/HB-01-forditott-kartya-ket-eszkozon.md)); a magyar válaszok túl megengedő elfogadása, megvizsgálva, döntésre vár
 ([HB-02](hibajegyek/HB-02-magyar-valasz-elfogadasa.md)); a napi feladatok vég nélküli felülírása két eszközön, kijavítva, a
-V13.178.1 óta élesben ([HB-03](hibajegyek/HB-03-napi-feladatok-ket-eszkozon.md)).
+V13.178.1 óta élesben ([HB-03](hibajegyek/HB-03-napi-feladatok-ket-eszkozon.md)); a mentést végző könyvtár nélkül üres haladással induló app,
+kijavítva, kiadásra nincs engedélye ([HB-04](hibajegyek/HB-04-mentokonyvtar-nelkul-indulo-app.md)).
 
 ## Futtatás helyben
 
@@ -74,12 +75,12 @@ GitHub Actions a legújabb 22-est telepíti). Frissítéskor:
 tiszta profillal. Négy kör:
 
 1. **Online, telepítés:** a service worker települ és átveszi az oldalt (V13.178: újratöltés nélkül, egyetlen
-   betöltéssel), a `STATIC_ASSETS` minden fájlja (a cdnjs-ről jövő localforage és a Firebase SDK is) a gyorsítótárban
+   betöltéssel), a `STATIC_ASSETS` minden fájlja (a saját localforage és a Firebase SDK is) a gyorsítótárban
    van, a tároló IndexedDB-n fut, a felhő-szinkron modulja betölt.
 2. **Offline, csak az app héja:** a helyi szerver leáll (a kérés valóban nem ér célba), a böngésző offline módba kerül,
    újratöltés. Az oldal a service workerből jön; V13.178: az `index.html` minden verziózott (`?v=`) fájlja és minden
    modul (az import map `?v=` címén) is a service workerből jön, a `firebase-sync.js` offline is betölt
-   (`window.LexiFirebase`); az öt tanulási terület (a fejléc választóival) és mindegyikben a
+   (`window.LexiFirebase`); HB-04: a tárolást végző könyvtár is a service workerből jön, és nincs hibaképernyő; az öt tanulási terület (a fejléc választóival) és mindegyikben a
    Kezdőlap, a Gyakorlás, a Statisztika (az alsó menüből) és a Profil (a fejléc fiókgombjáról; V13.174), japán
    szókincsnél a Modulok is, japánul a Tanulási út, a Dolgozatok, a Leckék, a Nyelvtan és A hét
    megjelenik; a tanulókártya hangja nem akasztja meg az appot; egy megtanult szó elmentődik, és újabb offline
@@ -100,8 +101,8 @@ betűk: Google Fonts) offline elérhetetlenségét a jelentés külön sorolja, 
 háttérben kért, még le nem töltött tartalmat sem (például a Kana mód `kanjivg/kana.json` előtöltése). Kilépési kód 0,
 ha minden saját ellenőrzés rendben van. A Firebase SDK három fájlja (www.gstatic.com) helyett a próba online egy helyi
 csonkot ad (a `firebase-sync.js` által importált nevekkel, kijelentkezett állapottal), offline a kérésük elbukik: így a
-próba nem függ a Google elérhetőségétől, és csak a service worker gyorsítótára adhatja őket. Zárt hálózatban (a cdnjs nem érhető el) a localforage egy helyi példánya adható
-meg: `LOCALFORAGE=<localforage.min.js> npm run check:offline`; képek a lépésekről: `SHOTS=<mappa>`.
+próba nem függ a Google elérhetőségétől, és csak a service worker gyorsítótára adhatja őket. A cdnjs-t a próba letiltja: ha az app bármiért onnan kérne
+fájlt, az hiba (HB-04). Képek a lépésekről: `SHOTS=<mappa>`.
 
 **Böngészős ellenőrzés** (`tools/browser-check.mjs`). A jsdom-os tesztek a logikát nézik; ez azt, amit a felhasználó
 lát és megnyom: a valódi `index.html` egy fej nélküli Chromiumban, service workerrel, IndexedDB-vel, újratöltéssel és
@@ -176,6 +177,12 @@ mellett az 5b):
    ablakához és táraihoz nem fér hozzá). Vissza gomb, Escape, kijelentkezés másik ablakban, fiókváltás, hálózat nélkül, service workerrel is. 360, 393 és
    1280 px-en, két témában egyik oldal sem lóg ki, és a tanulói adat közben változatlan.
 
+   **3b10. A tárhely hibái** (`ONLY=store`, HB-04): a letöltött könyvtár, a megnyíló adatbázis és a szavak beolvasása külön-külön elbukik. Mindháromnál
+   hibaképernyő jön, a tár, a localStorage és a teszt-felhő betűre változatlan, és az Újrapróbálom után az app a teljes haladással indul. A könyvtár nélkül,
+   nyersen beírt korábbi haladás megvan (a tár helye és formátuma nem változott), és az app nem fordul a cdnjs-hez. Offline a könyvtárat a service worker
+   adja; ha onnan is hiányzik, hibaképernyő jön. A képernyő 320, 393 és 1280 px-en, két témában elfér, a fókusz benne marad. A visszaállító lap ugyanezeknél
+   a hibáknál sem mutat üres haladást, és nem enged írni.
+
    **3b3. A haladás megőrzése** (V13.178), valódi koppintással, saját szerverrel és profillal próbánként. Gyors
    bezárás: a „Jó” után azonnal bezárt lap, rendes és hatszor lassabb gépen; beragadt tárolóval is (ami nem ért be az
    IndexedDB-be, a következő megnyitás visszahozza). Két ablak: egyszerre és felváltva értékelve, és egy befagyott,
@@ -234,8 +241,8 @@ mellett az 5b):
 A külső szolgáltatásokat (Google TTS, Firebase, Google Fonts) a próba letiltja, így helyben és a GitHub Actionsben
 ugyanaz fut. Hiba: kezeletlen kivétel, konzolhiba, a saját címről elbukott kérés, váratlan megerősítő ablak (`confirm`),
 vagy egy ellenőrzés, ami nem teljesül. Csak néhány csoport: `ONLY=resume,layout npm run check:browser` (a nevek:
-`betoltes`, `sw`, `practice`, `resume`, `rounds`, `kana`, `sync`, `accounts` … `accounts6`, `spanish`, `focus`, `status`, `lessontest`, `learn`, `nav`, `nav2`, `exam`, `layout`, `reverse`, `quests`, `dev`); képek az elrendezésről és a fő lépésekről:
-`SHOTS=<mappa>`; zárt hálózatban `LOCALFORAGE=<localforage.min.js>`. Új funkciónál, ami a felhasználó útját érinti,
+`betoltes`, `sw`, `practice`, `resume`, `rounds`, `kana`, `sync`, `accounts` … `accounts6`, `spanish`, `focus`, `status`, `lessontest`, `learn`, `nav`, `nav2`, `exam`, `layout`, `reverse`, `quests`, `dev`, `store`); képek az elrendezésről és a fő lépésekről:
+`SHOTS=<mappa>`. Új funkciónál, ami a felhasználó útját érinti,
 ide is kerüljön egy lépés.
 
 ## Felépítés
@@ -247,6 +254,7 @@ ide is kerüljön egy lépés.
 | `data-registry.js` | a fenti adatokat `eval` nélkül gyűjti a `window.LEXI_DATA`-ba (új Dekiru lecke 30-ig magától bekerül) |
 | `js/main.js` | belépési pont: betölti a modulokat, az inline `onclick` kezelőknek a `window`-ra teszi a függvényeket, elindítja az appot |
 | `js/core/` | állapot (`state`), statikus adatok (`data`), mentés / betöltés / migráció (`storage`), dátumok, segédek (V13.144: `optionAttrs` a válaszgombok osztálya és nyelve, a kvízek és az ismétlés közös), hibatűrő válaszellenőrző (`answer`), számlálószó-címkék (`counters`), V13.178: két ablak közös mentése és a gyorsmentés (`local-store`), két állapot összefésülése (`merge`), V13.171: a modulok félbehagyott köre (`round-runs`, lásd lent), a mentés ideje szövegesen (`dates.js` `savedWhen`) |
+| `js/core/store-check.js`, `js/ui/store-error.js` | HB-04: a tároló ellenőrzése, mielőtt az app bármit olvasna vagy írna, és az indulás hibaképernyője; lásd „Ha a mentett haladás nem olvasható be” |
 | `js/core/modes.js` | V13.178: a nyelvek, a tanulási módok és az adatcsoportok egyetlen leírása; lásd „Nyelvek, módok és adatcsoportok” |
 | `js/library/` | Gyakorlás fül: szűrők, lenyíló menük, szólista, gyakorlás dokk, saját listák |
 | `js/practice/` | gyakorló motor (kvíz, gépelős, mondat), 3D kártya, kandzsi írásgyakorlás (`writing.js`), felolvasás (TTS) |
@@ -258,6 +266,7 @@ ide is kerüljön egy lépés.
 | `firebase-sync.js` | Google bejelentkezés + felhő szinkron (Firestore), V13.178: háromutas összefésüléssel (lásd „A haladás megőrzése”) |
 | `js/app/cloud-store.js` | egy adatcsoport felhő adatának felosztása több Firestore dokumentumra (lásd lent) |
 | `js/app/dev-panel.js` | A Fejlesztői panel (`#dev-sheet`, öt koppintás a verziószámon): a képernyő-diagnosztika kapcsolója és a fejlesztői központ. A jogról a Firestore szabálya dönt (`LexiFirebase.readDev`, `writeDev`), a központ elszigetelt keretben fut (`#dev-center`). Leírása: [FEJLESZTOI-KOZPONT.md](FEJLESZTOI-KOZPONT.md), 12. pont |
+| `vendor/` | HB-04: a localForage saját, verziózott példánya (`localforage-1.10.0.min.js`, a kiadott fájl bájtra pontos másolata) és a licence; kézzel nem módosítható |
 | `sw.js` | service worker (offline gyorsítótár) |
 | `kanjivg/n5.json` … `n1.json` | a kandzsik vonássorrendje (KanjiVG), JLPT-szintenként; a `tools/build-kanjivg.mjs` állítja elő |
 | `kanjivg/kana.json` | V13.140: a kanák vonássorrendje (KanjiVG r20250816): a 142 egyjegyű hiragana és katakana, és az összevont hangok kis ゃゅょ / ャュョ jele (46 KB); a `tools/build-kana-strokes.mjs` állítja elő |
@@ -935,6 +944,26 @@ után). Ha a lap elrejtésekor még tart egy mentés, a haladás szinkron a loca
 következő betöltés visszafésüli. A beállítások (`lexi_settings`: téma, szűrők, kijelölés) nem részei ennek, ott az
 utolsó mentés marad.
 
+**Ha a mentett haladás nem olvasható be** (HB-04; `js/core/store-check.js`, `js/ui/store-error.js`). Az üres haladással elinduló app a legrosszabb hiba:
+a tanuló azt hiszi, mindene elveszett, és amit közben csinál, az elvész vagy a jó adat helyére kerül. Ezért az indulás szabálya: amíg a
+mentett haladás nincs beolvasva, az app nem indul el, és semmi sem írható.
+
+- **A könyvtár saját példány** (`vendor/localforage-1.10.0.min.js`), a service worker kötelező fájlja: nélküle az új verzió nem települ, és a régi marad érvényben.
+  A változata szándékosan ugyanaz, mint a korábbi, cdnjs-ről jövőé. Frissíteni csak külön feladatként, régi tárral kipróbálva szabad.
+- **Ellenőrzés az első olvasás előtt** (`openStore`): megvan-e a könyvtár, és az IndexedDB nyílt-e meg. Ha az IndexedDB hibázik, a localForage szó nélkül a
+  localStorage-ra vált, ahol a haladás nincs meg: ez hiba. Kivétel az a böngésző, amelyikben egyáltalán nincs IndexedDB, mert ott mindig a tartalék tár volt a
+  haladásé.
+- **Az olvasás hibája az indulást állítja meg** (`loadState`, `reading`, `checkShape`), bármelyik adatcsoporté: a hiányzó adat új tanulót jelent, az olvashatatlan
+  vagy sérült nem. A betöltésig a `storage.js` `loaded` jelzője hamis, és ilyenkor egyik mentés sem ír; hibás indulás után végig az marad.
+- **A szinkron sem indul:** a `firebase-sync.js` az `appLoaded` teljesülésére vár, ami hibás indulásnál nem jön el. Ha a tár később, a szinkron közben bukik el (a
+  közös alap vagy a jegyzék olvasása), a kör sikertelen, és újrapróbálkozik: üres alappal nem fésül össze.
+- **A régi formátumok átalakítása** (`migrateOldSave`) a szavakat írja utoljára, és a régi mentést csak a kész átalakítás után törli. Ha közben elbukik egy írás, a
+  következő indulás elölről kezdi. Az olvashatatlan régi szöveg a helyén marad.
+- **A hibaképernyő** (`guardStart`) megmondja az okot, azt, hogy semmi sem törlődött, és az Újrapróbálom újratölti az oldalt. Olvasási hibánál a `recover.html`-re is
+  mutat, amely ugyanezzel az ellenőrzéssel dolgozik. 10 mp-nél hosszabb betöltésnél várakozást kérő szöveg jön, ami magától eltűnik.
+- **Korlát:** ha a tár tartósan sérült, az app ezen a böngészőn nem indul el. A kiút a visszaállító lap mentésfájlból, vagy egy másik böngésző vagy eszköz a
+  felhőből. A használat közben betelő tárhely jelzése nem része ennek.
+
 **Fiókok ugyanazon az eszközön** (`js/core/profile.js`, `js/app/accounts.js`). Minden fióknak saját helyi tára van, ezért két
 felhasználó haladása nem keveredhet. A tár neve a kulcsok utótagja: nincs (a régi kulcsok), `@guest` (bejelentkezés nélkül)
 vagy `@u.<uid>`; így külön van a haladás, a beállítások, a közös alap, a gyorsmentés és a félbehagyott körök,
@@ -1143,6 +1172,9 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
   beépítése a haladás mellé, a szöveg nélküli szó rejtve marad és megmarad, a félbehagyott kör megvárja a tananyagot.
 - **`tests/spanish-learn.test.js`** – tanulás spanyolul a teljes appal: napi adag, a négy gyakorlástípus két irányban, ékezetgombok, hibajelzések,
   megtanulás, ismétlés, szólista, szólap, Anki-export; mind a 144 szó minden felületén nincs hiányzó vagy hibás szöveg.
+- **`tests/store-failure.test.js`, `tests/store-start.test.js`, `tests/vendor.test.js`** (HB-04) – ha a könyvtár, a tár vagy egy adat nem érhető el, a teljes app
+  nem indul el, a tár és a felhő betűre változatlan, és a hiba elmúltával minden megvan; sérült adat, régi formátumok megszakadt átalakítása, lassú betöltés, a
+  szinkron közben elbukó olvasás; a saját könyvtár bájtra a kiadott példány. A javítás nélküli kódon az első kettő 33 tesztjéből 29 bukik.
 - **`tests/mixed-version.test.js`** – a kiadott verzió felhőkódja (`tests/fixtures/release-162edd9/`) ugyanazzal a fiókkal és eszközön: a külön
   jegyzék és a külön kulcsok nem veszítenek haladást.
 - **`tests/add-word-areas.test.js`** – új szó és importálás: a szótár nélküli területeken (Kana, Olvasmányok) és a rögzített
@@ -1159,7 +1191,7 @@ A Statisztika alképernyője (`js/stats/week.js`), hétfőtől vasárnapig szám
   rossz sorrendű vonások; összesítés minden kandzsin) és egy teljes írásgyakorló kör az appal.
 - **`tests/unit/week.test.js`** – a heti számítások: hétkezdet, aktív napok, megtanult szavak, bizonytalan szavak, JLPT változás.
 - **`tests/sw.test.js`** – a service worker előtöltési listája: minden fájl létezik, minden modul benne van. V13.167: a
-  telepítés a külső fájlt (localforage) CORS-kéréssel teszi a cache-be (a no-cors kérés átlátszatlan válaszát a
+  telepítés a külső fájlt (HB-04 óta csak a Firebase SDK) CORS-kéréssel teszi a cache-be (a no-cors kérés átlátszatlan válaszát a
   `cache.add()` mindig elutasította), a helyieket `cache: 'reload'`-dal; a zászlók helyiek (`#flag-jp`, `#flag-gb`), a
   `flagcdn.com` nincs a külső hosztok listáján. V13.178: a verzió a `CACHE_NAME`-ből jön és egyezik az `index.html`
   `?v=`-jével; a saját verziójú `?v=` kérés az előtöltött fájlból, hálózat nélkül; az idegen verzió a hálózatról,

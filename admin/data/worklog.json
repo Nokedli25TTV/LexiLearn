@@ -418,7 +418,12 @@
     "task": "HB-04",
     "summary": [
       "Külön, későbbi feladatként felvéve: a LocalForage letöltésének hibája, hat elfogadási feltétellel. Javítás még nem indult.",
-      "A javítás jóváhagyva a fejlesztői ágra; kiadása nincs engedélyezve."
+      "A javítás jóváhagyva a fejlesztői ágra; kiadása nincs engedélyezve.",
+      "A javítás elindult. Kiderült, hogy a tár más hibáinál az app nemcsak üresen indult, hanem írt is: egy olvasási hiba után egy meglévő csillag helyben és a felhőben is elveszett.",
+      "A LocalForage saját, verziózott példány; a cdnjs-re semmi sem támaszkodik.",
+      "Hibás tárral az app nem indul el: hibaképernyő, Újrapróbálom gomb, és amíg a haladás nincs beolvasva, sem helyi mentés, sem feltöltés nincs.",
+      "A javítás nélküli kódon a 33 új tesztből 29 bukik, a javítással mind zöld. Az éles V13.180-ról frissítve és vissza minden haladás megmaradt.",
+      "A böngészős teszt-felhő egy ritka időzítési hibája is javítva: fiókváltáskor a régi fiók figyelője még egyszer kérdezhetett. Az app ebben nem volt hibás."
     ]
   },
   {

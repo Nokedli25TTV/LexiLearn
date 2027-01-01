@@ -44,6 +44,7 @@ const STATIC_ASSETS = [
   './js/core/romaji.js',
   './js/core/answer.js', // V13.31
   './js/core/counters.js', // V13.32
+  './js/core/store-check.js', // HB-04
   './js/core/local-store.js', './js/core/merge.js', './js/core/profile.js', './js/core/backup.js', // V13.178: két ablak és a felhő összefésülése
   './js/features/word-info.js', // V13.33
   './js/features/grammar.js', // V13.35
@@ -159,6 +160,7 @@ const STATIC_ASSETS = [
   './js/ui/motion.js',
   './js/ui/romaji-peek.js', // V13.142
   './js/ui/screens.js',
+  './js/ui/store-error.js', // HB-04
   './js/ui/nav.js', // V13.166 (nyelv és tanulási terület a fejlécben)
   './js/ui/swipe.js',
   './js/ui/theme.js',
@@ -186,7 +188,7 @@ const STATIC_ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './favicon.ico',
-  'https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js',
+  './vendor/localforage-1.10.0.min.js', // HB-04: a telepítés része: nélküle az új verzió el sem indul, és a régi marad érvényben
   // V13.178: a Firebase SDK (a firebase-sync.js importjai; a két nagyobb csak a firebase-app.js-t importálja) is előre.
   // Eddig csak az első megnyitás utáni újratöltéskor került a gyorsítótárba; újratöltés nélkül offline hiányozna.
   'https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js',
@@ -204,8 +206,8 @@ self.addEventListener('install', event => {
       // V13.22: cache: 'reload' – a böngésző HTTP-gyorsítótárát (GitHub Pages: 10 perc) megkerülve, különben
       // egy friss kiadás után a verziószám nélküli modulok régi példánya kerülhetne az új cache-be,
       // és a következő verzióig ott is maradna (cache-first)
-      // V13.167: a külső fájl (localforage) CORS-kéréssel jön (a cdnjs engedi). A korábbi no-cors kérés átlátszatlan
-      // (0-s állapotú) választ adott, amit a cache.add() mindig elutasít: a tároló így sosem került a cache-be, és
+      // V13.167: a külső fájl CORS-kéréssel jön (a kiszolgálója engedi). A korábbi no-cors kérés átlátszatlan
+      // (0-s állapotú) választ adott, amit a cache.add() mindig elutasít: a fájl így sosem került a cache-be, és
       // offline csak a böngésző saját gyorsítótárából jöhetett. A CORS-os válasz az oldal sima <script> kérésére is jó.
       return cache.addAll(local.map(u => new Request(u, { cache: 'reload' }))).then(() =>
         Promise.allSettled(
@@ -250,10 +252,10 @@ self.addEventListener('message', event => {
   }
 });
 
-/* V13.25: a külső kérések közül csak ezek a hosztok kerülnek a cache-be (localforage, betűk, Firebase SDK).
+/* V13.25: a külső kérések közül csak ezek a hosztok kerülnek a cache-be (betűk, Firebase SDK).
    Minden mást (a kiejtés hangja, a Firestore) a böngésző kezel, a service worker nem nyúl hozzá.
    V13.167: a zászlók kiszolgálója (flagcdn.com) kikerült: a V13.166 óta a zászlók az index.html SVG-i. */
-const CACHEABLE_HOSTS = new Set(['cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com']);
+const CACHEABLE_HOSTS = new Set(['fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com']);
 
 /* ── FETCH: kettős stratégia ─────────────────────────── */
 self.addEventListener('fetch', event => {

@@ -7,7 +7,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const LF_URL = 'https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js';
+// HB-04: a tárolást végző könyvtár a tárolóból jön. A cdnjs-hez az app nem fordulhat: minden próba tiltja, és a kérését hibának veszi
+export const LF_FILE = 'vendor/localforage-1.10.0.min.js';
+export const isOldCdn = url => new URL(url).hostname === 'cdnjs.cloudflare.com';
 
 // A külső szolgáltatások: az app nélkülük is működik (offline nem érhetők el, a böngészős próba le is tiltja őket)
 export const EXTERNAL = [

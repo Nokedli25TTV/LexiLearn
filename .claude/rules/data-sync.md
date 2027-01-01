@@ -23,6 +23,8 @@ szabálytáblája is ott van; módosítás előtt olvasd el.
   lépheti túl (`docs/hibajegyek/HB-01-forditott-kartya-ket-eszkozon.md`).
 - **A `DATA_GROUPS.core` kulcsai, dokumentumnevei és a módok sorrendje a mentett adat része:** nem változhatnak. Új nyelv saját adatcsoportot kap, mert
   a régi appverzió a közös jegyzéket csak a saját módjaival írja újra (`tests/mixed-version.test.js`).
+- **Amíg a mentett haladás nincs beolvasva, semmi sem írható,** sem a tárba, sem a felhőbe. Olvasási hibát ne nyelj el üres értékkel: az „ismeretlen” nem
+  „még nincs”. Hibás tárral az app nem indul el (HB-04, `js/core/store-check.js`; `npx vitest run tests/store-failure.test.js tests/store-start.test.js`).
 - **Régi verziójú eszköz mindig lehet a másik oldalon.** Új mezőt az nem ismer, és felül is írhat; az új kódnak ezt ki kell bírnia.
 - **Új személyes `localStorage`- vagy localForage-kulcs** csak a `slotKey()`-en át, és a `js/core/profile.js` `PERSONAL` mintája is ismerje, különben két
   fiók adata keveredik.

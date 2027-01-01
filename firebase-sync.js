@@ -168,11 +168,10 @@ function getCurrentUser() {
 }
 
 // ─── 6. META (utolsó sync timestamp) ───
+// HB-04: az olvasás hibája (itt és a readBase-ben) a kört sikertelenné teszi. Az „ismeretlen” nem „még nincs”: üres alappal
+// az összefésülés nem tudná, mi változott melyik oldalon, és a rossz eredmény menne fel a felhőbe.
 async function getMeta({ group }) {
-  try {
-    const m = await localforage.getItem(slotKey(group.keys.syncMeta));
-    return m || { lastLocalChangeAt: 0, lastSyncAt: 0 };
-  } catch { return { lastLocalChangeAt: 0, lastSyncAt: 0 }; }
+  return (await localforage.getItem(slotKey(group.keys.syncMeta))) || { lastLocalChangeAt: 0, lastSyncAt: 0 };
 }
 
 async function setMeta({ group }, meta) {
@@ -183,8 +182,7 @@ async function setMeta({ group }, meta) {
 // jel (js/core/local-store.js) mondja meg, melyik alap tartozik hozzá, akkor is, ha a mentés félbeszakadt.
 // Az alap: { uid, device, bases: [{ epoch, at, snap }], pending: [ugyanígy] }
 async function readBase(side) {
-  let rec = null;
-  try { rec = await localforage.getItem(slotKey(side.group.keys.syncBase)); } catch (e) { console.warn(e); }
+  let rec = await localforage.getItem(slotKey(side.group.keys.syncBase));
   if (rec?.device && Array.isArray(rec.bases)) return rec;
   // Az eszköz neve minden csoportban ugyanaz; egy még nem használt csoportnak a tárában sem készül semmi, csak az első körében
   rec = { uid: null, device: side.lazy ? (await readBase(CORE)).device : storeId(), bases: [], pending: [] };
@@ -431,8 +429,16 @@ async function runSync(side) {
 
 // ─── 11. BEJELENTKEZÉS / KÉZI SZINKRON ───
 async function connect(side, user) {
+  let device;
+  try { ({ device } = await readBase(side)); } catch (err) {
+    if (_currentUser !== user) return;
+    console.error(`[FirebaseSync] A helyi egyeztetési adat nem olvasható (${side.name}):`, err);
+    setSyncStatus(side, 'error');
+    side.retryTimer = setTimeout(() => { if (_currentUser === user) connect(side, user); }, RETRY_MS[Math.min(side.retryCount++, RETRY_MS.length - 1)]);
+    return;
+  }
   const store = createCloudStore({
-    fs: { doc, getDoc, runTransaction, serverTimestamp, onSnapshot }, db: _db, uid: user.uid, device: (await readBase(side)).device, group: side.group
+    fs: { doc, getDoc, runTransaction, serverTimestamp, onSnapshot }, db: _db, uid: user.uid, device, group: side.group
   });
   if (_currentUser !== user) return; // közben kijelentkezett vagy fiókot váltott
   side.store = store;

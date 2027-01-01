@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LexiLearn – Adat Visszaállítás</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js"></script>
+<script src="vendor/localforage-1.10.0.min.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Segoe UI', sans-serif; background: #0d1117; color: #e6edf3; padding: 20px; }
@@ -19,6 +19,9 @@
   .badge-ok { background: rgba(63,185,80,.2); color: #3fb950; border: 1px solid #3fb950; }
   .badge-empty { background: rgba(248,81,73,.2); color: #f85149; border: 1px solid #f85149; }
   .badge-old { background: rgba(210,153,34,.2); color: #d2a822; border: 1px solid #d2a822; }
+  button:disabled { opacity: .45; cursor: default; }
+  .problem { font-size: 14px; line-height: 1.5; }
+  .problem p + p { margin-top: 8px; color: #8b949e; }
   button { padding: 10px 20px; border-radius: 8px; border: none; font-size: 14px; font-weight: 700; cursor: pointer; margin: 4px; }
   .btn-blue { background: #1f6feb; color: #fff; }
   .btn-green { background: #238636; color: #fff; }
@@ -45,9 +48,9 @@
 <div class="card">
   <h2>🛠️ Műveletek</h2>
   <p class="subtitle" id="slot-text"></p>
-  <button class="btn-blue" onclick="runDiagnostic()">🔄 Újra ellenőrzés</button>
+  <button class="btn-blue" onclick="problem ? location.reload() : runDiagnostic()">🔄 Újra ellenőrzés</button>
   <button class="btn-green" id="export-btn" onclick="exportAll()">💾 A megnyitott haladás exportálása (JSON)</button>
-  <button class="btn-gray" onclick="document.getElementById('file-import').click()">📂 Visszaállítás fájlból</button>
+  <button class="btn-gray" id="import-btn" onclick="document.getElementById('file-import').click()">📂 Visszaállítás fájlból</button>
   <input type="file" id="file-import" style="display:none" accept=".json" onchange="importFromFile(event)">
   <div class="log" id="log">Diagnosztika indítása...</div>
 </div>
@@ -71,7 +74,17 @@ let slot = '';
 const keyOf = k => (slot && k !== 'lexilearn_v5' ? `${k}@${slot}` : k);
 let slotInfo = [], guest = true, account = '';
 const who = () => (guest ? 'a bejelentkezés nélküli haladás' : account);
-const slotReady = localforage.getItem('lexi_profiles').then(rec => {
+// HB-04: ha a tár nem nyílik meg, itt semmi sem látszhat üresnek, és semmi sem írható: ugyanaz az ellenőrzés, mint az appban
+const PROBLEMS = {
+  library: 'A lap egyik fájlja nem töltődött le. Ellenőrizd az internetkapcsolatot, és töltsd újra az oldalt.',
+  database: 'A böngésző nem tudta megnyitni az app tárhelyét. Zárd be a LexiLearn többi ablakát, és töltsd újra az oldalt. Ha így sem megy, indítsd újra a böngészőt.',
+  read: 'A mentett adatokat nem sikerült beolvasni. Töltsd újra az oldalt, és ha így sem megy, indítsd újra a böngészőt.'
+};
+let problem = '';
+const slotReady = import('./js/core/store-check.js').then(async ({ openStore, reading }) => {
+  await openStore();
+  return reading(() => localforage.getItem('lexi_profiles'));
+}, () => { throw { reason: 'library' }; }).then(rec => {
   if (!rec) return;
   slot = rec.active || '';
   guest = slot ? /^guest(\.|$)/.test(slot) : !rec.owner;
@@ -79,7 +92,8 @@ const slotReady = localforage.getItem('lexi_profiles').then(rec => {
   const accounts = [rec.owner, ...(rec.accounts || [])].filter(Boolean).length;
   slotInfo.push(guest ? 'ℹ️  A bejelentkezés nélküli haladás van nyitva.' : `ℹ️  Ennek a fióknak a haladása van nyitva: ${account}`);
   if (accounts) slotInfo.push(`ℹ️  Fiókok elmentett haladással ezen az eszközön: ${accounts}. Egy másik fiókéhoz előbb lépj be vele az appban.`);
-}).catch(() => {}).then(() => {
+}).catch(err => { problem = PROBLEMS[err?.reason] || PROBLEMS.read; console.error(err); }).then(() => {
+  if (problem) return;
   const nev = guest ? 'A bejelentkezés nélküli haladás' : account === 'az utoljára használt fiók' ? 'Az utoljára használt fiók haladásának' : `${account} haladásának`;
   document.getElementById('export-btn').textContent = `💾 ${nev} exportálása (JSON)`;
   document.getElementById('slot-text').textContent = `Az exportálás és a visszaállítás csak erre vonatkozik: ${who()}. A többi fiók haladását nem menti, és nem módosítja.`;
@@ -123,6 +137,12 @@ async function runDiagnostic() {
 
   const list = document.getElementById('status-list');
   list.innerHTML = '';
+  if (problem) {
+    ['export-btn', 'import-btn'].forEach(id => { document.getElementById(id).disabled = true; });
+    list.innerHTML = `<div class="problem" role="alert"><p>${problem}</p><p>Ez nem jelenti azt, hogy az adataid elvesztek. Semmi sem változott. A böngésző adatait ne töröld: azzal az ezen az eszközön tárolt haladás is elveszne.</p></div>`;
+    addLog(problem, 'err');
+    return;
+  }
 
   // localStorage ellenőrzés
   const lsRaw = localStorage.getItem('lexilearn_v5');
@@ -187,6 +207,7 @@ async function runDiagnostic() {
       list.appendChild(row);
     } catch(e) {
       addLog(`❌ ${key} olvasási hiba: ${e.message}`, 'err');
+      list.insertAdjacentHTML('beforeend', `<div class="key-row"><span class="key-name">IndexedDB: ${key}</span><span class="key-info">Nem olvasható be. Az adat a helyén van, semmi sem változott.</span><span class="badge badge-empty">OLVASÁSI HIBA</span></div>`);
     }
   }
 
@@ -205,7 +226,9 @@ function countWordsInMonolit(obj) {
 
 async function exportAll() {
   await slotReady;
+  if (problem) return;
   addLog('Export indítása...', 'info');
+  const unread = [];
   const out = { _format: 'lexilearn_recovery', _date: new Date().toISOString(), _account: account };
 
   for (const key of await keysHere()) {
@@ -213,7 +236,7 @@ async function exportAll() {
       const val = await localforage.getItem(keyOf(key));
       out[key] = clean(val);
       addLog(`  ${key}: ${val ? bytesOf(val) : 'üres'}`, val ? 'ok' : 'warn');
-    } catch(e) { addLog(`  ${key}: hiba`, 'err'); }
+    } catch(e) { addLog(`  ${key}: hiba`, 'err'); unread.push(key); }
   }
 
   const lsRaw = localStorage.getItem('lexilearn_v5');
@@ -224,7 +247,8 @@ async function exportAll() {
   a.href = URL.createObjectURL(blob);
   a.download = `LexiLearn_Recovery_${new Date().toISOString().split('T')[0]}.json`;
   a.click();
-  addLog('✅ Recovery fájl letöltve!', 'ok');
+  if (unread.length) addLog(`A fájl letöltve, de hiányos: ezt nem sikerült beolvasni: ${unread.join(', ')}. Az adat a helyén van.`, 'warn');
+  else addLog('✅ Recovery fájl letöltve!', 'ok');
 }
 
 async function importFromFile(event) {
@@ -243,6 +267,7 @@ async function importFromFile(event) {
       if (backup.dropped) addLog(`${backup.dropped} hibás szó kimarad.`, 'warn');
       addLog(`A fájlban lévő haladás: ${backupLangs(backup).join(', ')}. Amelyik nyelv nincs benne, azé változatlan marad.`, 'info');
       await slotReady;
+      if (problem) { addLog(problem, 'err'); return; }
       // Más fiók mentése: csak kifejezett jóváhagyással, hogy két fiók haladása ne keveredjen
       if (backup.account && backup.account !== account && !confirm(`Ez a mentés egy másik fiókból való: ${backup.account}. Most ez van nyitva: ${who()}. A visszatöltés ennek a haladását cseréli le. Folytatod?`)) {
         addLog('A visszatöltés elmaradt, semmi sem változott.', 'warn');

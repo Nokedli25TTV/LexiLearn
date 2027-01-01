@@ -9,7 +9,12 @@
     setItem: async (key, value) => { mem.set(key, clone(value)); return value; },
     removeItem: async key => { mem.delete(key); },
     clear: async () => { mem.clear(); },
-    keys: async () => [...mem.keys()]
+    keys: async () => [...mem.keys()],
+    // Az app indulás előtti ellenőrzése (js/core/store-check.js)
+    INDEXEDDB: 'asyncStorage',
+    ready: async () => {},
+    driver: () => 'asyncStorage',
+    supports: () => true
   };
 
   const ls = new Map([['lexi_theme', new URLSearchParams(location.search).get('theme') === 'light' ? 'light' : 'dark']]);

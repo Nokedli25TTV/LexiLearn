@@ -25,8 +25,9 @@
 <!-- Fonts -->
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-<!-- IndexedDB könyvtár (localForage) -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js"></script>
+<!-- IndexedDB könyvtár (localForage). HB-04: saját, verziózott példány: külső kiszolgáló hibája nem állíthatja meg a mentést.
+     A kiadott fájl bájtra pontos másolata; a neve a változatát mutatja, ezért ?v= nem kell hozzá (tests/vendor.test.js) -->
+<script src="vendor/localforage-1.10.0.min.js"></script>
 
 <link rel="stylesheet" href="style.css?v=13.177">
 </head>
@@ -1351,6 +1352,7 @@
   "./js/core/round-runs.js": "./js/core/round-runs.js?v=13.177",
   "./js/core/state.js": "./js/core/state.js?v=13.177",
   "./js/core/storage.js": "./js/core/storage.js?v=13.177",
+  "./js/core/store-check.js": "./js/core/store-check.js?v=13.177",
   "./js/core/util.js": "./js/core/util.js?v=13.177",
   "./js/counter/data.js": "./js/counter/data.js?v=13.177",
   "./js/counter/engine.js": "./js/counter/engine.js?v=13.177",
@@ -1463,6 +1465,7 @@
   "./js/ui/nav.js": "./js/ui/nav.js?v=13.177",
   "./js/ui/romaji-peek.js": "./js/ui/romaji-peek.js?v=13.177",
   "./js/ui/screens.js": "./js/ui/screens.js?v=13.177",
+  "./js/ui/store-error.js": "./js/ui/store-error.js?v=13.177",
   "./js/ui/swipe.js": "./js/ui/swipe.js?v=13.177",
   "./js/ui/theme.js": "./js/ui/theme.js?v=13.177",
   "./js/ui/toast.js": "./js/ui/toast.js?v=13.177",

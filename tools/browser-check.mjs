@@ -48,6 +48,9 @@
 //      kap, és a központ kódját sem kéri le; az engedélyezett feltölti az adatfájlt, és a központ elszigetelt keretben nyílik meg (az app
 //      táraihoz és ablakához nem fér hozzá), 360, 393 és 1280 px-en, két témában; vissza gomb, Escape, kijelentkezés, fiókváltás, offline;
 //      a lap közvetlenül megnyitva, adat nélkül; a tanulói adat közben betűre változatlan.
+//   3b10. A tárhely hibái (HB-04): a könyvtár, az adatbázis vagy a szavak nem érhetők el: hibaképernyő, a tár, a localStorage és a felhő betűre
+//      változatlan, az Újrapróbálom után megvan a haladás; offline is, hiányzó gyorsítótárral is; az elrendezés három szélességen, két témában;
+//      a visszaállító lap ugyanezeknél a hibáknál.
 //   3c. Zászló és romaji (V13.172.1): az ismétlő kártya zászlója helyes válasz után is látszik és jelöl, a fókusz a Jó
 //      gombon marad (az Enter értékel), az ütemezés nem változik; a lecke körének Romaji gombja alapból rejtve, bekapcsolva
 //      a romaji látszik, és újratöltés után is bekapcsolva marad; 360 és 1280 px-en a kártya nem lóg ki.
@@ -100,23 +103,21 @@
 //      a téma a választott.
 //
 // A külső szolgáltatásokat (kiejtés: Google TTS; felhő: Firebase; betűk: Google Fonts) a próba letiltja, így helyben és a
-// GitHub Actionsben ugyanaz fut, és az eredmény nem függ a hálózattól. A tárolót adó localforage a cdnjs-ről jön (az app
-// része); zárt hálózaton egy helyi példány adható meg: LOCALFORAGE=<localforage.min.js útvonala>. Hiba: kezeletlen
-// kivétel, konzolhiba, a saját címről elbukott kérés, váratlan megerősítő ablak, vagy egy ellenőrzés, ami nem teljesül.
+// GitHub Actionsben ugyanaz fut, és az eredmény nem függ a hálózattól. A tárolót adó localforage a
+// tárolóból jön (vendor/, HB-04); a cdnjs-hez menő kérés hiba. Hiba még: kezeletlen kivétel, konzolhiba, a saját címről elbukott kérés, váratlan megerősítő ablak, vagy egy ellenőrzés, ami nem teljesül.
 //
 // Csak néhány csoport: ONLY=practice,resume (betoltes, sw, practice, resume, rounds, sync, accounts, accounts2, accounts3, accounts4, accounts5, accounts6, spanish, focus, status, lessontest, reading, reading2, reading3, reading4, reading5, learn, nav,
-// nav2, exam, layout, reverse, quests, dev). Képek az elrendezésről és a fő lépésekről: SHOTS=<mappa>. Kell hozzá a Playwright és a Chromium
+// nav2, exam, layout, reverse, quests, dev, store). Képek az elrendezésről és a fő lépésekről: SHOTS=<mappa>. Kell hozzá a Playwright és a Chromium
 // (npm ci, majd npx playwright install chromium).
 // Kilépési kód: 0, ha minden rendben, 1, ha valami nem, 2, ha nincs Playwright.
 import { mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { LF_URL, ROOT, externalOf, loadPlaywright, startServer } from './browser-lib.mjs';
+import { LF_FILE, ROOT, externalOf, isOldCdn, loadPlaywright, startServer } from './browser-lib.mjs';
 import { createCloud } from './browser-cloud.mjs';
 import { buildPack } from './admin-export.mjs';
 import { readData } from './admin-git.mjs';
 import { contents, fingerprint } from '../admin/js/derive.js';
 
-const LOCALFORAGE = process.env.LOCALFORAGE ? path.resolve(process.env.LOCALFORAGE) : null;
 const SHOTS = process.env.SHOTS ? path.resolve(process.env.SHOTS) : null;
 const ONLY = process.env.ONLY ? new Set(process.env.ONLY.split(',').map(s => s.trim()).filter(Boolean)) : null;
 const CACHE_NAME = /const CACHE_NAME = '([^']+)'/.exec(readFileSync(path.join(ROOT, 'sw.js'), 'utf8'))[1];
@@ -166,6 +167,7 @@ async function main() {
   const BASE = `http://127.0.0.1:${srv.port}/`;
   const browser = await pw.chromium.launch();
 
+  const noCdn = ctx => ctx.route(url => isOldCdn(url.href), route => { note('kérés a cdnjs-hez', route.request().url()); return route.abort('blockedbyclient'); });
   // Egy böngészőprofil (tiszta tárolóval) és benne egy lap, a figyelőkkel
   async function open({ width = 393, height = 852, reducedMotion = 'no-preference', serviceWorkers = 'allow', base = BASE } = {}) {
     const ctx = await browser.newContext({ viewport: { width, height }, reducedMotion, serviceWorkers });
@@ -174,9 +176,7 @@ async function main() {
       blocked.set(svc, (blocked.get(svc) || 0) + 1);
       return route.abort('blockedbyclient');
     });
-    if (LOCALFORAGE) {
-      await ctx.route(LF_URL, route => route.fulfill({ path: LOCALFORAGE, contentType: 'text/javascript; charset=utf-8', headers: { 'access-control-allow-origin': '*' } }));
-    }
+    await noCdn(ctx);
     const t = { ctx, dialogs: [] };
     t.attach = page => {
       t.loads = 0;
@@ -191,7 +191,7 @@ async function main() {
       page.on('requestfailed', req => {
         const url = req.url();
         if (externalOf(url)) return;
-        if (url.startsWith(base) || url === LF_URL) note('elbukott kérés', `${url.replace(base, '/')} (${req.failure()?.errorText})`);
+        if (url.startsWith(base)) note('elbukott kérés', `${url.replace(base, '/')} (${req.failure()?.errorText})`);
       });
       page.on('response', res => { if (res.url().startsWith(base) && res.status() >= 400) note('HTTP ' + res.status(), res.url().replace(base, '/')); });
       page.on('dialog', d => { t.dialogs.push(d.message()); note('megerősítő ablak', d.message()); d.accept().catch(() => {}); });
@@ -348,7 +348,7 @@ async function main() {
     const swOpen = async base => {
       const ctx = await browser.newContext({ viewport: { width: 393, height: 852 }, serviceWorkers: 'allow' });
       await ctx.route(url => !!externalOf(url.href), route => route.abort('blockedbyclient'));
-      if (LOCALFORAGE) await ctx.route(LF_URL, route => route.fulfill({ path: LOCALFORAGE, contentType: 'text/javascript; charset=utf-8', headers: { 'access-control-allow-origin': '*' } }));
+      await noCdn(ctx);
       const tab = async () => {
         const page = await ctx.newPage();
         const p = { ctx, page, loads: 0, errs: [] };
@@ -362,7 +362,7 @@ async function main() {
         });
         page.on('requestfailed', req => {
           const url = req.url();
-          if (!externalOf(url) && (url.startsWith(base) || url === LF_URL)) p.errs.push(`elbukott kérés: ${url.replace(base, '/')} (${req.failure()?.errorText})`);
+          if (!externalOf(url) && url.startsWith(base)) p.errs.push(`elbukott kérés: ${url.replace(base, '/')} (${req.failure()?.errorText})`);
         });
         page.on('dialog', d => { p.errs.push(`megerősítő ablak: ${d.message()}`); d.accept().catch(() => {}); });
         p.P = (fn, arg) => page.evaluate(fn, arg);
@@ -1146,10 +1146,10 @@ async function main() {
     const ctx = await browser.newContext({ viewport: { width: 393, height: 852 }, reducedMotion: 'reduce', serviceWorkers: sw ? 'allow' : 'block' });
     let up = true;
     await ctx.route(u => !!externalOf(u.href), route => route.abort('blockedbyclient'));
-    if (LOCALFORAGE) await ctx.route(LF_URL, route => (up ? route.fulfill({ path: LOCALFORAGE, contentType: 'text/javascript; charset=utf-8', headers: { 'access-control-allow-origin': '*' } }) : route.abort('internetdisconnected')));
+    await noCdn(ctx);
     if (cloud) await cloud.attach(ctx);
     const w = {
-      ctx,
+      ctx, url,
       tab: async () => {
         const page = await ctx.newPage();
         page.on('pageerror', e => { const text = String(e && e.message || e); if (!externalOf(text) && (sw || !TOOL_NOISE.test(text))) note('kivétel', text); });
@@ -2240,6 +2240,176 @@ async function main() {
         return done(bad, `${A.email}, ${B.email} és a vendég külön`);
       }, { cloud });
     });
+  }
+
+  /* ── 3b10. A tárhely hibái (HB-04) ───────────────────── */
+  // A valódi könyvtárral és a valódi IndexedDB-vel. A hiba csak az adott lapon él (a lap neve kapcsolja ki), ezért egy másik, hibátlan
+  // lap közben nyersen, a könyvtár nélkül olvassa a tárat. Az app többi határesete: tests/store-failure.test.js, tests/store-start.test.js
+  if (section('store', '3b10. A tárhely hibái: hibaképernyő, semmi sem íródik, újrapróbálkozás, offline (HB-04)')) {
+    const rawDump = async () => {
+      const ask = req => new Promise((ok, no) => { req.onsuccess = () => ok(req.result); req.onerror = () => no(req.error); });
+      const names = (await indexedDB.databases()).map(d => `${d.name} ${d.version}`).sort();
+      const db = await ask(indexedDB.open('localforage')), tables = [...db.objectStoreNames].join();
+      const keys = await ask(db.transaction('keyvaluepairs').objectStore('keyvaluepairs').getAllKeys());
+      const values = await ask(db.transaction('keyvaluepairs').objectStore('keyvaluepairs').getAll());
+      db.close();
+      return { where: `${names.join()} [${tables}]`, data: JSON.stringify(keys.map((k, i) => [k, values[i]])), ls: JSON.stringify(Object.entries({ ...localStorage }).sort()) };
+    };
+    const PLAIN = 'vendor/localforage-LICENSE.txt'; // egy lap az app címén, app nélkül
+    const raw = async (w, url) => { const p = await w.ctx.newPage(); await p.goto(url.replace(/index\.html.*/, PLAIN)); const out = await p.evaluate(rawDump); await p.close(); return out; };
+    const lfOff = page => page.route(`**/${LF_FILE}`, route => route.abort('connectionclosed'));
+    const FAULTS = {
+      library: { text: 'nem töltődött le', on: lfOff, off: page => page.unroute(`**/${LF_FILE}`) },
+      database: { text: 'nem tudta megnyitni', on: page => page.addInitScript(() => {
+        const real = IDBFactory.prototype.open;
+        IDBFactory.prototype.open = function (...args) { if (window.name !== 'jo') throw new DOMException('próba', 'UnknownError'); return real.apply(this, args); };
+      }) },
+      read: { text: 'nem sikerült beolvasni', on: page => page.addInitScript(() => {
+        const real = IDBObjectStore.prototype.get;
+        IDBObjectStore.prototype.get = function (key) { if (window.name !== 'jo' && /^lexi_words/.test(key)) throw new DOMException('próba', 'UnknownError'); return real.call(this, key); };
+      }) }
+    };
+    // Egy lap a hibával; before: a betöltés előtt még
+    const faulty = async (w, url, fault, before = null) => {
+      const page = await w.ctx.newPage();
+      page.on('pageerror', e => { const text = String(e && e.message || e); if (!externalOf(text) && !TOOL_NOISE.test(text)) note('kivétel', text); });
+      await fault.on(page);
+      if (before) await before(page);
+      await page.goto(url, { waitUntil: 'load' });
+      return page;
+    };
+    const appReady = page => page.waitForFunction(() => window.appData?.japanese?.words?.length > 0 && !!document.body.dataset.screen && !document.getElementById('store-error'), null, { timeout: 45000 });
+    const panel = page => page.locator('#store-error');
+
+    for (const [name, fault] of Object.entries(FAULTS)) await check(`${{ library: 'a könyvtár nem töltődik le', database: 'az adatbázis nem nyílik meg', read: 'a szavak nem olvashatók be' }[name]}: hibaképernyő, a tár, a localStorage és a felhő bájtra változatlan; az Újrapróbálom után a haladás megvan`, async () => {
+      const cloud = createCloud();
+      return world(async w => {
+        let page = await w.tab();
+        const s = await seed(page), url = page.url(), bad = [];
+        bad.push(await rate(page, s.ids[0]));
+        if (!await eventually(() => inCloud(cloud, s, 0, 'proba'))) bad.push('a felhő a próba előtt sem működött');
+        await page.waitForTimeout(3500);
+        await page.close();
+        const before = await raw(w, url), docs = JSON.stringify([...cloud.docs]), commits = cloud.commits;
+        page = await faulty(w, url, fault);
+        await panel(page).waitFor({ timeout: 20000 });
+        const text = await panel(page).innerText();
+        if (!text.includes(fault.text) || !text.includes('nem törölt és nem írt felül semmit')) bad.push(`üzenet: ${text.slice(0, 200)}`);
+        // Amit az app ilyenkor még elindíthatna: mentés, szinkron, a lap elhagyása
+        await page.evaluate(async () => {
+          window.appData.japanese.words.slice(0, 3).forEach(x => { x.bookmarked = true; });
+          await Promise.allSettled([window.saveWords(), window.saveStats(), window.savePlaylists(), window.LexiFirebase?.forcePush()]);
+          window.LexiFirebase?.triggerPush();
+          window.dispatchEvent(new Event('pagehide'));
+        });
+        await page.waitForTimeout(4000);
+        const after = await raw(w, url);
+        for (const k of ['where', 'data', 'ls']) if (after[k] !== before[k]) bad.push(`${k} megváltozott`);
+        if (JSON.stringify([...cloud.docs]) !== docs || cloud.commits !== commits) bad.push('a felhő megváltozott');
+        // A hiba elmúlik: a gomb újratölt, és minden ott folytatódik, ahol abbamaradt
+        await fault.off?.(page);
+        await page.evaluate(() => { window.name = 'jo'; });
+        await Promise.all([page.waitForEvent('load'), page.locator('.se-retry').click()]);
+        await appReady(page);
+        await page.waitForTimeout(1500);
+        bad.push(expectRated(await look2(page, s), [0], 1, 'újrapróbálva'));
+        bad.push(await rate(page, s.ids[1]));
+        if (!await eventually(() => inCloud(cloud, s, 1, 'proba'))) bad.push('a szinkron nem folytatódott');
+        return done(bad, `${Math.round(before.data.length / 1024)} KB, ${cloud.docs.size} felhődokumentum`);
+      }, { cloud });
+    });
+
+    await check('a tár helye és tartalma a megszokott: a könyvtár nélkül, nyersen beírt korábbi haladással az app elindul, és a cdnjs-hez nem fordul', async () => {
+      let saved = null, s = null;
+      const bad = [];
+      await world(async w => { const page = await w.tab(); s = await seed(page); bad.push(await rate(page, s.ids[2])); await page.waitForTimeout(800); saved = await raw(w, page.url()); });
+      if (saved.where !== 'localforage 2 [keyvaluepairs,local-forage-detect-blob-support]') bad.push(`a tár helye: ${saved.where}`);
+      await world(async w => {
+        const p = await w.ctx.newPage();
+        await p.goto(w.url.replace(/index\.html.*/, PLAIN));
+        await p.evaluate(async data => {
+          const db = await new Promise((ok, no) => { const r = indexedDB.open('localforage', 2); r.onupgradeneeded = () => ['keyvaluepairs', 'local-forage-detect-blob-support'].forEach(n => r.result.createObjectStore(n)); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+          const tx = db.transaction('keyvaluepairs', 'readwrite');
+          JSON.parse(data).forEach(([k, v]) => tx.objectStore('keyvaluepairs').put(v, k));
+          await new Promise((ok, no) => { tx.oncomplete = ok; tx.onerror = () => no(tx.error); });
+          db.close();
+        }, saved.data);
+        await p.close();
+        const page = await w.tab();
+        bad.push(expectRated(await look(page, s), [2], 1, 'nyersen beírt haladás'));
+      });
+      return done(bad, saved.where);
+    });
+
+    await check('offline: a könyvtárat a service worker adja, a haladás megvan; ha a gyorsítótárból is hiányzik, hibaképernyő jön, és a kapcsolat visszatérte után az app elindul', () => world(async w => {
+      const page = await w.tab(), s = await seed(page), bad = [];
+      await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 30000 });
+      bad.push(await rate(page, s.ids[0]));
+      await page.waitForTimeout(800);
+      await w.net(false);
+      const from = page.waitForResponse(r => r.url().endsWith(LF_FILE));
+      await page.reload({ waitUntil: 'load' });
+      if (!(await from).fromServiceWorker()) bad.push('a könyvtár nem a service workerből jött');
+      await appReady(page);
+      bad.push(expectRated(await look(page, s), [0], 1, 'offline újratöltve'));
+      const before = await page.evaluate(rawDump);
+      const gone = await page.evaluate(async file => { let n = 0; for (const name of await caches.keys()) for (const r of await (await caches.open(name)).keys()) if (r.url.endsWith(file)) n += await (await caches.open(name)).delete(r); return n; }, LF_FILE);
+      if (gone !== 1) bad.push(`${gone} példány volt a gyorsítótárban`);
+      await page.reload({ waitUntil: 'load' });
+      await panel(page).waitFor({ timeout: 20000 });
+      await page.waitForTimeout(1000);
+      const after = await page.evaluate(rawDump);
+      if (after.data !== before.data || after.ls !== before.ls) bad.push('a tár megváltozott');
+      await w.net(true);
+      await Promise.all([page.waitForEvent('load'), page.locator('.se-retry').click()]);
+      await appReady(page);
+      bad.push(expectRated(await look(page, s), [0], 1, 'újra online'));
+      return done(bad, '');
+    }, { sw: true }));
+
+    await check('a hibaképernyő 320, 393 és 1280 px-en, világos és sötét témában: elfér, a fókusz a gombon és a panelen belül marad, kontraszt és érintési méret', () => world(async w => {
+      const bad = [];
+      let texts = 0, min = 99;
+      for (const [width, height] of [[320, 568], [393, 852], [1280, 800]]) for (const theme of ['dark', 'light']) for (const name of ['library', 'read']) {
+        const what = `${width} px, ${theme}, ${name}`;
+        const page = await faulty(w, w.url, FAULTS[name], p => Promise.all([p.setViewportSize({ width, height }), p.addInitScript(t => localStorage.setItem('lexi_theme', t), theme)]));
+        await panel(page).waitFor({ timeout: 20000 });
+        const m = await page.evaluate(() => {
+          const box = document.getElementById('store-error'), retry = box.querySelector('.se-retry'), r = retry.getBoundingClientRect();
+          return { theme: document.documentElement.getAttribute('data-theme'), over: Math.max(box.scrollWidth - box.clientWidth, document.documentElement.scrollWidth - innerWidth), tall: box.scrollHeight - box.clientHeight,
+            full: box.getBoundingClientRect().width >= innerWidth && box.getBoundingClientRect().height >= innerHeight, focus: document.activeElement === retry, bottom: innerHeight - r.bottom,
+            small: [...box.querySelectorAll('button, a')].filter(x => x.getBoundingClientRect().height < 44).length, links: [...box.querySelectorAll('a')].map(x => x.getAttribute('href')).join() };
+        });
+        if (m.theme !== theme || m.over > 0 || !m.full || !m.focus || m.small || m.links !== (name === 'read' ? 'recover.html' : '')) bad.push(`${what}: ${JSON.stringify(m)}`);
+        if (m.tall > 0 && width > 320) bad.push(`${what}: ${m.tall} px-et görgetni kell`);
+        for (let i = 0; i < 4; i++) { await page.keyboard.press('Tab'); if (!await page.evaluate(() => document.activeElement === document.body || !!document.activeElement.closest('#store-error'))) bad.push(`${what}: a fókusz kiment a panelből`); }
+        const c = await contrast({ P: (fn, arg) => page.evaluate(fn, arg) }, '#store-error');
+        texts += c.n; min = Math.min(min, Number(c.min)); c.bad.slice(0, 3).forEach(b => bad.push(`${what}: ${b}`));
+        if (SHOTS) { mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: path.join(SHOTS, `store-${theme}-${width}-${name}.png`) }); }
+        await page.close();
+      }
+      return done(bad, `${texts} szöveg, a leggyengébb kontraszt ${min}`);
+    }));
+
+    await check('a visszaállító lap ugyanezeknél a hibáknál sem mutat üres haladást, és nem enged írni', () => world(async w => {
+      const page = await w.tab(), s = await seed(page), url = page.url(), bad = [];
+      bad.push(await rate(page, s.ids[0]));
+      await page.waitForTimeout(800);
+      await page.close();
+      const before = await raw(w, url);
+      for (const [name, fault] of Object.entries(FAULTS)) {
+        const p = await faulty(w, url.replace('index.html', 'recover.html'), fault);
+        await p.waitForTimeout(800);
+        const text = await p.locator('body').innerText(), off = await p.evaluate(() => ['export-btn', 'import-btn'].map(id => document.getElementById(id).disabled).join());
+        if (name === 'read') { if (!text.includes('OLVASÁSI HIBA') || off !== 'false,false') bad.push(`${name}: ${off} ${text.slice(0, 200)}`); }
+        else if (!text.includes(fault.text) || !text.includes('Semmi sem változott') || /\bÜRES\b/.test(text) || off !== 'true,true') bad.push(`${name}: ${off} ${text.slice(0, 300)}`);
+        if (SHOTS) { mkdirSync(SHOTS, { recursive: true }); await p.screenshot({ path: path.join(SHOTS, `store-recover-${name}.png`) }); }
+        await p.close();
+      }
+      const after = await raw(w, url);
+      if (after.data !== before.data || after.ls !== before.ls) bad.push('a tár megváltozott');
+      return done(bad, '');
+    }));
   }
 
   /* ── 3b6. A rejtett spanyol nyelv ────────────────────── */
