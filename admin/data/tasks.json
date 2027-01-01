@@ -1782,7 +1782,7 @@
     ],
     "title": "N3 próbavizsga, V2/D: hallás",
     "why": "28 hallásfeladat a kérdésbankba.",
-    "status": "folyamatban",
+    "status": "kesz",
     "priority": "magas",
     "release": "kiadhato",
     "milestone": "n3-probavizsga",
@@ -1790,7 +1790,7 @@
       "LL-015"
     ],
     "opened": "2026-12-22",
-    "closed": null,
+    "closed": "2027-01-01",
     "subtasks": [
       {
         "title": "A válaszok hivatalos száma megerősítve: 4, 4, 4, 3, 3",
@@ -1814,7 +1814,7 @@
       },
       {
         "title": "Teljes ellenőrzés és CI",
-        "done": false
+        "done": true
       }
     ],
     "commits": [],
@@ -1854,6 +1854,12 @@
         "date": "2027-01-01",
         "name": "Kulcs nélküli újramegoldás az átiratból",
         "result": "28 / 28 egyezik, a 71 rossz válasz mind kizárva; kérdésenként a docs/N3-ATNEZES-D.md-ben"
+      },
+      {
+        "source": "kezi",
+        "name": "GitHub CI a baffa40 commiton (53147906691)",
+        "date": "2027-01-01",
+        "result": "mindhárom feladat elsőre sikeres, a Kiadási őr is (53147906610)"
       }
     ],
     "docs": [
