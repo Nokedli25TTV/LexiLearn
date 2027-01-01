@@ -389,7 +389,7 @@
       ],
       "base": "0d7182c",
       "candidate": "dff0aa4",
-      "candidateNote": "A HB-04 javítása az éles kódra átültetve. Eddig csak az előkészítés van jóváhagyva.",
+      "candidateNote": "A HB-04 javítása az éles kódra átültetve; a felhasználó 2027-01-01-én jóváhagyta a V13.180.1 élesítését.",
       "ported": {
         "f4ff980": "4b9d120"
       },
@@ -426,8 +426,12 @@
         ],
         "reason": "A telefonról megnyitható központ (LL-048, LL-051) felületének kódja. A nyilvántartás adata és az eszközök nem."
       },
-      "approval": null,
-      "started": null,
+      "approval": {
+        "date": "2027-01-01",
+        "commit": "dff0aa4",
+        "scope": "A HB-04 javító kiadás élesítése V13.180.1-ként: a mentést végző könyvtár saját, verziózott példánya és a biztonságos tárolóhibakezelés. A spanyol és a pilot kizárva; a tanulói adatok megőrzése és visszaállása ellenőrizve."
+      },
+      "started": "2027-01-01",
       "rollback": "0d7182c",
       "guard": {
         "at": "2027-01-01T18:03:54.819Z",
