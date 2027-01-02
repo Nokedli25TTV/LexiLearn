@@ -1935,7 +1935,7 @@
     ],
     "title": "N3 próbavizsga, V3: vizsgamotor",
     "why": "A bank betöltése, összeállítás, három rész, mentés, folytatás, offline.",
-    "status": "tervezett",
+    "status": "folyamatban",
     "priority": "kozepes",
     "release": "kiadhato",
     "milestone": "n3-probavizsga",
@@ -1954,8 +1954,8 @@
         "done": false
       },
       {
-        "title": "Az N5 és N4 dolgozatok kérdéssorának rögzítése a változtatás előtt",
-        "done": false
+        "title": "Mind a 14 meglévő dolgozat kérdéssorának rögzítése a változtatás előtt, hanggal és hang nélkül",
+        "done": true
       },
       {
         "title": "A bank betöltése és a 102 kérdés összeállítása",
@@ -1993,7 +1993,9 @@
       "docs/JAPAN-ROADMAP.md"
     ],
     "limits": [
-      "A fejlesztés nem kezdődött el: a hangminták elkészítése és a motor is külön engedélyre vár.",
+      "2027-01-02-án a hang nélküli rész fejlesztése kapott engedélyt: betöltés, összeállítás, nézetek, visszalépés, időmérő, mentés és folytatás. A hanglejátszó, a hangfájlok és azok ellenőrzése külön engedélyre vár.",
+      "A három hangminta elkészítése 2027-01-02-án engedélyt kapott, kizárólag meghallgatásra, a tároló és az app módosítása nélkül; a hangszolgáltatás kulcsára vár.",
+      "Az N3 a tanulók elől végig rejtve marad; láthatóvá az LL-038-ban válik.",
       "A konkrét női, férfi és narrátori hang nincs kiválasztva, és az sincs eldöntve, hogy a végleges fájlok melyik hangszolgáltatással készülnek.",
       "Anyanyelvi ellenőrzésnek csak az nevezhető, amit valóban japán anyanyelvű végzett el."
     ]

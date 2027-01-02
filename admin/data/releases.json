@@ -177,6 +177,13 @@
         "LL-064"
       ],
       "scope": "Az LL-036 tervezési döntéseinek leírása a specifikációban, a roadmapben és a nyilvántartásban, kizárólag a fejlesztői ágon. Hang készítése és az LL-036 fejlesztése nincs engedélyezve, a main és az éles app változatlan."
+    },
+    {
+      "date": "2027-01-02",
+      "tasks": [
+        "LL-036"
+      ],
+      "scope": "Az LL-036 hang nélküli része, kizárólag a fejlesztői ágon: a bank betöltése, a 102 kérdés összeállítása, új nézetek, visszalépés, időmérő, mentés és folytatás. A hanglejátszó és a hangfájlok kimaradnak, az N3 rejtve marad, az FSRS, a tanulói haladás, a main és az éles app változatlan."
     }
   ],
   "releases": [

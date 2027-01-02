@@ -494,5 +494,13 @@
       "A friss adatfájl a felhasználó telefonján is rendben, ezzel a V13.180 kiadása lezárva.",
       "A main GitHub-védelmét a felhasználó bekapcsolta: aktív, kivétel nélkül, csak a main ágra érvényes."
     ]
+  },
+  {
+    "date": "2027-01-02",
+    "task": "LL-036",
+    "summary": [
+      "A felhasználó engedélyezte a hang nélküli rész fejlesztését.",
+      "A 14 meglévő dolgozat kérdéssora rögzítve, mielőtt a motor változik."
+    ]
   }
 ]

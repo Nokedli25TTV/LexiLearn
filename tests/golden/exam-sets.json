@@ -1,0 +1,254 @@
+{
+ "t04 hanggal": {
+  "keys": "lesson:l4:14 pat:daremo_imasen:1 read:l1:6:0 lesson:l1:1 pat:kara_made:2 pat:no_possession:0 lesson:l4:13 lesson:l1:9 pat:ja_arimasen:0 lesson:l2:14 lesson:l4:10 lesson:l2:3 lesson:l1:5 lesson:l3:2 par:s_l4_08:1 puz:s_n5_089 puz:s_n5_128 par:s_n5_138:3 par:s_n5_095:2 puz:s_n5_101 par:s_n5_078:1 cloze:to_ya:1 cloze:mo_also:1 rd:l1:0 rd:l1:1 rd:l1:2 rd:l1:3 listen:l3:3:2 listen:l2:4:0 listen:l1:4:0",
+  "runs": [
+   "7b5bc4153fe4a889a85e9680",
+   "eb9ce172b6bcb6ae1990abd5",
+   "dd6e965ea790dbe97dba194d"
+  ],
+  "lobby": "03a0aff6513cc7608aaaa8d1"
+ },
+ "t04 hang nélkül": {
+  "keys": "pat:to_ya:0 read:l2:4:0 read:l3:3:2 lesson:l3:4 lesson:l3:8 lesson:l1:1 read:l1:4:0 lesson:l3:13 lesson:l4:5 lesson:l4:14 pat:ja_arimasen:1 pat:mo_also:1 lesson:l1:13 pat:wo_kudasai:3 lesson:l4:3 lesson:l2:10 read:l4:6:0 par:s_n5_108:2 par:s_n5_102:4 puz:s_l4_05 puz:s_n5_078 par:s_n5_136:1 par:s_l4_04:1 puz:s_n5_049 cloze:nan_ji:0 cloze:wa_ni_arimasu:0 rd:l1:0 rd:l1:1 rd:l1:2 rd:l1:3",
+  "runs": [
+   "a8a06dcf2f584fad782133e9",
+   "9ecdbbdbe14aafe9136ad670",
+   "7b282712c5cba9987cc7db26"
+  ],
+  "lobby": "068e82c2e425022110eed027"
+ },
+ "t08 hanggal": {
+  "keys": "lesson:l6:15 lesson:l5:0 pat:de_means:0 lesson:l5:2 lesson:l8:7 lesson:l7:9 pat:masenka:0 lesson:l4:15 read:l7:2:4 pat:adj_noun:1 pat:kore_sore_are:1 par:s_l8_02:1 par:s_n5_047:3 puz:s_n5_144 par:s_l5_07:1 puz:s_n5_063 puz:s_n5_129 par:s_n5_042:1 cloze:adj_noun:0 adj:daiji:naadj:polneg cloze:he_ikimasu:1 conj:aruku:masu conj:shiraberu:masen rd:l5:0 rd:l5:1 rd:l5:2 rd:l5:3 listen:l6:3:1 listen:l5:4:4 listen:l1:4:0",
+  "runs": [
+   "a1e3307e65c8ca4ca983ba61",
+   "e676fb400576d4bf4fde6d71",
+   "0c6117289eea99d7fbb811f0"
+  ],
+  "lobby": "75b25641257839302627dab5"
+ },
+ "t08 hang nélkül": {
+  "keys": "lesson:l8:4 lesson:l2:7 pat:to_ya:1 pat:wa_ga_contrast:1 lesson:l5:10 lesson:l7:11 read:l1:4:0 lesson:l5:0 lesson:l6:1 read:l8:5:0 pat:wo_object:0 read:l6:3:1 read:l5:4:4 pat:he_ikimasu:0 par:s_l5_08:3 puz:s_l8_06 puz:s_n5_044 par:s_n5_020:5 par:s_l8_08:1 par:s_n5_077:1 puz:s_n5_003 adj:natsukashii:iadj:polneg conj:tobu:masu cloze:masenka:3 conj:hataraku:masendeshita cloze:to_with:1 rd:l5:0 rd:l5:1 rd:l5:2 rd:l5:3",
+  "runs": [
+   "32a8ff684f3cf0a2ac00c631",
+   "e5eb6ab34d4408927108109f",
+   "47450e3c5c8943c8d5b75d8c"
+  ],
+  "lobby": "555547cfd41071ddb18c99f5"
+ },
+ "d12 hanggal": {
+  "keys": "lesson:l8:19 lesson:l2:7 lesson:l11:5 pat:te_kudasai:4 read:l8:1:4 lesson:l12:5 pat:donna:3 lesson:l7:17 lesson:l6:4 lesson:l9:2 pat:to_ya:1 lesson:l5:19 lesson:l1:11 lesson:l3:8 lesson:l10:13 pat:deshita:1 pat:nai_hou_ga_ii:4 pat:masenka:2 pat:kore_sore_are:3 read:l9:2:2 lesson:l4:0 pat:mo_also:0 puz:s_l8_05 par:s_l9_07:5 puz:s_l4_05 par:s_l4_08:1 par:s_n5_141:1 par:s_n5_130:5 par:s_n5_059:3 par:s_n5_080:1 puz:s_l10_07 puz:s_n5_084 puz:s_n5_146 par:s_n4_001:3 par:s_l11_04:4 puz:s_l11_05 conj:toru_photo:masendeshita cloze:katta_desu:4 cloze:ta_hou_ga_ii:1 cloze:kara_made:2 adj:muzukashii:iadj:pol conj:matsu:ta conj:erabu:masu conj:tsuzukeru:te adj:meiwaku:naadj:polneg cloze:wa_ni_arimasu:1 rd:l12:0 rd:l12:1 rd:l12:2 rd:l12:3 rd:l7:0 rd:l7:1 rd:l7:2 rd:l7:3 listen:l4:7:1 listen:l3:1:3 listen:l8:1:3 listen:l2:2:0 listen:l12:4:3 listen:l11:0:0",
+  "runs": [
+   "6c162b726442e00734820b66",
+   "0563dfcbe72237623ab91785",
+   "9cf910f77762edb995f6e042"
+  ],
+  "lobby": "da71a5b3bb7fb6c2e8a03cf0"
+ },
+ "d12 hang nélkül": {
+  "keys": "pat:mo_also:1 lesson:l12:6 pat:ga_jouzu:1 read:l12:4:3 lesson:l1:13 pat:adj_negative:2 lesson:l4:19 lesson:l10:4 lesson:l7:12 pat:nan_ji:1 read:l4:7:1 lesson:l6:19 read:l10:5:0 pat:te_kudasai:2 lesson:l3:8 read:l11:0:0 read:l3:1:3 pat:masenka:0 lesson:l5:0 lesson:l8:2 read:l2:2:0 read:l1:1:1 read:l8:1:3 lesson:l2:4 pat:deshita:4 lesson:l9:2 lesson:l11:5 pat:nai_hou_ga_ii:3 puz:s_l5_05 par:s_l5_03:3 puz:s_l4_03 par:s_n4_004:2 puz:s_n4_001 puz:s_l10_05 puz:s_n5_129 par:s_n5_046:3 par:s_l4_07:1 par:s_n5_020:3 par:s_n5_067:1 par:s_l8_04:2 puz:s_n5_130 par:s_n5_123:3 conj:warau:mashita conj:kiru_i:te conj:noru:masu adj:kantan:naadj:polneg cloze:de_place:0 cloze:te_iru_state:3 adj:oshii:iadj:pol conj:erabu:te cloze:de_means:1 cloze:daremo_imasen:1 rd:l12:0 rd:l12:1 rd:l12:2 rd:l12:3 rd:l7:0 rd:l7:1 rd:l7:2 rd:l7:3",
+  "runs": [
+   "9c21eb415b38bc8024852d45",
+   "31d7dd4b9cb83abb6b4afc90",
+   "e8e30e6ce37f769312ef182b"
+  ],
+  "lobby": "821dff4ec3555bf798433932"
+ },
+ "t16 hanggal": {
+  "keys": "lesson:l14:7 pat:te_kudasai:2 pat:node:0 pat:te_shimau:4 lesson:l7:1 read:l13:5:1 pat:o_kudasai:4 lesson:l14:12 lesson:l13:13 lesson:l16:12 lesson:l15:12 par:s_n4_vol_018:2 puz:s_n4_app_010 puz:s_n5_044 par:s_n4_app_006:1 par:s_n4_002:3 puz:s_n4_vol_001 par:s_l10_03:1 cloze:koto_ga_dekiru:2 cloze:mae_ni:4 conj:homeru:ta adj:majime:naadj:mod conj:miseru:ta rd:l14:0 rd:l14:1 rd:l14:2 rd:l14:3 listen:l1:6:1 listen:l14:5:1 listen:l16:1:0",
+  "runs": [
+   "fa390cf8bef78c10525b8236",
+   "9ce4980c1adf972e22e0067e",
+   "77118c62c32a7e8e2ad000b2"
+  ],
+  "lobby": "a6a8e3d382cc39b2260aeeb5"
+ },
+ "t16 hang nélkül": {
+  "keys": "pat:deshita:1 read:l14:5:1 lesson:l14:15 lesson:l16:0 pat:moraimasu:0 read:l1:6:1 lesson:l13:18 lesson:l15:15 pat:te_shimau:1 read:l16:1:0 lesson:l9:12 lesson:l13:6 read:l13:1:4 pat:koto_ga_dekiru:0 par:s_n4_dyn_017:1 par:s_n4_prm_017:5 puz:s_n4_app_008 puz:s_l11_05 puz:s_n4_dyn_003 par:s_l5_08:5 par:s_n4_app_019:3 cloze:mou_mada:3 conj:kaesu:masendeshita adj:hiroi:iadj:polneg cloze:deshou:0 conj:kariru:nai rd:l14:0 rd:l14:1 rd:l14:2 rd:l14:3",
+  "runs": [
+   "4cfd44b14b8e29150945ca1a",
+   "1dff65afaea7571de3043bf2",
+   "4e9045b56fce238793043b12"
+  ],
+  "lobby": "e1b68c75e86ccedac51b55e4"
+ },
+ "t20 hanggal": {
+  "keys": "lesson:l20:6 lesson:l18:1 lesson:l20:15 read:l20:0:0 pat:dake:2 lesson:l17:17 pat:te_iru_result:0 pat:toki:3 pat:ni_iku_purpose:1 lesson:l19:6 lesson:l8:13 par:s_n4_prm_010:4 puz:s_n4_chg_015 par:s_n4_chg_017:2 puz:s_n4_trn_010 par:s_n4_app_016:6 par:s_n4_trn_008:2 puz:s_n5_072 conj:hairu:te cloze:toki:0 cloze:to_iu:0 adj:natsukashii:iadj:pol conj:hikkosu:masendeshita rd:l20:0 rd:l20:1 rd:l20:2 rd:l20:3 listen:l6:4:1 listen:l17:3:3 listen:l18:4:2",
+  "runs": [
+   "2db30d761926c982b94fe456",
+   "3561c35b9c6e9469cb3346fc",
+   "142069350ff236be348f36d1"
+  ],
+  "lobby": "027b5d43cadd3ae444fc3435"
+ },
+ "t20 hang nélkül": {
+  "keys": "read:l18:4:2 lesson:l17:12 pat:wa_desu:0 lesson:l18:18 pat:toki:2 lesson:l20:6 read:l20:0:1 read:l17:3:3 lesson:l10:18 lesson:l20:15 read:l6:4:1 pat:kamoshirenai:2 pat:wo_route:1 lesson:l19:4 puz:s_l19_05 par:s_n4_chg_001:1 puz:s_n4_dyn_001 par:s_n4_prm_012:5 puz:s_n4_prm_003 par:s_n5_037:2 par:s_l19_06:1 adj:kantan:naadj:polpastneg cloze:dake:2 cloze:itadakimasu:1 conj:motsu:te conj:hirou:masendeshita rd:l20:0 rd:l20:1 rd:l20:2 rd:l20:3",
+  "runs": [
+   "ef99be746e7cbbb7b44ab84e",
+   "d42a7ff634f9b33ea2f4ce58",
+   "ad5ccf5ecc8d44ff213a86c8"
+  ],
+  "lobby": "8a3611b157b5565d32f2142a"
+ },
+ "d24 hanggal": {
+  "keys": "lesson:l23:0 lesson:l22:7 lesson:l5:14 pat:ku_ni_adverb:0 pat:koto_desu:3 lesson:l15:12 pat:te_ageru:1 pat:deshita:4 lesson:l19:15 pat:dochira:0 lesson:l16:18 lesson:l13:15 pat:no_pronoun:1 lesson:l21:1 read:l24:1:4 lesson:l10:2 pat:te_itadakemasenka:1 lesson:l14:2 pat:deshou:4 read:l21:2:2 lesson:l18:4 lesson:l17:0 puz:s_n5_127 par:s_l23_09:1 par:s_n4_prm_017:1 par:s_l4_05:1 puz:s_n4_vol_006 par:s_n5_134:1 puz:s_n4_prm_014 par:s_n4_dyn_018:1 par:s_n4_prm_018:8 par:s_l21_06:4 puz:s_n4_app_013 par:s_n4_trn_010:1 puz:s_l23_07 puz:s_n4_prm_011 cloze:agemasu:1 cloze:wo_kudasai:1 conj:naosu:nai adj:suzushii:iadj:pol cloze:ru_toki_ta_toki:2 conj:uru:masu conj:kiru_g:masu cloze:wo_route:1 conj:hiraku:nai adj:atsui_hot:iadj:pol rd:l13:0 rd:l13:1 rd:l13:2 rd:l13:3 rd:l18:0 rd:l18:1 rd:l18:2 rd:l18:3 listen:l20:2:0 listen:l11:4:2 listen:l16:0:1 listen:l18:4:3 listen:l13:4:1 listen:l14:1:2",
+  "runs": [
+   "fa7a6d9bfa4f636cf82b9310",
+   "b3b6c52a702e20b5ab440ce9",
+   "22c28045d0d6ddb6cdc83f88"
+  ],
+  "lobby": "220fa090d021e2c8a352c96d"
+ },
+ "d24 hang nélkül": {
+  "keys": "pat:ta_ato_de:0 read:l22:2:4 pat:okage_de:4 lesson:l19:13 lesson:l20:19 read:l11:4:2 read:l18:4:3 pat:te_iru_state:1 pat:te_morau:1 pat:kara_made:2 lesson:l22:19 lesson:l21:16 read:l13:4:1 pat:ku_ni_adverb:1 read:l20:2:0 lesson:l17:18 pat:node:1 lesson:l18:9 lesson:l16:12 read:l9:1:4 read:l14:1:2 lesson:l1:18 read:l16:0:1 lesson:l24:14 lesson:l15:9 pat:te_iru_result:1 lesson:l14:2 lesson:l2:3 puz:s_n4_app_019 par:s_n4_chg_004:2 par:s_n4_dyn_012:1 par:s_l21_05:1 par:s_n4_trn_019:1 puz:s_n4_dyn_013 puz:s_l21_03 puz:s_n4_trn_004 puz:s_l23_09 puz:s_n5_064 par:s_n4_dyn_003:1 par:s_l23_01:1 par:s_n5_062:3 par:s_l11_05:1 adj:kantan:naadj:polpastneg cloze:sashiagemasu:1 conj:naoru:nai conj:hikkosu:nai adj:tanki:naadj:polneg cloze:ga_hoshii:1 conj:tateru:masendeshita cloze:to_iu:3 cloze:kute_de:2 conj:kiku:te rd:l13:0 rd:l13:1 rd:l13:2 rd:l13:3 rd:l18:0 rd:l18:1 rd:l18:2 rd:l18:3",
+  "runs": [
+   "0cdd229b75453de449f61ed3",
+   "e928819ff3a3d4fb5dd44e8a",
+   "97e7f9eafafcb24edd5ab6f3"
+  ],
+  "lobby": "9fc4b5c554a06ef401cb6c41"
+ },
+ "t28 hanggal": {
+  "keys": "lesson:l27:19 pat:ka_dou_ka:2 lesson:l26:9 lesson:l27:15 lesson:l19:3 pat:mo_mo:0 pat:de_gozaimasu:1 pat:made_ni:1 lesson:l28:6 read:l26:6:4 lesson:l25:5 puz:s_n5_110 par:s_n4_vol_016:4 par:s_l9_02:1 puz:s_n4_cnd_018 par:s_l27_04:3 puz:s_l27_06 par:s_l25_06:2 adj:hoshii:iadj:polpastneg cloze:hazu_desu:3 cloze:shi_shi:1 conj:noru:vol conj:hanasu:pot rd:l28:0 rd:l28:1 rd:l28:2 rd:l28:3 listen:l21:6:2 listen:l28:4:0 listen:l26:3:2",
+  "runs": [
+   "b2bb2aa6ceb02ddf50b65291",
+   "c1e961f215345383f408f833",
+   "77b2ddf1d725610f3fbcdb45"
+  ],
+  "lobby": "81acc45edde840a2becadd45"
+ },
+ "t28 hang nélkül": {
+  "keys": "lesson:l28:9 pat:toka:2 read:l21:6:2 pat:soshite:0 read:l25:1:6 pat:ni_chigai_nai:0 pat:tara_after:0 lesson:l25:13 read:l26:3:2 lesson:l26:6 lesson:l28:7 read:l28:4:0 lesson:k3:11 lesson:l27:10 par:s_n4_cnd_015:3 puz:s_l27_03 par:s_l25_06:4 puz:s_l9_04 par:s_l11_05:1 puz:s_l25_05 par:s_l27_07:3 conj:hikkosu:pot cloze:darou_to_omou:1 cloze:sa_noun:0 adj:shikakui:iadj:polneg conj:shiraberu:vol rd:l28:0 rd:l28:1 rd:l28:2 rd:l28:3",
+  "runs": [
+   "34c087b72b395dc023ffac33",
+   "a46baee459b4c90c329406ac",
+   "f213d59b6632ea460557641a"
+  ],
+  "lobby": "0f312a1239dda1933c2a1fd7"
+ },
+ "t32 hanggal": {
+  "keys": "pat:to_iu_koto_desu:3 pat:kana:0 lesson:l31:18 pat:to_conditional:0 lesson:l32:14 lesson:l30:8 read:l29:4:1 pat:te_mo_kamaimasen:3 lesson:k3:17 lesson:l31:12 lesson:l29:7 puz:s_n4_app_017 par:s_l29_03:2 par:s_l30_05:3 par:s_l8_01:1 par:s_l32_01:5 puz:s_l23_01 puz:s_l29_01 conj:yameru:te cloze:to_conditional:1 adj:kantan:naadj:polneg cloze:koto_ni_naru:4 conj:naosu:nai rd:l29:0 rd:l29:1 rd:l29:2 rd:l29:3 listen:l29:3:0 listen:l31:0:6 listen:l18:3:1",
+  "runs": [
+   "a2496ac076cddf86d94846e5",
+   "751b9418f3c182b6683c0162",
+   "557f5bc8030febe31f7f515a"
+  ],
+  "lobby": "5e7b424d3e2d72662190b31b"
+ },
+ "t32 hang nélkül": {
+  "keys": "read:l32:5:2 lesson:l32:14 lesson:l29:11 read:l31:0:6 lesson:l31:15 lesson:l30:8 lesson:l30:1 pat:you_desu:3 lesson:l22:9 pat:te_mo_kamaimasen:3 read:l29:3:0 pat:te_itadakemasenka:1 pat:ni_tsuite:2 read:l18:3:1 puz:s_l30_05 puz:s_l25_06 puz:s_n4_app_017 par:s_n4_app_006:6 par:s_l30_01:1 par:s_n4_chg_010:3 par:s_l32_01:2 conj:suberu:pot cloze:nakute_mo_kamaimasen:3 conj:kowasu:masendeshita cloze:to_iu_koto_desu:0 adj:shinchou:naadj:mod rd:l29:0 rd:l29:1 rd:l29:2 rd:l29:3",
+  "runs": [
+   "1c04a7682dd89e2d6365e3bc",
+   "32b0309b36670e40289c130d",
+   "4ced8b4d98fa4f0cdf440d1f"
+  ],
+  "lobby": "fe10e120f80c467e7ed7f7c5"
+ },
+ "d36 hanggal": {
+  "keys": "lesson:l30:7 lesson:l27:17 lesson:l29:4 pat:nakute_mo_kamaimasen:1 pat:kawari_ni_verb:2 pat:de_gozaimasu:3 lesson:l31:5 lesson:l32:8 pat:mashou:3 lesson:l28:17 lesson:l35:5 lesson:l36:7 pat:koto_ga_aru:4 read:l33:0:5 lesson:k1:6 pat:ichiban:2 lesson:l26:5 pat:ni_yoru_to:2 read:l28:4:6 lesson:l19:5 lesson:l34:17 pat:sou_desu_look:2 puz:s_l32_03 puz:s_k2_08 puz:s_n4_app_004 par:s_n4_cnd_001:1 par:s_n4_vol_009:1 par:s_l30_02:1 puz:s_l29_07 par:s_l29_05:1 par:s_n4_chg_003:1 par:s_l35_06:1 par:s_l36_06:5 puz:s_n4_app_015 par:s_l32_04:5 puz:s_n4_vol_016 cloze:nakute_mo_kamaimasen:2 conj:dasu:vol conj:hashiru:vol cloze:potential:2 cloze:nai_hou_ga_ii:3 adj:suzushii:iadj:polneg conj:aruku:vol cloze:mama:4 conj:matsu:pot adj:muzukashii:iadj:polpast rd:l26:0 rd:l26:1 rd:l26:2 rd:l26:3 rd:l29:0 rd:l29:1 rd:l29:2 rd:l29:3 listen:l36:2:0 listen:l31:0:5 listen:l30:6:4 listen:l4:2:2 listen:l25:3:5 listen:l26:3:1",
+  "runs": [
+   "813b7d1108ddbc8d13d71e1f",
+   "d1c9ae1f90cdbcde70a13201",
+   "5ff7fa3872eee7232e2d4d10"
+  ],
+  "lobby": "bb67bbcef83874f52c172c8c"
+ },
+ "d36 hang nélkül": {
+  "keys": "pat:miemasu_kikoemasu:1 read:l29:5:1 pat:potential:3 lesson:l35:4 read:l30:6:4 lesson:l28:16 lesson:l27:17 pat:no_kawari_ni:1 lesson:l30:2 pat:kara_made:4 lesson:l7:3 lesson:l36:3 lesson:l19:13 read:l31:0:5 read:l25:3:5 read:l36:2:0 pat:ga_suki:1 read:l12:1:3 pat:ni_yoru_to:4 read:l4:2:2 lesson:l34:3 lesson:l26:12 pat:kana:4 read:l26:3:1 lesson:l25:12 lesson:l33:11 lesson:l32:12 pat:ga_shimasu:2 puz:s_l34_06 par:s_l34_04:3 par:s_l35_02:1 puz:s_l25_05 par:s_n4_cnd_016:1 par:s_l30_07:4 par:s_n4_006:1 par:s_l10_04:3 puz:s_n4_app_020 puz:s_l32_05 puz:s_l35_03 puz:s_n4_chg_004 par:s_l25_06:2 par:s_l36_08:4 cloze:ta_tokoro:1 cloze:ni_chigai_nai:0 adj:shinchou:naadj:polneg cloze:bakari:0 conj:toru:pot cloze:katta_desu:2 adj:majime:naadj:polneg conj:suu:vol conj:noboru:pot conj:iku:vol rd:l26:0 rd:l26:1 rd:l26:2 rd:l26:3 rd:l29:0 rd:l29:1 rd:l29:2 rd:l29:3",
+  "runs": [
+   "d37625db993d1490f60ad3f0",
+   "7206500405e09b4c61cf07b7",
+   "35c5ac6fbffdb50991fc4d10"
+  ],
+  "lobby": "21115b4ae799356473f03b3c"
+ },
+ "t40 hanggal": {
+  "keys": "pat:dare_demo:1 pat:passive_person:3 read:l40:6:0 pat:te_ageru:0 lesson:l38:2 lesson:l39:0 lesson:l40:10 lesson:l39:10 lesson:l37:15 pat:uchi_ni:2 lesson:k2:3 par:s_n4_trn_014:3 puz:s_l39_04 puz:s_n4_trn_008 par:s_l40_04:2 puz:s_l38_05 par:s_l39_06:2 par:s_l38_02:1 adj:hima:naadj:pol cloze:rareru_honorific:4 cloze:passive_possession:2 conj:okiru:masu conj:iku:pass rd:l37:0 rd:l37:1 rd:l37:2 rd:l37:3 listen:l40:5:6 listen:k2:3:3 listen:l38:2:3",
+  "runs": [
+   "2710cfce18a336934dbbc79c",
+   "f84e16d9d2e9f2ac71ef146e",
+   "30b30b1ae7f2253e0133cdd2"
+  ],
+  "lobby": "71f3ee8a911dae735134372f"
+ },
+ "t40 hang nélkül": {
+  "keys": "read:l38:2:3 lesson:l28:3 pat:ni_iku_purpose:0 pat:dasu:3 pat:sugiru:1 lesson:l39:0 lesson:l37:19 lesson:l40:9 pat:passive_possession:2 lesson:l38:17 read:l40:5:6 lesson:l38:12 read:k2:3:3 read:l37:2:5 puz:s_l40_04 par:s_l38_03:3 par:s_l10_03:3 par:s_l40_05:3 puz:s_l37_01 par:s_l39_02:2 puz:s_k2_06 cloze:kenjou_special:0 cloze:rareru_honorific:3 conj:neru:pass conj:nusumu:pass adj:ayashii:iadj:polpast rd:l37:0 rd:l37:1 rd:l37:2 rd:l37:3",
+  "runs": [
+   "9ef30c489b7470b6e79df89d",
+   "0eee2484b2671f064e8e05f6",
+   "d60cd95910b3f3c26501410d"
+  ],
+  "lobby": "7d3c221a368cf9698de31b2f"
+ },
+ "t44 hanggal": {
+  "keys": "pat:kke:1 pat:toori_ni:1 lesson:k3:10 read:l44:2:6 pat:shika_arimasen_verb:1 lesson:l41:2 lesson:l43:4 lesson:l41:10 lesson:l44:4 lesson:l42:6 pat:mou_mada:2 par:s_l43_03:3 puz:s_l42_06 puz:s_l43_01 par:s_n4_prm_018:1 par:s_l41_02:4 puz:s_l19_05 par:s_l42_02:3 conj:nareru:nai cloze:dake_atte:3 conj:kikoeru:nai cloze:ni_totte:1 adj:tekisetsu:naadj:polpast rd:l41:0 rd:l41:1 rd:l41:2 rd:l41:3 listen:l4:4:3 listen:l44:0:3 listen:l42:0:5",
+  "runs": [
+   "ea11c7082a00f2bdad51515e",
+   "6441ad996a89c06dbf9c2a39",
+   "e1899270e7df0c9a8f37fc7c"
+  ],
+  "lobby": "5640749ce483a23b98590f13"
+ },
+ "t44 hang nélkül": {
+  "keys": "pat:mo_quantity:1 read:l42:0:5 pat:koso:2 lesson:l44:6 pat:okage_de:2 lesson:l20:10 read:l4:4:3 read:l44:0:3 lesson:l42:3 lesson:l43:6 pat:beki_dewa_nai:4 lesson:l41:3 read:l41:0:6 lesson:l41:10 par:s_l23_02:1 puz:s_l43_06 par:s_l43_01:1 par:s_l42_01:3 puz:s_l41_08 puz:s_n4_cnd_017 par:s_l44_07:5 adj:futsuu:naadj:polpast conj:nareru:nai cloze:you_ni_purpose:3 conj:yorokobu:nai cloze:koso:0 rd:l41:0 rd:l41:1 rd:l41:2 rd:l41:3",
+  "runs": [
+   "64d2c1fe8f50ec63bd932321",
+   "f13c28b9411729397bc81c65",
+   "ae2d6838a63ffb5cb5d8eb29"
+  ],
+  "lobby": "2194ec79ed18358d45c9f080"
+ },
+ "d48 hanggal": {
+  "keys": "read:l42:2:4 pat:sasete_kureru:0 lesson:l43:18 lesson:l46:6 pat:koto_ni_natte_iru:2 lesson:l27:5 pat:toori_ni:1 lesson:l48:5 pat:garu:1 lesson:l47:19 lesson:l42:2 lesson:l40:9 lesson:l38:15 lesson:l45:2 lesson:l44:0 pat:o_ni_naru:1 pat:toka:0 read:l40:1:4 pat:kara_miru_to:2 pat:passive_possession:0 lesson:l37:18 lesson:l8:15 par:s_l19_05:1 par:s_l48_02:4 puz:s_l40_08 par:s_l45_05:1 par:s_l40_07:2 par:s_l23_05:4 par:s_l44_07:5 puz:s_l42_07 puz:s_l43_01 par:s_l37_01:1 par:s_l39_07:2 puz:s_l45_03 puz:s_l38_05 puz:s_n4_dyn_002 adj:chikai:iadj:polpast conj:hataraku:masu cloze:you_ni_purpose:4 adj:sabishii:iadj:polpastneg cloze:tara_dou_desu_ka:2 cloze:beki_desu:3 conj:iru_need:nai conj:shinu:masu cloze:de_place:0 conj:owaru:causpass rd:l47:0 rd:l47:1 rd:l47:2 rd:l47:3 rd:l44:0 rd:l44:1 rd:l44:2 rd:l44:3 listen:l38:5:3 listen:l42:5:1 listen:l44:5:5 listen:l41:0:6 listen:l18:4:1 listen:l46:6:6",
+  "runs": [
+   "a25baaec6c1e0dcbc65222e5",
+   "b8c7d447ba19c4df8181e118",
+   "11d33d7d50212e843a56e59c"
+  ],
+  "lobby": "58b3fc26717d1855566a2c45"
+ },
+ "d48 hang nélkül": {
+  "keys": "read:l34:4:5 read:l39:4:4 read:l18:4:1 lesson:l38:17 lesson:l37:14 pat:sei_de:4 pat:keigo_special:1 read:l42:5:1 lesson:l42:6 read:l46:6:6 lesson:l2:10 read:l44:5:5 lesson:l48:8 lesson:l43:2 lesson:l45:15 read:l41:0:6 pat:causative_passive:0 pat:donna_ni_temo:3 pat:embedded_ka:1 pat:o_shimasu:0 pat:kamoshirenai:2 lesson:l39:19 lesson:l44:7 lesson:l41:3 pat:you_ni_suru:3 lesson:l26:7 lesson:l46:4 read:l38:5:3 par:s_n4_chg_002:1 par:s_l47_05:3 par:s_l48_02:1 puz:s_l48_05 puz:s_l37_08 par:s_l45_03:3 par:s_l40_05:3 puz:s_l45_05 par:s_l46_04:3 par:s_l30_04:3 par:s_l42_02:3 puz:s_l46_02 puz:s_l41_05 puz:s_l11_03 adj:tokubetsu:naadj:pol conj:kau:causpass conj:hanasu:masu cloze:passive_nuisance:3 conj:toru_photo:nai adj:sabishii:iadj:polpast cloze:teru:4 cloze:wo_kikkake_ni:3 cloze:kara_miru_to:3 conj:suteru:pass rd:l47:0 rd:l47:1 rd:l47:2 rd:l47:3 rd:l44:0 rd:l44:1 rd:l44:2 rd:l44:3",
+  "runs": [
+   "cd0fb4d9042f12b36a02a647",
+   "f7192d03f780cd45501a35aa",
+   "bb23226b11ee278da53586e4"
+  ],
+  "lobby": "d7e1102a7f18cbf6052b71ac"
+ },
+ "n5 hanggal": {
+  "keys": "lesson:k4:13 lesson:l6:2 pat:koto_ni_suru:1 lesson:l18:15 lesson:l16:13 lesson:l21:4 lesson:l15:8 lesson:l1:1 pat:naide:1 pat:toki:1 lesson:l17:10 lesson:l13:0 lesson:k2:0 pat:soreni:1 par:s_n4_prm_011:6 par:s_n5_125:1 puz:s_l5_06 par:s_n5_148:5 par:s_n4_app_016:1 par:s_k2_01:1 puz:s_n4_prm_019 puz:s_l9_02 puz:s_l4_08 par:s_n4_prm_006:1 read:l13:1:1 read:l22:2:2 read:l2:0:3 read:k4:5:0 rd:l21:0 rd:l21:1 rd:l21:2 rd:l21:3 rd:l2:0 rd:l2:1 rd:l2:2 rd:l2:3 listen:l24:3:1 listen:l4:6:4 listen:l14:1:3 listen:l11:2:2 listen:l22:0:5 listen:l7:2:2 listen:l12:0:0 listen:l10:7:1 listen:l19:1:4 listen:l16:3:0 listen:l15:3:3 listen:l21:6:2 listen:k1:4:5 listen:k2:1:2",
+  "runs": [
+   "f34f422841a8ab40a859c2fd",
+   "0c7d6ea7450e1da56e2990d9",
+   "b2735f9268a4765d78ddf9de"
+  ],
+  "lobby": "9ef7b43071d0b23fdf6afd1d"
+ },
+ "n5 hang nélkül": {
+  "keys": "pat:itsumo_taitei:2 lesson:k2:10 lesson:l23:5 pat:kore_sore_are:1 lesson:l21:7 lesson:l16:2 lesson:l4:0 lesson:l11:3 lesson:l2:8 lesson:l24:6 lesson:l7:8 pat:te_kureru:1 lesson:l20:1 pat:node:2 par:s_l23_05:1 puz:s_k3_02 par:s_n4_prm_007:1 par:s_n5_136:7 par:s_n5_061:1 puz:s_n5_023 par:s_n4_chg_002:1 puz:s_n4_trn_014 par:s_l21_01:1 puz:s_l4_07 read:l12:0:0 read:l16:3:0 read:l4:6:4 read:l22:0:5 rd:l21:0 rd:l21:1 rd:l21:2 rd:l21:3 rd:l2:0 rd:l2:1 rd:l2:2 rd:l2:3",
+  "runs": [
+   "e8fd6a2abc2c47c93b6b2708",
+   "e3bf336d68eae1ca9c8b7f20",
+   "659509f236ecfad67a59fede"
+  ],
+  "lobby": "72e9e6f20fd447cf06432eb7"
+ },
+ "n4 hanggal": {
+  "keys": "pat:agemasu:1 pat:nado_matawa:1 pat:nakute_mo_kamaimasen:3 lesson:k8:11 lesson:k7:13 lesson:l41:6 lesson:l36:6 lesson:l32:1 pat:wo_kikkake_ni:1 lesson:l45:4 lesson:l39:18 lesson:l19:5 lesson:l37:5 lesson:l31:10 lesson:l17:4 lesson:l42:2 pat:sou_desu_look:0 pat:aida_ni:1 puz:s_k5_07 puz:s_l27_02 par:s_l34_01:5 puz:s_l29_08 puz:s_n4_cnd_017 par:s_k5_03:1 par:s_l42_03:1 puz:s_k7_06 par:s_n5_149:1 puz:s_l8_01 read:l27:6:5 read:l39:7:1 read:l35:6:1 read:l14:6:3 rd:l29:0 rd:l29:1 rd:l29:2 rd:l29:3 rd:l30:0 rd:l30:1 rd:l30:2 rd:l30:3 rd:l43:0 rd:l43:1 rd:l43:2 rd:l43:3 listen:l39:5:3 listen:l33:3:0 listen:l38:2:5 listen:l46:1:3 listen:l29:5:4 listen:l22:3:1 listen:l24:4:7 listen:l45:0:3 listen:k8:1:5 listen:k4:6:4 listen:l26:1:6 listen:l27:1:2 listen:k7:7:5 listen:l40:0:2 listen:l35:4:6 listen:k6:4:1",
+  "runs": [
+   "9be901f5d469cfd8dd12e28a",
+   "795b2f0c646ae465147b97b0",
+   "fed617119080f5a2378875f0"
+  ],
+  "lobby": "b61b992ea1c72adc3ecb0422"
+ },
+ "n4 hang nélkül": {
+  "keys": "lesson:l42:4 lesson:l2:6 lesson:l25:3 lesson:k7:3 lesson:l34:9 pat:saserareru_feeling:0 lesson:l26:5 pat:tai_to_omou:0 lesson:k4:4 pat:hazu_ga_nai:2 lesson:l36:6 pat:sou_desu_verb:1 lesson:l33:4 lesson:l48:3 lesson:l28:15 lesson:l45:4 pat:dake_de:1 pat:uchi_ni:3 puz:s_l32_01 par:s_k5_01:1 puz:s_n4_dyn_013 puz:s_l47_08 puz:s_k8_03 puz:s_l36_03 puz:s_l37_03 par:s_k3_07:3 par:s_k6_06:3 par:s_l45_03:1 read:k7:7:5 read:l24:4:7 read:l39:5:3 read:l45:0:3 rd:l29:0 rd:l29:1 rd:l29:2 rd:l29:3 rd:l30:0 rd:l30:1 rd:l30:2 rd:l30:3 rd:l43:0 rd:l43:1 rd:l43:2 rd:l43:3",
+  "runs": [
+   "259db60424a246d04bc17986",
+   "cea9fc974abac09c50676e6b",
+   "fea28c3ef19b8e0ba85a7b2b"
+  ],
+  "lobby": "77caaa85ff01b4ab49549129"
+ }
+}
