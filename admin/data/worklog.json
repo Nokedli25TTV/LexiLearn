@@ -505,5 +505,18 @@
       "Az 1. és a 2. részben vissza lehet lépni, áttekintés mutatja az üres kérdéseket, és a vizsga bárhonnan folytatható, hálózat nélkül is.",
       "Az N3 rejtve marad; a 14 meglévő dolgozat kérdéssora bizonyítottan nem változott."
     ]
+  },
+  {
+    "date": "2027-01-02",
+    "task": "LL-037",
+    "summary": [
+      "A felhasználó engedélyezte az N3 próbavizsga eredményének és felkészültségi becslésének fejlesztését.",
+      "Az eredmény három területen külön látszik, és minden felület ugyanazt a sikerességi szabályt használja: összesen 60%, területenként 40%.",
+      "A háromfokozatú becslés a legutóbbi, legfeljebb három teljes vizsgából készül, és mindenhol kimondja, hogy nem hivatalos JLPT-pontszám.",
+      "Hang nélkül a hallás nem mért terület, nem nulla, és a 74 kérdéses kitöltés nem számít teljes vizsgának.",
+      "A korábbi kitöltések táblázatban összevethetők, a gyenge szavak és nyelvtani szerkezetek magyarázata egy koppintás.",
+      "A kitöltések tömören mentődnek, két eszközön összefésülve, 200-as korláttal; a meglévő haladás változatlan.",
+      "A támadó próba talált és a javítás megszüntetett egy korábbi hiányt a dolgozatok eredményeinek kiírásában."
+    ]
   }
 ]

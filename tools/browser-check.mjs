@@ -5187,8 +5187,8 @@ async function main() {
     });
   }
 
-  /* ── 6b. Az N3 próbavizsga (LL-036) ─────────────────── */
-  if (section('examn3', '6b. N3 próbavizsga, hang nélkül: rejtett kapcsoló, lépkedés, áttekintés, folytatás, minden nézet (LL-036)')) {
+  /* ── 6b. Az N3 próbavizsga (LL-036, LL-037) ─────────────────── */
+  if (section('examn3', '6b. N3 próbavizsga, hang nélkül: rejtett kapcsoló, lépkedés, áttekintés, folytatás, minden nézet (LL-036), eredmény és felkészültség (LL-037)')) {
     const count = s => s.P(() => document.getElementById('exq-count')?.textContent.trim() || '');
     const picked = s => s.P(() => [...document.querySelectorAll('#exq-body .gq-opt')].findIndex(b => b.classList.contains('is-picked')));
     const textOf = (s, sel) => s.P(x => document.querySelector(x)?.textContent.replace(/\s+/g, ' ').trim() || '', sel);
@@ -5199,17 +5199,17 @@ async function main() {
       await s.P(() => window.setMode('japanese'));
     };
     // Ami a képernyő szélén túllóg, és ami gombnak túl kicsi (a kvízek közös „Nem tudom” gombja 40 px, docs/FEJLESZTES.md)
-    const layoutFaults = s => s.P(() => {
+    const layoutFaults = (s, root = '#screen-exam-quiz') => s.P(root => {
       const bad = [], seen = new Set();
       if (document.documentElement.scrollWidth > innerWidth + 1) bad.push(`vízszintes görgetés (${document.documentElement.scrollWidth} px)`);
-      document.querySelectorAll('#screen-exam-quiz *').forEach(e => {
+      document.querySelectorAll(`${root} *`).forEach(e => {
         const r = e.getBoundingClientRect();
         if (!r.width || e.closest('thead') || getComputedStyle(e).position === 'absolute') return;
         if (r.right > innerWidth + 1 || r.left < -1) seen.add(`kilóg: ${e.className || e.tagName}`);
         if (e.matches('button:not(.kq-dunno), summary') && Math.min(r.width, r.height) < 43.5) seen.add(`kicsi gomb: ${e.className || e.tagName} (${Math.round(r.width)}×${Math.round(r.height)})`);
       });
       return [...bad, ...[...seen].slice(0, 3)];
-    });
+    }, root);
 
     await check('kapcsoló nélkül a 14 dolgozat között nincs ott, és a kérdései sem töltődnek le', async () => {
       const s = await open({ serviceWorkers: 'block' });
@@ -5300,8 +5300,8 @@ async function main() {
         const at = await count(s), stuck = await s.P(() => document.getElementById('exq-prev').disabled);
         return { ok: /^32 kérdés üres, és hibának számít\./.test(warn) && /Nyelvtan és olvasás/.test(pause) && at === '1 / 39' && stuck, detail: `${warn} ${pause}; ${at}` };
       });
-      await check('a 2. rész végigjárva, lezárva: eredmény; a mentett eredmények és a szavak ismétlése nem változik', async () => {
-        const state = () => s.P(() => JSON.stringify([window.appData.japanese.globalStats.exams || null, window.appData.japanese.words.map(w => w.stats?.srs || null)]));
+      await check('a 2. rész végigjárva, lezárva: eredmény területenként, a hallás nem mért; egy tömör kitöltés mentődik, a szavak ismétlése nem változik', async () => {
+        const state = () => s.P(() => JSON.stringify(window.appData.japanese.words.map(w => w.stats?.srs || null)));
         const before = await state();
         for (let i = 0; i < 39; i++) { await s.P(k => document.querySelectorAll('#exq-body .gq-opt')[k % 4].click(), i); await click(s, '#exq-step', 30); }
         const title = await textOf(s, '#exq-over-title');
@@ -5309,7 +5309,23 @@ async function main() {
         const end = await textOf(s, '#exq-body .re-title'), score = await textOf(s, '#exq-body .goal-count'), faults = await layoutFaults(s);
         const left = await s.P(() => Object.keys(localStorage).some(k => k.startsWith('lexi_exam_run')));
         await s.shot('06b-n3-eredmeny');
-        return { ok: title === '39 / 39 kérdés megvan' && end === 'Vége a próbavizsgának' && /^\d+ \/ 74 · \d+%$/.test(score) && (await state()) === before && !left && !faults.length, detail: `${end}: ${score} ${faults.join(', ')}` };
+        const none = await textOf(s, '#exq-body .ex-area.is-none'), exams = await s.P(() => window.appData.japanese.globalStats.exams);
+        const kept = exams?.length === 1 && exams[0].exam === 'n3' && exams[0].total === 74 && !exams[0].sections.listen && exams[0].wrong.every(w => /^n3-/.test(w));
+        return { ok: title === '39 / 39 kérdés megvan' && end === 'Vége a próbavizsgának' && /^\d+ \/ 74 · \d+%$/.test(score) && /^Hallás ?nem mért/.test(none) && kept && (await state()) === before && !left && !faults.length, detail: `${end}: ${score}; ${none}; a kitöltés ${JSON.stringify(exams?.[0] || null).length} bájt ${faults.join(', ')}` };
+      });
+      await check('újratöltés után a lobbi az eredményt mutatja, siker és becslés nélkül; egy gyenge szóra és szerkezetre koppintva megnyílik a magyarázata', async () => {
+        await s.reload();
+        await s.P(() => { window.setMode('japanese'); window.openExam('n3'); });
+        await visible(s, '#ex-start').waitFor({ timeout: 20000 });
+        const head = await textOf(s, '#screen-exam .ex-history-head'), ready = await textOf(s, '#screen-exam section[aria-labelledby="ex-ready"]');
+        const word = await textOf(s, '#screen-exam .ex-weak-hu');
+        await click(s, '#screen-exam .ex-weak-item', 500);
+        const sheet = await textOf(s, '#word-info-modal.open');
+        await s.P(() => window.closeModal('word-info-modal'));
+        await click(s, '#screen-exam .ex-weak-item[onclick^="openGrammar"]', 600);
+        const grammar = await s.P(() => document.getElementById('grammar-modal').classList.contains('open'));
+        await s.P(() => window.closeGrammar());
+        return { ok: head === '1 kitöltés, teljes vizsga még nincs köztük' && /^Becsült felkészültség ?Még nincs becslés\./.test(ready) && !!word && sheet.includes(word) && grammar, detail: `${head}; szólap: ${word}; nyelvtan: ${grammar}` };
       });
     } finally { await s.ctx.close(); }
 
@@ -5338,12 +5354,40 @@ async function main() {
         await w.P(() => document.querySelectorAll('#exq-body details').forEach(d => { d.open = true; }));
         (await layoutFaults(w)).forEach(f => bad.add(`eredmény: ${f}`));
         const score = await textOf(w, '#exq-body .goal-count');
-        return { ok: kinds.size === 17 && /^\d+ \/ 102 · \d+%$/.test(score) && !bad.size, detail: `${kinds.size} feladattípus, ${score}${bad.size ? `; ${[...bad].slice(0, 5).join('; ')}` : ''}` };
+        return { ok: kinds.size === 17 && /^\d+ \/ 74 · \d+%$/.test(score) && !bad.size, detail: `${kinds.size} feladattípus, ${score}${bad.size ? `; ${[...bad].slice(0, 5).join('; ')}` : ''}` };
       } finally { await w.ctx.close(); }
     };
     // egyszerre, mert függetlenek (külön profil), és egyenként a csoport idejének nagy részét vinnék
     await Promise.all([[320, 'light'], [390, 'dark'], [1280, 'light']].map(([width, theme]) =>
       check(`gyakorló mód, ${width} px, ${theme === 'dark' ? 'sötét' : 'világos'}: mind a 102 kérdés és a magyarázatok, semmi nem lóg ki, minden gomb elég nagy`, walkAll(width, theme))));
+
+    // LL-037: több kitöltés a lobbiban és a Statisztikában; a hang nélküli és a teljes kitöltések külön
+    const attempt = (i, [lang, read, listen], more) => ({ id: `n${i}`, ts: Date.UTC(2026, 11, 20 + i, 9), exam: 'n3', kind: 'mock', examMode: true, timeUp: false, durationMs: 5e6, limitMs: 6e6, total: listen === null ? 74 : 102, correct: lang + read + (listen || 0),
+      sections: { vocab: [lang - 15, 35], gram: [15, 23], read: [read, 16], ...(listen === null ? {} : { listen: [listen, 28] }) }, lessons: {}, opts: {}, ...(listen === null ? {} : { heard: true }), wrong: ['n3-kr-001', 'n3-gf-001', 'n3-gf-002'], ...more });
+    const lists = { 'hang nélkül': [attempt(0, [29, 8, null]), attempt(1, [40, 12, null], { examMode: false, timeUp: true }), attempt(2, [35, 6, null], { timeUp: true })], teljes: [attempt(0, [33, 8, 10]), attempt(1, [38, 10, 14]), attempt(2, [44, 9, 11]), attempt(3, [47, 12, 19])] };
+    await Promise.all([[320, 'light'], [390, 'dark'], [1280, 'light']].map(([width, theme]) =>
+      check(`korábbi eredmények, ${width} px, ${theme === 'dark' ? 'sötét' : 'világos'}: a lobbi és a Statisztika ugyanazt mondja, semmi nem lóg ki; nem mért hallásnál nincs becslés`, async () => {
+        const w = await open({ width, serviceWorkers: 'block' });
+        try {
+          await openN3(w);
+          const out = [], bad = new Set();
+          for (const [name, list] of Object.entries(lists)) {
+            await w.P(([v, e]) => { document.documentElement.setAttribute('data-theme', v); window.appData.japanese.globalStats.exams = e; window.openExam('n3'); }, [theme, list]);
+            await visible(w, '#ex-start').waitFor({ timeout: 20000 });
+            const read = sel => w.P(x => [x, '.ex-ready .is-on', '.ex-cmp tbody'].map((y, i) => (i ? [...document.querySelectorAll(`${x} ${y}`)].map(e => e.textContent.replace(/\s+/g, ' ').trim()).join('|') : '')).join('#'), sel);
+            const lobby = await read('#screen-exam');
+            (await layoutFaults(w, '#screen-exam')).forEach(f => bad.add(`${name}, lobbi: ${f}`));
+            await w.shot(`06b-n3-${width}-${name === 'teljes' ? 'teljes' : 'hangnelkul'}-lobbi`);
+            await w.P(() => { window.showScreen('stats'); window.switchStatsTab('exams'); });
+            await w.wait(300);
+            const stats = await read('#exam-stats');
+            (await layoutFaults(w, '#exam-stats [data-exam="n3"]')).forEach(f => bad.add(`${name}, Statisztika: ${f}`));
+            await w.shot(`06b-n3-${width}-${name === 'teljes' ? 'teljes' : 'hangnelkul'}-statisztika`);
+            out.push([lobby === stats, lobby.split('#')[1], /nem mért/.test(lobby)]);
+          }
+          return { ok: JSON.stringify(out) === JSON.stringify([[true, '', true], [true, 'Közel vagy', false]]) && !bad.size, detail: `becslés hang nélkül: ${out[0][1] || 'nincs'}, teljes kitöltésekből: ${out[1][1]} ${[...bad].slice(0, 5).join('; ')}` };
+        } finally { await w.ctx.close(); }
+      })));
   }
 
   if (main) { await main.ctx.close(); main = null; }

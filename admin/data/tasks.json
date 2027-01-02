@@ -2049,7 +2049,7 @@
       "A konkrét női, férfi és narrátori hang nincs kiválasztva, és az sincs eldöntve, hogy a végleges fájlok melyik hangszolgáltatással készülnek.",
       "Anyanyelvi ellenőrzésnek csak az nevezhető, amit valóban japán anyanyelvű végzett el.",
       "Hangfájlok nélkül vizsga-módban a hallás rész kimarad (74 kérdés, 100 perc); gyakorló módban a párbeszéd olvasható (102 kérdés).",
-      "A kitöltés eredménye még nem mentődik, hogy ideiglenes forma ne jusson a szinkronizált adatba; a végleges forma az LL-037 része.",
+      "A kitöltés eredménye az LL-037-tel mentődik; ebben a feladatban még nem mentődött.",
       "A nézetek Chromiumban, 320, 390 és 1280 képpont szélességen vannak kipróbálva; valódi telefonon és Safariban még nem."
     ]
   },
@@ -2061,8 +2061,8 @@
       "japan"
     ],
     "title": "N3 próbavizsga, V4: eredmény és felkészültség",
-    "why": "A területek számítása és a kitöltések szinkronja.",
-    "status": "tervezett",
+    "why": "A területek számítása, a felkészültségi becslés, a korábbi eredmények és a kitöltések szinkronja.",
+    "status": "teszteles",
     "priority": "kozepes",
     "release": "kiadhato",
     "milestone": "n3-probavizsga",
@@ -2074,28 +2074,93 @@
     "subtasks": [
       {
         "title": "Három terület számítása, egy közös szabály a sikerességre",
-        "done": false
+        "done": true
       },
       {
         "title": "Becsült felkészültség három fokozatban, JLPT-pontszám nélkül",
-        "done": false
+        "done": true
       },
       {
         "title": "Gyenge szavak és szerkezetek listája, korábbi kitöltések összevetése",
-        "done": false
+        "done": true
       },
       {
         "title": "A kitöltések tömör tárolása és szinkronja két eszközön",
+        "done": true
+      },
+      {
+        "title": "A 74 kérdéses, hang nélküli kitöltés nem teljes vizsga: a hallás nem mért, siker és becslés nélkül, külön tesztekkel",
+        "done": true
+      },
+      {
+        "title": "Próba valódi hanganyaggal végigírt, 102 kérdéses vizsgával (az LL-036 hangfájljai után)",
         "done": false
       }
     ],
     "commits": [],
-    "tests": [],
+    "tests": [
+      {
+        "source": "helyi",
+        "date": "2027-01-02",
+        "name": "Teljes ellenőrzés a feltöltés előtt",
+        "vitest": [
+          2589,
+          0,
+          0
+        ],
+        "browser": [
+          244,
+          0,
+          0
+        ],
+        "offline": [
+          78,
+          0,
+          0
+        ],
+        "security": [
+          48,
+          0,
+          0
+        ],
+        "rules": [
+          57,
+          0,
+          0
+        ]
+      },
+      {
+        "source": "kezi",
+        "date": "2027-01-02",
+        "name": "Öt szándékosan elrontott szabály (hallás hang nélkül is mért; a gyakorló mód beleszámít; területi minimum nélkül; a lista saját szabálya; háromnál több kitöltés)",
+        "result": "mind az ötöt jelzik a tesztek"
+      },
+      {
+        "source": "kezi",
+        "date": "2027-01-02",
+        "name": "Az új támadó próba a javítás előtti kódon és az éles V13.180.1 kódjának másolatán",
+        "result": "mindkettőn jelzi a hibát, a javított kódon tiszta"
+      }
+    ],
     "docs": [
       "docs/N3-PROBAVIZSGA.md",
-      "docs/JAPAN-ROADMAP.md"
+      "docs/JAPAN-ROADMAP.md",
+      "docs/FEJLESZTES.md",
+      "docs/BIZTONSAG.md",
+      "DESIGN.md",
+      "PRODUCT.md"
     ],
-    "limits": []
+    "limits": [
+      "Kész nem lehet, amíg az LL-036 hangfeladatai nyitva vannak. Hangfájlok nélkül vizsga-módban 74 kérdés van, ezért teljes vizsga, siker és felkészültségi becslés egyelőre egyetlen tanulónál sem jelenhet meg.",
+      "A teljes, 102 kérdéses út (siker, becslés, hallás területe) csak automatikus tesztben van kipróbálva, a hangot szimuláló beállítással, valódi hanganyag nélkül.",
+      "A két eszköz összefésülése teszt-felhővel van igazolva; valódi Google-fiókkal és éles Firestore-ral nem volt próba.",
+      "A felhasználó kérésére telefonos és Safari-próba nem volt; a felület Chromiumban, 320, 390 és 1280 képpont szélességen van ellenőrizve.",
+      "A becslés a legutóbbi, legfeljebb három teljes kitöltésből készül. Egyetlen kérdéssor van, ezért az ismételt kitöltés az emlékezetet is méri; ezt az app minden becslésnél kiírja.",
+      "Az éles V13.180.1 egy N3-as kitöltést az összesített számokba beleszámol, a dolgozatlistában nem mutat; törölni nem törli.",
+      "A 14 korábbi dolgozat tárolt formája nem változott. 200 végig hibás nagy dolgozat elméletben 811 KB, a felhő 1024 KB-os határa alatt, de az app 800 KB-os figyelmeztetése fölött.",
+      "A támadó próba egy korábbi hiányt is talált: a tárolt kitöltések számai ellenőrzés nélkül kerültek a lapra (docs/BIZTONSAG.md, B5). A fejlesztői ágon javítva, az éles V13.180.1-ben még benne van; súlya alacsony, mentésfájllal nem kihasználható.",
+      "Az N3 a tanulók elől rejtve marad; a láthatóvá tétel az LL-038 része, és nem indult el."
+    ]
   },
   {
     "id": "LL-038",

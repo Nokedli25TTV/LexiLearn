@@ -31,6 +31,9 @@ korábbi, 36 lépéses próba az `a90e908` kódon futott, a fiókválasztóé a 
 A `stored` csoportban a félbehagyott N3 próbavizsga is benne van (LL-036): a mentett kör a kérdések szövegét is tartalmazza, ezért a próba minden
 szövegét kártékonyra cseréli, és mindkét módban végigmegy minden kérdésen, a magyarázatokon, az áttekintésen és az eredményen.
 
+A dolgozatok kitöltéseit (LL-037) az `xss` és a `stored` is próbálja: minden mező helyén kártékony szöveg, az N5, az N4 és az N3 dolgozataival, a
+Statisztikában, a listában és a lobbiban.
+
 Részenként: `ONLY=xss,stored,import,recover,limits,cache,account npm run check:security`. A GitHubon a `Biztonsági próba` feladat
 minden pushnál lefuttatja mindkettőt. Valódi fiókhoz és az éles Firestore-hoz egyik próba sem fordul.
 
@@ -41,6 +44,7 @@ minden pushnál lefuttatja mindkettőt. Valódi fiókhoz és az éles Firestore-
 | Firestore-szabályok | az éles szöveg nincs a repóban; a leírása szerinti szabály megfelel | állandó próba őrzi a repóban lévőt; az éles nem ellenőrzött |
 | Kártékony mentés, prototípus-szennyezés | **igazolt hiba** (B1, B2) | javítva |
 | DOM XSS | **igazolt hiba** (B3) | javítva |
+| DOM XSS a dolgozatok kitöltéseiből | 2027-01-02-án, az LL-037 próbájával **igazolt hiba** (B5) | javítva a fejlesztői ágon; az éles V13.180.1-ben még benne van |
 | Lefagyasztó bemenet | **igazolt hiba** (B4) | javítva |
 | Gyorsítótár | nem találtunk hibát | állandó próba őrzi |
 | Fiókazonosítás (nOAuth) | nem találtunk hibát | állandó próba őrzi |
@@ -87,6 +91,17 @@ fogad szöveget, és a meglévő szavakat halmazban keresi. A túl hosszú sorok
 
 A `recheck` 193 kifejezésből 15-öt jelzett legfeljebb négyzetes futásidejűnek, exponenciális nincs. A felhasználói szöveget
 olvasó kettő a fenti javítással korlátos; a többi a saját, beépített adatokon vagy rövid szövegen fut, ezért nem változott.
+
+### B5. A dolgozatok kitöltései védelem nélkül kerültek a lapra (alacsony, 2027-01-02)
+
+A lobbi és a Statisztika a tárolt kitöltések számait (jó válaszok, összes, részek, leckék) ellenőrzés nélkül írta ki. Ha a szám helyén a tárban vagy a
+felhőben HTML-szöveg állt, az kódként lefutott. A `stored` próba igazolta, a fejlesztői ágon és az éles V13.180.1 kódjának másolatán is.
+
+Mentésfájllal nem volt kihasználható, mert a betöltés a HTML-jeleket eddig is kivette. Maradt a saját böngésző tára és a saját felhőadat, amelyet csak a fiók
+tulajdonosa írhat. Más felhasználó adatához így sem lehetett hozzáférni.
+
+Javítás (LL-037, fejlesztői ág): kiírni csak a `readableExams` (`js/core/backup.js`) ellenőrzött másolatából szabad, az `examAttempts()` függvényen át; ahol szám
+kell, ott csak szám maradhat. A tárolt adat közben nem változik. Az éles verzióba a javítás a következő, külön jóváhagyott kiadással kerülhet.
 
 ### Ami rendben volt
 

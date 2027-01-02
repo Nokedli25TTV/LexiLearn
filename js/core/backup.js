@@ -13,7 +13,7 @@ import { DATA_GROUPS, LANG_INFO, WORD_MODES, langOfMode } from './modes.js';
 
 const { modes: MODES, keys: KEY } = DATA_GROUPS.core;
 const EXTRA_GROUPS = Object.entries(DATA_GROUPS).filter(([name]) => name !== 'core');
-const LIMITS = { file: 40 * 1024 * 1024, words: 50000, list: 20000, name: 300, text: 3000, rows: 20000, depth: 12 };
+const LIMITS = { file: 40 * 1024 * 1024, words: 50000, list: 20000, name: 300, text: 3000, rows: 20000, depth: 12, exams: 200, misses: 200 }; // exams: core/merge.js, MAX_EXAM_ATTEMPTS
 const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
 const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -100,12 +100,35 @@ function cleanModuleStats(d) {
   });
 }
 
+// Dolgozatok kitöltései (exam/practice.js): a számok számok, a részek és leckék [jó, összes] párok, a hibák azonosítók (a kérdésbankosnál)
+// vagy { k, s, l, c } sorok. Az ép kitöltés betűre ugyanaz marad: különben a szinkron egy másik kitöltésnek nézné, és kétszer szerepelne.
+// Ami nem számolható (nincs dolgozata vagy pontszáma), az kimarad; a hibás mező a kitöltésből esik ki
+const isCount = n => Number.isInteger(n) && n >= 0;
+const isPair = v => Array.isArray(v) && v.length === 2 && v.every(isCount) && v[0] <= v[1];
+const isId = v => typeof v === 'string' && v.length <= LIMITS.name;
+const isMiss = v => isId(v) || (isObj(v) && Object.values(v).every(x => x === null || isId(x)));
+const EXAM_TYPES = [[['id', 'kind'], isId], [['ts', 'durationMs', 'limitMs'], n => isNum(n) && n >= 0], [['examMode', 'timeUp', 'heard'], v => typeof v === 'boolean'], [['opts'], isObj]];
+function cleanExams(raw) {
+  const list = (Array.isArray(raw) ? raw : []).filter(a => isObj(a) && isId(a.exam) && a.exam && isPair([a.correct, a.total]) && a.total > 0);
+  list.forEach(a => {
+    EXAM_TYPES.forEach(([keys, ok]) => keys.forEach(k => { if (k in a && !ok(a[k])) delete a[k]; }));
+    ['sections', 'lessons'].forEach(k => { if (k in a) a[k] = isObj(a[k]) ? Object.fromEntries(Object.entries(a[k]).filter(([, v]) => isPair(v))) : {}; });
+    ['wrong', 'late'].forEach(k => { if (k in a) a[k] = (Array.isArray(a[k]) ? a[k] : []).filter(isMiss).slice(0, LIMITS.misses); });
+  });
+  const ts = a => a.ts || 0;
+  return list.length > LIMITS.exams ? list.sort((a, b) => ts(a) - ts(b)).slice(-LIMITS.exams) : list;
+}
+
+// Ugyanez a kiíráshoz: a tárból vagy a felhőből jövő lista ellenőrzött másolata (a tárolt adat nem változik)
+export const readableExams = raw => cleanExams(copy(Array.isArray(raw) ? raw : [], plain));
+
 function cleanGlobalStats(raw) {
   const g = copy(raw, plain);
   GLOBAL_COUNTS.forEach(k => { if (k in g && !isNum(g[k])) delete g[k]; });
   LISTS.forEach(k => { g[k] = (Array.isArray(g[k]) ? g[k] : []).filter(isObj).slice(-LIMITS.list); });
   g.sessionHistory.forEach(h => { onlyNumbers(h, HISTORY); h.date = str(h.date); });
   g.studyDays = isObj(g.studyDays) ? g.studyDays : {};
+  if ('exams' in g) g.exams = cleanExams(g.exams);
   if ('daily' in g) {
     if (!isObj(g.daily)) delete g.daily;
     else Object.keys(g.daily).forEach(k => { if (DAY.test(k) && isObj(g.daily[k])) onlyNumbers(g.daily[k], DAILY); else delete g.daily[k]; });

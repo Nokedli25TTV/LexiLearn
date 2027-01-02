@@ -180,6 +180,17 @@ function mergeHistory(l, r, onlyRemoteChanged) {
   return all.every(huStamp) ? all.map(v => [key(v), v]).sort((x, y) => (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0)).map(x => x[1]) : all;
 }
 
+// Dolgozatok kitöltései (globalStats.exams): mindig a két lista uniója, mint az előzményeknél. Kitöltést törölni nem lehet, csak a
+// legrégebbi esik ki a korlát fölött; ami az egyik oldalról hiányzik, az ezért nem törlés (a 200-as határnál az unióból úgyis újra kiesik).
+// Időrendben, a legutóbbi MAX_EXAM_ATTEMPTS: így két eszköz ugyanarra a listára jut, és a lista nem nőheti ki a felhő dokumentumát.
+// Azonos időnél a tartalom dönti el a sorrendet. Ami nem kitöltés (sérült elem), az kimarad.
+const MAX_EXAM_ATTEMPTS = 200;
+function mergeAttempts(l, r) {
+  const list = v => (Array.isArray(v) ? v.filter(isObj) : []);
+  return mergeList(null, list(l), list(r), false, true).map(v => [num(v.ts), stableStringify(v), v])
+    .sort((x, y) => x[0] - y[0] || (x[1] < y[1] ? -1 : x[1] > y[1] ? 1 : 0)).map(x => x[2]).slice(-MAX_EXAM_ATTEMPTS);
+}
+
 const isCounter = path => (path.length === 1 && TOP_COUNTERS.has(path[0])) || path.includes('totals')
   || (path.includes('items') && ['c', 'w'].includes(path[path.length - 1]));
 
@@ -200,6 +211,7 @@ function mergeValue(b, l, r, ctx, path) {
   if (eq(l, r) && !((ctx.known || ctx.disjoint) && isObj(l) && !eq(l, b))) return l;
   const known = ctx.known && ctx.trusted;
   if (top === 'sessionHistory' && path.length === 1 && Array.isArray(l) && Array.isArray(r)) return mergeHistory(l, r, known && eq(l.slice(-r.length), b));
+  if (top === 'exams' && path.length === 1 && l !== undefined && r !== undefined) return mergeAttempts(l, r);
   const guarded = top === 'daily' || NEVER_SHRINK.has(top);
   if (guarded && l === undefined) return r;
   if (guarded && r === undefined) return l;
@@ -329,5 +341,5 @@ function mergeIntoAppData(appData, remote, base, { langs, trusted = true, keepLo
 }
 
 export {
-  cardOrder, finder, FLAGS, hasText, isBlankWord, isBuiltIn, mergeCard, mergeIntoAppData, mergePlaylists, mergeQuests, mergeStats, mergeWordStats, mergeWords, patchInPlace, stableStringify
+  cardOrder, finder, FLAGS, hasText, isBlankWord, isBuiltIn, MAX_EXAM_ATTEMPTS, mergeCard, mergeIntoAppData, mergePlaylists, mergeQuests, mergeStats, mergeWordStats, mergeWords, patchInPlace, stableStringify
 };

@@ -4,7 +4,9 @@
 kijavítva. A V2 első teljes kérdéssora (102 kérdés) kész: 35 szókincs-, 23 nyelvtani, 16 olvasási és 28 hallásfeladat, gépi
 ellenőrzővel és átnézési jegyzőkönyvekkel, lektorálatlanul, ideiglenes nehézséggel. A hallásfeladatoknak átirata van, hanganyaga még
 nincs. A V3 (LL-036) hang nélküli része 2027-01-02-án elkészült a fejlesztői ágon, a tanulók elől rejtve: mi van meg és mi hiányzik, a 7.
-fejezet elején. A konkrét hangok kiválasztása hangminták meghallgatása után következik, az eredmény három területe az LL-037-tel jön.
+fejezet elején. A konkrét hangok kiválasztása hangminták meghallgatása után következik. A V4 (LL-037), vagyis a három terület, a felkészültségi
+becslés, a korábbi kitöltések és a tömör tárolás ugyanaznap elkészült: 8. fejezet. Teljes, hanggal írt vizsga hanganyag híján egyelőre nem
+lehetséges, ezért siker és becslés a hang elkészültéig senkinél nem jelenik meg.
 
 A darabszámok a repó adataiból mért értékek. A mintakérdéseket egy próbagenerátor állította össze (nem került a repóba), és
 kézzel, egyenként értékeltük őket. Anyanyelvi lektor nem látta sem a mintát, sem az értékelést.
@@ -305,29 +307,29 @@ A `tools/reading-lib.mjs`-ből használja a `KANJI`, az `ALL_WORDS`, a `derivabl
 
 ## 7. A motor: mi marad, mi változik
 
-**Állapot (2027-01-02, LL-036, hang nélkül).** Bekapcsolás az eszközön, fejlesztéshez: az app címe után `?n3=be`, kikapcsolás `?n3=ki`
+**Állapot (2027-01-02, LL-036 hang nélkül, LL-037).** Bekapcsolás az eszközön, fejlesztéshez: az app címe után `?n3=be`, kikapcsolás `?n3=ki`
 (`js/core/preview.js`). Kapcsoló nélkül az N3 sehol nem látszik, és a kérdésbankot az app le sem tölti.
 
 | Megvan | Hol |
 |---|---|
 | a 17 feladattípus, a három rész, az idő | `js/exam/n3.js` |
-| a bank betöltése; hibás vagy hiányos bankkal a vizsga nem indul, Újra gombbal pótolható | `js/exam/practice.js` (`loadBank`), `js/exam/bank.js` (`bankGaps`) |
+| a bank betöltése; hibás vagy hiányos bankkal a vizsga nem indul, Újra gombbal pótolható | `js/exam/bank-load.js` (`loadBank`), `js/exam/bank.js` (`bankGaps`) |
 | a 102 kérdés összeállítása a vizsga sorrendjében; kérdés, szöveg és célszó nem ismétlődik | `js/exam/bank.js` (`buildBankExam`) |
 | aláhúzás, csillagos hely, számozott hiány, táblázat, leírt párbeszéd, a bizonyíték kiemelése | `js/exam/bank-view.js` |
 | az 1. és a 2. részen belül kihagyás, visszalépés, áttekintés, módosítás a lezárásig; idő és lejárat részenként | `js/exam/practice.js` (`examStep`, `examOverview`, `examClosePart`) |
 | mentés és folytatás bármelyik kérdésnél és szünetben, a bank és a hálózat nélkül is | `js/exam/practice.js` (`saveRun`, `resumeExam`) |
+| a három terület, a sikeresség közös szabálya, a felkészültségi becslés, a korábbi kitöltések összevetése, a gyenge szavak és szerkezetek (LL-037) | `js/exam/score.js` (számítás), `js/exam/score-view.js` (kiírás) |
+| a kitöltések tömör tárolása, két eszköz összefésülése, a mentésfájl ellenőrzése (LL-037) | `js/exam/practice.js` (`examCompact`), `js/core/merge.js` (`mergeAttempts`), `js/core/backup.js` (`cleanExams`) |
 
 | Hiányzik | Addig |
 |---|---|
 | a hang: hangfájlok, lejátszó, hangpróba, egyszeri lejátszás (LL-036, külön engedéllyel) | `voice: false`: vizsga-módban a hallás rész kimarad (74 kérdés, 100 perc), gyakorló módban a párbeszéd olvasható (102 kérdés) |
-| a három terület, a sikeresség szabálya, a felkészültség, a tömör tárolás (LL-037) | `record: false`: a kitöltés nem kerül a `globalStats.exams`-be, hogy ideiglenes forma ne jusson a szinkronizált adatba; az eredménylap részenként mutatja a találatokat, és kimondja, hogy nem mentődik |
 | láthatóság a tanulóknak (LL-038) | `hidden: true` |
 
 A napi naplóba és a konzisztenciába a megválaszolt kérdések most is beleszámítanak, mint minden dolgozatnál; az üresen hagyottak nem. A szavak
 ismétlését a vizsga nem érinti.
 
-Az N3 leírása külön fájlban van (`js/exam/n3.js`), mert a `js/exam/data.js` generált: újrafuttatáskor elveszne belőle. A terv (az `areas`
-az LL-037-tel kerül bele):
+Az N3 leírása külön fájlban van (`js/exam/n3.js`), mert a `js/exam/data.js` generált: újrafuttatáskor elveszne belőle. A váza:
 
 ```js
 export const EXAM_N3 = {
@@ -340,9 +342,9 @@ export const EXAM_N3 = {
     { title: 'Hallás', minutes: 40, secs: ['listen'] }
   ],
   areas: [
-    { title: 'Nyelvi ismeretek', secs: ['vocab', 'gram'] },
-    { title: 'Olvasás', secs: ['read'] },
-    { title: 'Hallás', secs: ['listen'] }
+    { title: 'Nyelvi ismeretek', short: 'Nyelvi', secs: ['vocab', 'gram'] },
+    { title: 'Olvasás', short: 'Olvasás', secs: ['read'] },
+    { title: 'Hallás', short: 'Hallás', secs: ['listen'] }
   ]
 };
 ```
@@ -407,9 +409,26 @@ kér. A javasolt három, mindegyik legalább két hangkészlettel, hogy legyen m
 
 Egy kitöltésnél a hibák listája a legnagyobb rész. A mostani forma 60 hibánál vágja; N3-nál ez 200 kitöltésnél kb.
 790 KB lenne, vágás nélkül kb. 1300 KB, miközben a felhő egy dokumentuma legfeljebb 1024 KB, és ebben más adat is van. Csak
-azonosítókkal mind a 102 hiba elfér: legfeljebb 420 KB. Az N3 kitöltése ezért csak azonosítókat tárol, a többi a bankból
-visszakereshető. A mostani kód egy N3-as kitöltést tartalmazó fiókkal is hibátlanul fut (kipróbálva): a listában nem mutatja, az
-összesített számokba beleszámítja.
+azonosítókkal mind a 102 hiba elfér. Az N3 kitöltése ezért csak azonosítókat tárol, a többi a bankból visszakereshető.
+
+**Ahogy elkészült (LL-037).** A kitöltés a többi dolgozat formájában kerül a `globalStats.exams`-be, két eltéréssel:
+
+| Mező | Tartalom |
+|---|---|
+| `wrong` | a hibás kérdések azonosítói (`n3-kr-001`), vágás nélkül |
+| `late` | amire nem jutott idő; hibának számít, de gyenge pontnak nem, mert nem derül ki belőle, hogy a tanuló tudta volna-e |
+| `heard: true` | csak akkor, ha a hallás rész hangja tényleg szólt; enélkül a hallás soha nem mért terület |
+
+Mért méret: egy végig hibás, 102 kérdéses kitöltés 1,8 KB alatt, 200 ilyen 400 KB alatt marad (`tests/exam-n3-devices.test.js`).
+
+- **Korlát:** a mentés, a két eszköz összefésülése és a mentésfájl is a legutóbbi 200 kitöltést tartja meg, minden dolgozatét együtt. Korábban az
+  összefésülés nem vágott, ezért két tele lista együtt 200-nál hosszabb lehetett.
+- **Összefésülés:** a két lista uniója, időrendben, így a két eszköz ugyanarra a listára jut. Kitöltést törölni nem lehet: ami az egyik oldalról
+  hiányzik, az nem törlés. Kivétel a visszatöltött mentés, amely most is egészben érvényes, ha közben a másik eszköz nem változott.
+- **Régi verziójú eszköz** (V13.180.1): a dolgozatlistában nem mutatja az N3-at, a Statisztika összesített számaiba viszont beleszámítja. Egy N3-as
+  kitöltést sem töröl, és a két verzió összefésülése nem áll át oda-vissza írásra (a kiadott összefésülő kód változatlan másolatával kipróbálva).
+- **A többi dolgozat tárolása nem változott.** Náluk a hibák szöveges sorai maradnak (legfeljebb 60), ezért 200 végig hibás nagy dolgozat elméletben
+  811 KB is lehet. Ez a felhő 1024 KB-os határa alatt van, de az app figyelmeztetési szintje (800 KB) fölött. Valós használatnál ez nem várható.
 
 ## 8. Eredmény és felkészültség
 
@@ -421,9 +440,15 @@ visszakereshető. A mostani kód egy N3-as kitöltést tartalmazó fiókkal is h
   JLPT ponthatárai, és az app sem állíthatja ezt róluk.
 - **Megvan a próbavizsga:** összesen legalább 60%, és minden területen legalább 40%. Az első
   szám a mostani dolgozatok határa, a második a hivatalos területi minimum elvét követi.
-- **Egy közös szabály kell hozzá.** Ma a lista, a lobbi előzményei, az eredménylap és a Statisztika külön-külön, csak az
-  összesített százalékból dönt. Ha ez így maradna, a lista megvanként jelölne egy olyan N3-at is, amelynek egy területe 40%
-  alatt van.
+- **Egy közös szabály.** A lista, a modulkártya, a lobbi, az eredménylap és a Statisztika ugyanazt a függvényt kérdezi (`examScore`), minden
+  dolgozatnál. Külön-külön, csak az összesített százalékból döntve a lista megvanként jelölne egy olyan N3-at is, amelynek egy területe 40%
+  alatt van. A többi 14 dolgozat szabálya változatlan: összesen 60%.
+- **A százalék lefelé kerekít** (csak az N3-nál): 61 / 102 az 59,8%, ezért 59%-nak látszik, és nem sikeres. Így a kiírt szám és a döntés soha nem mond
+  ellent egymásnak. 60%-hoz 62 jó válasz kell, 75%-hoz 77.
+- **Nem mért terület.** Egy terület akkor mért, ha minden kérdése sorra került, a hallásnál pedig az is kell, hogy a hanganyag szólt. Ami nem mért,
+  az mindenhol a „nem mért” feliratot kapja, szám és üres sáv nélkül, soha nem nullát. Amíg egy terület is hiányzik, a kitöltés nem teljes
+  vizsga: a 74 kérdéses kitöltés se nem sikeres, se nem sikertelen, a listában nincs legjobb eredménye, és becslés sem készül belőle. A gyakorló módban olvasott
+  párbeszéd sem hallás.
 - **Becsült felkészültség** három fokozatban, mindig „becslés” felirattal:
 
 | Fokozat | Feltétel |
@@ -436,9 +461,15 @@ visszakereshető. A mostani kód egy N3-as kitöltést tartalmazó fiókkal is h
 véletlenül is kb. ±24 százalékpontot mozoghat az olvasásnál, ±18-at a hallásnál, ±13-at a nyelvi ismereteknél (95%-os sáv).
 Ezért:
 
-- a becslés a legutóbbi, legfeljebb három vizsga-módban írt kitöltés összegéből készül; egy kitöltésnél ez oda is van írva;
-- a gyakorló mód nem számít bele;
-- amíg csak egy kérdéssor van, a becslés az első kitöltésből készül, mert a második már az emlékezetet is méri.
+- a becslés a legutóbbi, legfeljebb három teljes, vizsga-módban írt kitöltés összegéből készül; egy kitöltésnél ott áll, hogy bizonytalan;
+- a gyakorló mód és a nem teljes kitöltés nem számít bele, és a három közül sem foglal helyet;
+- amíg csak egy kérdéssor van, az ismételt kitöltés az emlékezetet is méri. A korábbi terv ezért ilyenkor csak az első kitöltésből számolt volna; a
+  felhasználó 2027-01-02-i kérése szerint a legutóbbi három számít, a figyelmeztetés pedig minden becslés mellett ott áll.
+
+**Korábbi kitöltések és gyenge pontok.** A lobbi és a Statisztika ugyanazt a táblázatot mutatja: az utolsó hat kitöltés egymás alatt, területenként, alul a
+változás az előző, ugyanolyan módban írt kitöltéshez képest (nem mért területnél nincs változás). A gyenge szavak és nyelvtani szerkezetek az utolsó három
+kitöltés hibás válaszaiból jönnek, a gyakorló módéból is, a többször hibás elöl; koppintásra a szólap vagy a nyelvtani magyarázat nyílik. Az olvasás és a hallás
+kérdéseihez nem tartozik szó vagy szerkezet, azok a hibalistában látszanak.
 
 ## 9. Elfogadási tesztek
 
@@ -459,8 +490,10 @@ Ezért:
 | V3 | teljes folyamat | három rész, két szünet, visszalépés részen belül, lejárat részenként, egyszeri lejátszás |
 | V3 | mentés és folytatás | mindhárom részből és mindkét szünetből, újratöltés után, a bank betöltése előtt is |
 | V3 | offline | az első megnyitás után hálózat nélkül is összeáll; hang nélkül a hallás elhalasztható |
-| V4 | eredmény | a területek számítása, a határok mindkét oldala, egy és három kitöltés; JLPT-pontszám (0–60, 0–180) sehol nem jelenik meg |
-| V4 | felhő | két eszköz kitöltései összefésülve, időrendben; 200 kitöltés a méretkorlát alatt |
+| V4 | eredmény (`tests/unit/exam-score.test.js`, `tests/exam-n3-result.test.js`) | a területek számítása, a határok mindkét oldala, egy és három kitöltés; JLPT-pontszám (0–60, 0–180) sehol nem jelenik meg |
+| V4 | nem teljes vizsga (ugyanott) | a 74 kérdéses, a csonka és a leírva olvasott kitöltés egyik felületen sem sikeres vagy sikertelen, nincs becslése, és a hallás „nem mért” |
+| V4 | felhő (`tests/exam-n3-devices.test.js`, `tests/unit/exam-attempts-merge.test.js`) | két eszköz kitöltései összefésülve, időrendben, offline írva is, és a kiadott verzióval vegyesen; 200 kitöltés a méretkorlát alatt |
+| V4 | mentésfájl (`tests/unit/exam-attempts-backup.test.js`) | az ép kitöltés betűre ugyanaz marad, a hibás mező kimarad |
 | V5 | böngésző, mobilon és asztalon | kattintással és billentyűzettel is végigírt vizsga; hosszú szöveg és táblázat vízszintes görgetés nélkül; sötét és világos téma |
 | V5 | teljes ellenőrzés | lint, minden teszt, böngészős, offline és biztonsági próba helyben és a GitHubon |
 
@@ -510,8 +543,8 @@ Erre épül az N3: a mentett kör a saját kulcsán van, és a kérdésein kív�
 | 9 | Rákerüljön az N3 a Tanulási útra? | nem: az út a Dekiru két könyvét követi, és az N4 próbavizsgával zárul | **elfogadva** 2027-01-02-án |
 
 Ezzel a V3 előtti hét tervezési döntés lezárult, egyedül a konkrét hangok kiválasztása maradt hátra. **A döntések nem jelentenek fejlesztési
-engedélyt.** 2027-01-02-án két külön engedély született: a három hangminta elkészítésére (csak meghallgatásra) és az LL-036 hang nélküli részére. A
-hanglejátszó, a végleges hangfájlok, az LL-037 és az LL-038 továbbra is külön engedélyre vár.
+engedélyt.** 2027-01-02-án három külön engedély született: a három hangminta elkészítésére (csak meghallgatásra), az LL-036 hang nélküli részére és az
+LL-037-re. A hanglejátszó, a végleges hangfájlok és az LL-038 továbbra is külön engedélyre vár.
 
 ## 12. Források
 

@@ -21,6 +21,9 @@
 //     részenként és leckénként (a gyenge leckék megnyithatók), a hibák a helyes válasszal, az olvasott szövegek
 //     fordítása; Hibáim újra (gyakorló módban, nem számít kitöltésnek), Megírom újra, Minden dolgozat (az útról nyitva
 //     Vissza az útra is).
+//   · LL-037: az N3 eredménye területenként (nyelvi ismeretek, olvasás, hallás), becsült felkészültséggel, a korábbi kitöltések
+//     táblázatával és a gyenge szavak, szerkezetek listájával (exam/score.js, exam/score-view.js). Hogy egy kitöltés sikeres-e, azt minden
+//     dolgozatnál és minden felületen az exam/score.js mondja meg.
 // Tárolás: a kitöltések a japán globalStats.exams-ben (legfeljebb 200, a statisztikával szinkronizál), a beállítások
 // a practiceOptions.exam-ben, a futó dolgozat az eszközön (localStorage, dolgozatonként egy, 7 napig: kilépés vagy
 // újratöltés után a lobbiból folytatható, a szünetben is). Az óra a távollét alatt és a szünetben áll: kilépve, és akkor
@@ -44,15 +47,18 @@ import { openModules, showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
 import { pathRecordInto, pathStepById } from '../path/engine.js';
 import { currentPathView, pathEndHtml, pathStore } from '../path/session.js';
-import { bankGaps, bankTasksOfPart, buildBankExam, examCleanDraft, examPartOverview, examPartRange } from './bank.js';
+import { bankTasksOfPart, buildBankExam, examCleanDraft, examPartOverview, examPartRange } from './bank.js';
+import { loadBank, loadedBank } from './bank-load.js';
 import { bankFeedbackHtml, bankQuestionHtml, bankReviewHtml, bankSourcesHtml } from './bank-view.js';
 import {
-  EXAM_PASS, EXAM_SECTIONS, EXAM_SEC_ORDER, EXAM_SEC_SHORT, buildExam, examAnswerText, examAttemptsInOrder, examById, examCheckPuzzle, examCheckTyped,
+  EXAM_PASS, EXAM_SECTIONS, EXAM_SEC_ORDER, EXAM_SEC_SHORT, buildExam, examAnswerText, examById, examCheckPuzzle, examCheckTyped,
   examCount, examIds, examInputKana, examIsBank, examIsMock, examIsShown, examKindName, examLessonChip, examLessonName, examMinutes, examOptionRomaji, examParts,
   examPartMinutes, examPct, examPlanSummary, examPushAttempt, EXAM_LESSON_ORDER, examReviewLessons, examRomaji, examRunMinutes, examRunParts, examSecName, examsShown,
   examTally, examTrendText, examWeakLessons
 } from './engine.js';
-import { BANK_KINDS, N3_BANK_HASH, N3_BANK_URL } from './n3.js';
+import { BANK_KINDS } from './n3.js';
+import { examBest, examChange, examCompact, examHasAreas, examScore } from './score.js';
+import { AREA_RULE, areaVerdict, areasHtml, compareHtml, examAttempts, readinessHtml, weakHtml } from './score-view.js';
 
 const RUN_KEY = 'lexi_exam_run'; // dolgozatonként lexi_exam_run_<id> (runKey)
 const RUN_MAX_AGE = 7 * 86400000;
@@ -70,7 +76,6 @@ const PASS100 = EXAM_PASS * 100;
 
 /* ── Tárolás ──────────────────────────────────────────────── */
 
-const examAttempts = () => examAttemptsInOrder(appData.japanese.globalStats?.exams);
 const attemptsOf = id => examAttempts().filter(a => a.exam === id);
 
 function examOpts() {
@@ -129,18 +134,6 @@ const runDone = st => (st.results || []).length + Object.keys(st.draft || {}).le
 const multiPart = items => new Set(items.map(it => it.part || 0)).size > 1;
 
 /* ── A dolgozat adatai (a leckék, a mondatok és a minták; a képernyő első megnyitásakor töltődnek be) ── */
-
-let _bank = null; // az N3 kérdésbankja (n3/bank.json), az első megnyitáskor
-function loadBank(ex) {
-  if (_bank) return Promise.resolve(_bank);
-  return fetch(`${N3_BANK_URL}?v=${N3_BANK_HASH}`)
-    .then(res => { if (!res.ok) throw new Error(`HTTP ${res.status}`); return res.json(); })
-    .then(bank => {
-      const gaps = bankGaps(ex, bank);
-      if (gaps.length) throw new Error(`Hiányos kérdésbank: ${gaps.map(g => `${g.type} ${g.have}/${g.need}`).join(', ')}`);
-      return (_bank = bank);
-    });
-}
 
 const _ready = new Set();
 const _pendingData = new Map();
@@ -216,17 +209,17 @@ function renderIndex(body, sub) {
   if (sub) sub.innerHTML = `<span><b>${shown.length}</b> dolgozat</span><span>JLPT N5–${shown.some(ex => ex.level === 'N3') ? 'N3' : 'N4'}</span><span>Nem kötelező</span>`;
   const rows = shown.map(ex => {
     const mine = atts.filter(a => a.exam === ex.id);
-    const best = mine.reduce((m, a) => Math.max(m, examPct(a.correct, a.total)), -1);
+    const { best, passed } = examBest(ex, mine);
     const last = mine[mine.length - 1];
     return `
-      <button type="button" class="ex-row${ex.kind === 'big' ? ' is-big' : examIsMock(ex) ? ' is-big is-mock' : ''}${best >= PASS100 ? ' is-passed' : ''}" onclick="openExam('${ex.id}')">
+      <button type="button" class="ex-row${ex.kind === 'big' ? ' is-big' : examIsMock(ex) ? ' is-big is-mock' : ''}${passed ? ' is-passed' : ''}" onclick="openExam('${ex.id}')">
         <span class="ex-glyph" lang="ja" aria-hidden="true">${escHtml(ex.glyph)}</span>
         <span class="ex-row-text">
           <span class="ex-row-kicker">${examKindName(ex)} · ${examMinutes(ex, planOpts(ex))} perc${ex.hidden ? ' · fejlesztés alatt' : ''}</span>
           <span class="ex-row-title">${escHtml(ex.title)}</span>
           <span class="ex-row-sub">${examCount(ex, planOpts(ex))} kérdés · ${mine.length ? `${mine.length} kitöltés · utoljára ${fmtDate(last.ts)}` : 'még nem írtad meg'}</span>
         </span>
-        <span class="ex-row-score"${mine.length ? ` aria-label="Legjobb: ${best}%"` : ''}>${mine.length ? `${best}%` : '–'}</span>
+        <span class="ex-row-score"${best !== null ? ` aria-label="Legjobb: ${best}%"` : mine.length ? ' aria-label="Teljes kitöltés még nincs"' : ''}>${best !== null ? `${best}%` : '–'}</span>
         ${CHEV}
       </button>`;
   }).join('');
@@ -238,19 +231,38 @@ function renderIndex(body, sub) {
 function historyHtml(ex) {
   const mine = attemptsOf(ex.id);
   if (!mine.length) return '<p class="pf-text ex-history-empty">Ezt a dolgozatot még nem írtad meg.</p>';
-  const best = mine.reduce((m, a) => Math.max(m, examPct(a.correct, a.total)), 0);
+  const { best, full } = examBest(ex, mine);
+  if (examHasAreas(ex)) {
+    return `
+      <p class="pf-text ex-history-head">${full ? `Legjobb teljes vizsga: <b>${best}%</b> · ` : ''}${mine.length} kitöltés${full ? '' : ', teljes vizsga még nincs köztük'}</p>
+      ${compareHtml(ex, mine)}`;
+  }
   const rows = mine.slice(-5).reverse().map(a => `
         <li class="ex-att">
           <span class="ex-att-date">${fmtDate(a.ts)}</span>
           <span class="ex-att-mode">${a.examMode ? 'vizsga' : 'gyakorló'}</span>
           <span class="ex-att-time">${fmtTime(a.durationMs)}${a.timeUp ? ' · lejárt' : ''}</span>
-          <strong class="ex-att-score${examPct(a.correct, a.total) >= PASS100 ? ' is-ok' : ''}">${a.correct} / ${a.total} · ${examPct(a.correct, a.total)}%</strong>
+          <strong class="ex-att-score${examScore(ex, a).passed ? ' is-ok' : ''}">${a.correct} / ${a.total} · ${examPct(a.correct, a.total)}%</strong>
         </li>`).join('');
   const trend = examTrendText(mine);
   return `
       <p class="pf-text ex-history-head">Legjobb: <b>${best}%</b> · ${mine.length} kitöltés</p>
       <ul class="ex-att-list">${rows}</ul>
       ${trend ? `<p class="pf-text cj-note">${trend}</p>` : ''}`;
+}
+
+// a területes dolgozat (N3) lobbijában a becslés és a gyenge pontok; kitöltés nélkül egyik sem
+function areaSections(ex) {
+  const mine = attemptsOf(ex.id);
+  if (!mine.length) return '';
+  return `<section class="pf-section" aria-labelledby="ex-ready">
+      <h2 class="pf-title" id="ex-ready">Becsült felkészültség</h2>
+      ${readinessHtml(ex, mine)}
+    </section>
+    <section class="pf-section" aria-labelledby="ex-weak-t">
+      <h2 class="pf-title" id="ex-weak-t">Gyenge szavak és szerkezetek</h2>
+      ${weakHtml(ex, mine)}
+    </section>`;
 }
 
 // a lobbi leírása: a fajta, az idő és a kérdésszám a fejlécben van, itt csak a tartalom („Az 5–8. lecke anyaga …”)
@@ -338,8 +350,9 @@ function renderLobby(ex, body, sub) {
     </section>
     <section class="pf-section" aria-labelledby="ex-history">
       <h2 class="pf-title" id="ex-history">Korábbi eredményeid</h2>
-      ${ex.record === false ? '<p class="pf-text ex-history-empty">Az N3 próbavizsga eredményei egyelőre nem mentődnek, mert az értékelése még készül.</p>' : historyHtml(ex)}
+      ${historyHtml(ex)}
     </section>
+    ${examHasAreas(ex) ? areaSections(ex) : ''}
     <div class="kana-start">${cta}</div>`;
 }
 // A kérdésbankos dolgozat (N3) menete a lobbiban: a többi próbavizsga mondatai itt nem igazak (a kérdéssor egyelőre egy, lehet visszalépni)
@@ -350,6 +363,7 @@ function bankIntroHtml(ex, o, { mins, partMins, multi }) {
     : 'Nincs idő, és minden kérdés után jön a magyarázat. A részek között szünet van.';
   const voice = !noVoice ? '' : o.examMode ? ' A hallás hanganyaga még készül, ezért ez a rész most kimarad.' : ' A hallás hanganyaga még készül, ezért a párbeszédeket most olvasod.';
   return `<p class="pf-text">${how}${voice} Ha közben kilépsz, innen folytathatod.</p>
+      <p class="pf-text">${AREA_RULE}.${noVoice ? ' Amíg a hallás nem mérhető, ez nem teljes vizsga, és nem derül ki belőle, hogy sikerülne-e.' : ''}</p>
       <p class="pf-text">A kérdések saját szövegek a JLPT N3 szerkezete szerint. Anyanyelvi lektor nem nézte át őket.</p>`;
 }
 function examReload() {
@@ -360,14 +374,16 @@ function examReload() {
 // A Modulok képernyő kártyája (japán módban mindig)
 function examEntryHtml() {
   if (!isJa()) return '';
-  const atts = examAttempts();
   const shown = examsShown();
-  const best = atts.reduce((m, a) => Math.max(m, examPct(a.correct, a.total)), 0);
+  const all = examAttempts();
+  const each = shown.map(ex => examBest(ex, all.filter(a => a.exam === ex.id)));
+  const written = each.reduce((n, b) => n + b.count, 0);
+  const best = Math.max(-1, ...each.map(b => b.best ?? -1));
   const mins = shown.map(ex => examMinutes(ex));
   return moduleCardHtml({
     cls: 'exam-entry-btn', onclick: 'openExamScreen()', icon: '験', tone: 'indigo', phase: 'Időre is', title: 'Dolgozatok',
     desc: 'Kis tesztek, nagy dolgozatok és két JLPT-próbavizsga.',
-    meta: atts.length ? `${atts.length} kitöltés · legjobb ${best}%` : `${shown.length} dolgozat · ${Math.min(...mins)}–${Math.max(...mins)} perc`
+    meta: written ? `${written} kitöltés${best < 0 ? '' : ` · legjobb ${best}%`}` : `${shown.length} dolgozat · ${Math.min(...mins)}–${Math.max(...mins)} perc`
   });
 }
 
@@ -383,7 +399,7 @@ function startExam() {
   const ex = _view.exam ? examById(_view.exam) : null;
   if (!isJa() || !ex || !_ready.has(ex.id)) return false;
   const o = examOpts();
-  const built = examIsBank(ex) ? buildBankExam(ex, _bank, { audio: bankAudio(ex, o) }) : { items: buildExam(ex, examCtx(), { audio: o.audio }) };
+  const built = examIsBank(ex) ? buildBankExam(ex, loadedBank(), { audio: bankAudio(ex, o) }) : { items: buildExam(ex, examCtx(), { audio: o.audio }) };
   const items = built?.items || [];
   if (!items.length) { showToast('Ehhez a dolgozathoz most nincs kérdés.'); return false; }
   // új kitöltés: ennek a dolgozatnak a félbehagyottja lezárul; a többié megmarad, csak a már nem folytatható törlődik
@@ -968,13 +984,15 @@ function finish(timeUp) {
   if (R.retry) { showRetrySummary(); return; }
   clearRun(R.exam.id);
   const ex = R.exam;
+  const bank = examIsBank(ex);
   const att = {
     id: `e${Date.now()}${Math.random().toString(36).slice(2, 7)}`, ts: Date.now(), exam: ex.id, kind: ex.kind,
     examMode: !!R.examMode, timeUp: !!timeUp, durationMs, limitMs: R.examMode ? examRunMinutes(ex, R.items) * 60000 : 0,
     total, correct, sections, lessons, opts: { romaji: !!R.opts.romaji, hu: !!R.opts.hu, audio: !!R.opts.audio },
-    wrong: R.wrong.slice(0, 60).map(r => ({ k: r.key, s: r.sec, l: r.lesson, c: r.errorCode }))
+    // hallás csak az, amihez a hanganyag szólt; a leírva olvasott párbeszéd nem az (exam/score.js)
+    ...(bank && sections.listen && ex.voice && R.opts.audio ? { heard: true } : {}),
+    ...(bank ? examCompact(R.results) : { wrong: R.wrong.slice(0, 60).map(r => ({ k: r.key, s: r.sec, l: r.lesson, c: r.errorCode })) })
   };
-  if (ex.record === false) { showSummary(att, timeUp, ''); return; } // LL-036: az N3 kitöltése még nem kerül a mentett eredmények közé
   const gs = appData.japanese.globalStats;
   gs.exams = examPushAttempt(gs.exams, att);
   // a dolgozat a tanulási út (nem kötelező) lépése: 60%-tól kész, akárhonnan nyílt meg
@@ -1025,8 +1043,9 @@ const backBtns = () => `${R.origin === 'path' ? '<button class="btn-quiet" oncli
 
 function showSummary(att, timeUp, pathHtml) {
   const ex = R.exam;
-  const p = examPct(att.correct, att.total);
-  const passed = p >= PASS100;
+  const byArea = examHasAreas(ex);
+  const score = examScore(ex, att);
+  const { pct: p, passed } = score;
   const prev = attemptsOf(ex.id).filter(a => a.id !== att.id).at(-1);
   const prevP = prev ? examPct(prev.correct, prev.total) : null;
   const weak = examWeakLessons(att.lessons);
@@ -1035,9 +1054,7 @@ function showSummary(att, timeUp, pathHtml) {
   R.items.forEach(it => { if (it.kind === 'passage' && !readIds.includes(it.lesson) && passageOf(it)) readIds.push(it.lesson); });
   const mock = examIsMock(ex);
   const bank = examIsBank(ex);
-  const noListen = bank && !att.sections.listen;
-  const note = bank
-    ? `A három terület külön értékelése még készül, ezért ez a kitöltés nem kerül az eredményeid közé.${noListen ? ' A hallás rész most kimaradt.' : ''}`
+  const note = byArea ? areaVerdict(ex, att)
     : (mock
     ? (passed ? `A próbavizsgához itt ${PASS100}% kell: megvan. A valódi vizsgán a részekben külön is el kell érni egy minimumot: nézd meg lent, melyik részed a leggyengébb.`
       : `A próbavizsgához itt ${PASS100}% kell. Nézd át a hibáidat és a gyengébb leckéket, aztán írd meg újra: más kérdéseket kapsz.`)
@@ -1052,20 +1069,31 @@ function showSummary(att, timeUp, pathHtml) {
   $('exq-body').innerHTML = `
     <div class="round-end gq-end ex-end">
       <header class="re-head">
-        <h1 class="re-title">${timeUp ? 'Lejárt az idő' : bank ? 'Vége a próbavizsgának' : passed ? (mock ? 'Megvan a próbavizsga' : 'Megvan a dolgozat') : 'Ez most még nem lett meg'}</h1>
+        <h1 class="re-title">${timeUp ? 'Lejárt az idő' : !score.full ? 'Vége a próbavizsgának' : passed ? (mock ? 'Megvan a próbavizsga' : 'Megvan a dolgozat') : 'Ez most még nem lett meg'}</h1>
         <p class="re-subtitle">${escHtml(ex.title)}</p>
       </header>
       ${pathHtml}
-      <section class="goal re-score${passed && !bank ? ' is-done' : ''}" aria-label="Eredmény">
-        <div class="goal-head"><span class="goal-label">Eredmény</span><span class="goal-count"><strong>${att.correct} / ${att.total}</strong> · ${p}%</span></div>
-        <div class="goal-bar" style="--p:${att.total ? att.correct / att.total : 0}"><div class="goal-bar-fill"></div></div>
+      <section class="goal re-score${passed ? ' is-done' : ''}" aria-label="Eredmény">
+        <div class="goal-head"><span class="goal-label">${score.full ? 'Eredmény' : 'A mért területek'}</span><span class="goal-count"><strong>${score.correct} / ${score.total}</strong> · ${p ?? 0}%</span></div>
+        <div class="goal-bar" style="--p:${score.total ? score.correct / score.total : 0}"><div class="goal-bar-fill"></div></div>
       </section>
       <p class="pf-text ex-note">${note}</p>
       <p class="ex-chips"><span class="ex-chip">Idő: ${fmtTime(att.durationMs)}${att.limitMs ? ` / ${fmtTime(att.limitMs)}` : ''}</span><span class="ex-chip">${att.examMode ? 'Vizsga-mód' : 'Gyakorló mód'}</span></p>
-      <section class="ex-block" aria-labelledby="ex-by-sec">
+      ${byArea ? `<section class="ex-block" aria-labelledby="ex-by-area">
+        <h2 class="detail-title" id="ex-by-area">Területenként</h2>
+        ${areasHtml(ex, att, examChange(ex, examAttempts(), att))}
+      </section>
+      <section class="ex-block" aria-labelledby="ex-ready">
+        <h2 class="detail-title" id="ex-ready">Becsült felkészültség</h2>
+        ${att.examMode ? '' : '<p class="pf-text">A gyakorló kitöltés nem számít bele.</p>'}${readinessHtml(ex, examAttempts())}
+      </section>
+      <section class="ex-block" aria-labelledby="ex-weak-t">
+        <h2 class="detail-title" id="ex-weak-t">Gyenge szavak és szerkezetek</h2>
+        ${weakHtml(ex, [att])}
+      </section>` : `<section class="ex-block" aria-labelledby="ex-by-sec">
         <h2 class="detail-title" id="ex-by-sec">Részenként</h2>
         ${EXAM_SEC_ORDER.filter(s => att.sections[s]).map(s => barRow(examSecName(ex, s), att.sections[s])).join('')}
-      </section>
+      </section>`}
       ${lessonKeys.length ? `<section class="ex-block" aria-labelledby="ex-by-lesson">
         <h2 class="detail-title" id="ex-by-lesson">Leckénként</h2>
         <div class="ex-lesson-grid">

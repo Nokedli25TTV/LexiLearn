@@ -3,7 +3,8 @@
 //     részenként; a napi naplóba minden kérdés egyszer, a rész lezárásakor kerül;
 //   · gyakorló mód: mind a 102 kérdés, a párbeszédek leírva, azonnali magyarázattal és a bizonyíték kiemelésével;
 //   · mentés és folytatás a rész közepéről, a szünetből, és a kérdésbank betöltése nélkül is;
-//   · a kitöltés nem kerül a mentett eredmények közé, és a mentett körből visszaolvasott szöveg nem fut kódként.
+//   · a mentett körből visszaolvasott szöveg nem fut kódként.
+// Az eredmény területenkénti értékelését, mentését és összehasonlítását a tests/exam-n3-result.test.js ellenőrzi (LL-037).
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { bootApp } from './harness/boot.js';
 
@@ -168,21 +169,21 @@ describe('vizsga-mód', () => {
     for (let i = 35; i < 74; i++) { api.examPick(right(R().items[i])); api.examStep(1); }
     expect(text(q('#exq-over-title'))).toBe('39 / 39 kérdés megvan');
     expect(text(q('#exq-close-part'))).toBe('A vizsga befejezése');
-    const examsBefore = JSON.stringify(win.appData.japanese.globalStats.exams || null);
+    const examsBefore = (win.appData.japanese.globalStats.exams || []).length;
     const pathBefore = JSON.stringify(win.appData.japanese.globalStats.path || null);
     api.examClosePart(); // nincs üres kérdés: nem kérdez rá
     expect(text(q('.re-title'))).toBe('Vége a próbavizsgának');
     expect(text(q('.goal-count'))).toBe('41 / 74 · 55%');
-    expect(all('.ex-bar').map(text)).toEqual(['Szókincs 2 / 35', 'Nyelvtan 23 / 23', 'Olvasás 16 / 16']);
-    expect(text(q('.ex-note'))).toBe('A három terület külön értékelése még készül, ezért ez a kitöltés nem kerül az eredményeid közé. A hallás rész most kimaradt.');
+    expect(all('.ex-area-val').map(el => text(el.lastElementChild || el))).toEqual(['43%', '100%', 'nem mért']);
+    expect(text(q('.ex-note'))).toBe('Ez nem teljes vizsga, mert nem mért terület: hallás. Ebből nem lehet megmondani, hogy a teljes vizsga sikerülne-e.');
     expect(q('#ex-by-lesson')).toBeNull();
     expect(all('.ex-rev')).toHaveLength(33);
     // a fordítások a számozott hiányokkal kitöltve, a hanganyagok nélkül
     expect(all('.ex-review-sum').map(text)).toEqual(['Hibáid és a helyes válaszok (33)', 'Az olvasott szövegek fordítása']);
     expect(all('.ex-fill')).toHaveLength(5);
     expect(all('.ex-review .ex-table')).toHaveLength(2);
-    // ideiglenes forma nem kerül a szinkronizált adatba, és a tanulási út sem változik
-    expect(JSON.stringify(win.appData.japanese.globalStats.exams || null)).toBe(examsBefore);
+    // a kitöltés egyszer mentődik, és a tanulási út nem változik
+    expect(win.appData.japanese.globalStats.exams).toHaveLength(examsBefore + 1);
     expect(JSON.stringify(win.appData.japanese.globalStats.path || null)).toBe(pathBefore);
     expect(saved()).toBeNull();
     // Hibáim újra: gyakorló módban, részek nélkül
@@ -275,9 +276,9 @@ describe('gyakorló mód', () => {
     }
     expect(breaks).toBe(2);
     expect(Object.keys(seen)).toHaveLength(17);
-    expect(text(q('.goal-count'))).toBe('68 / 102 · 67%');
-    expect(all('.ex-bar').map(el => text(el.querySelector('.perf-name')))).toEqual(['Szókincs', 'Nyelvtan', 'Olvasás', 'Hallás']);
-    expect(text(q('.ex-note'))).not.toContain('kimaradt');
+    expect(text(q('.goal-count'))).toBe('49 / 74 · 66%'); // az olvasott párbeszéd nem hallás: a 28 kérdés nem számít bele
+    expect(all('.ex-area-name').map(text)).toEqual(['Nyelvi ismeretek', 'Olvasás', 'Hallás']);
+    expect(text(q('.ex-area.is-none'))).toBe('Hallásnem mértA párbeszédeket olvastad, nem hallgattad: 19 / 28 jó válasz, de ez nem hallásértés.');
     expect(all('.ex-review-sum').map(text).slice(1)).toEqual(['Az olvasott szövegek fordítása', 'A hanganyagok szövege és fordítása']);
     expect(saved()).toBeNull();
     // se „undefined”, se feloldatlan jelölés nem látszik

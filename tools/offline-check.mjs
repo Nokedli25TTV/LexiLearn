@@ -777,7 +777,7 @@ async function main() {
       detail: `mentve: v${e?.v}, ${JSON.stringify(e?.p)}; offline újratöltés után a könyvtárban: ${halfTag}, a sorrend azonos: ${same}, ${after.map(x => x.st).join(',')}; eredmény közben: ${JSON.stringify(mid)}; befejezve: legutóbbi ${q?.l ? `${q.l.k}/${q.l.n}` : 'nincs'}, összesen ${q?.a ? `${q.a.k}/${q.a.n}` : 'nincs'}; helyi mentés: ${left}; a könyvtárban: ${doneTag}`
     };
   });
-  await check('az N3 próbavizsga kapcsolat nélkül: indul, két válasz, offline újratöltés után onnan folytatható (LL-036)', async () => {
+  await check('az N3 próbavizsga kapcsolat nélkül: indul, két válasz, offline újratöltés után onnan folytatható (LL-036), és az eredménye újabb újratöltés után is megvan (LL-037)', async () => {
     const cta = await n3Lobby();
     await page.click('#ex-start');
     await wait(300);
@@ -791,12 +791,18 @@ async function main() {
     await wait(300);
     const at = await P(() => document.getElementById('exq-count').textContent.trim()), same = (await prompt()) === before;
     await snap('offline-n3');
-    await P(() => { window.quitExamQuiz(); window.discardExamRun(); });
+    await P(() => { window.examOverview(); window.examClosePart(); window.examClosePart(); window.examStartPart(); window.examOverview(); window.examClosePart(); window.examClosePart(); });
+    await wait(400);
+    const none = await P(() => document.querySelector('#exq-body .ex-area.is-none')?.textContent.replace(/\s+/g, ' ').trim() || '');
+    const again = await reloadOffline();
+    await n3Lobby();
+    const kept = await P(() => [...document.querySelectorAll('#screen-exam .ex-cmp tbody tr')].length + '; ' + (document.querySelector('#screen-exam .ex-history-head')?.textContent.trim() || ''));
+    await P(() => { const gs = window.appData.japanese.globalStats; gs.exams = gs.exams.filter(a => a.exam !== 'n3'); });
     await showN3(false);
     await P(() => window.openExamScreen());
     const rows = await P(() => document.querySelectorAll('#screen-exam .ex-row').length);
     await P(() => window.showScreen('home'));
-    return { ok: cta === 'Kezdés · 74 kérdés' && r.fromSw && /^2 \/ 74 kérdés megvan/.test(sub) && at === '9 / 35' && same && rows === 14, detail: `${sub}; ${at}, ugyanaz a kérdés: ${same}; a kapcsoló nélkül ${rows} dolgozat` };
+    return { ok: cta === 'Kezdés · 74 kérdés' && r.fromSw && /^2 \/ 74 kérdés megvan/.test(sub) && at === '9 / 35' && same && /^Hallás ?nem mért/.test(none) && again.fromSw && kept === '1; 1 kitöltés, teljes vizsga még nincs köztük' && rows === 14, detail: `${sub}; ${at}, ugyanaz a kérdés: ${same}; ${none}; offline újratöltés után: ${kept}; a kapcsoló nélkül ${rows} dolgozat` };
   });
   await check('a vonássorrend offline is megvan (kandzsi és kana)', () => P(async () => {
     const get = async f => { const r = await fetch(`kanjivg/${f}.json`); return r.ok ? r.json() : null; };

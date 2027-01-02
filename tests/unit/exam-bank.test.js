@@ -26,7 +26,7 @@ describe('a leírás', () => {
   });
   it('rejtett: kapcsoló nélkül nincs a listában, és a mentett eredmények közé sem kerül', () => {
     expect(examById('n3')).toBe(EXAM_N3);
-    expect(EXAM_N3).toMatchObject({ hidden: true, record: false, voice: false });
+    expect(EXAM_N3).toMatchObject({ hidden: true, voice: false });
     expect(examIsShown(EXAM_N3)).toBe(false);
     expect(examsShown()).toHaveLength(14);
   });

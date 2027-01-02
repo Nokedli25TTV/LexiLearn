@@ -145,13 +145,20 @@ async function main() {
         for (const s of ['home', 'stats', 'goal', 'lessons']) await go(s, () => window.showScreen(s), 60);
         for (const f of ['openLessonTests', 'openGrammarScreen', 'openKanaSelect', 'openConjScreen', 'openCounterScreen', 'openDatetimeScreen', 'openSentenceScreen', 'openListeningScreen', 'openPatternsScreen', 'openProductionScreen', 'openPathScreen', 'openExamScreen', 'openMasuScreen']) await go(f, () => window[f](), 40);
         await go('napi feladat', () => window.openQuest('q1'), 40);
+        if (lang === 'japanese') { // a dolgozatok eredményei: a Statisztika füle, a lista és a lobbi (az N3-é csak a kapcsolójával)
+          await go('dolgozatok füle', () => { window.showScreen('stats'); window.switchStatsTab('exams'); }, 60);
+          await go('dolgozatok', () => window.openExamScreen(), 40);
+          for (const id of ['t04', 'n3']) await go('lobbi ' + id, async () => { if (window.openExam(id)) for (let i = 0; i < 100 && !document.querySelector('#ex-start'); i++) await wait(50); }, 60);
+        }
         return { hits: [...window.__xss], failed };
       }, lang);
       res.hits.forEach(h => all.add(h)); res.failed.forEach(f => stuck.add(`${lang} ${f}`));
     }
     return { hits: [...all].sort(), stuck: [...stuck] };
   };
-  const attack = (make, langs) => world(async ({ tab }) => {
+  const showN3 = ctx => ctx.addInitScript(() => localStorage.setItem('lexi_preview_n3', '1'));
+  const attack = (make, langs, { n3 = false } = {}) => world(async ({ ctx, tab }) => {
+    if (n3) await showN3(ctx);
     const page = await tab();
     const r = await importFile(page, backup(make));
     if (!r.accepted) return [`a mentést nem fogadta el (${r.message}), a próba nem érvényes`];
@@ -160,7 +167,8 @@ async function main() {
   });
   // Ugyanaz, de a betöltés szűrése nélkül, egyenesen a tárba írva: így jönne egy régebbi verzióval mentett, egy másik ablakból
   // vagy a felhőből származó adat. Itt a kiírásnak önmagában kell védettnek lennie.
-  const stored = (make, langs) => world(async ({ tab }) => {
+  const stored = (make, langs, { n3 = false } = {}) => world(async ({ ctx, tab }) => {
+    if (n3) await showN3(ctx);
     const p = await tab('recover.html');
     await p.evaluate(async b => { for (const k of ['words', 'stats', 'playlists', 'settings']) await localforage.setItem('lexi_' + k, b[k]); }, backup(make));
     await p.close();
@@ -199,7 +207,7 @@ async function main() {
   }));
   // LL-036: a félbehagyott N3 próbavizsga a kérdések szövegével együtt van a localStorage-ben; visszaolvasva minden nézetében szöveg marad
   for (const examMode of [false, true]) check('stored', `félbehagyott N3 próbavizsga kártékony szövegekkel, ${examMode ? 'vizsga-mód' : 'gyakorló mód'}: lobbi, minden kérdés, magyarázat, áttekintés, eredmény`, () => world(async ({ ctx, tab, errors }) => {
-    await ctx.addInitScript(() => localStorage.setItem('lexi_preview_n3', '1'));
+    await showN3(ctx);
     const page = await tab();
     const open = on => page.evaluate(async on => {
       const wait = async sel => { for (let i = 0; i < 200 && !document.querySelector(sel); i++) await new Promise(ok => setTimeout(ok, 50)); return !!document.querySelector(sel); };
@@ -254,6 +262,11 @@ async function main() {
     studyDays: { [day(0)]: true, [M]: true }, lessonTests: { 1: { best: M, pct: M, date: M, n: M, closed: M, history: [{ date: M, total: M, pct: M }] } }, jlptGoal: { date: M, target: M },
     conjugation: { items: { [M]: { c: M, w: M, s: M, t: M } } }, kana: { items: { [M]: { c: M, w: M, s: M, t: M } } }, path: { [M]: M }, reading: { texts: { [M]: { q: M } } }
   }) }));
+  // LL-037: a dolgozatok kitöltései minden mezőjükben szöveggel, és jó pontszámú kitöltések kártékony részletekkel
+  const attempt = (exam, over) => ({ id: M, ts: Date.now(), exam, kind: M, examMode: true, timeUp: false, durationMs: 1, limitMs: 1, total: 102, correct: 90, sections: { vocab: [30, 35], gram: [20, 23], read: [14, 16], listen: [26, 28] }, heard: true, lessons: { l1: [1, 4] }, opts: {}, wrong: ['n3-kr-001'], ...over });
+  const attempts = ['t04', 'n3'].flatMap(exam => [attempt(exam, { total: M, correct: M }), attempt(exam, { ts: M, durationMs: M, limitMs: M, timeUp: M, examMode: M, heard: M }),
+    attempt(exam, { sections: { vocab: [M, M], gram: [M, M], read: [M, M], listen: [M, M], [M]: [1, 1] }, lessons: { l1: [M, M], [M]: [0, 4] } }), attempt(exam, { sections: M, lessons: M, wrong: M, opts: M }), attempt(exam, { wrong: [M, { k: M, s: M, l: M, c: M }], late: [M] }), attempt(M)]);
+  for (const [group, go] of [['xss', attack], ['stored', stored]]) check(group, 'dolgozatok kitöltéseinek minden mezője (Statisztika, lista, lobbi, N3 is)', () => go({ stats: () => ({ exams: attempts }) }, ['japanese'], { n3: true }));
   for (const [group, go] of [['xss', attack], ['stored', stored]]) check(group, 'napi feladatok szövegei', () => go({ quests: () => ({ list: [{ id: mark('qid'), type: 'solve', target: mark('target'), progress: mark('progress'), completed: false, title: mark('qtitle'), desc: mark('qdesc'), params: { wordId: mark('wid'), lesson: mark('qlesson') } }] }) }));
   check('xss', 'szövegimport és kézi hozzáadás', () => world(async ({ tab }) => {
     const page = await tab(), out = [];

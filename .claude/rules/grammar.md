@@ -50,8 +50,11 @@ Leírás modulonként: `docs/FEJLESZTES.md` → „Felépítés”; a lecke áll
 
 ## N3 próbavizsga (`n3/bank.json`)
 
-- Rejtett rész: csak az `?n3=be` kapcsolóval látszik (`js/core/preview.js`), a hang és az eredmény mentése még hiányzik. Specifikáció, formátum és
-  minőségi kapu: `docs/N3-PROBAVIZSGA.md` (5–7. fejezet).
+- Rejtett rész: csak az `?n3=be` kapcsolóval látszik (`js/core/preview.js`), a hang még hiányzik. Specifikáció, formátum és
+  minőségi kapu: `docs/N3-PROBAVIZSGA.md` (5–8. fejezet).
+- Hogy egy kitöltés sikeres-e, azt minden dolgozatnál a `js/exam/score.js` mondja meg, máshol nem számoljuk újra. Hang nélkül a hallás „nem mért”, nem
+  nulla, és a 74 kérdéses kitöltésből se siker, se felkészültségi becslés nem készülhet. JLPT-pontszám sehol.
+- A kitöltéseket kiírni csak az `examAttempts()` ellenőrzött másolatából szabad (`js/exam/score-view.js`).
 - A leírása a `js/exam/n3.js`, az összeállítás a `js/exam/bank.js`, a nézetek a `js/exam/bank-view.js`. Ha a bank változik, az `N3_BANK_HASH` is.
 - Saját szöveg: hivatalos vagy könyvből vett kérdés átírva sem kerülhet be. Minden kérdés `lektoralatlan`, magyar indoklással és `whyNot` listával.
 - Változás után: `node tools/check-n3.mjs`. A módosított kérdést újra kell oldani kulcs nélkül, és a jegyzőkönyvi sorát frissíteni (`docs/N3-ATNEZES-*.md`).

@@ -20,6 +20,7 @@ import { ADJ_FORMS, VERB_FORMS, accepted, allowedForms, conjugate, explain, with
 import { CORE_ADJECTIVES } from '../conj/adjectives.js';
 import { CORE_VERBS } from '../conj/verbs.js';
 import { COURSE_INDEX } from '../core/data.js';
+import { MAX_EXAM_ATTEMPTS } from '../core/merge.js';
 import { isShownPart } from '../core/preview.js';
 import { romajiToHiragana } from '../core/romaji.js';
 import { courseLabel } from '../features/course.js';
@@ -34,7 +35,7 @@ import { EXAMS } from './data.js';
 import { EXAM_N3 } from './n3.js';
 
 export const EXAM_PASS = 0.6;
-export const EXAM_MAX_ATTEMPTS = 200;
+export const EXAM_MAX_ATTEMPTS = MAX_EXAM_ATTEMPTS; // az összefésülés is eddig vág
 export const EXAM_SECTIONS = { vocab: 'Szókincs', gram: 'Nyelvtan és mondatértés', part: 'Partikulák és mondatépítés', write: 'Ragozás és beírás', read: 'Olvasásértés', listen: 'Hallás' };
 export const EXAM_SEC_SHORT = { vocab: 'Szókincs', gram: 'Nyelvtan', part: 'Partikulák', write: 'Beírás', read: 'Olvasás', listen: 'Hallás' };
 export const EXAM_SEC_ORDER = ['vocab', 'gram', 'part', 'write', 'read', 'listen'];
@@ -501,8 +502,8 @@ export function examTally(results) {
 export const examWeakLessons = lessons => Object.keys(lessons)
   .filter(l => lessons[l][1] >= 2 && examPct(lessons[l][0], lessons[l][1]) < EXAM_PASS * 100)
   .sort((a, b) => EXAM_LESSON_ORDER.indexOf(a) - EXAM_LESSON_ORDER.indexOf(b));
-// V13.178: a tárolt lista sorrendje nem feltétlenül az idő sorrendje (két eszköz összefésülésekor a másik eszköz
-// kitöltései a helyiek után kerülnek: js/core/merge.js), ezért ami a sorrendre épül, innen kéri
+// V13.178: a tárolt lista sorrendje nem feltétlenül az idő sorrendje (egy korábbi verziójú eszköz összefésülésekor a másik eszköz
+// kitöltései a helyiek után kerülnek; LL-037 óta a js/core/merge.js időrendbe teszi), ezért ami a sorrendre épül, innen kéri
 const byTime = (a, b) => (a?.ts || 0) - (b?.ts || 0);
 export const examAttemptsInOrder = list => (Array.isArray(list) ? list : []).filter(a => a && a.exam && a.total).sort(byTime);
 // a kitöltések listája a tárban (a legrégebbiek esnek ki, az új mindig bekerül)

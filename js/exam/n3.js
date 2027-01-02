@@ -4,8 +4,7 @@
 // kézzel írt, ellenőrzött kérdésbankból (n3/bank.json; bank: true), amely a dolgozat első megnyitásakor töltődik be.
 //   · hidden: fejlesztés alatt áll, a tanulók elől rejtve (core/preview.js, a kapcsolója: ?n3=be, ?n3=ki).
 //   · voice: false, amíg nincsenek kész hangfájlok. Vizsga-módban addig kimarad a hallás rész, gyakorló módban a szövege olvasható.
-//   · record: false, amíg az eredmény végleges formája el nem készül (LL-037): a kitöltése addig nem kerül a mentett eredmények közé,
-//     hogy egy ideiglenes forma ne juthasson be a szinkronizált adatba.
+//   · areas: a három terület, amelyet a vizsga külön értékel (LL-037, exam/score.js); short: a neve az összehasonlító táblázatban.
 //   · free: ezen a részen belül vizsga-módban ki lehet hagyni egy kérdést, és vissza lehet lépni, mint a papíron.
 // Változik a bank? Az N3_BANK_HASH a fájl kivonata: sha1sum n3/bank.json, az első tíz jel (tests/unit/exam-bank.test.js ellenőrzi).
 export const N3_BANK_URL = 'n3/bank.json';
@@ -34,7 +33,7 @@ export const BANK_KINDS = {
 };
 
 export const EXAM_N3 = {
-  id: 'n3', kind: 'mock', level: 'N3', glyph: '模', title: 'N3 próbavizsga', lessons: [], bank: true, hidden: true, voice: false, record: false,
+  id: 'n3', kind: 'mock', level: 'N3', glyph: '模', title: 'N3 próbavizsga', lessons: [], bank: true, hidden: true, voice: false,
   desc: 'JLPT N3 teljes vizsgaszerkezet: szókincs, nyelvtan, olvasás és hallás.',
   secNames: { gram: 'Nyelvtan', read: 'Olvasás' },
   tasks: [
@@ -49,5 +48,10 @@ export const EXAM_N3 = {
     { title: 'Szókincs', minutes: 30, secs: ['vocab'], free: true },
     { title: 'Nyelvtan és olvasás', minutes: 70, secs: ['gram', 'read'], free: true },
     { title: 'Hallás', minutes: 40, secs: ['listen'] }
+  ],
+  areas: [
+    { title: 'Nyelvi ismeretek', short: 'Nyelvi', secs: ['vocab', 'gram'] },
+    { title: 'Olvasás', short: 'Olvasás', secs: ['read'] },
+    { title: 'Hallás', short: 'Hallás', secs: ['listen'] }
   ]
 };

@@ -123,6 +123,9 @@ const STATIC_ASSETS = [
   './js/exam/bank.js', // LL-036 (az N3 próbavizsga: kérdésbank, nézetek, a vizsga leírása)
   './js/exam/bank-view.js',
   './js/exam/n3.js',
+  './js/exam/bank-load.js', // LL-037 (az N3 eredménye: területek, felkészültség, összehasonlítás)
+  './js/exam/score.js',
+  './js/exam/score-view.js',
   './js/exam/data.js', // V13.164 (a dolgozatok: a NihonCore kis tesztjei, nagy dolgozatai és próbavizsgái)
   './js/exam/engine.js',
   './js/exam/practice.js',

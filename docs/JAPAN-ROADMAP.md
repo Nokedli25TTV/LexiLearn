@@ -42,6 +42,11 @@ nyitva:** a konkrét női, férfi és narrátori hang, három hangminta meghallg
 betöltése, a 102 kérdés összeállítása, az új nézetek, a visszalépés és az áttekintés, az idő részenként, a mentés és a folytatás. Hátravan a hang: a minták (engedélyezve,
 a hangszolgáltatás kulcsára várnak), a végleges hangfájlok, a lejátszó és a meghallgatás; az utóbbi három külön engedélyt kér.
 
+**Az LL-037 állása (2027-01-02):** a felhasználó külön engedélyével elkészült a fejlesztői ágon, rejtve: a három terület, a közös sikerességi szabály, a
+felkészültségi becslés, a korábbi kitöltések összevetése, a gyenge szavak és szerkezetek, a tömör tárolás és a két eszköz összefésülése. Hang nélkül a vizsga 74
+kérdés, ezt az app nem kezeli teljes vizsgaként: siker és becslés a hanganyag elkészültéig nem jelenik meg. A feladat ezért a valódi hanggal végzett
+próbáig nem zárható le.
+
 ## 2. Lecke- és olvasmányalapú szókincs (LL-054)
 
 ### Mi van már meg
