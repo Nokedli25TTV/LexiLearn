@@ -1,7 +1,7 @@
 # LexiLearn: Fejlesztői központ
 
 **Állapot (2026-12-27): mind a négy fázis kész, és a V13.180-nal (`0d7182c`) mind a hét oldal éles.** A Statisztikák, a Technika (13. pont) és a
-Kiadások (14. pont) telefonon a friss adatfájl feltöltése után mutat teljes adatot. A `main` GitHub-védelme elő van készítve, de nincs bekapcsolva (14. pont). A tanulói appból nyíló rejtett belépés (12. pont) a V13.179-cel
+Kiadások (14. pont) telefonon a friss adatfájl feltöltése után mutat teljes adatot. A `main` GitHub-védelme 2027-01-02 óta be van kapcsolva (14. pont). A tanulói appból nyíló rejtett belépés (12. pont) a V13.179-cel
 (`67e81f8`) 2026-12-27-én élesbe került; a `main` ágon a központból csak a felület 17 fájlja van, adat nélkül. A japán
 V13.178 (`df302ce`) és a HB-03 javító kiadása, a V13.178.1 (`a814cd7`) 2026-12-25 óta éles. Az 1. pont számai a tervezés napjáé (2026-12-24).
 
@@ -519,10 +519,10 @@ megnyitja, a hiányzó mezők helyén „nincs adat” áll. A kiadáshoz a név
 - **A kiadási őr** rétegenként, a tételekkel, a név szerinti kivételekkel és a zárolt fájlokkal.
 - **Jóváhagyások:** külön a kiadásra, külön a fejlesztésre szólók. **Kiadási előzmények:** lépések, visszaállási pont, feladatok.
 
-### A `main` védelme: ezt neked kell bekapcsolnod
+### A `main` védelme: 2027-01-02 óta bekapcsolva
 
-A GitHubon most semmi nem akadályozza meg, hogy ellenőrizetlen commit kerüljön a `main` ágra. A szabály elkészült, a repó beállítását viszont csak te
-módosítod.
+A szabályt a tulajdonos töltötte be. A GitHubról visszaolvasva aktív, a `main` ágra érvényes, megegyezik az előkészített fájllal, és senkinek nincs
+kivétele. A repó beállítását csak a tulajdonos módosítja. Ha egyszer újra be kell tölteni:
 
 1. Töltsd le a [`.github/main-vedelem.json`](../.github/main-vedelem.json) fájlt a fejlesztői ágról.
 2. A GitHubon: Settings, Rules, Rulesets, New ruleset, Import a ruleset, majd válaszd ki a fájlt.
@@ -539,7 +539,9 @@ módosítod.
   Ha nincs élesítésre váró jelölt, semmit nem ír. Kódot és ágat nem módosít, titkot nem kap.
 - **Kivétel nincs beállítva,** így rád és rám is érvényes. Vészhelyzetben a szabályt a Rulesets oldalon lehet kikapcsolni.
 - **Visszaállás a védelem mellett:** a `main` nem léptethető vissza, ezért a korábbi állapotot új commit hozza vissza, ugyanezen az úton.
-- **Amit nem tudtam kipróbálni:** a szabály betöltését és a tiltást valódi GitHubon. A fájl és a munkafolyamatok egyezését teszt őrzi.
+- **Csak a `main` ágat védi.** A fejlesztői ágra, és így a nyilvántartásba írt jóváhagyásra nem vonatkozik: azt az írási jog szabályozza (`AGENTS.md`).
+- **Amit nem próbáltunk ki:** hogy a GitHub valóban visszautasít-e egy hiányos commitot, mert ahhoz a `main` ágra kellene feltölteni. Az első éles
+  próbája a következő kiadás. A fájl és a munkafolyamatok egyezését teszt őrzi.
 
 ### A szándékosan rossz jelöltek próbája
 

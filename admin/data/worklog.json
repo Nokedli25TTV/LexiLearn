@@ -486,5 +486,13 @@
       "Az LL-036 mind a hét tervezési döntése leírva: a hallás előre elkészített, cserélhető hangfájlokból szól, női, férfi és külön narrátori hangon.",
       "A konkrét hangok három hangminta meghallgatása után dőlnek el; hang nem készült, a vizsgamotor fejlesztése nem indult el."
     ]
+  },
+  {
+    "date": "2027-01-02",
+    "task": "LL-052",
+    "summary": [
+      "A friss adatfájl a felhasználó telefonján is rendben, ezzel a V13.180 kiadása lezárva.",
+      "A main GitHub-védelmét a felhasználó bekapcsolta: aktív, kivétel nélkül, csak a main ágra érvényes."
+    ]
   }
 ]

@@ -2629,8 +2629,8 @@
       "docs/FEJLESZTOI-KOZPONT.md"
     ],
     "limits": [
-      "A main védelme a repó beállítása: a szabályt a tulajdonosnak kell betöltenie, valódi GitHubon még nincs kipróbálva.",
-      "A V13.180 óta éles. A telefonos megjelenés kipróbálása az LL-052 része.",
+      "A main védelme 2027-01-02 óta be van kapcsolva; hogy a GitHub valóban visszautasít-e egy hiányos commitot, az élesben nincs kipróbálva.",
+      "A V13.180 óta éles. A telefonos megjelenést az LL-052 zárta le 2027-01-02-án.",
       "Az éles Firestore-ban lévő másolat azonosítóját csak a jogosult fiókkal lehet megnézni."
     ]
   },
@@ -3135,7 +3135,7 @@
       "docs/FEJLESZTOI-KOZPONT.md"
     ],
     "limits": [
-      "Az új oldalak valódi telefonon még nincsenek kipróbálva (LL-052)."
+      "Az új oldalak telefonos kipróbálása az LL-052 része volt, 2027-01-02-án lezárva."
     ]
   },
   {
@@ -3148,15 +3148,15 @@
     ],
     "title": "Kiadás: a központ három új oldala, V13.180",
     "why": "A 3. és a 4. fázis egyetlen kiadásban jusson el a telefonra.",
-    "status": "folyamatban",
+    "status": "kesz",
     "priority": "magas",
-    "release": "csak-leiras",
+    "release": "kiadhato",
     "milestone": null,
     "dependsOn": [
       "LL-051"
     ],
     "opened": "2026-12-27",
-    "closed": null,
+    "closed": "2027-01-02",
     "subtasks": [
       {
         "title": "A jelölt a 67e81f8-ra építve, két commitban",
@@ -3180,7 +3180,7 @@
       },
       {
         "title": "Friss adatfájl feltöltése és az azonosító összevetése telefonon",
-        "done": false
+        "done": true
       }
     ],
     "commits": [],
@@ -3250,13 +3250,19 @@
         "name": "Az éles cím gépi ellenőrzése, belépés nélkül",
         "date": "2026-12-27",
         "result": "304 kiszolgált fájl bájtra azonos; az app elindul, hálózat nélkül is; a központ mind a hét oldala megjelenik két méretben"
+      },
+      {
+        "source": "kezi",
+        "name": "A központ a felhasználó telefonján, friss adatfájllal",
+        "date": "2027-01-02",
+        "result": "a felhasználó visszajelzése szerint rendben"
       }
     ],
     "docs": [
       "docs/FEJLESZTOI-KOZPONT.md"
     ],
     "limits": [
-      "Az új oldalak valódi telefonon még nincsenek kipróbálva: ehhez a jogosult fiókkal friss adatfájlt kell feltölteni."
+      "A telefonos ellenőrzés a felhasználó visszajelzése; oldalankénti jegyzőkönyv nem készült."
     ]
   },
   {
