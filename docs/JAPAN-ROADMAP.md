@@ -35,7 +35,8 @@ ott mind szerepelnek. Három pontosítás:
 | időmérő, megszakítás, folytatás, automatikus beadás | a mostani dolgozatok motorja már tudja; az N3-hoz a visszalépés, a soronkénti hanglejátszó és az új nézetek készülnek |
 | összesített pontszám, felkészültségi becslés | százalék és három fokozat, „becslés” felirattal. JLPT-pontszám (0–180) nincs, mert a hivatalos pont a jó válaszok számából nem számolható |
 
-A V3 (LL-036) előtt hat döntés nyitott, a 11. fejezet 2–6., 8. és 9. sora szerint; a legfontosabb a hang: gépi hang egyetlen hangszínnel, vagy felvett hang.
+A V3 (LL-036) előtti hét tervezési döntés 2027-01-02-án lezárult (11. fejezet, 2–6., 8. és 9. sor; itt korábban tévesen hat állt). **Egy választás maradt
+nyitva:** a konkrét női, férfi és narrátori hang, három hangminta meghallgatása után. A hangminták elkészítése és az LL-036 fejlesztése is külön engedélyt kér.
 
 ## 2. Lecke- és olvasmányalapú szókincs (LL-054)
 

@@ -478,5 +478,13 @@
       "Elkészült az AGENTS.md: a ChatGPT csak olvashat, a Claude Code engedéllyel fejleszthet, és három külön engedélyfajta van.",
       "A CLAUDE.md betölti, a kiadási szabály hivatkozik rá; állandó teszt őrzi, hogy ne mondjanak ellent egymásnak."
     ]
+  },
+  {
+    "date": "2027-01-02",
+    "task": "LL-064",
+    "summary": [
+      "Az LL-036 mind a hét tervezési döntése leírva: a hallás előre elkészített, cserélhető hangfájlokból szól, női, férfi és külön narrátori hangon.",
+      "A konkrét hangok három hangminta meghallgatása után dőlnek el; hang nem készült, a vizsgamotor fejlesztése nem indult el."
+    ]
   }
 ]

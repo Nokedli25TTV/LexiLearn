@@ -1,9 +1,10 @@
 # N3 próbavizsga: specifikáció és adat-audit (V1)
 
-Állapot: 2027-01-01. A felmérés a fejlesztői ág `c3571f3` állapotán készült (2026-12-23). A terv elfogadva, a 10. fejezet hibái
+Állapot: 2027-01-02. A felmérés a fejlesztői ág `c3571f3` állapotán készült (2026-12-23). A terv elfogadva, a 10. fejezet hibái
 kijavítva. A V2 első teljes kérdéssora (102 kérdés) kész: 35 szókincs-, 23 nyelvtani, 16 olvasási és 28 hallásfeladat, gépi
 ellenőrzővel és átnézési jegyzőkönyvekkel, lektorálatlanul, ideiglenes nehézséggel. A hallásfeladatoknak átirata van, hanganyaga még
-nincs. Az N3 vizsga kódja (V3) még nem kezdődött el, az app a kérdésbankot még nem tölti be.
+nincs. Az N3 vizsga kódja (V3) még nem kezdődött el, az app a kérdésbankot még nem tölti be. A V3 tervezési döntései 2027-01-02-án
+lezárultak (11. fejezet); a konkrét hangok kiválasztása hangminták meghallgatása után következik.
 
 A darabszámok a repó adataiból mért értékek. A mintakérdéseket egy próbagenerátor állította össze (nem került a repóba), és
 kézzel, egyenként értékeltük őket. Anyanyelvi lektor nem látta sem a mintát, sem az értékelést.
@@ -260,8 +261,8 @@ megnyitáskor, a címében kivonattal (`?v=`), amelyet akkor teszt ellenőriz; u
 - **A hallás kérdése:** `q` és `hu` a kérdés; a `lt` és a `lp` kérdése a beszéd előtt és után is elhangzik, a `lg` kérdése csak utána, a `lr`
   kérdése kötött szöveg. `from`: hányadik megszólalásból derül ki a válasz. `voice` csak ott van, ahol a válaszokat is hallani kell: kinek a
   hangján (`n` narrátor a témánál, `f` vagy `m` a két rövid típusnál). Ahol nincs `voice`, ott a válaszok a képernyőn állnak.
-- **A hang előállításának módja** nyitott (11. fejezet, 3. sor). Az átirat a gépi hanghoz és a felvételhez is jó; felvételnél egy `file` mező
-  adható hozzá, a kétes olvasatú szavak listája a D adag jegyzőkönyvében van.
+- **A hang** előre elkészített fájlokból szól (7. fejezet, „A hallás hangja”). Az átirat a gépi hanghoz és a felvételhez is jó; a fájl neve
+  a hang elkészültekor kerül a bankba (`file` mező), a kétes olvasatú szavak listája a D adag jegyzőkönyvében van.
 
 **Gépi ellenőrző** (`tools/check-n3.mjs`, tesztből is fut). Mind a 17 feladattípust
 ismeri: az A adag öt, a B adag három, a C adag négy és a D adag öt típusát. Ami ezeken kívül van, az hiba. Hibát ad, ha:
@@ -336,9 +337,9 @@ export const EXAM_N3 = {
 | Betöltés | `loadExamData`: leckék, mondatok, minták | **elágazik**: az N3 csak a bankot tölti |
 | Összeállítás | `buildExam`: leckékből gyárt, részen belül kever | **új függvény**: `tasks` szerint válogat, a feladatok a vizsga sorrendjében |
 | Megjelenítés | választós, mondatrakós, beírós kártya | **új nézetek**: aláhúzott szó, ★, számozott hiányok, táblázat, párbeszéd; kiírás a `BIZTONSAG.md` szerint |
-| Hang | `speakWord`: egy szöveg, legfeljebb 180 jel | **új**: soronkénti lejátszó (a `setTtsOnEnd` jelzi egy sor végét) |
+| Hang | `speakWord`: egy szöveg, legfeljebb 180 jel, lejátszáskor kért gépi hang | **új**: a kész hangfájlok lejátszója, sorban; a `speakWord` és a hálózati hang a vizsgában nem szólal meg |
 | Eredmény | részenként és leckénként | **bővül** a három területtel; lecke helyett ismétlendő szavak és szerkezetek |
-| Offline | `sw.js`: `/course/`, `/mondat/`, `/reading/` | **bővül** az `/n3/` mappával; új modulnál az `index.html` import mapja és a `sw.js` listája is |
+| Offline | `sw.js`: `/course/`, `/mondat/`, `/reading/` | **bővül** az `/n3/` mappával és a hangfájlokkal; új modulnál az `index.html` import mapja és a `sw.js` listája is |
 
 Az összeállított kérdés alakja ugyanaz marad, mint most (`type`, `sec`, `kind`, `key`, `prompt`, `jp`, `answer`, `options`, `why`,
 `part`), ezért a válasz ellenőrzése, a mentés, az összesítés és a hibalista közös kód. A rejtés saját mezővel (`hidden`) történik,
@@ -357,7 +358,32 @@ mert a meglévő `EXAM_HIDDEN` halmazt egy teszt üresnek várja.
   írásjegy-része itt nincs benne”, „a gyengébb leckéket”, és amíg egyetlen kérdéssor van, a „minden kitöltés más kérdésekből
   áll” és a „más kérdéseket kapsz”.
 
-**Tárolás.** Egy kitöltésnél a hibák listája a legnagyobb rész. A mostani forma 60 hibánál vágja; N3-nál ez 200 kitöltésnél kb.
+### A hallás hangja
+
+A felhasználó 2027-01-02-án ezeket a követelményeket fogadta el. **Tervezési döntés: hang készítését és fejlesztést nem engedélyez.**
+
+| # | Követelmény | Mit jelent |
+|---|---|---|
+| 1 | Előre elkészített hangfájlok | a hang nem lejátszáskor készül, ezért mindenkinél ugyanaz, és előre ellenőrizhető |
+| 2 | Három külön hang | egy női és egy férfi szereplő, minden párbeszédben ugyanaz a kettő, és egy tőlük jól elkülönülő narrátor. A narrátor mondja a helyzetet és a kérdést; a kimondott válaszok hangját a bank `voice` mezője adja meg |
+| 3 | Cserélhető hangforrás | a motor fájlokat játszik le, és egyetlen hangszolgáltatóhoz sem kötődik: a gépi hang később a motor átírása nélkül cserélhető felvételre |
+| 4 | Offline működés | a hanganyag letöltés után internet nélkül is lejátszható |
+| 5 | Teljes ellenőrzés | minden elhangzó szöveg: a 128 megszólalás, és a 89 rövid szöveg (19 helyzet, 19 különböző kérdés, 51 kimondott válasz). Külön figyelem jár a D adag jegyzőkönyvében felsorolt kétes olvasatoknak |
+| 6 | Emberi meghallgatás | minden hangváltozatot ember hallgat végig; ha egy fájl vagy egy hang cserélődik, az új változatot is. **Anyanyelvi ellenőrzésnek csak az nevezhető, amit valóban japán anyanyelvű végzett el** |
+
+**Még nincs eldöntve:** melyik konkrét női, férfi és narrátori hang legyen, és hogy a végleges fájlok a Google felolvasójával készüljenek-e. A
+felhasználó ehhez előbb három rövid hangmintát hallgat meg, a végső választás csak utána történik. A minták elkészítése is külön engedélyt
+kér. A javasolt három, mindegyik legalább két hangkészlettel, hogy legyen mit összevetni:
+
+| Minta | Mit mutat meg |
+|---|---|
+| `n3-lt-003`, párbeszéd a kerékpárkölcsönzőben | elválik-e egymástól a női, a férfi és a narrátori hang; jók-e az árak és a 一日 |
+| `n3-lg-001`, egy nő beszél a televízióban | természetes-e egy hosszabb, folyamatos szöveg |
+| `n3-lr-009`, egy férfi mondata és három válasz | érthető-e a rövid, hétköznapi beszéd |
+
+### Tárolás
+
+Egy kitöltésnél a hibák listája a legnagyobb rész. A mostani forma 60 hibánál vágja; N3-nál ez 200 kitöltésnél kb.
 790 KB lenne, vágás nélkül kb. 1300 KB, miközben a felhő egy dokumentuma legfeljebb 1024 KB, és ebben más adat is van. Csak
 azonosítókkal mind a 102 hiba elfér: legfeljebb 420 KB. Az N3 kitöltése ezért csak azonosítókat tárol, a többi a bankból
 visszakereshető. A mostani kód egy N3-as kitöltést tartalmazó fiókkal is hibátlanul fut (kipróbálva): a listában nem mutatja, az
@@ -369,14 +395,16 @@ visszakereshető. A mostani kód egy N3-as kitöltést tartalmazó fiókkal is h
   tárolt, részenkénti számokból adódnak, új mentett mező nem kell.
 - **Nincs JLPT-pontszám.** 0–60 vagy 0–180 közötti szám sehol nem jelenik meg. Egy mondat megmondja, miért: a hivatalos pont
   skálázott, a jó válaszok arányából nem számolható.
-- **Megvan a próbavizsga** (a LexiLearn saját mércéje, javaslat): összesen legalább 60%, és minden területen legalább 40%. Az első
+- **Belső mutató, nem hivatalos ponthatár.** Az alábbi százalékok a LexiLearn saját felkészültségi mércéje (elfogadva 2027-01-02-án), nem a
+  JLPT ponthatárai, és az app sem állíthatja ezt róluk.
+- **Megvan a próbavizsga:** összesen legalább 60%, és minden területen legalább 40%. Az első
   szám a mostani dolgozatok határa, a második a hivatalos területi minimum elvét követi.
 - **Egy közös szabály kell hozzá.** Ma a lista, a lobbi előzményei, az eredménylap és a Statisztika külön-külön, csak az
   összesített százalékból dönt. Ha ez így maradna, a lista megvanként jelölne egy olyan N3-at is, amelynek egy területe 40%
   alatt van.
 - **Becsült felkészültség** három fokozatban, mindig „becslés” felirattal:
 
-| Fokozat | Feltétel (javaslat) |
+| Fokozat | Feltétel |
 |---|---|
 | Felkészült | összesen legalább 75%, minden terület legalább 60% |
 | Közel vagy | összesen legalább 60%, minden terület legalább 40% |
@@ -399,7 +427,9 @@ Ezért:
 | V2/D | a hanganyag szabályai a gépi ellenőrzőben | 28 feladat, típusonként 6, 6, 3, 4, 9; a válaszok száma 4 vagy 3 a típus szerint; a megszólalások száma és hossza az 5. fejezet határain belül; minden sornak van beszélője, japán szövege és fordítása; beültetett hibákat jelez |
 | V2/D | újramegoldás az átiratból | a jegyzőkönyvben kérdésenként egyezik a kulccsal; a jó válasz nem ismerhető fel a hosszából |
 | V2/D | olvasatok | minden sor olvasata szótári elemzővel átnézve; a félreolvasható mondatok átírva, a maradék a jegyzőkönyvben felsorolva |
-| V3 | hallás utáni újramegoldás és felolvasás, a hang módjának eldöntése után | a kulcs a leírt szöveg elolvasása nélkül is egyértelmű; a hang minden sort helyesen olvas, ahol téved, kanás felolvasó szöveg áll mellette |
+| V3 | hangminták, külön engedéllyel | a felhasználó három mintát meghallgatott, és kiválasztotta a női, a férfi és a narrátori hangot |
+| V3 | hangfájlok | mind a 217 elhangzó szöveghez van fájl, a megfelelő hangon; a vizsga hang miatt nem fordul hangszolgáltatóhoz; letöltés után hálózat nélkül is szól; egy fájl cseréje nem kér kódváltozást |
+| V3 | emberi meghallgatás jegyzőkönyve és hallás utáni újramegoldás | soronként: a hang helyesen olvas, a téves helyett kanás felolvasó szövegből új készül; a kulcs a leírt szöveg elolvasása nélkül is egyértelmű; a jegyzőkönyv kimondja, hogy a hallgató japán anyanyelvű-e, nevet nem ír |
 | V3 | **N5/N4 rögzített kép**, az első változtatás **előtt** | mind a 14 dolgozat ugyanazzal a véletlennel ugyanazokat a kérdéseket adja, hanggal és hang nélkül |
 | V3 | a bank betöltése | a `?v=` kivonat a fájlé; lassú és hibás betöltésnél a vizsga nem indul el hiányosan |
 | V3 | meglévő tesztek | amíg az N3 rejtett, egyetlen meglévő tesztet sem kell átírni |
@@ -440,17 +470,20 @@ A V3-ban erre épül az N3: a mentett kör már a saját kulcsán van, és a 6�
 
 ## 11. Döntések
 
-| # | Kérdés | Javaslat | Állapot |
+| # | Kérdés | Döntés | Állapot |
 |---|---|---|---|
 | 1 | Mi legyen az első mérföldkő? | egy teljes, átnézett kérdéssor (102 kérdés), négy adagban: A, B, C, D; utána a motor, majd a második és a harmadik sor | **elfogadva**; mind a négy adag első sora kész (a D adag 2027-01-01-jén külön jóváhagyással) |
-| 2 | Mikor lesz látható az N3? | ha egy teljes sor és a V3, V4 kész; addig rejtett | nyitott, a V3 előtt kell |
-| 3 | Milyen hang legyen? | a mostani hálózati hang, soronként, a beszélő jelölésével (nő, férfi). Egyetlen hangszín van, és offline csak a készülék saját japán hangja szólhat, ha van. Felvett hang később a `file` mezővel adható hozzá | nyitott, a V3 előtt kell |
-| 4 | Kép a 発話表現-hoz? | először kép nélkül, a helyzet egy mondatban (hangban és a kártyán); kép később | nyitott, a V3 előtt kell |
-| 5 | Visszalépés részen belül? | igen, csak az N3-nál, az 1. és a 2. részben | nyitott, a V3 előtt kell |
-| 6 | A határok (60% és 40%, illetve 75% és 60%)? | elfogadható kiindulás, valódi kitöltések után újranézhető | nyitott, a V3 előtt kell |
+| 2 | Mikor lesz látható az N3? | ha egy teljes sor és a V3, V4 kész; addig rejtett | **elfogadva** 2027-01-02-án |
+| 3 | Milyen hang legyen? | előre elkészített, cserélhető hangfájlok három külön hangon (nő, férfi, narrátor), teljes ellenőrzéssel és emberi meghallgatással: 7. fejezet, „A hallás hangja”. A korábbi javaslat, a mostani hálózati hang elvetve: egyetlen hangszíne van, előre nem ellenőrizhető, és offline nem szól biztosan | **elfogadva** 2027-01-02-án; a konkrét hangok három hangminta után |
+| 4 | Kép a 発話表現-hoz? | először kép nélkül, a helyzet egy mondatban (hangban és a kártyán); kép később | **elfogadva** 2027-01-02-án |
+| 5 | Visszalépés részen belül? | igen, csak az N3-nál, az 1. és a 2. részben | **elfogadva** 2027-01-02-án |
+| 6 | A határok (60% és 40%, illetve 75% és 60%)? | sikeres: összesen 60%, területenként legalább 40%; felkészült: 75%, illetve 60%. Belső LexiLearn-mutató, nem hivatalos JLPT-ponthatár; valódi kitöltések után újranézhető | **elfogadva** 2027-01-02-án |
 | 7 | A meglévő hibák javítása? | külön commit a V3 előtt | **elfogadva, kész** (10. fejezet) |
-| 8 | Jelezze a lobbi, hogy a kérdéseket anyanyelvi lektor nem nézte át? | igen, egy mondatban | nyitott, a V3 előtt kell |
-| 9 | Rákerüljön az N3 a Tanulási útra? | nem: az út a Dekiru két könyvét követi, és az N4 próbavizsgával zárul | nyitott, a V3 előtt kell |
+| 8 | Jelezze a lobbi, hogy a kérdéseket anyanyelvi lektor nem nézte át? | igen, egy mondatban | **elfogadva** 2027-01-02-án |
+| 9 | Rákerüljön az N3 a Tanulási útra? | nem: az út a Dekiru két könyvét követi, és az N4 próbavizsgával zárul | **elfogadva** 2027-01-02-án |
+
+Ezzel a V3 előtti hét tervezési döntés lezárult, egyedül a konkrét hangok kiválasztása maradt hátra. **A döntések nem jelentenek fejlesztési
+engedélyt:** a hangminták elkészítése és a V3 (LL-036) is külön engedélyre vár.
 
 ## 12. Források
 

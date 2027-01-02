@@ -170,6 +170,13 @@
         "LL-063"
       ],
       "scope": "Az AGENTS.md elkészítése és összehangolása a CLAUDE.md-vel, kizárólag a fejlesztői ágon. A main és az éles app változatlan."
+    },
+    {
+      "date": "2027-01-02",
+      "tasks": [
+        "LL-064"
+      ],
+      "scope": "Az LL-036 tervezési döntéseinek leírása a specifikációban, a roadmapben és a nyilvántartásban, kizárólag a fejlesztői ágon. Hang készítése és az LL-036 fejlesztése nincs engedélyezve, a main és az éles app változatlan."
     }
   ],
   "releases": [

@@ -86,7 +86,9 @@ A nehézség besorolása ideiglenes, mert a feladatokat még nem oldotta meg tan
 
 ## Olvasatok a későbbi hanghoz
 
-A hang előállításának módja még nincs eldöntve. Hogy ez később ne okozzon tartalmi javítást, minden sort lefuttattunk egy szótári elemzőn
+A hang előre elkészített fájlokból, három külön hangon szól majd; a konkrét hangok kiválasztása még hátravan
+([N3-PROBAVIZSGA.md](N3-PROBAVIZSGA.md), 7. fejezet, „A hallás hangja”). Minden elhangzó szöveget ember hallgat végig, nemcsak a lenti
+listát. Hogy a hang később ne okozzon tartalmi javítást, minden sort lefuttattunk egy szótári elemzőn
 (UniDic), és az olvasatokat kézzel átnéztük. A félreolvasható mondatkezdéseket átírtuk (lent). Ami megmaradt, és a hang elkészültekor külön
 meghallgatandó:
 

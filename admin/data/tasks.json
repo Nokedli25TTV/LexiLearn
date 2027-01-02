@@ -1946,7 +1946,11 @@
     "closed": null,
     "subtasks": [
       {
-        "title": "A nyitott döntések (hang, kép, visszalépés, láthatóság, felirat)",
+        "title": "A hét tervezési döntés: hang, kép, visszalépés, láthatóság, határok, lektorálatlan jelzés, Tanulási út",
+        "done": true
+      },
+      {
+        "title": "Három rövid hangminta legalább két hangkészlettel, a felhasználó meghallgatja, és kiválasztja a női, a férfi és a narrátori hangot",
         "done": false
       },
       {
@@ -1962,15 +1966,19 @@
         "done": false
       },
       {
-        "title": "Soronkénti hanglejátszó, hangpróba, egyszeri lejátszás vizsga-módban",
+        "title": "Hanglejátszó előre elkészített, cserélhető fájlokból: letöltés, offline lejátszás, hangpróba, egyszeri lejátszás vizsga-módban",
         "done": false
       },
       {
-        "title": "A 28 hallásfeladat felolvasásának ellenőrzése soronként, és hallás utáni újramegoldás",
+        "title": "A hangfájlok elkészítése három külön hangon: női szereplő, férfi szereplő, narrátor",
         "done": false
       },
       {
-        "title": "Visszalépés részen belül, időmérő és lejárat részenként",
+        "title": "Mind a 217 elhangzó szöveg (128 megszólalás és 89 rövid szöveg) emberi meghallgatása, jegyzőkönyvvel, és hallás utáni újramegoldás",
+        "done": false
+      },
+      {
+        "title": "Visszalépés az 1. és a 2. részen belül, időmérő és lejárat részenként",
         "done": false
       },
       {
@@ -1984,7 +1992,11 @@
       "docs/N3-PROBAVIZSGA.md",
       "docs/JAPAN-ROADMAP.md"
     ],
-    "limits": []
+    "limits": [
+      "A fejlesztés nem kezdődött el: a hangminták elkészítése és a motor is külön engedélyre vár.",
+      "A konkrét női, férfi és narrátori hang nincs kiválasztva, és az sincs eldöntve, hogy a végleges fájlok melyik hangszolgáltatással készülnek.",
+      "Anyanyelvi ellenőrzésnek csak az nevezhető, amit valóban japán anyanyelvű végzett el."
+    ]
   },
   {
     "id": "LL-037",
@@ -3939,6 +3951,66 @@
       "Útmutatás, nem zár: a feltöltési jogot csak a felhasználó veheti el az eszköztől.",
       "Csak a fejlesztői ágon él: a main ágról induló eszköz nem látja, amíg oda külön engedéllyel be nem kerül.",
       "Nincs kipróbálva, hogy a ChatGPT valóban betartja."
+    ]
+  },
+  {
+    "id": "LL-064",
+    "type": "terv",
+    "project": "japan",
+    "affects": [
+      "japan"
+    ],
+    "title": "N3 próbavizsga, V3: a vizsgamotor követelményei és tervezési döntései",
+    "why": "Az LL-036 előtt minden tervezési döntés egy helyen, a felhasználó szavai szerint legyen leírva, a fejlesztés elindítása nélkül.",
+    "status": "kesz",
+    "priority": "magas",
+    "release": "csak-leiras",
+    "milestone": null,
+    "dependsOn": [
+      "LL-035"
+    ],
+    "opened": "2027-01-02",
+    "closed": "2027-01-02",
+    "subtasks": [
+      {
+        "title": "A hang hat követelménye: kész fájlok, három hang, cserélhető forrás, offline, teljes ellenőrzés, emberi meghallgatás",
+        "done": true
+      },
+      {
+        "title": "A másik hat döntés: láthatóság, kép, visszalépés, határok, lektorálatlan jelzés, Tanulási út",
+        "done": true
+      },
+      {
+        "title": "Az LL-036 részfeladatai és elfogadási tesztjei a döntésekhez igazítva",
+        "done": true
+      },
+      {
+        "title": "A nyitott döntések száma javítva a roadmapben",
+        "done": true
+      }
+    ],
+    "commits": [],
+    "tests": [
+      {
+        "source": "kezi",
+        "date": "2027-01-02",
+        "name": "Az elhangzó szövegek száma a kérdésbankból",
+        "result": "128 megszólalás, 19 helyzet, 19 különböző kérdés, 51 kimondott válasz, összesen 217"
+      },
+      {
+        "source": "kezi",
+        "date": "2027-01-02",
+        "name": "Teljes egységteszt",
+        "result": "2496 / 2496"
+      }
+    ],
+    "docs": [
+      "docs/N3-PROBAVIZSGA.md",
+      "docs/JAPAN-ROADMAP.md",
+      "docs/N3-ATNEZES-D.md"
+    ],
+    "limits": [
+      "Fejlesztési engedélyt nem ad az LL-036-ra, és hang készítését sem engedélyezi."
     ]
   }
 ]
