@@ -13,6 +13,10 @@
 //   · A próbavizsga (N5, N4) külön mért részekből áll (nyelvtan és olvasás, hallás): mindegyik a saját idejével indul,
 //     a lejárt idő csak az adott részt zárja le. A részek között szünet van: az óra áll, a következő rész a gombbal
 //     indul, és az előzőhöz nem lehet visszatérni. Hang nélkül a hallás rész kimarad (más kérdés nem kerül a helyére).
+//   · LL-036: az N3 próbavizsga (exam/n3.js) ugyanebben a körben fut, de a kérdései kérdésbankból jönnek (exam/bank.js), saját
+//     nézetekkel (exam/bank-view.js). Vizsga-módban az 1. és a 2. részén belül szabad a lépkedés: egy kérdés kihagyható, a válasz a rész
+//     lezárásáig módosítható, és az Áttekintés mutatja, mi üres még. A válaszok a rész lezárásakor kerülnek az eredménybe és a napi
+//     naplóba, hogy egy javítás ne számítson kétszer. Romaji és magyar segítség ott csak gyakorló módban van.
 //   · Az eredmény: eltalált kérdések és százalék (60%-tól megvan), az előző kitöltéshez mérve, az idő és a mód,
 //     részenként és leckénként (a gyenge leckék megnyithatók), a hibák a helyes válasszal, az olvasott szövegek
 //     fordítása; Hibáim újra (gyakorló módban, nem számít kitöltésnek), Megírom újra, Minden dolgozat (az útról nyitva
@@ -40,12 +44,15 @@ import { openModules, showScreen } from '../ui/screens.js';
 import { showToast } from '../ui/toast.js';
 import { pathRecordInto, pathStepById } from '../path/engine.js';
 import { currentPathView, pathEndHtml, pathStore } from '../path/session.js';
+import { bankGaps, bankTasksOfPart, buildBankExam, examCleanDraft, examPartOverview, examPartRange } from './bank.js';
+import { bankFeedbackHtml, bankQuestionHtml, bankReviewHtml, bankSourcesHtml } from './bank-view.js';
 import {
   EXAM_PASS, EXAM_SECTIONS, EXAM_SEC_ORDER, EXAM_SEC_SHORT, buildExam, examAnswerText, examAttemptsInOrder, examById, examCheckPuzzle, examCheckTyped,
-  examCount, examIds, examInputKana, examIsMock, examKindName, examLessonChip, examLessonName, examMinutes, examOptionRomaji, examParts, examPartMinutes, examPct,
-  examPlanSummary, examPushAttempt, EXAM_LESSON_ORDER, examReviewLessons, examRomaji, examRunMinutes, examRunParts, examsShown, examTally,
-  examTrendText, examWeakLessons
+  examCount, examIds, examInputKana, examIsBank, examIsMock, examIsShown, examKindName, examLessonChip, examLessonName, examMinutes, examOptionRomaji, examParts,
+  examPartMinutes, examPct, examPlanSummary, examPushAttempt, EXAM_LESSON_ORDER, examReviewLessons, examRomaji, examRunMinutes, examRunParts, examSecName, examsShown,
+  examTally, examTrendText, examWeakLessons
 } from './engine.js';
+import { BANK_KINDS, N3_BANK_HASH, N3_BANK_URL } from './n3.js';
 
 const RUN_KEY = 'lexi_exam_run'; // dolgozatonként lexi_exam_run_<id> (runKey)
 const RUN_MAX_AGE = 7 * 86400000;
@@ -94,7 +101,9 @@ function saveRun() {
       exam: R.exam.id, savedTs: Date.now(), examMode: R.examMode, score: R.score, inBreak: !!R.inBreak,
       elapsedMs: upTo - R.startTs, leftMs: R.examMode && !R.inBreak ? Math.max(0, R.endTs - now) : 0,
       items: R.items.map(({ picked, order, tray, ...it }) => it),
-      results: R.results.map(({ item, ...r }) => ({ ...r, i: R.items.indexOf(item) }))
+      results: R.results.map(({ item, ...r }) => ({ ...r, i: R.items.indexOf(item) })),
+      ...(R.sources ? { sources: R.sources } : {}), // a szövegek is: a folytatás nem függ a kérdésbanktól
+      ...(isFree() && !R.inBreak ? { at: R.idx, draft: R.draft } : {}) // a még le nem zárt rész válaszai és a nyitott kérdés
     }));
     dropOldRun(R.exam.id);
   } catch (e) { /* privát mód vagy betelt tár */ }
@@ -111,12 +120,27 @@ function loadRun(id) {
 function clearRun(id) { try { localStorage.removeItem(runKey(id)); dropOldRun(id); } catch (e) { /* privát mód */ } }
 // a mentett kör két rész között áll-e (a szünetben, vagy az előző rész utolsó válasza után zárult be a lap)
 function runInBreak(st) {
+  if (st.draft) return false; // szabad lépkedésű rész közepén: a válaszai még nincsenek az eredmények között
   const at = (st.results || []).length;
   return !!st.inBreak || (at > 0 && at < st.items.length && (st.items[at].part || 0) !== (st.items[at - 1].part || 0));
 }
+// a megválaszolt kérdések száma a mentésben (a le nem zárt rész válaszaival együtt)
+const runDone = st => (st.results || []).length + Object.keys(st.draft || {}).length;
 const multiPart = items => new Set(items.map(it => it.part || 0)).size > 1;
 
 /* ── A dolgozat adatai (a leckék, a mondatok és a minták; a képernyő első megnyitásakor töltődnek be) ── */
+
+let _bank = null; // az N3 kérdésbankja (n3/bank.json), az első megnyitáskor
+function loadBank(ex) {
+  if (_bank) return Promise.resolve(_bank);
+  return fetch(`${N3_BANK_URL}?v=${N3_BANK_HASH}`)
+    .then(res => { if (!res.ok) throw new Error(`HTTP ${res.status}`); return res.json(); })
+    .then(bank => {
+      const gaps = bankGaps(ex, bank);
+      if (gaps.length) throw new Error(`Hiányos kérdésbank: ${gaps.map(g => `${g.type} ${g.have}/${g.need}`).join(', ')}`);
+      return (_bank = bank);
+    });
+}
 
 const _ready = new Set();
 const _pendingData = new Map();
@@ -127,7 +151,7 @@ function loadExamData(ex) {
   if (_ready.has(ex.id)) return Promise.resolve();
   if (_pendingData.has(ex.id)) return _pendingData.get(ex.id);
   _failed = null;
-  const p = Promise.all([loadSentences(), loadPatterns(), ...lessonsOf(ex).map(id => loadCourseLesson(id))])
+  const p = (examIsBank(ex) ? loadBank(ex) : Promise.all([loadSentences(), loadPatterns(), ...lessonsOf(ex).map(id => loadCourseLesson(id))]))
     .then(() => { _ready.add(ex.id); _pendingData.delete(ex.id); })
     .catch(e => { _pendingData.delete(ex.id); _failed = ex.id; throw e; });
   _pendingData.set(ex.id, p);
@@ -135,10 +159,13 @@ function loadExamData(ex) {
 }
 // A folytatáshoz a dolgozat olvasott szövegei kellenek (a leckék adatából); minden más a mentésben van. A már
 // megválaszolt kérdéseké is: az eredmény a szöveg fordítását, a Hibáim újra kör magát a szöveget mutatja.
-const canResume = (ex, st) => _ready.has(ex.id) || st.items.every(it => it.kind !== 'passage' || loadedCourseLesson(it.lesson));
+// A kérdésbankos dolgozat mentése a szövegeit is tartalmazza, ott nincs mire várni.
+const canResume = (ex, st) => examIsBank(ex) || _ready.has(ex.id) || st.items.every(it => it.kind !== 'passage' || loadedCourseLesson(it.lesson));
 // van-e olvasmány a dolgozat (vagy a korábbi) leckéinél (a betöltés előtt: igen, minden dolgozatnál van)
 const hasPassages = ex => !_ready.has(ex.id) || lessonsOf(ex).some(id => { const r = loadedCourseLesson(id)?.reading; return !!(r?.text?.length && r.questions?.length); });
-const planOpts = (ex, o = examOpts()) => ({ audio: o.audio, passages: hasPassages(ex) });
+// kérdésbankos dolgozat: vizsga-módban a hallás rész csak kész hangfájlokkal van (exam/n3.js, voice), gyakorló módban a szövege olvasható
+const bankAudio = (ex, o) => !o.examMode || (ex.voice && o.audio);
+const planOpts = (ex, o = examOpts()) => (examIsBank(ex) ? { audio: bankAudio(ex, o) } : { audio: o.audio, passages: hasPassages(ex) });
 
 /* ── A Dolgozatok képernyő: lista és lobbi ─────────────────── */
 
@@ -148,7 +175,7 @@ function openExamScreen() { _view = { exam: null, origin: 'modules' }; showScree
 // egy dolgozat lobbija (origin: 'path', ha a tanulási útról nyílt)
 function openExam(id, origin = 'modules') {
   const ex = examById(id);
-  if (!isJa() || !ex) return false;
+  if (!isJa() || !ex || !examIsShown(ex)) return false;
   _view = { exam: ex.id, origin };
   showScreen('exam');
   return true;
@@ -186,7 +213,7 @@ function renderExamScreen() {
 function renderIndex(body, sub) {
   const shown = examsShown();
   const atts = examAttempts();
-  if (sub) sub.innerHTML = `<span><b>${shown.length}</b> dolgozat</span><span>JLPT N5–N4</span><span>Nem kötelező</span>`;
+  if (sub) sub.innerHTML = `<span><b>${shown.length}</b> dolgozat</span><span>JLPT N5–${shown.some(ex => ex.level === 'N3') ? 'N3' : 'N4'}</span><span>Nem kötelező</span>`;
   const rows = shown.map(ex => {
     const mine = atts.filter(a => a.exam === ex.id);
     const best = mine.reduce((m, a) => Math.max(m, examPct(a.correct, a.total)), -1);
@@ -195,7 +222,7 @@ function renderIndex(body, sub) {
       <button type="button" class="ex-row${ex.kind === 'big' ? ' is-big' : examIsMock(ex) ? ' is-big is-mock' : ''}${best >= PASS100 ? ' is-passed' : ''}" onclick="openExam('${ex.id}')">
         <span class="ex-glyph" lang="ja" aria-hidden="true">${escHtml(ex.glyph)}</span>
         <span class="ex-row-text">
-          <span class="ex-row-kicker">${examKindName(ex)} · ${examMinutes(ex, planOpts(ex))} perc</span>
+          <span class="ex-row-kicker">${examKindName(ex)} · ${examMinutes(ex, planOpts(ex))} perc${ex.hidden ? ' · fejlesztés alatt' : ''}</span>
           <span class="ex-row-title">${escHtml(ex.title)}</span>
           <span class="ex-row-sub">${examCount(ex, planOpts(ex))} kérdés · ${mine.length ? `${mine.length} kitöltés · utoljára ${fmtDate(last.ts)}` : 'még nem írtad meg'}</span>
         </span>
@@ -231,6 +258,7 @@ const heroDesc = ex => ex.desc.replace(/^(?:Kis teszt|Nagy dolgozat), \d+ perc, 
 
 function renderLobby(ex, body, sub) {
   const o = examOpts();
+  const bank = examIsBank(ex);
   const ready = _ready.has(ex.id);
   if (!ready && !_pendingData.has(ex.id) && _failed !== ex.id) {
     const again = () => { if (document.body?.dataset.screen === 'exam' && _view.exam === ex.id) renderExamScreen(); };
@@ -255,7 +283,7 @@ function renderLobby(ex, body, sub) {
     <section class="ex-resume" aria-labelledby="ex-resume-title">
       <div class="ex-resume-text">
         <p class="ex-resume-title" id="ex-resume-title">Félbehagyott dolgozatod van</p>
-        <p class="ex-resume-sub">${saved.results.length} / ${saved.items.length} kérdés megvan${savedLeft}</p>
+        <p class="ex-resume-sub">${runDone(saved)} / ${saved.items.length} kérdés megvan${savedLeft}</p>
       </div>
       <div class="ex-resume-actions">
         <button type="button" class="btn-quiet ex-resume-go" onclick="resumeExam()"${waits ? ' disabled' : ''}>${waits && _failed !== ex.id ? 'Betöltés' : allDone ? 'Eredmény' : 'Folytatom'}</button>
@@ -270,16 +298,18 @@ function renderLobby(ex, body, sub) {
       <p class="pf-text cj-note" id="ex-${key}-text">${note}</p>`;
   const secRow = s => `
         <li class="ex-part"><span class="ex-part-name">${EXAM_SECTIONS[s]}</span><span class="ex-part-n">${plan[s]} kérdés</span></li>`;
+  const taskRow = t => `
+        <li class="ex-part"><span class="ex-part-name">${escHtml(t.name)}</span><span class="ex-part-n">${t.n} kérdés</span></li>`;
   // a próbavizsgánál részenként: a rész neve és ideje, alatta a kérdésfajták
   const parts = !ex.parts ? EXAM_SEC_ORDER.filter(s => plan[s] > 0).map(secRow).join('')
     : lparts.map((pt, i) => `
-        <li class="ex-part is-head"><span class="ex-part-name">${i + 1}. rész: ${escHtml(pt.title)}</span><span class="ex-part-n">${pt.minutes} perc</span></li>${EXAM_SEC_ORDER.filter(s => pt.secs.includes(s) && plan[s] > 0).map(secRow).join('')}`).join('');
+        <li class="ex-part is-head"><span class="ex-part-name">${i + 1}. rész: ${escHtml(pt.title)}</span><span class="ex-part-n">${pt.minutes} perc</span></li>${bank ? bankTasksOfPart(ex, pt, planOpts(ex, o)).map(taskRow).join('') : EXAM_SEC_ORDER.filter(s => pt.secs.includes(s) && plan[s] > 0).map(secRow).join('')}`).join('');
   const timeText = o.examMode ? `${mins} perced van${multi ? ` (${partMins})` : ''}, és csak a végén látod, mit találtál el.` : 'Nincs idő, és minden kérdés után jön a magyarázat.';
   const mockText = !mock ? '' : `${multi ? (o.examMode ? ' A részek ideje külön fut, és a következő részből nem lehet visszalépni: ahogy a valódi vizsgán.' : ' A részek között szünet van, és a következő részből nem lehet visszalépni.') : ''} A vizsga szókincs- és írásjegy-része itt nincs benne.`;
   let cta;
   if (!ready) {
     cta = _failed === ex.id
-      ? `<p class="lt-note">A kérdésekhez szükséges leckék most nem töltődtek be. Ellenőrizd az internetkapcsolatot, és próbáld újra.${waits ? ' A félbehagyott dolgozatod megmarad.' : ''}</p><button type="button" class="btn-quiet ex-retry-load" onclick="examReload()">Újra</button>`
+      ? `<p class="lt-note">${bank ? 'A vizsga kérdései' : 'A kérdésekhez szükséges leckék'} most nem töltődtek be. Ellenőrizd az internetkapcsolatot, és próbáld újra.${waits ? ' A félbehagyott dolgozatod megmarad.' : ''}</p><button type="button" class="btn-quiet ex-retry-load" onclick="examReload()">Újra</button>`
       : '<button class="cta-learn cta-compact" disabled><span class="cta-main">Kérdések betöltése</span></button>';
   } else {
     cta = `<button class="cta-learn cta-compact${saved ? ' is-secondary' : ''}" id="ex-start" onclick="startExam()"><span class="cta-main">${saved ? 'Új kitöltés' : 'Kezdés'} · ${count} kérdés</span></button>`;
@@ -292,25 +322,35 @@ function renderLobby(ex, body, sub) {
     </section>
     <section class="pf-section" aria-labelledby="ex-before">
       <h2 class="pf-title" id="ex-before">Mielőtt elkezded</h2>
-      <p class="pf-text">${timeText}${mockText} Ha közben kilépsz, innen folytathatod. ${mock ? 'A próbavizsgához' : 'A dolgozathoz'} ${PASS100}% kell, és minden kitöltés más kérdésekből áll.</p>
+      ${bank ? bankIntroHtml(ex, o, { mins, partMins, multi }) : `<p class="pf-text">${timeText}${mockText} Ha közben kilépsz, innen folytathatod. ${mock ? 'A próbavizsgához' : 'A dolgozathoz'} ${PASS100}% kell, és minden kitöltés más kérdésekből áll.</p>`}
     </section>
     <section class="pf-section" aria-labelledby="ex-parts">
       <h2 class="pf-title" id="ex-parts">Miből áll</h2>
       <ul class="ex-parts">${parts}</ul>
-      <p class="ex-lessons${ex.lessons.length > 12 ? ' is-many' : ''}">${ex.lessons.map(id => `<span class="ex-lesson-chip">${escHtml(examLessonChip(id))}</span>`).join('')}</p>
+      ${ex.lessons.length ? `<p class="ex-lessons${ex.lessons.length > 12 ? ' is-many' : ''}">${ex.lessons.map(id => `<span class="ex-lesson-chip">${escHtml(examLessonChip(id))}</span>`).join('')}</p>` : ''}
     </section>
     <section class="pf-section" aria-labelledby="ex-settings">
       <h2 class="pf-title" id="ex-settings">Beállítások</h2>
       ${toggle('examMode', 'Vizsga-mód: időre', `Fut az óra (${multi ? `${partMins}, részenként külön` : `${mins} perc`}), és csak a végén látod, mit találtál el: mint a JLPT-n. Kikapcsolva nincs idő, és minden kérdés után jön a magyarázat.`)}
-      ${toggle('romaji', 'Romaji segítség', 'A japán szavak alatt látszik az átírás. Kikapcsolva csak a kana és a kanji marad.')}
-      ${toggle('hu', 'Magyar segítség', 'A mondatok alatt látszik a fordítás, ahol az nem maga a feladat.')}
-      ${toggle('audio', 'Hanggal', `Van hallás rész: a mondatot meghallgatod. Kikapcsolva a hallás rész kimarad${mock ? '.' : ', a helyére olvasós kérdés kerül.'}`)}
+      ${toggle('romaji', 'Romaji segítség', bank ? 'Gyakorló módban a kanával írt válaszok alatt látszik az átírás. Vizsga-módban nincs.' : 'A japán szavak alatt látszik az átírás. Kikapcsolva csak a kana és a kanji marad.')}
+      ${toggle('hu', 'Magyar segítség', bank ? 'Gyakorló módban látszik a fordítás, ahol az nem maga a feladat. Vizsga-módban nincs.' : 'A mondatok alatt látszik a fordítás, ahol az nem maga a feladat.')}
+      ${bank && !ex.voice ? '' : toggle('audio', 'Hanggal', `Van hallás rész: a mondatot meghallgatod. Kikapcsolva a hallás rész kimarad${mock ? '.' : ', a helyére olvasós kérdés kerül.'}`)}
     </section>
     <section class="pf-section" aria-labelledby="ex-history">
       <h2 class="pf-title" id="ex-history">Korábbi eredményeid</h2>
-      ${historyHtml(ex)}
+      ${ex.record === false ? '<p class="pf-text ex-history-empty">Az N3 próbavizsga eredményei egyelőre nem mentődnek, mert az értékelése még készül.</p>' : historyHtml(ex)}
     </section>
     <div class="kana-start">${cta}</div>`;
+}
+// A kérdésbankos dolgozat (N3) menete a lobbiban: a többi próbavizsga mondatai itt nem igazak (a kérdéssor egyelőre egy, lehet visszalépni)
+function bankIntroHtml(ex, o, { mins, partMins, multi }) {
+  const noVoice = !ex.voice;
+  const how = o.examMode
+    ? `${mins} perced van${multi ? ` (${partMins})` : ''}, és csak a végén látod, mit találtál el. Egy részen belül kihagyhatsz kérdést, visszaléphetsz, és a lezárásig módosíthatsz. A lezárt részhez már nem lehet visszatérni.`
+    : 'Nincs idő, és minden kérdés után jön a magyarázat. A részek között szünet van.';
+  const voice = !noVoice ? '' : o.examMode ? ' A hallás hanganyaga még készül, ezért ez a rész most kimarad.' : ' A hallás hanganyaga még készül, ezért a párbeszédeket most olvasod.';
+  return `<p class="pf-text">${how}${voice} Ha közben kilépsz, innen folytathatod.</p>
+      <p class="pf-text">A kérdések saját szövegek a JLPT N3 szerkezete szerint. Anyanyelvi lektor nem nézte át őket.</p>`;
 }
 function examReload() {
   _failed = null;
@@ -333,17 +373,22 @@ function examEntryHtml() {
 
 /* ── A kör ────────────────────────────────────────────────── */
 
-let R = null; // { exam, items, idx, results, startTs, endTs, timer, examMode, retry, score, done, cur, origin, opts, parts, inBreak, breakTs, pausedAt }
+let R = null; // { exam, items, idx, results, startTs, endTs, timer, examMode, retry, score, done, cur, origin, opts, parts, inBreak, breakTs, pausedAt, sources, draft, overview }
+
+// Szabad lépkedésű részben vagyunk-e (csak vizsga-módban, csak ahol a rész engedi: exam/n3.js, free). Itt a válaszok a lezárásig a
+// draftban állnak (kérdés sorszáma → választott lehetőség), az eredmények között csak a korábbi részeké vannak.
+const isFree = () => !!(R && R.examMode && !R.retry && R.items[R.idx] && R.exam.parts?.[R.items[R.idx].part || 0]?.free);
 
 function startExam() {
   const ex = _view.exam ? examById(_view.exam) : null;
   if (!isJa() || !ex || !_ready.has(ex.id)) return false;
   const o = examOpts();
-  const items = buildExam(ex, examCtx(), { audio: o.audio });
+  const built = examIsBank(ex) ? buildBankExam(ex, _bank, { audio: bankAudio(ex, o) }) : { items: buildExam(ex, examCtx(), { audio: o.audio }) };
+  const items = built?.items || [];
   if (!items.length) { showToast('Ehhez a dolgozathoz most nincs kérdés.'); return false; }
   // új kitöltés: ennek a dolgozatnak a félbehagyottja lezárul; a többié megmarad, csak a már nem folytatható törlődik
   examIds().forEach(id => { if (id === ex.id || !loadRun(id)) clearRun(id); });
-  R = { exam: ex, items, idx: 0, results: [], score: 0, examMode: o.examMode, retry: false, origin: _view.origin, done: false, startTs: Date.now(), inBreak: false };
+  R = { exam: ex, items, idx: 0, results: [], score: 0, examMode: o.examMode, retry: false, origin: _view.origin, done: false, startTs: Date.now(), inBreak: false, sources: built.sources || null, draft: {} };
   // az óra részenként indul (részek nélkül a dolgozat teljes idejével)
   R.endTs = R.examMode ? R.startTs + examPartMinutes(ex, items[0].part || 0) * 60000 : 0;
   beginRun();
@@ -357,9 +402,15 @@ function resumeExam() {
   const items = st.items;
   R = {
     exam: ex, items, results: st.results.map(r => ({ ...r, item: items[r.i] })), score: st.score || 0, examMode: !!st.examMode, retry: false,
-    origin: _view.origin, done: false, startTs: Date.now() - (st.elapsedMs || 0)
+    origin: _view.origin, done: false, startTs: Date.now() - (st.elapsedMs || 0), sources: st.sources || null, draft: {}
   };
   R.idx = R.results.length;
+  if (isFree()) {
+    const [from, to] = examPartRange(items, R.idx);
+    R.results.length = from; // a le nem zárt rész válaszai csak a draftban lehetnek, különben kétszer számítanának
+    R.draft = examCleanDraft(items, st.draft, from, to);
+    R.idx = Number.isInteger(st.at) && st.at >= from && st.at < to ? st.at : from;
+  }
   // két rész között maradt abba: a következő rész a szünetkártyáról indul (az óra addig áll)
   R.inBreak = runInBreak(st);
   R.breakTs = R.inBreak ? Date.now() : 0;
@@ -374,7 +425,7 @@ function startRetry(items) {
   const ex = R.exam;
   R = {
     exam: ex, items: items.map(({ picked, order, tray, ...it }) => ({ ...it, ...(it.options ? { options: shuffle(it.options) } : {}) })),
-    idx: 0, results: [], score: 0, examMode: false, retry: true, origin: R.origin, done: false, startTs: Date.now(), endTs: 0, inBreak: false
+    idx: 0, results: [], score: 0, examMode: false, retry: true, origin: R.origin, done: false, startTs: Date.now(), endTs: 0, inBreak: false, sources: R.sources || null, draft: {}
   };
   beginRun();
 }
@@ -382,6 +433,7 @@ function examRetry() { if (R?.wrong?.length) startRetry(R.wrong.map(r => r.item)
 
 function beginRun() {
   R.opts = examOpts();
+  if (examIsBank(R.exam) && R.examMode) R.opts = { ...R.opts, romaji: false, hu: false }; // mint a valódi vizsgán
   R.parts = R.retry ? [] : examRunParts(R.exam, R.items); // a javító körben nincsenek részek
   showScreen('examquiz');
   $('screen-exam-quiz')?.classList.remove('is-end');
@@ -405,6 +457,7 @@ function tick() {
 // Lejárt az idő. Részekre bontott vizsgánál csak az a rész zárul le: ami belőle nem került sorra, megválaszolatlan
 // (hibának számít), és jön a szünet, utána a következő rész a saját idejével.
 function timeUp() {
+  if (isFree()) { closePart(true); return; }
   const cur = R.items[R.idx]?.part || 0;
   let end = R.idx;
   while (end < R.items.length && (R.items[end].part || 0) === cur) end++;
@@ -495,17 +548,20 @@ function examOnScreen(key) {
 }
 
 function updateBar() {
-  const n = R.items.length;
   const it = R.items[R.idx];
+  // a kérdésbankos vizsgánál a részen belüli sorszám látszik: minden rész külön feladatlap
+  const [from, to] = examIsBank(R.exam) && !R.retry && it ? examPartRange(R.items, R.idx) : [0, R.items.length];
+  const n = to - from;
+  const at = R.idx - from;
   const fill = $('exq-fill');
-  if (fill) fill.style.transform = `scaleX(${R.idx / n})`;
+  if (fill) fill.style.transform = `scaleX(${at / n})`;
   const count = $('exq-count');
-  if (count) count.textContent = `${Math.min(R.idx + 1, n)} / ${n}`;
+  if (count) count.textContent = `${Math.min(at + 1, n)} / ${n}`;
   const sec = $('exq-sec');
   if (sec) sec.textContent = !it ? '' : R.inBreak ? 'Szünet' : `${R.parts?.length > 1 ? `${(it.part || 0) + 1}. rész · ` : ''}${EXAM_SEC_SHORT[it.sec]}${R.retry ? ' · Hibáim újra' : ''}`;
 }
 
-const kindLine = it => `${EXAM_SECTIONS[it.sec]}${it.lesson ? ` · ${examLessonName(it.lesson)}` : ''}`;
+const kindLine = it => (BANK_KINDS[it.kind] && examIsBank(R.exam) ? `${examSecName(R.exam, it.sec)} · ${BANK_KINDS[it.kind].name}` : `${EXAM_SECTIONS[it.sec]}${it.lesson ? ` · ${examLessonName(it.lesson)}` : ''}`);
 const huLine = it => (it.hu && R.opts.hu ? `<p class="ex-hint-hu">${escHtml(it.hu)}</p>` : '');
 const roHtml = s => (s && R.opts.romaji ? `<small class="ex-ro">${escHtml(s)}</small>` : '');
 
@@ -539,13 +595,26 @@ const clozeSentence = it => `${ja(it.cloze[0])}<span class="ex-gap" aria-label="
 
 function renderCard() {
   const it = R.items[R.idx];
-  R.cur = { item: it, done: false };
+  const free = isFree();
+  const bank = examIsBank(R.exam);
+  R.cur = { item: it, done: false, ...(free && R.draft[R.idx] !== undefined ? { picked: R.draft[R.idx] } : {}) };
+  R.overview = false;
   updateBar();
   speakWord(''); // az előző kártya hangja ne szóljon tovább
   const last = R.idx + 1 >= R.items.length;
   let main = '';
   let below = '';
-  if (it.type === 'choice') {
+  const optionsHtml = () => {
+    const long = it.options.some(o => String(o).length > 14);
+    return `
+    <div class="gq-options ex-options${long ? ' is-long' : ''}" role="group" aria-label="Lehetőségek">
+      ${it.options.map((o, i) => `<button type="button" class="gq-opt${hasJa(o) ? ' is-ja' : ''}${R.cur.picked === i ? ' is-picked' : ''}" data-i="${i}"${free ? ` aria-pressed="${R.cur.picked === i}"` : ''} onclick="examPick(${i})"><span${hasJa(o) ? ' lang="ja"' : ''}>${ja(o)}</span>${roHtml(examOptionRomaji(it, o))}</button>`).join('')}
+    </div>`;
+  };
+  if (bank) {
+    main = bankQuestionHtml(it, R.sources?.[it.source], { hu: R.opts.hu });
+    below = optionsHtml();
+  } else if (it.type === 'choice') {
     const set = it.kind === 'passage' ? passageOf(it) : null;
     const jpBlock = it.kind === 'particle' ? blankSentenceHtml(it)
       : it.kind === 'pattern' ? `<p class="gq-ja lq-ja ex-jp" lang="ja">${patternSentence(it)}</p>`
@@ -557,16 +626,12 @@ function renderCard() {
         <button type="button" class="lq-show" id="exq-show" onclick="examShowText()">Nem szól? Mutasd leírva</button>
       </div>
       <p class="gq-ja lq-ja lq-listen-text" id="exq-listen-text" lang="ja" hidden>${ja(it.ex.jp)}</p>` : '';
-    const long = it.options.some(o => String(o).length > 14);
     main = `
       ${set ? passageHtml(set) : ''}
       <p class="lq-ask" id="exq-ask">${ja(it.prompt)}</p>
       ${jpBlock}${listen}
       ${it.kind === 'particle' || it.kind === 'pattern' ? huLine(it) : ''}`;
-    below = `
-    <div class="gq-options ex-options${long ? ' is-long' : ''}" role="group" aria-label="Lehetőségek">
-      ${it.options.map((o, i) => `<button type="button" class="gq-opt${hasJa(o) ? ' is-ja' : ''}" data-i="${i}" onclick="examPick(${i})"><span${hasJa(o) ? ' lang="ja"' : ''}>${ja(o)}</span>${roHtml(examOptionRomaji(it, o))}</button>`).join('')}
-    </div>`;
+    below = optionsHtml();
   } else if (it.type === 'tokens') {
     let tray = shuffle(it.tokens.map((_, i) => i));
     if (tray.length > 1 && tray.every((x, i) => x === i)) tray = [...tray.slice(1), tray[0]];
@@ -599,25 +664,117 @@ function renderCard() {
       <div class="kana-preview ex-preview" id="exq-preview" aria-live="polite"></div>
     </div>`;
   }
-  const submitBar = it.type !== 'choice' || R.examMode
+  const submitBar = free ? freeBarHtml() : it.type !== 'choice' || R.examMode
     ? `<div class="next-bar" id="exq-submitbar"><button class="next-btn" id="exq-submit" onclick="examSubmit()" disabled>${R.examMode ? 'Tovább' : 'Ellenőrzés'}</button></div>` : '';
   $('exq-body').innerHTML = `
-    <div class="kq-card gq-card lq-card ex-card is-${it.kind}">
+    <div class="kq-card gq-card lq-card ex-card${bank ? ' is-bank' : ''} is-${it.kind}">
       <p class="kq-kind">${escHtml(kindLine(it))}</p>
       ${main}
       <div class="gq-feedback ex-feedback" id="exq-feedback" aria-live="polite"></div>
     </div>
     ${below}
-    <button type="button" class="kq-dunno lq-dunno" id="exq-dunno" onclick="examDontKnow()">Nem tudom</button>
+    ${free ? '' : '<button type="button" class="kq-dunno lq-dunno" id="exq-dunno" onclick="examDontKnow()">Nem tudom</button>'}
     ${submitBar}
     <div class="next-bar" id="exq-next" hidden><button class="next-btn" onclick="examNext()">${last ? 'Eredmény' : 'Következő'} ${ARROW}</button></div>`;
   if (it.type === 'tokens') renderPuzzle();
   if (it.type === 'typed') setTimeout(() => $('exq-input')?.focus({ preventScroll: true }), 60);
   if (it.kind === 'listen') examPlay();
-  // ugyanannak a szövegnek a következő kérdése: a kérdéshez görget (a szöveg fölötte marad)
+  // ugyanannak a szövegnek a következő kérdése: a kérdéshez görget (a szöveg fölötte marad); számozott hiánynál magához a hiányhoz
   const prev = R.items[R.idx - 1];
-  if (it.kind === 'passage' && prev?.kind === 'passage' && prev.lesson === it.lesson) $('exq-ask')?.scrollIntoView?.({ block: 'start' });
+  const gap = it.gap ? document.querySelector('#exq-body .ex-num.is-active') : null;
+  if (gap) gap.scrollIntoView?.({ block: 'center' });
+  else if ((it.kind === 'passage' && prev?.kind === 'passage' && prev.lesson === it.lesson) || (it.source && prev?.source === it.source)) $('exq-ask')?.scrollIntoView?.({ block: 'start' });
   else if (typeof window !== 'undefined') window.scrollTo?.(0, 0);
+}
+
+/* ── Szabad lépkedés egy részen belül (N3, vizsga-mód) ─────── */
+
+const answeredIn = (from, to) => { let n = 0; for (let i = from; i < to; i++) if (R.draft[i] !== undefined) n++; return n; };
+function freeBarHtml() {
+  const [from, to] = examPartRange(R.items, R.idx);
+  const end = R.idx + 1 >= to;
+  return `
+    <button type="button" class="btn-quiet ex-over-open" id="exq-overview" onclick="examOverview()"><span>Áttekintés · <b id="exq-answered">${answeredIn(from, to)}</b> / ${to - from} megvan</span></button>
+    <div class="next-bar ex-step" id="exq-submitbar">
+      <button type="button" class="btn-quiet ex-step-prev" id="exq-prev" onclick="examStep(-1)"${R.idx <= from ? ' disabled' : ''}>Előző</button>
+      <button type="button" class="next-btn" id="exq-step" onclick="examStep(1)">${end ? 'Áttekintés' : `Következő ${ARROW}`}</button>
+    </div>`;
+}
+// Előző vagy következő kérdés a részen belül; az utolsó után az áttekintés jön
+function examStep(d) {
+  if (!R || R.done || R.inBreak || R.overview || !isFree()) return;
+  const [from, to] = examPartRange(R.items, R.idx);
+  const i = R.idx + (d < 0 ? -1 : 1);
+  if (i < from) return;
+  if (i >= to) { examOverview(); return; }
+  examGoto(i);
+}
+function examGoto(i) {
+  i = Number(i);
+  if (!R || R.done || R.inBreak || !isFree()) return;
+  const [from, to] = examPartRange(R.items, R.idx);
+  if (!(i >= from && i < to)) return;
+  R.idx = i;
+  saveRun();
+  renderCard();
+}
+// Áttekintés: melyik kérdés van megválaszolva, melyik üres; innen zárható le a rész
+function examOverview(confirm = false) {
+  if (!R || R.done || R.inBreak || !isFree()) return;
+  const [from, to] = examPartRange(R.items, R.idx);
+  const total = to - from;
+  const empty = total - answeredIn(from, to);
+  const lastPart = to >= R.items.length;
+  R.overview = true;
+  R.cur = null;
+  updateBar();
+  const part = R.exam.parts[R.items[R.idx].part || 0];
+  const after = lastPart ? 'Utána az eredmény jön.' : 'Utána ehhez a részhez nem lehet visszatérni.';
+  $('exq-body').innerHTML = `
+    <section class="kq-card ex-card ex-over" aria-labelledby="exq-over-title">
+      <p class="kq-kind">${(R.items[R.idx].part || 0) + 1}. rész: ${escHtml(part.title)}</p>
+      <h2 class="ex-break-title" id="exq-over-title" tabindex="-1">${total - empty} / ${total} kérdés megvan</h2>
+      <p class="pf-text ex-break-text">Egy számra koppintva a kérdéshez ugrasz, és a lezárásig módosíthatsz.</p>
+      ${examPartOverview(R.items, R.draft, from, to).map(g => `
+      <h3 class="ex-over-name">${escHtml(g.name)}</h3>
+      <div class="ex-over-grid">
+        ${g.list.map(q => `<button type="button" class="ex-over-q${q.done ? ' is-done' : ''}${q.i === R.idx ? ' is-here' : ''}" onclick="examGoto(${q.i})" aria-label="${q.no}. kérdés, ${q.done ? 'megválaszolva' : 'üres'}${q.i === R.idx ? ', itt tartasz' : ''}">${q.no}</button>`).join('')}
+      </div>`).join('')}
+      <p class="ex-over-key"><span class="ex-over-q is-done" aria-hidden="true"></span> megválaszolva <span class="ex-over-q" aria-hidden="true"></span> üres</p>
+    </section>
+    ${confirm && empty ? `<p class="ex-over-warn" id="exq-over-warn" role="alert">${empty} kérdés üres, és hibának számít. ${after}</p>` : ''}
+    <div class="next-bar ex-step">
+      <button type="button" class="btn-quiet ex-step-prev" onclick="examGoto(${R.idx})">Vissza</button>
+      <button type="button" class="next-btn" id="exq-close-part" onclick="examClosePart()">${confirm && empty ? 'Lezárom így' : lastPart ? 'A vizsga befejezése' : 'A rész lezárása'}</button>
+    </div>`;
+  if (typeof window !== 'undefined') window.scrollTo?.(0, 0);
+  setTimeout(() => $(confirm ? 'exq-close-part' : 'exq-over-title')?.focus({ preventScroll: true }), 30);
+}
+// A rész lezárása az áttekintésből; üres kérdéssel előbb rákérdez
+function examClosePart() {
+  if (!R || R.done || !R.overview || R.pausedAt || !isFree()) return;
+  const [from, to] = examPartRange(R.items, R.idx);
+  if (answeredIn(from, to) < to - from && !$('exq-over-warn')) { examOverview(true); return; }
+  closePart(false);
+}
+// A rész válaszai egyszerre kerülnek az eredménybe és a napi naplóba. Ami üres maradt, hibának számít, de a naplóban nem válasz.
+function closePart(wasTimeUp) {
+  const [from, to] = examPartRange(R.items, R.idx);
+  const draft = R.draft;
+  R.draft = {};
+  R.overview = false;
+  R.cur = null;
+  let any = false;
+  for (let i = from; i < to; i++) {
+    const it = R.items[i];
+    const given = it.options[draft[i]];
+    if (given === undefined) { pushEmpty(it, wasTimeUp ? 'timeout' : 'dont_know'); continue; }
+    pushAnswer(it, given === it.answer, given, null);
+    any = true;
+  }
+  R.idx = to;
+  if (any) { logStudyDay(); R.results.slice(from).filter(r => r.given).forEach(r => logActivity({ correct: r.correct })); }
+  if (to >= R.items.length) finish(wasTimeUp); else showBreak(wasTimeUp);
 }
 
 function renderPuzzle() {
@@ -650,6 +807,13 @@ function examPick(i) {
   if (!c || c.done || c.item.type !== 'choice' || c.item.options[i] === undefined) return;
   if (!R.examMode) { answer(c.item.options[i], false, i); return; }
   c.picked = i;
+  if (isFree()) {
+    R.draft[R.idx] = i;
+    logActivity(); // csak a tanulási idő: a válasz a rész lezárásakor számít
+    saveRun();
+    const n = $('exq-answered');
+    if (n) n.textContent = answeredIn(...examPartRange(R.items, R.idx));
+  }
   document.querySelectorAll('#exq-body .gq-opt').forEach(b => {
     const on = Number(b.dataset.i) === i;
     b.classList.toggle('is-picked', on);
@@ -660,7 +824,7 @@ function examPick(i) {
 }
 function examSubmit() {
   const c = R?.cur;
-  if (!c || c.done) return;
+  if (!c || c.done || isFree()) return;
   const it = c.item;
   if (it.type === 'choice') { if (c.picked != null) answer(it.options[c.picked], false, c.picked); return; }
   if (it.type === 'tokens') { if (c.order.length === it.tokens.length) answer(c.order.slice(), false); return; }
@@ -669,7 +833,7 @@ function examSubmit() {
 }
 function examDontKnow() {
   const c = R?.cur;
-  if (c && !c.done) answer(null, true);
+  if (c && !c.done && !isFree()) answer(null, true);
 }
 // Gépelés közben: romajinál élőben a kana
 function examInput() {
@@ -699,6 +863,15 @@ function examShowText() {
   if (btn) btn.hidden = true;
 }
 
+function pushAnswer(it, ok, given, errorCode) {
+  R.results.push({ key: it.key, sec: it.sec, lesson: it.lesson, kind: it.kind, correct: ok, errorCode: ok ? null : errorCode || 'wrong_choice', given, answer: examAnswerText(it), item: it });
+  if (ok) R.score += 10;
+}
+function logStudyDay() {
+  const gs = appData.japanese.globalStats;
+  if (!gs.studyDays) gs.studyDays = {};
+  gs.studyDays[todayKey()] = true;
+}
 function answer(given, dontKnow, pickIdx = null) {
   const c = R.cur;
   const it = c.item;
@@ -709,11 +882,8 @@ function answer(given, dontKnow, pickIdx = null) {
     if (it.type === 'choice') { ok = given === it.answer; shown = given; } else if (it.type === 'tokens') { ok = examCheckPuzzle(it, given); shown = given.map(i => it.tokens[i].jp).join(' '); } else { const r = examCheckTyped(it, given); ok = r.ok; shown = r.shown; }
   }
   const correctText = examAnswerText(it);
-  R.results.push({ key: it.key, sec: it.sec, lesson: it.lesson, kind: it.kind, correct: ok, errorCode: ok ? null : dontKnow ? 'dont_know' : 'wrong_choice', given: shown, answer: correctText, item: it });
-  if (ok) R.score += 10;
-  const gs = appData.japanese.globalStats;
-  if (!gs.studyDays) gs.studyDays = {};
-  gs.studyDays[todayKey()] = true;
+  pushAnswer(it, ok, shown, dontKnow ? 'dont_know' : null);
+  logStudyDay();
   logActivity({ correct: ok }); // japán módban: a napi napló, és ment
   speakWord('');
   saveRun();
@@ -749,9 +919,14 @@ function showFeedback(it, ok, dontKnow, shown, correctText, pickIdx) {
   const jpAns = hasJa(correctText);
   const row = (label, html, cls = '') => `<p class="ex-fb-row${cls}"><span class="wi-label">${label}</span><span>${html}</span></p>`;
   const fb = $('exq-feedback');
-  if (fb) {
-    fb.innerHTML = `
-      <div class="gq-fb-line"><span class="${ok ? 'kq-ok' : 'gq-fb-wrong'}">${title}</span></div>
+  const head = `
+      <div class="gq-fb-line"><span class="${ok ? 'kq-ok' : 'gq-fb-wrong'}">${title}</span></div>`;
+  if (fb && examIsBank(R.exam)) {
+    fb.innerHTML = head + bankFeedbackHtml(it, { ok, given: shown, shownHu: R.opts.hu && !!BANK_KINDS[it.kind]?.hu });
+    // a szövegben (vagy a leiratban) a bizonyíték: ebből derül ki a válasz
+    (it.from || []).forEach(n => document.querySelector(`#exq-body .ex-text [data-s="${Number(n)}"]`)?.classList.add('is-proof'));
+  } else if (fb) {
+    fb.innerHTML = `${head}
       ${ok && it.type !== 'tokens' ? '' : row('Helyes', `<b${jpAns ? ' lang="ja"' : ''}>${ja(correctText)}</b>${it.answerRomaji && R.opts.romaji ? ` <small class="ex-ro">(${escHtml(it.answerRomaji)})</small>` : ''}`)}
       ${!ok && shown ? row('A te válaszod', `<span${hasJa(shown) ? ' lang="ja"' : ''}>${escHtml(shown)}</span>`, ' is-wrong') : ''}
       ${it.kind === 'listen'
@@ -773,7 +948,8 @@ function examNext() {
 
 /* ── Befejezés, mentés, eredmény ──────────────────────────── */
 
-const pushTimeout = it => R.results.push({ key: it.key, sec: it.sec, lesson: it.lesson, kind: it.kind, correct: false, errorCode: 'timeout', given: '', answer: examAnswerText(it), item: it });
+const pushEmpty = (it, errorCode) => R.results.push({ key: it.key, sec: it.sec, lesson: it.lesson, kind: it.kind, correct: false, errorCode, given: '', answer: examAnswerText(it), item: it });
+const pushTimeout = it => pushEmpty(it, 'timeout');
 
 function finish(timeUp) {
   if (!R || R.done) return;
@@ -798,6 +974,7 @@ function finish(timeUp) {
     total, correct, sections, lessons, opts: { romaji: !!R.opts.romaji, hu: !!R.opts.hu, audio: !!R.opts.audio },
     wrong: R.wrong.slice(0, 60).map(r => ({ k: r.key, s: r.sec, l: r.lesson, c: r.errorCode }))
   };
+  if (ex.record === false) { showSummary(att, timeUp, ''); return; } // LL-036: az N3 kitöltése még nem kerül a mentett eredmények közé
   const gs = appData.japanese.globalStats;
   gs.exams = examPushAttempt(gs.exams, att);
   // a dolgozat a tanulási út (nem kötelező) lépése: 60%-tól kész, akárhonnan nyílt meg
@@ -811,7 +988,8 @@ function finish(timeUp) {
 
 function reviewRow(r) {
   const it = r.item;
-  const q = it.kind === 'conj' ? `<span lang="ja">${escHtml(it.word.kanji)}</span> → ${escHtml(it.formName)}`
+  const bank = examIsBank(R.exam) ? bankReviewHtml(it, R.sources?.[it.source], r.given) : null;
+  const q = bank ? bank.q : it.kind === 'conj' ? `<span lang="ja">${escHtml(it.word.kanji)}</span> → ${escHtml(it.formName)}`
     : it.kind === 'particle' ? `<span lang="ja">${it.tokens.map((t, i) => (i === it.blank ? '＿' : escHtml(t.jp))).join(' ')}</span>`
       : it.kind === 'puzzle' ? escHtml(it.hu)
         : it.kind === 'listen' ? `<span lang="ja">${ja(it.ex.jp)}</span>`
@@ -823,10 +1001,11 @@ function reviewRow(r) {
       <li class="ex-rev">
         <p class="ex-rev-q">${q}</p>
         <p class="ex-rev-a"><span class="wi-label">Helyes</span><b${hasJa(r.answer) ? ' lang="ja"' : ''}>${ja(r.answer)}</b></p>
-        ${r.given ? `<p class="ex-rev-g"><span class="wi-label">A te válaszod</span><span${hasJa(r.given) ? ' lang="ja"' : ''}>${escHtml(r.given)}</span></p>`
+        ${r.given ? `<p class="ex-rev-g"><span class="wi-label">A te válaszod</span><span${hasJa(r.given) ? ' lang="ja"' : ''}>${bank ? ja(r.given) : escHtml(r.given)}</span></p>`
           : `<p class="ex-rev-g"><span class="wi-label">${r.errorCode === 'timeout' ? 'Nem jutott rá idő' : 'Nem válaszoltál'}</span></p>`}
+        ${bank?.note ? `<p class="ex-rev-why">${rich(bank.note)}</p>` : ''}
         ${it.why && it.kind !== 'read' && it.kind !== 'listen' ? `<p class="ex-rev-why">${rich(it.why)}</p>` : ''}
-        <p class="ex-rev-meta">${EXAM_SECTIONS[r.sec]}${r.lesson ? ` · ${escHtml(examLessonName(r.lesson))}` : ''}${set?.titleHu ? ` · ${escHtml(set.titleHu)}` : ''}</p>
+        <p class="ex-rev-meta">${bank ? kindLine(it) : EXAM_SECTIONS[r.sec]}${r.lesson ? ` · ${escHtml(examLessonName(r.lesson))}` : ''}${set?.titleHu ? ` · ${escHtml(set.titleHu)}` : ''}</p>
       </li>`;
 }
 const transHtml = set => `
@@ -855,7 +1034,11 @@ function showSummary(att, timeUp, pathHtml) {
   const readIds = [];
   R.items.forEach(it => { if (it.kind === 'passage' && !readIds.includes(it.lesson) && passageOf(it)) readIds.push(it.lesson); });
   const mock = examIsMock(ex);
-  const note = (mock
+  const bank = examIsBank(ex);
+  const noListen = bank && !att.sections.listen;
+  const note = bank
+    ? `A három terület külön értékelése még készül, ezért ez a kitöltés nem kerül az eredményeid közé.${noListen ? ' A hallás rész most kimaradt.' : ''}`
+    : (mock
     ? (passed ? `A próbavizsgához itt ${PASS100}% kell: megvan. A valódi vizsgán a részekben külön is el kell érni egy minimumot: nézd meg lent, melyik részed a leggyengébb.`
       : `A próbavizsgához itt ${PASS100}% kell. Nézd át a hibáidat és a gyengébb leckéket, aztán írd meg újra: más kérdéseket kapsz.`)
     : passed ? `A dolgozathoz ${PASS100}% kell: megvan.` : `A dolgozathoz ${PASS100}% kell. Nézd át a hibáidat, és írd meg újra: más kérdéseket kapsz.`)
@@ -869,11 +1052,11 @@ function showSummary(att, timeUp, pathHtml) {
   $('exq-body').innerHTML = `
     <div class="round-end gq-end ex-end">
       <header class="re-head">
-        <h1 class="re-title">${timeUp ? 'Lejárt az idő' : passed ? (mock ? 'Megvan a próbavizsga' : 'Megvan a dolgozat') : 'Ez most még nem lett meg'}</h1>
+        <h1 class="re-title">${timeUp ? 'Lejárt az idő' : bank ? 'Vége a próbavizsgának' : passed ? (mock ? 'Megvan a próbavizsga' : 'Megvan a dolgozat') : 'Ez most még nem lett meg'}</h1>
         <p class="re-subtitle">${escHtml(ex.title)}</p>
       </header>
       ${pathHtml}
-      <section class="goal re-score${passed ? ' is-done' : ''}" aria-label="Eredmény">
+      <section class="goal re-score${passed && !bank ? ' is-done' : ''}" aria-label="Eredmény">
         <div class="goal-head"><span class="goal-label">Eredmény</span><span class="goal-count"><strong>${att.correct} / ${att.total}</strong> · ${p}%</span></div>
         <div class="goal-bar" style="--p:${att.total ? att.correct / att.total : 0}"><div class="goal-bar-fill"></div></div>
       </section>
@@ -881,15 +1064,15 @@ function showSummary(att, timeUp, pathHtml) {
       <p class="ex-chips"><span class="ex-chip">Idő: ${fmtTime(att.durationMs)}${att.limitMs ? ` / ${fmtTime(att.limitMs)}` : ''}</span><span class="ex-chip">${att.examMode ? 'Vizsga-mód' : 'Gyakorló mód'}</span></p>
       <section class="ex-block" aria-labelledby="ex-by-sec">
         <h2 class="detail-title" id="ex-by-sec">Részenként</h2>
-        ${EXAM_SEC_ORDER.filter(s => att.sections[s]).map(s => barRow(EXAM_SECTIONS[s], att.sections[s])).join('')}
+        ${EXAM_SEC_ORDER.filter(s => att.sections[s]).map(s => barRow(examSecName(ex, s), att.sections[s])).join('')}
       </section>
-      <section class="ex-block" aria-labelledby="ex-by-lesson">
+      ${lessonKeys.length ? `<section class="ex-block" aria-labelledby="ex-by-lesson">
         <h2 class="detail-title" id="ex-by-lesson">Leckénként</h2>
         <div class="ex-lesson-grid">
           ${lessonKeys.map(l => { const v = att.lessons[l]; const q = examPct(v[0], v[1]); return `<button type="button" class="ex-lesson${q >= PASS100 ? ' is-ok' : ' is-weak'}" onclick="openExamLesson('${l}')" aria-label="${escHtml(`${examLessonName(l)}: ${v[0]} / ${v[1]}, megnyitás`)}"><span class="ex-lesson-name">${escHtml(examLessonName(l))}</span><span class="ex-lesson-val">${v[0]} / ${v[1]}</span></button>`; }).join('')}
         </div>
         ${weak.length ? `<p class="pf-text ex-weak">Ezeket érdemes átismételni: ${weak.map(l => escHtml(examLessonName(l))).join(', ')}. A lecke nevére koppintva megnyílik.</p>` : ''}
-      </section>
+      </section>` : ''}
       ${wrong.length ? `
       <details class="ex-review"${wrong.length <= 6 ? ' open' : ''}>
         <summary class="ex-review-sum">Hibáid és a helyes válaszok (${wrong.length})</summary>
@@ -900,6 +1083,7 @@ function showSummary(att, timeUp, pathHtml) {
         <summary class="ex-review-sum">Az olvasott ${readIds.length > 1 ? 'szövegek' : 'szöveg'} fordítása</summary>
         ${readIds.map(id => transHtml(loadedCourseLesson(id).reading)).join('')}
       </details>` : ''}
+      ${bank ? bankSourcesHtml(R.items, R.sources) : ''}
       <div class="re-actions">${actions}</div>
     </div>`;
   R.cur = null;
@@ -973,7 +1157,7 @@ if (typeof document !== 'undefined') {
 }
 
 export {
-  discardExamRun, examAgain, examDontKnow, examEntryHtml, examInput, examKey, examMove, examNext, examOnScreen, examPick, examPlay, examQuizState,
-  examReload, examRetry, examScreenBack, examShowText, examStartPart, examSubmit, examToList, examToPath, finish as finishExam, loadExamData, openExam,
+  discardExamRun, examAgain, examClosePart, examDontKnow, examEntryHtml, examGoto, examInput, examKey, examMove, examNext, examOnScreen, examOverview, examPick, examPlay, examQuizState,
+  examReload, examRetry, examScreenBack, examShowText, examStartPart, examStep, examSubmit, examToList, examToPath, finish as finishExam, loadExamData, openExam,
   openExamLesson, openExamScreen, quitExamQuiz, renderExamScreen, resumeExam, startExam, toggleExamSetting
 };

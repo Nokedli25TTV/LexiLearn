@@ -5229,6 +5229,79 @@ details[open] > summary .pt-chev { transform: rotate(180deg); }
 .lq-passage-text.is-romaji p { line-height: 2.5; }
 .ex-rj rt { font-size: 0.55em; font-weight: 700; color: var(--text-3); }
 
+/* LL-036: az N3 próbavizsga nézetei (exam/bank-view.js). Hosszú, szóköz nélküli japán szöveg: rendes sortörés, nem csak a vesszőknél */
+.ex-card.is-bank .lq-passage-text p, .ex-review.is-bank .lq-trans-ja { word-break: normal; line-break: strict; }
+.ex-card.is-bank .ex-jp { word-break: normal; word-break: auto-phrase; line-break: strict; }
+.ex-u { text-decoration: underline; text-decoration-color: var(--primary-h); text-decoration-thickness: 2px; text-underline-offset: 0.28em; }
+.ex-jp.is-slots { line-height: 2.1; }
+.ex-slot { display: inline-block; min-width: 3.2em; margin: 0 3px; padding: 0 4px; border-bottom: 2px solid var(--text-3); font-size: 0.95em; line-height: 1.5; text-align: center; }
+.ex-slot.is-star { border-bottom-color: var(--primary-h); color: var(--primary-h); font-weight: 800; }
+.ex-slot.is-full { min-width: 0; }
+.ex-slot.is-full:not(.is-star) { color: inherit; }
+.ex-num {
+  display: inline-grid; place-items: center; min-width: 2.4em; margin: 0 3px; padding: 0 6px; border: 1.5px solid var(--text-3); border-radius: 8px;
+  color: var(--text-2); font: 800 0.82em/1.6 'Nunito', sans-serif; font-variant-numeric: tabular-nums;
+}
+.ex-num.is-active { border-color: var(--primary); background: var(--primary); color: var(--on-strong); }
+.ex-fill { font-weight: 800; color: var(--text); }
+.ex-text { text-align: left; }
+.ex-s { border-radius: 6px; }
+.ex-s.is-proof { background: var(--primary-dim); box-shadow: 0 0 0 3px var(--primary-dim); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.ex-s.is-table { margin: 10px 0; }
+.ex-s.is-table.is-proof { box-shadow: 0 0 0 4px var(--primary-dim); border-radius: 12px; }
+.lq-passage-text > p + .ex-s, .lq-passage-text > .ex-s + p { margin-top: 10px; }
+
+/* Táblázat: telefonon soronként egy kártya (a cella előtt a fejléc neve), így sosem kell vízszintesen görgetni */
+.ex-table { width: 100%; border-collapse: separate; border-spacing: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); font-size: 15px; line-height: 1.6; text-align: left; }
+.ex-table :is(th, td) { padding: 8px 10px; font-weight: 600; color: var(--text); overflow-wrap: anywhere; vertical-align: top; }
+.ex-table thead th { background: var(--surface-2); font-size: 13px; font-weight: 800; color: var(--text-2); }
+.ex-table tbody th { font-weight: 800; }
+.ex-table tbody tr > * { border-top: 1px solid var(--border); }
+@media (max-width: 559px) {
+  .ex-table, .ex-table tbody, .ex-table tr, .ex-table tbody :is(th, td) { display: block; }
+  .ex-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ex-table tbody tr { padding: 8px 12px 10px; }
+  .ex-table tbody tr + tr { border-top: 1px solid var(--border); }
+  .ex-table tbody tr > * { padding: 0; border: none; }
+  .ex-table tbody th { font-size: 16px; }
+  .ex-table tbody td { display: grid; grid-template-columns: minmax(6.5em, 34%) minmax(0, 1fr); gap: 10px; }
+  .ex-table tbody td::before { content: attr(data-label); font-size: 13px; font-weight: 700; line-height: 1.85; color: var(--text-2); }
+}
+
+/* Párbeszéd leírva */
+.ex-scene { margin: 0; font-size: 16px; line-height: 1.9; color: var(--text); }
+.ex-line-hu { display: block; font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--text-2); }
+.ex-lines { display: grid; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.ex-line { display: grid; grid-template-columns: 3.2em minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 2px 4px; border-radius: 8px; }
+.ex-line.is-proof { background: var(--primary-dim); }
+.ex-who { font-size: 13px; font-weight: 850; color: var(--mod-indigo); }
+.ex-line.is-m .ex-who { color: var(--accent-h); }
+.ex-line-text { min-width: 0; font-size: 16px; line-height: 1.9; color: var(--text); overflow-wrap: anywhere; }
+.lq-trans > .ex-lines { margin: 4px 16px 12px; }
+.lq-trans-list li.is-table { gap: 10px; }
+
+/* Szabad lépkedés: Előző és Következő a lap alján, az áttekintés a rész kérdéseivel */
+.ex-step { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 10px; }
+.ex-step .ex-step-prev { min-height: 56px; border-radius: 18px; background: var(--surface); }
+.ex-step .ex-step-prev:disabled { color: var(--text-3); cursor: default; }
+.ex-over-open { align-self: center; min-height: 44px; margin: 4px auto 0; font-variant-numeric: tabular-nums; }
+.ex-over { gap: 8px; padding: 20px 18px; }
+.ex-over .ex-break-title:focus { outline: none; }
+.ex-over-name { margin: 12px 0 0; font-size: 14px; font-weight: 800; color: var(--text-2); }
+.ex-over-name, .ex-over-grid, .ex-over-key { align-self: stretch; text-align: left; }
+.ex-over-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; }
+.ex-over-q {
+  min-height: 46px; display: grid; place-items: center; padding: 0; border: 1.5px dashed var(--text-3); border-radius: 12px; background: var(--surface);
+  color: var(--text-2); font: 800 16px 'Nunito', sans-serif; font-variant-numeric: tabular-nums; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.ex-over-q.is-done { border: 1.5px solid var(--primary); background: var(--primary); color: var(--on-strong); }
+.ex-over-q.is-here { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary-h); }
+.ex-over-q:focus-visible { outline: 2px solid var(--primary-h); outline-offset: 3px; }
+.ex-over-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 12px 0 0; font-size: 13px; font-weight: 650; color: var(--text-2); }
+.ex-over-key .ex-over-q { width: 18px; min-height: 18px; border-radius: 6px; cursor: default; }
+.ex-over-key .ex-over-q + .ex-over-q { margin-left: 8px; }
+.ex-over-warn { margin: 12px 2px 0; padding: 12px 16px; border-radius: 14px; background: var(--error-bg); color: var(--error); font-size: 15px; font-weight: 750; line-height: 1.45; }
+
 /* Az eredmény */
 .ex-note { max-width: 46ch; margin: -6px auto 0; font-weight: 600; text-align: center; }
 .ex-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0; }

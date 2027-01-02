@@ -28,6 +28,9 @@ korábbi, 36 lépéses próba az `a90e908` kódon futott, a fiókválasztóé a 
 | `npm run check:security` | kártékony mentés, szöveg és óriás bemenet a valódi appban (Chromium), gyorsítótár, fiókok | 2–4 perc |
 | `npm run check:rules` | a `firestore.rules` a hivatalos Firestore-emulátorban (Java 21) | 15 mp |
 
+A `stored` csoportban a félbehagyott N3 próbavizsga is benne van (LL-036): a mentett kör a kérdések szövegét is tartalmazza, ezért a próba minden
+szövegét kártékonyra cseréli, és mindkét módban végigmegy minden kérdésen, a magyarázatokon, az áttekintésen és az eredményen.
+
 Részenként: `ONLY=xss,stored,import,recover,limits,cache,account npm run check:security`. A GitHubon a `Biztonsági próba` feladat
 minden pushnál lefuttatja mindkettőt. Valódi fiókhoz és az éles Firestore-hoz egyik próba sem fordul.
 

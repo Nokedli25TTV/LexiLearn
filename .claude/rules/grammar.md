@@ -50,7 +50,9 @@ Leírás modulonként: `docs/FEJLESZTES.md` → „Felépítés”; a lecke áll
 
 ## N3 próbavizsga (`n3/bank.json`)
 
-- Az app még nem tölti be. Specifikáció, formátum és minőségi kapu: `docs/N3-PROBAVIZSGA.md` (5. és 6. fejezet).
+- Rejtett rész: csak az `?n3=be` kapcsolóval látszik (`js/core/preview.js`), a hang és az eredmény mentése még hiányzik. Specifikáció, formátum és
+  minőségi kapu: `docs/N3-PROBAVIZSGA.md` (5–7. fejezet).
+- A leírása a `js/exam/n3.js`, az összeállítás a `js/exam/bank.js`, a nézetek a `js/exam/bank-view.js`. Ha a bank változik, az `N3_BANK_HASH` is.
 - Saját szöveg: hivatalos vagy könyvből vett kérdés átírva sem kerülhet be. Minden kérdés `lektoralatlan`, magyar indoklással és `whyNot` listával.
 - Változás után: `node tools/check-n3.mjs`. A módosított kérdést újra kell oldani kulcs nélkül, és a jegyzőkönyvi sorát frissíteni (`docs/N3-ATNEZES-*.md`).
 - Az N5-ös és N4-es dolgozatok kérdéssora rögzített véletlennel nem változhat az N3 miatt.

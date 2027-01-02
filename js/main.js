@@ -81,8 +81,8 @@ import { openModules, setMode, showScreen } from './ui/screens.js';
 import { chooseArea, chooseLang, closeAreaPicker, closeLangSheet, openAreaPicker, openLangSheet } from './ui/nav.js';
 import { openPathScreen, pathStepAgain, setPathLevel, startPathStep, togglePathUnit, togglePathUnitsAll } from './path/view.js';
 import {
-  discardExamRun, examAgain, examDontKnow, examInput, examKey, examMove, examNext, examPick, examPlay, examReload, examRetry, examScreenBack,
-  examShowText, examStartPart, examSubmit, examToList, examToPath, openExam, openExamLesson, openExamScreen, quitExamQuiz, resumeExam, startExam, toggleExamSetting
+  discardExamRun, examAgain, examClosePart, examDontKnow, examGoto, examInput, examKey, examMove, examNext, examOverview, examPick, examPlay, examReload, examRetry, examScreenBack,
+  examShowText, examStartPart, examStep, examSubmit, examToList, examToPath, openExam, openExamLesson, openExamScreen, quitExamQuiz, resumeExam, startExam, toggleExamSetting
 } from './exam/practice.js';
 import { discardPracticeRun, resumePracticeRun } from './practice/resume.js';
 import { discardRound, resumeRound, settleRounds } from './core/round-runs.js';
@@ -242,8 +242,8 @@ Object.assign(window, {
   discardRound, resumeRound, // V13.171: a modulok félbehagyott köre
   discardLessonRound, resumeLessonRound, // V13.172: a lecke köre az olvasóból
   // V13.164: dolgozatok (V13.165: próbavizsgák, a részek közti szünet)
-  discardExamRun, examAgain, examDontKnow, examInput, examKey, examMove, examNext, examPick, examPlay, examReload, examRetry, examScreenBack,
-  examShowText, examStartPart, examSubmit, examToList, examToPath, openExam, openExamLesson, openExamScreen, quitExamQuiz, resumeExam, startExam, toggleExamSetting,
+  discardExamRun, examAgain, examClosePart, examDontKnow, examGoto, examInput, examKey, examMove, examNext, examOverview, examPick, examPlay, examReload, examRetry, examScreenBack,
+  examShowText, examStartPart, examStep, examSubmit, examToList, examToPath, openExam, openExamLesson, openExamScreen, quitExamQuiz, resumeExam, startExam, toggleExamSetting,
   // V13.161: Alap igék
   masuCheckTask, masuDemoSpeak, masuDrillAgain, masuDrillPick, masuNext, masuPickCell, masuPickVerb, masuQuizDone, masuRetryWrong, masuScreenBack, masuSpeak,
   openMasuScreen, quitMasuQuiz, setMasuCount, setMasuDemoPolarity, setMasuDemoTense, setMasuDemoVerb, setMasuMode, setMasuTime, startMasuRound,

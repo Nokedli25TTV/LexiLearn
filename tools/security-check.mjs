@@ -197,6 +197,56 @@ async function main() {
     }
     return [...out, ...errors];
   }));
+  // LL-036: a félbehagyott N3 próbavizsga a kérdések szövegével együtt van a localStorage-ben; visszaolvasva minden nézetében szöveg marad
+  for (const examMode of [false, true]) check('stored', `félbehagyott N3 próbavizsga kártékony szövegekkel, ${examMode ? 'vizsga-mód' : 'gyakorló mód'}: lobbi, minden kérdés, magyarázat, áttekintés, eredmény`, () => world(async ({ ctx, tab, errors }) => {
+    await ctx.addInitScript(() => localStorage.setItem('lexi_preview_n3', '1'));
+    const page = await tab();
+    const open = on => page.evaluate(async on => {
+      const wait = async sel => { for (let i = 0; i < 200 && !document.querySelector(sel); i++) await new Promise(ok => setTimeout(ok, 50)); return !!document.querySelector(sel); };
+      window.setMode('japanese');
+      if (on !== null && (window.appData.japanese.practiceOptions?.exam?.examMode !== false) !== on) window.toggleExamSetting('examMode');
+      window.openExam('n3');
+      return wait('#screen-exam #ex-start');
+    }, on);
+    if (!await open(examMode)) return ['az N3 lobbija nem nyílt meg, a próba nem érvényes'];
+    const names = ['prompt', 'answer', 'rossz', 'miert', 'magyar', 'mondat', 'darab', 'cim', 'helyzet', 'beszelo', 'sor', 'szo', 'fejlec', 'cella', 'bizonyitek'];
+    const made = await page.evaluate(m => {
+      window.startExam(); window.quitExamQuiz();
+      const key = Object.keys(localStorage).find(k => k.startsWith('lexi_exam_run') && k.endsWith('n3')), st = JSON.parse(localStorage.getItem(key) || 'null');
+      if (!st) return 0;
+      st.items = st.items.map(it => ({ ...it, prompt: m.prompt, answer: m.answer, options: [m.answer, m.rossz, `${m.rossz}2`], why: m.miert, hu: m.magyar, notes: [[m.rossz, m.miert]], from: [m.bizonyitek, 1],
+        ...(it.jp ? { jp: `{${m.mondat}}（　　）★ ${m.mondat}` } : {}), ...(it.pieces ? { pieces: Array(4).fill(m.darab) } : {}) }));
+      Object.values(st.sources).forEach(s => {
+        for (const k of ['title', 'titleHu']) if (s[k]) s[k] = m.cim;
+        for (const k of ['scene', 'sceneHu']) if (s[k]) s[k] = m.helyzet;
+        if (s.words) s.words = [{ jp: m.szo, hu: m.szo }];
+        if (s.lines) s.lines = [{ who: m.beszelo, jp: m.sor, hu: m.sor }];
+        if (s.text) s.text = [{ jp: m.sor, hu: m.sor, par: true }, { rows: [[m.fejlec, m.fejlec], [m.cella, m.cella]], huRows: [[m.fejlec], [m.cella]] }];
+      });
+      if (st.examMode) st.draft = { 0: 1, 2: 0 };
+      localStorage.setItem(key, JSON.stringify(st));
+      return st.items.length;
+    }, Object.fromEntries(names.map(n => [n, mark(n)])));
+    await page.reload({ waitUntil: 'load' }); await ready(page);
+    await open(null);
+    const walked = await page.evaluate(async () => {
+      const tick = () => new Promise(ok => setTimeout(ok, 0)), $ = s => document.querySelector(`#exq-body ${s}`);
+      if (!window.resumeExam()) return 'a mentett kör nem folytatható';
+      let n = 0;
+      for (let guard = 0; guard < 400 && !$('.ex-end'); guard++) {
+        if ($('#exq-part-start')) window.examStartPart();
+        else if ($('.ex-over')) window.examClosePart();
+        else { $('.gq-opt')?.click(); n++; if ($('#exq-step')) { if (n % 9 === 0) { window.examOverview(); await tick(); window.examGoto(Number(/\d+/.exec($('.ex-over-q.is-here').getAttribute('onclick'))[0])); } window.examStep(1); } else window.examNext(); }
+        await tick();
+      }
+      document.querySelectorAll('#exq-body details').forEach(d => { d.open = true; });
+      await new Promise(ok => setTimeout(ok, 300));
+      return $('.ex-end') ? n : 'nem ért a végére';
+    });
+    const bad = await hits(page);
+    await page.evaluate(() => window.examRetry()); await page.waitForTimeout(100);
+    return [made === (examMode ? 74 : 102) && walked === made ? '' : `a ${made} kérdésből ${walked}, a próba nem érvényes`, ...bad, ...(await hits(page)).map(h => `hibáim újra: ${h}`), ...errors];
+  }));
   for (const [group, go] of [['xss', attack], ['stored', stored]]) check(group, 'szöveg a szavak számai és dátumai helyén', () => go({ word: () => ({ stats: { streak: M, totalCorrect: M, totalWrong: M, lastAttempt: M, learnedAt: M, introducedAt: M, practiceLearnedAt: M, srs: { due: day(-1), s: M, d: M, last: M, reps: M, lapses: M } } }) }));
   for (const [group, go] of [['xss', attack], ['stored', stored]]) check(group, 'szöveg a statisztika számai és dátumai helyén', () => go({ stats: () => ({
     totalSessions: M, totalCorrect: M, totalWrong: M, recordStreak: M, dailyGoal: M, reviewBatch: M, reviewStyle: M, streakRestores: M, weekSeen: M, lastStudiedTopic: M, radicalGoal: M,

@@ -36,7 +36,11 @@ ott mind szerepelnek. Három pontosítás:
 | összesített pontszám, felkészültségi becslés | százalék és három fokozat, „becslés” felirattal. JLPT-pontszám (0–180) nincs, mert a hivatalos pont a jó válaszok számából nem számolható |
 
 A V3 (LL-036) előtti hét tervezési döntés 2027-01-02-án lezárult (11. fejezet, 2–6., 8. és 9. sor; itt korábban tévesen hat állt). **Egy választás maradt
-nyitva:** a konkrét női, férfi és narrátori hang, három hangminta meghallgatása után. A hangminták elkészítése és az LL-036 fejlesztése is külön engedélyt kér.
+nyitva:** a konkrét női, férfi és narrátori hang, három hangminta meghallgatása után.
+
+**Az LL-036 állása (2027-01-02):** a hang nélküli rész a felhasználó külön engedélyével elkészült a fejlesztői ágon, a tanulók elől rejtve: a kérdésbank
+betöltése, a 102 kérdés összeállítása, az új nézetek, a visszalépés és az áttekintés, az idő részenként, a mentés és a folytatás. Hátravan a hang: a minták (engedélyezve,
+a hangszolgáltatás kulcsára várnak), a végleges hangfájlok, a lejátszó és a meghallgatás; az utóbbi három külön engedélyt kér.
 
 ## 2. Lecke- és olvasmányalapú szókincs (LL-054)
 

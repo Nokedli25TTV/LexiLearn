@@ -99,6 +99,9 @@
 //   6. Dolgozat: indítás a listából, egy válasz, kilépés, újratöltés, Folytatom ugyanannál a kérdésnél, Eldobom. V13.178:
 //      másik dolgozat indítása és eldobása után az első félbehagyott megmarad; lassú kapcsolatnál a Folytatom a dolgozat
 //      olvasott szövegeire vár, és utána a kérdés a szövegével együtt jelenik meg.
+//   6b. N3 próbavizsga, hang nélkül (LL-036): kapcsoló nélkül sehol nincs, és a kérdései sem töltődnek le; ?n3=be után vizsga-módban válasz,
+//      Előző és Következő, áttekintés, ugrás egy kérdéshez, billentyűzet, újratöltés és Folytatom, a rész lezárása rákérdezéssel, szünet, eredmény;
+//      gyakorló módban mind a 102 kérdés a magyarázatával 320, 390 és 1280 px-en, két témában: semmi nem lóg ki, a gombok elég nagyok.
 //   7. Elrendezés: 360, 393, 768 és 1280 px széles ablak, világos és sötét téma: a fő képernyők nem lógnak ki oldalra,
 //      a téma a választott.
 //
@@ -107,7 +110,7 @@
 // tárolóból jön (vendor/, HB-04); a cdnjs-hez menő kérés hiba. Hiba még: kezeletlen kivétel, konzolhiba, a saját címről elbukott kérés, váratlan megerősítő ablak, vagy egy ellenőrzés, ami nem teljesül.
 //
 // Csak néhány csoport: ONLY=practice,resume (betoltes, sw, practice, resume, rounds, sync, accounts, accounts2, accounts3, accounts4, accounts5, accounts6, spanish, focus, status, lessontest, reading, reading2, reading3, reading4, reading5, learn, nav,
-// nav2, exam, layout, reverse, quests, dev, store). Képek az elrendezésről és a fő lépésekről: SHOTS=<mappa>. Kell hozzá a Playwright és a Chromium
+// nav2, exam, examn3, layout, reverse, quests, dev, store). Képek az elrendezésről és a fő lépésekről: SHOTS=<mappa>. Kell hozzá a Playwright és a Chromium
 // (npm ci, majd npx playwright install chromium).
 // Kilépési kód: 0, ha minden rendben, 1, ha valami nem, 2, ha nincs Playwright.
 import { mkdirSync, readFileSync } from 'node:fs';
@@ -5182,6 +5185,165 @@ async function main() {
         return { ok: waiting === 'Betöltés (tiltva)' && ready === 'Folytatom' && q.count === at && q.text > 20, detail: `${waiting} → ${ready}; ${q.count}, a szöveg ${q.text} jel` };
       } finally { await s.ctx.close(); }
     });
+  }
+
+  /* ── 6b. Az N3 próbavizsga (LL-036) ─────────────────── */
+  if (section('examn3', '6b. N3 próbavizsga, hang nélkül: rejtett kapcsoló, lépkedés, áttekintés, folytatás, minden nézet (LL-036)')) {
+    const count = s => s.P(() => document.getElementById('exq-count')?.textContent.trim() || '');
+    const picked = s => s.P(() => [...document.querySelectorAll('#exq-body .gq-opt')].findIndex(b => b.classList.contains('is-picked')));
+    const textOf = (s, sel) => s.P(x => document.querySelector(x)?.textContent.replace(/\s+/g, ' ').trim() || '', sel);
+    const openN3 = async (s, on = true) => {
+      await s.page.goto(`${BASE}index.html${on ? '?n3=be' : ''}`, { waitUntil: 'load' });
+      await s.ready();
+      await s.wait(400);
+      await s.P(() => window.setMode('japanese'));
+    };
+    // Ami a képernyő szélén túllóg, és ami gombnak túl kicsi (a kvízek közös „Nem tudom” gombja 40 px, docs/FEJLESZTES.md)
+    const layoutFaults = s => s.P(() => {
+      const bad = [], seen = new Set();
+      if (document.documentElement.scrollWidth > innerWidth + 1) bad.push(`vízszintes görgetés (${document.documentElement.scrollWidth} px)`);
+      document.querySelectorAll('#screen-exam-quiz *').forEach(e => {
+        const r = e.getBoundingClientRect();
+        if (!r.width || e.closest('thead') || getComputedStyle(e).position === 'absolute') return;
+        if (r.right > innerWidth + 1 || r.left < -1) seen.add(`kilóg: ${e.className || e.tagName}`);
+        if (e.matches('button:not(.kq-dunno), summary') && Math.min(r.width, r.height) < 43.5) seen.add(`kicsi gomb: ${e.className || e.tagName} (${Math.round(r.width)}×${Math.round(r.height)})`);
+      });
+      return [...bad, ...[...seen].slice(0, 3)];
+    });
+
+    await check('kapcsoló nélkül a 14 dolgozat között nincs ott, és a kérdései sem töltődnek le', async () => {
+      const s = await open({ serviceWorkers: 'block' });
+      try {
+        const asked = [];
+        s.page.on('request', r => { if (/\/n3\//.test(r.url())) asked.push(r.url()); });
+        await openN3(s, false);
+        await s.P(() => window.openExamScreen());
+        await s.wait(500);
+        const rows = await s.P(() => [...document.querySelectorAll('#screen-exam .ex-row-title')].map(e => e.textContent.trim()));
+        await s.P(() => window.openExam('n3'));
+        await s.wait(500);
+        const lobby = await textOf(s, '#screen-exam');
+        return { ok: rows.length === 14 && !rows.some(r => /^N3/.test(r)) && !/N3 próbavizsga/.test(lobby) && !asked.length, detail: `${rows.length} dolgozat; lekért kérdésbank: ${asked.length}` };
+      } finally { await s.ctx.close(); }
+    });
+
+    const s = await open({ serviceWorkers: 'block' });
+    try {
+      await check('?n3=be: a lista végén megjelenik, a lobbiban 74 kérdés és két rész; a Kezdés elindítja', async () => {
+        await openN3(s);
+        const clean = !(await s.P(() => location.search));
+        await s.P(() => window.openExamScreen());
+        await s.wait(300);
+        const rows = await s.P(() => document.querySelectorAll('#screen-exam .ex-row').length);
+        await click(s, '#screen-exam .ex-row:has-text("N3 próbavizsga")', 400);
+        await visible(s, '#ex-start').waitFor({ timeout: 20000 });
+        const cta = await textOf(s, '#ex-start');
+        await s.shot('06b-n3-lobbi');
+        await click(s, '#ex-start', 500);
+        return { ok: clean && rows === 15 && cta === 'Kezdés · 74 kérdés' && (await count(s)) === '1 / 35' && /^(30:00|29:5\d)$/.test(await textOf(s, '#exq-clock')), detail: `${rows} dolgozat; ${cta}; ${await count(s)}` };
+      });
+      await check('válasz, Következő, Előző: a korábbi válasz kijelölve, és módosítható', async () => {
+        await click(s, '#exq-body .gq-opt >> nth=1', 150);
+        await click(s, '#exq-step', 300);
+        await click(s, '#exq-step', 300); // a 2. kérdés üresen marad
+        const third = await count(s);
+        await click(s, '#exq-body .gq-opt >> nth=0', 150);
+        await click(s, '#exq-prev', 300);
+        const second = await picked(s);
+        await click(s, '#exq-prev', 300);
+        const first = await picked(s);
+        await click(s, '#exq-body .gq-opt >> nth=2', 150);
+        const changed = await picked(s);
+        return { ok: third === '3 / 35' && second === -1 && first === 1 && changed === 2 && await s.P(() => document.getElementById('exq-prev').disabled), detail: `${third}; az 1. kérdés válasza: ${first + 1}., módosítva: ${changed + 1}.` };
+      });
+      await check('Áttekintés: 2 / 35 megvan, a 20-as számra koppintva a 20. kérdés jön', async () => {
+        await click(s, '#exq-overview', 400);
+        const title = await textOf(s, '#exq-over-title'), faults = await layoutFaults(s);
+        await s.shot('06b-n3-attekintes');
+        await click(s, '#exq-body .ex-over-grid .ex-over-q >> nth=19', 300);
+        await click(s, '#exq-body .gq-opt >> nth=3', 150);
+        return { ok: title === '2 / 35 kérdés megvan' && !faults.length && (await count(s)) === '20 / 35', detail: `${title}; ${await count(s)} ${faults.join(', ')}` };
+      });
+      await check('billentyűzettel: a válasz és a Következő Enterrel is működik, és a fókusz látszik', async () => {
+        const tabTo = async sel => { for (let i = 0; i < 20; i++) { await s.page.keyboard.press('Tab'); if (await s.P(x => !!document.activeElement?.matches(x), sel)) return true; } return false; };
+        await s.P(() => document.querySelector('#exq-body .ex-card')?.scrollIntoView());
+        const a = await tabTo('#exq-body .gq-opt');
+        const ring = await s.P(() => { const c = getComputedStyle(document.activeElement); return c.outlineStyle !== 'none' || c.boxShadow !== 'none'; });
+        await s.page.keyboard.press('Enter');
+        await s.wait(150);
+        const p = await picked(s), b = await tabTo('#exq-step');
+        await s.page.keyboard.press('Enter');
+        await s.wait(300);
+        return { ok: a && b && ring && p >= 0 && (await count(s)) === '21 / 35', detail: `${await count(s)}, a kiválasztott válasz: ${p + 1}.` };
+      });
+      await check('újratöltés (a lap bezárása) után a Folytatom ugyanott, ugyanazokkal a válaszokkal és idővel folytatja', async () => {
+        await s.reload();
+        await s.P(() => { window.setMode('japanese'); window.openExam('n3'); });
+        await visible(s, '#screen-exam .ex-resume-go').waitFor({ timeout: 20000 });
+        const sub = await textOf(s, '#screen-exam .ex-resume-sub');
+        await click(s, '#screen-exam .ex-resume-go', 500);
+        const at = await count(s);
+        await click(s, '#exq-overview', 300);
+        const done = await s.P(() => [...document.querySelectorAll('#exq-body .ex-over-grid .is-done')].map(e => e.textContent.trim()).join());
+        return { ok: /^3 \/ 74 kérdés megvan · 2\d:\d\d van hátra a részből/.test(sub) && at === '21 / 35' && done === '1,3,20', detail: `${sub}; ${at}; megválaszolva: ${done}` };
+      });
+      await check('a rész lezárása: üres kérdésekkel rákérdez, utána szünet; a 2. részből nincs út vissza az elsőbe', async () => {
+        await click(s, '#exq-close-part', 300);
+        const warn = await textOf(s, '#exq-over-warn');
+        await click(s, '#exq-close-part', 400);
+        const pause = await textOf(s, '#exq-body .ex-break-next');
+        await s.reload(); // a szünetben bezárt lap is a szünettel folytatódik
+        await s.P(() => { window.setMode('japanese'); window.openExam('n3'); });
+        await visible(s, '#screen-exam .ex-resume-go').waitFor({ timeout: 20000 });
+        await click(s, '#screen-exam .ex-resume-go', 400);
+        await click(s, '#exq-part-start', 400);
+        const at = await count(s), stuck = await s.P(() => document.getElementById('exq-prev').disabled);
+        return { ok: /^32 kérdés üres, és hibának számít\./.test(warn) && /Nyelvtan és olvasás/.test(pause) && at === '1 / 39' && stuck, detail: `${warn} ${pause}; ${at}` };
+      });
+      await check('a 2. rész végigjárva, lezárva: eredmény; a mentett eredmények és a szavak ismétlése nem változik', async () => {
+        const state = () => s.P(() => JSON.stringify([window.appData.japanese.globalStats.exams || null, window.appData.japanese.words.map(w => w.stats?.srs || null)]));
+        const before = await state();
+        for (let i = 0; i < 39; i++) { await s.P(k => document.querySelectorAll('#exq-body .gq-opt')[k % 4].click(), i); await click(s, '#exq-step', 30); }
+        const title = await textOf(s, '#exq-over-title');
+        await click(s, '#exq-close-part', 600);
+        const end = await textOf(s, '#exq-body .re-title'), score = await textOf(s, '#exq-body .goal-count'), faults = await layoutFaults(s);
+        const left = await s.P(() => Object.keys(localStorage).some(k => k.startsWith('lexi_exam_run')));
+        await s.shot('06b-n3-eredmeny');
+        return { ok: title === '39 / 39 kérdés megvan' && end === 'Vége a próbavizsgának' && /^\d+ \/ 74 · \d+%$/.test(score) && (await state()) === before && !left && !faults.length, detail: `${end}: ${score} ${faults.join(', ')}` };
+      });
+    } finally { await s.ctx.close(); }
+
+    // Gyakorló mód: mind a 102 kérdés, mind a 17 feladattípus, a válasz előtt és után, három szélességen
+    const walkAll = (width, theme) => async () => {
+      const w = await open({ width, serviceWorkers: 'block' });
+      try {
+        await openN3(w);
+        await w.P(v => { document.documentElement.setAttribute('data-theme', v); window.toggleExamSetting('examMode'); window.openExam('n3'); }, theme);
+        await visible(w, '#ex-start').waitFor({ timeout: 20000 });
+        const kinds = new Set(), bad = new Set();
+        await w.P(() => window.startExam());
+        for (let i = 0; i < 102; i++) {
+          const kind = await w.P(() => {
+            document.getElementById('exq-part-start')?.click();
+            return [...document.querySelector('#exq-body .ex-card').classList].find(c => c.startsWith('is-') && c !== 'is-bank');
+          });
+          const fresh = !kinds.has(kind);
+          kinds.add(kind);
+          (await layoutFaults(w)).forEach(f => bad.add(`${i + 1}. kérdés: ${f}`));
+          await w.P(k => document.querySelectorAll('#exq-body .gq-opt')[k % 3].click(), i);
+          (await layoutFaults(w)).forEach(f => bad.add(`${i + 1}. kérdés, válasz után: ${f}`));
+          if (fresh) await w.shot(`06b-n3-${width}-${kind}`);
+          await w.P(() => document.querySelector('#exq-next .next-btn').click());
+        }
+        await w.P(() => document.querySelectorAll('#exq-body details').forEach(d => { d.open = true; }));
+        (await layoutFaults(w)).forEach(f => bad.add(`eredmény: ${f}`));
+        const score = await textOf(w, '#exq-body .goal-count');
+        return { ok: kinds.size === 17 && /^\d+ \/ 102 · \d+%$/.test(score) && !bad.size, detail: `${kinds.size} feladattípus, ${score}${bad.size ? `; ${[...bad].slice(0, 5).join('; ')}` : ''}` };
+      } finally { await w.ctx.close(); }
+    };
+    // egyszerre, mert függetlenek (külön profil), és egyenként a csoport idejének nagy részét vinnék
+    await Promise.all([[320, 'light'], [390, 'dark'], [1280, 'light']].map(([width, theme]) =>
+      check(`gyakorló mód, ${width} px, ${theme === 'dark' ? 'sötét' : 'világos'}: mind a 102 kérdés és a magyarázatok, semmi nem lóg ki, minden gomb elég nagy`, walkAll(width, theme))));
   }
 
   if (main) { await main.ctx.close(); main = null; }

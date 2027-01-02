@@ -1,6 +1,7 @@
 // LexiLearn – exam/engine.js (V13.164, próbavizsgák: V13.165)
 // A dolgozatok motorja, a NihonCore dolgozat-oldalának logikája 1:1-ben (tiszta: nincs DOM, nincs mentés; a nevek
 // exam… előtaggal, mert a tesztkörnyezet minden modul exportját egy helyre gyűjti).
+// Az N3 próbavizsga kérdései nem itt készülnek, hanem kérdésbankból (exam/bank.js); a részek, az idő és az összesítés közös.
 //   · Kis teszt 4 leckénként (30 perc, 30 kérdés), nagy dolgozat 12 leckénként (60 perc, 60 kérdés); a próbavizsga
 //     (kind: 'mock', N5 és N4) saját tervet (plan) és külön mért részeket (parts) hoz: a kérdések a részük szerint
 //     (it.part), a részek ideje külön fut; hang nélkül a csak hallásból álló rész kimarad, és nem kerül a helyére más.
@@ -19,6 +20,7 @@ import { ADJ_FORMS, VERB_FORMS, accepted, allowedForms, conjugate, explain, with
 import { CORE_ADJECTIVES } from '../conj/adjectives.js';
 import { CORE_VERBS } from '../conj/verbs.js';
 import { COURSE_INDEX } from '../core/data.js';
+import { isShownPart } from '../core/preview.js';
 import { romajiToHiragana } from '../core/romaji.js';
 import { courseLabel } from '../features/course.js';
 import { say } from '../features/course-text.js';
@@ -27,13 +29,15 @@ import { repairSpoken } from '../listening/engine.js';
 import { PATH_STEPS, PATH_UNITS } from '../path/data.js';
 import { PARTICLES } from '../sentence/data.js';
 import { validatePuzzle } from '../sentence/engine.js';
+import { bankPlanSummary } from './bank.js';
 import { EXAMS } from './data.js';
+import { EXAM_N3 } from './n3.js';
 
 export const EXAM_PASS = 0.6;
 export const EXAM_MAX_ATTEMPTS = 200;
-export const EXAM_SECTIONS = { gram: 'Nyelvtan és mondatértés', part: 'Partikulák és mondatépítés', write: 'Ragozás és beírás', read: 'Olvasásértés', listen: 'Hallás' };
-export const EXAM_SEC_SHORT = { gram: 'Nyelvtan', part: 'Partikulák', write: 'Beírás', read: 'Olvasás', listen: 'Hallás' };
-export const EXAM_SEC_ORDER = ['gram', 'part', 'write', 'read', 'listen'];
+export const EXAM_SECTIONS = { vocab: 'Szókincs', gram: 'Nyelvtan és mondatértés', part: 'Partikulák és mondatépítés', write: 'Ragozás és beírás', read: 'Olvasásértés', listen: 'Hallás' };
+export const EXAM_SEC_SHORT = { vocab: 'Szókincs', gram: 'Nyelvtan', part: 'Partikulák', write: 'Beírás', read: 'Olvasás', listen: 'Hallás' };
+export const EXAM_SEC_ORDER = ['vocab', 'gram', 'part', 'write', 'read', 'listen'];
 // kérdésszám típusonként: kis teszt / nagy dolgozat (passage: az olvasott szövegek kérdései, egy szöveg négy kérdés)
 export const EXAM_PLAN = {
   quick: { quiz: 6, pattern: 4, read: 1, particle: 4, puzzle: 3, conj: 3, cloze: 2, passage: 4, listen: 3 },
@@ -44,10 +48,15 @@ export const EXAM_KIND_NAME = { quick: 'Kis teszt', big: 'Nagy dolgozat', mock: 
 // V13.164-ben a próbavizsgák rejtve voltak; V13.165 óta minden dolgozat látszik (a halmaz a rejtéshez megmarad)
 export const EXAM_HIDDEN = new Set();
 
-const BY_ID = new Map(EXAMS.map(e => [e.id, e]));
+// LL-036: az N3 próbavizsga (exam/n3.js) a lista végén, kérdésbankból; amíg fejlesztés alatt áll (hidden), csak bekapcsolva látszik
+const ALL = [...EXAMS, EXAM_N3];
+const BY_ID = new Map(ALL.map(e => [e.id, e]));
 export const examById = id => BY_ID.get(id) || null;
 export const examIds = () => [...BY_ID.keys()];
-export const examsShown = () => EXAMS.filter(e => !EXAM_HIDDEN.has(e.id));
+export const examIsShown = ex => !EXAM_HIDDEN.has(ex.id) && (!ex.hidden || isShownPart(ex.id));
+export const examsShown = () => ALL.filter(examIsShown);
+export const examIsBank = ex => !!ex?.bank;
+export const examSecName = (ex, sec) => ex?.secNames?.[sec] || EXAM_SECTIONS[sec];
 export const examPlanOf = ex => ex.plan || EXAM_PLAN[ex.kind === 'big' ? 'big' : 'quick'];
 export const examIsMock = ex => !!ex && ex.kind === 'mock';
 export const examKindName = ex => EXAM_KIND_NAME[ex.kind] || 'Dolgozat';
@@ -426,6 +435,7 @@ export function buildExam(ex, ctx, { audio = true, rnd } = {}) {
 // Mit ígér a lobbi: a terv szerinti darabszámok részenként. passages: van-e olvasmány a dolgozat (vagy a korábbi)
 // leckéinél (különben a helyére saját kérdés kerül)
 export function examPlanSummary(ex, { audio = true, passages = true } = {}) {
+  if (examIsBank(ex)) return bankPlanSummary(ex, { audio });
   const p = examPlanOf(ex);
   const n = k => p[k] || 0;
   const rd = passages ? n('passage') : 0;

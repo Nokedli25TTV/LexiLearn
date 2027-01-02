@@ -3,8 +3,8 @@
 Állapot: 2027-01-02. A felmérés a fejlesztői ág `c3571f3` állapotán készült (2026-12-23). A terv elfogadva, a 10. fejezet hibái
 kijavítva. A V2 első teljes kérdéssora (102 kérdés) kész: 35 szókincs-, 23 nyelvtani, 16 olvasási és 28 hallásfeladat, gépi
 ellenőrzővel és átnézési jegyzőkönyvekkel, lektorálatlanul, ideiglenes nehézséggel. A hallásfeladatoknak átirata van, hanganyaga még
-nincs. Az N3 vizsga kódja (V3) még nem kezdődött el, az app a kérdésbankot még nem tölti be. A V3 tervezési döntései 2027-01-02-án
-lezárultak (11. fejezet); a konkrét hangok kiválasztása hangminták meghallgatása után következik.
+nincs. A V3 (LL-036) hang nélküli része 2027-01-02-án elkészült a fejlesztői ágon, a tanulók elől rejtve: mi van meg és mi hiányzik, a 7.
+fejezet elején. A konkrét hangok kiválasztása hangminták meghallgatása után következik, az eredmény három területe az LL-037-tel jön.
 
 A darabszámok a repó adataiból mért értékek. A mintakérdéseket egy próbagenerátor állította össze (nem került a repóba), és
 kézzel, egyenként értékeltük őket. Anyanyelvi lektor nem látta sem a mintát, sem az értékelést.
@@ -305,7 +305,29 @@ A `tools/reading-lib.mjs`-ből használja a `KANJI`, az `ALL_WORDS`, a `derivabl
 
 ## 7. A motor: mi marad, mi változik
 
-Az N3 leírása külön fájlba kerül (`js/exam/n3.js`), mert a `js/exam/data.js` generált: újrafuttatáskor elveszne belőle.
+**Állapot (2027-01-02, LL-036, hang nélkül).** Bekapcsolás az eszközön, fejlesztéshez: az app címe után `?n3=be`, kikapcsolás `?n3=ki`
+(`js/core/preview.js`). Kapcsoló nélkül az N3 sehol nem látszik, és a kérdésbankot az app le sem tölti.
+
+| Megvan | Hol |
+|---|---|
+| a 17 feladattípus, a három rész, az idő | `js/exam/n3.js` |
+| a bank betöltése; hibás vagy hiányos bankkal a vizsga nem indul, Újra gombbal pótolható | `js/exam/practice.js` (`loadBank`), `js/exam/bank.js` (`bankGaps`) |
+| a 102 kérdés összeállítása a vizsga sorrendjében; kérdés, szöveg és célszó nem ismétlődik | `js/exam/bank.js` (`buildBankExam`) |
+| aláhúzás, csillagos hely, számozott hiány, táblázat, leírt párbeszéd, a bizonyíték kiemelése | `js/exam/bank-view.js` |
+| az 1. és a 2. részen belül kihagyás, visszalépés, áttekintés, módosítás a lezárásig; idő és lejárat részenként | `js/exam/practice.js` (`examStep`, `examOverview`, `examClosePart`) |
+| mentés és folytatás bármelyik kérdésnél és szünetben, a bank és a hálózat nélkül is | `js/exam/practice.js` (`saveRun`, `resumeExam`) |
+
+| Hiányzik | Addig |
+|---|---|
+| a hang: hangfájlok, lejátszó, hangpróba, egyszeri lejátszás (LL-036, külön engedéllyel) | `voice: false`: vizsga-módban a hallás rész kimarad (74 kérdés, 100 perc), gyakorló módban a párbeszéd olvasható (102 kérdés) |
+| a három terület, a sikeresség szabálya, a felkészültség, a tömör tárolás (LL-037) | `record: false`: a kitöltés nem kerül a `globalStats.exams`-be, hogy ideiglenes forma ne jusson a szinkronizált adatba; az eredménylap részenként mutatja a találatokat, és kimondja, hogy nem mentődik |
+| láthatóság a tanulóknak (LL-038) | `hidden: true` |
+
+A napi naplóba és a konzisztenciába a megválaszolt kérdések most is beleszámítanak, mint minden dolgozatnál; az üresen hagyottak nem. A szavak
+ismétlését a vizsga nem érinti.
+
+Az N3 leírása külön fájlban van (`js/exam/n3.js`), mert a `js/exam/data.js` generált: újrafuttatáskor elveszne belőle. A terv (az `areas`
+az LL-037-tel kerül bele):
 
 ```js
 export const EXAM_N3 = {
@@ -430,7 +452,7 @@ Ezért:
 | V3 | hangminták, külön engedéllyel | a felhasználó három mintát meghallgatott, és kiválasztotta a női, a férfi és a narrátori hangot |
 | V3 | hangfájlok | mind a 217 elhangzó szöveghez van fájl, a megfelelő hangon; a vizsga hang miatt nem fordul hangszolgáltatóhoz; letöltés után hálózat nélkül is szól; egy fájl cseréje nem kér kódváltozást |
 | V3 | emberi meghallgatás jegyzőkönyve és hallás utáni újramegoldás | soronként: a hang helyesen olvas, a téves helyett kanás felolvasó szövegből új készül; a kulcs a leírt szöveg elolvasása nélkül is egyértelmű; a jegyzőkönyv kimondja, hogy a hallgató japán anyanyelvű-e, nevet nem ír |
-| V3 | **N5/N4 rögzített kép**, az első változtatás **előtt** | mind a 14 dolgozat ugyanazzal a véletlennel ugyanazokat a kérdéseket adja, hanggal és hang nélkül |
+| V3 | **N5/N4 rögzített kép**, az első változtatás **előtt** | mind a 14 dolgozat ugyanazzal a véletlennel ugyanazokat a kérdéseket adja, hanggal és hang nélkül (`tests/exam-fixed-sets.test.js`) |
 | V3 | a bank betöltése | a `?v=` kivonat a fájlé; lassú és hibás betöltésnél a vizsga nem indul el hiányosan |
 | V3 | meglévő tesztek | amíg az N3 rejtett, egyetlen meglévő tesztet sem kell átírni |
 | V3 | összeállítás | 102 kérdés, típusonként a terv szerint, a feladatok sorrendben; 200 véletlen összeállítás egyikében sincs ismétlődő kérdés, célszó vagy szöveg |
@@ -450,6 +472,11 @@ rögzíti: `tests/exam.test.js`, `tests/exam-mock.test.js`, `tests/exam-stats.te
 Mindkét állítás ki van próbálva egy eldobható másolatban, ahová csak az N3 leírása és a `vocab` rész került be: rejtett N3-mal
 mind az 1241 teszt módosítás nélkül átment, látható N3-mal pontosan ez az öt fájl jelzett.
 
+**A V3 hang nélküli sorai 2027-01-02-án teljesülnek:** `tests/exam-fixed-sets.test.js`, `tests/unit/exam-bank.test.js`, `tests/exam-n3.test.js`,
+`tests/exam-n3-hidden.test.js`, a böngészős próba 6b. csoportja, az offline és a biztonsági próba N3-as sorai. A meglévő teszteket nem kellett átírni.
+Nincs teljesítve, mert hangfájl kell hozzá: a hangminták, a hangfájlok, a meghallgatás, az egyszeri lejátszás, és a folytatás a hallás részből
+vizsga-módban.
+
 ## 10. Meglévő hibák, amelyek az N3-nál súlyosabbak lettek volna
 
 Az audit közben kerültek elő, mind kipróbálva. Az N5-öt, az N4-et és a többi dolgozatot is érintették. **2026-12-22-én, a V2
@@ -466,7 +493,7 @@ előtt kijavítva**, a javítás előtti kódon bukó állandó tesztekkel (`tes
 4. **Gyakorló módban az utolsó magyarázatnál kilépve elveszett a megválaszolt dolgozat.** A javítás közben derült ki, külön
    commitban javítva: most a lobbiban vár az eredmény, és egyszer rögzíthető.
 
-A V3-ban erre épül az N3: a mentett kör már a saját kulcsán van, és a 6–7. fejezet szerint a szövegeket is tartalmazza majd.
+Erre épül az N3: a mentett kör a saját kulcsán van, és a kérdésein kívül a szövegeket is tartalmazza.
 
 ## 11. Döntések
 
@@ -483,7 +510,8 @@ A V3-ban erre épül az N3: a mentett kör már a saját kulcsán van, és a 6�
 | 9 | Rákerüljön az N3 a Tanulási útra? | nem: az út a Dekiru két könyvét követi, és az N4 próbavizsgával zárul | **elfogadva** 2027-01-02-án |
 
 Ezzel a V3 előtti hét tervezési döntés lezárult, egyedül a konkrét hangok kiválasztása maradt hátra. **A döntések nem jelentenek fejlesztési
-engedélyt:** a hangminták elkészítése és a V3 (LL-036) is külön engedélyre vár.
+engedélyt.** 2027-01-02-án két külön engedély született: a három hangminta elkészítésére (csak meghallgatásra) és az LL-036 hang nélküli részére. A
+hanglejátszó, a végleges hangfájlok, az LL-037 és az LL-038 továbbra is külön engedélyre vár.
 
 ## 12. Források
 

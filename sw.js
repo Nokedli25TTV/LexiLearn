@@ -120,6 +120,9 @@ const STATIC_ASSETS = [
   './js/path/engine.js',
   './js/path/session.js',
   './js/path/view.js',
+  './js/exam/bank.js', // LL-036 (az N3 próbavizsga: kérdésbank, nézetek, a vizsga leírása)
+  './js/exam/bank-view.js',
+  './js/exam/n3.js',
   './js/exam/data.js', // V13.164 (a dolgozatok: a NihonCore kis tesztjei, nagy dolgozatai és próbavizsgái)
   './js/exam/engine.js',
   './js/exam/practice.js',
@@ -286,11 +289,12 @@ self.addEventListener('fetch', event => {
 
   /* V13.148: leckék: cache-first a pontos URL-re (a kivonattal); új változatnál a régi kimegy.
      V13.157: a Mondat-Mester mondatai (mondat/sentences.json) ugyanígy; V13.158: a Hallás & Kiejtés mondatai
-     (mondat/listening.json) is; V13.159: a Nyelvtani minták (mondat/patterns.json) is; V13.176: az olvasmányok (reading/<id>.json) is.
+     (mondat/listening.json) is; V13.159: a Nyelvtani minták (mondat/patterns.json) is; V13.176: az olvasmányok (reading/<id>.json) is; LL-036: az N3
+     próbavizsga kérdésbankja (n3/bank.json) is.
      A spanyol tananyag (es/*.json) is; ennek a már letöltött régebbi változata is jó, ha az új most nem érhető el: nélküle egy frissítés
      után, kapcsolat nélkül az egész nyelv üres volna */
   const isSpanish = /\/es\/(?:lessons\/)?[\w-]+\.json$/.test(url.pathname);
-  if (url.origin === self.location.origin && (isSpanish || url.pathname.includes('/course/') || url.pathname.includes('/mondat/') || /\/reading\/[\w-]+\.json$/.test(url.pathname))) {
+  if (url.origin === self.location.origin && (isSpanish || url.pathname.includes('/course/') || url.pathname.includes('/mondat/') || /\/(?:reading|n3)\/[\w-]+\.json$/.test(url.pathname))) {
     event.respondWith(
       caches.open(COURSE_CACHE).then(async cache => {
         const cached = await cache.match(event.request);

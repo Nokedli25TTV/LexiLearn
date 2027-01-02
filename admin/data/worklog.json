@@ -500,7 +500,10 @@
     "task": "LL-036",
     "summary": [
       "A felhasználó engedélyezte a hang nélküli rész fejlesztését.",
-      "A 14 meglévő dolgozat kérdéssora rögzítve, mielőtt a motor változik."
+      "A 14 meglévő dolgozat kérdéssora rögzítve, mielőtt a motor változik.",
+      "Elkészült a vizsga motorja hang nélkül: a kérdésbank betöltése, a 102 kérdés összeállítása és az új nézetek.",
+      "Az 1. és a 2. részben vissza lehet lépni, áttekintés mutatja az üres kérdéseket, és a vizsga bárhonnan folytatható, hálózat nélkül is.",
+      "Az N3 rejtve marad; a 14 meglévő dolgozat kérdéssora bizonyítottan nem változott."
     ]
   }
 ]

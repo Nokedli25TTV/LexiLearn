@@ -90,7 +90,7 @@ const secRow = (name, v) => {
 function renderExamStats() {
   const host = document.getElementById('exam-stats');
   if (!host) return;
-  const defs = examsShown();
+  const defs = examsShown().filter(ex => ex.record !== false); // LL-036: az N3 kitöltése még nem mentődik, ezért itt sincs
   const atts = examStatAttempts();
   if (!atts.length) {
     host.innerHTML = `
