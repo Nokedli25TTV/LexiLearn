@@ -2029,6 +2029,12 @@
         "date": "2027-01-02",
         "name": "Az új támadó próba szándékosan elrontott kódon",
         "result": "hibát jelez, az igazi kódon tiszta"
+      },
+      {
+        "source": "kezi",
+        "name": "GitHub CI a 16581b6 commiton (53324030018)",
+        "date": "2027-01-02",
+        "result": "minden feladat elsőre sikeres, a Kiadási őr is (53324030047); a számok a helyivel egyeznek"
       }
     ],
     "docs": [
